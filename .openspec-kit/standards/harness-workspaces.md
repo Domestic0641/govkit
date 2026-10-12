@@ -8,8 +8,9 @@ mutation is allowed.
 ## Classify target placement
 
 After Governance acquires a target, classify its Git location before lifecycle
-mutation. Roadmap work and qualified supporting direct or standalone
-documentation work belong on the qualified default/main branch. An existing
+mutation. Qualified supporting direct or standalone documentation work belongs
+on the qualified default/main branch. Roadmap work uses the narrowly qualified
+isolated exception below, not the active change workspace. An existing
 change belongs on `change/<identity>` in its exact registered worktree. Change
 Initiate owns the existing route for creating a new change branch and
 workspace. If current and required placement differ, report both and use only
@@ -19,6 +20,45 @@ This classification does not decide a universal improvement branch or move an
 agent between workspaces. The separate placement foundation owns improvement
 topology, generalized Paseo movement, default return, duplicate worktree
 handling, and cross-workspace reconstruction.
+
+## Isolated roadmap workspace
+
+For an exact strategic request from any working context:
+
+1. Qualify the canonical repository/common directory and freshly verified
+   published default checkpoint B through Operations. Record source worktree,
+   branch, checkpoint, dirt and session to preserve.
+2. Qualify one `roadmap/<identity>` branch in one unique isolated registered
+   worktree, derived from B, for the selected collection and necessary approved
+   links, plus only exact separately owner-authorized same-workflow improvement
+   adoption/disposition paths under [Improvement Proposals](improvement-proposals.md#adopt-or-disposition-a-packet-intact).
+   Enumerate the selected active source, intact archive destination, disposition
+   and roadmap reference in the approved scope and review packet. A branch name
+   grants no packet permission; exclude unrelated improvement/change files.
+   Inspect branch/base/tip/history, ownership, occupancy and active
+   operations. Reuse an exact destination only after reconciling these facts;
+   ambiguous/colliding destinations stop without suffixes or metadata repair.
+3. Admit Roadmap Develop only after actual destination qualification. Preliminary
+   Governance default-branch placement evidence is informational and is
+   superseded by this exception, not by a branch name alone. Its display leaves
+   checkout admission to the receiving workflow. Wrong or unqualified placement
+   still stops; change mutation never qualifies on a roadmap branch.
+4. Preserve the active change's branch/files/dirt/checkpoint/session. Native Git
+   staging may use an exactly authorized isolated worktree. Do not repurpose the
+   change-only Paseo helper, presume automatic provider movement, launch an
+   agent or substitute a command-specific cwd for actual startup placement.
+5. If the installed host cannot safely create/enter that destination, return one
+   owner-started handoff: qualified repository/source to preserve, exact strategic
+   request/authority, B, eligible destination branch/path, ownership/creation
+   limitations, fresh Governance/Git/actual-session checks, and return to the
+   original unchanged change. Supply a runnable creation command only after
+   installed public syntax and route postconditions are verified; otherwise
+   state the exact missing capability. No new roadmap helper is required.
+
+A Paseo destination's actual startup cwd and `PASEO_AGENT_CWD` must identify
+that separately qualified workspace. Existing change provisioning remains
+unchanged. Once placed, Roadmap Develop confirms strategy, authors, checkpoints
+and reviews normally; default publication is a separate authorized effect.
 
 ## Paseo workspace provisioning
 

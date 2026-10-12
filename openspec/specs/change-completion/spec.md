@@ -10,7 +10,7 @@ Define guarded synchronization, archival, roadmap transition, and final checkpoi
 completion. It SHALL inspect completed delivery tasks, strict OpenSpec
 validation, independent review, blocking findings, post-review human
 acceptance, dependencies, Git state, and exact permission to update
-specifications, archive the change, make applicable roadmap changes, create an
+specifications, archive the change, prepare separately owned strategic reconciliation, create an
 authorized completion descendant, integrate it, and clean only conclusively
 safe local state. These results SHALL be present in the change's reviewed
 `evidence.md`.
@@ -56,18 +56,20 @@ immediately before integrating **C** into target **T**. A known inability to
 integrate SHALL stop before specification synchronization or archive mutation.
 
 Completion SHALL NOT implement or silently fix delivery work. It MAY perform
-only the authorized specification updates, archive, roadmap, link, validation,
+only the authorized specification updates, archive, link, validation,
 checkpoint, integration, and cleanup work. A waiver changes a check's recorded
 result, not whether an operation succeeded. A failed check that was not waived,
 or a failed completion operation, SHALL leave or report the exact recoverable
 state.
 
 After each successful or failed completion operation, completion SHALL append
-the actual specification update, archive, roadmap transition, validation,
+the actual specification update, archive, separate strategy reconciliation, validation,
 checkpoint, integration, and cleanup result to `evidence.md` at the active or
 archived change path. It SHALL record the exact **A..C** completion effects and,
 when integration succeeds, merge **M** with first parent **T** and second parent
 **C**. A chat handoff SHALL NOT be the only durable completion record.
+
+Roadmap publication is separately owned and is not a condition of accepted change-layer truth. The reconciliation record SHALL identify any separately pending roadmap effect without permission to edit strategy on the change lineage.
 
 #### Scenario: Default acceptance is missing
 - **WHEN** completion is invoked without a final recorded acceptance result and no exact owner waiver applies
@@ -87,19 +89,19 @@ when integration succeeds, merge **M** with first parent **T** and second parent
 
 #### Scenario: All remaining repository prerequisites are waived
 - **WHEN** the owner explicitly requests completion of one named change and waives all remaining repository-required prerequisites for that result
-- **THEN** completion lists each prerequisite as honestly waived, states any known risk, and attempts the authorized specification update, archive, roadmap, checkpoint, integration, and cleanup work without another confirmation
+- **THEN** completion lists each prerequisite as honestly waived, states any known risk, and attempts the authorized specification update, archive, reconciliation, checkpoint, integration, and cleanup work without another confirmation
 
 #### Scenario: Every default check passes
 - **WHEN** delivery, validation, review, findings, acceptance, dependency, Git, permission, and available integration guards pass
 - **THEN** completion begins its ordered work with passing results
 
 #### Scenario: A completion operation fails after a waiver
-- **WHEN** applicable checks are waived but specification update, archive, roadmap, validation, checkpoint, integration, or cleanup work fails
+- **WHEN** applicable checks are waived but specification update, archive, validation, checkpoint, integration, or cleanup work fails
 - **THEN** completion reports the exact partial state and recovery need rather than claiming the change completed
 
 #### Scenario: Archive and roadmap transition succeed
-- **WHEN** completion archives the change and applies an authorized roadmap transition
-- **THEN** the archived `evidence.md` records the actual archive path, roadmap before-and-after state, validation result, completion checkpoint **C**, integration result, and cleanup result
+- **WHEN** completion archives the change and prepares a separately owned strategic reconciliation
+- **THEN** the archived `evidence.md` records the actual archive path, roadmap reconciliation result, validation result, completion checkpoint **C**, integration result, and cleanup result
 
 #### Scenario: Acceptance is missing
 - **WHEN** completion is invoked without explicit acceptance of the reviewed result
@@ -153,12 +155,12 @@ completion SHALL permit deletion only when valid
 `retire_capabilities: true` metadata, accepted plan meaning, migration or
 deletion proof, recovery evidence, and owner authority all match. It SHALL
 verify the resulting accepted specifications and archived change before
-applying the precomputed roadmap and link effects and creating the
+applying the precomputed change-local link effects and preparing separate roadmap reconciliation and creating the
 completion-owned explicit-path checkpoint.
 
 #### Scenario: Ordinary transactional archive succeeds
 - **WHEN** all completion guards pass and the exact-version-preflighted archive command reports success
-- **THEN** accepted specs reflect every approved delta, the active change exists only in the verified archive, and completion proceeds to its precomputed link, roadmap, evidence, and checkpoint effects
+- **THEN** accepted specs reflect every approved delta, the active change exists only in the verified archive, and completion proceeds to its precomputed change-local link, evidence, and checkpoint effects and separate roadmap reconciliation
 
 #### Scenario: Planning capabilities are migrated
 - **WHEN** this change synchronizes the split planning delta
@@ -191,60 +193,6 @@ completion-owned explicit-path checkpoint.
 #### Scenario: Archive transaction partially fails
 - **WHEN** upstream archive reports a failed mutation or rollback
 - **THEN** completion preserves and reports the exact active, archived, and accepted-spec state and does not begin roadmap or link mutation until recovery is qualified
-
-### Requirement: Roadmap completion and objective archive
-For a roadmap-linked change, completion SHALL perform only the roadmap effect
-authorized by the approved roadmap and current completion evidence. It SHALL
-mark the completed item Done. For a non-final item, when the roadmap and
-accepted completion evidence identify exactly one declared successor whose
-dependencies are Done, whose status is Proposed, and whose gates and conflict
-state permit readiness, completion SHALL mark that successor Ready and update
-the roadmap's canonical next-action pointer to its initiation command in the
-same reviewed roadmap mutation. When that same declared successor has already
-become Ready or Active through separate authorized governed work, and its
-canonical next-action pointer is coherent with that current state, completion
-SHALL preserve the successor status and pointer and mark only the completed
-item Done. Completion SHALL NOT choose among multiple credible successors or
-infer a transition when dependencies, gates, conflicts, sequence, provenance,
-pointer state, or other strategic evidence are missing or contradictory.
-
-When completion of the final planned item proves the roadmap objective
-realized, completion MAY mechanically move the prequalified self-contained
-roadmap folder intact to `roadmaps/archive/YYYY-MM-DD-<roadmap-name>/` and
-update project-owned inbound links. It SHALL verify final objective acceptance,
-the exact active source and archive destination, folder ownership, destination
-absence, link rewrites, archived contents, source absence, and unrelated
-roadmap preservation. It SHALL NOT assemble an archive from loose files,
-reshape strategy, overwrite or merge a destination, delete residual material,
-or begin a successor action.
-
-An objective abandoned or superseded by owner decision, or a non-final
-transition requiring strategic interpretation, SHALL be routed through
-`roadmap-develop`, not inferred by completion.
-
-#### Scenario: Ordinary roadmap item has one eligible successor
-- **WHEN** a non-final item is archived successfully and exactly one declared successor is Proposed, dependency-complete, ungated, and free of material conflict
-- **THEN** completion marks the completed item Done, marks that successor Ready, updates the next-action pointer to `change-initiate <successor>`, and stops without beginning it
-
-#### Scenario: Declared successor already progressed independently
-- **WHEN** a non-final item is archived successfully and its one declared successor is already Ready or Active through separate authorized governed work with a pointer coherent with that state
-- **THEN** completion marks only the completed item Done, preserves the successor status and pointer, and stops without beginning or altering the successor action
-
-#### Scenario: Successor transition is not mechanically determined
-- **WHEN** no successor or multiple successors are credible, or dependency, gate, conflict, sequence, boundary, provenance, pointer, or proof evidence is missing or contradictory
-- **THEN** completion does not guess and routes the unresolved roadmap decision to `roadmap-develop`
-
-#### Scenario: Final item realizes the objective
-- **WHEN** the final item passes completion and durable evidence establishes the objective is realized
-- **THEN** completion moves the self-contained roadmap folder intact, updates project-owned links, verifies no owned active residue remains, and stops
-
-#### Scenario: Objective is abandoned
-- **WHEN** the owner decides not to pursue the current objective or replaces it with a different objective
-- **THEN** completion makes no strategic inference and routes the decision and archive to roadmap development
-
-#### Scenario: Roadmap archive cannot complete safely
-- **WHEN** ownership is ambiguous, the destination exists, a required link rewrite is unresolved, or an intact move cannot be verified
-- **THEN** completion leaves or reports the exact recoverable state and does not claim the roadmap archive succeeded
 
 ### Requirement: Recoverable completion failure
 Completion SHALL validate every available guard before mutation and perform
@@ -404,12 +352,14 @@ The verified merge/default ref and independently verified topic-ref presence or 
 
 Conflicts, overlapping or semantic drift, prohibited merge commits, dirty or untracked state, failed integration, another active workspace, remote divergence, failed publication or verification, retained recovery dependency, or ambiguity SHALL stop the affected cleanup and retain exact recovery state. No policy SHALL authorize force push, force deletion, automatic conflict resolution, or repository-setting changes.
 
+Before integration, Completion SHALL apply the historical-roadmap merge-tree protection requirement in governed-work. A separately authorized roadmap-only publication SHALL be distinct from the forbidden second change-specific post-merge evidence/publication commit.
+
 #### Scenario: Accepted lineage integrates locally
 - **WHEN** direct local integration is permitted and authorized and every base, semantic, evidence, parent, policy, and cleanup predicate passes
 - **THEN** Change Complete preserves **A**, verifies authorized descendant **C**, creates and verifies **M** with parents **T** and **C**, removes the clean temporary worktree, and deletes the merged local governed branch without force
 
 #### Scenario: Completion effects descend from acceptance
-- **WHEN** specification synchronization, archive, roadmap, link, validation, evidence, or checkpoint work is authorized after acceptance
+- **WHEN** specification synchronization, archive, change-local link, validation, evidence, or checkpoint work is authorized after acceptance
 - **THEN** Change Complete records those exact **A..C** effects, keeps **C** on the governed branch, and never treats **A** and **C** as interchangeable
 
 #### Scenario: Balanced completion publishes and cleans the remote lineage
@@ -425,8 +375,8 @@ Conflicts, overlapping or semantic drift, prohibited merge commits, dirty or unt
 - **THEN** Change Complete performs no remote mutation and records the retained remote state and its comparison-base consequence
 
 #### Scenario: Changed base can affect accepted truth
-- **WHEN** the default branch advanced in a way that changes a dependency, accepted requirement, assumption, evidence basis, roadmap relationship, or owner-visible result
-- **THEN** Change Complete retains the branch and worktree and routes only affected reconciliation and proof through existing lifecycle owners before integration
+- **WHEN** the latest default branch changes a genuine change-owned prerequisite, accepted requirement, source/API compatibility, approved effect, evidence premise or owner-visible accepted result
+- **THEN** Change Complete preserves A and the unfinished lineage, retains the branch and worktree, and requalifies only affected accepted meaning and proof through existing lifecycle owners before integration; an unrelated or later roadmap-only status, pointer, item-link or strategic revision is not by itself a completion stop
 
 #### Scenario: Remote completion predicate fails
 - **WHEN** the integrated default update diverges, cannot be verified, or the remote governed branch is not the expected contained tip
@@ -506,3 +456,26 @@ Ordinary Change Complete SHALL perform its accepted OpenSpec integration/archive
 #### Scenario: Archived workspace history remains available
 - **WHEN** the owner later opens an archived completed workspace under a supported installed Paseo version
 - **THEN** Paseo restores or presents retained workspace and session history without making that view an active governed branch or current lifecycle authority
+
+### Requirement: Completion performs one separate strategic reconciliation
+Change Complete SHALL retain accepted change truth, explicit Human Acceptance, independent review, actual prerequisite, archive/spec synchronization and safe Git guards. It SHALL not write roadmap item status, successor readiness, command pointers or objective archives on the change lineage as completion prerequisites. At or after the accepted completed result it SHALL consult the latest qualified published roadmap once and compare actual accepted outcome with current strategy. No material strategic difference SHALL require no write; material correction or objective realization SHALL supply an exact retrospective Roadmap Develop input for separately qualified authoring/review/publication or a truthful pending handoff. Pending strategy publication SHALL not undo otherwise accepted/valid change truth. Real technical, authority, overlap, merge and policy failures SHALL retain their independent stops.
+
+#### Scenario: No strategic difference
+- **WHEN** accepted completed outcome introduces no material difference from current published strategy
+- **THEN** completion records no-op and makes no roadmap write
+
+#### Scenario: Ordinary completed item
+- **WHEN** the strategy still shows a historical Active item but the accepted outcome adds no changed priority, sequence or dependency decision
+- **THEN** the label is informational and completion is not blocked by status/pointer maintenance
+
+#### Scenario: Material strategic consequence
+- **WHEN** accepted outcome warrants changed strategy or final-objective reconciliation
+- **THEN** completion supplies exact accepted-result evidence and a separate Roadmap Develop route without transporting strategy edits in C
+
+#### Scenario: Publication pending
+- **WHEN** separate strategy work lacks authority, eligible placement or safe integration
+- **THEN** the pending effect is explicit and does not reverse accepted change truth
+
+#### Scenario: True completion prerequisite fails
+- **WHEN** acceptance, reviewed outcome, actual dependency or Git safety fails
+- **THEN** completion stops that effect under its existing guards

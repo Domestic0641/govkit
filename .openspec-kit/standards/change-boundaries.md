@@ -55,9 +55,9 @@ and then to the proposed plan before confirmation; it repeats the affected
 comparison after material expansion. Plan Review independently challenges both
 comparisons. It rejects a bare minimality conclusion, incomplete or obviously
 oversized alternatives, later-item absorption, and retained complexity without
-a concrete current reason. For a roadmap-linked plan, it also verifies that
-the plan follows the reviewed sequence. Roadmap Develop Review checks the
-sequence itself.
+a concrete current reason. For a roadmap-origin plan, it assesses captured
+origin and actual change-owned prerequisites without recurring strategy-fit
+checks. Roadmap Develop Review checks strategy and sequence themselves.
 
 After the plan is stable, Change Execute applies the plan-relative portion of
 the procedure to each material implementation addition. It chooses the

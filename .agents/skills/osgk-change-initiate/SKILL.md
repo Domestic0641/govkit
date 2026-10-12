@@ -159,8 +159,10 @@ not load it merely because it is listed.
 
 ## Qualify the roadmap relationship
 
-Before the authority gate, compare the proposed durable work with the active
-roadmaps that could apply. A repository may have several active roadmaps for
+Before the authority gate, compare the proposed durable work with relevant
+strategy from the verified published default tree under Roadmaps' current-source
+rules. Record source/item/checkpoint, actual review state, decisions and genuine
+constraints; publication alone supplies no approval or prerequisite proof. A repository may have several active roadmaps for
 independent objectives; this change still needs one exact selected roadmap and
 item, or one legitimate standalone owner objective.
 
@@ -243,10 +245,9 @@ decisions, proposed outcome, boundaries, and acceptance approach. Preserve the
 exact explanation, confirmation source, and authorized sequence in the
 proposal and frozen scope packet. Reuse an earlier Direction only when it
 covers the exact explanation and sequence. Planning confirmation grants no
-implementation authority. For a normally eligible selected roadmap item,
-include only its already-owned mechanical `Ready` to `Active` transition and
-canonical `change-execute <change>` pointer in that confirmation; do not grant
-execution authority or decide roadmap strategy.
+implementation authority. Informational Proposed/Ready/Active snapshots do not
+qualify planning. Genuine prerequisites and exact planning-only exceptions still
+apply; perform no status, command or link write and grant no execution authority.
 
 ## Authority gate and declaration
 
@@ -294,9 +295,7 @@ with these exact values:
 - **Authorized workflow:** `<confirmed entry>`
 - **Authority evidence:** `<frame provenance and exact planning authority>`
 - **Current workflow / gate:** osgk-change-initiate / incomplete first plan under initiation
-- **Approved scope:** `<exact first-plan and support-record paths, plus only
-  the selected normally eligible roadmap item's mechanical Ready-to-Active
-  status and change-execute pointer>`
+- **Approved scope:** `<exact first-plan and support-record paths; no roadmap writes>`
 - **Branch:** `<actual qualified branch>`
 - **Checkpoint / commit:** `<trusted base and current status>`
 
@@ -379,13 +378,11 @@ with these exact values:
    roadmap. Supply the complete plan and roadmap trace to Plan Review under the
    shared review standard; Initiate does not assess or disposition roadmap
    consequences.
-   When a roadmap-linked plan is complete and the selected item's relationship,
-   eligibility, status, and pointer are unambiguous, transition only that item
-   from `Ready` to `Active` and set its canonical next action to
-   `change-execute <change>` in the same planning checkpoint. Do not change
-   another item, choose a successor, alter roadmap strategy, accept or complete
-   work, or grant execution authority; route ambiguity or a strategic effect to
-   Roadmap Develop.
+   Capture genuine origin, constraints/dependencies and predecessor evidence
+   in the change. Do not repair informational status or historical commands,
+   activate an item, write links or choose a successor. Independent strategic
+   corrections use a separately qualified Roadmap Develop lane; no planning
+   checkpoint includes roadmap bytes.
    For every governed change, apply the
    [outcome-preservation rule](../../../.openspec-kit/standards/planning-and-exploration.md#preserve-the-confirmed-outcome-through-delivery).
    Record the confirmed outcome, identify the requirements and prerequisites
@@ -444,8 +441,8 @@ with these exact values:
    standard's [evidence-reuse rule](../../../.openspec-kit/standards/testing-and-evidence.md#reuse-earlier-governed-evidence-truthfully).
    Stop when the authoritative result cannot be reconstructed safely.
 6. Validate completeness/coherence and create one `initiate:` working commit
-   through Operations. Include the qualified selected-item `Ready` to `Active`
-   transition and `change-execute <change>` pointer in that same checkpoint.
+   through Operations with only the authorized change planning/support paths;
+   no roadmap phase effect belongs in that checkpoint.
 7. Checkpoint the complete plan and hand it automatically to Plan Review under
    the shared review and checkpoint rules. Change Initiate does not decide that
    the plan is stable.
@@ -453,10 +450,8 @@ with these exact values:
 ## Writes, validation, and checkpoint
 
 - Write only qualified first-plan artifacts and lifecycle-appropriate planning
-  support records, plus the unambiguous selected normally eligible roadmap
-  item's mechanical `Ready` to `Active` status and `change-execute <change>`
-  pointer. Do not implement, mutate roadmap strategy, change another item,
-  accept, complete, archive, push, or publish.
+  support records. Do not write roadmap status, commands or links, implement,
+  accept, complete, archive, push, publish or start another item.
 - Run strict OpenSpec validation, focused links/structure, plan coherence, and
   `git diff --check`.
 - Follow Operations for one governed workflow run. Supply exact paths,

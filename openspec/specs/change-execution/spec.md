@@ -389,33 +389,6 @@ SHALL NOT amend the finalized predecessor.
 - **WHEN** execution cannot determine a reliable affected-surface set
 - **THEN** it returns an unbounded identity and Change Review cannot claim a bounded pass
 
-### Requirement: Execution records its unambiguous roadmap lifecycle consequence
-
-When Change Execute completes delivery for a roadmap-linked change, it SHALL
-keep the selected roadmap item Active and advance only that item's canonical
-next-action pointer to `change-review <change>` in the same delivery
-checkpoint. This mechanical synchronization SHALL NOT require a separate
-Roadmap Develop action and SHALL NOT change roadmap strategy, sequence,
-dependencies, scope, or another item's state.
-
-If the applicable roadmap, selected item, required status, pointer, or
-consequence is absent, conflicting, or strategically ambiguous, Change Execute
-SHALL stop the mechanical mutation and route the decision through Roadmap
-Develop. Standalone changes SHALL receive no roadmap mutation. Change Complete
-continues to own accepted completion and successor selection.
-
-#### Scenario: Roadmap-linked execution completes
-- **WHEN** a roadmap-linked change completes delivery with one unambiguous selected Active item
-- **THEN** Change Execute records that item as Active with `change-review <change>` as its canonical next action in the same delivery checkpoint
-
-#### Scenario: Standalone execution completes
-- **WHEN** a qualified standalone change completes delivery
-- **THEN** Change Execute performs no roadmap mutation
-
-#### Scenario: Mechanical transition is ambiguous
-- **WHEN** the roadmap relationship, selected item, status, pointer, or consequence is missing or conflicting
-- **THEN** Change Execute stops before roadmap mutation and routes the exact decision through Roadmap Develop
-
 ### Requirement: Execution uses the minimum sufficient faithful implementation
 
 Within a stable Plan-Reviewed change, Change Execute SHALL choose the smallest
@@ -642,3 +615,18 @@ Change Execute SHALL mutate only in the unique registered worktree for the revie
 #### Scenario: Wrong placement refuses
 - **WHEN** execution starts from the primary checkout, wrong branch, wrong worktree, or ambiguous same-branch placement
 - **THEN** a Paseo-bound eligible source uses the shared transfer-and-stop route before generic mutation placement, while native or ineligible placement refuses and identifies the expected reviewed lineage without launching another agent
+
+### Requirement: Execution and delivery handoff are roadmap-pointer independent
+Change Execute SHALL qualify current owner authority, stable complete unchanged plan, actual task progress, real prerequisite evidence, overlap, Git placement and permitted effects from the owning change records. It SHALL NOT require recurring roadmap reads or roadmap status/command coherence, and SHALL perform no roadmap mutation at delivery. Completed delivery SHALL checkpoint its scoped implementation/evidence and hand off automatically to Change Review under unchanged review admission. Real dependencies, unstable plans, invalid OpenSpec state and missing effect authority SHALL retain their stops.
+
+#### Scenario: Update then stable review resumes
+- **WHEN** Update and Plan Review produced a stable corrected plan and applicable execution authority exists while the roadmap still points to Update
+- **THEN** Execute resumes the qualified remaining change work without pointer repair
+
+#### Scenario: Roadmap-origin delivery completes
+- **WHEN** the qualified roadmap-origin change finishes delivery
+- **THEN** Execute hands off the scoped delivery without a roadmap status or command edit
+
+#### Scenario: Real execution gate fails
+- **WHEN** the plan is unstable, schema state invalid or a real prerequisite or grant missing
+- **THEN** Execute stops the affected effect regardless of any Ready or Active roadmap label

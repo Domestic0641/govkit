@@ -18,7 +18,7 @@ only when those roadmap-owned materials exist. -->
 
 ### 1. <Coherent outcome>
 
-- **Status:** <`Proposed`, `Ready`, `Active`, or `Done`.>
+- **Status:** <Informational `Proposed`, `Ready`, `Active`, or `Done` snapshot; not admission or authority.>
 - **Outcome:** <What becomes true.>
 - **Primary real use scenario:** <How the outcome will be shown to work in real use.>
 - **Dependencies:** <What must already be true, or `None`.>
@@ -33,6 +33,8 @@ only when those roadmap-owned materials exist. -->
 
 - <Learning or evidence that should cause this strategy to be reconsidered.>
 
-## Next governed action
+## Pending strategic decisions
 
-<Exactly one recommended action and the owner authority it requires.>
+<Any unresolved strategic choice and required owner decision, or `None`.
+Change lifecycle authority and progress belong in the change, not a canonical
+roadmap command pointer.>

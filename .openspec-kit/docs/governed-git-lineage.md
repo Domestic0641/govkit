@@ -60,6 +60,70 @@ The Governance footer reports `Branch: <name>`. For detached work it reports
 outside Git`. This is current location only. Authority and checkpoint trust
 come from their own fields.
 
+## Correct strategy without disrupting an active change
+
+An initiated change owns its reviewed requirements, tasks, actual dependencies
+and acceptance. Roadmap statuses are useful snapshots, not permission or a
+second lifecycle cursor: do not fix a stale command before continuing a change.
+
+For example, from dirty `change/export-csv`, ask to revise the reporting
+roadmap's sequence. The agent qualifies published default B, your exact
+strategic request and one separate `roadmap/reporting` destination. It preserves
+the export branch, files, dirt, checkpoint and session. If the host cannot move
+safely, it supplies one owner-started destination handoff with qualified base,
+branch/path, authority, checks and return context. Open that destination and
+start the receiving session; a command run from a different cwd does not move
+the original agent. OSGK does not launch a replacement or repurpose its
+change-only Paseo helper. Unavailable public creation syntax is an explicit
+pending limitation, not a guessed command.
+
+The destination independently qualifies its actual Git/session placement.
+Governance may show preliminary default-branch mismatch information; Roadmap
+Develop admits the narrow roadmap-only exception only after its own full
+qualification. A branch named roadmap/reporting is not sufficient. Strategy
+then receives its normal confirmation, Authoring checkpoint and Review.
+
+A stable reviewed tip R remains unpublished until you separately authorize
+publication. OSGK inspects full B..R scope/history, fresh default T and policy.
+An eligible merge result P has parents T then R, only reviewed strategy changes
+and necessary links, any exact separately approved roadmap-owned improvement
+packet adoption/disposition, and all unrelated T content preserved. Packet
+permission is explicit—not implied by the roadmap branch or publication grant.
+Its intact move, disposition, source absence and roadmap reference remain
+subject to the existing improvement contract and full review/tree checks. An incompatible PR
+route or missing permission retains R pending; pushing R is not default
+publication. OSGK verifies the actual published tree before calling it current.
+Published-but-review-pending bytes also remain explicitly attributed; a default
+ref alone does not prove approval, dependency satisfaction or acceptance.
+
+Return to the original export session/change unchanged. No roadmap repair,
+branch synchronization or separate strategy publication is required merely to
+continue its already-authorized work. See [isolated placement](../standards/harness-workspaces.md#isolated-roadmap-workspace)
+and [roadmap publication](../standards/operations-and-handoffs.md#publish-reviewed-roadmap-only-work)
+for the exact guards.
+
+## Complete without promoting historical strategy
+
+Change completion still needs accepted A, authorized completion descendant C
+and merge M with parents T then C. Before archive/integration, OSGK examines
+the actual prospective tree against current T strategy, including additions,
+edits and deletions inherited from earlier topic history. A conflict-free merge
+is not enough. A separately authorized source-bounded resolution may preserve T
+strategy and accepted non-roadmap meaning without rewriting A/C. If the host's
+required-PR route cannot realize and verify that tree/parent contract, completion
+stops recoverably before the effect; no force, bypass or post-merge repair.
+
+Real changed dependencies or accepted-result drift still need affected
+requalification. A later roadmap-only status, pointer, link or strategic
+revision does not undo accepted change truth. At the end, OSGK reads published
+strategy once: no material difference gives a no-op; a warranted difference
+becomes exact separately owned Roadmap Develop input or a pending handoff.
+Ordinary stale item status is not itself material. A final objective may warrant
+roadmap-owned archive, but Complete does not move it in C or select a successor.
+Pending strategy work leaves accepted delivery intact. See [historical tree
+safety](../standards/operations-and-handoffs.md#protect-historical-roadmap-content-in-change-integration)
+and [completion reconciliation](../standards/roadmaps.md#reconcile-completion-once).
+
 ## Configuration choices
 
 | Area | Required | Recommended | Optional |

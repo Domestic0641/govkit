@@ -20,8 +20,8 @@ another roadmap item.
 - **THEN** the skill continues only unfinished initial planning and redirects an approved-plan revision to `change-update` or implementation to `change-execute`
 
 #### Scenario: Owner initiates one roadmap item
-- **WHEN** the owner invokes initiation for one Ready or Active roadmap item
-- **THEN** the skill targets only that item and its authorized planning, mechanical roadmap, documentation, evidence, and checkpoint paths
+- **WHEN** the owner authorizes one identifiable roadmap-origin outcome, regardless of its informational Proposed/Ready/Active snapshot, and actual planning prerequisites and authority qualify
+- **THEN** Initiate targets that outcome and only its authorized change planning, documentation, evidence and checkpoint paths; it changes no roadmap bytes
 
 #### Scenario: Owner initiates one standalone change
 - **WHEN** the owner explicitly requests one coherent outcome outside a roadmap
@@ -32,29 +32,8 @@ another roadmap item.
 - **THEN** initiation recommends roadmap development first unless the owner explicitly authorizes a standalone change
 
 #### Scenario: Eligible initiation begins
-- **WHEN** qualification establishes one new or unfinished target, its roadmap status, and exact planning scope
-- **THEN** initiation declares its state and edits only the authorized planning, support, documentation, evidence, checkpoint, and mechanical roadmap paths
-
-### Requirement: Roadmap-derived scope and integration
-For a roadmap-driven target, initiation SHALL inspect the canonical objective
-and item, linked support material, intended outcome, dependencies, boundaries,
-decisions, predecessor evidence, relevant current repository behavior,
-material active-change conflicts, later integration needs, and planned proof.
-It SHALL produce one coherent change that advances that item without
-pre-implementing later outcomes.
-
-When evidence changes the roadmap objective, item, sequence, boundary, or proof
-strategy, initiation SHALL route the decision to `roadmap-develop` instead of
-silently rewriting strategy. A standalone change SHALL record its explicit
-change-driven status and SHALL NOT invent a roadmap.
-
-#### Scenario: Roadmap evidence supports the item
-- **WHEN** predecessor evidence and current state support the selected roadmap item
-- **THEN** initiation uses that context to close the declared dependency and preserve later outcomes outside the change
-
-#### Scenario: Evidence invalidates roadmap strategy
-- **WHEN** evidence shows that the objective, item, sequence, boundary, or proof is no longer correct
-- **THEN** initiation stops for roadmap development rather than producing a strategically invalid local plan
+- **WHEN** qualification establishes one new or unfinished target, its authentic strategic origin or informed standalone relationship, genuine prerequisites, and exact planning authority and scope
+- **THEN** initiation declares its state and edits only the authorized planning, support, documentation, evidence, and checkpoint paths
 
 ### Requirement: Adaptive upstream planning workflow
 
@@ -147,67 +126,6 @@ gate without ceremonial intermediate stops.
 
 - **WHEN** every Apply-required artifact is `done` or validly `skipped` and `isPlanningComplete` is true
 - **THEN** initiation may prepare the complete first-plan packet without inferring completion from familiar filenames
-
-### Requirement: Durable roadmap trace and mechanical status
-Every roadmap-driven proposal SHALL link its canonical roadmap and support
-material and record the objective, item, intended outcome, dependencies,
-past context, future boundary, planned real-use proof, acceptance obligations,
-and non-goals. Every standalone proposal SHALL record that it is
-change-driven.
-
-For a normally eligible roadmap item, initiation SHALL perform only the
-authorized mechanical linkage and selected-item activation. When the plan is
-apply-ready, that activation SHALL include updating the roadmap's canonical
-next-action pointer to `change-execute <selected-change>` in the same planning
-checkpoint. When the owner requests one exact Proposed target, initiation MAY
-recover a missed mechanical readiness transition only when accepted and
-archived predecessor evidence plus the current roadmap prove that the target
-is the sole declared successor, all of its dependencies are Done, no gate or
-material conflict prevents readiness, and the stale target status or
-next-action pointer is the only inconsistency. After formal phase entry it
-SHALL repair the target to Ready and the pointer, then perform normal
-selected-item activation in the same planning checkpoint.
-
-Initiation SHALL NOT treat arbitrary Proposed status as eligible, choose among
-multiple credible successors, reshape strategy, repair broader roadmap
-content, or activate another item. Evidence that makes the roadmap's
-dependency, gate, conflict, sequence, boundary, proof, or acceptance strategy
-ambiguous or contradictory SHALL route to `roadmap-develop` before planning
-entry.
-
-When a Proposed target is not Ready solely because a declared predecessor is
-incomplete, the owner MAY authorize early planning through exact approval
-evidence that identifies the target, incomplete dependency, reason, permitted
-planning-only effect, and condition for later activation. Initiation SHALL
-record that evidence and condition in the proposal, leave the roadmap item
-Proposed, and SHALL NOT treat the override as execution, delivery, dependency
-completion, or permission to change roadmap strategy. A broader override
-requires separate exact authority in the workflow that owns the requested
-effect.
-
-#### Scenario: Ready item enters initiation
-- **WHEN** a Ready roadmap item qualifies for initiation
-- **THEN** the selected item becomes Active, its apply-ready checkpoint points to `change-execute <selected-change>`, and no other item or strategic content changes
-
-#### Scenario: Exact missed transition is recovered
-- **WHEN** the owner invokes initiation for one Proposed target and accepted predecessor plus current roadmap evidence prove it is the sole mechanically eligible successor whose stale status or pointer is the only inconsistency
-- **THEN** initiation declares the recovery paths, marks only that target Ready, corrects the pointer, performs normal activation and planning, and checkpoints the coherent result
-
-#### Scenario: Proposed target requires strategic interpretation
-- **WHEN** dependency, gate, conflict, successor, sequence, boundary, proof, or acceptance evidence is missing, contradictory, or permits multiple credible outcomes
-- **THEN** initiation makes no roadmap mutation and routes the decision to `roadmap-develop`
-
-#### Scenario: Owner approves early planning before dependency completion
-- **WHEN** exact owner approval names one Proposed target, its incomplete predecessor, the reason for planning now, the planning-only effect, and the later activation condition
-- **THEN** initiation creates and checkpoints the pending plan while leaving the item Proposed and preserving the unmet dependency as an execution gate
-
-#### Scenario: Early-planning override is insufficient
-- **WHEN** a Proposed target has an incomplete predecessor but approval evidence omits the exact target, dependency, permitted effect, or later activation condition
-- **THEN** initiation does not enter planning and requests the missing exact approval instead of inferring an override
-
-#### Scenario: Change has no roadmap
-- **WHEN** the qualified outcome is explicitly standalone
-- **THEN** the proposal records change-driven status and initiation edits no roadmap
 
 ### Requirement: Apply-readiness quality gate
 Before freezing or handing off a first plan, Change Initiate SHALL reconcile
@@ -558,47 +476,6 @@ its footer as review or execution authority.
   or burden promise
 - **THEN** Initiation records its confirmed intended outcome and result mappings
   without requiring a six-field burden statement or check of a user workflow
-
-### Requirement: Initiation establishes canonical change-layer ownership
-
-Before initiation, the roadmap item SHALL be canonical for the candidate
-outcome and its position in the roadmap objective. Once Change Initiate creates
-the OpenSpec change identity and first planning artifacts, the change SHALL be
-canonical for detailed change-layer outcome, requirements, design, tasks,
-documentation plan, evidence, and acceptance. Initiation SHALL preserve a
-durable roadmap link and SHALL NOT edit the roadmap merely to mirror planning
-detail.
-
-The roadmap SHALL remain canonical for objective, item identity and link,
-sequence, dependencies, lifecycle status, inter-item boundaries, and later-
-item relationships. Initiation SHALL preserve those facts and the source trace
-in the complete plan but SHALL NOT independently assess or disposition roadmap
-impact. It SHALL hand the plan to Plan Review, whose Stage 1 detects any changed
-or uncertain roadmap-layer fact and whose Stage 2 owns the Roadmap Develop
-recommendation and update-now or defer/skip choice.
-Separately authorized mechanical item-status or next-action transitions SHALL
-remain roadmap-layer effects and SHALL NOT make the roadmap canonical for plan
-detail.
-
-#### Scenario: Initiation refines candidate detail
-- **WHEN** Change Initiate turns one roadmap item into an OpenSpec change and makes its detailed outcome, requirements, design, proof, or acceptance more precise without changing roadmap-layer truth
-- **THEN** the OpenSpec change becomes canonical for that detail and Initiation does not synchronize the refined wording into the roadmap item
-
-#### Scenario: Initiated plan still fits the roadmap layer
-- **WHEN** the first complete plan preserves the roadmap objective, item identity/link, sequence, dependencies, status, inter-item boundaries, and later-item relationships
-- **THEN** Initiation freezes the plan and Plan Review verifies fit without requiring mirrored roadmap text
-
-#### Scenario: Planning changes roadmap-layer truth
-- **WHEN** planning changes or leaves uncertainty about the roadmap objective, identity/link, sequence, dependency, status, inter-item boundary, or later-item relationship
-- **THEN** Initiation freezes the complete plan and trace, and Plan Review Stage 1 detects the effect for Stage 2 disposition
-
-#### Scenario: Owner defers roadmap alignment
-- **WHEN** Plan Review Stage 2 presents a roadmap-layer effect and the owner chooses later or skip
-- **THEN** Plan Review records the divergence and may stabilize the change only as standalone with no roadmap lifecycle effect
-
-#### Scenario: Mechanical activation remains authorized
-- **WHEN** the roadmap standard and exact authority permit a mechanical item-status or next-action transition during initiation
-- **THEN** Initiation may apply only that roadmap-layer effect without copying change-layer plan detail into the roadmap
 
 ### Requirement: Initiation admits durable work against its governing objective and minimizes the plan
 
@@ -1250,3 +1127,26 @@ A supported native Codex or Pi initiation that is not using the Paseo-hosted tra
 #### Scenario: Native route remains independent of Paseo provisioning
 - **WHEN** a supported native Codex or Pi Change Initiate route is qualified without Paseo as the hosting transition
 - **THEN** it retains its existing adapter and is not forced through Paseo merely because the Paseo-specific Change Initiate transition exists
+
+### Requirement: Initiation captures strategic origin without roadmap mutation
+For a roadmap-origin change, Initiate SHALL read the verified published default planning view and relevant linked support, preserve roadmap/item/source checkpoint and decisions as origin evidence, and incorporate genuine requirements, interfaces, constraints, approved dependencies and predecessor evidence into the change plan. Separately authorized unpublished reviewed strategy SHALL remain attributable planning input, not published truth. Initiation SHALL qualify a bounded outcome, relevant overlap, later integration risks and exact planning authority. Informational roadmap status or pointer SHALL NOT qualify or block planning and Initiate SHALL perform no roadmap status, command or link write as a side effect. Actual incomplete prerequisites SHALL remain explicit effect gates; early planning authority SHALL name the target, missing prerequisite, planning-only effect and later condition. Standalone admission SHALL retain the informed owner relationship decision without inventing a roadmap.
+
+#### Scenario: Published origin supports planning
+- **WHEN** the owner authorizes a bounded roadmap-origin outcome
+- **THEN** Initiate records the verified origin and real dependencies and produces its first plan without changing roadmap bytes
+
+#### Scenario: Stale Ready or Proposed snapshot
+- **WHEN** the item label or command differs from actual authority and prerequisite facts
+- **THEN** Initiate qualifies those facts without repairing roadmap state
+
+#### Scenario: Prerequisite incomplete
+- **WHEN** planning is requested before a real prerequisite is satisfied
+- **THEN** exact planning-only authority and the later dependent-effect condition are required; no dependency or execution approval is inferred
+
+#### Scenario: Strategic request changes scope
+- **WHEN** evidence reveals a materially different intended result or independent outcome
+- **THEN** the owning workflow obtains the actual protected-plan decision or routes independent work; a strategy correction is separate Roadmap Develop work
+
+#### Scenario: Standalone owner objective
+- **WHEN** the owner approves informed standalone treatment
+- **THEN** the proposal records change-driven status and no roadmap lifecycle effects

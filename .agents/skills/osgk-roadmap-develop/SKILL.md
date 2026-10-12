@@ -157,6 +157,29 @@ with exact values:
 - **Branch:** `<actual qualified branch>`
 - **Checkpoint / commit:** `<trusted base and current status>`
 
+## Placement and separate publication
+
+A request may arrive from any context; it does not authorize writes in an active
+change. Apply [Harness' isolated roadmap workspace](../../../.openspec-kit/standards/harness-workspaces.md#isolated-roadmap-workspace)
+before Authoring: verified published default base, one qualified roadmap-only
+lineage/worktree, exact collection/link scope and separately authorized
+same-workflow packet effects under Improvement Proposals, source preservation and actual
+session admission. Preliminary Governance default-placement evidence is
+superseded only by this independent narrow admission, never a branch name.
+Unsupported creation/transfer returns one exact owner-started destination and
+return handoff, without provider launch or command-cwd substitution.
+
+After stable Review, publication is separately authorized under
+[Operations' roadmap-only contract](../../../.openspec-kit/standards/operations-and-handoffs.md#publish-reviewed-roadmap-only-work):
+verified B, reviewed R, fresh T and result P with parents T then R, scoped tree,
+policy and read-back, or reviewed R pending. No change A/C/archive analogue or
+active-change edit. Reconcile only drift that changes strategy or invalidates
+review claims before affected Authoring/Review; unrelated drift adds no gate.
+
+Roadmap Develop owns separately confirmed objective realization,
+abandonment/supersession and intact archive under Roadmaps. Change Complete
+supplies accepted evidence or pending input, not an automatic archive grant.
+
 ## Authoring procedure
 
 1. Verify one owner-visible functional outcome and audience, its functional
@@ -195,7 +218,13 @@ with exact values:
    workflow, apply the standard's intact adoption, disposition record, roadmap
    locator, exact-source closure, and validation rules. Leave deferred and
    unrelated packets unchanged. The roadmap remains canonical strategy; an
-   archived packet remains advisory support.
+   archived packet remains advisory support. Before effect, qualify explicit
+   owner adoption/disposition authority and enumerate selected active source,
+   intact archive destination, disposition and roadmap reference in the approved
+   write scope and frozen review packet. Retain the standard's unique-source,
+   collision/destination-absence, intact bytes, source-removal and link checks.
+   Branch identity or publication authority never supplies adoption authority;
+   do not adopt unrelated packets to evade roadmap-only scope.
 5. Before the first roadmap/support write, apply the planning standard's
    [protected-planning extension](../../../.openspec-kit/standards/planning-and-exploration.md#add-requirements-for-protected-planning-meaning).
    For roadmap strategy, emphasize the
@@ -282,7 +311,11 @@ the protected strategy and develop specific correction realization for Stage 2.
 ## Writes, validation, and checkpoint
 
 - Authoring writes only qualified paths inside the selected roadmap collection
-  and the exact affected links. Review writes only `review.md` and qualified
+  and the exact affected links, except exact separately authorized same-workflow
+  improvement adoption/disposition paths under the existing improvement standard.
+  Include those precise effects in the complete review/publication scope; other
+  improvement edits and active change files remain excluded.
+  Review writes only `review.md` and qualified
   collection-local review history. Neither starts planning or delivery.
 - Verify objective, audience, item sufficiency, dependency order, boundaries,
   real-use proof, strategy/support ownership, links, diagrams, and limitations.

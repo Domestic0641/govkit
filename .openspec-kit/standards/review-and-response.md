@@ -427,14 +427,13 @@ remaining comprehension defect is recorded and routed through Stage 2.
 
 ### Preserve lifecycle review inputs and routes
 
-For a roadmap-linked complete plan, Plan Review Stage 1 compares the plan and
-trace with roadmap objective, item identity/link, sequence, dependencies,
-lifecycle status, inter-item boundaries, and later-item relationships, then
-identifies current misalignment, uncertainty, or defects. Change Initiate and Change Update supply
-those artifacts without independently assessing or dispositioning roadmap
-consequences. For every Stage 1 issue, Stage 2 applies its complete response-
-impact assessment, including roadmap impact, and owns classification,
-recommendation, owner choice, authority decision, and route.
+Plan Review assesses captured origin, authentic decisions, protected change
+meaning and actual prerequisites. Change Review assesses the reviewed delivered
+result. Neither imposes recurring roadmap-fit/freshness checks, phase-caused
+writes or pointer repair. Stage 2 distinguishes genuine change-layer corrections
+from independent strategic work using Roadmaps' ownership routes; current
+strategy does not supersede the initiated plan merely by being newer. Every
+material finding still receives full scope/authority/proof disposition.
 
 Preserve each material item under its original source. Use `Feedback Item
 <number>` for supplied human input and `Review Finding <number>` for an
@@ -558,19 +557,17 @@ the checkpoint; the destination owner does not gain Review write authority.
 - Roadmap correction -> Roadmap Develop Authoring -> Roadmap Develop Review.
 - Complete-plan correction -> Change Update -> Plan Review.
 - Implementation-only correction -> Change Execute -> Change Review.
-- Roadmap-layer effect -> recommend Roadmap Develop and ask the owner to
-  `update now` or `defer/skip`. `Now` routes Roadmap Develop before Change
-  Update and Plan Review. `Defer/skip` records the exact divergence, removes
-  any current roadmap-fit claim, and permits only standalone change-layer work
-  with no roadmap lifecycle effect.
+- Independent roadmap-layer effect -> separately qualified Roadmap Develop
+  or pending strategic input. Neither deferral nor a later strategy revision
+  automatically makes an initiated change standalone or blocks its own truth.
 - Plan-changing delivery correction -> Change Update -> Plan Review -> Change
   Execute -> Change Review after the corrected plan is stable and execution
   authority remains applicable.
-- Strategic roadmap-and-plan correction -> Roadmap Develop -> Change Update ->
-  Plan Review -> Change Execute -> Change Review. A material strategic
-  correction necessarily changes the execution surface. If execution authority
-  is unavailable, stop before Change Execute; never bypass it by returning
-  directly to Change Review.
+- Strategy plus actual protected-plan correction -> qualify both owning
+  workflows separately, keep write sets/effects distinct, and return each
+  mutation to its own review. Changed genuine dependencies/result still need
+  plan/implementation correction. No strategy-only change automatically alters
+  delivery or grants execution; missing execution authority still stops.
 
 Change Review normally recommends owner-invoked Change Execute for incomplete
 delivery. It auto-routes only when already-qualified execution authority covers

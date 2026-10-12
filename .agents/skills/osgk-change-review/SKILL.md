@@ -288,9 +288,11 @@ with these exact values:
 7. When the change contains changed delta specifications, independently apply
    Operations' archive-applicability protocol before acceptance readiness and
    route any plan defect through Change Update.
-8. For roadmap-linked delivery, preserve Plan Review's plan-to-roadmap
-   alignment result unless changed delivery or new evidence invalidates a
-   supporting claim or assumption. Reopen only the affected alignment evidence.
+8. Assess delivery against reviewed change meaning, authentic authority and
+   actual prerequisite evidence. Preserve captured roadmap origin without
+   recurring freshness/fit checks. New evidence about a genuine change-owned
+   dependency or accepted result reopens only affected claims; a later strategy
+   snapshot alone does not.
 
 ## Stage 2 and corrections
 
@@ -305,17 +307,16 @@ with these exact values:
   Execute -> the originating Change Review, subject to execution authority.
 - Scope Stage 1 and acceptance to the whole target for first/effectively-new
   delivery and to changed surfaces plus dependent proof for bounded returns.
-- For every material accepted response that could change plan or roadmap
-  meaning, classify `no roadmap change` or a `roadmap-layer effect`. For the
-  latter recommend Roadmap Develop and ask `update now` or `defer/skip`; a
-  deferral records standalone divergence and applies no roadmap lifecycle
-  effect.
+- Route actual protected-plan/delivery corrections through their owning
+  workflow. Independent strategic corrections use separately qualified Roadmap
+  Develop or remain pending; do not force standalone reclassification or bundle
+  status, pointer, successor or objective effects into delivery.
 - Route implementation-only correction to Change Execute only under exact
   already-qualified authority. Otherwise recommend that the owner invoke
   Execute. Route plan correction through Update -> Plan Review -> Execute ->
-  the originating Change Review. Route a strategic roadmap-and-plan correction
-  through Roadmap Develop -> Change Update -> Plan Review -> Change Execute ->
-  the originating Change Review. If execution authority is unavailable, stop
+  the originating Change Review. When strategy and actual change meaning both
+  need correction, qualify separate receiving scopes; strategic publication is
+  not automatically a prerequisite or an authorized delivery effect. If execution authority is unavailable, stop
   before Change Execute; never bypass it by returning directly to review.
 - Preserve the exact substantively reviewed target. For already-authorized
   same-context Execute remediation, qualify incoming Review record paths,

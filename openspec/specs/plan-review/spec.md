@@ -216,17 +216,7 @@ Corrected-plan stability SHALL require closure across materially affected author
 - **WHEN** an isolated reviewer finds a complete-plan boundary defect that presiding Preflight should have detected
 - **THEN** Plan Review preserves the evidence and incomplete-coverage limitation, routes the authorized correction through the applicable planning owner, and does not require an owner decision solely to resume Preflight
 
-Plan Review Stage 1 SHALL compare every roadmap-linked complete plan with the
-roadmap layer and identify current misalignment, uncertainty, or defects while
-treating the initiated OpenSpec change as canonical for change-layer detail.
-Initiate SHALL supply the first plan and trace without disposition; Update SHALL
-apply only a Stage-2-qualified correction packet and return the complete plan
-without independent roadmap assessment. For every Stage 1 issue, Stage 2 SHALL
-assess the proposed response's complete impact, including roadmap impact,
-classify the response, and present the owner with Roadmap Develop `now` or
-`defer/skip` when warranted. A recorded deferral MAY yield standalone
-stability only when the plan claims no current roadmap fit and applies no
-roadmap lifecycle effect.
+Plan Review SHALL use the self-contained change meaning and preserved origin trace without recurring roadmap qualification. Stage 2 SHALL assess genuine plan effects through its existing decision and correction procedure, and route separately requested strategy corrections to Roadmap Develop without forcing standalone reclassification or unnecessary delivery correction.
 
 When the reviewed plan contains changed delta specifications, Stage 1 SHALL
 independently invoke Operations' canonical archive-applicability protocol and
@@ -461,36 +451,6 @@ automatic Verification-tier review SHALL remain context-integrated.
 #### Scenario: Owner explicitly requests fresh plan review
 - **WHEN** the owner asks the active Plan Review session for fresh independent review without supplying external prior work
 - **THEN** it does not dispatch and directs the owner to invoke Plan Review in a manually opened fresh session
-
-### Requirement: Plan Review verifies roadmap fit without mirrored plan detail
-
-For an initiated roadmap-linked change, Plan Review SHALL treat the OpenSpec
-artifacts as canonical for detailed change-layer outcome, requirements, design,
-tasks, documentation plan, evidence, and acceptance. It SHALL compare that
-meaning with roadmap-layer objective, item identity/link, sequence,
-dependencies, lifecycle status, inter-item boundaries, and later-item
-relationships without requiring the roadmap item to mirror plan wording.
-
-A plan refinement that preserves every roadmap-layer fact SHALL require no
-roadmap mutation. Stage 1 SHALL report current mismatch or uncertainty. Stage 2
-SHALL determine whether the proposed response has a strategic roadmap effect
-and, when it does, produce an exact Roadmap Develop recommendation plus
-update-now or defer/skip choice. An owner-
-chosen deferral SHALL permit standalone plan stability only when the plan and
-review record state the exact divergence, claim no current roadmap fit, and
-exclude roadmap lifecycle effects.
-
-#### Scenario: Detailed plan remains within the roadmap boundary
-- **WHEN** a complete plan adds or changes detailed change-layer meaning while preserving every roadmap-layer fact
-- **THEN** Plan Review verifies fit from the authoritative layers and does not require a roadmap synchronization edit
-
-#### Scenario: Plan changes a roadmap-layer fact
-- **WHEN** review finds that the plan changes or conflicts with objective, identity/link, sequence, dependency, status, inter-item boundary, or later-item relationship
-- **THEN** Plan Review recommends Roadmap Develop and asks whether to update now or defer/skip the roadmap effect
-
-#### Scenario: Owner accepts standalone divergence
-- **WHEN** the owner defers or skips a recommended roadmap update and the plan records the exact divergence and prohibited roadmap effects
-- **THEN** Plan Review may assess standalone stability without representing the change as roadmap-aligned
 
 ### Requirement: Plan Review independently challenges minimum sufficiency and simpler alternatives
 
@@ -911,3 +871,18 @@ Plan Review SHALL independently assess whether proposed tests and supporting app
 
 - **WHEN** a plan proposes a new family without showing why documented existing families cannot faithfully cover the risk
 - **THEN** Plan Review requires reuse of an existing family or a proportionate new-family justification and guidance update before stability
+
+### Requirement: Plan Review assesses self-contained change meaning
+Plan Review SHALL assess a complete plan against its confirmed intended outcome, origin evidence, accepted requirements, genuine prerequisites and current applicable owner authority. It SHALL NOT require recurring roadmap reads, copied roadmap phase coherence or roadmap edits as review prerequisites. Later strategy revisions or deferred strategy work SHALL not automatically reclassify the change as standalone. A material change in protected plan meaning SHALL receive existing owner decision, Change Update and re-review; an independent outcome SHALL route separately. Requested strategy corrections SHALL use separately qualified Roadmap Develop and SHALL NOT force Change Update/Execute merely to reconcile planning snapshots.
+
+#### Scenario: Detailed plan remains coherent
+- **WHEN** the reviewed plan refines its owning outcome and genuine obligations
+- **THEN** review assesses change artifacts without matching current roadmap wording or status
+
+#### Scenario: Strategy reconciliation deferred
+- **WHEN** a strategy correction is pending but the complete plan is otherwise valid and authorized
+- **THEN** review may stabilize that plan without changing origin or inventing standalone divergence
+
+#### Scenario: Protected outcome changed
+- **WHEN** the proposed plan changes material approved meaning
+- **THEN** review requires the exact existing confirmation/correction route before stability

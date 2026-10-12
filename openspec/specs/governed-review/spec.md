@@ -401,17 +401,7 @@ route Change Update and Plan Review. `strategic correction` SHALL route
 Roadmap Develop. `separate outcome` SHALL route a distinct change or roadmap
 item rather than expanding the reviewed target.
 
-`no roadmap change` SHALL require no canonical roadmap edit. An explicitly
-authorized `current-item roadmap update` MAY travel through Change Update only
-when the correction packet names the existing roadmap path and proves that the
-objective, outcome, sequence, dependencies, boundaries, status, and later
-items remain unchanged; Plan Review SHALL verify the roadmap and plan together.
-A `strategic roadmap change` identified by Plan or Change Review for the active
-change SHALL route through Roadmap Develop, Change Update, Plan Review, Change
-Execute, and Change Review in that order. Because a material roadmap-and-plan
-correction necessarily changes the execution surface, the route SHALL NOT
-bypass Change Execute. If execution authority is unavailable, it SHALL stop
-before Change Execute.
+`no roadmap change` SHALL require no canonical roadmap edit. Any `current-item roadmap update` or `strategic roadmap change` SHALL use separately qualified Roadmap Develop, not a bundled change-lineage write. Only an actual material protected-plan/delivery correction SHALL require Change Update, Plan Review, authorized Change Execute and Change Review. Strategy-only revision SHALL not require those change corrections or automatically reclassify an initiated change; genuine authority and delivery stops remain.
 
 Change Boundaries SHALL own only whether a proposed correction remains within
 the current change, requires roadmap work, or has become a separate outcome.

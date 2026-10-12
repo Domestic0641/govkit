@@ -37,7 +37,7 @@ that exceeds the change boundary.
 
 Each roadmap item is a candidate OpenSpec change. State:
 
-- its lifecycle status: `Proposed`, `Ready`, `Active`, or `Done`;
+- its informational strategy snapshot: `Proposed`, `Ready`, `Active`, or `Done` (not lifecycle admission or authority);
 - its coherent outcome;
 - why it belongs at that point in the sequence;
 - important dependencies and boundaries; and
@@ -88,6 +88,26 @@ one bounded outcome criterion makes that set relevant. Use summary-first
 comparison, identify duplicate and reinforcing ideas, and load detailed briefs
 only for credible candidates before proposing owner-controlled dispositions.
 
+## Read current published strategy
+
+When strategy is actually needed, use Operations' unique repository/remote
+resolution, observe the remote symbolic default and its current object ID, and
+ensure that exact object is inspectable (only through an authorized fetch if
+necessary). Read its tree, for example `git show <verified-sha>:<roadmap-path>`.
+Topic roadmaps and local `main` are historical snapshots, not a current-view
+fallback. Missing/ambiguous identity, ref or object stops only the affected
+strategy-dependent action. Refresh the source before publication or the one-time
+completion reconciliation; do not synchronize topic checkouts.
+
+Publication establishes shared bytes, not completed Roadmap Review, owner
+approval, accepted sequencing, satisfied dependency or effect permission.
+Report actual review/approval state when acquiring decision-bearing strategy.
+Pending strategy may inform only owner-authorized provisional planning with
+source/checkpoint/limits; a necessary unresolved choice stops its dependent
+action. Explicit owner authorization may designate reviewed unpublished input,
+which remains attributable and unpublished. Neither route adds recurring
+freshness/stability gates to an initiated change.
+
 ## Own and preserve roadmap files
 
 The kit ships blank templates, not a live project roadmap.
@@ -116,12 +136,11 @@ may preserve reasoning and a manually maintained flowchart may help readers,
 but both are noncanonical snapshots. Correct them when they are factually
 wrong or misleading; do not rewrite them merely to mirror every roadmap edit.
 
-When the final accepted roadmap item realizes the objective, the completion
-workflow may mechanically archive the roadmap collection after final
-acceptance and link checks. When the owner abandons or supersedes an objective,
-`osgk-roadmap-develop` owns the strategic decision, replacement or terminal
-disposition, and the same archive operation. Do not require a final change to
-pretend an abandoned objective was realized.
+Roadmap Develop owns objective-realization, abandonment, supersession and any
+intact collection archive on its separately qualified strategy lane. Change
+Complete supplies accepted outcome evidence or a pending handoff, never moves
+a roadmap in unrelated change history. Final accepted delivery is evidence,
+not automatic objective-archive permission. Abandonment must not claim realization.
 
 ### Archive one roadmap collection intact
 
@@ -150,111 +169,79 @@ a broader target, or claim the archive completed.
 
 ## Move from an item to a change
 
-Before initiation, the roadmap item is canonical for the candidate outcome and
-its position in the objective. After Change Initiate establishes the OpenSpec
-change, that change is canonical for detailed outcome, requirements, design,
-tasks, documentation, evidence, and acceptance. The roadmap remains canonical
-only for objective, item identity and link, sequence, dependencies, lifecycle
-status, inter-item boundaries, and later-item relationships. Do not mirror
-change-layer detail back into the roadmap.
+Before initiation, strategy owns candidate outcomes, rationale and sequencing.
+Initiate captures verified roadmap/item/source checkpoint, relevant decisions,
+real interfaces/constraints/dependencies and predecessor evidence in the change.
+After initiation, change artifacts and authentic owner decisions own detailed
+outcome, requirements, architecture, tasks, evidence, acceptance and actual
+prerequisite gates. Origin remains attribution, not a second lifecycle cursor.
+A later roadmap revision does not retroactively invalidate initiated meaning.
+Do not mirror detailed plan corrections into strategy.
 
-The [change-initiate
-skill](../../.agents/skills/osgk-change-initiate/SKILL.md) owns eligibility and
-procedure for turning one item into an apply-ready change. The [change-update
-skill](../../.agents/skills/osgk-change-update/SKILL.md) owns approved material
-corrections that retain the roadmap item and coherent change.
-The [change-complete
-skill](../../.agents/skills/osgk-change-complete/SKILL.md) owns the guarded
-mechanical transition after accepted delivery, including final-item objective
-archive when its proof is genuine.
+Informational Proposed/Ready/Active/Done snapshots and historical next-command
+fields neither qualify nor block planning, execution, review or completion.
+Initiate makes no status/command/link write; Execute and Complete make no
+phase-caused roadmap write. A stale Proposed item with real prerequisites and
+owner authority may be planned; a Ready label cannot satisfy a real dependency.
+Early planning before a genuine prerequisite needs exact target, missing
+prerequisite, reason, planning-only authority and later dependent-effect
+condition. Never infer execution permission or launder missing evidence.
 
-The [shared workflow rules](workflow-rules.md) own shared approval and stop rules.
-The [operations and handoffs
-standard](operations-and-handoffs.md) owns checkpoint and handoff procedure.
+[Initiate](../../.agents/skills/osgk-change-initiate/SKILL.md) owns first-plan
+admission; [Update](../../.agents/skills/osgk-change-update/SKILL.md) owns
+approved plan correction. Later change workflows use change records, not fresh
+roadmap-fit checks or pointer repair. [Complete](../../.agents/skills/osgk-change-complete/SKILL.md)
+retains acceptance/archive/A/C/M safeguards and reconciles strategy once as
+separate work. [Operations](operations-and-handoffs.md) owns Git safety and
+[shared workflow rules](workflow-rules.md) own authority/stops.
 
 ## When a roadmap item may start and what happens to the next item
 
-Before `osgk-change-initiate` starts planning:
+Actual owner authority and change-owned prerequisites decide the requested
+effect, not snapshot labels. Initiate records genuine constraints and any
+planning-only exception. No change workflow activates an item, selects a
+successor, fixes a command or archives the objective. Those are separately
+confirmed Roadmap Develop decisions, never implied by a completed task/phase.
 
-- **The item is Ready or Active:** use the normal target and approval checks.
-- **The item is Proposed only because a status update was missed:** change it
-  to Ready only when the accepted and archived predecessor evidence and the
-  current roadmap show all of the following:
-  - it is the one declared next item;
-  - every dependency is Done;
-  - no owner decision or important conflict blocks it; and
-  - only its status or next-action pointer is stale.
-  Update that item and pointer, then continue with the normal start.
-- **The owner approves planning before one dependency is complete:** the
-  instruction must name the item, incomplete dependency, reason, planning-only
-  effect, and condition that must be met before activation. Keep the item
-  Proposed and leave the normal next-action pointer and dependency gate in
-  place.
+## Develop strategy separately
 
-When roadmap-linked `osgk-change-initiate` completes an eligible plan, it owns
-the unambiguous mechanical transition that marks only the selected item Active
-and sets its canonical next-action pointer to `change-execute <change>` in the
-same planning checkpoint. When roadmap-linked `osgk-change-execute` completes
-delivery, it leaves the selected item Active without changing any other item's
-state and advances its canonical next-action pointer to
-`change-review <change>` in the same delivery checkpoint. A standalone change
-receives neither roadmap effect.
+A strategic request from any context enters Roadmap Develop on the narrowly
+qualified [roadmap-only workspace](harness-workspaces.md#isolated-roadmap-workspace).
+Preserve source branch, files, dirt, checkpoint and session. Reuse existing
+protected-strategy confirmation, Authoring, validation, roadmap: checkpoint and
+two-stage Roadmap Review. Only stable reviewed strategy is eligible for
+separately authorized [roadmap publication](operations-and-handoffs.md#publish-reviewed-roadmap-only-work).
+Unsupported movement returns an exact owner-started destination/return handoff;
+a pending review/publication is not current strategy or a failed accepted change.
+No branch synchronization, daemon or generic placement platform is needed.
 
-These phase-caused transitions do not require a separate Roadmap Develop
-action. Stop before roadmap mutation and use `osgk-roadmap-develop` if the
-applicable roadmap, selected item, required status, pointer, or consequence is
-missing, conflicting, or strategically ambiguous. Neither workflow may change
-the objective, sequence, dependencies, scope, another item's state, accepted
-completion, or successor selection through this mechanical rule.
+## Reconcile completion once
 
-When `osgk-change-complete` finishes an item:
-
-- **The roadmap declares one Proposed next item:** mark it Ready only when
-  every dependency is Done and no owner decision, required plan revision, or
-  important conflict blocks it. Update the next-action pointer in the same
-  reviewed edit.
-- **The declared next item is already Ready or Active through a separate
-  approved checkpoint:** verify that checkpoint and confirm the pointer
-  matches the item's current state. Leave both unchanged.
-
-Use `osgk-roadmap-develop` when facts are missing or conflict, more than one next
-item is credible, or the objective, outcome, sequence, dependency, boundary,
-planned proof, or acceptance must change. These rules explain the permitted
-roadmap state; they do not by themselves authorize planning, completion, or
-the next lifecycle action.
+At or after accepted completed delivery, Complete consults latest verified
+published strategy once. An ordinary stale completion label is not material.
+Record a no-op when no strategic difference is warranted. Otherwise supply
+accepted result/evidence, current default/roadmap checkpoint, exact material
+priority/sequence/dependency/boundary/objective difference, proposed scoped
+correction and placement/publication limits to Roadmap Develop. Its owner decides
+strategy and any intact objective archive. A final outcome is evidence, not
+archive authority. Pending reconciliation remains separate from accepted truth.
 
 ## Decide whether a review response changes the roadmap
 
-Stage 2 uses this taxonomy when an accepted response could change plan or
-roadmap meaning. Its purpose is to decide whether the canonical roadmap must
-change and, if so, which governed workflow owns that change. Plan Review first
-uses Stage 1 to inspect plan-to-roadmap alignment, then applies this taxonomy
-in Stage 2. Change Review preserves that reviewed alignment unless delivery or
-new evidence invalidates it, then applies the taxonomy to every material Stage
-2 response. Consumers link this section rather than copying the classes.
+Assess the initiated change's protected meaning, approval and actual prerequisites
+without rereading strategy for every review. Choose the route by affected owner:
 
-Choose one classification:
+- **No roadmap change:** change-local correction or historical support mismatch;
+  retain original attribution and correct only authorized owned surfaces.
+- **Roadmap-layer effect:** an independent priority, sequence, objective or other
+  strategic correction. Route separately to Roadmap Develop with its exact
+  authority/scope, or retain pending input. Deferral neither makes the change
+  standalone automatically nor invalidates accepted change meaning.
+- **Actual change-layer effect:** changed requirements, real prerequisites or
+  accepted result need the existing protected-plan/implementation correction
+  and review route. A roadmap revision alone is not this effect.
 
-- **No roadmap change:** the canonical roadmap remains accurate. This includes
-  a stale noncanonical brief, flowchart, or other support document. Correct a
-  misleading support document through its owner, but do not edit the roadmap
-  merely to synchronize it.
-- **Roadmap-layer effect:** the objective, item identity/link, sequence,
-  dependency, lifecycle status, inter-item boundary, or later-item relationship
-  changes or remains uncertain. Recommend Roadmap Develop and ask whether to
-  `update now` or `defer/skip`. `Now` routes the exact effect to Roadmap
-  Develop. `Defer/skip` records the divergence, makes the change standalone,
-  claims no current roadmap fit, and applies no roadmap pointer, status,
-  dependency, completion, or later-item effect.
-
-Roadmap Develop Review is record-only. When Stage 2 finds an authorized local
-roadmap correction, it routes the exact result to Roadmap Develop Authoring;
-Authoring applies it and returns the changed paths, direct effects, and
-invalidated or preserved claims for bounded Review recheck.
-
-When the owner chooses `update now` for a roadmap-layer effect on an active change,
-Stage 2 records one recommended end state and routes Roadmap Develop -> Change
-Update -> Plan Review -> Change Execute -> Change Review. A material
-roadmap-and-plan correction necessarily changes the execution surface. If
-execution authority is unavailable, stop before Change Execute; never return
-directly to Change Review without correcting delivery.
+Roadmap Review remains record-only and routes authorized strategy corrections
+through Authoring and bounded Review. If independently authorized strategy and
+change meaning both need correction, qualify each receiving workflow separately;
+no mixed roadmap/change write set or automatic cascade of effects is permitted.

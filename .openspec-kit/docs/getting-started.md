@@ -115,6 +115,9 @@ For example:
 
 A roadmap helps decide what to tackle, in what order and why.
 
+For details about roadmap work alongside a change, see the
+[roadmap workflow guide](governed-git-lineage.md#correct-strategy-without-disrupting-an-active-change).
+
 Roadmap Develop is not a mandatory step before every change. An individual change can be initiated without a roadmap when no roadmap is applicable.
 
 ### 2. Change workflows — deliver a bounded outcome

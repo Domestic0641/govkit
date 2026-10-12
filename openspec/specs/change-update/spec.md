@@ -13,12 +13,9 @@ truthfully authorize or describe the work.
 
 The correction MAY revise scope, requirements, decisions, tasks, research,
 validation, documentation, evidence, acceptance, approach, or intended result
-while preserving roadmap fit and one coherent change. A substantive change of
+while preserving genuine prerequisites and one coherent change. A substantive change of
 intent SHALL require applicable owner authority. Ordinary implementation
-detail already permitted by the plan SHALL NOT require Update. A changed
-roadmap objective, item, sequence, boundary, or proof strategy SHALL route to
-`roadmap-develop`; an independent outcome SHALL route to a new or split
-change.
+detail already permitted by the plan SHALL NOT require Update. A separately requested strategy correction SHALL route to `roadmap-develop` without forcing a change-plan correction; an independent outcome SHALL route to a new or split change. No recurring roadmap read or copied status/pointer gate SHALL apply.
 
 Before state-changing entry, Update SHALL qualify one exact change, confirm its
 approved plan and required artifacts, apply the materiality and boundary tests,
@@ -31,26 +28,26 @@ implementation.
 
 #### Scenario: Owner feedback changes an approved detail
 - **WHEN** the owner changes a preference or clarifies intent after reviewing approved artifacts or behavior
-- **THEN** Update may reconcile the approved correction when outcome, roadmap fit, and coherent execution remain intact
+- **THEN** Update may reconcile the approved correction when outcome, genuine prerequisites, and coherent execution remain intact
 
 #### Scenario: No planning revision is required
 - **WHEN** a finding is an implementation defect against an adequate plan or an implementation detail already permitted by it
 - **THEN** Update leaves the plan unchanged and routes any remediation to execution
 
 #### Scenario: Strategy or outcome changes
-- **WHEN** the correction changes roadmap strategy or introduces an independent outcome
+- **WHEN** the correction introduces an independent outcome or separately requests a strategy effect
 - **THEN** Update redirects to roadmap development or a new change before editing the complete plan
 
 #### Scenario: Intended result changes within the same change
-- **WHEN** the owner authorizes a substantive change of intent that preserves roadmap fit and one coherent change
+- **WHEN** the owner authorizes a substantive change of intent that preserves genuine prerequisites and one coherent change
 - **THEN** Update reconciles the complete plan before execution aligns delivery to the new intended result
 
 #### Scenario: Revision changes local intent but preserves the outcome
-- **WHEN** learning changes local scope, requirements, decisions, or approach without changing the ultimate outcome or roadmap fit
+- **WHEN** learning changes local scope, requirements, decisions, or approach without changing the ultimate outcome or genuine prerequisites
 - **THEN** Update may reconcile that material revision within the existing change
 
 #### Scenario: Update target is ineligible
-- **WHEN** no complete plan exists, required artifacts are missing, strategy changes, or the work is independent
+- **WHEN** no complete plan exists, required artifacts are missing or the work is independent
 - **THEN** Update redirects before state-changing entry
 
 ### Requirement: Seamless correction proposal and approval
@@ -355,17 +352,7 @@ change, Update SHALL reconcile every affected planning, proof, acceptance,
 dependency, risk, record, and roadmap-trace surface while preserving stable
 labels and unaffected decisions.
 
-For a roadmap-linked initiated change, the OpenSpec artifacts SHALL remain
-canonical for detailed change-layer outcome, requirements, design, tasks,
-documentation plan, evidence, and acceptance. Change Update SHALL NOT edit the
-roadmap merely to mirror corrected plan detail and SHALL NOT independently
-discover, classify, recommend, or disposition roadmap consequences. It SHALL
-apply only the exact correction packet already dispositioned by Plan Review
-Stage 2, preserve the roadmap trace, and return the complete corrected plan to
-Plan Review. Plan Review Stage 1 SHALL identify current plan-to-roadmap
-misalignment or uncertainty; Stage 2 SHALL assess the response's complete
-impact, including roadmap impact, and own any Roadmap Develop recommendation
-and update-now or defer/skip choice.
+For an initiated change, its OpenSpec artifacts SHALL remain canonical for intended result, requirements, design, tasks, documentation, evidence and acceptance. Update SHALL preserve attributable strategic origin and actual prerequisite obligations without recurring roadmap reads or roadmap edits. Separately requested strategy corrections SHALL use Roadmap Develop without forcing Change Update or automatic standalone reclassification. Stage 2 SHALL retain the actual protected-plan decision and impact assessment for any material change-layer correction.
 
 After any plan mutation, Update SHALL return the run base, working commit,
 implemented findings, affected-surface set, invalidated and preserved claims,
@@ -436,15 +423,15 @@ Change Update SHALL consume the correction packet’s affected-authority set and
 
 #### Scenario: Roadmap-layer alignment changes or is uncertain
 - **WHEN** a proposed correction may change the roadmap objective, item identity/link, sequence, dependency, lifecycle status, inter-item boundary, or later-item relationship
-- **THEN** Change Update applies only its qualified correction packet and Plan Review Stage 1 identifies the resulting alignment issue for Stage 2 impact assessment
+- **THEN** Change Update applies only its qualified correction packet and the existing Stage 2 assessment separates actual plan effects from separately requested strategy work without requiring a roadmap reread
 
 #### Scenario: Owner skips roadmap update during correction
 - **WHEN** Plan Review Stage 2 presents a roadmap-layer effect after an Update return and the owner chooses later or skip
-- **THEN** Plan Review records standalone divergence and may stabilize the corrected plan only without a roadmap-fit claim or roadmap lifecycle effect
+- **THEN** Plan Review records pending strategy reconciliation, preserves origin and may stabilize the otherwise valid corrected change without a roadmap lifecycle effect
 
 #### Scenario: Current-item roadmap update is bundled
 - **WHEN** the qualified correction packet proves an exact current-item projection preserves every protected roadmap relationship
-- **THEN** Change Update may edit the explicitly authorized roadmap path with the plan and Plan Review verifies both in one review package
+- **THEN** Change Update edits only the plan; the exact roadmap correction uses separate Roadmap Develop authoring and review
 
 #### Scenario: Roadmap alignment is strategic or uncertain
 - **WHEN** a proposed roadmap edit may change the objective, outcome, sequence, dependencies, boundaries, status, or later items
@@ -527,3 +514,34 @@ Change Update SHALL preserve the established canonical branch, base, and checkpo
 #### Scenario: Conflicting occupancy refuses
 - **WHEN** the established branch is checked out unexpectedly or ambiguously
 - **THEN** Update refuses without creating or renaming another branch
+
+### Requirement: Change-only planning revision and exact review return
+Change Update SHALL own authorized revisions to a complete change plan when learning, evidence or owner intent makes it materially inaccurate. It SHALL consume the presiding Stage-2-qualified correction packet, preserve changed and unaffected meaning, evidence labels, dependency/authority conditions and origin trace, edit only planning/support records, validate, checkpoint on the same governed lineage and return automatically to Plan Review. It SHALL not implement, independently disposition review input, certify stability, perform roadmap edits or require recurring roadmap reads. Ordinary implementation detail already allowed by an adequate plan SHALL remain execution-owned. Independent outcomes SHALL receive their proper governance; material intended-result changes within a coherent change SHALL require applicable owner authority and protected-plan confirmation. Later roadmap revision or deferred strategy reconciliation SHALL neither force a standalone reclassification nor displace the initiated change plan. Separately requested strategy work SHALL use Roadmap Develop without automatically forcing plan or delivery corrections. Existing relied-upon checkpoint preservation and same-context correction batching SHALL remain unchanged.
+
+#### Scenario: In-scope refinement
+- **WHEN** authorized learning changes detailed plan meaning within the coherent change
+- **THEN** Update reconciles exact affected artifacts and returns the corrected committed plan to Plan Review without touching roadmap bytes
+
+#### Scenario: Adequate plan needs implementation fix
+- **WHEN** a finding identifies only a defect against adequate approved meaning
+- **THEN** the plan remains unchanged and execution owns authorized remediation
+
+#### Scenario: Material result change
+- **WHEN** the owner changes intended outcome within one coherent change
+- **THEN** the actual protected-plan decision and review are required before affected execution
+
+#### Scenario: Independent new outcome
+- **WHEN** a correction introduces an independently valuable different outcome
+- **THEN** that scope routes separately rather than stretching this plan
+
+#### Scenario: Unqualified feedback
+- **WHEN** input lacks the presiding review assessment or exact correction authority
+- **THEN** Update returns the missing assessment/authority without mutation
+
+#### Scenario: Later strategy differs
+- **WHEN** published strategy changes after initiation or strategy reconciliation is deferred
+- **THEN** Update preserves origin and change-layer authority without recurring alignment gates or automatic standalone status
+
+#### Scenario: Corrected plan is handed off
+- **WHEN** all exact planning corrections pass validation and checkpoint guards
+- **THEN** Plan Review independently decides stability; Update preserves immutable relied-on identities and does not certify its work
