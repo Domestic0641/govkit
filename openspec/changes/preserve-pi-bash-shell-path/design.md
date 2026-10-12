@@ -14,11 +14,13 @@ Inspected local Pi 0.84.4 exports public `SettingsManager.create(cwd, agentDir, 
 
 ### Resolve settings at the native tool construction boundary
 
-Within the existing try/finally around native construction/execution, obtain the active agent directory through `getAgentDir()`, obtain actual trust through `ctx.isProjectTrusted()`, and create `SettingsManager.create(ctx.cwd, getAgentDir(), {projectTrusted: ctx.isProjectTrusted()})`. Pass its `getShellPath()` as `shellPath` alongside the unchanged spawnHook. Use the imported public Pi APIs already present; add no service, cache or global settings object.
+The supported configuration is ordinary Pi-through-Paseo persisted global and trusted-project settings, with the actual launch's agent directory and trust qualified before claiming restored parity. Inspect the public launch/configuration route and compare its settings source with the wrapper's reconstruction. This is a source-applicability prerequisite, not another exploratory programme or permission to start Pi. If a supported launch uses parent-only overrides, a different supplied manager/directory, or stale cached selection that prevents equivalence, return to Plan Review/Change Update; do not claim universal parity or access private fields.
 
-Resolve on each call so persisted settings, current directory and trust stay current. It must not save settings, request trust, resolve paths independently, or catch invalid-path failures and retry. Keep Pi's settings load/error semantics; do not add a second parser or arbitrary fallback. Missing required APIs are a compatibility failure, not permission to assume trust. Update synthetic fixture contexts to supply explicit trust, including false cases, rather than weakening production checks for tests.
+Inside the existing cleanup-protected per-call boundary, create SettingsManager.create(ctx.cwd, getAgentDir(), {projectTrusted: ctx.isProjectTrusted()}) only for the qualified matching directory/source. Check its public drainErrors() before obtaining getShellPath() and constructing native Bash. On any applicable settings read/parse error, refuse the requested command with a bounded scope/error-class diagnostic, without raw contents, credentials or unnecessary private paths. This deliberate owner-approved OSGK safety rule is stricter than the locally inspected native warning path; do not label it native parity. Missing files with no load error and no selected path retain native discovery. Untrusted project settings are not loaded and do not cause an applicable project-read refusal.
 
-ExtensionContext offers no public parent SettingsManager. This design composes the supported file-backed configuration path; it does not promise preservation of inaccessible parent-only in-memory SDK overrides. If actual supported Pi startup exposes shell overrides unavailable through this public path, stop for planning correction rather than accessing private fields or claiming parity. Upstream exposure of the parent's effective settings would justify reconsidering this approach.
+Forward getShellPath() alongside the unchanged spawnHook. Resolve on each call so current persisted cwd/settings/trust are used, without a cache, settings write, trust grant, custom parser/merge/path resolver or invalid-path retry. Fresh file reads do not prove equivalence with an unreloaded parent manager. Missing required public APIs remain a compatibility failure. Update synthetic contexts to supply actual trust callbacks and isolate the agent directory to prevent reading developer settings.
+
+The public extension context exposes no arbitrary parent settings manager or SDK-selected agent-directory accessor. The approved boundary is therefore qualified persisted configuration, not every SDK-created session. Future public parent-setting exposure is a reconsideration trigger, not an adapter task in this change.
 
 ### Preserve native execution and transport
 
@@ -32,7 +34,7 @@ Plan baseline: one production call-site correction, existing focused SDK checks,
 
 ### Specification impact and archive applicability
 
-Use one ADDED requirement in [runtime-integration delta](specs/openspec-runtime-integration/spec.md); omit skip_specs. No accepted requirement explicitly owns shellPath forwarding, so this adds an observable configuration contract rather than partially replacing existing wording.
+Use one ADDED requirement in [runtime-integration delta](specs/openspec-runtime-integration/spec.md); omit skip_specs. No accepted requirement explicitly owns supported shellPath forwarding or indeterminate-settings refusal, so this adds an observable configuration contract rather than partially replacing existing wording.
 
 Affected accepted owners remain compatible unchanged:
 
@@ -44,7 +46,8 @@ The ADDED title is absent from the accepted runtime-integration spec; no rename/
 
 ## Risks / Trade-offs
 
-- [Parent-only in-memory settings are not exposed] → Bound the contract to qualified supported configuration; verify actual startup and return to planning if a material gap appears.
+- [Parent-only in-memory settings are not exposed] → Qualify matching persisted sources/directory for the actual launch before parity claims; return to planning on material mismatch.
+- [Read/parse error looks like no configured path] → Inspect public drainErrors and use approved bounded refusal; prove no execution/fallback and next-call cleanup. Do not report this stricter rule as native Pi error parity.
 - [Trust/configuration API differs on a supported installation] → Inspect applicable public declarations and source before qualification; refuse unavailable interfaces without version-specific adapters or upgrade.
 - [Per-call reads differ from a parent's stale cache] → Current persisted configuration is deliberate; prove refresh and trust behavior in the fixture. Do not invent a live settings override API.
 - [Invalid paths fail during execution] → Retain native diagnostic/exception and all finally cleanup; prove that another default is not run.
@@ -59,14 +62,20 @@ No settings or consumer migration is required. Later authorized delivery updates
 
 ### Canonical Bash configuration guidance
 
-Audience: users and operators who configure Pi. Add a short “Bash configuration” subsection to `.openspec-kit/pi/package/README.md` near installation/loading. Explain that OSGK forwards effective Pi shellPath using global/project precedence and actual trust; no setting keeps native discovery; an invalid explicit path refuses. Identify Bash-only automatic integration, distinguish discovery from configuration and link to the existing integration runbook for safe qualification. Do not embed laptop paths or prescribe permanent PATH/package/trust changes. This is a bounded local addition, not a full-document draft. Proof: source/API comparison and fresh-reader inspection of the installed-user path, plus focused link checks.
+Audience: users and operators who configure Pi. Add a short “Bash configuration” subsection to `.openspec-kit/pi/package/README.md` near installation/loading. Explain the qualified ordinary persisted-source boundary, global/project precedence and actual trust; genuinely absent settings keep native discovery, invalid explicit paths refuse, and applicable load errors cause approved bounded refusal. No arbitrary SDK parent/cache parity is promised. Identify Bash-only automatic integration, distinguish discovery from configuration and link to the existing integration runbook for safe qualification. Do not embed laptop paths or prescribe permanent PATH/package/trust changes. This is a bounded local addition, not a full-document replacement; its section-support draft is in Accepted documentation realization below. Proof: source/API comparison and fresh-reader inspection of the installed-user path, plus focused link checks.
 
 ### Testing rationale
 
-Audience: maintainers. Update `docs/testing.md`'s existing agent-action-runtime group with the configured-shell/trust/default/refusal regression purpose, reused temporary settings/native apparatus, Windows limitation and trigger. Keep executable membership in `scripts/test-inventory.mjs` unchanged because the existing test file owns the checks. Proof: compare cases with rationale and inventory; no new group or duplicated test list.
+Audience: maintainers. Update `docs/testing.md`'s existing agent-action-runtime group with the configured-shell/trust/default/refusal regression purpose, reused isolated agent-directory/global/project settings/native apparatus, settings-error refusal and recovery, source-equivalence and Windows limitations, trigger and public-parent-API reconsideration. Keep executable membership in `scripts/test-inventory.mjs` unchanged because the existing test file owns the checks. Proof: compare cases with rationale and inventory; no new group or duplicated test list.
 
 ### Unchanged consumers
 
 `.openspec-kit/docs/pi-integration-agent.md`, root README source setup and installation guidance: NONE. They remain authoritative for qualification, dependencies, legacy conflicts and effect permission; the new short subsection links to the runbook instead of copying its procedure. Shared runtime docs: NONE, because routing/prepare/support remain unchanged. Accepted specifications are governed by the delta and later completion, not a documentation-edit task.
 
 Every required documentation action and its proof is in tasks.md. Preserve proposal/design/research as planning records; record actual delivery observations and material limitations in evidence.md after execution begins. No raw credentials or unrelated session transcript is retained.
+
+## Accepted documentation realization
+
+Section-support draft for task 3.1, target `.openspec-kit/pi/package/README.md`, subsection “Bash configuration” near loading: In qualified ordinary Pi-through-Paseo sessions, OSGK forwards the configured Bash path from the matching persisted global and trusted-project settings. A trusted project setting can override the global setting. OSGK neither grants trust nor writes settings. A genuinely absent configured path keeps Pi's native Bash discovery; an invalid explicit path retains native refusal. If applicable settings cannot be read or parsed reliably, OSGK refuses execution with a bounded diagnostic rather than silently choosing another shell. This is Bash-only automatic integration and does not promise equivalence with arbitrary SDK parent overrides. Follow the existing Pi integration runbook for source/session/trust qualification. Task 3.1 may adapt wording and links, but must preserve these distinctions; broader promises return to planning. Source/code comparison and fresh-reader/link inspection are delivery proof.
+
+Task 3.2's testing-guide section support: existing agent-action-runtime group protects configured executable selection, actual trust, readable absence versus invalid/error refusal, correlation/guard and cleanup. Reuse disposable Git/SDK fixture with isolated agent directory and settings, no model/new framework. Trigger on Bash registration/settings/trust/action/native boundaries; represented fixture behavior is not real Paseo loading or arbitrary SDK parity, and Linux alone is not Windows missing-PATH proof. Reconsider when public Pi APIs expose effective parent settings. Keep inventory membership and unrelated guidance unchanged.
