@@ -20,7 +20,13 @@ import {renderControlReturnFooter,nestInstructionHeadings} from '../.openspec-ki
 const capturedCalls=[];
 const root=resolve('.');
 const fixture=await realpath(await mkdtemp(join(tmpdir(),'cgf-native-')));
+const previousAgentDir=process.env.PI_CODING_AGENT_DIR;
+const isolatedAgentDir=join(fixture,'isolated-agent');
+await mkdir(isolatedAgentDir);
+process.env.PI_CODING_AGENT_DIR=isolatedAgentDir;
 after(async()=>{
+ if(previousAgentDir===undefined)delete process.env.PI_CODING_AGENT_DIR;
+ else process.env.PI_CODING_AGENT_DIR=previousAgentDir;
  if(process.env.CGF_FIXTURE_BUNDLE_PATH) execFileSync('git',['bundle','create',process.env.CGF_FIXTURE_BUNDLE_PATH,'HEAD'],{cwd:fixture});
  if(process.env.CGF_CAPTURE_PATH) await writeFile(process.env.CGF_CAPTURE_PATH,JSON.stringify({schema:'cgf-native-fixture-capture/v1',kind:'non-model SDK fixtures with synthetic native tool results and authored direction',fixtureCommit:execFileSync('git',['rev-parse','HEAD'],{cwd:fixture,encoding:'utf8'}).trim(),calls:capturedCalls},null,2)+'\n');
  await rm(fixture,{recursive:true,force:true});
@@ -52,8 +58,16 @@ const {createJiti}=await import(pathToFileURL(join(piRoot,'node_modules/jiti/lib
 // Install before Jiti imports the extension so its named fs imports see the
 // interceptor. Faults are enabled only around one native command below.
 let continuityFsFault=null;
+let settingsReadFault=null, settingsTransports=null;
+const nativeMkdtempSync=fs.mkdtempSync;
+mock.method(fs,'mkdtempSync',function(prefix,...args) {
+ const directory=nativeMkdtempSync.call(this,prefix,...args);
+ if(settingsTransports&&String(prefix).includes('osgk-confirmation-'))settingsTransports.push(directory);
+ return directory;
+});
 const nativeReadFileSync=fs.readFileSync, nativeReaddirSync=fs.readdirSync;
 mock.method(fs,'readFileSync',function(path,...args) {
+ if(String(path)===settingsReadFault)throw Object.assign(new Error('Synthetic private settings EACCES'),{code:'EACCES'});
  if(continuityFsFault && /[\\/]pi-bash-[^\\/]+\.log$/.test(String(path))) {
   continuityFsFault.overflowReads++;continuityFsFault.outputPaths.add(String(path));
   throw Object.assign(new Error('Synthetic overflow EACCES'),{code:'EACCES'});
@@ -70,16 +84,16 @@ mock.method(fs,'readdirSync',function(path,...args) {
 syncBuiltinESMExports();
 after(()=>{mock.restoreAll();syncBuiltinESMExports();});
 const {registerActionBash}=await createJiti(import.meta.url).import(join(fixture,'.openspec-kit/pi/package/extensions/index.ts'));
-const {SessionManager}=await import(pathToFileURL(join(piRoot,'dist/index.js')).href);
+const {SessionManager,SettingsManager,createBashTool,getAgentDir}=await import(pathToFileURL(join(piRoot,'dist/index.js')).href);
 const loadedSystemPrompt=await readFile(join(fixture,'AGENTS.md'),'utf8');
 let serial=0;
 const semantic=mode=>mode==='governed'?{workingMode:mode,frame:{target:{kind:'change',identity:'confirm-governed-frame'},authority:{authorizedEntry:'osgk-change-execute',provenance:['Synthetic fixture owner direction; not authentic approval.']}}}:{workingMode:mode};
-function harness({appendFailure=false,ephemeral=false,existingManager=null}={}) {
+function harness({appendFailure=false,ephemeral=false,existingManager=null,projectTrusted=true}={}) {
  const manager=existingManager??(ephemeral?SessionManager.inMemory(fixture):SessionManager.create(fixture,join(fixture,'sessions-'+(++serial))));
  if(!ephemeral) manager.appendMessage({role:'assistant',content:[{type:'text',text:'Synthetic persistence fixture; no model.'}],api:'openai-responses',provider:'fixture',model:'fixture',usage:{input:0,output:0,cacheRead:0,cacheWrite:0,totalTokens:0,cost:{input:0,output:0,cacheRead:0,cacheWrite:0,total:0}},stopReason:'stop',timestamp:Date.now()});
  const events=new Map(),tools=new Map();
  registerActionBash({on:(name,fn)=>events.set(name,fn),registerTool:tool=>tools.set(tool.name,tool),appendEntry:(type,data)=>{const failure=typeof appendFailure==='function'?appendFailure(type):appendFailure;if(failure===true)throw Error('Synthetic refused native append');manager.appendCustomEntry(type,data);if(failure==='after')throw Error('Synthetic listener failure after append');}});
- const ctx={cwd:fixture,sessionManager:manager,getSystemPrompt:()=>loadedSystemPrompt};
+ const ctx={cwd:fixture,sessionManager:manager,getSystemPrompt:()=>loadedSystemPrompt,isProjectTrusted:()=>projectTrusted};
  return {manager,events,tool:tools.get('bash'),ctx,async call(operation='',value,options={}) {
    const id='native-fixture-call-'+(++serial);
    const quote=value=>"'"+String(value).replaceAll("'", "'\"'\"'")+"'";
@@ -1159,6 +1173,114 @@ async function continuityCommand(h, command, signal, onUpdate) {
  const actions=h.manager.getBranch().filter(e=>e.customType==='osgk.action'&&e.data?.native?.toolCallId===id);
  return {id,result,error,actions};
 }
+// The native discovery result supplies the executable; no host path is assumed.
+async function withShellSettings(t,run) {
+ const globalPath=join(isolatedAgentDir,'settings.json'),projectPath=join(fixture,'.pi/settings.json');
+ await mkdir(dirname(projectPath),{recursive:true});
+ const discovered=await createBashTool(fixture).execute('shell-discovery',{command:'printf "%s" "$BASH"',timeout:10});
+ const executable=discovered.content[0].text;
+ const globalShell=join(isolatedAgentDir,'global-bash'),projectShell=join(isolatedAgentDir,'project-bash');
+ try {
+  try {await symlink(executable,globalShell,'file');await symlink(executable,projectShell,'file');}
+  catch(error) {if(process.platform==='win32'&&['EPERM','EACCES'].includes(error.code)){t.skip('Distinct executable symlinks require separately qualified Windows privileges');return;}throw error;}
+  const set=async(global={},project={})=>{
+   await writeFile(globalPath,JSON.stringify(global));await writeFile(projectPath,JSON.stringify(project));
+  };
+  await run({globalPath,projectPath,globalShell,projectShell,set});
+ } finally {
+  settingsReadFault=null;settingsTransports=null;
+  for(const path of [globalPath,projectPath,globalShell,projectShell])await rm(path,{force:true});
+ }
+}
+test('shell settings: persisted selection follows public trust/precedence and refreshes current context',async(t)=>{
+ await withShellSettings(t,async({globalShell,projectShell,set})=>{
+  const h=harness();
+  for(const [global,project,trusted,expected] of [
+   [{shellPath:globalShell},{},true,globalShell],
+   [{shellPath:globalShell},{shellPath:projectShell},true,projectShell],
+   [{shellPath:globalShell},{shellPath:projectShell},false,globalShell],
+   [{shellPath:projectShell},{},true,projectShell],
+  ]) {
+   await set(global,project);h.ctx.isProjectTrusted=()=>trusted;
+   const publicSettings=SettingsManager.create(h.ctx.cwd,getAgentDir(),{projectTrusted:trusted});
+   assert.deepEqual(publicSettings.drainErrors(),[]);assert.equal(publicSettings.getShellPath(),expected);
+   const observed=await continuityCommand(h,'printf "%s" "$BASH"');assert.ifError(observed.error);
+   assert.equal(observed.result.content[0].text,expected);
+  }
+  const other=join(fixture,'shell-other-project');await mkdir(join(other,'.pi'),{recursive:true});
+  await writeFile(join(other,'.pi/settings.json'),JSON.stringify({shellPath:globalShell}));
+  h.ctx.cwd=other;
+  const current=await continuityCommand(h,'printf "%s" "$BASH"');assert.ifError(current.error);
+  assert.equal(current.result.content[0].text,globalShell);
+ });
+});
+test('shell settings: absence discovers natively, explicit invalid path and applicable load errors refuse and recover',async(t)=>{
+ await withShellSettings(t,async({globalPath,projectPath,globalShell,set})=>{
+  const h=harness(),marker=join(fixture,'refused-shell-command');
+  await set();
+  const expected=await createBashTool(fixture).execute('default-shell',{command:'printf "%s" "$BASH"',timeout:10});
+  const absent=await continuityCommand(h,'printf "%s" "$BASH"');assert.ifError(absent.error);
+  assert.equal(absent.result.content[0].text,expected.content[0].text);
+  const command=`printf executed > '${marker}'`;
+  const directories=[];settingsTransports=directories;
+  await set({shellPath:join(isolatedAgentDir,'nonexistent-bash')});
+  const invalid=await continuityCommand(h,command);assert.ok(invalid.error);assert.match(invalid.error.message,/shell|bash|not found|does not exist/i);
+  for(const [scope,path,kind] of [['global',globalPath,'parse'],['project',projectPath,'parse'],['global',globalPath,'read']]) {
+   await set({shellPath:globalShell});
+   if(kind==='parse')await writeFile(path,'{ private malformed settings');else settingsReadFault=path;
+   const refused=await continuityCommand(h,command);assert.ok(refused.error);
+   assert.equal(refused.error.message,`osgk-bash-settings-unreadable: ${scope} settings ${kind} error`);
+   settingsReadFault=null;
+   await assert.rejects(access(marker),/ENOENT/);
+   await set({shellPath:globalShell});
+   const recovered=await continuityCommand(h,'printf recovered');assert.ifError(recovered.error);assert.equal(recovered.result.content[0].text,'recovered');
+  }
+  await set({shellPath:globalShell});await writeFile(projectPath,'{ untrusted malformed settings');h.ctx.isProjectTrusted=()=>false;
+  assert.ifError((await continuityCommand(h,'printf excluded')).error);
+  assert.ok(directories.length>=8);for(const directory of directories)await assert.rejects(access(directory),/ENOENT/);
+  await assert.rejects(access(marker),/ENOENT/);
+ });
+});
+test('shell settings: configured native calls preserve correlation, pinned runtime and failure/cancellation cleanup',async(t)=>{
+ await withShellSettings(t,async({globalShell,set})=>{
+  await set({shellPath:globalShell});const h=harness(),directories=[];settingsTransports=directories;
+  const marker=join(fixture,'construction-refused-command');
+  h.ctx.isProjectTrusted=()=>{throw Error('Synthetic trust construction failure');};
+  const failed=await continuityCommand(h,`printf executed > '${marker}'`);assert.match(failed.error.message,/Synthetic trust construction failure/);
+  await assert.rejects(access(marker),/ENOENT/);h.ctx.isProjectTrusted=()=>true;
+  const confirmed=await h.call('establish',semantic('read-only'));assert.ifError(confirmed.error);
+  assert.equal(confirmed.record.native.toolCallId,confirmed.id);assert.equal(confirmed.record.native.sessionId,h.manager.getSessionId());
+  assert.equal(confirmed.result.details.osgk.historyRecorded,true);
+  const runtime=await continuityCommand(h,'openspec --version');assert.ifError(runtime.error);assert.equal(runtime.result.content[0].text.trim(),'1.8.0');
+  const shadowDir=join(isolatedAgentDir,'shadow-bin'),shadowMarker=join(fixture,'shadow-openspec-ran');
+  await mkdir(shadowDir);
+  await writeFile(join(shadowDir,'openspec'),`#!/bin/sh\nprintf shadow > '${shadowMarker}'\n`,{mode:0o755});
+  const previousPath=process.env.PATH;
+  process.env.PATH=shadowDir+(process.platform==='win32'?';':':')+previousPath;
+  const guard=join(fixture,'.openspec-kit/lib/openspec-runtime/bash-init.sh');
+  const guardSource=await readFile(guard);
+  const contract=join(fixture,'.openspec-kit/config/openspec-compatibility.json');
+  const contractSource=await readFile(contract);
+  try {
+   const pinned=await continuityCommand(h,'openspec --version');assert.ifError(pinned.error);assert.equal(pinned.result.content[0].text.trim(),'1.8.0');
+   await rm(guard);
+   const missing=await continuityCommand(h,'openspec --version');assert.ok(missing.error);
+   await writeFile(guard,guardSource);
+   const invalidContract=JSON.parse(contractSource);invalidContract.requiredOpenSpecVersion='0.0.0';
+   await writeFile(contract,JSON.stringify(invalidContract));
+   const refused=await continuityCommand(h,'openspec --version');assert.ok(refused.error);
+   await assert.rejects(access(shadowMarker),/ENOENT/);
+  } finally {
+   if(previousPath===undefined)delete process.env.PATH;else process.env.PATH=previousPath;
+   await writeFile(guard,guardSource);await writeFile(contract,contractSource);
+  }
+  const ordinary=await continuityCommand(h,'printf configured-error; exit 7');assert.match(ordinary.error.message,/configured-error/);assert.match(ordinary.error.message,/code 7/);
+  const controller=new AbortController();controller.abort();
+  const cancelled=await continuityCommand(h,'sleep 30',controller.signal);assert.match(cancelled.error.message,/Command aborted/);
+  assert.ifError((await continuityCommand(h,'printf after-cancel')).error);
+  assert.ok(directories.length>=9);for(const directory of directories)await assert.rejects(access(directory),/ENOENT/);
+ });
+});
 test('confirmation continuity: admitted standalone and obscured canonical outcomes remain correlated',async(t)=>{
  const establish='./osgk governance.confirm-frame establish --mode read-only';
  for(const [name,command] of [
