@@ -47,7 +47,7 @@ SHALL NOT inherit implementation mutation authority.
 
 ### Requirement: Standards-aligned verification
 Review SHALL use upstream Verify as the baseline assessment of completeness,
-correctness, and coherence. It SHALL additionally assess roadmap and proposal
+correctness, and coherence. It SHALL additionally assess proposal and preserved strategic-origin
 fidelity, every requirement and scenario, architecture and unnecessary
 complexity, coding and project conventions, failure and safety behavior,
 documentation accuracy and ownership, writing and communication quality,
@@ -236,12 +236,8 @@ effect, consequence, authority, and lifecycle route:
   proportional Plan Review, and then Change Execute only after a stable plan
   and applicable execution authority, after which the corrected delivery SHALL
   return to this originating Change Review;
-- an exact current-item roadmap update MAY travel with Change Update only when
-  its existing roadmap path is explicitly authorized, the strategic boundary
-  is preserved, and Plan Review verifies the roadmap and plan together;
-- strategic roadmap change SHALL route Roadmap Develop -> Change Update -> Plan
-  Review -> Change Execute -> Change Review, stopping before Change Execute if
-  execution authority is unavailable and never bypassing it; and
+- a roadmap-only correction SHALL use separately qualified Roadmap Develop and SHALL NOT travel with Change Update;
+- strategic roadmap change SHALL route separately to Roadmap Develop; only an actual material plan/delivery correction SHALL require Change Update -> Plan Review -> authorized Change Execute -> Change Review, stopping before any unapproved effect; and
 - an independent outcome SHALL route to a separate change.
 
 Change Review findings SHALL NOT directly launch another review context. A
@@ -452,59 +448,6 @@ plan defect through Change Update.
 #### Scenario: Validation misses an archive-blocking delta
 - **WHEN** strict validation passes but archive applicability detects that a changed delta would drop accepted scenario coverage
 - **THEN** the Operations protocol exposes the mismatch and Change Review records the plan defect, closes acceptance readiness, and routes Change Update before completion
-
-### Requirement: Change Review preserves prior roadmap alignment and assesses new impact
-
-For a roadmap-linked change, Change Review Stage 1 SHALL verify delivery
-against the stable Plan-Reviewed plan. It SHALL preserve Plan Review's
-plan-to-roadmap alignment result unless changed delivery, new evidence, or
-changed project reality invalidates a claim or assumption that result relied
-on. Only then SHALL Stage 1 reopen the affected roadmap alignment evidence.
-
-For every material Stage 2 response that could change plan or roadmap meaning,
-Change Review SHALL classify roadmap impact as `no roadmap change`,
-`current-item roadmap update`, or `strategic roadmap change`; identify
-protected meaning and affected roadmap, plan, and delivery surfaces; form one
-coordinated recommended end state; determine authority; and record dependency
-order and review-return obligations. Change Review SHALL NOT mutate roadmap or
-planning artifacts.
-
-No roadmap change SHALL require no canonical roadmap edit, including when only
-a noncanonical support document is stale. Change Update MAY bundle an
-explicitly authorized existing roadmap path and exact current-item update with
-the plan correction only when objective, functional outcome, sequence,
-dependencies, boundaries, status, and later items remain unchanged; Plan
-Review SHALL verify the roadmap and plan together. A strategic roadmap change
-SHALL route through Roadmap Develop, Change Update, Plan Review, Change
-Execute, and Change Review in that order. A material roadmap-and-plan
-correction necessarily changes the execution surface and SHALL NOT bypass
-Change Execute. If applicable execution authority is unavailable, the route
-SHALL stop before Change Execute. If evidence does not determine one end state
-or safe order, Change Review SHALL stop for owner judgment and exact authority.
-
-#### Scenario: Roadmap, plan, and delivery remain aligned
-- **WHEN** the delivered change still satisfies the governing roadmap outcome and no new evidence invalidates roadmap meaning
-- **THEN** Change Review preserves Plan Review's alignment result, records `no roadmap change`, and requires no roadmap or plan correction
-
-#### Scenario: Change has drifted from the roadmap
-- **WHEN** the plan needs an exact current-item projection but objective, outcome, sequence, dependencies, boundaries, status, and later items remain unchanged
-- **THEN** Stage 2 may route one qualified `current-item roadmap update` package whose exact roadmap path and plan are verified by Plan Review
-
-#### Scenario: Delivery evidence makes the roadmap stale
-- **WHEN** the change is correctly delivered but evidence shows only a noncanonical support snapshot is stale
-- **THEN** Stage 2 records `no roadmap change` and requires no roadmap synchronization
-
-#### Scenario: Delivery evidence invalidates strategic roadmap meaning
-- **WHEN** evidence shows the governing roadmap objective, functional outcome, sequence, dependency, boundary, status, or later item is no longer sound
-- **THEN** Stage 2 records `strategic roadmap change`, routes the proposed correction to Roadmap Develop, and does not rewrite the roadmap
-
-#### Scenario: Roadmap and change both need material correction
-- **WHEN** maintaining alignment requires strategic protected-meaning changes in both the roadmap and complete plan
-- **THEN** Change Review records one coordinated impact assessment and recommended end state, routes Roadmap Develop before Change Update, Plan Review, and Change Execute, and returns to Change Review only after the corrected execution is complete
-
-#### Scenario: Two aligned end states remain credible
-- **WHEN** evidence cannot resolve which material roadmap-and-plan alignment should govern
-- **THEN** Change Review presents the options, consequences, recommendation, and exact owner decision required before either mutation
 
 ### Requirement: Change Review resolves delivered evidence and Human Acceptance
 
@@ -965,3 +908,26 @@ Change Review SHALL verify that tests and supporting apparatus built, retained, 
 
 - **WHEN** current family guidance is stale, unusable, or duplicates or conflicts with file or tier membership in the executable inventory
 - **THEN** Change Review records a blocking documentation or implementation defect and requires the two surfaces to be reconciled
+
+### Requirement: Delivery review preserves change truth without strategy freshness gates
+Change Review SHALL verify completed delivery and actual evidence against the stable reviewed change plan, accepted requirements and genuine authority/prerequisite obligations. It SHALL NOT reread roadmaps or impose roadmap status, pointer or freshness gates. Stage 2 SHALL retain exact impact assessment, correction authority and routing: implementation defects use Execute; material plan defects use Update → Plan Review → authorized Execute → originating Change Review; independent outcomes route separately. A requested strategy correction SHALL use separate Roadmap Develop; only an actual protected-plan or delivery defect requires the corresponding change correction. Pending strategy reconciliation SHALL not undo delivered change truth or require automatic standalone status.
+
+#### Scenario: Stale roadmap but correct delivery
+- **WHEN** completed delivery satisfies its stable plan while roadmap status or command is stale
+- **THEN** review assesses real delivery and evidence without pointer maintenance
+
+#### Scenario: Delivery defect
+- **WHEN** evidence shows an implementation fault against adequate protected meaning
+- **THEN** Stage 2 routes only authorized Execute remediation and rechecks its returned impact
+
+#### Scenario: Plan and delivery defect
+- **WHEN** completed delivery exposes material incorrect protected plan meaning
+- **THEN** the exact owner decision and Update/Plan Review/Execute/Change Review route apply
+
+#### Scenario: Strategic update only
+- **WHEN** the owner requests a strategy correction while delivery remains valid
+- **THEN** separate Roadmap Develop owns the correction without forced change-layer remediation
+
+#### Scenario: Consequential choice unresolved
+- **WHEN** more than one credible changed protected outcome remains
+- **THEN** review presents the actual owner choice and stops the affected effect

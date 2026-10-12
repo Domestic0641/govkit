@@ -66,8 +66,7 @@ directories.
 
 Every roadmap item in the distributed roadmap template SHALL include a
 `Status` field capable of recording `Proposed`, `Ready`, `Active`, or `Done`
-so the created roadmap can express the lifecycle states used by initiation
-and completion.
+as informational strategic snapshots rather than lifecycle admission state.
 
 The skill SHALL assess whether substantial research, reasoning,
 recommendations, trade-offs, rejected paths, or architectural decisions need a
@@ -85,7 +84,7 @@ reasoning.
 
 #### Scenario: Roadmap template records lifecycle status
 - **WHEN** `roadmap-develop` creates a roadmap from the distributed template
-- **THEN** every item can record the `Proposed`, `Ready`, `Active`, or `Done` status used by later governed actions
+- **THEN** every item can record the `Proposed`, `Ready`, `Active`, or `Done` informational planning status without gating later governed actions
 
 #### Scenario: Owner approves a new roadmap
 - **WHEN** the owner approves the recommended objective and minimum sequence
@@ -151,44 +150,6 @@ explicitly non-canonical historical evidence.
 - **WHEN** automated checks pass but the owner has not observed and approved the real use scenario
 - **THEN** the change remains acceptance-pending and cannot honestly pass review or archive
 
-### Requirement: Roadmap objective archival
-The roadmap lifecycle SHALL distinguish objective realization from owner-driven
-abandonment or supersession. Before any roadmap archive, the owning workflow
-SHALL resolve the one active roadmap folder, verify its owned contents and
-affected links, fail closed if the dated destination already exists, and move
-the folder intact to `roadmaps/archive/YYYY-MM-DD-<roadmap-name>/`. It SHALL
-verify the archived contents, updated links, absence of the exact active source
-folder, and preservation of unrelated roadmap collections before claiming the
-archive complete.
-
-When the final accepted roadmap item realizes the objective,
-`change-complete` MAY perform that approved mechanical folder archive after
-final acceptance and link checks. When the owner abandons or supersedes an
-objective, `roadmap-develop` SHALL own the strategic decision, any replacement
-objective or terminal disposition, and the same intact-folder archive. Neither
-route SHALL assemble an archive from loose files or leave owned support in an
-active shared holding directory.
-
-#### Scenario: Final change realizes the objective
-- **WHEN** the final roadmap item completes and accepted evidence establishes the objective is realized
-- **THEN** completion may move the prequalified roadmap folder intact to its dated archive destination and update project-owned inbound links
-
-#### Scenario: Owner abandons the objective
-- **WHEN** the owner decides to stop pursuing the active objective without replacing it
-- **THEN** roadmap development records the decision and moves the intact roadmap folder to its dated archive destination without claiming successful realization
-
-#### Scenario: New objective supersedes the old one
-- **WHEN** owner-approved strategy replaces the active objective with a materially different objective
-- **THEN** roadmap development archives the superseded roadmap folder intact and develops the replacement under separate explicit authority
-
-#### Scenario: Archive destination collides
-- **WHEN** the exact dated roadmap archive destination already exists
-- **THEN** the owning workflow stops without merging, overwriting, or partially moving either collection
-
-#### Scenario: Owned active material remains after a move
-- **WHEN** the roadmap folder was moved but owned material or the exact source folder remains in the active roadmap area
-- **THEN** the workflow reports the residual state and does not claim archival completion
-
 ### Requirement: Proportional independent roadmap review
 
 Roadmap Develop SHALL have Authoring and Review modes and SHALL enter Review
@@ -206,15 +167,7 @@ primary real-use proof without pre-writing change-layer plans. The roadmap
 SHALL remain the sole canonical roadmap-layer artifact; briefs and manual
 flowcharts MAY remain noncanonical snapshots.
 
-Plan Review Stage 1 SHALL identify current complete-plan misalignment or
-uncertainty against objective, item identity/link, sequence, dependency,
-lifecycle status, inter-item boundary, or later-item relationship. For every
-issue, Stage 2 SHALL assess the proposed response's roadmap impact,
-distinguish no roadmap-layer effect from a strategic effect, recommend Roadmap
-Develop when warranted, and ask the owner `update now` or `defer/skip`.
-Roadmap Develop SHALL run only when the owner chooses now. A recorded
-defer/skip choice SHALL leave the OpenSpec change standalone, with no current
-roadmap-fit claim or roadmap lifecycle effect.
+Plan Review and Change Review SHALL assess self-contained change meaning and actual prerequisites without recurring roadmap qualification. Separately requested strategy corrections SHALL route to Roadmap Develop. Deferral SHALL preserve the initiated change origin and SHALL NOT automatically reclassify it as standalone. Only material protected-plan/delivery corrections require their existing change correction route.
 
 New or materially ambiguous roadmap authoring SHALL normally compose
 `openspec-explore`. Review rigor SHALL remain proportional to scope, risk,
@@ -315,8 +268,7 @@ Review alone SHALL NOT authorize implementation or a downstream change.
 
 - **WHEN** a bounded current-item correction preserves strategy and retained
   meaning
-- **THEN** Change Update may bundle that exact roadmap path, Plan Review
-  verifies it, and the bounded recheck remains context-integrated
+- **THEN** Roadmap Develop owns that separately scoped roadmap-only correction and its bounded review remains context-integrated
 
 #### Scenario: Roadmap change is strategic or uncertain
 
@@ -523,31 +475,6 @@ Verification-tier review SHALL remain context-integrated.
 #### Scenario: Owner explicitly requests fresh roadmap review
 - **WHEN** the owner asks the active review session for fresh independent roadmap review without supplying external prior work
 - **THEN** it does not dispatch and directs the owner to invoke review in a manually opened fresh session
-
-### Requirement: Roadmap and initiated change have distinct canonical layers
-
-Before initiation, the roadmap item SHALL be canonical for a candidate change
-and its position in the objective. After initiation, the OpenSpec change SHALL
-be canonical for detailed change-layer outcome, requirements, design, tasks,
-documentation plan, evidence, and acceptance. The roadmap SHALL remain
-canonical for objective, item identity/link, sequence, dependencies, lifecycle
-status, inter-item boundaries, and later-item relationships and SHALL NOT be
-kept textually synchronized with change-layer detail.
-
-Roadmap Develop SHALL own an accepted request to change roadmap-layer truth.
-Plan Review Stage 1 SHALL identify the current issue and Stage 2 SHALL assess
-the response's roadmap impact and recommend Roadmap Develop when warranted,
-while the owner may choose update now or defer/skip. Roadmap Develop
-SHALL NOT be invoked merely because an initiated plan becomes more precise
-within the established item boundary or after the owner records deferral.
-
-#### Scenario: Initiated change gains detail
-- **WHEN** an initiated OpenSpec change refines change-layer meaning while preserving every roadmap-layer fact
-- **THEN** the change remains canonical and no roadmap synchronization is required
-
-#### Scenario: Roadmap-layer relationship changes
-- **WHEN** an initiated change affects objective, identity/link, sequence, dependency, status, inter-item boundary, or later-item meaning
-- **THEN** the lifecycle owner recommends Roadmap Develop and invokes it only if the owner chooses to update now
 
 ### Requirement: Roadmap development applies minimum sufficiency at the strategy boundary
 
@@ -795,3 +722,91 @@ and canonical reference rather than copying the complete operation.
 #### Scenario: Rewrite may change strategy
 - **WHEN** simplification exposes uncertainty about an objective, sequence, dependency, boundary, or proof
 - **THEN** Roadmap Develop resolves it through the existing planning route rather than guessing
+
+### Requirement: Roadmap strategy and initiated change ownership
+A roadmap SHALL own objective, candidate outcome, sequence, rationale, actual dependencies and inter-item boundaries. Once initiated, the change SHALL own its intended result, requirements, design, tasks, evidence, review and acceptance; accepted specifications SHALL separately own accepted behavior and authentic owner decisions SHALL supply authority. Proposed, Ready, Active and Done MAY remain informational planning snapshots, but SHALL NOT be lifecycle admission state. Roadmaps SHALL contain no canonical lifecycle-command pointer. Later strategy revisions or deferred reconciliation SHALL NOT retroactively invalidate an initiated plan or automatically reclassify it as standalone.
+
+#### Scenario: Detail stays with initiated change
+- **WHEN** an initiated plan gains detail or a reviewed correction
+- **THEN** the change owns that detail without a roadmap synchronization obligation
+
+#### Scenario: Stale planning snapshot
+- **WHEN** an otherwise qualified change has a stale roadmap label or command
+- **THEN** the snapshot supplies neither a stop nor effect permission
+
+#### Scenario: Real dependency remains
+- **WHEN** an initiated change requires a separately accepted prerequisite
+- **THEN** its own plan and actual prerequisite evidence govern the dependent effect
+
+### Requirement: Published roadmap source and attributable pending strategy
+A qualified reader that needs current strategy SHALL resolve the unique trusted repository/default ref, verify its current object identity and read that tree rather than a topic checkout. Branch-local roadmaps SHALL be historical snapshots. Explicitly owner-authorized unpublished reviewed strategy MAY inform planning only with source/checkpoint/authority attribution and an unpublished label; it SHALL NOT be represented as current published strategy. Missing or ambiguous default evidence SHALL stop the affected strategy-dependent effect without assuming another source. Published identifies the latest verified shared Git tree, not completed Roadmap Review, owner decision, dependency proof or action permission. When acquiring decision-bearing strategic input whose review/approval state is pending or unresolved, the reader SHALL report that state and use the content only within applicable existing owner authority and attributed provisional limits; publication alone SHALL NOT establish accepted sequencing or a satisfied dependency. A necessary unresolved choice SHALL stop only its dependent action. This qualification SHALL NOT impose recurring roadmap freshness or stability gates on an initiated change.
+
+#### Scenario: Different topic snapshots
+- **WHEN** two working contexts request the same current roadmap
+- **THEN** both read the same freshly verified published default tree without editing either checkout
+
+#### Scenario: Reviewed but unpublished material
+- **WHEN** the owner separately authorizes pending reviewed strategy as planning input
+- **THEN** the consumer preserves attribution and unpublished status without silently making it default
+
+#### Scenario: Published but review pending
+- **WHEN** verified default bytes contain decision-bearing strategy whose review or approval is pending
+- **THEN** the reader attributes that state, uses it only within actual planning authority and provisional limits, and stops only a dependent action requiring an unresolved choice; continuing initiated work acquires no recurring strategy gate
+
+#### Scenario: Default source unavailable
+- **WHEN** repository or default/ref evidence is ambiguous or inaccessible
+- **THEN** the strategy-dependent effect stops with exact facts and required recovery
+
+### Requirement: Isolated roadmap authoring and reviewed publication
+Roadmap Develop SHALL create or revise an owner-approved date-free collection at roadmaps/<identity>/ with roadmap.md, review.md and only necessary owned support. It SHALL link externally owned sources rather than copy them, propose substantial support paths before writing, and ship blank templates with informational item statuses. A request from any working context SHALL use a separately qualified roadmap-only lineage derived from freshly verified default, preserving source worktree, branch, dirt, checkpoint and session. Authoring SHALL obtain protected-strategy confirmation, validate and checkpoint with roadmap: and enter existing Roadmap Review automatically. Existing proportional rigor, human/automatic entry, two stages, one-shot isolation, bounded correction and record-only review rules SHALL remain unchanged; no second review gate SHALL be added. Roadmap Develop MAY also perform an exact separately owner-authorized same-workflow improvement packet adoption/disposition under the accepted improvement-reporting contract. It SHALL enumerate selected active source, intact archive destination, disposition and required roadmap reference in approved scope and the review packet, preserving unique source/slug, collision/destination-absence, intact bytes, exact source removal and link closure. Only stable reviewed strategy, scoped files, necessary links and those exact authorized reviewed packet effects SHALL be eligible for separately authorized policy-qualified non-force default integration. Other improvement files, unauthorized packet history and unfinished change files SHALL remain excluded. The publisher SHALL identify verified default-base B, stable reviewed roadmap-only tip R, fresh current default T and publication result P; qualify exact review/scope/authority/policy/ownership and full B..R history and changed paths. A permitted direct route SHALL produce a verifiable merge P with parents T then R, preserving unrelated T content and introducing only approved roadmap-owned changes, necessary links and exact authorized reviewed packet adoption/disposition effects. Complete B..R history and P tree verification SHALL cover these exact packet paths and repeat changed-default/overlap checks before publication. A required-PR route SHALL use a separately authorized policy-compatible merge and verify the same parent order, tree/scope and published default identity; otherwise it SHALL retain R pending and stop. Publishing R alone SHALL NOT make its strategy current. The publisher SHALL NOT invoke change-specific A/C completion or archive, force, bypass policy, cherry-pick mixed history, delete needed source state or mutate the active change. The publisher SHALL recheck default identity, changed meaning, scope, authority and policy, reconcile/re-review only affected strategy or directly invalidated review claims, and read back the final published tree before calling it current. Unsupported placement SHALL return one exact owner-started destination/context/return instruction, without an agent launch or commands pretending to move the source session. Roadmap work SHALL NOT initiate or implement a change.
+
+#### Scenario: Owner approves new collection
+- **WHEN** confirmed new strategy and exact collection/support paths are admitted
+- **THEN** Authoring writes only those owned surfaces and enters its normal review before claiming stability
+
+#### Scenario: Update starts from active change
+- **WHEN** the owner requests a strategic correction while active change files are dirty
+- **THEN** the source remains untouched while the isolated destination is qualified or an exact pending handoff is returned
+
+#### Scenario: Bounded or first roadmap review
+- **WHEN** Authoring reaches review with a reliable bounded baseline or a new target
+- **THEN** existing proportional review rules select the proper scope and context, without a new engine
+
+#### Scenario: Default advances before publication
+- **WHEN** the latest default differs from the reviewed source base
+- **THEN** the publisher inspects changed meaning and repeats only affected reconciliation/review before any authorized integration
+
+#### Scenario: Roadmap publication preserves exact scope and lineage
+- **WHEN** reviewed R from B and fresh T qualify under explicit publication authority and compatible policy
+- **THEN** publication verifies P with parents T then R, only approved roadmap changes/links and exact authorized reviewed packet effects, unchanged unrelated T content and exact published default identity; harmless default drift does not alone trigger re-review
+
+#### Scenario: Authorized improvement adoption traverses the roadmap lane
+- **WHEN** the owner explicitly authorizes same-workflow adoption of one uniquely selected active packet and separately authorizes stable reviewed roadmap publication
+- **THEN** the lane verifies the intact archive move, disposition, source absence and roadmap reference under improvement-reporting; P preserves unrelated T content with exact parents T then R and no unrelated improvement or change files
+
+#### Scenario: Packet scope or default no longer qualifies
+- **WHEN** packet adoption authority is missing, unauthorized packet effects appear, affected packet paths conflict with T or the verified T advances before publication
+- **THEN** publication stops before effect for missing authority/scope/conflict, or requalifies changed T and affected review before proceeding; it never silently expands permission or overwrites default packet content
+
+#### Scenario: Policy cannot realize roadmap publication
+- **WHEN** the permitted host route cannot produce and verify the required parents, tree or exact scope
+- **THEN** reviewed R remains pending without force, bypass, change-completion machinery or a false current-strategy claim
+
+#### Scenario: Publication unavailable
+- **WHEN** reviewed strategy lacks authority, eligible placement or compatible policy
+- **THEN** the result is retained and reported as unpublished with the exact pending effect
+
+### Requirement: Roadmap-owned objective archive
+Roadmap Develop SHALL own objective-realization, abandonment and supersession reconciliation and any resulting archive on its qualified roadmap-only route. It SHALL resolve exactly one source collection, owned inventory and affected links; require destination absence and exact authority; move the intact collection to roadmaps/archive/YYYY-MM-DD-<identity>/; verify complete contents, source absence, links and unchanged unrelated collections. Change Complete SHALL supply accepted outcome evidence or a pending handoff, not transport the collection in unrelated change history. Abandonment SHALL NOT claim realization; ambiguous ownership, collisions or residue SHALL stop without overwrite, broader deletion or partial-success claims.
+
+#### Scenario: Final accepted outcome
+- **WHEN** a completed change appears to realize the final strategic objective
+- **THEN** completion supplies evidence and roadmap-owned reconciliation determines and performs any authorized intact archive separately
+
+#### Scenario: Owner abandons or supersedes
+- **WHEN** the owner approves terminal strategy or a replacement objective
+- **THEN** Roadmap Develop records the actual disposition and separately qualified intact archive
+
+#### Scenario: Archive unsafe
+- **WHEN** ownership or links are unresolved, destination exists or source residue remains
+- **THEN** the owning workflow retains exact recoverable state and does not claim complete archival

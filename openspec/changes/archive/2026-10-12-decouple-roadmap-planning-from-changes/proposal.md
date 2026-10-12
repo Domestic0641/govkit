@@ -37,7 +37,7 @@ Delivery touches canonical kit roadmap, placement, operations and review/boundar
 
 Roadmap: None — change-driven. The owner approved the informed standalone disclosure: the published CLI roadmap owns agent actions, the unpublished foundation roadmap owns runtime and planning/execution improvements and explicitly excludes canonicality reform. This change does not advance their items, change sequencing or claim their review stability. Shared instruction/spec surfaces must be requalified before execution; unrelated telemetry/Pi changes and the foundation strategy remain untouched.
 
-Adopted advisory support: [intact bug packet](../../../improvements/archive/2026-10-10-restore-composed-roadmap-transition-guards/improvement.md), with [disposition](../../../improvements/archive/2026-10-10-restore-composed-roadmap-transition-guards/disposition.md). Adoption records planning reuse, not repair or acceptance. The inbound External Governed Advisory of October 10, 2026 remains advice, not review or independent authority; its applicable realization and qualified divergences are preserved in [research](research.md).
+Adopted advisory support: [intact bug packet](../../../../improvements/archive/2026-10-10-restore-composed-roadmap-transition-guards/improvement.md), with [disposition](../../../../improvements/archive/2026-10-10-restore-composed-roadmap-transition-guards/disposition.md). Adoption records planning reuse, not repair or acceptance. The inbound External Governed Advisory of October 10, 2026 remains advice, not review or independent authority; its applicable realization and qualified divergences are preserved in [research](research.md).
 
 ### Outcome and burden boundary
 
