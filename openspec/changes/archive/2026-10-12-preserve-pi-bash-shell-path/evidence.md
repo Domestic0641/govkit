@@ -846,3 +846,129 @@ and both Human Acceptance labels are now explicitly passed,” keeping completio
 separate. Both targets were materially simplified while preserving exact owner
 words, labels, checkpoint, evidence limits, deferred finding and effect bounds.
 No unresolved editorial ambiguity remains; rewrite itself grants no authority.
+
+
+## Completion transaction and whitespace stop
+
+Owner requested completion after explicit Human Acceptance 1–2, then approved
+the completion-specific exception to merge into main and publish the integrated
+result. Retain the Paseo workspace and topic branch; unrelated .pi/ files remain
+outside completion scope. Accepted record checkpoint A is
+`cb528fb9ffa307628948a0fc1a4728f37b48c1d1`; reviewed delivery and review/acceptance
+predecessors remain unchanged and reachable. Qualified integration target T is
+`4d04d88a2291ddfd5a68d9c8fa5b2339336ce967` on local and freshly fetched origin/main.
+No completion descendant C or merge M has been created.
+
+Fresh OpenSpec 1.8.0 preflight, healthy Doctor, structured Status/Apply and strict
+change validation passed. All seven tasks are complete and Change Review is
+stable. Automated Evidence 1–3: delegated to the completed Execute observations
+and local Stage 2's supported-within-conditions result, including reported Linux
+86/86 runtime and 26/26 adapter checks and qualified Windows native results.
+Automated Evidence 4: passed for the recorded scoped diagnostics, accepted-owner,
+document and link checks. Human Acceptance 1–2: passed by explicit owner decision.
+No evidence claim is expanded and no test rerun or host dispatch occurred.
+CR-01 remains deferred with no change.
+
+One ADDED requirement with seven scenarios was directly compared against the
+accepted owner; no collision, omitted accepted scenario, migration, retirement
+or skip_specs applies. Archive Instructions supplied no extra context or
+operation guidance. No roadmap relationship/effect is applicable. Inventory
+found four intra-change Markdown links, all moving intact with their targets;
+no rewrite is needed. Repository search found no incoming link or executable
+dependency on the retiring active path. No archive destination collision exists.
+
+Exact command `./osgk runtime exec -- archive preserve-pi-bash-shell-path --json
+--yes` succeeded once, with no warnings: specsUpdated=true, added=1, modified=0,
+removed=0, renamed=0. Active artifacts are absent and the complete directory is
+at openspec/changes/archive/2026-10-12-preserve-pi-bash-shell-path. Direct comparison
+confirms every prior accepted byte of substantive text is preserved and the
+approved requirement/scenario block was appended. All four archived links resolve.
+`./osgk runtime exec -- validate openspec-runtime-integration --type spec --strict`
+passed.
+
+The next required `git diff --check` failed with:
+`openspec/specs/openspec-runtime-integration/spec.md:776: new blank line at EOF.`
+The archive transaction emitted an extra terminal blank line. No content defect
+or archive rollback is inferred, but completion must not claim a passing
+whitespace check. No completion commit, merge or publication followed this failure.
+No newline repair was performed. Proposed exact recovery is remove only the
+surplus terminal blank line from that accepted spec, repeat strict spec/whitespace
+validation and then resume the authorized completion checkpoint/integration.
+This bounded recovery needs owner approval before mutation.
+
+Primary main checkout retains an unrelated .pi/settings.json edit. Read-only
+comparison establishes that settings path is not in the incoming delivery;
+its byte digest was retained locally for an eventual preservation check. Topic
+worktree retains unrelated .pi/git/.gitignore. Neither dirty surface was staged,
+restored or deleted. GitHub effective integration report was direct-eligible,
+merge-commit compatible, with no active required-PR rule; recheck it, live main
+refs, Git state and settings preservation before any resumed integration.
+Paseo workspace wks_f687311d5e46b760 and its registered worktree are retained;
+no workspace/session/branch cleanup is authorized by this completion.
+
+Recovery state is owned by Change Complete: archive and accepted-spec changes
+plus this factual stop record remain uncommitted on the canonical topic at A.
+Preserve them; do not move the archive back or retry archive. No source, test,
+plan meaning, settings, trust or roadmap changes occurred. The current stop
+record is not a completion or integration success claim.
+
+Same-context rewrite covered this recovery addendum and owner-facing stop.
+For the owner and resuming completion agent, the draft's “archive failed” was
+replaced with “archive succeeded; whitespace validation failed.” Both targets
+were materially simplified, preserving exact command/result, paths, recovery
+permission, accepted checkpoint and no-merge/no-publication state. No unresolved
+editorial ambiguity remains.
+
+
+## Approved completion recovery and integration handoff
+
+Owner replied “Approve” to removing only the surplus accepted-spec EOF blank
+line and resuming completion. Exactly one newline byte was removed; requirement,
+scenario and prior accepted content remain unchanged. Strict spec validation and
+`git diff --check` now pass. The successful archive transaction was not repeated.
+Archived planning, findings, task and delta bytes were compared with A and are
+unchanged; the evidence record alone adds completion/recovery facts. All four
+archive links still resolve. No roadmap effect or incoming active-path dependency
+exists. No delivery regression rerun is needed for this whitespace-only repair.
+
+Post-archive selected-package invocation still reports exact OpenSpec 1.8.0 and
+Doctor reports a healthy repo-local root without warnings. The active change is
+absent after successful archive, so ordinary change-scoped Status admission is
+no longer applicable; it is not fabricated as passed. The earlier full exact
+preflight admitted the archive transaction; this recovery checks the unchanged
+runtime/root and the archived/spec surfaces directly.
+
+Integration guards were requalified: local and freshly fetched origin/main
+remain T=4d04d88a2291ddfd5a68d9c8fa5b2339336ce967, ancestor of accepted A.
+GitHub's effective report remains direct-eligible and merge-commit compatible,
+with no active required-PR rule. No PR is created; automatic PR head deletion
+therefore does not apply. Owner's publication exception covers the integrated
+main result only; topic branch and workspace are explicitly retained. The main
+checkout's only dirt is the unrelated .pi/settings.json edit; its byte digest
+matches the pre-archive observation, no staged content exists, and completion's
+incoming tree does not change that path. Topic .pi/git/.gitignore remains excluded.
+
+Select one completion descendant C with prefix complete:, message
+“complete: archive accepted Pi Bash shell preservation”, owned paths exactly
+the retiring active directory, its intact dated archive plus evidence addenda,
+and openspec/specs/openspec-runtime-integration/spec.md. A remains unchanged and
+reachable. No recovery content is excluded from C. No source, test, user guide,
+settings, trust, roadmap or acceptance meaning changes. This record freezes the
+completion result before integration; C is identified by its resulting Git commit.
+
+After checkpoint C, recheck refs/policy/state and create no-fast-forward merge M
+with parents T then C in the existing primary main checkout. Publish that exact
+integrated main tip once through an explicit non-force push and independently
+verify it; never publish the topic branch or remove either branch/workspace.
+The ordinary merge commit and final verified Git/ref report supply exact C/M
+identities and publication outcomes without a self-referential evidence commit
+or post-merge successor. This paragraph is the authorized integration handoff,
+not a claim that the pending merge or push has already succeeded. A failure
+must preserve partial state and stop, without retry or rollback.
+
+Same-context rewrite covered this completion addendum and final result for the
+owner and recovery agent. “Completion finished” in the draft was narrowed to
+“archive and validation finished; merge/publication are next” before those
+operations. Both targets were materially simplified while retaining actual
+versus pending operations, exact authority, A/T identities, EOF-only repair,
+retained workspace/branch and dirt, no-retry boundary and evidence limitations.
