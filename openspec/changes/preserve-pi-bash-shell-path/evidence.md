@@ -2,13 +2,13 @@
 
 ## Result and remaining dependency
 
-Local implementation, regression checks and documentation are delivered. Execution
-remains incomplete: the actual Windows Pi-through-Paseo launch has not been
-qualified or observed with corrected source. Tasks 1.1 and 4.1 remain unchecked;
-1.1's code and local API inspection are finished, but its actual supported-launch
-source/directory/trust qualification remains open. Tasks 2.1, 2.2, 3.1, 3.2 and
-4.2 have their required local implementation and proof. This record reports
-Automated Evidence 1–4 within the tested conditions; it grants no acceptance.
+All seven execution tasks have their implementation and required proof. Local
+regression checks and documentation are delivered; the approved fresh Windows
+Pi-through-Paseo test now supplies corrected-source native observations and
+matching persisted-source/directory/trust qualification. The sections below
+preserve earlier stops as history. The final Windows section owns the completed
+host result, its controlled launch conditions and restoration. Independent Change
+Review and Human Acceptance 1–2 remain pending. No result here grants acceptance.
 
 Owner authority for this run: Execute after stable corrected Plan Review,
 followed by this Codex transfer. Repository is
@@ -197,7 +197,7 @@ were retained for reconstructability. The return explanation leads with delivere
 local work and the Windows dependency. No unresolved editorial meaning remains;
 rewrite does not establish review or acceptance.
 
-## Human Acceptance 1–2 and stopped execution handoff
+## First execution stop: Human Acceptance 1–2 and host dependency
 
 Human Acceptance 1 remains pending: separately qualified Windows
 host/session/configuration authority and access are unavailable in this Codex
@@ -338,3 +338,179 @@ upgraded or corrected native test attempted. The exact outstanding authority is
 the temporary source-worktree configuration/trust setup presented to the owner,
 not implementation approval. Review remains ineligible while tasks 1.1 and 4.1
 are open.
+
+## Approved Windows native test and restoration
+
+Owner subsequently approved the exact temporary setup presented in the preceding
+section: transfer candidate a2a498d3 through the verified relay bundle; temporarily
+remove only this source worktree's legacy selector, persist the verified Bash
+path and trust this worktree; use the existing gpt-6.1-sol/low selection with
+per-session PATH without Bash; restore settings and trust afterward. The pending
+approval and incomplete-host statuses above are historical, not current stops.
+
+Fresh Windows Git checks confirmed the original base, clean state, one branch
+worktree and no active operation. The bundle's received digest matched
+`036e0dd2be16eca0f4fd28eb915439e46e88a415207c1eb9f174c886c2c4d3ce`.
+Ordinary local-bundle fetch and fast-forward advanced only the authorized
+Windows worktree to `a2a498d31b2e67a285688c9727aefe628ef5a1aa`. Exact wrapper
+SHA-256 was `83cee583aba5b1980116df698c35c6ca102c4d64a992de49d4951fbb30901397`;
+fresh Windows OpenSpec preflight passed, version 1.8.0, before test configuration.
+No remote Git publication occurred.
+
+The setup backed up exact project settings and trust bytes, removed the one
+legacy project selector, added shellPath derived from the already verified Git
+launcher, and added trust only for this worktree. Global settings had no shellPath
+or package selection. Public Pi SettingsManager under the matching agent
+directory and granted project trust returned the configured executable with no
+drainErrors result. Model, thinking, retry, compaction and tool settings were
+preserved. The wrapper itself neither wrote settings nor granted trust.
+
+### Actual launch and configuration source
+
+Normal `paseo run` targeted the existing workspace with provider pi, model
+openai-codex/gpt-6.1-sol, thinking low and only a per-session PATH override.
+Native source is the qualified local discovery entry and delivered wrapper;
+no alternate OSGK package or SDK loader was supplied. The explicit launch PATH
+has SHA-256 `6530f3bbe7191597ae5fa6c8ddf42333f62b5963505fd493f34e588ae1a64551`;
+Windows `where.exe bash` under that exact pre-launch input returned 1.
+
+The actual packaged 0.11.1 AgentManager source (SHA-256
+`5baa385f48c1a06938ab3fcc073f4534fa0b04c1ec4a2c0228e653e929210450`)
+forwards creation options.env into buildLaunchContext and adds the actual Paseo
+agent id/cwd. The actual Pi provider source (SHA-256
+`cb9164bd09decad9aaeac1b28959c6a96987fbad5d3c3982e434016c31ec837f`)
+passes launchContext.env to runtime.startSession. The inspected launch builder
+then gives session environment precedence over the provider's PATH workaround;
+the runtime passes that environment to its normal CLI RPC subprocess. The
+installed plugin inventory is empty, so no enabled lifecycle plugin transforms
+this launch. This qualification combines the controlled request, audited actual
+launch chain and the bound fresh native session; it is not source support alone.
+
+Pi main uses persisted settings, matching getAgentDir and resolved project trust.
+There is no shellPath parent-only CLI override in the inspected route. Native
+history resides in the default agent directory, matching public getAgentDir;
+the ordinary Bash output reports the default agent-directory selection. Global
+shellPath was absent, and the successfully executed project-configured path
+requires the actual trusted-project callback. Configuration was held unchanged
+through both calls. No arbitrary SDK manager, directory or stale-parent-cache
+parity is inferred.
+
+The Bash-child `where.exe` check returned 0. It is not used as a Pi-parent PATH
+measurement: the child sees a searchable Bash after configured Git Bash startup.
+Parent launch qualification uses the controlled no-Bash input and audited
+forwarding chain above. The public saved agent receipt omits environment, and
+agent-backed terminals are retired in this host's public controller. No private
+parent memory inspection or extra environment-probe terminal was used.
+
+### Native observations supporting Automated Evidence 1–3
+
+One fresh normal Pi/Paseo session was created:
+
+- Paseo agent: `9447bb53-bb79-4328-aca5-5aa6ca2706a2`.
+- Native Pi session: `01a130c0-999a-7203-826e-4c7868e91703`.
+- Workspace: `wks_c96f80b0e92d9914`; canonical change cwd/branch and candidate
+  checkpoint matched the inspected source.
+- Requested and reported model: openai-codex/gpt-6.1-sol; reasoning low;
+  reported mode default. No pending permissions or provider error was observed.
+- Native actionSourceIdentity:
+  `65c34b5136a3dc8c379561da46f73d456ceb8fc1eea2fb418069993d769139a7`, matching
+  the delivered source and the pre-model and tool-call records.
+
+The first native Bash call established OPERATE and recorded the determination.
+Its actual toolCallId was
+`call_fba51a55fc0f471fa05f223a41cab551|fc_0da0b99b46fa278e016accfe236b848190acf4240540e8aae1`.
+Native recording was true, with the same session/tool-call/source binding in
+the action and tool result. Reported durability remained unknown. The actual
+native JSONL contained the matching record when read; this does not turn the
+wrapper's general disk-durability field into a guarantee.
+
+This combined confirmation/marker command returned only the existing
+confirmation rendering. Neither that call nor the model's summary was promoted
+to marker/version proof. The parent finished the same prepared session with one
+ordinary output-observation call, preserving settings, model and guardrails and
+without replaying confirmation. This followed the plan's existing separate
+confirmation/ordinary-output apparatus rather than changing production behavior
+or adding a trace hook. There was exactly one fresh session, two authored turns
+and two Bash calls; the first prompt's narrower one-call limit is recorded here
+rather than presenting the result as one call.
+
+The ordinary call's actual toolCallId was
+`call_b3c42b0c917d4e32be571d409685dd9e|fc_0da0b99b46fa278e016accffbfbbbc81908ebeba0ca53b8c40`.
+Its native, non-error text result was:
+
+```text
+OSGK_CONFIGURED_BASH_A2A498D3
+BASH=/usr/bin/bash
+1.8.0
+0
+default
+```
+
+The 0 is the Windows lookup status inside the Bash child, scoped as explained
+above; default is the agent-directory override result. The marker and OpenSpec
+version are actual tool output, not requested text or an SDK comparison. Bare
+openspec ran through the unchanged qualified guard and project-selected runtime;
+no PATH prelude was added to either Bash command. Existing automatic pre-model
+Governance and subsequent continuation records were present at the same source.
+
+Both tools reported isError=false. Each turn's assistant outcomes were toolUse
+then stop, with errorMessage=null. Creation and follow-up CLI processes exited
+0; the daemon reports the same actor idle. The Pi RPC process was retained as
+an idle test session, so no unobserved subprocess exit code is asserted. The
+normal source and native correlation establish actual loading for this route;
+the Linux SDK results continue to establish only their represented mechanics.
+
+### Restoration, retained evidence and limits
+
+Project settings restored byte-for-byte: SHA-256
+`ca4bac1f3f4d90bc4c31a73025466f2c5d11841335afcd118295c68ecb270123`.
+Trust restored byte-for-byte: SHA-256
+`ea15b71f6e7047b490f0fe6c4418e085027fd6c359334307424dc9bca96d13ae`.
+Global settings remained unchanged at SHA-256
+`f2db6865864efd4a0177e96be48a08cd370ed184c296d2034d8a54a580683162`.
+Windows Git is clean, including untracked paths, at the approved candidate;
+no project Git-package cache was created. No host dependency installation,
+runtime upgrade, consumer patch or global/provider configuration change occurred.
+The owned inspection terminal was closed successfully. The workspace, native
+history and test evidence remain preserved; no agent/workspace/change archive
+or deletion was performed. The restored legacy configuration and the idle
+session's cached settings/trust are not qualified for further startup or calls.
+
+Verified native-history basename:
+`2026-10-12T15-34-51-035Z_01a130c0-999a-7203-826e-4c7868e91703.jsonl`;
+observed final SHA-256:
+`c5f085b3637a53f9a8b64e84481cafb2558701451a25899ce1e47ec7afece4b5`.
+The current test's placement, source, settings, native-observation and restoration
+receipts are retained in the laptop Temp directory `osgk-shell-path-YkhRmG`.
+Only sanitized observations and identifiers are preserved in Git. Historical
+laptop hashes in research.md remain unverified; none was used as corrected proof.
+
+### Execution completion and review handoff
+
+Completed delivery labels are 1.1, 2.1, 2.2, 3.1, 3.2, 4.1 and 4.2. Automated
+Evidence 1–4 is supported within the recorded Linux SDK and qualified Windows
+conditions, including the deliberate OSGK load-error policy. Reuse the prior
+86/86 runtime and 26/26 adapter checks: their source/tests and covered assumptions
+did not change during host testing. No blanket release suite or new test group
+is warranted. Human Acceptance 1–2 remains pending for Review and the owning
+acceptance route; these execution observations do not decide owner satisfaction.
+
+The final mutation packet covers exactly the delivered extension, runtime test,
+package README, testing-guide row, tasks.md and evidence.md relative to stable
+reviewed-plan checkpoint `3b833e43d3ae2108915f65c239ec69e0b744c270`.
+Original source lineage base remains `4d04d88a2291ddfd5a68d9c8fa5b2339336ce967`;
+relied-upon execution checkpoints a2a498d3 and dd158096 are preserved. The current
+run changes only tasks.md and evidence.md. Accepted specs, planning meaning,
+protocol, runtime pins, inventory and roadmaps are unchanged. Strict validation,
+delta-owner applicability, links, exact scope and whitespace checks precede one
+local `execute:` successor, message `execute: complete configured Pi Bash native evidence`.
+The committed result then enters Change Review Preflight automatically; Execute
+does not choose review coverage, select a reviewer or decide stability.
+
+Writing reconciliation: the completion summary, native proof and handoff were
+rewritten to distinguish actual output from requested commands, Pi launch input
+from Bash-child lookup, and observed file persistence from unknown general
+durability. The source-chain/controlled-input qualification and its lack of a
+separate parent-memory read are explicit. The two-call method correction, exact
+restoration, remaining acceptance and owning Review route were retained. No
+protected planning meaning or unresolved editorial ambiguity was introduced.
