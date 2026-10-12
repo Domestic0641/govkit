@@ -1,0 +1,8 @@
+{
+  "processCreated": "/Date(1791715218752)/",
+  "parentCreated": "/Date(1791715218495)/",
+  "reloadRecorded": "/Date(1791738837920)/",
+  "processId": 16392,
+  "parentId": 32856,
+  "command": "\"C:\\Users\\millard1\\AppData\\Local\\Programs\\node\\\\node.exe\"   \"C:\\Users\\millard1\\AppData\\Local\\Programs\\node\\\\node_modules\\@earendil-works\\pi-coding-agent\\dist\\bundle\\cli.js\" --mode rpc --model openai-codex/gpt-6.1-sol --thinking low --extension C:\\Users\\millard1\\AppData\\Local\\Temp\\paseo-pi-extension-Xn0EGI\\paseo-integration.mjs"
+}

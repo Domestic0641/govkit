@@ -1,0 +1,26 @@
+{
+  "root": "C:/Dev/osgk-task-7-2-1a6f4eed",
+  "rootAbsent": true,
+  "preparedWorktree": "C:\\Users\\millard1\\AppData\\Local\\Temp\\osgk-install-sCUJax",
+  "preparedWorktreeRemoved": true,
+  "restoredIntegrationRemoved": true,
+  "testAgentsArchived": [
+    "2397d67a-5d75-42f0-a769-f6ac6decafa8",
+    "9b98c413-03a3-475d-ab8a-dfa3fa958c32",
+    "6b2c87ad-cf8d-4f2b-81f9-ff1bc849c494"
+  ],
+  "testWorkspaceArchived": "wks_0dbf29548096a040",
+  "postHashes": {
+    "C:/Users/millard1/.pi/agent/settings.json": "1a84bd64217abc6c9842249742ddb40990526d309a93013955c096e92a38bf91",
+    "C:/Users/millard1/.pi/agent/auth.json": "25c26e1ab5118b352c1ba8a479c6639793c3fb320fb529e7f471d4b720d026ab",
+    "C:/Users/millard1/.pi/agent/trust.json": "96f27f72092f52ec5505c04db9385f2c3e7fc149dfd41a1f6e1a6e9684aa535f",
+    "C:/Users/millard1/.paseo/config.json": "d9c6ad358f5024337b8e584880d4d027476c658d2d23cbe5bacbc26926b9f7ed",
+    "C:\\Users\\millard1\\.paseo\\worktrees\\2mjvnuxd\\project-scoped-version-pinned-pi-extension/.pi/settings.json": "ca4bac1f3f4d90bc4c31a73025466f2c5d11841335afcd118295c68ecb270123"
+  },
+  "ownerStatePreserved": true,
+  "parentRequests": 12,
+  "reviewerCalls": 1,
+  "elapsedSeconds": 797.26,
+  "preExistingProcessPreserved": 16392,
+  "residue": "Archived Paseo workspace and agent history retained. Global legacy selection and pre-existing sessions unchanged."
+}

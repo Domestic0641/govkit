@@ -1,6 +1,6 @@
 {
   "packages": [{"source": "git:github.com/Domestic0641/openspec-governance-kit@v1.12.1", "autoload": false, "extensions": ["-.openspec-kit/pi/package/extensions/index.ts"]}],
-  "extensions": ["../.openspec-kit/pi/package/extensions/index.ts"],
+  "extensions": [],
   "defaultProvider": "openai-codex",
   "defaultModel": "gpt-6.1-sol",
   "defaultThinkingLevel": "low",

@@ -1,8 +1,9 @@
 import { realpath } from 'node:fs/promises';
+import { isSupportedPiVersion } from '../pi-version.mjs';
 import { isAbsoluteIdentity } from './paths.mjs';
 
 export const CONTEXT_LIMIT = 64 * 1024;
-export const PI_VERSION = '0.84.4';
+export { MINIMUM_PI_VERSION } from '../pi-version.mjs';
 const text = value => typeof value === 'string' && value.length > 0;
 export async function nativeContext(root, env = process.env) {
   const unavailable = reason => ({ verified: false, reason, forceFreshContext: true, history: null });
@@ -15,7 +16,7 @@ export async function nativeContext(root, env = process.env) {
     const correlation = preModel ? ['origin','deliveryId'] : ['toolCallId'];
     const required = [...correlation, 'schema','piVersion','sessionId','sessionFile','headerId','cwd','leafId','ancestors','eventReason','forceFreshContext','history','paseoAgent'];
     if (Object.keys(context).some(k => !required.includes(k)) || required.some(k => !Object.hasOwn(context,k))
-      || context.schema !== 'osgk-pi-action-context/v1' || context.piVersion !== PI_VERSION
+      || context.schema !== 'osgk-pi-action-context/v1' || !isSupportedPiVersion(context.piVersion)
       || ['sessionId','headerId','cwd','eventReason',preModel?'deliveryId':'toolCallId'].some(k => !text(context[k]))
       || context.headerId !== context.sessionId || context.sessionFile !== null && !isAbsoluteIdentity(context.sessionFile)
       || context.leafId !== null && !text(context.leafId) || !Array.isArray(context.ancestors)

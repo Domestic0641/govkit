@@ -8,6 +8,8 @@ import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { BEGIN_MARKER, COMPATIBILITY_SCHEMA, END_MARKER, MANIFEST_SCHEMA, REPOSITORY, sha256, validateReleaseManifest } from '../.openspec-kit/bin/osgk-updater.mjs';
 
+import { MINIMUM_PI_VERSION } from '../.openspec-kit/lib/pi-version.mjs';
+
 export const SUPPORTED_COMPATIBILITY_TAGS = [
   'v0.3.0', 'v0.4.0', 'v0.5.0', 'v1.0.0', 'v1.0.1', 'v1.1.0', 'v1.2.0', 'v1.3.0', 'v1.4.0',
   'v1.5.0', 'v1.5.1', 'v1.5.2', 'v1.5.3', 'v1.5.4', 'v1.6.0', 'v1.6.1', 'v1.6.2', 'v1.7.0',
@@ -29,7 +31,7 @@ function run(root, args, allowFailure = false) {
 function text(root, args) { return run(root, args).stdout.toString('utf8').trim(); }
 function blob(root, commit, path) { return run(root, ['show', `${commit}:${path}`]).stdout; }
 
-const PI_SURFACES = ['package.json', '.openspec-kit/pi/package/extensions'];
+const PI_SURFACES = ['package.json', '.pi/extensions/osgk.ts', '.openspec-kit/pi/package/extensions', '.openspec-kit/config/pi-isolated-review-protocol.json', '.openspec-kit/lib/pi-bundled-source.mjs', '.openspec-kit/lib/pi-version.mjs'];
 const PROTOCOL_PATH = '.openspec-kit/config/pi-isolated-review-protocol.json';
 
 function validatePredecessorIdentity(root, predecessorTag, predecessorCommit) {
@@ -46,25 +48,36 @@ export function validatePiReleaseBinding(root, { predecessorTag, predecessorComm
   if (!/^v\d+\.\d+\.\d+$/u.test(candidateTag ?? '')) throw coded('release-tag-required');
   validatePredecessorIdentity(root, predecessorTag, predecessorCommit);
   const changed = text(root, ['diff', '--name-only', predecessorCommit, sourceCommit, '--', ...PI_SURFACES]).split(/\r?\n/u).filter(Boolean);
-  if (!changed.length) return { changed: false, candidateTag, predecessorTag, predecessorCommit };
-  const protocol = JSON.parse(blob(root, sourceCommit, PROTOCOL_PATH).toString('utf8'));
-  const extension = blob(root, sourceCommit, '.openspec-kit/pi/package/extensions/index.ts').toString('utf8');
-  const selfTag = /const PLUGIN_TAG = "(v\d+\.\d+\.\d+)";/u.exec(extension)?.[1];
-  if (protocol?.plugin?.tag !== selfTag) {
-    throw coded('pi-release-binding-mismatch', { candidateTag, predecessorTag, predecessorCommit, protocolTag: protocol?.plugin?.tag, selfTag });
+  const required = ['.pi/extensions/osgk.ts', PROTOCOL_PATH, '.openspec-kit/pi/package/extensions/index.ts', '.openspec-kit/lib/pi-bundled-source.mjs', '.openspec-kit/lib/pi-version.mjs'];
+  for (const path of required) {
+    if (run(root, ['cat-file', '-e', `${sourceCommit}:${path}`], true).status !== 0) throw coded('pi-release-binding-mismatch', { path });
   }
-  return { changed: true, candidateTag, predecessorTag, predecessorCommit, recommendedInstallSpec: `${protocol?.plugin?.source}@${candidateTag}` };
+  validateBundledContract(JSON.parse(blob(root, sourceCommit, PROTOCOL_PATH)), blob(root, sourceCommit, required[0]).toString('utf8'), blob(root, sourceCommit, required[2]).toString('utf8'), blob(root, sourceCommit, required[4]).toString('utf8'));
+  return { changed: Boolean(changed.length), candidateTag, predecessorTag, predecessorCommit, entry: required[0], source: required[2] };
 }
 
-export async function preparePiReleaseRecommendation(manifest, staging, binding) {
-  if (!binding?.changed) return manifest;
-  const entry = manifest.managedFiles.find(({ source }) => source === PROTOCOL_PATH);
-  if (!entry) throw coded('release-source-entry-invalid', { path: PROTOCOL_PATH });
-  const staged = JSON.parse(await readFile(resolve(staging, PROTOCOL_PATH), 'utf8'));
-  staged.plugin.installSpec = binding.recommendedInstallSpec;
-  const prepared = Buffer.from(`${JSON.stringify(staged, null, 2)}\n`, 'utf8');
-  await writeFile(resolve(staging, PROTOCOL_PATH), prepared);
-  entry.sha256 = sha256(prepared);
+function validateBundledContract(protocol, entry, extension, versionGuard) {
+  if (protocol?.schema !== 'osgk-pi-isolated-review-protocol/v4' || protocol.contractRevision !== 'osgk-bundled-review-v4'
+    || protocol.minimumPiVersion !== MINIMUM_PI_VERSION || protocol.piVersion !== undefined || protocol.provider !== 'openai-codex' || JSON.stringify(protocol.profiles) !== JSON.stringify(['stage-1-reviewer'])
+    || protocol.extension?.entry !== '.pi/extensions/osgk.ts' || protocol.extension?.source !== '.openspec-kit/pi/package/extensions/index.ts'
+    || !versionGuard.includes(`export const MINIMUM_PI_VERSION = '${protocol.minimumPiVersion}';`)
+    || protocol.plugin !== undefined || entry.replaceAll('\r\n', '\n') !== 'export { default } from "../../.openspec-kit/pi/package/extensions/index.ts";\n'
+    || !extension.includes(`const PROTOCOL_SCHEMA = "${protocol.schema}";`) || !extension.includes(`const PROTOCOL_REVISION = "${protocol.contractRevision}";`)) {
+    throw coded('pi-release-binding-mismatch');
+  }
+}
+
+export async function validateBundledPiAsset(manifest, staging) {
+  const paths = ['.pi/extensions/osgk.ts', PROTOCOL_PATH, '.openspec-kit/pi/package/extensions/index.ts', '.openspec-kit/lib/pi-bundled-source.mjs', '.openspec-kit/lib/pi-version.mjs'];
+  const bytes = [];
+  for (const path of paths) {
+    const entry = manifest.managedFiles.find(({ source, path: target }) => source === path && target === path);
+    if (!entry) throw coded('release-source-entry-invalid', { path });
+    const value = await readFile(resolve(staging, path));
+    if (sha256(value) !== entry.sha256) throw coded('release-source-entry-invalid', { path });
+    bytes.push(value.toString('utf8'));
+  }
+  validateBundledContract(JSON.parse(bytes[1]), bytes[0], bytes[2], bytes[4]);
   return manifest;
 }
 
@@ -142,8 +155,8 @@ export function supportedCompatibilityCatalog(root) {
 export async function currentReleaseManifest(root, { tag, sourceCommit } = {}) {
   const commit = sourceCommit ?? text(root, ['rev-parse', 'HEAD']);
   const declaration = blob(root, commit, '.openspec-kit/distribution.txt').toString('utf8').trim().split(/\r?\n/u);
-  if (declaration.join('\n') !== '.openspec-kit/\n.agents/skills/osgk-*/\nosgk\nosgk.cmd') throw coded('distribution-declaration-unsupported');
-  const entries = treeEntries(root, commit).filter(({ path }) => (path.startsWith('.openspec-kit/') || /^\.agents\/skills\/osgk-[^/]+\//u.test(path) || path === 'osgk' || path === 'osgk.cmd') && path !== '.openspec-kit/install-state.json').sort((a, b) => a.path.localeCompare(b.path, 'en'));
+  if (declaration.join('\n') !== '.openspec-kit/\n.agents/skills/osgk-*/\nosgk\nosgk.cmd\n.pi/extensions/osgk.ts') throw coded('distribution-declaration-unsupported');
+  const entries = treeEntries(root, commit).filter(({ path }) => (path.startsWith('.openspec-kit/') || /^\.agents\/skills\/osgk-[^/]+\//u.test(path) || path === 'osgk' || path === 'osgk.cmd' || path === '.pi/extensions/osgk.ts') && path !== '.openspec-kit/install-state.json').sort((a, b) => a.path.localeCompare(b.path, 'en'));
   const blobs = batchBlobs(root, entries);
   const managedFiles = entries.map(({ path, object, mode }) => {
     if (!['100644', '100755'].includes(mode)) throw coded('unsupported-source-entry', { commit, path, mode });
@@ -179,17 +192,23 @@ async function archivePaths(root, directory = '') {
   return paths;
 }
 
+export function tarOwnershipArguments(version) {
+  if (/^tar \(GNU tar\) /mu.test(version)) return ['--owner=0', '--group=0', '--numeric-owner'];
+  if (/^bsdtar \d/mu.test(version)) return ['--uid', '0', '--gid', '0', '--uname', 'root', '--gname', 'root'];
+  throw coded('tar-implementation-unsupported');
+}
+
 export async function buildReleaseBundle(root, output, { tag, sourceCommit, predecessorTag, predecessorCommit } = {}) {
   if (!/^v\d+\.\d+\.\d+$/u.test(tag ?? '')) throw coded('release-tag-required');
   const commit = sourceCommit ?? text(root, ['rev-parse', 'HEAD']);
-  const binding = validatePiReleaseBinding(root, { candidateTag: tag, sourceCommit: commit, predecessorTag, predecessorCommit });
-  const dirty = run(root, ['status', '--porcelain=v1', '--', '.openspec-kit', '.agents/skills/osgk-*', 'osgk', 'osgk.cmd']).stdout.toString('utf8').trim();
+  validatePiReleaseBinding(root, { candidateTag: tag, sourceCommit: commit, predecessorTag, predecessorCommit });
+  const dirty = run(root, ['status', '--porcelain=v1', '--', '.openspec-kit', '.agents/skills/osgk-*', 'osgk', 'osgk.cmd', '.pi/extensions/osgk.ts']).stdout.toString('utf8').trim();
   if (dirty) throw coded('release-source-dirty');
   const staging = await mkdtemp(join(tmpdir(), 'osgk-release-staging-'));
   try {
     const manifest = await currentReleaseManifest(root, { tag, sourceCommit: commit });
     for (const entry of manifest.managedFiles) await copyCommittedPath(root, commit, staging, entry.source);
-    await preparePiReleaseRecommendation(manifest, staging, binding);
+    await validateBundledPiAsset(manifest, staging);
     const catalog = supportedCompatibilityCatalog(root);
     for (const item of catalog.manifests) {
       const path = resolve(staging, `.openspec-kit/compatibility/${item.sourceCommit}.json`);
@@ -200,13 +219,16 @@ export async function buildReleaseBundle(root, output, { tag, sourceCommit, pred
     await mkdir(dirname(resolve(output)), { recursive: true });
     const version = spawnSync('tar', ['--version'], { encoding: 'utf8' });
     if (version.error || version.status !== 0) throw coded('bundle-tar-unavailable', { status: version.status, errorCode: version.error?.code });
-    const gnu = version.stdout.includes('GNU tar');
-    const ownership = gnu || process.platform !== 'win32'
-      ? ['--owner=0', '--group=0', '--numeric-owner']
-      : ['--uid', '0', '--gid', '0', '--uname', 'root', '--gname', 'root'];
+    const ownership = tarOwnershipArguments(version.stdout);
     const uncompressed = resolve(staging, '.bundle.tar');
-    const tar = spawnSync('tar', [...(gnu ? ['--force-local'] : []), '--format=ustar', '--mtime=1970-01-01', ...ownership, '-cf', uncompressed, '-C', staging, ...await archivePaths(staging)], { encoding: 'utf8' });
-    if (tar.status !== 0) throw coded('bundle-build-failed', { stderr: tar.stderr.trim() });
+    const args = ['--format=ustar', '--mtime=1970-01-01 UTC', ...ownership, '-cf', uncompressed, '-C', staging, ...await archivePaths(staging)];
+    // GNU tar treats a Windows drive colon as a remote archive unless told otherwise.
+    if (process.platform === 'win32' && ownership.includes('--numeric-owner')) {
+      args.unshift('--force-local');
+      for (let index = 0; index < args.length; index++) args[index] = args[index].replaceAll('\\', '/');
+    }
+    const tar = spawnSync('tar', args, { encoding: 'utf8' });
+    if (tar.status !== 0) throw coded('bundle-build-failed', { stderr: tar.stderr?.trim(), cause: tar.error?.code });
     await writeFile(resolve(output), gzipSync(await readFile(uncompressed), { level: 9, mtime: 0 }));
     return { output: resolve(output), bundleSha256: sha256(await readFile(resolve(output))), manifestSha256: sha256(Buffer.from(`${JSON.stringify(manifest, null, 2)}\n`, 'utf8')), manifest, compatibilityCount: catalog.manifests.length };
   } finally { await rm(staging, { recursive: true, force: true }); }

@@ -17,8 +17,8 @@ The Kit uses Git and OpenSpec to maintain project records and governed changes.
 - A Git repository with a committed baseline and an identifiable GitHub remote.
 
 **For automatic Governance guidance in Pi:**
-- The compatible Pi runtime (currently qualified against Pi 0.84.4).
-- The separately installed and loaded OSGK Pi extension.
+- Stable Pi 0.84.4 or newer with compatible required integration interfaces.
+- The project-bundled OSGK Pi extension, actually loaded from the intended Kit.
 - Project trust, a compatible project protocol and successful qualification of the actual session environment.
 
 The documented automatic-delivery qualification uses Pi through Paseo 0.8.0. Paseo is a workspace manager, not a universal prerequisite for installing or using OSGK's project files. Standalone Pi automatic delivery has not been independently qualified by the evidence at the inspected checkpoint.
@@ -45,12 +45,17 @@ You do not need to learn the internal action commands before requesting work.
 
 ## Install, upgrade or maintain
 
-- [Install or upgrade OSGK](docs/install-or-upgrade.md) — check prerequisites, install or upgrade the Kit and configure the Pi extension.
-- [OpenSpec runtime journey](docs/openspec-integration.md#shared-runtime-preparation-and-invocation) — inspect the project's contract, separately prepare shared packages, use the bounded Pi Bash or explicit maintenance route, and recover safely. Current legacy projects retain global 1.8.0; candidate presence is not activation. Only runtime source/metadata ship, never installed package trees or host receipts.
-- [Pi extension](pi/package/README.md) — understand automatic Governance delivery, isolated Stage 1 reviews, web tools and progress guidance.
+- [Pi integration: agent qualification and legacy transition](docs/pi-integration-agent.md)
+- [Install or upgrade OSGK](docs/install-or-upgrade.md) — check prerequisites, install or upgrade the Kit and start Pi in the project.
+- [Pi extension](pi/package/README.md) — understand automatic Governance delivery, web-free isolated Stage 1 reviews and progress guidance.
+- [OpenSpec runtime journey](docs/openspec-integration.md#shared-runtime-preparation-and-invocation) — prepare the project-selected OpenSpec version, use the supported invocation route and recover from refusal. Older projects retain global 1.8.0; preparation and activation require separate authority.
 - [Governed Git branches and worktrees](docs/governed-git-lineage.md) — understand change placement, workspace handoffs, publication and recovery.
 
-Installing the Kit into a project and installing the Pi extension are different operations. Installing either does not automatically authorize project work, trust changes, activation or publication.
+Kit installation supplies the local Pi entry and compatible implementation.
+It does not prove loading or automatically authorize project work, trust
+changes, session replacement or publication. Legacy separately installed OSGK
+selections need the controlled transition in the agent integration runbook. Optional
+web tooling remains independently selected and project-owned.
 
 ## Technical references
 

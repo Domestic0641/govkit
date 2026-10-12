@@ -1,0 +1,44 @@
+{
+  "agent": {
+    "packages": [],
+    "extensions": [
+      "/tmp/osgk-three-host-linux-06b85ca9/scripts/observer.ts"
+    ],
+    "skills": [],
+    "prompts": [],
+    "themes": [],
+    "retry": {
+      "enabled": false,
+      "provider": {
+        "maxRetries": 0,
+        "timeoutMs": 120000
+      }
+    },
+    "compaction": {
+      "enabled": false
+    }
+  },
+  "project": {
+    "packages": [],
+    "extensions": [],
+    "defaultProvider": "openai-codex",
+    "defaultModel": "gpt-6.1-sol",
+    "defaultThinkingLevel": "low",
+    "defaultTools": [
+      "read",
+      "bash"
+    ],
+    "retry": {
+      "enabled": false,
+      "provider": {
+        "maxRetries": 0,
+        "timeoutMs": 120000
+      }
+    },
+    "compaction": {
+      "enabled": false
+    },
+    "fixturePreservationMarker": "linux-7.1-corrected"
+  },
+  "parentSelectionsPreserved": true
+}

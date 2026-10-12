@@ -1,0 +1,11 @@
+{
+  "sanitization": "Exclude authentication/catalogue files and thinking/secret content; text command captures normalized from Windows UTF-16 to UTF-8; retain native identities/source paths and reasoning settings.",
+  "compressed": [
+    {
+      "capture": "paseo-integration.mjs.gz",
+      "originalBytes": 5042,
+      "originalSha256": "6c56919fba9427121e0c8abc2e4b8e3440dfd663de50c0b253da941cc0349f07",
+      "bytePreservingCompression": true
+    }
+  ]
+}

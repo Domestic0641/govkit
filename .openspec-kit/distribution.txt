@@ -2,3 +2,4 @@
 .agents/skills/osgk-*/
 osgk
 osgk.cmd
+.pi/extensions/osgk.ts

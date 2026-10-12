@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import cp from 'node:child_process';
+const root='C:/Users/pbimillard1/Dev/temp/osgk-task-7-3-ee006c39/fresh';
+const [capture,...args]=process.argv.slice(2);
+const cmd=path.join(process.env.USERPROFILE,'AppData/Local/Programs/Paseo/resources/bin/paseo.cmd');
+const r=cp.spawnSync(process.env.ComSpec??'cmd.exe',['/d','/s','/v:off','/c',`""${cmd}" ${args.map(x=>`"${x.replaceAll('"','""')}"`).join(' ')}"`],{encoding:'utf8',windowsVerbatimArguments:true,timeout:180000});
+if(capture!=='-')fs.writeFileSync(root+'/captures/'+capture,r.stdout);
+console.log(r.stdout);if(r.stderr)console.error(r.stderr);
+if(r.status!==0)process.exitCode=1;

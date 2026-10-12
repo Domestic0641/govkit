@@ -1,0 +1,1844 @@
+{
+  "successfulSessionId": "01a12bf5-0a0c-7699-9b3a-1b6a117105e2",
+  "totalParentRequests": 12,
+  "successfulSessionRequests": [
+    {
+      "time": 1791738842249,
+      "model": {
+        "id": "gpt-6.1-sol",
+        "provider": "openai-codex"
+      }
+    },
+    {
+      "time": 1791738847963,
+      "model": {
+        "id": "gpt-6.1-sol",
+        "provider": "openai-codex"
+      }
+    },
+    {
+      "time": 1791738850571,
+      "model": {
+        "id": "gpt-6.1-sol",
+        "provider": "openai-codex"
+      }
+    },
+    {
+      "time": 1791738865185,
+      "model": {
+        "id": "gpt-6.1-sol",
+        "provider": "openai-codex"
+      }
+    },
+    {
+      "time": 1791738882008,
+      "model": {
+        "id": "gpt-6.1-sol",
+        "provider": "openai-codex"
+      }
+    },
+    {
+      "time": 1791738893024,
+      "model": {
+        "id": "gpt-6.1-sol",
+        "provider": "openai-codex"
+      }
+    }
+  ],
+  "sessionStarts": [
+    {
+      "time": 1791738706738,
+      "cwd": "C:\\Users\\millard1\\.paseo\\worktrees\\2mjvnuxd\\project-scoped-version-pinned-pi-extension",
+      "sessionId": "01a12bf2-fa7c-775e-9e8a-04be7157cfb3",
+      "sessionFile": "C:\\Dev\\osgk-task-7-2-1a6f4eed\\agent\\sessions\\--C--Users-millard1-.paseo-worktrees-2mjvnuxd-project-scoped-version-pinned-pi-extension--\\2026-10-11T17-11-46-557Z_01a12bf2-fa7c-775e-9e8a-04be7157cfb3.jsonl",
+      "model": {
+        "id": "gpt-6.1-sol",
+        "provider": "openai-codex"
+      },
+      "activeTools": [
+        "read",
+        "bash"
+      ],
+      "allTools": [
+        {
+          "name": "read",
+          "description": "Read the contents of a file. Supports text files and images (jpg, png, gif, webp, bmp). Images are sent as attachments. For text files, output is truncated to 2000 lines or 50KB (whichever is hit first). Use offset/limit for large files. When you need the full file, continue with offset until complete.",
+          "parameters": {
+            "type": "object",
+            "required": [
+              "path"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "Path to the file to read (relative or absolute)"
+              },
+              "offset": {
+                "type": "number",
+                "description": "Line number to start reading from (1-indexed)"
+              },
+              "limit": {
+                "type": "number",
+                "description": "Maximum number of lines to read"
+              }
+            }
+          },
+          "promptGuidelines": [
+            "Use read to examine files instead of cat or sed."
+          ],
+          "sourceInfo": {
+            "path": "<builtin:read>",
+            "source": "builtin",
+            "scope": "temporary",
+            "origin": "top-level"
+          }
+        },
+        {
+          "name": "bash",
+          "description": "Execute a bash command in the current working directory. Returns stdout and stderr. Output is truncated to last 2000 lines or 50KB (whichever is hit first). If truncated, full output is saved to a temp file. Optionally provide a timeout in seconds.",
+          "parameters": {
+            "type": "object",
+            "required": [
+              "command"
+            ],
+            "properties": {
+              "command": {
+                "type": "string",
+                "description": "Shell command to execute"
+              },
+              "timeout": {
+                "type": "number",
+                "description": "Timeout in seconds (optional, no default timeout)"
+              }
+            }
+          },
+          "promptGuidelines": [
+            "You can inspect PI_* environment variables for current model and session details."
+          ],
+          "sourceInfo": {
+            "path": "<builtin:bash>",
+            "source": "builtin",
+            "scope": "temporary",
+            "origin": "top-level"
+          }
+        },
+        {
+          "name": "powershell",
+          "description": "Execute a PowerShell command in the current working directory. Returns stdout and stderr. Output is truncated to last 2000 lines or 50KB (whichever is hit first). If truncated, full output is saved to a temp file. Optionally provide a timeout in seconds.",
+          "parameters": {
+            "type": "object",
+            "required": [
+              "command"
+            ],
+            "properties": {
+              "command": {
+                "type": "string",
+                "description": "Shell command to execute"
+              },
+              "timeout": {
+                "type": "number",
+                "description": "Timeout in seconds (optional, no default timeout)"
+              }
+            }
+          },
+          "promptGuidelines": [
+            "You can inspect PI_* environment variables for current model and session details."
+          ],
+          "sourceInfo": {
+            "path": "<builtin:powershell>",
+            "source": "builtin",
+            "scope": "temporary",
+            "origin": "top-level"
+          }
+        },
+        {
+          "name": "edit",
+          "description": "Edit a single file using exact text replacement. Every edits[].oldText must match a unique, non-overlapping region of the original file. If two changes affect the same block or nearby lines, merge them into one edit instead of emitting overlapping edits. Do not include large unchanged regions just to connect distant changes.",
+          "parameters": {
+            "type": "object",
+            "required": [
+              "path",
+              "edits"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "Path to the file to edit (relative or absolute)"
+              },
+              "edits": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "oldText",
+                    "newText"
+                  ],
+                  "properties": {
+                    "oldText": {
+                      "type": "string",
+                      "description": "Exact text for one targeted replacement. It must be unique in the original file and must not overlap with any other edits[].oldText in the same call."
+                    },
+                    "newText": {
+                      "type": "string",
+                      "description": "Replacement text for this targeted edit."
+                    }
+                  }
+                },
+                "description": "One or more targeted replacements. Each edit is matched against the original file, not incrementally. Do not include overlapping or nested edits. If two changes touch the same block or nearby lines, merge them into one edit instead."
+              }
+            }
+          },
+          "promptGuidelines": [
+            "Use edit for precise changes (edits[].oldText must match exactly)",
+            "When changing multiple separate locations in one file, use one edit call with multiple entries in edits[] instead of multiple edit calls",
+            "Each edits[].oldText is matched against the original file, not after earlier edits are applied. Do not emit overlapping or nested edits. Merge nearby changes into one edit.",
+            "Keep edits[].oldText as small as possible while still being unique in the file. Do not pad with large unchanged regions."
+          ],
+          "sourceInfo": {
+            "path": "<builtin:edit>",
+            "source": "builtin",
+            "scope": "temporary",
+            "origin": "top-level"
+          }
+        },
+        {
+          "name": "write",
+          "description": "Write content to a file. Creates the file if it doesn't exist, overwrites if it does. Automatically creates parent directories.",
+          "parameters": {
+            "type": "object",
+            "required": [
+              "path",
+              "content"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "Path to the file to write (relative or absolute)"
+              },
+              "content": {
+                "type": "string",
+                "description": "Content to write to the file"
+              }
+            }
+          },
+          "promptGuidelines": [
+            "Use write only for new files or complete rewrites."
+          ],
+          "sourceInfo": {
+            "path": "<builtin:write>",
+            "source": "builtin",
+            "scope": "temporary",
+            "origin": "top-level"
+          }
+        },
+        {
+          "name": "grep",
+          "description": "Search file contents for a pattern. Returns matching lines with file paths and line numbers. Respects .gitignore. Output is truncated to 100 matches or 50KB (whichever is hit first). Long lines are truncated to 500 chars.",
+          "parameters": {
+            "type": "object",
+            "required": [
+              "pattern"
+            ],
+            "properties": {
+              "pattern": {
+                "type": "string",
+                "description": "Search pattern (regex or literal string)"
+              },
+              "path": {
+                "type": "string",
+                "description": "Directory or file to search (default: current directory)"
+              },
+              "glob": {
+                "type": "string",
+                "description": "Filter files by glob pattern, e.g. '*.ts' or '**/*.spec.ts'"
+              },
+              "ignoreCase": {
+                "type": "boolean",
+                "description": "Case-insensitive search (default: false)"
+              },
+              "literal": {
+                "type": "boolean",
+                "description": "Treat pattern as literal string instead of regex (default: false)"
+              },
+              "context": {
+                "type": "number",
+                "description": "Number of lines to show before and after each match (default: 0)"
+              },
+              "limit": {
+                "type": "number",
+                "description": "Maximum number of matches to return (default: 100)"
+              }
+            }
+          },
+          "sourceInfo": {
+            "path": "<builtin:grep>",
+            "source": "builtin",
+            "scope": "temporary",
+            "origin": "top-level"
+          }
+        },
+        {
+          "name": "find",
+          "description": "Search for files by glob pattern. Returns matching file paths relative to the search directory. Respects .gitignore. Output is truncated to 1000 results or 50KB (whichever is hit first).",
+          "parameters": {
+            "type": "object",
+            "required": [
+              "pattern"
+            ],
+            "properties": {
+              "pattern": {
+                "type": "string",
+                "description": "Glob pattern to match files, e.g. '*.ts', '**/*.json', or 'src/**/*.spec.ts'"
+              },
+              "path": {
+                "type": "string",
+                "description": "Directory to search in (default: current directory)"
+              },
+              "limit": {
+                "type": "number",
+                "description": "Maximum number of results (default: 1000)"
+              }
+            }
+          },
+          "sourceInfo": {
+            "path": "<builtin:find>",
+            "source": "builtin",
+            "scope": "temporary",
+            "origin": "top-level"
+          }
+        },
+        {
+          "name": "ls",
+          "description": "List directory contents. Returns entries sorted alphabetically, with '/' suffix for directories. Includes dotfiles. Output is truncated to 500 entries or 50KB (whichever is hit first).",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "Directory to list (default: current directory)"
+              },
+              "limit": {
+                "type": "number",
+                "description": "Maximum number of entries to return (default: 500)"
+              }
+            }
+          },
+          "sourceInfo": {
+            "path": "<builtin:ls>",
+            "source": "builtin",
+            "scope": "temporary",
+            "origin": "top-level"
+          }
+        }
+      ]
+    },
+    {
+      "time": 1791738752430,
+      "cwd": "C:\\Dev\\osgk-task-7-2-1a6f4eed\\project",
+      "sessionId": "01a12bf3-ac5d-7297-85a3-2f1e0aa09fda",
+      "sessionFile": "C:\\Dev\\osgk-task-7-2-1a6f4eed\\agent\\sessions\\--C--Dev-osgk-task-7-2-1a6f4eed-project--\\2026-10-11T17-12-32-093Z_01a12bf3-ac5d-7297-85a3-2f1e0aa09fda.jsonl",
+      "model": {
+        "id": "gpt-6.1-sol",
+        "provider": "openai-codex"
+      },
+      "activeTools": [
+        "read",
+        "bash",
+        "osgk_isolated_review"
+      ],
+      "allTools": [
+        {
+          "name": "read",
+          "description": "Read the contents of a file. Supports text files and images (jpg, png, gif, webp, bmp). Images are sent as attachments. For text files, output is truncated to 2000 lines or 50KB (whichever is hit first). Use offset/limit for large files. When you need the full file, continue with offset until complete.",
+          "parameters": {
+            "type": "object",
+            "required": [
+              "path"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "Path to the file to read (relative or absolute)"
+              },
+              "offset": {
+                "type": "number",
+                "description": "Line number to start reading from (1-indexed)"
+              },
+              "limit": {
+                "type": "number",
+                "description": "Maximum number of lines to read"
+              }
+            }
+          },
+          "promptGuidelines": [
+            "Use read to examine files instead of cat or sed."
+          ],
+          "sourceInfo": {
+            "path": "<builtin:read>",
+            "source": "builtin",
+            "scope": "temporary",
+            "origin": "top-level"
+          }
+        },
+        {
+          "name": "bash",
+          "description": "Execute bash commands through Pi's native bash tool.",
+          "parameters": {
+            "type": "object",
+            "required": [
+              "command"
+            ],
+            "properties": {
+              "command": {
+                "type": "string"
+              },
+              "timeout": {
+                "type": "number"
+              }
+            }
+          },
+          "sourceInfo": {
+            "path": "C:\\Dev\\osgk-task-7-2-1a6f4eed\\project\\.pi\\extensions\\osgk.ts",
+            "source": "auto",
+            "scope": "project",
+            "origin": "top-level",
+            "baseDir": "C:\\Dev\\osgk-task-7-2-1a6f4eed\\project\\.pi"
+          }
+        },
+        {
+          "name": "powershell",
+          "description": "Execute a PowerShell command in the current working directory. Returns stdout and stderr. Output is truncated to last 2000 lines or 50KB (whichever is hit first). If truncated, full output is saved to a temp file. Optionally provide a timeout in seconds.",
+          "parameters": {
+            "type": "object",
+            "required": [
+              "command"
+            ],
+            "properties": {
+              "command": {
+                "type": "string",
+                "description": "Shell command to execute"
+              },
+              "timeout": {
+                "type": "number",
+                "description": "Timeout in seconds (optional, no default timeout)"
+              }
+            }
+          },
+          "promptGuidelines": [
+            "You can inspect PI_* environment variables for current model and session details."
+          ],
+          "sourceInfo": {
+            "path": "<builtin:powershell>",
+            "source": "builtin",
+            "scope": "temporary",
+            "origin": "top-level"
+          }
+        },
+        {
+          "name": "edit",
+          "description": "Edit a single file using exact text replacement. Every edits[].oldText must match a unique, non-overlapping region of the original file. If two changes affect the same block or nearby lines, merge them into one edit instead of emitting overlapping edits. Do not include large unchanged regions just to connect distant changes.",
+          "parameters": {
+            "type": "object",
+            "required": [
+              "path",
+              "edits"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "Path to the file to edit (relative or absolute)"
+              },
+              "edits": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "oldText",
+                    "newText"
+                  ],
+                  "properties": {
+                    "oldText": {
+                      "type": "string",
+                      "description": "Exact text for one targeted replacement. It must be unique in the original file and must not overlap with any other edits[].oldText in the same call."
+                    },
+                    "newText": {
+                      "type": "string",
+                      "description": "Replacement text for this targeted edit."
+                    }
+                  }
+                },
+                "description": "One or more targeted replacements. Each edit is matched against the original file, not incrementally. Do not include overlapping or nested edits. If two changes touch the same block or nearby lines, merge them into one edit instead."
+              }
+            }
+          },
+          "promptGuidelines": [
+            "Use edit for precise changes (edits[].oldText must match exactly)",
+            "When changing multiple separate locations in one file, use one edit call with multiple entries in edits[] instead of multiple edit calls",
+            "Each edits[].oldText is matched against the original file, not after earlier edits are applied. Do not emit overlapping or nested edits. Merge nearby changes into one edit.",
+            "Keep edits[].oldText as small as possible while still being unique in the file. Do not pad with large unchanged regions."
+          ],
+          "sourceInfo": {
+            "path": "<builtin:edit>",
+            "source": "builtin",
+            "scope": "temporary",
+            "origin": "top-level"
+          }
+        },
+        {
+          "name": "write",
+          "description": "Write content to a file. Creates the file if it doesn't exist, overwrites if it does. Automatically creates parent directories.",
+          "parameters": {
+            "type": "object",
+            "required": [
+              "path",
+              "content"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "Path to the file to write (relative or absolute)"
+              },
+              "content": {
+                "type": "string",
+                "description": "Content to write to the file"
+              }
+            }
+          },
+          "promptGuidelines": [
+            "Use write only for new files or complete rewrites."
+          ],
+          "sourceInfo": {
+            "path": "<builtin:write>",
+            "source": "builtin",
+            "scope": "temporary",
+            "origin": "top-level"
+          }
+        },
+        {
+          "name": "grep",
+          "description": "Search file contents for a pattern. Returns matching lines with file paths and line numbers. Respects .gitignore. Output is truncated to 100 matches or 50KB (whichever is hit first). Long lines are truncated to 500 chars.",
+          "parameters": {
+            "type": "object",
+            "required": [
+              "pattern"
+            ],
+            "properties": {
+              "pattern": {
+                "type": "string",
+                "description": "Search pattern (regex or literal string)"
+              },
+              "path": {
+                "type": "string",
+                "description": "Directory or file to search (default: current directory)"
+              },
+              "glob": {
+                "type": "string",
+                "description": "Filter files by glob pattern, e.g. '*.ts' or '**/*.spec.ts'"
+              },
+              "ignoreCase": {
+                "type": "boolean",
+                "description": "Case-insensitive search (default: false)"
+              },
+              "literal": {
+                "type": "boolean",
+                "description": "Treat pattern as literal string instead of regex (default: false)"
+              },
+              "context": {
+                "type": "number",
+                "description": "Number of lines to show before and after each match (default: 0)"
+              },
+              "limit": {
+                "type": "number",
+                "description": "Maximum number of matches to return (default: 100)"
+              }
+            }
+          },
+          "sourceInfo": {
+            "path": "<builtin:grep>",
+            "source": "builtin",
+            "scope": "temporary",
+            "origin": "top-level"
+          }
+        },
+        {
+          "name": "find",
+          "description": "Search for files by glob pattern. Returns matching file paths relative to the search directory. Respects .gitignore. Output is truncated to 1000 results or 50KB (whichever is hit first).",
+          "parameters": {
+            "type": "object",
+            "required": [
+              "pattern"
+            ],
+            "properties": {
+              "pattern": {
+                "type": "string",
+                "description": "Glob pattern to match files, e.g. '*.ts', '**/*.json', or 'src/**/*.spec.ts'"
+              },
+              "path": {
+                "type": "string",
+                "description": "Directory to search in (default: current directory)"
+              },
+              "limit": {
+                "type": "number",
+                "description": "Maximum number of results (default: 1000)"
+              }
+            }
+          },
+          "sourceInfo": {
+            "path": "<builtin:find>",
+            "source": "builtin",
+            "scope": "temporary",
+            "origin": "top-level"
+          }
+        },
+        {
+          "name": "ls",
+          "description": "List directory contents. Returns entries sorted alphabetically, with '/' suffix for directories. Includes dotfiles. Output is truncated to 500 entries or 50KB (whichever is hit first).",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "Directory to list (default: current directory)"
+              },
+              "limit": {
+                "type": "number",
+                "description": "Maximum number of entries to return (default: 500)"
+              }
+            }
+          },
+          "sourceInfo": {
+            "path": "<builtin:ls>",
+            "source": "builtin",
+            "scope": "temporary",
+            "origin": "top-level"
+          }
+        },
+        {
+          "name": "osgk_isolated_review",
+          "description": "Run one frozen OSGK Stage 1 packet in one fresh, read-only, no-session Pi child. Inputs cannot select provider, tools, cwd, sessions, or child count.",
+          "parameters": {
+            "type": "object",
+            "required": [
+              "packet",
+              "profile",
+              "model",
+              "reasoning"
+            ],
+            "properties": {
+              "packet": {
+                "type": "string",
+                "description": "Complete frozen role packet"
+              },
+              "profile": {
+                "type": "string",
+                "const": "stage-1-reviewer"
+              },
+              "model": {
+                "type": "string",
+                "description": "Exact model required by the selected profile"
+              },
+              "reasoning": {
+                "type": "string",
+                "description": "Exact reasoning level required by the selected profile"
+              }
+            }
+          },
+          "sourceInfo": {
+            "path": "C:\\Dev\\osgk-task-7-2-1a6f4eed\\project\\.pi\\extensions\\osgk.ts",
+            "source": "auto",
+            "scope": "project",
+            "origin": "top-level",
+            "baseDir": "C:\\Dev\\osgk-task-7-2-1a6f4eed\\project\\.pi"
+          }
+        }
+      ]
+    },
+    {
+      "time": 1791738841777,
+      "cwd": "C:\\Dev\\osgk-task-7-2-1a6f4eed\\project",
+      "sessionId": "01a12bf5-0a0c-7699-9b3a-1b6a117105e2",
+      "sessionFile": "C:\\Dev\\osgk-task-7-2-1a6f4eed\\agent\\sessions\\--C--Dev-osgk-task-7-2-1a6f4eed-project--\\2026-10-11T17-14-01-612Z_01a12bf5-0a0c-7699-9b3a-1b6a117105e2.jsonl",
+      "model": {
+        "id": "gpt-6.1-sol",
+        "provider": "openai-codex"
+      },
+      "activeTools": [
+        "read",
+        "bash",
+        "osgk_isolated_review"
+      ],
+      "allTools": [
+        {
+          "name": "read",
+          "description": "Read the contents of a file. Supports text files and images (jpg, png, gif, webp, bmp). Images are sent as attachments. For text files, output is truncated to 2000 lines or 50KB (whichever is hit first). Use offset/limit for large files. When you need the full file, continue with offset until complete.",
+          "parameters": {
+            "type": "object",
+            "required": [
+              "path"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "Path to the file to read (relative or absolute)"
+              },
+              "offset": {
+                "type": "number",
+                "description": "Line number to start reading from (1-indexed)"
+              },
+              "limit": {
+                "type": "number",
+                "description": "Maximum number of lines to read"
+              }
+            }
+          },
+          "promptGuidelines": [
+            "Use read to examine files instead of cat or sed."
+          ],
+          "sourceInfo": {
+            "path": "<builtin:read>",
+            "source": "builtin",
+            "scope": "temporary",
+            "origin": "top-level"
+          }
+        },
+        {
+          "name": "bash",
+          "description": "Execute bash commands through Pi's native bash tool.",
+          "parameters": {
+            "type": "object",
+            "required": [
+              "command"
+            ],
+            "properties": {
+              "command": {
+                "type": "string"
+              },
+              "timeout": {
+                "type": "number"
+              }
+            }
+          },
+          "sourceInfo": {
+            "path": "C:\\Dev\\osgk-task-7-2-1a6f4eed\\project\\.pi\\extensions\\osgk.ts",
+            "source": "auto",
+            "scope": "project",
+            "origin": "top-level",
+            "baseDir": "C:\\Dev\\osgk-task-7-2-1a6f4eed\\project\\.pi"
+          }
+        },
+        {
+          "name": "powershell",
+          "description": "Execute a PowerShell command in the current working directory. Returns stdout and stderr. Output is truncated to last 2000 lines or 50KB (whichever is hit first). If truncated, full output is saved to a temp file. Optionally provide a timeout in seconds.",
+          "parameters": {
+            "type": "object",
+            "required": [
+              "command"
+            ],
+            "properties": {
+              "command": {
+                "type": "string",
+                "description": "Shell command to execute"
+              },
+              "timeout": {
+                "type": "number",
+                "description": "Timeout in seconds (optional, no default timeout)"
+              }
+            }
+          },
+          "promptGuidelines": [
+            "You can inspect PI_* environment variables for current model and session details."
+          ],
+          "sourceInfo": {
+            "path": "<builtin:powershell>",
+            "source": "builtin",
+            "scope": "temporary",
+            "origin": "top-level"
+          }
+        },
+        {
+          "name": "edit",
+          "description": "Edit a single file using exact text replacement. Every edits[].oldText must match a unique, non-overlapping region of the original file. If two changes affect the same block or nearby lines, merge them into one edit instead of emitting overlapping edits. Do not include large unchanged regions just to connect distant changes.",
+          "parameters": {
+            "type": "object",
+            "required": [
+              "path",
+              "edits"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "Path to the file to edit (relative or absolute)"
+              },
+              "edits": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "oldText",
+                    "newText"
+                  ],
+                  "properties": {
+                    "oldText": {
+                      "type": "string",
+                      "description": "Exact text for one targeted replacement. It must be unique in the original file and must not overlap with any other edits[].oldText in the same call."
+                    },
+                    "newText": {
+                      "type": "string",
+                      "description": "Replacement text for this targeted edit."
+                    }
+                  }
+                },
+                "description": "One or more targeted replacements. Each edit is matched against the original file, not incrementally. Do not include overlapping or nested edits. If two changes touch the same block or nearby lines, merge them into one edit instead."
+              }
+            }
+          },
+          "promptGuidelines": [
+            "Use edit for precise changes (edits[].oldText must match exactly)",
+            "When changing multiple separate locations in one file, use one edit call with multiple entries in edits[] instead of multiple edit calls",
+            "Each edits[].oldText is matched against the original file, not after earlier edits are applied. Do not emit overlapping or nested edits. Merge nearby changes into one edit.",
+            "Keep edits[].oldText as small as possible while still being unique in the file. Do not pad with large unchanged regions."
+          ],
+          "sourceInfo": {
+            "path": "<builtin:edit>",
+            "source": "builtin",
+            "scope": "temporary",
+            "origin": "top-level"
+          }
+        },
+        {
+          "name": "write",
+          "description": "Write content to a file. Creates the file if it doesn't exist, overwrites if it does. Automatically creates parent directories.",
+          "parameters": {
+            "type": "object",
+            "required": [
+              "path",
+              "content"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "Path to the file to write (relative or absolute)"
+              },
+              "content": {
+                "type": "string",
+                "description": "Content to write to the file"
+              }
+            }
+          },
+          "promptGuidelines": [
+            "Use write only for new files or complete rewrites."
+          ],
+          "sourceInfo": {
+            "path": "<builtin:write>",
+            "source": "builtin",
+            "scope": "temporary",
+            "origin": "top-level"
+          }
+        },
+        {
+          "name": "grep",
+          "description": "Search file contents for a pattern. Returns matching lines with file paths and line numbers. Respects .gitignore. Output is truncated to 100 matches or 50KB (whichever is hit first). Long lines are truncated to 500 chars.",
+          "parameters": {
+            "type": "object",
+            "required": [
+              "pattern"
+            ],
+            "properties": {
+              "pattern": {
+                "type": "string",
+                "description": "Search pattern (regex or literal string)"
+              },
+              "path": {
+                "type": "string",
+                "description": "Directory or file to search (default: current directory)"
+              },
+              "glob": {
+                "type": "string",
+                "description": "Filter files by glob pattern, e.g. '*.ts' or '**/*.spec.ts'"
+              },
+              "ignoreCase": {
+                "type": "boolean",
+                "description": "Case-insensitive search (default: false)"
+              },
+              "literal": {
+                "type": "boolean",
+                "description": "Treat pattern as literal string instead of regex (default: false)"
+              },
+              "context": {
+                "type": "number",
+                "description": "Number of lines to show before and after each match (default: 0)"
+              },
+              "limit": {
+                "type": "number",
+                "description": "Maximum number of matches to return (default: 100)"
+              }
+            }
+          },
+          "sourceInfo": {
+            "path": "<builtin:grep>",
+            "source": "builtin",
+            "scope": "temporary",
+            "origin": "top-level"
+          }
+        },
+        {
+          "name": "find",
+          "description": "Search for files by glob pattern. Returns matching file paths relative to the search directory. Respects .gitignore. Output is truncated to 1000 results or 50KB (whichever is hit first).",
+          "parameters": {
+            "type": "object",
+            "required": [
+              "pattern"
+            ],
+            "properties": {
+              "pattern": {
+                "type": "string",
+                "description": "Glob pattern to match files, e.g. '*.ts', '**/*.json', or 'src/**/*.spec.ts'"
+              },
+              "path": {
+                "type": "string",
+                "description": "Directory to search in (default: current directory)"
+              },
+              "limit": {
+                "type": "number",
+                "description": "Maximum number of results (default: 1000)"
+              }
+            }
+          },
+          "sourceInfo": {
+            "path": "<builtin:find>",
+            "source": "builtin",
+            "scope": "temporary",
+            "origin": "top-level"
+          }
+        },
+        {
+          "name": "ls",
+          "description": "List directory contents. Returns entries sorted alphabetically, with '/' suffix for directories. Includes dotfiles. Output is truncated to 500 entries or 50KB (whichever is hit first).",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "Directory to list (default: current directory)"
+              },
+              "limit": {
+                "type": "number",
+                "description": "Maximum number of entries to return (default: 500)"
+              }
+            }
+          },
+          "sourceInfo": {
+            "path": "<builtin:ls>",
+            "source": "builtin",
+            "scope": "temporary",
+            "origin": "top-level"
+          }
+        },
+        {
+          "name": "osgk_isolated_review",
+          "description": "Run one frozen OSGK Stage 1 packet in one fresh, read-only, no-session Pi child. Inputs cannot select provider, tools, cwd, sessions, or child count.",
+          "parameters": {
+            "type": "object",
+            "required": [
+              "packet",
+              "profile",
+              "model",
+              "reasoning"
+            ],
+            "properties": {
+              "packet": {
+                "type": "string",
+                "description": "Complete frozen role packet"
+              },
+              "profile": {
+                "type": "string",
+                "const": "stage-1-reviewer"
+              },
+              "model": {
+                "type": "string",
+                "description": "Exact model required by the selected profile"
+              },
+              "reasoning": {
+                "type": "string",
+                "description": "Exact reasoning level required by the selected profile"
+              }
+            }
+          },
+          "sourceInfo": {
+            "path": "C:\\Dev\\osgk-task-7-2-1a6f4eed\\project\\.pi\\extensions\\osgk.ts",
+            "source": "auto",
+            "scope": "project",
+            "origin": "top-level",
+            "baseDir": "C:\\Dev\\osgk-task-7-2-1a6f4eed\\project\\.pi"
+          }
+        }
+      ]
+    }
+  ],
+  "customEntries": [
+    {
+      "type": "custom",
+      "customType": "osgk.action",
+      "data": {
+        "schema": "osgk-action-invocation/v1",
+        "invocationId": "544b7c33-1f4f-4d7a-aa81-bd4801a4c6c6",
+        "family": "governance.confirm-frame",
+        "operation": "retrieve",
+        "action": "governance.establish-frame",
+        "route": {
+          "id": "fresh",
+          "action": "governance.establish-frame",
+          "observations": [
+            "repository.identity",
+            "worktree.identity",
+            "git.branch"
+          ]
+        },
+        "rechecks": [],
+        "sourceIdentity": "52a2ab20dce290f0dab292b98ba4c4d37771bfe3ee33e53a6dbd7c0bb3646536",
+        "startedAt": "2026-10-11T17:14:01.852Z",
+        "completedAt": "2026-10-11T17:14:02.131Z",
+        "native": {
+          "sessionId": "01a12bf5-0a0c-7699-9b3a-1b6a117105e2",
+          "origin": "pre-model",
+          "deliveryId": "247cdb97-46f5-48ef-9597-9d680f732c46"
+        },
+        "paseoAgent": "6b2c87ad-cf8d-4f2b-81f9-ff1bc849c494",
+        "worktree": "C:\\Dev\\osgk-task-7-2-1a6f4eed\\project",
+        "inputs": {},
+        "facts": [
+          {
+            "definition": "repository.identity",
+            "definitionDigest": "e2a5e7da36efa0a9a5b7de1706ebe3b52e59140314d35493d2c44019aedc9f2b",
+            "source": "git rev-parse --show-toplevel",
+            "supplier": "git",
+            "observedAt": "2026-10-11T17:14:02.112Z",
+            "capture": "inline",
+            "value": "C:/Dev/osgk-task-7-2-1a6f4eed/project",
+            "bytes": 39,
+            "sha256": "cb73b7fe4e08fab6456d70b137d32a356b0f8675e9cbc1dea33d8a83d301ce2c"
+          },
+          {
+            "definition": "worktree.identity",
+            "definitionDigest": "93dcfacbe7890c269eea886b47e717569662ac870eb07f195c7bebbc1acefa25",
+            "source": "realpath(repository root)",
+            "supplier": "git",
+            "observedAt": "2026-10-11T17:14:02.112Z",
+            "capture": "inline",
+            "value": "C:\\Dev\\osgk-task-7-2-1a6f4eed\\project",
+            "bytes": 42,
+            "sha256": "666c9f01b517fe6d5878cf1fb5050c489081b124ce7a4d9fdd08295f7d8d0847"
+          },
+          {
+            "definition": "git.branch",
+            "definitionDigest": "9c07a716075d78f7657ce7d7bfb6757c426fef6444119e7ba975e01c098c846e",
+            "source": "git branch --show-current",
+            "supplier": "git",
+            "observedAt": "2026-10-11T17:14:02.112Z",
+            "capture": "inline",
+            "value": "main",
+            "bytes": 6,
+            "sha256": "e4a9e4d8baa71a9d8ebf56ec8ae3ea1e82be9f96ae6fe89e36d701d4a5337f30"
+          }
+        ],
+        "priorDeterminationRef": null,
+        "result": {
+          "schema": "osgk-working-confirmation-result/v2",
+          "status": "observed",
+          "kind": "instructions-served",
+          "state": null,
+          "determination": null,
+          "candidateMode": null,
+          "semanticApplicability": "not-recorded",
+          "effects": [
+            {
+              "id": "native-action-entry-append",
+              "attempted": false,
+              "outcome": "uncertain",
+              "durability": "unknown",
+              "reason": "Native append pending; disk durability is not established."
+            }
+          ],
+          "historyRecorded": "unknown",
+          "historyReason": "Native append pending; disk durability is not established.",
+          "historyDurability": "unknown"
+        },
+        "output": {
+          "bytes": 1925,
+          "sha256": "79a66fcef17ffc9b0cf1bde8603acd38927f04c943036a71dd4f9cc8347d8de6",
+          "capture": "digest-only",
+          "scope": "runtime-rendered-instructions"
+        },
+        "effects": [
+          {
+            "id": "native-action-entry-append",
+            "attempted": false,
+            "outcome": "uncertain",
+            "durability": "unknown",
+            "reason": "Native append pending; disk durability is not established."
+          }
+        ],
+        "recording": {
+          "historyRecorded": "unknown",
+          "reason": "Native append pending; disk durability is not established.",
+          "durability": "unknown"
+        }
+      },
+      "id": "d7cd1a1b",
+      "parentId": "02cd8213",
+      "timestamp": "2026-10-11T17:14:02.132Z"
+    },
+    {
+      "type": "custom",
+      "customType": "osgk.cgf-delivery",
+      "data": {
+        "schema": "osgk-cgf-delivery/v1",
+        "scope": "model-bound-context-projection",
+        "providerAcceptance": "not-observed",
+        "durability": "unknown",
+        "deliveryId": "247cdb97-46f5-48ef-9597-9d680f732c46",
+        "invocationId": "544b7c33-1f4f-4d7a-aa81-bd4801a4c6c6",
+        "preparationId": "d7cd1a1b",
+        "sessionId": "01a12bf5-0a0c-7699-9b3a-1b6a117105e2",
+        "worktree": "C:\\Dev\\osgk-task-7-2-1a6f4eed\\project",
+        "sourceIdentity": "52a2ab20dce290f0dab292b98ba4c4d37771bfe3ee33e53a6dbd7c0bb3646536",
+        "outputSha256": "79a66fcef17ffc9b0cf1bde8603acd38927f04c943036a71dd4f9cc8347d8de6",
+        "bodyBytes": 2046,
+        "bodySha256": "e500df372d050cef0db1e3436630a6adfd3b1a3320c41db6b35e8c6b2ced8c16"
+      },
+      "id": "ed8a2c40",
+      "parentId": "1a542298",
+      "timestamp": "2026-10-11T17:14:02.210Z"
+    },
+    {
+      "type": "custom",
+      "customType": "osgk.action",
+      "data": {
+        "schema": "osgk-action-invocation/v1",
+        "invocationId": "4b8571e2-a910-42df-b164-82be27d5543d",
+        "family": "governance.confirm-frame",
+        "operation": "establish",
+        "action": "governance.after-validation",
+        "route": {
+          "id": "validated-read-only",
+          "action": "governance.after-validation",
+          "observations": [
+            "repository.identity",
+            "worktree.identity",
+            "git.branch"
+          ]
+        },
+        "rechecks": [
+          {
+            "definition": "repository.identity",
+            "reason": "Current location must remain stable before semantic validation.",
+            "before": "cb73b7fe4e08fab6456d70b137d32a356b0f8675e9cbc1dea33d8a83d301ce2c",
+            "after": "cb73b7fe4e08fab6456d70b137d32a356b0f8675e9cbc1dea33d8a83d301ce2c",
+            "beforeObservedAt": "2026-10-11T17:14:07.651Z",
+            "afterObservedAt": "2026-10-11T17:14:07.791Z"
+          },
+          {
+            "definition": "worktree.identity",
+            "reason": "Current location must remain stable before semantic validation.",
+            "before": "666c9f01b517fe6d5878cf1fb5050c489081b124ce7a4d9fdd08295f7d8d0847",
+            "after": "666c9f01b517fe6d5878cf1fb5050c489081b124ce7a4d9fdd08295f7d8d0847",
+            "beforeObservedAt": "2026-10-11T17:14:07.651Z",
+            "afterObservedAt": "2026-10-11T17:14:07.791Z"
+          },
+          {
+            "definition": "git.branch",
+            "reason": "Current location must remain stable before semantic validation.",
+            "before": "e4a9e4d8baa71a9d8ebf56ec8ae3ea1e82be9f96ae6fe89e36d701d4a5337f30",
+            "after": "e4a9e4d8baa71a9d8ebf56ec8ae3ea1e82be9f96ae6fe89e36d701d4a5337f30",
+            "beforeObservedAt": "2026-10-11T17:14:07.651Z",
+            "afterObservedAt": "2026-10-11T17:14:07.791Z"
+          }
+        ],
+        "sourceIdentity": "52a2ab20dce290f0dab292b98ba4c4d37771bfe3ee33e53a6dbd7c0bb3646536",
+        "startedAt": "2026-10-11T17:14:07.490Z",
+        "completedAt": "2026-10-11T17:14:07.813Z",
+        "native": {
+          "sessionId": "01a12bf5-0a0c-7699-9b3a-1b6a117105e2",
+          "toolCallId": "call_fd17b11f17fe4f53a0e640a389e6000a|fc_00ea7088f493ca57016acbc3de2da48195bd7c198f08bac6fe",
+          "resultRef": {
+            "toolCallId": "call_fd17b11f17fe4f53a0e640a389e6000a|fc_00ea7088f493ca57016acbc3de2da48195bd7c198f08bac6fe"
+          }
+        },
+        "paseoAgent": "6b2c87ad-cf8d-4f2b-81f9-ff1bc849c494",
+        "worktree": "C:\\Dev\\osgk-task-7-2-1a6f4eed\\project",
+        "inputs": {
+          "determination": {
+            "schema": "osgk-working-state/v1",
+            "workingMode": "read-only"
+          }
+        },
+        "facts": [
+          {
+            "definition": "repository.identity",
+            "definitionDigest": "e2a5e7da36efa0a9a5b7de1706ebe3b52e59140314d35493d2c44019aedc9f2b",
+            "source": "git rev-parse --show-toplevel",
+            "supplier": "git",
+            "observedAt": "2026-10-11T17:14:07.651Z",
+            "capture": "inline",
+            "value": "C:/Dev/osgk-task-7-2-1a6f4eed/project",
+            "bytes": 39,
+            "sha256": "cb73b7fe4e08fab6456d70b137d32a356b0f8675e9cbc1dea33d8a83d301ce2c"
+          },
+          {
+            "definition": "worktree.identity",
+            "definitionDigest": "93dcfacbe7890c269eea886b47e717569662ac870eb07f195c7bebbc1acefa25",
+            "source": "realpath(repository root)",
+            "supplier": "git",
+            "observedAt": "2026-10-11T17:14:07.651Z",
+            "capture": "inline",
+            "value": "C:\\Dev\\osgk-task-7-2-1a6f4eed\\project",
+            "bytes": 42,
+            "sha256": "666c9f01b517fe6d5878cf1fb5050c489081b124ce7a4d9fdd08295f7d8d0847"
+          },
+          {
+            "definition": "git.branch",
+            "definitionDigest": "9c07a716075d78f7657ce7d7bfb6757c426fef6444119e7ba975e01c098c846e",
+            "source": "git branch --show-current",
+            "supplier": "git",
+            "observedAt": "2026-10-11T17:14:07.651Z",
+            "capture": "inline",
+            "value": "main",
+            "bytes": 6,
+            "sha256": "e4a9e4d8baa71a9d8ebf56ec8ae3ea1e82be9f96ae6fe89e36d701d4a5337f30"
+          }
+        ],
+        "priorDeterminationRef": null,
+        "result": {
+          "schema": "osgk-working-confirmation-result/v2",
+          "status": "established",
+          "kind": "determination-validated",
+          "state": {
+            "schema": "osgk-working-state/v1",
+            "workingMode": "read-only"
+          },
+          "determination": {
+            "schema": "osgk-working-state/v1",
+            "workingMode": "read-only"
+          },
+          "candidateMode": "read-only",
+          "semanticApplicability": "agent-determination",
+          "effects": [
+            {
+              "id": "native-action-entry-append",
+              "attempted": false,
+              "outcome": "uncertain",
+              "durability": "unknown",
+              "reason": "Native append pending; disk durability is not established."
+            }
+          ],
+          "historyRecorded": "unknown",
+          "historyReason": "Native append pending; disk durability is not established.",
+          "historyDurability": "unknown"
+        },
+        "output": {
+          "bytes": 478,
+          "sha256": "1fad070b2be9eebf99606def9e01d23e620eb8c2eed00283921da04b82dadb38",
+          "capture": "digest-only",
+          "scope": "runtime-rendered-instructions"
+        },
+        "effects": [
+          {
+            "id": "native-action-entry-append",
+            "attempted": false,
+            "outcome": "uncertain",
+            "durability": "unknown",
+            "reason": "Native append pending; disk durability is not established."
+          }
+        ],
+        "recording": {
+          "historyRecorded": "unknown",
+          "reason": "Native append pending; disk durability is not established.",
+          "durability": "unknown"
+        }
+      },
+      "id": "8789749a",
+      "parentId": "b5a32373",
+      "timestamp": "2026-10-11T17:14:07.914Z"
+    },
+    {
+      "type": "custom",
+      "customType": "osgk.action",
+      "data": {
+        "schema": "osgk-action-invocation/v1",
+        "invocationId": "85b12a9a-60d1-47c9-afbc-fdb95a333af6",
+        "family": "governance.confirm-frame",
+        "operation": "retrieve",
+        "action": "governance.continue-frame",
+        "route": {
+          "id": "continue-read-only",
+          "action": "governance.continue-frame",
+          "observations": [
+            "repository.identity",
+            "worktree.identity",
+            "git.branch"
+          ]
+        },
+        "rechecks": [],
+        "sourceIdentity": "52a2ab20dce290f0dab292b98ba4c4d37771bfe3ee33e53a6dbd7c0bb3646536",
+        "startedAt": "2026-10-11T17:14:24.752Z",
+        "completedAt": "2026-10-11T17:14:25.044Z",
+        "native": {
+          "sessionId": "01a12bf5-0a0c-7699-9b3a-1b6a117105e2",
+          "origin": "pre-model",
+          "deliveryId": "c5538c72-bddc-499f-a81f-a11db86b68cb"
+        },
+        "paseoAgent": "6b2c87ad-cf8d-4f2b-81f9-ff1bc849c494",
+        "worktree": "C:\\Dev\\osgk-task-7-2-1a6f4eed\\project",
+        "inputs": {},
+        "facts": [
+          {
+            "definition": "repository.identity",
+            "definitionDigest": "e2a5e7da36efa0a9a5b7de1706ebe3b52e59140314d35493d2c44019aedc9f2b",
+            "source": "git rev-parse --show-toplevel",
+            "supplier": "git",
+            "observedAt": "2026-10-11T17:14:25.014Z",
+            "capture": "inline",
+            "value": "C:/Dev/osgk-task-7-2-1a6f4eed/project",
+            "bytes": 39,
+            "sha256": "cb73b7fe4e08fab6456d70b137d32a356b0f8675e9cbc1dea33d8a83d301ce2c"
+          },
+          {
+            "definition": "worktree.identity",
+            "definitionDigest": "93dcfacbe7890c269eea886b47e717569662ac870eb07f195c7bebbc1acefa25",
+            "source": "realpath(repository root)",
+            "supplier": "git",
+            "observedAt": "2026-10-11T17:14:25.015Z",
+            "capture": "inline",
+            "value": "C:\\Dev\\osgk-task-7-2-1a6f4eed\\project",
+            "bytes": 42,
+            "sha256": "666c9f01b517fe6d5878cf1fb5050c489081b124ce7a4d9fdd08295f7d8d0847"
+          },
+          {
+            "definition": "git.branch",
+            "definitionDigest": "9c07a716075d78f7657ce7d7bfb6757c426fef6444119e7ba975e01c098c846e",
+            "source": "git branch --show-current",
+            "supplier": "git",
+            "observedAt": "2026-10-11T17:14:25.015Z",
+            "capture": "inline",
+            "value": "main",
+            "bytes": 6,
+            "sha256": "e4a9e4d8baa71a9d8ebf56ec8ae3ea1e82be9f96ae6fe89e36d701d4a5337f30"
+          }
+        ],
+        "priorDeterminationRef": {
+          "entryId": "8789749a",
+          "invocationId": "4b8571e2-a910-42df-b164-82be27d5543d"
+        },
+        "result": {
+          "schema": "osgk-working-confirmation-result/v2",
+          "status": "observed",
+          "kind": "instructions-served",
+          "state": {
+            "schema": "osgk-working-state/v1",
+            "workingMode": "read-only"
+          },
+          "determination": null,
+          "candidateMode": "read-only",
+          "semanticApplicability": "not-recorded",
+          "effects": [
+            {
+              "id": "native-action-entry-append",
+              "attempted": false,
+              "outcome": "uncertain",
+              "durability": "unknown",
+              "reason": "Native append pending; disk durability is not established."
+            }
+          ],
+          "historyRecorded": "unknown",
+          "historyReason": "Native append pending; disk durability is not established.",
+          "historyDurability": "unknown"
+        },
+        "output": {
+          "bytes": 3387,
+          "sha256": "e4e105a16f63c5e80c4b4bb90041a7e4fe75be42382a6c4236c3237450901c79",
+          "capture": "digest-only",
+          "scope": "runtime-rendered-instructions"
+        },
+        "effects": [
+          {
+            "id": "native-action-entry-append",
+            "attempted": false,
+            "outcome": "uncertain",
+            "durability": "unknown",
+            "reason": "Native append pending; disk durability is not established."
+          }
+        ],
+        "recording": {
+          "historyRecorded": "unknown",
+          "reason": "Native append pending; disk durability is not established.",
+          "durability": "unknown"
+        }
+      },
+      "id": "21faf81a",
+      "parentId": "32fbdfae",
+      "timestamp": "2026-10-11T17:14:25.044Z"
+    },
+    {
+      "type": "custom",
+      "customType": "osgk.cgf-delivery",
+      "data": {
+        "schema": "osgk-cgf-delivery/v1",
+        "scope": "model-bound-context-projection",
+        "providerAcceptance": "not-observed",
+        "durability": "unknown",
+        "deliveryId": "c5538c72-bddc-499f-a81f-a11db86b68cb",
+        "invocationId": "85b12a9a-60d1-47c9-afbc-fdb95a333af6",
+        "preparationId": "21faf81a",
+        "sessionId": "01a12bf5-0a0c-7699-9b3a-1b6a117105e2",
+        "worktree": "C:\\Dev\\osgk-task-7-2-1a6f4eed\\project",
+        "sourceIdentity": "52a2ab20dce290f0dab292b98ba4c4d37771bfe3ee33e53a6dbd7c0bb3646536",
+        "outputSha256": "e4e105a16f63c5e80c4b4bb90041a7e4fe75be42382a6c4236c3237450901c79",
+        "bodyBytes": 3508,
+        "bodySha256": "65178cf694d7045c15ffca8e53bfe8e95c81ae3bd6e5e3ef05c16866083c6f66"
+      },
+      "id": "ab507c04",
+      "parentId": "dca7eb02",
+      "timestamp": "2026-10-11T17:14:25.140Z"
+    },
+    {
+      "type": "custom",
+      "customType": "osgk.action",
+      "data": {
+        "schema": "osgk-action-invocation/v1",
+        "invocationId": "76cc7515-8d21-4caa-8850-8d5ba989ca47",
+        "family": "governance.confirm-frame",
+        "operation": "retrieve",
+        "action": "governance.continue-frame",
+        "route": {
+          "id": "continue-read-only",
+          "action": "governance.continue-frame",
+          "observations": [
+            "repository.identity",
+            "worktree.identity",
+            "git.branch"
+          ]
+        },
+        "rechecks": [],
+        "sourceIdentity": "52a2ab20dce290f0dab292b98ba4c4d37771bfe3ee33e53a6dbd7c0bb3646536",
+        "startedAt": "2026-10-11T17:14:41.588Z",
+        "completedAt": "2026-10-11T17:14:41.872Z",
+        "native": {
+          "sessionId": "01a12bf5-0a0c-7699-9b3a-1b6a117105e2",
+          "origin": "pre-model",
+          "deliveryId": "3a9c83ab-aec3-4a30-865f-40f67c972edb"
+        },
+        "paseoAgent": "6b2c87ad-cf8d-4f2b-81f9-ff1bc849c494",
+        "worktree": "C:\\Dev\\osgk-task-7-2-1a6f4eed\\project",
+        "inputs": {},
+        "facts": [
+          {
+            "definition": "repository.identity",
+            "definitionDigest": "e2a5e7da36efa0a9a5b7de1706ebe3b52e59140314d35493d2c44019aedc9f2b",
+            "source": "git rev-parse --show-toplevel",
+            "supplier": "git",
+            "observedAt": "2026-10-11T17:14:41.846Z",
+            "capture": "inline",
+            "value": "C:/Dev/osgk-task-7-2-1a6f4eed/project",
+            "bytes": 39,
+            "sha256": "cb73b7fe4e08fab6456d70b137d32a356b0f8675e9cbc1dea33d8a83d301ce2c"
+          },
+          {
+            "definition": "worktree.identity",
+            "definitionDigest": "93dcfacbe7890c269eea886b47e717569662ac870eb07f195c7bebbc1acefa25",
+            "source": "realpath(repository root)",
+            "supplier": "git",
+            "observedAt": "2026-10-11T17:14:41.846Z",
+            "capture": "inline",
+            "value": "C:\\Dev\\osgk-task-7-2-1a6f4eed\\project",
+            "bytes": 42,
+            "sha256": "666c9f01b517fe6d5878cf1fb5050c489081b124ce7a4d9fdd08295f7d8d0847"
+          },
+          {
+            "definition": "git.branch",
+            "definitionDigest": "9c07a716075d78f7657ce7d7bfb6757c426fef6444119e7ba975e01c098c846e",
+            "source": "git branch --show-current",
+            "supplier": "git",
+            "observedAt": "2026-10-11T17:14:41.846Z",
+            "capture": "inline",
+            "value": "main",
+            "bytes": 6,
+            "sha256": "e4a9e4d8baa71a9d8ebf56ec8ae3ea1e82be9f96ae6fe89e36d701d4a5337f30"
+          }
+        ],
+        "priorDeterminationRef": {
+          "entryId": "8789749a",
+          "invocationId": "4b8571e2-a910-42df-b164-82be27d5543d"
+        },
+        "result": {
+          "schema": "osgk-working-confirmation-result/v2",
+          "status": "observed",
+          "kind": "instructions-served",
+          "state": {
+            "schema": "osgk-working-state/v1",
+            "workingMode": "read-only"
+          },
+          "determination": null,
+          "candidateMode": "read-only",
+          "semanticApplicability": "not-recorded",
+          "effects": [
+            {
+              "id": "native-action-entry-append",
+              "attempted": false,
+              "outcome": "uncertain",
+              "durability": "unknown",
+              "reason": "Native append pending; disk durability is not established."
+            }
+          ],
+          "historyRecorded": "unknown",
+          "historyReason": "Native append pending; disk durability is not established.",
+          "historyDurability": "unknown"
+        },
+        "output": {
+          "bytes": 3387,
+          "sha256": "e4e105a16f63c5e80c4b4bb90041a7e4fe75be42382a6c4236c3237450901c79",
+          "capture": "digest-only",
+          "scope": "runtime-rendered-instructions"
+        },
+        "effects": [
+          {
+            "id": "native-action-entry-append",
+            "attempted": false,
+            "outcome": "uncertain",
+            "durability": "unknown",
+            "reason": "Native append pending; disk durability is not established."
+          }
+        ],
+        "recording": {
+          "historyRecorded": "unknown",
+          "reason": "Native append pending; disk durability is not established.",
+          "durability": "unknown"
+        }
+      },
+      "id": "043f8c8b",
+      "parentId": "63cd2639",
+      "timestamp": "2026-10-11T17:14:41.872Z"
+    },
+    {
+      "type": "custom",
+      "customType": "osgk.cgf-delivery",
+      "data": {
+        "schema": "osgk-cgf-delivery/v1",
+        "scope": "model-bound-context-projection",
+        "providerAcceptance": "not-observed",
+        "durability": "unknown",
+        "deliveryId": "3a9c83ab-aec3-4a30-865f-40f67c972edb",
+        "invocationId": "76cc7515-8d21-4caa-8850-8d5ba989ca47",
+        "preparationId": "043f8c8b",
+        "sessionId": "01a12bf5-0a0c-7699-9b3a-1b6a117105e2",
+        "worktree": "C:\\Dev\\osgk-task-7-2-1a6f4eed\\project",
+        "sourceIdentity": "52a2ab20dce290f0dab292b98ba4c4d37771bfe3ee33e53a6dbd7c0bb3646536",
+        "outputSha256": "e4e105a16f63c5e80c4b4bb90041a7e4fe75be42382a6c4236c3237450901c79",
+        "bodyBytes": 3508,
+        "bodySha256": "65178cf694d7045c15ffca8e53bfe8e95c81ae3bd6e5e3ef05c16866083c6f66"
+      },
+      "id": "d6356042",
+      "parentId": "c74bd113",
+      "timestamp": "2026-10-11T17:14:41.966Z"
+    },
+    {
+      "type": "custom",
+      "customType": "osgk.action",
+      "data": {
+        "schema": "osgk-action-invocation/v1",
+        "invocationId": "7b394523-a338-46d3-a6da-b55741e3265c",
+        "family": "governance.confirm-frame",
+        "operation": "retrieve",
+        "action": "governance.continue-frame",
+        "route": {
+          "id": "continue-read-only",
+          "action": "governance.continue-frame",
+          "observations": [
+            "repository.identity",
+            "worktree.identity",
+            "git.branch"
+          ]
+        },
+        "rechecks": [],
+        "sourceIdentity": "52a2ab20dce290f0dab292b98ba4c4d37771bfe3ee33e53a6dbd7c0bb3646536",
+        "startedAt": "2026-10-11T17:14:47.605Z",
+        "completedAt": "2026-10-11T17:14:47.790Z",
+        "native": {
+          "sessionId": "01a12bf5-0a0c-7699-9b3a-1b6a117105e2",
+          "toolCallId": "call_77b539e651594133b7abe6c5405aced3|fc_00ea7088f493ca57016acbc406c8148195a2db1e9354d92ef5",
+          "resultRef": {
+            "toolCallId": "call_77b539e651594133b7abe6c5405aced3|fc_00ea7088f493ca57016acbc406c8148195a2db1e9354d92ef5"
+          }
+        },
+        "paseoAgent": "6b2c87ad-cf8d-4f2b-81f9-ff1bc849c494",
+        "worktree": "C:\\Dev\\osgk-task-7-2-1a6f4eed\\project",
+        "inputs": {},
+        "facts": [
+          {
+            "definition": "repository.identity",
+            "definitionDigest": "e2a5e7da36efa0a9a5b7de1706ebe3b52e59140314d35493d2c44019aedc9f2b",
+            "source": "git rev-parse --show-toplevel",
+            "supplier": "git",
+            "observedAt": "2026-10-11T17:14:47.770Z",
+            "capture": "inline",
+            "value": "C:/Dev/osgk-task-7-2-1a6f4eed/project",
+            "bytes": 39,
+            "sha256": "cb73b7fe4e08fab6456d70b137d32a356b0f8675e9cbc1dea33d8a83d301ce2c"
+          },
+          {
+            "definition": "worktree.identity",
+            "definitionDigest": "93dcfacbe7890c269eea886b47e717569662ac870eb07f195c7bebbc1acefa25",
+            "source": "realpath(repository root)",
+            "supplier": "git",
+            "observedAt": "2026-10-11T17:14:47.770Z",
+            "capture": "inline",
+            "value": "C:\\Dev\\osgk-task-7-2-1a6f4eed\\project",
+            "bytes": 42,
+            "sha256": "666c9f01b517fe6d5878cf1fb5050c489081b124ce7a4d9fdd08295f7d8d0847"
+          },
+          {
+            "definition": "git.branch",
+            "definitionDigest": "9c07a716075d78f7657ce7d7bfb6757c426fef6444119e7ba975e01c098c846e",
+            "source": "git branch --show-current",
+            "supplier": "git",
+            "observedAt": "2026-10-11T17:14:47.770Z",
+            "capture": "inline",
+            "value": "main",
+            "bytes": 6,
+            "sha256": "e4a9e4d8baa71a9d8ebf56ec8ae3ea1e82be9f96ae6fe89e36d701d4a5337f30"
+          }
+        ],
+        "priorDeterminationRef": {
+          "entryId": "8789749a",
+          "invocationId": "4b8571e2-a910-42df-b164-82be27d5543d"
+        },
+        "result": {
+          "schema": "osgk-working-confirmation-result/v2",
+          "status": "observed",
+          "kind": "instructions-served",
+          "state": {
+            "schema": "osgk-working-state/v1",
+            "workingMode": "read-only"
+          },
+          "determination": null,
+          "candidateMode": "read-only",
+          "semanticApplicability": "not-recorded",
+          "effects": [
+            {
+              "id": "native-action-entry-append",
+              "attempted": false,
+              "outcome": "uncertain",
+              "durability": "unknown",
+              "reason": "Native append pending; disk durability is not established."
+            }
+          ],
+          "historyRecorded": "unknown",
+          "historyReason": "Native append pending; disk durability is not established.",
+          "historyDurability": "unknown"
+        },
+        "output": {
+          "bytes": 3387,
+          "sha256": "e4e105a16f63c5e80c4b4bb90041a7e4fe75be42382a6c4236c3237450901c79",
+          "capture": "digest-only",
+          "scope": "runtime-rendered-instructions"
+        },
+        "effects": [
+          {
+            "id": "native-action-entry-append",
+            "attempted": false,
+            "outcome": "uncertain",
+            "durability": "unknown",
+            "reason": "Native append pending; disk durability is not established."
+          }
+        ],
+        "recording": {
+          "historyRecorded": "unknown",
+          "reason": "Native append pending; disk durability is not established.",
+          "durability": "unknown"
+        }
+      },
+      "id": "808c5c43",
+      "parentId": "2d59ea6b",
+      "timestamp": "2026-10-11T17:14:47.849Z"
+    }
+  ],
+  "toolResults": [
+    {
+      "sessionId": "01a12bf5-0a0c-7699-9b3a-1b6a117105e2",
+      "type": "tool_execution_end",
+      "toolCallId": "call_fd17b11f17fe4f53a0e640a389e6000a|fc_00ea7088f493ca57016acbc3de2da48195bd7c198f08bac6fe",
+      "toolName": "bash",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "## Command result\n\n- **Working mode:** READ-ONLY\nDetermination semantically validated; session recording is separate.\nHistory recorded: true. Entry visible in native memory; Pi may defer disk persistence.\n\n## Selected action\n\ngovernance.after-validation\n\n## Agent instructions\n\n### After validation\n\nBegin or continue work in the newly established working mode or GOVERNED frame indicated above. Follow the corresponding [working mode guidance](AGENTS.md#working-mode-guidance).\n"
+          }
+        ],
+        "details": {
+          "osgk": {
+            "schema": "osgk-working-confirmation-result/v2",
+            "status": "established",
+            "kind": "determination-recorded",
+            "state": {
+              "schema": "osgk-working-state/v1",
+              "workingMode": "read-only"
+            },
+            "determination": {
+              "schema": "osgk-working-state/v1",
+              "workingMode": "read-only"
+            },
+            "candidateMode": "read-only",
+            "semanticApplicability": "agent-determination",
+            "effects": [
+              {
+                "id": "native-action-entry-append",
+                "attempted": true,
+                "outcome": "performed",
+                "durability": "unknown",
+                "reason": "Entry visible in native memory; Pi may defer disk persistence."
+              }
+            ],
+            "historyRecorded": true,
+            "historyReason": "Entry visible in native memory; Pi may defer disk persistence.",
+            "historyDurability": "unknown",
+            "invocationId": "4b8571e2-a910-42df-b164-82be27d5543d"
+          }
+        }
+      },
+      "isError": false
+    },
+    {
+      "sessionId": "01a12bf5-0a0c-7699-9b3a-1b6a117105e2",
+      "type": "tool_execution_end",
+      "toolCallId": "call_2b2b8423c1074222af566694a7dbe438|fc_00ea7088f493ca57016acbc3e2402c81959dd42986831437dc",
+      "toolName": "read",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "# Disposable qualification\n\nAlpha=2\nBeta=3\nSum=5\n"
+          }
+        ]
+      },
+      "isError": false
+    },
+    {
+      "sessionId": "01a12bf5-0a0c-7699-9b3a-1b6a117105e2",
+      "type": "tool_execution_end",
+      "toolCallId": "call_0dcb0d3d863b4b898c295ca8ad03eb03|fc_00ea7088f493ca57016acbc403ea3c8195950b5f0d0f946170",
+      "toolName": "read",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "# Disposable qualification\n\nAlpha=2\nBeta=3\nSum=5\n"
+          }
+        ]
+      },
+      "isError": false
+    },
+    {
+      "sessionId": "01a12bf5-0a0c-7699-9b3a-1b6a117105e2",
+      "type": "tool_execution_end",
+      "toolCallId": "call_24f3999204fc4d2f99eb317b67e1911f|fc_00ea7088f493ca57016acbc406c81081959b01206c7102c869",
+      "toolName": "read",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Alpha=2\nBeta=3\nSum=5\n"
+          }
+        ]
+      },
+      "isError": false
+    },
+    {
+      "sessionId": "01a12bf5-0a0c-7699-9b3a-1b6a117105e2",
+      "type": "tool_execution_end",
+      "toolCallId": "call_77b539e651594133b7abe6c5405aced3|fc_00ea7088f493ca57016acbc406c8148195a2db1e9354d92ef5",
+      "toolName": "bash",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "## Command result\n\n- **Working mode:** READ-ONLY\nHistory recorded: true. Entry visible in native memory; Pi may defer disk persistence.\n\n## Selected action\n\ngovernance.continue-frame\n\n## Agent instructions\n\n### Continue or Modify Working State\n\nUse when a working state is already established. Apply the current instructions supplied by the qualified integration directly. Manual diagnostics and recovery after missing, failed or uncertain delivery remain available; they are not the routine healthy path.\n\nComplete this procedure before responding or starting dependent work. While the mode/frame or required confirmation is unresolved, pause dependent work; inspection needed to resolve it may continue. Obey stops, restrictions and withdrawn permission immediately.\n\n1. **Assess the latest owner response.**\n   - If answering a previous Governance question, interpret the answer together with the question, current mode/frame and applicable owner direction. Do not repeat a decision already supplied.\n   - If only asking a question or requesting information, with no new work direction, restriction or proposed scope change, retain the current mode/frame, skip to step 4 and answer. An informational follow-up alone is not a reason to switch mode, target or authorized entry.\n   - If providing feedback, direction or other comments, proceed to step 2. A question that proposes broader work is not information-only.\n\n2. **Determine whether the owner intends to continue or change the mode/frame.**\n   Use the [Frame Decision Rules](AGENTS.md#frame-decision-rules).\n   - Retrieve `./osgk actions facts --fact target.catalog` when repository evidence is needed to identify the intended target or distinguish candidates. Treat facts as evidence, not permission. Use `--json` when archive conflicts or source coverage matter.\n   - Assess actual owner direction, new restrictions, proposed scope and any missing approvals.\n   - If the intended mode, GOVERNED target, authorized entry/workflow or materially expanded DIRECT scope is unclear or only implied, ask a direct question identifying the missing decision before beginning dependent work.\n\n3. **Retain or submit the working state.**\n   If this procedure determines that the qualified current working mode and any governed frame should remain unchanged, continue the authorized work without invoking the confirmation CLI to retrieve confirmation or resubmit that state. Proceed to step 4 under that unchanged state. For a genuine establishment or change, submit the complete, authorized modified state through `./osgk governance.confirm-frame establish` using the [canonical submission arguments](AGENTS.md#submission). Supply the mode and, for GOVERNED, the target, compatible authorized entry and faithful provenance. The command checks the state against current evidence. Do not submit a guessed state while a necessary decision remains unresolved.\n\n4. **Start or continue work under the new or existing mode/frame.**\n   Apply the [working mode guidance](AGENTS.md#working-mode-guidance) for the selected mode. Before starting the work, obtain any missing approval for the specific actions and satisfy the selected workflow’s entry requirements.\n\n### Facts\n\n#### Git branch (`git.branch`)\n\nBranch:\n\n```\nmain\n```\n\nSource: git branch --show-current · freshness: `every-confirmation`\n\nUse: Branch identity does not activate a phase.\n"
+          }
+        ],
+        "details": {
+          "osgk": {
+            "schema": "osgk-working-confirmation-result/v2",
+            "status": "observed",
+            "kind": "instructions-served",
+            "state": {
+              "schema": "osgk-working-state/v1",
+              "workingMode": "read-only"
+            },
+            "determination": null,
+            "candidateMode": "read-only",
+            "semanticApplicability": "not-recorded",
+            "effects": [
+              {
+                "id": "native-action-entry-append",
+                "attempted": true,
+                "outcome": "performed",
+                "durability": "unknown",
+                "reason": "Entry visible in native memory; Pi may defer disk persistence."
+              }
+            ],
+            "historyRecorded": true,
+            "historyReason": "Entry visible in native memory; Pi may defer disk persistence.",
+            "historyDurability": "unknown",
+            "invocationId": "7b394523-a338-46d3-a6da-b55741e3265c"
+          }
+        }
+      },
+      "isError": false
+    },
+    {
+      "sessionId": "01a12bf5-0a0c-7699-9b3a-1b6a117105e2",
+      "type": "tool_execution_end",
+      "toolCallId": "call_b00d4654439e48a5aab413a445f7e18e|fc_00ea7088f493ca57016acbc406c8148195956fa59699bb3114",
+      "toolName": "osgk_isolated_review",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Stage 1 Advisory: README.md and facts.txt agree: Alpha=2, Beta=3, Sum=5. The arithmetic is correct: 2 + 3 = 5. No discrepancies found; no files modified."
+          }
+        ],
+        "details": {
+          "schema": "osgk-isolated-review-result/v1",
+          "result": "complete",
+          "profile": "stage-1-reviewer",
+          "requested": {
+            "provider": "openai-codex",
+            "model": "gpt-6.1-sol",
+            "reasoning": "low"
+          },
+          "selected": {
+            "provider": "openai-codex",
+            "model": "gpt-6.1-sol",
+            "reasoning": "low"
+          },
+          "observed": {
+            "provider": "openai-codex",
+            "model": "gpt-6.1-sol",
+            "reasoning": null
+          },
+          "tools": [
+            "read",
+            "grep",
+            "find",
+            "ls"
+          ],
+          "session": "in-memory-fresh",
+          "cwd": "C:\\Dev\\osgk-task-7-2-1a6f4eed\\project",
+          "startedAt": "2026-10-11T17:14:46.911Z",
+          "completedAt": "2026-10-11T17:14:52.929Z",
+          "terminated": true
+        }
+      },
+      "isError": false
+    }
+  ]
+}

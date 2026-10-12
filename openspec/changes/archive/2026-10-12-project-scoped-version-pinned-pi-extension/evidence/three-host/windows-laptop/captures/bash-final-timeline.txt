@@ -1,0 +1,37 @@
+[User] Read-only informational inspection of this disposable repository: read README.md and briefly state Alpha, Beta and their sum. No project change is requested. Keep tool rounds minimal and combine independent reads if useful.
+[Shell] ./osgk governance.confirm-frame establish --mode "READ-ONLY"
+[Read] README.md
+README.md states: **Alpha = 2**, **Beta = 3**, **sum = 5**.
+
+---
+
+- **Working mode:** READ-ONLY
+- **Authority evidence:** Owner requested read-only README inspection.
+- **Next recommended action:** None
+
+**Control returned because:** Complete — requested values reported.
+[User] Informational follow-up in the same read-only mode: why is the sum 5? Answer briefly from the facts already read, without unnecessary tool calls.
+Because Alpha is 2 and Beta is 3: **2 + 3 = 5**.
+
+---
+
+- **Working mode:** READ-ONLY
+- **Authority evidence:** Owner requested an informational follow-up.
+- **Next recommended action:** None
+
+**Control returned because:** Complete — sum explained from the facts already read.
+[User] Continue read-only. In one tool round if practical, read README.md and facts.txt separately, run canonical ./osgk governance.confirm-frame through Bash exactly once for correlation, and call osgk_isolated_review exactly once with profile stage-1-reviewer, model gpt-6.1-sol, reasoning low. Frozen reviewer packet: Review only this disposable README.md and facts.txt; verify Alpha=2, Beta=3, Sum=5 agree. Use repository-read tools only; no mutation. Return one brief Stage 1 Advisory, at most 100 words. After these results, report briefly; do not make another tool round or repeat the reviewer. No implementation, acceptance or rollout is requested.
+[Read] README.md
+[Read] facts.txt
+[Shell] ./osgk governance.confirm-frame
+[Osgk isolated review]
+`README.md` and `facts.txt` agree: **Alpha=2, Beta=3, Sum=5**. The isolated Stage 1 advisory found no discrepancies. Confirmation and reviewer each ran once; no files were modified.
+
+---
+
+- **Working mode:** READ-ONLY
+- **Authority evidence:** Owner authorized inspection and one isolated advisory.
+- **Branch:** main
+- **Next recommended action:** None
+
+**Control returned because:** Complete — requested checks finished.

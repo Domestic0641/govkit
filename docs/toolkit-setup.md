@@ -10,6 +10,24 @@ stable immutable release and verifies the downloaded asset. The bundle's
 manifest binds its release tag, source commit, managed inventory, compatibility
 catalog, and `AGENTS.md` block.
 
+## Project-local Pi ownership
+
+The payload owns exactly `.pi/extensions/osgk.ts`, forwarding to the
+implementation inside `.openspec-kit/`. It does not own `.pi/settings.json` or
+other local/global Pi resources. Release manifests bind entry/source/protocol
+bytes together; no second OSGK package/version selection is required.
+Incoming paths absent from an older inventory must be unoccupied in the
+committed base and free of relevant active-checkout overlap. Fresh install and
+upgrade refuse unowned entry collisions or unsafe parent paths before writing;
+known managed predecessors remain eligible for normal replacement.
+
+Post-operation Pi diagnostics inspect the prepared incoming project (or the
+integrated target when already current). Optional diagnostic failure does not
+undo a successful Kit checkpoint. Reports distinguish prepared source and
+conditional legacy selections from actual loading, trust and native binding.
+They change no Pi packages, settings or running sessions; follow the
+[agent qualification/transition](../.openspec-kit/docs/pi-integration-agent.md).
+
 ## Current-state authority
 
 `.openspec-kit/install-state.json` records only the installed release,
@@ -28,7 +46,7 @@ Verified incoming compatibility metadata/descriptors select the exact external g
 
 A genuinely blank OpenSpec target may receive separately authorized root-only init in the owned inactive worktree after incoming qualification. Full target preflight must then precede tool generation and final successful admission precede state/commit. Ambiguous, partial, pointer-backed or unhealthy roots cannot use that exception; existing roots require pre-generation admission. The canonical runtime journey owns the exact sequence and unchanged ordinary checks.
 
-Generation uses incoming selected tools and the tracked custom skills-only profile with isolated XDG_CONFIG_HOME/CODEX_HOME, not the operator's global profile. Unchanged integration inputs preserve generated content. See the [canonical runtime journey](../.openspec-kit/docs/openspec-integration.md#shared-runtime-preparation-and-invocation) for setup, support boundaries and safe recovery. Current source/older contracts remain legacy; candidate presence does not authorize activation.
+Generation uses incoming selected tools and the tracked custom skills-only profile with isolated XDG_CONFIG_HOME/CODEX_HOME, not the operator's global profile. Unchanged integration inputs preserve generated content. See the [canonical runtime journey](../.openspec-kit/docs/openspec-integration.md#shared-runtime-preparation-and-invocation) for setup, support boundaries and safe recovery. This source selects shared 1.8.0; older contracts retain global 1.8.0. Candidate presence does not authorize activation.
 
 ## Proposed change and acceptance
 

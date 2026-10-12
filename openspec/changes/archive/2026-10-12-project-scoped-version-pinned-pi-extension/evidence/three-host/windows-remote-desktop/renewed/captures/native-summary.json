@@ -1,0 +1,1236 @@
+{
+  "successfulSessionId": "01a12c57-5e1d-7fae-aa1f-d1f7179f9a62",
+  "totalParentRequests": 9,
+  "successfulSessionRequests": [
+    {
+      "time": 1791745302254,
+      "model": {
+        "id": "gpt-6.1-sol",
+        "provider": "openai-codex"
+      }
+    },
+    {
+      "time": 1791745323104,
+      "model": {
+        "id": "gpt-6.1-sol",
+        "provider": "openai-codex"
+      }
+    },
+    {
+      "time": 1791745328925,
+      "model": {
+        "id": "gpt-6.1-sol",
+        "provider": "openai-codex"
+      }
+    },
+    {
+      "time": 1791745351485,
+      "model": {
+        "id": "gpt-6.1-sol",
+        "provider": "openai-codex"
+      }
+    },
+    {
+      "time": 1791745381048,
+      "model": {
+        "id": "gpt-6.1-sol",
+        "provider": "openai-codex"
+      }
+    },
+    {
+      "time": 1791745383869,
+      "model": {
+        "id": "gpt-6.1-sol",
+        "provider": "openai-codex"
+      }
+    },
+    {
+      "time": 1791745386164,
+      "model": {
+        "id": "gpt-6.1-sol",
+        "provider": "openai-codex"
+      }
+    },
+    {
+      "time": 1791745418952,
+      "model": {
+        "id": "gpt-6.1-sol",
+        "provider": "openai-codex"
+      }
+    },
+    {
+      "time": 1791745431042,
+      "model": {
+        "id": "gpt-6.1-sol",
+        "provider": "openai-codex"
+      }
+    }
+  ],
+  "sessionStarts": [
+    {
+      "time": 1791745290746,
+      "cwd": "C:\\Users\\pbimillard1\\Dev\\temp\\osgk-task-7-3-ee006c39\\project",
+      "sessionId": "01a12c57-5e1d-7fae-aa1f-d1f7179f9a62",
+      "sessionFile": "C:\\Users\\pbimillard1\\Dev\\temp\\osgk-task-7-3-ee006c39\\agent\\sessions\\--C--Users-pbimillard1-Dev-temp-osgk-task-7-3-ee006c39-project--\\2026-10-11T19-01-25-661Z_01a12c57-5e1d-7fae-aa1f-d1f7179f9a62.jsonl",
+      "model": {
+        "id": "gpt-6.1-sol",
+        "provider": "openai-codex"
+      },
+      "activeTools": [
+        "read",
+        "bash",
+        "osgk_isolated_review"
+      ],
+      "allTools": [
+        {
+          "name": "read",
+          "description": "Read the contents of a file. Supports text files and images (jpg, png, gif, webp, bmp). Images are sent as attachments. For text files, output is truncated to 2000 lines or 50KB (whichever is hit first). Use offset/limit for large files. When you need the full file, continue with offset until complete.",
+          "parameters": {
+            "type": "object",
+            "required": [
+              "path"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "Path to the file to read (relative or absolute)"
+              },
+              "offset": {
+                "type": "number",
+                "description": "Line number to start reading from (1-indexed)"
+              },
+              "limit": {
+                "type": "number",
+                "description": "Maximum number of lines to read"
+              }
+            }
+          },
+          "promptGuidelines": [
+            "Use read to examine files instead of cat or sed."
+          ],
+          "sourceInfo": {
+            "path": "<builtin:read>",
+            "source": "builtin",
+            "scope": "temporary",
+            "origin": "top-level"
+          }
+        },
+        {
+          "name": "bash",
+          "description": "Execute bash commands through Pi's native bash tool.",
+          "parameters": {
+            "type": "object",
+            "required": [
+              "command"
+            ],
+            "properties": {
+              "command": {
+                "type": "string"
+              },
+              "timeout": {
+                "type": "number"
+              }
+            }
+          },
+          "sourceInfo": {
+            "path": "C:\\Users\\pbimillard1\\Dev\\temp\\osgk-task-7-3-ee006c39\\project\\.pi\\extensions\\osgk.ts",
+            "source": "auto",
+            "scope": "project",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\pbimillard1\\Dev\\temp\\osgk-task-7-3-ee006c39\\project\\.pi"
+          }
+        },
+        {
+          "name": "powershell",
+          "description": "Execute a PowerShell command in the current working directory. Returns stdout and stderr. Output is truncated to last 2000 lines or 50KB (whichever is hit first). If truncated, full output is saved to a temp file. Optionally provide a timeout in seconds.",
+          "parameters": {
+            "type": "object",
+            "required": [
+              "command"
+            ],
+            "properties": {
+              "command": {
+                "type": "string",
+                "description": "Shell command to execute"
+              },
+              "timeout": {
+                "type": "number",
+                "description": "Timeout in seconds (optional, no default timeout)"
+              }
+            }
+          },
+          "promptGuidelines": [
+            "You can inspect PI_* environment variables for current model and session details."
+          ],
+          "sourceInfo": {
+            "path": "<builtin:powershell>",
+            "source": "builtin",
+            "scope": "temporary",
+            "origin": "top-level"
+          }
+        },
+        {
+          "name": "edit",
+          "description": "Edit a single file using exact text replacement. Every edits[].oldText must match a unique, non-overlapping region of the original file. If two changes affect the same block or nearby lines, merge them into one edit instead of emitting overlapping edits. Do not include large unchanged regions just to connect distant changes.",
+          "parameters": {
+            "type": "object",
+            "required": [
+              "path",
+              "edits"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "Path to the file to edit (relative or absolute)"
+              },
+              "edits": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "oldText",
+                    "newText"
+                  ],
+                  "properties": {
+                    "oldText": {
+                      "type": "string",
+                      "description": "Exact text for one targeted replacement. It must be unique in the original file and must not overlap with any other edits[].oldText in the same call."
+                    },
+                    "newText": {
+                      "type": "string",
+                      "description": "Replacement text for this targeted edit."
+                    }
+                  }
+                },
+                "description": "One or more targeted replacements. Each edit is matched against the original file, not incrementally. Do not include overlapping or nested edits. If two changes touch the same block or nearby lines, merge them into one edit instead."
+              }
+            }
+          },
+          "promptGuidelines": [
+            "Use edit for precise changes (edits[].oldText must match exactly)",
+            "When changing multiple separate locations in one file, use one edit call with multiple entries in edits[] instead of multiple edit calls",
+            "Each edits[].oldText is matched against the original file, not after earlier edits are applied. Do not emit overlapping or nested edits. Merge nearby changes into one edit.",
+            "Keep edits[].oldText as small as possible while still being unique in the file. Do not pad with large unchanged regions."
+          ],
+          "sourceInfo": {
+            "path": "<builtin:edit>",
+            "source": "builtin",
+            "scope": "temporary",
+            "origin": "top-level"
+          }
+        },
+        {
+          "name": "write",
+          "description": "Write content to a file. Creates the file if it doesn't exist, overwrites if it does. Automatically creates parent directories.",
+          "parameters": {
+            "type": "object",
+            "required": [
+              "path",
+              "content"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "Path to the file to write (relative or absolute)"
+              },
+              "content": {
+                "type": "string",
+                "description": "Content to write to the file"
+              }
+            }
+          },
+          "promptGuidelines": [
+            "Use write only for new files or complete rewrites."
+          ],
+          "sourceInfo": {
+            "path": "<builtin:write>",
+            "source": "builtin",
+            "scope": "temporary",
+            "origin": "top-level"
+          }
+        },
+        {
+          "name": "grep",
+          "description": "Search file contents for a pattern. Returns matching lines with file paths and line numbers. Respects .gitignore. Output is truncated to 100 matches or 50KB (whichever is hit first). Long lines are truncated to 500 chars.",
+          "parameters": {
+            "type": "object",
+            "required": [
+              "pattern"
+            ],
+            "properties": {
+              "pattern": {
+                "type": "string",
+                "description": "Search pattern (regex or literal string)"
+              },
+              "path": {
+                "type": "string",
+                "description": "Directory or file to search (default: current directory)"
+              },
+              "glob": {
+                "type": "string",
+                "description": "Filter files by glob pattern, e.g. '*.ts' or '**/*.spec.ts'"
+              },
+              "ignoreCase": {
+                "type": "boolean",
+                "description": "Case-insensitive search (default: false)"
+              },
+              "literal": {
+                "type": "boolean",
+                "description": "Treat pattern as literal string instead of regex (default: false)"
+              },
+              "context": {
+                "type": "number",
+                "description": "Number of lines to show before and after each match (default: 0)"
+              },
+              "limit": {
+                "type": "number",
+                "description": "Maximum number of matches to return (default: 100)"
+              }
+            }
+          },
+          "sourceInfo": {
+            "path": "<builtin:grep>",
+            "source": "builtin",
+            "scope": "temporary",
+            "origin": "top-level"
+          }
+        },
+        {
+          "name": "find",
+          "description": "Search for files by glob pattern. Returns matching file paths relative to the search directory. Respects .gitignore. Output is truncated to 1000 results or 50KB (whichever is hit first).",
+          "parameters": {
+            "type": "object",
+            "required": [
+              "pattern"
+            ],
+            "properties": {
+              "pattern": {
+                "type": "string",
+                "description": "Glob pattern to match files, e.g. '*.ts', '**/*.json', or 'src/**/*.spec.ts'"
+              },
+              "path": {
+                "type": "string",
+                "description": "Directory to search in (default: current directory)"
+              },
+              "limit": {
+                "type": "number",
+                "description": "Maximum number of results (default: 1000)"
+              }
+            }
+          },
+          "sourceInfo": {
+            "path": "<builtin:find>",
+            "source": "builtin",
+            "scope": "temporary",
+            "origin": "top-level"
+          }
+        },
+        {
+          "name": "ls",
+          "description": "List directory contents. Returns entries sorted alphabetically, with '/' suffix for directories. Includes dotfiles. Output is truncated to 500 entries or 50KB (whichever is hit first).",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "Directory to list (default: current directory)"
+              },
+              "limit": {
+                "type": "number",
+                "description": "Maximum number of entries to return (default: 500)"
+              }
+            }
+          },
+          "sourceInfo": {
+            "path": "<builtin:ls>",
+            "source": "builtin",
+            "scope": "temporary",
+            "origin": "top-level"
+          }
+        },
+        {
+          "name": "osgk_isolated_review",
+          "description": "Run one frozen OSGK Stage 1 packet in one fresh, read-only, no-session Pi child. Inputs cannot select provider, tools, cwd, sessions, or child count.",
+          "parameters": {
+            "type": "object",
+            "required": [
+              "packet",
+              "profile",
+              "model",
+              "reasoning"
+            ],
+            "properties": {
+              "packet": {
+                "type": "string",
+                "description": "Complete frozen role packet"
+              },
+              "profile": {
+                "type": "string",
+                "const": "stage-1-reviewer"
+              },
+              "model": {
+                "type": "string",
+                "description": "Exact model required by the selected profile"
+              },
+              "reasoning": {
+                "type": "string",
+                "description": "Exact reasoning level required by the selected profile"
+              }
+            }
+          },
+          "sourceInfo": {
+            "path": "C:\\Users\\pbimillard1\\Dev\\temp\\osgk-task-7-3-ee006c39\\project\\.pi\\extensions\\osgk.ts",
+            "source": "auto",
+            "scope": "project",
+            "origin": "top-level",
+            "baseDir": "C:\\Users\\pbimillard1\\Dev\\temp\\osgk-task-7-3-ee006c39\\project\\.pi"
+          }
+        }
+      ]
+    }
+  ],
+  "customEntries": [
+    {
+      "type": "custom",
+      "customType": "osgk.action",
+      "data": {
+        "schema": "osgk-action-invocation/v1",
+        "invocationId": "c54ead93-e7a6-41ab-bfd4-9e6b4478282d",
+        "family": "governance.confirm-frame",
+        "operation": "retrieve",
+        "action": "governance.establish-frame",
+        "route": {
+          "id": "fresh",
+          "action": "governance.establish-frame",
+          "observations": [
+            "repository.identity",
+            "worktree.identity",
+            "git.branch"
+          ]
+        },
+        "rechecks": [],
+        "sourceIdentity": "52a2ab20dce290f0dab292b98ba4c4d37771bfe3ee33e53a6dbd7c0bb3646536",
+        "startedAt": "2026-10-11T19:01:31.767Z",
+        "completedAt": "2026-10-11T19:01:32.547Z",
+        "native": {
+          "sessionId": "01a12c57-5e1d-7fae-aa1f-d1f7179f9a62",
+          "origin": "pre-model",
+          "deliveryId": "464845d5-f584-4478-94ea-a5d0e6b18e5b"
+        },
+        "paseoAgent": "19a90245-db06-4ef6-88d1-0aed4363276b",
+        "worktree": "C:\\Users\\pbimillard1\\Dev\\temp\\osgk-task-7-3-ee006c39\\project",
+        "inputs": {},
+        "facts": [
+          {
+            "definition": "repository.identity",
+            "definitionDigest": "e2a5e7da36efa0a9a5b7de1706ebe3b52e59140314d35493d2c44019aedc9f2b",
+            "source": "git rev-parse --show-toplevel",
+            "supplier": "git",
+            "observedAt": "2026-10-11T19:01:32.467Z",
+            "capture": "inline",
+            "value": "C:/Users/pbimillard1/Dev/temp/osgk-task-7-3-ee006c39/project",
+            "bytes": 62,
+            "sha256": "47af173a0f8ed99d4f2f51b9ee2ea691d04e144e9d051d560c8fa1ebda6e7fef"
+          },
+          {
+            "definition": "worktree.identity",
+            "definitionDigest": "93dcfacbe7890c269eea886b47e717569662ac870eb07f195c7bebbc1acefa25",
+            "source": "realpath(repository root)",
+            "supplier": "git",
+            "observedAt": "2026-10-11T19:01:32.467Z",
+            "capture": "inline",
+            "value": "C:\\Users\\pbimillard1\\Dev\\temp\\osgk-task-7-3-ee006c39\\project",
+            "bytes": 68,
+            "sha256": "ff16fd563b87bd42ccf7dad1e833abac0794e61aa93ecb6fa65b78ad8a275ccc"
+          },
+          {
+            "definition": "git.branch",
+            "definitionDigest": "9c07a716075d78f7657ce7d7bfb6757c426fef6444119e7ba975e01c098c846e",
+            "source": "git branch --show-current",
+            "supplier": "git",
+            "observedAt": "2026-10-11T19:01:32.467Z",
+            "capture": "inline",
+            "value": "main",
+            "bytes": 6,
+            "sha256": "e4a9e4d8baa71a9d8ebf56ec8ae3ea1e82be9f96ae6fe89e36d701d4a5337f30"
+          }
+        ],
+        "priorDeterminationRef": null,
+        "result": {
+          "schema": "osgk-working-confirmation-result/v2",
+          "status": "observed",
+          "kind": "instructions-served",
+          "state": null,
+          "determination": null,
+          "candidateMode": null,
+          "semanticApplicability": "not-recorded",
+          "effects": [
+            {
+              "id": "native-action-entry-append",
+              "attempted": false,
+              "outcome": "uncertain",
+              "durability": "unknown",
+              "reason": "Native append pending; disk durability is not established."
+            }
+          ],
+          "historyRecorded": "unknown",
+          "historyReason": "Native append pending; disk durability is not established.",
+          "historyDurability": "unknown"
+        },
+        "output": {
+          "bytes": 1925,
+          "sha256": "79a66fcef17ffc9b0cf1bde8603acd38927f04c943036a71dd4f9cc8347d8de6",
+          "capture": "digest-only",
+          "scope": "runtime-rendered-instructions"
+        },
+        "effects": [
+          {
+            "id": "native-action-entry-append",
+            "attempted": false,
+            "outcome": "uncertain",
+            "durability": "unknown",
+            "reason": "Native append pending; disk durability is not established."
+          }
+        ],
+        "recording": {
+          "historyRecorded": "unknown",
+          "reason": "Native append pending; disk durability is not established.",
+          "durability": "unknown"
+        }
+      },
+      "id": "f899c02e",
+      "parentId": "26436f59",
+      "timestamp": "2026-10-11T19:01:32.549Z"
+    },
+    {
+      "type": "custom",
+      "customType": "osgk.cgf-delivery",
+      "data": {
+        "schema": "osgk-cgf-delivery/v1",
+        "scope": "model-bound-context-projection",
+        "providerAcceptance": "not-observed",
+        "durability": "unknown",
+        "deliveryId": "464845d5-f584-4478-94ea-a5d0e6b18e5b",
+        "invocationId": "c54ead93-e7a6-41ab-bfd4-9e6b4478282d",
+        "preparationId": "f899c02e",
+        "sessionId": "01a12c57-5e1d-7fae-aa1f-d1f7179f9a62",
+        "worktree": "C:\\Users\\pbimillard1\\Dev\\temp\\osgk-task-7-3-ee006c39\\project",
+        "sourceIdentity": "52a2ab20dce290f0dab292b98ba4c4d37771bfe3ee33e53a6dbd7c0bb3646536",
+        "outputSha256": "79a66fcef17ffc9b0cf1bde8603acd38927f04c943036a71dd4f9cc8347d8de6",
+        "bodyBytes": 2046,
+        "bodySha256": "e500df372d050cef0db1e3436630a6adfd3b1a3320c41db6b35e8c6b2ced8c16"
+      },
+      "id": "fd767a8a",
+      "parentId": "1e47f13d",
+      "timestamp": "2026-10-11T19:01:33.568Z"
+    },
+    {
+      "type": "custom",
+      "customType": "osgk.action",
+      "data": {
+        "schema": "osgk-action-invocation/v1",
+        "invocationId": "4a2126a5-07cc-410a-bc37-4605e5ad4aec",
+        "family": "governance.confirm-frame",
+        "operation": "establish",
+        "action": "governance.after-validation",
+        "route": {
+          "id": "validated-read-only",
+          "action": "governance.after-validation",
+          "observations": [
+            "repository.identity",
+            "worktree.identity",
+            "git.branch"
+          ]
+        },
+        "rechecks": [
+          {
+            "definition": "repository.identity",
+            "reason": "Current location must remain stable before semantic validation.",
+            "before": "47af173a0f8ed99d4f2f51b9ee2ea691d04e144e9d051d560c8fa1ebda6e7fef",
+            "after": "47af173a0f8ed99d4f2f51b9ee2ea691d04e144e9d051d560c8fa1ebda6e7fef",
+            "beforeObservedAt": "2026-10-11T19:02:01.550Z",
+            "afterObservedAt": "2026-10-11T19:02:01.869Z"
+          },
+          {
+            "definition": "worktree.identity",
+            "reason": "Current location must remain stable before semantic validation.",
+            "before": "ff16fd563b87bd42ccf7dad1e833abac0794e61aa93ecb6fa65b78ad8a275ccc",
+            "after": "ff16fd563b87bd42ccf7dad1e833abac0794e61aa93ecb6fa65b78ad8a275ccc",
+            "beforeObservedAt": "2026-10-11T19:02:01.550Z",
+            "afterObservedAt": "2026-10-11T19:02:01.869Z"
+          },
+          {
+            "definition": "git.branch",
+            "reason": "Current location must remain stable before semantic validation.",
+            "before": "e4a9e4d8baa71a9d8ebf56ec8ae3ea1e82be9f96ae6fe89e36d701d4a5337f30",
+            "after": "e4a9e4d8baa71a9d8ebf56ec8ae3ea1e82be9f96ae6fe89e36d701d4a5337f30",
+            "beforeObservedAt": "2026-10-11T19:02:01.550Z",
+            "afterObservedAt": "2026-10-11T19:02:01.869Z"
+          }
+        ],
+        "sourceIdentity": "52a2ab20dce290f0dab292b98ba4c4d37771bfe3ee33e53a6dbd7c0bb3646536",
+        "startedAt": "2026-10-11T19:02:00.895Z",
+        "completedAt": "2026-10-11T19:02:01.928Z",
+        "native": {
+          "sessionId": "01a12c57-5e1d-7fae-aa1f-d1f7179f9a62",
+          "toolCallId": "call_01ca0d2cf3bf46e28c3e2f9d387583f0|fc_00691c48173fc6a8016acbdd1838388194a4d14b76d27a50a1",
+          "resultRef": {
+            "toolCallId": "call_01ca0d2cf3bf46e28c3e2f9d387583f0|fc_00691c48173fc6a8016acbdd1838388194a4d14b76d27a50a1"
+          }
+        },
+        "paseoAgent": "19a90245-db06-4ef6-88d1-0aed4363276b",
+        "worktree": "C:\\Users\\pbimillard1\\Dev\\temp\\osgk-task-7-3-ee006c39\\project",
+        "inputs": {
+          "determination": {
+            "schema": "osgk-working-state/v1",
+            "workingMode": "read-only"
+          }
+        },
+        "facts": [
+          {
+            "definition": "repository.identity",
+            "definitionDigest": "e2a5e7da36efa0a9a5b7de1706ebe3b52e59140314d35493d2c44019aedc9f2b",
+            "source": "git rev-parse --show-toplevel",
+            "supplier": "git",
+            "observedAt": "2026-10-11T19:02:01.550Z",
+            "capture": "inline",
+            "value": "C:/Users/pbimillard1/Dev/temp/osgk-task-7-3-ee006c39/project",
+            "bytes": 62,
+            "sha256": "47af173a0f8ed99d4f2f51b9ee2ea691d04e144e9d051d560c8fa1ebda6e7fef"
+          },
+          {
+            "definition": "worktree.identity",
+            "definitionDigest": "93dcfacbe7890c269eea886b47e717569662ac870eb07f195c7bebbc1acefa25",
+            "source": "realpath(repository root)",
+            "supplier": "git",
+            "observedAt": "2026-10-11T19:02:01.550Z",
+            "capture": "inline",
+            "value": "C:\\Users\\pbimillard1\\Dev\\temp\\osgk-task-7-3-ee006c39\\project",
+            "bytes": 68,
+            "sha256": "ff16fd563b87bd42ccf7dad1e833abac0794e61aa93ecb6fa65b78ad8a275ccc"
+          },
+          {
+            "definition": "git.branch",
+            "definitionDigest": "9c07a716075d78f7657ce7d7bfb6757c426fef6444119e7ba975e01c098c846e",
+            "source": "git branch --show-current",
+            "supplier": "git",
+            "observedAt": "2026-10-11T19:02:01.550Z",
+            "capture": "inline",
+            "value": "main",
+            "bytes": 6,
+            "sha256": "e4a9e4d8baa71a9d8ebf56ec8ae3ea1e82be9f96ae6fe89e36d701d4a5337f30"
+          }
+        ],
+        "priorDeterminationRef": null,
+        "result": {
+          "schema": "osgk-working-confirmation-result/v2",
+          "status": "established",
+          "kind": "determination-validated",
+          "state": {
+            "schema": "osgk-working-state/v1",
+            "workingMode": "read-only"
+          },
+          "determination": {
+            "schema": "osgk-working-state/v1",
+            "workingMode": "read-only"
+          },
+          "candidateMode": "read-only",
+          "semanticApplicability": "agent-determination",
+          "effects": [
+            {
+              "id": "native-action-entry-append",
+              "attempted": false,
+              "outcome": "uncertain",
+              "durability": "unknown",
+              "reason": "Native append pending; disk durability is not established."
+            }
+          ],
+          "historyRecorded": "unknown",
+          "historyReason": "Native append pending; disk durability is not established.",
+          "historyDurability": "unknown"
+        },
+        "output": {
+          "bytes": 478,
+          "sha256": "1fad070b2be9eebf99606def9e01d23e620eb8c2eed00283921da04b82dadb38",
+          "capture": "digest-only",
+          "scope": "runtime-rendered-instructions"
+        },
+        "effects": [
+          {
+            "id": "native-action-entry-append",
+            "attempted": false,
+            "outcome": "uncertain",
+            "durability": "unknown",
+            "reason": "Native append pending; disk durability is not established."
+          }
+        ],
+        "recording": {
+          "historyRecorded": "unknown",
+          "reason": "Native append pending; disk durability is not established.",
+          "durability": "unknown"
+        }
+      },
+      "id": "e7df6088",
+      "parentId": "aa7da3ca",
+      "timestamp": "2026-10-11T19:02:02.143Z"
+    },
+    {
+      "type": "custom",
+      "customType": "osgk.action",
+      "data": {
+        "schema": "osgk-action-invocation/v1",
+        "invocationId": "8a208b9c-fb24-48e9-8aeb-52987837dc74",
+        "family": "governance.confirm-frame",
+        "operation": "retrieve",
+        "action": "governance.continue-frame",
+        "route": {
+          "id": "continue-read-only",
+          "action": "governance.continue-frame",
+          "observations": [
+            "repository.identity",
+            "worktree.identity",
+            "git.branch"
+          ]
+        },
+        "rechecks": [],
+        "sourceIdentity": "52a2ab20dce290f0dab292b98ba4c4d37771bfe3ee33e53a6dbd7c0bb3646536",
+        "startedAt": "2026-10-11T19:02:30.906Z",
+        "completedAt": "2026-10-11T19:02:31.232Z",
+        "native": {
+          "sessionId": "01a12c57-5e1d-7fae-aa1f-d1f7179f9a62",
+          "origin": "pre-model",
+          "deliveryId": "c8f5ae92-56ee-497e-b257-483d208abf63"
+        },
+        "paseoAgent": "19a90245-db06-4ef6-88d1-0aed4363276b",
+        "worktree": "C:\\Users\\pbimillard1\\Dev\\temp\\osgk-task-7-3-ee006c39\\project",
+        "inputs": {},
+        "facts": [
+          {
+            "definition": "repository.identity",
+            "definitionDigest": "e2a5e7da36efa0a9a5b7de1706ebe3b52e59140314d35493d2c44019aedc9f2b",
+            "source": "git rev-parse --show-toplevel",
+            "supplier": "git",
+            "observedAt": "2026-10-11T19:02:31.197Z",
+            "capture": "inline",
+            "value": "C:/Users/pbimillard1/Dev/temp/osgk-task-7-3-ee006c39/project",
+            "bytes": 62,
+            "sha256": "47af173a0f8ed99d4f2f51b9ee2ea691d04e144e9d051d560c8fa1ebda6e7fef"
+          },
+          {
+            "definition": "worktree.identity",
+            "definitionDigest": "93dcfacbe7890c269eea886b47e717569662ac870eb07f195c7bebbc1acefa25",
+            "source": "realpath(repository root)",
+            "supplier": "git",
+            "observedAt": "2026-10-11T19:02:31.197Z",
+            "capture": "inline",
+            "value": "C:\\Users\\pbimillard1\\Dev\\temp\\osgk-task-7-3-ee006c39\\project",
+            "bytes": 68,
+            "sha256": "ff16fd563b87bd42ccf7dad1e833abac0794e61aa93ecb6fa65b78ad8a275ccc"
+          },
+          {
+            "definition": "git.branch",
+            "definitionDigest": "9c07a716075d78f7657ce7d7bfb6757c426fef6444119e7ba975e01c098c846e",
+            "source": "git branch --show-current",
+            "supplier": "git",
+            "observedAt": "2026-10-11T19:02:31.197Z",
+            "capture": "inline",
+            "value": "main",
+            "bytes": 6,
+            "sha256": "e4a9e4d8baa71a9d8ebf56ec8ae3ea1e82be9f96ae6fe89e36d701d4a5337f30"
+          }
+        ],
+        "priorDeterminationRef": {
+          "entryId": "e7df6088",
+          "invocationId": "4a2126a5-07cc-410a-bc37-4605e5ad4aec"
+        },
+        "result": {
+          "schema": "osgk-working-confirmation-result/v2",
+          "status": "observed",
+          "kind": "instructions-served",
+          "state": {
+            "schema": "osgk-working-state/v1",
+            "workingMode": "read-only"
+          },
+          "determination": null,
+          "candidateMode": "read-only",
+          "semanticApplicability": "not-recorded",
+          "effects": [
+            {
+              "id": "native-action-entry-append",
+              "attempted": false,
+              "outcome": "uncertain",
+              "durability": "unknown",
+              "reason": "Native append pending; disk durability is not established."
+            }
+          ],
+          "historyRecorded": "unknown",
+          "historyReason": "Native append pending; disk durability is not established.",
+          "historyDurability": "unknown"
+        },
+        "output": {
+          "bytes": 3387,
+          "sha256": "e4e105a16f63c5e80c4b4bb90041a7e4fe75be42382a6c4236c3237450901c79",
+          "capture": "digest-only",
+          "scope": "runtime-rendered-instructions"
+        },
+        "effects": [
+          {
+            "id": "native-action-entry-append",
+            "attempted": false,
+            "outcome": "uncertain",
+            "durability": "unknown",
+            "reason": "Native append pending; disk durability is not established."
+          }
+        ],
+        "recording": {
+          "historyRecorded": "unknown",
+          "reason": "Native append pending; disk durability is not established.",
+          "durability": "unknown"
+        }
+      },
+      "id": "2a7826f6",
+      "parentId": "c5834c43",
+      "timestamp": "2026-10-11T19:02:31.233Z"
+    },
+    {
+      "type": "custom",
+      "customType": "osgk.cgf-delivery",
+      "data": {
+        "schema": "osgk-cgf-delivery/v1",
+        "scope": "model-bound-context-projection",
+        "providerAcceptance": "not-observed",
+        "durability": "unknown",
+        "deliveryId": "c8f5ae92-56ee-497e-b257-483d208abf63",
+        "invocationId": "8a208b9c-fb24-48e9-8aeb-52987837dc74",
+        "preparationId": "2a7826f6",
+        "sessionId": "01a12c57-5e1d-7fae-aa1f-d1f7179f9a62",
+        "worktree": "C:\\Users\\pbimillard1\\Dev\\temp\\osgk-task-7-3-ee006c39\\project",
+        "sourceIdentity": "52a2ab20dce290f0dab292b98ba4c4d37771bfe3ee33e53a6dbd7c0bb3646536",
+        "outputSha256": "e4e105a16f63c5e80c4b4bb90041a7e4fe75be42382a6c4236c3237450901c79",
+        "bodyBytes": 3508,
+        "bodySha256": "65178cf694d7045c15ffca8e53bfe8e95c81ae3bd6e5e3ef05c16866083c6f66"
+      },
+      "id": "07fe62e6",
+      "parentId": "ffd6ee24",
+      "timestamp": "2026-10-11T19:02:31.427Z"
+    },
+    {
+      "type": "custom",
+      "customType": "osgk.action",
+      "data": {
+        "schema": "osgk-action-invocation/v1",
+        "invocationId": "02c5caf6-bc05-4651-8a07-195d5db2dd0a",
+        "family": "governance.confirm-frame",
+        "operation": "retrieve",
+        "action": "governance.continue-frame",
+        "route": {
+          "id": "continue-read-only",
+          "action": "governance.continue-frame",
+          "observations": [
+            "repository.identity",
+            "worktree.identity",
+            "git.branch"
+          ]
+        },
+        "rechecks": [],
+        "sourceIdentity": "52a2ab20dce290f0dab292b98ba4c4d37771bfe3ee33e53a6dbd7c0bb3646536",
+        "startedAt": "2026-10-11T19:03:00.455Z",
+        "completedAt": "2026-10-11T19:03:00.789Z",
+        "native": {
+          "sessionId": "01a12c57-5e1d-7fae-aa1f-d1f7179f9a62",
+          "origin": "pre-model",
+          "deliveryId": "7fc26536-cd50-4f8c-a09a-c01828f2cdfc"
+        },
+        "paseoAgent": "19a90245-db06-4ef6-88d1-0aed4363276b",
+        "worktree": "C:\\Users\\pbimillard1\\Dev\\temp\\osgk-task-7-3-ee006c39\\project",
+        "inputs": {},
+        "facts": [
+          {
+            "definition": "repository.identity",
+            "definitionDigest": "e2a5e7da36efa0a9a5b7de1706ebe3b52e59140314d35493d2c44019aedc9f2b",
+            "source": "git rev-parse --show-toplevel",
+            "supplier": "git",
+            "observedAt": "2026-10-11T19:03:00.753Z",
+            "capture": "inline",
+            "value": "C:/Users/pbimillard1/Dev/temp/osgk-task-7-3-ee006c39/project",
+            "bytes": 62,
+            "sha256": "47af173a0f8ed99d4f2f51b9ee2ea691d04e144e9d051d560c8fa1ebda6e7fef"
+          },
+          {
+            "definition": "worktree.identity",
+            "definitionDigest": "93dcfacbe7890c269eea886b47e717569662ac870eb07f195c7bebbc1acefa25",
+            "source": "realpath(repository root)",
+            "supplier": "git",
+            "observedAt": "2026-10-11T19:03:00.753Z",
+            "capture": "inline",
+            "value": "C:\\Users\\pbimillard1\\Dev\\temp\\osgk-task-7-3-ee006c39\\project",
+            "bytes": 68,
+            "sha256": "ff16fd563b87bd42ccf7dad1e833abac0794e61aa93ecb6fa65b78ad8a275ccc"
+          },
+          {
+            "definition": "git.branch",
+            "definitionDigest": "9c07a716075d78f7657ce7d7bfb6757c426fef6444119e7ba975e01c098c846e",
+            "source": "git branch --show-current",
+            "supplier": "git",
+            "observedAt": "2026-10-11T19:03:00.753Z",
+            "capture": "inline",
+            "value": "main",
+            "bytes": 6,
+            "sha256": "e4a9e4d8baa71a9d8ebf56ec8ae3ea1e82be9f96ae6fe89e36d701d4a5337f30"
+          }
+        ],
+        "priorDeterminationRef": {
+          "entryId": "e7df6088",
+          "invocationId": "4a2126a5-07cc-410a-bc37-4605e5ad4aec"
+        },
+        "result": {
+          "schema": "osgk-working-confirmation-result/v2",
+          "status": "observed",
+          "kind": "instructions-served",
+          "state": {
+            "schema": "osgk-working-state/v1",
+            "workingMode": "read-only"
+          },
+          "determination": null,
+          "candidateMode": "read-only",
+          "semanticApplicability": "not-recorded",
+          "effects": [
+            {
+              "id": "native-action-entry-append",
+              "attempted": false,
+              "outcome": "uncertain",
+              "durability": "unknown",
+              "reason": "Native append pending; disk durability is not established."
+            }
+          ],
+          "historyRecorded": "unknown",
+          "historyReason": "Native append pending; disk durability is not established.",
+          "historyDurability": "unknown"
+        },
+        "output": {
+          "bytes": 3387,
+          "sha256": "e4e105a16f63c5e80c4b4bb90041a7e4fe75be42382a6c4236c3237450901c79",
+          "capture": "digest-only",
+          "scope": "runtime-rendered-instructions"
+        },
+        "effects": [
+          {
+            "id": "native-action-entry-append",
+            "attempted": false,
+            "outcome": "uncertain",
+            "durability": "unknown",
+            "reason": "Native append pending; disk durability is not established."
+          }
+        ],
+        "recording": {
+          "historyRecorded": "unknown",
+          "reason": "Native append pending; disk durability is not established.",
+          "durability": "unknown"
+        }
+      },
+      "id": "9635359f",
+      "parentId": "be0f05f0",
+      "timestamp": "2026-10-11T19:03:00.790Z"
+    },
+    {
+      "type": "custom",
+      "customType": "osgk.cgf-delivery",
+      "data": {
+        "schema": "osgk-cgf-delivery/v1",
+        "scope": "model-bound-context-projection",
+        "providerAcceptance": "not-observed",
+        "durability": "unknown",
+        "deliveryId": "7fc26536-cd50-4f8c-a09a-c01828f2cdfc",
+        "invocationId": "02c5caf6-bc05-4651-8a07-195d5db2dd0a",
+        "preparationId": "9635359f",
+        "sessionId": "01a12c57-5e1d-7fae-aa1f-d1f7179f9a62",
+        "worktree": "C:\\Users\\pbimillard1\\Dev\\temp\\osgk-task-7-3-ee006c39\\project",
+        "sourceIdentity": "52a2ab20dce290f0dab292b98ba4c4d37771bfe3ee33e53a6dbd7c0bb3646536",
+        "outputSha256": "e4e105a16f63c5e80c4b4bb90041a7e4fe75be42382a6c4236c3237450901c79",
+        "bodyBytes": 3508,
+        "bodySha256": "65178cf694d7045c15ffca8e53bfe8e95c81ae3bd6e5e3ef05c16866083c6f66"
+      },
+      "id": "a49ba7e6",
+      "parentId": "c496d342",
+      "timestamp": "2026-10-11T19:03:00.984Z"
+    },
+    {
+      "type": "custom",
+      "customType": "osgk.action",
+      "data": {
+        "schema": "osgk-action-invocation/v1",
+        "invocationId": "6b56c11d-f27e-4c8a-ad7a-7ae9dd41731c",
+        "family": "governance.confirm-frame",
+        "operation": "retrieve",
+        "action": "governance.continue-frame",
+        "route": {
+          "id": "continue-read-only",
+          "action": "governance.continue-frame",
+          "observations": [
+            "repository.identity",
+            "worktree.identity",
+            "git.branch"
+          ]
+        },
+        "rechecks": [],
+        "sourceIdentity": "52a2ab20dce290f0dab292b98ba4c4d37771bfe3ee33e53a6dbd7c0bb3646536",
+        "startedAt": "2026-10-11T19:03:38.371Z",
+        "completedAt": "2026-10-11T19:03:38.702Z",
+        "native": {
+          "sessionId": "01a12c57-5e1d-7fae-aa1f-d1f7179f9a62",
+          "origin": "pre-model",
+          "deliveryId": "0863688b-de83-4651-8d70-1c60d94547fc"
+        },
+        "paseoAgent": "19a90245-db06-4ef6-88d1-0aed4363276b",
+        "worktree": "C:\\Users\\pbimillard1\\Dev\\temp\\osgk-task-7-3-ee006c39\\project",
+        "inputs": {},
+        "facts": [
+          {
+            "definition": "repository.identity",
+            "definitionDigest": "e2a5e7da36efa0a9a5b7de1706ebe3b52e59140314d35493d2c44019aedc9f2b",
+            "source": "git rev-parse --show-toplevel",
+            "supplier": "git",
+            "observedAt": "2026-10-11T19:03:38.665Z",
+            "capture": "inline",
+            "value": "C:/Users/pbimillard1/Dev/temp/osgk-task-7-3-ee006c39/project",
+            "bytes": 62,
+            "sha256": "47af173a0f8ed99d4f2f51b9ee2ea691d04e144e9d051d560c8fa1ebda6e7fef"
+          },
+          {
+            "definition": "worktree.identity",
+            "definitionDigest": "93dcfacbe7890c269eea886b47e717569662ac870eb07f195c7bebbc1acefa25",
+            "source": "realpath(repository root)",
+            "supplier": "git",
+            "observedAt": "2026-10-11T19:03:38.665Z",
+            "capture": "inline",
+            "value": "C:\\Users\\pbimillard1\\Dev\\temp\\osgk-task-7-3-ee006c39\\project",
+            "bytes": 68,
+            "sha256": "ff16fd563b87bd42ccf7dad1e833abac0794e61aa93ecb6fa65b78ad8a275ccc"
+          },
+          {
+            "definition": "git.branch",
+            "definitionDigest": "9c07a716075d78f7657ce7d7bfb6757c426fef6444119e7ba975e01c098c846e",
+            "source": "git branch --show-current",
+            "supplier": "git",
+            "observedAt": "2026-10-11T19:03:38.665Z",
+            "capture": "inline",
+            "value": "main",
+            "bytes": 6,
+            "sha256": "e4a9e4d8baa71a9d8ebf56ec8ae3ea1e82be9f96ae6fe89e36d701d4a5337f30"
+          }
+        ],
+        "priorDeterminationRef": {
+          "entryId": "e7df6088",
+          "invocationId": "4a2126a5-07cc-410a-bc37-4605e5ad4aec"
+        },
+        "result": {
+          "schema": "osgk-working-confirmation-result/v2",
+          "status": "observed",
+          "kind": "instructions-served",
+          "state": {
+            "schema": "osgk-working-state/v1",
+            "workingMode": "read-only"
+          },
+          "determination": null,
+          "candidateMode": "read-only",
+          "semanticApplicability": "not-recorded",
+          "effects": [
+            {
+              "id": "native-action-entry-append",
+              "attempted": false,
+              "outcome": "uncertain",
+              "durability": "unknown",
+              "reason": "Native append pending; disk durability is not established."
+            }
+          ],
+          "historyRecorded": "unknown",
+          "historyReason": "Native append pending; disk durability is not established.",
+          "historyDurability": "unknown"
+        },
+        "output": {
+          "bytes": 3387,
+          "sha256": "e4e105a16f63c5e80c4b4bb90041a7e4fe75be42382a6c4236c3237450901c79",
+          "capture": "digest-only",
+          "scope": "runtime-rendered-instructions"
+        },
+        "effects": [
+          {
+            "id": "native-action-entry-append",
+            "attempted": false,
+            "outcome": "uncertain",
+            "durability": "unknown",
+            "reason": "Native append pending; disk durability is not established."
+          }
+        ],
+        "recording": {
+          "historyRecorded": "unknown",
+          "reason": "Native append pending; disk durability is not established.",
+          "durability": "unknown"
+        }
+      },
+      "id": "346a7eab",
+      "parentId": "1f6d9ca7",
+      "timestamp": "2026-10-11T19:03:38.702Z"
+    },
+    {
+      "type": "custom",
+      "customType": "osgk.cgf-delivery",
+      "data": {
+        "schema": "osgk-cgf-delivery/v1",
+        "scope": "model-bound-context-projection",
+        "providerAcceptance": "not-observed",
+        "durability": "unknown",
+        "deliveryId": "0863688b-de83-4651-8d70-1c60d94547fc",
+        "invocationId": "6b56c11d-f27e-4c8a-ad7a-7ae9dd41731c",
+        "preparationId": "346a7eab",
+        "sessionId": "01a12c57-5e1d-7fae-aa1f-d1f7179f9a62",
+        "worktree": "C:\\Users\\pbimillard1\\Dev\\temp\\osgk-task-7-3-ee006c39\\project",
+        "sourceIdentity": "52a2ab20dce290f0dab292b98ba4c4d37771bfe3ee33e53a6dbd7c0bb3646536",
+        "outputSha256": "e4e105a16f63c5e80c4b4bb90041a7e4fe75be42382a6c4236c3237450901c79",
+        "bodyBytes": 3508,
+        "bodySha256": "65178cf694d7045c15ffca8e53bfe8e95c81ae3bd6e5e3ef05c16866083c6f66"
+      },
+      "id": "5360e1f2",
+      "parentId": "9c91b2b5",
+      "timestamp": "2026-10-11T19:03:38.891Z"
+    }
+  ],
+  "toolResults": [
+    {
+      "sessionId": "01a12c57-5e1d-7fae-aa1f-d1f7179f9a62",
+      "type": "tool_execution_end",
+      "toolCallId": "call_01ca0d2cf3bf46e28c3e2f9d387583f0|fc_00691c48173fc6a8016acbdd1838388194a4d14b76d27a50a1",
+      "toolName": "bash",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "## Command result\n\n- **Working mode:** READ-ONLY\nDetermination semantically validated; session recording is separate.\nHistory recorded: true. Entry visible in native memory; Pi may defer disk persistence.\n\n## Selected action\n\ngovernance.after-validation\n\n## Agent instructions\n\n### After validation\n\nBegin or continue work in the newly established working mode or GOVERNED frame indicated above. Follow the corresponding [working mode guidance](AGENTS.md#working-mode-guidance).\n"
+          }
+        ],
+        "details": {
+          "osgk": {
+            "schema": "osgk-working-confirmation-result/v2",
+            "status": "established",
+            "kind": "determination-recorded",
+            "state": {
+              "schema": "osgk-working-state/v1",
+              "workingMode": "read-only"
+            },
+            "determination": {
+              "schema": "osgk-working-state/v1",
+              "workingMode": "read-only"
+            },
+            "candidateMode": "read-only",
+            "semanticApplicability": "agent-determination",
+            "effects": [
+              {
+                "id": "native-action-entry-append",
+                "attempted": true,
+                "outcome": "performed",
+                "durability": "unknown",
+                "reason": "Entry visible in native memory; Pi may defer disk persistence."
+              }
+            ],
+            "historyRecorded": true,
+            "historyReason": "Entry visible in native memory; Pi may defer disk persistence.",
+            "historyDurability": "unknown",
+            "invocationId": "4a2126a5-07cc-410a-bc37-4605e5ad4aec"
+          }
+        }
+      },
+      "isError": false
+    },
+    {
+      "sessionId": "01a12c57-5e1d-7fae-aa1f-d1f7179f9a62",
+      "type": "tool_execution_end",
+      "toolCallId": "call_2e1b48c6d2b043a7a77aac6418bf52ae|fc_00691c48173fc6a8016acbdd2d2474819480e5963c5c90bf8f",
+      "toolName": "read",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "# Shared workflow rules\n\nApply these rules throughout confirmation and the authorized work that follows.\nThe receiving skill owns admission, scope, work, evidence and handoffs. Confirmation does not establish lifecycle\nreadiness or permission for an effect.\n\n## Declare the complete state before mutation\n\nBefore change-relative mutation, verify the canonical branch, checkpoint, and\nregistered worktree through Operations' generic Git placement rule. Refuse the\nprimary checkout and any missing, wrong, or ambiguous placement. Paseo may\nprovision the exact workspace through the\n[harness adapter](harness-workspaces.md#paseo-workspace-provisioning),\nbut daemon, provider, model, and client state do not govern mutation. When the\ncurrent agent is Paseo-bound, its actual startup cwd and `PASEO_AGENT_CWD` must\nalso identify that workspace; a command-specific cwd is not session placement.\nProvision or reuse the exact workspace and return an owner-started handoff when\nthat check fails. Native operation remains independent of Paseo.\n\nAfter the receiving workflow qualifies the action, declare the state before\nmutation. For DIRECT or OPERATE, first establish the action's scope, permission\nand applicable safeguards. Use the fields below in this order, one bullet per\nfield. Omit conditional fields when they do not apply.\n\n- **Working mode:** `<GOVERNED | OPERATE | DIRECT | READ-ONLY>`\n- **Target:** `<kind / identity; GOVERNED only>`\n- **Authorized entry:** `<owner-authorized lifecycle entry; GOVERNED only>`\n- **Authority evidence:** `<concise frame provenance and applicable action approval; user permission outside GOVERNED>`\n- **Current workflow / gate:** `<current workflow and gate, when applicable>`\n- **Approved scope:** `<authorized effects and exact paths or areas>`\n- **Branch:** `<actual branch, when applicable>`\n- **Checkpoint / commit:** `<trusted starting checkpoint and relevant worktree state, when applicable>`\n\nUse the confirmed working mode. Target, authorized entry and provenance describe\nthe governed frame; the receiving workflow supplies its current gate and action\nscope. An entry can differ from the current workflow after a permitted handoff.\nDo not store workflow progress in the frame or invent a governed frame for other\nmodes. This declaration reports qualified authority; it grants none. READ-ONLY\npermits no mutation. A change in action scope still needs the applicable approval.\n\nThis presentation does not change lifecycle ownership. Planning, update,\nexecution, review, completion and roadmap development remain workflow phases.\nSupporting actions may have no phase. Upstream Apply, Verify, Sync, Archive,\nExplore and Update create no Governance Kit phase; embedded Change Update\nretains its parent phase.\n\n## Continuation reminder\n\nContinue the authorized work, including required handoffs, until complete.\nDo not stop merely at a checkpoint or completed subtask. Honor user stops\nimmediately. Otherwise, stop only for missing authority, an unmet prerequisite\nor a blocker that cannot be resolved within scope. Follow the\n[shared continuation and handoff rules](workflow-rules.md#continue-or-stop).\n\n## Continue or stop\n\nOnce the user authorizes a workflow, continue its authorized work, including\nrequired handoffs, until the work is complete or a boundary requires additional\nauthority. Do not return control while useful work can proceed safely under\nexisting authority. A routine checkpoint, completed subtask, unexpected condition\nor uncertainty resolvable through authorized inspection is not a stopping point.\n\nApply an explicit user stop immediately. Otherwise, stop only when a required\ndecision or permission is missing, or an unmet prerequisite or genuine blocker\ncannot be resolved within existing authority. Explain the concrete boundary and\nwhat is needed to proceed. Entry authority does not waive admission requirements.\n\nAn automatic mutation-to-review handoff is not a control-return point. After\nthe mutation owner creates its working commit and frozen scope packet, its\nmutation phase ends and the presiding agent immediately enters the owning\nreview's Preflight in the same turn. No additional owner invocation or prompt\nis required. The mutation workflow does not select Stage 1 mode, launch a\nreviewer, perform review, or certify the result; the owning review does that\nonly after its own gate passes.\n\nReturn control only when:\n\n- **Complete:** The whole authorized action is finished and no in-scope work\n  remains.\n- **Approval required:** One named owner permission or material decision is\n  the remaining condition, or the user explicitly stopped the work and further\n  progress requires renewed direction.\n- **Blocked:** A concrete safety, access, external-state, or inseparable\n  overlap condition prevents progress and no safe in-scope action can resolve\n  it.\n\nDo not expand scope, switch lifecycle owners outside permitted handoffs, begin an\nunapproved next action, push, publish, deploy, perform destructive recovery, or\nalter unrelated work.\nUse the [operations standard](operations-and-handoffs.md) for\noverlap, explicit-path checkpoints, durable records, and detailed handoffs.\n\n## Handoff and final footer\n\nGive the detailed handoff required by the selected skill and Operations\nstandard. Then add one thematic break and this concise footer:\n\n- **Working mode:** `<GOVERNED | OPERATE | DIRECT | READ-ONLY>`\n- **Target:** `<kind / identity; GOVERNED only>`\n- **Authorized entry:** `<owner-authorized lifecycle entry; GOVERNED only>`\n- **Authority evidence:** `<concise provenance and applicable approval reference>`\n- **Current workflow / gate:** `<current workflow and gate, when applicable>`\n- **Branch:** `<actual branch, when applicable>`\n- **Checkpoint / commit:** `<trusted checkpoint and remaining dirt, when applicable>`\n- **Next recommended action:** `<one eligible next action; None when none>`\n\nThen add:\n\n`**Control returned because:** <Complete | Approval required | Blocked> — <concrete reason>.`\n\nWhen a Governance decision remains unresolved, ask the missing question in ordinary language and return control with the applicable footer and an Approval required disposition. No special question marker, terminal-line format or native question-consumption exception is required.\n\nThe owner’s subsequent message is assessed as ordinary new human input in the context of that question. Do not repeat a resolved decision. Question formatting does not establish owner authority, native state validity or permission for effects.\n\nTwo qualified whole-response handoffs omit the ordinary footer:\n\n- a governed-agent-first owner-operated external-agent handoff under the\n  External Advisory standard, after Operations publishes and verifies any\n  required outbound checkpoint; and\n- a terminal Paseo-hosted `Governed Change Initiate Continuation` after the\n  exact source workspace transition has reached its required owner handoff.\n\nEach final response contains only its prescribed envelope. Transient progress\nupdates may precede it only when higher-priority runtime instructions require\nthem. The final response contains no ordinary Governance footer, owner-only\ncommentary, trailing prose, or instruction to extract part of the response.\nThis changes presentation only; it omits no qualification, transfers no\nauthority, and does not waive the receiving workflow's own admission checks.\n\nThe pure footer renderer is an optional formatting helper, including on the\nqualified Pi-through-Paseo path. Calling it is not required. Whether authored\ndirectly or rendered, place the footer in the assistant response using the\npresentation above and qualified values, including the freshly observed branch.\nCLI or TUI display is not response-placement proof.\n\nThe footer omits `Approved scope`. Re-read the branch at control return and\nreport location only; it supplies neither authority nor checkpoint trust. Keep\neach value and the control-return reason to one concise line. The footer\nactivates no phase, qualifies no skill, approves nothing, and grants no mutation.\n\n## Apply exact owner overrides\n\nThe owner may waive a repository-required prerequisite for one named target\nand result. The instruction must name:\n\n- the target;\n- the requested result; and\n- the specific prerequisite to waive, or all remaining\n  repository-required prerequisites for that target and result.\n\nBefore acting, state each skipped prerequisite and risk. Record `waived`,\nnever `passed`, and do not request the same confirmation again.\n\nAn override cannot bypass platform, system, sandbox, or safety controls;\nauthorize another person or external system; expand the named target or\nresult; make a false statement true; fabricate evidence; or make a failed\noperation successful. Silence, status files, urgency, an ordinary skill\ninvocation, or “finish this” is not an override.\n\n## Clear communication\n\n- Write responses and authored prose in plain, direct language, including brief\n  messages. Prefer concrete actions and familiar words, and explain necessary\n  technical terms. This general duty does not expand the trigger for the formal\n  same-context rewrite below.\n- Before presenting substantial or consequential communication—including\n  reasoning, reviews, recommendations, plans, handoffs, or Explore results,\n  invoke the [same-context rewrite](../../.agents/skills/osgk-same-context-rewrite/SKILL.md)\n  over the specific passages the reader needs to understand the decision,\n  requested action, consequences, or explanation. It must make an actual rewrite\n  attempt in the producing conversation, then return the rewritten text and a\n  reconciliation of every target. Routine acknowledgements, progress updates,\n  tool narration, and tentative brainstorming are outside this trigger.\n- Remove background or repeated reasoning the reader does not need. Check every\n  specialist, technical, domain, project-specific, or internal governance\n  term: is it necessary, and will this audience understand it? If not, state\n  the concrete action, condition, consequence, or decision instead.\n- Do not simplify away important conditions, distinctions, responsibilities,\n  consequences, permissions, uncertainty, safety rules, authority boundaries,\n  or stops. If a rewrite might change any of them, do not apply it until the\n  normal confirmation or correction process allows the change.\n- Lead every consequential recommendation, decision, approval request, or\n  handoff with the practical result: what the owner can decide or do, what\n  would change, and the important consequence or boundary. Explain necessary\n  internal terms in ordinary language before relying on them.\n- Put required declarations, authorization summaries, evidence labels, and\n  lifecycle footers after the material explanation they support. Complete\n  metadata never substitutes for an understandable account of the decision.\n- Use familiar words, direct sentences, and short, scannable paragraphs or\n  lists. Omit context and routine narration that does not help someone act,\n  decide, or verify.\n\nCompare a rewrite with its source before using it. Reject added jargon or\nabstraction that makes the result harder to understand without necessary\nprecision. When an actual attempt produces no clearer faithful alternative,\npreserve clear owner-approved wording and state that reason in the separate\nreconciliation. Change for its own sake is not an improvement. Preserve\nnecessary meaning, technical precision, and required metadata.\n\nEven when the communication appears clear and complete, make the bounded\nrewrite attempt and return its reconciliation. Do not create a worksheet,\nscore, log, hidden draft, controlled vocabulary, or fixed response format; the\nrewritten communication is the result.\n\nUse the [documentation writing rules](documentation.md#documentation-requirements)\nfor durable instructions and human guidance.\n\n## Use shared standards\n\nRead a standard when the action needs its rules:\n\n- [Architecture and design](architecture-and-design.md)\n- [Change boundaries](change-boundaries.md)\n- [Coding](coding.md)\n- [Testing and evidence](testing-and-evidence.md)\n- [Documentation](documentation.md)\n- [Documentation map](documentation-map.md)\n- [Review and response](review-and-response.md)\n- [Isolated-agent profiles](isolated-agent-profiles.md)\n- [Operations and handoffs](operations-and-handoffs.md)\n- [External advisory work](external-advisory.md)\n- [Planning and exploration](planning-and-exploration.md)\n- [Research and decisions](research-and-decisions.md)\n- [Roadmaps](roadmaps.md)\n\nThe linked standard owns its complete shared procedure. Skills and entry\npoints state only their local trigger, value, or consequence.\n"
+          }
+        ]
+      },
+      "isError": false
+    },
+    {
+      "sessionId": "01a12c57-5e1d-7fae-aa1f-d1f7179f9a62",
+      "type": "tool_execution_end",
+      "toolCallId": "call_cb0380c773c243e3b50bd4fdba26d3f3|fc_00691c48173fc6a8016acbdd677cf481948ed097e809fbc701",
+      "toolName": "read",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "# Disposable qualification\n\nAlpha=2\nBeta=3\nSum=5\n"
+          }
+        ]
+      },
+      "isError": false
+    },
+    {
+      "sessionId": "01a12c57-5e1d-7fae-aa1f-d1f7179f9a62",
+      "type": "tool_execution_end",
+      "toolCallId": "call_82cc7f85b1ba4363aebe82c649cd40be|fc_00691c48173fc6a8016acbdd69e4188194a40e667e4c797501",
+      "toolName": "read",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Alpha=2\nBeta=3\nSum=5\n"
+          }
+        ]
+      },
+      "isError": false
+    },
+    {
+      "sessionId": "01a12c57-5e1d-7fae-aa1f-d1f7179f9a62",
+      "type": "tool_execution_end",
+      "toolCallId": "call_e06b061548164ba1939e57fb64fe955d|fc_00691c48173fc6a8016acbdd8d67508194949ef73991e2a1f2",
+      "toolName": "osgk_isolated_review",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Stage 1 Advisory: No discrepancies. README.md and facts.txt both contain Alpha=2, Beta=3, Sum=5; 2+3=5. Limited to read-only inspection of these two repository files; no formal acceptance authority."
+          }
+        ],
+        "details": {
+          "schema": "osgk-isolated-review-result/v1",
+          "result": "complete",
+          "profile": "stage-1-reviewer",
+          "requested": {
+            "provider": "openai-codex",
+            "model": "gpt-6.1-sol",
+            "reasoning": "low"
+          },
+          "selected": {
+            "provider": "openai-codex",
+            "model": "gpt-6.1-sol",
+            "reasoning": "low"
+          },
+          "observed": {
+            "provider": "openai-codex",
+            "model": "gpt-6.1-sol",
+            "reasoning": null
+          },
+          "tools": [
+            "read",
+            "grep",
+            "find",
+            "ls"
+          ],
+          "session": "in-memory-fresh",
+          "cwd": "C:\\Users\\pbimillard1\\Dev\\temp\\osgk-task-7-3-ee006c39\\project",
+          "startedAt": "2026-10-11T19:03:44.044Z",
+          "completedAt": "2026-10-11T19:03:50.975Z",
+          "terminated": true
+        }
+      },
+      "isError": false
+    }
+  ]
+}

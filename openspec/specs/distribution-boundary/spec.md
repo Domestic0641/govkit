@@ -51,19 +51,19 @@ not additional source trees, and shared qualified roots SHALL be deduplicated.
 - **THEN** that tool discovers the nine verified `osgk-*` skills alongside its unchanged generated `openspec-*` workflows without adding either generated integration or another source root to the distributable payload
 
 ### Requirement: One release bundle is the install and upgrade distribution unit
-The published OSGK GitHub Release SHALL contain one deterministic updater bundle whose internal manifest enumerates the updater, every distributable OSGK-owned file, the managed root `osgk` and `osgk.cmd` launchers, relevant file mode and digest, managed `AGENTS.md` block, compatibility/runtime declaration, and finite historical compatibility manifests. The bundle SHALL exclude maintenance OpenSpec state, roadmaps, improvements, generated `openspec-*` integration, project-owned OpenSpec configuration, tests, fixtures, and source-only release machinery. Its manifest SHALL be generated from and agree with the human-auditable `.openspec-kit/distribution.txt` ownership boundary, its two named launcher exceptions, and canonical `osgk-*` skill namespace.
+The published OSGK GitHub Release SHALL contain one deterministic updater bundle whose internal manifest enumerates the updater, every distributable OSGK-owned file, the managed root `osgk` and `osgk.cmd` launchers, one managed project-local Pi discovery entry, relevant file mode and digest, managed `AGENTS.md` block, compatibility/runtime declaration, and finite historical compatibility manifests. The bundle SHALL exclude maintenance OpenSpec state, roadmaps, improvements, generated `openspec-*` integration, project-owned OpenSpec configuration, tests, fixtures, source-only release machinery and unrelated Pi settings/resources. Its manifest SHALL agree with `.openspec-kit/distribution.txt`, its exact launcher and Pi-entry exceptions, and canonical `osgk-*` namespace.
 
 #### Scenario: Release bundle is assembled
 - **WHEN** release readiness builds the candidate asset
-- **THEN** the asset contains exactly the OSGK-owned updater and managed payload needed for install, recognition, transformation, migration, and validation
+- **THEN** it contains exactly the OSGK-owned updater and payload needed for install, recognition, transformation, migration and validation, including the local Pi entry and same-release extension source
 
 #### Scenario: Project-owned or maintenance content enters the bundle
-- **WHEN** generated upstream integration, project configuration, maintenance records, tests, fixtures, or unrelated source content appears in the bundle
-- **THEN** release qualification fails and identifies the unexpected surface
+- **WHEN** generated integration, project configuration, maintenance records, tests, fixtures or unrelated source content enters the bundle
+- **THEN** qualification fails and identifies the unexpected surface
 
 #### Scenario: Current launchers are installed
-- **WHEN** the current release is installed or upgraded on Linux or Windows
-- **THEN** its manifest and installed state manage the root `osgk` and `osgk.cmd` launchers and both invoke the same bundled updater
+- **WHEN** the release is installed or upgraded on Linux or Windows
+- **THEN** manifest and installed state manage both root launchers and both invoke the same bundled updater
 
 ### Requirement: Installed projections are ordinary managed paths
 Every installed copy of a canonical OSGK-owned file, including `osgk-*` skill projections into qualified repository-local tool roots, SHALL appear once in the installed current-state manifest as an ordinary destination path with type, digest, and relevant mode. Canonical source-to-destination mapping SHALL remain in the release and compatibility manifests rather than installed state. The state model SHALL NOT require a separate generated/projection ownership schema. Generated upstream `openspec-*` workflows SHALL remain project-owned and outside this inventory.
@@ -76,42 +76,6 @@ Every installed copy of a canonical OSGK-owned file, including `osgk-*` skill pr
 - **WHEN** the narrow OpenSpec integration creates or updates an `openspec-*` workflow
 - **THEN** the file may appear in the proposed Git diff but not in the OSGK-managed state inventory
 
-### Requirement: Pi review support remains one separately installed narrow plugin
-
-Qualified Pi support SHALL use one explicitly user-installed canonical OSGK Git
-extension whose compatibility generation matches the project protocol. The
-protocol SHALL distinguish the compatibility-generation floor from the currently
-recommended extension release. A compatible older extension MAY continue
-operating when a newer extension is recommended. Pi review SHALL retain its
-narrow protocol and fail-closed interface.
-
-The updater bundle SHALL continue to include project protocol/configuration that
-belongs to OSGK but SHALL NOT install, update, downgrade, remove, register, or
-otherwise manage the user-scoped Pi extension. Release qualification SHALL
-verify compatibility between the bundle's protocol declaration and the
-separately installed plugin without retaining the old source-bootstrap or
-tag-only release command as distribution machinery.
-
-#### Scenario: Compatible Pi plugin is already installed
-- **WHEN** the project protocol and the user-scoped package agree on the compatibility generation
-- **THEN** governed isolated review may use the narrow plugin without updater mutation of user scope
-
-#### Scenario: Compatible older Pi extension is installed
-- **WHEN** the extension belongs to the project's supported compatibility generation but is older than the recommended release
-- **THEN** governed Pi capabilities may remain available and the user may separately receive an upgrade recommendation without updater mutation of user-global state
-
-#### Scenario: Recommended extension is installed
-- **WHEN** the compatibility generation agrees and the recommended extension is installed
-- **THEN** the extension is usable with no upgrade recommendation and no user-scoped package effect
-
-#### Scenario: Extension belongs to incompatible generation
-- **WHEN** the extension and project protocol disagree on the compatibility generation
-- **THEN** governed Pi capability fails closed without updater mutation of user-global state
-
-#### Scenario: Pi plugin is absent or incompatible
-- **WHEN** the exact separately installed package cannot be established
-- **THEN** governed review fails closed and provides the supported explicit user-run installation or update instruction, and the updater performs no user-scoped package effect
-
 ### Requirement: Shared runtime payload contains source and metadata only
 The release bundle SHALL distribute the narrow runtime resolver, preparation entry and qualified manifests/locks/descriptors as OSGK-managed files. User-scoped installed package trees, host receipts, writer/staging state and caches SHALL remain outside the bundle and project install-state inventory. Generated skills and application dependencies SHALL retain their existing ownership.
 
@@ -122,3 +86,26 @@ The release bundle SHALL distribute the narrow runtime resolver, preparation ent
 #### Scenario: Installer records runtime support
 - **WHEN** runtime source and descriptors are installed into a project
 - **THEN** project state records those managed files but not external host paths, runtime trees or preparation history
+
+### Requirement: Pi integration is bundled with each project's Kit
+OSGK SHALL distribute its compatible Pi extension and one Pi-supported project-local discovery entry with the same immutable Kit release as the project's Governance runtime. The installed checkout SHALL supply intended extension identity without separate OSGK Pi-package installation or independent extension tag selection. The entry SHALL be an ordinary managed destination with type, digest and relevant mode; unrelated Pi resources SHALL remain project-owned. Qualified integration SHALL retain its narrow protocol and fail-closed interface. The updater SHALL NOT administer user-global packages, credentials, trust or active sessions.
+
+#### Scenario: A fresh project receives bundled integration
+- **WHEN** normal installation succeeds
+- **THEN** its managed payload contains the local entry and extension from that same Kit release
+
+#### Scenario: Two projects use different Kit versions
+- **WHEN** compatible trusted sessions load each project's local entry
+- **THEN** each resolves its own installed extension source without cross-project substitution
+
+#### Scenario: An older checkpoint is opened as a worktree
+- **WHEN** a compatible trusted session opens a bundled-model Kit checkpoint
+- **THEN** tracked integration resolves that checkpoint's extension rather than a newer global release
+
+#### Scenario: Host integration is unavailable
+- **WHEN** Pi is absent, unsupported or project loading cannot be qualified
+- **THEN** automatic integration remains unqualified without global configuration effects or unsupported fallback machinery
+
+#### Scenario: An unrelated repository is opened
+- **WHEN** a migrated host has no competing global OSGK selection and the repository has no OSGK integration
+- **THEN** that repository receives no OSGK tools, automatic Governance injection or missing-Kit failure from this integration

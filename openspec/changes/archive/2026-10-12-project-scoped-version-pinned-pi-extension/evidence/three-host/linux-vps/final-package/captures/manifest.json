@@ -1,0 +1,968 @@
+{
+  "schema": "osgk-release-manifest/v1",
+  "repository": "Domestic0641/openspec-governance-kit",
+  "release": {
+    "tag": "v99.7.3",
+    "sourceCommit": "7ee42364becfd57f290ea3d96a7f59808ff8c18a"
+  },
+  "compatibilityContract": {
+    "stateProtocol": 3,
+    "integrationRevision": "openspec-1.8/codex-custom-v1",
+    "node": ">=20",
+    "git": ">=2.27",
+    "gh": ">=2.99.0",
+    "openSpec": "1.8.0"
+  },
+  "managedFiles": [
+    {
+      "path": ".agents/skills/osgk-change-complete/SKILL.md",
+      "source": ".agents/skills/osgk-change-complete/SKILL.md",
+      "type": "regular-file",
+      "sha256": "9177efd90c356820462aed4302e2c23256598978aa572d8b5a2b5cbdbb68a2cf",
+      "executable": false
+    },
+    {
+      "path": ".agents/skills/osgk-change-execute/SKILL.md",
+      "source": ".agents/skills/osgk-change-execute/SKILL.md",
+      "type": "regular-file",
+      "sha256": "8da5badc92efec9672edc6cdc7dfd740d693a3d336bd6edebb8a84a8a0f2d526",
+      "executable": false
+    },
+    {
+      "path": ".agents/skills/osgk-change-initiate/SKILL.md",
+      "source": ".agents/skills/osgk-change-initiate/SKILL.md",
+      "type": "regular-file",
+      "sha256": "72fc69756a0f64a406ba8544c6b72c65c90ed6b29e683c18ad3a14535b945b17",
+      "executable": false
+    },
+    {
+      "path": ".agents/skills/osgk-change-review/SKILL.md",
+      "source": ".agents/skills/osgk-change-review/SKILL.md",
+      "type": "regular-file",
+      "sha256": "af20bf1ff21f74bf69c460caa02a699715fd8ac0d4c2c0d95523c73a610ef6e6",
+      "executable": false
+    },
+    {
+      "path": ".agents/skills/osgk-change-update/SKILL.md",
+      "source": ".agents/skills/osgk-change-update/SKILL.md",
+      "type": "regular-file",
+      "sha256": "b9a37f10a96d7249296c67d0f026a9dbcdcad8f5eded5c1f88c1a0a7cf7ad654",
+      "executable": false
+    },
+    {
+      "path": ".agents/skills/osgk-improvement-capture/SKILL.md",
+      "source": ".agents/skills/osgk-improvement-capture/SKILL.md",
+      "type": "regular-file",
+      "sha256": "2f94dcc0c1d817fc9e1156d806052b7b61740940aa2edcc985097aa304d17ddd",
+      "executable": false
+    },
+    {
+      "path": ".agents/skills/osgk-manage-documentation/SKILL.md",
+      "source": ".agents/skills/osgk-manage-documentation/SKILL.md",
+      "type": "regular-file",
+      "sha256": "a5ec58f999e698df80e0f7d004bebb8994415aa36767b79dd005d650951935d8",
+      "executable": false
+    },
+    {
+      "path": ".agents/skills/osgk-plan-review/SKILL.md",
+      "source": ".agents/skills/osgk-plan-review/SKILL.md",
+      "type": "regular-file",
+      "sha256": "ae1faf9b73d19b82c8028309bd1b091e0a2c16bbf40b4dfae72b6982264e4ea2",
+      "executable": false
+    },
+    {
+      "path": ".agents/skills/osgk-roadmap-develop/SKILL.md",
+      "source": ".agents/skills/osgk-roadmap-develop/SKILL.md",
+      "type": "regular-file",
+      "sha256": "9d88265295a80375cd3ddf23d5a99f3606fcfdeaad25c7704eac3e856d9016d5",
+      "executable": false
+    },
+    {
+      "path": ".agents/skills/osgk-same-context-rewrite/SKILL.md",
+      "source": ".agents/skills/osgk-same-context-rewrite/SKILL.md",
+      "type": "regular-file",
+      "sha256": "436b5210ab36c1163c3e63c265062e62c34b02721a74685b47e5e2ef7e70875f",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/bin/agent-action-tools.mjs",
+      "source": ".openspec-kit/bin/agent-action-tools.mjs",
+      "type": "regular-file",
+      "sha256": "79d3c1507def39698787cc4809f34b864971811a17864b265991d7852df0dcdc",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/bin/generate-agent-action-catalog.mjs",
+      "source": ".openspec-kit/bin/generate-agent-action-catalog.mjs",
+      "type": "regular-file",
+      "sha256": "3fd24731678f81a801badbc7829ed35cc2968b97ac2c31d4ba1e07238fa7dc0b",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/bin/github-repository-policy.mjs",
+      "source": ".openspec-kit/bin/github-repository-policy.mjs",
+      "type": "regular-file",
+      "sha256": "3f8f70a1a02a323dcbdb9f4caf1921cc53a8587ae2934348f53385e0d1cc5bc5",
+      "executable": true
+    },
+    {
+      "path": ".openspec-kit/bin/governance-confirm-frame.mjs",
+      "source": ".openspec-kit/bin/governance-confirm-frame.mjs",
+      "type": "regular-file",
+      "sha256": "3ec548ef73fe8606dd42ef1a2c8804a1ea58c28c6a59efccf7d3078481439506",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/bin/openspec-preflight.mjs",
+      "source": ".openspec-kit/bin/openspec-preflight.mjs",
+      "type": "regular-file",
+      "sha256": "4291d9c3467bfa0813c055f5bc9a20564b37982b5ee322963e890f5e80aca6cd",
+      "executable": true
+    },
+    {
+      "path": ".openspec-kit/bin/osgk-updater.mjs",
+      "source": ".openspec-kit/bin/osgk-updater.mjs",
+      "type": "regular-file",
+      "sha256": "8bc1636a9dd7c05226697211adafaaad028035ab46bd5bd231fa9f4f5f06534f",
+      "executable": true
+    },
+    {
+      "path": ".openspec-kit/bin/osgk-upgrade.mjs",
+      "source": ".openspec-kit/bin/osgk-upgrade.mjs",
+      "type": "regular-file",
+      "sha256": "cd05a261521f04cae1f5b59cd84c0a005f3c2f07277450b1b0eb907c64a6fb8b",
+      "executable": true
+    },
+    {
+      "path": ".openspec-kit/bin/osgk.mjs",
+      "source": ".openspec-kit/bin/osgk.mjs",
+      "type": "regular-file",
+      "sha256": "4590588495f43b350c55ae3d602eef9062dbfb0f5ba47b6edd17233a9113f445",
+      "executable": true
+    },
+    {
+      "path": ".openspec-kit/bin/paseo-workspace.mjs",
+      "source": ".openspec-kit/bin/paseo-workspace.mjs",
+      "type": "regular-file",
+      "sha256": "06b1082e173e54fdf4d1e914b13d798c3565cfaf243fc7b25bea871fa66979e8",
+      "executable": true
+    },
+    {
+      "path": ".openspec-kit/bin/pi-compatibility-preflight.mjs",
+      "source": ".openspec-kit/bin/pi-compatibility-preflight.mjs",
+      "type": "regular-file",
+      "sha256": "a5a719fcf76d1646a58229bf0f3a1a5b4d3e751d4552582161fb25bd9fe13961",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/config/agent-actions/effects.yaml",
+      "source": ".openspec-kit/config/agent-actions/effects.yaml",
+      "type": "regular-file",
+      "sha256": "03a1b95529a89a802392fcb6d3904fac0af7c61c237fb573b4554623afec8dd5",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/config/agent-actions/facts.yaml",
+      "source": ".openspec-kit/config/agent-actions/facts.yaml",
+      "type": "regular-file",
+      "sha256": "24d621dc3d22477cf7a6e62afe3d458115b76f8764e5f5f7955f421a95d424d8",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/config/agent-actions/governance/after-validation.yaml",
+      "source": ".openspec-kit/config/agent-actions/governance/after-validation.yaml",
+      "type": "regular-file",
+      "sha256": "db1273279eabc5e7eec127cfe1ca908c82853400753ee2051380f0da6d7a433b",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/config/agent-actions/governance/command.mjs",
+      "source": ".openspec-kit/config/agent-actions/governance/command.mjs",
+      "type": "regular-file",
+      "sha256": "a7f8c12186a35e87c1d66c3b3bfedce4304664753f89a1fcf3b01d2e4cb014fa",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/config/agent-actions/governance/continue-frame.yaml",
+      "source": ".openspec-kit/config/agent-actions/governance/continue-frame.yaml",
+      "type": "regular-file",
+      "sha256": "fb8409ef5c6275112f64f0f6d3984b5f38fe414d57d9265090bc7ca157e6ad7d",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/config/agent-actions/governance/establish-frame.yaml",
+      "source": ".openspec-kit/config/agent-actions/governance/establish-frame.yaml",
+      "type": "regular-file",
+      "sha256": "6f02c5563f2981438dac1f4d069727698c6ba5b37db67f0434f35662c40eed8f",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/config/agent-actions/governance/procedures/after-validation.md",
+      "source": ".openspec-kit/config/agent-actions/governance/procedures/after-validation.md",
+      "type": "regular-file",
+      "sha256": "0a043a7c6ac8c14e747374acc8a09838d3efbd6fb06cf14223ec069d53729655",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/config/agent-actions/governance/procedures/continue-or-modify-frame.md",
+      "source": ".openspec-kit/config/agent-actions/governance/procedures/continue-or-modify-frame.md",
+      "type": "regular-file",
+      "sha256": "e6e022decd51a5385f3f25f996635d259f2d202830df30e18a0ef39f710a102b",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/config/agent-actions/governance/procedures/establish-frame.md",
+      "source": ".openspec-kit/config/agent-actions/governance/procedures/establish-frame.md",
+      "type": "regular-file",
+      "sha256": "4ab5d8f2e986b9eb0d0104442ffeb177734dbcf94f551c692f9a03e4d350fa66",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/config/agent-actions/governance/procedures/within-turn-reminder.md",
+      "source": ".openspec-kit/config/agent-actions/governance/procedures/within-turn-reminder.md",
+      "type": "regular-file",
+      "sha256": "02161d615bbcd6db18d169dc812a1ddf0aab7c0223e79acc69e7179d4c44d8c5",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/config/agent-actions/schemas/action-history-context.schema.json",
+      "source": ".openspec-kit/config/agent-actions/schemas/action-history-context.schema.json",
+      "type": "regular-file",
+      "sha256": "40601b8f6dd1664710d62d3b422913c27a1bec298c0319c3e855d7ce9530b50c",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/config/agent-actions/schemas/action-invocation-result.schema.json",
+      "source": ".openspec-kit/config/agent-actions/schemas/action-invocation-result.schema.json",
+      "type": "regular-file",
+      "sha256": "e695b44dcab7fe9011c710b2b8e6f9b28f00137156250241849a972d6f3e2c94",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/config/agent-actions/schemas/action-invocation.schema.json",
+      "source": ".openspec-kit/config/agent-actions/schemas/action-invocation.schema.json",
+      "type": "regular-file",
+      "sha256": "a5c2ea4663861271f81ff27aee5596e99d6c84d69090ecba0e5c78374af7aa38",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/config/agent-actions/schemas/governed-frame.schema.json",
+      "source": ".openspec-kit/config/agent-actions/schemas/governed-frame.schema.json",
+      "type": "regular-file",
+      "sha256": "80d76600d1dd94aeffe26e23fb80469184f180d1609f92c275b96587e148e015",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/config/agent-actions/schemas/working-confirmation-result.schema.json",
+      "source": ".openspec-kit/config/agent-actions/schemas/working-confirmation-result.schema.json",
+      "type": "regular-file",
+      "sha256": "15d60a687307308fe8e1ce9194efcaf8dbf256dfa0b485f322fc4e0eb03ff1f0",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/config/agent-actions/schemas/working-state-input.schema.json",
+      "source": ".openspec-kit/config/agent-actions/schemas/working-state-input.schema.json",
+      "type": "regular-file",
+      "sha256": "f0b18c74c791f561534357b4a2ff4402410276899c241b5a0bb83d9972a7db57",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/config/agent-actions/schemas/working-state.schema.json",
+      "source": ".openspec-kit/config/agent-actions/schemas/working-state.schema.json",
+      "type": "regular-file",
+      "sha256": "551104d1d19ed480eac4bf48df75c105f3c2bebdbbce61b4cc5174579e0d440a",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/config/openspec-compatibility.json",
+      "source": ".openspec-kit/config/openspec-compatibility.json",
+      "type": "regular-file",
+      "sha256": "0f63e550281f6f0620388402a3d91d782fc15a8c4d323c83f58ddf26c055f0b6",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/config/openspec-generation/openspec/config.json",
+      "source": ".openspec-kit/config/openspec-generation/openspec/config.json",
+      "type": "regular-file",
+      "sha256": "6f58ef21d73f7102d857f84fcdae3e4118bbf99ded826e0f1a6c89ceffd68265",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/config/pi-isolated-review-protocol.json",
+      "source": ".openspec-kit/config/pi-isolated-review-protocol.json",
+      "type": "regular-file",
+      "sha256": "16ae6d8e3c74b27484afebfa0adf47616198290f56a643c2651fefaf68e5b0d5",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/distribution.txt",
+      "source": ".openspec-kit/distribution.txt",
+      "type": "regular-file",
+      "sha256": "36ab08a231c19bc83028b70077357cc799d8b5112c1fe07df9a081623773e3da",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/docs/action-families/effects.review.md",
+      "source": ".openspec-kit/docs/action-families/effects.review.md",
+      "type": "regular-file",
+      "sha256": "6fb5bf9990bf1ed8e9402ea04a0e60e6eae29d645f2897e253ea0752320e3002",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/docs/action-families/facts.review.md",
+      "source": ".openspec-kit/docs/action-families/facts.review.md",
+      "type": "regular-file",
+      "sha256": "97517d90464f9def249000fa850a3ec0d40b852f38003b4de9ef8c84bcf01626",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/docs/action-families/governance.confirm-frame/after-validation.review.md",
+      "source": ".openspec-kit/docs/action-families/governance.confirm-frame/after-validation.review.md",
+      "type": "regular-file",
+      "sha256": "9fa46fd7a0783a8ddecc4ba1b2822c8ca006292146b501069742325e014f76fc",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/docs/action-families/governance.confirm-frame/agent-journey.review.md",
+      "source": ".openspec-kit/docs/action-families/governance.confirm-frame/agent-journey.review.md",
+      "type": "regular-file",
+      "sha256": "4641f5bcd3ec096def56e4932090df4e5d7843424a7566cc5274d57ee3010b88",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/docs/action-families/governance.confirm-frame/command.review.md",
+      "source": ".openspec-kit/docs/action-families/governance.confirm-frame/command.review.md",
+      "type": "regular-file",
+      "sha256": "69287e876e858489254e55d1e85a34563e5ad1b15f69e74a352278bb4f5c1317",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/docs/action-families/governance.confirm-frame/continue-frame.review.md",
+      "source": ".openspec-kit/docs/action-families/governance.confirm-frame/continue-frame.review.md",
+      "type": "regular-file",
+      "sha256": "76f86dd973b542a6f1ef39e44c3aa0534ffeca1717491785f2b14eff998e6e1a",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/docs/action-families/governance.confirm-frame/establish-frame.review.md",
+      "source": ".openspec-kit/docs/action-families/governance.confirm-frame/establish-frame.review.md",
+      "type": "regular-file",
+      "sha256": "5b680ce077b66920cbba24093d7bd2f06236d11d2c5bbcf49530b376ff3dc873",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/docs/action-families/governance.confirm-frame/README.md",
+      "source": ".openspec-kit/docs/action-families/governance.confirm-frame/README.md",
+      "type": "regular-file",
+      "sha256": "4de77310b0584826a67331f395354d67e5985ffd547a34da4156015eb0778c6c",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/docs/action-families/README.md",
+      "source": ".openspec-kit/docs/action-families/README.md",
+      "type": "regular-file",
+      "sha256": "39a7caf841a93eb6d1d5c05ae243872abf07ec74a93a6bb201b51708dabdd2ac",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/docs/agent-action-runtime.md",
+      "source": ".openspec-kit/docs/agent-action-runtime.md",
+      "type": "regular-file",
+      "sha256": "297219933264e7989fb5fcbd33140b36efec8e019eb6f9b311c160986149b7c7",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/docs/documentation-management.md",
+      "source": ".openspec-kit/docs/documentation-management.md",
+      "type": "regular-file",
+      "sha256": "006eeb1099e2f61cc63cbc7aa698ea315e0afa58a7ab90d99521cad7e9e0e4f9",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/docs/experiment-readiness.md",
+      "source": ".openspec-kit/docs/experiment-readiness.md",
+      "type": "regular-file",
+      "sha256": "c40611f3e90a2f40ca381c9139b98d50710d3f78ff9ed00f15ca1c53322dfc21",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/docs/generated/agent-action-effects.md",
+      "source": ".openspec-kit/docs/generated/agent-action-effects.md",
+      "type": "regular-file",
+      "sha256": "9c5112cc74a845181c3fb1e1214d5b3e2786d22138594b126b7aceb8fdab7154",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/docs/generated/agent-action-facts.md",
+      "source": ".openspec-kit/docs/generated/agent-action-facts.md",
+      "type": "regular-file",
+      "sha256": "e053e21f1ac5c5e8cec269efb661d8e001a0ad192fdde30a3d0ef15ca967473f",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/docs/generated/governance-actions.html",
+      "source": ".openspec-kit/docs/generated/governance-actions.html",
+      "type": "regular-file",
+      "sha256": "2f7703b54a7e7434f037735eb0865aca356c61ee3c1e90544daf829544bb1fb4",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/docs/getting-started.md",
+      "source": ".openspec-kit/docs/getting-started.md",
+      "type": "regular-file",
+      "sha256": "8084597a84997eb77d1805060d241fa3fcbed862f5e62ab30c762b6b150bd342",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/docs/governance-confirmation.md",
+      "source": ".openspec-kit/docs/governance-confirmation.md",
+      "type": "regular-file",
+      "sha256": "7cfeb7c0bf7d7bd4fc8822f2f0f315d423a5ead947c8aa91b1da463e55a2e46c",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/docs/governed-git-lineage.md",
+      "source": ".openspec-kit/docs/governed-git-lineage.md",
+      "type": "regular-file",
+      "sha256": "a3cef0c25b19dfee1d147ad9639235e11486d221445c05dbc77ad6aa2c287de0",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/docs/improvement-proposals.md",
+      "source": ".openspec-kit/docs/improvement-proposals.md",
+      "type": "regular-file",
+      "sha256": "677ea818dd8cc2bf18d64ac73f8f8f90ff0591be212c42573470e3259a0247e3",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/docs/install-or-upgrade.md",
+      "source": ".openspec-kit/docs/install-or-upgrade.md",
+      "type": "regular-file",
+      "sha256": "c39bb9a5ec96896549dff5cade379e6182f704f4e35b0d251a9cbd4a44176070",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/docs/openspec-integration.md",
+      "source": ".openspec-kit/docs/openspec-integration.md",
+      "type": "regular-file",
+      "sha256": "02634a0f75612b409932f346a223e173fdb496c6228fce617a303987152784ea",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/docs/pi-integration-agent.md",
+      "source": ".openspec-kit/docs/pi-integration-agent.md",
+      "type": "regular-file",
+      "sha256": "3ca75703660a614a812ee6e7eb9e19441e54d72bd9714474a2d4a2d915fb566e",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/docs/templates/external-governed-work-packet.md",
+      "source": ".openspec-kit/docs/templates/external-governed-work-packet.md",
+      "type": "regular-file",
+      "sha256": "d7cdaf51a70feb05d712f028c42a9f95336aa2c73baac2b8c4da617a04e09a1b",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/docs/templates/improvement-evidence.md",
+      "source": ".openspec-kit/docs/templates/improvement-evidence.md",
+      "type": "regular-file",
+      "sha256": "952152de71504a0b66beacb74236a5c6c563388173e958d3e90f8d0b7e71067e",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/docs/templates/improvement-proposal.md",
+      "source": ".openspec-kit/docs/templates/improvement-proposal.md",
+      "type": "regular-file",
+      "sha256": "9cc323bbe18ba0f53ba3582e166cb79466e972f8962549eefe746e74606d12e3",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/docs/templates/improvement-support-brief.md",
+      "source": ".openspec-kit/docs/templates/improvement-support-brief.md",
+      "type": "regular-file",
+      "sha256": "b7c54abdd2c3ca490e38cdc7188a7497a3565abec9882f67bffeed1642fe19e4",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/lib/agent-action-runtime/action.mjs",
+      "source": ".openspec-kit/lib/agent-action-runtime/action.mjs",
+      "type": "regular-file",
+      "sha256": "6627c2a77d4f12977d8871d575ede1f117613c3cc4d153f467b249f07e1c304f",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/lib/agent-action-runtime/confirmation.mjs",
+      "source": ".openspec-kit/lib/agent-action-runtime/confirmation.mjs",
+      "type": "regular-file",
+      "sha256": "00afc159f566fb666746612a2dc2e558a4f8790241dcc4b580dfc6e60019ea5a",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/lib/agent-action-runtime/contracts.mjs",
+      "source": ".openspec-kit/lib/agent-action-runtime/contracts.mjs",
+      "type": "regular-file",
+      "sha256": "aa194a113983598d63058bfffe04e1a665a5cc6d9df2990eeeb5196e2327beb6",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/lib/agent-action-runtime/facts.mjs",
+      "source": ".openspec-kit/lib/agent-action-runtime/facts.mjs",
+      "type": "regular-file",
+      "sha256": "3fbf5e179b279e89b6393c46ae300ff954608f898f5f16f777d3661f52eb5e1b",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/lib/agent-action-runtime/governance-family.mjs",
+      "source": ".openspec-kit/lib/agent-action-runtime/governance-family.mjs",
+      "type": "regular-file",
+      "sha256": "e5838c594cd6293e75a2dacbd83809ab63fe7fb0167f51862111f98b4ef94683",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/lib/agent-action-runtime/interfaces.mjs",
+      "source": ".openspec-kit/lib/agent-action-runtime/interfaces.mjs",
+      "type": "regular-file",
+      "sha256": "241263e672b75d0ff51a57e4764e60304399838398f08350b04380a7ba3b37f1",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/lib/agent-action-runtime/paths.mjs",
+      "source": ".openspec-kit/lib/agent-action-runtime/paths.mjs",
+      "type": "regular-file",
+      "sha256": "6635281502f10d225d3245e3e4463c6e4f4df3b9d65b9811b4c565fc80ce1ebb",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/lib/agent-action-runtime/records.mjs",
+      "source": ".openspec-kit/lib/agent-action-runtime/records.mjs",
+      "type": "regular-file",
+      "sha256": "ee649073bf87ec0c2ee71594509446d56f9043d27a13c71832a9ca1ccba5c584",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/lib/agent-action-runtime/render.mjs",
+      "source": ".openspec-kit/lib/agent-action-runtime/render.mjs",
+      "type": "regular-file",
+      "sha256": "d0640d938f19fbaf2172a80ca7ab232408611be5c2fa271f2018f3c0949ab2f8",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/lib/agent-action-runtime/routes.mjs",
+      "source": ".openspec-kit/lib/agent-action-runtime/routes.mjs",
+      "type": "regular-file",
+      "sha256": "b35071895dc69ff4d8b31813acbef47949422dbfbf2f9ff23d4cb40192f4ba98",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/lib/agent-action-runtime/safe-files.mjs",
+      "source": ".openspec-kit/lib/agent-action-runtime/safe-files.mjs",
+      "type": "regular-file",
+      "sha256": "4c43e1df1660dd8060d7e126be69d9849c7ff9291d1157a4a5e21ffe0c2f2a93",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/lib/agent-action-runtime/session.mjs",
+      "source": ".openspec-kit/lib/agent-action-runtime/session.mjs",
+      "type": "regular-file",
+      "sha256": "43dc7e2ec0ac18a46f4c74217322d642bd42808c3cc0a99769dac861f50284dc",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/lib/agent-action-runtime/targets.mjs",
+      "source": ".openspec-kit/lib/agent-action-runtime/targets.mjs",
+      "type": "regular-file",
+      "sha256": "935b6a0f013823a1707aed3f521071102e5c00a6d09d53340e37a53f5fa9fa94",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/lib/agent-action-runtime/template.mjs",
+      "source": ".openspec-kit/lib/agent-action-runtime/template.mjs",
+      "type": "regular-file",
+      "sha256": "8cf07ff845d1e4665b6a9c6fde102c30f2fc322046bb0bfa96e3c52fef1f69ca",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/lib/agent-action-runtime/working-session.mjs",
+      "source": ".openspec-kit/lib/agent-action-runtime/working-session.mjs",
+      "type": "regular-file",
+      "sha256": "fe92d733ed8bde715625f6a63c248adee26922d9adb3946023e8d346d6ce82af",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/lib/agent-action-runtime/yaml.mjs",
+      "source": ".openspec-kit/lib/agent-action-runtime/yaml.mjs",
+      "type": "regular-file",
+      "sha256": "19a1522559ad71f4663877b2d93fd914244a74af8b7e80f46abac1614937accb",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/lib/github-repository-policy.mjs",
+      "source": ".openspec-kit/lib/github-repository-policy.mjs",
+      "type": "regular-file",
+      "sha256": "6108bf24d2fbc0e908e5a076b725780e0b27fc431ea9363c9fbf66f60b2329e5",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/lib/governance-qualification/suppliers.mjs",
+      "source": ".openspec-kit/lib/governance-qualification/suppliers.mjs",
+      "type": "regular-file",
+      "sha256": "bad365aef0180e271ed6d91fbe9fe1f51e621ba83e0585f8ba16378587ebdb71",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/lib/governed-workspace.mjs",
+      "source": ".openspec-kit/lib/governed-workspace.mjs",
+      "type": "regular-file",
+      "sha256": "26dbfe70bf2f0549ce3778fa76d426e91daa4a02e9bbe4283d47216bb176636d",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/lib/local-residue.mjs",
+      "source": ".openspec-kit/lib/local-residue.mjs",
+      "type": "regular-file",
+      "sha256": "be7eea40a1b493c2653c3969bab423272d0f737266b00bad28c7a9337400b063",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/lib/pi-bundled-source.mjs",
+      "source": ".openspec-kit/lib/pi-bundled-source.mjs",
+      "type": "regular-file",
+      "sha256": "481350b679ceddc247c38d63fdbe301d7bdf7771e97d26c2d46d454b902c5459",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/lib/pi-version.mjs",
+      "source": ".openspec-kit/lib/pi-version.mjs",
+      "type": "regular-file",
+      "sha256": "1ca81b121d7a40de18d34e02be6ae06b45c9b741b058bf16069a23eb19b9d68a",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/pi/package/extensions/index.ts",
+      "source": ".openspec-kit/pi/package/extensions/index.ts",
+      "type": "regular-file",
+      "sha256": "d6e6c3a92c35516eec1d2bd087dbb5a6d6d8f9dd43dd7b37c4b4eccec46579f4",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/pi/package/LICENSE",
+      "source": ".openspec-kit/pi/package/LICENSE",
+      "type": "regular-file",
+      "sha256": "b8e81bc42e1f61f7c7d9adfaf1ed319d045cf157cdbba7b053fd099bb124a88e",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/pi/package/README.md",
+      "source": ".openspec-kit/pi/package/README.md",
+      "type": "regular-file",
+      "sha256": "e5dd478d0d9acaf2e4a0d38baa1c19f6a9f5b5f4f59f6b6943811824e1e585ee",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/README.md",
+      "source": ".openspec-kit/README.md",
+      "type": "regular-file",
+      "sha256": "6a429a07d883398ed81d65833da0028346a92a3d00b2990932b43a5cc89ae62d",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/standards/architecture-and-design.md",
+      "source": ".openspec-kit/standards/architecture-and-design.md",
+      "type": "regular-file",
+      "sha256": "f99f7be34e4f994b2a2da8326857df922db2b0aa958276754264cdcea37faab1",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/standards/change-boundaries.md",
+      "source": ".openspec-kit/standards/change-boundaries.md",
+      "type": "regular-file",
+      "sha256": "897cbecf3aff9d98db25d434470b2355fb1d8844e1829b7af1ccb525594a76a8",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/standards/coding.md",
+      "source": ".openspec-kit/standards/coding.md",
+      "type": "regular-file",
+      "sha256": "7e8987ef74f7f5be4aacb14e41a25b5a8624a0201250338ea8977b54b2d8fe80",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/standards/documentation-map.md",
+      "source": ".openspec-kit/standards/documentation-map.md",
+      "type": "regular-file",
+      "sha256": "9dbbcae204a723ef7cf4f83cecbbb23b8b3d4e90e135e4be0a43d9aa4ab5cd47",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/standards/documentation.md",
+      "source": ".openspec-kit/standards/documentation.md",
+      "type": "regular-file",
+      "sha256": "930749803ed62df2d0b5176ff2915df6b43710a08636c7faef36f0fa8ea109e7",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/standards/external-advisory.md",
+      "source": ".openspec-kit/standards/external-advisory.md",
+      "type": "regular-file",
+      "sha256": "a460fcf1b41255635eaf8a3dac9dfd0d2123e8f7ec150855df1147498598411a",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/standards/governed-routing.md",
+      "source": ".openspec-kit/standards/governed-routing.md",
+      "type": "regular-file",
+      "sha256": "41c31a06320d32d63ba9be63ea06e07e99a5f368f09bc17542814d2560cdd678",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/standards/harness-workspaces.md",
+      "source": ".openspec-kit/standards/harness-workspaces.md",
+      "type": "regular-file",
+      "sha256": "e9ca684b98d00cb0d0562a78df5166223d80aeba24b629416d213d77ccf43fd8",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/standards/improvement-proposals.md",
+      "source": ".openspec-kit/standards/improvement-proposals.md",
+      "type": "regular-file",
+      "sha256": "cf7c5e2c66732ba5fc909834cbc7d9223e462d429f9abec955050f11fb206f06",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/standards/isolated-agent-profiles.md",
+      "source": ".openspec-kit/standards/isolated-agent-profiles.md",
+      "type": "regular-file",
+      "sha256": "12319e6facf08407feef0ebd09429e9150c9cf70093910b0c66def4f2be2a84f",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/standards/operations-and-handoffs.md",
+      "source": ".openspec-kit/standards/operations-and-handoffs.md",
+      "type": "regular-file",
+      "sha256": "d0a093ad383eed3f91253df5e863f4adebbd3383d4e6939a7cce959c7dce52e5",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/standards/planning-and-exploration.md",
+      "source": ".openspec-kit/standards/planning-and-exploration.md",
+      "type": "regular-file",
+      "sha256": "9f2de6bcb059a66ba4f8cc6fea4dfbfd0474154b6938cb92bd62141fefd9783e",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/standards/research-and-decisions.md",
+      "source": ".openspec-kit/standards/research-and-decisions.md",
+      "type": "regular-file",
+      "sha256": "504c4925c055eccb8ede4185a26fdb06134f409d55a4c56238a9d5aaa933c21f",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/standards/review-and-response.md",
+      "source": ".openspec-kit/standards/review-and-response.md",
+      "type": "regular-file",
+      "sha256": "d7af39767c1c2c71df86c4e830047076ea2825b305c2e57f4df36d613e5fe805",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/standards/roadmaps.md",
+      "source": ".openspec-kit/standards/roadmaps.md",
+      "type": "regular-file",
+      "sha256": "65c88152fcf9d4e80b3b41774c35966ffb47cda732214d0d2fe3bb55b4753f04",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/standards/testing-and-evidence.md",
+      "source": ".openspec-kit/standards/testing-and-evidence.md",
+      "type": "regular-file",
+      "sha256": "31e38d3ee1998d007908eeb6c3569bb1ecb9adceb9bf325148fbe8563404a015",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/standards/workflow-rules.md",
+      "source": ".openspec-kit/standards/workflow-rules.md",
+      "type": "regular-file",
+      "sha256": "5671ffce82d285e104f6a9c33b6ef375c45281fe3df3c2af331165b54bf0c59f",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/templates/agent-instruction.md",
+      "source": ".openspec-kit/templates/agent-instruction.md",
+      "type": "regular-file",
+      "sha256": "bc6c0b9ea010a07c5d4caa066775e40025561c625051e86659948a9cdaf89fb0",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/templates/agents-block.md",
+      "source": ".openspec-kit/templates/agents-block.md",
+      "type": "regular-file",
+      "sha256": "bea7135b2811b35fc3d48c78d23422acca242935681c662ced8e637f33efd0ce",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/templates/evidence-and-acceptance-plan.md",
+      "source": ".openspec-kit/templates/evidence-and-acceptance-plan.md",
+      "type": "regular-file",
+      "sha256": "328e76b5dab2a7262244d0ec00b698d111c7593db5dda1a49638acd23030b64a",
+      "executable": false
+    },
+    {
+      "path": ".openspec-kit/templates/roadmap.md",
+      "source": ".openspec-kit/templates/roadmap.md",
+      "type": "regular-file",
+      "sha256": "0e925ef5a2cd035ee0010cf04227420fe0af9f231399009d946d09e5e1a22d6d",
+      "executable": false
+    },
+    {
+      "path": ".pi/extensions/osgk.ts",
+      "source": ".pi/extensions/osgk.ts",
+      "type": "regular-file",
+      "sha256": "d363b34678353487832af2b56e7cc3e3c1cf740235ac386ae5eccaa988918e45",
+      "executable": false
+    },
+    {
+      "path": "osgk",
+      "source": "osgk",
+      "type": "regular-file",
+      "sha256": "b2af19d76d3d092b0a0ebc8be45a643fcf80f349337aed912dcf397eea93f8d7",
+      "executable": true
+    },
+    {
+      "path": "osgk.cmd",
+      "source": "osgk.cmd",
+      "type": "regular-file",
+      "sha256": "a6ee9af5e005886e9c6b898404d4a85ef83fae4170e25fd19cc25f4e45e67c78",
+      "executable": false
+    }
+  ],
+  "agentsBlock": {
+    "revision": "markers/v1",
+    "source": ".openspec-kit/templates/agents-block.md",
+    "sha256": "177dbfe78c58c3d4982136a2e1bfe3cc04e474972bdcdc8afa49c8d5ddf0cea2"
+  },
+  "compatibility": [
+    {
+      "sourceCommit": "e91fd322836160efe0289f0bc6161e911a910ea3",
+      "path": ".openspec-kit/compatibility/e91fd322836160efe0289f0bc6161e911a910ea3.json"
+    },
+    {
+      "sourceCommit": "aff16e647c0a0c5af7165a9cd8add653d253a820",
+      "path": ".openspec-kit/compatibility/aff16e647c0a0c5af7165a9cd8add653d253a820.json"
+    },
+    {
+      "sourceCommit": "37e9a8071fcc63dc34c478cf13bd8de9f6dd96fc",
+      "path": ".openspec-kit/compatibility/37e9a8071fcc63dc34c478cf13bd8de9f6dd96fc.json"
+    },
+    {
+      "sourceCommit": "8fcd0071df0d823d9da77511fa5bb901d49b1132",
+      "path": ".openspec-kit/compatibility/8fcd0071df0d823d9da77511fa5bb901d49b1132.json"
+    },
+    {
+      "sourceCommit": "411ab9a412cb5eeecbed787c765bd0e9e08340d4",
+      "path": ".openspec-kit/compatibility/411ab9a412cb5eeecbed787c765bd0e9e08340d4.json"
+    },
+    {
+      "sourceCommit": "9f3e57d37fde4152db6332923cdf5b1ba4073a04",
+      "path": ".openspec-kit/compatibility/9f3e57d37fde4152db6332923cdf5b1ba4073a04.json"
+    },
+    {
+      "sourceCommit": "8d08d86de1621c889a338c041158efc67a01a239",
+      "path": ".openspec-kit/compatibility/8d08d86de1621c889a338c041158efc67a01a239.json"
+    },
+    {
+      "sourceCommit": "9a0bc6d047a9d3c2925e0334e041f486cb76a406",
+      "path": ".openspec-kit/compatibility/9a0bc6d047a9d3c2925e0334e041f486cb76a406.json"
+    },
+    {
+      "sourceCommit": "2898e1867d8b5f4edcba52e93c29f2eb2ff802b6",
+      "path": ".openspec-kit/compatibility/2898e1867d8b5f4edcba52e93c29f2eb2ff802b6.json"
+    },
+    {
+      "sourceCommit": "521bfcbaefd198ee3dbadc4ceb6f2d05ad2d4308",
+      "path": ".openspec-kit/compatibility/521bfcbaefd198ee3dbadc4ceb6f2d05ad2d4308.json"
+    },
+    {
+      "sourceCommit": "b3a13c15ebb60530342063ec85233f2bd3867fe4",
+      "path": ".openspec-kit/compatibility/b3a13c15ebb60530342063ec85233f2bd3867fe4.json"
+    },
+    {
+      "sourceCommit": "50d04901b9af6b5432f8eda43bce15e692d6b5d2",
+      "path": ".openspec-kit/compatibility/50d04901b9af6b5432f8eda43bce15e692d6b5d2.json"
+    },
+    {
+      "sourceCommit": "1f683ee455ed6aecdb15f3d5ffa4b62aa7a7697d",
+      "path": ".openspec-kit/compatibility/1f683ee455ed6aecdb15f3d5ffa4b62aa7a7697d.json"
+    },
+    {
+      "sourceCommit": "58ed6476395e1da60b1c905e1cde624e5752691c",
+      "path": ".openspec-kit/compatibility/58ed6476395e1da60b1c905e1cde624e5752691c.json"
+    },
+    {
+      "sourceCommit": "d15d11087e04cec8f02f467600ed5e36d42d75d2",
+      "path": ".openspec-kit/compatibility/d15d11087e04cec8f02f467600ed5e36d42d75d2.json"
+    },
+    {
+      "sourceCommit": "c75178db9ebbc48327ce48045b4da2242d705200",
+      "path": ".openspec-kit/compatibility/c75178db9ebbc48327ce48045b4da2242d705200.json"
+    },
+    {
+      "sourceCommit": "17b2e98f590e5ed217767415c3b40fcd35893d64",
+      "path": ".openspec-kit/compatibility/17b2e98f590e5ed217767415c3b40fcd35893d64.json"
+    },
+    {
+      "sourceCommit": "31e04270b54cd4b4196dc033d7d0379dd530485e",
+      "path": ".openspec-kit/compatibility/31e04270b54cd4b4196dc033d7d0379dd530485e.json"
+    },
+    {
+      "sourceCommit": "54d562a3b04fbfb6b504488d883c9847f4d33a79",
+      "path": ".openspec-kit/compatibility/54d562a3b04fbfb6b504488d883c9847f4d33a79.json"
+    },
+    {
+      "sourceCommit": "daa3818140cf1ec2d84bc5eef94b1cec4c269aac",
+      "path": ".openspec-kit/compatibility/daa3818140cf1ec2d84bc5eef94b1cec4c269aac.json"
+    },
+    {
+      "sourceCommit": "fa0ea168551858519c14e0129c0c57f4624c29e6",
+      "path": ".openspec-kit/compatibility/fa0ea168551858519c14e0129c0c57f4624c29e6.json"
+    },
+    {
+      "sourceCommit": "a057eadc47f29d2f4502589ddb38395446dd9900",
+      "path": ".openspec-kit/compatibility/a057eadc47f29d2f4502589ddb38395446dd9900.json"
+    },
+    {
+      "sourceCommit": "e46bc837b55767640939916fc1d0a3d828dd83dc",
+      "path": ".openspec-kit/compatibility/e46bc837b55767640939916fc1d0a3d828dd83dc.json"
+    },
+    {
+      "sourceCommit": "19afc21de9aa8b18481ea2523ef9f429a8394966",
+      "path": ".openspec-kit/compatibility/19afc21de9aa8b18481ea2523ef9f429a8394966.json"
+    },
+    {
+      "sourceCommit": "6f644d6787ebeb3bf8ca8aa9cdfb87428aed4b11",
+      "path": ".openspec-kit/compatibility/6f644d6787ebeb3bf8ca8aa9cdfb87428aed4b11.json"
+    },
+    {
+      "sourceCommit": "6198e3b026d4fbaeb948188c2084865fa56858d0",
+      "path": ".openspec-kit/compatibility/6198e3b026d4fbaeb948188c2084865fa56858d0.json"
+    },
+    {
+      "sourceCommit": "d59ccbb6e2f62884f7dfbc71cb8b2b26b82e5f6f",
+      "path": ".openspec-kit/compatibility/d59ccbb6e2f62884f7dfbc71cb8b2b26b82e5f6f.json"
+    },
+    {
+      "sourceCommit": "0499088e102ebedab94ceda04dfd541f43b30d89",
+      "path": ".openspec-kit/compatibility/0499088e102ebedab94ceda04dfd541f43b30d89.json"
+    },
+    {
+      "sourceCommit": "a893484a8bb4a88b427b722dde9ab64fd0b5aa12",
+      "path": ".openspec-kit/compatibility/a893484a8bb4a88b427b722dde9ab64fd0b5aa12.json"
+    },
+    {
+      "sourceCommit": "92e7de84c4ecc36d3c4f617346e5fbc816edc1e8",
+      "path": ".openspec-kit/compatibility/92e7de84c4ecc36d3c4f617346e5fbc816edc1e8.json"
+    },
+    {
+      "sourceCommit": "ea1847e349ae540bc2b724ea8c759840e93134f6",
+      "path": ".openspec-kit/compatibility/ea1847e349ae540bc2b724ea8c759840e93134f6.json"
+    }
+  ]
+}

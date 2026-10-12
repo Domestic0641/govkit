@@ -564,42 +564,6 @@ spec skipping, retirement, or archive success from filenames or local parsers.
 - **WHEN** Show supplies the changed requirements and scenarios but does not establish notes, migration intent, applicability, or authority
 - **THEN** the workflow uses the structured inventory without treating it as proof of those remaining governance facts
 
-### Requirement: Harness discovery facts are current and independent from source-tool selection
-
-The compatibility contract and installed documentation SHALL distinguish current harness discovery from OpenSpec source generation selection. A Pi compatibility claim SHALL be based on the exact installed runtime plus a current authoritative package/source version and a real trusted fresh-session discovery check. The qualification SHALL also prove that ordinary governed Pi Explore can directly use plugin-registered bounded `web_search` and result-scoped `web_read` under truthful Pi configuration and access records. Isolated Stage 1 SHALL receive its separately bounded sanctioned web tools explicitly and SHALL NOT gain shell networking or direct URL access. When current Pi discovers root or ancestor `AGENTS.md` and project `.agents/skills` directly, OSGK SHALL use that shared repository-local root and SHALL NOT require `.pi/skills` duplication or add Pi to `selectedTools` merely for symmetry.
-
-`selectedTools` SHALL change only if real generation or installation evidence proves that the Pi compatibility outcome requires Pi-specific OpenSpec generation. Historical Pi 0.84.1 qualification SHALL remain evidence only for its recorded version, provider, model, configuration, and workflow matrix.
-
-OSGK's Pi support contract SHALL qualify and invoke only the explicitly selected `openai-codex` provider. It SHALL NOT infer a provider from Pi defaults or model names, silently substitute another provider, or claim support for another Pi provider. This restriction SHALL NOT require OSGK to remove or disable providers in user-global Pi configuration.
-
-#### Scenario: Another Pi provider is available
-- **WHEN** Pi exposes or defaults to a provider other than `openai-codex`
-- **THEN** OSGK does not select or qualify it and every governed Pi invocation explicitly selects `openai-codex`
-
-#### Scenario: Codex provider is unavailable or mismatched
-- **WHEN** `openai-codex` cannot be selected or observable provider evidence contradicts the request
-- **THEN** Pi qualification or the governed invocation fails closed without provider substitution
-
-#### Scenario: Current Pi discovers shared project skills
-- **WHEN** a trusted fresh current Pi session loads root `AGENTS.md`, canonical `.agents/skills/osgk-*`, and generated `.agents/skills/openspec-*`
-- **THEN** ordinary Pi compatibility uses the shared root and leaves `.pi/skills` projection and `selectedTools` unchanged
-
-#### Scenario: Governed Pi Explore needs current web evidence
-- **WHEN** an eligible governed Explore question requires current external research in Pi
-- **THEN** the main Pi agent directly observes and uses the installed plugin's bounded `web_search` and result-scoped `web_read`, records requested/selected/observed access facts and source provenance, and does not treat main-agent registration as an implicit grant to an isolated child
-
-#### Scenario: Ordinary Pi web research fails
-- **WHEN** the main agent's hosted search/read is unavailable, fails, or exceeds its per-run budget
-- **THEN** Pi admits no web result, uses no provider fallback, returns a tool error and explicit research limitation, and may continue unrelated governed work without inheriting Stage 1's manual-packet lifecycle
-
-#### Scenario: Discovery documentation is stale
-- **WHEN** the compatibility contract or integration guide maps current Pi only to `.pi/skills` despite authoritative and runtime evidence of `.agents/skills` discovery
-- **THEN** the owned discovery facts are corrected without changing OpenSpec selection behavior
-
-#### Scenario: Shared discovery fails in a real cold run
-- **WHEN** current trusted Pi cannot discover required canonical or generated skills from `.agents/skills`
-- **THEN** the change records the exact gap and stops for Change Update and renewed Plan Review without changing `.pi/skills`, `selectedTools`, or generated integration under this plan
-
 ### Requirement: Compatible ordinary Pi reports meaningful progress during sustained work
 
 When the installed Governance Kit Pi package runs in a compatible project for
@@ -630,79 +594,18 @@ progress state or polling infrastructure, or change the fixed isolated Stage
 - **WHEN** the installed Pi package cannot validate the compatible project-owned protocol state for the ordinary main-agent turn
 - **THEN** it fails closed without adding the Governance Kit progress guidance
 
-### Requirement: Pi compatibility reports the exact user action
-
-The Pi compatibility preflight SHALL distinguish the installed extension's
-compatibility from whether a newer recommended extension is available. The
-project protocol's Pi plugin tag SHALL identify the minimum supported extension
-release for the current compatibility generation. The plugin install
-specification SHALL identify the extension release currently recommended by that
-Kit.
-
-A canonical installed extension at or above the compatibility floor and not
-newer than the recommended release SHALL be considered compatible by version
-classification. If it is older than the recommended release, the preflight
-SHALL report the project ready while recommending the exact user-run upgrade
-command. An extension below the floor SHALL be action-required. An extension
-newer than the Kit's known recommendation SHALL be reported as indeterminate
-without inferring compatibility or recommending a downgrade; the extension's own
-runtime guard remains authoritative when Pi loads it.
-
-The preflight SHALL classify the installed user-level Pi package as `install`,
-`upgrade`, `none`, or `indeterminate` for its recommendation, with a separate
-readiness result. Its normal CLI output SHALL be concise human-readable
-guidance; explicit structured output SHALL represent the same result. It SHALL
-include the exact user-run command only for `install` or `upgrade`. It SHALL
-remain read-only and SHALL NOT install, upgrade, downgrade, remove, configure,
-credential, authenticate, or trust a Pi package.
-
-#### Scenario: Compatible older extension
-- **WHEN** the installed canonical extension is at or above the compatibility floor but older than the recommended extension
-- **THEN** the preflight reports the project ready, recommends upgrade, prints the exact recommended user-run command, and performs no package mutation
-
-#### Scenario: Extension below compatibility floor
-- **WHEN** the installed canonical extension is older than the compatibility floor
-- **THEN** the preflight reports action required, recommends the current supported extension, prints the exact recommended user-run command, and makes no package change
-
-#### Scenario: Extension newer than known recommendation
-- **WHEN** the installed canonical extension is newer than the project's recommended extension
-- **THEN** the preflight does not infer compatibility or recommend a downgrade solely from version ordering and instead reports compatibility as indeterminate
-
-#### Scenario: Another package tag is installed
-- **WHEN** Pi reports the canonical OSGK Pi package at a tag other than the recommended tag
-- **THEN** the preflight classifies the installed tag by compatibility generation: below the floor it reports action required with an upgrade recommendation, at or above the floor but below the recommendation it reports ready with an upgrade recommendation, and above the recommendation it reports indeterminate without inferring compatibility or recommending a downgrade; it prints the exact user-run command only in the action-required and ready-with-upgrade cases
-
-#### Scenario: Exact package is installed
-- **WHEN** the installed canonical extension equals the recommended extension
-- **THEN** the preflight reports ready with no package action required and emits no installation instruction
-
-#### Scenario: Compatible package is absent
-- **WHEN** Pi is available but the canonical OSGK Pi package is not installed
-- **THEN** the normal output reports action required, recommends installation in human-readable text, and prints the exact pinned installation command
-
-#### Scenario: Compatibility cannot be established
-- **WHEN** Pi state cannot be inspected or interpreted safely, or the installed package state is malformed, duplicated, or ambiguous
-- **THEN** the preflight reports `indeterminate`, claims no readiness, and performs no package mutation
-
 ### Requirement: Pi isolated-review compatibility is Stage 1 only
-The qualified Pi protocol and package SHALL expose one contained isolated
-lifecycle Stage 1 role and SHALL remove Fresh Reader from configured profiles,
-input unions, fixed selectors, prompts, output labels, runtime branches, and
-compatibility claims. The migration SHALL update protocol revision and package
-compatibility metadata together so old and new combinations fail closed.
+The qualified Pi protocol and bundled extension SHALL expose one contained isolated lifecycle Stage 1 role and SHALL keep Fresh Reader absent from configured profiles, input unions, fixed selectors, prompts, output labels, runtime branches and compatibility claims. The bundled-source transition SHALL update protocol revision and extension compatibility metadata together so old/new incompatible combinations fail closed.
 
-The retained Stage 1 route SHALL preserve fixed provider and working directory,
-owner-selected supported model and reasoning, one fresh in-memory read-only
-child, bounded hosted research, runtime identity evidence, output validation,
-termination, cancellation, timeout, cleanup, and manual fallback.
+The retained route SHALL preserve fixed provider and working directory, owner-selected supported model/reasoning, one fresh in-memory repository-read-only child, runtime identity evidence, output validation, termination, cancellation, timeout, cleanup and manual fallback. It SHALL require no web access and SHALL NOT inherit arbitrary host extensions or widen repository-read tools for networking.
 
 #### Scenario: Compatible Stage 1 child runs
 - **WHEN** a qualified Pi installation receives a valid lifecycle Stage 1 packet and supported owner-selected configuration
-- **THEN** it runs the retained contained reviewer with its existing safeguards and truthful runtime evidence
+- **THEN** it runs the contained reviewer with its retained safeguards and truthful runtime evidence without requiring web access
 
 #### Scenario: Old protocol or package is mixed with the new contract
-- **WHEN** project protocol, package revision, profile set, or version does not match the coordinated Stage 1-only contract
-- **THEN** compatibility fails closed without substituting a role, model, provider, or mechanism
+- **WHEN** project protocol, extension revision, profile set or source identity does not match the coordinated contract
+- **THEN** compatibility fails closed without substituting a role, model, provider or mechanism
 
 ### Requirement: OpenSpec preflight uses generic Git placement
 Ordinary and bootstrap preflight SHALL preserve exact OpenSpec 1.8 runtime, repository-root, schema, name, Status, Instructions, and ordering checks while qualifying change-relative mutation through generic Git placement. Bootstrap SHALL NOT run change Status or emit change-relative Status before a scaffold exists. For a new change, branch and destination placement SHALL be established before scaffolding; ordinary existing-change preflight SHALL run immediately afterward from the verified destination. Ordinary authorized dirt SHALL be neutral unless the lifecycle independently requires cleanliness. Preflight SHALL NOT invoke or depend on the retired Paseo admission/probe executable or its result tokens.
@@ -726,3 +629,115 @@ Ordinary and bootstrap preflight SHALL preserve exact OpenSpec 1.8 runtime, repo
 #### Scenario: Root canonicalization survives linked worktrees
 - **WHEN** preflight runs inside a registered linked worktree
 - **THEN** it resolves the intended repository/OpenSpec root without substituting the primary checkout path
+
+### Requirement: Project-local Pi discovery remains independent from OpenSpec selection
+Current Pi compatibility SHALL admit stable Pi versions at or above 0.84.4 and require compatible integration interfaces and the supported host runtime, authoritative Kit/extension source qualified either through recognized consumer managed-state integrity or the documented exact OSGK source-development route, and a real trusted fresh-session discovery observation. OSGK SHALL use Pi's ordinary project-local resource mechanism and the existing shared `.agents/skills` discovery rather than duplicate `.pi/skills`, change `selectedTools` for symmetry or introduce a provider wrapper. Unsupported project resource loading SHALL remain a reported limitation. OSGK's qualified invocation SHALL explicitly select only `openai-codex`, never infer or substitute a provider, and SHALL NOT disable unrelated user-global providers. Historical evidence SHALL remain limited to its recorded source/version/configuration. Numeric version eligibility SHALL NOT establish API compatibility or observed loading. Required interface/protocol/source/session failures SHALL remain explicit without version-specific adapters or automatic host upgrades.
+
+#### Scenario: A qualified source checkout lacks consumer installation state
+- **WHEN** an authorized OSGK source-development checkout selects its tracked source extension without a consumer installed-state manifest
+- **THEN** its documented qualification may proceed using exact checkout/worktree, source protocol, intended local entry, dependencies and applicable host/source checks, without claiming immutable installed-release readiness or relaxing ordinary consumer managed-integrity requirements
+
+#### Scenario: Current Pi discovers shared project skills
+- **WHEN** a trusted compatible fresh session discovers root/ancestor AGENTS and canonical/generated `.agents/skills`
+- **THEN** integration uses that shared root without new skill projection or source-tool selection
+
+#### Scenario: Another provider is available
+- **WHEN** Pi exposes or defaults to another provider
+- **THEN** OSGK does not qualify or silently select it and governed invocations explicitly request the qualified provider
+
+#### Scenario: Required provider cannot be selected
+- **WHEN** selection or observed provider identity is unavailable or mismatched
+- **THEN** the relevant qualified invocation fails closed without substitution
+
+#### Scenario: Discovery documentation is stale
+- **WHEN** guidance maps current Pi only to duplicated Pi skills despite qualified shared discovery
+- **THEN** the owning discovery guidance is corrected without changing OpenSpec source selection
+
+#### Scenario: Shared discovery or project resource loading fails
+- **WHEN** an actual supported-host run cannot discover required resources
+- **THEN** it records the exact gap and returns for appropriate planning correction without introducing custom loader/provider machinery
+
+### Requirement: Bundled Pi diagnostics separate source preparation from loading
+The read-only compatibility preflight SHALL use the installed consumer Kit's recognized managed local entry and extension source as intended identity, distinguish the documented exact OSGK source-development qualification when consumer installation state is absent without a universal integrity bypass, retain the minimum stable Pi version and protocol/profile checks, and distinguish configuration/source integrity from observed loading and session/runtime qualification. It SHALL report missing or drifted managed resources, absent or unsupported Pi, identifiable conflicting legacy global/local/direct-path selections, and unknown or malformed effective configuration without claiming readiness it cannot establish. Correct files alone SHALL NOT establish actual startup, trust or loaded source. Ordinary consumers SHALL require no separate OSGK Git-package release. Diagnostics SHALL NOT install, upgrade, downgrade, remove, authenticate, credential, trust, modify settings or launch a session.
+
+#### Scenario: Files are prepared but startup is unobserved
+- **WHEN** managed source and supported version checks pass without live loading evidence
+- **THEN** diagnostics report configuration/source preparation and leave actual loading qualification outstanding
+
+#### Scenario: A no-model host observation has limited inventory
+- **WHEN** authorized supported Pi/Paseo startup establishes a registered OSGK tool but its public RPC does not expose every loaded extension instance
+- **THEN** qualification records observed tool-source provenance separately from complete resource proof, may use a configuration-matched public native Pi loader observation with explicit equivalence conditions and process boundaries, and SHALL NOT infer exact same-process cardinality from tool names or report unavailable inventory as passed; this scenario authorizes no diagnostic effects
+
+#### Scenario: A newer stable Pi version is installed
+- **WHEN** the observed Pi version is at or above the declared minimum
+- **THEN** numeric admission proceeds through the retained protocol/source/profile/session checks and diagnostics do not reject it solely for differing from the baseline
+
+#### Scenario: Pi is older, malformed or prerelease
+- **WHEN** Pi is below the minimum or its observed version cannot be qualified as a stable numeric version
+- **THEN** compatibility fails closed with the actual observed version and declared minimum
+
+#### Scenario: Managed source is missing or drifted
+- **WHEN** the intended entry or extension differs from qualified managed identity
+- **THEN** diagnostics refuse a positive source readiness claim and identify the limitation
+
+#### Scenario: Pi is absent or unsupported
+- **WHEN** the host executable is unavailable or its version does not satisfy the supported contract
+- **THEN** diagnostics report that limitation without installing Pi or recommending a substitute OSGK package
+
+#### Scenario: Legacy selections compete
+- **WHEN** identifiable global packages, project-local pins, direct paths or inherited selections can compete with the bundled extension
+- **THEN** diagnostics identify the conflict and transition route without silently removing or selecting a copy
+
+#### Scenario: Effective configuration cannot be established
+- **WHEN** settings, source identity or launch-time selections are malformed, ambiguous or unavailable
+- **THEN** diagnostics report indeterminate scope and do not infer a conflict-free loaded environment
+
+#### Scenario: A fresh session loads the correct source
+- **WHEN** separately authorized startup establishes the intended bundled source, trust and applicable runtime/session evidence
+- **THEN** qualification may report only the observed supported conditions rather than generalize from files or another host
+
+### Requirement: Web research is optional and independently selected
+OSGK SHALL register no web-search or web-reading tools and require no web-access extension as its runtime dependency. Documentation SHALL recommend optional trusted project-selected web access where external research would materially improve work, without mandating or installing a package/provider or overriding project research configuration. Existing evidence and authority obligations SHALL remain binding when research is unavailable.
+
+#### Scenario: No web extension is installed
+- **WHEN** a compatible project loads OSGK alone
+- **THEN** ordinary Governance remains available without OSGK web tools or a web dependency
+
+#### Scenario: A project chooses research tooling
+- **WHEN** the owner independently selects a supported web extension
+- **THEN** OSGK leaves that provider, tools and configuration project-owned and does not automatically pass them to the isolated reviewer
+
+#### Scenario: External evidence is required but unavailable
+- **WHEN** a workflow needs material current external evidence and has no approved available route
+- **THEN** it discloses the gap and follows eligible research/advisory handling rather than fabricating findings
+
+### Requirement: Legacy OSGK selections have one bounded owner-authorized transition
+OSGK SHALL document and support an inspectable one-time transition from legacy separately installed OSGK extensions to bundled local loading. The procedure SHALL inventory designated host/configuration/project selections and known dependents before cutover, preserve unrelated settings/packages/trust, disclose exact package/local/session/trust effects and obtain their authority, prevent duplicate activation, and requalify actual source/session state afterward. Unknown dependencies or partial effects SHALL remain explicit limitations. It SHALL NOT silently remove global packages, grant trust, replace running sessions or implement persistent host administration. Recovery SHALL inspect actual state before further effects and require new exact approval before restoring a global selection that could re-expose unrelated projects.
+
+#### Scenario: A filtered local entry loses its global base
+- **WHEN** a project has an `autoload:false` entry filtering a legacy global OSGK Git package and approved cutover removes that global package
+- **THEN** the local entry is removed or deliberately replaced before trusted project startup so it cannot silently trigger a separate project-local OSGK package installation
+
+#### Scenario: A global selection has unconverted dependents
+- **WHEN** known projects still depend on the legacy global extension
+- **THEN** no removal occurs until those dependencies are dispositioned and the exact effect is authorized
+
+#### Scenario: One bounded cutover is approved
+- **WHEN** the owner approves the exact host/project/package/local/session/trust sequence
+- **THEN** routine substeps may proceed within that boundary without new per-command approval while unrelated configuration remains preserved
+
+#### Scenario: An old session is still running
+- **WHEN** Kit files or selected extension sources change
+- **THEN** transition does not claim automatic replacement or valid prior binding and requires approved session action and fresh qualification
+
+#### Scenario: The host cutover completes
+- **WHEN** all designated cutover actions and required loading observations succeed
+- **THEN** participating projects have single intended bundled selections, dependent local package deltas are retired before restart, independently selected global OSGK resources have their exact approved ownership/dependency disposition, and actual loaded-source inventory and conflict diagnostics establish no competing legacy instance or OSGK exposure in the designated unrelated repository; effective tool-name inventory alone is insufficient
+
+#### Scenario: Transition is partial or uncertain
+- **WHEN** a step fails, is withheld or has unknown effects or dependent scope
+- **THEN** the exact residual state and blocked projects remain incomplete without blind retry or silent duplicate activation
+
+#### Scenario: Recovery would restore global exposure
+- **WHEN** restoring an old global selection could reactivate OSGK in unrelated projects
+- **THEN** specific restoration requires new exact owner approval and dependency/implication verification rather than automatic rollback

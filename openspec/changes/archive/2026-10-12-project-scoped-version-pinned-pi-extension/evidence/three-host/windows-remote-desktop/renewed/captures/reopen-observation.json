@@ -1,0 +1,14 @@
+{
+  "method": "supported Paseo agent reload",
+  "result": "reloaded",
+  "launchCapturesBefore": 1,
+  "launchCapturesAfter": 1,
+  "priorNativeSessionFile": "C:\\Users\\pbimillard1\\Dev\\temp\\osgk-task-7-3-ee006c39\\agent\\sessions\\--C--Users-pbimillard1-Dev-temp-osgk-task-7-3-ee006c39-project--\\2026-10-11T19-01-25-661Z_01a12c57-5e1d-7fae-aa1f-d1f7179f9a62.jsonl",
+  "priorSessionFileExists": true,
+  "originalPid": 35768,
+  "originalPidStillPresent": false,
+  "originalPidObservation": null,
+  "resumeQualification": "unproved: no new scratch observer startup capture; persisted file alone is not qualified continuity",
+  "noPostReloadModelRequest": true,
+  "time": "2026-10-11T19:05:22.056Z"
+}

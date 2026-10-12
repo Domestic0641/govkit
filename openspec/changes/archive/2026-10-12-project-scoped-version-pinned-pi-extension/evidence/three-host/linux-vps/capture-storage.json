@@ -1,0 +1,18 @@
+{
+  "reason": "raw native generated integration has trailing whitespace; preserve bytes in gzip rather than edit source capture",
+  "firstWhitespaceCheck": "failed on line73 in both integration captures; command continued to checkpoint fd7a0f30461f5b0c813c09b75e4ed8e1647c7309",
+  "captures": [
+    {
+      "capture": "corrected/captures/paseo-integration.mjs.gz",
+      "originalSha256": "5a5d249f0e2806481286b13e8055ce7bf44bcbfb629427aae29d6c1c94525eec",
+      "originalBytes": 3593,
+      "bytePreservingCompression": true
+    },
+    {
+      "capture": "final-package/captures/paseo-integration.mjs.gz",
+      "originalSha256": "5a5d249f0e2806481286b13e8055ce7bf44bcbfb629427aae29d6c1c94525eec",
+      "originalBytes": 3593,
+      "bytePreservingCompression": true
+    }
+  ]
+}

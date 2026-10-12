@@ -1,0 +1,15 @@
+{
+  "checkpoint": "1a6f4eedc8bddedfddef238aca6348a11a6de27b",
+  "product": "7ee42364becfd57f290ea3d96a7f59808ff8c18a",
+  "ownerHashes": {
+    "C:/Users/millard1/.pi/agent/settings.json": "1a84bd64217abc6c9842249742ddb40990526d309a93013955c096e92a38bf91",
+    "C:/Users/millard1/.pi/agent/auth.json": "25c26e1ab5118b352c1ba8a479c6639793c3fb320fb529e7f471d4b720d026ab",
+    "C:/Users/millard1/.pi/agent/trust.json": "96f27f72092f52ec5505c04db9385f2c3e7fc149dfd41a1f6e1a6e9684aa535f",
+    "C:/Users/millard1/.paseo/config.json": "d9c6ad358f5024337b8e584880d4d027476c658d2d23cbe5bacbc26926b9f7ed",
+    "C:\\Users\\millard1\\.paseo\\worktrees\\2mjvnuxd\\project-scoped-version-pinned-pi-extension/.pi/settings.json": "ca4bac1f3f4d90bc4c31a73025466f2c5d11841335afcd118295c68ecb270123"
+  },
+  "node": "v24.20.0",
+  "pi": "0.85.1",
+  "paseo": "0.11.1",
+  "root": "C:/Dev/osgk-task-7-2-1a6f4eed"
+}

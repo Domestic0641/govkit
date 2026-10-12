@@ -1,0 +1,12 @@
+import {readFileSync,writeFileSync,mkdirSync,copyFileSync} from 'node:fs';
+import {dirname} from 'node:path';
+import {createHash} from 'node:crypto';
+const dir='C:/Dev/osgk-task-7-2-1a6f4eed/captures';
+const rows=name=>readFileSync(dir+'/'+name,'utf8').trim().split('\n').map(JSON.parse);
+const r=JSON.parse(readFileSync(dir+'/native-summary.json'));
+for(const e of r.customEntries)console.log(JSON.stringify({id:e.id,type:e.customType,keys:Object.keys(e.data||{}),data:e.customType==='osgk.cgf-delivery'?e.data:undefined}));
+const launch=rows('launch.jsonl').at(-1),target=launch.explicitPaths.find(p=>p.includes('paseo-pi-extension-'));
+if(!target.startsWith('C:\\Users\\millard1\\AppData\\Local\\Temp\\paseo-pi-extension-'))throw Error('unsafe-reconstruction-target');
+const bytes=readFileSync(dir+'/paseo-integration.mjs');
+mkdirSync(dirname(target),{recursive:true});copyFileSync(dir+'/paseo-integration.mjs',target);
+writeFileSync(dir+'/sdk-reconstruction.json',JSON.stringify({reason:'Supported reload removed original host integration path. Reconstruct exact captured bytes only for no-model matched SDK inventory; no live process claim.',path:target,sha256:createHash('sha256').update(bytes).digest('hex'),bytes:bytes.length,launchPid:launch.pid},null,2)+'\n');

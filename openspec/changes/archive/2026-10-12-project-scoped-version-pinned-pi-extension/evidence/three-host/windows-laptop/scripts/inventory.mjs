@@ -1,0 +1,16 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import {pathToFileURL} from 'node:url';
+const root='C:/Dev/osgk-task-7-2-1a6f4eed',cwd=root+'/project',agentDir=root+'/agent';
+process.chdir(cwd);
+const sdkBase=process.env.USERPROFILE.replaceAll('\\','/')+'/AppData/Local/Programs/node/node_modules/@earendil-works/pi-coding-agent/dist';
+const launch=JSON.parse(readFileSync(root+'/captures/launch.jsonl','utf8').trim().split('\n').at(-1));
+Object.assign(process.env,launch.environment,{PI_CODING_AGENT_DIR:agentDir,PASEO_AGENT_CWD:cwd});
+process.env.PATH=process.env.USERPROFILE.replaceAll('\\','/')+'/AppData/Local/Programs/Git/bin;'+process.env.PATH;
+const {DefaultResourceLoader,SettingsManager}=await import(pathToFileURL(sdkBase+'/index.js'));
+const {builtInExtensions}=await import(pathToFileURL(sdkBase+'/extensions/index.js'));
+const loader=new DefaultResourceLoader({cwd,agentDir,settingsManager:SettingsManager.create(cwd,agentDir),additionalExtensionPaths:launch.explicitPaths,extensionFactories:builtInExtensions});
+await loader.reload();
+const result=loader.getExtensions();
+const extensions=result.extensions.map(e=>({...e,hooks:[...e.handlers.keys()],tools:[...e.tools.keys()],commands:[...e.commands.keys()]}));
+writeFileSync(root+'/captures/sdk-inventory.json',JSON.stringify({cwd,agentDir,piVersion:'0.85.1',explicitPaths:launch.explicitPaths,inlineBuiltins:builtInExtensions.map(e=>({name:e.name,hidden:e.hidden})),extensions,errors:result.errors},(k,v)=>v instanceof Map?[...v]:v,null,2)+'\n');
+console.log(JSON.stringify({extensionCount:extensions.length,errors:result.errors,instances:extensions.map(e=>({path:e.path,resolvedPath:e.resolvedPath,sourceInfo:e.sourceInfo,tools:e.tools}))}));

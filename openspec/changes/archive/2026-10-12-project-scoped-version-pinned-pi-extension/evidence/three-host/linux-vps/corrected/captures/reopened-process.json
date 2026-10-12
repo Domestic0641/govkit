@@ -1,0 +1,11 @@
+[
+  {
+    "pid": 3054466,
+    "processTitle": "pi",
+    "selectedEnvironment": {
+      "PI_OTEL_DISABLED": "0",
+      "PASEO_AGENT_ID": "8370e908-d7a6-43d4-9ffb-ec530e8028c4",
+      "PASEO_AGENT_CWD": "/tmp/osgk-three-host-linux-06b85ca9/project"
+    }
+  }
+]

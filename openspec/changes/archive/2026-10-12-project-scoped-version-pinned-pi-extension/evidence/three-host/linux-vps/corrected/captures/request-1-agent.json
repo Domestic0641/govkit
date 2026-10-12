@@ -1,0 +1,79 @@
+{
+  "agent": {
+    "id": "8370e908-d7a6-43d4-9ffb-ec530e8028c4",
+    "provider": "pi",
+    "cwd": "/tmp/osgk-three-host-linux-06b85ca9/project",
+    "workspaceId": "wks_bcb1fcd560b5be06",
+    "model": "openai-codex/gpt-6.1-sol",
+    "thinkingOptionId": "low",
+    "effectiveThinkingOptionId": "low",
+    "runtimeInfo": {
+      "provider": "pi",
+      "sessionId": "01a12b9a-9c8e-7306-87f3-d6c907cb6bf3",
+      "model": "openai-codex/gpt-6.1-sol",
+      "thinkingOptionId": "low",
+      "modeId": null
+    },
+    "createdAt": "2026-10-11T15:35:15.861Z",
+    "updatedAt": "2026-10-11T15:36:09.845Z",
+    "lastUserMessageAt": "2026-10-11T15:35:59.749Z",
+    "status": "idle",
+    "activeTurn": null,
+    "capabilities": {
+      "supportsStreaming": true,
+      "supportsSessionPersistence": true,
+      "supportsSessionListing": true,
+      "supportsDynamicModes": true,
+      "supportsMcpServers": false,
+      "supportsReasoningStream": true,
+      "supportsToolInvocations": true,
+      "supportsRewindConversation": true,
+      "supportsRewindFiles": false,
+      "supportsRewindBoth": false
+    },
+    "currentModeId": null,
+    "availableModes": [],
+    "features": [],
+    "pendingPermissions": [],
+    "persistence": {
+      "provider": "pi",
+      "sessionId": "01a12b9a-9c8e-7306-87f3-d6c907cb6bf3",
+      "nativeHandle": "/tmp/osgk-three-host-linux-06b85ca9/agent/sessions/--tmp-osgk-three-host-linux-06b85ca9-project--/2026-10-11T15-35-15-342Z_01a12b9a-9c8e-7306-87f3-d6c907cb6bf3.jsonl",
+      "metadata": {
+        "cwd": "/tmp/osgk-three-host-linux-06b85ca9/project",
+        "model": "openai-codex/gpt-6.1-sol",
+        "thinkingOptionId": "low"
+      }
+    },
+    "title": "Disposable Linux task 7.1 corrected candidate",
+    "labels": {
+      "osgk-test": "linux-7.1"
+    },
+    "lastUsage": {
+      "inputTokens": 5772,
+      "cachedInputTokens": 9216,
+      "outputTokens": 136,
+      "totalCostUsd": 0.0138256,
+      "contextWindowMaxTokens": 272000,
+      "contextWindowUsedTokens": 5047
+    },
+    "requiresAttention": true,
+    "attentionReason": "finished",
+    "attentionTimestamp": "2026-10-11T15:36:09.838Z",
+    "archivedAt": null
+  },
+  "project": {
+    "projectKey": "prj_401aa48c0c8402f8",
+    "projectName": "project",
+    "workspaceName": "main",
+    "checkout": {
+      "cwd": "/tmp/osgk-three-host-linux-06b85ca9/project",
+      "currentBranch": "main",
+      "remoteUrl": null,
+      "worktreeRoot": "/tmp/osgk-three-host-linux-06b85ca9/project",
+      "isGit": true,
+      "isPaseoOwnedWorktree": false,
+      "mainRepoRoot": null
+    }
+  }
+}

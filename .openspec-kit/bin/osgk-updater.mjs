@@ -44,7 +44,7 @@ export function normalizeRepoPath(value) {
   if (typeof value !== 'string' || value === '' || isAbsolute(value) || value.includes('\\') || value.includes('\0')) throw coded('unsafe-managed-path', { path: value });
   const normalized = value.normalize('NFC');
   if (normalized !== value || posix.normalize(value) !== value || value === '..' || value.startsWith('../')) throw coded('unsafe-managed-path', { path: value });
-  const allowed = value === STATE_PATH || value === 'AGENTS.md' || value === 'osgk' || value === 'osgk.cmd' || value.startsWith('.openspec-kit/') || /^\.[A-Za-z0-9_.-]+\/skills\/osgk-[^/]+\/.+/u.test(value) || /^\.agents\/skills\/osgk-[^/]+\/.+/u.test(value);
+  const allowed = value === '.pi/extensions/osgk.ts' || value === STATE_PATH || value === 'AGENTS.md' || value === 'osgk' || value === 'osgk.cmd' || value.startsWith('.openspec-kit/') || /^\.[A-Za-z0-9_.-]+\/skills\/osgk-[^/]+\/.+/u.test(value) || /^\.agents\/skills\/osgk-[^/]+\/.+/u.test(value);
   if (!allowed) throw coded('managed-path-outside-namespace', { path: value });
   return value;
 }
@@ -125,7 +125,15 @@ async function noFollowFile(root, path) {
   const rel = relative(root, full);
   if (rel.startsWith(`..${sep}`) || rel === '..' || isAbsolute(rel)) throw coded('unsafe-managed-path', { path });
   let info;
-  try { info = await lstat(full); } catch (error) { if (error.code === 'ENOENT') return null; throw error; }
+  const parts = rel.split(sep);
+  let current = resolve(root);
+  for (let index = 0; index < parts.length; index += 1) {
+    current = resolve(current, parts[index]);
+    try { info = await lstat(current); } catch (error) { if (error.code === 'ENOENT') return null; throw error; }
+    if (info.isSymbolicLink() || (index < parts.length - 1 && !info.isDirectory())) {
+      throw coded('managed-file-type-drift', { path });
+    }
+  }
   if (!info.isFile() || info.isSymbolicLink() || info.size > MAX_MANAGED_BYTES) throw coded('managed-file-type-drift', { path });
   return { info, bytes: await readFile(full) };
 }
@@ -207,6 +215,15 @@ async function ensureParent(root, path) {
 
 export async function applyTransformation({ targetRoot, bundleRoot, oldState, manifest, bundleSha256, manifestSha256, runIntegration, validateRuntime }) {
   const operation = planTransformation(oldState, manifest);
+  const oldPaths = new Set(oldState.managedFiles.map(({ path }) => path));
+  // Qualify every incoming path/source before any removals or writes.
+  for (const entry of operation.install) {
+    if (await noFollowFile(targetRoot, entry.path) && !oldPaths.has(entry.path)) {
+      throw coded('upgrade-managed-collision', { path: entry.path });
+    }
+    const source = await noFollowFile(bundleRoot, entry.source);
+    if (!source || sha256(source.bytes) !== entry.sha256) throw coded('bundle-file-invalid', { path: entry.source });
+  }
   for (const path of operation.remove) await rm(resolve(targetRoot, path), { force: false, recursive: false });
   for (const entry of operation.install) {
     const source = await noFollowFile(bundleRoot, entry.source);
@@ -237,6 +254,9 @@ export async function applyInstallation({ targetRoot, bundleRoot, manifest, bund
     if (await noFollowFile(targetRoot, entry.path)) throw coded('install-managed-collision', { path: entry.path });
     const source = await noFollowFile(bundleRoot, entry.source);
     if (!source || sha256(source.bytes) !== entry.sha256) throw coded('bundle-file-invalid', { path: entry.source });
+  }
+  for (const entry of manifest.managedFiles) {
+    const source = await noFollowFile(bundleRoot, entry.source);
     await ensureParent(targetRoot, entry.path);
     await writeFile(resolve(targetRoot, entry.path), source.bytes);
     if (entry.executable) await chmod(resolve(targetRoot, entry.path), 0o755);
@@ -302,9 +322,10 @@ export function resolveGitHubTopology(targetRoot) {
   return { remote, repository: match[1], base: branch };
 }
 
-async function activeManagedOverlap(targetRoot, state) {
+async function activeManagedOverlap(targetRoot, state, manifest) {
   const dirty = new Set(statusPaths(targetRoot));
-  const overlap = [STATE_PATH, ...state.managedFiles.map(({ path }) => path)].filter((path) => dirty.has(path));
+  const managed = [STATE_PATH, ...state.managedFiles.map(({ path }) => path), ...manifest.managedFiles.map(({ path }) => path)];
+  const overlap = [...dirty].filter((path) => managed.some((entry) => entry === path || entry.startsWith(`${path}/`) || path.startsWith(`${entry}/`)));
   if (dirty.has('AGENTS.md')) {
     const head = git(targetRoot, ['show', 'HEAD:AGENTS.md'], { allowFailure: true });
     if (head.status !== 0) overlap.push('AGENTS.md');
@@ -319,6 +340,23 @@ async function activeManagedOverlap(targetRoot, state) {
   return [...new Set(overlap)].sort();
 }
 
+function commitPreparedWorktree(worktree, manifest, message) {
+  const owned = [...new Set([STATE_PATH, 'AGENTS.md', ...manifest.managedFiles.map(({ path }) => path)])].sort();
+  const proposed = statusPaths(worktree);
+  if (proposed.length) git(worktree, ['add', '--', ...proposed]);
+  // Ignore rules do not remove exact manifest destinations from the approved
+  // payload. Only these owned paths may bypass them, never unrelated resources.
+  git(worktree, ['add', '--force', '--', ...owned]);
+  const staged = git(worktree, ['diff', '--cached', '--name-only', '-z']).stdout.split('\0').filter(Boolean).sort();
+  const allowed = new Set([...proposed, ...owned]);
+  if (staged.some((path) => !allowed.has(path)) || canonicalize(statusPaths(worktree)) !== canonicalize(staged)) throw coded('staged-path-mismatch');
+  git(worktree, ['-c', 'user.name=OpenSpec Governance Kit', '-c', 'user.email=osgk@users.noreply.github.com', 'commit', '-m', message]);
+  const commit = git(worktree, ['rev-parse', 'HEAD']).stdout.trim();
+  const committed = git(worktree, ['ls-tree', '-r', '--name-only', '-z', commit, '--', ...owned]).stdout.split('\0').filter(Boolean).sort();
+  if (canonicalize(committed) !== canonicalize(owned)) throw coded('prepared-inventory-mismatch');
+  return { commit, changedPaths: staged };
+}
+
 export async function prepareUpgrade({ targetRoot, bundleRoot, manifest, bundleSha256, manifestSha256, runIntegration, validateRuntime, branchName }) {
   targetRoot = await realpath(targetRoot);
   const base = git(targetRoot, ['rev-parse', 'HEAD']).stdout.trim();
@@ -331,8 +369,21 @@ export async function prepareUpgrade({ targetRoot, bundleRoot, manifest, bundleS
   const recognition = await recognizeInstallation(targetRoot, compatibilityCatalog, committedState);
   if (recognition.status !== 'recognized') throw coded('managed-drift', { drift: recognition.drift });
   if (recognition.state.release.tag === manifest.release.tag && recognition.state.release.manifestSha256 === manifestSha256) return { status: 'already-current', release: manifest.release.tag, base };
-  const overlap = await activeManagedOverlap(targetRoot, recognition.state);
+  const oldPaths = new Set(recognition.state.managedFiles.map(({ path }) => path));
+  for (const entry of manifest.managedFiles) {
+    if (!oldPaths.has(entry.path) && git(targetRoot, ['cat-file', '-e', `${base}:${entry.path}`], { allowFailure: true }).status === 0) {
+      throw coded('upgrade-managed-collision', { path: entry.path });
+    }
+  }
+  const overlap = await activeManagedOverlap(targetRoot, recognition.state, manifest);
   if (overlap.length) throw coded('active-managed-overlap', { paths: overlap });
+  // Ignored untracked paths are invisible to Git status and to a new worktree.
+  // Inspect the active checkout, including each parent, before preparing writes.
+  for (const entry of manifest.managedFiles) {
+    if (!oldPaths.has(entry.path) && await noFollowFile(targetRoot, entry.path)) {
+      throw coded('upgrade-managed-collision', { path: entry.path });
+    }
+  }
   let topology = null;
   try { topology = resolveGitHubTopology(targetRoot); } catch (error) { if (error.code !== 'remote-topology-ambiguous' || git(targetRoot, ['remote']).stdout.trim()) throw error; }
   const branch = branchName ?? `osgk/upgrade-${manifest.release.tag.replace(/^v/u, '')}-${randomBytes(3).toString('hex')}`;
@@ -344,13 +395,7 @@ export async function prepareUpgrade({ targetRoot, bundleRoot, manifest, bundleS
   try {
     git(targetRoot, ['worktree', 'add', '-b', branch, worktree, base], { code: 'worktree-create-failed' });
     const applied = await applyTransformation({ targetRoot: worktree, bundleRoot, oldState: recognition.state, manifest, bundleSha256, manifestSha256, runIntegration, validateRuntime });
-    const proposedPaths = statusPaths(worktree);
-    git(worktree, ['add', '--', ...proposedPaths]);
-    const staged = git(worktree, ['diff', '--cached', '--name-only']).stdout.trim().split(/\r?\n/u).filter(Boolean).sort();
-    if (staged.some((path) => !proposedPaths.includes(path)) || canonicalize(statusPaths(worktree)) !== canonicalize(staged)) throw coded('staged-path-mismatch');
-    const changedPaths = staged;
-    git(worktree, ['-c', 'user.name=OpenSpec Governance Kit', '-c', 'user.email=osgk@users.noreply.github.com', 'commit', '-m', `chore: upgrade OpenSpec Governance Kit to ${manifest.release.tag}`]);
-    const commit = git(worktree, ['rev-parse', 'HEAD']).stdout.trim();
+    const { commit, changedPaths } = commitPreparedWorktree(worktree, manifest, `chore: upgrade OpenSpec Governance Kit to ${manifest.release.tag}`);
     return { status: 'prepared', release: manifest.release.tag, base, branch, worktree, commit, changedPaths, topology, operation: applied.operation };
   } catch (error) {
     error.worktree = pathToFileURL(worktree).href;
@@ -362,6 +407,10 @@ export async function prepareUpgrade({ targetRoot, bundleRoot, manifest, bundleS
 export async function prepareInstall({ targetRoot, bundleRoot, manifest, bundleSha256, manifestSha256, runIntegration, validateRuntime, branchName }) {
   targetRoot = await realpath(targetRoot);
   const base = git(targetRoot, ['rev-parse', 'HEAD']).stdout.trim();
+  validateReleaseManifest(manifest);
+  for (const entry of manifest.managedFiles) {
+    if (await noFollowFile(targetRoot, entry.path)) throw coded('install-managed-collision', { path: entry.path });
+  }
   let topology = null;
   try { topology = resolveGitHubTopology(targetRoot); } catch (error) { if (error.code !== 'remote-topology-ambiguous' || git(targetRoot, ['remote']).stdout.trim()) throw error; }
   const branch = branchName ?? `osgk/install-${manifest.release.tag.replace(/^v/u, '')}-${randomBytes(3).toString('hex')}`;
@@ -371,10 +420,7 @@ export async function prepareInstall({ targetRoot, bundleRoot, manifest, bundleS
   try {
     git(targetRoot, ['worktree', 'add', '-b', branch, worktree, base], { code: 'worktree-create-failed' });
     await applyInstallation({ targetRoot: worktree, bundleRoot, manifest, bundleSha256, manifestSha256, runIntegration, validateRuntime });
-    const changedPaths = statusPaths(worktree);
-    git(worktree, ['add', '--', ...changedPaths]);
-    git(worktree, ['-c', 'user.name=OpenSpec Governance Kit', '-c', 'user.email=osgk@users.noreply.github.com', 'commit', '-m', `chore: install OpenSpec Governance Kit ${manifest.release.tag}`]);
-    const commit = git(worktree, ['rev-parse', 'HEAD']).stdout.trim();
+    const { commit, changedPaths } = commitPreparedWorktree(worktree, manifest, `chore: install OpenSpec Governance Kit ${manifest.release.tag}`);
     return { status: 'prepared', action: 'install', release: manifest.release.tag, base, branch, worktree, commit, changedPaths, topology };
   } catch (error) { error.worktree = pathToFileURL(worktree).href; error.branch = branch; throw error; }
 }
@@ -548,7 +594,9 @@ async function validatePreparedRuntime(targetRoot, environment = containedGitEnv
 }
 
 export async function attachPiCompatibility(operation, { targetRoot, inspect = inspectPiCompatibility } = {}) {
-  const piCompatibility = await inspect({ cwd: targetRoot });
+  let piCompatibility;
+  try { piCompatibility = await inspect({ cwd: targetRoot }); }
+  catch { piCompatibility = { schema: 'osgk-pi-compatibility-preflight/v3', status: 'indeterminate', reason: 'optional-pi-diagnostic-failed', loading: 'unobserved' }; }
   return { ...operation, piCompatibility, piCompatibilityMessage: renderPiCompatibility(piCompatibility) };
 }
 

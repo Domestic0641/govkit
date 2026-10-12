@@ -51,46 +51,25 @@ Each release bundle SHALL contain mechanically generated manifests for the curre
 - **WHEN** the source identity or its installed OSGK-owned result cannot be reconstructed without target-specific history
 - **THEN** release evidence identifies that exact predecessor as legacy-adapter or manual-migration only and does not broaden routine recognition
 
-### Requirement: changed Pi surfaces bind compatibility and recommended release consistently
+### Requirement: Release binds bundled Pi source and protocol coherently
+Candidate construction SHALL bind the project's bundled extension source, local entry and protocol to the same immutable Kit asset and exact managed inventory. It SHALL verify agreement of extension/runtime protocol revision, minimum stable Pi/profile contract, shared version-check support and distributed source identity before publication. A change from exact-version to minimum-version semantics SHALL advance protocol and extension revision together and preserve actual runtime-version reporting. It SHALL NOT prepare or require a second recommended OSGK Git-package release. A breaking runtime contract SHALL advance coordinated protocol/extension compatibility together. Unchanged Pi behavior SHALL require no independent package-tag advancement. Candidate construction and validation SHALL grant no publication authority.
 
-The current release-bundle builder SHALL compare root `package.json` and
-`.openspec-kit/pi/package/extensions/**` with the canonical predecessor. When
-changed Pi-owned extension surfaces require release binding, candidate
-construction SHALL require the project protocol's Pi compatibility tag and the
-extension's compatibility tag to agree. Candidate construction SHALL prepare
-the bundled protocol's recommended Pi install specification from the candidate
-release instead of requiring the source checkout to name it in advance, and
-SHALL keep the bundle and its manifest consistent with that prepared file.
+#### Scenario: Pi extension changes in a candidate
+- **WHEN** a candidate changes extension source or its local entry
+- **THEN** the manifest contains the candidate's exact bytes and the coherent bundled protocol without depending on a stale source package recommendation
 
-The compatibility tag SHALL NOT be required to equal the candidate release when
-the new extension remains in the existing compatibility generation. An
-inconsistent compatibility tag SHALL fail candidate construction before
-publication. A stale recommended release in the source checkout SHALL NOT fail
-candidate construction; the bundled protocol carries the candidate
-recommendation. A candidate without a Pi runtime/package change SHALL preserve
-the existing recommended Pi package identity and SHALL NOT be required to
-advance the independently pinned Pi package tag.
+#### Scenario: Protocol identities disagree
+- **WHEN** extension/runtime and distributed protocol identify incompatible contracts
+- **THEN** candidate construction fails before publication
 
-#### Scenario: Changed Pi surfaces agree on the candidate
-- **WHEN** Pi-owned extension surfaces change for candidate `v1.13.0`, the protocol and extension retain compatibility generation `v1.12.0`, and the source checkout still recommends `v1.12.0`
-- **THEN** candidate construction succeeds, the bundled protocol's recommended install specification names `v1.13.0`, the manifest records the prepared file consistently, and publication authority is unchanged
-
-#### Scenario: Extension changes under a stale pin
-- **WHEN** a candidate changes the Pi extension and the source checkout's recommended install specification still names the predecessor extension
-- **THEN** release qualification prepares the candidate recommendation in the bundle, does not require a source binding edit, and does not fail candidate construction
-
-#### Scenario: Compatibility identities disagree
-- **WHEN** the protocol and extension identify different compatibility generations
-- **THEN** candidate construction fails with the existing Pi release-binding failure before bundle construction or publication
-
-#### Scenario: Recommended extension identity is stale
-- **WHEN** Pi-owned extension surfaces changed for a new candidate but the source recommended install specification still identifies the predecessor extension
-- **THEN** candidate construction succeeds, and the bundled protocol identifies the candidate as the recommended extension release with a manifest entry that matches the prepared file
+#### Scenario: Bundled entry is missing
+- **WHEN** a candidate omits the promised local entry or its intended source
+- **THEN** release qualification refuses the incomplete payload
 
 #### Scenario: Breaking Pi compatibility
-- **WHEN** a release intentionally introduces an incompatible Pi runtime contract
-- **THEN** its reviewed change advances the protocol and extension compatibility generation together rather than relying only on a new release number
+- **WHEN** a release intentionally changes the runtime contract incompatibly
+- **THEN** its reviewed change advances protocol and extension compatibility together rather than relying on release numbering alone
 
 #### Scenario: Release has no Pi-owned delta
-- **WHEN** no Pi-owned package surface changed from the canonical predecessor
-- **THEN** release qualification preserves the existing compatible Pi package pin and recommendation
+- **WHEN** candidate Pi behavior and supported contract are unchanged
+- **THEN** the same-release asset remains coherent without independent extension tag selection or advancement

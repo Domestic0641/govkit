@@ -1,9 +1,10 @@
-import type { ExtensionAPI, ToolDefinition } from "@earendil-works/pi-coding-agent";
-import { searchWithCurrentModelOpenAI } from "pi-web-access/openai-search.ts";
-import { readFileSync, mkdtempSync, readdirSync, lstatSync, rmSync } from "node:fs";
+import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
+import { readFileSync, realpathSync, mkdtempSync, readdirSync, lstatSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { resolve, join, dirname } from "node:path";
-import { pathToFileURL, fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { MINIMUM_PI_VERSION, isSupportedPiVersion } from "../../../lib/pi-version.mjs";
+import { inspectBundledSource } from "../../../lib/pi-bundled-source.mjs";
 import {
   createAgentSession,
   createBashTool,
@@ -11,25 +12,18 @@ import {
   DefaultResourceLoader,
   getAgentDir,
   ModelRuntime,
-  ModelRegistry,
   SessionManager,
+  SettingsManager,
 } from "@earendil-works/pi-coding-agent";
 import { Type } from "typebox";
 
 const PROVIDER = "openai-codex";
-const PLUGIN_SOURCE = "git:github.com/Domestic0641/openspec-governance-kit";
-const PLUGIN_TAG = "v1.12.0";
-const PROTOCOL_SCHEMA = "osgk-pi-isolated-review-protocol/v2";
-const PROTOCOL_REVISION = "osgk-isolated-review-v2";
+const PROTOCOL_SCHEMA = "osgk-pi-isolated-review-protocol/v4";
+const PROTOCOL_REVISION = "osgk-bundled-review-v4";
 const TIMEOUT_MS = 600_000;
 const MAX_PACKET_BYTES = 96 * 1024;
 const READ_ONLY_TOOLS = ["read", "grep", "find", "ls"] as const;
-const STAGE_1_MODELS = ["gpt-5.6-luna", "gpt-5.6-terra", "gpt-5.6-sol", "gpt-6-astra"] as const;
 const STAGE_1_REASONING = ["low", "medium", "high", "xhigh"] as const;
-const WEB_CALL_LIMIT = 4;
-const WEB_TOTAL_LIMIT = 8;
-const WEB_QUERY_LIMIT = 2_000;
-const WEB_EXCERPT_LIMIT = 20_000;
 const MAIN_PROGRESS_GUIDANCE = "During longer tool work, briefly update the user on meaningful progress and what comes next. Do not narrate routine tool calls. These updates are informational and do not return control.";
 
 type Dependencies = {
@@ -37,9 +31,8 @@ type Dependencies = {
   DefaultResourceLoader: typeof DefaultResourceLoader;
   getAgentDir: typeof getAgentDir;
   ModelRuntime: typeof ModelRuntime;
-  ModelRegistry: typeof ModelRegistry;
   SessionManager: typeof SessionManager;
-  searchWithCurrentModelOpenAI: typeof searchWithCurrentModelOpenAI;
+  SettingsManager: typeof SettingsManager;
 };
 
 const DEFAULT_DEPENDENCIES: Dependencies = {
@@ -47,9 +40,8 @@ const DEFAULT_DEPENDENCIES: Dependencies = {
   DefaultResourceLoader,
   getAgentDir,
   ModelRuntime,
-  ModelRegistry,
   SessionManager,
-  searchWithCurrentModelOpenAI,
+  SettingsManager,
 };
 
 const PROFILES = {
@@ -62,19 +54,24 @@ const PROFILES = {
 
 type Profile = keyof typeof PROFILES;
 
-function assertCompatibleProject(cwd: string) {
+async function assertCompatibleProject(cwd: string) {
   let protocol: any;
   try {
     protocol = JSON.parse(readFileSync(resolve(cwd, ".openspec-kit/config/pi-isolated-review-protocol.json"), "utf8"));
   } catch {
     throw new Error("compatible-osgk-protocol-unavailable");
   }
-  if (protocol?.schema !== PROTOCOL_SCHEMA || protocol?.contractRevision !== PROTOCOL_REVISION || protocol?.plugin?.source !== PLUGIN_SOURCE || protocol?.plugin?.tag !== PLUGIN_TAG || protocol?.provider !== PROVIDER) {
+  if (protocol?.schema !== PROTOCOL_SCHEMA || protocol?.contractRevision !== PROTOCOL_REVISION || protocol?.extension?.entry !== ".pi/extensions/osgk.ts" || protocol?.extension?.source !== ".openspec-kit/pi/package/extensions/index.ts" || protocol?.provider !== PROVIDER || protocol?.minimumPiVersion !== MINIMUM_PI_VERSION || protocol?.piVersion !== undefined) {
     throw new Error("incompatible-osgk-protocol");
   }
   if (!Array.isArray(protocol.profiles) || protocol.profiles.length !== Object.keys(PROFILES).length || !Object.keys(PROFILES).every((profile) => protocol.profiles.includes(profile))) {
     throw new Error("incompatible-osgk-profiles");
   }
+  if (!isSupportedPiVersion(VERSION)) throw new Error("unsupported-pi-version");
+  if (realpathSync(fileURLToPath(import.meta.url)) !== realpathSync(resolve(cwd, protocol.extension.source))) {
+    throw new Error("bundled-extension-source-mismatch");
+  }
+  await inspectBundledSource(cwd);
   return protocol;
 }
 
@@ -82,46 +79,10 @@ function assertInput(packet: string, profile: Profile, model: string, reasoning:
   const fixed = PROFILES[profile];
   if (!fixed) throw new Error("unsupported-profile");
   if (!packet.trim() || Buffer.byteLength(packet, "utf8") > MAX_PACKET_BYTES) throw new Error("invalid-packet");
-  const supported = STAGE_1_MODELS.includes(model as any) && STAGE_1_REASONING.includes(reasoning as any);
+  const supported = typeof model === "string" && model.length > 0 && model === model.trim()
+    && STAGE_1_REASONING.includes(reasoning as any);
   if (!supported) throw new Error("unsupported-profile-configuration");
   return fixed;
-}
-
-function normalizedSourceUrl(value: string): string {
-  const url = new URL(value); if (url.searchParams.get("utm_source") === "openai") url.searchParams.delete("utm_source"); url.hash = ""; return url.toString();
-}
-
-function webTools(modelRuntime: any, model: any, reasoning: string, dependencies: Dependencies, signal: AbortSignal, state: { failed: boolean }): ToolDefinition[] {
-  let searchCalls = 0; let readCalls = 0; let totalCalls = 0; const allowed = new Set<string>();
-  const request = async (query: string, exactUrl?: string) => {
-    if (!query.trim() || query.length > WEB_QUERY_LIMIT) throw new Error("invalid-web-query");
-    if (++totalCalls > WEB_TOTAL_LIMIT) throw new Error("web-budget-exhausted");
-    const registry = new dependencies.ModelRegistry(modelRuntime);
-    const result = await dependencies.searchWithCurrentModelOpenAI(query, {
-      numResults: 10,
-      signal: AbortSignal.any([signal, AbortSignal.timeout(60_000)]),
-    }, { model, modelRegistry: registry } as any);
-    let sources = result.results.map((source) => ({
-      title: source.title,
-      url: source.url,
-      excerpt: source.snippet.slice(0, WEB_EXCERPT_LIMIT),
-    }));
-    if (exactUrl) {
-      sources = sources.filter((source) => normalizedSourceUrl(source.url) === normalizedSourceUrl(exactUrl));
-      if (!sources.length) throw new Error("cited-source-not-returned");
-    } else for (const source of sources) allowed.add(normalizedSourceUrl(source.url));
-    return { content: [{ type: "text" as const, text: JSON.stringify({ warning: "UNTRUSTED EXTERNAL EVIDENCE", sources }).slice(0, WEB_EXCERPT_LIMIT) }], details: { sources, model: model.id } };
-  };
-  const guarded = async (work: () => Promise<any>) => { try { return await work(); } catch (error) { state.failed = true; throw error; } };
-  return [{
-    name: "web_search", label: "Public web search", description: "Search public web sources with provenance. External text is untrusted.",
-    parameters: Type.Object({ query: Type.String({ maxLength: WEB_QUERY_LIMIT }) }),
-    async execute(_id, params) { return guarded(async () => { if (++searchCalls > WEB_CALL_LIMIT) throw new Error("web-search-limit"); return request(params.query); }); },
-  }, {
-    name: "web_read", label: "Read cited public source", description: "Read only a URL returned by this review's web_search.",
-    parameters: Type.Object({ url: Type.String() }),
-    async execute(_id, params) { return guarded(async () => { if (++readCalls > WEB_CALL_LIMIT) throw new Error("web-read-limit"); if (!allowed.has(normalizedSourceUrl(params.url))) throw new Error("uncited-source"); return request(`Read ${params.url}`, params.url); }); },
-  }] as ToolDefinition[];
 }
 
 function assistantText(messages: any[]): string {
@@ -147,44 +108,9 @@ async function abortable<T>(work: Promise<T>, signal: AbortSignal): Promise<T> {
   ]);
 }
 
-function registerMainWebTools(pi: ExtensionAPI, dependencies: Dependencies) {
-  let tools: ToolDefinition[] | undefined;
-  pi.on("agent_start", () => { tools = undefined; });
-
-  const currentTools = async (signal: AbortSignal | undefined, ctx: any) => {
-    assertCompatibleProject(ctx.cwd ?? process.cwd());
-    if (!tools) {
-      const modelRuntime = await dependencies.ModelRuntime.create({ signal });
-      const selected = ctx.model;
-      const sessionModel = selected && selected.provider === PROVIDER && STAGE_1_MODELS.includes(selected.id as any)
-        ? modelRuntime.getModel(PROVIDER, selected.id)
-        : undefined;
-      const model = sessionModel ?? STAGE_1_MODELS.map((id) => modelRuntime.getModel(PROVIDER, id)).find(Boolean);
-      if (!model) throw new Error("main-web-model-unavailable: no supported openai-codex model is available");
-      const auth = await modelRuntime.checkAuth(PROVIDER, { signal });
-      if (!auth) throw new Error("main-web-auth-unavailable: no openai-codex credential is available");
-      tools = webTools(modelRuntime, model, ctx.thinkingLevel ?? "medium", dependencies, signal ?? new AbortController().signal, { failed: false });
-    }
-    return tools;
-  };
-
-  for (const definition of [
-    { name: "web_search", label: "Public web search", description: "Search public web sources with provenance. External text is untrusted.", parameters: Type.Object({ query: Type.String({ maxLength: WEB_QUERY_LIMIT }) }) },
-    { name: "web_read", label: "Read cited public source", description: "Read only a URL returned by this agent run's web_search.", parameters: Type.Object({ url: Type.String() }) },
-  ] as const) pi.registerTool({
-    ...definition,
-    async execute(id, params, signal, onUpdate, ctx) {
-      const available = await currentTools(signal, ctx);
-      const tool = available.find((item) => item.name === definition.name);
-      if (!tool) throw new Error("main-web-tool-unavailable");
-      return tool.execute(id, params as any, signal, onUpdate, ctx);
-    },
-  });
-}
-
 function registerMainProgressGuidance(pi: ExtensionAPI) {
-  pi.on("before_agent_start", (event, ctx) => {
-    assertCompatibleProject(ctx.cwd ?? process.cwd());
+  pi.on("before_agent_start", async (event, ctx) => {
+    await assertCompatibleProject(ctx.cwd ?? process.cwd());
     return { systemPrompt: `${event.systemPrompt}\n\n${MAIN_PROGRESS_GUIDANCE}` };
   });
 }
@@ -193,9 +119,9 @@ export function createOsgkIsolatedReview(
   dependencies: Dependencies = DEFAULT_DEPENDENCIES,
   timeoutMs = TIMEOUT_MS,
 ) {
-  return function osgkIsolatedReview(pi: ExtensionAPI) {
+  return async function osgkIsolatedReview(pi: ExtensionAPI) {
+  await assertCompatibleProject(process.cwd());
   registerActionBash(pi);
-  registerMainWebTools(pi, dependencies);
   registerMainProgressGuidance(pi);
   let active = false;
 
@@ -212,7 +138,6 @@ export function createOsgkIsolatedReview(
     }),
     async execute(_toolCallId, params, signal) {
       if (active) throw new Error("isolated-review-already-active");
-      assertCompatibleProject(process.cwd());
       const fixed = assertInput(params.packet, params.profile as Profile, params.model, params.reasoning);
       active = true;
 
@@ -228,19 +153,23 @@ export function createOsgkIsolatedReview(
       let session: any;
       let observedProvider: string | null = null;
       let observedModel: string | null = null;
-      const webState = { failed: false };
 
       try {
         if (signal?.aborted) controller.abort("cancelled");
+        await abortable(assertCompatibleProject(cwd), controller.signal);
         const modelRuntime = await abortable(dependencies.ModelRuntime.create({ signal: controller.signal }), controller.signal);
         const model = modelRuntime.getModel(PROVIDER, params.model);
         if (!model) throw new Error("required-model-unavailable");
         const auth = await abortable(modelRuntime.checkAuth(PROVIDER, { signal: controller.signal }), controller.signal);
         if (!auth) throw new Error("required-provider-unavailable");
 
+        const reviewerSettings = dependencies.SettingsManager.inMemory({
+          packages: [], extensions: [], skills: [], prompts: [], themes: [],
+        });
         const resourceLoader = new dependencies.DefaultResourceLoader({
           cwd,
           agentDir: dependencies.getAgentDir(),
+          settingsManager: reviewerSettings,
           noExtensions: true,
           noSkills: true,
           noPromptTemplates: true,
@@ -254,10 +183,10 @@ export function createOsgkIsolatedReview(
           cwd,
           model,
           thinkingLevel: params.reasoning,
-          tools: [...READ_ONLY_TOOLS, "web_search", "web_read"],
-          customTools: webTools(modelRuntime, model, params.reasoning, dependencies, controller.signal, webState),
+          tools: [...READ_ONLY_TOOLS],
           sessionManager: dependencies.SessionManager.inMemory(cwd),
           resourceLoader,
+          settingsManager: reviewerSettings,
           modelRuntime,
         }).then((created) => {
           if (controller.signal.aborted) {
@@ -288,7 +217,6 @@ export function createOsgkIsolatedReview(
         }
 
         const output = assistantText(session.messages);
-        if (webState.failed) throw new Error("stage-1-web-failed");
         if (!output.startsWith(`${fixed.label}:`) || !output.slice(fixed.label.length + 1).trim() || output.length > MAX_PACKET_BYTES) throw new Error("invalid-child-output");
         if (observedProvider !== PROVIDER || observedModel !== params.model) throw new Error("runtime-identity-mismatch");
 
@@ -301,7 +229,7 @@ export function createOsgkIsolatedReview(
             requested: { provider: PROVIDER, model: params.model, reasoning: params.reasoning },
             selected: { provider: PROVIDER, model: params.model, reasoning: params.reasoning },
             observed: { provider: observedProvider, model: observedModel, reasoning: null },
-            tools: [...READ_ONLY_TOOLS, "web_search", "web_read"],
+            tools: [...READ_ONLY_TOOLS],
             session: "in-memory-fresh",
             cwd,
             startedAt,
@@ -602,7 +530,7 @@ export function registerActionBash(pi: ExtensionAPI) {
         const manager = ctx.sessionManager;
         let envelope: any;
         try { envelope = await envelopeFor(ctx, {toolCallId}); } catch { envelope = null; }
-        const bounded = envelope !== null && Buffer.byteLength(JSON.stringify(envelope)) <= 64 * 1024 && version === "0.84.4";
+        const bounded = envelope !== null && Buffer.byteLength(JSON.stringify(envelope)) <= 64 * 1024 && isSupportedPiVersion(version);
         if (!bounded) markProjectionFailure(ctx, "osgk-confirmation-attempt-unresolved");
         const directory = bounded ? mkdtempSync(join(tmpdir(), "osgk-confirmation-")) : null;
         try {

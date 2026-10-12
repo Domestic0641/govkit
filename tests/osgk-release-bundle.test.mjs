@@ -1,13 +1,26 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import test from 'node:test';
-import { buildReleaseBundle, compatibilityManifest, currentReleaseManifest, preparePiReleaseRecommendation, SUPPORTED_COMPATIBILITY_TAGS, SUPPORTED_PRETAG_SOURCES, supportedCompatibilityCatalog, validatePiReleaseBinding } from '../scripts/osgk-release-bundle.mjs';
+import { gunzipSync } from 'node:zlib';
+import test, {after} from 'node:test';
+import { tarOwnershipArguments, buildReleaseBundle, compatibilityManifest, currentReleaseManifest, validateBundledPiAsset, SUPPORTED_COMPATIBILITY_TAGS, SUPPORTED_PRETAG_SOURCES, supportedCompatibilityCatalog, validatePiReleaseBinding } from '../scripts/osgk-release-bundle.mjs';
 import { buildCandidate, calculateReleaseSuggestions, ensureRemoteSource, publicationConfirmed, publishCandidate, selectSuggestedTag, suggestReleaseTags } from '../scripts/release.mjs';
-import { runTarAttempt, splitManagedBlock } from '../.openspec-kit/bin/osgk-updater.mjs';
+import { splitManagedBlock } from '../.openspec-kit/bin/osgk-updater.mjs';
+
+// Existing release fixtures inspect a committed candidate snapshot, not dirty
+// HEAD or an immutable release claim. No network or publication is involved.
+const candidateRoot = mkdtempSync(join(tmpdir(), 'osgk-bundled-release-'));
+execFileSync('git', ['clone', '--local', '--no-hardlinks', process.cwd(), candidateRoot], {stdio:'pipe'});
+for (const path of ['.openspec-kit', '.pi/extensions', 'package.json', 'scripts/osgk-release-bundle.mjs']) {
+  cpSync(path, join(candidateRoot,path), {recursive:true});
+}
+execFileSync('git',['-C',candidateRoot,'add','.']);
+execFileSync('git',['-C',candidateRoot,'-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','--allow-empty','-q','-m','Disposable bundled candidate']);
+const candidateCommit=execFileSync('git',['-C',candidateRoot,'rev-parse','HEAD'],{encoding:'utf8'}).trim();
+after(()=>rmSync(candidateRoot,{recursive:true,force:true}));
 
 test('finite predecessor catalog covers every promised identity reproducibly', () => {
   assert.deepEqual(SUPPORTED_COMPATIBILITY_TAGS, [
@@ -42,11 +55,11 @@ test('historical manifest uses current bytes, modes, block, and no ancestry meta
 });
 
 test('current manifest hashes the canonical marked block inside the archived template', async () => {
-  const manifest = await currentReleaseManifest(process.cwd(), { tag: 'v1.9.10' });
+  const manifest = await currentReleaseManifest(candidateRoot, { tag: 'v1.9.10', sourceCommit:candidateCommit });
   const block = manifest.managedFiles.find(({ path }) => path === manifest.agentsBlock.source);
   assert.ok(block);
   assert.notEqual(manifest.agentsBlock.sha256, block.sha256, 'the template file includes a trailing newline outside the managed block');
-  const committedTemplate = execFileSync('git', ['show', `HEAD:${manifest.agentsBlock.source}`]);
+  const committedTemplate = execFileSync('git', ['-C',candidateRoot,'show', `${candidateCommit}:${manifest.agentsBlock.source}`]);
   assert.equal(block.sha256, createHash('sha256').update(committedTemplate).digest('hex'));
   const canonical = splitManagedBlock(committedTemplate.toString('utf8')).block;
   assert.equal(manifest.agentsBlock.sha256, createHash('sha256').update(canonical).digest('hex'));
@@ -124,104 +137,97 @@ test('prompted and explicit candidates propagate the canonical predecessor ident
   assert.equal(SUPPORTED_COMPATIBILITY_TAGS.includes(selection.predecessor.tag), false);
 });
 
-test('release builder enforces Pi surface identity only when that surface changed', () => {
-  const v1101 = execFileSync('git', ['rev-parse', 'v1.10.1^{commit}'], { encoding: 'utf8' }).trim();
-  const v1100 = execFileSync('git', ['rev-parse', 'v1.10.0^{commit}'], { encoding: 'utf8' }).trim();
-  assert.equal(validatePiReleaseBinding(process.cwd(), { predecessorTag: 'v1.10.1', predecessorCommit: v1101, candidateTag: 'v1.10.2', sourceCommit: v1101 }).changed, false);
-  assert.equal(validatePiReleaseBinding(process.cwd(), { predecessorTag: 'v1.10.0', predecessorCommit: v1100, candidateTag: 'v1.10.1', sourceCommit: v1101 }).changed, true);
-  assert.equal(validatePiReleaseBinding(process.cwd(), { predecessorTag: 'v1.10.0', predecessorCommit: v1100, candidateTag: 'v2.0.0', sourceCommit: v1101 }).recommendedInstallSpec, 'git:github.com/Domestic0641/openspec-governance-kit@v2.0.0');
+test('release binding needs one coherent bundled source, not a package recommendation', () => {
+  const predecessorCommit=execFileSync('git',['rev-parse','v1.12.0^{commit}'],{encoding:'utf8'}).trim();
+  const binding=validatePiReleaseBinding(candidateRoot,{predecessorTag:'v1.12.0',predecessorCommit,candidateTag:'v2.0.0',sourceCommit:candidateCommit});
+  assert.equal(binding.changed,true);assert.equal(binding.entry,'.pi/extensions/osgk.ts');
+  assert.equal('recommendedInstallSpec' in binding,false);
+  assert.throws(()=>validatePiReleaseBinding(candidateRoot,{candidateTag:'v2.0.0',sourceCommit:candidateCommit}),/pi-predecessor-required/u);
 });
 
-test('release builder separates the compatibility generation from the candidate release', () => {
-  const root = mkdtempSync(join(tmpdir(), 'osgk-pi-binding-'));
-  const source = 'git:github.com/Domestic0641/openspec-governance-kit';
-  const git = (args) => execFileSync('git', ['-C', root, ...args], {
-    encoding: 'utf8',
-    env: {
-      PATH: process.env.PATH,
-      GIT_CONFIG_NOSYSTEM: '1',
-      GIT_CONFIG_GLOBAL: process.platform === 'win32' ? 'NUL' : '/dev/null',
-      GIT_AUTHOR_NAME: 'OSGK Test', GIT_AUTHOR_EMAIL: 'osgk@example.invalid',
-      GIT_COMMITTER_NAME: 'OSGK Test', GIT_COMMITTER_EMAIL: 'osgk@example.invalid',
-    },
-  }).trim();
-  const write = (path, content) => { mkdirSync(dirname(join(root, path)), { recursive: true }); writeFileSync(join(root, path), content); };
-  const protocol = (tag, installSpec) => JSON.stringify({ schema: 'osgk-pi-isolated-review-protocol/v2', contractRevision: 'osgk-isolated-review-v2', plugin: { source, tag, installSpec } });
-  const extension = (tag, note = '') => `const PLUGIN_TAG = "${tag}";\n${note}`;
-  const commit = (message) => { git(['add', '.']); git(['commit', '-q', '-m', message]); return git(['rev-parse', 'HEAD']); };
-  try {
-    git(['init', '-q']);
-    write('package.json', '{}\n');
-    write('.openspec-kit/pi/package/extensions/index.ts', extension('v1.12.0'));
-    write('.openspec-kit/config/pi-isolated-review-protocol.json', protocol('v1.12.0', `${source}@v1.12.0`));
-    const predecessor = commit('predecessor');
-    git(['tag', 'v1.12.0']);
-
-    write('.openspec-kit/pi/package/extensions/index.ts', extension('v1.12.0', '// candidate change\n'));
-    write('.openspec-kit/config/pi-isolated-review-protocol.json', protocol('v1.12.0', `${source}@v1.13.0`));
-    const retainedGeneration = commit('candidate retains generation');
-    assert.equal(validatePiReleaseBinding(root, { predecessorTag: 'v1.12.0', predecessorCommit: predecessor, candidateTag: 'v1.13.0', sourceCommit: retainedGeneration }).changed, true);
-
-    write('.openspec-kit/config/pi-isolated-review-protocol.json', protocol('v1.12.0', `${source}@v1.12.0`));
-    const staleRecommendation = commit('stale recommendation');
-    const prepared = validatePiReleaseBinding(root, { predecessorTag: 'v1.12.0', predecessorCommit: predecessor, candidateTag: 'v1.13.0', sourceCommit: staleRecommendation });
-    assert.equal(prepared.changed, true);
-    assert.equal(prepared.recommendedInstallSpec, `${source}@v1.13.0`);
-
-    write('.openspec-kit/pi/package/extensions/index.ts', extension('v1.11.0'));
-    write('.openspec-kit/config/pi-isolated-review-protocol.json', protocol('v1.12.0', `${source}@v1.13.0`));
-    const generationDisagreement = commit('compatibility generation disagreement');
-    assert.throws(() => validatePiReleaseBinding(root, { predecessorTag: 'v1.12.0', predecessorCommit: predecessor, candidateTag: 'v1.13.0', sourceCommit: generationDisagreement }), (error) => error.code === 'pi-release-binding-mismatch');
-  } finally {
-    rmSync(root, { recursive: true, force: true });
-  }
+test('bundled staged asset binds exact entry, implementation, protocol and guard bytes', async () => {
+  const manifest=await currentReleaseManifest(candidateRoot,{tag:'v2.0.0',sourceCommit:candidateCommit});
+  const before=JSON.stringify(manifest);
+  assert.equal(await validateBundledPiAsset(manifest,candidateRoot),manifest);
+  assert.equal(JSON.stringify(manifest),before,'there is no staged recommendation rewrite');
+    const helper='.openspec-kit/lib/pi-version.mjs';
+    await assert.rejects(()=>validateBundledPiAsset({...manifest,managedFiles:manifest.managedFiles.filter(e=>e.path!==helper)},candidateRoot),/release-source-entry-invalid/u);
+  const entry=manifest.managedFiles.find(e=>e.path==='.pi/extensions/osgk.ts');
+  assert(entry);assert.equal(entry.executable,false);
+  assert(!manifest.managedFiles.some(e=>e.path==='.pi/settings.json'));
+  assert(!manifest.managedFiles.some(e=>e.path.startsWith('.agents/skills/openspec-')));
+  assert.equal(entry.sha256,createHash('sha256').update(readFileSync(join(candidateRoot,entry.source))).digest('hex'));
+  const missing={...manifest,managedFiles:manifest.managedFiles.filter(e=>e!==entry)};
+  await assert.rejects(()=>validateBundledPiAsset(missing,candidateRoot),/release-source-entry-invalid/u);
+  const mismatch=structuredClone(manifest);mismatch.managedFiles.find(e=>e.path===entry.path).sha256='a'.repeat(64);
+  await assert.rejects(()=>validateBundledPiAsset(mismatch,candidateRoot),/release-source-entry-invalid/u);
 });
 
-test('release builder prepares the candidate recommendation in the staged bundle', async () => {
-  const source = 'git:github.com/Domestic0641/openspec-governance-kit';
-  const protocolPath = '.openspec-kit/config/pi-isolated-review-protocol.json';
-  const writeProtocol = (dir, installSpec) => {
-    mkdirSync(dirname(join(dir, protocolPath)), { recursive: true });
-    writeFileSync(join(dir, protocolPath), `${JSON.stringify({ schema: 'osgk-pi-isolated-review-protocol/v2', contractRevision: 'osgk-isolated-review-v2', plugin: { source, tag: 'v1.12.0', installSpec } }, null, 2)}\n`);
-  };
-  const changedStaging = mkdtempSync(join(tmpdir(), 'osgk-pi-prepare-'));
-  const unchangedStaging = mkdtempSync(join(tmpdir(), 'osgk-pi-prepare-'));
-  try {
-    writeProtocol(changedStaging, `${source}@v1.12.0`);
-    const changed = { managedFiles: [{ path: protocolPath, source: protocolPath, type: 'regular-file', sha256: 'stale', executable: false }] };
-    await preparePiReleaseRecommendation(changed, changedStaging, { changed: true, recommendedInstallSpec: `${source}@v1.13.0` });
-    const preparedBytes = readFileSync(join(changedStaging, protocolPath));
-    assert.equal(JSON.parse(preparedBytes.toString('utf8')).plugin.installSpec, `${source}@v1.13.0`);
-    assert.equal(changed.managedFiles[0].sha256, createHash('sha256').update(preparedBytes).digest('hex'));
+test('bundled source rejects missing entry and mismatched protocol before release construction', () => {
+ const root=mkdtempSync(join(tmpdir(),'osgk-binding-contract-'));
+ const git=args=>execFileSync('git',['-C',root,...args],{encoding:'utf8'}).trim();
+ const write=(path,value)=>{mkdirSync(dirname(join(root,path)),{recursive:true});writeFileSync(join(root,path),value);};
+ const commit=()=>{git(['add','.']);git(['-c','user.name=T','-c','user.email=t@e','commit','-q','-m','fixture']);return git(['rev-parse','HEAD']);};
+ try {
+  git(['init','-q']);
+  for(const path of ['package.json','.pi/extensions/osgk.ts','.openspec-kit/config/pi-isolated-review-protocol.json','.openspec-kit/pi/package/extensions/index.ts','.openspec-kit/lib/pi-bundled-source.mjs', '.openspec-kit/lib/pi-version.mjs'])write(path,readFileSync(path));
+  const predecessorCommit=commit();git(['tag','v1.0.0']);
+  const opts={predecessorTag:'v1.0.0',predecessorCommit,candidateTag:'v2.0.0'};
+  assert.equal(validatePiReleaseBinding(root,{...opts,sourceCommit:predecessorCommit}).changed,false);
+  const helper='.openspec-kit/lib/pi-version.mjs';const helperBytes=readFileSync(helper,'utf8');
+  write(helper,helperBytes.replace("'0.84.4'","'0.85.1'"));
+  assert.throws(()=>validatePiReleaseBinding(root,{...opts,sourceCommit:commit()}),/pi-release-binding-mismatch/u);
+  write(helper,helperBytes);
+  const protocol=JSON.parse(readFileSync(join(root,'.openspec-kit/config/pi-isolated-review-protocol.json')));
+  protocol.extension.entry='other.ts';write('.openspec-kit/config/pi-isolated-review-protocol.json',JSON.stringify(protocol));
+  assert.throws(()=>validatePiReleaseBinding(root,{...opts,sourceCommit:commit()}),/pi-release-binding-mismatch/u);
+  git(['rm','.pi/extensions/osgk.ts']);
+  assert.throws(()=>validatePiReleaseBinding(root,{...opts,sourceCommit:commit()}),/pi-release-binding-mismatch/u);
+ } finally {rmSync(root,{recursive:true,force:true});}
+});
 
-    writeProtocol(unchangedStaging, `${source}@v1.12.0`);
-    const unchanged = { managedFiles: [{ path: protocolPath, source: protocolPath, type: 'regular-file', sha256: createHash('sha256').update(readFileSync(join(unchangedStaging, protocolPath))).digest('hex'), executable: false }] };
-    const before = JSON.stringify(unchanged);
-    assert.equal(await preparePiReleaseRecommendation(unchanged, unchangedStaging, { changed: false }), unchanged);
-    assert.equal(JSON.stringify(unchanged), before);
-    assert.equal(JSON.parse(readFileSync(join(unchangedStaging, protocolPath), 'utf8')).plugin.installSpec, `${source}@v1.12.0`);
-  } finally {
-    rmSync(changedStaging, { recursive: true, force: true });
-    rmSync(unchangedStaging, { recursive: true, force: true });
+test('release ownership flags follow the tar implementation, not the host platform', () => {
+  assert.deepEqual(tarOwnershipArguments('tar (GNU tar) 1.35\n'), ['--owner=0', '--group=0', '--numeric-owner']);
+  assert.deepEqual(tarOwnershipArguments('bsdtar 3.8.9 - libarchive 3.8.9\n'), ['--uid', '0', '--gid', '0', '--uname', 'root', '--gname', 'root']);
+  for (const version of ['', 'BusyBox tar', 'unknown tar 1.0']) {
+    assert.throws(() => tarOwnershipArguments(version), { code: 'tar-implementation-unsupported' });
   }
 });
 
 const tarUsable = (() => { try { execFileSync('tar', ['--version'], { stdio: 'ignore' }); return true; } catch { return false; } })();
 
-test('release builder prepares the candidate recommendation in a built bundle', { skip: tarUsable ? false : 'no usable tar on this host; the undeclared prerequisite is tracked by make-windows-launcher-diagnostics-accurate' }, async () => {
+test('release bundle preserves same-source Pi bytes without independent package pins', { skip: tarUsable ? false : 'no usable tar on this host; the undeclared prerequisite is tracked by make-windows-launcher-diagnostics-accurate' }, async () => {
   const output = join(tmpdir(), `osgk-recommendation-build-${process.pid}.tar.gz`);
+  const secondOutput = `${output}.second.tar.gz`;
   const protocolPath = '.openspec-kit/config/pi-isolated-review-protocol.json';
+  const readFlags = process.platform === 'win32' && execFileSync('tar', ['--version'], { encoding: 'utf8' }).includes('GNU tar') ? ['--force-local'] : [];
   const predecessorCommit = execFileSync('git', ['rev-parse', 'v1.12.0^{commit}'], { encoding: 'utf8' }).trim();
   try {
-    await buildReleaseBundle(process.cwd(), output, { tag: 'v1.13.0', predecessorTag: 'v1.12.0', predecessorCommit });
-    const protocolBytes = Buffer.from(runTarAttempt(['-xzOf', output, protocolPath], 'bundle-test-extraction-failed').stdout, 'utf8');
+    await buildReleaseBundle(candidateRoot, output, { tag: 'v1.13.0', predecessorTag: 'v1.12.0', predecessorCommit });
+    await buildReleaseBundle(candidateRoot, secondOutput, { tag: 'v1.13.0', predecessorTag: 'v1.12.0', predecessorCommit });
+    assert.deepEqual(readFileSync(output), readFileSync(secondOutput), 'repeat builds produce identical gzip bytes');
+    const archive = gunzipSync(readFileSync(output));
+    let entries = 0;
+    for (let offset = 0; offset < archive.length && archive[offset] !== 0;) {
+      const header = archive.subarray(offset, offset + 512);
+      const octal = (start, end) => parseInt(header.subarray(start, end).toString('ascii').replace(/\0/g, '').trim(), 8);
+      assert.equal(octal(108, 116), 0, 'uid');
+      assert.equal(octal(116, 124), 0, 'gid');
+      assert.equal(octal(136, 148), 0, 'epoch mtime');
+      assert.equal(header.subarray(257, 262).toString('ascii'), 'ustar');
+      offset += 512 + Math.ceil(octal(124, 136) / 512) * 512;
+      entries++;
+    }
+    assert.ok(entries > 0);
+    const protocolBytes = execFileSync('tar', [...readFlags, '-xzOf', output, protocolPath]);
     const protocol = JSON.parse(protocolBytes.toString('utf8'));
-    assert.equal(protocol.plugin.installSpec, `${protocol.plugin.source}@v1.13.0`);
-    const written = JSON.parse(runTarAttempt(['-xzOf', output, 'release-manifest.json'], 'bundle-test-extraction-failed').stdout);
+    assert.equal(protocol.plugin,undefined);assert.equal(protocol.extension.entry,'.pi/extensions/osgk.ts');
+    const written = JSON.parse(execFileSync('tar', [...readFlags, '-xzOf', output, 'release-manifest.json'], { encoding: 'utf8' }));
     const entry = written.managedFiles.find(({ source }) => source === protocolPath);
     assert.equal(entry.sha256, createHash('sha256').update(protocolBytes).digest('hex'));
   } finally {
     rmSync(output, { force: true });
+    rmSync(secondOutput, { force: true });
   }
 });
 
@@ -236,7 +242,7 @@ test('release builder rejects invalid predecessor identities before writing a bu
   ];
   for (const [predecessor, code] of cases) {
     const output = join(tmpdir(), `osgk-${code}-${process.pid}.tar.gz`);
-    await assert.rejects(buildReleaseBundle(process.cwd(), output, { tag: 'v1.10.2', ...predecessor }), (error) => error.code === code);
+    await assert.rejects(buildReleaseBundle(candidateRoot, output, { tag: 'v1.10.2', ...predecessor }), (error) => error.code === code);
     assert.equal(existsSync(output), false);
   }
 });

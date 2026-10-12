@@ -85,27 +85,6 @@ For an absent regular root `AGENTS.md`, installation SHALL create the canonical 
 - **WHEN** the root file contains existing, duplicate, malformed, or ambiguous OSGK markers without valid recognized state
 - **THEN** installation refuses the partial-ownership operation without altering the active checkout
 
-### Requirement: Installation exposes the Pi extension follow-up
-
-Canonical installation guidance SHALL tell Pi users how to install or verify
-the separately user-managed OSGK Pi extension. After successful installation,
-the release-bundled updater SHALL run the incoming read-only Pi
-compatibility check when Pi is available and report human-readable install,
-upgrade, no-action, or indeterminate guidance without changing global Pi state
-or the verified project checkpoint.
-
-#### Scenario: Pi is available after installation
-- **WHEN** Governance Kit installation succeeds and the Pi executable is available
-- **THEN** the result includes the incoming contract's Pi extension recommendation and any exact user-run command
-
-#### Scenario: Pi is unavailable after installation
-- **WHEN** Governance Kit installation succeeds and Pi is not available
-- **THEN** installation succeeds and reports that the optional Pi extension check was skipped
-
-#### Scenario: Pi action is recommended
-- **WHEN** the post-install check recommends installing or upgrading the Pi extension
-- **THEN** the workflow returns control for the user to run that separately disclosed command and performs no global package effect
-
 ### Requirement: Terminal installation preparation reconciles eligible local residue
 Because `prepareInstall()` creates retained isolated `osgk/install-*` branch/worktree state and uses the updater's preparation/publication lifecycle, the updater or one bounded shared maintenance operation SHALL reconcile it under the same conservative local predicates as upgrade residue. Terminal integration SHALL be proved either by containment of the exact prepared commit in qualified integration or by an exact verified merged-pull-request record whose repository, head ref, recorded head SHA, qualified base, and merged state agree with the expected preparation and whose integration result is present in qualified base history. After every destructive predicate is rechecked, the clean, unoccupied, nondivergent, unchanged-tip local worktree and branch MAY be removed. Prepared or unpublished recovery state, open pull requests, closed-unmerged unique work, dirt, divergence, occupancy, ambiguity, dependencies, and recovery value SHALL be retained. Failure SHALL remain nonblocking and remote deletion separately qualified.
 
@@ -124,3 +103,26 @@ Because `prepareInstall()` creates retained isolated `osgk/install-*` branch/wor
 #### Scenario: Installation cleanup failure is nonblocking
 - **WHEN** eligible local cleanup fails
 - **THEN** installation and unrelated current work receive the diagnostic without being governed by that historical residue
+
+### Requirement: Installation supplies bundled Pi integration and truthful readiness
+Canonical installation guidance and the release-bundled updater SHALL supply the Kit-managed project-local Pi entry and extension through ordinary installation and current-state inventory. Installation SHALL preserve unrelated `.pi/settings.json` and extension content and SHALL refuse an unowned occupied incoming entry path without adoption or overwrite. After success the incoming read-only compatibility check SHALL report Pi absence/unsupported version, managed source/entry readiness, identifiable legacy conflicts, or indeterminate state without claiming actual loading from file inspection. The normal human setup guide SHALL describe the complete Pi-integrated journey, including Pi at or above the declared minimum, optional project-selected web research and the ordinary trust/startup actions. Agent diagnostics and legacy transition/recovery SHALL have one dedicated distributed canonical runbook. A successful Kit file installation SHALL remain independent of Pi availability and SHALL NOT establish completed automatic setup or authorize package, trust, credential, session or global configuration changes.
+
+#### Scenario: Pi is available after installation
+- **WHEN** Kit installation succeeds and compatible Pi is available
+- **THEN** the result reports bundled source readiness and outstanding loading or migration qualification rather than an OSGK Git-package install command
+
+#### Scenario: Pi is unavailable after installation
+- **WHEN** Kit installation succeeds and Pi is unavailable
+- **THEN** Kit installation remains successful and reports the optional automatic integration limitation
+
+#### Scenario: Incoming entry collides with project content
+- **WHEN** unrelated content occupies the proposed managed local entry
+- **THEN** preparation refuses with the exact path and does not overwrite or adopt it
+
+#### Scenario: The project has unrelated Pi settings
+- **WHEN** normal installation places its local discovery entry
+- **THEN** unrelated settings and resources remain unchanged
+
+#### Scenario: Legacy selection needs transition
+- **WHEN** an identifiable legacy OSGK selection conflicts with bundled loading
+- **THEN** the result identifies the conflict and bounded transition route while performing no host cutover
