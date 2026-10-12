@@ -75,6 +75,26 @@ installation, trusted loading and qualified Governance delivery are distinct
 results. Legacy global/local selections need the separately authorized
 transition in the agent runbook.
 
+### Bash configuration
+
+In qualified ordinary Pi-through-Paseo sessions, OSGK forwards Pi's configured
+`shellPath` from the matching persisted global and trusted-project settings.
+A trusted project setting overrides the global setting. OSGK uses the current
+project's actual trust; it neither grants trust nor writes settings.
+
+When applicable settings are readable and no path is configured, Pi's native
+Bash discovery applies. An invalid explicit path refuses execution without
+fallback. If applicable settings cannot be read or parsed reliably, OSGK
+refuses execution with a bounded diagnostic. This settings-error refusal is an
+OSGK safety rule, stricter than Pi's native settings warnings.
+
+Automatic integration supports Bash only. Qualify the running session's
+persisted settings source, agent directory and trust through the
+[Pi integration runbook](../../docs/pi-integration-agent.md). Fresh settings
+reads do not establish equivalence with an unreloaded parent cache, arbitrary
+SDK overrides or a separately selected agent directory. A source or directory
+mismatch requires planning reconsideration before claiming parity.
+
 ## Supported environment and qualification
 
 The protocol requires stable Pi 0.84.4 or newer with compatible required interfaces. Paseo is qualified through its actual workspace and startup route; recorded host versions describe individual observations.

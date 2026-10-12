@@ -534,7 +534,15 @@ export function registerActionBash(pi: ExtensionAPI) {
         if (!bounded) markProjectionFailure(ctx, "osgk-confirmation-attempt-unresolved");
         const directory = bounded ? mkdtempSync(join(tmpdir(), "osgk-confirmation-")) : null;
         try {
-        const native = createBashTool(ctx.cwd, {spawnHook: spawn => {
+        const settings = SettingsManager.create(ctx.cwd, getAgentDir(), {projectTrusted: ctx.isProjectTrusted()});
+        const settingsError = settings.drainErrors()[0];
+        if (settingsError) {
+          // Do not expose upstream messages: they can contain settings or paths.
+          const scope = settingsError.scope === "project" ? "project" : "global";
+          const kind = settingsError.error instanceof SyntaxError ? "parse" : "read";
+          throw new Error(`osgk-bash-settings-unreadable: ${scope} settings ${kind} error`);
+        }
+        const native = createBashTool(ctx.cwd, {shellPath: settings.getShellPath(), spawnHook: spawn => {
           const env = {...spawn.env};
           delete env.OSGK_PI_ACTION_CONTEXT;
           delete env.OSGK_PI_CONFIRMATION_TRANSPORT;
