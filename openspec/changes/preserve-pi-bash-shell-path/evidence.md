@@ -514,3 +514,280 @@ durability. The source-chain/controlled-input qualification and its lack of a
 separate parent-memory read are explicit. The two-call method correction, exact
 restoration, remaining acceptance and owning Review route were retained. No
 protected planning meaning or unresolved editorial ambiguity was introduced.
+
+
+## Change Review Preflight: external Stage 1 pending
+
+Entry provenance: automatic from completed Execute. Delivery checkpoint is
+`012aa19a495de2b833acd6771f0936f43bda18dc`, tree
+`10cedc3b0f55546b6cad38d4961bc2e1484dfa87`. Immutable execution base remains
+`3b833e43d3ae2108915f65c239ec69e0b744c270`; original lineage base remains
+`4d04d88a2291ddfd5a68d9c8fa5b2339336ce967`. There is no prior independent
+delivery-review baseline. Stable Plan Review is a planning baseline, not a
+substantive delivery review.
+
+Fresh receiving-workflow Status and Apply Instructions report repo-local
+context, complete planning and seven of seven completed delivery tasks. Actual
+session placement and exact-version preflight passed at this delivery tip;
+strict validation and whitespace checks passed. Git operations are idle and
+the only unrelated dirt is preserved untracked `.pi/git/`. All six delivered
+paths match the Execute packet. No accepted-spec, roadmap, runtime-pin,
+protocol or planning-meaning mutation is included. Telemetry's branch-relative
+change in docs/testing.md is a separate section; no wrapper/test overlap was
+observed. This is not a concurrency lock.
+
+Coverage: new. Scope is one public settings-composition boundary, existing
+regression apparatus, two bounded documentation edits and task/evidence records.
+Risk is bounded but security-relevant because trust controls executable
+selection. Complexity is small; no parser, cache, adapter or new framework was
+added. Uncertainty concerns source applicability and the native parent launch
+condition: controlled input plus inspected actual forwarding chain qualifies
+the tested route, without a separate parent-memory measurement. Changes are
+source-reversible, with native settings/trust restored. The previous omission
+of configured shell forwarding is the affected behavior; preserved guard,
+correlation, output, cancellation and cleanup require the recorded regression
+proof. Credible alternatives remain public settings reuse, a PATH workaround,
+or duplicated parsing; the latter two do not satisfy the approved outcome.
+Direct proof is local SDK execution plus the bounded fresh native observation,
+not arbitrary parent-cache parity or historical laptop testimony.
+
+Automatic new delivery selects isolated read-only Stage 1. The controlling
+plan contains no reviewer model/reasoning selection. On being asked, the owner
+directed external reviewer routing instead. No internal reviewer was selected
+or dispatched; requested and actual internal model/reasoning are unavailable.
+External Stage 1 will follow osgk-change-review / External Advisory, compose
+upstream Verify, and return material findings plus supportable remediation
+realization. Stage 2 and Human Acceptance 1–2 remain local and pending.
+
+Evidence index: Automated Evidence 1–4 and the final approved Windows test
+section above; proposal's frozen Evidence and Acceptance Plan; design's
+configuration boundary, accepted-owner map and documentation drafts; tasks;
+plan-review.md's stable corrected-plan result; research.md's historical limits.
+Review must independently assess trust/precedence, applicable load errors,
+cleanup/recovery, preserved routing/correlation, documentation and proof fit.
+The two-call observation and Bash-child lookup limitation must stay explicit.
+No claim is independently certified by this Preflight.
+
+External transport qualification: sole canonical origin has matching GitHub
+fetch/push endpoints and complete head mapping. Fresh read-only ls-remote and
+fetch observed `change/preserve-pi-bash-shell-path` at
+`2eb3ab34d58930e7e0ec2a927a43cea8707a903b`, an ancestor of delivery. Incoming
+five commits and their exact changed paths were inspected; whitespace passed.
+The original explicit no-publication restriction remains controlling pending
+an exact exception. No push or external runnable handoff has occurred. The
+requested effect is one non-force update of that branch to delivery only.
+
+This Preflight record remains uncommitted pending the external routing gate;
+it is not part of the fixed delivery target and does not rewrite its identity.
+Use the existing Execute prefix/message and qualified checkpoint procedure for
+later Review records. Do not amend a substantively reviewed delivery identity.
+
+Writing reconciliation: reader targets are this Preflight record and the
+owner-facing external-routing explanation. A shorter candidate replaced
+profile mechanics with the practical distinction between completed delivery,
+independent review and the exact publication exception. The record retains
+baseline, factor evidence, limitations, routing and pending authority needed
+for reconstruction. No protected meaning or unresolved editorial ambiguity
+was introduced.
+
+
+### Exact external-review publication approved and verified
+
+Owner expressly approved only the review-branch fast-forward from 2eb3ab34 to
+`012aa19a495de2b833acd6771f0936f43bda18dc`. This resolves the preceding
+publication stop for that exact effect; no other publication authority follows.
+Fresh frame, actual-session placement, branch/HEAD, idle operation, ancestry,
+committed whitespace and remote predecessor checks passed. One ordinary command
+ran: `git push origin 012aa19a495de2b833acd6771f0936f43bda18dc:refs/heads/change/preserve-pi-bash-shell-path`.
+It exited 0. Independent `git ls-remote --heads origin
+refs/heads/change/preserve-pi-bash-shell-path` returned the exact approved tip.
+Only committed delivery and its inspected lineage became reachable; this local
+Preflight record and unrelated `.pi/git/` were not published. No force, retry,
+PR, merge, tag, acceptance or archive occurred.
+
+The external handoff is transient conversation output, not a repository
+artifact. It assigns read-only Change Review Stage 1 at the fixed delivery tip;
+local Stage 2 and Human Acceptance remain pending. The record stays uncommitted
+for the owning Review checkpoint route. Writing reconciliation shortened the
+handoff to the exact assignment, approved boundary, six delivery surfaces,
+primary evidence and material host limitations; identifiers and return
+requirements remain precise. No substantive finding or review success is
+asserted by publication or rewrite.
+
+
+## Returned external Stage 1 and local Stage 2
+
+Run: preserve-pi-bash-shell-path / owner-confirmed local Stage 2 in the presiding
+Pi context. Entry provenance is human: the owner supplied the complete external
+packet and answered Yes to continuing local Stage 2 without code corrections
+or Human Acceptance. Current authorized entry is osgk-change-review. The earlier
+automatic Execute Preflight and publication record above remain historical
+source contributions, not a new dispatch or renewed publication grant.
+
+The external advisor inspected exact delivery
+`012aa19a495de2b833acd6771f0936f43bda18dc`, tree
+`10cedc3b0f55546b6cad38d4961bc2e1484dfa87`, on the named GitHub branch.
+Stable plan is `3b833e43d3ae2108915f65c239ec69e0b744c270`; original base is
+`4d04d88a2291ddfd5a68d9c8fa5b2339336ce967`. Local HEAD and the six-path
+plan-relative diff match the packet exactly. Both ancestors remain reachable.
+There is no intervening implementation or test change. Source SHA-256 still
+matches the delivered extension `83cee583aba5b1980116df698c35c6ca102c4d64a992de49d4951fbb30901397`
+and runtime fixture `89b7db0cf2bd7ee7c9c29206d22594749049ea1d268215cc8733036342c11f09`.
+The Windows candidate therefore retains its byte-equivalent wrapper basis.
+
+Coverage remains new for first delivery, with the complete external Stage 1
+consumed rather than repeated or internally redispatched. Its factor evidence
+remains applicable: one small public-API composition with security-relevant
+trust/selection risk, existing native fixtures, two bounded documentation edits,
+source-reversible delivery, no parser/cache/discovery framework, and bounded
+uncertainty about host launch inference and fixture portability. Review considers
+the whole delivered target. CR-01 affects only conditional Windows fixture
+portability, not the supported production behavior. Dispositions and bounded
+future repair realization are preserved in findings.md so a repository-only
+receiver need not retrieve the external conversation.
+
+### Local applicability and host-gap qualification
+
+H1: Git root/common directory and NUL-delimited worktree inventory establish one
+registered non-primary checkout for change/preserve-pi-bash-shell-path at the
+exact delivery. Actual startup cwd/PASEO_AGENT_CWD match and the read-only
+paseo-workspace --verify-session check passed. No active Git operation exists.
+Existing evidence.md dirt is the owning Preflight/publication record above;
+retain it in this review checkpoint. Unrelated .pi/git/.gitignore is excluded.
+Telemetry overlaps only docs/testing.md through its separate telemetry section;
+the project-scoped Pi branch has no delivery-surface changes. No concurrent
+replacement of this delivery was observed; this is not a concurrency lock.
+
+H2–H5: The local retained execution session
+`01a1308a-8ef5-7bc3-b246-8f5235d22c62`, rollout dated 2026-10-12, was inspected
+only for relevant owner messages, test receipts and their identities; hidden
+reasoning and unrelated content were excluded. No Windows relay action or new
+process was needed. Native observation receipt
+`call_fd149f5649044f24885ee16850bb3352` binds session
+`01a130c0-999a-7203-826e-4c7868e91703` to final history SHA-256
+`c5f085b3637a53f9a8b64e84481cafb2558701451a25899ce1e47ec7afece4b5`.
+It contains both non-error tool results: correlated confirmation and actual
+`OSGK_CONFIGURED_BASH_A2A498D3`, `BASH=/usr/bin/bash`, `1.8.0`, `0`, `default`.
+Those last two values retain their original child-lookup/directory meaning.
+The first result is confirmation rendering only, not ordinary-output proof.
+
+Receipt `call_210705721e89470ba1691c634cc0cb10` binds the same session and wrapper
+hash to launch-input PATH digest
+`6530f3bbe7191597ae5fa6c8ddf42333f62b5963505fd493f34e588ae1a64551`, requested-input
+where.exe status 1 and matching project settings/trust. The receipt's absent
+saved environment is not direct parent PATH proof. Reuse the audited actual
+Pi/Paseo forwarding chain above; no contradictory source or launch evidence
+was found. A direct parent-process environment read remains unavailable.
+
+Setup receipt `call_3fd2d4fe179743e295a3e9adf7a58bdb` and restoration receipt
+`call_707fb44eeb684b65b96a21e4c5edcd1f` corroborate configured selection and
+byte-identical project/trust restoration using the hashes already recorded
+above, unchanged global settings, clean Windows candidate and no project cache.
+These are historical receipt checks, not a fresh Windows filesystem inspection.
+No later host operation depends on current restored state in this review.
+Historical laptop observations in research.md remain outside corrected proof.
+
+The authentic owner approval covered one fresh normal Paseo/Pi test and the
+exact setup/restoration with the existing gpt-6.1-sol/low selection; it contained
+no numeric call/turn limit. The exactly-one-call text came from the executor's
+first model prompt. The output continuation stayed in the same prepared session
+and within the approved test purpose, configuration and effects. Preserve two
+authored turns and two Bash calls. No exceeded owner effect limit is established,
+and neither successful output nor the advisor packet supplies a waiver.
+
+H6: Fresh exact-version preflight reports OpenSpec 1.8.0, healthy Doctor with
+no warnings, and correct placement. Structured Status reports repo-local root,
+four complete artifacts and isPlanningComplete=true. Apply Instructions reports
+7 total, 7 complete, 0 remaining tasks and all_done. Structured Show reports
+one ADDED openspec-runtime-integration requirement with seven scenarios.
+Direct accepted-owner inspection confirms no title collision or overwritten
+accepted scenario; no MODIFIED/removal/rename or skip_specs is involved.
+Existing loading, runtime-selection and action-correlation contracts remain
+unchanged-compatible. Strict validation passed. This is archive applicability,
+not completion permission.
+
+### Automated Evidence judgments and outcome
+
+Automated Evidence 1: supported within tested conditions. Public per-call
+settings/trust composition and authentic executable-selection assertions match
+the plan; the qualified Windows route adds actual configured execution without
+a permanent PATH workaround. No arbitrary SDK/cache/directory parity is claimed.
+
+Automated Evidence 2: supported within tested conditions. Retain native absence
+and invalid-path refusal plus approved OSGK applicable settings-error refusal,
+no requested-command execution, transport cleanup and next-call recovery.
+CR-01 limits portable execution of the deterministic helper, not these reported
+Linux observations or the production rule.
+
+Automated Evidence 3: supported within tested conditions. Retain the reported
+86/86 runtime and 26/26 adapter runs and inspected Windows correlation/ordinary
+output receipts. Source/tests and covered assumptions have not changed. No new
+shared-runtime risk warrants a broad rerun; no test execution is claimed by
+this reviewing agent. The Windows child lookup does not measure Pi parent PATH.
+
+Automated Evidence 4: supported within inspected scope. Local Status, Apply,
+Show, strict validation and direct delta/accepted-owner comparison agree.
+The delivered README subsection and testing rationale preserve the reviewed
+Documentation Plan, trust/refusal/support distinctions and runbook ownership.
+Local link-file checks found no missing targets in either edited document;
+whitespace validation passed. No broad guide or executable inventory change
+is required. Windows deterministic helper coverage is not established.
+
+The confirmed outcome is achieved within the approved persisted-source route:
+OSGK forwards configured Bash rather than requiring a permanent PATH prelude,
+while native execution and existing Governance/runtime ownership remain intact.
+The actual observation began at the normal authorized Paseo launch, not a
+substituted SDK loader. Temporary test setup is not a new product requirement
+or permission to retain trust/settings changes. Documentation explains the
+bounded behavior without shifting shell selection back to a launch workaround.
+
+External Verify composition is accepted as inspection-based, not a standalone
+executed Verify command: completeness 7/7 tasks and one requirement/seven
+scenarios; correctness supported within conditions; coherence with the stable
+plan; no critical finding; conditional warning CR-01 deferred with no change.
+Stage 2 is stable for exact delivery 012aa19a. No production remediation,
+protected-plan correction or roadmap effect is selected. Human Acceptance 1–2
+must still be decided explicitly by the owner.
+
+### Acceptance presentation and checkpoint
+
+Human Acceptance 1 remains pending. Present the actual Windows configured-Bash
+marker, native Governance correlation and selected OpenSpec 1.8.0, together
+with two-call and source-audited launch-PATH limits. Ask whether this satisfies
+the owner's normal laptop Pi/Paseo use. Expected result is configured Bash
+without a permanent PATH workaround or substituted shell. The owner may accept
+the retained observation or identify a concrete missing result; any new host
+run requires separately qualified authority. Do not reuse the restored idle
+session or automatically repeat the experiment.
+
+Human Acceptance 2 remains pending. Present the delivered Bash configuration
+subsection: persisted global/trusted-project precedence; readable absence uses
+native discovery; invalid explicit path refuses; applicable unreadable settings
+refuse safely; Bash only, no arbitrary SDK/cache parity. Ask whether behavior
+and instructions meet the owner's need. The owner may accept, reject or request
+clarification. Neither automated evidence nor stable review passes these labels.
+Change Complete remains unavailable until explicit acceptance and its separate
+entry/prerequisites are qualified.
+
+Checkpoint choice: human receipt into the still-pending Execute/Review run;
+source mutation owner Change Execute; predecessor message
+`execute: complete configured Pi Bash native evidence`. Delivery 012aa19a is
+published and substantively reviewed, so preserve its identity. Select one local
+terminal-record successor with that same Execute prefix/message, containing
+only findings.md and evidence.md, including the qualified earlier Preflight
+contribution. No amendment or publication. Immutable base and every relied-upon
+predecessor remain reachable. The successor changes no source, test, plan,
+task, accepted specification, acceptance or host state and does not reopen
+unchanged proof. Exclude unrelated .pi/git/ and ignored dependencies.
+
+Same-context rewrite invocation: targets are findings.md's receipt/disposition,
+this Stage 2 addendum, and the owner-facing result/acceptance request. Readers
+are the resuming reviewer and acceptance owner. Compared with drafts using
+“fixture portability remediation” and “host dependency qualification,” the
+rewritten text states directly that tests may fail for Windows fixture reasons,
+code remains unchanged, and original approval covered one session rather than
+one call. The final request separates laptop-use satisfaction from bounded
+behavior/guidance satisfaction. All targets were materially simplified;
+identifiers, evidence labels, exact scope, historical limits and required
+metadata were retained for precision. No unresolved editorial meaning remains.
+Rewrite completion grants no acceptance or lifecycle authority.
