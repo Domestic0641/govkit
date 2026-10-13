@@ -876,6 +876,18 @@ test('fresh manual recovery retires failure guidance without validating a determ
  }
 });
 
+test('selected target remains available on an unborn checked-out branch',async()=>{
+ const repo=await realpath(await mkdtemp(join(tmpdir(),'cgf-unborn-tree-')));
+ try {
+  execFileSync('git',['init','-b','main',repo],{stdio:'ignore'});
+  const marker=join(repo,'improvements/features/new-idea/improvement.md');
+  await mkdir(dirname(marker),{recursive:true});await writeFile(marker,'# New idea\n');
+  const evidence=await selectedTargetEvidence(repo,{kind:'improvement',identity:'new-idea'});
+  assert.equal(evidence.existing,true);
+  assert.equal(evidence.active[0].observedBranch,'main');
+ } finally {await rm(repo,{recursive:true,force:true});}
+});
+
 test('local catalog includes other worktree uncommitted markers, provenance, archives and incomplete roots',async()=>{
  const repo=await realpath(await mkdtemp(join(tmpdir(),'cgf-local-trees-')));
  const git=(...args)=>execFileSync('git',args,{cwd:repo,encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();

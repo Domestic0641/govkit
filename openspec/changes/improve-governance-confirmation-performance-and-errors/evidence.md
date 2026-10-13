@@ -774,3 +774,53 @@ This source-level correction has not been exercised on Windows or in a live
 model turn; the prior direct-Pi behavior and paired timing remain attributable
 to `a0616bba`, not to this successor source. CR-01's native Paseo proof gap
 and CR-02's owner-value decision remain open.
+
+## Owner-approved bounded route and latency follow-up
+
+After the owner approved both remaining bounded steps, the existing RDP Pi
+worker inspected installed Paseo 0.11.2 and Pi 0.99.1. Paseo's public strict Pi
+provider options expose `sessionDir`, `rpcTimeoutMs` and
+`extensionTimeoutMs`; they do not expose per-agent `--approve`, extra startup
+arguments or a candidate extension path. Its normal launch supplies the
+generated Paseo extension. Pi's initial RPC trust path has no UI and project
+extensions require trust. The worker therefore made no second native actor
+launch and no direct-Pi substitution. This is a supported-public-path limit
+for this installed host, not proof that the candidate source is defective or
+that every future Paseo version has the same limit. No trust store, global
+setting, daemon, package or production session was changed.
+
+The earlier `final3` timing fixture had been removed. Two small exact-source
+archive transfers were verified but lacked, respectively, the fixture
+generator and the historical Git objects/refs needed by it; neither yielded
+a measurement. The VPS then transferred a Git bundle with the qualified topic
+lineage and release tags (SHA-256
+`c21e4d97bc11912728057084c22ddbab0108be0b16d1bee0cb9f824dd7094ae8`).
+The RDP worker verified the bundle, checked out the exact historical
+`a0616bba5cf7896b4857ee2dc3597fe6eeeacdee` ancestor, and generated a
+recognized disposable consumer at eight worktrees, 14 local branches and
+eight remote-tracking refs. The newer `c99ce331` tip was not the timing source.
+
+One instrumented no-model known-target establishment exited zero in 13,188 ms
+with the expected GOVERNED target and retained source rechecks. It started 43
+Git processes. Git TRACE2 attributed 3,740 ms to 21 `rev-parse` processes,
+3,274 ms to 18 `symbolic-ref` processes, 395 ms to two `worktree` processes and
+344 ms to two `branch` processes: 7,753 ms of Git-internal elapsed, excluding
+launch overhead. Temporary read-only wrappers measured 16 marker reads at
+42.42 ms, 16 marker hash operations at 0.24 ms, 80 marker `lstat` calls at
+29.09 ms, candidate extension loading at 376 ms and SDK loading at 19,109 ms.
+These categories overlap; the SDK loading measurement exceeds the 13,188 ms
+establishment window and cannot be added to it. This is one instrumented
+synthetic observation with uncalibrated instrumentation overhead, no model and
+no native Paseo actor. Managed hashes and source checkout remained unchanged.
+The worker unlinked two fresh dependency junctions and verified installed Pi
+and TypeBox intact with no matching processes. Recursive cleanup of only the
+new fixture failed with path-not-found, leaving a partially deleted root; it
+was not retried, and older locked roots were untouched.
+
+The measured Git cost justified a bounded source correction: selected-target
+worktree qualification now obtains common-directory and symbolic HEAD facts
+in one `rev-parse` invocation per ordinary checkout, retaining a separate
+fallback for an unborn HEAD. Both initial observation and pre-validation
+recheck remain. Focused real-Git cases for registered, foreign, detached,
+unborn and branch-drift behavior passed on Linux (6/6). A same-host candidate
+comparison is still required before claiming any additional Windows reduction.

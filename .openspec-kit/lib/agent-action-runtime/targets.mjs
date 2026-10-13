@@ -26,6 +26,21 @@ function checkoutBranch(root) {
   try { return git(root, ['symbolic-ref', '--quiet', '--short', 'HEAD']); }
   catch (error) { if (error.status === 1) return null; throw coded('target-worktree-branch-unavailable'); }
 }
+function worktreeIdentity(root) {
+  let output;
+  try { output = git(root, ['rev-parse', '--path-format=absolute', '--git-common-dir', '--symbolic-full-name', 'HEAD']); }
+  catch {
+    // An unborn HEAD has a symbolic branch but no resolvable revision.
+    // Keep the original separate queries for this exceptional checkout.
+    try { return {common: git(root, ['rev-parse', '--path-format=absolute', '--git-common-dir']), branch: checkoutBranch(root)}; }
+    catch { throw coded('target-worktree-identity-unavailable'); }
+  }
+  const fields = output.split(/\r?\n/u);
+  if (fields.length !== 2 || !fields[0] || !fields[1] || fields[1] !== 'HEAD' && !fields[1].startsWith('refs/heads/')) {
+    throw coded('target-worktree-identity-unavailable');
+  }
+  return { common: fields[0], branch: fields[1] === 'HEAD' ? null : fields[1].slice('refs/heads/'.length) };
+}
 function descriptiveTitle(text, identity) {
   const title = /^#\s+(.+)$/mu.exec(text)?.[1]?.trim();
   return title && title.length <= 160 && title !== identity ? title : null;
@@ -113,10 +128,11 @@ function placementFacts(root) {
 
 // One read-only scope for discovery and selected-identity consistency checks.
 async function worktreeSources(root, placement, target = null) {
-  const current = resolve(root); const common = await realpath(git(root, ['rev-parse', '--path-format=absolute', '--git-common-dir']));
+  const current = resolve(root); const currentIdentity = worktreeIdentity(root);
+  const common = await realpath(currentIdentity.common);
   const checkouts = placement.worktrees.filter(tree => !tree.bare);
   if (!checkouts.some(tree => resolve(tree.path) === current)) {
-    checkouts.unshift({path: current, branch: checkoutBranch(root)});
+    checkouts.unshift({path: current, branch: currentIdentity.branch});
   }
   const rows = [], coverage = [];
   for (const tree of checkouts) {
@@ -124,8 +140,9 @@ async function worktreeSources(root, placement, target = null) {
     try {
       const info = await lstat(path);
       if (!info.isDirectory() || info.isSymbolicLink() || await realpath(path) !== path) throw coded('unsafe-target-worktree');
-      if (await realpath(git(path, ['rev-parse', '--path-format=absolute', '--git-common-dir'])) !== common) throw coded('foreign-target-worktree');
-      const observedBranch = checkoutBranch(path);
+      const identity = path === current ? currentIdentity : worktreeIdentity(path);
+      if (await realpath(identity.common) !== common) throw coded('foreign-target-worktree');
+      const observedBranch = identity.branch;
       if (observedBranch !== tree.branch) throw coded('target-worktree-branch-changed');
       for (const [definitions, archived] of [[SOURCES, false], [ARCHIVES, true]]) {
         for (const definition of definitions.filter(item => !target || item.kind === target.kind)) {
