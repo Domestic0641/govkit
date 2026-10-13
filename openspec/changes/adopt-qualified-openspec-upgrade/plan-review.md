@@ -35,3 +35,10 @@ Baseline unchanged (Item 1 runtime selector, Item 2 specs). Added only: the revi
 ### Evidence and acceptance preview
 
 Automated Evidence 1→group 1, 2→group 2, 3→groups 3–4, 4→group 5. Human Acceptance 1 includes the D1 boundary. Nothing inferred as accepted.
+
+## Round 2 (after Change Update `0d4d8909`)
+
+- **Coverage / rigor:** bounded to the Round 1 correction diff `ed29a207..0d4d8909`; context-integrated Stage 1. Limitation: performed in the same context that authored the corrections.
+- **Checks:** strict validation passes; `git diff --check` clean; every MODIFIED requirement matches an accepted requirement name and preserves all accepted scenarios (added: "Codex is qualified under a differing pin"); proposal, design Decisions 3–8, A1, Documentation Plan, deltas and the five task groups agree; every checkbox states deliverable, verification and expected result; the ledger excludes review, acceptance, completion, archive and the Purpose write.
+- **New defects:** none.
+- **Result:** stable. Plan stability grants no execution authority; A1 applies once Change Execute is separately started.
