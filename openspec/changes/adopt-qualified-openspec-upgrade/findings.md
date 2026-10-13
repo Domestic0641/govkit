@@ -1,0 +1,38 @@
+# Findings — adopt-qualified-openspec-upgrade
+
+## Review Finding 1 — The upgrade-guard delta fails strict 1.14.1 validation
+
+- **Source:** Execute task 1.5, real shared `@fission-ai/openspec@1.14.1` validation of the unchanged plan delta from reviewed checkpoint `5128d1bb271349bb4273fed6c5ed014895b21a4e`. Automatic plan-input handoff to Plan Review Stage 2; no manufactured Stage 1 contribution.
+- **Preflight:** Fresh exact-version preflight passed; Status reports the complete `spec-driven` plan. Correct branch, registered non-primary worktree and matching Paseo session cwd. Partial execution owns the runtime config, descriptor, ten generated skills, completed task checkboxes and `evidence.md`; the owner approved excluding unrelated `.pi/git/.gitignore`. No conflicting plan edit exists.
+- **Evidence:** `./osgk runtime exec -- validate adopt-qualified-openspec-upgrade --strict --json` reports `valid: false`, one failed change, and one WARNING at `toolkit-installation/spec.md`: `ADDED "Upgrade refuses targets whose specs fail the incoming runtime": Requirement text is very long (>500 characters). Move examples and edge cases into scenarios, or split it into separate requirements that each state one behavior.` Repeated during Stage 2 qualification. All 23 accepted specs pass; see [Automated Evidence 1](evidence.md#automated-evidence-1-source-contract-and-runtime-agree).
+- **Assessment:** Blocking now: the reviewed delta contradicts task 1.5's required strict-1.14.1 pass. Earlier strict-1.8.0 validation did not certify this newer-validator constraint. Runtime preparation, preflight and generation evidence remain valid. This does not justify weakening strict validation or dropping guard behavior.
+- **Response class:** plan correction.
+- **Disposition:** accept; the owner replied "yes" to shortening only the named delta while retaining all safeguards, followed by Change Update → bounded Plan Review → resume Execute.
+
+### Proposed correction packet
+
+Target remains roadmap `openspec-and-governed-workflows` Item 3, change `adopt-qualified-openspec-upgrade`. Edit only this change's `specs/toolkit-installation/spec.md`, with Review-owned disposition updates in this findings record. Do not change accepted specs, tasks, proposal, design, runtime pin, guard architecture, A1 effects, documentation scope, evidence obligations, Human Acceptance, roadmap state or non-goals.
+
+Before: a >500-character requirement body combines validation timing, refusal reporting and unchanged-target safeguards. After: state the guard's core behavior in a shorter body and carry the complete failure/retention safeguards in scenarios. Proposed body:
+
+> When the incoming kit requires a different OpenSpec version than the installed kit, the updater SHALL strictly validate the target's accepted specifications with the incoming runtime in its isolated upgrade worktree before writing incoming files. It SHALL refuse on failure, report the failing specifications and required preparation, preserve the target checkout, and SHALL NOT edit target specifications.
+
+Retain all four scenario names and their existing meaning. In the failing-spec scenario, retain the complete unchanged branch/files/installed state/selected runtime and retained-worktree/branch report; explicitly add that HEAD is unchanged and that the updater does not edit target specifications. In the unreadable-output scenario, retain fail-closed refusal and explicitly preserve the same unchanged-target, no-spec-edit and retained-worktree/branch safeguards. Passing-spec and unchanged-version scenarios remain unchanged. These additions make existing design Decision 4 safeguards explicit; they do not add a new operating capability.
+
+This single-delta restructuring is smaller than splitting the guard into several requirements. Merely suppressing the warning or omitting safeguards would not satisfy the accepted plan. No requirement or scenario is retired, renamed or omitted.
+
+Required sequence after exact approval: Change Update qualifies incoming Review-owned content and partial-delivery overlap; changes only the named delta; invokes same-context rewrite; compares all preserved behavior; strictly validates the change under 1.14.1 and checks archive applicability; checkpoints the corrected plan with exact partial-delivery ownership preserved; returns to bounded Plan Review. Execute resumes only after plan stability is restored and its original execution authority remains applicable. Repeat task 1.5; retain unaffected runtime and regeneration evidence. Independent review and acceptance remain pending.
+
+### Checkpoint and writing reconciliation
+
+The Stage 2 assessment and owner briefing were rewritten in the producing context for the owner deciding the correction route. The draft's broad "shorten the spec" wording was replaced with the exact body, scenario safeguards, preserved scope and required sequence above. Commands, warning, versions and immutable checkpoint were retained for traceability. No ambiguity was resolved by inventing protected meaning.
+
+Entry route: automatic Execute plan-input assessment. Source mutation owner: Execute; reviewed plan prefix: `update:`. Plan checkpoint `5128d1bb` is substantively reviewed and must remain unchanged. No execution working commit exists. Selected action: stop without staging or committing because strict change validation fails and correction authority is pending. Partial delivery and this Review-owned record remain visible in the current worktree; no publication or transfer occurred. On approval, the correcting workflow must qualify the combined ownership and checkpoint route before Git effects; this record does not authorize including unrelated dirt.
+
+### Change Update result
+
+Applied the owner-approved body and scenario restructuring only to `specs/toolkit-installation/spec.md`. Rewrote and reconciled that exact planning target in the producing context: retained the approved 404-character body for precision; moved detailed unchanged-target safeguards into the two refusal scenarios; retained all four scenario names and passing/unchanged-version text. Proposal, design, task meaning, documentation and acceptance plans remain coherent and unchanged. `skip_specs` remains false/absent because behavior changes still have deltas.
+
+OpenSpec 1.14.1 Show and direct accepted-spec comparison confirmed every MODIFIED requirement name and preserved every accepted scenario in the three deltas; the guard is ADDED without an accepted-name collision. Strict change validation passes with no issues; `git diff --check` passes. Runtime and regeneration observations remain valid; only the failed task-1.5 result needs replacement after review.
+
+Checkpoint action: new `update:` successor to reviewed `5128d1bb`, containing only the corrected delta and this exact incoming Review-owned record plus Update result. No amendment of the reviewed predecessor. Partial Execute-owned paths remain unstaged and excluded; `.pi/git/.gitignore` remains untouched. Exact checkpoint is discoverable from Git history. Automatic return to bounded Plan Review is required before Execute resumes.
