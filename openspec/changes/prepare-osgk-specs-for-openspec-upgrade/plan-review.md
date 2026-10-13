@@ -2,7 +2,9 @@
 
 ## Result
 
-**Not stable; protected sequence correction approval required.** All four external findings are accepted as necessary plan corrections, not as permission to apply them. The first plan is still incomplete. Recommend return to Change Initiate for complete native-delta realization, then ordinary Plan Review before any separately authorized Execute work.
+**Current (behavior-unit plan `f931595`): not stable; protected-plan correction approval required.** See [Behavior-unit plan review at f931595](#behavior-unit-plan-review-at-f931595). The paragraph below is the historical result for `a9a5a6cd`.
+
+**Historical (`a9a5a6cd`): not stable; protected sequence correction approval required.** All four external findings are accepted as necessary plan corrections, not as permission to apply them. The first plan is still incomplete. Recommend return to Change Initiate for complete native-delta realization, then ordinary Plan Review before any separately authorized Execute work.
 
 ## Receipt, source and applicability
 
@@ -203,3 +205,103 @@ Complete-plan readiness is not established. Semantic/actor/reference reconciliat
 A read-only requirement-refactor advisory found that the clause-split payload separated limits from permissions, attached scenarios that did not exercise their requirement, and turned descriptive text into new SHALL obligations. The owner approved the advisory's behavior-unit method with “YES apply it”. The payload described above is superseded: it now holds 325 MODIFIED and 1,226 ADDED requirements, mapped in `planning-support/behavior-map.json`, with a fresh disposable rehearsal in `planning-support/behavior-rehearsal.json`. The earlier refresh results remain history only.
 
 The integration order is settled: `improve-governance-confirmation-performance-and-errors` lands first, and this change then refreshes its affected owners. The owner approved the 19 keyword-normalization edits; see `planning-support/realization-progress.md`.
+
+## Behavior-unit plan review at f931595
+
+### Receipt and Preflight
+
+- **Target / reviewed checkpoint:** `prepare-osgk-specs-for-openspec-upgrade` at `f931595a251bda6fe03772c685885be0554338c6` (published; remote branch tip verified equal). Prior externally reviewed checkpoint: `a9a5a6cd`.
+- **Entry provenance:** human. The owner received an external Plan Review Stage 1 packet in conversation and directed “Ok please disposition these as the stage 2 agent”. No Issue publication was authorized; this is a manual return and the Issue retrieval rule does not apply. The external Stage 1 ran in this worktree at the exact checkpoint, read-only, with no repository mutation. Advisor model identity is not recorded. This is owner-operated external Stage 1, not an internally isolated reviewer run; no redispatch.
+- **Coverage / rigor:** effectively new; Deep (native payload rebuilt by behavior after the prior review).
+- **Preflight:** exact-version preflight `ready` (`@fission-ai/openspec@1.8.0`, Doctor healthy, placement `placed-here`). Status: `isPlanningComplete: true`, all four artifacts done, 33 open tasks. Strict 1.8.0 change validation: valid. `skip_specs` absent with 23 schema-reported delta owners: consistent. Only unrelated untracked `.pi/git/` is dirty.
+
+### Host checks
+
+1. **Accepted-source drift (confirmed).** `origin/main` = `f8cb1762983ce90747d71782f972a0201fffd486`. `improve-governance-confirmation-performance-and-errors` was archived (`a4148619`, merged `e8627ea1` 2026-10-13 17:46 UTC), before this checkpoint (19:05 UTC). Accepted specs differ from the checkpoint in 7 owners: `agent-action-runtime`, `change-initiation`, `governance-action-qualification`, `governed-work`, `improvement-reporting`, `openspec-runtime-integration`, `roadmap-development`.
+2. **Strict 1.14.1 against current `main` (disposable copy, removed after use).** Candidate requalified: CLI `--version` 1.14.1, package manifest SHA-256 `c0f84c16…` (matches `baseline.md`). Exactly 9 overlong `main` requirements are not covered by this payload: `agent-action-runtime` “Local checked-out target coverage”, “Compact checked-out target placement”, “Native failure diagnostics preserve bounded observed causes”; `governance-action-qualification` “Local target evidence is available through pure on-demand observation”, “Target acquisition is concise and checkout-aware”, “Named checked-out target qualification avoids unrelated inventory”; `governed-work` “New governed target creation requires fresh GitHub duplicate evidence”; `improvement-reporting` “New improvement-capture identity consumes shared duplicate admission”; `roadmap-development` “New roadmap-develop identity consumes shared duplicate admission”. Both Purpose placeholders warn as expected.
+3. **Merge authority.** The settled sequencing (“lands first, then this change refreshes its affected owners”) does not name the exact merge source. `f8cb1762` also carries unrelated accepted PR #113/#114 content. Exact merge confirmation is therefore included in the correction request below.
+4. **Repeated-scenario-name rule origin.** The rule came from `repair-governed-git-continuation-and-recovery` (archived 2026-09-10). Its design addresses repeated scenario names inside one modified requirement and their pre-archive multiplicity (“The resulting requirement must contain exactly these 14 unique scenario titles”). Payload count: 0 repeats inside any single requirement. Accepted specs already contain 2 cross-requirement repeated names.
+
+### Dispositions
+
+| Item | Disposition | Class | Route |
+| --- | --- | --- | --- |
+| Review Finding 1 — payload stale against current accepted source | accept, blocking now | plan correction | Change Update → Plan Review |
+| Review Finding 2 — witness copies vs repeated-name rule | accept, narrowed | plan correction (records only) | with Finding 1 |
+| Review Finding 3 — cross-requirement references after splitting | accept, blocking now | plan correction | with Finding 1 |
+| Review Finding 4 — edit/witness fidelity defects | accept | plan correction | with Finding 1 |
+| Review Finding 5 — stale state and missing readiness result | accept | plan correction | with Finding 1 |
+| Review Finding 6 — `openspec-runtime-integration` Purpose wording | accept | plan correction | with Finding 1 |
+| Nonblocking: exact post-archive guard hash for Purpose patches | accept | plan correction | with Finding 1 |
+| Nonblocking: entry 1433 completion-gate prefix | reject | no change | — |
+| Nonblocking: compound grouping (592 of 1,226 ADDED headers) | defer | no change | separate strategic refactoring |
+| Nonblocking: collapse task groups 2–6 | reject | no change | — |
+| Prior Review Findings 1–4 (`a9a5a6cd`) | resolved | — | source applicability reopened only under Finding 1 |
+
+**Finding 1 — blocking reason.** Archive fails on 4 MODIFIED headers that `main` removed. Four MODIFIED blocks would replace newly accepted text with superseded text. Nine new overlong requirements would leave the whole-set 1.14.1 outcome unmet. The Purpose guard `sourceSha256` for `openspec-runtime-integration` is stale (`441ab0b8…` → `adef996c…`; Purpose region unchanged). The recorded overlap model (`source-drift.json`) listed only 8 operations in 2 owners and missed the change's ADDED operations in 5 more. Tasks 1.1/2.x would detect the drift only at Execute, which cannot author deltas.
+
+**Finding 2 — narrowing.** The rule governs repeated names inside one requirement and runtime-required pre-archive multiplicity, per host check 4. Intentional identical witness copies across requirements are outside it. No payload change. A waiver (B) is unnecessary. Moving scenarios instead of copying (C) is rejected: it would re-author placement across all 23 owners and create a large new derived-scenario review without a current correctness need. The owner may revisit it as separate strategic refactoring.
+
+**Finding 3 — blocking reason.** Split requirements must be readable alone. “This requirement”, “this rule” and dangling demonstratives now narrow or lose the scope of definitions and limits (for example entry 1204 detaches a bare-assertion limit from its comparison duty), which is the separated-limit defect the approved method prohibits.
+
+**Rejected / deferred reasons.** Entry 1433 is an archived bootstrap requirement whose “The observed real bootstrap scenario SHALL also show…” is faithful enough; an added prefix would be a new edit with no correctness gain. Compound grouping follows the source-order hosting the owner approved; improving behavioral contracts is the strategic work the proposal already defers. Per-owner tasks localize failures and are executable; collapsing them saves little.
+
+### Accepted correction realization for Change Update
+
+Source: external Stage 1 packet at `f931595`, as accepted or narrowed above. This section is the execution source; the packet itself was not published.
+
+**C1 — Refresh to accepted source (Finding 1).**
+
+1. After exact owner confirmation, merge accepted `origin/main` `f8cb1762983ce90747d71782f972a0201fffd486` into this branch. Preserve `f931595` and every earlier checkpoint. Stop on any conflict.
+2. `specs/agent-action-runtime/spec.md` and `specs/governance-action-qualification/spec.md`: delete the MODIFIED blocks, and every ADDED requirement split from them, for the four removed headers (“Local target coverage and truthful branch placement”, “Compact representative target placement”, “Target evidence is available through pure on-demand observation”, “Target acquisition is concise and branch-aware”). Re-split the four changed requirements (“CLI input recovery is useful and effect-qualified”, “Every failure states its fix”, “CLI-derived target kind retains independent qualification”, “Governance qualification uses ordered proof gates”) from their current accepted text. Split the six new overlong requirements from host check 2.
+3. `specs/governed-work`, `specs/improvement-reporting`, `specs/roadmap-development`: add MODIFIED + ADDED splits for the three new overlong requirements from host check 2. Leave “New change admission consumes the shared duplication prerequisite” and “Bootstrap success is separate from remote duplicate clearance” untouched (under the limit).
+4. Use the approved behavior-unit method unchanged, including C3's added repair rule.
+5. Update `planning-support/behavior-map.json`: `sourceCheckpoint`, owner `sourceBlobSha256` / `deltaSha256`, entries and summary counts. Counts come from the validator inventory, not estimates.
+6. Update `planning-support/purpose-body-patches.json` `sourceSha256` for `openspec-runtime-integration`.
+7. Replace `planning-support/source-drift.json` `incomingOverlap` with the complete operation inventory (including ADDED) and record that the change is accepted and incorporated.
+8. Update the counts in `proposal.md`, `design.md`, `planning-support/realization-progress.md` and `tasks.md` task 8.1.
+
+Preserved: the 16 owners unchanged on `main` and their map entries (subject to identity check), the method and every owner approval, all 19 keyword normalizations (`governed-work` drift is one addition only), both Purpose exceptions and the historical deferral (waived, not passed), and the exclusions.
+
+**C2 — Record the repeated-name interpretation (Finding 2).** Add to `design.md` Conversion method: “Witness copies repeat an original scenario name and body across requirements by design. The accepted Plan Review repeated-name rule governs repetition inside one requirement and runtime-required pre-archive multiplicity, per its originating change `repair-governed-git-continuation-and-recovery`; the payload has no repeat inside any requirement.” Add to `design.md` Risks: “Witness copies duplicate original scenario bodies across requirements → a later change that modifies an original scenario must locate and reconcile its copies by searching the owner for the scenario name.”
+
+**C3 — Repair cross-requirement references (Finding 3).** Add to `design.md` Conversion method step 3: “A demonstrative, self-scope reference or relative position (‘this requirement’, ‘this rule’, ‘those facts’, ‘that result’, ‘below’) whose referent now sits in another requirement is replaced with the exact source referent or the quoted requirement header and recorded as `antecedent-repair`. Verbatim pre-existing references to the originating historical change stay unchanged.” Apply it exhaustively to every ADDED and MODIFIED description, not only the heuristic list. Behavior-map entry indices below refer to `f931595`.
+
+- **Rule-inclusion definitions** (entries 44, 65, 99 in `agent-action-runtime`; 810, 818, 1089, 1102, 1115, 1119, 1122, 1134 in `governed-work`): replace “this requirement” with the quoted headers of the requirements whose text actually mentions rule delivery or inclusion (for entry 44: “Ordinary healthy confirmation uses one actual invocation” and “Establish rules and healthy continuation need no extra retrieval”). Where the result exceeds 500 characters, split into (a) “Rule inclusion in “X” and “Y” SHALL mean complete effective instructions (qualified loaded kernel plus one initial dynamic delivery, or qualified initial/manual self-contained serving).” and (b) “For that rule inclusion, omission SHALL follow governance-action-qualification's “Dynamic rule omission requires matching actual loaded context”; composition/parity SHALL follow agent-action-runtime's “Generated stable rules preserve complete effective instructions”. Other procedure, fact, fragment and permission obligations remain.” Each gets a minimal derived scenario. If the covered requirements cannot be determined from source, stop and return an owner decision.
+- **Entry 1204** (`improvement-reporting`): “A bare assertion that the procedure ran or that the proposal is minimal SHALL NOT satisfy Improvement Capture's minimum-sufficiency comparison. When review, feedback, or evidence materially expands the proposed outcome, recommendation, proof, risk, operational burden, maintenance, or intended packet effects, Improvement Capture SHALL reapply and show the affected comparison before asking for approval.”
+- **Entry 339** (`change-initiation`): “Before requesting protected confirmation, initiation SHALL emit a brief reviewable result. The result SHALL identify the credible outcome and plan baselines, material differences, work removed or routed, and concrete reasons for retained complexity. It MAY omit categories with no material result. A bare assertion that the procedure ran or that the plan is minimal SHALL NOT satisfy initiation's objective, outcome and plan comparison.”
+- **Entry 707** (`governed-review`): “Preflight SHALL verify the returned mutation facts against Git, durable records, and the review baseline and classify the return as bounded, effectively new, or unbounded before selecting Stage 1. It SHALL review every changed surface and repeat earlier proof only when the change alters evidence or assumptions that proof relied on. Merely recording an already-decided disposition SHALL NOT reopen the reviewed claim.”
+- **Entry 770** (`governed-review`): “Planning-target review SHALL apply applicable Documentation requirements to the actual planning artifacts that already exist, and Planning's owner-readable contract where they carry protected planning meaning. Neither the prospective documentation assessment nor the actual-artifact assessment SHALL be treated as proof of the other.”
+- **Entry 1183** (`improvement-reporting`): “The workflow SHALL stop when the repository-owned canonical Kit source identity is missing, stale, conflicting, or does not resolve exactly to the named repository. The canonical Kit destination rule SHALL apply equally when the observation originates in a consuming project or in the canonical Kit repository.”
+- **Entry 1511** (`toolkit-installation`): “A narrow shared guard and runtime source/metadata are permitted, but no installed dependency tree, application dependency, self-update, generated-command rewrite or machine-wide default store SHALL be included. Older kits MAY retain their separately administered global 1.8.0 route; the legacy scenario names under “Runtime admission uses the accepted exact global prerequisite” remain for compatibility.”
+- **Confirm the exact source referent, then repair:** 86 (“adjacent to those actions”), 275 (“support those claims”), 1015 (“use that result”, “reference this rule”), 1493 (“those exact authorized reviewed packet effects”), 274 (“this section”).
+- **Heuristic candidates to check:** 121, 263, 351, 363, 387, 412, 457, 595, 749, 752, 812, 924, 946, 970, 997, 1101, 1165, 1267, 1399, 1414, 1445, 1469, 1512. Entries 185 and 1007 (“this change”) are verbatim historical wording: do not edit.
+
+**C4 — Edit and witness fidelity (Finding 4).**
+
+- **Entry 180** (`change-completion`, `compression`; record removal of “existing” and “ordinary”): “When the reviewed plan identifies duplicate accepted scenarios that OpenSpec 1.8 requires a pre-archive `MODIFIED` delta to preserve, Change Complete MAY apply the plan's exact post-synchronization normalization before final validation. The normalization SHALL remove only those duplicates, keep each intended requirement and scenario once, and pass strict validation and direct semantic inventory comparison; it SHALL NOT authorize unplanned accepted-spec edits or bypass delta applicability.” (493 characters)
+- **Entry 847** (`governed-work`, reclassify as `compression`; record removal of “detailed”): “Every delivered skill SHALL keep an early `Required context` section naming root instructions, conditional Governance loading, target-specific artifacts, and the current packet that must always be established. It SHALL follow with `Consult when applicable`, retaining exact anchored standard sections and installed upstream workflows with the trigger for each. These references SHALL remain visible near the procedure rather than in a detached appendix; shared procedure SHALL stay in the standards.” (499 characters)
+- Record the 16 line-wrap hyphen joins (for example `owner- response` → `owner-response`) with a `wrap-join` edit class instead of `verbatim`.
+- Rename entry 1543's header (`toolkit-upgrade`) to “Local preparation needs no foreign shell and keeps no unsupported routes”.
+- Run a witness-relevance pass over ADDED requirements, starting with those whose description and witness share little vocabulary (known: 1122, 674, 53). Where no original scenario exercises the requirement, use a minimal derived scenario.
+
+**C5 — Records and readiness (Finding 5).** Rewrite `design.md` § Current realization and readiness to state the base, the reviewed predecessors (`a9a5a6cd`, `8e05132a`, `7ad3d59f`, `f931595a`), the refreshed source checkpoint, current counts and that the plan awaits Plan Review. Regenerate `planning-support/behavior-rehearsal.json` without the stale keyword-normalization limit. Replace `planning-support/realization-progress.md` § Remaining with the recorded shared readiness result: artifacts inspected, delta applicability, task coherence, and `ready` or the failure route.
+
+**C6 — Purpose wording (Finding 6).** `planning-support/purpose-body-patches.json`, `openspec-runtime-integration` `replacementPurposeRegion`: “Define OSGK's accepted OpenSpec runtime qualification, structured preflight, generated-skill integration and supported agent invocation contracts, including project-selected shared runtimes (1.8.0 for real projects in this release) and the retained legacy global route for older kits.\n”. The `governed-review` draft is unchanged. Both remain under the existing completion-time Purpose exception (waived, not passed).
+
+**C7 — Purpose guard.** Add to each Purpose patch entry the expected post-archive, pre-Purpose SHA-256 from the refreshed rehearsal, and state in `design.md` § Completion that Completion verifies it before the body-only write.
+
+### Minimum sufficiency, evidence and roadmap
+
+- **Baseline:** the approved outcome (one meaning-preserving whole-set migration, strict 1.14.1, operational 1.8.0) is unchanged.
+- **Material difference:** the payload is refreshed to current accepted source, and textual repairs restore scope that splitting narrowed. No new capability, gate, tool or framework is added.
+- **Work removed or routed:** waiver option B and scenario-move option C rejected; grouping refactoring deferred; task collapse and the 1433 prefix rejected.
+- **Retained complexity:** whole-set rehearsal and both-runtime strict validation remain necessary, because textual edits and source refresh invalidate the prior projection.
+- **Evidence labels:** AE1 source identities must be re-recorded for `f8cb1762`. AE2's early probe and Purpose drafts remain valid observations (Purpose text revised by C6). AE3's whole-set rehearsal is invalidated and must be rerun after correction. AE4 and Human Acceptance 1 are unchanged later obligations. Nothing is recorded as passed.
+- **Preserved proof:** the semantic review of all 19 keyword normalizations, 14 of 15 compressions, 59 of 61 derived scenarios and the sampled witnesses, plus the structural reproduction for the 16 unaffected owners.
+- **Roadmap impact:** no roadmap change. Item 2's outcome, sequence and boundaries are unchanged.
+- **Next review:** after Update, bounded Plan Review over the 7 refreshed owners and every C3/C4 edited destination; effectively new if the refresh materially changes owner structure.
+
+### Checkpoint
+
+Entry: human manual external-return receipt; source mutation owner Change Initiate; reviewed identity `f931595` (published, substantively reviewed: immutable). Selected action: one local terminal record successor containing only this file, prefix `initiate:`, message `initiate: record behavior-unit plan review`. No amend, no push. The correction packet above awaits exact owner confirmation; plan stability and execution authority are not established.
