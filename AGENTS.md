@@ -31,6 +31,17 @@ Orient before acting:
   kit guidance, OpenSpec changes, and roadmaps, read
   `docs/README.md`.
 
+## Windows hosts
+
+Two Windows hosts are available for cross-platform operations, development and
+testing, each through its own MCP server:
+
+- `rdp`: Windows Server 2016 (RDP host)
+- `work-laptop`: Windows 11 (work laptop; may be asleep or offline)
+
+Code and history stay on Linux; stage files through
+`~/.cache/paseo-windows/<server>/in` and `/out`.
+
 ## Repository publication policy
 
 Policy: balanced
