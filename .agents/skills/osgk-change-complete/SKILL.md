@@ -1,6 +1,6 @@
 ---
 name: osgk-change-complete
-description: Guard, synchronize, archive, and apply only the authorized roadmap effects for one reviewed and explicitly accepted OpenSpec change.
+description: Guard, synchronize, archive and integrate one reviewed accepted change; reconcile strategy separately.
 ---
 
 # Complete a change
@@ -62,8 +62,8 @@ not load it merely because it is listed.
 
 - The testing standard's [evidence completion rules](../../../.openspec-kit/standards/testing-and-evidence.md#observable-evidence-and-completion):
   terminal Automated Evidence and explicit Human Acceptance.
-- The roadmap standard's [lifecycle progression rules](../../../.openspec-kit/standards/roadmaps.md#move-from-an-item-to-a-change):
-  exact successor or final-objective roadmap effect.
+- The roadmap standard's [one-time completion reconciliation](../../../.openspec-kit/standards/roadmaps.md#reconcile-completion-once):
+  separate no-op, material, pending or final-objective input; no roadmap writes.
 - The documentation standard's [current-document rules](../../../.openspec-kit/standards/documentation.md#keep-documentation-complete-accurate-and-current)
   and the map's [project locations](../../../.openspec-kit/standards/documentation-map.md#project-owned-documentation):
   archive-link and durable documentation integrity.
@@ -98,8 +98,8 @@ the [Paseo archive boundary](../../../.openspec-kit/standards/harness-workspaces
   acceptance label has a valid terminal result; the applicable isolated or
   bounded review passes; blocking
   items are resolved and re-reviewed; owner acceptance is current; dependencies
-  are closed; Git state is safe; sync, archive, roadmap, link, and checkpoint
-  paths and authority are exact. Operations also resolves accepted checkpoint
+  are closed; Git state is safe; sync, archive, link, and checkpoint
+  paths and authority are exact; no roadmap effects are included. Operations also resolves accepted checkpoint
   **A**, proposed completion descendant **C**, qualified target **T**, intended
   no-fast-forward merge **M**, repository policy, and exact integration and
   cleanup authority before any completion mutation.
@@ -138,7 +138,7 @@ with these exact values:
 - **Authorized workflow:** `<confirmed entry; GOVERNED only>`
 - **Authority evidence:** `<frame provenance when GOVERNED; exact completion instruction and Human Acceptance>`
 - **Current workflow / gate:** osgk-change-complete / accepted delivery at completion guard
-- **Approved scope:** `<exact sync, archive, roadmap, link, evidence, checkpoint, integration, and cleanup paths/effects>`
+- **Approved scope:** `<exact sync, archive, link, evidence, checkpoint, integration and cleanup paths/effects; no roadmap writes>`
 - **Branch:** `<actual qualified branch>`
 - **Checkpoint / commit:** `<trusted accepted-delivery base and current status>`
 
@@ -155,8 +155,10 @@ with these exact values:
    direct comparison when a warning, changed runtime contract, planned
    retirement, or unresolved applicability fact prevents reliance on the
    structured inventory and strict validation.
-2. Apply the roadmap standard to pre-resolve the exact non-final successor
-   effect or final-objective archive effect without starting successor work.
+2. Apply Operations' historical-roadmap prospective-tree guard before archive
+   whenever the unsafe integration condition is knowable. Qualify permitted
+   preservation-or-stop with actual target T and proposed completion lineage;
+   no roadmap phase write or objective archive belongs in C.
 3. Inventory every supported Markdown link and image destination in the active
    change. Classify fragment-only and external links as unchanged; resolve
    repository-relative internal and outbound targets for their archived source
@@ -185,19 +187,27 @@ with these exact values:
    removal, rename, migration, or retirement and verify the active change now
    has no working copy and is present only at the reported archive path. A
    successful result that carries warnings requires this state verification
-   but blocks all link and roadmap effects until every warning is dispositioned.
+   but blocks link effects until every warning is dispositioned; no roadmap write
+   is a completion effect.
    Then apply only precomputed
    archived link rewrites and verify the inventory from archived locations.
    On a structured warning or blocked/error result, record the exact result and
    rerun command, preserve the reported active/archive/spec state, and stop.
    Never parse an interactive prompt, retry with broader flags, or begin link
    or roadmap mutation after a failed or rolled-back transaction.
-7. Apply only the pre-resolved roadmap effect: mark a non-final item Done and
-   promote or preserve its one eligible successor, or, for a genuinely
-   realized final objective, invoke the roadmap standard's complete
-   intact-collection archive procedure for the one prequalified roadmap
-   folder. Do not assemble or broaden the archive set here.
-8. Record every actual archive, specification, roadmap, link, and validation
+7. Make no roadmap status/command/link/successor write and no objective archive.
+   At or after accepted completed delivery, consult latest verified published
+   strategy once under Roadmaps' reconciliation rule. Record no-op if no material
+   difference is warranted (a stale ordinary status is not material). Otherwise
+   return accepted result/evidence, current roadmap/default checkpoint, exact
+   priority/sequence/dependency/boundary/objective difference, proposed scope
+   and placement/publication limits to separately qualified Roadmap Develop.
+   Its owner decides strategy/archive; a final outcome is evidence, not authority.
+   Pending reconciliation does not invalidate accepted change truth. Keep this
+   output separate from the completion write set and forbidden second
+   change-specific post-merge evidence/publication; no pending input forces a
+   repair before otherwise safe completion.
+8. Record every actual archive, specification, link, and validation
    result and limitation in `evidence.md` at its current active or archived path.
 9. Before archive and again before integration, inspect exact incoming links and
    executable dependencies to the retiring active-change path. Precompute only
@@ -209,7 +219,11 @@ with these exact values:
 11. Immediately re-invoke Operations' integration guards. Re-read target **T**,
     repository policy, effective GitHub integration report when applicable,
     authority, overlap, cleanliness, active workspaces, and Git-operation
-    state. On a permitted direct route, create no-fast-forward merge **M** with
+    state and actual prospective roadmap tree. Strategy-only drift is not a
+    completion veto; genuine change-owned dependency, requirement, compatibility,
+    effect, evidence or accepted-result drift requalifies only affected truth
+    while preserving A and unfinished lineage. Apply the explicit preservation
+    route or required-PR stop before effect. On a permitted direct route, create no-fast-forward merge **M** with
     first parent **T** and second parent **C**. On a required-PR route, require
     separate PR and merge authority, publish **C**, use an allowed merge commit,
     and verify the host-created **M** has those exact parents. Stop on an
@@ -236,7 +250,7 @@ with these exact values:
 ## Permitted writes
 
 - Write only the exact accepted-spec sync, selected change archive, precomputed
-  archive-link, authorized roadmap, evidence, validation-support, checkpoint,
+  archive-link, evidence, validation-support, checkpoint,
   integration, and cleanup paths or effects. Retaining a Paseo workspace is the
   completion default; its later archival is a separately directed operation,
   not implied cleanup.
@@ -261,13 +275,13 @@ with these exact values:
   unqualified effects.
 
 Report every completed and incomplete mutation, current accepted-spec and
-archive paths, roadmap and link state, validation result, and bounded recovery
+archive paths, link state, separate strategy-reconciliation output, validation result and bounded recovery
 authority needed.
 
 ## Validation and evidence
 
 - Verify every proposal evidence and acceptance label, delta, accepted
-  capability, archived artifact, link, roadmap effect, and limitation.
+  capability, archived artifact, link, separate reconciliation input and limitation.
 - Run strict OpenSpec validation, focused documentation and roadmap checks,
   inspect the complete completion-owned diff, and run `git diff --check`.
 - Record `not applicable` with a reason and `waived` with the exact owner
