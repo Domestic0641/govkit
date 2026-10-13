@@ -303,7 +303,7 @@ with these exact values:
 ## Create the OpenSpec plan
 
 1. For a new target, first apply the shared
-   [creation duplication procedure](../../../.openspec-kit/standards/governed-routing.md#check-duplication-before-creating-a-target)
+   [creation duplication procedure](../../../.openspec-kit/standards/operations-and-handoffs.md#check-duplication-before-creating-a-target)
    for the exact change identity and qualified owning repository. Obtain complete
    applicable evidence before branch/worktree provisioning or scaffold effects;
    stop new creation on collision, changed or incomplete evidence. This check

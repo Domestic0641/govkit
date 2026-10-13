@@ -388,3 +388,16 @@ not a review-only editorial move. The owner approved this exact split. Route the
 Change Update and Plan Review, then a bounded Execute correction and return here.
 HA2 stays accepted; HA1 and Change Complete remain pending. No roadmap-layer
 effect is proposed.
+
+## Approved ownership correction — bounded Plan Review and Execute return
+
+The owner approved the exact split above. Change Update corrected the design
+and task owner at `c7ce40de`; strict OpenSpec validation passed. Bounded Plan
+Review found the correction coherent with the seven unchanged delta contracts:
+Governance retains admission/authority meaning while Operations owns the
+creation-observation steps and actor routes. The prior behavioral tests and
+HA2 acceptance remain applicable because no scanner or lifecycle behavior
+changed. The approved execution scope was the two standards, the three
+creating-skill links, the OpenSpec integration and owner guides, and the
+documentation map. The correction returned to Change Review for this record;
+HA1 remains open and no completion or rollout is claimed.

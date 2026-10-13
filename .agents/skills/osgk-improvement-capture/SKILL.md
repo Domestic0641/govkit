@@ -206,7 +206,7 @@ The review creates no phase, separate artifact, lifecycle scope, or authority.
 ## 8. Write and verify the approved packet
 
 - For a new canonical improvement identity, apply the shared
-  [creation duplication procedure](../../../.openspec-kit/standards/governed-routing.md#check-duplication-before-creating-a-target)
+  [creation duplication procedure](../../../.openspec-kit/standards/operations-and-handoffs.md#check-duplication-before-creating-a-target)
   in the qualified owning repository before any new intake branch/worktree or
   packet write. Existing enhancements do not acquire this creation dependency;
   their existing exact-intake and expected-head checks remain required. Preserve
@@ -272,7 +272,7 @@ The review creates no phase, separate artifact, lifecycle scope, or authority.
 ## 11. Use the separate Governance Kit draft-PR gate
 
 For a GitHub-only new identity, qualify the shared
-[API creation observation](../../../.openspec-kit/standards/governed-routing.md#github-only-improvement-capture-route)
+[API creation observation](../../../.openspec-kit/standards/operations-and-handoffs.md#github-only-improvement-capture-route)
 before the first preparatory Git object. Recheck retained evidence's applicable
 membership/head dependencies at this boundary. The shared remote sequence owns
 all subsequent effects; a scanner result cannot authorize them.

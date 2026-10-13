@@ -260,7 +260,7 @@ or an unrelated full catalog.
 ## Creating a target needs a separate GitHub check
 
 Before creating a new change, improvement or roadmap identity, the agent follows
-[the shared creation procedure](../standards/governed-routing.md#check-duplication-before-creating-a-target).
+[the shared creation procedure](../standards/operations-and-handoffs.md#check-duplication-before-creating-a-target).
 A complete observation covers the default branch, live branches and open unmerged
 PR heads, including drafts. An exact active, archived or branch/PR match stops
 creation for your reuse or disposition decision; it is not automatically checked

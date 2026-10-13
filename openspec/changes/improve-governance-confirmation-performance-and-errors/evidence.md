@@ -1074,3 +1074,16 @@ after an aborted check, and the retained root was not deleted under the
 owner's locked-directory cleanup waiver. The unrelated partial `9ede` root
 and its lock remain untouched. This proof used the prior verified disposable
 consumer and made no production, GitHub or roadmap effect.
+
+## Creation procedure ownership correction
+
+The approved document-owner correction moved the five-step duplicate
+observation and checkout/GitHub-only Capture routes from `governed-routing.md`
+to `operations-and-handoffs.md`. Governance retains a short admission rule.
+The three creating skills, OpenSpec integration guide, user guide and
+documentation map point to the new canonical owner. No scanner source or
+contract delta changed. Strict OpenSpec validation passed; all affected
+creation-procedure links resolved; `git diff --check` passed; the two
+`distribution-boundary` tests passed. Prior creation-adapter and Windows/Linux
+behavioral evidence remains scoped as originally recorded; no new host or
+model run was performed for this documentation move.

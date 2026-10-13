@@ -128,70 +128,10 @@ Repository target existence, archive conflicts, source coverage and current entr
 
 ## Check duplication before creating a target
 
-Apply this procedure only when creating a new canonical change, improvement or
-roadmap identity. An existing target's qualification, continuation or preflight
-has no creation-scan dependency and may proceed offline. A clean scan is evidence,
-not permission to create, adopt, resurrect, check out or publish anything.
-
-1. Resolve the exact target kind, date-free identity and owning GitHub repository
-   under the receiving workflow's authority. Qualify the repository against its
-   trusted remote/owner sources; a branch name or supplied packet cannot choose it.
-2. Before the first new branch, worktree, scaffold, collection write or
-   preparatory remote Git object, obtain one bounded read-only observation of the
-   default branch, all accessible live branch heads and every open unmerged PR
-   head, including drafts and necessary fork heads. Exhaust pagination and pin
-   content reads to immutable object IDs. Inspect canonical active and archive
-   marker paths for the same kind/identity; improvement identity is unique across
-   bug and feature classes. Equal immutable objects may share a content read.
-   Default-index code search or fetched local refs alone cannot establish this
-   coverage. Inaccessible necessary sources, truncated trees, incomplete pages,
-   authentication/rate limits or uncertain identity stop new-target creation.
-3. Present exact active, archived, canonical-branch or PR matches and their source
-   revisions. Stop duplicate creation pending an informed owner reuse/checkout or
-   disposition decision; do not silently resurrect an archived identity. Report
-   materially similar differently named opportunities for owner judgment when
-   observed; do not invent a semantic similarity classifier.
-4. Bind the observation to repository, kind/identity, default branch, live branch
-   membership and object IDs, PR membership/state/draft/head IDs and complete
-   content coverage/result. An observation obtained directly for the impending
-   creation decision may suffice. Before using earlier evidence, recheck its
-   mutable dependencies. Changed or unverified dependencies invalidate dependent
-   clearance; obtain and assess a fresh bounded observation or stop. Time alone
-   is not freshness. This check detects observed duplication, not an atomic
-   reservation or global uniqueness guarantee.
-5. With complete applicable coverage and no demonstrated duplicate, continue the
-   receiving workflow's independent authority, placement, source and write gates.
-   Keep local and remote evidence separately attributable in the owning record.
-   The scanner creates no lifecycle decision, standing network dependency or
-   permission. Do not poll, fetch, move refs or check out a remote-only match.
-
-### Qualified checkout route
-
-Use the repository-root read-only front door after qualifying read access:
-
-```sh
-./osgk target-creation-check --repository OWNER/REPO --kind change --identity proposed-slug --json
-```
-
-Use `improvement` or `roadmap` for the other kinds. Windows uses `osgk.cmd`.
-The command uses normal `gh api` authentication against GitHub, with no credential
-copying. It returns `clear`, `collision`, `changed` or `incomplete` and finite
-coverage limits. Only `clear` is eligible evidence; every other result stops
-creation. The complete JSON retains revisions, sources, collisions and limits.
-
-For a retained observation, add `--previous <trusted-observation.json>`. This
-performs a fresh bounded scan and compares membership/revisions with that exact
-prior result. `changed` invalidates earlier clearance; assess the new evidence
-before any creation effect. A self-consistent JSON file is not authentic owner
-approval or trusted evidence by itself. Never treat a saved timestamp as a lease.
-
-### GitHub-only Improvement Capture route
-
-An explicitly authorized GitHub-only Capture actor uses its supported read-only
-API/connector to obtain the same evidence and dependency checks in steps 1–5.
-It need not run a VPS command. Follow GitHub's repository, paginated branch/PR,
-Git commit and tree APIs with the same immutable revisions, complete coverage,
-finite limits and privacy-safe outcomes. If its connector cannot establish the
-necessary scope, stop before preparatory Git objects or ref creation. The
-separate capture and remote Direction gates remain mandatory. This route grants
-no general remote actor or publication authority.
+Creating a new canonical change, improvement or roadmap identity requires a
+qualified read-only duplicate observation before its first creation effect.
+Existing-target work has no standing online scan dependency. A clear
+observation supplies evidence only; it grants no creation, adoption, checkout,
+resurrection or publication authority. Follow the
+[creation observation procedure](operations-and-handoffs.md#check-duplication-before-creating-a-target)
+for scope, freshness, collision stops and the supported actor routes.

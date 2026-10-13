@@ -160,7 +160,7 @@ with exact values:
 ## Authoring procedure
 
 For a new roadmap collection identity, apply the shared
-[creation duplication procedure](../../../.openspec-kit/standards/governed-routing.md#check-duplication-before-creating-a-target)
+[creation duplication procedure](../../../.openspec-kit/standards/operations-and-handoffs.md#check-duplication-before-creating-a-target)
 before creating any default-derived roadmap-only branch/workspace or collection.
 Resolve the exact identity and owning repository first; provision only after
 complete applicable evidence and separate receiving-workflow authority/placement
