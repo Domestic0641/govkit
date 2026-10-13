@@ -851,3 +851,61 @@ passed 95/95 after the source correction, including the new unborn-branch
 case; strict OpenSpec validation and `git diff --check` passed. These checks
 support local behavior and source safety, not Windows latency or native Paseo
 actor startup.
+
+## Exact-path saved-trust native Paseo observation
+
+The owner then approved saved project trust for one disposable RDP fixture,
+superseding the prior session-only restriction for that exact test. Pi's
+project-trust mechanism stores a canonical-path decision for later processes;
+the installed Paseo 0.11.2 launch still did not expose `--approve`. The VPS
+transferred a Git bundle from exact checkpoint
+`5bc3c526db6bbcd61f5b1c732d80a211ca90ef20` (SHA-256
+`dcb76065c283211b2e7cb936540c94ac4f736df1edfbbe2f96f3d989b3fcdbcf`).
+The RDP worker verified it, built one recognized disposable consumer with 129
+managed hashes and a synthetic `verification-target`, and observed extension
+implementation SHA-256
+`5fc17a7d0557964dfe0e0df38ebf4f3144cd3507b3d9ae82c97361352a2b67db`.
+The fixture had no origin and omitted OpenSpec integration. Using Pi 0.99.1's
+exported `ProjectTrustStore.set(cwd,true)`, the worker saved only the exact
+fixture cwd; there had been no exact or applicable parent decision. A fresh
+process resolved that cwd as trusted and an unrelated sibling as undecided.
+
+Normal Paseo actor `d32cef84-2b8d-47b6-974e-31fdbbcb7f88`, launched in that
+fixture with Pi `openai-codex/gpt-6.1-sol` low, loaded the matching candidate
+extension. The synthetic GOVERNED establishment was semantically validated,
+placement matched, and its OSGK native record matched the actual Paseo Pi
+session and tool-call identity. This replaces the earlier claim that the
+installed host could not load a candidate through any supported normal
+Paseo path. It does not yet prove every planned continuation behavior.
+
+The actor's invalid-flag control exposed a new bounded action-mechanics bug.
+`./osgk governance.confirm-frame --invalid-native-qualification-control`
+was an unsupported nested action operation. `dispatchAction` wrote a private
+attempt before rejecting it, but the thrown syntax error lacked
+`inputRejectedBeforeServing`; the CLI wrote no completion. The wrapper
+correctly treated the orphan attempt as uncertain, reporting phase
+`completion`, cause `completion-missing`, attempt present and completion
+absent, with no native action record for that tool call. The actor stopped
+without reset, replay or an uncertain-effect control. No production effect
+occurred. Original stdout/stderr was not retained separately in the native
+session result; this explanation uses the finite diagnostic and source.
+
+The bounded source correction marks only pre-handler unsupported operations
+and non-establishment option parsing failures as positively rejected before
+semantic serving. It preserves the obsolete-operation error code and gives
+supported help, allowing the wrapper's finite parser-refusal path to write
+completion. Semantic/serving errors remain unmarked. A focused no-model
+native continuity case for the exact failed command, obsolete operation and
+unsupported retrieval option passed; the affected runtime/platform suites
+passed 95/95. This successor source has not been run by a normal Paseo actor,
+so harmless-refusal recovery on the corrected source and the uncertain-effect
+stop remain unqualified.
+
+After the actor became idle, the worker removed only the exact saved trust
+decision via Pi's exported store API. A fresh process confirmed both the
+fixture and sibling undecided. A first cleanup helper stopped before deletion
+because it formed an invalid junction path. The worker then unlinked the two
+actual fixture dependency junctions individually, verified installed Pi
+0.99.1 and TypeBox 1.3.27 intact with no matching processes, and attempted
+one exact-root deletion. Windows reported the directory was not empty, so
+cleanup remains incomplete; no retry or older-root access occurred.

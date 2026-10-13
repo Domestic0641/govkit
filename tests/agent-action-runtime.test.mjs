@@ -1542,6 +1542,14 @@ test('inspection namespace help and parser refusals preserve otherwise qualified
   else {assert.ok(result.error);assert.match(result.error.message,/rejected before semantic serving/);assert.match(result.error.message,/actions --help/);}
   const next=await h.call();assert.ifError(next.error);assert.equal(next.record.action,'governance.continue-frame');
  }
+ for(const command of ['./osgk governance.confirm-frame --invalid-native-qualification-control','./osgk governance.confirm-frame reset','./osgk governance.confirm-frame retrieve --unsupported']) {
+  const result=await continuityCommand(h,command);
+  assert.equal(result.actions.length,0);
+  assert.ok(result.error);
+  assert.match(result.error.message,/rejected before semantic serving/);
+  assert.match(result.error.message,/governance\.confirm-frame --help/);
+  const next=await h.call();assert.ifError(next.error);assert.equal(next.record.action,'governance.continue-frame');
+ }
 });
 
 

@@ -3,9 +3,10 @@
 The delivery retains its measured speed and direct-Pi behavior results.
 The testing-guide and native cleanup defects were corrected at `3346c933`.
 A later bounded Git-call correction passed local tests, but its extra Windows
-speed benefit remains unmeasured. Review is not acceptance-ready: the
-installed public Paseo path cannot load the candidate with session-only
-trust, so the normal actor remains unqualified.
+speed benefit remains unmeasured. Exact-path saved trust then enabled a normal
+Paseo actor to load the candidate and establish a correlated frame. Its
+invalid-operation control exposed a bounded parser-refusal bug, now corrected
+in source and local tests. Review remains short of full acceptance proof.
 
 ## Preflight and external Stage 1 receipt
 
@@ -202,10 +203,10 @@ normal Paseo startup. Human Acceptance 1–2 are pending. No protected plan or
 roadmap correction is selected, and no production rollout, Change Complete,
 archive or release is authorized by this review.
 
-## Owner-approved route and latency follow-up
+## Owner-approved session-only route and latency follow-up (historical)
 
 The owner approved the bounded native Paseo proof attempt and residual-latency
-investigation. The installed Paseo 0.11.2 public Pi launch options cannot
+investigation under session-only trust. The installed Paseo 0.11.2 public Pi launch options cannot
 provide process-only project trust or an additional candidate extension path;
 Pi 0.99.1 initial RPC startup has no trust UI. The RDP worker did not repeat
 the known unsupported native launch or substitute a direct-Pi child. **CR-01
@@ -241,3 +242,35 @@ performance is sufficient while the extra optimization remains unmeasured on
 Windows. Any change to the accepted supported-route requirement goes through
 Change Update and Plan Review. Human Acceptance 1–2, production rollout,
 completion and archive remain closed.
+
+## Saved-trust native actor and parser-refusal correction
+
+The owner's exact-fixture saved-trust approval superseded the prior
+session-only restriction. A recognized disposable consumer from checkpoint
+`5bc3c526` was trusted only at its canonical cwd through Pi's installed
+`ProjectTrustStore`. A normal Paseo Pi actor loaded the matching candidate
+extension, established the synthetic GOVERNED frame and recorded native
+session/tool-call correlation. **CR-01's earlier startup blocker is resolved
+for this tested exact-path trust route.** The previously failed session-only
+launch and direct-Pi child remain distinct historical observations.
+
+The actor's invalid-operation control found an implementation defect: the
+dispatcher created an attempt, then rejected an unsupported operation without
+marking it as pre-serving input rejection. Its missing completion correctly
+stopped the wrapper as uncertain. Source inspection and the exact-call native
+diagnostic support this classification; no effect or replay was observed.
+The bounded Execute correction marks only dispatcher syntax errors before the
+handler as finite parser refusals, retaining all semantic and uncertain-effect
+stops. Focused continuity and affected suites pass locally. The corrected
+source has not had a second normal Paseo actor run, and the planned native
+uncertain-effect control was not reached. **CR-01 remains open for those
+behavioral observations**, without reopening candidate loading or frame
+correlation already proved on the earlier source.
+
+The saved trust decision was removed and independently rechecked. Fixture
+cleanup was incomplete after one exact-root removal attempt; no global trust
+or older locked root was touched. CR-02 remains unchanged: the original
+comparative speed improvement is supported and the additional Git-call
+reduction has no Windows timing proof. Human Acceptance and completion remain
+closed. This parser correction changes no accepted requirement, roadmap or
+supported-route definition.
