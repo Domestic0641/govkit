@@ -401,3 +401,24 @@ changed. The approved execution scope was the two standards, the three
 creating-skill links, the OpenSpec integration and owner guides, and the
 documentation map. The correction returned to Change Review for this record;
 HA1 remains open and no completion or rollout is claimed.
+
+## Human Acceptance 1 and completion entry
+
+The owner explicitly stated “ha 1 approved. and complete” after the bounded
+Change Review and ownership correction. Record Human Acceptance 1 as
+**accepted** for the reviewed recovery language and native-journey evidence,
+with the original source/correlation/durability limits retained. Human
+Acceptance 2 remains accepted. The owner directed Change Complete; this is
+completion authority, not permission to alter unrelated local work or bypass
+an integration guard.
+
+Completion preflight identified `main` at `bfaba048` matching published
+`origin/main`. Git's three-way merge-tree for `main` and accepted delivery
+`2767cb19` exited zero with result tree `45b6346a`, so no content conflict is
+present. The primary `main` worktree has an unrelated tracked
+`.pi/settings.json` edit that removes the installed Pi package and reformats
+settings. Its ownership and restoration path are unqualified. Preserve it;
+no accepted-spec archive, merge or publication has occurred. The topic
+worktree also retains unrelated untracked `.pi/git/`. Change Complete's
+clean-target integration guard is unresolved pending exact handling of the
+primary worktree edit. No guard is marked waived or passed by acceptance.

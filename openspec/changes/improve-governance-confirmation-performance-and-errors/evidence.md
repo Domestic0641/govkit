@@ -1087,3 +1087,20 @@ creation-procedure links resolved; `git diff --check` passed; the two
 `distribution-boundary` tests passed. Prior creation-adapter and Windows/Linux
 behavioral evidence remains scoped as originally recorded; no new host or
 model run was performed for this documentation move.
+
+## Human Acceptance and completion guard
+
+Human Acceptance 1: **accepted** by the owner’s “ha 1 approved. and complete”
+after the reviewed help/refusal, uncertain-stop and native-journey evidence.
+Human Acceptance 2: **accepted** by the earlier “HA2 passes.” Neither acceptance
+expands the recorded model/native receipt or production rollout claims.
+
+Completion entry: OpenSpec 1.8.0 preflight and `instructions apply` passed;
+all 26 tracked tasks are complete. The qualified repository policy report
+found `main` direct-eligible with merge commits supported; remote `main` and
+local `main` both resolved to `bfaba048`. `git merge-tree --write-tree main
+2767cb19` exited zero and produced `45b6346a`. The primary `main` worktree
+remains dirty at `.pi/settings.json` with an unrelated functional Pi package
+setting change. No archive transaction, accepted-spec sync, roadmap effect,
+merge, push, remote deletion or cleanup was performed. Preserve this exact
+partial state for Change Complete recovery.
