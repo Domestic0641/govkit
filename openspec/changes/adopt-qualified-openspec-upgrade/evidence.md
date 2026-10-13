@@ -356,3 +356,66 @@ A5 is exhausted. Linux now has five fresh proof Pi sessions plus its earlier Cod
 Execution changes only this evidence section, the returned task checkbox, and the exact qualified Plan Review return in `findings.md`. Immutable candidate/source/archive identities and reviewed `9b52b748` are preserved; unrelated `.pi/git/` and ignored `.pi/mcp.json` remain excluded. The result resolves the revised task, not the removed automatic legacy claim. Once 20/20 progress and scoped validation are confirmed, freeze an `execute:` successor and immediately enter source Change Review Preflight. This is first completed source delivery; prior bounded Plan Reviews and disposable smoke handoffs are not a source delivery review baseline. Independent Change Review and Human Acceptance remain pending.
 
 Writing reconciliation (owner/reviewer targets: this result, the qualified findings return, task checkbox and next handoff): simplified the result into containment → actual observations → scope/reuse; separated semantic qualification from false history recording and manual success from removed automatic coverage. Exact commands, hashes, identities, failures, finite authority and exclusions were retained for verification. The task description and prior Plan Review disposition are unchanged; only its supported completion state changed. No writing ambiguity required protected-plan edits.
+
+
+## First completed source delivery — Change Review Preflight
+
+**All 20 tasks are complete; source delivery review has not passed.** Execute handed off automatically at `6db483025c647ffc3c99707ee8a4865267ea48f6`, tree `c7d94095523dc335a435ddcbcca1831667eaf9ae`. Preflight independently rechecked the registered non-primary branch/worktree, actual Paseo cwd, absence of active Git operations, complete schema planning, nested Apply progress 20/20 (`all_done`), exact 1.14.1 preflight and evidence dependencies. Strict source change validation passes 1/1; strict accepted-spec validation passes 23/23. Unrelated `.pi/git/` remains excluded; ignored `.pi/mcp.json` and all preserved specification/exclusion hashes remain unchanged.
+
+### Frozen scope and preserved claims
+
+Review-entry provenance is **automatic** from the exact Execute result, not repository state. There is **no prior independently reviewed source delivery baseline**. Earlier bounded plan reviews and the two disposable lifecycle handoffs are different review targets. The implementation comparison begins at reviewed plan `dce0a5d80f37b73d7cdf9e68d2bfe05758c3e0bf`; controlling meaning includes the later approved corrections through `9b52b748`. This is full first-delivery review, not merely review of the final three record/task paths. Exact cumulative paths are recoverable from the immutable comparison below:
+
+```text
+M	.agents/skills/openspec-apply-change/SKILL.md
+M	.agents/skills/openspec-archive-change/SKILL.md
+M	.agents/skills/openspec-continue-change/SKILL.md
+M	.agents/skills/openspec-explore/SKILL.md
+M	.agents/skills/openspec-ff-change/SKILL.md
+M	.agents/skills/openspec-new-change/SKILL.md
+M	.agents/skills/openspec-propose/SKILL.md
+M	.agents/skills/openspec-sync-specs/SKILL.md
+M	.agents/skills/openspec-update-change/SKILL.md
+M	.agents/skills/openspec-verify-change/SKILL.md
+M	.openspec-kit/README.md
+M	.openspec-kit/bin/osgk-updater.mjs
+M	.openspec-kit/config/openspec-compatibility.json
+A	.openspec-kit/config/openspec-runtimes/1.14.1/descriptor.json
+A	.openspec-kit/config/openspec-runtimes/1.14.1/package-lock.json
+A	.openspec-kit/config/openspec-runtimes/1.14.1/package.json
+M	.openspec-kit/docs/install-or-upgrade.md
+M	.openspec-kit/docs/openspec-integration.md
+M	README.md
+M	docs/toolkit-setup.md
+M	openspec/changes/adopt-qualified-openspec-upgrade/design.md
+A	openspec/changes/adopt-qualified-openspec-upgrade/evidence.md
+M	openspec/changes/adopt-qualified-openspec-upgrade/findings.md
+M	openspec/changes/adopt-qualified-openspec-upgrade/proposal.md
+M	openspec/changes/adopt-qualified-openspec-upgrade/tasks.md
+M	scripts/osgk-release-bundle.mjs
+M	tests/agent-action-runtime.test.mjs
+M	tests/openspec-preflight.test.mjs
+M	tests/osgk-release-bundle.test.mjs
+M	tests/osgk-updater.test.mjs
+```
+
+The actual candidate-to-delivery comparison against immutable `7fc9a9039491fd21cde34f9fd01d76428db6c48b` changes only this change's proposal/design/tasks/findings/evidence; distributed implementation is unchanged. Primary evidence remains indexed by Automated Evidence 1–4 and the later chronological result sections. Reuse the original focused updater/release/runtime results and the SDK-qualified 149 pass, 0 fail, 1 platform skip on their unchanged code/assumptions; do not aggregate overlapping suites. Reuse the immutable candidate install/refusal/generated-discovery and exact Linux/Windows A4 lifecycle observations only for their tested stages. A5 replaces only the old automatic-extension legacy promise with the supported manual-only 1.8.0 result. Earlier failures and the 20-byte authored mistake remain historical; exact smoke is 22 bytes with final LF. A2/A3 GitHub prerequisites are waived, not passed. No general automatic legacy compatibility, independent review, acceptance, completion, archive or publication claim is supported by these execution records.
+
+### Coverage factors and selected review mode
+
+- **Scope:** full first completed runtime adoption: descriptor/pinning, generated workflows, pre-write upgrade refusal, release metadata, user guidance, legacy route and supported-host evidence. All paths/direct effects above are known, but none has a prior source delivery review baseline.
+- **Risk:** downstream accepted-spec compatibility, unchanged-target refusal, preserving older consumers and truthful qualification claims require independent challenge; successful process exits alone are insufficient.
+- **Complexity:** existing runtime resolver/transaction plus one bounded validation guard, no new resolver or production coordination mechanism. Stage 1 must challenge the smallest complete implementation, not accept the author's sufficiency claim.
+- **Uncertainty:** full source correctness/documentation review, independent archive applicability, skipped Windows ACL coverage and Human Acceptance remain unassessed here. Temporary raw host transcripts are indexed with hashes; packet freeze must include directly necessary primary observations without credentials or unrelated history.
+- **Reversibility:** source changes remain local and checkpointed; disposable effects are retained and identified. Published old-kit controls, immutable candidate/archive identities and source defaults must not move.
+- **Invalidated/preserved claims:** the broad current-extension legacy claim is superseded, manual legacy proof is supported within tested conditions, and unchanged new-kit proof remains stage-specific. No unaffected evidence is invalidated merely by later plan records.
+- **Alternatives:** retaining 1.8.0 everywhere, introducing a second resolver, upgrading the old control or backporting production extension compatibility differ materially from the reviewed outcome. Review must assess the delivered minimal implementation and approved manual trade-off without silently selecting an alternative.
+- **Direct provability:** structured runtime/validation/refusal results, exact native command records, task sourcePath/line updates, complete prompt checks and fixture hashes support factual execution claims; independent review and owner acceptance cannot be inferred from them.
+
+Coverage is **new**. Automatic Change Review therefore requires **isolated read-only Stage 1** for the whole delivery. No Stage 1 analysis/result, stable Stage 2 delivery disposition or acceptance readiness is claimed. The controlling approved plan has no `Isolated Stage 1 reviewer` choice, and the owner's A5 approval does not select a reviewer model/reasoning pair. Under the profile standard, ask the owner which exact model and qualified reasoning level to use. Selected/requested/actual reviewer identities remain unavailable; do not infer them from the producer, default or prior sessions. Runtime/trust/authentication, exact model availability and the sanctioned child contract still require validation before dispatch. No reviewer has been launched, no packet has been frozen with an invented configuration, and no extra proof-session allowance is created.
+
+### Record checkpoint and next decision
+
+Preserve relied-upon delivered `6db48302`. Checkpoint only this Preflight result and its matching findings stop as one linked record-only successor with predecessor message `execute: record manual legacy runtime proof`; do not amend delivery or alter tasks/plan/implementation. Review remains at the model-selection gate. The owner question is: **Which model and reasoning level should I use for the isolated Stage 1 review?** Qualified reasoning levels are `low`, `medium`, `high` and `xhigh`. Human Acceptance remains pending until stable source review; no acceptance decision is requested now.
+
+Writing reconciliation: targets were this Preflight, its findings stop and owner question/footer for owner/reviewer use. The rewrite leads with completed tasks versus pending review, groups immutable scope and factor evidence, and replaces setup narration with the one missing decision. Required hashes, baselines, provenance, coverage, exclusions and reduced legacy claim are retained. The exact required selection question is substantially retained to avoid changing its decision; there is no unresolved protected-meaning edit.
