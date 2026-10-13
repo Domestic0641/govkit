@@ -45,3 +45,74 @@ Resume after the owner settles the integration order, then recheck only changed 
 ## Writing reconciliation
 
 The execution result, overlap explanation and owner recommendation were rewritten in this context for the owner and receiving executor. The result now leads with the decision and keeps evidence, limits and resume conditions separate. Exact requirement names, hashes, commands, task labels and authority boundaries were retained for reconstructibility; no unresolved protected wording was guessed. No reusable guide or navigation change is needed for this change-local evidence record.
+
+## Resumed Execute — complete verify-only delivery
+
+### Authority and sequencing
+
+The owner answered “yes proceed with this migration” to the recommendation that this migration land before `offer-paseo-session-handoffs`. The overlap stop above is historical and now resolved by that exact sequencing decision, not by combining payloads. Resume base is `547ef756ab28be11c8fce0eaca2dcfdd49073c2c`. Fresh exact-version preflight and actual Paseo session verification pass at this base. Both overlapping-workspace tips remain as recorded above. The handoff change must reconcile with the migrated accepted owners before its own integration; this record does not authorize effects in that workspace.
+
+### Automated Evidence 1 — supported within checked conditions
+
+All 23 accepted-source and native-delta SHA-256 values still match the reviewed map. The runtime identities and Node remain unchanged. Task 1.3 passes under the owner-approved migration-first order; no concurrent source mutation or evidence-path write was observed. Task 1.4 qualifies reuse rather than rerunning unchanged early proof. Current accepted source, map, native payload, Purpose patches and rehearsal are unchanged from the stable reviewed realization.
+
+### Automated Evidence 2 — reused with explicit limits
+
+The early known-answer archive receipt at `/tmp/osgk-spec-migration-known-target-p1wx7zli/report-archive.json` records actual synchronization of 11 MODIFIED operations and `specsUpdated: true`. Both output files still match `expected-target-sha256.json`. This is actual copied synchronization, not an identity/no-update probe. The earlier insufficient probe and blank-line prediction failures remain failures. Representative waiver/Purpose semantic conclusions are reused from the stable Plan Review and its applicable predecessor evidence; they are not newly inferred from hash equality. The current revised runtime Purpose is separately checked against the accepted contract and final rehearsal. The early probe is native-feasibility evidence only and does not establish whole-set preservation or accepted completion.
+
+### Owner-scoped verification — tasks 2–6
+
+Each owner below passed source/delta identity, mapped description, MODIFIED complete-scenario retention, ADDED header collision, untouched-requirement retention and copied-target identity checks. Descriptions were compared with whitespace normalization; original scenario bodies and unchanged requirement blocks were compared without internal normalization. The reviewed reference/witness/edit judgments in the behavior map and stable Plan Review remain applicable because their sources and destinations are unchanged. Execute does not replace those judgments with a lexical or hash claim.
+
+- `agent-action-runtime`: 148 mapped operations; verified.
+- `change-completion`: 52 mapped operations; verified.
+- `change-execution`: 62 mapped operations; verified.
+- `change-initiation`: 126 mapped operations; verified.
+- `change-review`: 92 mapped operations; verified.
+- `change-update`: 47 mapped operations; verified.
+- `distribution-boundary`: 9 mapped operations; verified.
+- `documentation-management`: 54 mapped operations; verified.
+- `evidence-driven-exploration`: 23 mapped operations; verified.
+- `experiment-readiness`: 17 mapped operations; verified.
+- `governance-action-qualification`: 48 mapped operations; verified.
+- `governed-review`: 132 mapped operations; verified.
+- `governed-work`: 386 mapped operations; verified.
+- `improvement-reporting`: 74 mapped operations; verified.
+- `openspec-runtime-integration`: 76 mapped operations; verified.
+- `plan-review`: 99 mapped operations; verified.
+- `private-release-acquisition`: 2 mapped operations; verified.
+- `project-runtime-selection`: 2 mapped operations; verified.
+- `release-readiness`: 11 mapped operations; verified.
+- `roadmap-development`: 80 mapped operations; verified.
+- `same-context-rewrite`: 7 mapped operations; verified.
+- `toolkit-installation`: 24 mapped operations; verified.
+- `toolkit-upgrade`: 19 mapped operations; verified.
+
+### Exact Purpose inputs — tasks 7.1–7.2
+
+Both original source SHA-256 values and exact Purpose regions match `planning-support/purpose-body-patches.json`. Both copied replacement regions match their approved text; both post-archive/pre-Purpose hashes match the final rehearsal. The runtime Purpose explicitly retains operational 1.8.0 and the older global route. These bodies describe the accepted owners and add no activation or capability promise. No accepted Purpose was written. Completion alone owns guarded body-only application after acceptance and separate authority.
+
+### Automated Evidence 3 — supported for the frozen copied result
+
+All 1,590 mapped destinations (330 MODIFIED and 1,260 ADDED), all original MODIFIED scenarios, all 55 unchanged requirements, and all 23 projected file hashes reconcile with current sources and `planning-support/behavior-rehearsal.json`. All source headers survive in the copied projection; ADDED destinations do not collide with accepted headers. Original scenario bodies remain byte-identical. Recorded non-verbatim edits, witness relevance and affected references retain the reviewed inspection result; no changed premise requires a new semantic rewrite.
+
+Actual commands on resume:
+
+1. Both exact existing CLIs: `validate prepare-osgk-specs-for-openspec-upgrade --strict --json` — 1/1 pass, no issues for each runtime.
+2. Both exact existing CLIs in `/tmp/osgk-c1-c7-rehearsal-0iao6scj`: `validate --specs --strict --json` — 23/23 pass, no issues for each runtime.
+3. Selected 1.8.0 `show prepare-osgk-specs-for-openspec-upgrade --json --deltas-only` — 1,590 parsed operations, consistent with the map.
+4. Direct complete source/destination/scenario/guard comparisons — no mismatch. Existing known-answer output comparison — both expected hashes match.
+
+The complete archive-plus-Purpose rehearsal is reused, not replayed: exact source/delta/patch inputs and all resulting hashes remain identical. Its pre-frozen native equality, combined Purpose equality and strict results remain applicable. The original archive ran once per owned copy; this execution invokes no archive. Preserve its reporting-reader interruption and superseded-payload attempts as recorded, not as passed predictions. Frozen-target equality proves copied transaction fidelity; semantic fidelity remains the applicable reviewed judgment, not a mathematical consequence of equality.
+
+### Delivery scope packet and recovery
+
+Delivery changes only this `evidence.md` and task completion marks in `tasks.md`. No native delta, accepted spec, plan meaning, map, Purpose patch, runtime pin, compatibility configuration, generated workflow, roadmap or other change was edited. All 33 CLI-tracked delivery tasks have implementation/proof, including the reusable reviewed proof qualified above. Automated Evidence 1–3 are supported within the stated frozen-input/copied-result limits. Automated Evidence 4, independent Change Review, Human Acceptance 1 and actual Completion remain pending.
+
+Completion inputs are the reviewed 23 native delta files, the exact Purpose patch record, the source identities and the projected hashes in the final rehearsal. Follow the design's archive-once → guarded Purpose writes → actual combined verification boundary. Partial archive/Purpose/validation failure preserves actual state and stops dependent effects; no second archive or destructive restoration. Actual source drift or premature integration of the handoff change invalidates affected applicability and requires the existing planning/review route before verification can resume.
+
+Entry route: owner-approved resumed Execute. Source mutation owner: Change Execute. Prior checkpoint `547ef756` is relied upon and preserved. Choose one local `execute:` successor, exact paths `evidence.md` and `tasks.md`, message `execute: verify reviewed bulk specification migration`. No amendment or publication. Automatically hand this frozen complete delivery to Change Review Preflight; the review owner classifies scope and selects Stage 1. This packet grants no acceptance or archive effect.
+
+### Writing reconciliation for resumed delivery
+
+The resumed outcome, evidence reuse, owner results and recovery handoff were rewritten for the owner and next reviewer. The final text leads with the resolved order, separates observed checks from reused semantic judgment and future accepted-result proof, and links canonical realization rather than duplicating it. Exact identities, commands, requirement counts, evidence labels and stops remain for reconstruction. Task descriptions are retained verbatim; only completion marks change. No unresolved meaning or durable guide change remains.
