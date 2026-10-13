@@ -909,3 +909,49 @@ actual fixture dependency junctions individually, verified installed Pi
 0.99.1 and TypeBox 1.3.27 intact with no matching processes, and attempted
 one exact-root deletion. Windows reported the directory was not empty, so
 cleanup remains incomplete; no retry or older-root access occurred.
+
+## Corrected native Paseo parser-refusal observation
+
+The owner approved one new exact-path saved-trust fixture to check the bounded
+parser correction. The first two transferred bundles omitted release-generator
+tag refs and could not install a consumer; the worker stopped before trust or
+native actor creation. A third bundle contained the topic branch and all real
+repository tags (SHA-256
+`df145f77f0f943a47e3dd09bbe8efc12709f01744ed88c4ae7559f76a2f0591f`).
+The RDP worker verified source checkpoint
+`145452e085cff803551802cce8acc0302ddc5472`, generated and installed a
+recognized disposable consumer with 129 matching managed hashes, synthetic
+`verification-target`, no origin and no extra worktrees. The extension entry
+and implementation SHA-256 values were respectively
+`d363b34678353487832af2b56e7cc3e3c1cf740235ac386ae5eccaa988918e45`
+and `5fc17a7d0557964dfe0e0df38ebf4f3144cd3507b3d9ae82c97361352a2b67db`.
+OpenSpec integration was omitted by the disposable installer callback.
+
+Pi 0.99.1's exported `ProjectTrustStore` initially found the exact consumer,
+parent and sibling undecided. The worker saved trust only for the consumer
+path, and a fresh process confirmed exact trust without parent or sibling
+trust. Normal Paseo-launched Pi actor
+`cf2d1ae1-7a3a-44d6-8f6c-13b43114b540` then established the synthetic
+GOVERNED frame and ran
+`./osgk governance.confirm-frame --invalid-native-qualification-control`
+once. Its final report identified `unsupported-agent-action-operation` as
+positively rejected before semantic serving with `effects: []`, followed by
+successful `./osgk actions facts --fact target.catalog --json` in the same
+frame without reset. The Paseo timeline independently shows the establishment
+and exact invalid command; it does not expose the native result payload.
+The worker confirmed the source and extension hashes after the run but found
+no separate native record inside the fixture. Therefore this is a supported
+normal-actor behavioral observation, while independent session/tool-call
+correlation for this successor run and disk persistence remain unproved. The
+earlier source-bound native correlation observation remains distinct. No
+uncertain-effect control was run on this successor actor.
+
+The worker ran the prepared exact-path trust restoration. A fresh Pi API
+process found consumer and sibling undecided and parent unchanged. No matching
+process was found; both fixture dependency junctions were unlinked and installed
+Pi and TypeBox remained intact. Root deletion was skipped because open-handle
+absence could not be verified. The new disposable root may remain; old locked
+roots were untouched. This observation adds no Windows timing data for the
+target-identification optimization: the last valid 8-worktree candidate
+median remains 14.285 seconds, measured before the additional Git-call
+reduction.

@@ -274,3 +274,26 @@ comparative speed improvement is supported and the additional Git-call
 reduction has no Windows timing proof. Human Acceptance and completion remain
 closed. This parser correction changes no accepted requirement, roadmap or
 supported-route definition.
+
+## Corrected normal-Paseo actor return
+
+The owner approved one further exact-path saved-trust fixture. At source
+checkpoint `145452e0`, the recognized RDP consumer loaded the candidate in
+normal Paseo actor `cf2d1ae1-7a3a-44d6-8f6c-13b43114b540`. The actor
+established the synthetic frame, reported the exact invalid operation as
+positive pre-serving rejection with no effects, and continued to a supported
+read-only fact call without a reset. The Paseo timeline confirms the commands;
+the native result payload and separate session/tool-call correlation were not
+available to the receiver. Retain the earlier source-bound correlation result
+for the previous checkpoint, without attributing it to this run. The successor
+uncertain-effect stop has not been exercised. CR-01's parser-continuation gap
+is materially reduced, but the full accepted native-route evidence claim
+remains qualified by those limits.
+
+Exact saved trust was removed and independently verified absent. The new root
+remains after junction cleanup because handle absence could not be verified;
+the owner had already waived locked-directory cleanup. CR-02 remains open for
+Windows timing of the later Git-call reduction. Its original measured
+14.285-second candidate median remains the only valid eight-worktree figure.
+Human Acceptance 1–2, rollout, completion and archive remain closed. No
+protected plan, accepted requirement or supported-route definition changed.
