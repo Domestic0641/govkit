@@ -2,13 +2,14 @@
 
 ## Current result and authority
 
-Local implementation, focused Windows mechanics and two source-bound live Pi
-behavior checks now pass. The task ledger records 24 of 26 tasks complete.
-Tasks 6.2 and 6.3 remain open for the broader actual known-target journey and
-representative same-host timing. The successful live route is direct Pi CLI
-launched by the RDP Paseo worker; the native Paseo actor remained unbound. The owner authorized continuation outside Pi,
-approved the displayed previews with “The previews look ok”, requested fewer
-action-mechanics and fact-extraction bugs, and then directed continuation.
+All 26 Execute tasks are complete. Local implementation, focused Windows
+mechanics, source-bound live Pi behavior and representative same-host timing
+have qualified evidence below. The live route was direct Pi CLI launched by
+the RDP Paseo worker; native Paseo actor startup remained unbound. These
+results do not prove a production consumer upgrade, model latency reduction
+or Human Acceptance. The owner authorized continuation outside Pi, approved
+the displayed previews with “The previews look ok”, requested fewer
+action-mechanics and fact-extraction bugs, and directed the bounded RDP runs.
 
 The reviewed plan and seven deltas remain unchanged at the preserved predecessor
 `168866f4f4acb9aa9ea5afa5aaa45c00944c0b20`; see `plan-review.md`. The original
@@ -106,7 +107,7 @@ private-repository visibility.
 
 ## Automated Evidence 5 — supported Windows behavior and speed
 
-Windows verification remains unfinished. On 2026-10-13, the owner explicitly
+At the start of Windows verification, the owner explicitly
 authorized searching older sessions and printing the previous laptop/RDP offers.
 Both complete offers were recovered from archived Codex session
 `01a13108-8f7e-75d1-a884-bdde4ff98ca2`; later inspection session
@@ -290,9 +291,9 @@ The terminal blocker was bypassed using the owner-directed Pi worker, and focuse
 RDP mechanisms now pass. The later live continuation below qualifies candidate loading and two behavior
 controls through a direct Pi child of the Paseo worker. Native Paseo startup
 trust remains unsupported through the inspected public launch options. Source
-coordination stays on the VPS; broader actual-agent coverage and representative
-timing remain incomplete. Change Review, Human Acceptance
-and archive remain pending.
+coordination stayed on the VPS; at that checkpoint broader actual-agent
+coverage and representative timing were incomplete. Change Review, Human
+Acceptance and archive remained pending.
 
 Evidence reconciliation on continuation replaced stale “approval pending” and
 “unrun” claims with observed results and retained separate Windows limitations.
@@ -412,7 +413,7 @@ These are actual model-involved behavior observations, not scripted SDK
 assistant responses. They complete tasks 1.3 and 6.1 together with the existing
 recovery guidance and source qualification. They do not establish an actual
 GOVERNED known-target lifecycle journey, a repaired native Paseo launch, or
-representative performance; tasks 6.2 and 6.3 remain open.
+representative performance; tasks 6.2 and 6.3 were open at that checkpoint.
 
 ### Small-fixture native timing after correctness
 
