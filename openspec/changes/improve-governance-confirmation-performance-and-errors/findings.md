@@ -1,11 +1,10 @@
 # Change Review of delivered checkpoint
 
-The delivered correction retains its measured speed and direct-Pi behavior
-results. Review is not acceptance-ready: the normal Paseo actor remains
-unqualified, one testing-guide claim is wrong, and a cleanup failure can mask
-the native result. The exact documentation correction and focused cleanup
-fault check return through Change Execute; the owner still decides whether to
-authorize native Paseo proof and further latency work.
+The delivery retains its measured speed and direct-Pi behavior results.
+The testing-guide error and native cleanup masking defect were corrected at
+`3346c933` and passed bounded re-review. Review is not acceptance-ready: the
+normal Paseo actor remains unqualified, and the owner still needs to decide
+whether to pursue further latency work before acceptance.
 
 ## Preflight and external Stage 1 receipt
 
@@ -151,7 +150,7 @@ and unchanged no-replay behavior; a bounded fix to prevent masking is within
 that approved scope. Stop and return to Stage 2 if the needed privacy or
 result contract is consequentially ambiguous.
 
-## Result and return
+## Initial Stage 2 correction route (historical)
 
 CR-03 and the bounded CR-05 fault check form one implementation correction
 batch under the original Execute scope; they alter no protected plan meaning.
@@ -166,3 +165,38 @@ still requires an owner usefulness/optimization decision. Human Acceptance
 1–2 remain pending; Change Complete, archive, release and roadmap work are
 not eligible. No separate improvement item is necessary for these review
 findings.
+
+## Bounded correction return at `3346c933`
+
+Preflight classified this as a bounded, context-integrated return to the
+original review. The correction changed only the previously admitted testing
+guide, native Pi wrapper, focused runtime tests and execution evidence. It
+left the stable plan, seven deltas, target collection, creation adapter and
+measured Windows path unchanged. The first-delivery baseline remains
+`a0616bba`; `3346c933` is the reviewed correction result. The unrelated
+untracked `.pi/git/` remains outside the change.
+
+**CR-03 is resolved.** The guide now describes checked-out current and
+registered-worktree targets and explicitly excludes unchecked-out and fetched
+refs from ordinary local discovery. Its selected-target recheck guidance and
+other applicable text remain. Direct content inspection found no stale
+“fetched branch-only discovery” claim.
+
+**CR-05 is confirmed and resolved within the tested source path.** A focused
+POSIX permission fault reproduced the original cleanup exception masking a
+finite discovery diagnostic. The corrected wrapper preserves that diagnostic,
+adds a bounded cleanup limit, and treats a result followed by failed cleanup
+as uncertain rather than cleanly delivered. Two focused cases passed after
+the final source edit; the affected runtime and platform suites passed
+105/105 before the final non-`Error` preservation guard. These POSIX fault
+cases skip on Windows. This supports the finite-diagnostic and no-replay
+source correction, not a new live-Windows or native Paseo qualification claim.
+
+CR-01 remains a material supported-route proof gap. CR-02 retains the valid
+comparative improvement and its unresolved owner-value choice about the
+14.285-second median. CR-04 remains a stated, nonblocking behavioral-proof
+limit. Automated Evidence 1–4 and 6 retain their prior scope; Automated
+Evidence 5 retains its direct-Pi and same-host timing scope and does not prove
+normal Paseo startup. Human Acceptance 1–2 are pending. No protected plan or
+roadmap correction is selected, and no production rollout, Change Complete,
+archive or release is authorized by this review.
