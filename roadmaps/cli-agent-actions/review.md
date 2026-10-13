@@ -90,7 +90,7 @@ narrowed-adoption recommendation for session evidence as a recommendation only.
 
 Limits retained: the external advisor lacked CGF's large aggregate evidence;
 local terminal inspection supports Done with waivers/deferrals and narrower
-proof. The durable-session-provenance source is still unavailable. The private
+proof. The advisor's durable-session-provenance retrieval gap was resolved during local Review: CGF preserves both predecessor bodies and records their supersession by cross-agent observability. No adoption or new scope follows. The private
 session analysis is exploratory, not causal savings, billing, complete accepted
 delivery or a measured priority ranking. Historical Codex evidence is not Pi
 qualification. Worker controls and future host routes remain unqualified here.
@@ -167,3 +167,113 @@ Review and history precision is retained as explained above. The source settings
 hash remains unchanged, and only the declared collection paths are staged.
 The first working checkpoint now supplies the automatic Review target; stability
 and publication remain unclaimed.
+
+## Automatic Review Preflight
+
+- **Entry:** Automatic from authorized Authoring; no human review-only rerouting.
+- **Immutable base:** `44fd84e111d61d6ff45e246d0d90f3eee82f2545`.
+- **Authoring target:** `26e20f9ddb2b2408fad2849135c70a57beaa8414`.
+- **Target tree:** `59e8b22fc2f43ccc130b41cb1ea2700c13f49a34`.
+- **Prior review basis:** The base collection retains independent October 4 strategy/promotion review and October 6 bounded corrections (indexed in preserved history), plus accepted CGF completion. It does not cover this replacement strategy.
+- **Scope:** Five committed collection paths; changes are strategy, supporting realization and review preservation only. Runtime/spec/change/improvement bytes are unchanged.
+- **Risk:** Future priorities and requirements interpretation can be distorted by incomplete preservation or accidental adoption; no live product effect occurs.
+- **Complexity:** Qualification, concrete continuation, spec ownership, evaluation, optional delegation and separate migration interact.
+- **Uncertainty:** Session usage is exploratory; worker feasibility and net savings remain unproved. Native evidence sufficiency is claim-specific.
+- **Reversibility:** Local unpublished documents are reversible; misleading accepted-strategy claims could nevertheless affect later planning.
+- **Invalidated claims:** Mandatory Items 2→3→4 and an automatically next worker; blanket future telemetry dependence; stale family-index/separate-history architecture descriptions.
+- **Preserved claims:** CGF Done and historical limits, host boundaries, independent admission/review, no-worse promotion, actual authority and separate OpenSpec ownership.
+- **Alternatives:** Item 2 plus ordinary execution/manual model choice; thin wrapping of current instructions; combined preparation/worker; original artifact/transition sequence.
+- **Direct provability:** Scope, links and source fidelity are inspectable; future benefit is not proved by this authoring change.
+- **Coverage:** Effectively new because the remaining strategy, sequence and evaluation approach are reframed, despite a reliable historical baseline.
+- **Rigor:** Deep challenge; read-only Explore composition applies to premises, alternatives and evidence limits.
+- **Stage 1 mode:** Isolated under automatic effectively-new review rules.
+- **Configuration source:** Current owner answer explicitly selects `gpt-6-astra`, reasoning `high`; no controlling roadmap plan supplies a different choice.
+- **Support evidence:** Active Codex sanctioned `collaboration.spawn_agent` exposes that exact model and reasoning pair. Selected and requested values are recorded separately from actual runtime identity.
+
+### Contained Stage 1 packet
+
+Review only the committed five-path diff from base to Authoring target, current
+roadmap/brief and necessary source owners. The target-specific baseline and
+claims are listed above. Relevant source evidence: runtime reference;
+change-initiation, governed-work and governance-action-qualification specs;
+Roadmaps, Documentation, Planning, Research, Testing and Evidence and Review
+standards; CGF terminal record; separate OpenSpec roadmap; the four linked
+improvement summaries. Prior history is consulted only for a claim depending
+on its exact historical meaning.
+
+The private source conversation, hidden reasoning, unrelated changes and full
+historical evidence are excluded. Recovered session aggregates are inspectable
+claims with declared source-access limits, not independently reproducible raw
+evidence in this packet. Do not seek private originals. Read-only review may
+challenge fidelity against the committed owner-decision account but cannot
+independently authenticate private conversation contents.
+
+Return one labeled advisory packet with material findings, exact locations,
+consequences, smallest concrete correction, evidence and limitations; no
+mutation, disposition, dispatch, implementation, acceptance or publication.
+The child terminates after that return and will not be resumed. Presiding Stage
+2 owns disposition and any authorized correction. This records the required
+independent review, not a delivery-worker experiment.
+
+
+## Stage 1 receipt and Stage 2 disposition
+
+One sanctioned Codex internal reviewer returned `CLI-AA-R1` for exact target
+`26e20f9ddb2b2408fad2849135c70a57beaa8414`, tree
+`59e8b22fc2f43ccc130b41cb1ea2700c13f49a34`, base
+`44fd84e111d61d6ff45e246d0d90f3eee82f2545`.
+Selected and requested configuration: `gpt-6-astra`, `high`, from the current
+explicit owner answer. Actual runtime identity was not independently reported;
+do not infer it from the request. The fresh-context child returned once and
+terminated; no follow-up, second dispatch or worker experiment occurred.
+
+The reviewer inspected the committed roadmap, complete brief, review record,
+five-path diff, history fidelity, relevant accepted contracts/runtime,
+CGF terminal/reconciliation evidence, separate OpenSpec roadmap and linked
+improvement summaries. It reported 71 resolving local file links and exact
+historical prose/external references with 22 relocated local destinations.
+Its first read-only helper could not find `python`; `python3` completed the
+check. It excluded the working-copy Preflight additions. Private conversation
+fidelity and recovered session measurements were not independently authenticated.
+No additional material strategy finding was returned.
+
+### CLI-AA-R1-F1 — recoverable predecessor described as unavailable
+
+**Concern:** Medium documentation defect in the brief's evidence account and
+proposal table, and this record's source limitation. They described the
+predecessor as still unavailable and placed it under an overbroad active-packet
+introduction.
+
+**Evidence:** CGF archived `evidence.md`, “CGF-RECONCILE — preserved superseded
+provenance realization,” preserves both bodies from accepted CGF `592c8334`.
+Its mutation/review reconciliation confirms preserved bodies and removal of the
+superseded active source. The broader observability proposal's relationship
+section identifies the enhancement/replacement without lifecycle adoption or
+archival disposition. Presiding Stage 2 read those exact sections and agrees.
+
+**Disposition:** Accept / local correction, blocking truthful current source
+orientation. Without correction a future planner could unnecessarily recover or
+reintroduce a superseded identity. This changes evidence availability/status,
+not strategy, requirements, item order or any packet's actual disposition.
+
+**Correction realization and authority:** Preserve the advisor's historical
+retrieval gap, link the locally preserved predecessor bodies, describe recorded
+supersession, and distinguish the four active advisory packets from the
+predecessor and telemetry change. Existing exact document-write authority
+covers these factual corrections. Only `architecture-brief.md` and `review.md`
+change; no packet, accepted spec, change or runtime mutation. Return to bounded
+presiding Review after checkpoint.
+
+**Writing reconciliation:** Replaced “source unavailable” with the historical
+retrieval limitation followed by the recovered source and its consequence.
+Narrowed the table introduction instead of deleting the predecessor row.
+Preserved exact source attribution, supersession-versus-adoption distinction,
+no-new-prerequisite boundary and the unchanged candidate strategy.
+
+**Checkpoint selection:** Automatic review; mutation owner Roadmap Develop;
+current prefix/message `roadmap: develop specification-led agent actions`.
+Authoring `26e20f9d` is substantively reviewed and immutable. Select one linked
+correction successor with `roadmap: correct preserved provenance source` for
+the brief plus exact incoming Review-owned Preflight/receipt/disposition record.
+No other dirt is included. The same presiding session performs the bounded
+recheck; no intermediate record-only checkpoint or new reviewer is needed.

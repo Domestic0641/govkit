@@ -422,8 +422,13 @@ produced equivalent useful answers; B's uncached input was nevertheless lower.
 That one A-then-B pair excluded staging/cleanup, is not billing, and concerns an
 earlier candidate, not final accepted CGF or general reliability.
 
-The referenced durable-session-provenance proposal was unavailable (an empty
-local directory is not a packet). Do not infer its adoption or archival.
+The advisor could not retrieve the referenced durable-session-provenance path;
+an empty local directory did not resolve that limitation. Local Roadmap Review
+subsequently located [both preserved predecessor bodies](../../openspec/changes/archive/2026-10-10-confirm-governed-frame/evidence.md#cgf-reconcile--preserved-superseded-provenance-realization)
+in CGF's archived evidence, attributed to accepted CGF `592c8334`. That record
+confirms supersession by the broader cross-agent observability proposal, not a
+second active missing opportunity. Preserve its historical reasoning without
+inferring lifecycle adoption, archival disposition or new delivery scope.
 Telemetry V1 at `a106d63997a03980ff520da37a1c3657df124e4e` is separately owned
 and defers whole-delivery comparison; do not replace it with an older plan.
 Dagster's inspected Governance contract differed from current OSGK, and its
@@ -532,8 +537,11 @@ permission follows from an evidence need.
 
 ## Related proposals and independent work
 
-The following remain advisory, active and unchanged. Using reasoning here does
-not adopt, narrow in place, close or archive a packet.
+The four linked improvement packets remain active advisory sources. The table
+also identifies a superseded predecessor and the separately owned telemetry
+change; neither is another active improvement packet. All source records remain
+unchanged. Using their reasoning here does not adopt, narrow in place, close or
+archive a packet.
 
 | Source | Preserved contribution and proposed treatment |
 | --- | --- |
@@ -541,7 +549,7 @@ not adopt, narrow in place, close or archive a packet.
 | [Persistent delegated Execute](../../improvements/features/persistent-delegated-change-execute-sessions/improvement.md) | Conditional Item 5 retains serial persistence, existing tasks and compact returns. Prefer coherent units and qualified native/manual routes; no automatic leaf-task dispatch. |
 | [Luna execution evaluation](../../improvements/features/evaluate-luna-change-execution/improvement.md) | Advisory model evidence: useful deliveries also had material safety/evidence/instruction findings. Token-equivalent pricing is not billing or a controlled alternative executor. No model selection or fixed pilot is adopted. |
 | [Cross-agent observability/provenance](../../improvements/features/establish-cross-agent-observability-and-provenance/improvement.md) | Retain ownership/identity reasoning; broader platform proof and durable lookup remain deferred, not prerequisites. |
-| Durable agent-session provenance | Referenced source unavailable; no disposition inferred. |
+| Durable agent-session provenance | Superseded by cross-agent observability; both predecessor bodies remain in the linked CGF evidence section above. The advisor's retrieval gap is historical, not a current recovery blocker. No lifecycle adoption or new prerequisite is inferred. |
 | Telemetry V1 | Separate change and authority; supplementary observations only where actually qualified. |
 
 The [OpenSpec roadmap](../openspec-and-governed-workflows/roadmap.md) independently
