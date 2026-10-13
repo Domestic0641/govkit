@@ -69,16 +69,43 @@ When automatic invocation is unavailable before a create attempt, or when one au
 - **WHEN** provisioning verifies the exact workspace on a supported Linux local Paseo host
 - **THEN** the complete copyable continuation is still produced and the operating agent MAY offer the owner-approved session-handoff launch for it, while provisioning itself launches nothing
 
+### Requirement: Governed mutation uses generic Git placement
+Governed change mutation SHALL qualify the exact repository, canonical `change/<change-name>` branch, registered worktree in the repository's common Git directory, process cwd, same-branch worktree ambiguity, relevant active Git operation, lifecycle checkpoint, and any independently required cleanliness. Native non-Paseo placement SHALL NOT depend on Paseo installation, launcher, daemon, provider, model, version, inventory, agent identifier, or startup-cwd environment variables. For a Paseo-bound lifecycle entered outside the canonical workspace, exact repository, branch and checkpoint transfer qualification SHALL precede generic mutation placement. The source session SHALL NOT create or adopt a generic Git worktree merely to satisfy placement. When an eligible route exists, OSGK SHALL provision or reuse the Paseo workspace, return the exact workspace action and complete copyable receiving-agent continuation in the same response, and stop. Only the destination session, started by the owner or by the owner-approved session-handoff launch, SHALL apply ordinary Git placement, checkpoint and lifecycle cleanliness checks plus actual session/startup cwd and canonical `PASEO_AGENT_CWD` equality before mutation; changing a command cwd SHALL NOT substitute for actual session placement. An occupied foreign checkout without an exact reusable workspace SHALL NOT be attached automatically; native work remains available, while a Paseo-bound mutation stops with the exact placement limitation. A concrete provisioning incompatibility SHALL stop dependent mutation without imposing a global native gate. Existing workspace comparison metadata SHALL NOT be repaired or used as a new admission condition. Questions and unrelated safe work SHALL remain available when Paseo provisioning, naming, diagnostics, or cleanup fails.
+
+#### Scenario: Correct registered placement proceeds
+- **WHEN** the process cwd is inside the unique registered worktree for the canonical branch at the required checkpoint and no relevant active Git operation conflicts
+- **THEN** native governed mutation may proceed without a Paseo admission decision; a Paseo-bound agent also satisfies actual session placement
+
+#### Scenario: Protected primary checkout refuses mutation
+- **WHEN** change-relative mutation is requested from the primary checkout on the configured default branch
+- **THEN** placement refuses the mutation and identifies the canonical change branch and worktree needed
+
+#### Scenario: Wrong or ambiguous worktree refuses mutation
+- **WHEN** cwd is outside the canonical worktree, the branch is wrong, or more than one plausible same-branch worktree exists
+- **THEN** placement refuses without changing branch or worktree identity
+
+#### Scenario: Ordinary dirt is placement-neutral
+- **WHEN** the unique repository, branch, worktree, cwd, operation, and checkpoint facts agree but the worktree contains ordinary authorized changes
+- **THEN** placement remains valid unless the current lifecycle independently requires cleanliness
+
+#### Scenario: Later lifecycle mutation requires the actual Paseo session
+- **WHEN** a Paseo-bound agent prepares planning, update, execution, review-record or completion mutation
+- **THEN** its actual session/startup cwd and PASEO_AGENT_CWD identify the canonical branch workspace before mutation, in addition to ordinary Git, checkpoint, cleanliness and OpenSpec checks
+
+#### Scenario: Command cwd cannot replace session placement
+- **WHEN** the agent session is outside the canonical Paseo workspace even though a command runs inside it
+- **THEN** OSGK does not create a generic Git worktree for placement, hands off to the exact existing workspace or provisions once when absent and eligible, returns the workspace action and complete continuation together, and stops without launching a replacement agent unless the owner approves the session-handoff launch offer
+
 ## ADDED Requirements
 
 ### Requirement: Lifecycle handoffs may be launched into a Paseo session on owner approval
-At a covered lifecycle handoff the operating agent SHALL offer the owner one choice: open a new Paseo session for the handoff, or receive the existing manual copyable handoff. Covered handoffs SHALL be the Paseo-hosted Change Initiate continuation, an owner-selected Paseo route for isolated Plan or Change Review Stage 1, and other governed lifecycle handoffs or agent-to-agent packets whose receiver starts in a fresh session, such as Plan Review to Change Execute. The offer SHALL NOT be made where the manual handoff is the only supported route.
+At a covered lifecycle handoff the operating agent SHALL offer the owner one choice: open a new Paseo session for the handoff, or receive the existing manual copyable handoff. Covered handoffs SHALL be the Paseo-hosted Change Initiate continuation, an owner-selected Paseo route for isolated Plan or Change Review Stage 1, and other governed lifecycle handoffs or agent-to-agent packets whose receiver starts in a fresh session, such as Plan Review to Change Execute. The offer SHALL NOT be made where the manual handoff is the only supported route. The offer SHALL NOT replace Plan Review's or Change Review's direct-entry fresh-session instruction; an owner who asks an active review session for independent review still receives the manual fresh-session instruction.
 
-A "no", silence, or any unanswered offer SHALL produce exactly today's manual handoff. A "yes" SHALL be the launch authority for that one launch only; the owner MAY name the model and reasoning level, and OSGK SHALL NOT choose, default or substitute either. Without an owner-named pair the launch SHALL use the provider's own default and record the requested pair as unspecified. The approval, the requested model/reasoning and the handoff identity SHALL be recorded in the sent packet. The approval SHALL grant no workflow authority: every receiving session SHALL run its own placement verification, Governance confirmation and workflow admission exactly as for a manually opened session, and a refusal there SHALL stop that session without retry.
+A "no", silence, or any unanswered offer SHALL produce exactly today's manual handoff. A "yes" SHALL be the launch authority for that one launch only; the owner MAY name the model and reasoning level, and OSGK SHALL NOT choose, default or substitute either, or the provider. Without an owner-named pair a lifecycle launch SHALL use the provider's own default and record the requested pair as unspecified. For an isolated review launch the model/reasoning pair SHALL be selected under the `stage-1-reviewer` selection rules; the provider default SHALL NOT apply. The approval, the requested model/reasoning and the handoff identity SHALL be recorded in the sent packet. The recorded approval SHALL be authentic owner direction for that one handoff: its stated target, authorized entry and any quoted owner direction the packet carries, exactly as a continuation pasted by the owner would be. It SHALL authorize nothing beyond that handoff and SHALL NOT be reused for another session or handoff. The receiving session MAY establish its working state from it without asking the owner again, and SHALL still run its own placement verification, Governance establishment and workflow admission; a refusal there SHALL stop that session without retry. When the packet's repository, change, branch, checkpoint or workspace disagrees with the session's actual placement, the approval SHALL NOT apply and the session SHALL ask the owner.
 
-Launches SHALL go through one registered harness-neutral session-handoff action with the operations start (a session in a named workspace with a packet), send, wait, collect and detach. Its manual implementation SHALL be the copyable handoff. Its Paseo implementation SHALL use only the public Paseo CLI, SHALL deliver packet text from a file rather than a single command argument, SHALL verify that the started session's working directory equals the target workspace before sending the packet, and SHALL detach lifecycle sessions so they outlive the launching session. It SHALL NOT use Paseo MCP agent tools, launch without approval, retry a launch automatically, schedule, poll in a monitoring loop, persist session registries or state, or act as a delegated executor.
+Launches SHALL go through the single supported session-handoff helper named in `harness-workspaces.md`, which is harness-neutral and has the operations start (a new session in the resolved workspace, then delivery of a packet), send, wait, collect and detach. Its manual implementation SHALL be the copyable handoff. Its Paseo implementation SHALL use only the public Paseo CLI, SHALL deliver packet text from a file rather than a single command argument, SHALL target the workspace by its resolved identifier, SHALL verify that the started session's working directory equals the target workspace before sending the packet, and SHALL detach lifecycle sessions so they outlive the launching session. It SHALL NOT use Paseo MCP agent tools, launch without approval, retry a launch automatically, schedule, poll in a monitoring loop, persist session registries or state, or act as a delegated executor.
 
-The Paseo implementation SHALL be supported only on Linux against the local Paseo host. On any other platform, remote host, missing or incompatible Paseo CLI, workspace mismatch, refused or ambiguous start, or failed send, the action SHALL report the exact result and return the same manual handoff; a launch whose outcome is ambiguous SHALL NOT be retried and SHALL be reported with any observed session identity.
+The Paseo implementation SHALL be supported only on Linux against the local Paseo host; it SHALL pass no remote host and SHALL refuse when the configured Paseo host is remote. On any other platform, remote host, missing or incompatible Paseo CLI, workspace mismatch, refused or ambiguous start, or failed send, the action SHALL report the exact result and return the same manual handoff; a launch whose outcome is ambiguous SHALL NOT be retried and SHALL be reported with any observed session identity.
 
 #### Scenario: Owner declines the launch
 - **WHEN** the agent offers a Paseo session at a covered handoff and the owner answers no
@@ -90,7 +117,7 @@ The Paseo implementation SHALL be supported only on Linux against the local Pase
 
 #### Scenario: Receiving session still qualifies itself
 - **WHEN** a launched session receives a packet carrying the owner's launch approval
-- **THEN** it runs its own placement, Governance and admission checks and treats the approval as evidence of owner direction for the launch only
+- **THEN** it establishes its working state from the recorded owner approval for that handoff only, runs its own placement and admission checks, and asks the owner instead when the packet's identity disagrees with its placement
 
 #### Scenario: Started session is in the wrong directory
 - **WHEN** the started session's working directory does not equal the target workspace
@@ -107,3 +134,22 @@ The Paseo implementation SHALL be supported only on Linux against the local Pase
 #### Scenario: Ambiguous start is not retried
 - **WHEN** the start call times out or returns an ambiguous result
 - **THEN** no second start is attempted and the result reports any observed session identity with the manual handoff
+
+### Requirement: Paseo placement keeps one project per repository and one workspace per change
+On each Paseo host a repository SHALL map to exactly one Paseo project, the project whose path is the repository's primary checkout on that host; hosts SHALL use the same project name, the repository name, so the same repository is recognisable across hosts. Each governed change SHALL map to exactly one active Paseo workspace, in that project, whose cwd is the canonical worktree for `change/<change-name>`; the primary checkout SHALL map to the one `default` workspace under the existing title rule. Before provisioning or launching, OSGK SHALL resolve the project and workspace from public project and workspace inventory. Provisioning SHALL pass the resolved project explicitly and SHALL create a workspace only when no workspace for the change exists. Every session launch SHALL target the resolved workspace by its identifier and SHALL NOT let Paseo choose or create a workspace from the caller's workspace, a working-directory option or a new-workspace option. When no project matches the primary checkout, OSGK MAY create that one project once through the public Paseo interface, under the existing one-shot and ambiguous-result rules, and SHALL verify it before continuing. When more than one project or more than one workspace matches, OSGK SHALL create nothing, report the exact records and return the manual handoff; it SHALL NOT merge, delete or archive records except under the existing workspace-title reconciliation and archive rules. This change enforces the rule on the local Linux host only; other hosts keep it as guidance until a separately governed change supports them.
+
+#### Scenario: Launch reuses the change workspace
+- **WHEN** one workspace in the repository's project has the canonical worktree as its cwd
+- **THEN** provisioning creates nothing and the launch targets that workspace's identifier
+
+#### Scenario: Launch never creates a workspace
+- **WHEN** the session-handoff helper starts a session
+- **THEN** it passes the resolved workspace identifier and no working-directory or new-workspace option, and the workspace inventory count is unchanged
+
+#### Scenario: Duplicate projects or workspaces stop placement
+- **WHEN** more than one project matches the primary checkout or more than one workspace matches the target cwd
+- **THEN** OSGK reports the records, creates and launches nothing, and returns the manual handoff
+
+#### Scenario: Missing project is created once
+- **WHEN** no project matches the repository's primary checkout
+- **THEN** OSGK creates that one project once, verifies its path and name before continuing, and on an ambiguous result reconciles read-only without a second create

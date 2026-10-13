@@ -2,37 +2,38 @@
 
 Today a lifecycle handoff ends with a copyable packet. The owner then creates or
 opens a Paseo workspace, starts an agent, chooses a model and pastes the
-packet. Three accepted rules require this:
+packet. Several accepted rules require this: provisioning must not launch a
+provider (`governed-work`, `change-initiation`); destinations are
+"owner-started" and reviews and Execute never launch an agent (`governed-work`
+placement, `plan-review`, `change-review`, `change-execution`); isolated review
+never launches agent CLIs or unregistered adapters (`governed-review`).
 
-- `governed-work` › *Paseo provisioning creates one exact workspace with a
-  qualified base*: provisioning must not launch a provider, choose a model or
-  wait for an agent;
-- `change-initiation` › *New-change initiation qualifies runtime then
-  provisions the canonical branch*: no automatic provider launch;
-- `governed-review` › *Isolated Stage 1 retains one bounded owner-selected
-  profile without web*: the operating agent never launches agent CLIs or
-  unregistered adapters; only the registered Pi adapter may create a child.
-
-These rules were written to keep OSGK from becoming an orchestration system.
-That concern still holds. This design adds exactly one registered,
-owner-approved launch step and keeps everything else manual.
+These rules keep OSGK from becoming an orchestration system. That concern still
+holds. This design adds exactly one owner-approved launch step, fixes where
+sessions and workspaces live, and keeps everything else manual.
 
 Source investigation: archived `make-paseo-placement-advisory-and-manual`
 (superseded 2026-09-21), `.openspec-kit/standards/harness-workspaces.md`,
-`.openspec-kit/standards/review-and-response.md`,
-`.openspec-kit/standards/isolated-agent-profiles.md`,
-`.openspec-kit/bin/paseo-workspace.mjs`, and the public Paseo docs
-(`paseo.sh/docs/cli`, `/orchestration`, `/mcp`). Paseo CLI 0.8.0 is the
-observed surface.
+`review-and-response.md`, `isolated-agent-profiles.md`,
+`.openspec-kit/bin/paseo-workspace.mjs`, `.openspec-kit/lib/governed-workspace.mjs`,
+and the public Paseo docs (`paseo.sh/docs/cli`, `/orchestration`, `/mcp`).
+Planning observed Paseo 0.8.0 locally; npm's latest is 0.11.2. Plan Review
+Stage 1 was performed externally at `a70c0724`; its findings F1–F7 and minor
+items were accepted in Stage 2 and are folded in here.
 
 ## Goals / Non-Goals
 
 **Goals**
 
 - One question at each covered handoff; "no" keeps today's behavior exactly.
-- One shared, testable launch action that can be swapped for another harness.
-- A launched session is admitted exactly like a manually opened one.
-- A Paseo-hosted review is proven not to have changed the repository.
+- One shared, testable launch helper that can be swapped for another harness.
+- A launched session starts work from the owner's recorded approval for that
+  handoff, after its own placement and admission checks.
+- One Paseo project per repository and one workspace per change; launches
+  never create workspaces.
+- A Paseo-hosted review always runs in a fresh context and is checked for
+  repository changes.
+- Build and verify against the latest Paseo release.
 
 **Non-Goals**
 
@@ -40,230 +41,225 @@ observed surface.
 - Launching without the owner's approval, schedulers, registries, monitoring
   loops or persistent session state.
 - Delegated execution (`persistent-delegated-change-execute-sessions`).
-- Any change to how `paseo-workspace.mjs` provisions workspaces.
+- Any change to `paseo-workspace.mjs` beyond resolving and passing the single
+  project.
 
 ## Decisions
 
-### One harness-neutral adapter behind an `./osgk` action
+### Upgrade Paseo first, then verify the CLI surface
 
-Add the action `session.handoff`, with its entry at
-`.openspec-kit/bin/session-handoff.mjs` and its code in
-`.openspec-kit/lib/session-handoff/`. Register it beside
-`governance.confirm-frame` in `.openspec-kit/bin/osgk.mjs`. It has five
-operations:
+Execution starts by upgrading the local Paseo CLI and daemon to the latest
+release (0.11.2 at planning time) using its normal install route. All later
+CLI use, the stub tests' argument vectors and host checks H1–H8 are verified
+against the upgraded `--help` output and real `inspect` JSON. The existing
+workspace tests must still pass. `harness-workspaces.md` › *Supported
+observations and limits* is updated to name the new reviewed version. If the
+upgrade changes a command the sequence below relies on, follow the installed
+CLI and record the difference in this design; return to planning only if the
+outcome or a spec cannot be met.
 
-| Operation | Input | Result |
-| --- | --- | --- |
-| `start` | implementation, workspace path, packet file, optional provider/model/thinking, approval text | session id, observed cwd, status |
-| `send` | session id, packet file | delivered / failed |
-| `wait` | session id, timeout | finished / timed-out / failed |
-| `collect` | session id | last assistant output (bounded) |
-| `detach` | session id | detached / failed |
+### One harness-neutral adapter helper
 
-The JSON result always carries `implementation`, `status`
-(`launched`, `completed`, `fallback`, `refused` or `ambiguous`), `reason`, and,
-for any non-success result, the complete `manualHandoff` text, so a caller
-never has to rebuild it.
+A helper script, not an `./osgk` action: `.openspec-kit/bin/session-handoff.mjs`
+with code in `.openspec-kit/lib/session-handoff/`. It needs no action-registry
+entry, and `.openspec-kit/` is already distributed as a whole.
+
+| Operation | Purpose |
+| --- | --- |
+| `start` | new session in the resolved workspace, then deliver the packet |
+| `send` | deliver a packet to a session this helper started |
+| `wait` | wait for a session with a timeout |
+| `collect` | return one bounded final result (review only) |
+| `detach` | detach a lifecycle session from its launcher |
+
+Every result carries `implementation`, `status` (`launched`, `completed`,
+`fallback`, `refused` or `ambiguous`), `reason`, and, for any non-success
+result, the complete `manualHandoff`.
 
 - **`manual`** returns the packet as the copyable handoff. It is also what
   every refusal or failure returns.
-- **`paseo`** wraps the public CLI only:
-  - `paseo run --workspace <path> --provider <p> [--model <m>] [--thinking <t>] --detach --json` to start;
-  - `paseo inspect <id> --json` to read cwd and status;
-  - `paseo send <id> --prompt-file <file>` to deliver packets;
-  - `paseo wait <id> --timeout <s>` to wait;
-  - `paseo agent detach <id>` to detach.
+- **`paseo`** wraps the public CLI only (see the next decision). CLI resolution
+  reuses the `PASEO_CLI` → `PATH` rule.
 
-  The exact flag spelling is checked against `paseo --help` output from the
-  installed 0.8.0 build during task 2.1. Any disagreement is recorded, and the
-  adapter follows the installed CLI. CLI resolution reuses the
-  `PASEO_CLI` → `PATH` rule from `paseo-workspace.mjs`.
+*Rejected:* inline `paseo run` in each skill (duplicated fallback, untestable,
+not swappable); Paseo MCP agent tools (outside OSGK's control, split behavior);
+an `./osgk` action (needs registry and effects-catalog changes for no benefit).
 
-*Alternative rejected:* call `paseo run` inline in each skill. That approach
-duplicates the fallback logic across skills and cannot be tested or swapped.
-The owner asked for one adapter that can be swapped.
+### Paseo start sequence
 
-*Alternative rejected:* Paseo MCP agent tools. They are injected only into
-some sessions, are not under OSGK's control, and would split behavior by
-harness.
+Paseo requires a prompt to start, `--workspace` takes an ID, and there is no
+`collect` command. The sequence, confirmed against the upgraded CLI:
 
-### Start, verify cwd, then send
+1. Resolve the workspace ID (see *One project, one workspace*). Refuse unless
+   exactly one matches.
+2. `paseo run --background --json --workspace <id> --title "<handoff title>"
+   [--provider …] [--model …] [--thinking …] [--mode plan for review when
+   supported] "<holding prompt>"`, where the holding prompt is: "OSGK
+   session-handoff launch. Take no action and reply only `ready`; your task
+   arrives in the next message." Never pass `--cwd`, `--new-workspace` or a
+   remote host.
+3. `paseo wait <id>` with a short timeout. A timeout or ambiguous result is not
+   retried: report the ID and return the manual handoff.
+4. `paseo inspect <id> --json`; require the canonical cwd to equal the
+   workspace. On a mismatch, send nothing.
+5. `paseo send <id> --prompt-file <tmp> --no-wait`, then delete the file. The
+   file is private and outside the repository; this avoids the ~128 KB
+   single-argument limit.
+6. Lifecycle sessions: `paseo agent detach <id>` only when `inspect` reports a
+   parent agent. Review sessions: wait within the remaining 10-minute ceiling,
+   collect one result (command chosen under H1), then stop and archive the
+   session.
 
-`start` launches the session without a prompt. It then reads `inspect` and
-requires the observed cwd (`PASEO_AGENT_CWD`) to equal the canonical workspace
-path before it sends any packet. A mismatch sends nothing, reports the session
-id for the owner, and returns the manual handoff. This also protects the
-receiving session's own `--verify-session` check.
+### One project, one workspace
 
-### Packets travel by file
+The project is the one whose path is the primary checkout (the parent of the
+Git common directory), named after the repository. The change workspace is the
+one in that project whose cwd is the canonical worktree. A shared resolver in
+`.openspec-kit/lib/governed-workspace.mjs` is used by both provisioning and the
+helper's `start`. Provisioning adds `--project <id>` to its create arguments.
 
-Packets are written to a private temporary file outside the repository, sent
-with `--prompt-file`, and deleted afterwards. This avoids Linux's
-roughly 128 KB single-argument limit (`MAX_ARG_STRLEN`). Nothing is written
-inside the repository.
+- No project: create it once with `paseo project create`, verify path and name,
+  and on an ambiguous result reconcile read-only without retrying (owner
+  decision D3).
+- More than one project or workspace matches: create and launch nothing,
+  report the records, return the manual handoff.
 
-### Authority is the recorded "yes", and nothing more
+### Authority is the recorded approval for one handoff
 
-The caller adds a short header to the packet:
+The caller adds a header to the packet:
 
 ```
-Launch approval: owner approved opening this session ("<owner words>") at <handoff>.
+Launch approval: the owner approved this handoff ("<owner words>") at <handoff>, for <target> / <authorized entry> at <branch>@<checkpoint> in workspace <id>.
 Model/reasoning requested: <pair | unspecified>.
-This approval authorizes only this launch. Run your own placement, Governance and admission checks.
+This approval covers this handoff only. Verify your placement matches, then run your own Governance and admission checks; if anything disagrees, ask the owner.
 ```
 
-This works the same way as a pasted continuation: it is evidence of owner
-direction, not a grant. The receiving session's Governance treats it like any
-continuation. Human Acceptance journey 1 shows that a packet sent by an agent is
-confirmed rather than auto-trusted.
-
-### Lifecycle sessions are detached; review sessions are waited on and ended
-
-- **Initiate and other lifecycle launches** run `start` → `send` → `detach`.
-  The launching session then ends its turn with a short report: the session id
-  and the workspace. Nothing is persisted.
-- **Paseo review** runs `start` → `send` → `wait` (the existing 10-minute
-  ceiling) → `collect`, and then archives or stops the reviewer session. The
-  presiding agent then runs the read-only post-check.
-
-### Reviewer read-only post-check
-
-Before dispatch, record a snapshot of HEAD, the index and the working tree,
-including untracked files. After collection, take the same snapshot and
-compare. The executor chooses the exact Git commands; the snapshot must detect
-a commit, a staged change, a modified tracked file and a new untracked file. Any difference
-makes the result inadmissible. The difference is reported and the manual
-packet route applies. Paseo cannot enforce read-only access, so this check is
-what makes the route acceptable. The reviewer still receives the
-`stage-1-reviewer` packet, which states that it is read-only.
+This is the same standing a pasted continuation has today. It is consistent
+with `governed-work` › *Session results never activate cross-session
+authority*, because the packet preserves the owner's grant verbatim and binds
+it to one handoff. The helper reports an identity mismatch; the receiving
+Governance decides.
 
 ### Covered transitions and where the offer lives
 
-| Transition | Skill / standard that asks | Operations |
+| Transition | Where the offer is described | Operations |
 | --- | --- | --- |
-| Change Initiate continuation | `osgk-change-initiate`, after a verified helper result | start, send, detach |
-| Isolated Plan/Change Review Stage 1 (route chosen by the owner) | `osgk-plan-review`, `osgk-change-review` via `review-and-response.md` | start, send, wait, collect, end |
-| Other lifecycle handoffs (e.g. Plan Review → Execute) | `operations-and-handoffs.md` handoff rule | start, send, detach |
+| Change Initiate continuation | `osgk-change-initiate`, after a verified helper result | start, detach |
+| Isolated Plan/Change Review Stage 1 (route chosen by the owner) | `review-and-response.md`, `osgk-plan-review`, `osgk-change-review` | start, wait, collect, end |
+| Other lifecycle handoffs (e.g. Plan Review → Execute) | `operations-and-handoffs.md`, `osgk-change-execute` | start, detach |
 
-The offer is a single question added to the existing handoff. If the owner
-gives no answer, the manual handoff stands. On Windows, with a remote host or
-without Paseo, the agent makes no offer and gives the manual handoff.
+If the owner gives no answer, the manual handoff stands. A review session
+asked directly for independent review still gives the manual fresh-session
+instruction. On Windows, with a remote host or without Paseo, no offer is made.
 
-### Platform gate
+### Paseo reviewer: fresh context, wider post-check
 
-The adapter refuses unless `process.platform === 'linux'` and the Paseo host is
-local, meaning no `PASEO_HOST` or one that points to localhost. A refusal
-returns `refused` with the manual handoff.
+The owner accepted that this route guarantees a fresh context, not tool
+isolation. It always starts a new session, sends only the frozen packet,
+requests plan or read-only mode where the provider supports it, and is labeled
+`paseo-session: fresh context; not tool-contained`. Its model and reasoning
+follow the `stage-1-reviewer` selection rules.
 
-### Alignment with `require-owner-approval-for-fresh-context-review`
-
-That advisory packet asks that fresh-context review require explicit owner
-approval. The Paseo review route is selected only by an explicit owner
-choice, so this design is consistent with it. The packet is not adopted.
+The post-check is the only mutation guard. Before dispatch and after
+collection, snapshot HEAD, all refs including stash, the index, the working
+tree including untracked and ignored files, the worktree list and the shared
+Git config. Any difference rejects the result, except paths on a fixed
+versioned harness-residue allowlist (initially `.pi/git/`, confirmed under H8).
+The record states that pushes and writes outside the repository cannot be
+detected.
 
 ### Minimum sufficiency
 
 - **Outcome baseline:** launch for Initiate only. Reviews and general handoffs
-  are kept because the owner named them as key transitions, and they reuse
-  the same operations.
-- **Plan baseline:** inline `paseo run` calls. This was rejected for the
-  reasons given above.
-- **Removed:** remote hosts, agent tools, Windows, launching without
-  approval, and delegated execution.
-- **Retained complexity:**
-  - `wait` and `collect`, needed only for review;
-  - the cwd check and post-check, which address named risks;
-  - file delivery, which addresses the argument limit.
+  are kept because the owner named them; placement and the upgrade were added
+  by explicit owner decision during Plan Review.
+- **Plan baseline:** inline `paseo run` calls; rejected above.
+- **Removed:** remote hosts, agent tools, Windows, launching without approval,
+  delegated execution, the `./osgk` action.
+- **Retained complexity:** `wait`/`collect` (review only); the cwd check and
+  post-check (named risks); file delivery (argument limit); the resolver (the
+  owner's placement rule).
 
 ## Risks / Trade-offs
 
-- **Launched session cwd differs from the workspace.** Mitigation: verify cwd
-  before sending, and have the receiver run `--verify-session`. Proven in
-  tasks 2.2 and 2.3.
-- **The receiver over-trusts an agent-sent packet.** Mitigation: the header
-  wording, plus the receiver's ordinary Governance. Proven in Human Acceptance journey 1.
-- **A reviewer mutates the repository.** Mitigation: the post-check rejects
-  the result. Proven by a stub test that simulates a change.
-- **Paseo CLI flags drift.** Mitigation: verify against the installed CLI and
-  fall back to manual on unrecognized output.
+- **The upgrade changes CLI behavior.** Mitigation: verify the surface first
+  (task 1.1) and keep workspace tests green.
+- **Launched session cwd differs from the workspace.** Mitigation: inspect
+  before sending; the receiver runs `--verify-session`.
+- **A packet's identity doesn't match where it lands.** Mitigation: the
+  approval doesn't apply and the receiver asks the owner.
+- **A reviewer mutates the repository.** Mitigation: the wider post-check.
+  Remote effects remain undetectable and are disclosed.
+- **Duplicate Paseo records.** Mitigation: stop with a manual handoff; no
+  merge or delete.
 - **Overlap with `improve-governance-confirmation-performance-and-errors`.**
-  Mitigation: an execution gate (task 0.1) rebases and reconciles after that
-  change is integrated.
-- **Roadmap drift.** Standalone was accepted by the owner. A later Roadmap
-  Develop run reconciles the `cli-agent-actions` placement item.
+  Mitigation: execution gate 0.1.
+- **Roadmap drift.** Accepted by the owner, twice.
 
 ## Migration Plan
 
-No migration is needed. Existing manual handoffs are unchanged, and the new
-offer appears only on Linux with a local Paseo host. Rollback is removing the
-action registration and the guidance lines.
+Upgrade Paseo locally. Existing manual handoffs are unchanged, and the offer
+appears only on Linux with a local Paseo host. Existing workspaces are reused;
+provisioning now passes the project explicitly. Rollback is removing the
+helper and guidance lines and reverting the resolver.
 
 ## Evidence and Acceptance Plan
 
-**Automated evidence:** `node --test tests/session-handoff.test.mjs`, using a
-stub `PASEO_CLI` script that records its arguments and returns scripted JSON.
-- **Contract:** each operation's result shape. A non-success result always
-  includes `manualHandoff`.
-- **Manual implementation:** returns the packet unchanged.
-- **Paseo invocation:**
-  - the exact argument vectors for start, send, wait, inspect and detach;
-  - the packet goes by `--prompt-file` and is never sent as an argument;
-  - a packet larger than 128 KB is delivered intact.
-- **Refusals and fallback:**
-  - non-Linux, a remote host, or a missing CLI each returns `refused`;
-  - a cwd mismatch means nothing is sent;
-  - an ambiguous or timed-out start is not retried;
-  - a failed send returns `fallback`.
-- **Review post-check:** an unchanged repository is admitted; a modified file,
-  an index change or a new untracked file each rejects the result.
+**Automated evidence** (cheap unit tests with a stub `PASEO_CLI`; no testing
+guide is needed). Each case is written with the increment it proves; test
+internals are the executor's choice.
+- Helper contract and the manual implementation.
+- Placement: one match, missing project (one create), duplicate projects,
+  duplicate workspaces, reuse; `start` never passes `--cwd` or
+  `--new-workspace`.
+- Paseo sequence: the start/wait/inspect/send order; the packet goes by file;
+  a packet over 128 KB arrives intact; review dispatch always starts with
+  `run` and never sends to an existing ID.
+- Refusals: non-Linux, remote host, missing CLI, cwd mismatch, start timeout
+  (single start call), failed send, identity mismatch reported.
+- Post-check: unchanged admitted; commit, staged change, modified tracked
+  file, new untracked file, new branch, new stash entry, modified ignored file
+  each rejected; allowlisted residue admitted.
+- Existing `tests/governed-workspace.test.mjs` passes, updated only for
+  `--project`; `tests/pi-isolated-review.test.mjs` passes unchanged.
 
-These are cheap unit tests with no project testing guide; the testing
-standard's threshold for a guide does not apply. Existing
-`tests/governed-workspace.test.mjs` and `tests/pi-isolated-review.test.mjs`
-must still pass unchanged.
-
-Each automated case is written alongside the increment it proves (see
-`tasks.md`), not in a final testing phase. Test internals, stub structure and
-fixture layout are the executor's choice.
-
-**Human Acceptance (Linux, local Paseo), performed in Change Review and not
-tracked in `tasks.md`:**
-1. Initiate: the owner approves a launch from a Paseo-hosted Initiate. A new
-   session opens in the new workspace and passes `--verify-session` and
-   Governance.
-2. Review: the owner selects the Paseo reviewer route for one Plan or Change
-   Review. The result returns to the presiding agent, and the post-check
-   passes.
-3. Plan Review → Execute: the owner approves a launch. The Execute session
-   starts in the change workspace and runs its own admission.
-
-The record for each journey captures the session id, the observed cwd and the
-receiving session's admission outcome.
+**Human Acceptance** (Linux, local upgraded Paseo; performed in Change Review,
+not tracked in `tasks.md`):
+1. Initiate launched into a new workspace: the session passes
+   `--verify-session` and establishes its frame from the approval without
+   asking again.
+2. One Paseo-hosted review returns its result; `inspect` shows a newly created
+   session and the post-check passes.
+3. One Plan Review → Execute launch: Execute establishes its frame from the
+   approval and runs its own admission.
+4. Before and after one provisioning and one launch, `paseo project ls` and
+   `paseo workspace ls` show no new project and at most the one new change
+   workspace.
 
 ## Anticipated permissions and effects
 
-- **Local Paseo session launches.** These are needed only for the delivery
-  smoke check in task 2.3 and for the Human Acceptance journeys. Each launch
-  starts a real provider session and may incur paid model usage.
-  - **Proposed bounded authorization for execution:** up to five short local
-    launches on this Linux host, in this change's workspace or a throwaway
-    workspace, using an owner-named pair or the provider default.
-  - **Safeguards:** detach or end each session when its check is done.
-  - **Stop conditions:** stop on any unexpected repository change or a
-    session outside the target workspace.
-- **No network downloads, publication, remote hosts or service changes** are
-  needed. Pushing or opening a pull request follows the `balanced` policy
-  under its own approval.
-- **Genuinely consequential decisions remaining for the owner:** the Human
-  Acceptance outcome, and any change to the contract relaxation in the specs.
+- **Paseo upgrade** on this host (task 1.1): a package download and a daemon
+  restart. Approved in principle by the owner ("upgrade paseo as part of this
+  change"); stop if the upgrade fails or a running session would be lost
+  without warning.
+- **Local Paseo session launches** for task 3.3 and Human Acceptance: real
+  provider sessions that may incur paid model usage. Proposed bounded
+  authorization for execution: up to five short local launches on this host
+  in this change's workspace, using an owner-named pair or the provider
+  default; detach or end each when done; stop on any unexpected repository
+  change or wrong workspace.
+- **Project creation:** at most one `paseo project create`, only if this
+  repository has no project on this host.
+- **No publication** beyond the `balanced` policy under its own approval.
+- **Owner decisions remaining:** Human Acceptance, and any change to the
+  contract relaxations in the specs.
 
 ## Documentation Plan
 
 | Target | Change |
 | --- | --- |
-| `.openspec-kit/standards/harness-workspaces.md` | New subsection "Owner-approved session launch" after *Paseo workspace provisioning*: the offer, adapter, platform gate, fallback, and how it differs from provisioning |
-| `.openspec-kit/standards/review-and-response.md` (contained-packet dispatch, ~line 286) | Add the registered Paseo reviewer route, the owner-choice requirement and the post-check |
-| `.openspec-kit/standards/isolated-agent-profiles.md` | Add Paseo to the supported harness choices for `stage-1-reviewer`, with its read-only limit |
+| `.openspec-kit/standards/harness-workspaces.md` | New subsection "Owner-approved session launch" after *Paseo workspace provisioning* (offer, helper, platform gate, fallback, authority header); the one-project/one-workspace rule, linked from *Workspace naming and duplicate primary records*; reviewed CLI version in *Supported observations and limits* |
+| `.openspec-kit/standards/review-and-response.md` (*Freeze a contained packet*) | The Paseo reviewer route, the owner-choice requirement, fresh-context label and post-check |
+| `.openspec-kit/standards/isolated-agent-profiles.md` | "Paseo reviewer route" subsection: supported provider/model/thinking IDs from the installed inventory, observed actuals via `inspect`, the isolation label and limits, plan mode |
 | `.openspec-kit/standards/operations-and-handoffs.md` | One rule: covered handoffs may carry the launch offer; link to harness-workspaces |
-| `osgk-change-initiate`, `osgk-plan-review`, `osgk-change-review` skills | One line each that points to the offer, without duplicating the standard |
-| `.openspec-kit/distribution.txt` | Include the new bin and lib files if the payload boundary needs explicit entries |
+| `osgk-change-initiate`, `osgk-plan-review`, `osgk-change-review`, `osgk-change-execute` skills | One pointer line each |

@@ -44,7 +44,7 @@ A supported native Codex or Pi initiation that is not using the Paseo-hosted tra
 
 #### Scenario: Owner-approved launch starts the destination session
 - **WHEN** the exact Paseo workspace has been verified and the owner approves the launch offer
-- **THEN** the producing session launches one destination session in that workspace with the complete continuation through the registered session-handoff action, performs no scaffold or planning write itself, and terminates; on any launch failure it returns the copyable continuation instead
+- **THEN** the producing session launches one destination session in that workspace with the complete continuation through the single supported session-handoff helper named in `harness-workspaces.md`, performs no scaffold or planning write itself, and terminates; on any launch failure it returns the copyable continuation instead
 
 #### Scenario: Launched destination verifies placement
 - **WHEN** a destination session started by an approved launch receives the continuation
