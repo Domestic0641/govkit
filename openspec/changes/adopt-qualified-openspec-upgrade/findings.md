@@ -48,11 +48,36 @@ The reviewed correction identity is relied upon and will not be amended. This ex
 - **Source:** Execute task 5.1; actual fresh Pi session in the candidate-prepared worktree, automatically handed to Plan Review Stage 2. No separate Stage 1 contribution is claimed.
 - **Evidence:** Bare OpenSpec selected 1.14.1 and bootstrap preflight passed. The session stopped before scaffolding because Operations requires a qualified owning GitHub repository and duplication coverage for a new target, while design A1 item 4 requires remote-less scratch repositories. No smoke artifacts, implementation or review handoff exist.
 - **Assessment:** Blocking for tasks 5.1 and 5.4. This is a proof-method/authority prerequisite gap, not an observed runtime or generated-workflow defect. Repeating the same session cannot resolve it. Preserved proof: focused tests, strict source validation, candidate identities, real upgrade preparation/refusal, fresh Pi runtime selection and Codex discovery. Full Pi lifecycle proof remains unverified.
-- **Response class:** bounded plan correction or exact owner prerequisite waiver; neither is authorized by a generic continuation request.
-- **Disposition:** pending owner decision. Do not edit the reviewed design/tasks meaning, add a synthetic remote, waive duplication checks, or claim a passing lifecycle journey.
+- **Response class:** plan correction (test-only prerequisite waiver).
+- **Disposition:** accept; owner replied "yes" to the exact test-only exception and Change Update → bounded Plan Review → resume Execute within remaining A1 budget. No synthetic remote or lifecycle pass is authorized.
 
 ### Proposed owner decision
 
 Approve Change Update → bounded Plan Review → resumed Execute to make the scratch proof executable. The smallest proposed route is an exact duplication-check prerequisite waiver only for creation of `scratch-openspec-smoke` in the disposable candidate proof repositories on Linux and Windows, explicitly recorded as **waived**, not passed. Preserve branch/worktree placement, plan review, implementation admission, validation, review handoff, no publication and all platform safeguards. Record that this proof will not test GitHub duplication coverage. Preserve A1's finite session budget; any additional session beyond it requires explicit approval. This route changes only the proof setup and its recorded limitation, not project runtime behavior or accepted specs.
 
 Separately, task 1.3 needs an authorized local installation of the declared source dependency before its SDK tests can run; no such permission is inferred. Windows evidence needs the owner's qualified connection instructions. Task 4.1 needs the legacy integration route qualified before any fresh-session launch; the old-protocol diagnostic is not a basis to silently upgrade that consumer or replace the promised test.
+
+
+### Confirmed correction packet and Change Update result
+
+Authority: after the owner selected “finding 2”, Stage 2 explained the proposed result and asked: “Approve this narrowly scoped exception and sequence?” The owner answered “yes”. The confirmed explanation was:
+
+> For Finding 2, I recommend a **test-only exception**: allow creation of `scratch-openspec-smoke` in the disposable Linux and Windows repositories without an owning GitHub repository or GitHub-wide duplication checks.
+>
+> Those checks would be recorded as **waived, not passed**. Local collision checks, branch/worktree placement, plan review, implementation admission, strict validation and review handoff would still apply. No synthetic remote would be added.
+>
+> This preserves the intended lifecycle proof, but **does not test GitHub duplication coverage**. Connecting scratch projects to real GitHub repositories would require broader permissions and is unnecessary for this runtime proof.
+>
+> - **Scope:** Only this change’s disposable `scratch-openspec-smoke` proofs; preserve the immutable candidate and existing results.
+> - **Authority:** Requesting your exact approval for that exception and the correction sequence.
+> - **Intended mutation surfaces:** Change-local `proposal.md`, `design.md`, `tasks.md`, `findings.md` and `evidence.md`.
+> - **Excluded authority:** No production prerequisite changes, additional session budget, SDK installation, publication, host activation or acceptance.
+> - **Requested sequence:** Change Update → bounded Plan Review → resume Execute within A1’s remaining session budget.
+
+Target and captured objective remain roadmap `openspec-and-governed-workflows` Item 3 / `adopt-qualified-openspec-upgrade`: qualify the selected 1.14.1 runtime end to end without disrupting older consumers. Before: remote-less smoke creation stops at owning-GitHub/duplication admission. After: only those GitHub prerequisites are waived for the named disposable smoke target; all local placement, collision and lifecycle safeguards remain. A real GitHub fixture is a credible alternative, but expands external permissions without improving runtime proof. A read-only command probe is simpler but cannot establish the required lifecycle journey. The recommended exception retains that complete outcome without broadening production behavior.
+
+Update writes: design owns A2; proposal Automated Evidence 4 discloses its coverage limit; tasks 5.1/5.4 link the prerequisite and session stop before launch. Findings preserves exact Review-owned authority and disposition; evidence records the proof-method correction without marking any lifecycle task passed. These five paths are the combined checkpoint scope. Same agent/branch/worktree continues; no incoming dirt or ownership conflict exists. No accepted or delta specs change; `skip_specs` stays false/absent because the original behavior deltas remain necessary. No roadmap, dependency, runtime, generated workflow, failure/recovery, rollback, documentation-delivery or Human Acceptance contract changes. Existing candidate hashes and all prior successful evidence remain valid; the failed lifecycle admission remains historical evidence, not a pass. No new session has yet been launched.
+
+Writing reconciliation: targets were proposal Evidence 4 (owner/reviewer coverage), design A2 (executor prerequisites and ordered route), tasks 5.1/5.4 (executor actions), this record (authority/review trace), and the evidence correction note (truthful proof status). Replaced broad “make scratch proof executable” language with exact waived prerequisites, preserved safeguards, named target and session stop. Kept identifiers, hashes, quoted approval and historical observations precise. All five targets were simplified or given short local action plus canonical A2 reference; no unresolved meaning remains.
+
+Checkpoint route: automatic Execute plan-input → Plan Review Stage 2 → owner-approved Change Update. Source mutation owner Update, message `update: qualify disposable lifecycle proof exception`. Run base/prior checkpoint `a0e4a677302797f9cab1d011d76fc99f25b30b8f` is preserved as the relied-upon Windows evidence predecessor; immutable candidate source `7fc9a9039491fd21cde34f9fd01d76428db6c48b` is also preserved. Selected action is one new `update:` successor containing exactly the five disclosed paths, before substantive bounded Plan Review. Unrelated `.pi/git/.gitignore` and ignored `.pi/mcp.json` remain excluded and untouched. No push, publication, acceptance or activation is part of this correction.

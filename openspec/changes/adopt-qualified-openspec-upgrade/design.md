@@ -49,6 +49,14 @@ Stop and ask if: a global OpenSpec or PATH change is needed; host Pi extension a
 
 Not covered (consequential): release publication, live activation, and the Purpose write (Change Complete).
 
+### Test-only duplication prerequisite exception (A2)
+
+The owner approved A2 after Finding 2: creation of `scratch-openspec-smoke` in the disposable candidate proof repositories on Linux and Windows may proceed without an owning GitHub repository or GitHub-wide duplication checks. Record those prerequisites as **waived**, never passed. This exception does not alter production rules or the candidate bundle.
+
+Before creation, check local target collisions and qualify branch/worktree placement. Preserve plan review, implementation admission, strict validation, review handoff, no publication and all platform safeguards. Carry the exact owner-approved exception into each fresh session rather than editing installed kit instructions or adding a synthetic remote. This proof does not test GitHub duplication coverage.
+
+A2 changes no A1 effect or session limit. Qualify actual session usage before launch; stop if the remaining budget cannot support the proof. Runtime preparation, discovery, installation and refusal evidence already recorded remain valid. Lifecycle tasks remain open until actual evidence satisfies them.
+
 ## Risks / Trade-offs
 
 - **User-global generation preferences silently omit skills.** Mitigation: isolated configuration roots and exact inventory check in Decision 3.

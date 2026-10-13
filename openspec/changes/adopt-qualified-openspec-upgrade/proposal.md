@@ -54,7 +54,7 @@ Task groups 3 and 4. The release bundle derives `openSpec` from the contract and
 
 ### Automated Evidence 4: Fresh-session lifecycle on Linux and Windows
 
-Task group 5. On Linux and on the Windows RDP host, a fresh Pi session in a scratch OSGK project on 1.14.1 runs planning, Apply (including a task checkbox update via `sourcePath`/`line`), strict validation and a correct handoff to review. Windows also installs the candidate with `osgk.cmd` and repeats the guard refusal. A fresh Codex session on Linux discovers the generated skills. Record identity-bearing output. Missing Windows access stays a named open item and is never recorded as passed.
+Task group 5. On Linux and on the Windows RDP host, a fresh Pi session in a scratch OSGK project on 1.14.1 runs planning, Apply (including a task checkbox update via `sourcePath`/`line`), strict validation and a correct handoff to review. Windows also installs the candidate with `osgk.cmd` and repeats the guard refusal. A fresh Codex session on Linux discovers the generated skills. Record identity-bearing output. For `scratch-openspec-smoke` only, apply the owner-approved test-only exception in [design A2](design.md#test-only-duplication-prerequisite-exception-a2): owning GitHub repository and GitHub-wide duplication prerequisites are waived, not passed; local collision and lifecycle safeguards remain. This proof does not cover GitHub duplication checks. Missing Windows access stays a named open item and is never recorded as passed.
 
 ### Human Acceptance 1
 

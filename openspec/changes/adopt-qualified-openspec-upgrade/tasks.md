@@ -27,8 +27,8 @@
 
 ## 5. Supported agent sessions work on Linux and Windows
 
-- [ ] 5.1 Linux: in a scratch project installed from the candidate, a fresh Pi session plans a small change, applies one task, strictly validates and reaches the review handoff. Expect: identity-bearing 1.14.1 output, including the `sourcePath`/`line` checkbox update, recorded.
+- [ ] 5.1 Linux: in a scratch project installed from the candidate, qualify remaining A1 session budget and apply [design A2](design.md#test-only-duplication-prerequisite-exception-a2) only to `scratch-openspec-smoke` creation (GitHub prerequisites waived, not passed; local collision and lifecycle safeguards retained). A fresh Pi session plans a small change, applies one task, strictly validates and reaches the review handoff. Expect: identity-bearing 1.14.1 output, including the `sourcePath`/`line` checkbox update, recorded.
 - [x] 5.2 Linux: a fresh Codex session in the 5.1 project lists the generated skills (design Decision 5). Expect: all ten discovered; failure stops for Change Update.
 - [x] 5.3 Windows RDP host: obtain the exact delivery checkpoint (A1 items 6–7) and prepare the 1.14.1 generation. Expect: receipt reports 1.14.1; unavailable access recorded as open, not passed.
-- [ ] 5.4 Windows: install the candidate into a scratch project with `osgk.cmd` and repeat the 5.1 journey. Expect: the same result as 5.1, recorded.
+- [ ] 5.4 Windows: install the candidate into a scratch project with `osgk.cmd` and repeat the 5.1 journey under the same A2 exception after qualifying remaining A1 session budget. Expect: the same result as 5.1, recorded.
 - [x] 5.5 Windows: repeat the 3.6 refusal. Expect: the same coded refusal; target checkout unchanged.
