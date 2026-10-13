@@ -25,3 +25,5 @@ Closed Roadmap Review episodes are retained here without semantic rewriting. The
 - [Default-promotion rule review](2026-10-04-default-promotion-review.md) — owner-approved restoration of the Items 1–4 promotion criterion at Authoring `6867c0635f66c93d43bf5c32688e2bcfc766596a`, bounded recheck, and explicit correction of telemetry source ordering. Earlier closed episodes remain intact.
 
 - [Ordinary clarification reconciliation](ordinary-clarification-review.md) — owner-approved Item 1 paragraph at `10620ece`, matching brief correction at `098ac34a`, and bounded review resolving the stale clarification bypass; no other strategy or rollout change.
+
+- [Pre-revision review baseline](pre-revision-baseline-44fd84e1.md) — complete text of `roadmaps/cli-agent-actions/review.md` at `44fd84e111d61d6ff45e246d0d90f3eee82f2545`, preserved before the specification-led revision. Historical pending-state statements retain their original meaning; only relative link destinations are adjusted for this location.

@@ -1,146 +1,169 @@
-# CLI agent actions roadmap review baseline
+# CLI agent actions: specification-led strategy review
 
-## Current reconciliation of independently reviewed sources
+## Current result
 
-Owner approved bounded default/CGF reconciliation after completion found divergent
-history. Sources: CGF 592c8334 and main 45929b2a (preserving reviewed local roadmap
-175e4f9b and published proposal-only addition 8dcc6d7d). Retain the accepted
-ordinary-message clarification correction and its complete episode below. Adopt
-the independently reviewed initial-CGF evaluation dependency from main, with its
-[complete episode](review-history/2026-10-06-evaluation-dependency-review.md).
-Only missing observations necessary for the initial comparison block that decision;
-qualified telemetry is still required for telemetry-specific claims. This neither
-qualifies native evidence nor dispatches an experiment or promotes a default.
+Roadmap Authoring has materialized the owner-developed strategy. Roadmap Review
+has not yet established stability. The roadmap and architecture brief replace
+stale prospective CGF prose with completion truth, make specification-led
+Initiate preparation/evaluation the next outcome, and retain later opportunities
+conditionally. This record owns review evidence, not strategy or permission.
 
-Both decisions now coexist in roadmap.md and architecture-brief.md. Union history
-retains each closed episode and source attribution. Item 1 remains Active under
-confirm-governed-frame with its current Change Review pointer until separately
-guarded completion. Historical receiving tips and earlier “not adopted” statements
-below retain their original time/source meaning, not current branch identity.
-No successor work, telemetry implementation, new strategy or activation is granted.
+## Authority, source recovery and precise scope
 
+The owner requested continuing `osgk-roadmap-develop` for `cli-agent-actions` in
+the exact isolated `roadmap/cli-agent-actions` workspace, writing the developed
+roadmap, checkpointing and automatically entering Roadmap Review. The owner
+explicitly deferred the detailed kit-wide planning/refactor exercise to a later
+separate request and excluded implementation, active changes/specs, improvement
+adoption/archive, workers/experiments and publication.
 
-## Current ordinary-clarification baseline — stable bounded correction
+The authorized private source's original records 1–179 were accessible and
+verified before use. Their SHA256 is
+`efe34f41fc274fd03db29fc711508657c816685ab76fb8651e97d255ed71abc6`.
+Recovery used visible user/assistant text and relevant tool evidence, not hidden
+reasoning. Raw transcript, private paths and unrelated private records are not
+copied into this repository.
 
-The [closed ordinary-clarification episode](review-history/ordinary-clarification-review.md)
-preserves CGF-C194-07 receipt, owner approvals, the exact roadmap replacement,
-exposed brief inconsistency and its resolved correction. Roadmap Authoring is
-`10620ece76880271c61083b1e8ff1871d1b3d0ab`; brief Authoring is
-`098ac34a136adc6f8c48049f96606f1e5710b313`, reviewed against `7985718c`.
+Record 5 contains the manual external Authoring packet and substantial drafts;
+it is not independent Stage 1. Record 38 explains the original strategy,
+alternatives, five-file write preview and authoring/checkpoint/review route.
+Records 58, 84 and 100 preserve the earlier owner-intent comparison, session
+analysis and operation-window usage. Records 108, 116 and 136 develop the
+specification-led method and existing-owner/source-reference model. Records
+138 and 161 add other workflow qualifications and substantial drafts. The
+owner's record 163 rejects abstract qualification prose; record 165 supplies
+concrete entry/resume routing. Record 173 refines storage/source traceability;
+record 175 endorses that direction. Record 179 requests writing the roadmap
+first and defers the detailed exercise. The current owner request explicitly
+confirms that refined meaning and the collection-local effects.
 
-Item 1 supplies normal confirmation context for every newly delivered owner message,
-including clarification answers. Sufficient answers are not requested again;
-unchanged state needs no new semantic submission. The brief references that canonical
-rule. Preparation/history prove neither effect permission nor completed work.
-Bounded context-integrated Verification resolved the only exposed consumer finding;
-exact-diff, local-link/heading, whitespace and excluded-dirt checks passed.
+The required explanation is preserved in those developed decisions and realized
+in the roadmap's outcome, item boundaries, minimum-sufficiency comparison and
+brief's concrete examples. Before/after: CGF remains Done; Item 2 grows from
+proposal preparation into one specification-led qualification/preparation result
+with reusable evaluation; Items 3–4 become conditional; Item 5 is a conditional
+candidate without priority over other qualifications, Git and review-packet
+preparation; decision-based native evidence applies prospectively across items.
+Promotion, host support, independent review and authentic authority remain.
 
-This result is local to change/confirm-governed-frame. Objective, item sequence,
-dependencies, statuses/pointers, rollout rules and all other strategy remain unchanged.
-No main/default update, implementation, test/model dispatch, activation, publication,
-Human Acceptance or CGF completion occurred. The three pre-existing .pi dirty paths
-remain untouched. Current roadmap approval grants no additional lifecycle effect.
+- **Scope:** Strategy, supporting realization and exact collection-local review preservation only.
+- **Authority:** Source writing request plus current explicit continuation direction; no repeated strategy confirmation required.
+- **Intended mutation surfaces:** `roadmap.md`, `architecture-brief.md`, `review.md`, `review-history/README.md`, `review-history/pre-revision-baseline-44fd84e1.md`, and on episode closure `review-history/2026-10-13-specification-led-actions-review.md`, all under `roadmaps/cli-agent-actions/`.
+- **Excluded authority:** Implementation, accepted-spec or active-change edits, improvement dispositions, worker/experiment dispatch, publication and the later refactor exercise.
+- **Authorized sequence:** Qualify placement and source → author → validate → local `roadmap:` checkpoint → automatic Roadmap Review → return reviewed result or concrete unmet condition.
 
-Next recommendation: owner-authorized bounded CGF delivery/evidence closure through
-Change Execute, with independent admission and existing proof reuse. No new candidate
-or broad rerun is recommended. This roadmap run does not start it.
+Both new history filenames were absent before writing. The predecessor
+`review.md` is preserved without semantic rewriting in
+[pre-revision baseline](review-history/pre-revision-baseline-44fd84e1.md), whose
+immutable original location is `roadmaps/cli-agent-actions/review.md` at
+`44fd84e111d61d6ff45e246d0d90f3eee82f2545`. Its mixed historical statements and
+source-relative links retain their original meaning, not current operational
+state. Only relative link destinations in the newly preserved baseline are adjusted for its deeper location; prose, decisions and external references are unchanged. Existing closed episodes are untouched.
 
----
+## Source applicability and advisory dispositions
 
-The following predecessor text is historical context at `0bf65cc6`; its earlier
-question-continuation summary does not override the current ordinary-message rule.
+The advisor inspected `9ee7b5d3bd60e72301ae80d044ad526b13539b16`; the collection
+is byte-identical between that source and authoring base
+`44fd84e111d61d6ff45e246d0d90f3eee82f2545`. Later accepted workflow rules require
+isolated roadmap placement and separate publication, with informational roadmap
+statuses rather than change-progress gates. Those current rules govern this run.
 
+Accepted realization: delivered-runtime reuse; useful preparation; independent
+workflow judgments; evidence-dependent evaluation; owner-readable writing;
+complete-delivery cost; conditional artifact/transition opportunities;
+unchanged promotion and authority boundaries. The brief preserves concrete
+procedure, evaluation and worker realization instead of only item titles.
 
+Narrowed by later owner discussion: the advisor's preparation-then-worker
+sequence becomes preparation first, then an unordered candidate pool. A
+specification-led contract/instruction/evidence loop is part of Item 2; no
+parallel library or generic qualification engine. Concrete entry/resume routes
+replace the generic draft's insufficient guidance. Spec references identify
+OSGK's source rather than a consumer project's specs. Source-required skill
+reads cannot be replaced without explicit reconciliation in the later change.
 
-## Current host-conditional proof reconciliation
+Deferred: detailed kit-wide drafting, exhaustive inventory, broader telemetry,
+durable lookup, worker feasibility and implementation. Proposed requirement
+wording, action IDs/paths and worker result forms are labeled non-operational.
+No improvement packet is adopted or archived. The brief records the advisor's
+narrowed-adoption recommendation for session evidence as a recommendation only.
 
-The [October 6 fork-proof review](review-history/2026-10-06-host-conditional-fork-proof-review.md)
-records the owner-approved correction from main base
-`9dc4cd6722d4a77b826cc6f4bf6db797c81acb59`. Live native-fork proof is required
-only where the pinned supported host exposes native forking. Paseo chat-history
-transfer, Pi native forking and same-session tree navigation are distinct.
-History supplies no inherited authority; every destination qualifies itself.
+Limits retained: the external advisor lacked CGF's large aggregate evidence;
+local terminal inspection supports Done with waivers/deferrals and narrower
+proof. The durable-session-provenance source is still unavailable. The private
+session analysis is exploratory, not causal savings, billing, complete accepted
+delivery or a measured priority ranking. Historical Codex evidence is not Pi
+qualification. Worker controls and future host routes remain unqualified here.
+Telemetry V1 and OpenSpec migration/workflow changes retain their own scope.
 
-CGF findings and evidence at `91d2b8e5d4f420409e303c143c3c1e22e562a9af`
-support retained-history tree freshness within their tested conditions, not a
-separate native fork. Their original claims and historical failures remain
-unchanged. This roadmap correction neither asserts fork support nor proves its
-absence. Item 1 remains Active; HA1–HA3, comparative/default decisions and
-completion remain gated.
+## Placement, overlap and checkpoint basis
 
-Return the affected prospective proof obligations to CGF's owning Review for
-impact assessment, then any necessary Change Update -> Plan Review. That owner
-must qualify pinned host exposure, reconcile Task 50.2/AE5 and the CGF-CR-05
-whole-Item proof boundary, preserve tree evidence, and assess any related
-acceptance obligations. No plan correction, execution or acceptance is granted
-by this roadmap run. Earlier receiving locators and exact-state statements below
-are historical October 4 facts, not current change tips or new permission.
+Run identity: `cli-agent-actions / 2026-10-13 specification-led roadmap`.
+Session: owner-started destination workspace `wks_45dbc2f4479a0b53`.
+Actual startup cwd and `PASEO_AGENT_CWD` both identify the requested destination;
+no command-cwd substitution or workspace creation occurred. NUL-delimited Git
+inventory identifies one exact registered worktree for `roadmap/cli-agent-actions`,
+sharing the canonical source repository's common directory. No active merge,
+rebase, cherry-pick, revert or index lock was present; staging was empty.
 
-Owning automatic Roadmap Review is complete: bounded Verification of immutable
-Authoring `3bdfa8d61c70e7eddae257f436bd7632954e7638` found no material remaining
-finding. Exact-diff, local-link and whitespace checks passed. Proof wording is
-stable; CGF plan reconciliation remains with its owner. The linked closed episode
-preserves the full decision, evidence limits and terminal checkpoint route.
+Fresh `git ls-remote --symref origin HEAD` identified `refs/heads/main` at
+`44fd84e111d61d6ff45e246d0d90f3eee82f2545`; the sole remote's fetch/push endpoints
+identify Domestic0641/openspec-governance-kit. Destination HEAD equals that base.
+Source `main` remains at that checkpoint. Its pre-existing `.pi/settings.json`
+modification is excluded and preserved. Destination `.pi/git/.gitignore` was
+already untracked at first inspection; it is unrelated harness material and
+excluded from every checkpoint. No ownership assumption permits deleting it.
 
-## Prior reviewed strategy
+Write/evidence overlap is confined to this collection and source-bound inspection.
+Other registered change worktrees include specification migration, telemetry and
+Governance performance work. They are not edited or merged; their snapshots
+inform limits, not delivered dependencies. No active Item 2 plan was found in
+this base checkout; that observation does not rule out later work elsewhere or
+authorize duplicate initiation. Future Initiate qualifies actual current state.
 
-The [default-promotion review](review-history/2026-10-04-default-promotion-review.md) closes the owner-approved correction at immutable Authoring checkpoint `6867c0635f66c93d43bf5c32688e2bcfc766596a`. The [shared promotion rule](roadmap.md#item-1-proof-and-rollout) applies to Items 1–4: only results showing no worse correctness, authority handling and cost support default selection; worse or inconclusive results do not justify an improvement claim or promotion. Correctness acceptance remains separate. Second-packet R1 was already resolved; R2 is now resolved. Structure/link checks and bounded semantic recheck passed without runtime or model experiments.
+The first checkpoint will use `roadmap: develop specification-led agent actions`
+and exactly the five authoring/preservation paths currently written. Automatic
+Review will receive its immutable commit/tree, this base, the changed-path list,
+the preserved/changed claims above, actual validation and remaining uncertainty.
+Substantive reliance makes that checkpoint immutable; any required terminal
+review record uses the qualified linked successor rather than rewriting it.
 
-The latest episode also corrects earlier telemetry-ordering assertions: remote `31ac29856ecbe38e5a858be62a363157f476d496` is an older ancestor of local `95b2b28d7a8c3d74dc217d53084e0eea8c21c3cd`, not its successor. Both exact objects are available locally; packet 03 must qualify the actual baseline without replacing local history with the older remote. Earlier closed records remain unchanged as history.
+## Writing reconciliation
 
-The [October 4 session-history/Pi strategy review](review-history/2026-10-04-session-history-pi-strategy-review.md) closes with stable corrected strategy at immutable Authoring checkpoint `45758530699f983fe59064240a318cf0cd113636`. External Stage 1 inspected `f1dcf51f8fed5c66df83ab001d12474d901ac314`; local Stage 2 accepted R1–R3 and the bounded recheck resolved them. The episode preserves the source reconciliation, accepted realization, proof consequences and host-only limits. No Pi qualification, runtime delivery, product acceptance or plan stability is claimed.
+Same-context rewrite was applied to the protected explanation and the actual
+roadmap, architecture brief and this review record for the owner and future
+planner/reviewer. The source draft's “required remaining outcomes” framing was
+replaced by the owner's later one-first-result/candidate-pool decision. The
+roadmap was reorganized around the next useful result, then conditional work;
+the brief around ownership, concrete continuation, reusable evaluation and its
+evidence. Generic qualification language was retained only as a labeled contract
+outline beside the concrete routing example. This record separates authority,
+source disposition and review state.
 
-Item 1 remains Active under `confirm-governed-frame`. Pi through existing Paseo is the initial support target still to qualify. Session history supplies context, not permission; canonical records may preserve authentic applicable direction but do not grant authority by their existence. A direct answer to an unfinished confirmation question continues that procedure without an automatic second invocation. The removal of accepted-state/reset/note/mandatory-snapshot mechanisms, conditional placement, optional operational telemetry with evaluation dependency, and distinct Items 2–4 remain settled. Historical results and Governance prose remain intact.
+Precision retained after comparison: exact identities, measurement values,
+waived-versus-passed distinctions, effect boundaries, spec-source distinction,
+conditional dependencies and non-operational draft labels. A shorter version
+would lose decision-bearing realization. The history copy retains its full prose and external references; only relative
+link destinations are relocated, with exact source comparison. The index addition identifies the source checkpoint
+and unchanged historical meaning. No unresolved strategic ambiguity was filled
+in editorially.
 
-## Receiving locators
+## Authoring validation and handoff
 
-For packet 02, consume [Item 1](roadmap.md#1-confirm-governed-context-within-an-agent-session), [proof and rollout](roadmap.md#item-1-proof-and-rollout), [support target](roadmap.md#supported-environment), [authority boundaries](roadmap.md#shared-architecture-and-authority-boundaries), and the brief's [runtime ownership](architecture-brief.md#generic-runtime-and-governance-ownership), [session memory](architecture-brief.md#one-sessions-working-memory), [authority](architecture-brief.md#authority-and-durable-evidence) and [failure/proof](architecture-brief.md#failure-recovery-and-proof). The episode's [R1–R3 dispositions](review-history/2026-10-04-session-history-pi-strategy-review.md#external-stage-1-receipt-and-local-stage-2--r1r3) and [downstream obligations](review-history/2026-10-04-session-history-pi-strategy-review.md#external-preservation-assessment-and-downstream-obligations) carry the authority-negative case, pending-answer observation, proof reconciliation, history-retention boundary and host checks. The latest promotion rule and [baseline/measure obligations](review-history/2026-10-04-default-promotion-review.md#host-only-checks-and-downstream-fidelity) also apply. Every accepted plan prescription must be materialized or linked with exact task locators by its plan owner before execution.
+Authoring validation passed: `node --test tests/roadmap-organization.test.mjs
+tests/documentation-target-review.test.mjs` (5/5), current-document local
+file/heading links (52), history prose/external-link fidelity and
+`git diff --check`. The first test run exposed relative links after moving the
+baseline; 22 link destinations were mechanically relocated and all five tests
+then passed. That failed attempt remains recorded, not relabeled as a pass.
+Actual roadmap/brief text was compared with the recovered decisions and drafts;
+no implementation or runtime outcome is claimed. No OpenSpec mutation occurred,
+so the governed OpenSpec mutation preflight is inapplicable.
 
-For packet 03, consume the [telemetry evaluation dependency](roadmap.md#evaluation-dependency--separately-owned-telemetry), [support target](roadmap.md#supported-environment), [ownership rationale](roadmap.md#minimum-sufficiency-decision), brief's [observational-copy boundary](architecture-brief.md#telemetry-is-an-observational-copy), and the episode's downstream obligations. Preserve separately owned capture/privacy/retention/product proof and qualify the native correlation seam; own no runtime authority, current-context lookup or second action-state store.
-
-## Exact-state and permission boundary
-
-The source is available in shared repository `/home/ubuntu/Dev/openspec-governance-kit` on local `main`; the terminal successor containing this baseline closes the reviewed collection. Neither change lineage has adopted it. CGF is at `40984bd52bfd2cd5dae4e502ec83028c9a4bb791` in `/home/ubuntu/.paseo/worktrees/2zzjpg1o/confirm-governed-frame`, branch `change/confirm-governed-frame`, with excluded dirt in `openspec/changes/confirm-governed-frame/evidence/cws-prepared-agent-journey.md`. Telemetry is clean at `95b2b28d7a8c3d74dc217d53084e0eea8c21c3cd` in `/home/ubuntu/.paseo/worktrees/2zzjpg1o/collect-agent-session-telemetry`, branch `change/collect-agent-session-telemetry`; older remote ancestor `31ac29856ecbe38e5a858be62a363157f476d496` is locally available evidence, not an adopted plan or a reason to roll back the local tip.
-
-Next: owner supplies packet 02 to the existing CGF plan owner. Packet 03 is separate. Each receiving workflow must qualify exact-state adoption, canonical lineage, current authority, placement and excluded dirt; no reset, force or wholesale merge. Packet 01 grants no plan adoption, execution, experiment, service, Human Acceptance, default rollout, completion or later packet authority. The published review branch remains at `f1dcf51f8fed5c66df83ab001d12474d901ac314`; the corrected terminal checkpoint is local only. Cross-environment publication requires exact separate authority.
-
-Earlier episodes remain indexed in [review history](review-history/README.md).
-
-## Current branch roadmap propagation receipt
-
-The owner authorized propagating the reviewed collection from `9dc4cd6722d4a77b826cc6f4bf6db797c81acb59` into `change/confirm-governed-frame`, then explicitly overrode the requirement to perform this transfer from an agent started in this workspace. Actual startup cwd and `PASEO_AGENT_CWD` placement checks are **waived**, not passed, for this exact transfer only. Registered worktree, canonical branch, expected base `40984bd52bfd2cd5dae4e502ec83028c9a4bb791`, shared repository, Git-operation and overlap guards passed. The governing runtime and its instructions are unchanged.
-
-The source baseline's earlier statement that neither change contains the roadmap describes the source checkpoint before propagation; this receipt supersedes that availability statement for this branch. The reviewed roadmap/support and both new closed episodes are now present here. This makes strategy available locally; it does not reconcile this branch's change plan, certify plan stability, adopt packet 02/03, authorize implementation or publish the branch. Existing change-local histories are preserved; CGF's two local review pointers remain local in its index. No wholesale source merge or reset occurs.
-
-The transfer is exact except this branch-specific receipt and preservation of local history pointers. Bounded verification compares the transferred bytes with the reviewed source, checks collection/links and patch hygiene, and checks excluded dirt remains byte-identical. No substantive strategy re-review or runtime test is needed. Checkpoint only the six roadmap-owned transfer paths with a `roadmap:` commit; preserve the source and destination predecessor identities.
-
-## October 6 fork-proof correction transfer
-
-The owner confirmed transfer of the reviewed correction and required records
-from main `e4e867f69816f173b5089d76ce2634eeb6b1aaf6` to CGF and telemetry,
-with destination session placement explicitly **waived**, not passed. Actual
-startup cwd and PASEO_AGENT_CWD remain on main. This waiver permits only this
-transfer; it does not change the governing runtime or grant plan adoption.
-CGF predecessor is `91d2b8e5d4f420409e303c143c3c1e22e562a9af`.
-
-The exact four-path patch from source base `9dc4cd67` preserves this branch's
-Item 1 Change Review pointer, existing history links and prior transfer receipt.
-Registered branch/worktree, exact tip, empty staging, Git-operation and overlap
-checks passed; the patch applied without conflict. Only roadmap.md, review.md,
-the review-history index and the closed October 6 fork-proof episode change.
-The closed episode is copied byte-for-byte, not rewritten. All other files,
-including the existing journey edit and untracked .pi/improvement files, are
-excluded and checked against their pre-transfer content hashes.
-
-Bounded transfer verification checks the source patch, preserved branch-local
-text, local link destinations and whitespace. It introduces no new strategy or
-runtime claim and needs no model or repeat live evidence. Preserve the source
-and destination predecessor; checkpoint these four paths with a roadmap: commit.
-No publication or OpenSpec mutation occurs. CGF's owning Review still owns any
-Task 50.2/AE5/CGF-CR-05 reconciliation and the retained acceptance gates.
-
-Writing reconciliation: the transfer explanation was shortened from
-"destination-local strategy materialization" to "reviewed correction transfer".
-Source pins, waived checks, excluded files and no-adoption conditions are retained
-for precision. The transferred review episode and patch prose remain unchanged
-because they are already reviewed source text.
+The rewritten objective now states which promises instructions and automation
+must keep; the brief states that admission decisions stay with their owning
+workflow. This simplifies abstract contract language without changing strategy.
+Review and history precision is retained as explained above. The source settings
+hash remains unchanged, and only the declared collection paths are staged.
+The first working checkpoint now supplies the automatic Review target; stability
+and publication remain unclaimed.
