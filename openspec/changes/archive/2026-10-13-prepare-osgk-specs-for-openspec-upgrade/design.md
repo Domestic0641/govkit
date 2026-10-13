@@ -1,6 +1,6 @@
 ## Context
 
-See [proposal](proposal.md) for the outcome and authority, [baseline](baseline.md) for current observations, and [roadmap Item 2](../../../roadmaps/openspec-and-governed-workflows/roadmap.md#2-meaning-preserving-osgk-specification-migration) for sequencing. This is upgrade preparation, not adoption. Accepted OSGK meaning at `e4dedceb1886cf7f2583cdd038ffbfd7ddf9f2d7`, including the completed runtime-selection work, is the historical starting source. The current payload is refreshed to accepted source `f8cb1762983ce90747d71782f972a0201fffd486`, incorporated by the approved merge `ae58074b`.
+See [proposal](proposal.md) for the outcome and authority, [baseline](baseline.md) for current observations, and [roadmap Item 2](../../../../roadmaps/openspec-and-governed-workflows/roadmap.md#2-meaning-preserving-osgk-specification-migration) for sequencing. This is upgrade preparation, not adoption. Accepted OSGK meaning at `e4dedceb1886cf7f2583cdd038ffbfd7ddf9f2d7`, including the completed runtime-selection work, is the historical starting source. The current payload is refreshed to accepted source `f8cb1762983ce90747d71782f972a0201fffd486`, incorporated by the approved merge `ae58074b`.
 
 ## Goals / Non-Goals
 

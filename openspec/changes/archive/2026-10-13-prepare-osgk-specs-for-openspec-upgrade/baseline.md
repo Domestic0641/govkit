@@ -78,9 +78,9 @@ These refresh the historical 64/115/3 inventory only for that observed checkpoin
 
 ## Evidence sources and reuse limits
 
-- [Accepted strategy](../../../roadmaps/openspec-and-governed-workflows/roadmap.md) supplies Item 2 scope and Item 1 completion, not implementation authority.
-- [Prospective migration support](../../../roadmaps/openspec-and-governed-workflows/references/initial-advisory/support/02-specification-migration.md) supplies the preservation method and historical limits; it is advisory, not an accepted converted spec.
-- [Archived Linux assessment](../../../improvements/archive/2026-10-10-project-local-openspec-runtime/linux-assessment.md) supplies historical validator/source observations; current strict counts above were independently refreshed.
-- [Runtime delivery evidence](../archive/2026-10-11-select-project-openspec-runtime/evidence.md#human-acceptance-1-and-2--evidence-based-owner-acceptance) and [roadmap](../../../roadmaps/openspec-and-governed-workflows/roadmap.md) establish the predecessor's accepted scope and task 8.5 waiver, not a new package/model/cleanup grant. No waived result is represented as passed.
+- [Accepted strategy](../../../../roadmaps/openspec-and-governed-workflows/roadmap.md) supplies Item 2 scope and Item 1 completion, not implementation authority.
+- [Prospective migration support](../../../../roadmaps/openspec-and-governed-workflows/references/initial-advisory/support/02-specification-migration.md) supplies the preservation method and historical limits; it is advisory, not an accepted converted spec.
+- [Archived Linux assessment](../../../../improvements/archive/2026-10-10-project-local-openspec-runtime/linux-assessment.md) supplies historical validator/source observations; current strict counts above were independently refreshed.
+- [Runtime delivery evidence](../2026-10-11-select-project-openspec-runtime/evidence.md#human-acceptance-1-and-2--evidence-based-owner-acceptance) and [roadmap](../../../../roadmaps/openspec-and-governed-workflows/roadmap.md) establish the predecessor's accepted scope and task 8.5 waiver, not a new package/model/cleanup grant. No waived result is represented as passed.
 
 The selected evidence course is local source inspection and actual read-only validators. No external search is needed to settle these bounded current facts. A strict pass does not establish semantic preservation, candidate runtime adoption, or cross-host integration.
