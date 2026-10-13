@@ -718,3 +718,26 @@ verified the installed Pi/TypeBox targets intact with no matching child
 process, removed the exact new fixture root, and verified its absence at
 13:59:58.640 UTC. The older locked roots remained untouched under the owner's
 cleanup waiver. No package, settings or global installation changed.
+
+## Change Review external Stage 1 receipt and local qualification
+
+The owner manually supplied an external read-only Stage 1 packet inspecting
+published delivery `a0616bba5cf7896b4857ee2dc3597fe6eeeacdee`; no Issue
+was created. The independently observed remote topic ref and local branch
+both held that exact commit, with only unrelated `.pi/git/` untracked.
+Fresh OpenSpec 1.8.0 preflight passed, and Apply reported 26/26 tasks done.
+Current remote `main` was `4b37c0c6`; since accepted-source checkpoint
+`44fd84e1` it changed roadmap records only, no `openspec/specs/` path. A
+direct comparison against the current default found zero omitted accepted
+scenarios in the four `MODIFIED` delta requirements. This preserves the
+previous accepted-owner reconciliation without claiming archive acceptance.
+
+Stage 2 verified the packet's decisive local anchors: the accepted Pi-through-
+Paseo requirement, the distinct failed native Paseo/direct-Pi evidence, the
+43 Git starts and repeated selected-target worktree checks, the stale fetched-
+branch sentence in `docs/testing.md`, and the unguarded native cleanup
+`finally`. The packet's creation-agent and cleanup observations remain
+limited as dispositioned in `findings.md`. External review supplies advice,
+not a new model/host call, correction permission, Human Acceptance or a
+production-route success claim. The accepted local correction batch and
+remaining owner decisions are recorded in `findings.md`.

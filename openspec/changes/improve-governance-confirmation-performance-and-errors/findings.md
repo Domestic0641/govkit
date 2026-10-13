@@ -1,0 +1,168 @@
+# Change Review of delivered checkpoint
+
+The delivered correction retains its measured speed and direct-Pi behavior
+results. Review is not acceptance-ready: the normal Paseo actor remains
+unqualified, one testing-guide claim is wrong, and a cleanup failure can mask
+the native result. The exact documentation correction and focused cleanup
+fault check return through Change Execute; the owner still decides whether to
+authorize native Paseo proof and further latency work.
+
+## Preflight and external Stage 1 receipt
+
+The owner supplied a manual External Governed Work Packet for Change Review
+Stage 1 after directing the completed delivery to an external reviewer. The
+packet names repository `Domestic0641/openspec-governance-kit`, reviewed plan
+`168866f4f4acb9aa9ea5afa5aaa45c00944c0b20`, and inspected delivery
+`a0616bba5cf7896b4857ee2dc3597fe6eeeacdee`. The exact branch and tree
+remain at that commit locally and on the independently read remote ref. There
+is no Issue-backed return or comment set; the owner-transmitted packet is the
+advisory source. Its asserted external actor identity is not independently
+certified. The packet grants no effect or acceptance authority.
+
+This is the first delivery review: there is no prior independently reviewed
+delivery baseline. The stable plan and its seven deltas control the result;
+the run base is `e4dedceb1886cf7f2583cdd038ffbfd7ddf9f2d7`. Twenty-six
+Apply tasks are marked complete. The delivered diff from the plan checkpoint
+has 32 changed paths across target collection, failure diagnosis, Pi wrapper,
+creation admission, thin workflow consumers, documentation, generated output,
+tests and execution records. The unrelated untracked `.pi/git/` is excluded.
+No accepted specification, roadmap, Human Acceptance or archive effect is
+claimed. Current `main` was independently observed at `4b37c0c6`; its changes
+after accepted-source checkpoint `44fd84e1` are roadmap-only, with no accepted
+specification edit. The four `MODIFIED` delta requirements retain every
+accepted scenario at that current default checkpoint (3→4, 2→3, 2→2 and
+4→7 scenarios; zero omitted). Earlier accepted-owner reconciliation remains
+the applicable source for the other delta operations.
+
+Review-entry provenance is human receipt of external Stage 1 work, following
+the automatic Execute-to-Review Preflight. No internal isolated reviewer is
+dispatched. Coverage is **new**: scope is broad across native correlation,
+negative evidence, local source selection, creation effects and documentation;
+risk is high where a false success or replay could cause unauthorized effects;
+complexity is moderate across the shared runtime and lifecycle consumers;
+the unpublished source is reversible but later consumer installation is not
+proof; actual Paseo startup and remaining Windows latency are uncertain.
+Historical fetched-ref coverage was deliberately replaced by the reviewed
+local-only contract. The paired Windows comparison and source-bound direct-Pi
+session prove their stated conditions, not normal Paseo actor startup or a
+universal latency bound. These factors support a full first-delivery review,
+not bounded recheck. The packet's substantive source-based findings and
+realization are accepted into Stage 2 without repeating the external review.
+
+## Stage 2 dispositions
+
+### CR-01 — Native Paseo actor qualification
+
+**Disposition: accept as a material evidence gap; no implementation defect
+established; pending exact host-effect authority.** The accepted
+`agent-action-runtime` requirement names the owner's actual Paseo route as the
+initial qualification target. The original native Paseo-launched fixture
+reported unavailable correlation and produced no OSGK custom records. The
+later direct Pi CLI child of the RDP Paseo worker produced valid source-bound
+native records, known-target establishment, harmless-refusal continuation and
+uncertain-attempt stop. Preserve that route-specific proof; do not relabel it
+as a successful native Paseo actor launch. Automated Evidence 5 supports the
+direct-Pi and same-host timing claims within their conditions but leaves this
+accepted supported-route claim unresolved. Human Acceptance and production
+rollout readiness remain closed.
+
+The smallest remaining proof is one bounded, separately authorized normal
+Paseo-launched candidate observation of loaded source, native session/tool
+binding, established frame, harmless refusal and uncertain-result stop. First
+check whether the host exposes a supported session-only trust and extension
+loading path. No daemon, persistent trust, global settings, package or private
+production session change follows from this finding. If the route cannot be
+qualified safely, report the exact limit. Changing the supported-route
+contract would require Change Update and Plan Review before execution.
+
+### CR-02 — Remaining known-target latency
+
+**Disposition: accept the measured improvement and the residual owner-value
+concern; pending owner decision on further optimization.** At 8 worktrees,
+14 local branches and 8 local remote-tracking refs, three same-host Windows
+rounds measured baseline known-target establishment at 71.002/84.902/74.511 s
+with 286 Git starts each, versus candidate 13.354/14.285/21.450 s with 43
+starts each. States and source rechecks matched. The reviewed plan's
+comparative materially-faster claim is supported within this frozen
+no-model SDK route. The earlier Linux 17-call collector and unmatched host
+timings do not establish a Windows cause or a numerical SLA.
+
+Source inspection supports the advisor's cost hypothesis: selected evidence
+and its pre-validation recheck each call `placementFacts` and
+`worktreeSources`; each pass rechecks every registered worktree's Git common
+directory and branch. The final trace has 18 common-directory and 16 branch
+symbolic-ref starts among its 43 Git launches. Their individual durations
+were not retained, so Git process overhead, filesystem traversal and host I/O
+have not been apportioned. One bounded same-host attribution and a smallest
+safe reduction of redundant subprocesses would fit the existing performance
+objective if the owner wants it before acceptance. Preserve registered
+worktree coverage, unsafe/foreign refusal, marker/archive provenance,
+before/after rechecks and no persistent cache or manual `.git` parsing.
+Re-run affected focused tests and a bounded same-host comparison only if
+source changes. If profiling does not implicate the repeated Git calls, stop
+that approach. The owner may instead assess the current 14.285-second median
+under Human Acceptance 2; no invented one- or two-second requirement applies.
+This finding has no roadmap-layer effect.
+
+### CR-03 — Stale testing-guide contract
+
+**Disposition: accept; exact implementation-only local correction under the
+already-approved task 6.5; no plan or roadmap change.**
+`docs/testing.md` still says the runtime fixture group protects “fetched
+branch-only discovery.” That contradicts the approved checked-out-only scope
+and the delivered fixture intent. Change only the opening paragraph of
+“Concise target discovery and actual-fact review” to describe current and
+qualified registered worktrees, uncommitted markers, archive conflict and
+incomplete coverage, exclusion of unchecked-out/fetched refs, selected
+before/after rechecks and the existing disposable Git fixture. Retain the
+remaining applicable guidance and run a direct content/link check. No new
+fixture or broad suite is needed. The original Execute task explicitly
+required removal of obsolete fetched-tree assertions, so this exact
+correction remains within its prior authorization. Route to Change Execute
+and return here for bounded review.
+
+### CR-04 — Creation-workflow behavioral proof
+
+**Disposition: accept as a stated evidence limit; no change or new mandatory
+test.** The bounded GitHub adapter and fake-`gh` tests cover the mechanical
+outcomes and the three workflow entry instructions were inspected. They do
+not prove that every future model agent follows creation admission before
+its first effect. The approved delivery evidence does not claim that broader
+behavioral result. A disposable actual-agent observation needs its own
+acceptance dependency and authority; it is not silently added here. Future
+private-host authentication and visibility remain host-specific.
+
+### CR-05 — Cleanup can mask a prior native result
+
+**Disposition: accept as a source-level conditional failure path; route a
+focused test and, if reproduced, smallest implementation correction under
+already-approved task 2.1.** The wrapper's unguarded `rmSync` in `finally`
+can throw after a finite diagnostic or successful semantic result was formed.
+JavaScript `finally` then replaces the earlier return/throw. No observed
+production transport cleanup failure is asserted; Windows locked fixture
+roots only establish that deletion failures are plausible, not identical.
+Use existing native apparatus to force private temporary-transport cleanup
+failure, preserving its original observed result and checking that the
+cleanup error neither claims success nor permits replay. If the fault is
+confirmed, preserve primary semantic/native facts and report the cleanup
+limit without retaining arbitrary private data or adding a cleanup service,
+cache or retry policy. The original task required finite facts before cleanup
+and unchanged no-replay behavior; a bounded fix to prevent masking is within
+that approved scope. Stop and return to Stage 2 if the needed privacy or
+result contract is consequentially ambiguous.
+
+## Result and return
+
+CR-03 and the bounded CR-05 fault check form one implementation correction
+batch under the original Execute scope; they alter no protected plan meaning.
+The delivered `a0616bba` checkpoint remains the relied-upon review baseline.
+Review records must be checkpointed before correction transfer. Change
+Execute may change only `docs/testing.md`, the directly affected Pi wrapper
+and focused existing test surface if CR-05 confirms the bug, plus its own
+evidence. It must return an exact changed/preserved-surface and proof packet
+to this Review. No other source optimization or host dispatch is authorized
+by this batch. CR-01 still requires separate host-effect authority. CR-02
+still requires an owner usefulness/optimization decision. Human Acceptance
+1–2 remain pending; Change Complete, archive, release and roadmap work are
+not eligible. No separate improvement item is necessary for these review
+findings.
