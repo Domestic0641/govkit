@@ -351,3 +351,12 @@ Human Acceptance, production rollout, accepted-spec synchronization,
 completion and archive are still unperformed. The owner decides whether
 the recovery behavior and measured Windows latency are useful enough; no
 numeric SLA or additional creation-agent proof was added to the plan.
+
+## Human Acceptance 2
+
+The owner explicitly stated “HA2 passes” after the corrected normal-Paseo
+native stop and matched Windows timing evidence were presented. Record Human
+Acceptance 2 as **accepted** for the reviewed speed and collision behavior,
+with the existing measurement and creation-adapter proof limits retained in
+`evidence.md`. This acceptance grants no rollout, merge or release. Human
+Acceptance 1 remains open; Change Complete is not yet eligible.
