@@ -21,7 +21,7 @@ The command does not interpret the user's message. The agent does that using the
 - `worktree.identity`
 - `git.branch`
 
-These are command-level observations, not an action's internal fact list. Repository/worktree identity protect location and history consistency; branch supplies current placement evidence. A GOVERNED submission also needs target catalog/evidence. Selected actions can request additional facts, collected only when missing from this invocation.
+These are command-level observations, not an action's internal fact list. Repository/worktree identity protect location and history consistency; branch supplies current placement evidence. A GOVERNED submission collects and rechecks named local target evidence (`target.selected`), without an unrelated catalog. Selected actions can request additional facts, collected only when missing from this invocation.
 
 ## Pi session context
 

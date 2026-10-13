@@ -255,6 +255,29 @@ export function createOsgkIsolatedReview(
   };
 }
 
+// Diagnostic values are finite observations, never raw host exception text.
+export function confirmationFailureDetails(observed: any) {
+  const causes = ["discovery-unavailable", "multiple-attempts", "invalid-attempt", "invalid-transport-file", "attempt-missing", "completion-missing", "invalid-json", "attempt-shape", "session-mismatch", "tool-call-mismatch", "worktree-mismatch", "source-mismatch", "loaded-definition-mismatch", "source-load-unavailable", "completion-mismatch", "inspection-mismatch", "result-context-mismatch", "result-invalid", "append-uncertain", "native-interruption", "verification-unavailable"];
+  const phase = ["envelope", "discovery", "attempt", "source", "completion", "result", "append", "preparation"].includes(observed.phase) ? observed.phase : "result";
+  const cause = causes.includes(observed.cause) ? observed.cause : "verification-unavailable";
+  const tri = (value: any) => value === true || value === false ? value : "unknown";
+  const details = {phase, cause, attemptPresent: tri(observed.attemptPresent), completionPresent: tri(observed.completionPresent), semanticValidated: tri(observed.semanticValidated), nativeInterruption: ["abort", "timeout", "none"].includes(observed.nativeInterruption) ? observed.nativeInterruption : "unknown", historyRecorded: tri(observed.historyRecorded), historyDurability: "unknown"};
+  const beforeAttempt = cause === "native-interruption" && details.attemptPresent === false && details.completionPresent === false;
+  const fix = beforeAttempt
+    ? "No confirmation attempt was discovered. Preserve otherwise qualified context, inspect the interruption and proceed only under sufficient current authority. This does not certify any unrelated command effects."
+    : cause === "loaded-definition-mismatch"
+    ? "Loaded runtime definitions disagree with current files. Preserve edits and stop dependent work. Qualify a runtime reload or fresh process before fresh confirmation; do not retry blindly. Narrow read-only diagnosis may continue."
+    : "Stop dependent work and inspect the reported phase/cause. Preserve validated results separately from recording uncertainty. Do not replay uncertain effects or reuse an old determination; narrow read-only diagnosis may continue.";
+  return {status: "error", code: beforeAttempt ? "osgk-native-interruption" : "osgk-confirmation-attempt-unresolved", diagnostic: details, knownOutcome: "These fields report only observed attempt/completion/result facts; unknown does not mean absent or unserved.", fix};
+}
+function finiteVerifierCause(error: any, phase: string) {
+  if (error?.code === "fact-implementation-invalid") return "loaded-definition-mismatch";
+  if (error?.code === "ENOENT") return phase === "completion" ? "completion-missing" : phase === "attempt" ? "attempt-missing" : "source-load-unavailable";
+  if (error instanceof SyntaxError) return "invalid-json";
+  const known = ["multiple-attempts", "invalid-attempt", "invalid-transport-file", "attempt-shape", "session-mismatch", "tool-call-mismatch", "worktree-mismatch", "source-mismatch", "completion-mismatch", "inspection-mismatch"];
+  return known.includes(error?.message) ? error.message : phase === "discovery" ? "discovery-unavailable" : phase === "source" ? "source-load-unavailable" : "verification-unavailable";
+}
+
 // Public Pi delivery and tool bridge. Shared CGF assembly owns observations
 // and validation; Pi owns native ancestry. No semantic routing or pending store.
 export function registerActionBash(pi: ExtensionAPI) {
@@ -322,9 +345,9 @@ export function registerActionBash(pi: ExtensionAPI) {
       paseoAgent: process.env.PASEO_AGENT_ID ?? null,
     };
   }
-  function failureDelivery(code: string) {
+  function failureDelivery(code: string, detail: any = null) {
     return {failed: true, message: {role: "custom", customType: "osgk.cgf", display: false,
-      content: `Automatic Governance instructions are unavailable (${code}). Frame-dependent work is paused. Previous determinations and failed delivery grant no current permission. Known native effects may be uncertain. You may inspect the failure and obtain fresh instructions with ./osgk governance.confirm-frame from the repository root if current tools/source qualification is available. Use only a successfully delivered current result and normal approval/workflow gates. Do not replay uncertain effects or infer permission from historical clarification records. If fresh qualification is unavailable, report the concrete blocker.`}};
+      content: `Automatic Governance instructions are unavailable (${code}). Frame-dependent work is paused. Previous determinations and failed delivery grant no current permission. Known native effects may be uncertain. You may inspect the failure and obtain fresh instructions with ./osgk governance.confirm-frame from the repository root if current tools/source qualification is available. Use only a successfully delivered current result and normal approval/workflow gates. Do not replay uncertain effects or infer permission from historical clarification records. If fresh qualification is unavailable, report the concrete blocker. Narrow read-only diagnosis does not require restored frame-dependent permission. Do not repeat a failed confirmation without new evidence.` + (detail ? "\n\n" + JSON.stringify(detail) : "")}};
   }
   function markProjectionFailure(ctx: any, diagnostic: string) {
     // Never project or retain host exception text, paths or private arguments.
@@ -508,7 +531,7 @@ export function registerActionBash(pi: ExtensionAPI) {
       return;
     } catch (error) {
       markProjectionFailure(ctx, error instanceof Error ? error.message : "unknown");
-      currentDelivery = failureDelivery("osgk-automatic-preparation-unavailable");
+      currentDelivery = failureDelivery("osgk-automatic-preparation-unavailable", confirmationFailureDetails({phase: "preparation", cause: finiteVerifierCause(error, "source")}));
       return;
     }
   }
@@ -517,7 +540,7 @@ export function registerActionBash(pi: ExtensionAPI) {
     awaitingOrdinaryInput = true;
     await prepareDelivery(ctx);
   });
-  const parameters = Type.Object({command: Type.String(), timeout: Type.Optional(Type.Number())});
+  const parameters = Type.Object({command: Type.String(), timeout: Type.Optional(Type.Number({description: "Timeout in seconds (optional, no default timeout)"}))});
   pi.registerTool({
     name: "bash",
     label: "Bash",
@@ -533,6 +556,8 @@ export function registerActionBash(pi: ExtensionAPI) {
         const bounded = envelope !== null && Buffer.byteLength(JSON.stringify(envelope)) <= 64 * 1024 && isSupportedPiVersion(version);
         if (!bounded) markProjectionFailure(ctx, "osgk-confirmation-attempt-unresolved");
         const directory = bounded ? mkdtempSync(join(tmpdir(), "osgk-confirmation-")) : null;
+        let primaryFailed = false;
+        let primaryError: any = null;
         try {
         const settings = SettingsManager.create(ctx.cwd, getAgentDir(), {projectTrusted: ctx.isProjectTrusted()});
         const settingsError = settings.drainErrors()[0];
@@ -565,28 +590,44 @@ export function registerActionBash(pi: ExtensionAPI) {
         let knownAttempts = false;
         let qualifiedSourceIdentity: string | null = null;
         let verifiedNonServing = false;
+        const diagnostic: any = {phase: "discovery", cause: "verification-unavailable", attemptPresent: "unknown", completionPresent: "unknown", semanticValidated: "unknown", historyRecorded: "unknown",
+          nativeInterruption: signal?.aborted ? "abort" : nativeError && params.timeout !== undefined && String(nativeError.message).endsWith(`Command timed out after ${params.timeout} seconds`) ? "timeout" : nativeError ? "unknown" : "none"};
+        const unresolved = (cause: string) => {
+          diagnostic.cause = cause;
+          const details = confirmationFailureDetails(diagnostic);
+          return Object.assign(new Error(JSON.stringify(details)), {osgk: details});
+        };
         if (directory) {
           // Private evidence owns confirmation recognition. Enumeration failure
           // is uncertainty, not evidence that no attempt occurred.
           try {
             const attempts = readdirSync(directory);
+            diagnostic.attemptPresent = attempts.length > 0;
+            if (!attempts.length) { diagnostic.completionPresent = false; diagnostic.semanticValidated = false; }
             if (attempts.length) {
               knownAttempts = true;
-              if (attempts.length !== 1 || !/^[a-f0-9-]{36}$/.test(attempts[0])) throw Error("multiple-attempts");
+              if (attempts.length !== 1) throw Error("multiple-attempts");
+              if (!/^[a-f0-9-]{36}$/.test(attempts[0])) throw Error("invalid-attempt");
+              diagnostic.phase = "attempt";
               const path = join(directory, attempts[0]);
               const readBounded = (name: string, limit: number) => {
                 const file = join(path, name), stat = lstatSync(file);
+                if (name === "result.json") diagnostic.completionPresent = true;
                 if (!stat.isFile() || stat.isSymbolicLink() || stat.size > limit) throw Error("invalid-transport-file");
                 return JSON.parse(readFileSync(file, "utf8"));
               };
               if (!lstatSync(path).isDirectory() || lstatSync(path).isSymbolicLink()) throw Error("invalid-attempt");
               const attempt = readBounded("attempt.json", 4096);
+              if (!attempt || typeof attempt !== "object" || Array.isArray(attempt) || Object.keys(attempt).sort().join(",") !== "id,schema,sessionId,sourceIdentity,toolCallId,worktree"
+                || attempt.schema !== "osgk-confirmation-attempt/v1" || attempt.id !== attempts[0]) throw Error("attempt-shape");
+              if (attempt.sessionId !== envelope.sessionId) throw Error("session-mismatch");
+              if (attempt.toolCallId !== toolCallId) throw Error("tool-call-mismatch");
+              if (attempt.worktree !== ctx.cwd) throw Error("worktree-mismatch");
+              diagnostic.phase = "source";
               const {loadAction, actionSourceIdentity} = await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/action.mjs")).href);
-              if (Object.keys(attempt).sort().join(",") !== "id,schema,sessionId,sourceIdentity,toolCallId,worktree"
-                || attempt.schema !== "osgk-confirmation-attempt/v1" || attempt.id !== attempts[0]
-                || attempt.sessionId !== envelope.sessionId || attempt.toolCallId !== toolCallId || attempt.worktree !== ctx.cwd
-                || attempt.sourceIdentity !== await actionSourceIdentity(ctx.cwd, await loadAction(ctx.cwd))) throw Error("attempt-mismatch");
+              if (attempt.sourceIdentity !== await actionSourceIdentity(ctx.cwd, await loadAction(ctx.cwd))) throw Error("source-mismatch");
               qualifiedSourceIdentity = attempt.sourceIdentity;
+              diagnostic.phase = "completion";
               transport = readBounded("result.json", 256 * 1024);
               if (transport?.schema !== "osgk-action-transport/v1") throw Error("completion-mismatch");
               if (transport.inspectionOnly === true) {
@@ -602,13 +643,15 @@ export function registerActionBash(pi: ExtensionAPI) {
             if (verifiedNonServing) throw error;
             currentDelivery = null;
             markProjectionFailure(ctx, "osgk-confirmation-attempt-unresolved");
-            throw new Error("osgk-confirmation-attempt-unresolved: attempt discovery, completion or association uncertain; no replay or prior-state reuse.");
+            if ((error as any)?.code === "ENOENT" && diagnostic.phase === "completion") diagnostic.completionPresent = false;
+            throw unresolved(finiteVerifierCause(error, diagnostic.phase));
           }
         }
         // Native recording requires private attempt evidence. Ordinary stdout,
         // even transport-shaped JSON, cannot certify an action invocation.
         try {
         if (bounded && knownAttempts && transport?.schema === "osgk-action-transport/v1") {
+          diagnostic.phase = "result";
           if (transport.inputRejectedBeforeServing === true) {
             let rejectionVerified = false;
             try {
@@ -628,6 +671,7 @@ export function registerActionBash(pi: ExtensionAPI) {
           if (transport.invocation === null) {
             const {validateWorkingResult} = await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/contracts.mjs")).href);
             const result = validateWorkingResult(transport.result);
+            diagnostic.semanticValidated = Boolean(result.determination);
             if (result.determination) {
               currentDelivery = null; // Valid state, even without reusable recording.
               if (retainedBinding) { retainedBinding.state = result.state; retainedBinding.stateToolCallId = toolCallId; }
@@ -637,14 +681,18 @@ export function registerActionBash(pi: ExtensionAPI) {
           }
           const {validateActionInvocation} = await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/contracts.mjs")).href);
           const record = validateActionInvocation(transport.invocation);
-          if (record.native.sessionId !== envelope.sessionId || record.native.toolCallId !== toolCallId || record.worktree !== ctx.cwd
-            || qualifiedSourceIdentity !== null && record.sourceIdentity !== qualifiedSourceIdentity) throw new Error("osgk-native-result-context-mismatch");
+          diagnostic.semanticValidated = Boolean(record.result.determination);
+          if (record.native.sessionId !== envelope.sessionId) throw unresolved("session-mismatch");
+          if (record.native.toolCallId !== toolCallId) throw unresolved("tool-call-mismatch");
+          if (record.worktree !== ctx.cwd) throw unresolved("worktree-mismatch");
+          if (qualifiedSourceIdentity !== null && record.sourceIdentity !== qualifiedSourceIdentity) throw unresolved("source-mismatch");
           // Validated state supersedes current confirmation context.
           // Retire it before append: recording uncertainty does not undo validity.
           if (record.result.determination) {
             currentDelivery = null;
             if (retainedBinding) { retainedBinding.state = record.result.state; retainedBinding.stateToolCallId = toolCallId; }
           }
+          diagnostic.phase = "append";
           let historyRecorded: boolean | "unknown" = false;
           let reason = "Native append unavailable.";
           try {
@@ -656,14 +704,17 @@ export function registerActionBash(pi: ExtensionAPI) {
             historyRecorded = "unknown";
             reason = "Append failed or listener threw; memory/disk outcome is ambiguous. No automatic retry.";
           }
+          diagnostic.historyRecorded = historyRecorded;
           if (historyRecorded !== true) markProjectionFailure(ctx, "osgk-confirmation-attempt-unresolved");
           else forceFresh = false;
           if (record.result.determination && historyRecorded === true) {forceFresh = false; historyUncertain = false;}
           const effects = [{id:"native-action-entry-append",attempted:true,outcome:historyRecorded===true?"performed":"uncertain",durability:"unknown",reason}];
-          const rendered = transport.presentation ? (await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/render.mjs")).href)).renderActionDelivery(transport.presentation,{historyRecorded,reason}) : transport.renderedAgent;
+          let rendered = transport.presentation ? (await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/render.mjs")).href)).renderActionDelivery(transport.presentation,{historyRecorded,reason}) : transport.renderedAgent;
+          if (historyRecorded !== true) rendered += "\n\nNative verification diagnostic:\n" + JSON.stringify(confirmationFailureDetails({...diagnostic, cause: "append-uncertain"}).diagnostic);
           if (nativeError) {
-            const failure = {...(transport.failure ?? {status:"error",code:record.result.code??"native-tool-error",diagnostic:"Native bash reported a failure.",knownOutcome:"Use only the visible recorded result; do not infer successful delivery.",fix:"Report the native failure and stop dependent work; do not replay effects."}),effects,historyRecorded,historyReason:reason,historyDurability:"unknown"};
-            throw Object.assign(new Error(JSON.stringify(failure)),{osgk:{...record.result,effects,historyRecorded,historyReason:reason,historyDurability:"unknown",invocationId:record.invocationId}});
+            const nativeDiagnostic = confirmationFailureDetails({...diagnostic,cause:["abort","timeout"].includes(diagnostic.nativeInterruption)?"native-interruption":"verification-unavailable"}).diagnostic;
+            const failure = {...(transport.failure ?? {status:"error",code:record.result.code??"native-tool-error",diagnostic:"Native bash reported a failure.",knownOutcome:"Use only the visible recorded result; do not infer successful delivery.",fix:"Report the native failure and stop dependent work; do not replay effects."}),nativeDiagnostic,effects,historyRecorded,historyReason:reason,historyDurability:"unknown"};
+            throw Object.assign(new Error(JSON.stringify(failure)),{osgk:{...record.result,effects,nativeDiagnostic,historyRecorded,historyReason:reason,historyDurability:"unknown",invocationId:record.invocationId}});
           }
           if (currentDelivery?.failed && record.result.kind === "instructions-served") {
             const {loadAction, actionSourceIdentity} = await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/action.mjs")).href);
@@ -672,18 +723,53 @@ export function registerActionBash(pi: ExtensionAPI) {
               currentDelivery.manual = {toolCallId, rendered, sessionId: envelope.sessionId, worktree: ctx.cwd, sourceIdentity: record.sourceIdentity, leafId: manager.getLeafId(), state: record.result.state, action: record.action, stateToolCallId: record.result.state ? toolCallId : null};
             }
           }
-          return {...toolResult, content:[{type:"text",text:rendered}], details:{...toolResult?.details,osgk:{...record.result,effects,...(record.result.determination && historyRecorded===true?{kind:"determination-recorded"}:{}),historyRecorded,historyReason:reason,historyDurability:"unknown",invocationId:record.invocationId}}};
+          return {...toolResult, content:[{type:"text",text:rendered}], details:{...toolResult?.details,osgk:{...record.result,...(historyRecorded !== true ? {nativeDiagnostic: confirmationFailureDetails({...diagnostic, cause: "append-uncertain"}).diagnostic} : {}),effects,...(record.result.determination && historyRecorded===true?{kind:"determination-recorded"}:{}),historyRecorded,historyReason:reason,historyDurability:"unknown",invocationId:record.invocationId}}};
         }
-        if (nativeError) throw nativeError; // Unrelated Bash failure is not history corruption.
+        if (nativeError) {
+          // An inspected empty private directory is a non-serving boundary,
+          // not grounds to discard otherwise qualified history.
+          if (["abort", "timeout"].includes(diagnostic.nativeInterruption)) {
+            const details = confirmationFailureDetails({...diagnostic, cause: "native-interruption"});
+            nativeError.message += "\n\n" + JSON.stringify(details);
+            nativeError.osgkNative = details;
+          }
+          throw nativeError; // Unrelated Bash failure is not history corruption.
+        }
         return toolResult;
         } catch (error) {
           if (knownAttempts && !verifiedNonServing) {
             currentDelivery = null;
             markProjectionFailure(ctx, "osgk-confirmation-attempt-unresolved");
+            if (!(error as any)?.osgk) throw unresolved(diagnostic.phase === "result" ? "result-invalid" : "verification-unavailable");
           }
           throw error;
         }
-        } finally { if (directory) rmSync(directory, {recursive:true, force:true}); }
+        } catch (error) {
+          primaryFailed = true;
+          primaryError = error;
+          throw error;
+        } finally {
+          if (directory) try { rmSync(directory, {recursive:true, force:true}); }
+          catch {
+            currentDelivery = null;
+            markProjectionFailure(ctx, "osgk-confirmation-attempt-unresolved");
+            const cleanup = {
+              ...confirmationFailureDetails({phase:"result",cause:"verification-unavailable"}),
+              knownOutcome:"Private confirmation transport cleanup failed. An earlier result or native effect may exist; do not infer absence or replay it.",
+              fix:"Stop dependent work, inspect qualified native history and report the private cleanup limit. Do not retry blindly.",
+            };
+            if (primaryError instanceof Error) {
+              try {
+                const original = JSON.parse(primaryError.message);
+                if (!original || typeof original !== "object" || Array.isArray(original)) throw Error("not-structured");
+                primaryError.message = JSON.stringify({...original,cleanup});
+              } catch {
+                primaryError.message += "\n\nPrivate confirmation transport cleanup failed; temporary data may remain. Stop dependent work and do not replay effects.";
+              }
+              (primaryError as any).osgkCleanup = cleanup;
+            } else if (!primaryFailed) throw Object.assign(new Error(JSON.stringify(cleanup)), {osgk:cleanup});
+          }
+        }
       } finally { active = false; }
     },
   });
