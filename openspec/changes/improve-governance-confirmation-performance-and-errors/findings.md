@@ -2,11 +2,12 @@
 
 The delivery retains its measured speed and direct-Pi behavior results.
 The testing-guide and native cleanup defects were corrected at `3346c933`.
-A later bounded Git-call correction passed local tests, but its extra Windows
-speed benefit remains unmeasured. Exact-path saved trust then enabled a normal
-Paseo actor to load the candidate and establish a correlated frame. Its
-invalid-operation control exposed a bounded parser-refusal bug, now corrected
-in source and local tests. Review remains short of full acceptance proof.
+A later bounded Git-call correction passed local tests and a matched Windows
+timing check. Exact-path saved trust enabled a normal Paseo actor to load the
+candidate; the subsequently corrected parser refusal continued in the same
+frame, and a bounded incomplete attempt stopped dependent work. The native
+identifiers and disk durability remain limited as recorded below. Human
+Acceptance has not occurred.
 
 ## Preflight and external Stage 1 receipt
 
@@ -320,3 +321,33 @@ latency is useful enough. The new roots remain after safe cleanup stops; no
 older locked root or installed Pi target was harmed. CR-01's separate native
 uncertain-effect proof limit and Human Acceptance 1–2 remain open. No plan or
 accepted requirement changed.
+
+## Bounded native uncertain-result return
+
+The first exact-current-checkpoint RDP checkout timed out and left an
+`index.lock` with uncertain Git-process ownership. No trust, consumer or
+actor was created there; the lock was left alone. To avoid repeating slow
+fixture construction, Review requalified the previously installed corrected
+consumer at `145452e0`. Its 129 managed hashes and four material runtime
+implementation hashes matched the current VPS source, although its commit
+identity is earlier and the source-root Git status timed out. It is therefore
+implementation-matched proof, not an exact `9ede3736` checkout.
+
+In the existing normal Paseo actor session, one incomplete private attempt
+returned `completion-missing` after the wrapper's session, tool-call,
+worktree and source comparisons. The actor did not replay it or write the
+dependent sentinel; a subsequent worker check confirmed absence. The
+preliminary read-only sentinel command's unrelated discovery timeout is
+preserved separately. The actual native stop and prior same-session
+parser-refusal continuation now support CR-01's behavior claim for the
+verified implementation. Native identifiers were not independently exposed
+and disk durability remains unknown, so neither is claimed as a stronger
+receipt. No further fresh RDP fixture or model campaign is justified solely
+to repeat this outcome. Exact saved trust was removed and freshly verified
+absent; fixture root and junction cleanup remain waived/unconfirmed.
+
+Stage 2 can now present Human Acceptance 1–2 with these precise proof limits.
+Human Acceptance, production rollout, accepted-spec synchronization,
+completion and archive are still unperformed. The owner decides whether
+the recovery behavior and measured Windows latency are useful enough; no
+numeric SLA or additional creation-agent proof was added to the plan.

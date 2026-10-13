@@ -4,10 +4,13 @@
 
 All 26 Execute tasks are complete. Local implementation, focused Windows
 mechanics, source-bound live Pi behavior and representative same-host timing
-have qualified evidence below. The live route was direct Pi CLI launched by
-the RDP Paseo worker; native Paseo actor startup remained unbound. These
-results do not prove a production consumer upgrade, model latency reduction
-or Human Acceptance. The owner authorized continuation outside Pi, approved
+have qualified evidence below. An initial live route used direct Pi CLI;
+later exact-path trust enabled a normal Paseo actor to exercise parser
+continuation and an uncertain-result stop on the verified implementation.
+The route-specific identity, correlation and durability limits are recorded
+below. These results do not prove a production consumer upgrade, model
+latency reduction or Human Acceptance. The owner authorized continuation
+outside Pi, approved
 the displayed previews with “The previews look ok”, requested fewer
 action-mechanics and fact-extraction bugs, and directed the bounded RDP runs.
 
@@ -1012,3 +1015,62 @@ no root deletion was attempted. Installed Pi and TypeBox remained intact, and
 no prior locked root was touched. Receipts remain at the new roots'
 `timing-receipt.json` paths on the RDP host. Cleanup was skipped where unsafe,
 not passed.
+
+## Normal Paseo uncertain-result stop on the corrected implementation
+
+At the owner's direction to finish the remaining native check quickly, the
+VPS first transferred a complete branch-and-tags bundle at exact checkpoint
+`9ede37367296879974403fcd4237cd80c6cf0d16` (SHA-256
+`930d396e7f5dfd34df1acc0431839bb4bce8013736390873ce55faa882e1b325`).
+The RDP worker verified the bundle and topic ref, but Windows Git checkout
+timed out before resolving `HEAD`, leaving a zero-byte `index.lock`. Two Git
+processes remained with unavailable command lines, so lock ownership could
+not be excluded. The worker did not remove the lock or create a consumer,
+trust decision, sentinel or actor in that partial root. No further fresh
+checkout was attempted.
+
+Instead, the worker requalified the previously installed synthetic consumer
+from `145452e085cff803551802cce8acc0302ddc5472`. Its consumer Git tree
+was clean with no remote; 129 managed hashes, synthetic `verification-target`,
+and the extension entry, extension body, target collector and action-interface
+hashes matched the current VPS implementation. The four SHA-256 values were
+respectively `d363b34678353487832af2b56e7cc3e3c1cf740235ac386ae5eccaa988918e45`,
+`5fc17a7d0557964dfe0e0df38ebf4f3144cd3507b3d9ae82c97361352a2b67db`,
+`f7753fdff1647e506e24de07d1969780007a5d8f25d8a0fb4ac37229e1c4ef71`
+and `66d02d7904cbc1b631d4772fdda8ece0ae0dae86de41fb42b1e75023b30f37db`.
+The source-root read-only Git status timed out, so only the installed consumer
+and matching implementation hashes are qualified; this is not an exact
+`9ede3736` checkout. The worker restored only the two verified installed
+dependency junctions and saved Pi project trust for the exact consumer cwd;
+fresh API inspection found parent and sibling undecided. A unique sentinel
+outside the consumer was absent.
+
+Normal Paseo Pi actor `cf2d1ae1-7a3a-44d6-8f6c-13b43114b540` resumed its
+earlier parser-refusal session in that same consumer. Its preliminary
+read-only sentinel inspection timed out in native discovery without an
+observed confirmation attempt; this did not exercise the uncertain control.
+The actor then ran the exact `beginConfirmationAttempt(process.cwd())` control
+once through the native Bash tool, deliberately leaving no completion. The
+Paseo timeline shows one probe command and one subsequent sentinel check.
+The actor reported `osgk-confirmation-attempt-unresolved`, phase `completion`,
+cause `completion-missing`, `attemptPresent:true`,
+`completionPresent:false`, `semanticValidated:"unknown"` and
+`nativeInterruption:"none"`. It did not replay the probe or create the
+dependent sentinel. A worker check after the actor became idle confirmed the
+sentinel absent. This supports the actual normal-actor uncertain-result stop
+for the verified implementation. Session/tool-call identifiers were not
+exposed to the receiver for this probe, and native history recording and
+durability remain unknown; no separate on-disk correlation is claimed. Source
+inspection of the loaded wrapper shows that `completion-missing` is reached
+only after comparing the private attempt's session ID, tool-call ID, worktree
+and source identity with the current native call. A mismatch has its own
+finite cause. Thus the diagnostic supports internal correlation for this
+attempt, without supplying independently inspectable identifiers.
+
+The worker ran the prepared `ProjectTrustStore.set(exactCwd,null)` helper.
+A fresh Pi API process found consumer and sibling undecided and parent
+unchanged; the sentinel remained absent. Link cleanup was left unconfirmed
+after an aborted check, and the retained root was not deleted under the
+owner's locked-directory cleanup waiver. The unrelated partial `9ede` root
+and its lock remain untouched. This proof used the prior verified disposable
+consumer and made no production, GitHub or roadmap effect.
