@@ -1025,9 +1025,13 @@ provenance, shell arguments, private model content or credentials. No new
 semantic mode, recovery controller or persistent store SHALL be introduced;
 healthy automatic delivery SHALL retain zero model-issued retrieval calls.
 
-#### Scenario: Failure follows possible native append
-- **WHEN** projection or receipt verification fails after an append may have occurred
-- **THEN** known append/projection outcomes and uncertainty remain distinct, attempted delivery reuse is suppressed and no blind replay or provider-acceptance/persistence claim follows
+#### Scenario: Recovery guidance preserves privacy and existing architecture
+- **WHEN** automatic context delivery fails and failure metadata or recovery guidance is produced
+- **THEN** neither exposes raw exceptions, provenance, shell arguments, private model content or credentials, and no new semantic mode, recovery controller or persistent store is introduced
+
+#### Scenario: Healthy delivery keeps zero model-issued retrieval calls
+- **WHEN** healthy automatic context delivery proceeds
+- **THEN** it retains zero model-issued retrieval calls
 
 ### Requirement: Public state input retires while the internal object API remains
 Public --state SHALL retire after supported consumer assessment; a concrete
@@ -1070,7 +1074,7 @@ knowledge conditions, not a fifth mode.
 - **THEN** new establishment uses still-applicable authentic grants and never revives revoked permission from history
 
 ### Requirement: Authorized entry names the authorized workflow and the frame excludes progress
-No legacy nullable compatibility is supported. It SHALL identify the workflow
+No legacy nullable compatibility is supported. `authorizedEntry` SHALL identify the workflow
 the owner authorized entering, not the current workflow phase. The frame SHALL
 contain no direct-work or standalone-documentation target or entry, free-text
 continuing grant, derived new/existing state, placement, current action,

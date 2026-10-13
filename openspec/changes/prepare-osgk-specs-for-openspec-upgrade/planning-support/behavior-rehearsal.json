@@ -1,8 +1,8 @@
 {
   "kind": "Disposable archive-plus-Purpose rehearsal only; no actual accepted write or archive",
   "sourceCheckpoint": "f8cb1762983ce90747d71782f972a0201fffd486",
-  "runBase": "ae58074b080a2ce569944ce59a65ca6d7c57dbc8",
-  "copyRoot": "/tmp/osgk-c1-c7-rehearsal-0iao6scj",
+  "runBase": "9fefbe244f07b7e5ec432a6afa5e54ddfa08c249",
+  "copyRoot": "/tmp/osgk-c1-c7-rehearsal-6v_54x_g",
   "runtime": {
     "node": "/home/ubuntu/.local/share/node-runtime/bin/node",
     "version": "v22.23.3",
@@ -73,7 +73,7 @@
     "same-context-rewrite": "a2a25a277b56eff24ff4ec6c13c87b904e1b6865af800069c7ea4aec4846393c",
     "experiment-readiness": "f88aa10f361fcaee1d524092d84dc1e3cb108fb59c2de1ffac95a2eeaaa1193e",
     "change-review": "2b1edc374d0375233421afd94818a709c310208d9ac7d41246f2a97462fce8d8",
-    "agent-action-runtime": "23e9deeadd4bf8d46e188454acb5ab8647acbd3bbe97879e0f84c2c9fe87988a",
+    "agent-action-runtime": "4e30eff77549664a589fda7f0a596c2765cb0c704b6eb3288784f0377d0fe26a",
     "change-execution": "ebc2bdf6244a544d4fac78f81c0e3b40f7e25acc4def8c469e5065ff8a6de2f6",
     "change-initiation": "0d4ad3f1bcab6c9655b65f2329a3c08cb9fe30006f113a44da4d76292bc72cd1",
     "change-update": "d67a926586c8120b8c1b42f80c668b2216e8b560e1e139e24d1d7db0164f53ff",
@@ -98,7 +98,7 @@
     "same-context-rewrite": "a2a25a277b56eff24ff4ec6c13c87b904e1b6865af800069c7ea4aec4846393c",
     "experiment-readiness": "f88aa10f361fcaee1d524092d84dc1e3cb108fb59c2de1ffac95a2eeaaa1193e",
     "change-review": "2b1edc374d0375233421afd94818a709c310208d9ac7d41246f2a97462fce8d8",
-    "agent-action-runtime": "23e9deeadd4bf8d46e188454acb5ab8647acbd3bbe97879e0f84c2c9fe87988a",
+    "agent-action-runtime": "4e30eff77549664a589fda7f0a596c2765cb0c704b6eb3288784f0377d0fe26a",
     "change-execution": "ebc2bdf6244a544d4fac78f81c0e3b40f7e25acc4def8c469e5065ff8a6de2f6",
     "change-initiation": "0d4ad3f1bcab6c9655b65f2329a3c08cb9fe30006f113a44da4d76292bc72cd1",
     "change-update": "d67a926586c8120b8c1b42f80c668b2216e8b560e1e139e24d1d7db0164f53ff",
@@ -294,7 +294,10 @@
           "text": "Failure metadata and projected guidance SHALL NOT expose raw exceptions,\nprovenance, shell arguments, private model content or credentials. No new\nsemantic mode, recovery controller or persistent store SHALL be introduced;\nhealthy automatic delivery SHALL retain zero model-issued retrieval calls.",
           "scenarios": [
             {
-              "rawText": "- **WHEN** projection or receipt verification fails after an append may have occurred\n- **THEN** known append/projection outcomes and uncertainty remain distinct, attempted delivery reuse is suppressed and no blind replay or provider-acceptance/persistence claim follows"
+              "rawText": "- **WHEN** automatic context delivery fails and failure metadata or recovery guidance is produced\n- **THEN** neither exposes raw exceptions, provenance, shell arguments, private model content or credentials, and no new semantic mode, recovery controller or persistent store is introduced"
+            },
+            {
+              "rawText": "- **WHEN** healthy automatic context delivery proceeds\n- **THEN** it retains zero model-issued retrieval calls"
             }
           ]
         },
@@ -303,7 +306,10 @@
             "text": "Failure metadata and projected guidance SHALL NOT expose raw exceptions,\nprovenance, shell arguments, private model content or credentials. No new\nsemantic mode, recovery controller or persistent store SHALL be introduced;\nhealthy automatic delivery SHALL retain zero model-issued retrieval calls.",
             "scenarios": [
               {
-                "rawText": "- **WHEN** projection or receipt verification fails after an append may have occurred\n- **THEN** known append/projection outcomes and uncertainty remain distinct, attempted delivery reuse is suppressed and no blind replay or provider-acceptance/persistence claim follows"
+                "rawText": "- **WHEN** automatic context delivery fails and failure metadata or recovery guidance is produced\n- **THEN** neither exposes raw exceptions, provenance, shell arguments, private model content or credentials, and no new semantic mode, recovery controller or persistent store is introduced"
+              },
+              {
+                "rawText": "- **WHEN** healthy automatic context delivery proceeds\n- **THEN** it retains zero model-issued retrieval calls"
               }
             ]
           }
@@ -399,9 +405,9 @@
       {
         "spec": "agent-action-runtime",
         "operation": "ADDED",
-        "description": "Add requirement: No legacy nullable compatibility is supported. It SHALL identify the workflow\nthe owner authorized entering, not the current workflow phase. The frame SHALL\ncontain no direct-work or standalone-documentation target or entry, free-text\ncontinuing grant, derived new/existing state, placement, current action,\nstatus, phase, sequence, directive, handoff, or `Next`.",
+        "description": "Add requirement: No legacy nullable compatibility is supported. `authorizedEntry` SHALL identify the workflow\nthe owner authorized entering, not the current workflow phase. The frame SHALL\ncontain no direct-work or standalone-documentation target or entry, free-text\ncontinuing grant, derived new/existing state, placement, current action,\nstatus, phase, sequence, directive, handoff, or `Next`.",
         "requirement": {
-          "text": "No legacy nullable compatibility is supported. It SHALL identify the workflow\nthe owner authorized entering, not the current workflow phase. The frame SHALL\ncontain no direct-work or standalone-documentation target or entry, free-text\ncontinuing grant, derived new/existing state, placement, current action,\nstatus, phase, sequence, directive, handoff, or `Next`.",
+          "text": "No legacy nullable compatibility is supported. `authorizedEntry` SHALL identify the workflow\nthe owner authorized entering, not the current workflow phase. The frame SHALL\ncontain no direct-work or standalone-documentation target or entry, free-text\ncontinuing grant, derived new/existing state, placement, current action,\nstatus, phase, sequence, directive, handoff, or `Next`.",
           "scenarios": [
             {
               "rawText": "- **WHEN** a v5 frame includes currentAction, status, route, authorizedSequence, grant, directive, placement, new/existing state, or Next\n- **THEN** validation rejects it rather than silently preserving it elsewhere"
@@ -416,7 +422,7 @@
         },
         "requirements": [
           {
-            "text": "No legacy nullable compatibility is supported. It SHALL identify the workflow\nthe owner authorized entering, not the current workflow phase. The frame SHALL\ncontain no direct-work or standalone-documentation target or entry, free-text\ncontinuing grant, derived new/existing state, placement, current action,\nstatus, phase, sequence, directive, handoff, or `Next`.",
+            "text": "No legacy nullable compatibility is supported. `authorizedEntry` SHALL identify the workflow\nthe owner authorized entering, not the current workflow phase. The frame SHALL\ncontain no direct-work or standalone-documentation target or entry, free-text\ncontinuing grant, derived new/existing state, placement, current action,\nstatus, phase, sequence, directive, handoff, or `Next`.",
             "scenarios": [
               {
                 "rawText": "- **WHEN** a v5 frame includes currentAction, status, route, authorizedSequence, grant, directive, placement, new/existing state, or Next\n- **THEN** validation rejects it rather than silently preserving it elsewhere"
@@ -50368,6 +50374,10 @@
     "copy proof is tied to these source/payload/Purpose identities; repeat invalidated proof only",
     "AE4 and Human Acceptance remain later lifecycle obligations"
   ],
+  "correctionLabels": [
+    "CR-S1-01",
+    "CR-S1-02"
+  ],
   "sourceStrict1141": {
     "summary": {
       "totals": {
@@ -51709,6 +51719,14 @@
       }
     ]
   },
+  "reportingRecovery": {
+    "priorCopy": "/tmp/osgk-c1-c7-rehearsal-e56ebnzs",
+    "priorOutcome": "Archive and target equality succeeded; reporting reader initially expected status instead of valid; corrected reader completed both-runtime checks against the same copy",
+    "finalCopy": "/tmp/osgk-c1-c7-rehearsal-0iao6scj",
+    "whyRepeated": "Final C3 demonstrative repairs and the corrected C4 factor-assessment witness invalidated the prior payload identity",
+    "archiveInvocationsPerCopy": 1,
+    "limits": "Reporting interruption is not described as a passed attempt; final results are observed completed checks"
+  },
   "strictChange1141": {
     "items": [
       {
@@ -51716,7 +51734,7 @@
         "type": "change",
         "valid": true,
         "issues": [],
-        "durationMs": 704
+        "durationMs": 832
       }
     ],
     "summary": {
@@ -51740,7 +51758,7 @@
     }
   },
   "payloadSha256": {
-    "agent-action-runtime": "33c6a33e3f5b655a9bf1013762ae2e6c3dc5d7c7d0c0bf3982beafe65e00da86",
+    "agent-action-runtime": "4561ea7b6fd951e12bad8c02205c2b3b92783ccbe57a2aa8aeddb4ae02a64fc5",
     "change-completion": "18f11b78e9b0afdc25d4ccb66eb85bcb754ca44c3d1f31db5232dc3b4356fd0f",
     "change-execution": "838cf970374f351354fd87299ad826c0bfe7bb878272abf25dfab1775aaeb948",
     "change-initiation": "a9134a2eb1f3d9ae811554b110f80d0d14e1c69f49a5b1ce120a48990823dd04",
@@ -51764,12 +51782,8 @@
     "toolkit-installation": "f0874216b2aee79766fb99326c8e7d5f8437c9b121f6bf50bf843abca99f23d4",
     "toolkit-upgrade": "89e7c5ded55db37f14c4c9f376ff5e2091f74cd28cfc007f39fd41d5d02aab95"
   },
-  "reportingRecovery": {
-    "priorCopy": "/tmp/osgk-c1-c7-rehearsal-e56ebnzs",
-    "priorOutcome": "Archive and target equality succeeded; reporting reader initially expected status instead of valid; corrected reader completed both-runtime checks against the same copy",
-    "finalCopy": "/tmp/osgk-c1-c7-rehearsal-0iao6scj",
-    "whyRepeated": "Final C3 demonstrative repairs and the corrected C4 factor-assessment witness invalidated the prior payload identity",
-    "archiveInvocationsPerCopy": 1,
-    "limits": "Reporting interruption is not described as a passed attempt; final results are observed completed checks"
+  "supersededRehearsal": {
+    "copyRoot": "/tmp/osgk-c1-c7-rehearsal-0iao6scj",
+    "reason": "CR-S1-01/02 payload edits invalidate previous whole-payload result; earlier failed/reporting observations remain historical"
   }
 }

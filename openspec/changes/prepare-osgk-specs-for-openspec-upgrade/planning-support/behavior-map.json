@@ -6,21 +6,21 @@
   "modified": 330,
   "added": 1260,
   "editClassCounts": {
-   "verbatim": 1292,
-   "antecedent-repair": 250,
+   "verbatim": 1291,
+   "antecedent-repair": 251,
    "compression": 15,
    "wrap-join": 21,
    "keyword-normalization": 19
   },
-  "derivedScenarios": 102,
-  "witnessScenarioCopies": 1888,
+  "derivedScenarios": 104,
+  "witnessScenarioCopies": 1887,
   "keywordNormalizationStatus": "owner-approved (\"approve\", 2026-10-13); subject to Plan Review semantic check"
  },
  "owners": [
   {
    "owner": "agent-action-runtime",
    "sourceBlobSha256": "1a90d236c88eb711a89c588715d7a9611bae4a1fd8a456d3192caaabefba392f",
-   "deltaSha256": "33c6a33e3f5b655a9bf1013762ae2e6c3dc5d7c7d0c0bf3982beafe65e00da86",
+   "deltaSha256": "4561ea7b6fd951e12bad8c02205c2b3b92783ccbe57a2aa8aeddb4ae02a64fc5",
    "entries": 148
   },
   {
@@ -362,9 +362,13 @@
     "verbatim"
    ],
    "edits": [],
-   "scenarios": [
-    "Failure follows possible native append"
-   ],
+   "scenarios": {
+    "derived": [
+     "Recovery guidance preserves privacy and existing architecture",
+     "Healthy delivery keeps zero model-issued retrieval calls"
+    ],
+    "basis": "CR-S1-02: exact source sentences 6–7; failure metadata privacy and no-new-mode/controller/store restrictions; healthy automatic delivery retains zero model-issued retrieval calls"
+   },
    "descriptionLength": 297,
    "predecessorEntryIndex": 8
   },
@@ -512,17 +516,24 @@
     "5"
    ],
    "sourceText": "No legacy nullable compatibility is supported. It SHALL identify the workflow the owner authorized entering, not the current workflow phase. The frame SHALL contain no direct-work or standalone-documentation target or entry, free-text continuing grant, derived new/existing state, placement, current action, status, phase, sequence, directive, handoff, or `Next`.",
-   "targetDescription": "No legacy nullable compatibility is supported. It SHALL identify the workflow the owner authorized entering, not the current workflow phase. The frame SHALL contain no direct-work or standalone-documentation target or entry, free-text continuing grant, derived new/existing state, placement, current action, status, phase, sequence, directive, handoff, or `Next`.",
+   "targetDescription": "No legacy nullable compatibility is supported. `authorizedEntry` SHALL identify the workflow the owner authorized entering, not the current workflow phase. The frame SHALL contain no direct-work or standalone-documentation target or entry, free-text continuing grant, derived new/existing state, placement, current action, status, phase, sequence, directive, handoff, or `Next`.",
    "editClasses": [
-    "verbatim"
+    "antecedent-repair"
    ],
-   "edits": [],
+   "edits": [
+    {
+     "cls": "antecedent-repair",
+     "source": "No legacy nullable compatibility is supported. It SHALL identify the workflow the owner authorized entering, not the current workflow phase. The frame SHALL contain no direct-work or standalone-documentation target or entry, free-text continuing grant, derived new/existing state, placement, current action, status, phase, sequence, directive, handoff, or `Next`.",
+     "target": "No legacy nullable compatibility is supported. `authorizedEntry` SHALL identify the workflow the owner authorized entering, not the current workflow phase. The frame SHALL contain no direct-work or standalone-documentation target or entry, free-text continuing grant, derived new/existing state, placement, current action, status, phase, sequence, directive, handoff, or `Next`.",
+     "basis": "CR-S1-01: complete accepted source explicitly names authorizedEntry before It"
+    }
+   ],
    "scenarios": [
     "A legacy lifecycle field is supplied",
     "Question reuses authorized entry",
     "Standing workflow restriction does not change entry"
    ],
-   "descriptionLength": 363,
+   "descriptionLength": 378,
    "predecessorEntryIndex": 18
   },
   {
@@ -37362,7 +37373,8 @@
    1445,
    1512
   ],
-  "limits": "Direct inspection judgments; lexical screening is neither semantic proof nor a permanent validator"
+  "limits": "Direct inspection judgments; lexical screening is neither semantic proof nor a permanent validator",
+  "correctionCheck": "CR-S1-01: all descriptions screened for It/They/These/Those normative pronouns; candidate referents checked locally. agent-action-runtime entries 45, 102 and 1551 retain explicit subjects in their own descriptions; entry 15 repaired. No additional missing referent established."
  },
  "witnessAudit": {
   "scope": "All ADDED descriptions and copied witnesses screened for relevance; all zero-overlap and one-overlap candidates directly inspected; known C4 cases replaced",
@@ -37382,6 +37394,7 @@
    1282
   ],
   "ruleInclusionDefinitions": "11 definitions and 11 omission/parity limits use minimal derived scenarios",
-  "limits": "Existing source scenarios remain unchanged in MODIFIED; relevant witnesses may exercise a subset of a compound promise; lexical overlap alone proves nothing"
+  "limits": "Existing source scenarios remain unchanged in MODIFIED; relevant witnesses may exercise a subset of a compound promise; lexical overlap alone proves nothing",
+  "correctionCheck": "CR-S1-02: both ADDED destinations using Failure follows possible native append inspected. Entry 7 exercises its unknown/partial no-replay restriction and remains unchanged. Entry 8 replaces unrelated witness with two exact-source-derived scenarios. All original MODIFIED scenarios remain unchanged."
  }
 }

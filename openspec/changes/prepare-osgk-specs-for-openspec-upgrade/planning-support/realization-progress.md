@@ -7,7 +7,7 @@ The approved Stage 2 corrections C1–C7 are realized in the existing native pla
 - **Source:** accepted checkpoint `f8cb1762983ce90747d71782f972a0201fffd486`, merged through `ae58074b`; all 23 accepted owners inspected.
 - **Result:** 330 MODIFIED and 1,260 ADDED requirements; 1,645 projected accepted requirements.
 - **Text:** destination edit classes are {"verbatim": 1292, "antecedent-repair": 250, "compression": 15, "wrap-join": 21, "keyword-normalization": 19}. Counts can overlap when a destination records more than one edit class. The 21 wrap-join destinations cover 15 original requirements; each join is identified in the map.
-- **Scenarios:** every original scenario remains verbatim under its original MODIFIED header. ADDED requirements have 1,888 original witness copies and 102 minimal derived scenarios. The map records their bases and witness-screening limits.
+- **Scenarios:** every original scenario remains verbatim under its original MODIFIED header. ADDED requirements have 1,887 original witness copies and 104 minimal derived scenarios. The map records their bases and witness-screening limits.
 - **Approvals:** the behavior-unit method and all 19 keyword normalizations remain approved. The two-Purpose exception and historical initial delta deferral remain **waived, not passed**.
 
 ## Checks and their limits
@@ -33,3 +33,9 @@ The earlier clause-split [whole rehearsal](whole-rehearsal.md), [whole rehearsal
 ## Next gate
 
 Return the corrected checkpoint to Plan Review over the 7 refreshed accepted owners and all C3/C4 edited destinations. Preserve unchanged reviewed method, keyword approvals and prior semantic conclusions; repeat only invalidated applicability, projection and changed-destination proof. No roadmap or implementation effect is included.
+
+## Change Review correction CR-S1-01–02
+
+The owner approved both bounded corrections. The authorized-entry split now explicitly names `authorizedEntry`; the private-metadata/controller split has two minimal source-derived scenarios instead of an unrelated copied witness. The other ADDED destination using that witness tests the source no-replay restriction and remains unchanged. Analogous normative pronouns were screened against local subjects; no additional correction was established. Every original MODIFIED scenario is unchanged.
+
+The fresh owned-copy rehearsal at `/tmp/osgk-c1-c7-rehearsal-6v_54x_g` archives once and matches all pre-frozen native targets; both Purpose repairs match the combined target. Both exact runtimes validate all 23 owners without issues; all 55 untouched requirements survive. The earlier final rehearsal is now historical because payload identity changed. Six dependent delivery checks are reopened; other completed owner checks retain applicable proof. Return this bounded correction to Plan Review, then authorized Execute and the originating Change Review. No accepted write or actual archive occurred.
