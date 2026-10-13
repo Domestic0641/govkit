@@ -25,7 +25,7 @@ it needs applicable owner authorization. These setup instructions do not grant i
 | Node.js | Version 20 or newer for the updater; 22.19.0 or newer for Pi 0.84.4 |
 | GitHub CLI | Version 2.99 or newer, with access to the OSGK repository |
 | Archive utility | A `tar` command supporting gzip-compressed archives |
-| OpenSpec | Exact version 1.8.0 |
+| OpenSpec | Exact incoming-bundle version (1.14.1 in this source; 1.8.0 for older kits) |
 | Target repository | Committed baseline and one unambiguous GitHub remote |
 
 ### Automatic Pi integration
@@ -134,9 +134,14 @@ A missing utility must be installed before continuing. Do not rewrite global `PA
 
 ### Step 5 — Check OpenSpec
 
-The verified incoming bundle owns runtime selection, independently of the installed target and your current checkout. Current releases/legacy contracts use global OpenSpec 1.8.0. A bundle declaring the shared-runtime contract requires its exact prepared external generation instead; do not use a global alternative or change the target pin to pass admission.
+The verified incoming bundle owns runtime selection, independently of the installed target and your current checkout. This source selects shared OpenSpec 1.14.1; older kits retain their accepted 1.8.0 shared or legacy global route. A bundle declaring the shared-runtime contract requires its exact prepared external generation instead; do not use a global alternative or change the target pin to pass admission.
 
 For shared-contract preparation, follow the [canonical runtime journey](openspec-integration.md#shared-runtime-preparation-and-invocation). Blank targets and older kits use the verified bundle's preparer before new target commands exist. Package/store/cache effects need separate approval. Missing runtime stops before target mutation; approved preparation must be followed by fresh complete installer admission. A genuinely blank root uses only the canonical journey’s separately authorized root-only initialization in the inactive worktree before full admission; selected-tool generation still requires complete target preflight, and success requires final admission. Existing, partial, pointer-backed or unhealthy roots receive no such bypass. The updater never runs npm or changes global configuration automatically. Preserve retained bundle/recovery material until its exact outcome is resolved.
+
+When an upgrade changes the required OpenSpec version, the updater validates the
+target's accepted specs under the incoming runtime in its isolated worktree,
+before writing incoming files. This guard does not validate active changes and
+does not run during install. An unchanged required version adds no validation.
 
 For the legacy global route, run:
 
@@ -340,6 +345,20 @@ If an effect's outcome is uncertain, retain the reported branch and worktree and
 Do not force-update branches or automatically delete recovery evidence.
 
 ## Understand refusals and recovery
+
+**Accepted specs fail the incoming runtime**
+
+`incoming-spec-validation-failed` reports `failingSpecs` with each spec's `id`
+and validator `issues`, `installedVersion`, `requiredVersion` and
+`remediation.action`. Prepare those accepted specs in a separate governed
+change on the target, then rerun the upgrade. The updater never edits specs.
+The target's branch, HEAD, files, installed state and selected runtime remain
+unchanged; `worktree` and `branch` identify retained upgrade recovery state.
+
+`incoming-spec-validation-unreadable` refuses when the validator cannot launch
+or its structured result cannot be trusted. Inspect the incoming runtime and
+diagnostic before retrying; it does not certify the specs as valid and preserves
+the same target and recovery boundaries.
 
 **Managed collision**
 

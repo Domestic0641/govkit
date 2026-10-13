@@ -300,7 +300,7 @@ test('missing executable fails with path facts', async () => {
   const root = await mkdtemp(join(tmpdir(), 'osgk-preflight-'));
   await mkdir(join(root, '.openspec-kit', 'config'), { recursive: true });
   // These synthetic executables exercise retained legacy admission, not shared packages.
-  const legacyConfig = { ...realConfig, contractRevision: 'openspec-1.8-v1' };
+  const legacyConfig = { ...realConfig, contractRevision: 'openspec-1.8-v1', requiredOpenSpecVersion: '1.8.0' }; // Explicit older-kit fixture, independent of the source pin.
   delete legacyConfig.runtimeDescriptor;
   await writeFile(join(root, '.openspec-kit', 'config', 'openspec-compatibility.json'), JSON.stringify(legacyConfig));
   const result = spawnSync(process.execPath, [script, '--root', root, '--change', 'x', '--executable', join(root, 'missing')], { encoding: 'utf8' });
@@ -427,7 +427,7 @@ async function createFixture(version, options = {}) {
   await mkdir(join(root, 'bin'), { recursive: true });
   await mkdir(join(root, '.openspec-kit', 'config'), { recursive: true });
   // These synthetic executables exercise retained legacy admission, not shared packages.
-  const legacyConfig = { ...realConfig, contractRevision: 'openspec-1.8-v1' };
+  const legacyConfig = { ...realConfig, contractRevision: 'openspec-1.8-v1', requiredOpenSpecVersion: '1.8.0' }; // Explicit older-kit fixture, independent of the source pin.
   delete legacyConfig.runtimeDescriptor;
   await writeFile(join(root, '.openspec-kit', 'config', 'openspec-compatibility.json'), JSON.stringify(legacyConfig));
   const program = `#!/usr/bin/env node

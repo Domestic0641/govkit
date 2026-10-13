@@ -168,7 +168,7 @@ export async function currentReleaseManifest(root, { tag, sourceCommit } = {}) {
     schema: MANIFEST_SCHEMA,
     repository: REPOSITORY,
     release: { tag, sourceCommit: commit },
-    compatibilityContract: { stateProtocol: 3, integrationRevision: 'openspec-1.8/codex-custom-v1', node: '>=20', git: '>=2.27', gh: '>=2.99.0', openSpec: '1.8.0' },
+    compatibilityContract: { stateProtocol: 3, integrationRevision: 'openspec-1.14.1/codex-custom-v1', node: '>=20', git: '>=2.27', gh: '>=2.99.0', openSpec: JSON.parse(blob(root, commit, '.openspec-kit/config/openspec-compatibility.json').toString('utf8')).requiredOpenSpecVersion },
     managedFiles,
     agentsBlock: { revision: 'markers/v1', source: '.openspec-kit/templates/agents-block.md', sha256: sha256(blockBytes) },
     compatibility: catalog.manifests.map(({ sourceCommit: source }) => ({ sourceCommit: source, path: `.openspec-kit/compatibility/${source}.json` })),

@@ -56,6 +56,8 @@ test('historical manifest uses current bytes, modes, block, and no ancestry meta
 
 test('current manifest hashes the canonical marked block inside the archived template', async () => {
   const manifest = await currentReleaseManifest(candidateRoot, { tag: 'v1.9.10', sourceCommit:candidateCommit });
+  assert.equal(manifest.compatibilityContract.openSpec, '1.14.1');
+  assert.equal(manifest.compatibilityContract.integrationRevision, 'openspec-1.14.1/codex-custom-v1');
   const block = manifest.managedFiles.find(({ path }) => path === manifest.agentsBlock.source);
   assert.ok(block);
   assert.notEqual(manifest.agentsBlock.sha256, block.sha256, 'the template file includes a trailing newline outside the managed block');
