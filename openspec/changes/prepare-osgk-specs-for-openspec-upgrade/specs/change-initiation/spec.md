@@ -275,11 +275,7 @@ specified separately.
 - **THEN** Initiation freezes it in the working commit and hands it automatically to Plan Review Preflight, which selects context-integrated or isolated Stage 1 under the proportional shared routing rules
 
 ### Requirement: Initiation preserves the governed frame and protected plan meaning
-Change Initiation SHALL remain the planning owner while the first complete
-Apply-ready plan is incomplete. It SHALL preserve related Questions and
-Feedback in that frame, use its selected upstream artifact-creation workflow
-for authorized planning input, and SHALL NOT redirect incomplete-plan Feedback
-to Plan Review or Change Update.
+Change Initiation SHALL remain the planning owner while the first complete Apply-ready plan is incomplete. It SHALL preserve related Questions and Feedback in the qualified incomplete-plan Change Initiate frame, use its selected upstream artifact-creation workflow for authorized planning input, and SHALL NOT redirect incomplete-plan Feedback to Plan Review or Change Update.
 
 #### Scenario: Question arrives while the plan is incomplete
 - **WHEN** the owner asks a related Question before every Apply-required artifact is complete
@@ -978,11 +974,7 @@ claim post-review Apply readiness or invite execution.
   automatically to Plan Review without inviting execution
 
 ### Requirement: Stable plans confirm review closure before execution approval
-After Plan Review returns a stable result and before the plan can be presented
-for separate execution approval, the planning workflow SHALL confirm that
-independent review is complete, findings have governing dispositions, every
-planning-stage owner decision is resolved, and the exact current checkpoint
-and limitations are recorded. Neither gate SHALL begin implementation.
+After Plan Review returns a stable result and before the plan can be presented for separate execution approval, the planning workflow SHALL confirm that independent review is complete, findings have governing dispositions, every planning-stage owner decision is resolved, and the exact current checkpoint and limitations are recorded. Neither the pre-review complete-plan gate nor post-review closure gate SHALL begin implementation.
 
 #### Scenario: Reviewed plan reaches the execution-approval boundary
 - **WHEN** Plan Review returns a stable plan whose findings are dispositioned,
@@ -1121,10 +1113,7 @@ action SHALL still list the required human satisfaction decision.
   and leaves actual results for later workflows to record in `evidence.md`
 
 ### Requirement: The evidence section comes from the distributed template fragment
-Initiation SHALL add this section from the distributed governance-kit proposal
-template fragment while still following the selected upstream schema's
-artifact instructions. It SHALL NOT require a fork of the upstream
-`spec-driven` schema solely to add this governance section.
+Initiation SHALL add the `Evidence and Acceptance Plan` section from the distributed governance-kit proposal template fragment while still following the selected upstream schema's artifact instructions. It SHALL NOT require a fork of the upstream `spec-driven` schema solely to add this governance section.
 
 #### Scenario: Plan identifies machine and human evidence
 - **WHEN** a change needs automated validation and owner-visible acceptance
@@ -1133,10 +1122,7 @@ artifact instructions. It SHALL NOT require a fork of the upstream
   and leaves actual results for later workflows to record in `evidence.md`
 
 ### Requirement: Specifications and tasks support evidence claims without a second tracker
-The specifications and tasks SHALL support those claims without copying the
-lists into a second tracker. Initiation SHALL NOT create a separate
-`acceptance.md` or present planned evidence as an observed result. The
-execution workflow SHALL create the change's durable `evidence.md`.
+The specifications and tasks SHALL support the proposal’s Automated Evidence and Human Acceptance claims without copying the lists into a second tracker. Initiation SHALL NOT create a separate `acceptance.md` or present planned evidence as an observed result. The execution workflow SHALL create the change's durable `evidence.md`.
 
 #### Scenario: Plan separates delivery from lifecycle
 - **WHEN** a change requires implementation, independent review, human
@@ -1233,11 +1219,7 @@ received in the same session.
 - **THEN** the input enters Plan Review Stage 2 directly and any authorized planning-artifact edit uses Change Update before returning automatically to Plan Review
 
 ### Requirement: Initiation continues authorized planning and reconciles consequential input
-While that frame remains reliable, Initiation SHALL handle related read-only
-input and continue already-authorized planning without rereading full
-Governance. It SHALL reconcile consequential planning input across every
-affected requirement, decision, task, documentation action, evidence and
-acceptance claim, dependency, risk, and roadmap trace before mutation.
+While the incomplete-plan Change Initiate frame remains reliable, Initiation SHALL handle related read-only input and continue already-authorized planning without rereading full Governance. It SHALL reconcile consequential planning input across every affected requirement, decision, task, documentation action, evidence and acceptance claim, dependency, risk, and roadmap trace before mutation.
 
 #### Scenario: Question arrives while the plan is incomplete
 - **WHEN** the owner asks a related Question before every Apply-required artifact is complete
@@ -1504,12 +1486,7 @@ an automatic prohibition.
 - **THEN** the plan rechecks the parent value and existing contracts and requires evidence of an unmet need before retaining the new surface
 
 ### Requirement: External initiation advisors may also develop boundaries and candidate plan content
-On that route, Change Initiate SHALL also permit the external advisory agent
-to perform eligible read-only boundary, non-goal, dependency, prerequisite,
-evidence, and acceptance development; owner discussion of consequential
-choices; candidate protected planning meaning; and candidate substantive
-OpenSpec artifact content. The skill SHALL link to the External Advisory
-standard rather than repeat it.
+On the owner-selected External Advisory route, Change Initiate SHALL also permit the external advisory agent to perform eligible read-only boundary, non-goal, dependency, prerequisite, evidence, and acceptance development; owner discussion of consequential choices; candidate protected planning meaning; and candidate substantive OpenSpec artifact content. The skill SHALL link to the External Advisory standard rather than repeat it.
 
 #### Scenario: External packet contains a developed first plan
 - **WHEN** an applicable packet contains candidate protected meaning and substantive plan content for one eligible outcome
@@ -1776,12 +1753,7 @@ existing consequence and confirmation rules.
 - **THEN** initiation reapplies the affected outcome or plan comparison and resolves the expansion through the existing consequence and confirmation rules
 
 ### Requirement: Initiation emits a reviewable comparison result before confirmation
-Before requesting protected confirmation, initiation SHALL emit a brief
-reviewable result. The result SHALL identify the credible outcome and plan
-baselines, material differences, work removed or routed, and concrete reasons
-for retained complexity. It MAY omit categories with no material result. A
-bare assertion that the procedure ran or that the plan is minimal SHALL NOT
-satisfy this requirement.
+Before requesting protected confirmation, initiation SHALL emit a brief reviewable result. The result SHALL identify the credible outcome and plan baselines, material differences, work removed or routed, and concrete reasons for retained complexity. It MAY omit categories with no material result. A bare assertion that the procedure ran or that the plan is minimal SHALL NOT satisfy initiation's objective, outcome and plan comparison.
 
 #### Scenario: Confirmation preview exposes the reconciliation
 - **WHEN** initiation is ready to request protected confirmation
@@ -1876,10 +1848,7 @@ present an internally correctable eligibility defect as an owner decision.
 - **THEN** Change Initiate checkpoints the plan and hands the shared result to Plan Review
 
 ### Requirement: Initiation requires project test-family guidance only when the threshold applies
-When that rule's proportional threshold requires current project test-family
-guidance, Change Initiate SHALL require the plan to create or reuse a
-discoverable project-owned guide; otherwise it SHALL permit the guide to be
-omitted.
+When the canonical proportional tests-and-verification rule’s proportional threshold requires current project test-family guidance, Change Initiate SHALL require the plan to create or reuse a discoverable project-owned guide; otherwise it SHALL permit the guide to be omitted.
 
 #### Scenario: Ordinary focused verification is sufficient
 - **WHEN** a cheap focused check faithfully protects a named regression risk without material recurring burden
@@ -2026,10 +1995,7 @@ mutation SHALL retain the shared actual-session placement check, including
 - **THEN** destination Change Initiate refuses scaffold creation without invoking Paseo inventory or another Paseo CLI/daemon operation
 
 ### Requirement: The destination scaffolds once and immediately runs existing-change preflight
-When those destination checks pass, the destination Change Initiate
-continuation MAY invoke the supported OpenSpec scaffold exactly once and SHALL
-immediately run ordinary existing-change preflight before any proposal,
-specification, design, task, or other protected planning write.
+When generic Git placement and canonical `PASEO_AGENT_CWD` checks pass, the destination Change Initiate continuation MAY invoke the supported OpenSpec scaffold exactly once and SHALL immediately run ordinary existing-change preflight before any proposal, specification, design, task, or other protected planning write.
 
 #### Scenario: Fresh destination session scaffolds
 - **WHEN** the owner opens the verified canonical Paseo workspace and starts Codex or Pi there, generic Git placement passes, and canonical `PASEO_AGENT_CWD` equals the current governed worktree

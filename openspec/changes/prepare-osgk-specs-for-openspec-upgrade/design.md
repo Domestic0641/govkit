@@ -1,6 +1,6 @@
 ## Context
 
-See [proposal](proposal.md) for the outcome and authority, [baseline](baseline.md) for current observations, and [roadmap Item 2](../../../roadmaps/openspec-and-governed-workflows/roadmap.md#2-meaning-preserving-osgk-specification-migration) for sequencing. This is upgrade preparation, not adoption. Accepted OSGK meaning at `e4dedceb1886cf7f2583cdd038ffbfd7ddf9f2d7`, including the completed runtime-selection work, is the starting source.
+See [proposal](proposal.md) for the outcome and authority, [baseline](baseline.md) for current observations, and [roadmap Item 2](../../../roadmaps/openspec-and-governed-workflows/roadmap.md#2-meaning-preserving-osgk-specification-migration) for sequencing. This is upgrade preparation, not adoption. Accepted OSGK meaning at `e4dedceb1886cf7f2583cdd038ffbfd7ddf9f2d7`, including the completed runtime-selection work, is the historical starting source. The current payload is refreshed to accepted source `f8cb1762983ce90747d71782f972a0201fffd486`, incorporated by the approved merge `ae58074b`.
 
 ## Goals / Non-Goals
 
@@ -24,12 +24,14 @@ Keep source-to-result mappings because a strict pass cannot detect missing oblig
    - Never separate a permission, exception or override from its limits.
    - Keep closed lists (“only”, “exactly”, complete enumerations) whole. A conjunctive must-list may be divided only when each part repeats its binding lead.
    - Keep text without SHALL/MUST with the obligation it qualifies, or with an adjacent related obligation; do not add SHALL. Where no host fits within 500 characters, the minimal keyword normalization is an owner decision.
-   - Every requirement names its own subject. Replace a pronoun that points to another requirement only with the exact actor named in the source.
+   - Every requirement names its own subject. Replace a pronoun that points to another requirement only with the exact actor named in the source. A demonstrative, self-scope reference or relative position (“this requirement”, “this rule”, “those facts”, “that result”, “below”) whose referent now sits in another requirement is replaced with the exact source referent or the quoted requirement header and recorded as `antecedent-repair`. Verbatim pre-existing references to the originating historical change stay unchanged.
    - The MODIFIED block keeps the original header, the leading or umbrella behavior and every original scenario verbatim.
    - Each ADDED requirement gets a verbatim copy of an original scenario that exercises it or, if none does, a minimal derived scenario that adds no condition, outcome or route.
    - ADDED requirements follow source order and are named after the responsibility they carry.
    - Do not use validator measurement gaps (`**Label**:` lines or inner headers) to shorten descriptions.
-   - Record every destination's source sentences and edit class (`verbatim`, `antecedent-repair`, `compression`, `keyword-normalization`) and its scenario basis in `planning-support/behavior-map.json`.
+   - Record every destination's source sentences and edit class (`verbatim`, `antecedent-repair`, `compression`, `keyword-normalization`, `wrap-join`) and its scenario basis in `planning-support/behavior-map.json`.
+Witness copies repeat an original scenario name and body across requirements by design. The accepted Plan Review repeated-name rule governs repetition inside one requirement and runtime-required pre-archive multiplicity, per its originating change `repair-governed-git-continuation-and-recovery`; the payload has no repeat inside any requirement.
+
 4. Record each source obligation's destination, including actor, condition, exception, authority limit, scenario and reference consequences. Explain every introduced obligation as preservation. Keep unchanged requirements unchanged unless a concrete reference dependency requires an edit.
 5. After each bounded batch, run the cheapest relevant strict check and compare meaning immediately; fix locally within preserved meaning before continuing. Use coherent owner/behavior slices rather than arbitrary file quotas. Stop affected work for genuine ambiguity, missing scenarios, changed behavior or an incompatible active delta; continue only separable safe work.
 6. Combine the full set, verify cross-references and scenario coverage, and build a bulk delta payload. Generate mechanical scaffolding if useful, but do not treat a generator, text diff or mapping checkbox as semantic review.
@@ -49,7 +51,7 @@ Complete all 23 owners and source scenarios, source-to-result and result-to-sour
 
 The existing owner exception permits only completion-time replacement of Purpose bodies in `openspec/specs/governed-review/spec.md` and `openspec/specs/openspec-runtime-integration/spec.md`, after independent review, explicit acceptance and separate completion authority. It remains **waived, not passed**; do not request it again.
 
-Before actual archive, prequalify both original body bytes/hashes, reviewed replacement bodies, projected target, successful complete-copy archive-then-Purpose rehearsal, paths, downstream authority and recovery ownership. Archive once using upstream 1.8.0. Qualify its actual result and warnings, then apply the exact two body-only repairs before dependent link/roadmap/successful checkpoint/integration effects. Verify surrounding requirement/scenario bytes, combined actual-target equality, strict whole-set 1.14.1 and retained operational 1.8.0.
+Before actual archive, prequalify both original body bytes/hashes, reviewed replacement bodies, projected target, successful complete-copy archive-then-Purpose rehearsal, paths, downstream authority and recovery ownership. Archive once using upstream 1.8.0. Qualify its actual result and warnings, verify each file’s `postArchivePrePurposeSha256` from `planning-support/purpose-body-patches.json`, then apply the exact two body-only repairs before dependent link/roadmap/successful checkpoint/integration effects. Verify surrounding requirement/scenario bytes, combined actual-target equality, strict whole-set 1.14.1 and retained operational 1.8.0.
 
 If archive succeeds but either repair or final validation fails, preserve and report actual partial archived/accepted state, stop dependent effects and obtain exact existing-procedure recovery authority. Do not archive twice, destructively restore the active change, blindly retry or claim successful completion. Necessary failure/recovery recording remains permitted by its owner. Copy success is never actual accepted-result evidence.
 
@@ -58,6 +60,8 @@ If archive succeeds but either repair or final validation fails, preserve and re
 The initial checkpoint and initial Plan Review's false Status and missing-delta-only strict failure remain historically **waived, not passed**. The correction does not extend that exception to later admission. External Stage 2 found that Execute and Change Update both require complete plans. The owner approved returning this incomplete first plan to Change Initiate and moving native realization into planning; ordinary stable review and separate execution authority follow full readiness.
 
 ## Risks / Trade-offs
+
+- Witness copies duplicate original scenario bodies across requirements → a later change that modifies an original scenario must locate and reconcile its copies by searching the owner for the scenario name.
 
 - Semantic loss despite a strict pass → preserve every original obligation/scenario with an inspectable destination and independent review of the full result.
 - Excessively large execution context → task-sized owner/behavior slices with immediate checks; a cohort task stops when its coherent output is complete, not after all other cohorts finish.
@@ -94,8 +98,10 @@ Audience: executor, reviewers and owner. Owner/location: this design for the met
 
 ## Current realization and readiness
 
-Base `e4dedceb1886cf7f2583cdd038ffbfd7ddf9f2d7`, immutable published plan `a9a5a6cd`, recorded external review `8e05132a`, accepted-source merge `7ad3d59fe92046ed08381a5e0b53bbac604b5dee`; branch `change/prepare-osgk-specs-for-openspec-upgrade`. Corrections are uncheckpointed planning work. No roadmap, accepted specification, generated workflow, runtime or Dagster mutation is authorized. Preserve unrelated `.pi/git/`.
+The current accepted source is `f8cb1762983ce90747d71782f972a0201fffd486`, incorporated by owner-approved merge `ae58074b`. The historical base `e4dedceb`, reviewed predecessors `a9a5a6cd`, `8e05132a`, `7ad3d59f` and `f931595a`, Stage 2 successor `72551deb`, and the merge remain preserved. This Change Update starts at `ae58074b`; it changes only this existing plan and its local support.
 
-The owner approved the behavior-unit re-split. The payload now holds 325 MODIFIED and 1,226 ADDED requirements, mapped in `planning-support/behavior-map.json`. Strict change validation passes under both runtimes. The disposable archive-plus-Purpose rehearsal passes all 23 projected owners under both runtimes, with every original scenario and every untouched requirement preserved (`planning-support/behavior-rehearsal.json`). See `planning-support/realization-progress.md` for exact counts, historical records and the remaining steps.
+The corrected payload has 330 MODIFIED and 1,260 ADDED requirements across all 23 owners. Its projected accepted set has 1,645 requirements. The accepted governance-confirmation change has landed; [source drift](planning-support/source-drift.json) records its complete 7-owner operation inventory and incorporation. All 19 keyword normalizations retain owner approval. The method, runtime decision, exclusions, Purpose exception and historical delta deferral remain unchanged; the two exceptions remain **waived, not passed**.
 
-The owner approved the 19 `keyword-normalization` edits. `improve-governance-confirmation-performance-and-errors` lands first; its overlapping owners are refreshed afterwards through the ordinary correction route. Do not checkpoint this as a complete plan, infer stable review or execute until readiness passes.
+[The behavior map](planning-support/behavior-map.json) records exact source/delta identities, edited destinations, predecessor entry indices, and reference/witness audit limits. [The rehearsal](planning-support/behavior-rehearsal.json) records archive-once equality with the target frozen before archive, original-scenario retention, all 55 unchanged requirements, and strict success for all 23 copied owners under both runtimes. This is copied proof, not actual accepted-result or semantic proof. Completion’s two pre-Purpose hashes are realized in the patch record.
+
+The shared complete-plan readiness result is recorded in [realization progress](planning-support/realization-progress.md#complete-plan-readiness). The corrected plan awaits Plan Review. Stable review, separate execution authority, independent delivery review, owner acceptance and completion authority remain required before their respective effects.

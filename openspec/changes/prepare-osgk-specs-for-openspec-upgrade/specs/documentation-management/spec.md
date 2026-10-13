@@ -742,16 +742,11 @@ navigation, or orientation needed before following the link.
 - **THEN** it keeps essential orientation and pre-action constraints locally and links without copying the complete guide
 
 ### Requirement: Procedures identify followable actions and authoritative state
-Procedures for any audience SHALL identify followable actions, decisions,
-criteria, outcomes, next routes, and stops in the order readers need them.
-Agent or stateful procedures SHALL additionally identify authoritative sources
-for decision-bearing state, source precedence, reconstruction or
-requalification, and behavior for missing, conflicting, or stale state when
-those facts cannot safely be inferred.
+Procedures for any audience SHALL identify followable actions, decisions, criteria, outcomes, next routes, and stops in the order readers need them. Agent or stateful procedures SHALL additionally identify authoritative sources for decision-bearing state, source precedence, reconstruction or requalification, and behavior for missing, conflicting, or stale state when those facts cannot safely be inferred.
 
-#### Scenario: Instruction begins with internal procedure
-- **WHEN** guidance describes internal artifacts or phases before the reader's outcome
-- **THEN** it applies Governance's clear-communication rule and the applicable Documentation structure requirements before presenting the procedure
+#### Scenario: Procedures identify followable actions and authoritative state has a relevant witness
+- **WHEN** an agent or stateful procedure relies on decision-bearing state that cannot safely be inferred
+- **THEN** it identifies authoritative sources, precedence, reconstruction or requalification and the behavior for missing, conflicting or stale state
 
 ### Requirement: Producing workflows apply the same-context rewrite before first presentation
 Every workflow that creates or materially revises documentation covered by the

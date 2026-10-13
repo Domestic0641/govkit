@@ -866,13 +866,7 @@ post-merge evidence/publication commit.
 - **THEN** it applies governed-work's historical-roadmap merge-tree protection, and any separately authorized roadmap-only publication stays distinct from a forbidden second change-specific post-merge evidence or publication commit
 
 ### Requirement: Planned duplicate-scenario normalization is narrow
-When the reviewed plan identifies existing duplicate accepted scenarios that
-OpenSpec 1.8 requires a pre-archive `MODIFIED` delta to preserve, Change
-Complete MAY apply the plan's exact post-synchronization normalization before
-final validation. It SHALL remove only those repeated blocks, keep every
-intended requirement and scenario once, pass strict validation and direct
-semantic inventory comparison, and not authorize an unplanned accepted-spec
-edit or bypass ordinary delta applicability.
+When the reviewed plan identifies duplicate accepted scenarios that OpenSpec 1.8 requires a pre-archive `MODIFIED` delta to preserve, Change Complete MAY apply the plan's exact post-synchronization normalization before final validation. The normalization SHALL remove only those duplicates, keep each intended requirement and scenario once, and pass strict validation and direct semantic inventory comparison; it SHALL NOT authorize unplanned accepted-spec edits or bypass delta applicability.
 
 #### Scenario: Existing duplicate scenarios cannot be removed by the archive delta
 - **WHEN** the stable reviewed plan identifies exact duplicate accepted scenarios, the current OpenSpec runtime requires their temporary delta preservation, and archive synchronization succeeds

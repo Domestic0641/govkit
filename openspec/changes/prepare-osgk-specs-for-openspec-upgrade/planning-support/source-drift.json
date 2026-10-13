@@ -285,7 +285,9 @@
     ],
     "scope": "Read-only build API in owned copy; no spec writes or archive."
   },
-  "incomingOverlap": {
+  "readiness": "not ready",
+  "limits": "Current-branch baseline rehearsal still passes. Current-default applicability fails; successful mechanical builds for other owners do not establish current semantic compatibility. No accepted files, refs or foreign worktrees were mutated.",
+  "historicalIncomingOverlap": {
     "incomingChange": "improve-governance-confirmation-performance-and-errors",
     "worktree": "/home/ubuntu/.paseo/worktrees/2zzjpg1o/improve-governance-confirmation-performance-and",
     "overlappingOperations": [
@@ -331,6 +333,133 @@
       }
     ]
   },
-  "readiness": "not ready",
-  "limits": "Current-branch baseline rehearsal still passes. Current-default applicability fails; successful mechanical builds for other owners do not establish current semantic compatibility. No accepted files, refs or foreign worktrees were mutated."
+  "incomingOverlap": {
+    "incomingChange": "improve-governance-confirmation-performance-and-errors",
+    "status": "accepted, archived and incorporated by approved merge ae58074b",
+    "acceptedSourceCheckpoint": "f8cb1762983ce90747d71782f972a0201fffd486",
+    "comparisonSourceCheckpoint": "f931595a251bda6fe03772c685885be0554338c6",
+    "changedAcceptedOwners": [
+      "agent-action-runtime",
+      "change-initiation",
+      "governance-action-qualification",
+      "governed-work",
+      "improvement-reporting",
+      "openspec-runtime-integration",
+      "roadmap-development"
+    ],
+    "operations": [
+      {
+        "owner": "governed-work",
+        "requirement": "New governed target creation requires fresh GitHub duplicate evidence",
+        "incomingOperation": "ADDED",
+        "descriptionLengthUtf16": 3131
+      },
+      {
+        "owner": "openspec-runtime-integration",
+        "requirement": "Bootstrap success is separate from remote duplicate clearance",
+        "incomingOperation": "ADDED",
+        "descriptionLengthUtf16": 455
+      },
+      {
+        "owner": "roadmap-development",
+        "requirement": "New roadmap-develop identity consumes shared duplicate admission",
+        "incomingOperation": "ADDED",
+        "descriptionLengthUtf16": 595
+      },
+      {
+        "owner": "agent-action-runtime",
+        "requirement": "Local target coverage and truthful branch placement",
+        "incomingOperation": "REMOVED"
+      },
+      {
+        "owner": "agent-action-runtime",
+        "requirement": "Compact representative target placement",
+        "incomingOperation": "REMOVED"
+      },
+      {
+        "owner": "agent-action-runtime",
+        "requirement": "CLI input recovery is useful and effect-qualified",
+        "incomingOperation": "MODIFIED"
+      },
+      {
+        "owner": "agent-action-runtime",
+        "requirement": "Every failure states its fix",
+        "incomingOperation": "MODIFIED"
+      },
+      {
+        "owner": "agent-action-runtime",
+        "requirement": "Local checked-out target coverage",
+        "incomingOperation": "ADDED",
+        "descriptionLengthUtf16": 1313
+      },
+      {
+        "owner": "agent-action-runtime",
+        "requirement": "Compact checked-out target placement",
+        "incomingOperation": "ADDED",
+        "descriptionLengthUtf16": 723
+      },
+      {
+        "owner": "agent-action-runtime",
+        "requirement": "Native failure diagnostics preserve bounded observed causes",
+        "incomingOperation": "ADDED",
+        "descriptionLengthUtf16": 915
+      },
+      {
+        "owner": "change-initiation",
+        "requirement": "New change admission consumes the shared duplication prerequisite",
+        "incomingOperation": "ADDED",
+        "descriptionLengthUtf16": 353
+      },
+      {
+        "owner": "governance-action-qualification",
+        "requirement": "Target evidence is available through pure on-demand observation",
+        "incomingOperation": "REMOVED"
+      },
+      {
+        "owner": "governance-action-qualification",
+        "requirement": "Target acquisition is concise and branch-aware",
+        "incomingOperation": "REMOVED"
+      },
+      {
+        "owner": "governance-action-qualification",
+        "requirement": "CLI-derived target kind retains independent qualification",
+        "incomingOperation": "MODIFIED"
+      },
+      {
+        "owner": "governance-action-qualification",
+        "requirement": "Governance qualification uses ordered proof gates",
+        "incomingOperation": "MODIFIED"
+      },
+      {
+        "owner": "governance-action-qualification",
+        "requirement": "Local target evidence is available through pure on-demand observation",
+        "incomingOperation": "ADDED",
+        "descriptionLengthUtf16": 2112
+      },
+      {
+        "owner": "governance-action-qualification",
+        "requirement": "Target acquisition is concise and checkout-aware",
+        "incomingOperation": "ADDED",
+        "descriptionLengthUtf16": 1080
+      },
+      {
+        "owner": "governance-action-qualification",
+        "requirement": "Named checked-out target qualification avoids unrelated inventory",
+        "incomingOperation": "ADDED",
+        "descriptionLengthUtf16": 685
+      },
+      {
+        "owner": "improvement-reporting",
+        "requirement": "New improvement-capture identity consumes shared duplicate admission",
+        "incomingOperation": "ADDED",
+        "descriptionLengthUtf16": 578
+      }
+    ],
+    "counts": {
+      "ADDED": 11,
+      "REMOVED": 4,
+      "MODIFIED": 4
+    },
+    "effect": "C1 refresh covers every new overlong requirement; two under-limit additions remain unchanged; all 19 keyword normalizations remain approved"
+  }
 }

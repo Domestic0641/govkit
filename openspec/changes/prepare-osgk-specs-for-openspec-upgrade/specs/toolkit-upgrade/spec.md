@@ -229,10 +229,8 @@ recognizer.
 - **WHEN** state names an unpromised source or current managed bytes do not match its compatibility manifest
 - **THEN** upgrade refuses automatic migration with exact drift or manual-migration guidance and does not invoke generic history archaeology
 
-### Requirement: Local preparation is platform-native and the only supported non-remote route
-Neither platform SHALL require another platform's shell or an undocumented
-Node command. No active-branch mutation or bespoke rollback implementation
-SHALL remain as a supported route.
+### Requirement: Local preparation needs no foreign shell and keeps no unsupported routes
+Neither platform SHALL require another platform's shell or an undocumented Node command. No active-branch mutation or bespoke rollback implementation SHALL remain as a supported route.
 
 #### Scenario: Local preparation runs on either platform
 - **WHEN** the owner runs local preparation on Bash or Windows

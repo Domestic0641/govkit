@@ -538,10 +538,7 @@ actual agent directory and project-trust context.
 ## ADDED Requirements
 
 ### Requirement: Legacy global installations remain for older kits and explicit executables must agree
-Legacy globally resolved installations remain available to older kits;
-retained global scenario names below describe that legacy path. Explicit
-executable requests under the new contract MUST agree with the selected
-package identity.
+Legacy globally resolved installations remain available to older kits; retained global scenario names under “Exact global OpenSpec runtime prerequisite” describe that legacy path. Explicit executable requests under the new contract MUST agree with the selected package identity.
 
 #### Scenario: Exact global prerequisite is available
 - **WHEN** the legacy globally resolved executable reports the pinned exact version for an older-kit contract
@@ -987,11 +984,7 @@ evidence.
 - **THEN** it first freezes the complete locally available exact-root window, pre/post-generation strata, metadata-only provisional eligibility, controlled-test status, and family classification with ambiguous non-test sessions included, deterministic family-and-era selection, output-only exclusions, rubric, balance checks, sample limit, evidence fields, and channel-routing rules without reading another repository, including deliberate Codex/Pi test output, or treating historical outputs as current-runtime proof or proof of improvement
 
 ### Requirement: The session audit freezes its method before reading outputs
-Before reading those outputs, the audit SHALL freeze its root, time window,
-eligible workflow and output families, deterministic family-and-era sampling,
-maximum sample, exclusions, writing and artifact-completeness rubric,
-technical-design and implementation-task balance checks, evidence fields, and
-gap-to-channel routing rules.
+Before reading eligible exact-root ordinary governed session outputs, the audit SHALL freeze its root, time window, eligible workflow and output families, deterministic family-and-era sampling, maximum sample, exclusions, writing and artifact-completeness rubric, technical-design and implementation-task balance checks, evidence fields, and gap-to-channel routing rules.
 
 #### Scenario: Session audit scope is frozen
 - **WHEN** implementation is ready to inspect recent session outputs for guidance gaps
@@ -1173,14 +1166,11 @@ equal-or-better behavior.
 - **THEN** at most one recorded complete-matrix rerun occurs without selective resampling, and packet fallback proves only visibility and deterministic structure
 
 ### Requirement: Evaluation preserves raw outputs and uses condition-neutral scoring
-Evaluation SHALL preserve raw outputs and measure critical compliance,
-required content, first-pass success, correction cycles, tool calls,
-instruction volume, duplicated sources, and maintenance surfaces. A fresh
-condition-neutral evaluator SHALL score behavioral outputs where practical.
+Evaluation SHALL preserve raw outputs and measure critical compliance, required content, first-pass success, correction cycles, tool calls, instruction volume, duplicated sources, and maintenance surfaces. A fresh condition-neutral evaluator SHALL score behavioral outputs where practical.
 
-#### Scenario: Agent-visible instructions are observed
-- **WHEN** an approved instruction item is applied in an owned test projection
-- **THEN** evidence preserves the exact compatible OpenSpec JSON fields and combined instructions that the agent receives for every affected command, including Verify's receipt of the Apply packet while distinguishing packet visibility from its explicit `contextFiles` consumption
+#### Scenario: Evaluation preserves raw outputs and uses condition-neutral scoring has a relevant witness
+- **WHEN** candidate behavioral outputs are scored during evaluation
+- **THEN** raw outputs and the required compliance/content/success/correction/tool/instruction/duplication/maintenance measures are preserved, with a fresh condition-neutral evaluator where practical
 
 ### Requirement: Candidates are classified and existing text stays unless proved
 The candidate SHALL be classified `proved`, `inconclusive`, or `failed`.

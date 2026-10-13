@@ -507,11 +507,7 @@ execution or override an instruction to return control before delivery.
 - **THEN** control returns without starting Change Execute
 
 ### Requirement: Execute hands its checkpoint to Change Review Preflight without performing review
-After that checkpoint, Execute SHALL end execution work and automatically hand
-the frozen result and exact scope packet to Change Review Preflight. Execute
-SHALL NOT perform, launch, or certify Change Review itself, treat review as
-execution work, or infer push, publication, deployment, destructive recovery,
-or unrelated-path authority.
+After the scoped delivery working checkpoint, Execute SHALL end execution work and automatically hand the frozen result and exact scope packet to Change Review Preflight. Execute SHALL NOT perform, launch, or certify Change Review itself, treat review as execution work, or infer push, publication, deployment, destructive recovery, or unrelated-path authority.
 
 #### Scenario: Execution completes
 - **WHEN** all approved implementation and proof obligations are complete

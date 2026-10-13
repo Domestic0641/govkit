@@ -305,3 +305,63 @@ Preserved: the 16 owners unchanged on `main` and their map entries (subject to i
 ### Checkpoint
 
 Entry: human manual external-return receipt; source mutation owner Change Initiate; reviewed identity `f931595` (published, substantively reviewed: immutable). Selected action: one local terminal record successor containing only this file, prefix `initiate:`, message `initiate: record behavior-unit plan review`. No amend, no push. The correction packet above awaits exact owner confirmation; plan stability and execution authority are not established.
+
+## Approved correction continuation — C1–C7
+
+### Authority and entry
+
+The owner replied “approve.” to the Stage 2 correction briefing, including exact accepted-source merge `f8cb1762`, Change Update realization and automatic return to Plan Review. Subsequent owner direction asked to disposition/implement and now continue this Stage 2 plan update. The approved merge is preserved at `ae58074b080a2ce569944ce59a65ca6d7c57dbc8`. This continuation qualified GOVERNED / this change / `osgk-plan-review` under that authentic direction, then admitted Change Update as the internal successor. Exact 1.8.0 preflight and canonical non-primary worktree placement passed; actual startup cwd and `PASEO_AGENT_CWD` match. Only unrelated untracked `.pi/git/` existed and remains excluded.
+
+### Change Update result and return scope
+
+C1–C7 are implemented. The payload is refreshed to exact accepted source `f8cb1762983ce90747d71782f972a0201fffd486`; four obsolete source groups are removed, four changed groups rebuilt, and nine newly overlong sources split. The complete incoming inventory includes 11 ADDED, four REMOVED and four MODIFIED accepted operations across seven owners; the two under-limit additions remain unchanged. The current payload contains 330 MODIFIED and 1,260 ADDED requirements, producing 1,645 projected accepted requirements.
+
+C2’s repeated-name interpretation and copy-upkeep consequence are recorded in design. C3 repairs name exact source actors, scope and referents, including all 11 rule-inclusion definitions and their separately referenced omission/parity limits. C4 applies the accepted compression texts and header repair, records retained wrap joins and replaces unrelated copied witnesses with minimal source-only scenarios. C5 reconciles all current counts, source/readiness notes, proposal/design/task responsibilities and the baseline’s historical status. C6 uses the approved runtime Purpose wording. C7 records exact post-archive, pre-Purpose hashes for both bodies and makes Completion verify them before writing.
+
+The behavior map retains `predecessorEntryIndex` for unchanged/refined predecessor entries, exact source headers and concrete edits; new entries have exact current source locators. Its source-key inventory matches all 330 actual candidate warnings. The parsed 1.8.0 Show operation inventory, direct complete-scenario comparison, pre-frozen archive equality, strict native change result and both-runtime projected reports are in `planning-support/behavior-rehearsal.json`. Every original scenario and all 55 untouched requirements are preserved; the copied archive runs once per copy. The initial reader-schema reporting interruption and invalidation by final reference edits remain recorded, without relabeling failure passed.
+
+**Immutable run base:** `ae58074b080a2ce569944ce59a65ca6d7c57dbc8`. **Reviewed predecessors:** `a9a5a6cd`, `8e05132a`, `7ad3d59f`, `f931595a`; Stage 2 successor `72551deb`; merge `ae58074b`. All remain unchanged. This run’s corrected working checkpoint will be observed from Git immediately after its local commit.
+
+**Exact changed paths:**
+
+- `openspec/changes/prepare-osgk-specs-for-openspec-upgrade/baseline.md`
+- `openspec/changes/prepare-osgk-specs-for-openspec-upgrade/design.md`
+- `openspec/changes/prepare-osgk-specs-for-openspec-upgrade/planning-support/behavior-map.json`
+- `openspec/changes/prepare-osgk-specs-for-openspec-upgrade/planning-support/behavior-rehearsal.json`
+- `openspec/changes/prepare-osgk-specs-for-openspec-upgrade/planning-support/purpose-body-patches.json`
+- `openspec/changes/prepare-osgk-specs-for-openspec-upgrade/planning-support/realization-progress.md`
+- `openspec/changes/prepare-osgk-specs-for-openspec-upgrade/planning-support/source-drift.json`
+- `openspec/changes/prepare-osgk-specs-for-openspec-upgrade/proposal.md`
+- `openspec/changes/prepare-osgk-specs-for-openspec-upgrade/specs/agent-action-runtime/spec.md`
+- `openspec/changes/prepare-osgk-specs-for-openspec-upgrade/specs/change-completion/spec.md`
+- `openspec/changes/prepare-osgk-specs-for-openspec-upgrade/specs/change-execution/spec.md`
+- `openspec/changes/prepare-osgk-specs-for-openspec-upgrade/specs/change-initiation/spec.md`
+- `openspec/changes/prepare-osgk-specs-for-openspec-upgrade/specs/change-review/spec.md`
+- `openspec/changes/prepare-osgk-specs-for-openspec-upgrade/specs/documentation-management/spec.md`
+- `openspec/changes/prepare-osgk-specs-for-openspec-upgrade/specs/evidence-driven-exploration/spec.md`
+- `openspec/changes/prepare-osgk-specs-for-openspec-upgrade/specs/governance-action-qualification/spec.md`
+- `openspec/changes/prepare-osgk-specs-for-openspec-upgrade/specs/governed-review/spec.md`
+- `openspec/changes/prepare-osgk-specs-for-openspec-upgrade/specs/governed-work/spec.md`
+- `openspec/changes/prepare-osgk-specs-for-openspec-upgrade/specs/improvement-reporting/spec.md`
+- `openspec/changes/prepare-osgk-specs-for-openspec-upgrade/specs/openspec-runtime-integration/spec.md`
+- `openspec/changes/prepare-osgk-specs-for-openspec-upgrade/specs/plan-review/spec.md`
+- `openspec/changes/prepare-osgk-specs-for-openspec-upgrade/specs/release-readiness/spec.md`
+- `openspec/changes/prepare-osgk-specs-for-openspec-upgrade/specs/roadmap-development/spec.md`
+- `openspec/changes/prepare-osgk-specs-for-openspec-upgrade/specs/toolkit-installation/spec.md`
+- `openspec/changes/prepare-osgk-specs-for-openspec-upgrade/specs/toolkit-upgrade/spec.md`
+- `openspec/changes/prepare-osgk-specs-for-openspec-upgrade/tasks.md`
+- `openspec/changes/prepare-osgk-specs-for-openspec-upgrade/plan-review.md`
+
+**Changed semantic/witness/header destinations:** 138, including new source groups; enumerate them by predecessor index and exact current source/target header in the behavior map. The 16 accepted owners untouched by the merge retain their accepted-source identities; their native destinations change only for C3/C4 repairs. All 19 keyword-normalization descriptions are independently identical to the owner-approved predecessor.
+
+**Preserved:** approved outcome, method, 1.8.0 operational selection, exclusions, existing roadmap trace, both Purpose exception and historical delta deferral (**waived, not passed**), and unchanged predecessor semantic conclusions. **Invalidated/replaced:** whole-payload applicability, source identities, projection hashes, changed-destination witnesses and combined Purpose rehearsal; refreshed proof now passes. No runtime activation, generated integration, implementation, roadmap mutation, actual accepted write/archive, push or publication occurred.
+
+**Remaining dependencies and limits:** independent Plan Review must assess changed destinations and receiving readiness; later Execute still needs separate authority. AE4, Human Acceptance and Completion remain future gates. Partial-archive recovery remains archive-once → exact guarded Purpose repair → actual combined verification, with dependent effects stopped on failure. Copy results and structural matching do not prove semantic fidelity or actual accepted completion.
+
+### Rewrite reconciliation
+
+Same-context rewrite covered the current proposal/result and authority paragraphs, design conversion/Completion/risk/readiness passages, task verification counts/guard, baseline source orientation, realization progress and this scope handoff. Audience: owner, reviewers and a fresh executor. The rewritten prose places current source, completed correction and next gate before historical context; precise replacement descriptions, immutable review text, approval conditions, evidence labels and commands are retained. New requirement prose uses the accepted correction wording or exact source referents; no protected meaning was simplified away. No unresolved writing ambiguity remains.
+
+### Checkpoint choice and immediate return
+
+Entry route: owner-approved Stage 2 correction; source mutation owner: Change Update. No working commit exists for this Update run. Reviewed predecessor `f931595` and resumed merge `ae58074b` are relied-on recovery identities and cannot be amended. Selected action: one local correction successor, exact change-owned paths above, prefix `update:`, message `update: reconcile approved specification migration plan corrections`. No push. The current working checkpoint must precede substantive re-review; immediate next owner is Plan Review Preflight, which independently verifies the return facts and selects scope/rigor.

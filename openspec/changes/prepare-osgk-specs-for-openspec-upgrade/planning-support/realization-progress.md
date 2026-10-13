@@ -1,39 +1,35 @@
 # Realization progress
 
-This record explains the current state of the native migration payload, how it was produced, and what remains before ordinary Plan Review. Current method: [design](../design.md#conversion-method). Current mapping: [behavior map](behavior-map.json).
+The approved Stage 2 corrections C1–C7 are realized in the existing native plan. [Design](../design.md#conversion-method) owns the method; [the behavior map](behavior-map.json) owns source/destination identities and edit details. This record is planning evidence, not execution or acceptance.
 
-## Current payload: behavior-unit re-split
+## Current corrected payload
 
-The owner approved the requirement-refactor advisory's method with “YES apply it”. The clause-by-clause draft (325 MODIFIED, 2,097 ADDED) was replaced. Each overlong source requirement is now split by behavior: one actor, trigger or situation, and result, together with its conditions, exceptions, limits, stops and recovery.
+- **Source:** accepted checkpoint `f8cb1762983ce90747d71782f972a0201fffd486`, merged through `ae58074b`; all 23 accepted owners inspected.
+- **Result:** 330 MODIFIED and 1,260 ADDED requirements; 1,645 projected accepted requirements.
+- **Text:** destination edit classes are {"verbatim": 1292, "antecedent-repair": 250, "compression": 15, "wrap-join": 21, "keyword-normalization": 19}. Counts can overlap when a destination records more than one edit class. The 21 wrap-join destinations cover 15 original requirements; each join is identified in the map.
+- **Scenarios:** every original scenario remains verbatim under its original MODIFIED header. ADDED requirements have 1,888 original witness copies and 102 minimal derived scenarios. The map records their bases and witness-screening limits.
+- **Approvals:** the behavior-unit method and all 19 keyword normalizations remain approved. The two-Purpose exception and historical initial delta deferral remain **waived, not passed**.
 
-- **Sources:** all 325 overlong requirements across 23 owners, against source checkpoint `7ad3d59fe92046ed08381a5e0b53bbac604b5dee`.
-- **Result:** 325 MODIFIED and 1,226 ADDED requirements. The projected accepted set has 1,604 requirements.
-- **Text:** 1,340 destinations are verbatim source sentences, regrouped. Every other destination records its edit, by class:
-  - `antecedent-repair` (177): a subject pronoun replaced by the exact source actor, a list lead repeated, or a sentence end re-punctuated after a split.
-  - `compression` (15): a minimal rewording needed for one behavior to fit in 500 characters, with every member and condition kept.
-  - `keyword-normalization` (19, all in `governed-work`): see the pending decision below.
-- **Scenarios:** every original scenario stays verbatim under its original header in the MODIFIED block. Each ADDED requirement carries original scenarios that exercise it (1,891 copies) or, where none does, a minimal derived scenario that adds no condition, outcome or route (61).
-- **Measurement gaps:** none used. No `**Label**:` lines or inner headers appear in descriptions.
+## Checks and their limits
 
-## Checks performed
+[The disposable rehearsal](behavior-rehearsal.json) applies the actual 1.8.0 archive once, compares all 23 owners to targets frozen beforehand, and applies only the two Purpose replacements in the copy. All 55 requirements outside the migration are byte-identical; no original scenario or mapped description is missing. All 23 copied owners pass strict validation under both exact runtimes without warnings or errors. Completion’s pre-Purpose guard hashes are recorded in [the Purpose patches](purpose-body-patches.json).
 
-- Mechanical authoring checks for every owner: complete source-sentence coverage, at most 500 characters per description, SHALL/MUST present, unique headers, a witness for every ADDED requirement, and no orphaned opening pronoun without a recorded repair.
-- Strict change validation passes under OpenSpec 1.8.0 and the existing 1.14.1 candidate.
-- [Disposable archive rehearsal](behavior-rehearsal.json): 1.8.0 archive applied 325 modified and 1,226 added operations in an owned copy. All 53 requirements outside the migration remain byte-identical. No original scenario is missing, and every mapped description is present. After the two Purpose patches were applied in the copy, all 23 projected specs pass strict validation under both 1.14.1 and 1.8.0.
+The earlier reporting reader used the wrong validator field and was corrected against the same archived copy. Final reference and witness edits then invalidated that payload; the final result is a fresh copied archive with updated pre-frozen targets. Each copy was archived once. The reporting interruption and superseded result remain recorded.
 
-These are structural and coverage results. They do not prove semantic preservation of the 211 non-verbatim edits or the 61 derived scenarios; those need semantic review.
+Reference checks inspect every destination against its complete source context, including self-scope references, demonstratives and relative positions. The all-ADDED witness screen checks vocabulary overlap and directly inspects the lowest-overlap candidates and the known review defects; unrelated copies are replaced with source-only derived scenarios. These are authoring checks and direct judgments, not semantic proof. Independent review still owns semantic fidelity of the corrected destinations.
 
-## Keyword normalization (owner-approved)
+## Complete-plan readiness
 
-Some `governed-work` requirements are written mostly as descriptive statements (“X requires Y”, “X remains Z”). Strict OpenSpec requires SHALL or MUST in every requirement. Wherever possible, descriptive sentences were grouped with a related SHALL sentence and left unchanged. In 19 places no host fits within 500 characters, so the draft adds SHALL to an existing statement without changing what it says. The advisory classed this as needing owner approval; the owner approved all 19 with “approve”. Each instance is recorded in the behavior map with class `keyword-normalization`.
+**Result: ready for Plan Review.** Structured OpenSpec 1.8.0 Status resolves proposal, specs, design and tasks as complete under `spec-driven`, with 23 existing delta paths and the existing 33 delivery-only tasks. The proposal contains one Evidence and Acceptance Plan with sequential Automated Evidence 1–4 and Human Acceptance 1 labels; the design contains one Documentation Plan. Their scope, consumers, permissions and proof remain coherent with the corrected payload.
 
-## Historical records
+Direct archive-applicability reconciliation covers every parsed operation, existing MODIFIED header, complete original scenario set, ADDED collision check and mapped destination. The disposable archive matches the independently frozen projection; both-runtime strict projected checks pass. Fresh candidate validation of the current accepted source reports exactly 330 overlong requirements and two placeholder Purposes. Its indexed requirement inventory matches every MODIFIED source, and the complete corrected native change passes strict validation under both runtimes. The native `skip_specs` marker remains absent because accepted specification text will change through these deltas. Tasks verify the completed plan and preserve unchanged proof; they grant no review, acceptance, actual archive, Purpose write or roadmap effects.
 
-These records describe the superseded clause-split payload. They remain as history, not current proof: [whole rehearsal](whole-rehearsal.md), [whole rehearsal data](whole-rehearsal.json), [refreshed applicability](refreshed-applicability.json), [refreshed rehearsal](refreshed-rehearsal.json) and [structural check](source-refresh-structural-check.json). The early eleven-operation known-answer probe and the failed blank-line equality comparison remain valid observations about 1.8.0 archive behavior.
+This authoring readiness result grants no stable-review verdict. Automatic Plan Review must independently recheck readiness and classify the returned scope. Execute still requires separate owner authority after stable review. AE4 and Human Acceptance remain later lifecycle obligations.
 
-[Source drift](source-drift.json) still records the overlap with `improve-governance-confirmation-performance-and-errors`. That change lands first. Afterwards, refresh the affected owners through the ordinary correction route.
+## Preserved history
 
-## Remaining before ordinary Plan Review
+The earlier clause-split [whole rehearsal](whole-rehearsal.md), [whole rehearsal data](whole-rehearsal.json), [refreshed applicability](refreshed-applicability.json), [refreshed rehearsal](refreshed-rehearsal.json) and [structural check](source-refresh-structural-check.json) remain historical observations. The early eleven-operation probe and failed blank-line comparison remain preserved. The linked `initial-clause-map.json` in the historical whole-rehearsal prose is absent at this checkpoint; that historical link is not a current proof input. [Source drift](source-drift.json) preserves its earlier overlap record and records the accepted complete 7-owner refresh.
 
-1. Fresh readiness check, then the complete-plan checkpoint.
-2. Automatic Plan Review, whose semantic review covers the non-verbatim edits and derived scenarios.
+## Next gate
+
+Return the corrected checkpoint to Plan Review over the 7 refreshed accepted owners and all C3/C4 edited destinations. Preserve unchanged reviewed method, keyword approvals and prior semantic conclusions; repeat only invalidated applicability, projection and changed-destination proof. No roadmap or implementation effect is included.

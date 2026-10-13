@@ -738,10 +738,7 @@ decisions in the same question.
   response without requiring another route-selection turn
 
 ### Requirement: Each acceptance obligation has one honest result recorded in evidence.md
-Each obligation SHALL have one recorded result: `passed`, `delegated`, `not
-applicable`, or `waived`. Review SHALL NOT infer a result or describe a waiver
-as a pass. The remaining observations and their eventual results SHALL be
-recorded in `evidence.md`. Review SHALL NOT create `acceptance.md`.
+Each Human Acceptance obligation SHALL have one recorded result: `passed`, `delegated`, `not applicable`, or `waived`. Review SHALL NOT infer a result or describe a waiver as a pass. The remaining observations and their eventual results SHALL be recorded in `evidence.md`. Review SHALL NOT create `acceptance.md`.
 
 #### Scenario: Owner delegates or waives an observation
 - **WHEN** the owner explicitly delegates a named observation to an accepted source or waives it for the selected change

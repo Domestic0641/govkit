@@ -611,6 +611,22 @@ contents, source absence, links and unchanged unrelated collections.
 - **WHEN** ownership or links are unresolved, destination exists or source residue remains
 - **THEN** the owning workflow retains exact recoverable state and does not claim complete archival
 
+### Requirement: New roadmap-develop identity consumes shared duplicate admission
+Roadmap Develop SHALL consume governed-work's New governed target creation requires fresh GitHub duplicate evidence after exact owning repository and identity resolution and before the first new roadmap-only lineage/workspace or collection write. Roadmap Develop SHALL use one shared observation procedure rather than a workflow-specific scanner.
+
+#### Scenario: New identity reaches first effect
+- **WHEN** Roadmap Develop would perform a first new roadmap-only lineage/workspace or collection write
+- **THEN** the shared fresh repository/ref/PR prerequisite passes first or creation stops with its bounded diagnostic
+
+#### Scenario: Existing identity continues
+- **WHEN** Roadmap Develop continues a qualified existing identity without creating a new canonical target
+- **THEN** no creation scan is required and existing permission/source checks remain independent
+
+#### Scenario: New roadmap-only destination is provisioned
+- **WHEN** the newer accepted Roadmap Develop route creates a default-derived roadmap-only lineage/workspace for a new canonical identity
+- **THEN** shared duplicate admission precedes that first creation effect, while destination admission independently qualifies the narrow placement exception and preserves the source worktree/session
+- **AND** the observation does not authorize strategy, packet disposition or roadmap publication
+
 ## ADDED Requirements
 
 ### Requirement: Roadmap Develop examines actual project evidence before recommending a sequence
@@ -1081,12 +1097,7 @@ supported premises from locally established project behavior or value.
 - **THEN** roadmap development preserves the option and applicability gap without treating the external source as proof that the route will work locally
 
 ### Requirement: External roadmap advisors may also develop proposed structure and candidate content
-On that route, Roadmap Develop SHALL also permit the external advisory agent
-to perform eligible read-only proposed roadmap structure or correction; item
-ordering, boundaries, dependencies, and next usable states; roadmap review
-findings and recommendations; interactive owner discussion of strategic
-choices; candidate protected roadmap meaning; and candidate roadmap or brief
-content.
+On the owner-selected External Advisory route, Roadmap Develop SHALL also permit the external advisory agent to perform eligible read-only proposed roadmap structure or correction; item ordering, boundaries, dependencies, and next usable states; roadmap review findings and recommendations; interactive owner discussion of strategic choices; candidate protected roadmap meaning; and candidate roadmap or brief content.
 
 #### Scenario: External agent develops roadmap strategy
 - **WHEN** an applicable packet contains repository-grounded objective, alternatives, dependencies, sequence, item boundaries, next usable states, candidate protected meaning, and proposed roadmap content
@@ -1325,10 +1336,7 @@ closure.
 - **THEN** the lane verifies the intact archive move, disposition, source absence and roadmap reference under improvement-reporting; P preserves unrelated T content with exact parents T then R and no unrelated improvement or change files
 
 ### Requirement: Only stable reviewed strategy and authorized packet effects are eligible for integration
-Only stable reviewed strategy, scoped files, necessary links and those exact
-authorized reviewed packet effects SHALL be eligible for separately authorized
-policy-qualified non-force default integration. Other improvement files,
-unauthorized packet history and unfinished change files SHALL remain excluded.
+Only stable reviewed strategy, scoped files, necessary links and the exact authorized reviewed improvement packet adoption/disposition effects SHALL be eligible for separately authorized policy-qualified non-force default integration. Other improvement files, unauthorized packet history and unfinished change files SHALL remain excluded.
 
 #### Scenario: Packet scope or default no longer qualifies
 - **WHEN** packet adoption authority is missing, unauthorized packet effects appear, affected packet paths conflict with T or the verified T advances before publication
@@ -1409,3 +1417,10 @@ without overwrite, broader deletion or partial-success claims.
 #### Scenario: Archive unsafe
 - **WHEN** ownership or links are unresolved, destination exists or source residue remains
 - **THEN** the owning workflow retains exact recoverable state and does not claim complete archival
+
+### Requirement: Roadmap duplication clearance leaves offline continuation and safeguards intact
+Existing qualified target work SHALL remain offline with no routine scan; duplication clearance SHALL grant no capture, strategy, write, publication or lifecycle authority. Existing local collision, privacy and owner-approval safeguards SHALL remain applicable.
+
+#### Scenario: Existing identity continues
+- **WHEN** Roadmap Develop continues a qualified existing identity without creating a new canonical target
+- **THEN** no creation scan is required and existing permission/source checks remain independent

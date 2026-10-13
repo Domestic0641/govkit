@@ -1,6 +1,12 @@
 # Migration planning baseline
 
-## Qualified source and current observations
+## Current correction source
+
+The current payload is based on accepted checkpoint `f8cb1762983ce90747d71782f972a0201fffd486`, incorporated through the owner-approved merge `ae58074b`. Fresh strict 1.14.1 source validation reports 330 overlong requirements and two placeholder Purposes; the indexed validator inventory matches all 330 MODIFIED source requirements. [The behavior map](planning-support/behavior-map.json) records current per-owner SHA-256 identities, and [the rehearsal](planning-support/behavior-rehearsal.json) records the authoritative inventory, corrected projection and both-runtime results.
+
+The original baseline and diagnostic observations below remain historical. They do not identify the refreshed payload source or establish actual accepted completion.
+
+## Historical qualified source and observations
 
 - Source checkpoint: `e4dedceb1886cf7f2583cdd038ffbfd7ddf9f2d7`.
 - Canonical repository: `/home/ubuntu/Dev/openspec-governance-kit`; current registered change worktree: `/home/ubuntu/.paseo/worktrees/2zzjpg1o/prepare-osgk-specs-for-openspec-upgrade`.
@@ -12,7 +18,7 @@
 
 `openspec validate --specs --strict --json` using the accepted shared 1.8.0 package exited 0: 23 passed, 0 failed. Candidate direct-Node `validate --specs --strict --json` exited 1: 0 passed, 23 failed, with 322 long-description warnings and 2 Purpose warnings; no errors or other warning classes.
 
-These are current source observations, not evidence that any conversion passed. The earlier owner-discussed 318 count and historical roadmap 21/249 inventory are superseded as current-baseline counts; their historical records remain unchanged.
+These are historical source observations, not evidence that any conversion passed. The earlier owner-discussed 318 count and historical roadmap 21/249 inventory are superseded as current-baseline counts; their historical records remain unchanged.
 
 ## Candidate identity and applicability
 

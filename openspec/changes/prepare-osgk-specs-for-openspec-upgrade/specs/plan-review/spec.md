@@ -1339,11 +1339,7 @@ mandatory isolated reviewer.
 - **THEN** Plan Review records a material readability finding and routes the exact warranted correction through Change Update
 
 ### Requirement: Finding value is expressed through existing disposition fields
-Stage 2 SHALL express that assessment through its existing disposition and
-response-class fields rather than creating another recorded taxonomy: a
-blocker uses `accept` and the applicable correction class; separate value uses
-`defer` and `separate outcome`; optional assurance uses `defer` with `no
-change`; and rejection uses `reject` and `no change`.
+Stage 2 SHALL express the finding’s parent-relative value assessment through its existing disposition and response-class fields rather than creating another recorded taxonomy: a blocker uses `accept` and the applicable correction class; separate value uses `defer` and `separate outcome`; optional assurance uses `defer` with `no change`; and rejection uses `reject` and `no change`.
 
 #### Scenario: Reviewer proposes a useful generalized validator
 - **WHEN** a validator could be useful but the current outcome and risks do not require it

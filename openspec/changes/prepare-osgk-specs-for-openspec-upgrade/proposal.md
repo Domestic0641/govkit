@@ -6,7 +6,7 @@ OSGK's accepted specifications pass strict OpenSpec 1.8.0 validation but fail th
 
 - Prepare one meaning-preserving bulk conversion of the accepted specification set in isolated copies, with original-to-result mappings and complete scenario retention.
 - Split each overlong requirement by behavior, following the 1.14.1 instruction to state one behavior per requirement: keep the original header and every original scenario, keep each behavior's conditions, exceptions, limits and stops together, and give every added requirement a scenario that exercises it. Do not satisfy the length check by deleting qualifications, moving obligations into notes or hiding them inside an artificial scenario.
-- The result is 325 modified and 1,226 added requirements (1,604 in the projected accepted set). This size follows from the source text; it is not a target, and reducing it is separate strategic work.
+- The result is 330 modified and 1,260 added requirements (1,645 in the projected accepted set). This size follows from the source text; it is not a target, and reducing it is separate strategic work.
 - Existing source conditions are recorded, not corrected here: some accepted scenarios do not exercise their requirement, one requirement is about 23,000 characters, and parts of `governed-work` are written descriptively. Correcting them would change accepted meaning and needs its own change.
 - Prepare accurate replacements for the two placeholder Purposes.
 - Integrate requirement changes through reviewed OpenSpec deltas and the normal accepted completion transaction, not direct execution-time edits to accepted files.
@@ -24,7 +24,7 @@ The [baseline inventory](baseline.md#accepted-owner-inventory) identifies all 23
 
 The initial checkpoint and initial Plan Review deferred concrete deltas under an exact owner waiver; retain those historical incomplete/missing-delta results as **waived, not passed**. External Review Finding 1 exposed an inadmissible later Execute/Update authoring sequence. The owner replied “Yes” to completing native deltas during resumed Change Initiate, performing bounded existing-runtime temporary-copy checks, checkpointing the complete corrected plan and returning automatically to ordinary Plan Review. No later readiness gate is waived.
 
-Native `specs/**/*.md` files are the sole integration payload. Complete every accepted owner and source scenario during planning; Execute verifies reviewed realization only after separate authority. Current partial artifacts are not a complete migration, even if schema Status and strict delta validation pass. `skip_specs` remains absent. No placeholder capability, duplicate authoritative payload or direct requirement write substitutes for completion.
+Native `specs/**/*.md` files are the sole integration payload. Complete every accepted owner and source scenario during planning; Execute verifies reviewed realization only after separate authority. The complete planning payload is a projected migration; schema Status and strict delta validation do not establish actual accepted completion. `skip_specs` remains absent. No placeholder capability, duplicate authoritative payload or direct requirement write substitutes for completion.
 
 ## Impact
 
@@ -39,6 +39,8 @@ The owner approved the disclosed planning approach with “Approve”, then auth
 The confirmed approach is: one OSGK roadmap Item 2 change and one separate Dagster change; conversion in temporary copies; strict 1.14.1 checks plus semantic comparison; integration through repository-qualified routes. The two-Purpose exception waives the ordinary prohibition on direct completion-time Purpose replacement for those exact bodies only. It is not a pass of that prohibition or an exception for requirement edits. The risk is an additional manual specification write outside the upstream transaction; verify exact body-only scope, record original/replacement blobs and revalidate the actual result before any successful completion claim.
 
 Authorized corrected sequence: resume Change Initiate → early semantic/Purpose and actual 11-plus-operation native proof in owned temporary copies → complete native deltas, mappings and whole-payload rehearsal → ordinary complete-plan checkpoint → automatic Plan Review. The owner approved this timing correction and local-copy effects; no package download/install, paid/model dispatch, publication, actual archive, accepted-spec write, activation or execution authority is included. Initiate Dagster independently in its repository. This initial plan must not be accepted or archived as if the prepared payload had already become canonical specifications.
+
+The owner approved Stage 2 corrections C1–C7, including the exact `f8cb1762` accepted-source merge, with “approve.” The merge is preserved at `ae58074b`. Change Update refreshes existing planning artifacts and returns to Plan Review; this approval grants no Execute, actual archive, accepted-spec write or publication effect. [The Stage 2 record](plan-review.md#accepted-correction-realization-for-change-update) carries the exact correction scope.
 
 ## Evidence and Acceptance Plan
 

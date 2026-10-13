@@ -373,6 +373,25 @@ unambiguous, nondivergent, and carry no unique, dependency, or recovery value.
 - **WHEN** the branch tip or another qualifying fact changes after inspection
 - **THEN** destructive cleanup is cancelled and the state is retained
 
+### Requirement: New improvement-capture identity consumes shared duplicate admission
+Improvement Capture SHALL consume governed-work's New governed target creation requires fresh GitHub duplicate evidence after exact owning repository and identity resolution and before the first new intake branch or packet write. Improvement Capture SHALL use one shared observation procedure rather than a workflow-specific scanner.
+
+#### Scenario: New identity reaches first effect
+- **WHEN** Improvement Capture would perform a first new intake branch or packet write
+- **THEN** the shared fresh repository/ref/PR prerequisite passes first or creation stops with its bounded diagnostic
+
+#### Scenario: Existing identity continues
+- **WHEN** Improvement Capture continues a qualified existing identity without creating a new canonical target
+- **THEN** no creation scan is required and existing permission/source checks remain independent
+
+#### Scenario: GitHub-only intake creates a new identity
+- **WHEN** a separately authorized existing remote-only Improvement Capture actor reaches preparatory Git-object or branch-ref creation
+- **THEN** equivalent supported API observation satisfies the shared governed-work contract before that effect, with separate capture and remote-effect approvals retained
+
+#### Scenario: Remote intake lacks necessary duplicate evidence
+- **WHEN** the GitHub-only actor lacks equivalent complete attributable API coverage
+- **THEN** creation stops before Git-object/ref effects, without bypassing the prerequisite or changing the supported intake capability
+
 ## ADDED Requirements
 
 ### Requirement: Capture depth scales from concise diagnosis to read-only exploration
@@ -417,10 +436,7 @@ that the two-class model is insufficient.
 - **THEN** the workflow classifies an intended improvement or new behavior as `feature` and a correction of faulty or misleading behavior as `bug` rather than creating another active class
 
 ### Requirement: Active packet slugs are unique and collisions stop capture
-Active packet slugs SHALL be unique across both classification folders.
-Capture SHALL stop before writing when either class already contains the
-proposed slug; it SHALL NOT silently overwrite, merge, or invent another
-identity.
+Active packet slugs SHALL be unique across `improvements/features/` and `improvements/bugs/`. Capture SHALL stop before writing when either class already contains the proposed slug; it SHALL NOT silently overwrite, merge, or invent another identity.
 
 #### Scenario: Active slug already exists in either class
 - **WHEN** a proposed active packet slug already exists under `features/` or `bugs/`
@@ -632,10 +648,7 @@ their normal strategy or plan meaning.
 - **THEN** the same planning workflow archives the intact packet with its change link and does not treat the packet itself as an approved plan
 
 ### Requirement: Unqualified Kit identity stops capture for every origin
-The workflow SHALL stop when that identity is missing, stale, conflicting, or
-does not resolve exactly to the named repository. The canonical Kit
-destination rule SHALL apply equally when the observation originates in a
-consuming project or in the canonical Kit repository.
+The workflow SHALL stop when the repository-owned canonical Kit source identity is missing, stale, conflicting, or does not resolve exactly to the named repository. The canonical Kit destination rule SHALL apply equally when the observation originates in a consuming project or in the canonical Kit repository.
 
 #### Scenario: Canonical route cannot be qualified
 - **WHEN** the canonical checkout, active packet identity, branch relationship, or authorized remote route is unavailable, ambiguous, or conflicting
@@ -832,11 +845,7 @@ with no material result.
 - **THEN** its preview states the credible baseline, material differences, removed or routed work, and reasons for retained complexity instead of reporting only a minimality conclusion
 
 ### Requirement: Bare minimality claims fail and material expansion requires a renewed comparison
-A bare assertion that the procedure ran or that the proposal is minimal SHALL
-NOT satisfy this requirement. When review, feedback, or evidence materially
-expands the proposed outcome, recommendation, proof, risk, operational burden,
-maintenance, or intended packet effects, Improvement Capture SHALL reapply and
-show the affected comparison before asking for approval.
+A bare assertion that the procedure ran or that the proposal is minimal SHALL NOT satisfy Improvement Capture's minimum-sufficiency comparison. When review, feedback, or evidence materially expands the proposed outcome, recommendation, proof, risk, operational burden, maintenance, or intended packet effects, Improvement Capture SHALL reapply and show the affected comparison before asking for approval.
 
 #### Scenario: Proposed improvement expands materially
 - **WHEN** review, feedback, or evidence materially expands the proposed outcome, recommendation, proof, risk, operational burden, maintenance, or intended packet effects
@@ -983,12 +992,7 @@ repeat applicable external investigation or proposal development.
 - **THEN** the presiding governed agent verifies current local and capture-specific gaps and develops the final fidelity and approval presentation without redoing the unaffected investigation
 
 ### Requirement: External Improvement Capture advisors may perform intake only after two exact approvals
-As a bounded exception, an external Improvement Capture advisor MAY perform
-those same capture and intake steps directly only after exact owner
-confirmation of the reviewed packet and a separate exact Direction for the
-unchanged remote preview. The separate remote Direction SHALL authorize only
-the disclosed GitHub branch, packet, approved-path commit, publication, and
-draft-PR sequence, including its preparatory Git objects.
+As a bounded exception, an external Improvement Capture advisor MAY perform the capture and intake steps retained by Improvement Capture directly only after exact owner confirmation of the reviewed packet and a separate exact Direction for the unchanged remote preview. The separate remote Direction SHALL authorize only the disclosed GitHub branch, packet, approved-path commit, publication, and draft-PR sequence, including its preparatory Git objects.
 
 #### Scenario: External new intake is approved in two steps
 - **WHEN** the owner confirms the exact packet without repository mutation and separately approves the unchanged remote preview for a unique new packet
@@ -1039,10 +1043,7 @@ without blind retry.
 - **THEN** the advisor stops further effects, reports exact residual state, and obtains new Direction where required without creating a duplicate intake or blindly retrying
 
 ### Requirement: Capture confirmation authorizes no remote effect and failures stop without retry
-Capture confirmation SHALL NOT authorize any remote effect. Changed preview,
-duplicate or ambiguous identity, withheld authority, failed effect, or
-incomplete verification SHALL stop under that procedure with exact residual
-state and no blind retry.
+Capture confirmation SHALL NOT authorize any remote effect. Changed preview, duplicate or ambiguous identity, withheld authority, failed effect, or incomplete verification SHALL stop under the separately authorized remote Improvement Capture intake procedure with exact residual state and no blind retry.
 
 #### Scenario: External capture has no owner Direction
 - **WHEN** an external Improvement Capture advisor has a complete candidate packet but no exact owner capture confirmation
@@ -1143,3 +1144,10 @@ block unrelated intake or development.
 #### Scenario: Closed intake is not treated as merged
 - **WHEN** an improvement pull request is closed without an exact verified merged state and qualified integration result
 - **THEN** reconciliation retains its local state and does not infer integration from closure
+
+### Requirement: Improvement duplication clearance leaves offline continuation and safeguards intact
+Existing qualified target work SHALL remain offline with no routine scan; duplication clearance SHALL grant no capture, strategy, write, publication or lifecycle authority. Existing local collision, privacy and owner-approval safeguards SHALL remain applicable.
+
+#### Scenario: Existing identity continues
+- **WHEN** Improvement Capture continues a qualified existing identity without creating a new canonical target
+- **THEN** no creation scan is required and existing permission/source checks remain independent

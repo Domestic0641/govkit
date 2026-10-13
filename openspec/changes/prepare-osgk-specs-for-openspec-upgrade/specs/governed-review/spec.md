@@ -846,15 +846,11 @@ Adversarial rigor.
   routing
 
 ### Requirement: Size metrics never substitute for classification and Stage 1 consumes it
-File count, capability count, document length, or first-result identity SHALL
-NOT substitute for this factor assessment. Stage 1 mode selection SHALL
-consume the recorded classification rather than independently reclassifying
-the target.
+File count, capability count, document length, or first-result identity SHALL NOT substitute for Preflight’s scope, risk, complexity, uncertainty, reversibility, invalidated-claim, alternative and direct-provability assessment. Stage 1 mode selection SHALL consume the recorded classification rather than independently reclassifying the target.
 
-#### Scenario: Simple first planning result reaches review automatically
-- **WHEN** a first Roadmap or Plan result is automatically handed off and the
-  accepted rigor rule classifies it as verification-dominant
-- **THEN** Stage 1 runs context-integrated with `new` coverage recorded
+#### Scenario: Preflight factor assessment and Stage 1 selection remain separate
+- **WHEN** Preflight classifies a returned plan and selects Stage 1
+- **THEN** file/capability counts, document length and first-result identity do not replace the factor assessment, and Stage 1 consumes the recorded classification without independently reclassifying
 
 ### Requirement: Human entry always uses presided Stage 1 with complete scope
 Every human entry SHALL use context-integrated Stage 1 in the presiding
@@ -1201,10 +1197,7 @@ Acceptance only after stable Stage 2.
 - **THEN** it preserves that agent source and Stage 2 dispositions it with any human or review-workflow input
 
 ### Requirement: Impact assessment informs authority and routing follows the complete method
-Impact assessment and recommendation SHALL inform authority qualification but
-SHALL NOT themselves grant authority. Stage 2 SHALL route a stable result,
-bounded correction, exact owner decision, missing authority, or lifecycle
-requalification only after this method is complete.
+Impact assessment and recommendation SHALL inform authority qualification but SHALL NOT themselves grant authority. Stage 2 SHALL route a stable result, bounded correction, exact owner decision, missing authority, or lifecycle requalification only after the shared Stage 2 impact-assessment method is complete.
 
 #### Scenario: Finding is rejected after impact assessment
 - **WHEN** verified evidence shows a received finding is incorrect, already satisfied, or would harm protected meaning
@@ -1222,11 +1215,7 @@ authoritative contradiction SHALL prevent stable return.
 - **THEN** Stage 2 keeps the result unstable and routes the complete affected correction
 
 ### Requirement: Unqualified corrections stop and Stage 2 writes only review records
-If those conditions do not hold, the wrapper SHALL stop for the exact missing
-authority, human decision, strategic route, or independent outcome. Isolated
-Stage 1 SHALL remain read-only. Stage 2 MAY write only review records and
-checkpoint them through the operations standard while remaining read-only for
-reviewed meaning and delivery.
+If a bounded correction lacks qualified protected meaning, scope, paths, permissions, effects, risk, acceptance consequences, settled human choice or review return, the wrapper SHALL stop for the exact missing authority, human decision, strategic route, or independent outcome. Isolated Stage 1 SHALL remain read-only. Stage 2 MAY write only review records and checkpoint them through the operations standard while remaining read-only for reviewed meaning and delivery.
 
 #### Scenario: Review proposes a materially different approach
 - **WHEN** a correction would change protected intent, architecture, risk, external effect, or another consequential decision outside existing authority
@@ -1245,12 +1234,7 @@ selects Stage 1 and Stage 2 decides whether the corrected target is stable.
 - **THEN** Stage 2 treats the remedy as advice and relies only on separately qualified authority before routing mutation
 
 ### Requirement: Preflight verifies returned facts and classifies the return
-Preflight SHALL verify those facts against Git, durable records, and the
-review baseline and classify the return as bounded, effectively new, or
-unbounded before selecting Stage 1. It SHALL review every changed surface and
-repeat earlier proof only when the change alters evidence or assumptions that
-proof relied on. Merely recording an already-decided disposition SHALL NOT
-reopen the reviewed claim.
+Preflight SHALL verify the returned mutation facts against Git, durable records, and the review baseline and classify the return as bounded, effectively new, or unbounded before selecting Stage 1. It SHALL review every changed surface and repeat earlier proof only when the change alters evidence or assumptions that proof relied on. Merely recording an already-decided disposition SHALL NOT reopen the reviewed claim.
 
 #### Scenario: Preflight classifies a bounded return
 - **WHEN** Update or Execute returns complete facts whose effects remain reliably bounded against the review baseline
@@ -1296,10 +1280,7 @@ amendment-safety predicate passes.
 - **THEN** it amends those records into that commit, preserves the `execute:` prefix and message, and does not create a separate `review:` commit
 
 ### Requirement: Relied-upon checkpoints are immutable and later work uses linked successors
-Once substantive review uses the identity as its baseline or result, or
-another meaningful reliance boundary is crossed, that checkpoint SHALL remain
-immutable regardless of its publication or Git dependency state. Qualified
-later work SHALL use coherent linked successor batches as defined below.
+Once substantive review uses the identity as its baseline or result, or another meaningful reliance boundary is crossed, that checkpoint SHALL remain immutable regardless of its publication or Git dependency state. Qualified later work SHALL use coherent linked successor batches under the canonical Operations checkpoint procedure.
 
 #### Scenario: Substantive review relies on the checkpoint
 - **WHEN** Plan Review or Change Review uses a checkpoint identity as its substantive baseline or result
@@ -1751,11 +1732,7 @@ name the proposed `improvement: <short description>` message.
 - **THEN** Improvement Capture stops before committing and requests exact approval for that additional local effect
 
 ### Requirement: Capture commits only verified exact packet paths
-After it authors the packet and verifies that its paths, file set, material
-content, boundaries, and effects match the settled owner-approved result, it
-SHALL stage only those exact packet paths, inspect the staged names and diff,
-run proportionate validation, and create that local commit before reporting
-the capture as durable. Separable unrelated dirt SHALL remain unstaged.
+After Improvement Capture authors the packet and verifies that its paths, file set, material content, boundaries, and effects match the settled owner-approved result, Improvement Capture SHALL stage only those exact packet paths, inspect the staged names and diff, run proportionate validation, and create the disclosed local `improvement:` commit before reporting the capture as durable. Separable unrelated dirt SHALL remain unstaged.
 
 #### Scenario: New improvement packet is checkpointed
 - **WHEN** the disclosed local commit effect was approved and the new packet passes post-write fidelity and proportionate validation
@@ -1959,10 +1936,7 @@ tasks, and proof—and the actual planning artifacts that already exist.
 - **THEN** review records an actual planning-artifact defect separately from the prospective documentation-governance result
 
 ### Requirement: Planning-target review assesses actual planning artifacts separately
-Planning-target review SHALL apply applicable Documentation requirements to
-those artifacts and Planning's owner-readable contract where they carry
-protected planning meaning. Neither part SHALL be treated as proof of the
-other.
+Planning-target review SHALL apply applicable Documentation requirements to the actual planning artifacts that already exist, and Planning's owner-readable contract where they carry protected planning meaning. Neither the prospective documentation assessment nor the actual-artifact assessment SHALL be treated as proof of the other.
 
 #### Scenario: Planning decision and planning artifact differ
 - **WHEN** a Documentation Plan is substantively correct but the planning artifacts that contain it are materially opaque to the owner
@@ -2142,15 +2116,11 @@ same-context rewrite.
 - **THEN** historical evidence remains intact but active writing uses same-context rewrite and launches no Fresh Reader child
 
 ### Requirement: Automatic Pi Stage 1 selects the qualified provider and retains every child safeguard
-Automatic Pi Stage 1 SHALL explicitly select `openai-codex`, retain provider
-authentication independently of web removal, owner-selected model/reasoning,
-fixed cwd/packet, fresh read-only containment, truthful
-requested/selected/observable facts, one labeled advisory, termination,
-timeout, cancellation, failure, cleanup and manual fallback.
+Automatic Pi Stage 1 SHALL explicitly select `openai-codex`, retain provider authentication independently of web removal, owner-selected model/reasoning, fixed cwd/packet, fresh read-only containment, truthful requested/selected/observable facts, one labeled advisory, termination, timeout, cancellation, failure, cleanup and manual fallback.
 
-#### Scenario: Trusted project discovery activates the extension
-- **WHEN** supported Pi loads the intended compatible project entry
-- **THEN** OSGK registers its non-web governed interfaces exactly once without separate OSGK package installation or custom launch arguments
+#### Scenario: Automatic Pi Stage 1 selects the qualified provider and retains every child safeguard has a relevant witness
+- **WHEN** automatic Pi Stage 1 is dispatched
+- **THEN** it selects `openai-codex` while retaining independent authentication, the owner-selected model/reasoning, fixed cwd/packet, fresh read-only containment, truthful facts, one advisory and termination/timeout/cancellation/failure/cleanup/manual fallback
 
 ### Requirement: Ordinary Pi behavior is qualified separately and newer versions keep safeguards
 Ordinary main-agent confirmation/action/session behavior SHALL remain

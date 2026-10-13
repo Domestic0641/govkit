@@ -2381,6 +2381,41 @@ commit.
 - **WHEN** T advances after prospective comparison
 - **THEN** the affected tree/meaning/authority checks are repeated before the effect
 
+### Requirement: New governed target creation requires fresh GitHub duplicate evidence
+Before a permitted actor performs first creation effects for a new canonical change, improvement or roadmap identity, the owning workflow SHALL resolve exact kind/slug and owning GitHub repository and obtain a fresh read-only duplicate observation. First effects include branch/worktree provisioning, scaffold, packet or collection writes; for existing explicitly authorized GitHub-only Improvement Capture, preparatory Git-object or branch-ref creation is included.
+
+#### Scenario: Remote-only exact identity in draft PR or branch
+- **WHEN** a proposed new identity collides with an accessible live GitHub branch or open draft PR source
+- **THEN** creation stops before effects and the actual remote match is identified for owner reuse/checkout/disposition
+
+#### Scenario: Archived identity on default
+- **WHEN** default branch contains the exact archived identity
+- **THEN** creation is blocked without silently reopening or recreating the identity
+
+#### Scenario: Complete scope has no demonstrated collision
+- **WHEN** fresh complete agreed repository/ref/PR coverage shows no exact same-kind identity
+- **THEN** only the duplicate prerequisite passes and all other creation gates remain required
+
+#### Scenario: Necessary remote coverage is unavailable or stale
+- **WHEN** access, pagination, head availability, freshness or repository identity cannot be qualified
+- **THEN** new creation stops with the missing check identified while existing checked-out work remains independently usable offline
+
+#### Scenario: Existing target continuation
+- **WHEN** work only inspects or continues an existing checked-out target
+- **THEN** no creation-scan network request or automatic fetch occurs
+
+#### Scenario: Equivalent GitHub-only intake observation
+- **WHEN** an existing explicitly authorized external Improvement Capture actor creates a new identity through supported GitHub API operations
+- **THEN** equivalent complete evidence satisfying the shared contract is qualified before preparatory Git objects or refs, without requiring a VPS CLI or granting effect permission
+
+#### Scenario: Equivalent observation unavailable
+- **WHEN** the creating actor cannot obtain necessary qualified API evidence
+- **THEN** only that creation stops before effects with the exact capability or coverage limitation
+
+#### Scenario: Earlier clean observation changes before first effect
+- **WHEN** retained clean evidence has changed branch membership, PR membership/state/head or unverified applicable revisions at the creation boundary
+- **THEN** dependent clearance is invalidated and creation waits for reinspection or stops; a clean timestamp does not override the change
+
 ## ADDED Requirements
 
 ### Requirement: research.md and findings.md preserve their record purpose
@@ -2634,17 +2669,18 @@ rules govern until qualified cutover, without identity spoofing.
 - **THEN** the footer reports the current frame without activating that gate, qualifying its wrapper, or authorizing its mutation
 
 ### Requirement: Routing rule inclusion means complete effective instructions
-Rule inclusion in this requirement SHALL mean complete effective instructions
-(qualified loaded kernel plus one initial dynamic delivery, or qualified
-initial/manual self-contained serving). Omission SHALL follow
-governance-action-qualification's “Dynamic rule omission requires matching
-actual loaded context”; composition/parity SHALL follow agent-action-runtime's
-“Generated stable rules preserve complete effective instructions”. Other
-procedure, fact, fragment and permission obligations remain.
+Rule inclusion in “Unchanged state ends confirmation while changed state submits with required approval” and “Healthy continuation uses one automatic delivery and new contexts establish fresh” SHALL mean complete effective instructions (qualified loaded kernel plus one initial dynamic delivery, or qualified initial/manual self-contained serving).
 
-#### Scenario: Work is routed
-- **WHEN** an agent receives a coherent piece of work with no reliable current frame
-- **THEN** the agent identifies governed candidacy or a non-governed mode using actual context, follows A when absent, and enters any receiving workflow only through its gate
+#### Scenario: Routing rule inclusion means complete effective instructions is preserved
+- **WHEN** rules are included for “Unchanged state ends confirmation while changed state submits with required approval” and “Healthy continuation uses one automatic delivery and new contexts establish fresh”
+- **THEN** the effective instructions contain the qualified loaded kernel plus one initial dynamic delivery, or qualified initial/manual self-contained serving
+
+### Requirement: Routing rule inclusion keeps omission and parity safeguards
+For rule inclusion defined in “Routing rule inclusion means complete effective instructions”, omission SHALL follow governance-action-qualification’s “Dynamic rule omission requires matching actual loaded context”; composition/parity SHALL follow agent-action-runtime’s “Generated stable rules preserve complete effective instructions”. Other procedure, fact, fragment and permission obligations remain.
+
+#### Scenario: Routing rule inclusion keeps omission and parity safeguards is preserved
+- **WHEN** rule inclusion uses the associated complete-effective-instructions definition
+- **THEN** omission follows the matching-loaded-context rule, composition/parity follows the generated-stable-rules rule, and other procedure, fact, fragment and permission obligations remain
 
 ### Requirement: The kit assigns canonical owners for mode obligations post-validation and target facts
 The kit SHALL also assign one canonical owner for these meanings: generated
@@ -2740,17 +2776,18 @@ HA/default/completion authority follows.
 - **THEN** the action records the canonical owner and consumer set, updates or removes every affected restatement, and verifies intentional synchronized copies
 
 ### Requirement: Surface rule inclusion means complete effective instructions
-Rule inclusion in this requirement SHALL mean complete effective instructions
-(qualified loaded kernel plus one initial dynamic delivery, or qualified
-initial/manual self-contained serving). Omission SHALL follow
-governance-action-qualification's “Dynamic rule omission requires matching
-actual loaded context”; composition/parity SHALL follow agent-action-runtime's
-“Generated stable rules preserve complete effective instructions”. Other
-procedure, fact, fragment and permission obligations remain.
+Rule inclusion in “The kit assigns canonical owners for mode obligations post-validation and target facts” and “Managed entry owns delivery and clarification while shared surfaces keep their owners” and “Each eligible input receives one delivery and answers are interpreted in conversation” SHALL mean complete effective instructions (qualified loaded kernel plus one initial dynamic delivery, or qualified initial/manual self-contained serving).
 
-#### Scenario: Shared instruction has one owner
-- **WHEN** multiple skills or guidance surfaces need the same governance or working rule
-- **THEN** one canonical surface defines it and each consumer retains only its local trigger, phase-specific values, or consequence plus a reference
+#### Scenario: Surface rule inclusion means complete effective instructions is preserved
+- **WHEN** rules are included for “The kit assigns canonical owners for mode obligations post-validation and target facts” and “Managed entry owns delivery and clarification while shared surfaces keep their owners” and “Each eligible input receives one delivery and answers are interpreted in conversation”
+- **THEN** the effective instructions contain the qualified loaded kernel plus one initial dynamic delivery, or qualified initial/manual self-contained serving
+
+### Requirement: Surface rule inclusion keeps omission and parity safeguards
+For rule inclusion defined in “Surface rule inclusion means complete effective instructions”, omission SHALL follow governance-action-qualification’s “Dynamic rule omission requires matching actual loaded context”; composition/parity SHALL follow agent-action-runtime’s “Generated stable rules preserve complete effective instructions”. Other procedure, fact, fragment and permission obligations remain.
+
+#### Scenario: Surface rule inclusion keeps omission and parity safeguards is preserved
+- **WHEN** rule inclusion uses the associated complete-effective-instructions definition
+- **THEN** omission follows the matching-loaded-context rule, composition/parity follows the generated-stable-rules rule, and other procedure, fact, fragment and permission obligations remain
 
 ### Requirement: Surface continuing policy follows stable minimal-action guidance
 Stable post-establishment/continuing policy SHALL follow
@@ -2897,12 +2934,7 @@ rewriting, or inclusion of unrelated dirt.
   blocker or recovery permission required
 
 ### Requirement: Wrappers maintain an explicit upstream responsibility map
-Toolkit workflows that wrap or extend OpenSpec SHALL run those mechanics through the exact-version- and feature-contract-preflighted global runtime and maintain an explicit responsibility map that distinguishes:
-- behavior delegated to upstream unchanged;
-- the smallest governance-specific behavior added by the kit;
-- any upstream gap that prevents the approved outcome; and
-- every proposed custom implementation of behavior adjacent to an upstream
-  workflow.
+Toolkit workflows that wrap or extend OpenSpec SHALL run the applicable upstream OpenSpec workflow mechanics through the exact-version- and feature-contract-preflighted global runtime and maintain an explicit responsibility map that distinguishes: - behavior delegated to upstream unchanged; - the smallest governance-specific behavior added by the kit; - any upstream gap that prevents the approved outcome; and - every proposed custom implementation of behavior adjacent to an upstream workflow.
 
 #### Scenario: Upstream already owns the function
 - **WHEN** a planned wrapper function is provided by supported behavior in the qualified resolved OpenSpec runtime
@@ -3072,13 +3104,7 @@ without selecting or dispatching an isolated writing reader.
 - **THEN** Documentation supplies the durable-document requirements and producer rewrite boundary without selecting or dispatching an isolated writing reader
 
 ### Requirement: Skills keep required and conditional context visible
-Every delivered skill SHALL keep an early `Required context` section naming
-root instructions, conditional Governance loading, target-specific artifacts,
-and the current packet that must always be established. It SHALL follow with
-`Consult when applicable`, retaining exact anchored standard sections and
-installed upstream workflows with the trigger for each. Both sections SHALL
-stay visible near the procedure not in a detached appendix, and detailed
-shared procedure SHALL stay in the standards.
+Every delivered skill SHALL keep an early `Required context` section naming root instructions, conditional Governance loading, target-specific artifacts, and the current packet that must always be established. It SHALL follow with `Consult when applicable`, retaining exact anchored standard sections and installed upstream workflows with the trigger for each. These references SHALL remain visible near the procedure rather than in a detached appendix; shared procedure SHALL stay in the standards.
 
 #### Scenario: A skill relies on a shared or upstream rule
 - **WHEN** an affected skill needs a standard section or installed OpenSpec action
@@ -3120,8 +3146,7 @@ disagree.
 - **THEN** Operations owns the complete protocol and each skill links it while stating only its local trigger, consequence, and route
 
 ### Requirement: Lifecycle gates link archive applicability locally
-Change Update, Plan Review, and Change Review SHALL link and invoke that
-protocol at their local gates without copying its shared procedure.
+Change Update, Plan Review, and Change Review SHALL link and invoke Operations’ delta archive-applicability protocol at their local gates without copying its shared procedure.
 
 #### Scenario: Several lifecycle gates need archive-applicability proof
 - **WHEN** changed delta specifications pass through Update, Plan Review, or Change Review
@@ -3157,11 +3182,7 @@ fork.
   missing or incomplete entry
 
 ### Requirement: evidence.md preserves labels and actual results through archive
-Once execution begins, every change SHALL maintain one change-local
-`evidence.md`. `evidence.md` SHALL preserve those full labels and record
-actual automated checks, real-use observations, independent review, human
-acceptance, completion, archive, roadmap-transition results, relevant paths or
-commits, and limitations. It SHALL remain with the change after archive.
+Once execution begins, every change SHALL maintain one change-local `evidence.md`. `evidence.md` SHALL preserve the proposal’s full stable Automated Evidence and Human Acceptance labels and record actual automated checks, real-use observations, independent review, human acceptance, completion, archive, roadmap-transition results, relevant paths or commits, and limitations. It SHALL remain with the change after archive.
 
 #### Scenario: Execution begins
 - **WHEN** an approved change enters execution
@@ -3765,8 +3786,7 @@ continue without another confirmation.
 - **THEN** the presiding governed agent follows that route without asking the owner to repeat the direction
 
 ### Requirement: Uncertain advisory direction is confirmed before any packet is produced
-When direction remains uncertain, the agent SHALL ask the owner to confirm
-outbound or inbound and SHALL NOT produce either packet type until confirmed.
+When direction remains uncertain, the agent SHALL ask the owner to confirm outbound or inbound and SHALL NOT produce an outbound external assignment or inbound External Governed Work Packet until confirmed.
 
 #### Scenario: Advisory direction is unclear
 - **WHEN** the owner requests an external advisory handoff or packet without making clear whether work is outbound to an external advisory agent or inbound to a governed agent
@@ -3960,12 +3980,7 @@ producer self-check, not another reviewer or evaluation system.
 - **THEN** the agent discovers the shared route through root `AGENTS.md`, follows the actual skill, self-checks, and returns the packet without a prior governed-agent session or automatic push
 
 ### Requirement: Receipt checks observable admissibility facts
-When the owner supplies either packet and directs continuation, the presiding
-governed agent SHALL check proportionately the repository, target or proposed
-target, exact checkpoint, eligible workflow, procedure and skill basis,
-required workflow-specific output, completed and remaining work, evidence,
-limitations, local verification, and authority claims. These observable facts
-SHALL be the admissibility surface.
+When the owner supplies an External Governed Work Packet or External Improvement Capture Intake Packet and directs continuation, the presiding governed agent SHALL check proportionately the repository, target or proposed target, exact checkpoint, eligible workflow, procedure and skill basis, required workflow-specific output, completed and remaining work, evidence, limitations, local verification, and authority claims. These observable facts SHALL be the admissibility surface.
 
 #### Scenario: Applicable packet returns from either route
 - **WHEN** the owner supplies a complete packet for the repository, target or proposed target, and still-applicable checkpoint and directs continuation
@@ -4236,9 +4251,7 @@ meaning or finding is accepted.
 - **THEN** the advisor may develop conditional prescriptions read-only and the local gate retains all authority
 
 ### Requirement: Prospective realization names assumptions and grants no authority
-The prospective realization result SHALL identify material assumptions and
-exact host checks. This work SHALL NOT establish protected meaning, approve
-capture, disposition findings, authorize mutation, or grant acceptance.
+The prospective realization result SHALL identify material assumptions and exact host checks. External Advisory’s prospective realization work SHALL NOT establish protected meaning, approve capture, disposition findings, authorize mutation, or grant acceptance.
 
 #### Scenario: Prospective work precedes a local authority gate
 - **WHEN** the external advisor has enough evidence for detailed realization but the local workflow awaits protected-meaning confirmation, capture approval, or Stage 2
@@ -4678,11 +4691,7 @@ original objective is complete.
 - **THEN** the separate change remains tied to the original objective and records why the work was needed and why it must be delivered separately
 
 ### Requirement: Separate scheduling never makes supporting work its own objective
-Putting work in another change or internal mechanism SHALL NOT make it a
-separate objective. Treating it as a separate objective SHALL require useful
-value it provides now and explicit owner approval. Work that is not useful on
-its own normally stays in the change that needs it. It may be scheduled as a
-separate change only for one of the material reasons above.
+Putting work in another change or internal mechanism SHALL NOT make it a separate objective. Treating it as a separate objective SHALL require useful value it provides now and explicit owner approval. Work that is not useful on its own normally stays in the change that needs it. It may be scheduled as a separate change only for one of the material reasons in “Supporting work remains tied to the objective that requires it”.
 
 #### Scenario: Supporting work becomes its own objective
 - **WHEN** supporting work provides useful value now, such as current users or immediate risk reduction, and the owner explicitly approves it as its own outcome
@@ -4704,14 +4713,11 @@ the existing review and update route.
 - **THEN** the owning workflow stops the affected work and sends the plan back through the existing review and update route
 
 ### Requirement: Canonical structures stay intact around the rewritten explanation
-Required state declarations, authorization-summary fields, lifecycle footers,
-`Control returned because`, exact commands and identifiers, quoted evidence,
-and immutable historical records SHALL retain their canonical structure. The
-operation SHALL rewrite the substantive explanation around them.
+Required state declarations, authorization-summary fields, lifecycle footers, `Control returned because`, exact commands and identifiers, quoted evidence, and immutable historical records SHALL retain their canonical structure. The operation SHALL rewrite the substantive explanation around them.
 
-#### Scenario: Substantial recommendation is presented
-- **WHEN** the agent is ready to present a consequential recommendation to the owner
-- **THEN** it identifies and rewrites the passages the reader needs to understand or act before presentation
+#### Scenario: Canonical structures stay intact around the rewritten explanation has a relevant witness
+- **WHEN** a substantive explanation surrounding canonical declaration, authorization summary or footer metadata is rewritten
+- **THEN** the explanation is rewritten while required structure, exact commands/identifiers, quoted evidence and immutable historical records remain
 
 ### Requirement: Relied-upon checkpoints are immutable and corrections use linked successors
 A checkpoint SHALL remain immutable once it has been reviewed, published,
@@ -4842,14 +4848,11 @@ unless it genuinely depends on the earlier result.
 - **THEN** Change A remains unaccepted until the exact composed checkpoints pass that criterion, while Change B acknowledges the evidence duty and otherwise retains its independent plan, review, and acceptance state
 
 ### Requirement: Composition adds no dependency machinery or correctness claim
-OSGK SHALL NOT add a dependency registry, scheduler, reciprocal plan
-dependency, or automatic future-change discovery for this uncommon case. It
-SHALL NOT by itself establish either change's independent correctness,
-acceptance, completion, or integration.
+OSGK SHALL NOT add a dependency registry, scheduler, reciprocal plan dependency, or automatic future-change discovery for this uncommon case. It SHALL NOT by itself establish either change's independent correctness, acceptance, completion, or integration.
 
-#### Scenario: Proposed second change is only a test vehicle
-- **WHEN** the proposed Change B has no independently valuable governed outcome and exists only as a fixture, example, probe, or test application for Change A
-- **THEN** planning keeps that work inside Change A's delivery and evidence scope rather than creating a second governed change
+#### Scenario: Composition adds no dependency machinery or correctness claim has a relevant witness
+- **WHEN** two unfinished changes are composed in disposable proof
+- **THEN** no dependency registry, scheduler, reciprocal plan dependency or automatic future-change discovery is added, and the composition does not establish either change’s correctness, acceptance, completion or integration
 
 ### Requirement: Composition cleanup removes only clean reproducible state
 Clean reproducible composition state MAY be removed only after verifying that
@@ -5049,11 +5052,7 @@ same-named remote branch.
 - **THEN** the workflow resolves the same-named remote branch, performs the exact-ref push and verification, and does not ask the owner to choose routine Git mechanics
 
 ### Requirement: Every governed push is exact non-force and verified
-Every push SHALL use that result, require one qualified repository and
-destination, use explicit local and remote refs without force, verify the
-expected remote predecessor and exact resulting remote tip, and stop on
-ambiguity, divergence, missing authority, or failed verification. Consumers
-SHALL reference this rule rather than independently restating variants.
+Every push SHALL use Operations’ canonical publishing-destination result, require one qualified repository and destination, use explicit local and remote refs without force, verify the expected remote predecessor and exact resulting remote tip, and stop on ambiguity, divergence, missing authority, or failed verification. Consumers SHALL reference “Governed publication uses a qualified repository policy” rather than independently restating variants.
 
 #### Scenario: Remote branch diverged
 - **WHEN** the remote ref does not have the expected predecessor or cannot be reconciled with the bound lineage
@@ -5315,9 +5314,7 @@ sources.
 - **THEN** readiness fails with the two omitted titles identified before the plan is checkpointed or dispatched for substantive review
 
 ### Requirement: Readiness needs no runtime prediction and validation does not substitute
-Readiness SHALL NOT require planning to predict results that depend on
-implementation or runtime state. OpenSpec status and strict validation SHALL
-remain required inputs but SHALL NOT substitute for these observations.
+Readiness SHALL NOT require planning to predict results that depend on implementation or runtime state. OpenSpec status and strict validation SHALL remain required inputs but SHALL NOT substitute for the shared complete-plan readiness observations.
 
 #### Scenario: Shared readiness result fails
 - **WHEN** the shared check finds a misplaced planning object, unstable label, inapplicable delta, composite task, or later lifecycle work in the task ledger
@@ -5671,14 +5668,11 @@ control return, not enforce in-turn permission or store complete scope.
 - **THEN** current conversation/results and applicable instructions carry constraints; a future footer is not an instruction carrier or permission
 
 ### Requirement: Only delivered human input receives a new assessment
-No completion acknowledgment or healthy unchanged semantic resubmission SHALL
-be required. Every newly delivered human input, including ordinary
-clarification answers and steering, SHALL receive ordinary assessment;
-internal tools/models SHALL cause none.
+No completion acknowledgment or healthy unchanged semantic resubmission SHALL be required. Every newly delivered human input, including ordinary clarification answers and steering, SHALL receive ordinary assessment; internal tools/models SHALL cause none.
 
-#### Scenario: Non-governed work continues after entry
-- **WHEN** OPERATE, DIRECT or READ-ONLY continues through internal cycles
-- **THEN** stable guidance and qualified actual context preserve applicable scope/permission/no-effect restrictions without another dynamic packet
+#### Scenario: Only delivered human input receives a new assessment has a relevant witness
+- **WHEN** a new human clarification answer or steering arrives during healthy continuation
+- **THEN** ordinary assessment runs for the delivered input, while internal tools/models trigger none and no healthy unchanged semantic resubmission or completion acknowledgment is required
 
 ### Requirement: Absent or failed automatic delivery pauses dependent work
 Absent automatic delivery SHALL require repository-root retrieval with no
@@ -5709,13 +5703,11 @@ entry SHALL remain distinct.
 - **AND** failed manual recovery reports its concrete blocker without replaying uncertain effects, inferring permission from historical question records or treating prior success as current permission
 
 ### Requirement: Kernel removal preserves canonical safeguards
-Removal SHALL preserve every applicable authority, restriction, native
-input/result, receiving/preflight and qualified install safeguard in its
-canonical owner.
+Removal SHALL preserve every applicable authority, restriction, native input/result, receiving/preflight and qualified install safeguard in its canonical owner.
 
-#### Scenario: Automatic instructions arrive
-- **WHEN** the qualified integration supplies current Governance context for a human message
-- **THEN** the agent follows those instructions and always-on workflow rules without duplicate dynamic rules when matching actual loading is qualified, or unnecessary retrieval
+#### Scenario: Kernel removal preserves canonical safeguards has a relevant witness
+- **WHEN** the removable governance kernel text is removed
+- **THEN** each applicable authority, restriction, native input/result, receiving/preflight and qualified install safeguard remains in its canonical owner
 
 ### Requirement: Entry continuing policy follows stable minimal-action guidance
 Stable post-establishment/continuing policy SHALL follow
@@ -5739,11 +5731,7 @@ or native recording/source/recovery safeguards.
 - **AND** failed manual recovery reports its concrete blocker without replaying uncertain effects, inferring permission from historical question records or treating prior success as current permission
 
 ### Requirement: Submission syntax changes no authority meaning and is safely escaped
-Target definitions, canonical Entry routes, provenance/approval meaning except
-the explicit READ-ONLY departure exemption below, selective continuation,
-direct clarification and informed DIRECT choice SHALL remain unchanged. Shell
-arguments SHALL be safely escaped; raw untrusted owner text SHALL NOT be
-interpolated into commands.
+Target definitions, canonical Entry routes, provenance/approval meaning except the explicit exemption for departure from READ-ONLY to the owner-directed mode or target, selective continuation, direct clarification and informed DIRECT choice SHALL remain unchanged. Shell arguments SHALL be safely escaped; raw untrusted owner text SHALL NOT be interpolated into commands.
 
 #### Scenario: Syntax cannot replace approval
 - **WHEN** valid flags name a mode/target switch or compatible same-target entry
@@ -5852,17 +5840,18 @@ effects and historical consumption entries grant no bypass.
 - **THEN** ordinary new-input assessment uses the conversational answer; complete changed entry validates before independent Execute admission, without consumption or delivery bypass
 
 ### Requirement: Continuation rule inclusion means complete effective instructions
-Rule inclusion in this requirement SHALL mean complete effective instructions
-(qualified loaded kernel plus one initial dynamic delivery, or qualified
-initial/manual self-contained serving). Omission SHALL follow
-governance-action-qualification's “Dynamic rule omission requires matching
-actual loaded context”; composition/parity SHALL follow agent-action-runtime's
-“Generated stable rules preserve complete effective instructions”. Other
-procedure, fact, fragment and permission obligations remain.
+Rule inclusion in “Continuation distinguishes entry authority from current workflow” SHALL mean complete effective instructions (qualified loaded kernel plus one initial dynamic delivery, or qualified initial/manual self-contained serving).
 
-#### Scenario: Confirmation precedes dependent work
-- **WHEN** a new related BUILD/CHANGE question arrives including an ordinary answer to a Governance question
-- **THEN** agent receives normal pre-model confirmation context and assesses applicability before dependent operations
+#### Scenario: Continuation rule inclusion means complete effective instructions is preserved
+- **WHEN** rules are included for “Continuation distinguishes entry authority from current workflow”
+- **THEN** the effective instructions contain the qualified loaded kernel plus one initial dynamic delivery, or qualified initial/manual self-contained serving
+
+### Requirement: Continuation rule inclusion keeps omission and parity safeguards
+For rule inclusion defined in “Continuation rule inclusion means complete effective instructions”, omission SHALL follow governance-action-qualification’s “Dynamic rule omission requires matching actual loaded context”; composition/parity SHALL follow agent-action-runtime’s “Generated stable rules preserve complete effective instructions”. Other procedure, fact, fragment and permission obligations remain.
+
+#### Scenario: Continuation rule inclusion keeps omission and parity safeguards is preserved
+- **WHEN** rule inclusion uses the associated complete-effective-instructions definition
+- **THEN** omission follows the matching-loaded-context rule, composition/parity follows the generated-stable-rules rule, and other procedure, fact, fragment and permission obligations remain
 
 ### Requirement: Conditional guidance distinguishes initial entry from restoration
 The canonical common/matching obligations plus declared dynamic prompt, or
@@ -5973,17 +5962,18 @@ state/action selection grants neither applicability nor permission.
 - **THEN** the agent retrieves that skill and its triggered shared standards before admission, without loading unrelated standards
 
 ### Requirement: Procedure rule inclusion means complete effective instructions
-Rule inclusion in this requirement SHALL mean complete effective instructions
-(qualified loaded kernel plus one initial dynamic delivery, or qualified
-initial/manual self-contained serving). Omission SHALL follow
-governance-action-qualification's “Dynamic rule omission requires matching
-actual loaded context”; composition/parity SHALL follow agent-action-runtime's
-“Generated stable rules preserve complete effective instructions”. Other
-procedure, fact, fragment and permission obligations remain.
+Rule inclusion in “Complete canonical procedure and conditional consumers” and “Continuation and after-validation apply only the current mode” SHALL mean complete effective instructions (qualified loaded kernel plus one initial dynamic delivery, or qualified initial/manual self-contained serving).
 
-#### Scenario: Only applicable mode continuation is delivered
-- **WHEN** reusable state is GOVERNED, OPERATE, DIRECT or READ-ONLY
-- **THEN** the generic Continue action delivers the common Continue or Modify procedure, with Frame Decision Rules exactly once in effective instructions and stable working mode guidance available in effective instructions; only the actual mode obligations apply, with other mode bodies absent from dynamic serving
+#### Scenario: Procedure rule inclusion means complete effective instructions is preserved
+- **WHEN** rules are included for “Complete canonical procedure and conditional consumers” and “Continuation and after-validation apply only the current mode”
+- **THEN** the effective instructions contain the qualified loaded kernel plus one initial dynamic delivery, or qualified initial/manual self-contained serving
+
+### Requirement: Procedure rule inclusion keeps omission and parity safeguards
+For rule inclusion defined in “Procedure rule inclusion means complete effective instructions”, omission SHALL follow governance-action-qualification’s “Dynamic rule omission requires matching actual loaded context”; composition/parity SHALL follow agent-action-runtime’s “Generated stable rules preserve complete effective instructions”. Other procedure, fact, fragment and permission obligations remain.
+
+#### Scenario: Procedure rule inclusion keeps omission and parity safeguards is preserved
+- **WHEN** rule inclusion uses the associated complete-effective-instructions definition
+- **THEN** omission follows the matching-loaded-context rule, composition/parity follows the generated-stable-rules rule, and other procedure, fact, fragment and permission obligations remain
 
 ### Requirement: Intent judgment needs no second classifier and capability contracts remain
 The workflow SHALL NOT require a second classifier, mandatory message labels,
@@ -6113,17 +6103,18 @@ semantic prepared prerequisite or separate observation store is introduced.
 - **THEN** the managed entry uses one qualified initial delivery for every eligible human input including clarification answers; internal cycles receive no fresh packet, and missing essential context uses only existing qualified recovery
 
 ### Requirement: Applicability rule inclusion means complete effective instructions
-Rule inclusion in this requirement SHALL mean complete effective instructions
-(qualified loaded kernel plus one initial dynamic delivery, or qualified
-initial/manual self-contained serving). Omission SHALL follow
-governance-action-qualification's “Dynamic rule omission requires matching
-actual loaded context”; composition/parity SHALL follow agent-action-runtime's
-“Generated stable rules preserve complete effective instructions”. Other
-procedure, fact, fragment and permission obligations remain.
+Rule inclusion in “Current-input applicability is checked proportionately” and “Each delivered input receives one assessment with truthful private recording” SHALL mean complete effective instructions (qualified loaded kernel plus one initial dynamic delivery, or qualified initial/manual self-contained serving).
 
-#### Scenario: State is absent while work is dirty
-- **WHEN** live session state is missing or unusable and tracked or untracked work cannot be explained by the last verified governed checkpoint
-- **THEN** the agent reports the ambiguity and reconstructs or stops without reviving old authority
+#### Scenario: Applicability rule inclusion means complete effective instructions is preserved
+- **WHEN** rules are included for “Current-input applicability is checked proportionately” and “Each delivered input receives one assessment with truthful private recording”
+- **THEN** the effective instructions contain the qualified loaded kernel plus one initial dynamic delivery, or qualified initial/manual self-contained serving
+
+### Requirement: Applicability rule inclusion keeps omission and parity safeguards
+For rule inclusion defined in “Applicability rule inclusion means complete effective instructions”, omission SHALL follow governance-action-qualification’s “Dynamic rule omission requires matching actual loaded context”; composition/parity SHALL follow agent-action-runtime’s “Generated stable rules preserve complete effective instructions”. Other procedure, fact, fragment and permission obligations remain.
+
+#### Scenario: Applicability rule inclusion keeps omission and parity safeguards is preserved
+- **WHEN** rule inclusion uses the associated complete-effective-instructions definition
+- **THEN** omission follows the matching-loaded-context rule, composition/parity follows the generated-stable-rules rule, and other procedure, fact, fragment and permission obligations remain
 
 ### Requirement: Managed entry and one command descriptor keep separate responsibilities
 Managed root/template owns automatic single-delivery entry and ordinary
@@ -6157,17 +6148,18 @@ distinct from tool display and grants no effect permission.
 - **THEN** the assistant presents current GOVERNED Target and Authorized workflow after confirmation; required establishment precedes that header and display grants no admission
 
 ### Requirement: Rendered-surface rule inclusion means complete effective instructions
-Rule inclusion in this requirement SHALL mean complete effective instructions
-(qualified loaded kernel plus one initial dynamic delivery, or qualified
-initial/manual self-contained serving). Omission SHALL follow
-governance-action-qualification's “Dynamic rule omission requires matching
-actual loaded context”; composition/parity SHALL follow agent-action-runtime's
-“Generated stable rules preserve complete effective instructions”. Other
-procedure, fact, fragment and permission obligations remain.
+Rule inclusion in “Canonical governance surfaces support rendered projections” and “Managed entry and one command descriptor keep separate responsibilities” SHALL mean complete effective instructions (qualified loaded kernel plus one initial dynamic delivery, or qualified initial/manual self-contained serving).
 
-#### Scenario: Supported agent confirms the frame
-- **WHEN** frame confirmation completes at the beginning of a governed response
-- **THEN** the assistant presents current GOVERNED Target and Authorized workflow after confirmation; required establishment precedes that header and display grants no admission
+#### Scenario: Rendered-surface rule inclusion means complete effective instructions is preserved
+- **WHEN** rules are included for “Canonical governance surfaces support rendered projections” and “Managed entry and one command descriptor keep separate responsibilities”
+- **THEN** the effective instructions contain the qualified loaded kernel plus one initial dynamic delivery, or qualified initial/manual self-contained serving
+
+### Requirement: Rendered-surface rule inclusion keeps omission and parity safeguards
+For rule inclusion defined in “Rendered-surface rule inclusion means complete effective instructions”, omission SHALL follow governance-action-qualification’s “Dynamic rule omission requires matching actual loaded context”; composition/parity SHALL follow agent-action-runtime’s “Generated stable rules preserve complete effective instructions”. Other procedure, fact, fragment and permission obligations remain.
+
+#### Scenario: Rendered-surface rule inclusion keeps omission and parity safeguards is preserved
+- **WHEN** rule inclusion uses the associated complete-effective-instructions definition
+- **THEN** omission follows the matching-loaded-context rule, composition/parity follows the generated-stable-rules rule, and other procedure, fact, fragment and permission obligations remain
 
 ### Requirement: Frame Decision Rules and procedures each own their part once
 Frame Decision Rules SHALL be one canonical semantic owner and submission
@@ -6188,17 +6180,18 @@ definitions.
 - **THEN** the public output follows that source, preserves the complete selected decision contract and necessary submission instructions, and requires no competing YAML or renderer procedure edit
 
 ### Requirement: Authoring rule inclusion means complete effective instructions
-Rule inclusion in this requirement SHALL mean complete effective instructions
-(qualified loaded kernel plus one initial dynamic delivery, or qualified
-initial/manual self-contained serving). Omission SHALL follow
-governance-action-qualification's “Dynamic rule omission requires matching
-actual loaded context”; composition/parity SHALL follow agent-action-runtime's
-“Generated stable rules preserve complete effective instructions”. Other
-procedure, fact, fragment and permission obligations remain.
+Rule inclusion in “Shared instruction authoring has one documentation owner” and “Frame Decision Rules and procedures each own their part once” SHALL mean complete effective instructions (qualified loaded kernel plus one initial dynamic delivery, or qualified initial/manual self-contained serving).
 
-#### Scenario: A stage changes its presentation order
-- **WHEN** an authorized revision changes the order within its single declared Markdown instruction source
-- **THEN** the public output follows that source, preserves the complete selected decision contract and necessary submission instructions, and requires no competing YAML or renderer procedure edit
+#### Scenario: Authoring rule inclusion means complete effective instructions is preserved
+- **WHEN** rules are included for “Shared instruction authoring has one documentation owner” and “Frame Decision Rules and procedures each own their part once”
+- **THEN** the effective instructions contain the qualified loaded kernel plus one initial dynamic delivery, or qualified initial/manual self-contained serving
+
+### Requirement: Authoring rule inclusion keeps omission and parity safeguards
+For rule inclusion defined in “Authoring rule inclusion means complete effective instructions”, omission SHALL follow governance-action-qualification’s “Dynamic rule omission requires matching actual loaded context”; composition/parity SHALL follow agent-action-runtime’s “Generated stable rules preserve complete effective instructions”. Other procedure, fact, fragment and permission obligations remain.
+
+#### Scenario: Authoring rule inclusion keeps omission and parity safeguards is preserved
+- **WHEN** rule inclusion uses the associated complete-effective-instructions definition
+- **THEN** omission follows the matching-loaded-context rule, composition/parity follows the generated-stable-rules rule, and other procedure, fact, fragment and permission obligations remain
 
 ### Requirement: Expanded DIRECT scope needs a new decision and inferred switches need approval
 Added scope with new protected implications needs another informed decision. A
@@ -6350,17 +6343,18 @@ validation/receiving gates/privacy/input-result safeguards remain.
 - **THEN** stop affected effects, reconstruct with the owning sources and permit bounded authorized investigation
 
 ### Requirement: Healthy-continuation rule inclusion means complete effective instructions
-Rule inclusion in this requirement SHALL mean complete effective instructions
-(qualified loaded kernel plus one initial dynamic delivery, or qualified
-initial/manual self-contained serving). Omission SHALL follow
-governance-action-qualification's “Dynamic rule omission requires matching
-actual loaded context”; composition/parity SHALL follow agent-action-runtime's
-“Generated stable rules preserve complete effective instructions”. Other
-procedure, fact, fragment and permission obligations remain.
+Rule inclusion in “Minimum-sufficient healthy continuation” and “Switch approval and uncertainty follow the common procedure” SHALL mean complete effective instructions (qualified loaded kernel plus one initial dynamic delivery, or qualified initial/manual self-contained serving).
 
-#### Scenario: Same-target related work continues
-- **WHEN** governed follow-up is related and still authorized
-- **THEN** selected common procedure and GOVERNED fragment resume current workflow/discussion without re-establishing or restarting entry
+#### Scenario: Healthy-continuation rule inclusion means complete effective instructions is preserved
+- **WHEN** rules are included for “Minimum-sufficient healthy continuation” and “Switch approval and uncertainty follow the common procedure”
+- **THEN** the effective instructions contain the qualified loaded kernel plus one initial dynamic delivery, or qualified initial/manual self-contained serving
+
+### Requirement: Healthy-continuation rule inclusion keeps omission and parity safeguards
+For rule inclusion defined in “Healthy-continuation rule inclusion means complete effective instructions”, omission SHALL follow governance-action-qualification’s “Dynamic rule omission requires matching actual loaded context”; composition/parity SHALL follow agent-action-runtime’s “Generated stable rules preserve complete effective instructions”. Other procedure, fact, fragment and permission obligations remain.
+
+#### Scenario: Healthy-continuation rule inclusion keeps omission and parity safeguards is preserved
+- **WHEN** rule inclusion uses the associated complete-effective-instructions definition
+- **THEN** omission follows the matching-loaded-context rule, composition/parity follows the generated-stable-rules rule, and other procedure, fact, fragment and permission obligations remain
 
 ### Requirement: Durable grants may be reused but files never activate authority
 Durable records preserving sufficient authentic unrevoked owner grants MAY be
@@ -6608,3 +6602,67 @@ integration SHALL remain pending.
 #### Scenario: Required PR cannot preserve strategy
 - **WHEN** the host-permitted merge cannot prove the required preserved tree and T/C parents
 - **THEN** the workflow stops with exact refs, tree differences and required permitted recovery without bypass or force
+
+### Requirement: Equivalent duplicate evidence supports remote-only creation or stops it
+The transport-independent fresh duplicate-observation contract SHALL be satisfied through the shared local CLI adapter or an equivalent supported direct GitHub API observation by the remote-only creating actor. Missing equivalent capability SHALL stop the actor’s creation, not silently retire the supported route or bypass admission.
+
+#### Scenario: Equivalent GitHub-only intake observation
+- **WHEN** an existing explicitly authorized external Improvement Capture actor creates a new identity through supported GitHub API operations
+- **THEN** equivalent complete evidence satisfying the shared contract is qualified before preparatory Git objects or refs, without requiring a VPS CLI or granting effect permission
+
+#### Scenario: Equivalent observation unavailable
+- **WHEN** the creating actor cannot obtain necessary qualified API evidence
+- **THEN** only that creation stops before effects with the exact capability or coverage limitation
+
+### Requirement: Duplicate observations require complete fresh repository ref and PR coverage
+The observation SHALL state repository, observed revisions, current PR state/draft status, time and complete relevant coverage of default branch, accessible live branch heads and open/unmerged PR heads. Incomplete pagination, inaccessible necessary heads, truncation, missing credentials, rate limits, stale or ambiguous evidence SHALL block creation only with an actionable limited diagnostic.
+
+#### Scenario: Necessary remote coverage is unavailable or stale
+- **WHEN** access, pagination, head availability, freshness or repository identity cannot be qualified
+- **THEN** new creation stops with the missing check identified while existing checked-out work remains independently usable offline
+
+### Requirement: Code search and fetched refs alone cannot clear remote duplicates
+Default-index code search and already-fetched local refs SHALL NOT alone establish negative remote duplicate coverage.
+
+#### Scenario: Code search and fetched refs alone cannot clear remote duplicates is preserved
+- **WHEN** only default-index code search and already-fetched local refs are available
+- **THEN** negative remote duplicate coverage is not established
+
+### Requirement: Duplicate collisions block creation and related opportunities need owner judgment
+Exact same-kind/identity active, archived or live proposal collisions SHALL block duplicate creation pending informed owner resolution. Differently named materially related opportunities SHALL be reported for judgment, not classified by a new semantic-similarity system. A remote-only match SHALL route to qualified reuse/checkout or owner disposition without automatic checkout, renamed duplicate creation or archive resurrection.
+
+#### Scenario: Remote-only exact identity in draft PR or branch
+- **WHEN** a proposed new identity collides with an accessible live GitHub branch or open draft PR source
+- **THEN** creation stops before effects and the actual remote match is identified for owner reuse/checkout/disposition
+
+#### Scenario: Archived identity on default
+- **WHEN** default branch contains the exact archived identity
+- **THEN** creation is blocked without silently reopening or recreating the identity
+
+### Requirement: Negative duplicate evidence grants no creation authority or reservation
+A successful negative observation SHALL establish only no demonstrated duplicate within evidenced coverage, not creation authority or a distributed reservation. Local and remote observations SHALL remain separately attributable.
+
+#### Scenario: Complete scope has no demonstrated collision
+- **WHEN** fresh complete agreed repository/ref/PR coverage shows no exact same-kind identity
+- **THEN** only the duplicate prerequisite passes and all other creation gates remain required
+
+### Requirement: Duplicate clearance binds repository membership revisions and draft state
+The duplicate observation SHALL bind exact repository, kind/slug, default identity, live branch membership and object IDs, relevant open unmerged PR membership/state/head identities, content coverage and result to the impending first effect. Draft status SHALL remain distinct from merge state; closed unmerged proposals SHALL not silently become mandatory active scope absent explicit direction or a continuing live branch.
+
+#### Scenario: Earlier clean observation changes before first effect
+- **WHEN** retained clean evidence has changed branch membership, PR membership/state/head or unverified applicable revisions at the creation boundary
+- **THEN** dependent clearance is invalidated and creation waits for reinspection or stops; a clean timestamp does not override the change
+
+### Requirement: Earlier duplicate clearance rechecks mutable dependencies before first effects
+An observation made directly for the impending creation decision MAY serve as the boundary check. Reuse of an earlier observation SHALL require rechecking applicable mutable membership and head identities at the first-creation-effect boundary; a changed or unverified dependency SHALL invalidate its clearance and require reinspection or a bounded stop. Timestamp alone SHALL not establish applicability. No standing polling, persistent cache or atomic reservation is provided.
+
+#### Scenario: Earlier clean observation changes before first effect
+- **WHEN** retained clean evidence has changed branch membership, PR membership/state/head or unverified applicable revisions at the creation boundary
+- **THEN** dependent clearance is invalidated and creation waits for reinspection or stops; a clean timestamp does not override the change
+
+### Requirement: Existing target continuation stays offline and private access keeps separate permission
+Existing-target qualification and ordinary continuation SHALL NOT run the new-identity duplicate scan or fetch/update refs automatically. All ordinary owner-authority, placement, source, workflow and write gates SHALL remain independent. Necessary private GitHub access SHALL require applicable permission; credentials SHALL NOT be retained in evidence.
+
+#### Scenario: Existing target continuation
+- **WHEN** work only inspects or continues an existing checked-out target
+- **THEN** no creation-scan network request or automatic fetch occurs

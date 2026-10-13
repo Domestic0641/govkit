@@ -298,12 +298,7 @@ The decision gate SHALL also record proportionately:
 - **THEN** the gate may select the experiment with its escalation signal, limitations, and stop condition recorded
 
 ### Requirement: Experiment measures have decision meaning before selection
-For each measure needed to distinguish those outcomes, the gate SHALL also
-record its decision meaning, unit, observation boundary, candidate
-authoritative source and derivation, and handling for ambiguity or unavailable
-observations. Apparatus details that cannot be known before selection MAY
-remain named readiness prerequisites, but the measure's decision meaning and
-useful outcomes SHALL NOT remain undefined.
+For each measure needed to distinguish the experiment’s relevant decision outcomes, the gate SHALL also record its decision meaning, unit, observation boundary, candidate authoritative source and derivation, and handling for ambiguity or unavailable observations. Apparatus details that cannot be known before selection MAY remain named readiness prerequisites, but the measure's decision meaning and useful outcomes SHALL NOT remain undefined.
 
 #### Scenario: Proposed measure has no stable meaning
 - **WHEN** an experiment proposes to compare interactions without defining what counts, where observation begins and ends, or which source could be authoritative

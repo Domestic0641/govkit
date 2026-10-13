@@ -1,13 +1,7 @@
 ## MODIFIED Requirements
 
 ### Requirement: Runtime admission uses the accepted exact global prerequisite
-Except for the narrowly scoped first-root prerequisite below, before any
-governed OpenSpec mutation, installation SHALL invoke complete package-aware
-preflight using the verified incoming release's exact runtime contract.
-Shared-runtime selection SHALL use its qualified user-scoped generation, not
-the operator's checkout, installed pin or global fallback. Missing,
-inconsistent or incompatible state SHALL stop with every known path,
-package/version, generation, failed-contract and rerun fact.
+Except for authorized isolated first-root initialization, before any governed OpenSpec mutation, installation SHALL invoke complete package-aware preflight using the verified incoming release's exact runtime contract. Shared-runtime selection SHALL use its qualified user-scoped generation, not the operator's checkout, installed pin or global fallback. Missing, inconsistent or incompatible state SHALL stop with every known path, package/version, generation, failed-contract and rerun fact.
 
 #### Scenario: Blank target establishes its first root before full admission
 - **WHEN** the exact incoming package is qualified and separately authorized installation encounters a genuinely blank OpenSpec target
@@ -167,11 +161,7 @@ exist, using verified incoming metadata without target/global mutation.
 - **THEN** the workflow reports the exact applicable preparation/recovery instruction and known facts and returns control without package, network, or user-global mutation
 
 ### Requirement: Installed runtime support stays narrow while older kits keep their global route
-A narrow shared guard and runtime source/metadata are permitted, but no
-installed dependency tree, application dependency, self-update,
-generated-command rewrite or machine-wide default store SHALL be included.
-Older kits MAY retain their separately administered global 1.8.0 route; the
-legacy scenario names below remain for compatibility.
+A narrow shared guard and runtime source/metadata are permitted, but no installed dependency tree, application dependency, self-update, generated-command rewrite or machine-wide default store SHALL be included. Older kits MAY retain their separately administered global 1.8.0 route; the legacy scenario names under “Runtime admission uses the accepted exact global prerequisite” remain for compatibility.
 
 #### Scenario: Runtime support is packaged
 - **WHEN** installation includes runtime support for the incoming release

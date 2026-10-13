@@ -91,12 +91,7 @@ internal manifest digest before external effects.
 - **THEN** the published immutable release binds the tag and attested bundle that every install and upgrade consumes
 
 ### Requirement: Release publication drafts verifies and immutably locks the complete release
-On either platform, the release workflow SHALL create a draft GitHub Release
-for that tuple, attach the bundle, verify its contents and identity, and
-publish it only after the complete asset set is present. The repository's
-immutable-release capability SHALL then lock the release tag and assets and
-produce the native signed release attestation; post-publication verification
-SHALL compare native release and asset evidence with the approved tuple.
+On either platform, the release workflow SHALL create a draft GitHub Release for the approved release publication tuple, attach the bundle, verify its contents and identity, and publish it only after the complete asset set is present. The repository's immutable-release capability SHALL then lock the release tag and assets and produce the native signed release attestation; post-publication verification SHALL compare native release and asset evidence with the approved tuple.
 
 #### Scenario: Release is published with one verified bundle
 - **WHEN** the candidate, bundle, review, and exact publication authority all pass

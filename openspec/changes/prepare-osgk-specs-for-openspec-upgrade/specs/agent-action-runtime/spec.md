@@ -83,24 +83,6 @@ authentic permission and receiving-workflow gates succeed.
 - **WHEN** automatic failure occurs after an earlier clarification interaction and later manual retrieval occurs
 - **THEN** historical question records grant no bypass; the current ordinary reply/result and independent source/native/permission qualification govern recovery without replay or inferred approval
 
-### Requirement: CLI input recovery is useful and effect-qualified
-Finite CLI input refusal SHALL identify the rejected or missing option,
-accepted values and a valid example without exposing provenance. Displayed
-mode case variants SHALL normalize to canonical lowercase while
-unknown/whitespace/duplicate/forbidden/schema/bounds checks remain strict.
-
-#### Scenario: Displayed mode and strict malformed input
-- **WHEN** a displayed uppercase mode or malformed/unknown/whitespace mode is supplied
-- **THEN** supported case spelling normalizes, malformed input refuses and diagnostics list canonical accepted modes without weakening validation
-
-#### Scenario: Proven pre-effect rejection
-- **WHEN** the supported CLI path rejects finite input before semantic serving or native invocation/append creation
-- **THEN** the outcome explicitly limits its no-effect claim to that CLI attempt and permits only a corrected sufficiently authorized input, not replay or inferred answer authority
-
-#### Scenario: Partial or uncertain outcome
-- **WHEN** validation/serving/recording or transport has partial or uncertain effects
-- **THEN** actual known outcome is retained, dependent work stops and narrow diagnosis may proceed without blindly replaying effects
-
 ### Requirement: Establish uses one typed flag submission interface
 The public Establish submission SHALL accept one finite canonical interface:
 required --mode; GOVERNED required --target, --entry, --provenance; optional
@@ -248,11 +230,7 @@ Review, Change Execute, Change Review or Change Complete.
 - **THEN** the selection configures Review without amending the originating Change Initiate entry
 
 ### Requirement: Confirmation leaves immediate action to the agent and workflow
-Confirmation SHALL NOT persist or require a transient `Next` frame field or
-store current workflow phase. Successful initial GOVERNED establishment SHALL
-render the generic post-validation handoff applying the validated mode
-obligations required below; this is not arbitrary continuing-workflow
-next-action selection.
+Confirmation SHALL NOT persist or require a transient `Next` frame field or store current workflow phase. Successful initial GOVERNED establishment SHALL render the generic post-validation handoff applying the validated mode obligations in “Stable working mode guidance support minimal actions”; this is not arbitrary continuing-workflow next-action selection.
 
 #### Scenario: Discussion needs no lifecycle entry
 - **WHEN** the owner asks a question about a BUILD/CHANGE target without requesting a lifecycle entry
@@ -492,19 +470,6 @@ fallback.
 #### Scenario: Narrow mode continuation
 - **WHEN** Establish or the generic continuation is selected
 - **THEN** its complete procedure and shared Frame Decision Rules render without unconditional catalog; a continuation receives common/matching obligations in effective instructions and no other dynamic mode obligation body
-
-### Requirement: Every failure states its fix
-Every failure the CLI prints SHALL include a `fix` line naming the exact next
-command or decision. A finite command-owned failure/fix table SHALL supply
-prescriptive fixes and known-outcome diagnostics through shared rendering.
-
-#### Scenario: A judgment does not match the printed shape
-- **WHEN** the submitted JSON has an unknown field or lacks a required one
-- **THEN** the failure keeps `establishment-schema-invalid` and its fix says to submit exactly the semantic fields shown in the instruction's example
-
-#### Scenario: The agent uses typed submission arguments
-- **WHEN** the agent runs establishment with typed mode/frame flags
-- **THEN** the command constructs and validates the bounded semantic object without a second public stdin submission interface
 
 ### Requirement: Confirmation failure stops dependent work without a bypass
 The agent-facing contract SHALL have no alternate known-reliable-source or
@@ -759,44 +724,6 @@ evidence, submission and stops.
 - **WHEN** submitted mode passes independent validation
 - **THEN** governance.after-validation supplies a minimal prompt with common/matching obligations available in effective instructions, without common reassessment or other dynamic mode bodies
 
-### Requirement: Local target coverage and truthful branch placement
-Target discovery SHALL inspect current checkout, all available Git-registered
-same-repository local worktrees including uncommitted canonical markers, and
-existing local/already-fetched remote-tracking refs, without fetching or
-worktree mutation. Unreadable, unsafe or foreign listed checkouts SHALL make
-coverage explicitly incomplete.
-
-#### Scenario: Uncommitted target in another local checkout
-- **WHEN** another registered available worktree contains an uncommitted target marker
-- **THEN** it appears once with that worktree/branch provenance, including space-path or detached checkouts, without a fetch or file mutation
-
-#### Scenario: Missing or unsafe listed worktree
-- **WHEN** a registered worktree cannot be safely inspected
-- **THEN** coverage explicitly identifies unknown/unsafe failures and necessary selected-target checks fail closed; a root proven absent is explicitly noted as absent rather than treated as an unreadable available checkout
-
-#### Scenario: Target on a noncanonical branch
-- **WHEN** a target is not confirmed on default but is found on another observed branch
-- **THEN** the actual observed branch is labelled rather than silently appearing default; detached/unknown placement is explicit
-
-### Requirement: Compact representative target placement
-Ordinary target output SHALL list each target once and omit other branch
-copies when positive presence is confirmed on any inspected local/origin
-default source. Otherwise it SHALL show one preferred observed location:
-evidenced own branch before deterministic local fallback before remote-only
-fallback. Local/remote counterparts SHALL NOT be repeated.
-
-#### Scenario: Target shared with default branch
-- **WHEN** the target exists on an inspected default source and other branches
-- **THEN** only its unlabelled row is shown; all other sources remain in audit
-
-#### Scenario: Repeated local and origin target branch
-- **WHEN** local and origin copies of the target branch are observed
-- **THEN** one local preferred label is shown, not both copies or inherited branch lists
-
-#### Scenario: Only a remote target location is observed
-- **WHEN** no default or local branch has positive presence and a fetched remote branch does
-- **THEN** one qualified remote location is shown, without implying a local branch exists
-
 ### Requirement: Semantic submission remains bound to applicable model-visible Governance source
 When semantic submission follows model-visible Governance instructions, its
 source identity SHALL match that of the applicable current confirmation
@@ -896,6 +823,110 @@ recording and durability status.
 #### Scenario: Literal arguments and noninvocation text
 - **WHEN** typed provenance contains shell-sensitive literal characters or an ordinary command merely mentions the confirmation CLI
 - **THEN** literal input is preserved through qualified argument transport and mention alone is not falsely classified as a served confirmation
+
+### Requirement: CLI input recovery is useful and effect-qualified
+Finite CLI input refusal, including pure inspection syntax, SHALL identify the rejected or missing option, accepted values and a valid example without exposing provenance. Displayed mode case variants SHALL normalize to canonical lowercase while unknown/whitespace/duplicate/forbidden/schema/bounds checks remain strict.
+
+#### Scenario: Displayed mode and strict malformed input
+- **WHEN** a displayed uppercase mode or malformed/unknown/whitespace mode is supplied
+- **THEN** supported case spelling normalizes, malformed input refuses and diagnostics list canonical accepted modes without weakening validation
+
+#### Scenario: Proven pre-effect rejection
+- **WHEN** the supported CLI path rejects finite input before semantic serving or native invocation/append creation
+- **THEN** the outcome explicitly limits its no-effect claim to that CLI attempt and permits only a corrected sufficiently authorized input, not replay or inferred answer authority
+
+#### Scenario: Partial or uncertain outcome
+- **WHEN** validation/serving/recording or transport has partial or uncertain effects
+- **THEN** actual known outcome is retained, dependent work stops and narrow diagnosis may proceed without blindly replaying effects
+
+#### Scenario: Harmless inspection refusal preserves qualified frame
+- **WHEN** an inspection parser positively rejects input before semantic serving, invocation recording or native append request
+- **THEN** the typed failure names rejected syntax and a supported correction, limits no-effect assurance to that attempt and does not imply invalidity of otherwise qualified prior state
+
+### Requirement: Every failure states its fix
+Every failure the CLI prints SHALL include a `fix` line naming the exact next command or decision. A finite command-owned failure/fix table SHALL supply prescriptive fixes and known-outcome diagnostics through shared rendering.
+
+#### Scenario: A judgment does not match the printed shape
+- **WHEN** the submitted JSON has an unknown field or lacks a required one
+- **THEN** the failure keeps `establishment-schema-invalid` and its fix says to submit exactly the semantic fields shown in the instruction's example
+
+#### Scenario: The agent uses typed submission arguments
+- **WHEN** the agent runs establishment with typed mode/frame flags
+- **THEN** the command constructs and validates the bounded semantic object without a second public stdin submission interface
+
+#### Scenario: Actions namespace help
+- **WHEN** `./osgk actions --help` is requested
+- **THEN** accurate namespace command help succeeds with exit zero and no semantic determination or recording effects
+
+### Requirement: Local checked-out target coverage
+Routine target discovery and qualification SHALL inspect the current checkout and present, qualified Git-registered same-repository worktrees, including uncommitted canonical markers, without enumerating unchecked-out local branches or fetched remote-tracking trees, fetching or mutating worktrees. A local ref or a missing registered checkout SHALL NOT establish target availability.
+
+#### Scenario: Uncommitted target in another local checkout
+- **WHEN** another present qualified worktree contains an uncommitted canonical marker, including a space-path or detached checkout
+- **THEN** it appears once with actual root/path/branch provenance and no fetch or file mutation
+
+#### Scenario: Missing or unsafe listed worktree
+- **WHEN** a registered checkout is absent, unsafe, foreign or unreadable
+- **THEN** actual absent or incomplete coverage is reported; necessary selected-target checks fail closed on unavailable evidence and no placement or absence is invented
+
+#### Scenario: Target on a noncanonical checked-out branch
+- **WHEN** a target is found in a present checkout but not confirmed in a checked-out default source
+- **THEN** the observed branch is labelled and detached or unknown placement remains explicit
+
+#### Scenario: Unchecked-out refs contain targets
+- **WHEN** an identity exists only on a local branch or fetched remote-tracking ref without a present qualified checkout
+- **THEN** it is omitted from ordinary inventory without claiming global nonexistence, recreating it or authorizing checkout
+
+#### Scenario: Selected source changes before validation
+- **WHEN** the selected target's source, branch, checkout or archive evidence changes between observation and submission
+- **THEN** affected validation refuses stale evidence while unrelated target changes do not force a full inventory
+
+#### Scenario: Local active and archived sources conflict
+- **WHEN** qualified inspected local sources contain both active and archived markers for one identity
+- **THEN** structured evidence retains the conflict and qualification does not resurrect the identity
+
+#### Scenario: Archive exists only outside local checkout scope
+- **WHEN** an externally arranged fixture contains a local active marker and an archived counterpart only on an unchecked-out ref outside local acquisition
+- **THEN** ordinary acquisition makes no global absence or archive-clearance assertion, does not inspect or fetch that ref, and retains independent receiving-workflow admission
+- **AND** creation, if proposed, independently requires remote duplicate admission; local output does not claim to have observed the hidden archive
+
+### Requirement: Compact checked-out target placement
+Ordinary output SHALL list each eligible target once. Confirmed presence in an inspected present default checkout SHALL be unlabelled; otherwise one evidenced own checked-out branch or deterministic present local fallback SHALL represent it. Detached and unknown placement SHALL be distinguished and missing default coverage SHALL be stated once. Unchecked-out origin/local copies SHALL not appear as fallback locations.
+
+#### Scenario: Target shared with checked-out default
+- **WHEN** a target exists in an inspected default checkout and other checkouts
+- **THEN** one unlabelled row appears and all observed sources remain in audit
+
+#### Scenario: Several local checkouts share one target
+- **WHEN** multiple present local sources contain one identity
+- **THEN** one preferred observed label appears without duplicate copies or a claim of unique placement
+
+#### Scenario: Only unchecked-out remote location exists
+- **WHEN** only a fetched remote tree contains the target
+- **THEN** ordinary local inventory omits it and states its local-only limit rather than presenting a remote location as available
+
+### Requirement: Native failure diagnostics preserve bounded observed causes
+The native confirmation wrapper SHALL preserve a safe bounded diagnosis before private transport cleanup when discovery, verification or recording fails. It SHALL distinguish positively established failure phase/cause, abort versus timeout, attempt/completion presence or unknown status and applicable call correlation.
+
+#### Scenario: Abort before and after attempt
+- **WHEN** native cancellation occurs before any positively absent attempt or after qualified attempt evidence appears
+- **THEN** available observations distinguish those states, unknown discovery remains unknown and possible serving after attempt remains safely unresolved
+
+#### Scenario: SDK timeout occurs
+- **WHEN** native Bash expires its numeric timeout
+- **THEN** the diagnostic identifies positively observed timeout separately from cancellation and the supplied value retains seconds semantics
+
+#### Scenario: Completion evidence is missing multiple invalid or mismatched
+- **WHEN** the wrapper positively observes one of those verifier failures
+- **THEN** it returns that bounded cause where established, retains uncertainty, correlates only qualified facts and cleans private transport without replay
+
+#### Scenario: Valid result has uncertain recording
+- **WHEN** semantic validation succeeds but later append, association or durability is uncertain
+- **THEN** the known validated result is retained separately from recording uncertainty and neither successful durable history nor reusable old state is invented
+
+#### Scenario: Exception contains sensitive text
+- **WHEN** a failure contains private paths, credentials or transcript content
+- **THEN** only declared safe phase/cause facts survive cleanup and sensitive raw text is not retained as diagnosis
 
 ## ADDED Requirements
 
@@ -998,27 +1029,6 @@ healthy automatic delivery SHALL retain zero model-issued retrieval calls.
 - **WHEN** projection or receipt verification fails after an append may have occurred
 - **THEN** known append/projection outcomes and uncertainty remain distinct, attempted delivery reuse is suppressed and no blind replay or provider-acceptance/persistence claim follows
 
-### Requirement: Only proven pre-effect rejection permits corrected CLI input
-Only positively established parser-stage rejection before semantic
-serving/invocation-record/native-append request MAY permit a corrected-input
-submission under still-sufficient permission. Empty effects or a code alone
-SHALL NOT prove safe retry. Prior automatic delivery effects SHALL remain
-distinct from the rejected CLI invocation.
-
-#### Scenario: Proven pre-effect rejection
-- **WHEN** the supported CLI path rejects finite input before semantic serving or native invocation/append creation
-- **THEN** the outcome explicitly limits its no-effect claim to that CLI attempt and permits only a corrected sufficiently authorized input, not replay or inferred answer authority
-
-### Requirement: Uncertain CLI outcomes prohibit replay without new recovery machinery
-Generic, partial, uncertain or lost-effect outcomes SHALL prohibit blind
-replay and allow narrow diagnostic inspection while dependent work remains
-stopped. No general recovery engine, persistent store or authority shortcut
-SHALL be introduced.
-
-#### Scenario: Partial or uncertain outcome
-- **WHEN** validation/serving/recording or transport has partial or uncertain effects
-- **THEN** actual known outcome is retained, dependent work stops and narrow diagnosis may proceed without blindly replaying effects
-
 ### Requirement: Public state input retires while the internal object API remains
 Public --state SHALL retire after supported consumer assessment; a concrete
 external compatibility dependency SHALL return to Plan Review, not silently
@@ -1079,16 +1089,11 @@ status, phase, sequence, directive, handoff, or `Next`.
 - **THEN** the current session/workflow enforces the restriction without changing the frame or requiring durable directive storage
 
 ### Requirement: Facts never grant frame permission and receivers apply their own gate
-Facts, schema validity, stored bytes, and a branch candidate SHALL NOT grant
-permission. A receiving workflow SHALL apply its independent gate.
+Facts, schema validity, stored bytes, and a branch candidate SHALL NOT grant permission. A receiving workflow SHALL apply its independent gate.
 
-#### Scenario: Prior target authority was revoked
-- **WHEN** target A previously had lifecycle-entry authority but authentic owner input revoked or superseded it before or during another target
-- **THEN** returning to A SHALL NOT revive that old entry authority
-
-#### Scenario: Additional Governance approval supports the frame
-- **WHEN** the user supplies additional approval needed for the selected mode, target or entry
-- **THEN** the agent preserves relevant authentic direction and appends that actual approval to authority.provenance; CLI success and authored examples are not approval
+#### Scenario: Facts never grant frame permission and receivers apply their own gate has a relevant witness
+- **WHEN** a fact, valid schema, stored bytes or branch candidate is available
+- **THEN** it grants no permission and the receiving workflow still applies its independent gate
 
 ### Requirement: Null entries refuse and non-frame paths stay outside the entry table
 Null entry SHALL be rejected; standalone discussion SHALL use READ-ONLY. No
@@ -1170,9 +1175,7 @@ reconstruction.
 - **THEN** rendered guidance explicitly resumes the applicable current workflow/gate and does not unconditionally instruct Execute restart; no persistent workflow/restoration/history field is added
 
 ### Requirement: The agent qualifies handoff branches from authentic records
-The agent SHALL qualify these branches from authentic conversation and
-workflow-owned records/predecessor results/direction; the runtime SHALL NOT
-infer them from entry or accept a trusted restoration flag.
+The agent SHALL qualify genuine initial/new skill admission, same-continuing-work current-gate restoration and uncertain-position reconstruction from authentic conversation and workflow-owned records/predecessor results/direction; the runtime SHALL NOT infer them from entry or accept a trusted restoration flag.
 
 #### Scenario: Identical frame establishment protects later continuation
 - **WHEN** Execute entry has advanced through an authentic handoff to Review outside the frame, then fresh same-work establishment occurs for the same continuing work
@@ -1220,13 +1223,11 @@ serving, never repeated automatic packets.
 - **THEN** the receiver's independent gate applies under unchanged originating entry and no new initial establishment handoff is forced solely for that phase
 
 ### Requirement: Minimal action text keeps every receiving and recording safeguard
-Minimal action text SHALL NOT remove receiving admission, current
-scope/permission, DIRECT informed choice, READ-ONLY no effects, reassessment
-or native recording/source/recovery safeguards.
+Minimal action text SHALL NOT remove receiving admission, current scope/permission, DIRECT informed choice, READ-ONLY no effects, reassessment or native recording/source/recovery safeguards.
 
-#### Scenario: Initial handoff does not control every later phase
-- **WHEN** a later canonical automatic workflow handoff differs from originating authorizedEntry
-- **THEN** the receiver's independent gate applies under unchanged originating entry and no new initial establishment handoff is forced solely for that phase
+#### Scenario: Minimal action text keeps every receiving and recording safeguard has a relevant witness
+- **WHEN** minimal action text is served
+- **THEN** receiving admission, current scope/permission, informed DIRECT choice, READ-ONLY no effects, reassessment and native recording/source/recovery safeguards remain
 
 ### Requirement: Verified native resumes may use matching history while new contexts establish fresh
 A verified native Pi resume in the same repository/worktree and matching
@@ -1327,17 +1328,18 @@ state is supported.
 - **THEN** it receives ordinary qualified preparation and one first-request projection, interpreted with the question/current context; unchanged state is retained or authorized changed state validates, with unresolved effects stopped
 
 ### Requirement: Confirmation rule inclusion means complete effective instructions
-Rule inclusion in this requirement SHALL mean complete effective instructions
-(qualified loaded kernel plus one initial dynamic delivery, or qualified
-initial/manual self-contained serving). Omission SHALL follow
-governance-action-qualification's “Dynamic rule omission requires matching
-actual loaded context”; composition/parity SHALL follow agent-action-runtime's
-“Generated stable rules preserve complete effective instructions”. Other
-procedure, fact, fragment and permission obligations remain.
+Rule inclusion in “Ordinary healthy confirmation uses one actual invocation” and “Establish rules and healthy continuation need no extra retrieval” SHALL mean complete effective instructions (qualified loaded kernel plus one initial dynamic delivery, or qualified initial/manual self-contained serving).
 
-#### Scenario: Healthy continuation
-- **WHEN** prior context is healthy and the agent judges current input unchanged
-- **THEN** generic continuation with the current mode in Command result is present before the first request, no model-issued CGF retrieval or establishment occurs, and native evidence does not attest subsequent compliance/work
+#### Scenario: Confirmation rule inclusion means complete effective instructions is preserved
+- **WHEN** rules are included for “Ordinary healthy confirmation uses one actual invocation” and “Establish rules and healthy continuation need no extra retrieval”
+- **THEN** the effective instructions contain the qualified loaded kernel plus one initial dynamic delivery, or qualified initial/manual self-contained serving
+
+### Requirement: Confirmation rule inclusion keeps omission and parity safeguards
+For rule inclusion defined in “Confirmation rule inclusion means complete effective instructions”, omission SHALL follow governance-action-qualification’s “Dynamic rule omission requires matching actual loaded context”; composition/parity SHALL follow agent-action-runtime’s “Generated stable rules preserve complete effective instructions”. Other procedure, fact, fragment and permission obligations remain.
+
+#### Scenario: Confirmation rule inclusion keeps omission and parity safeguards is preserved
+- **WHEN** rule inclusion uses the associated complete-effective-instructions definition
+- **THEN** omission follows the matching-loaded-context rule, composition/parity follows the generated-stable-rules rule, and other procedure, fact, fragment and permission obligations remain
 
 ### Requirement: Instruction delivery needs no second serving engine or public executor
 Instruction delivery SHALL NOT require a second Governance-owned serving
@@ -1400,16 +1402,11 @@ demonstrated supported-client dependency.
 - **THEN** typed establishment-mode-required supplies submission or pure-facts guidance without state, preparation record or semantic action
 
 ### Requirement: Preparation-only consumers retire while delivery safeguards remain
-Preparation-only status/projection/binding/retirement consumers SHALL be
-removed once no consumer remains; independently necessary retention SHALL be
-demonstrated explicitly. Automatic pre-model assembly, source identity, native
-non-chat delivery receipts, successful-validation currentDelivery retirement,
-history/context bounds, ordinary input/result qualification and
-failure/no-authority-resurrection SHALL remain.
+Preparation-only status/projection/binding/retirement consumers SHALL be removed once no consumer remains; independently necessary retention SHALL be demonstrated explicitly. Automatic pre-model assembly, source identity, native non-chat delivery receipts, successful-validation currentDelivery retirement, history/context bounds, ordinary input/result qualification and failure/no-authority-resurrection SHALL remain.
 
-#### Scenario: No prior preparation record exists
-- **WHEN** complete authentic current semantic input is submitted with no preparation history
-- **THEN** independent current validation can succeed without a durable history token
+#### Scenario: Preparation consumers retire only when unused
+- **WHEN** no preparation-only consumer remains and independently necessary retention is explicitly demonstrated
+- **THEN** preparation-only consumers are removed and independently necessary retention and the existing native safeguards remain
 
 ### Requirement: Native Pi session identity is verified separately from process identity
 Native session/call/active-branch identity SHALL be supplied and verified
@@ -1506,17 +1503,18 @@ authority.
 - **THEN** A names the actual coverage limitation and cannot claim target absence
 
 ### Requirement: Instruction rule inclusion means complete effective instructions
-Rule inclusion in this requirement SHALL mean complete effective instructions
-(qualified loaded kernel plus one initial dynamic delivery, or qualified
-initial/manual self-contained serving). Omission SHALL follow
-governance-action-qualification's “Dynamic rule omission requires matching
-actual loaded context”; composition/parity SHALL follow agent-action-runtime's
-“Generated stable rules preserve complete effective instructions”. Other
-procedure, fact, fragment and permission obligations remain.
+Rule inclusion in “Instructions contain only referenced facts and rules” and “Continuation applies only the current mode obligations” and “One after-validation action supplies a minimal mode prompt” SHALL mean complete effective instructions (qualified loaded kernel plus one initial dynamic delivery, or qualified initial/manual self-contained serving).
 
-#### Scenario: Narrow mode continuation
-- **WHEN** Establish or the generic continuation is selected
-- **THEN** its complete procedure and shared Frame Decision Rules render without unconditional catalog; a continuation receives common/matching obligations in effective instructions and no other dynamic mode obligation body
+#### Scenario: Instruction rule inclusion means complete effective instructions is preserved
+- **WHEN** rules are included for “Instructions contain only referenced facts and rules” and “Continuation applies only the current mode obligations” and “One after-validation action supplies a minimal mode prompt”
+- **THEN** the effective instructions contain the qualified loaded kernel plus one initial dynamic delivery, or qualified initial/manual self-contained serving
+
+### Requirement: Instruction rule inclusion keeps omission and parity safeguards
+For rule inclusion defined in “Instruction rule inclusion means complete effective instructions”, omission SHALL follow governance-action-qualification’s “Dynamic rule omission requires matching actual loaded context”; composition/parity SHALL follow agent-action-runtime’s “Generated stable rules preserve complete effective instructions”. Other procedure, fact, fragment and permission obligations remain.
+
+#### Scenario: Instruction rule inclusion keeps omission and parity safeguards is preserved
+- **WHEN** rule inclusion uses the associated complete-effective-instructions definition
+- **THEN** omission follows the matching-loaded-context rule, composition/parity follows the generated-stable-rules rule, and other procedure, fact, fragment and permission obligations remain
 
 ### Requirement: Continuing instruction policy follows stable minimal-action guidance
 Stable post-establishment/continuing policy SHALL follow
@@ -1530,45 +1528,11 @@ serving, never repeated automatic packets.
 - **THEN** its complete procedure and shared Frame Decision Rules render without unconditional catalog; a continuation receives common/matching obligations in effective instructions and no other dynamic mode obligation body
 
 ### Requirement: Minimal instruction text keeps every receiving and recording safeguard
-Minimal action text SHALL NOT remove receiving admission, current
-scope/permission, DIRECT informed choice, READ-ONLY no effects, reassessment
-or native recording/source/recovery safeguards.
+Minimal action text SHALL NOT remove receiving admission, current scope/permission, DIRECT informed choice, READ-ONLY no effects, reassessment or native recording/source/recovery safeguards.
 
-#### Scenario: Narrow mode continuation
-- **WHEN** Establish or the generic continuation is selected
-- **THEN** its complete procedure and shared Frame Decision Rules render without unconditional catalog; a continuation receives common/matching obligations in effective instructions and no other dynamic mode obligation body
-
-### Requirement: Failed operations return typed outcomes without semantic recovery actions
-A failed routing, validation or serving operation SHALL return typed
-status:error, code, diagnostic, knownOutcome, fix and actual write-effect
-outcomes; it SHALL NOT select a semantic recovery action solely to render
-failure text or claim successful delivery from an error. A later recording
-failure SHALL remain a side-effect outcome and SHALL NOT erase a validated
-determination or successfully served action.
-
-#### Scenario: A judgment does not match the printed shape
-- **WHEN** the submitted JSON has an unknown field or lacks a required one
-- **THEN** the failure keeps `establishment-schema-invalid` and its fix says to submit exactly the semantic fields shown in the instruction's example
-
-### Requirement: Unexpected failures keep their code with a report-not-retry fix
-A broken-manifest bootstrap SHALL stop dependent work and state only actual
-known effects. Any other coded failure SHALL keep its code and receive a
-general fix that says to report it and not to retry blindly or loosen file
-protections; an uncoded exception SHALL be reported as `internal-error` with
-that general fix.
-
-#### Scenario: A judgment does not match the printed shape
-- **WHEN** the submitted JSON has an unknown field or lacks a required one
-- **THEN** the failure keeps `establishment-schema-invalid` and its fix says to submit exactly the semantic fields shown in the instruction's example
-
-### Requirement: Every operation accepts help and printed commands use the root launcher
-Every operation SHALL accept `--help`, typed Establish arguments SHALL remain
-the sole public submission interface, and printed commands SHALL name the
-repository-root launcher.
-
-#### Scenario: The agent uses typed submission arguments
-- **WHEN** the agent runs establishment with typed mode/frame flags
-- **THEN** the command constructs and validates the bounded semantic object without a second public stdin submission interface
+#### Scenario: Minimal instruction text keeps every receiving and recording safeguard has a relevant witness
+- **WHEN** minimal action text is served
+- **THEN** receiving admission, current scope/permission, informed DIRECT choice, READ-ONLY no effects, reassessment and native recording/source/recovery safeguards remain
 
 ### Requirement: Stale or candidate success never certifies the frame while fresh diagnosis remains available
 Candidate code, a readable working-tree file, an earlier snapshot, or
@@ -1630,13 +1594,11 @@ serving, never repeated automatic packets.
 - **THEN** its complete procedure and actual-data provenance are available without evaluating a variant matrix or creating session state
 
 ### Requirement: Action-family minimal text keeps every receiving and recording safeguard
-Minimal action text SHALL NOT remove receiving admission, current
-scope/permission, DIRECT informed choice, READ-ONLY no effects, reassessment
-or native recording/source/recovery safeguards.
+Minimal action text SHALL NOT remove receiving admission, current scope/permission, DIRECT informed choice, READ-ONLY no effects, reassessment or native recording/source/recovery safeguards.
 
-#### Scenario: No undeclared completion
-- **WHEN** a healthy selected source renders
-- **THEN** no undeclared completion or reminder follows it
+#### Scenario: Action-family minimal text keeps every receiving and recording safeguard has a relevant witness
+- **WHEN** minimal action text is served
+- **THEN** receiving admission, current scope/permission, informed DIRECT choice, READ-ONLY no effects, reassessment and native recording/source/recovery safeguards remain
 
 ### Requirement: Parameters carry no authority and new actions need distinct contracts
 Parameters SHALL NOT carry arbitrary replacement instructions, authority,
@@ -1680,11 +1642,7 @@ Pi/history/removal claims require new applicable proof.
 - **THEN** it is historical/superseded unless an exact unchanged-assumption explanation supports the reused claim
 
 ### Requirement: The command module owns routing for both execution and projection
-The command module SHALL be adjacent to those actions and SHALL own
-operations/options, ordered routing predicates and owner-readable conditions,
-guards, destinations and failure/fix descriptions. Execution and pure
-management projection SHALL consume the same finite descriptor; no parallel
-YAML command/routing authority or executable YAML DSL is required.
+The command module SHALL be adjacent to the governance family’s member action declarations and SHALL own operations/options, ordered routing predicates and owner-readable conditions, guards, destinations and failure/fix descriptions. Execution and pure management projection SHALL consume the same finite descriptor; no parallel YAML command/routing authority or executable YAML DSL is required.
 
 #### Scenario: Owner audits a route
 - **WHEN** an owner inspects confirmation routing
@@ -1795,17 +1753,18 @@ claim.
 - **THEN** the agent asks a normal direct question with the applicable footer; approval covers only the proposal, rejection grants none, an incomplete answer requires only remaining clarification, and dependent effects pause while narrow inspection remains permitted
 
 ### Requirement: Presentation rule inclusion means complete effective instructions
-Rule inclusion in this requirement SHALL mean complete effective instructions
-(qualified loaded kernel plus one initial dynamic delivery, or qualified
-initial/manual self-contained serving). Omission SHALL follow
-governance-action-qualification's “Dynamic rule omission requires matching
-actual loaded context”; composition/parity SHALL follow agent-action-runtime's
-“Generated stable rules preserve complete effective instructions”. Other
-procedure, fact, fragment and permission obligations remain.
+Rule inclusion in “Establish and continuation share one Frame Decision Rules body” and “Post-validation omits reassessment while keeping obligations” SHALL mean complete effective instructions (qualified loaded kernel plus one initial dynamic delivery, or qualified initial/manual self-contained serving).
 
-#### Scenario: Owner reads a submitted determination
-- **WHEN** a valid submission selects its post-validation action
-- **THEN** semantic validation and relevant placement checks appear in Command result, followed by Selected action and next-step Agent instructions, with actual recording outcome distinct from validation
+#### Scenario: Presentation rule inclusion means complete effective instructions is preserved
+- **WHEN** rules are included for “Establish and continuation share one Frame Decision Rules body” and “Post-validation omits reassessment while keeping obligations”
+- **THEN** the effective instructions contain the qualified loaded kernel plus one initial dynamic delivery, or qualified initial/manual self-contained serving
+
+### Requirement: Presentation rule inclusion keeps omission and parity safeguards
+For rule inclusion defined in “Presentation rule inclusion means complete effective instructions”, omission SHALL follow governance-action-qualification’s “Dynamic rule omission requires matching actual loaded context”; composition/parity SHALL follow agent-action-runtime’s “Generated stable rules preserve complete effective instructions”. Other procedure, fact, fragment and permission obligations remain.
+
+#### Scenario: Presentation rule inclusion keeps omission and parity safeguards is preserved
+- **WHEN** rule inclusion uses the associated complete-effective-instructions definition
+- **THEN** omission follows the matching-loaded-context rule, composition/parity follows the generated-stable-rules rule, and other procedure, fact, fragment and permission obligations remain
 
 ### Requirement: Presentation continuing policy follows stable minimal-action guidance
 Stable post-establishment/continuing policy SHALL follow
@@ -1930,45 +1889,6 @@ or native recording/source/recovery safeguards.
 #### Scenario: Post-validation stays mode-specific
 - **WHEN** submitted mode passes independent validation
 - **THEN** governance.after-validation supplies a minimal prompt with common/matching obligations available in effective instructions, without common reassessment or other dynamic mode bodies
-
-### Requirement: Absent registered roots are noted and rechecks keep the same worktree scope
-Registered roots proven absent SHALL be explicitly noted as absent, not
-claimed captured; they are outside the available-local-checkout scope.
-Selected-target archive/consistency rechecks SHALL use the same worktree
-scope. Provenance SHALL retain each source root, path and observed branch;
-duplicate identities SHALL merge without losing archive conflicts or
-source/title ownership.
-
-#### Scenario: Missing or unsafe listed worktree
-- **WHEN** a registered worktree cannot be safely inspected
-- **THEN** coverage explicitly identifies unknown/unsafe failures and necessary selected-target checks fail closed; a root proven absent is explicitly noted as absent rather than treated as an unreadable available checkout
-
-#### Scenario: Uncommitted target in another local checkout
-- **WHEN** another registered available worktree contains an uncommitted target marker
-- **THEN** it appears once with that worktree/branch provenance, including space-path or detached checkouts, without a fetch or file mutation
-
-### Requirement: The target presenter explains labels and placement truthfully
-The shared presenter SHALL explain that Bugs/Features are improvement
-proposals and brackets denote observed branch names. Only confirmed default
-presence SHALL be unlabelled. A single preferred observed branch, detached
-worktrees and unknown placement SHALL be distinguished; default-coverage
-uncertainty SHALL be stated once. These requirements supersede prior
-canonical-own-branch-only presentation; discovery SHALL NOT grant workflow
-authority.
-
-#### Scenario: Target on a noncanonical branch
-- **WHEN** a target is not confirmed on default but is found on another observed branch
-- **THEN** the actual observed branch is labelled rather than silently appearing default; detached/unknown placement is explicit
-
-### Requirement: Representative target labels keep provenance without granting authority
-Remote-only provenance SHALL remain identifiable; full sources SHALL remain in
-audit. A representative label SHALL NOT grant authority or claim unique
-placement. The presenter SHALL shorten routine legend/absent-registration
-notes without hiding incomplete coverage or detached/unknown placement.
-
-#### Scenario: Only a remote target location is observed
-- **WHEN** no default or local branch has positive presence and a fetched remote branch does
-- **THEN** one qualified remote location is shown, without implying a local branch exists
 
 ### Requirement: Supported paths qualify source evidence before preparation bindings are deleted
 Applicable supported automatic/manual paths SHALL qualify existing
@@ -2140,3 +2060,129 @@ its narrower meaning.
 #### Scenario: One standalone or unchanged tee submission
 - **WHEN** one qualified canonical confirmation invocation completes standalone or with unchanged stdout through `tee`
 - **THEN** the changed determination is correlated to the actual call and its native recording status is truthful, so qualified later continuation uses the changed state or explicit recording uncertainty rather than the older state
+
+### Requirement: Parser-stage rejection alone permits qualified corrected input
+Only positively established parser-stage rejection before semantic serving/invocation-record/native-append request MAY permit a corrected-input submission under still-sufficient permission. Empty effects or a code alone SHALL NOT prove safe retry. Prior automatic delivery effects SHALL remain distinct from the rejected CLI invocation.
+
+#### Scenario: Proven pre-effect rejection
+- **WHEN** the supported CLI path rejects finite input before semantic serving or native invocation/append creation
+- **THEN** the outcome explicitly limits its no-effect claim to that CLI attempt and permits only a corrected sufficiently authorized input, not replay or inferred answer authority
+
+### Requirement: Uncertain CLI effects stop replay and permit narrow diagnostics
+Generic, partial, uncertain or lost-effect outcomes SHALL prohibit blind replay and allow narrow diagnostic inspection while dependent work remains stopped. No general recovery engine, persistent store or authority shortcut SHALL be introduced.
+
+#### Scenario: Partial or uncertain outcome
+- **WHEN** validation/serving/recording or transport has partial or uncertain effects
+- **THEN** actual known outcome is retained, dependent work stops and narrow diagnosis may proceed without blindly replaying effects
+
+### Requirement: Failed operations return typed known-outcome diagnostics
+A failed routing, validation or serving operation SHALL return typed status:error, code, diagnostic, knownOutcome, fix and actual write-effect outcomes; it SHALL NOT select a semantic recovery action solely to render failure text or claim successful delivery from an error.
+
+#### Scenario: Failed operations return typed known-outcome diagnostics is preserved
+- **WHEN** routing, validation or serving fails
+- **THEN** typed error status reports code, diagnostic, known outcome, fix and actual write effects, without a semantic recovery action or a successful-delivery claim
+
+### Requirement: Recording and bootstrap failures preserve actual known effects
+A later recording failure SHALL remain a side-effect outcome and SHALL NOT erase a validated determination or successfully served action. A broken-manifest bootstrap SHALL stop dependent work and state only actual known effects.
+
+#### Scenario: Recording and bootstrap failures preserve actual known effects is preserved
+- **WHEN** recording fails after successful serving or a broken-manifest bootstrap fails
+- **THEN** recording remains a separate side-effect outcome without erasing valid serving; broken-manifest bootstrap stops dependent work and reports only known effects
+
+### Requirement: Other failures retain codes and forbid blind retry
+Any other coded failure SHALL keep its code and receive a general fix that says to report it and not to retry blindly or loosen file protections; an uncoded exception SHALL be reported as `internal-error` with that general fix.
+
+#### Scenario: Other failures retain codes and forbid blind retry is preserved
+- **WHEN** a failure has no specific command-owned fix
+- **THEN** a coded failure retains its code and an uncoded exception uses `internal-error`; the general fix says to report it without blind retry or loosened file protections
+
+### Requirement: Help and typed submission keep the root launcher contract
+Every operation and the actions namespace SHALL accept `--help` without semantic effects, typed Establish arguments SHALL remain the sole public submission interface, and printed commands SHALL name the repository-root launcher.
+
+#### Scenario: The agent uses typed submission arguments
+- **WHEN** the agent runs establishment with typed mode/frame flags
+- **THEN** the command constructs and validates the bounded semantic object without a second public stdin submission interface
+
+#### Scenario: Actions namespace help
+- **WHEN** `./osgk actions --help` is requested
+- **THEN** accurate namespace command help succeeds with exit zero and no semantic determination or recording effects
+
+### Requirement: Unavailable local checkouts have truthful bounded coverage
+Unsafe, unreadable or foreign listed checkouts SHALL make coverage explicitly incomplete; roots proven absent SHALL be noted as absent, not captured.
+
+#### Scenario: Missing or unsafe listed worktree
+- **WHEN** a registered checkout is absent, unsafe, foreign or unreadable
+- **THEN** actual absent or incomplete coverage is reported; necessary selected-target checks fail closed on unavailable evidence and no placement or absence is invented
+
+### Requirement: Selected target freshness and absence claims stay local
+Selected-target archive and source/placement stability checks SHALL retain the same local scope and required source freshness. Local absence SHALL NOT be described as absence everywhere.
+
+#### Scenario: Unchecked-out refs contain targets
+- **WHEN** an identity exists only on a local branch or fetched remote-tracking ref without a present qualified checkout
+- **THEN** it is omitted from ordinary inventory without claiming global nonexistence, recreating it or authorizing checkout
+
+#### Scenario: Selected source changes before validation
+- **WHEN** the selected target's source, branch, checkout or archive evidence changes between observation and submission
+- **THEN** affected validation refuses stale evidence while unrelated target changes do not force a full inventory
+
+### Requirement: Local target provenance retains conflicts and title ownership
+Provenance SHALL retain source root, marker path, observed branch and applicable source binding. Duplicate identities SHALL merge without losing active/archive conflicts or title ownership.
+
+#### Scenario: Uncommitted target in another local checkout
+- **WHEN** another present qualified worktree contains an uncommitted canonical marker, including a space-path or detached checkout
+- **THEN** it appears once with actual root/path/branch provenance and no fetch or file mutation
+
+#### Scenario: Local active and archived sources conflict
+- **WHEN** qualified inspected local sources contain both active and archived markers for one identity
+- **THEN** structured evidence retains the conflict and qualification does not resurrect the identity
+
+### Requirement: Local archive restrictions preserve independent receiving admission
+Archive-only and active/archive conflicts observed within qualified local checkout scope SHALL retain existing owning-route restrictions. Qualification SHALL not claim an unobserved archived identity is absent elsewhere. Local-only acquisition or successful qualification SHALL not substitute for the receiving workflow’s independent current placement, source, archive, permission or lifecycle checks.
+
+#### Scenario: Local active and archived sources conflict
+- **WHEN** qualified inspected local sources contain both active and archived markers for one identity
+- **THEN** structured evidence retains the conflict and qualification does not resurrect the identity
+
+#### Scenario: Archive exists only outside local checkout scope
+- **WHEN** an externally arranged fixture contains a local active marker and an archived counterpart only on an unchecked-out ref outside local acquisition
+- **THEN** ordinary acquisition makes no global absence or archive-clearance assertion, does not inspect or fetch that ref, and retains independent receiving-workflow admission
+- **AND** creation, if proposed, independently requires remote duplicate admission; local output does not claim to have observed the hidden archive
+
+### Requirement: Structured placement audit preserves complete local sources
+Full observed local sources, titles, archive conflicts and coverage SHALL remain in structured audit; representative labels SHALL imply neither uniqueness nor authority.
+
+#### Scenario: Several local checkouts share one target
+- **WHEN** multiple present local sources contain one identity
+- **THEN** one preferred observed label appears without duplicate copies or a claim of unique placement
+
+### Requirement: Target legend explains proposals and observed branches
+The legend SHALL explain Bugs/Features as improvement proposals and brackets as observed branches without repetitive coverage prose.
+
+#### Scenario: Target legend explains proposals and observed branches is preserved
+- **WHEN** ordinary target output displays Bugs/Features and bracketed branches
+- **THEN** the legend identifies improvement proposals and observed branches without repeating coverage prose
+
+### Requirement: Uncertain native evidence forbids effect inference exposure and replay
+Missing, multiple, invalid or mismatched evidence SHALL remain unresolved where effect or association cannot be proved. The native confirmation wrapper SHALL NOT infer absence of effects from empty effects, raw exit status or a diagnostic code, expose arbitrary raw exceptions, private transcripts, credentials or indefinite transport retention, replay uncertain effects or reuse obsolete state.
+
+#### Scenario: Completion evidence is missing multiple invalid or mismatched
+- **WHEN** the wrapper positively observes one of those verifier failures
+- **THEN** it returns that bounded cause where established, retains uncertainty, correlates only qualified facts and cleans private transport without replay
+
+#### Scenario: Exception contains sensitive text
+- **WHEN** a failure contains private paths, credentials or transcript content
+- **THEN** only declared safe phase/cause facts survive cleanup and sensitive raw text is not retained as diagnosis
+
+### Requirement: Native semantic validity is distinct from recording durability
+Valid semantic results SHALL remain distinct from uncertain later recording and unknown durability.
+
+#### Scenario: Valid result has uncertain recording
+- **WHEN** semantic validation succeeds but later append, association or durability is uncertain
+- **THEN** the known validated result is retained separately from recording uncertainty and neither successful durable history nor reusable old state is invented
+
+### Requirement: Native Bash timeout uses Pi SDK seconds unchanged
+The Bash timeout parameter SHALL be described and forwarded in Pi SDK seconds without silent conversion or changed SDK behavior.
+
+#### Scenario: SDK timeout occurs
+- **WHEN** native Bash expires its numeric timeout
+- **THEN** the diagnostic identifies positively observed timeout separately from cancellation and the supplied value retains seconds semantics
