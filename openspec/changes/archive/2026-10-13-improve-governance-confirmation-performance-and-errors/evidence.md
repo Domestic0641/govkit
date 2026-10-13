@@ -1119,3 +1119,26 @@ The primary `main` worktree's `.pi/settings.json` remained at hash
 `920cddf76df651f0c494d758c5f7c3117de6e2a4` through this transaction;
 no stash or extension-setting change was made. Integration and publication
 results must be verified separately after this record's checkpoint.
+
+## Completion integration stop — current accepted-spec overlap
+
+After archive checkpoint `a4148619`, a fresh `git merge-tree --write-tree main
+HEAD` reported three unmerged accepted-spec paths:
+`openspec/specs/change-initiation/spec.md`,
+`openspec/specs/governed-work/spec.md`, and
+`openspec/specs/roadmap-development/spec.md`. The conflicts are additive
+end-of-file overlaps: current `main` contains the independently accepted
+roadmap/strategy requirements while this archived change adds new-target
+duplicate-admission requirements. Both sets need an explicit qualified
+composition; Change Complete did not choose wording or auto-resolve them.
+The probe's nonzero/diagnostic result is a stop, not integration proof.
+
+No merge was started in the primary worktree, and no default/topic ref, remote
+ref, settings file, or extension loader was changed. Qualified target `main`
+and `origin/main` remained `bfaba048`; local topic checkpoint was `a4148619`.
+The primary `.pi/settings.json` hash remained
+`920cddf76df651f0c494d758c5f7c3117de6e2a4`. The topic's unrelated
+untracked `.pi/git/` remains. The Change Complete integration guard is
+**blocked**, with no publication, remote cleanup or completion claim. Resume
+only through an authorized review/correction route that preserves both sets
+of accepted meaning, then recheck the exact merge and integration policy.
