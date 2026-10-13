@@ -150,7 +150,7 @@ The shared invocation context holds the observations collected for that invocati
 Current observations include, where applicable:
 - Git repository, branch, worktree and checkpoint information.
 - Registered local worktrees and available branch references.
-- Current target catalog and placement information.
+- Local target catalog and named selected-source placement information.
 - Qualified Pi session context and relevant history.
 - Source identities, selected inputs and safety-relevant facts.
 
@@ -183,39 +183,26 @@ append and performs no fetch. Exact GOVERNED submission independently validates
 and rechecks the selected target; facts never grant workflow admission.
 
 
-The current Governance family can discover target markers from available registered worktrees, local refs and already-fetched remote-tracking refs.
-
-An observed branch label is not an authority decision.
-
-Unsafe, unreadable or uninspected sources cannot be counted as proof that a target is absent.
-
-Target selection and workflow admission remain governed by their canonical rules.
-
-For detailed target validation and working-frame application, see [Working mode confirmation](governance-confirmation.md).
+The current Governance family reads target markers only from present qualified
+same-repository worktrees. See [local discovery and its limits](governance-confirmation.md#find-an-existing-target-locally).
 
 ### Current Governance-family discovery and branch labels
 
-Pure target facts and native GOVERNED validation read canonical target markers from the current checkout and each
-available Git-registered worktree of the same repository, including uncommitted
-files. It also inspects existing local and already-fetched remote-tracking branch
-trees. It does not fetch or modify another checkout. Bare repository entries have
-no working tree. Listed unsafe, foreign or unreadable checkouts are coverage
-failures, not proof that their targets are absent. Proven absent registered roots
-are explicitly noted, not counted as available/inspected checkouts; no automatic
-Git metadata cleanup occurs. Selected-target consistency and
-archive checks use the same local worktree scope.
+`target.catalog` groups identities, presents one observed local location and
+retains full marker/path/worktree/branch/title/archive provenance in its audit.
+Confirmed default presence requires an inspected available default checkout.
+Unsafe, foreign or unreadable sources are coverage failures; absent registered
+roots are noted without automatic cleanup. Unchecked-out refs are not target
+sources. Local archive observations restrict qualification, but unseen archives
+remain unknown. No global absence or atomic cross-worktree snapshot is claimed.
 
-The shared fact presenter explains improvement-proposal grouping and branch labels.
-No label means positive default presence, including an inspected local or origin
-default ref. Otherwise one preferred observed location is shown: target-own branch,
-then a deterministic local fallback, then a qualified remote-only fallback. Other
-copies, including duplicate local/origin names, stay in audit. Detached or unknown
-placement stays explicit; missing default coverage is stated once. Routine absent
-registrations use a short count note; incomplete-source failures retain actionable
-diagnostics. Multiple sources merge by target identity, retaining full
-worktree/path/branch/title provenance and archive conflicts in the audit. Listing
-still grants neither authority nor workflow admission. This is a local snapshot,
-not a globally current remote inventory or atomic cross-worktree transaction.
+Exact submission uses `target.selected` instead of a catalog. It records the
+named identity's active/archive marker digests, canonical worktree paths and
+observed branches plus default-branch identity, then rechecks those dependencies
+before semantic validation. It does not read titles or enumerate unrelated
+active targets. Archive directory names are inspected only to find the selected
+identity. Collection is reused within the invocation; there is no persistent cache.
+The receiving workflow independently decides readiness and placement admission.
 
 ## Canonical procedures and rule sources
 
@@ -346,6 +333,25 @@ An append attempt is not proof of durable disk persistence.
 An uncertain outcome must not be silently converted into a successful effect or a safe replay opportunity.
 
 The current Governance-specific Pi append and transport requirements are documented in [Working mode confirmation](governance-confirmation.md#how-osgk-uses-pis-session-history).
+
+### Bounded native verification diagnostics
+
+Pi reports `osgk-confirmation-attempt-unresolved` with a finite diagnostic rather
+than private exception text. Fields are `phase`, `cause`, `attemptPresent`,
+`completionPresent`, `semanticValidated`, `nativeInterruption`, `historyRecorded`
+and `historyDurability`. Presence/validation/recording use `true`, `false` or
+`unknown`; interruption is `abort`, `timeout`, `none` or `unknown`. Disk durability
+remains `unknown`. A context mismatch can follow semantic validation; validation
+alone does not prove that the result belongs to this call.
+
+Phases distinguish discovery, attempt, source, completion, result, append and
+preparation (or envelope qualification). Causes distinguish unavailable discovery,
+multiple attempts, missing/invalid files or JSON, shape/session/tool/worktree/source
+mismatch, loaded-definition mismatch, unavailable source, invalid completion/result
+and uncertain append. Only positively observed comparisons name a specific mismatch.
+The wrapper captures facts before its existing private-directory cleanup and retains
+no arbitrary exception, credential, private transport body or unrelated transcript.
+For owner recovery consequences see [source and recording failures](governance-confirmation.md#source-and-recording-failures).
 
 ## Structured contracts
 

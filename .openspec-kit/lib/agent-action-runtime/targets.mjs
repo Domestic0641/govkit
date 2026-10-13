@@ -1,6 +1,7 @@
 import { readdir, lstat, readFile, realpath } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { projectFile } from './safe-files.mjs';
+import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 
 const SLUG = /^[a-z0-9][a-z0-9-]*$/u;
@@ -20,7 +21,26 @@ export function targetKindForEntry(entry) {
 }
 
 function coded(code) { return Object.assign(new Error(code), { code }); }
-function git(root, args) { return execFileSync('git', ['-C', root, ...args], { encoding: 'utf8' }).trim(); }
+function git(root, args) { return execFileSync('git', ['-C', root, ...args], { encoding: 'utf8' }).replace(/\r?\n$/u, ''); }
+function checkoutBranch(root) {
+  try { return git(root, ['symbolic-ref', '--quiet', '--short', 'HEAD']); }
+  catch (error) { if (error.status === 1) return null; throw coded('target-worktree-branch-unavailable'); }
+}
+function worktreeIdentity(root) {
+  let output;
+  try { output = git(root, ['rev-parse', '--path-format=absolute', '--git-common-dir', '--symbolic-full-name', 'HEAD']); }
+  catch {
+    // An unborn HEAD has a symbolic branch but no resolvable revision.
+    // Keep the original separate queries for this exceptional checkout.
+    try { return {common: git(root, ['rev-parse', '--path-format=absolute', '--git-common-dir']), branch: checkoutBranch(root)}; }
+    catch { throw coded('target-worktree-identity-unavailable'); }
+  }
+  const fields = output.split(/\r?\n/u);
+  if (fields.length !== 2 || !fields[0] || !fields[1] || fields[1] !== 'HEAD' && !fields[1].startsWith('refs/heads/')) {
+    throw coded('target-worktree-identity-unavailable');
+  }
+  return { common: fields[0], branch: fields[1] === 'HEAD' ? null : fields[1].slice('refs/heads/'.length) };
+}
 function descriptiveTitle(text, identity) {
   const title = /^#\s+(.+)$/mu.exec(text)?.[1]?.trim();
   return title && title.length <= 160 && title !== identity ? title : null;
@@ -34,7 +54,7 @@ async function rowTitle(root, row) {
       await projectFile(sourceRoot, join(sourceRoot, path), 'unsafe-target-title');
       if ((await lstat(join(sourceRoot, path))).size > 128 * 1024) return { title: null, titlePath: path };
       text = await readFile(join(sourceRoot, path), 'utf8');
-    } else text = execFileSync('git', ['-C', root, 'show', `${row.sourceCommit}:${path}`], { encoding: 'utf8', maxBuffer: 128 * 1024, stdio: ['ignore', 'pipe', 'pipe'] });
+    } else return { title: null, titlePath: path };
     return { title: descriptiveTitle(text, row.identity), titlePath: path };
   } catch { return { title: null, titlePath: path }; } // Optional title failure never invents a summary.
 }
@@ -61,7 +81,12 @@ async function sourceRows(root, source, archived = false, selectedIdentity = nul
       const info = await lstat(directory);
       if (!info.isDirectory() || info.isSymbolicLink()) throw coded('unsafe-target-source');
     }
-    entries = await readdir(path, { withFileTypes: true });
+    if (selectedIdentity && !archived) {
+      try {
+        const info = await lstat(join(path, selectedIdentity));
+        entries = [{name: selectedIdentity, isSymbolicLink: () => info.isSymbolicLink(), isDirectory: () => info.isDirectory()}];
+      } catch (error) { if (error.code !== 'ENOENT') throw error; entries = []; }
+    } else entries = await readdir(path, { withFileTypes: true });
   }
   catch (error) {
     if (error.code === 'ENOENT') return { rows: [], coverage: { source: source.directory, status: 'absent', diagnostic: null } };
@@ -78,7 +103,9 @@ async function sourceRows(root, source, archived = false, selectedIdentity = nul
       await projectFile(root, join(root, candidatePath), 'unsafe-target-source');
       const info = await lstat(join(root, candidatePath));
       if (!info.isFile() || info.isSymbolicLink()) { failure = 'invalid-target-marker'; continue; }
-      rows.push({ kind: source.kind, identity: archived ? identityOf(entry.name) : entry.name, existing: true, status: archived ? 'archived' : 'active', path: candidatePath, source: 'current worktree' });
+      if (info.size > 128 * 1024) throw coded('target-marker-too-large');
+      const markerSha256 = createHash('sha256').update(await readFile(join(root, candidatePath))).digest('hex');
+      rows.push({ markerSha256, kind: source.kind, identity: archived ? identityOf(entry.name) : entry.name, existing: true, status: archived ? 'archived' : 'active', path: candidatePath, source: 'current worktree' });
     } catch (error) { if (error.code !== 'ENOENT') failure = error.code ?? 'marker-unavailable'; }
   }
   return { rows, coverage: { source: source.directory, status: failure ? 'partial' : 'inspected', diagnostic: failure } };
@@ -96,27 +123,16 @@ function placementFacts(root) {
   let remoteDefault = null;
   try { remoteDefault = git(root, ['symbolic-ref', '--quiet', '--short', 'refs/remotes/origin/HEAD']).replace(/^origin\//u, ''); } catch { /* Optional remote default. */ }
   const defaultBranch = remoteDefault; // A familiar primary branch name is not proof of the repository default.
-  const refs = git(root, ['for-each-ref', '--format=%(refname)', 'refs/heads', 'refs/remotes']).split('\n').filter(ref => ref && !ref.endsWith('/HEAD'));
-  return { worktrees, branchMap, defaultBranch, defaultWorktree: defaultBranch ? branchMap.get(defaultBranch) ?? null : null, refs };
-}
-
-function branchRows(root, ref, source, targetIdentity = null) {
-  const directory = targetIdentity ? `${source.directory}/${targetIdentity}` : source.directory;
-  const output = git(root, ['ls-tree', '-r', '--name-only', ref, '--', directory]);
-  const pattern = new RegExp(`^${source.directory.replaceAll('.', '\\.')}\/([^/]+)\/${source.marker.replaceAll('.', '\\.')}$$`, 'u');
-  return output.split('\n').flatMap(path => {
-    const match = pattern.exec(path);
-    return match && SLUG.test(match[1]) && match[1] !== 'archive' ? [{ kind: source.kind, identity: match[1], existing: true, status: 'branch-only', path, source: ref }] : [];
-  });
+  return { worktrees, branchMap, defaultBranch, defaultWorktree: defaultBranch ? branchMap.get(defaultBranch) ?? null : null };
 }
 
 // One read-only scope for discovery and selected-identity consistency checks.
 async function worktreeSources(root, placement, target = null) {
-  const current = resolve(root); const common = await realpath(git(root, ['rev-parse', '--path-format=absolute', '--git-common-dir']));
+  const current = resolve(root); const currentIdentity = worktreeIdentity(root);
+  const common = await realpath(currentIdentity.common);
   const checkouts = placement.worktrees.filter(tree => !tree.bare);
   if (!checkouts.some(tree => resolve(tree.path) === current)) {
-    const branch = git(root, ['rev-parse', '--abbrev-ref', 'HEAD']);
-    checkouts.unshift({path: current, branch: branch === 'HEAD' ? null : branch});
+    checkouts.unshift({path: current, branch: currentIdentity.branch});
   }
   const rows = [], coverage = [];
   for (const tree of checkouts) {
@@ -124,9 +140,9 @@ async function worktreeSources(root, placement, target = null) {
     try {
       const info = await lstat(path);
       if (!info.isDirectory() || info.isSymbolicLink() || await realpath(path) !== path) throw coded('unsafe-target-worktree');
-      if (await realpath(git(path, ['rev-parse', '--path-format=absolute', '--git-common-dir'])) !== common) throw coded('foreign-target-worktree');
-      const observed = git(path, ['rev-parse', '--abbrev-ref', 'HEAD']);
-      const observedBranch = observed === 'HEAD' ? null : observed;
+      const identity = path === current ? currentIdentity : worktreeIdentity(path);
+      if (await realpath(identity.common) !== common) throw coded('foreign-target-worktree');
+      const observedBranch = identity.branch;
       if (observedBranch !== tree.branch) throw coded('target-worktree-branch-changed');
       for (const [definitions, archived] of [[SOURCES, false], [ARCHIVES, true]]) {
         for (const definition of definitions.filter(item => !target || item.kind === target.kind)) {
@@ -146,81 +162,60 @@ async function worktreeSources(root, placement, target = null) {
 export async function targetCatalog(root) {
   const placement = placementFacts(root);
   const {rows, coverage} = await worktreeSources(root, placement);
-  // Inspect fetched trees without network access; title reads are optional and
-  // pinned to the same tree as each marker. No lifecycle readiness is inferred.
-  for (const ref of placement.refs) {
-    try {
-      const sourceCommit = git(root, ['rev-parse', ref]);
-      const found = SOURCES.flatMap(source => branchRows(root, sourceCommit, source)).map(row => ({ ...row, source: ref, sourceCommit }));
-      for (const source of ARCHIVES) {
-        const paths = git(root, ['ls-tree', '-r', '--name-only', sourceCommit, '--', source.directory]).split('\n');
-        for (const path of paths) {
-          const parts = path.split('/');
-          if (parts.length === source.directory.split('/').length + 2 && parts.at(-1) === source.marker && SLUG.test(parts.at(-2))) found.push({kind: source.kind, identity: identityOf(parts.at(-2)), existing: true, status: 'archived', path, source: ref, sourceCommit});
-        }
-      }
-      rows.push(...found); coverage.push({ source: ref, status: 'inspected', diagnostic: null });
-    } catch (error) { coverage.push({ source: ref, status: 'unavailable', diagnostic: error.code ?? 'branch-read-failed' }); }
-  }
   for (const row of rows) if (row.status !== 'archived') Object.assign(row, await rowTitle(root, row));
   const candidates = [];
   for (const row of rows) {
     const existing = candidates.find(item => item.kind === row.kind && item.identity === row.identity);
-    if (!existing) candidates.push({ ...row, sources: [{ source: row.source, path: row.path, status: row.status, ...(row.sourceCommit ? { sourceCommit: row.sourceCommit } : {}), ...(row.worktreeRoot ? {worktreeRoot:row.worktreeRoot, observedBranch:row.observedBranch} : {}), ...(row.titlePath ? { title: row.title, titlePath: row.titlePath } : {}) }] });
+    if (!existing) candidates.push({ ...row, sources: [{ source: row.source, path: row.path, status: row.status, ...(row.sourceCommit ? { sourceCommit: row.sourceCommit } : {}), ...(row.worktreeRoot ? {worktreeRoot:row.worktreeRoot, observedBranch:row.observedBranch, markerSha256:row.markerSha256} : {}), ...(row.titlePath ? { title: row.title, titlePath: row.titlePath } : {}) }] });
     else {
-      existing.sources.push({ source: row.source, path: row.path, status: row.status, ...(row.sourceCommit ? { sourceCommit: row.sourceCommit } : {}), ...(row.worktreeRoot ? {worktreeRoot:row.worktreeRoot, observedBranch:row.observedBranch} : {}), ...(row.titlePath ? { title: row.title, titlePath: row.titlePath } : {}) });
-      if (row.status === 'active' || existing.status === 'branch-only' && row.status === 'archived') Object.assign(existing, row);
+      existing.sources.push({ source: row.source, path: row.path, status: row.status, ...(row.sourceCommit ? { sourceCommit: row.sourceCommit } : {}), ...(row.worktreeRoot ? {worktreeRoot:row.worktreeRoot, observedBranch:row.observedBranch, markerSha256:row.markerSha256} : {}), ...(row.titlePath ? { title: row.title, titlePath: row.titlePath } : {}) });
+      if (row.status === 'active' || existing.status !== 'active' && row.status === 'archived') Object.assign(existing, row);
       if (!existing.title && row.title) { existing.title = row.title; existing.titlePath = row.titlePath; existing.titleSource = row.source; }
     }
   }
-  const defaultRefs = placement.defaultBranch ? [`refs/heads/${placement.defaultBranch}`, `refs/remotes/origin/${placement.defaultBranch}`].filter(ref => placement.refs.includes(ref)) : [];
-  const defaultRef = defaultRefs[0] ?? null;
-  const defaultInspected = defaultRefs.length > 0 && defaultRefs.every(ref => coverage.some(item => item.source === ref && item.status === 'inspected'));
+  const defaultRefs = []; const defaultRef = null;
+  const defaultSource = placement.defaultWorktree ? (resolve(placement.defaultWorktree) === resolve(root) ? 'current worktree' : 'worktree:' + resolve(placement.defaultWorktree)) : null;
+  const defaultCoverage = defaultSource ? coverage.filter(item => item.source.startsWith(defaultSource + '/')) : [];
+  const defaultInspected = defaultCoverage.length > 0 && defaultCoverage.every(item => ['absent', 'inspected'].includes(item.status));
   for (const row of candidates) {
-    const presentOnDefault = placement.defaultBranch && row.sources.some(source => source.status !== 'archived' && (defaultRefs.includes(source.source) || source.worktreeRoot && source.observedBranch === placement.defaultBranch));
+    const presentOnDefault = placement.defaultBranch && row.sources.some(source => source.status !== 'archived' && source.worktreeRoot && source.observedBranch === placement.defaultBranch);
     row.onDefaultBranch = presentOnDefault ? true : defaultInspected ? false : null;
     row.ownBranch = `${row.kind}/${row.identity}`;
-    row.ownBranchExists = row.sources.some(source => source.status !== 'archived' && (source.source === `refs/heads/${row.ownBranch}` || source.source.startsWith('refs/remotes/') && source.source.endsWith('/'+row.ownBranch)));
+    row.ownBranchExists = row.sources.some(source => source.status !== 'archived' && source.observedBranch === row.ownBranch);
     if (row.kind === 'improvement') row.improvementClass = row.path.startsWith('improvements/bugs/') ? 'bug' : row.path.startsWith('improvements/features/') ? 'feature' : null;
   }
   for (const row of candidates) row.conflict = row.sources.some(item => item.status === 'archived') && row.sources.some(item => item.status !== 'archived');
   for (const row of candidates.filter(row => row.kind === 'change')) {
-    row.branch = `change/${row.identity}`; row.branchExists = placement.refs.includes(`refs/heads/${row.branch}`); row.worktree = placement.branchMap.get(row.branch) ?? null;
+    row.branch = `change/${row.identity}`; row.branchExists = placement.branchMap.has(row.branch); row.worktree = placement.branchMap.get(row.branch) ?? null;
   }
   return { schema: 'osgk-target-catalog/v1', candidates: candidates.sort((a, b) => a.kind.localeCompare(b.kind) || a.identity.localeCompare(b.identity)), defaultBranch: placement.defaultBranch, defaultRef, defaultRefs, defaultInspected, defaultWorktree: placement.defaultWorktree,
-    coverage: { sources: coverage, complete: coverage.every(item => ['absent', 'inspected'].includes(item.status)), limitation: 'Current checkout, registered local worktrees (including uncommitted markers), and local/already-fetched remote-tracking branch trees were inspected without fetching. Archive-only rows are omitted from ordinary display; conflicts require narrow named-target checks. Unknown remote-only objects are not inspected.' } };
+    coverage: { sources: coverage, complete: coverage.every(item => ['absent', 'inspected'].includes(item.status)), limitation: 'Only the current checkout and present qualified same-repository registered worktrees are inspected, including uncommitted markers. Unchecked-out local/fetched refs are not target sources; local absence is not global absence or archive clearance. Observed local archive conflicts remain restricted; independent receiving-workflow admission is required.' } };
 }
 
 // Establishment rechecks only the selected identity. Changes to an unrelated
 // plan, archive or branch tip do not invalidate that decision.
 export async function selectedTargetEvidence(root, target) {
   if (!target || !ENTRIES[target.kind === 'change' ? 'new-change' : target.kind] || !SLUG.test(target.identity)) throw coded('frame-target-invalid');
-  const placement = placementFacts(root); const sources = SOURCES.filter(source => source.kind === target.kind);
+  const placement = placementFacts(root);
   const inspected = await worktreeSources(root, placement, target);
   if (inspected.coverage.some(source => ['partial','unavailable'].includes(source.status))) throw coded('selected-target-source-unavailable');
-  const active = inspected.rows.filter(row => row.status !== 'archived').map(({source,path}) => ({source,path}));
-  const archived = inspected.rows.filter(row => row.status === 'archived').map(({source,path}) => ({source,path}));
-  for (const ref of placement.refs) {
-    for (const source of sources) active.push(...branchRows(root, ref, source, target.identity).map(({ source, path }) => ({ source, path })));
-    for (const source of ARCHIVES.filter(source => source.kind === target.kind)) {
-      const names = git(root, ['ls-tree', '-r', '--name-only', ref, '--', source.directory]).split('\n').map(path => path.split('/')[source.directory.split('/').length]).filter(Boolean);
-      for (const name of [...new Set(names)].filter(name => identityOf(name) === target.identity)) {
-        const path = `${source.directory}/${name}/${source.marker}`;
-        if (git(root, ['ls-tree', '-r', '--name-only', ref, '--', path]) === path) archived.push({ source: ref, path });
-      }
-    }
-  }
-  return targetEvidence(target, active, archived);
+  const bind = ({source,path,worktreeRoot,observedBranch,markerSha256}) => ({source,path,worktreeRoot,observedBranch,markerSha256});
+  const active = inspected.rows.filter(row => row.status !== 'archived').map(bind);
+  const archived = inspected.rows.filter(row => row.status === 'archived').map(bind);
+  return {...targetEvidence(target, active, archived), defaultBranch: placement.defaultBranch, localOnly: true};
 }
 
 function targetEvidence(target, active, archives) {
   const sorted = rows => [...new Map(rows.map(row => [`${row.source}:${row.path}`, row])).values()].sort((a,b) => `${a.source}:${a.path}`.localeCompare(`${b.source}:${b.path}`));
   return { kind: target.kind, identity: target.identity, existing: active.length > 0, archived: archives.length > 0, active: sorted(active), archives: sorted(archives) };
 }
-export function selectedTargetEvidenceFromCatalog(target, catalog) {
-  const rows = catalog.candidates.filter(row => row.kind === target.kind && row.identity === target.identity);
-  const sources = rows.flatMap(row => row.sources ?? [{ source: row.source, path: row.path, status: row.status, ...(row.sourceCommit ? { sourceCommit: row.sourceCommit } : {}), ...(row.worktreeRoot ? {worktreeRoot:row.worktreeRoot, observedBranch:row.observedBranch} : {}), ...(row.titlePath ? { title: row.title, titlePath: row.titlePath } : {}) }]);
-  return targetEvidence(target, sources.filter(row => row.status !== 'archived').map(({source,path}) => ({source,path})), sources.filter(row => row.status === 'archived').map(({source,path}) => ({source,path})));
+export function qualifySelectedTarget(target, evidence, entry) {
+  if (!target || !['roadmap', 'improvement', 'change'].includes(target.kind) || !SLUG.test(target.identity)) throw coded('frame-target-invalid');
+  if (!evidence || evidence.kind !== target.kind || evidence.identity !== target.identity || evidence.localOnly !== true) throw coded('selected-target-source-unavailable');
+  if (evidence.archived) throw coded('archived-target-requires-owning-route');
+  const key = target.kind === 'change' ? `${evidence.existing ? 'existing' : 'new'}-change` : target.kind;
+  if (entry !== null && !ENTRIES[key].includes(entry)) throw coded('target-entry-incompatible');
+  return {existing: evidence.existing, requiredBranch: target.kind === 'change' && evidence.existing ? `change/${target.identity}` : target.kind === 'roadmap' ? evidence.defaultBranch : null};
 }
 
 export function qualifyTarget(target, catalog, entry) {

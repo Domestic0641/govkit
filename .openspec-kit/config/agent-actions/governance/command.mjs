@@ -4,15 +4,13 @@ import {createObservationContext, observationValue} from '../../../lib/agent-act
 import {validateWorkingStateInput, validateWorkingResult} from '../../../lib/agent-action-runtime/contracts.mjs';
 import {nativeContext} from '../../../lib/agent-action-runtime/session.mjs';
 import {projectHistory} from '../../../lib/agent-action-runtime/working-session.mjs';
-import {qualifyTarget, classifyPlacement, selectedTargetEvidenceFromCatalog, selectedTargetEvidence} from '../../../lib/agent-action-runtime/targets.mjs';
+import {qualifySelectedTarget, classifyPlacement} from '../../../lib/agent-action-runtime/targets.mjs';
 import {resolveRoute} from '../../../lib/agent-action-runtime/routes.mjs';
 import {renderFacts} from '../../../lib/agent-action-runtime/template.mjs';
-import {createHash} from 'node:crypto';
 import {renderConfirmationHeader, renderActionDelivery, nestInstructionHeadings} from '../../../lib/agent-action-runtime/render.mjs';
 
 const modes = ['governed', 'operate', 'direct', 'read-only'];
 const baseFacts = ['repository.identity', 'worktree.identity', 'git.branch'];
-const hash = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const fail = code => { throw Object.assign(new Error(code), {code}); };
 const route = (id, description, match, action) => ({id, description, match, action});
 
@@ -67,9 +65,10 @@ export function renderConfirmationInstructions(options) {return renderActionDeli
 
 export async function runConfirmFrame(args, root, input, options={}) {
   const operation=args[0]??'retrieve';
-    const loaded=options.loaded??await loadAction(root);
+  const loaded=options.loaded??await loadAction(root);
   const native=options.native??await nativeContext(root,options.env);
-  const observations=createObservationContext(root,{...options,definitions:new Map(loaded.catalog.facts.map(f=>[f.id,f])),native});
+  const observationOptions={...options,definitions:new Map(loaded.catalog.facts.map(f=>[f.id,f])),native};
+  const observations=createObservationContext(root,observationOptions);
   return serveAction({root,loaded,operation,native,initialSourceIdentity:options.sourceIdentity,resolveResult:async({sourceIdentity,recording,effects})=>{
     const core=await observations.ensure(command.observations);
     for(const id of ['repository.identity','worktree.identity','git.branch'])if(core.find(f=>f.definition===id)?.failureResult)fail('required-fact-unavailable');
@@ -84,17 +83,16 @@ export async function runConfirmFrame(args, root, input, options={}) {
         throw error;
       }
       // Target evidence is independently collected for every GOVERNED submission.
-      if(determination.workingMode==='governed')await observations.ensure(['target.catalog']);
+      if(determination.workingMode==='governed') { observationOptions.selectedTarget=determination.frame.target; await observations.ensure(['target.selected']); }
       if(prior.instructionSourceChanged)fail('working-source-context-changed');
       if(determination.workingMode==='governed') {
-        const catalog=observations.get('target.catalog')?.value;
-        const qualification=qualifyTarget(determination.frame.target,catalog,determination.frame.authority.authorizedEntry);
-        const before=selectedTargetEvidenceFromCatalog(determination.frame.target,catalog);
-        const after=await selectedTargetEvidence(root,determination.frame.target);
-        observations.rechecks.push({definition:'target.catalog',reason:'Selected target sources must remain stable before semantic validation.',before:hash(before),after:hash(after),beforeObservedAt:observations.get('target.catalog').observedAt,afterObservedAt:new Date().toISOString()});
-        if(hash(before)!==hash(after))throw Object.assign(new Error('selected-target-source-changed'),{code:'selected-target-source-changed',rechecks:[...observations.rechecks]});
+        const selected=observations.get('target.selected');
+        if (selected.failureResult) fail('selected-target-source-unavailable');
+        const qualification=qualifySelectedTarget(determination.frame.target,selected.value,determination.frame.authority.authorizedEntry);
+        try { await observations.recheck(['target.selected'],'Selected target sources and placement must remain stable before semantic validation.'); }
+        catch (error) { if (error.code === 'current-facts-changed') { error.code='selected-target-source-changed'; error.message=error.code; } throw error; }
         entry=await resolveRoute(root,determination.frame.authority.authorizedEntry);
-        placement=classifyPlacement(determination.frame.target,catalog,observations.get('git.branch').value,qualification);
+        placement=classifyPlacement(determination.frame.target,selected.value,observations.get('git.branch').value,qualification);
       }
       await observations.recheck(['repository.identity','worktree.identity','git.branch'],'Current location must remain stable before semantic validation.');
       state=determination;

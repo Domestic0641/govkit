@@ -31,7 +31,7 @@ Current source-derived journey SHALL show automatic pre-model Establish delivery
 
 ### Requirement: CLI-derived target kind retains independent qualification
 
-Entry-derived kind SHALL use the existing finite native compatibility contract, normalizing new/existing change classes without establishing target existence or lifecycle eligibility. Strict semantic validation, current catalog qualification, native entry resolution, archive/source restrictions, selected-target stability, source/session/worktree correlation and ordinary input/result protections SHALL remain independently applicable to flag submission. Syntactic validity SHALL NOT grant owner permission or workflow admission.
+Entry-derived kind SHALL use the existing finite native compatibility contract, normalizing new/existing change classes without establishing target existence or lifecycle eligibility. Strict semantic validation, current selected-source qualification, native entry resolution, archive/source restrictions, selected-target stability, source/session/worktree correlation and ordinary input/result protections SHALL remain independently applicable to flag submission. Syntactic validity SHALL NOT grant owner permission or workflow admission.
 
 #### Scenario: Derived kind is not target existence
 - **WHEN** syntactically valid governed flags identify a target and entry
@@ -60,52 +60,6 @@ The shared engine SHALL resolve requested fact IDs through the existing fact cat
 #### Scenario: Another finite action uses the same fact
 - **WHEN** a bounded alternate action selects an existing catalog fact
 - **THEN** the shared collector/validator/presenter is reused without copying Governance collection code
-
-### Requirement: Target evidence is available through pure on-demand observation
-
-target.catalog SHALL be available through the pure read-only utility actions facts --fact target.catalog [--json], using current facts.yaml, existing collector/validator and target-catalog presenter. It SHALL create no semantic state/determination/preparation/session append/network, select no target and grant no owner authority/readiness/lifecycle admission. Establish and all continuation actions SHALL NOT unconditionally deliver the catalog. Exact owner-named kind/identity need not retrieve the full candidate list solely to repeat identity; unclear spelling/kind/identity, material new-versus-existing or archive/source coverage MAY require on-demand evidence. Candidates and locations remain evidence, not intent. Failed/incomplete/conflicting/archived source evidence SHALL preserve existing truthful limitations and archive protections, not absence/newness or resurrection. New/existing remains derived, never stored in the frame. Current native GOVERNED submission SHALL independently recollect/qualify current selected target/entry/archive/source evidence and recheck selected-target stability regardless of prior model lookup. Existing local/worktree/fetched-ref grouping/default-placement/title/audit/source coverage implementation remains; no index, fetch or collector redesign is required. Readable text SHALL support ordinary active-candidate/kind/placement discovery and concise coverage warnings, omitting archive-only/archived-conflict rows without claiming full conflict/provenance disclosure. Structured JSON SHALL retain detailed archive-only/active-archive-conflict/source provenance and coverage evidence. Material archive/conflict/source-audit decisions SHALL use the structured output; no new collector/index/presenter expansion is required.
-
-#### Scenario: Similar names across kinds
-- **WHEN** one reference could identify a roadmap and change
-- **THEN** the ordinary procedure retrieves pure target evidence and asks the owner without branch-based tie breaking
-
-#### Scenario: Branch differs from owner target
-- **WHEN** the owner names roadmap while branch suggests change foo
-- **THEN** foo remains candidate evidence and cannot override owner target
-
-#### Scenario: New and existing all target kinds
-- **WHEN** qualified inspected sources establish presence or absence of selected roadmap/change/improvement
-- **THEN** the agent derives existence for compatible entry and does not persist it
-
-#### Scenario: Branch-only target
-- **WHEN** selected identity exists only on a known relevant branch
-- **THEN** catalog reports its actual source and does not invent a new target
-
-#### Scenario: Incomplete or archived coverage
-- **WHEN** a relevant source is failed/uninspected or archive identity conflicts
-- **THEN** absence is not asserted; the limitation is resolved narrowly or acquisition stops
-
-#### Scenario: Exact owner-named target
-- **WHEN** authentic owner direction identifies exact target kind and identity with no material discovery ambiguity
-- **THEN** Establish/selected Continue need not retrieve or display the complete catalog solely to repeat that identity, while submitted GOVERNED still performs current native qualification before success
-
-#### Scenario: Pure target lookup
-- **WHEN** actions facts --fact target.catalog is invoked with or without --json
-- **THEN** existing collector/validator/presenter returns repository evidence and coverage limitations without state/preparation/session append/network or authority
-
-#### Scenario: New versus existing needs evidence
-- **WHEN** owner intent names a target whose new/existing status materially affects its interpretation
-- **THEN** the model retrieves target evidence or asks the owner, while complete GOVERNED submission independently validates current existence/entry evidence
-
-#### Scenario: Prior lookup does not qualify submission
-- **WHEN** target evidence was looked up earlier and a GOVERNED determination is submitted
-- **THEN** native validation recollects current evidence and selected-target stability instead of treating lookup as authority or a preparation token
-
-#### Scenario: Readable discovery and structured audit have distinct responsibilities
-- **WHEN** target.catalog contains ordinary active candidates, archive-only or archived-conflict rows and detailed source coverage
-- **THEN** readable output supplies ordinary candidate discovery and concise warnings without promising every archive/conflict/provenance detail
-- **AND** JSON retains detailed archive/conflict/source evidence and limitations for decisions materially depending on those facts
-- **AND** either form remains pure evidence with no state, owner authority or admission
 
 ### Requirement: Each fact owns one reusable presentation
 
@@ -345,25 +299,9 @@ SHALL retain its actual submitted/instructions/error/unknown classification.
 - **WHEN** a tracked snapshot or Phoenix record contains a prior frame
 - **THEN** current fact selection does not activate it or use it as a substitute native/history binding
 
-### Requirement: Target acquisition is concise and branch-aware
-
-Acquisition SHALL group unarchived targets by kind, deduplicate by kind/identity and inspect current canonical markers and local/already-fetched remote-tracking branch trees without fetching. Audit-only descriptive titles SHALL come from the same revision as the marker, with identity-only fallback and no generated summaries or mandatory metadata. Ordinary output SHALL omit titles, all archived rows including archived conflict rows, repeated conflict instructions and successful per-source coverage tables. Bug/feature grouping SHALL follow canonical packet paths. Own-branch labels SHALL appear only with inspected default-branch absence and own-branch presence; missing default evidence SHALL be a limitation, not assumed absence. Archive evidence SHALL remain available for narrow named-target qualification; active/archive conflicts SHALL remain explicit in structured audit and named-target qualification and SHALL NOT silently resurrect an archived target. Failed scans SHALL preserve limitations and SHALL NOT establish absence.
-
-#### Scenario: Target exists only on a fetched branch
-- **WHEN** a canonical marker exists only in an already-fetched remote-tracking tree
-- **THEN** acquisition lists its identifier once, labels its own branch only if absent from the default branch, and retains that revision’s title/provenance in the audit without network access
-
-#### Scenario: Stale branch contains an archived identity
-- **WHEN** active branch evidence conflicts with archive evidence
-- **THEN** the audit preserves the conflict, archived effective-status rows stay out of the list, and narrow qualification preserves the archive restriction rather than treating the identity as new
-
-#### Scenario: Ordinary acquisition contains many archives
-- **WHEN** repository archive markers greatly outnumber active targets
-- **THEN** ordinary instructions list only unarchived candidates and conflicts, with full evidence available for owner inspection
-
 ### Requirement: Governance qualification uses ordered proof gates
 
-Qualification SHALL follow four distinct gates: actual changed generated-kernel/three-action/journey renders for explicit owner review; then authorized affected deterministic/native SDK fixtures; then separately authorized frozen targeted live correctness with actual owner chronological evidence review; then one independently authorized B-only observation using the frozen original five prompts/model/runtime/fixtures/runner. Broader behavioral testing SHALL require a concrete acceptance dependency or systemic targeted failure. Source renders, protocol preparation and plan approval SHALL grant no fixture/host/model dispatch, acceptance, activation or publication. No automatic retries/result-driven substitutions or historical A rerun SHALL occur.
+An affected Governance change SHALL first present actual materially changed generated-kernel/action/journey renders for required explicit owner review, then complete authorized affected deterministic/native SDK qualification. Separately authorized frozen targeted live correctness with actual owner chronological evidence review SHALL be required when a behavioral claim requires actual interaction. The independently authorized B-only observation using the frozen original five prompts/model/runtime/fixtures/runner SHALL remain mandatory when the original comparative/default-promotion decision is made or remains an actual acceptance dependency; later bounded maintenance SHALL not automatically repeat it when that decision is not implicated. Actual agent continuation or behavioral recovery SHALL require authorized actual interaction and qualified chronological native evidence; command exit status or no-model synthetic output alone SHALL not substantiate that claim. Broader behavioral testing SHALL require a concrete acceptance dependency or systemic targeted failure. Source renders, protocol preparation and plan approval SHALL grant no fixture/host/model dispatch, acceptance, activation or publication. No automatic retries/result-driven substitutions or historical A rerun SHALL occur.
 
 Manual/automatic paths SHALL preserve canonical effective instruction meaning and enumerate truthful transport differences, not normalize away missing safeguards. Actual first/later request contents, delivered native identities, preparation/projection receipts and semantic results SHALL be observed separately; hooks SHALL NOT count as injections. Original prompts/failed evidence SHALL remain immutable; ordinary clarification successor oracles SHALL be separate. Aggregate live numeric limits SHALL be approved before dispatch and cover seeds/replies/partial/recovery attempts without budget reset. Full visible/native/tool/request-context evidence SHALL remain source-scoped and distinct from previews/provider acceptance. Task correctness SHALL precede an efficiency-success claim; all native token/cache/cost/time/request/tool/recovery measures and comparison limits SHALL remain truthful.
 
@@ -373,7 +311,7 @@ Manual/automatic paths SHALL preserve canonical effective instruction meaning an
 
 #### Scenario: Owner inspects live journey fidelity
 - **WHEN** the separately approved targeted schedule yields actual results
-- **THEN** the owner reviews chronological prompts/responses/tool pairs/native receipts and separate private context before B measurement, without inferring HA
+- **THEN** the owner reviews chronological prompts/responses/tool pairs/native receipts and separate private context before any applicable B measurement, without inferring HA
 
 #### Scenario: Comparative evaluation waits for transcript review
 - **WHEN** required targeted correctness, owner behavioral review or separate B authority is absent
@@ -382,6 +320,18 @@ Manual/automatic paths SHALL preserve canonical effective instruction meaning an
 #### Scenario: Owner rendered review precedes fixtures
 - **WHEN** changed kernel, three action renders and lifetime/question/steering/failure journey are captured
 - **THEN** explicit actual owner review precedes affected fixture qualification and renders are not relabeled host or behavioral proof
+
+#### Scenario: Bounded maintenance correction
+- **WHEN** a maintenance repair modifies existing Governance and its decision does not depend on the earlier five-prompt default-promotion comparison
+- **THEN** actual changed-render review, affected deterministic/native proof and specifically necessary live correctness remain required, without automatically repeating the earlier B-only comparison
+
+#### Scenario: Historical comparative decision remains applicable
+- **WHEN** a reviewed decision still depends on the original B-only comparative protocol
+- **THEN** its separately authorized frozen protocol and prerequisite correctness and owner evidence review remain mandatory
+
+#### Scenario: Agent continuation is claimed
+- **WHEN** actual agent continuation or behavioral recovery is part of a proof claim
+- **THEN** authorized actual interaction and qualified chronological native evidence are required, or the claim remains unresolved; command status or no-model output is insufficient
 
 ### Requirement: Dynamic rule omission requires matching actual loaded context
 
@@ -408,3 +358,80 @@ A known loaded-A/current-source-B mismatch SHALL refuse or require qualified rec
 #### Scenario: Unresolved assessment or manual recovery
 - **WHEN** assessment, required instruction availability or authority is unresolved
 - **THEN** dependent work stops while existing bounded current-source recovery remains available when qualified; uncertain effects and historical authority are not replayed
+
+### Requirement: Local target evidence is available through pure on-demand observation
+
+target.catalog SHALL be available through the pure read-only utility actions facts --fact target.catalog [--json], using current facts.yaml, existing collector/validator and target-catalog presenter. It SHALL create no semantic state/determination/preparation/session append/network, select no target and grant no owner authority/readiness/lifecycle admission. Establish and all continuation actions SHALL NOT unconditionally deliver the catalog. Exact owner-named kind/identity need not retrieve the full candidate list solely to repeat identity; unclear spelling/kind/identity, material new-versus-existing or archive/source coverage MAY require on-demand evidence. Candidates and locations remain evidence, not intent. Failed/incomplete/conflicting/archived source evidence SHALL preserve existing truthful limitations and archive protections, not absence/newness or resurrection. New/existing remains derived, never stored in the frame. Archive restrictions SHALL apply to observed qualified local evidence; unobserved remote archives remain unknown, not disproved. Independent receiving-workflow source, placement, archive, permission and lifecycle admission SHALL remain required. Current native GOVERNED submission SHALL independently recollect/qualify current selected target/entry/archive/source evidence and recheck selected-target stability regardless of prior model lookup. Existing available-worktree grouping, local default placement, title/audit and source-coverage safeguards SHALL remain within the checked-out-only contract. Unchecked-out branch/ref trees SHALL NOT supply ordinary targets. Readable text SHALL support ordinary active-candidate/kind/placement discovery and concise coverage warnings, omitting archive-only/archived-conflict rows without claiming full conflict/provenance disclosure. Structured JSON SHALL retain detailed archive-only/active-archive-conflict/source provenance and coverage evidence. Material archive/conflict/source-audit decisions SHALL use the structured output; collection and presentation SHALL reuse existing owners without a new index or catalog platform.
+
+#### Scenario: Similar names across kinds
+- **WHEN** one reference could identify a roadmap and change
+- **THEN** the ordinary procedure retrieves pure target evidence and asks the owner without branch-based tie breaking
+
+#### Scenario: Branch differs from owner target
+- **WHEN** the owner names roadmap while branch suggests change foo
+- **THEN** foo remains candidate evidence and cannot override owner target
+
+#### Scenario: New and existing all target kinds
+- **WHEN** qualified inspected sources establish presence or absence of selected roadmap/change/improvement
+- **THEN** the agent derives existence for compatible entry and does not persist it
+
+#### Scenario: Branch-only target is not locally available
+- **WHEN** selected identity exists only on an unchecked-out relevant branch
+- **THEN** local inventory omits it, reports the local-only limit and does not claim global absence or authorize duplicate creation
+
+#### Scenario: Incomplete or archived coverage
+- **WHEN** a relevant source is failed/uninspected or archive identity conflicts
+- **THEN** absence is not asserted; the limitation is resolved narrowly or acquisition stops
+
+#### Scenario: Exact owner-named target
+- **WHEN** authentic owner direction identifies exact target kind and identity with no material discovery ambiguity
+- **THEN** Establish/selected Continue need not retrieve or display the complete catalog solely to repeat that identity, while submitted GOVERNED still performs current native qualification before success
+
+#### Scenario: Pure target lookup
+- **WHEN** actions facts --fact target.catalog is invoked with or without --json
+- **THEN** existing collector/validator/presenter returns repository evidence and coverage limitations without state/preparation/session append/network or authority
+
+#### Scenario: New versus existing needs evidence
+- **WHEN** owner intent names a target whose new/existing status materially affects its interpretation
+- **THEN** the model retrieves target evidence or asks the owner, while complete GOVERNED submission independently validates current existence/entry evidence
+
+#### Scenario: Prior lookup does not qualify submission
+- **WHEN** target evidence was looked up earlier and a GOVERNED determination is submitted
+- **THEN** native validation recollects current evidence and selected-target stability instead of treating lookup as authority or a preparation token
+
+#### Scenario: Readable discovery and structured audit have distinct responsibilities
+- **WHEN** target.catalog contains ordinary active candidates, archive-only or archived-conflict rows and detailed source coverage
+- **THEN** readable output supplies ordinary candidate discovery and concise warnings without promising every archive/conflict/provenance detail
+- **AND** JSON retains detailed archive/conflict/source evidence and limitations for decisions materially depending on those facts
+- **AND** either form remains pure evidence with no state, owner authority or admission
+
+### Requirement: Target acquisition is concise and checkout-aware
+
+Acquisition SHALL group unarchived targets by kind, deduplicate by kind/identity and inspect canonical markers in present qualified same-repository worktrees only, without unchecked-out ref enumeration, fetching or worktree mutation. Audit-only descriptive titles SHALL come from the same revision as the marker, with identity-only fallback and no generated summaries or mandatory metadata. Ordinary output SHALL omit titles, all archived rows including archived conflict rows, repeated conflict instructions and successful per-source coverage tables. Bug/feature grouping SHALL follow canonical packet paths. Own-branch labels SHALL appear only with inspected default-branch absence and own-branch presence; missing default evidence SHALL be a limitation, not assumed absence. Archive evidence SHALL remain available for narrow named-target qualification; active/archive conflicts SHALL remain explicit in structured audit and named-target qualification and SHALL NOT silently resurrect an archived target. Failed scans SHALL preserve limitations and SHALL NOT establish absence.
+
+#### Scenario: Target exists only on an unchecked-out fetched branch
+- **WHEN** a canonical marker exists only in an already-fetched remote-tracking tree without a present checkout
+- **THEN** local acquisition does not list it and makes no global absence, creation or checkout-authority claim
+
+#### Scenario: Stale branch contains an archived identity
+- **WHEN** active branch evidence conflicts with archive evidence
+- **THEN** the audit preserves the conflict, archived effective-status rows stay out of the list, and narrow qualification preserves the archive restriction rather than treating the identity as new
+
+#### Scenario: Ordinary acquisition contains many archives
+- **WHEN** repository archive markers greatly outnumber active targets
+- **THEN** ordinary instructions list only unarchived candidates and conflicts, with full evidence available for owner inspection
+
+### Requirement: Named checked-out target qualification avoids unrelated inventory
+A complete exact owner-named GOVERNED target submission SHALL obtain current selected local target, archive, entry, source and placement evidence and required consistency rechecks without constructing an unrelated full target catalog or enumerating unchecked-out refs. Per-invocation immutable observations SHALL be shared while their dependencies remain applicable; mutable consequential facts SHALL still be rechecked. Ordinary compatible continuation SHALL retain its cheap core and require no GitHub, full catalog, unsolicited OpenSpec readiness or extra owner prompt. Discovery ambiguity SHALL use pure on-demand local evidence or owner clarification, never an authority shortcut.
+
+#### Scenario: Existing named local target
+- **WHEN** a sufficiently authorized submission names an exact checked-out target
+- **THEN** only necessary local source/placement observations and rechecks are collected with unchanged native/source/entry restrictions
+
+#### Scenario: Ordinary compatible continuation
+- **WHEN** current bound mode/frame remains applicable
+- **THEN** one applicable invocation uses the cheap core with zero creation-scan calls and no full inventory
+
+#### Scenario: Selected evidence changes
+- **WHEN** a selected source or placement changes before success
+- **THEN** validation refuses stale evidence regardless of any performance saving

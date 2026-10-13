@@ -49,6 +49,10 @@ export function establishmentInputError(code, option = null, value = null) {
   const fix = `Correct the rejected input${option ? ' for ' + option : ''}. Accepted modes: ${modes} (case-insensitive). Example only, not permission: ./osgk governance.confirm-frame establish --mode "read-only". See ./osgk governance.confirm-frame establish --help. Only a result positively proving pre-serving input rejection permits a corrected submission with sufficient current permission; do not replay uncertain effects or consume a question again. Narrow diagnostic inspection may continue while dependent work stays stopped.`;
   return Object.assign(new Error(code + detail), {code, fix, inputRejectedBeforeServing: true});
 }
+function actionSyntaxError(code) {
+  const fix = 'Correct the rejected operation or option. See ./osgk governance.confirm-frame --help for supported operations and ./osgk governance.confirm-frame establish --help for establishment options. Only a result positively proving pre-serving input rejection permits a corrected submission with sufficient current permission; do not replay uncertain effects.';
+  return Object.assign(new Error(code), {code, fix, inputRejectedBeforeServing: true});
+}
 export async function dispatchAction(argv,registry,handlers,root=process.cwd()) {
   const [id,...supplied]=argv;
   if(!registry.has(id))throw Object.assign(new Error('unknown-agent-action'),{code:'unknown-agent-action'});
@@ -57,14 +61,14 @@ export async function dispatchAction(argv,registry,handlers,root=process.cwd()) 
   const {loadAction}=await import('./action.mjs');const {action}=await loadAction(root,id);
   const operations=action.command.operations,op=args[0];
   if(['help','--help'].includes(op))return {renderedAgent:`Usage: ./osgk ${id} [operation] [options]\nOperations: ${Object.keys(operations).join(', ')}\nInspection: ./osgk actions catalog --json\n`};
-  if(!Object.hasOwn(operations,op))throw Object.assign(new Error('unsupported-agent-action-operation'),{code:['reset','snapshot','verify-snapshot','decide'].includes(op)?'obsolete-confirm-frame-operation':'unsupported-agent-action-operation'});
+  if(!Object.hasOwn(operations,op))throw actionSyntaxError(['reset','snapshot','verify-snapshot','decide'].includes(op)?'obsolete-confirm-frame-operation':'unsupported-agent-action-operation');
   if(args.includes('--help'))return {renderedAgent:`Usage: ./osgk ${id} ${op}${operations[op].options.map(x=>` [${x} <value>]`).join('')} [--json]\n${op === 'establish' ? 'Accepted modes: governed, operate, direct, read-only (case-insensitive). GOVERNED requires --target, --entry and --provenance; other modes reject frame flags.\n' : ''}`};
   const seen=new Set();
   for(let i=1;i<args.length;i++) {
-    const flag=args[i];if(seen.has(flag))throw op==='establish' ? establishmentInputError('establishment-option-duplicate',flag) : Object.assign(new Error('duplicate-agent-action-option'),{code:'duplicate-agent-action-option'});seen.add(flag);
+    const flag=args[i];if(seen.has(flag))throw op==='establish' ? establishmentInputError('establishment-option-duplicate',flag) : actionSyntaxError('duplicate-agent-action-option');seen.add(flag);
     if(flag==='--json')continue;
-    if(!operations[op].options.includes(flag))throw op==='establish' ? establishmentInputError('establishment-option-unknown', flag) : Object.assign(new Error('unknown-or-invalid-agent-action-option'),{code:'unknown-or-invalid-agent-action-option'});
-    if(!args[i+1]||args[i+1].startsWith('--'))throw op==='establish' ? establishmentInputError('establishment-option-value-required',flag) : Object.assign(new Error('unknown-or-invalid-agent-action-option'),{code:'unknown-or-invalid-agent-action-option'});
+    if(!operations[op].options.includes(flag))throw op==='establish' ? establishmentInputError('establishment-option-unknown', flag) : actionSyntaxError('unknown-or-invalid-agent-action-option');
+    if(!args[i+1]||args[i+1].startsWith('--'))throw op==='establish' ? establishmentInputError('establishment-option-value-required',flag) : actionSyntaxError('unknown-or-invalid-agent-action-option');
     i++;
   }
   if(!handlers.has(id))throw Error('agent-action-handler-missing');return handlers.get(id)(args);
@@ -101,7 +105,7 @@ export async function writeActionCliFailure(error,root,id,stream=process.stderr)
   else {
     // A parser refusal has no invocation to carry its native correlation.
     // Preserve that distinction without recording a semantic result or effect.
-    if (error.inputRejectedBeforeServing === true && !error.invocation && !error.effects) {
+    if (confirmationAttempt && error.inputRejectedBeforeServing === true && !error.invocation && !error.effects) {
       const {nativeContext} = await import('./session.mjs');
       const native = await nativeContext(root);
       if (native.verified && native.toolCallId) {
