@@ -1250,3 +1250,10 @@ A supported native Codex or Pi initiation that is not using the Paseo-hosted tra
 #### Scenario: Native route remains independent of Paseo provisioning
 - **WHEN** a supported native Codex or Pi Change Initiate route is qualified without Paseo as the hosting transition
 - **THEN** it retains its existing adapter and is not forced through Paseo merely because the Paseo-specific Change Initiate transition exists
+
+### Requirement: New change admission consumes the shared duplication prerequisite
+Change Initiate SHALL apply New governed target creation requires fresh GitHub duplicate evidence before the new identity's first branch/worktree or scaffold effect. It SHALL keep bootstrap runtime/name admission and owner protected-planning approval separate; an existing incomplete change SHALL not require a creation scan solely to continue planning.
+
+#### Scenario: New change reaches creation boundary
+- **WHEN** exact identity and planning authority are resolved before new branch/worktree provisioning or scaffold
+- **THEN** the shared duplicate prerequisite is qualified first and failed remote coverage prevents creation

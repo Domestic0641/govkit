@@ -1104,3 +1104,18 @@ remains dirty at `.pi/settings.json` with an unrelated functional Pi package
 setting change. No archive transaction, accepted-spec sync, roadmap effect,
 merge, push, remote deletion or cleanup was performed. Preserve this exact
 partial state for Change Complete recovery.
+
+## Change Complete archive transaction
+
+Owner HA1 and HA2 acceptance and completion Direction are recorded above.
+OpenSpec 1.8.0 archived this change as
+`2026-10-13-improve-governance-confirmation-performance-and-errors` with
+`specsUpdated: true`, seven accepted-spec owners and 11 added, 4 modified,
+4 removed requirement operations. The transaction returned no warnings.
+Only the archive-produced trailing empty line in each synchronized spec was
+normalized for `git diff --check`; no requirement wording was changed by that
+formatting correction. No roadmap effect applies to this standalone change.
+The primary `main` worktree's `.pi/settings.json` remained at hash
+`920cddf76df651f0c494d758c5f7c3117de6e2a4` through this transaction;
+no stash or extension-setting change was made. Integration and publication
+results must be verified separately after this record's checkpoint.
