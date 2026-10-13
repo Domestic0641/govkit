@@ -102,13 +102,38 @@ private-repository visibility.
 
 ## Automated Evidence 5 — supported Windows behavior and speed
 
-Not performed. No current host-specific relay offer was available in the named
-session/handoff material. Local Paseo help was inspected without connecting,
-enumerating private sessions or dispatching agents. The reviewed
+Windows verification remains unfinished. On 2026-10-13, the owner explicitly
+authorized searching older sessions and printing the previous laptop/RDP offers.
+Both complete offers were recovered from archived Codex session
+`01a13108-8f7e-75d1-a884-bdde4ff98ca2`; later inspection session
+`01a13148-cff8-7626-894a-97f858875379` corroborated their host labels. The
+pairing payloads are not retained here. Read-only provider queries returned
+success from both destinations; laptop Pi was available and RDP providers were
+reported as loading. Connectivity alone does not attest actual loaded source.
+
+The owner then approved one RDP-only run capped at 45 minutes: a dedicated
+Paseo terminal, no model calls, transfer of baseline `168866f4` and candidate
+`a7a05684` into `%TEMP%\osgk-governance-a7a05684`, source/tool checks, mechanics
+checks and same-host timing, sanitized evidence and cleanup. Installation,
+settings changes or additional permission requirements were explicit stops.
+
+The first host operation used the recovered RDP offer with the installed Paseo
+CLI: `terminal create --cwd C:\Windows --name osgk-governance-a7a05684 --json`.
+It exited 1 with `TERMINAL_CREATE_FAILED` and `Cannot launch conpty`.
+Read-only follow-up `plugin ls --json` and `terminal ls --json` both exited zero
+and returned empty lists. No configured plugin fallback or created terminal
+was observed. The run stopped at the authorized boundary without retrying the
+same failing launch, repairing the host, installing a plugin, or dispatching a
+model. No candidate transfer, temporary test-directory creation, mechanics
+test or timing observation occurred; no successful cleanup effect was needed.
+
+Result: host connectivity supported, approved terminal route contradicted by
+actual launch failure, candidate Windows behavior/speed inconclusive. Tasks
+1.3 and 6.1–6.3 remain open. The laptop would be a separately authorized route
+for laptop-specific mechanics and same-host observations; it cannot establish
+original RDP latency/cancellation claims. The reviewed
 [host sequence](support/advisory-realization.md#host-verification-sequence)
-requires a fresh offer and bounded host/session/model/transfer/evidence authority.
-Pairing alone is not dispatch permission. Tasks 6.1–6.3 and actual-agent task 1.3
-remain open; Linux and no-model SDK fixtures cannot replace this proof.
+continues to govern any later host run.
 
 ## Automated Evidence 6 — checks and distribution
 
@@ -173,11 +198,11 @@ render artifacts and this evidence. It is a partial delivery checkpoint for
 later exact host transfer, not completion or Change Review readiness. No push
 is authorized. The approved plan, review records and accepted specs are excluded.
 
-The remaining decision is a current Windows host offer and the bounded sequence
-in support / Host verification sequence steps 1–3. Source coordination stays on
-the VPS; later host work must qualify frozen source, loaded extension and session,
-then actual behavior before same-host timing. Change Review, Human Acceptance and
-archive remain pending.
+The remaining host decision follows the failed approved RDP terminal launch:
+authorize a bounded laptop run, or restore/provide an approved RDP execution
+route. Source coordination stays on the VPS. Actual loaded extension/session
+binding and actual-agent behavior proof remain required. Change Review, Human
+Acceptance and archive remain pending.
 
 Evidence reconciliation on continuation replaced stale “approval pending” and
 “unrun” claims with observed results and retained separate Windows limitations.
@@ -192,3 +217,11 @@ conversation outside Pi; review baseline and immutable parent `168866f4`.
 Selected action: first local working commit, `execute: fix governance mechanics and qualify local evidence`.
 No prior Execute working commit exists. The reviewed parent remains unchanged;
 the candidate tree consists of the exact staged paths inspected for this run.
+
+RDP-run record successor: the previous Execute checkpoint `a7a05684` was relied
+on as the exact approved transfer candidate and is preserved. This new authorized
+run changes only this execution evidence, using `execute: record blocked RDP verification`.
+The original reviewed baseline remains `168866f4`. Same-context rewrite for this
+record and the owner handoff leads with the observed launch failure, retains
+exact command/error identifiers, separates connectivity from execution proof,
+and records no host repair or fabricated successful test. No task state changes.
