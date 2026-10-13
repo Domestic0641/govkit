@@ -58,7 +58,7 @@ Fresh Linux Codex discovery passed. Fresh Linux Pi runtime selection passed, but
 
 ## Human Acceptance 1
 
-Pending explicit owner acceptance after stable Stage 2. The owner must assess the A5 manual-only legacy coverage, D1 Codex discovery-only boundary, A2/A3 waived GitHub prerequisites, Linux retained partial-delivery provenance and review-handoff-only lifecycle result.
+**Accepted.** After stable Stage 2 and an explanation of the limitations, the owner said “Approve and complete.” This accepts the source 1.14.1 result with A5 manual-only legacy coverage, D1 Codex discovery-only qualification, A2/A3 waived-not-passed GitHub prerequisites, Linux reused partial-delivery provenance and review-handoff-only smoke results. It separately authorizes completion subject to its own guards; no excluded capability or additional proof is inferred.
 
 ## Writing reconciliation
 
@@ -446,3 +446,16 @@ Writing reconciliation: targets were the current-status summaries (reviewers), S
 Checkpoint decision: human Stage 2 continuation of the existing Execute/Review run; predecessor `9f5981f0` is substantively reviewed and remotely published, so preserve it. Source mutation owner Execute; retain prefix/message `execute: record manual legacy runtime proof`. Select one local terminal record successor, exact findings/evidence paths only, no amendment or push. Run identifier: local Stage 2 receipt at `9f5981f0`; expected final tree changes only those two records. Excluded `.pi/git/` remains untouched. Delivery/candidate/reviewed-plan identities remain immutable.
 
 Stage 2 validation results: `./osgk runtime exec -- validate --specs --strict --json` passed 23/23; `./osgk runtime exec -- validate adopt-qualified-openspec-upgrade --strict --json` passed 1/1 with no issues. Record diff readback and `git diff --check` passed; the new findings-to-evidence anchor exists. No implementation, plan, task or host change occurred.
+
+
+## Human Acceptance recorded; completion stopped before archive
+
+Owner direction: “Approve and complete,” following the explicit Human Acceptance request and clarification that acceptance is not obligatory. Human Acceptance 1 is accepted; Automated Evidence 1–4 retain their Stage 2 terminal results and exact limitations. Accepted review checkpoint A is `8e48b4ec57c58245694df7605bf007a01ad5a143`; the acceptance record successor remains on the same governed lineage. No further proof session, production correction or limit expansion is granted.
+
+Completion admission inspected the canonical default worktree `/home/ubuntu/Dev/openspec-governance-kit`. Its local `main` is `1216d1f1087189a214750c3b7b55d305082ace31`, with an unrelated tracked modification to `.pi/settings.json` (19 changed lines). Published `main`, independently observed through `git ls-remote origin refs/heads/main`, is `cb743d87f3a42085f8f908b8c24af0bce409cc65`, matching `origin/main`. `git rev-list --left-right --count main...origin/main` reports 2 local-only and 20 remote-only commits; merge base is `e8627ea1110561ec4fc35419be7aa3123b3a532f`. The local-only commits add then revert Windows-host AGENTS text. These unrelated commits and settings edits are not this change's completion effects. No stash, reset, checkout, default-branch merge, ref movement or overwrite was attempted.
+
+Read-only effective GitHub policy reports `direct-eligible`, merge commits compatible, no active rules and default `main` unprotected; `deleteBranchOnMerge` is true. Repository publication policy remains balanced. These facts do not resolve the dirty/divergent local target or authorize inclusion of unrelated local history. Completion has no qualified clean local T or safe default-update route yet; therefore the completion authority gate stops **before archive**. No C or M exists. The active change, accepted specs and D2 Purpose remain unchanged. No remote write, branch deletion, workspace cleanup or Windows action occurred. The Paseo workspace is retained.
+
+Fresh exact-version preflight passed ready/healthy at 1.14.1 before this acceptance-record mutation. Strict accepted-spec/change validation and record diff checks are repeated for the successor. Checkpoint action: preserve relied-upon `8e48b4ec`, create one local linked record successor with inherited Execute prefix/message `execute: record manual legacy runtime proof`; only findings/evidence paths, no amendment or push. This durable acceptance/recovery record is required before default-state resolution. Completion may resume after the owner safely resolves or separately authorizes an exact treatment of the default worktree's dirty settings and divergent local history; do not request Human Acceptance again.
+
+Writing reconciliation: acceptance status, concrete pre-archive blocker and owner handoff were rewritten from tentative completion narration to result-first text. Acceptance, scope limits, exact refs, unrelated-state ownership and no-effect stop are retained. No ambiguity is resolved by inventing a default-branch repair or waiver.
