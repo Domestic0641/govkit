@@ -83,7 +83,7 @@ mock.method(fs,'readdirSync',function(path,...args) {
 });
 syncBuiltinESMExports();
 after(()=>{mock.restoreAll();syncBuiltinESMExports();});
-const {registerActionBash}=await createJiti(import.meta.url).import(join(fixture,'.openspec-kit/pi/package/extensions/index.ts'));
+const {registerActionBash,confirmationFailureDetails}=await createJiti(import.meta.url).import(join(fixture,'.openspec-kit/pi/package/extensions/index.ts'));
 const {SessionManager,SettingsManager,createBashTool,getAgentDir}=await import(pathToFileURL(join(piRoot,'dist/index.js')).href);
 const loadedSystemPrompt=await readFile(join(fixture,'AGENTS.md'),'utf8');
 let serial=0;
@@ -488,18 +488,24 @@ test('replacement startup reuses verified persisted matching session',async()=>{
  assert.equal(observed.record.result.state.frame.target.identity,'confirm-governed-frame');
 });
 
-test('selected target recheck captures success and refusal without recollecting catalog',async()=>{
+test('selected target recheck binds marker bytes without catalog or title collection',async()=>{
  const {runConfirmFrame}=await import('../.openspec-kit/config/agent-actions/governance/command.mjs');
- const baseline=await targetCatalog(fixture);let collected=0;
- const options={native:{verified:false,reason:'Target recheck fixture'},collectors:{'target.catalog':async()=>{collected++;return baseline;}}};
+ const target=semantic('governed').frame.target;
+ const baseline=await selectedTargetEvidence(fixture,target);let collected=0;
+ const options={native:{verified:false,reason:'Target recheck fixture'},collectors:{
+  'target.catalog':()=>assert.fail('Exact establishment must not collect a catalog'),
+  'target.selected':async()=>++collected===1?baseline:selectedTargetEvidence(fixture,target),
+ }};
  const passed=await runConfirmFrame(['establish'],fixture,async()=>semantic('governed'),options);
- const check=passed.invocation.rechecks.find(r=>r.definition==='target.catalog');
- assert.equal(collected,1);assert.equal(check.before,check.after);assert.ok(check.reason&&check.beforeObservedAt&&check.afterObservedAt);
+ const check=passed.invocation.rechecks.find(r=>r.definition==='target.selected');
+ assert.equal(collected,2);assert.equal(check.before,check.after);
+ assert.ok(check.reason&&check.beforeObservedAt&&check.afterObservedAt);
+ assert.ok(!passed.invocation.facts.some(f=>f.definition==='target.catalog'));
  const marker=join(fixture,'openspec/changes/confirm-governed-frame/.openspec.yaml'),source=await readFile(marker,'utf8');
  try {
-  await rm(marker);
+  await writeFile(marker,source+'# changed at same path\n');collected=0;
   await assert.rejects(runConfirmFrame(['establish'],fixture,async()=>semantic('governed'),options),error=>{
-   const refused=error.invocation.rechecks.find(r=>r.definition==='target.catalog');
+   const refused=error.invocation.rechecks.find(r=>r.definition==='target.selected');
    return error.code==='selected-target-source-changed'&&error.invocation.action===null&&refused.before!==refused.after&&Boolean(refused.reason);
   });
  }finally {await writeFile(marker,source);}
@@ -522,43 +528,43 @@ test('confirmation entry and literal procedure have one owner with no retired-an
 });
 
 
-test('concise catalog discovers fetched targets, pins titles, deduplicates and preserves archive/coverage safety',async()=>{
+test('local catalog omits unchecked-out refs and leaves their archive evidence unknown',async()=>{
  const repo=await realpath(await mkdtemp(join(tmpdir(),'cgf-target-list-')));
  const git=(...args)=>execFileSync('git',args,{cwd:repo,encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
  const file=async(path,text)=>{await mkdir(dirname(join(repo,path)),{recursive:true});await writeFile(join(repo,path),text);};
  try {
   git('init','-b','main');git('config','user.name','Fixture');git('config','user.email','fixture@example.invalid');
-  await file('openspec/changes/fetched/.openspec.yaml','schema: spec-driven\n');
-  await file('openspec/changes/fetched/proposal.md','# Fetched <title> | safe\n');
-  await file('openspec/changes/remote-only/.openspec.yaml','schema: spec-driven\n');
-  await file('openspec/changes/remote-only/proposal.md','# Remote-only title\n');
+  await file('openspec/changes/ref-only/.openspec.yaml','schema: spec-driven\n');
+  await file('openspec/changes/archive/2026-10-01-hidden/.openspec.yaml','schema: spec-driven\n');
   await file('roadmaps/strategy/roadmap.md','# Strategy title\n');
-  git('add','.');git('commit','-m','branch markers');
-  const before=git('rev-parse','HEAD');git('update-ref','refs/remotes/example/topic',before);git('symbolic-ref','refs/remotes/origin/HEAD','refs/remotes/origin/main');git('branch','change/remote-only',before);git('branch','duplicate',before);
-  await rm(join(repo,'openspec/changes/fetched'),{recursive:true});
-  await rm(join(repo,'openspec/changes/remote-only'),{recursive:true});
-  await file('openspec/changes/archive/2026-10-01-fetched/.openspec.yaml','schema: spec-driven\n');
-  await file('openspec/changes/archive/2026-10-01-archive-only/.openspec.yaml','schema: spec-driven\n');
-  git('add','-A');git('commit','-m','archive');
-  const catalog=await targetCatalog(repo),row=catalog.candidates.find(row=>row.identity==='fetched');
-  assert.equal(catalog.candidates.filter(row=>row.identity==='fetched').length,1);
-  assert.equal(row.conflict,true);assert(row.sources.some(source=>source.source==='refs/remotes/example/topic'&&source.title==='Fetched <title> | safe'&&source.sourceCommit===before));
-  const rendered=factPresenters['target-catalog'](catalog);
-  assert(!rendered.includes('archive-only'));assert(!rendered.includes('ACTIVE/ARCHIVE CONFLICT'));assert(!rendered.includes('Strategy title'));assert(rendered.includes('remote-only [change/remote-only]'));assert(rendered.includes('improvement proposals'));assert(!rendered.includes('<title>'));assert(!rendered.includes('- fetched'));
-  assert.throws(()=>qualifyTarget({kind:'change',identity:'fetched'},catalog,'osgk-change-initiate'),{code:'archived-target-requires-owning-route'});
-  assert((await selectedTargetEvidence(repo,{kind:'change',identity:'fetched'})).active.some(source=>source.source==='refs/remotes/example/topic'));
-  await file('improvements/features/local/improvement.md','# Local title\n');
-  await symlink(process.platform==='win32'?join(repo,'improvements/features/local'):'missing',join(repo,'improvements/features/unsafe'),dependencyLinkType);
-  const incomplete=await targetCatalog(repo);assert.equal(incomplete.coverage.complete,false);
-  assert.throws(()=>qualifyTarget({kind:'change',identity:'unknown'},incomplete,'osgk-change-initiate'),{code:'target-source-coverage-incomplete'});
+  git('add','.');git('commit','-m','ref markers');
+  const before=git('rev-parse','HEAD');git('update-ref','refs/remotes/example/topic',before);
+  git('symbolic-ref','refs/remotes/origin/HEAD','refs/remotes/origin/main');git('branch','change/ref-only',before);
+  await rm(join(repo,'openspec/changes'),{recursive:true});
+  git('add','-A');git('commit','-m','remove local markers');
+  await file('openspec/changes/hidden/.openspec.yaml','schema: spec-driven\n');
+  await file('openspec/changes/hidden/proposal.md','# Local <title> | safe\n');
+  const catalog=await targetCatalog(repo);
+  assert.ok(!catalog.candidates.some(row=>row.identity==='ref-only'));
+  const row=catalog.candidates.find(row=>row.identity==='hidden');
+  assert.equal(row.conflict,false);assert.equal(row.onDefaultBranch,true);
+  assert.equal(row.title,'Local <title> | safe');assert.equal(row.sources.length,1);
+  const evidence=await selectedTargetEvidence(repo,{kind:'change',identity:'hidden'});
+  assert.equal(evidence.existing,true);assert.equal(evidence.archived,false);assert.equal(evidence.localOnly,true);
+  assert.ok(evidence.active.every(source=>source.worktreeRoot===repo&&/^[a-f0-9]{64}$/.test(source.markerSha256)));
+  assert.ok(!catalog.coverage.sources.some(source=>source.source.startsWith('refs/')));
+  const rendered=factPresenters['target-catalog'](catalog);assert.ok(rendered.includes('unseen archives are unknown'));
+  assert.ok(!rendered.includes('ref-only'));
+  await file('openspec/changes/archive/2026-10-01-hidden/.openspec.yaml','schema: spec-driven\n');
+  const conflict=await targetCatalog(repo);
+  assert.throws(()=>qualifyTarget({kind:'change',identity:'hidden'},conflict,'osgk-change-initiate'),{code:'archived-target-requires-owning-route'});
  } finally {await rm(repo,{recursive:true,force:true});}
 });
-
 
 test('identifier display separates packet classes and distinguishes confirmed default from actual or unknown placement',()=>{
  const base={status:'active',sources:[]};
  const value={candidates:[{...base,kind:'change',identity:'in-main',onDefaultBranch:true,ownBranchExists:true,ownBranch:'change/in-main'},
- {...base,kind:'change',identity:'own-only',onDefaultBranch:false,ownBranchExists:true,ownBranch:'change/own-only',sources:[{source:'refs/heads/change/own-only',status:'branch-only',path:'openspec/changes/own-only/.openspec.yaml'}]},
+ {...base,kind:'change',identity:'own-only',onDefaultBranch:false,ownBranchExists:true,ownBranch:'change/own-only',sources:[{source:'worktree:/own',worktreeRoot:'/own',observedBranch:'change/own-only',status:'active',path:'openspec/changes/own-only/.openspec.yaml'}]},
  {...base,kind:'improvement',identity:'bug',path:'improvements/bugs/bug/improvement.md',title:'Not printed',conflict:true},
  {...base,kind:'improvement',identity:'feature',path:'improvements/features/feature/improvement.md'},
  {...base,kind:'change',identity:'archived',status:'archived',conflict:true}],coverage:{complete:true,sources:[]},defaultInspected:true};
@@ -890,7 +896,7 @@ test('local catalog includes other worktree uncommitted markers, provenance, arc
   assert.equal(catalog.candidates.filter(row=>row.identity==='base').length,1);
   const text=factPresenters['target-catalog'](catalog);
   assert.ok(text.includes('new-idea [topic-without-convention]'));assert.ok(text.includes('detached-idea [detached worktree]'));
-  assert.ok(text.includes('- base\n'));assert.ok(text.includes('available worktrees'));
+  assert.ok(text.includes('- base\n'));
   assert.ok((await selectedTargetEvidence(repo,{kind:'improvement',identity:'new-idea'})).existing);
   await file(other,'improvements/archive/2026-10-01-new-idea/improvement.md','# Archived idea\n');
   assert.ok((await selectedTargetEvidence(repo,{kind:'improvement',identity:'new-idea'})).archived);
@@ -919,23 +925,20 @@ test('local catalog includes other worktree uncommitted markers, provenance, arc
 });
 
 
-test('compact target labels prefer default and evidenced own location without local-origin repetition',()=>{
- const source=(name)=>({source:name,status:'active',path:'marker'});
+test('compact target labels prefer actual local own branch and retain detached or unknown placement',()=>{
+ const source=branch=>({source:'worktree:/'+(branch??'detached'),worktreeRoot:'/worktree',observedBranch:branch,status:'active',path:'marker'});
  const row=(identity,sources,more={})=>({kind:'change',identity,status:'active',onDefaultBranch:false,sources,...more});
  const value={defaultInspected:true,coverage:{complete:true,sources:[]},candidates:[
-  row('shared',[source('refs/heads/main'),source('refs/heads/topic')],{onDefaultBranch:true}),
-  row('own',[source('refs/heads/other'),source('refs/heads/change/own'),source('refs/remotes/origin/change/own')]),
-  row('fallback',[source('refs/heads/z-topic'),source('refs/heads/a-topic'),source('refs/remotes/origin/a-topic')]),
-  row('remote-only',[source('refs/remotes/origin/change/remote-only')]),
-  row('unknown',[])]};
+  row('shared',[source('main'),source('topic')],{onDefaultBranch:true}),
+  row('own',[source('other'),source('change/own')]),
+  row('fallback',[source('z-topic'),source('a-topic')]),row('detached',[source(null)]),row('unknown',[])]};
  const text=factPresenters['target-catalog'](value);
  assert.ok(text.includes('- shared\n'));assert.ok(text.includes('- own [change/own]'));
- assert.ok(!text.includes('origin/change/own'));assert.ok(!text.includes('z-topic'));
- assert.ok(text.includes('- fallback [a-topic]'));assert.ok(text.includes('- remote-only [origin/change/remote-only]'));
- assert.ok(text.includes('- unknown [placement unconfirmed]'));
+ assert.ok(!text.includes('z-topic'));assert.ok(text.includes('- fallback [a-topic]'));
+ assert.ok(text.includes('- detached [detached worktree]'));assert.ok(text.includes('- unknown [placement unconfirmed]'));
 });
 
-test('default presence includes fetched origin main even when local main lacks the target',async()=>{
+test('fetched origin default does not establish target presence in the available default checkout',async()=>{
  const repo=await realpath(await mkdtemp(join(tmpdir(),'cgf-default-alias-')));
  const git=(...args)=>execFileSync('git',args,{cwd:repo,encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
  try{
@@ -943,12 +946,11 @@ test('default presence includes fetched origin main even when local main lacks t
   await writeFile(join(repo,'base'),'base');git('add','.');git('commit','-m','base');const before=git('rev-parse','HEAD');
   git('switch','-c','topic');await mkdir(join(repo,'improvements/features/shared'),{recursive:true});await writeFile(join(repo,'improvements/features/shared/improvement.md'),'# Shared idea\n');git('add','.');git('commit','-m','shared');
   git('update-ref','refs/remotes/origin/main',git('rev-parse','HEAD'));git('symbolic-ref','refs/remotes/origin/HEAD','refs/remotes/origin/main');git('switch','main');assert.equal(git('rev-parse','HEAD'),before);
-  const value=await targetCatalog(repo);const row=value.candidates.find(r=>r.identity==='shared');
-  assert.equal(row.onDefaultBranch,true);assert.equal(value.defaultRefs.length,2);
-  assert.ok(factPresenters['target-catalog'](value).includes('- shared\n'));
+  const value=await targetCatalog(repo);
+  assert.ok(!value.candidates.some(r=>r.identity==='shared'));assert.equal(value.defaultInspected,true);
+  assert.equal(value.defaultRefs.length,0);
  }finally{await rm(repo,{recursive:true,force:true});}
 });
-
 
 test('single frame selectors share canonical rules and native qualification stays independent',async()=>{
  const {runConfirmFrame}=await import('../.openspec-kit/config/agent-actions/governance/command.mjs');
@@ -970,17 +972,17 @@ test('single frame selectors share canonical rules and native qualification stay
   }
  }
  assert.equal(loaded.action.actions['governance.resolve-frame'],undefined);
- const counts={catalog:0},catalog=await targetCatalog(fixture);
- const options={native:{verified:false,reason:'No-model single frame selection fixture'},collectors:{'target.catalog':async()=>{counts.catalog++;return catalog;}}};
+ const counts={catalog:0,selected:0};
+ const options={native:{verified:false,reason:'No-model single frame selection fixture'},collectors:{'target.catalog':()=>{counts.catalog++;assert.fail('unrelated catalog');},'target.selected':async()=>{counts.selected++;return selectedTargetEvidence(fixture,semantic('governed').frame.target);}}};
  const fresh=await runConfirmFrame(['retrieve'],fixture,()=>assert.fail(),options);
  assert.equal(fresh.invocation.action,'governance.establish-frame');assert.equal(counts.catalog,0);
  const h=harness();const refused=await h.call('establish');assert.ok(refused.error);assert.equal(refused.record,undefined);
  const validated=await runConfirmFrame(['establish'],fixture,async()=>semantic('governed'),options);
- assert.equal(counts.catalog,1);assert.equal(validated.invocation.action,'governance.after-validation');
- assert.ok(validated.invocation.rechecks.some(r=>r.definition==='target.catalog'&&r.before===r.after));
+ assert.equal(counts.catalog,0);assert.equal(counts.selected,2);assert.equal(validated.invocation.action,'governance.after-validation');
+ assert.ok(validated.invocation.rechecks.some(r=>r.definition==='target.selected'&&r.before===r.after));
  const invalid=semantic('governed');invalid.frame.target.identity='missing-target';
  await assert.rejects(runConfirmFrame(['establish'],fixture,async()=>invalid,options));
- assert.equal(counts.catalog,2,'each submitted target qualifies current evidence');
+ assert.equal(counts.catalog,0);assert.equal(counts.selected,3,'each submitted target qualifies selected evidence');
 });
 
 test('delivered native batches preserve identical occurrences after valid retirement',async()=>{
@@ -1455,4 +1457,109 @@ test('confirmation continuity: native ingress without admission refuses and stdo
  const env={...process.env};delete env.OSGK_PI_ACTION_CONTEXT;delete env.OSGK_PI_CONFIRMATION_TRANSPORT;
  const manual=spawnSync(process.execPath,[join(fixture,'.openspec-kit/bin/osgk.mjs'),'governance.confirm-frame'],{cwd:fixture,env,encoding:'utf8'});
  assert.equal(manual.status,0,manual.stderr);assert.match(manual.stdout,/governance.establish-frame/);
+});
+
+
+test('native verifier distinguishes loaded definition mismatch and preserves private transport cleanup',async()=>{
+ const h=harness();await h.call('establish',semantic('direct'));
+ const paths=['.openspec-kit/lib/agent-action-runtime/facts.mjs','.openspec-kit/config/agent-actions/facts.yaml'];
+ const originals=await Promise.all(paths.map(path=>readFile(join(fixture,path),'utf8')));
+ const old='current checkout and present qualified same-repository registered worktree target inventory';
+ try {
+  for(let i=0;i<paths.length;i++)await writeFile(join(fixture,paths[i]),originals[i].replace(old,old+' changed'));
+  const result=await continuityCommand(h,'./osgk governance.confirm-frame');
+  assert.ok(result.error);
+  const diagnostic=JSON.parse(result.error.message).diagnostic;
+  assert.equal(diagnostic.phase,'source');assert.equal(diagnostic.cause,'loaded-definition-mismatch');
+  assert.equal(diagnostic.attemptPresent,true);assert.equal(diagnostic.completionPresent,'unknown');
+  assert.match(result.error.message,/reload or fresh process/);
+ } finally {for(let i=0;i<paths.length;i++)await writeFile(join(fixture,paths[i]),originals[i]);}
+});
+
+test('diagnostics keep unknown presence distinct from absent and redact arbitrary causes',()=>{
+ const result=confirmationFailureDetails({phase:'secret path',cause:'private token',attemptPresent:null});
+ assert.equal(result.diagnostic.attemptPresent,'unknown');assert.equal(result.diagnostic.completionPresent,'unknown');
+ assert.equal(result.diagnostic.cause,'verification-unavailable');assert.equal(result.diagnostic.historyDurability,'unknown');
+ assert.doesNotMatch(JSON.stringify(result),/secret path|private token/);
+});
+
+test('inspection namespace help and parser refusals preserve otherwise qualified native history',async()=>{
+ const h=harness();await h.call('establish',semantic('direct'));
+ for(const command of ['./osgk actions --help','./osgk actions catalog --help','./osgk actions invalid','./osgk actions facts --fact','./osgk actions catalog --unsupported']) {
+  const result=await continuityCommand(h,command);
+  assert.equal(result.actions.length,0);
+  if(command.endsWith('--help')) {assert.ifError(result.error);assert.match(result.result.content[0].text,/Usage:/);}
+  else {assert.ok(result.error);assert.match(result.error.message,/rejected before semantic serving/);assert.match(result.error.message,/actions --help/);}
+  const next=await h.call();assert.ifError(next.error);assert.equal(next.record.action,'governance.continue-frame');
+ }
+});
+
+
+test('native interruption distinguishes seconds timeout and abort before and after a private attempt',async(t)=>{
+ if(process.platform==='win32'){t.skip('Native Linux signal cases; Windows journey remains separately qualified');return;}
+ for(const interruption of ['abort','timeout'])for(const attempted of [false,true]) {
+  const h=harness();await h.call('establish',semantic('direct'));
+  const controller=new AbortController();
+  const begin=`node --input-type=module -e "import {beginConfirmationAttempt} from './.openspec-kit/lib/agent-action-runtime/interfaces.mjs'; await beginConfirmationAttempt(process.cwd())"; printf 'attempt-ready\\n'; `;
+  const command=(attempted?begin:'')+'exec sleep 30';
+  if(interruption==='abort'&&!attempted)controller.abort();
+  const update=partial=>{if(interruption==='abort'&&attempted&&partial.content?.some(item=>item.text?.includes('attempt-ready')))controller.abort();};
+  let failure;
+  try{await h.tool.execute('interruption-'+interruption+'-'+attempted,{command,timeout:interruption==='timeout'?(attempted?2:0.05):5},controller.signal,update,h.ctx);}catch(error){failure=error;}
+  assert.ok(failure);
+  const detail=failure.osgk?.diagnostic??failure.osgkNative?.diagnostic;
+  assert.equal(detail.nativeInterruption,interruption);
+  assert.equal(detail.attemptPresent,attempted);
+  assert.equal(detail.completionPresent,false);
+  if(attempted){assert.equal(detail.cause,'completion-missing');assert.equal(detail.semanticValidated,'unknown');}
+  else assert.equal(detail.semanticValidated,false);
+ }
+});
+
+
+test('private verifier reports finite established causes without inventing completion or state',async()=>{
+ const cases=[
+  ['sessionId','other-session','session-mismatch','attempt','unknown'],
+  ['toolCallId','other-call','tool-call-mismatch','attempt','unknown'],
+  ['worktree','/other-worktree','worktree-mismatch','attempt','unknown'],
+  ['sourceIdentity','0'.repeat(64),'source-mismatch','source','unknown'],
+  ['result',null,'completion-missing','completion',false],
+  ['result','not JSON','invalid-json','completion',true],
+  ['result',JSON.stringify({schema:'wrong'}),'completion-mismatch','completion',true],
+  ['result',{oversize:true},'invalid-transport-file','completion',true],
+ ];
+ for(const [field,value,cause,phase,present]of cases){
+  const h=harness();await h.call('establish',semantic('direct'));
+  const body=`import {beginConfirmationAttempt} from './.openspec-kit/lib/agent-action-runtime/interfaces.mjs';
+import {readdir,readFile,writeFile} from 'node:fs/promises';import {join} from 'node:path';
+await beginConfirmationAttempt(process.cwd());
+const dir=join(process.env.OSGK_PI_CONFIRMATION_TRANSPORT,(await readdir(process.env.OSGK_PI_CONFIRMATION_TRANSPORT))[0]);
+const field=${JSON.stringify(field)},value=${JSON.stringify(value)};
+if(field==='result'){if(value!==null)await writeFile(join(dir,'result.json'),value.oversize?'x'.repeat(256*1024+1):value);}
+else{const path=join(dir,'attempt.json'),attempt=JSON.parse(await readFile(path,'utf8'));attempt[field]=value;await writeFile(path,JSON.stringify(attempt));}`;
+  const observed=await continuityCommand(h,"node --input-type=module <<'JS'\n"+body+"\nJS");
+  assert.ok(observed.error,cause);assert.equal(observed.actions.length,0);
+  const diagnostic=JSON.parse(observed.error.message).diagnostic;
+  assert.equal(diagnostic.cause,cause);assert.equal(diagnostic.phase,phase);
+  assert.equal(diagnostic.attemptPresent,true);assert.equal(diagnostic.completionPresent,present);
+  assert.equal(diagnostic.semanticValidated,'unknown');
+  const next=await h.call();assert.ifError(next.error);assert.equal(next.record.result.state,null);
+ }
+});
+
+
+test('selected evidence refuses a real checkout branch change between collection and validation',async()=>{
+ const {runConfirmFrame}=await import('../.openspec-kit/config/agent-actions/governance/command.mjs');
+ const git=(...args)=>execFileSync('git',args,{cwd:fixture,encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
+ const original=git('symbolic-ref','--short','HEAD');let collected=0;
+ try {
+  await assert.rejects(runConfirmFrame(['establish'],fixture,async()=>semantic('governed'),{native:{verified:false,reason:'Disposable checkout branch drift'},collectors:{
+   'target.catalog':()=>assert.fail('no full catalog'),
+   'target.selected':async()=>{
+    const evidence=await selectedTargetEvidence(fixture,semantic('governed').frame.target);
+    if(++collected===1)git('switch','-c','selected-checkout-drift');
+    return evidence;
+   },
+  }}),error=>error.code==='selected-target-source-changed'&&error.invocation.result.determination===null&&error.invocation.rechecks.some(check=>check.definition==='target.selected'&&check.before!==check.after));
+ } finally {git('switch',original);git('branch','-D','selected-checkout-drift');}
 });

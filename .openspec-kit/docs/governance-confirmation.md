@@ -238,6 +238,38 @@ Footer rendering is a separate, non-authorizing presentation utility:
 
 These utilities are not additional confirmation actions.
 
+## Find an existing target locally
+
+Use `./osgk actions facts --fact target.catalog` for concise discovery and add
+`--json` when you need the full source audit or archive conflicts. Discovery
+inspects the current checkout and present qualified same-repository registered
+worktrees, including uncommitted markers. An unchecked-out local branch or fetched
+remote ref is not an available target source. Missing registered checkouts are
+reported separately from unsafe, foreign or unreadable sources. No fetch, checkout
+or branch mutation occurs.
+
+One row represents each identity; the audit retains every observed local copy,
+marker digest, branch and archive conflict. No branch label means confirmed
+presence in the available default checkout. If that checkout is unavailable,
+default presence remains unknown. Local absence does not establish global absence
+or prove that no archive exists elsewhere. Listing supplies evidence, not target
+selection, permission or lifecycle readiness. Exact GOVERNED submission collects
+and rechecks only the named kind/identity and its local placement, without titles
+or an unrelated full catalog.
+
+## Creating a target needs a separate GitHub check
+
+Before creating a new change, improvement or roadmap identity, the agent follows
+[the shared creation procedure](../standards/governed-routing.md#check-duplication-before-creating-a-target).
+A complete observation covers the default branch, live branches and open unmerged
+PR heads, including drafts. An exact active, archived or branch/PR match stops
+creation for your reuse or disposition decision; it is not automatically checked
+out or recreated. Incomplete access or changed source revisions stop creation.
+
+A clean observation still requires the owning workflow's approval and placement
+checks. Existing checked-out targets, ordinary continuation and existing-change
+preflight do not run this scan and may continue when GitHub is unavailable.
+
 ## How OSGK uses Pi's session history
 
 Pi already has a session record containing conversation and tool activity. **OSGK writes additional, custom entries into that same Pi session history** to track its own Governance-related activity. OSGK does not maintain a separate permanent history store or accepted-state database.
@@ -386,6 +418,15 @@ Manual recovery is not a substitute for a loaded, functioning extension.
 
 ### Correcting rejected input
 
+`./osgk actions --help` and operation help show supported inspection commands
+without semantic serving or a native history append. Unsupported inspection
+operations/options and missing values report a proven refusal before dispatch,
+with the supported correction. For example, replace `actions invalid` with
+`actions --help`, then choose a listed operation under current permission.
+These inspection commands create no confirmation attempt; their harmless parser
+refusal does not reset otherwise qualified confirmation history. Source/fact
+loading failures are not parser refusals and must not carry that assurance.
+
 The qualified parser refusal must match its explicit transport marker, actual
 session/tool call/worktree and current source. Only then can the adapter preserve
 prior qualified history, return a tool error and omit an action/determination entry
@@ -407,7 +448,22 @@ On missing, stale, altered, duplicate or uncertain essential context:
 - Recover using qualified fresh instructions or actual Pi results where possible.
 - Do not fabricate binding identifiers, replay unknown effects or reinstate old permission.
 
-Safe inspection necessary to understand the failure may continue.
+Safe inspection necessary to understand the failure may continue even when
+frame-dependent implementation is paused. Do not repeatedly call confirmation
+without new evidence. The bounded diagnostic names the failing phase and cause,
+attempt/completion presence, interruption and semantic/recording facts. `unknown`
+means unestablished, never absent or safely unserved.
+
+A `loaded-definition-mismatch` means the running process's definitions disagree
+with edited source/configuration. Preserve edits, inspect the mismatch and qualify
+a reload or fresh process before fresh native confirmation. Do not reset history,
+automatically restart another agent, or treat successful unbound CLI validation as
+proof that the running Pi adapter recovered.
+
+Abort and timeout are distinct. Bash timeout is in seconds and passes to Pi
+unchanged. An interruption after an observed attempt can leave serving unresolved;
+a validated semantic result can coexist with an uncertain append or unknown disk
+durability. Neither case grants replay permission.
 
 Successful semantic validation and durable recording must remain distinct in any report.
 

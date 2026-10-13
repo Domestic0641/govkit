@@ -205,6 +205,17 @@ The review creates no phase, separate artifact, lifecycle scope, or authority.
 
 ## 8. Write and verify the approved packet
 
+- For a new canonical improvement identity, apply the shared
+  [creation duplication procedure](../../../.openspec-kit/standards/governed-routing.md#check-duplication-before-creating-a-target)
+  in the qualified owning repository before any new intake branch/worktree or
+  packet write. Existing enhancements do not acquire this creation dependency;
+  their existing exact-intake and expected-head checks remain required. Preserve
+  Kit ownership, unique bug/feature identity, intake, privacy and capture approval.
+- A GitHub-only actor obtains equivalent supported API evidence under that
+  procedure at step 11, before even preparatory Git objects/ref creation and after
+  separate remote Direction. Missing necessary connector coverage stops that
+  effect; capture approval alone still creates no remote object.
+
 - After capture approval, a qualified local actor faithfully writes the agreed
   packet. A GitHub-only advisor retains the approved proposed content without
   a GitHub write until the separate remote Direction in step 11.
@@ -259,6 +270,12 @@ The review creates no phase, separate artifact, lifecycle scope, or authority.
   active.
 
 ## 11. Use the separate Governance Kit draft-PR gate
+
+For a GitHub-only new identity, qualify the shared
+[API creation observation](../../../.openspec-kit/standards/governed-routing.md#github-only-improvement-capture-route)
+before the first preparatory Git object. Recheck retained evidence's applicable
+membership/head dependencies at this boundary. The shared remote sequence owns
+all subsequent effects; a scanner result cannot authorize them.
 
 Apply the shared [repository-selection and remote-effect rule](../../../.openspec-kit/standards/improvement-proposals.md#choose-the-repository-before-capture). After a governed-agent local checkpoint, show the exact preview and ask to push the branch, then create or update the draft pull request. For a GitHub-only external advisor, the separate preview and Direction precede every GitHub effect, including preparatory Git objects and the packet commit; use the shared GitHub-only sequence. One exact approval covers the applicable sequence if the preview does not change. Without approval, make no remote change and return `Approval required`. If the preview changes, stop and ask again. Maintainer edits, merge, packet or lifecycle mutation, misroute repair, and remote cleanup need separate approval. Exact terminal local residue may use Operations' narrow standing hygiene authority only after every producer-aware predicate and the expected-tip recheck pass. If the route or an effect fails, use the shared manual handoff and report what remains.
 

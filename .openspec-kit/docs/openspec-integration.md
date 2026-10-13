@@ -46,7 +46,11 @@ required versions. Do not install, upgrade, wrap, or rewrite a user's global
 command as an incidental workflow action.
 
 Bootstrap success qualifies only bootstrap-safe runtime, root, schema,
-template, and unused-name facts. It does not authorize a scaffold. For a
+template, and unused-local-name facts. It does not certify GitHub absence or
+authorize a scaffold. New identities separately require the
+[creation duplication procedure](../standards/governed-routing.md#check-duplication-before-creating-a-target)
+before branch/worktree/scaffold effects. Existing-target preflight remains local
+and does not invoke that scan. For a
 Paseo-hosted initiation, Change Initiate next uses the existing workspace
 helper. It creates an absent branch/worktree together from the qualified local
 default, checks out an eligible unoccupied existing branch with a comparison

@@ -159,6 +159,15 @@ with exact values:
 
 ## Authoring procedure
 
+For a new roadmap collection identity, apply the shared
+[creation duplication procedure](../../../.openspec-kit/standards/governed-routing.md#check-duplication-before-creating-a-target)
+before creating any default-derived roadmap-only branch/workspace or collection.
+Resolve the exact identity and owning repository first; provision only after
+complete applicable evidence and separate receiving-workflow authority/placement
+checks. Preserve the source session and destination qualification rules. Existing
+roadmap work does not require this scan and may continue offline; the scan grants
+no strategy or publication authority.
+
 1. Verify one owner-visible functional outcome and audience, its functional
    component results, sequence, dependencies, strategic boundaries, important
    architecture, primary real-use proof, current evidence, and active work.

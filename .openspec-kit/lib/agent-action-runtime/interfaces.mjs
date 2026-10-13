@@ -101,7 +101,7 @@ export async function writeActionCliFailure(error,root,id,stream=process.stderr)
   else {
     // A parser refusal has no invocation to carry its native correlation.
     // Preserve that distinction without recording a semantic result or effect.
-    if (error.inputRejectedBeforeServing === true && !error.invocation && !error.effects) {
+    if (confirmationAttempt && error.inputRejectedBeforeServing === true && !error.invocation && !error.effects) {
       const {nativeContext} = await import('./session.mjs');
       const native = await nativeContext(root);
       if (native.verified && native.toolCallId) {

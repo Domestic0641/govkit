@@ -4,6 +4,9 @@ import {readFile,writeFile,mkdtemp,rm,mkdir,symlink,realpath} from 'node:fs/prom
 import {execFileSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
 import {join,win32,posix} from 'node:path';
+import {collectSelectedFacts} from '../.openspec-kit/lib/agent-action-runtime/facts.mjs';
+import {targetCatalog,selectedTargetEvidence} from '../.openspec-kit/lib/agent-action-runtime/targets.mjs';
+import {parseReadableYaml} from '../.openspec-kit/lib/agent-action-runtime/yaml.mjs';
 import {containedFile} from '../.openspec-kit/lib/agent-action-runtime/action.mjs';
 import {instructionSection,instructionPresent,readInstructionSource} from '../.openspec-kit/lib/agent-action-runtime/template.mjs';
 import {ABSOLUTE_PATH_PATTERN,isAbsoluteIdentity} from '../.openspec-kit/lib/agent-action-runtime/paths.mjs';
@@ -149,4 +152,26 @@ test('both source loaders refuse directory-link escapes and preserve contained r
   await assert.rejects(containedFile(root,'.openspec-kit/escape/escaped.md'),/^Error: unsafe-action-path$/u);
   await assert.rejects(readInstructionSource(root,'.openspec-kit/escape/escaped.md'),/^Error: action-instruction-invalid:source-path$/u);
  } finally {await rm(dir,{recursive:true,force:true});}
+});
+
+
+test('Git fact extraction preserves meaningful trailing spaces in checkout paths',async(t)=>{
+ if(process.platform==='win32'){t.skip('Windows normalizes trailing-space directory components');return;}
+ const temporary=await mkdtemp(join(tmpdir(),'osgk-path-bytes-'));
+ const repo=join(temporary,'checkout with trailing space ');
+ try {
+  await mkdir(repo);
+  execFileSync('git',['init','-b','main',repo],{stdio:'ignore'});
+  await mkdir(join(repo,'openspec/changes/target-a'),{recursive:true});
+  await writeFile(join(repo,'openspec/changes/target-a/.openspec.yaml'),'schema: spec-driven\n');
+  const catalog=parseReadableYaml(await readFile('.openspec-kit/config/agent-actions/facts.yaml','utf8'));
+  const facts=await collectSelectedFacts({root:repo,ids:['repository.identity','worktree.identity'],definitions:new Map(catalog.facts.map(row=>[row.id,row]))});
+  assert.equal(facts.find(row=>row.definition==='repository.identity').value,repo);
+  assert.equal(facts.find(row=>row.definition==='worktree.identity').value,await realpath(repo));
+  const targets=await targetCatalog(repo);
+  assert.equal(targets.coverage.complete,true);
+  assert.equal(targets.candidates.find(row=>row.identity==='target-a').worktreeRoot,repo);
+  const selected=await selectedTargetEvidence(repo,{kind:'change',identity:'target-a'});
+  assert.equal(selected.active[0].worktreeRoot,repo);
+ } finally {await rm(temporary,{recursive:true,force:true});}
 });

@@ -53,10 +53,9 @@ export const factPresenters = Object.freeze({
     const placement = row => {
       if (row.onDefaultBranch === true) return '';
       const active = (row.sources ?? []).filter(source => source.status !== 'archived');
-      const local = [...new Set(active.flatMap(source => source.observedBranch ? [source.observedBranch] : source.source?.startsWith('refs/heads/') ? [source.source.slice(11)] : []))].sort();
-      const remote = [...new Set(active.flatMap(source => source.source?.startsWith('refs/remotes/') ? [source.source.slice(13)] : []))].sort();
+      const local = [...new Set(active.flatMap(source => source.observedBranch ? [source.observedBranch] : []))].sort();
       const own = row.ownBranch ?? `${row.kind}/${row.identity}`;
-      const preferred = local.includes(own) ? own : remote.find(branch => branch === `origin/${own}`) ?? remote.find(branch => branch.endsWith('/'+own)) ?? local[0] ?? remote[0];
+      const preferred = local.includes(own) ? own : local[0];
       const label = preferred ?? (active.some(source => source.worktreeRoot && source.observedBranch === null) ? 'detached worktree' : 'placement unconfirmed');
       return ` [${plain(label)}]`;
     };
@@ -65,7 +64,7 @@ export const factPresenters = Object.freeze({
       const rows = value.candidates.filter(row => row.status !== 'archived' && select(row));
       return `#### ${label}\n\n` + (rows.length ? rows.map(row => `- ${plain(row.identity)}${placement(row)}`).join('\n') : 'None found.');
     }));
-    sections.push(value.coverage.complete ? 'Local scope: current checkout, available worktrees and local/fetched branches. No fetch.' : 'Warning: local coverage incomplete; do not infer target absence. No fetch.');
+    sections.push(value.coverage.complete ? 'Local scope: current checkout and present qualified same-repository worktrees only. Unchecked-out refs and unseen archives are unknown. No fetch.' : 'Warning: local coverage incomplete; do not infer target absence. No fetch.');
     if (value.defaultInspected === false) sections.push('Default-branch coverage is unconfirmed; labelled targets may also exist there.');
     const absent = value.coverage.sources.filter(source => source.status === 'absent' && source.diagnostic === 'registered-worktree-not-present');
     if (absent.length) sections.push(`Note: ${absent.length} registered worktree${absent.length === 1 ? ' is' : 's are'} no longer present locally; details in audit.`);

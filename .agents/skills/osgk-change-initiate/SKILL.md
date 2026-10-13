@@ -302,7 +302,13 @@ with these exact values:
 
 ## Create the OpenSpec plan
 
-1. For a new target, run
+1. For a new target, first apply the shared
+   [creation duplication procedure](../../../.openspec-kit/standards/governed-routing.md#check-duplication-before-creating-a-target)
+   for the exact change identity and qualified owning repository. Obtain complete
+   applicable evidence before branch/worktree provisioning or scaffold effects;
+   stop new creation on collision, changed or incomplete evidence. This check
+   grants no planning/write authority and does not run for existing targets.
+   Then run
    `node .openspec-kit/bin/openspec-preflight.mjs --change <name> --bootstrap
    --schema <schema>` before any scaffold exists. Successful bootstrap
    preflight qualifies runtime, root, schema, templates, and unused change
