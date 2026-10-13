@@ -641,8 +641,8 @@ ms to honor the 13:36:45 UTC deadline; it produced no final timing JSON. Its
 132-file managed-source recheck found no mismatch. Consequently, no completed
 same-host baseline/candidate speed comparison exists at representative scale.
 Cold/warm variation, host cache state and the Windows Pi 0.99.1 change remain
-limits. Task 6.3 remains open; no performance acceptance or change-review
-handoff is claimed.
+limits. At this checkpoint task 6.3 remained open; no performance acceptance
+or change-review handoff was claimed.
 
 The RDP worker was directed before the deadline to stop the child, unlink both
 temporary SDK and TypeBox junctions, verify the installed targets, and remove
@@ -650,3 +650,70 @@ only the current `final2` fixture root. A cleanup result was not collected by
 the VPS before the window expired, so cleanup is **unverified**. The earlier
 owner-waived empty root was not revisited. No further RDP work was dispatched
 after the deadline.
+
+### Completed representative-scale same-host comparison
+
+The next owner-approved RDP window yielded a complete three-round pair at
+representative Git scale. Its deadline was 14:17:37 UTC. Read-only inspection first
+found the previous baseline live worktree empty after partial cleanup, so the
+worker built a fresh pair. All four former SDK/TypeBox junctions were absent,
+no matching child remained, and installed Pi 0.99.1 and TypeBox 1.3.27 were
+present. Cleanup of the Windows-locked root was **waived**, not passed; neither
+old root was touched in this continuation.
+
+The worker created fresh disposable baseline/candidate fixtures under
+`final3-62af715f` from the same committed source archives. The source commits
+were baseline `168866f4f4acb9aa9ea5afa5aaa45c00944c0b20` and candidate
+`a7a0568401bf877c40224cd452708381f3d8e37b`; fixture checkpoints were
+`65f71933dee5c3f6639f93c44bc0a22c440bd25d` and
+`f18d69628b30e2ed9dca67ee913fa7cf6cdb5827`. Each had 8 registered
+worktrees, 14 local branches, 8 local remote-tracking refs and no configured
+remote. All 132 baseline and 134 candidate managed files per worktree matched
+their frozen source hashes; installed-consumer recognition passed. The same
+Pi 0.99.1 SDK and TypeBox 1.3.27 targets served both. The setup receipt was
+collected before timing. No production installation or network ref operation
+occurred.
+
+The unchanged three-round no-model SDK harness (SHA-256
+`7df2c3f6ee60cc72b1e435c3f86647f5cf3eb72644a1dcd77bb45bbd72fe2a2c`)
+ran baseline first, candidate second on that host. Both children exited zero
+without timeout: baseline 245,050 ms, candidate 76,110 ms including process
+startup. The first round was process-cold; later rounds reused imported
+modules. Stage timings exclude startup. `GIT_TRACE2_EVENT` counted actual Git
+process starts.
+
+| Stage | Baseline ms, rounds 1–3 | Candidate ms, rounds 1–3 | Git starts per round, baseline → candidate |
+| --- | --- | --- | --- |
+| Fresh preparation | 761 / 760 / 741 | 2,616 / 746 / 2,435 | 2 → 2 |
+| Known-target establishment | 71,002 / 84,902 / 74,511 | 13,354 / 14,285 / 21,450 | 286 → 43 |
+| Ordinary continuation | 682 / 737 / 747 | 757 / 1,030 / 814 | 2 → 2 |
+| READ-ONLY establishment | 2,217 / 2,395 / 2,422 | 2,576 / 3,706 / 2,461 | 4 → 4 |
+
+Every GOVERNED state named the same synthetic `verification-target` change
+and `osgk-change-execute` entry; every READ-ONLY state matched. All target,
+repository, worktree and branch rechecks matched their before/after values in
+all three rounds. The baseline collected `target.catalog`; the candidate used
+the narrower reviewed `target.selected`. No stage error or managed-source
+mismatch occurred. The median known-target time fell from 74.5 s to 14.3 s,
+with 243 fewer Git starts per round. This is materially useful same-host
+maintenance timing, not a model-latency or native Paseo actor measurement.
+Sequential baseline-first order, one three-round run, uncontrolled OS caches,
+the installed Pi version change, and the earlier 240-second timeout remain
+limits; the observed reduction is not a universal performance guarantee or
+historical default-promotion proof. Task 6.3's representative timing decision
+is supported by this bounded comparison.
+
+The VPS collected the full setup, baseline, candidate and status receipts
+before teardown. Their SHA-256 digests respectively were
+`92bd75d07ba771f2d99192a38da0a869860b0ccca44ec8740580c7d9961f2db7`,
+`b3104ae3297bbd1c1a92aa9c592d64db2599c6e0b8efcf7e8025288f93c461c8`,
+`4b98a66464401cadbb88cae3b4b3d3d98a0663fb76d2a2466f1904167dafd907`,
+and `9606e680d2fcf561fdf9a1935b12ed96efb75cd147fec4bee10b33ebb5558fa5`.
+These large, private-host receipts remain off-repository; the table and limits
+above are the durable sanitized evidence.
+
+After receipt collection the worker unlinked all four junctions in `final3`,
+verified the installed Pi/TypeBox targets intact with no matching child
+process, removed the exact new fixture root, and verified its absence at
+13:59:58.640 UTC. The older locked roots remained untouched under the owner's
+cleanup waiver. No package, settings or global installation changed.
