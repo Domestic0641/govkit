@@ -70,6 +70,17 @@ Before launching either retry:
 
 The candidate archive/source and all earlier successful evidence remain unchanged. No source default, real consumer, SDK dependency, host activation, acceptance, release or publication effect is authorized. This setup and A2 do not qualify GitHub duplication or PR/integration behavior. Tasks 5.1/5.4 remain open until actual lifecycle evidence exists.
 
+### Bounded lifecycle recovery (A4)
+
+After Finding 4, the owner approved **at most one additional Pi session per host** to correct the Linux scratch plan's 20→22-byte error through Update/Review and deliver the full Windows prompt. This adds only those two launches; it does not renew A1 or A3 allowances. All other restrictions and A2/A3 waivers remain unchanged.
+
+1. Requalify the existing canonical smoke worktrees, exact candidate defaults and current smoke checkpoints. Do not recreate fixtures or move defaults. Preserve known Linux partial delivery (`smoke.txt` and change-local `evidence.md`) and reviewed plan/review commits; stop on unexpected dirt or changed identities. Windows must still have no smoke scaffold and be clean before launch.
+2. Linux: resume existing `scratch-openspec-smoke` through its owning Stage 2 → Change Update → bounded Plan Review. Correct only numeric statements that the exact requested UTF-8 string is 20 bytes to 22 bytes; preserve the exact string, final LF, single-file behavior, task/evidence obligations and historical record of the missed error. Preserve the pending task and related partial delivery until admitted Execute. Do not amend reviewed commits. After stable review and Execute admission, perform and verify the task, update the returned checkbox, refresh progress, strictly validate and reach Change Review Preflight.
+3. Windows: use a UTF-8 file-backed prompt passed by `@path`, not multiline text through the command-script argument boundary. Verify staged prompt byte count and SHA-256 before launch; inspect the actual recorded user input afterward before representing authority or lifecycle coverage. The fresh session owns the original smoke planning → Plan Review → admitted Apply → strict validation → Change Review Preflight journey in the existing clean canonical worktree.
+4. Each launch consumes that host's single A4 allowance, regardless of outcome. No further launch, continuation process or changed proof method is authorized. Stop for a new contradiction, missing permission/configuration or unreached required gate; record partial observations without marking the full task passed. Process-only trust and existing credentials remain covered by A1; no global configuration, installed-kit instruction, runtime prelude, explicit extension injection, candidate or production-rule change is permitted.
+
+Reuse valid earlier runtime/install/refusal/discovery evidence; do not rebuild or rerun it without a changed basis. Linux recovery necessarily builds on its retained A3 plan and partial Apply; disclose that provenance rather than claim a new from-empty journey. Task completion still requires actual corrected-plan execution and review handoff. No SDK installation, legacy-task session, publication or acceptance is added.
+
 ## Risks / Trade-offs
 
 - **User-global generation preferences silently omit skills.** Mitigation: isolated configuration roots and exact inventory check in Decision 3.
