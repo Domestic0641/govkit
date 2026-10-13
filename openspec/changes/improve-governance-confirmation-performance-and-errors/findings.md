@@ -384,8 +384,7 @@ scope, collision stops and all recorded tests; no new network call or gate.
 
 The reviewed design explicitly assigns the complete shared sequence to
 `governed-routing.md`. Therefore this is a protected plan-owner correction,
-not a review-only editorial move. Stage 2 has not authorized a plan change or
-source edit. If the owner approves the proposed split, route it through Change
-Update and Plan Review, then a bounded Execute correction and return here.
+not a review-only editorial move. The owner approved this exact split. Route the protected plan correction through
+Change Update and Plan Review, then a bounded Execute correction and return here.
 HA2 stays accepted; HA1 and Change Complete remain pending. No roadmap-layer
 effect is proposed.
