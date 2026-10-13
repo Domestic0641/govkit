@@ -32,7 +32,7 @@ The `openspec-runtime-integration` Purpose says "1.8.0 for real projects in this
 
 Roadmap trace: `openspec-and-governed-workflows` Item 3, `adopt-qualified-openspec-upgrade`. Items 4 and 5 consume this baseline. This change does not include the Apply pause wording (Item 5), V5 `rules.tasks` text (Item 4), Dagster or any other consumer project, a global default switch or global install change, a release publication, or host extension activation.
 
-Effects outside the repository during Execute are limited to the owner-approved bounded execution authorization (A1) and exact fixture/recovery exceptions (A2–A4) in `design.md`.
+Effects outside the repository during Execute are limited to the owner-approved bounded execution authorization (A1) and exact fixture/recovery/proof exceptions (A2–A5) in `design.md`.
 
 ## Confirmed planning authority
 
@@ -50,7 +50,7 @@ Task group 2. The regenerated inventory equals exactly the ten tracked workflow 
 
 ### Automated Evidence 3: Installer transaction and old-consumer refusal
 
-Task groups 3 and 4. The release bundle derives `openSpec` from the contract and bumps `integrationRevision`. On scratch repositories: (a) a real upgrade of a published `v2.0.0` (shared-runtime 1.8.0) project with strict-1.14.1-valid specs succeeds through the documented operator route; (b) a `v2.0.0` project with a spec that fails strict 1.14.1 validation refuses with the exact failing spec and preparation guidance and leaves the target checkout unchanged; (c) a published `v1.17.0` (`openspec-1.8-v1`) consumer keeps working through the global 1.8.0 route and the current Pi extension.
+Task groups 3 and 4. The release bundle derives `openSpec` from the contract and bumps `integrationRevision`. On scratch repositories: (a) a real upgrade of a published `v2.0.0` (shared-runtime 1.8.0) project with strict-1.14.1-valid specs succeeds through the documented operator route; (b) a `v2.0.0` project with a spec that fails strict 1.14.1 validation refuses with the exact failing spec and preparation guidance and leaves the target checkout unchanged; (c) the retained published `v1.17.0` (`openspec-1.8-v1`) consumer runs unchanged bare OpenSpec 1.8.0 version, project inventory (`list --json`) and strict accepted-spec validation in one fresh read-only Pi session under [design A5](design.md#manual-legacy-runtime-proof-a5). This is the documented manual legacy route, not current-extension compatibility or automatic Governance/session continuity. The fixture has no active change, so project inventory replaces the original change-scoped status claim; no change is created for this test. Its kit, HEAD, branch, files and installed state stay unchanged.
 
 ### Automated Evidence 4: Fresh-session lifecycle on Linux and Windows
 
@@ -58,7 +58,7 @@ Task group 5. On Linux and on the Windows RDP host, a fresh Pi session in a scra
 
 ### Human Acceptance 1
 
-The owner reviews the evidence, the generated-skill diff, the old-consumer results and the D1 Codex support boundary, and accepts that the kit source runs on 1.14.1 without disrupting older consumers.
+The owner reviews the evidence, the generated-skill diff, the old-consumer results and the D1 Codex support boundary, and accepts that the kit source runs on 1.14.1 without disrupting older consumers. The old-kit evidence is explicitly manual-only under A5; it does not establish that the current extension loads in `v1.17.0` or supplies automatic Governance/session continuity there.
 
 ### Proof Method Gate
 

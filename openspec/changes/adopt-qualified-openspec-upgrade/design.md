@@ -81,11 +81,22 @@ After Finding 4, the owner approved **at most one additional Pi session per host
 
 Reuse valid earlier runtime/install/refusal/discovery evidence; do not rebuild or rerun it without a changed basis. Linux recovery necessarily builds on its retained A3 plan and partial Apply; disclose that provenance rather than claim a new from-empty journey. Task completion still requires actual corrected-plan execution and review handoff. No SDK installation, legacy-task session, publication or acceptance is added.
 
+### Manual legacy runtime proof (A5)
+
+After Finding 5, the owner approved replacing task 4.1's unsupported current-extension/change-status promise with the documented **manual legacy runtime route**, through Change Update → bounded Plan Review → admitted Execute. This is narrower coverage, not equivalent automatic integration. The v4/project-source compatibility guards remain unchanged; the old consumer is not upgraded or patched.
+
+1. Preserve `/tmp/osgk-upgrade-proof-Qimx9g/legacy`, published `v1.17.0`, on clean `main` at `5a3af1cd30748615563e265d22af8de5d7e795c9`. Recheck its 1.8.0-generated skills, legacy runtime contract, actual global 1.8.0 executable, Git state, files and installed state before launch. There is no active change: use project inventory, not a fabricated successful change-scoped status result. Do not create a scaffold or move a ref.
+2. After stable review and Execute admission, use at most **one additional Linux Pi session** in that fixture, with supported process-only extension disablement, offline resource acquisition, native read/bash tools, existing owner credentials, no persisted session and exact-folder process-only trust if needed. Qualify the current CLI flags and intended resource selection first. Do not load/inject the current or old OSGK extension, activate host integration, acquire packages, change global/project settings or broaden trust.
+3. Deliver a complete UTF-8 file-backed prompt via `@path`; record staged bytes/hash and verify actual recorded user input. The session inspects the installed generated skills and runs unchanged bare `openspec --version`, `openspec list --json`, and `openspec validate --specs --strict --json`. Require actual version 1.8.0, successful inventory and all accepted specs valid, plus unchanged fixture HEAD/branch/status/files/installed state. No runtime prelude or explicit runtime-exec substitution. This is a read-only observation, not a governed project mutation, new target, workflow delivery or acceptance.
+4. The launch consumes the single allowance regardless of result; no automatic retry or continuation process. Missing authority, unsupported flags, prerequisite, containment, input or qualifying results stop. This adds no Windows session and does not renew A1/A3/A4. Process exit 0 alone cannot complete the task. Record failures/limits honestly; no current-extension compatibility, automatic Governance or session-continuity claim is allowed for this fixture.
+
+The approved claim is retained global 1.8.0 manual use. Backporting integration would add a production compatibility mechanism; upgrading the fixture would erase the old-consumer control. Both are outside this correction. Keep all prior source/candidate/runtime/install/refusal/discovery/lifecycle evidence and immutable identities; rerun only invalidated proof. Human Acceptance must assess the narrower manual-only legacy coverage separately from the completed new-kit automatic workflows.
+
 ## Risks / Trade-offs
 
 - **User-global generation preferences silently omit skills.** Mitigation: isolated configuration roots and exact inventory check in Decision 3.
 - **Upgraded targets keep stale skills.** Mitigation: the `integrationRevision` bump in Decision 7.
-- **The Pi extension may pin 1.8.0 assumptions.** Mitigation: the old-consumer scenario in Automated Evidence 3 and the fresh-session run in Evidence 4 run the actual extension.
+- **Runtime adoption could disrupt either route.** Mitigation: focused source/native-boundary tests and the fresh candidate workflows in Evidence 4 qualify the current integration. Automated Evidence 3/A5 checks manual global 1.8.0 use in the unchanged older kit; current-extension loading and automatic Governance/session continuity are deliberately not claimed there.
 - **Windows host access depends on the remote-development MCP tools and the owner's connection instructions.** If access is unavailable, Evidence 4 for Windows stays open, and Execute stops before claiming completion.
 - **Rollback.** Revert the compatibility contract and the generated skills together; the 1.8.0 generation and descriptor remain. Changing only the version string is not a complete rollback.
 
