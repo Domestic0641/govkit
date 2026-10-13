@@ -824,3 +824,30 @@ fallback for an unborn HEAD. Both initial observation and pre-validation
 recheck remain. Focused real-Git cases for registered, foreign, detached,
 unborn and branch-drift behavior passed on Linux (6/6). A same-host candidate
 comparison is still required before claiming any additional Windows reduction.
+
+The correction was checkpointed at `e2ffff8b`. Its exact `targets.mjs` patch
+against `a0616bba` had SHA-256
+`00b3605848fc8c298a93317f0d6392c4237fc8f4ae8c468f752b38986ba89fd0`;
+the candidate file had SHA-256
+`f7753fdff1647e506e24de07d1969780007a5d8f25d8a0fb4ac37229e1c4ef71`.
+The RDP worker verified the patch and one-file scope in a disposable clone;
+its local test commit `4a6f434711f254375ad87177ffdd270ff4e9f941`
+is not the VPS checkpoint. A paired baseline/candidate setup exceeded its
+execution-tool limit after creating only the baseline. A fresh Pi worker
+restored Bash access but found only four of the required eight remote-tracking
+refs in that incomplete baseline and correctly stopped before timing. One
+exact-root cleanup attempt failed on a missing `native-session-*.json.gz`
+path component; the root may be partially deleted. No retry or historical
+locked-root cleanup was performed.
+
+One final, simpler fresh candidate-only preparation also timed out after
+60 seconds before a resolvable source `HEAD` existed. It stopped at source
+integrity, ran no target establishment, and its exact new root was removed
+on the single permitted cleanup attempt. Thus there is **no Windows timing or
+Git-start result for `e2ffff8b`**, and no additional speedup claim from the
+Git consolidation. The original `a0616bba` Windows comparison remains valid
+within its tested conditions. The affected Linux runtime/platform suites
+passed 95/95 after the source correction, including the new unborn-branch
+case; strict OpenSpec validation and `git diff --check` passed. These checks
+support local behavior and source safety, not Windows latency or native Paseo
+actor startup.

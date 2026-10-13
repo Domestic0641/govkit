@@ -1,10 +1,11 @@
 # Change Review of delivered checkpoint
 
 The delivery retains its measured speed and direct-Pi behavior results.
-The testing-guide error and native cleanup masking defect were corrected at
-`3346c933` and passed bounded re-review. Review is not acceptance-ready: the
-normal Paseo actor remains unqualified, and the owner still needs to decide
-whether to pursue further latency work before acceptance.
+The testing-guide and native cleanup defects were corrected at `3346c933`.
+A later bounded Git-call correction passed local tests, but its extra Windows
+speed benefit remains unmeasured. Review is not acceptance-ready: the
+installed public Paseo path cannot load the candidate with session-only
+trust, so the normal actor remains unqualified.
 
 ## Preflight and external Stage 1 receipt
 
@@ -200,3 +201,43 @@ Evidence 5 retains its direct-Pi and same-host timing scope and does not prove
 normal Paseo startup. Human Acceptance 1–2 are pending. No protected plan or
 roadmap correction is selected, and no production rollout, Change Complete,
 archive or release is authorized by this review.
+
+## Owner-approved route and latency follow-up
+
+The owner approved the bounded native Paseo proof attempt and residual-latency
+investigation. The installed Paseo 0.11.2 public Pi launch options cannot
+provide process-only project trust or an additional candidate extension path;
+Pi 0.99.1 initial RPC startup has no trust UI. The RDP worker did not repeat
+the known unsupported native launch or substitute a direct-Pi child. **CR-01
+remains blocked by this installed supported path**, with no new source defect
+established. The accepted normal Paseo qualification claim remains open.
+
+The exact `a0616bba` Windows source was re-created at representative 8/14/8
+scale. One instrumented no-model establishment took 13.188 seconds and 43 Git
+starts. Git-internal time totaled 7.753 seconds, concentrated in repeated
+`rev-parse` and `symbolic-ref` calls; marker reads and hashing were small.
+This supports a bounded consolidation of those calls without changing the
+selected-target contract. Change Execute checkpoint `e2ffff8b` combines
+common-directory and branch observation for ordinary worktrees, retaining an
+unborn-HEAD fallback and the original before/after qualification. Focused
+real-Git and affected Linux runtime/platform checks pass, with no protected
+plan or roadmap change.
+
+**CR-02 remains open for the additional Windows speed claim.** The candidate
+file and one-file patch were verified on RDP, but the paired setup timed out
+before candidate timing; a fresh worker found the incomplete baseline had
+only four remote-tracking refs and stopped. The final candidate-only setup
+timed out before establishing source `HEAD`. Neither run produced timing,
+Git-start or state/recheck results for `e2ffff8b`. The original 74.511-to-
+14.285-second median comparison at `a0616bba` remains supported; no further
+reduction is claimed. Two new disposable roots may remain partially deleted
+after single failed exact-root cleanup attempts. A third new root was removed;
+older locked roots were untouched. Remote retries stopped.
+
+This bounded return preserves the source correction as locally verified but
+does not make the delivery acceptance-ready. Stage 2 needs an owner decision
+on the unsupported native Paseo route and whether the original measured
+performance is sufficient while the extra optimization remains unmeasured on
+Windows. Any change to the accepted supported-route requirement goes through
+Change Update and Plan Review. Human Acceptance 1–2, production rollout,
+completion and archive remain closed.
