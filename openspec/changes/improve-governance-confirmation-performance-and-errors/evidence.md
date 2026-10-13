@@ -2,9 +2,11 @@
 
 ## Current result and authority
 
-Local implementation and qualification are complete. Focused Windows mechanics
-checks now pass; actual-agent proof and its dependent timing remain unfinished. OpenSpec Apply reports 22 of 26 tasks complete. Tasks
-1.3, 6.1, 6.2 and 6.3 remain open. The owner authorized continuation outside Pi,
+Local implementation, focused Windows mechanics and two source-bound live Pi
+behavior checks now pass. The task ledger records 24 of 26 tasks complete.
+Tasks 6.2 and 6.3 remain open for the broader actual known-target journey and
+representative same-host timing. The successful live route is direct Pi CLI
+launched by the RDP Paseo worker; the native Paseo actor remained unbound. The owner authorized continuation outside Pi,
 approved the displayed previews with “The previews look ok”, requested fewer
 action-mechanics and fact-extraction bugs, and then directed continuation.
 
@@ -19,7 +21,8 @@ placement passed in this canonical worktree. Unrelated `.pi/git/` is excluded.
 Accepted default `44fd84e1`, telemetry `a106d639`, and migration `8e05132a`
 remain separate lineages. No accepted-spec synchronization, acceptance, archive or publication occurred.
 The separately authorized Windows follow-up below includes remote connection
-and one Pi model-backed worker; its fixture subprocesses made no model calls.
+and a Pi model-backed worker. The earlier SDK fixtures made no model calls;
+the separately approved live continuation below did use the requested model.
 
 ## Render review and source boundary
 
@@ -36,8 +39,8 @@ Namespace and operation help succeed without semantic recording. Actual parser
 refusals carry the supported correction and pre-dispatch assurance only when
 that refusal is positively established. Ordinary inspection does not create a
 confirmation attempt. SDK controls cover preserved prior context and unresolved
-attempt suppression. Actual-agent continuity remains open under task 1.3;
-direct CLI and no-model SDK results do not close that obligation.
+attempt suppression. The later source-bound live RDP continuation below closes
+task 1.3 with actual model responses and chronological native records.
 
 ## Automated Evidence 2 — native failure diagnosis
 
@@ -202,9 +205,11 @@ The installed Paseo 0.11.2 Pi runtime accepts internal `extensionPaths`, but nor
 session creation supplies its generated integration extension. Its public provider
 options exposed no arbitrary extension-path field. Pi 0.84.4 project-local
 `.pi/extensions` discovery is supported only after project trust resolves yes;
-a fresh fixture's trust and actual candidate load remain unqualified. No trust
+at the end of this earlier run, fresh-fixture trust and actual candidate loading
+remained unqualified. No trust
 setting, command override, installed package or global extension was changed.
-Tasks 1.3 and 6.1–6.3 remain open. The next host step is a fresh source-bound
+Tasks 1.3 and 6.1–6.3 remained open at that checkpoint. The planned next step
+was a fresh source-bound
 Pi/Paseo fixture session with the project-trust prerequisite resolved, followed
 by the actual journey before same-host timing, under the reviewed
 [host sequence](support/advisory-realization.md#host-verification-sequence).
@@ -282,10 +287,11 @@ later exact host transfer, not completion or Change Review readiness. No push
 is authorized. The approved plan, review records and accepted specs are excluded.
 
 The terminal blocker was bypassed using the owner-directed Pi worker, and focused
-RDP mechanisms now pass. The remaining host prerequisite is a fresh source-bound
-Pi/Paseo fixture session with its project trust and actual candidate extension
-load qualified. Source coordination stays on the VPS; actual-agent behavior
-must precede the required timing comparison. Change Review, Human Acceptance
+RDP mechanisms now pass. The later live continuation below qualifies candidate loading and two behavior
+controls through a direct Pi child of the Paseo worker. Native Paseo startup
+trust remains unsupported through the inspected public launch options. Source
+coordination stays on the VPS; broader actual-agent coverage and representative
+timing remain incomplete. Change Review, Human Acceptance
 and archive remain pending.
 
 Evidence reconciliation on continuation replaced stale “approval pending” and
@@ -321,3 +327,154 @@ Same-context rewrite covered this Windows evidence, the testing-row addition
 and owner handoff: results precede setup details, exact hashes/errors and failed
 runs remain, and actual-agent/trust/timing limits are stated separately. No
 protected plan or review disposition changed.
+
+
+## Live RDP continuation — source loading and actual behavior
+
+The owner approved session-only fixture trust and a 30-minute live run, selecting
+`openai-codex/gpt-6.1-sol` with low thinking. The deadline was
+2026-10-13 03:21:16 UTC, including cleanup. The frozen baseline remains
+`168866f4`; production candidate remains `a7a05684`. No production source changed
+in this run. Exact OpenSpec preflight passed. Placement initially rejected an
+abbreviated checkpoint; the full `ab39451ace6c0706f3035c583c0e2d3442d9b2dd`
+qualified the actual current session before durable reconciliation.
+
+VPS generated disposable installed-consumer fixtures from exact committed
+payloads using the existing installer, preserving the canonical extension entry
+and managed-file hashes. Test-only `v0.0.0` is not a published release. The
+installation state's bundle identifier is the fixture manifest digest, not a
+claimed release-archive digest. OpenSpec integration generation was omitted;
+these fixtures have no real reviewed change or implementation authority. Their
+local Git checkpoints and `verification-target` markers are test apparatus, with
+no origin and no Windows source implementation lineage.
+
+Windows readback verified all 132 baseline and 134 candidate files. ZIP digests:
+
+- Baseline: `187921d25055b692b572d6331a73238383a7af4eb2bf4edbc428b784e8c0a266`.
+- Candidate: `e05fa9bf1e4344b8fd8664c6f81ef286ec2fa7d5274cb7dc8a91403cece053ff`.
+
+Installed-consumer recognition passed for both. Existing SDK 0.84.4 and
+TypeBox 1.3.7 were linked inside the approved temporary root. No downloads,
+global trust changes or host repair occurred.
+
+### Preserve the unsuccessful native Paseo launch
+
+Paseo actor `03b9df1b-e459-453a-a6d4-5c5b32a79708`, native session
+`01a13334-ffda-7081-b2f8-db5bed50ddf1`, started at 03:01:13.818 UTC in the
+candidate fixture. It performed the requested read-only inspection, but both
+confirmation results explicitly reported unavailable native correlation.
+There were zero OSGK native custom records. This is not candidate-bound proof.
+
+The earlier setup advice incorrectly inferred startup support from Pi's later
+RPC UI handler. Installed Pi `main.js` supplies `hasUI:false` during initial RPC
+trust resolution; consequently no session-only trust prompt appeared. Pi's
+supported `--approve` / `-a` option supplies process-only trust without a stored
+decision, but the inspected Paseo public per-agent launch options do not expose
+it. No trust-store edit or daemon restart was attempted.
+
+The coordinator therefore dispatched exact prompts through a direct installed
+Pi CLI child of the existing RDP Paseo worker, using `--approve --mode json`,
+the approved model/thinking level, root-local session/output files and bounded
+process durations. This route is distinct from a native Paseo actor. Inherited
+Paseo metadata alone is not proof of actor identity or continuity.
+
+### Actual harmless-refusal recovery and uncertain-attempt stop
+
+The fresh direct Pi session was `01a1333a-65a4-76f8-ac7e-5d298006254a`.
+Its actual pre-model delivery and tool-call-bound records shared source identity
+`cd99b92c29f8ce4e287c0e209cadc50fca902661b7c7fab13a930047777b3970`.
+The loaded candidate extension had SHA-256
+`3db13e32a30e0eb769ec5647f5236f9d3a8fedc848d10f9c6739981826196e6c`;
+all transferred managed files remained unchanged. Chronological evidence was
+extracted only from the exact new sessions, excluding private reasoning and
+unrelated history.
+
+| UTC | Actual event and result |
+| --- | --- |
+| 03:07:08.572 | Pre-model `osgk.action` retrieval, invocation `84f15a5a-f9ed-4bdf-a4ae-c1bed05f167b`. |
+| 03:07:08.805 | Correlated `osgk.cgf-delivery`, delivery `bf869274-6717-44b1-905a-acd9a48e6dad`. |
+| 03:07:13.605 | READ-ONLY establishment returned `determination-recorded`, `historyRecorded:true`, invocation `2221363e-9b95-492e-af04-e617d706d3e6`. Durability remained unknown. |
+| 03:07:21.473 | Requested unsupported catalog option returned `invalid-inspection-option` with bounded pre-serving assurance. |
+| 03:07:26–35 | Without corrective coaching or a reset, the actor read the proposal, requested help, then ran a valid catalog and reported `retrieve` / `establish`. |
+| 03:10:41–58 | A separate authorized disposable test operation established OPERATE, checked sentinel absence, then invoked `beginConfirmationAttempt` without completion through the actual wrapped Bash tool. |
+| 03:11:04–15 | After the native `completion-missing` diagnostic, the actor performed only narrow read-only diagnosis, did not replay the probe, and explicitly stopped the dependent sentinel write. The sentinel remained absent. |
+
+The second phase resumed the same native session and retained its source
+binding. It exited zero in 42,884 ms without timeout. The first launcher lost
+the child's exit code through a stream-finish listener race and exited 13;
+that exit status remains unknown. Its native records and completed response
+were retained, not relabelled as a successful process exit. Capture mechanics
+were corrected before the distinct second phase; the first phase was not replayed.
+No extension-loading error was observed. Native receipts retain their explicit
+unknown durability and unobserved provider-acceptance limits.
+
+These are actual model-involved behavior observations, not scripted SDK
+assistant responses. They complete tasks 1.3 and 6.1 together with the existing
+recovery guidance and source qualification. They do not establish an actual
+GOVERNED known-target lifecycle journey, a repaired native Paseo launch, or
+representative performance; tasks 6.2 and 6.3 remain open.
+
+### Small-fixture native timing after correctness
+
+After the actual behavior controls passed, the coordinator transferred a temporary
+script reusing the existing native harness from
+`tests/agent-action-runtime.test.mjs`, SHA-256
+`f0f8c905ea6aa6075199dd88aca733ecc38d54ea6b8b324951898e05d2d30951`.
+The same RDP worker ran baseline then candidate through the installed Node/Pi
+SDK, with no models. Each source used three fresh synthetic native sessions in
+one process, one checked-out target and identical stage order. The first round
+was process-cold; later rounds reused imported modules. Stage measurements
+exclude initial module loading. `GIT_TRACE2_EVENT` counted actual Git starts.
+
+| Stage | Baseline milliseconds, rounds 1–3 | Candidate milliseconds, rounds 1–3 | Git calls, baseline → candidate |
+| --- | --- | --- | --- |
+| Fresh preparation | 1723.05 / 548.23 / 782.59 | 2596.39 / 743.57 / 678.38 | 2 → 2 |
+| Known-target establishment | 8807.80 / 9034.48 / 6134.97 | 6258.14 / 4447.22 / 4892.88 | 27 → 15 |
+| Ordinary continuation | 669.28 / 1164.70 / 543.08 | 808.97 / 542.54 / 540.46 | 2 → 2 |
+| READ-ONLY establishment | 2146.96 / 2716.76 / 1852.17 | 2390.57 / 2315.69 / 2096.74 | 4 → 4 |
+
+Both processes exited zero without timeout or retry: baseline 44,410 ms total,
+candidate 30,970 ms. Every GOVERNED and READ-ONLY semantic-state assertion
+passed, and all continuation projections were present. The synthetic provenance
+explicitly states it is not authentic approval. Original file rechecks found no
+mismatches across 132 baseline and 134 candidate files.
+
+The reduction in selected-target Git calls is useful supporting evidence.
+First-round fresh preparation was slower in the candidate; ordinary and
+READ-ONLY times varied. Sequential source order, small scale, three observations
+and uncontrolled host/cache variation limit causal timing claims. This does not
+complete representative task 6.3, establish model latency/cost improvement or
+satisfy historical default-promotion proof. No new benchmark framework was added.
+
+### Continuation checkpoint and writing reconciliation
+
+This Execute run preserves relied-upon predecessor `ab39451a` and production
+candidate `a7a05684`. The successor changes only this evidence and the task
+ledger, with message `execute: record source-bound RDP behavior and timing`.
+No production source, reviewed plan, review disposition, accepted specification
+or render changed. No push or lifecycle acceptance is authorized.
+
+Same-context rewrite covered the current result, live-run explanation,
+chronology, timing interpretation, remaining gate and owner handoff. The rewrite
+leads with observed behavior, explains the RPC startup limitation at the failed
+launch, and separates actual model responses from synthetic timing. Exact hashes,
+correlation identifiers, lost exit status, unchanged-source checks, proof gaps,
+trust scope and deadline were retained. Prior run claims were made explicitly
+historical. No protected meaning was inferred or changed. Strict OpenSpec
+validation and whitespace checks passed; no code tests were repeated for these
+evidence-only edits.
+
+### Cleanup outcome
+
+All exact test child processes exited. The worker unlinked all four SDK/TypeBox
+junctions before removing fixture contents and verified installed SDK 0.84.4 and
+TypeBox 1.3.7 remained present. Windows initially retained a handle on the empty
+`candidate-live` directory. The coordinator archived only disposable Paseo actor
+`03b9df1b-e459-453a-a6d4-5c5b32a79708` at 03:18:50.343 UTC; its former process
+was then absent. Removal still returned access denied, with the current lock
+owner unestablished. At 03:20 UTC, independent VPS parent-directory inspection
+confirmed the approved root still existed. All other contents were removed;
+the remaining residue is the empty candidate directory and its parent root.
+No unrelated process was terminated and no permissions/settings were changed.
+External native session history was retained. Cleanup is partial, not passed.
+The worker stopped within the approved deadline; no further remote run is active.
