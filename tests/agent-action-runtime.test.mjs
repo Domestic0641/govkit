@@ -1496,7 +1496,6 @@ test('inspection namespace help and parser refusals preserve otherwise qualified
 
 
 test('native interruption distinguishes seconds timeout and abort before and after a private attempt',async(t)=>{
- if(process.platform==='win32'){t.skip('Native Linux signal cases; Windows journey remains separately qualified');return;}
  for(const interruption of ['abort','timeout'])for(const attempted of [false,true]) {
   const h=harness();await h.call('establish',semantic('direct'));
   const controller=new AbortController();

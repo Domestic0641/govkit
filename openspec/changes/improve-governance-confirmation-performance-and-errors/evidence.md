@@ -2,8 +2,8 @@
 
 ## Current result and authority
 
-Local implementation and qualification are complete; Windows and actual-agent
-proof remain unfinished. OpenSpec Apply reports 22 of 26 tasks complete. Tasks
+Local implementation and qualification are complete. Focused Windows mechanics
+checks now pass; actual-agent proof and its dependent timing remain unfinished. OpenSpec Apply reports 22 of 26 tasks complete. Tasks
 1.3, 6.1, 6.2 and 6.3 remain open. The owner authorized continuation outside Pi,
 approved the displayed previews with “The previews look ok”, requested fewer
 action-mechanics and fact-extraction bugs, and then directed continuation.
@@ -17,8 +17,9 @@ but does not record native history or prove recovery of that Pi session.
 Exact OpenSpec 1.8.0 preflight, Doctor, change contracts and actual Paseo session
 placement passed in this canonical worktree. Unrelated `.pi/git/` is excluded.
 Accepted default `44fd84e1`, telemetry `a106d639`, and migration `8e05132a`
-remain separate lineages. No accepted-spec synchronization, acceptance, archive,
-publication, remote host connection or model dispatch occurred.
+remain separate lineages. No accepted-spec synchronization, acceptance, archive or publication occurred.
+The separately authorized Windows follow-up below includes remote connection
+and one Pi model-backed worker; its fixture subprocesses made no model calls.
 
 ## Render review and source boundary
 
@@ -124,16 +125,98 @@ Read-only follow-up `plugin ls --json` and `terminal ls --json` both exited zero
 and returned empty lists. No configured plugin fallback or created terminal
 was observed. The run stopped at the authorized boundary without retrying the
 same failing launch, repairing the host, installing a plugin, or dispatching a
-model. No candidate transfer, temporary test-directory creation, mechanics
-test or timing observation occurred; no successful cleanup effect was needed.
+model. In that initial terminal run, no candidate transfer, temporary test-directory
+creation, mechanics test or timing observation occurred; no cleanup was needed.
 
-Result: host connectivity supported, approved terminal route contradicted by
-actual launch failure, candidate Windows behavior/speed inconclusive. Tasks
-1.3 and 6.1–6.3 remain open. The laptop would be a separately authorized route
-for laptop-specific mechanics and same-host observations; it cannot establish
-original RDP latency/cancellation claims. The reviewed
-[host sequence](support/advisory-realization.md#host-verification-sequence)
-continues to govern any later host run.
+### Pi-dispatched follow-up
+
+The owner then explicitly instructed dispatch of a Pi agent on RDP because
+Paseo terminals are unavailable. This supersedes the earlier no-model transport
+choice for the worker; it does not authorize host repairs. The coordinator
+started fresh agent `d0d8fb19-5e07-40b6-8f97-35f3990f787b` through the recovered
+RDP relay with Pi / `openai-codex/gpt-6.1-sol`, low thinking, at 02:29 UTC,
+retaining the 45-minute bound and 03:14 UTC stop. Paseo created workspace
+`wks_3d0a30697c97840d` for `C:\Windows`; this is session metadata, not a Windows
+implementation lineage. No production repository was changed.
+
+Provider model enumeration initially failed with a duplicate `web_search`
+extension registration. Explicit-model dispatch nevertheless succeeded; the
+lookup failure does not prove the actual session failed. The worker observed
+Windows 10.0.14393, Git 2.52.0.windows.1, Node v24.13.0, Pi SDK 0.84.4 and Bash
+5.2.37. Bash could execute. Paseo was absent from Bash PATH; read-only resolution
+found the running packaged application and server 0.11.2 without settings changes.
+
+The coordinator transferred exact commit subsets through the installed Paseo
+client's scoped file API into the approved temporary root. Readback matched.
+Baseline archive SHA-256:
+`ab20207bc1fff7f6356f9b284ebc02dfd509c706fc4dc8af038b3d3856dfbc98`.
+Candidate archive SHA-256:
+`3a1f80a55432d98a94cd9a65b1b5bf1f8c5f250a4f56a896861db3f4778ecd87`.
+The first per-file check failed because the coordinator's manifest used Git blob
+hashes while Git archive applies `.gitattributes` CRLF export to `osgk.cmd`.
+Local examination proved this sole transformation: two CRLF line endings normalize
+exactly to the committed blob. Corrected archive-byte manifests retained the blob
+hashes and transformation, without modifying source or waiving verification.
+The worker then verified all 143 baseline and 146 candidate source files.
+
+Tests used the existing SDK through a disposable junction. TEMP/TMP for child
+processes pointed inside the approved root. The original source manifests still
+matched after every group. VPS independently retrieved the results and relevant
+logs over the same file API. Completed observations:
+
+| RDP check | Result | Duration |
+| --- | --- | --- |
+| Platform and creation adapter groups | 17 passed, 0 failed, 2 skipped; exit 0 | 1,601 ms |
+| Focused native SDK checks | 5 passed, 0 failed, 2 skipped; exit 0 | 77,382 ms |
+| Native interruption fixture with Windows skip removed | 1 passed, 0 failed, no skips; four abort/timeout cases | 17,542 ms |
+| Native CMD `actions --help` | exit 0 | 259 ms |
+| Native CMD `actions catalog --help` | exit 0 | 257 ms |
+| Native CMD `target-creation-check --help` | exit 0 | 257 ms |
+
+The focused native checks cover loaded-definition mismatch, finite diagnostic
+unknowns/privacy, harmless-refusal history continuity, eight private transport
+fault variants and actual selected-branch drift. Initial skips covered meaningful
+trailing-space paths (Windows normalizes them), the Linux fake-gh CLI fixture,
+executable-symlink privileges, and the Linux-only interruption guard. A temporary
+VPS-authored test variant removed only that last guard; its SHA-256 was
+`900637a0059415f86a1bf2f55f8d83484783f22d5be1ba01da5ad20842eed0a0`.
+The worker independently checked that single-line difference. Actual RDP abort
+and timeout before/after an attempt passed with unchanged assertions. The same
+guard removal is now delivered in the original test, and its focused Linux rerun
+passed (one test, 8,705 ms). No production source changed in this follow-up.
+
+Initial CMD controls failed because the temporary launcher did not resolve
+`osgk.cmd`. Explicit `.\osgk.cmd` and verbatim CMD arguments corrected the launcher;
+all three controls then passed. These initial failures and Git CRLF warnings are
+retained as fixture/transport observations, not erased or called product failures.
+
+The SDK fixture imports the copied candidate extension, whose verified SHA-256 is
+`3db13e32a30e0eb769ec5647f5236f9d3a8fedc848d10f9c6739981826196e6c`.
+No independent runtime import-path/hash instrumentation was captured, and the
+worker's own conversation did not load that candidate Governance extension.
+Therefore these are Windows mechanisms and SDK-history controls, not authentic
+candidate-agent continuation or judgment proof. No baseline/candidate timing
+comparison was run before that required correctness journey.
+
+The installed Paseo 0.11.2 Pi runtime accepts internal `extensionPaths`, but normal
+session creation supplies its generated integration extension. Its public provider
+options exposed no arbitrary extension-path field. Pi 0.84.4 project-local
+`.pi/extensions` discovery is supported only after project trust resolves yes;
+a fresh fixture's trust and actual candidate load remain unqualified. No trust
+setting, command override, installed package or global extension was changed.
+Tasks 1.3 and 6.1–6.3 remain open. The next host step is a fresh source-bound
+Pi/Paseo fixture session with the project-trust prerequisite resolved, followed
+by the actual journey before same-host timing, under the reviewed
+[host sequence](support/advisory-realization.md#host-verification-sequence).
+
+After VPS collected the receipts, the worker unlinked the disposable SDK junction,
+removed only the approved temporary tree, and verified the installed SDK still
+exists at version 0.84.4. VPS independently checked the parent directory through
+the scoped file API and confirmed the approved root is absent. The worker was
+idle by 02:46:54 UTC, within the 45-minute bound. Paseo reported `LastUsage.CostUsd`
+0.5859764 at that point; this is provider metadata, not an independently verified
+billing total. The ordinary session/workspace record remains; no deletion of
+those records was authorized or needed.
 
 ## Automated Evidence 6 — checks and distribution
 
@@ -198,11 +281,12 @@ render artifacts and this evidence. It is a partial delivery checkpoint for
 later exact host transfer, not completion or Change Review readiness. No push
 is authorized. The approved plan, review records and accepted specs are excluded.
 
-The remaining host decision follows the failed approved RDP terminal launch:
-authorize a bounded laptop run, or restore/provide an approved RDP execution
-route. Source coordination stays on the VPS. Actual loaded extension/session
-binding and actual-agent behavior proof remain required. Change Review, Human
-Acceptance and archive remain pending.
+The terminal blocker was bypassed using the owner-directed Pi worker, and focused
+RDP mechanisms now pass. The remaining host prerequisite is a fresh source-bound
+Pi/Paseo fixture session with its project trust and actual candidate extension
+load qualified. Source coordination stays on the VPS; actual-agent behavior
+must precede the required timing comparison. Change Review, Human Acceptance
+and archive remain pending.
 
 Evidence reconciliation on continuation replaced stale “approval pending” and
 “unrun” claims with observed results and retained separate Windows limitations.
@@ -225,3 +309,15 @@ The original reviewed baseline remains `168866f4`. Same-context rewrite for this
 record and the owner handoff leads with the observed launch failure, retains
 exact command/error identifiers, separates connectivity from execution proof,
 and records no host repair or fabricated successful test. No task state changes.
+
+Pi-run checkpoint scope: owner-directed RDP Pi dispatch and the associated
+2026-10-13 Execute follow-up; immutable predecessor `ea6fffa5`, frozen production
+candidate `a7a05684`, reviewed baseline `168866f4`. This run changes only
+`tests/agent-action-runtime.test.mjs` (remove the now-qualified Windows skip),
+`docs/testing.md` (platform applicability), and this evidence. The relied-upon
+predecessors remain intact; choose one initial successor with message
+`execute: qualify Windows governance mechanics through Pi` after validation.
+Same-context rewrite covered this Windows evidence, the testing-row addition
+and owner handoff: results precede setup details, exact hashes/errors and failed
+runs remain, and actual-agent/trust/timing limits are stated separately. No
+protected plan or review disposition changed.
