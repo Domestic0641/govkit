@@ -57,6 +57,19 @@ Before creation, check local target collisions and qualify branch/worktree place
 
 A2 changes no A1 effect or session limit. Qualify actual session usage before launch; stop if the remaining budget cannot support the proof. Runtime preparation, discovery, installation and refusal evidence already recorded remain valid. Lifecycle tasks remain open until actual evidence satisfies them.
 
+### Disposable candidate fixture correction (A3)
+
+The owner approved local fixture integration and one ordinary-fix retry per host after Finding 3. This is test setup only, not production integration or acceptance. GitHub PR/integration coverage is **waived**, not passed; A2 remains unchanged.
+
+Before launching either retry:
+
+1. Requalify clean default and prepared candidate worktrees, exact repository/common directory, branch occupancy, absence of active Git operations, local target collisions, and fast-forward ancestry. Stop on dirt, collision, divergence or unresolved placement; never force a ref or invent remote/policy evidence.
+2. Fast-forward only disposable Linux `ready/main` from `3abb592bb773ecf03abeaca400d1bde7e6d7eb67` to prepared candidate `a1f102e59e4c52e934f66c648260208807775c05`, and Windows MCP-session `candidate-target/main` from `d5bc8fa1dd8bf6aa010f699e4d6b58ae7e662139` to `f7ce62d5c31f796fb88694d15b80bfdad2e182b8`. No GitHub publication or pull request is authorized or required for this exact fixture-only integration exception.
+3. Create or reuse the unique native `change/scratch-openspec-smoke` branch/worktree from that qualified local default. Start the proof in this canonical worktree, with smoke target / `osgk-change-initiate`, not parent target / Execute. Do not scaffold before the owning workflow admits it.
+4. Use one A1 extra-after-ordinary-fix fresh Pi session on each host for this fixture/invocation correction. Two regular sessions per host are already used; these retries consume the existing extra allowance and grant no further launches. Preserve bare-command runtime proof, plan review, implementation admission, strict validation, review handoff and all platform safeguards. Missing authority, loading qualification or reviewer configuration still stops.
+
+The candidate archive/source and all earlier successful evidence remain unchanged. No source default, real consumer, SDK dependency, host activation, acceptance, release or publication effect is authorized. This setup and A2 do not qualify GitHub duplication or PR/integration behavior. Tasks 5.1/5.4 remain open until actual lifecycle evidence exists.
+
 ## Risks / Trade-offs
 
 - **User-global generation preferences silently omit skills.** Mitigation: isolated configuration roots and exact inventory check in Decision 3.
