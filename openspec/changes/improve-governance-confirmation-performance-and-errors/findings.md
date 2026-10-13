@@ -360,3 +360,32 @@ Acceptance 2 as **accepted** for the reviewed speed and collision behavior,
 with the existing measurement and creation-adapter proof limits retained in
 `evidence.md`. This acceptance grants no rollout, merge or release. Human
 Acceptance 1 remains open; Change Complete is not yet eligible.
+
+## Owner feedback — creation procedure ownership
+
+The owner questioned whether some new `governed-routing.md` content belongs
+in Operations. The delivered diff added only the complete creation-duplicate
+procedure under “Check duplication before creating a target.” Its numbered
+GitHub observation, freshness, CLI and GitHub-only Capture mechanics are
+operational steps. `governed-routing.md` otherwise owns mode, frame, authority
+and routing meaning; `operations-and-handoffs.md` already owns Git workspace
+pre-effect checks and handoffs. The concern is substantiated by those owner
+boundaries and by the documentation map.
+
+Proposed exact split: keep a short Governance rule stating that new canonical
+identity creation needs a qualified read-only duplicate observation before its
+first effect, existing-target work has no standing online dependency, and
+clearance grants no authority. Move the detailed five-step observation,
+freshness and stop procedure plus local CLI and API-only Capture routes to
+Operations as one canonical section. Update the three creating-skill links,
+the OpenSpec integration and user-guide links, and the documentation map to
+the new section. Preserve scanner behavior, seven delta contracts, local-only
+scope, collision stops and all recorded tests; no new network call or gate.
+
+The reviewed design explicitly assigns the complete shared sequence to
+`governed-routing.md`. Therefore this is a protected plan-owner correction,
+not a review-only editorial move. Stage 2 has not authorized a plan change or
+source edit. If the owner approves the proposed split, route it through Change
+Update and Plan Review, then a bounded Execute correction and return here.
+HA2 stays accepted; HA1 and Change Complete remain pending. No roadmap-layer
+effect is proposed.
