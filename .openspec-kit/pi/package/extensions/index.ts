@@ -556,6 +556,8 @@ export function registerActionBash(pi: ExtensionAPI) {
         const bounded = envelope !== null && Buffer.byteLength(JSON.stringify(envelope)) <= 64 * 1024 && isSupportedPiVersion(version);
         if (!bounded) markProjectionFailure(ctx, "osgk-confirmation-attempt-unresolved");
         const directory = bounded ? mkdtempSync(join(tmpdir(), "osgk-confirmation-")) : null;
+        let primaryFailed = false;
+        let primaryError: any = null;
         try {
         const settings = SettingsManager.create(ctx.cwd, getAgentDir(), {projectTrusted: ctx.isProjectTrusted()});
         const settingsError = settings.drainErrors()[0];
@@ -742,7 +744,32 @@ export function registerActionBash(pi: ExtensionAPI) {
           }
           throw error;
         }
-        } finally { if (directory) rmSync(directory, {recursive:true, force:true}); }
+        } catch (error) {
+          primaryFailed = true;
+          primaryError = error;
+          throw error;
+        } finally {
+          if (directory) try { rmSync(directory, {recursive:true, force:true}); }
+          catch {
+            currentDelivery = null;
+            markProjectionFailure(ctx, "osgk-confirmation-attempt-unresolved");
+            const cleanup = {
+              ...confirmationFailureDetails({phase:"result",cause:"verification-unavailable"}),
+              knownOutcome:"Private confirmation transport cleanup failed. An earlier result or native effect may exist; do not infer absence or replay it.",
+              fix:"Stop dependent work, inspect qualified native history and report the private cleanup limit. Do not retry blindly.",
+            };
+            if (primaryError instanceof Error) {
+              try {
+                const original = JSON.parse(primaryError.message);
+                if (!original || typeof original !== "object" || Array.isArray(original)) throw Error("not-structured");
+                primaryError.message = JSON.stringify({...original,cleanup});
+              } catch {
+                primaryError.message += "\n\nPrivate confirmation transport cleanup failed; temporary data may remain. Stop dependent work and do not replay effects.";
+              }
+              (primaryError as any).osgkCleanup = cleanup;
+            } else if (!primaryFailed) throw Object.assign(new Error(JSON.stringify(cleanup)), {osgk:cleanup});
+          }
+        }
       } finally { active = false; }
     },
   });

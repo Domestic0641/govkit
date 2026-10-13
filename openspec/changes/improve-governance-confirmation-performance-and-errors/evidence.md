@@ -741,3 +741,36 @@ limited as dispositioned in `findings.md`. External review supplies advice,
 not a new model/host call, correction permission, Human Acceptance or a
 production-route success claim. The accepted local correction batch and
 remaining owner decisions are recorded in `findings.md`.
+
+## Bounded correction of CR-03 and CR-05
+
+The testing-guide paragraph now describes current and qualified registered
+worktrees, excludes unchecked-out/fetched refs from ordinary discovery, and
+points to selected-target before/after rechecks. The later generated-preview
+and identifier guidance remains. A direct search found no remaining “fetched
+branch-only discovery” claim in that file.
+
+For CR-05, a focused Linux/POSIX-permission, no-model native Bash fixture
+created a private transport directory that became unreadable and undeletable.
+The two new permission-fault cases skip on Windows, where `chmod` does not
+provide the same injection. Before correction, the
+wrapper returned a raw filesystem `EACCES` from unguarded `rmSync`, replacing
+the finite `discovery-unavailable` primary diagnostic. The test restored
+permissions and removed its own temporary directory. The wrapper now catches
+only private transport cleanup failure: it preserves the primary structured
+error and adds a bounded cleanup diagnostic; if a result would otherwise
+return, it reports uncertain delivery instead. It clears current projection
+reuse and directs no replay. Raw host exception text or path is not added to
+the diagnostic. An additional fixture established that an action's native
+record may exist when cleanup fails and the outgoing result must not be
+reported as cleanly delivered. No cleanup daemon, retry or persistent store
+was added.
+
+The two focused cleanup cases passed after the correction. The affected
+runtime and platform suites passed 105/105 tests, including these cases;
+after the final small non-`Error` preservation guard, both focused cases
+passed again. Strict OpenSpec 1.8.0 validation and `git diff --check` passed.
+This source-level correction has not been exercised on Windows or in a live
+model turn; the prior direct-Pi behavior and paired timing remain attributable
+to `a0616bba`, not to this successor source. CR-01's native Paseo proof gap
+and CR-02's owner-value decision remain open.

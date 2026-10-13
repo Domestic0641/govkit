@@ -1476,6 +1476,44 @@ test('native verifier distinguishes loaded definition mismatch and preserves pri
  } finally {for(let i=0;i<paths.length;i++)await writeFile(join(fixture,paths[i]),originals[i]);}
 });
 
+test('private transport cleanup failure preserves the primary finite diagnostic',{skip:process.platform==='win32'?'POSIX permission fault injection':false},async()=>{
+ const h=harness();await h.call('establish',semantic('direct'));
+ const path=join(fixture,'cleanup-failure-path.txt');
+ let directory;
+ try {
+  const observed=await continuityCommand(h,`printf '%s' "$OSGK_PI_CONFIRMATION_TRANSPORT" > '${path}'; printf x > "$OSGK_PI_CONFIRMATION_TRANSPORT/sentinel"; chmod 000 "$OSGK_PI_CONFIRMATION_TRANSPORT"`);
+  directory=await readFile(path,'utf8');
+  assert.ok(observed.error);
+  assert.equal(observed.error.osgk?.diagnostic?.cause,'discovery-unavailable');
+  assert.equal(observed.error.osgk?.diagnostic?.attemptPresent,'unknown');
+  assert.equal(observed.error.osgkCleanup?.code,'osgk-confirmation-attempt-unresolved');
+  assert.equal(JSON.parse(observed.error.message).diagnostic.cause,'discovery-unavailable');
+  assert.match(JSON.parse(observed.error.message).cleanup.knownOutcome,/Private confirmation transport cleanup failed/);
+ } finally {
+  if(!directory)directory=await readFile(path,'utf8').catch(()=>null);
+  if(directory&&fs.existsSync(directory)){fs.chmodSync(directory,0o700);fs.rmSync(directory,{recursive:true,force:true});}
+  await rm(path,{force:true});
+ }
+});
+
+test('private transport cleanup failure does not report an action as cleanly delivered',{skip:process.platform==='win32'?'POSIX permission fault injection':false},async()=>{
+ const h=harness();await h.call('establish',semantic('direct'));
+ const path=join(fixture,'cleanup-success-path.txt');
+ let directory;
+ try {
+  const observed=await continuityCommand(h,`./osgk governance.confirm-frame >/dev/null; printf '%s' "$OSGK_PI_CONFIRMATION_TRANSPORT" > '${path}'; chmod 0555 "$OSGK_PI_CONFIRMATION_TRANSPORT"`);
+  directory=await readFile(path,'utf8');
+  assert.ok(observed.error);
+  assert.equal(observed.error.osgk?.code,'osgk-confirmation-attempt-unresolved');
+  assert.match(observed.error.osgk?.knownOutcome??'',/earlier result or native effect may exist/);
+  assert.equal(observed.actions.length,1);
+ } finally {
+  if(!directory)directory=await readFile(path,'utf8').catch(()=>null);
+  if(directory&&fs.existsSync(directory)){fs.chmodSync(directory,0o700);fs.rmSync(directory,{recursive:true,force:true});}
+  await rm(path,{force:true});
+ }
+});
+
 test('diagnostics keep unknown presence distinct from absent and redact arbitrary causes',()=>{
  const result=confirmationFailureDetails({phase:'secret path',cause:'private token',attemptPresent:null});
  assert.equal(result.diagnostic.attemptPresent,'unknown');assert.equal(result.diagnostic.completionPresent,'unknown');
