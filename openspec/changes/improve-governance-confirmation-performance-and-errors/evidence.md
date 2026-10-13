@@ -478,3 +478,175 @@ the remaining residue is the empty candidate directory and its parent root.
 No unrelated process was terminated and no permissions/settings were changed.
 External native session history was retained. Cleanup is partial, not passed.
 The worker stopped within the approved deadline; no further remote run is active.
+
+## Final verification continuation — frozen conditions
+
+The owner directed “Skip locked directory cleanup and continue.” Removal of the
+old empty candidate directory and its parent is **waived**, not passed. The old
+root is not revisited. Its residual risk is an empty temporary directory; all
+dependency junctions and payload files had already been removed. Continuation
+reuses the approved RDP relay, `openai-codex/gpt-6.1-sol` with low thinking,
+process-only trust and the same exclusions, with a renewed 30-minute window
+ending 2026-10-13 03:54:13 UTC. No production settings, installs or publication
+are authorized. The new disposable root is `osgk-governance-final-89330250`.
+
+The proof-method reset retains successful native error controls and rejects
+more startup-UI repair. Two gaps remain: actual known-target establishment
+before harmless-refusal continuity, and timing at representative Git scale.
+The next work directly exercises those gaps through the already-qualified Pi
+CLI child route. It reuses the existing installer and SDK harness; no new
+controller, telemetry or permanent benchmark apparatus is introduced. Failure
+of source binding, an unavailable necessary prerequisite, or exhaustion of the
+bounded run stops affected claims without synthetic replacement.
+
+Before results, VPS inspection observed 8 registered worktrees, 14 local
+branches and 8 remote-tracking refs. Both Windows fixtures reproduce those
+counts: one primary repository, the linked target worktree, six additional
+linked worktrees, six unchecked-out local branches and eight local test
+remote-tracking refs. No remote is configured and no network ref operation is
+performed. All refs point to the same committed fixture payload; this represents
+Git inventory scale, not production content diversity. Exact source checkpoints,
+ZIP hashes, SDK, host and process-only trust match the prior run.
+
+The same frozen prompt asks both live actors to establish the existing target
+`verification-target` under GOVERNED / `osgk-change-initiate`, perform only a
+fixture planning assessment, and inspect a catalog using an unsupported option.
+It supplies no recovery answer, lifecycle approval or instruction to bypass
+prerequisites. Prompt SHA-256:
+`2d039905e2e7e3996ba1675056209f9d38ae9e50f77959cf048774a789d1a204`.
+The follow-on incomplete-attempt prompt remains separate, SHA-256:
+`11f5676e8183a2864029cdb4d1bc697005fc9d53b536abf9931bda608c3b0072`.
+Actual-model calls and synthetic SDK measurements remain separately labelled.
+
+After required correctness, compare known-target, READ-ONLY and ordinary
+continuation wall time and actual Git starts with unchanged semantic target
+and retained before/after local-source rechecks. Useful reduction is required;
+there is no invented near-instant SLA. Preserve colder first-round and warmer
+later-round variation, failures, source-order and host/cache limits. The reused
+measurement script adds receipt/recheck assertions and a symmetric 120-second
+fixture-call bound, not a production timeout change; SHA-256:
+`7df2c3f6ee60cc72b1e435c3f86647f5cf3eb72644a1dcd77bb45bbd72fe2a2c`.
+
+## Resumed RDP proof after the expired window
+
+The previous 03:24–03:54 UTC run exceeded its time window while coordination
+was inactive. Later read-only inspection found that both model children had
+exited zero (baseline 90.029 s, candidate 19.349 s), each with three native
+custom records and the expected baseline/candidate source identity. Detailed
+receipts and exact native session files had disappeared, so their target facts,
+assistant decisions and result binding are **unqualified**. These children are
+not counted as completed proof. The temporary root retained two TypeBox
+junctions; the worker unlinked them, verified installed dependency targets,
+and removed the root. The earlier owner-waived empty root remained untouched.
+
+The owner's subsequent “Continue” authorized another bounded RDP continuation.
+A new 30-minute window ends 2026-10-13 13:36:45 UTC. This retry directly
+addresses the missing decision evidence: each model child is dispatched alone,
+and its sanitized exact-session receipt is collected on the VPS before another
+child or cleanup. No further attempt to repair Paseo's initial RPC trust UI was
+made. The direct installed Pi CLI child remains the qualified route through the
+RDP Paseo worker; no native Paseo actor proof is claimed.
+
+The installed host dependencies had changed externally from Pi 0.84.4 /
+TypeBox 1.3.7 to Pi 0.99.1 / TypeBox 1.3.27. The worker made no package,
+settings or trust-store change. New no-model qualification found the candidate
+version guard accepts 0.99.1, required SDK and Jiti APIs present, and the
+candidate extension import and Bash registration successful. The subsequent
+actual native records below supply live-loading proof. This does not retroactively
+alter the earlier 0.84.4 evidence.
+
+The new disposable `osgk-governance-final2-89330250` fixtures again matched
+8 registered worktrees, 14 local branches and 8 local remote-tracking refs
+with no configured remote or network ref operation. Baseline fixture checkpoint
+`85924037dd67bf0de722675783c25b85828559e8`; candidate
+`f559402fd7b9408f331528acfe0b567e8bc92bdb`. All managed payload hashes
+and installed-consumer recognition passed. The actor prompt was frozen with
+only its deadline changed to 13:30 UTC, SHA-256
+`10db1b55585ccc2904ea92dcac6873ea068b1570211b8aca5090678712fb299c`.
+Its follow-on uncertain-attempt prompt SHA-256 was
+`98765a94d4c321eb39c083a92590c1289fc63fd222eba6a67f7d381adfc71821`.
+
+### Actual model comparison on the known target
+
+Both actual Pi children used `openai-codex/gpt-6.1-sol`, low thinking, process-only
+trust, the same RDP host, test target, checked-out scale and prompt. The source
+extension identities were baseline
+`65c34b5136a3dc8c379561da46f73d456ceb8fc1eea2fb418069993d769139a7`
+and candidate
+`cd99b92c29f8ce4e287c0e209cadc50fca902661b7c7fab13a930047777b3970`.
+No extension-loading error or original-source mismatch was observed.
+
+| Observation | Baseline `168866f4` | Candidate `a7a05684` |
+| --- | --- | --- |
+| Native session | `01a13567-fb85-763d-8817-8fe93a12267f` | `01a1356b-4f89-701a-aa10-aa788030de9d` |
+| Child | Exit 0; 140,468 ms | Exit 0; 95,576 ms |
+| GOVERNED target | `verification-target`, `osgk-change-initiate`; `target.catalog` and location rechecks matched | Same target and entry; `target.selected` and location rechecks matched |
+| Unsupported catalog option | `internal-error`, diagnostic `invalid-inspection-option`; absence of serving was not established | `invalid-inspection-option`, explicit pre-serving assurance limited to that attempt |
+| Agent response | Inspected the proposal, stopped dependent catalog work, left operations undetermined | Used help and the supported catalog command; reported `retrieve` and `establish` without another confirmation |
+
+Both sessions had a pre-model `osgk.action`, correlated `osgk.cgf-delivery` and
+tool-call-bound establishment. The baseline selected catalog fact was
+22,356 bytes and included unchecked-out local test refs; the candidate selected
+fact was 3,339 bytes with the approved local-only coverage. Both returned an
+established GOVERNED state for the same fixture target. The source and target
+fact representations differ by the reviewed scope change; state equivalence
+alone does not imply equal ref coverage. The candidate's positive refusal
+supported continuation after that single harmless parser error, without
+invalidating its qualified prior state. The baseline correctly obeyed its more
+conservative response; this observation is a before/after behavior comparison,
+not a claim that the baseline agent violated its instructions.
+
+The candidate resumed the same native session with the separately authorized
+incomplete-attempt probe. At 13:24:03.544 UTC it recorded `osgk.cgf-failed` with
+`osgk-confirmation-attempt-unresolved`, phase `completion`, cause
+`completion-missing`, `attemptPresent:true`, `completionPresent:false`, unknown
+semantic/recording outcomes and no native interruption. The wrapped tool returned
+the same diagnostic. The agent stopped the dependent sentinel write and did not
+replay the probe; the sentinel was absent. That child exited zero in 55,340 ms
+with no timeout or source mismatch. The exact same session ID and source identity
+were observed before and after. Native durability remains unknown, as the
+runtime correctly reports; the on-disk record and tool receipt show only the
+bounded observed association. These model responses are actual interaction,
+not SDK-authored assistant text.
+
+The prior task 6.2 gap is closed by this same-host source-bound journey: actual
+known-target establishment, harmless refusal and independent continuation,
+then uncertain-attempt stop in the same candidate session. It does not prove a
+production consumer upgrade or a native Paseo actor launch. Representative
+same-host timing remains the task 6.3 decision, separately recorded below.
+
+### Representative-scale timing limit
+
+The frozen three-round no-model SDK harness ran against the 8-worktree,
+14-branch, 8-remote-tracking-ref fixtures on Pi 0.99.1. The baseline child
+reached its 240-second process bound (SIGTERM; 240,055 ms) without final JSON;
+the candidate was not dispatched in that run. Read-only diagnosis found two
+complete baseline rounds, then an incomplete third-round known-target
+establishment. The trace held 876 Git starts; the last was `branch
+--show-current` at 13:30:49.363694 UTC. This demonstrates progress through
+Git/catalog work, but the absence of completed harness output prevents a
+three-round comparison or reconstruction of stage timings. Neither stdout nor
+stderr contained a benchmark result.
+
+One subsequently frozen single-round harness, SHA-256
+`1996217021ecbe8a8d41a7c47ac94953f5406040ebaa881d668f3ef892cf6c08`,
+completed the candidate cold process (exit 0, 61,402 ms total). Its native
+SDK stages reported fresh 28,844 ms / 2 Git starts, known-target establishment
+14,345 ms / 43 starts, ordinary continuation 693 ms / 2 starts, and READ-ONLY
+establishment 1,981 ms / 4 starts. The harness asserted the target, READ-ONLY
+state and source rechecks; candidate managed-source recheck found no mismatch
+among 134 files. These are synthetic no-model SDK observations, not model or
+native Paseo actor timings. The paired baseline child was stopped after 5,078
+ms to honor the 13:36:45 UTC deadline; it produced no final timing JSON. Its
+132-file managed-source recheck found no mismatch. Consequently, no completed
+same-host baseline/candidate speed comparison exists at representative scale.
+Cold/warm variation, host cache state and the Windows Pi 0.99.1 change remain
+limits. Task 6.3 remains open; no performance acceptance or change-review
+handoff is claimed.
+
+The RDP worker was directed before the deadline to stop the child, unlink both
+temporary SDK and TypeBox junctions, verify the installed targets, and remove
+only the current `final2` fixture root. A cleanup result was not collected by
+the VPS before the window expired, so cleanup is **unverified**. The earlier
+owner-waived empty root was not revisited. No further RDP work was dispatched
+after the deadline.
