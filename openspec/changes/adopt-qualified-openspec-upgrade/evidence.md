@@ -2,11 +2,15 @@
 
 ## Execution state
 
+**Current status:** All 20 tasks were completed at `6db48302`; records at `9f5981f0` were reviewed through the manually returned external Stage 1 packet and local Stage 2 below. Human Acceptance remains pending. The original execution observations below are historical, not current status.
+
 Execution started from reviewed plan `5128d1bb271349bb4273fed6c5ed014895b21a4e` on `change/adopt-qualified-openspec-upgrade`. The owner requested execution and then approved leaving `.pi/git/.gitignore` untouched and outside checkpoints. A1 supplies the bounded external effects. No global installation, PATH, release, tag, host activation or real consumer project was changed.
 
 Delivery is partial. Strict validation exposed [Review Finding 1](findings.md#review-finding-1--the-upgrade-guard-delta-fails-strict-1141-validation). The owner approved correction; Change Update checkpoint `dce0a5d8` passed bounded Plan Review and execution resumed. No acceptance or independent delivery review has occurred.
 
 ## Automated Evidence 1: Source contract and runtime agree
+
+**Current status: supported within tested conditions.** Task 1.5 subsequently passed (23 accepted specs and this change, strict 1.14.1). Focused tests subsequently passed 86/0/1 without the local SDK and 149/0/1 with it; the remaining skip is Windows-store ACL coverage on Linux. Preserve the initial failures below as historical; see the resumed-execution and SDK results.
 
 - Task 1.1: produced a manifest pinning `@fission-ai/openspec@1.14.1` and its npm lock in a temporary directory with `npm install --package-lock-only --ignore-scripts --no-audit --no-fund`. Copied them into `.openspec-kit/config/openspec-runtimes/1.14.1/`; recomputed both SHA-256 digests and matched the descriptor. The 1.8.0 descriptor files have no diff.
 - Task 1.2: changed the source contract's required version, descriptor path and generated shape revision; immediately ran `./osgk runtime prepare --approve`. Ready generation: `1.14.1-8cbddcd0529b472c7896e7a950a6a0c90da57029d7b89e43b8f96d7b0aaffdbc`. The original 1.8.0 generation remains present.
@@ -42,15 +46,19 @@ This change's own 1.14.1 Apply returns exact task source paths and lines. Tasks 
 
 ## Automated Evidence 3: Installer transaction and old-consumer refusal
 
+**Current status: supported within tested conditions.** Linux published-v2.0.0 upgrade preparation passed; strict-spec refusal left targets unchanged on Linux and Windows. A5 passed global 1.8.0 version, inventory and strict accepted-spec validation in the unchanged v1.17.0 fixture. Legacy coverage is manual-only: no current-extension compatibility, automatic Governance, session continuity or successful change-scoped status claim.
+
 Completed Linux candidate and published-predecessor upgrade proofs are recorded below. Earlier implementation-only observations remain historical.
 
 ## Automated Evidence 4: Fresh-session lifecycle on Linux and Windows
+
+**Current status: supported for the review handoff only.** Linux A4 recovery reused the A3 plan and partial delivery; Windows used complete file-backed input. Both reached actual Change Review Preflight (`7d7ff510`, `c5fb5d51`) with the exact 22-byte output including final LF. Neither reached acceptance or completion. Codex coverage is discovery only. A2/A3 GitHub prerequisites were waived, not passed. The blocked-state paragraph below is historical.
 
 Fresh Linux Codex discovery passed. Fresh Linux Pi runtime selection passed, but the lifecycle journey stopped at creation admission; see the results below. Windows connection details remain outstanding; Windows evidence is open, not passed.
 
 ## Human Acceptance 1
 
-Pending independent Change Review and owner acceptance.
+Pending explicit owner acceptance after stable Stage 2. The owner must assess the A5 manual-only legacy coverage, D1 Codex discovery-only boundary, A2/A3 waived GitHub prerequisites, Linux retained partial-delivery provenance and review-handoff-only lifecycle result.
 
 ## Writing reconciliation
 
@@ -419,3 +427,22 @@ Coverage is **new**. Automatic Change Review therefore requires **isolated read-
 Preserve relied-upon delivered `6db48302`. Checkpoint only this Preflight result and its matching findings stop as one linked record-only successor with predecessor message `execute: record manual legacy runtime proof`; do not amend delivery or alter tasks/plan/implementation. Review remains at the model-selection gate. The owner question is: **Which model and reasoning level should I use for the isolated Stage 1 review?** Qualified reasoning levels are `low`, `medium`, `high` and `xhigh`. Human Acceptance remains pending until stable source review; no acceptance decision is requested now.
 
 Writing reconciliation: targets were this Preflight, its findings stop and owner question/footer for owner/reviewer use. The rewrite leads with completed tasks versus pending review, groups immutable scope and factor evidence, and replaces setup narration with the one missing decision. Required hashes, baselines, provenance, coverage, exclusions and reduced legacy claim are retained. The exact required selection question is substantially retained to avoid changing its decision; there is no unresolved protected-meaning edit.
+
+
+## Manual advisory receipt and local Stage 2
+
+Source: the complete Executive Summary and External Governed Work Packet in the preceding assistant response, manually received by owner direction “Please move this to stage 2 disposition in this session.” No Issue was created; the publication question is superseded by manual receipt. This is external-advisory provenance in the same producing conversation, not an internally isolated reviewer or independent fresh context. Preserve that independence limitation. The packet inspected `9f5981f0`, delivery `6db48302`, plan `9b52b748`, candidate `7fc9a903` and implementation base `dce0a5d8`.
+
+Local Preflight: human entry, whole first-delivery coverage **new**, receiving supplied Stage 1 directly into Stage 2 without redispatch. Scope is the runtime descriptor/contract, ten generated skills, release metadata, pre-transformation guard, focused tests and direct documentation. Compatibility/migration and fail-closed risks require whole-delivery coverage; uncertainty is bounded by named proof limitations; changes are reversible source changes, not consumer migration. The smallest complete alternative reuses existing runtime and updater machinery; no overbuild was found. Supplied review remains applicable because HEAD is unchanged and no tracked dirt entered this run. Actual session cwd and registered non-primary worktree match the target branch. Fresh preflight reports ready, healthy Doctor without warnings, exact `@fission-ai/openspec@1.14.1` and generation `1.14.1-8cbddcd0529b472c7896e7a950a6a0c90da57029d7b89e43b8f96d7b0aaffdbc`. Status reports all planning artifacts complete; Apply reports 20/20, zero remaining with tracked source paths/lines.
+
+The preceding Stage 1 directly reran strict accepted-spec validation (23/23), strict change validation (1/1), updater/release tests (43 pass, zero fail), descriptor digests and generated inventory. It compared all six MODIFIED requirement scenario sets without omissions and the collision-free ADDED guard; two scenarios are added. Candidate-to-delivery differences are change-local records only. These checks are reused, not claimed as new Stage 2 reruns. Stage 2 reruns strict validation and diff checks after record edits. D2 Purpose replacement stays exclusively with Change Complete.
+
+Primary-evidence boundary: Stage 1 hash-checked Linux A4/A5 transcripts and prompts, the locally retrieved Windows A4 transcript, the 22-byte Linux output and unchanged legacy fixture. It inspected A5 parsed command results but did not re-read complete transcripts or inspect the raw RDP session directory. Committed reports remain reports, not independent host observations. Raw host artifacts are temporary. Windows host-only detail affects only Evidence 3(b)/4 Windows limbs if contradicted; no remote access or rerun is required now. SDK-dependent/full suites are reused from committed execution reports. Historical failures remain failures; A2/A3 remain waived; A4/A5 allowances are exhausted.
+
+Stage 2 result: no blocking delivery or plan defect remains after CR-1 record correction. Automated Evidence 1–4 are supported within their tested conditions above. The outcome is source selection and supported Pi use of 1.14.1 with guarded upgrades and retained older-runtime operation, not migration of real consumers, Codex execution under a differing pin, old-kit current-extension continuity, or smoke acceptance/completion. No additional user work is transferred by this record correction. Human Acceptance 1 is ready to request, not granted.
+
+Writing reconciliation: targets were the current-status summaries (reviewers), Stage 2 findings/evidence (future presiding agents) and owner acceptance request. Compared the advisory wording with shorter result-first replacements; simplified chronology and removed the stale independent-review implication. Retained exact versions, commands, identity/byte boundaries, manual-only limits, waivers and host gaps. No unresolved protected meaning was rewritten.
+
+Checkpoint decision: human Stage 2 continuation of the existing Execute/Review run; predecessor `9f5981f0` is substantively reviewed and remotely published, so preserve it. Source mutation owner Execute; retain prefix/message `execute: record manual legacy runtime proof`. Select one local terminal record successor, exact findings/evidence paths only, no amendment or push. Run identifier: local Stage 2 receipt at `9f5981f0`; expected final tree changes only those two records. Excluded `.pi/git/` remains untouched. Delivery/candidate/reviewed-plan identities remain immutable.
+
+Stage 2 validation results: `./osgk runtime exec -- validate --specs --strict --json` passed 23/23; `./osgk runtime exec -- validate adopt-qualified-openspec-upgrade --strict --json` passed 1/1 with no issues. Record diff readback and `git diff --check` passed; the new findings-to-evidence anchor exists. No implementation, plan, task or host change occurred.

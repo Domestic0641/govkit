@@ -255,3 +255,36 @@ Preflight independently verified exact placement, frozen scope, fresh 1.14.1 dia
 The controlling plan and current owner Direction select no reviewer model/reasoning pair. Stop before dispatch and ask: **Which model and reasoning level should I use for the isolated Stage 1 review?** Qualified reasoning: `low`, `medium`, `high`, `xhigh`. No model is inferred, no reviewer launched and no delivery stability/acceptance is claimed. After an exact supported choice, continue this Preflight's sanctioned profile/runtime/packet checks; no new proof Pi session, production change, publication or acceptance permission follows from reviewer selection.
 
 Checkpoint only these two review records in a linked `execute: record manual legacy runtime proof` successor. Preserve relied-upon delivered `6db48302`, reviewed plan/candidate identities and excluded `.pi` state. Human Acceptance remains pending after source review, not requested at this gate.
+
+
+## Completed delivery — manual receipt and Stage 2 disposition
+
+The owner requested Stage 2 in this session after the complete external Stage 1 packet was presented. This selects manual return, not Issue publication. Source is that preceding conversation packet at `9f5981f0`; it is not an internally isolated reviewer run. Local Preflight and evidence limitations are preserved in [the receipt record](evidence.md#manual-advisory-receipt-and-local-stage-2). The prior reviewer-selection stop is superseded by this human receipt; no reviewer is dispatched.
+
+### CR-1 — stale evidence summaries
+
+- **Disposition:** accept; **response class:** local correction; **value:** blocking now for truthful current evidence presentation, not a product defect.
+- **Verified concern:** Execution state and Automated Evidence 1/4 describe historical partial/blocked states as current despite completed later proof.
+- **Correction:** within Stage 2's authorized record ownership, add current-status paragraphs under Execution state and Automated Evidence 1/3/4 and update Human Acceptance status. Preserve all original failure chronology. The advisory realization is accepted with two refinements: use the full existing heading titles, and explicitly state that smoke sessions reached Preflight only. Do not continue to say independent review is pending after this received review; preserve the same-context independence limitation instead.
+- **Preserved:** plan, tasks, deltas, implementation, generated output, every historical result, waiver/session accounting and acceptance authority. Only current status interpretation changes.
+- **Proof:** strict accepted-spec/change validation, record readback and diff checks; no host/proof-session rerun. This exact local correction is completed in the present records.
+
+### CR-2 — residual OpenSpec 1.8 labels
+
+- **Disposition:** defer; **response class:** no change; **value:** optional editorial assurance, not a current behavioural blocker.
+- **Affected surfaces:** accepted `openspec-runtime-integration` requirement “Qualified use of OpenSpec 1.8 lifecycle features” and the “Generation runs with isolated configuration roots” rationale. The mechanics remain valid under 1.14.1. Session-audit stratum and distribution-boundary adoption references remain historical, not defects.
+- **Realization:** preserve the advisory optional MODIFIED rationale dropping the version label and RENAMED requirement to “Qualified use of OpenSpec lifecycle features”; if later authorized, use Change Update → Plan Review → Execute → originating Review, preserve scenarios, verify installed-version rename support/archive applicability and strict validation. No such correction, active improvement or roadmap scope is created here.
+- **Preserved:** all current deltas, D2 completion-time Purpose exception, runtime/lifecycle claims and proof. Stage 2 selects the advisory's no-current-change option without claiming owner acceptance of the residual.
+
+### CR-3 — installed-reader wording
+
+- **Disposition:** defer; **response class:** no change; **value:** optional editorial improvement. Plan-conformant wording is understandable from the surrounding incoming-bundle contract and does not undermine correct operation.
+- **Affected surfaces:** `.openspec-kit/README.md` prerequisite bullet; `.openspec-kit/docs/install-or-upgrade.md` prerequisite row and Step 5 paragraph.
+- **Preserved realization:** optionally replace “in this source” with “this kit release”; table wording “Exact version required by the incoming bundle (1.14.1 for this kit release; 1.8.0 for older kits).”; remove the dangling “instead” from Step 5. Preserve the exact incoming pin, prepared-generation prerequisite, older-kit route and all admission/activation limits. The packet's complete Step 5 replacement is supporting draft, not approved delivery text. If later authorized, implementation-only Execute → Review with readback, links and diff checks; no host rerun.
+- **Preserved:** approved Documentation Plan, current documents and all proof. No production edit is authorized by disposition.
+
+### Observations O1–O5 and stability
+
+Record O1 literal integrationRevision as plan-conformant future-maintenance risk; O2 missing-contract error documentation/test omission as nonblocking for recognized shipped contracts; O3 Codex discovery at an equivalent candidate commit as applicable; O4 Linux-skipped Windows ACL check as a disclosed limit; O5 clean manual-shell legacy scope as an acceptance condition, not current-extension coverage. Response class no change; no new outcome or active work is created. The withdrawn bare-root guard suspicion remains a false alarm: real config-bearing no-spec targets pass; missing configuration fails closed.
+
+Stage 2 is stable after CR-1. No delivery defect or implementation overbuild was established. CR-2/3 are deferred editorial opportunities, not acceptance prerequisites. Human Acceptance 1 remains explicit and pending: accept or reject source 1.14.1 operation with manual-only legacy coverage, Codex discovery-only qualification, waived GitHub prerequisites, Linux reused partial provenance and smoke Preflight-only results. No completion, archive, publication or further proof authority follows.
