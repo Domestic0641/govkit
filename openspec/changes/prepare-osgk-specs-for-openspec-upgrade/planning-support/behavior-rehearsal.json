@@ -1,0 +1,64 @@
+{
+ "kind": "disposable archive rehearsal of the behavior-unit payload (copy only; no accepted write, no real archive)",
+ "sourceCheckpoint": "7ad3d59fe92046ed08381a5e0b53bbac604b5dee",
+ "copyRoot": "/tmp/osgk-behavior-rehearsal-GbZV",
+ "runtime": "selected OpenSpec 1.8.0 archive --yes --json",
+ "archiveTotals": {
+  "added": 1226,
+  "modified": 325,
+  "removed": 0,
+  "renamed": 0
+ },
+ "checks": {
+  "untouchedRequirementsByteIdentical": 53,
+  "untouchedDiffs": 0,
+  "originalScenariosMissing": 0,
+  "mappedDescriptionsMissing": 0,
+  "mappedTargets": 1551
+ },
+ "purposePatchesAppliedInCopyOnly": [
+  "governed-review",
+  "openspec-runtime-integration"
+ ],
+ "projectedRequirementCount": 1604,
+ "projectedStrict1141": {
+  "items": 23,
+  "passed": 23,
+  "failed": 0
+ },
+ "projectedStrict180": {
+  "items": 23,
+  "passed": 23,
+  "failed": 0
+ },
+ "projectedSpecSha256": {
+  "agent-action-runtime": "aa5141c1fade43b199a0dfc7287521bbe918dc7e6418ca8a8f95e63f50b26558",
+  "change-completion": "ddff5135497cb17bdb2fc1d763bbc48dbaf83c2dccbe6fa5384cef52f547b379",
+  "change-execution": "fbdc8b5a7a245808ef935659b6234b9228053b1099e840600f0e8eff28b5fd0c",
+  "change-initiation": "759434231e7ae76387fa3a81672614d8cf7136e0d1c7170573f77de34914b37c",
+  "change-review": "cc63c9bc190f12b226dd160126a60fe5a62f96a1122375b86d84e62d76eccf67",
+  "change-update": "d67a926586c8120b8c1b42f80c668b2216e8b560e1e139e24d1d7db0164f53ff",
+  "distribution-boundary": "7832c183c56372bf3a57fe7e3586377c75271ccfad5be8fe4e3ffe5b4d85180d",
+  "documentation-management": "260fa08dd4c1cb698daf1f89eb57e916dc4692ae7ac1e8db010c555dd331c96f",
+  "evidence-driven-exploration": "8c4df2b05eeb0173e728c87bcb21679b24db23b4816e4d41a1ecc5e089e02efc",
+  "experiment-readiness": "f88aa10f361fcaee1d524092d84dc1e3cb108fb59c2de1ffac95a2eeaaa1193e",
+  "governance-action-qualification": "1131cd7e9141b17076e6c868029107b2ad6cfcb5662d51a066385658bc18ddda",
+  "governed-review": "53cc673ae76f1af6b58748f21c80264e8ed949373cfa38a1508b9d533565a26d",
+  "governed-work": "5f6bb714a086164cf839476692f60e584deca30c6e707cc577bee03524bd77ea",
+  "improvement-reporting": "86aba3cb66995d9674c6037eb1a293ae0784b36309e52c3a398daf3e6e7155cc",
+  "openspec-runtime-integration": "75bfed52d9a6acff894d3ebb4e6a9a5c9956334d34ca703e4b52e709d0cc5b76",
+  "plan-review": "c4ed914411f1471f616588676232b5ba70c52bfb12047a07b7f41a0245fc4b3b",
+  "private-release-acquisition": "61cde3de1894a7bcc23d24dade97649d73ec2e0812f1129ee3497cfee4c90f8a",
+  "project-runtime-selection": "328aa60643eb0c9093c1dbb0ba63c03b6d700816d8f4fd3a8d8863e10a300ee3",
+  "release-readiness": "1ff9bbd82269ed8a0a62636b55fb0e72d1c1c7ed82f8e399288eba6474f75dc3",
+  "roadmap-development": "e8e653e218228caa9d128a155dd6444e510ce736c9832aab519b9bf19e7aec61",
+  "same-context-rewrite": "a2a25a277b56eff24ff4ec6c13c87b904e1b6865af800069c7ea4aec4846393c",
+  "toolkit-installation": "203726e6e3ba400b22587224f2ca6729dd7675a0ff7a1505714531de3eed38e9",
+  "toolkit-upgrade": "f2081f6d3d217bad8a31122d5afbb0a3fed9a5edf1bef78a8332c35ce56d3f0e"
+ },
+ "limits": [
+  "structural and verbatim-coverage checks do not prove semantic preservation of non-verbatim edits or derived scenarios",
+  "keyword-normalization edits await owner decision",
+  "proof is tied to the current payload and source checkpoint; repeat after any payload or source change"
+ ]
+}

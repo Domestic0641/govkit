@@ -174,3 +174,32 @@ The two-Purpose exception itself and initial waiver need no renewed approval. Th
 Entry is human external-return receipt in the continuing Initiate-origin review run. Source mutation owner: Change Initiate. Current source prefix/message: `initiate: plan bulk OSGK specification migration`. Published and substantively externally reviewed `a9a5a6cd` must remain immutable. Required durability: source preservation and Stage 2 decision/correction packet before returning for owner approval. Select one local terminal record successor containing only `plan-review.md`, prefix/message `initiate: record external migration plan review`; no amendment or remote effect. The record does not checkpoint changed planning meaning or imply stable review. Missing-delta validation remains precisely within the initial-review waiver; all record-scope checks remain required.
 
 Material writing targets were this source/host/disposition record and the owner correction briefing. The long advisory result was reorganized into receipt → verified gap checks → four separate dispositions and exact realization → preserved scope/evidence → one pending decision. The briefing was shortened to the timing repair and bounded effects. Exact labels, source identities, Purpose drafts, task boundary titles, waivers and remaining stops are retained for fidelity. The example task partition is narrowed explicitly rather than silently weakening the independent-execution requirement. No unresolved meaning was guessed into protected plan artifacts.
+
+## Owner response and resumed realization
+
+The owner replied “Yes” to the exact correction briefing. Protected sequence and bounded existing-runtime local-copy checks are authorized; excluded effects remain excluded. The historical pending decision above records the prior Stage 2 state, not the current authority. Findings remain open until their concrete corrections are completed and checked. Resumed Initiate progress is in `planning-support/realization-progress.md`; partial schema completion is not full-plan readiness.
+
+## Resumed Initiate result and current source contradiction
+
+All 23 old-baseline native owners, both exact Purpose drafts and the 33-check verification ledger now exist. Existing-runtime whole-copy archive/Purpose equality and strict validation pass for that frozen baseline; 1,937 original scenario bodies are retained. This corrects the initial payload/timing and task-realization gaps but is not current-default readiness or stable review.
+
+Final source/overlap qualification found accepted `decouple-roadmap-planning-from-changes` at default `44fd84e111d61d6ff45e246d0d90f3eee82f2545`. Nine accepted owners differ; actual current-default-copy archive fails before writes, and six owner builds name removed MODIFIED headers. Eight additional overlapping active operations remain separately owned. See `planning-support/source-drift.json`. Findings 1–4 are not closed as a fully qualified corrected plan.
+
+Source refresh requires an owner decision because incorporating accepted upstream changes into this canonical branch would alter accepted source files excluded by the current authority. Do not silently reintroduce removed roadmap contracts, merge/rebase, checkpoint this as complete, dispatch review or absorb the other active change. The eligible recommendation is an explicitly authorized bounded source refresh, preservation of current work and immutable predecessors, affected native/map/proof corrections and fresh overlap/readiness checks before the already-approved checkpoint/review sequence.
+
+
+## Accepted-source refresh
+
+The owner approved merging exact accepted source `44fd84e111d61d6ff45e246d0d90f3eee82f2545` and refreshing affected planning. Merge checkpoint `7ad3d59fe92046ed08381a5e0b53bbac604b5dee` preserves the earlier checkpoints and uncommitted planning work; no conflicts occurred. The pre-refresh backup is `/tmp/osgk-pre-source-refresh-cchacm8g`.
+
+The refreshed native payload covers 325 MODIFIED and 2,103 ADDED requirements across 23 owners, with 2,428 source-clause entries. Superseded removed roadmap contracts were discarded from the migration drafts rather than reintroduced. Read-only upstream applicability succeeds for all 23 owners. Structural checks report no source-span, source-hash, destination-description or original-scenario mismatches. Both exact runtimes pass strict delta validation.
+
+A fresh disposable archive at `/tmp/osgk-refreshed-known-target-t1orqf77` matches all independently frozen native targets. Both exact Purpose bodies remain applicable; combined targets match, and both exact runtimes pass strict whole-set validation 23/23. The preceding copy failed predicted equality because of an extra blank line after Requirements; it is not passed equality evidence. See `planning-support/refreshed-applicability.json`, `planning-support/source-refresh-structural-check.json` and `planning-support/refreshed-rehearsal.json`. Earlier rehearsal records remain historical and identity-limited.
+
+Complete-plan readiness is not established. Semantic/actor/reference reconciliation remains required. The eight overlapping operations in separately owned `improve-governance-confirmation-performance-and-errors` still need an explicit sequencing decision; the merge approval did not authorize absorbing or editing that change. Do not checkpoint this as a complete plan, infer stable review, or execute. Findings 1–4 remain open pending full qualification.
+
+## Behavior-unit re-split supersedes the clause-split payload
+
+A read-only requirement-refactor advisory found that the clause-split payload separated limits from permissions, attached scenarios that did not exercise their requirement, and turned descriptive text into new SHALL obligations. The owner approved the advisory's behavior-unit method with “YES apply it”. The payload described above is superseded: it now holds 325 MODIFIED and 1,226 ADDED requirements, mapped in `planning-support/behavior-map.json`, with a fresh disposable rehearsal in `planning-support/behavior-rehearsal.json`. The earlier refresh results remain history only.
+
+The integration order is settled: `improve-governance-confirmation-performance-and-errors` lands first, and this change then refreshes its affected owners. The owner approved the 19 keyword-normalization edits; see `planning-support/realization-progress.md`.
