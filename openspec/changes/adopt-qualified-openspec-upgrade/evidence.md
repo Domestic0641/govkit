@@ -42,11 +42,11 @@ This change's own 1.14.1 Apply returns exact task source paths and lines. Tasks 
 
 ## Automated Evidence 3: Installer transaction and old-consumer refusal
 
-Pending: release trigger, guard implementation, candidate and scratch-project proofs. No release assets have been downloaded and no candidate has been built.
+Completed Linux candidate and published-predecessor upgrade proofs are recorded below. Earlier implementation-only observations remain historical.
 
 ## Automated Evidence 4: Fresh-session lifecycle on Linux and Windows
 
-Pending: no fresh Pi or Codex proof session has been launched. Windows connection details remain outstanding; Windows evidence is open, not passed.
+Fresh Linux Codex discovery passed. Fresh Linux Pi runtime selection passed, but the lifecycle journey stopped at creation admission; see the results below. Windows connection details remain outstanding; Windows evidence is open, not passed.
 
 ## Human Acceptance 1
 
@@ -83,3 +83,29 @@ Targets and readers: root `README.md` generated-integration paragraph, `.openspe
 Same-context rewrite simplified each version statement, replaced the generation prose with the observed four-step isolated public-update path, and separated source selection, Codex discovery-only qualification and supported invocation. The refusal text leads with the coded result and exact fields, then preparation and unchanged-target/recovery boundaries. Precise command, identifiers, legacy installation instructions and authority/activation stops were retained. Readback agrees with actual commands and result fields; local Markdown link destinations in all five documents exist. No plan ambiguity or protected-meaning expansion was introduced.
 
 Checkpoint route for the candidate: source mutation owner Execute, new `execute:` working commit following reviewed `dce0a5d8`; include only the run-owned implementation/config/generated skills/docs/tests/tasks/evidence plus the exact incoming Review-owned bounded return in `findings.md`. Exclude `.pi/git/.gitignore`. The checkpoint is partial delivery for the plan-required local candidate, not completed delivery or acceptance. Once the bundle embeds this identity it must remain immutable, with later evidence carried in a linked Execute successor. No release, Git tag, publication or host activation is authorized.
+
+## Candidate and real Linux upgrade proofs
+
+Task 3.4: built local candidate `v2.0.1` from immutable source checkpoint `7fc9a9039491fd21cde34f9fd01d76428db6c48b`. This label is not a created Git tag or published release. Bundle SHA-256: `9239ae65583539bfd6f137ccf059c07786a88c091b62b9490463c40f9ecd3c04`; manifest SHA-256: `2331d5b2dab3b06efb71d423f4f6cf0af96d25f286acafc4b4571732cd4e898b`. Downloaded and verified the published `v2.0.0` and `v1.17.0` bundles within A1.
+
+Task 3.5: installed published `v2.0.0` in a remote-less scratch repository with valid accepted specifications, then used the documented candidate upgrade route. Result: `prepared`, branch `osgk/upgrade-2.0.1-fa78c5`, worktree `/tmp/osgk-upgrade-RRc3BN`, commit `a1f102e59e4c52e934f66c648260208807775c05`, regenerated ten 1.14.1 skills. Fresh bootstrap preflight in that worktree reports `ready`, exact 1.14.1, and healthy Doctor; it does not grant lifecycle mutation permission. The active target remains on `main` at `3abb592bb773ecf03abeaca400d1bde7e6d7eb67`; branch, HEAD, status and hashes of all 142 target files are unchanged.
+
+Task 3.6: a second published-v2.0.0 target contains accepted spec `sample`, which passes strict 1.8.0 but fails strict 1.14.1 on the >500-character requirement warning. Candidate upgrade refused with `incoming-spec-validation-failed`, installed version `1.8.0`, required version `1.14.1`, spec `sample`, the exact warning and separate governed-preparation remediation. It retained branch `osgk/upgrade-2.0.1-a3b944` and worktree `/tmp/osgk-upgrade-AQmXyQ`. Active target `main`, HEAD `63d19394aa54d11b22dcf257839193287557f078`, status and hashes of all 142 files remained unchanged, including installed state and specifications.
+
+Raw local artifacts are under `/tmp/osgk-upgrade-proof-Qimx9g`: candidate result/archive, published verification records, per-runtime validation, upgrade outputs and unchanged-target comparisons. These temporary artifacts are recoverable during this host session, not committed durable attachments; the identities and material outcomes above are preserved here.
+
+## Fresh Linux sessions: passing discovery, incomplete lifecycle
+
+Task 5.2: one fresh ephemeral Codex session, read-only sandbox, in `/tmp/osgk-upgrade-RRc3BN` reported all ten `openspec-*` skills from its automatically supplied catalog, with their exact project paths. No filesystem listing, commands, lifecycle mutation or bare OpenSpec execution occurred. This establishes discovery only, not Codex execution compatibility. Output: `codex-discovery.jsonl` in the proof directory.
+
+Task 5.1: one fresh Pi process used process-only project trust, offline resource acquisition, no MCP, no persisted session, and the candidate's ordinary project-local extension discovery. Bare `openspec --version` returned `1.14.1`; package-aware bootstrap preflight was ready with `@fission-ai/openspec@1.14.1` and generation `1.14.1-8cbddcd0529b472c7896e7a950a6a0c90da57029d7b89e43b8f96d7b0aaffdbc`. All ten generated skills were discovered. The process stopped before scaffolding `scratch-openspec-smoke`: the mandatory new-target duplication check could not qualify an owning GitHub repository for this A1-required remote-less scratch repository. No files or commits changed. Planning, Apply, sourcePath/line editing, strict change validation and Change Review were not reached. Task 5.1 remains open, not passed. Output: `pi-candidate-session.jsonl` in the proof directory. No platform safeguard or duplicate check was waived.
+
+Task 4.1 remains open. The published-v1.17.0 target is installed, but current compatibility preflight reports `indeterminate`, reason `compatible-osgk-protocol-invalid`, old protocol `osgk-isolated-review-v2`; actual loading remains unobserved. No fresh legacy session has been launched, and this diagnostic does not prove a legacy bare-command failure.
+
+Tasks 5.3–5.5 remain open: no qualified Windows connection or remote-development tools were available. Task 1.3 remains open for the missing worktree SDK dependency. No dependency installation, global settings/PATH change, release, publication, host extension activation or real consumer mutation occurred. Session budget consumed: one Linux Pi and one Linux Codex session.
+
+### Record reconciliation and successor checkpoint
+
+Same-context rewrite targets were these candidate/session results, the findings assessment and the owner briefing. For maintainers and the owner, the rewrite leads with actual outcomes, separates discovery/runtime selection from unreached lifecycle proof, and preserves hashes, identifiers, limits and stops. Generated output and reviewed plan meaning were not edited.
+
+The candidate source identity is embedded and relied upon; do not amend it. This run's terminal `execute:` evidence successor contains only `tasks.md`, `evidence.md` and the exact Review-owned finding below. It links to `7fc9a9039491fd21cde34f9fd01d76428db6c48b`; unrelated `.pi/git/.gitignore` stays excluded. No acceptance, independent Change Review or completion is claimed.

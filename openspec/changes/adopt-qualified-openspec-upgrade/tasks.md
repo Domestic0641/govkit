@@ -17,9 +17,9 @@
 - [x] 3.1 Make the release bundle derive `openSpec` from the contract and set `integrationRevision` `openspec-1.14.1/codex-custom-v1` (design Decision 7). Verify: the existing `osgk-release-bundle` test with updated assertions. Expect: passes with both values.
 - [x] 3.2 Add the upgrade guard (design Decision 4). Verify: focused `osgk-updater` tests. Expect: specs pass → upgrade continues; failing spec → coded refusal naming each spec with issues, target checkout unchanged; same version → no validation run; unreadable output → fail-closed refusal.
 - [x] 3.3 Apply Documentation Plan group 3 (refusal and preparation path). Verify: compare with 3.2's actual result fields. Expect: they match.
-- [ ] 3.4 Build a local candidate bundle from the committed delivery checkpoint without publishing. Expect: tag, source commit, bundle and manifest SHA-256 recorded in `evidence.md`.
-- [ ] 3.5 Linux: upgrade a scratch project installed from published `v2.0.0` whose specs are strict-1.14.1-valid, using the candidate through the documented operator route. Expect: prepared upgrade with regenerated 1.14.1 skills and final 1.14.1 admission.
-- [ ] 3.6 Linux: upgrade a `v2.0.0` scratch project containing an accepted spec that passes strict 1.8.0 but fails strict 1.14.1. Expect: the refusal names that spec; the target checkout's branch, HEAD, files and installed state are unchanged.
+- [x] 3.4 Build a local candidate bundle from the committed delivery checkpoint without publishing. Expect: tag, source commit, bundle and manifest SHA-256 recorded in `evidence.md`.
+- [x] 3.5 Linux: upgrade a scratch project installed from published `v2.0.0` whose specs are strict-1.14.1-valid, using the candidate through the documented operator route. Expect: prepared upgrade with regenerated 1.14.1 skills and final 1.14.1 admission.
+- [x] 3.6 Linux: upgrade a `v2.0.0` scratch project containing an accepted spec that passes strict 1.8.0 but fails strict 1.14.1. Expect: the refusal names that spec; the target checkout's branch, HEAD, files and installed state are unchanged.
 
 ## 4. Older consumers stay usable
 
@@ -28,7 +28,7 @@
 ## 5. Supported agent sessions work on Linux and Windows
 
 - [ ] 5.1 Linux: in a scratch project installed from the candidate, a fresh Pi session plans a small change, applies one task, strictly validates and reaches the review handoff. Expect: identity-bearing 1.14.1 output, including the `sourcePath`/`line` checkbox update, recorded.
-- [ ] 5.2 Linux: a fresh Codex session in the 5.1 project lists the generated skills (design Decision 5). Expect: all ten discovered; failure stops for Change Update.
+- [x] 5.2 Linux: a fresh Codex session in the 5.1 project lists the generated skills (design Decision 5). Expect: all ten discovered; failure stops for Change Update.
 - [ ] 5.3 Windows RDP host: obtain the exact delivery checkpoint (A1 items 6–7) and prepare the 1.14.1 generation. Expect: receipt reports 1.14.1; unavailable access recorded as open, not passed.
 - [ ] 5.4 Windows: install the candidate into a scratch project with `osgk.cmd` and repeat the 5.1 journey. Expect: the same result as 5.1, recorded.
 - [ ] 5.5 Windows: repeat the 3.6 refusal. Expect: the same coded refusal; target checkout unchanged.
