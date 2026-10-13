@@ -952,6 +952,63 @@ process was found; both fixture dependency junctions were unlinked and installed
 Pi and TypeBox remained intact. Root deletion was skipped because open-handle
 absence could not be verified. The new disposable root may remain; old locked
 roots were untouched. This observation adds no Windows timing data for the
-target-identification optimization: the last valid 8-worktree candidate
-median remains 14.285 seconds, measured before the additional Git-call
-reduction.
+target-identification optimization: at that point the last valid 8-worktree
+candidate median was 14.285 seconds, measured before the additional Git-call
+reduction. A later current-source comparison follows.
+
+## Same-host Windows timing of the Git-call reduction
+
+At the owner's request, the RDP worker ran one more no-model eight-worktree
+comparison. The VPS transferred the exact topic-and-tags Git bundle at
+`d7623365971598ee7261b54b11362c80809e62ee` (SHA-256
+`47e93d3cac3101dbaff383841cdad13a838f6a02b911af7e83e0925dd4a0a3f9`).
+The worker verified that source and prepared a recognized candidate consumer
+at fixture commit `e534de90a30e10d77ebc68d395b8c23f904db4e1`. It then
+prepared the historical `a0616bba5cf7896b4857ee2dc3597fe6eeeacdee`
+baseline in a separate disposable fixture at
+`a2ea2c313b7d700319a6fdbf7b6d8587bdb96235`. Both had eight registered
+worktrees, 14 local branches, eight remote-tracking refs, no configured remote,
+and matching managed hashes before and after timing. The current target file
+SHA-256 was `f7753fdff1647e506e24de07d1969780007a5d8f25d8a0fb4ac37229e1c4ef71`;
+the baseline target file SHA-256 was
+`5502d2e049030a6d3e3ef625e6e3958db1d3b012fa044637cd7220a61462a8c9`.
+
+The earlier off-repository timing harness was unavailable, so the worker used
+one transparent Pi SDK `SessionManager`/`registerActionBash` harness for both
+fixtures. The candidate `time.mjs` SHA-256 was
+`9035bf646f5dfd6d9cdd3815bb4dd2eada3eb9467a6f42ff358055c7fef217e3`;
+the baseline copy SHA-256 was
+`1d12af2a2208dfc8c93e246802b9f873d97cdc3e1f9827f26d7121dfea7e4c76`.
+The only harness edit was the fixture root path. Each run used `node
+<fixture-root>\\time.mjs`; import/setup elapsed was excluded from the timed
+rounds (candidate 2,663 ms; baseline 2,453 ms). Git starts were counted by
+Trace2. The candidate ran first and the baseline second.
+
+| Source | Known-target establishment, rounds 1–3 | Median | Git starts per round |
+| --- | --- | --- | --- |
+| Baseline `a0616bba` | 13,004 / 12,818 / 12,717 ms | 12,818 ms | 43 |
+| Candidate `d7623365` | 11,019 / 8,628 / 9,704 ms | 9,704 ms | 25 |
+
+All six rounds exited without timeout and validated GOVERNED
+`verification-target` with `osgk-change-execute` entry. Target, repository,
+worktree and branch before/after rechecks matched in every round. The
+candidate median was 3,114 ms lower, or 24.3%, with 18 fewer Git starts. This
+supports a further Windows speed improvement under the matched fixture and
+harness. It does not replace the earlier 14,285 ms historical candidate
+measurement or make that historical harness directly comparable: the earlier
+run used a different script and fixture. This comparison is sequential and
+candidate-first, with uncontrolled host load/caches and broader source
+checkpoint differences; it does not isolate one-file causality or measure
+model/Paseo turn latency. Pi 0.99.1 and TypeBox 1.3.27 served both fixtures;
+the disposable installer omitted OpenSpec integration. No model or network
+dispatch occurred.
+
+The worker found no matching fixture processes. For the candidate root, both
+dependency junctions were unlinked and installed targets remained intact;
+root deletion was skipped after a lock/path failure in an exclusive-file
+check. For the baseline root, the TypeBox junction was removed, then cleanup
+stopped on a null-target enumeration error. Its Pi junction and root remain;
+no root deletion was attempted. Installed Pi and TypeBox remained intact, and
+no prior locked root was touched. Receipts remain at the new roots'
+`timing-receipt.json` paths on the RDP host. Cleanup was skipped where unsafe,
+not passed.

@@ -297,3 +297,26 @@ Windows timing of the later Git-call reduction. Its original measured
 14.285-second candidate median remains the only valid eight-worktree figure.
 Human Acceptance 1–2, rollout, completion and archive remain closed. No
 protected plan, accepted requirement or supported-route definition changed.
+
+## Windows target-identification timing return
+
+The owner requested another Windows timing check. A verified, representative
+8-worktree/14-branch/8-ref RDP fixture measured the optimized target
+establishment at 11,019, 8,628 and 9,704 ms: **9,704 ms median and 25 Git
+starts per round**. A separate `a0616bba` baseline fixture using the same
+Pi SDK timing semantics and scale measured 13,004, 12,818 and 12,717 ms:
+**12,818 ms median and 43 Git starts**. The candidate was 3,114 ms faster
+(24.3%) on the measured median, with 18 fewer Git starts. All six rounds
+validated the intended GOVERNED target and before/after rechecks. This
+supports the additional Windows performance value sought under CR-02 for the
+tested conditions. It does not create an owner-approved latency SLA.
+
+The pair used a new shared harness because the historical one was unavailable.
+Candidate-first order, host variation and broader source-checkpoint differences
+limit causal attribution; the older 14,285 ms result remains a separate
+historical observation. CR-02's missing-Windows-timing gap is resolved by this
+bounded comparison, while Human Acceptance still decides whether the measured
+latency is useful enough. The new roots remain after safe cleanup stops; no
+older locked root or installed Pi target was harmed. CR-01's separate native
+uncertain-effect proof limit and Human Acceptance 1–2 remain open. No plan or
+accepted requirement changed.
