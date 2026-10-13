@@ -23,7 +23,7 @@
 
 ## 4. Older consumers stay usable
 
-- [ ] 4.1 Linux: follow [design A5](design.md#manual-legacy-runtime-proof-a5) in the retained published `v1.17.0` fixture. One fresh read-only Pi session, with extensions disabled, inspects its 1.8.0-generated skills and runs unchanged bare `openspec --version`, `openspec list --json` and `openspec validate --specs --strict --json`. Expect: actual global 1.8.0, successful inventory and strict accepted-spec validation; HEAD/branch/status/files/installed state unchanged; complete delivered prompt and output recorded. Manual legacy use only: no current-extension, automatic Governance, session-continuity or successful change-scoped status claim; no scaffold, retry or continuation process.
+- [x] 4.1 Linux: follow [design A5](design.md#manual-legacy-runtime-proof-a5) in the retained published `v1.17.0` fixture. One fresh read-only Pi session, with extensions disabled, inspects its 1.8.0-generated skills and runs unchanged bare `openspec --version`, `openspec list --json` and `openspec validate --specs --strict --json`. Expect: actual global 1.8.0, successful inventory and strict accepted-spec validation; HEAD/branch/status/files/installed state unchanged; complete delivered prompt and output recorded. Manual legacy use only: no current-extension, automatic Governance, session-continuity or successful change-scoped status claim; no scaffold, retry or continuation process.
 
 ## 5. Supported agent sessions work on Linux and Windows
 
