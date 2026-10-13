@@ -14,36 +14,59 @@ The version differences that matter are known from that support record. 1.14.1 A
 
 1. **Add a descriptor; keep the old one.** Create `openspec-runtimes/1.14.1/` with a manifest pinning `@fission-ai/openspec` 1.14.1 and an `npm`-generated lock. Compute digests by the existing `hashInputs` rule. Keep `openspec-runtimes/1.8.0/` because older bundles and tests reference it. *Alternative rejected:* replacing it in place breaks rollback and old-consumer tests.
 2. **Change the contract in one place.** Update `requiredOpenSpecVersion`, `runtimeDescriptor`, `generatedShapeRevision` (`openspec-1.14.1-skills-v1`) and only those `structuredContracts` entries whose 1.14.1 output actually differs. Find these by running preflight against the 1.14.1 CLI, not by guessing.
-3. **Regenerate through the public route.** Run 1.14.1 `update` (the existing generation entry used by the kit) via `./osgk runtime exec` with the tracked `openspec/config.yaml` and selected tools. Check that user-global profile settings did not drop required skills: compare the inventory with the current `openspec-*` set, including `openspec-update-change`. Review the full diff. A missing required skill is fixed through tracked configuration, never by hand-editing generated files.
-4. **Upgrade guard placement.** Put the strict-spec check in the updater's existing `validatePreparedRuntime` path, which already runs inside the isolated upgrade worktree. Run it only when the incoming `requiredOpenSpecVersion` differs from the installed one. Use the incoming runtime generation for `validate --specs --strict --json`. Refusal reuses the updater's existing coded-refusal and retained-workspace recovery. *Alternative rejected:* a separate migration command, which the roadmap excludes.
-5. **Codex bare commands.** In a 1.14.1 project, Codex bare `openspec` would resolve to global 1.8.0. Do not claim that route. Docs direct to `./osgk runtime exec`. Codex stays in the supported/selected sets only after its real 1.14.1 qualification passes; otherwise it is reported and removed through tracked configuration, after an owner decision.
-6. **Purpose text.** The `openspec-runtime-integration` Purpose mentions 1.8.0. A delta cannot change a Purpose, so completion asks the owner for an exact Purpose-body exception like Item 2's. Without one, the inaccuracy is recorded.
+3. **Regenerate through the public route with isolated configuration.** Generation must read only `.openspec-kit/config/openspec-generation/openspec/config.json`, with isolated OpenSpec and Codex configuration roots, as the updater's `runOpenSpecIntegration` already does. `./osgk runtime exec` passes the caller's environment through, so set the roots explicitly, for example `XDG_CONFIG_HOME=<tmp>/config CODEX_HOME=<tmp>/codex ./osgk runtime exec -- update --force` with the tracked `config.json` copied to `<tmp>/config/openspec/`. Required result: exactly the ten tracked skills (`openspec-propose`, `openspec-explore`, `openspec-new-change`, `openspec-continue-change`, `openspec-apply-change`, `openspec-update-change`, `openspec-ff-change`, `openspec-sync-specs`, `openspec-archive-change`, `openspec-verify-change`); no `.codex/skills` or `.pi/skills` output; changes confined to `.agents/skills/openspec-*`; bare `openspec` commands kept. Never hand-edit; fix omissions only through tracked configuration.
+4. **Upgrade guard.** When the installed and incoming `requiredOpenSpecVersion` differ, the updater strictly validates the target's accepted specs with the incoming runtime in the isolated upgrade worktree. Required properties:
+   - It runs once per upgrade, after the isolated worktree exists and before any incoming file is written.
+   - The installed version comes from the target's base commit; the incoming runtime is the one `runUpgradeCli` already qualifies.
+   - A refusal is a distinct coded result that survives the updater's error wrapping and reaches `updaterFailureResult`, carrying each failing spec's id and issues, both versions, and the preparation guidance: prepare those specs in a separate governed change on the target, then rerun the upgrade; the updater never edits specs.
+   - Unreadable or unlaunchable validator output fails closed.
+   - The target checkout's branch, HEAD, files, installed state and selected runtime are unchanged; the existing retained-worktree report still applies.
+   - Legacy incoming contracts, a target with no accepted specs, and install keep their current behavior.
+
+   Names and internal structure are the executor's choice. *Alternatives rejected:* placing it inside `validatePreparedRuntime`, which lacks the installed version once files are overwritten, runs twice (once without isolation), also runs during install, and has non-`incoming-` codes rewritten to `openspec-update-failed`; a separate migration command, which the roadmap excludes.
+5. **Codex boundary (owner decision D1, Option A).** Pi is the supported harness for running the generated workflows. The `codex` generator setting is retained only as the `.agents/skills` output location, which Pi also discovers. In a 1.14.1 project, Codex bare `openspec` resolves to global 1.8.0, which lacks 1.14.1 Apply's `sourcePath`/`line`; that route is not claimed, and docs direct Codex users to `./osgk runtime exec`. Codex stays selected after 1.14.1 generation and a fresh Codex session's discovery of the generated skills pass. If either fails, stop for Change Update: OpenSpec's `pi` tool writes `.pi/skills`, so switching is not a configuration swap.
+6. **Purpose text (owner decision D2).** A delta cannot change a Purpose. The owner approved a completion-time exception for `openspec-runtime-integration` only. After archive, Change Complete records the pre-replacement Purpose body hash, replaces only that body with exactly:
+
+   > Define OSGK's accepted OpenSpec runtime qualification, structured preflight, generated-skill integration and supported agent invocation contracts, including the project-selected shared runtime named by each kit's required OpenSpec version and the retained legacy global route for older kits.
+
+   It then verifies that the surrounding bytes are unchanged and strict 1.14.1 validation passes. This is not a delivery task.
+7. **Release-bundle trigger.** `scripts/osgk-release-bundle.mjs` derives `compatibilityContract.openSpec` from the bundled contract's `requiredOpenSpecVersion` and sets `integrationRevision` to `openspec-1.14.1/codex-custom-v1`. The updater regenerates a target's skills only when that revision changes.
+8. **Self-hosting switch.** After the contract edit this change's own preflight requires 1.14.1. Edit the contract and prepare the runtime with no governed OpenSpec mutation in between. Afterwards this change's own Apply runs on 1.14.1, which is the earliest smoke check.
+
+## Bounded execution authorization (A1, owner-approved at Plan Review Stage 2)
+
+Takes effect only in Change Execute for this change. Covered routine effects:
+
+1. One npm registry read to produce the 1.14.1 lock, in a temporary directory with scripts disabled.
+2. `./osgk runtime prepare --approve` for the 1.14.1 generation, once on Linux and once on the RDP host, in the user-scoped store only.
+3. Downloading published release assets `v2.0.0` and `v1.17.0` from the canonical repository into temporary directories.
+4. Creating and removing scratch Git repositories with no remotes, under temporary directories, on both hosts.
+5. Fresh Pi sessions (at most two per host) and one fresh Codex session on Linux, using the owner's existing credentials; one extra session of each kind after an ordinary fix.
+6. Ordinary non-force pushes of `change/adopt-qualified-openspec-upgrade` when the RDP host needs a delivery checkpoint, or an equivalent verified file transfer through the MCP tools.
+7. Remote-development MCP commands on the RDP host, limited to a checkout of this repository, scratch directories and the user runtime store.
+
+Stop and ask if: a global OpenSpec or PATH change is needed; host Pi extension activation; a release, tag or upload; any real consumer project (including Dagster); a force push or push to another branch; deleting or replacing the 1.8.0 generation or descriptor; a Codex generation or discovery failure (Change Update); unexpected changes outside a task's paths; the session limit is exceeded.
+
+Not covered (consequential): release publication, live activation, and the Purpose write (Change Complete).
 
 ## Risks / Trade-offs
 
-- **User-global generation preferences silently omit skills.** Mitigation: inventory check in Decision 3.
+- **User-global generation preferences silently omit skills.** Mitigation: isolated configuration roots and exact inventory check in Decision 3.
+- **Upgraded targets keep stale skills.** Mitigation: the `integrationRevision` bump in Decision 7.
 - **The Pi extension may pin 1.8.0 assumptions.** Mitigation: the old-consumer scenario in Automated Evidence 3 and the fresh-session run in Evidence 4 run the actual extension.
 - **Windows host access depends on the remote-development MCP tools and the owner's connection instructions.** If access is unavailable, Evidence 4 for Windows stays open, and Execute stops before claiming completion.
 - **Rollback.** Revert the compatibility contract and the generated skills together; the 1.8.0 generation and descriptor remain. Changing only the version string is not a complete rollback.
 
 ## Migration Plan
 
-1. Prepare the 1.14.1 generation (approved runtime prepare).
-2. Make the contract and descriptor change.
-3. Regenerate and review the skills.
-4. Update consumers and tests.
-5. Add the upgrade guard.
-6. Run scratch installer, old-consumer and fresh-session checks on Linux, then Windows.
-7. Update docs.
-
-Later live activation in other projects is not part of this change.
+Follow the task groups in order: source runs on 1.14.1 (descriptor → contract → prepare, Decision 8) → generated workflows → upgrade trigger and guard → older consumers → agent sessions on Linux, then Windows. Each group carries its own tests and documentation. Later live activation in other projects is not part of this change.
 
 ## Documentation Plan
 
-- `.openspec-kit/docs/openspec-integration.md`: shared-runtime section and runtime-check text state 1.14.1 for this source, the retained 1.8.0 route for older kits, and the Codex bare-command limitation.
-- `.openspec-kit/docs/install-or-upgrade.md`: "Step 5 — Check OpenSpec" and "Understand refusals and recovery" describe the version, preparation and the new strict-spec refusal with the exact preparation path.
-- `.openspec-kit/README.md`, root `README.md`, `docs/toolkit-setup.md`: update version mentions only.
+- Group 1: `.openspec-kit/docs/openspec-integration.md` runtime-check and shared-runtime sections, `.openspec-kit/README.md`, root `README.md`, `docs/toolkit-setup.md` state 1.14.1 for this source and the retained 1.8.0 route for older kits.
+- Group 2: `.openspec-kit/docs/openspec-integration.md` replaces the regeneration instruction with the isolated procedure of Decision 3, changes "OpenSpec 1.8 generates" to "OpenSpec generates", and states the D1 Codex boundary.
+- Group 3: `.openspec-kit/docs/install-or-upgrade.md` "Step 5 — Check OpenSpec" and "Understand refusals and recovery" describe the strict-spec refusal, the preparation path, and that install and active changes are outside the guard.
 
 ## Open Questions
 
-None blocking. RDP connection details come from the owner before Windows evidence.
+None blocking. RDP connection details come from the owner before Windows evidence. Host checks deferred to early Execute under A1: 1.14.1 honors the isolated generation config and maps `codex` to `.agents` (else stop for Change Update); 1.14.1 `validate --specs --strict --json` reports per-item validity (else adapt parsing); an overlong-requirement fixture passes strict 1.8.0 and fails strict 1.14.1 (else choose another fixture); a supported route installs `v1.17.0`/`v2.0.0` and builds a local candidate (else stop if it needs effects outside A1).

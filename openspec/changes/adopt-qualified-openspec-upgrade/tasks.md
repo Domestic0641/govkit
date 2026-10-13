@@ -1,32 +1,34 @@
-## 1. Runtime contract
+## 1. The source runs on OpenSpec 1.14.1
 
-- [ ] 1.1 Create `.openspec-kit/config/openspec-runtimes/1.14.1/` (package.json pinning `@fission-ai/openspec` 1.14.1, npm lock, descriptor with digests per `hashInputs`, nodeEngine from the package). Verify: descriptor digests recompute to the same values.
-- [ ] 1.2 With owner-approved effects, run `./osgk runtime prepare --approve` for the 1.14.1 generation on Linux. Verify: the generation directory exists and the receipt reports 1.14.1.
-- [ ] 1.3 Update `openspec-compatibility.json` (`requiredOpenSpecVersion`, `runtimeDescriptor`, `generatedShapeRevision`) and only the `structuredContracts` that 1.14.1 output changes. Verify: fresh `node .openspec-kit/bin/openspec-preflight.mjs --change adopt-qualified-openspec-upgrade` reports ready with `@fission-ai/openspec@1.14.1`.
+- [ ] 1.1 Add the 1.14.1 runtime descriptor set beside 1.8.0 (manifest pinning `@fission-ai/openspec` 1.14.1, npm lock produced under A1 item 1, descriptor with digests per `hashInputs`). Verify: recompute digests; diff `openspec-runtimes/1.8.0/`. Expect: digests match; 1.8.0 files unchanged.
+- [ ] 1.2 Switch `openspec-compatibility.json` to 1.14.1 (`requiredOpenSpecVersion`, `runtimeDescriptor`, `generatedShapeRevision` `openspec-1.14.1-skills-v1`) and immediately prepare the 1.14.1 generation on Linux (design Decision 8, A1 item 2); change `structuredContracts` only where preflight shows 1.14.1 removed or retyped a path. Verify: fresh `node .openspec-kit/bin/openspec-preflight.mjs --change adopt-qualified-openspec-upgrade`. Expect: ready with `@fission-ai/openspec@1.14.1`; the 1.8.0 generation still present.
+- [ ] 1.3 Update source-version code and focused test expectations (`openspec-preflight`, `openspec-runtime`, `agent-action-runtime`, `distribution-boundary`). Verify: `node --test` on those files; `grep -rn '1\.8\.0' .openspec-kit scripts tests`. Expect: tests pass; remaining 1.8.0 references are legacy/older-kit, the 1.8.0 descriptor, historical tag lists or fixtures.
+- [ ] 1.4 Update version statements per the Documentation Plan group 1, keeping the older-kit 1.8.0 route. Verify: read the edited passages; link check. Expect: 1.14.1 for this source, 1.8.0 only for older kits; links pass.
+- [ ] 1.5 Strictly validate all accepted specs and this change under 1.14.1. Expect: both pass.
 
-## 2. Generated workflows
+## 2. Generated workflows match 1.14.1
 
-- [ ] 2.1 Regenerate `openspec-*` skills via `./osgk runtime exec -- update` with tracked config and selected tools. Verify: the inventory includes every current skill (including `openspec-update-change`); no hand edits.
-- [ ] 2.2 Review the full generated diff and record notable 1.14.1 workflow changes (Apply `sourcePath`/`line`, blocked states, completion routing) in `evidence.md`. Verify: the record lists each changed skill.
+- [ ] 2.1 Regenerate the `openspec-*` skills through public `update` with isolated configuration (design Decision 3). Verify: list `.agents/skills/openspec-*`; `git status --porcelain`; inspect generated commands. Expect: exactly the ten tracked skills; changes only under `.agents/skills/openspec-*`; bare `openspec` retained; no hand edits.
+- [ ] 2.2 Record each changed skill and its notable 1.14.1 behaviour (Apply `sourcePath`/`line`, blocked states, completion routing) in `evidence.md`, and tick this checkbox through the regenerated 1.14.1 Apply. Expect: every changed skill listed; the checkbox update succeeds through `sourcePath`/`line` with refreshed progress.
+- [ ] 2.3 Apply Documentation Plan group 2 (isolated regeneration procedure, D1 Codex boundary). Verify: compare with what 2.1 actually ran. Expect: they match.
 
-## 3. Consumers and tests
+## 3. Upgrades regenerate and refuse unready targets
 
-- [ ] 3.1 Update preflight, runtime, updater, release-bundle and agent-action code only where 1.8.0 is hard-coded as the source requirement; keep legacy 1.8.0 paths. Verify: `grep` shows remaining 1.8.0 references are legacy/older-kit only.
-- [ ] 3.2 Update the focused tests (`openspec-preflight`, `openspec-runtime`, `osgk-updater`, `osgk-release-bundle`, `agent-action-runtime`, `distribution-boundary`). Verify: `node --test` on those files passes.
-- [ ] 3.3 Run strict validation of all specs under 1.14.1 and 1.8.0. Verify: both pass.
+- [ ] 3.1 Make the release bundle derive `openSpec` from the contract and set `integrationRevision` `openspec-1.14.1/codex-custom-v1` (design Decision 7). Verify: the existing `osgk-release-bundle` test with updated assertions. Expect: passes with both values.
+- [ ] 3.2 Add the upgrade guard (design Decision 4). Verify: focused `osgk-updater` tests. Expect: specs pass → upgrade continues; failing spec → coded refusal naming each spec with issues, target checkout unchanged; same version → no validation run; unreadable output → fail-closed refusal.
+- [ ] 3.3 Apply Documentation Plan group 3 (refusal and preparation path). Verify: compare with 3.2's actual result fields. Expect: they match.
+- [ ] 3.4 Build a local candidate bundle from the committed delivery checkpoint without publishing. Expect: tag, source commit, bundle and manifest SHA-256 recorded in `evidence.md`.
+- [ ] 3.5 Linux: upgrade a scratch project installed from published `v2.0.0` whose specs are strict-1.14.1-valid, using the candidate through the documented operator route. Expect: prepared upgrade with regenerated 1.14.1 skills and final 1.14.1 admission.
+- [ ] 3.6 Linux: upgrade a `v2.0.0` scratch project containing an accepted spec that passes strict 1.8.0 but fails strict 1.14.1. Expect: the refusal names that spec; the target checkout's branch, HEAD, files and installed state are unchanged.
 
-## 4. Upgrade guard
+## 4. Older consumers stay usable
 
-- [ ] 4.1 In the updater's `validatePreparedRuntime` path, when the incoming required version differs from the installed one, run incoming-runtime `validate --specs --strict --json` in the upgrade worktree and refuse with a coded result listing failing specs and preparation guidance. Verify: new focused tests for pass, fail (target unchanged) and same-version (no check) pass.
+- [ ] 4.1 Linux: in a scratch project installed from published `v1.17.0`, a fresh Pi session with the current extension runs generated bare `openspec` status and strict validation. Expect: global 1.8.0 used; no project files changed; output recorded.
 
-## 5. End-to-end proof
+## 5. Supported agent sessions work on Linux and Windows
 
-- [ ] 5.1 Linux scratch: real upgrade of a 1.8.0-kit project with valid specs succeeds; one with a strict-1.14.1-failing spec refuses and is unchanged; an older-kit 1.8.0 consumer still works with the current Pi extension. Verify: record commands and identity-bearing output in `evidence.md`.
-- [ ] 5.2 Linux fresh Pi session in a 1.14.1 scratch OSGK project: plan, Apply with a checkbox update, strict validate, review handoff. Verify: record output in `evidence.md`.
-- [ ] 5.3 Windows RDP host (via the remote-development MCP tools and the owner's connection instructions): prepare the 1.14.1 generation and repeat 5.2. Verify: record output in `evidence.md`; if access is unavailable, record it as open, not passed.
-- [ ] 5.4 Codex qualification against 1.14.1. Verify: pass keeps Codex selected; failure is recorded and stops for an owner decision.
-
-## 6. Documentation
-
-- [ ] 6.1 Apply the Documentation Plan edits in `design.md`. Verify: the docs name 1.14.1, the retained 1.8.0 route, the Codex limitation and the new refusal; the links check passes.
-- [ ] 6.2 Run `git diff --check` and strict change validation. Verify: clean.
+- [ ] 5.1 Linux: in a scratch project installed from the candidate, a fresh Pi session plans a small change, applies one task, strictly validates and reaches the review handoff. Expect: identity-bearing 1.14.1 output, including the `sourcePath`/`line` checkbox update, recorded.
+- [ ] 5.2 Linux: a fresh Codex session in the 5.1 project lists the generated skills (design Decision 5). Expect: all ten discovered; failure stops for Change Update.
+- [ ] 5.3 Windows RDP host: obtain the exact delivery checkpoint (A1 items 6–7) and prepare the 1.14.1 generation. Expect: receipt reports 1.14.1; unavailable access recorded as open, not passed.
+- [ ] 5.4 Windows: install the candidate into a scratch project with `osgk.cmd` and repeat the 5.1 journey. Expect: the same result as 5.1, recorded.
+- [ ] 5.5 Windows: repeat the 3.6 refusal. Expect: the same coded refusal; target checkout unchanged.

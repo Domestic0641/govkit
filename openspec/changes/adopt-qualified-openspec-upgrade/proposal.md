@@ -7,10 +7,10 @@ OSGK's source still selects OpenSpec 1.8.0. Roadmap `openspec-and-governed-workf
 ## What Changes
 
 - Select 1.14.1 in the kit source: a new `.openspec-kit/config/openspec-runtimes/1.14.1/` descriptor, manifest and lock; `openspec-compatibility.json` `requiredOpenSpecVersion`, `runtimeDescriptor` and `generatedShapeRevision`; and any structured-contract fields 1.14.1 changes. The 1.8.0 descriptor stays available for older consumers.
-- Regenerate the `openspec-*` skills through the pinned 1.14.1 public generation route using the tracked configuration, then inspect the full diff and required skill inventory. No hand edits to generated files.
-- Update only the direct consumers that must change: preflight, runtime preparer, updater/installer, release bundle and their focused tests and docs.
-- Add an upgrade guard: when the incoming kit requires a different OpenSpec version, the updater strictly validates the target's accepted specs with the incoming runtime in its isolated upgrade worktree. On failure it refuses with the exact failing specs and the required preparation, and leaves the target on its prior kit and runtime. It never edits target specs.
-- Requalify Codex and Pi against 1.14.1 before they stay in the supported/selected sets.
+- Regenerate the `openspec-*` skills through the pinned 1.14.1 public generation route with isolated configuration roots reading only the tracked generation configuration, then inspect the full diff and exact skill inventory. No hand edits to generated files.
+- Update only the direct consumers that must change: preflight, runtime preparer, updater/installer, release bundle (including its `integrationRevision`, which triggers skill regeneration in upgraded targets) and their focused tests and docs.
+- Add an upgrade guard: when the incoming kit requires a different OpenSpec version, the updater strictly validates the target's accepted specs with the incoming runtime in its isolated upgrade worktree before any incoming file is written. On failure it refuses with the exact failing specs and the required preparation, and leaves the target checkout unchanged. It never edits target specs.
+- Pi is the supported harness for running the generated workflows. The `codex` generator setting is retained only as the `.agents/skills` output location (owner decision D1, Option A); Codex is qualified by 1.14.1 generation and fresh-session discovery, and Codex bare-command workflows are not claimed when the project's pin differs from the global install.
 
 ## Capabilities
 
@@ -20,44 +20,45 @@ None.
 
 ### Modified Capabilities
 
-- `openspec-runtime-integration`: the shared-runtime pin and tool qualification become version-qualified to the source's required version (1.14.1); retained Codex bare commands are scoped to legacy/older-kit consumers whose required version matches the global install.
+- `openspec-runtime-integration`: the shared-runtime pin and tool qualification become version-qualified to the source's required version (1.14.1); retained Codex bare commands are scoped to legacy/older-kit consumers whose required version matches the global install; preflight's generic-placement requirement becomes version-neutral; under a differing pin, Codex qualification covers generation and discovery only (D1).
+- `project-runtime-selection`: the retained Codex bare-command scenario is scoped to older-kit consumers whose required version matches the global install.
 - `toolkit-installation`: adds the incoming-version strict-spec upgrade guard.
 
-`project-runtime-selection` is unchanged-compatible: its 1.8.0 references describe older-kit consumers, which keep 1.8.0. Other `toolkit-installation` 1.8.0 references likewise describe older kits.
+Other `1.8.0` references in `project-runtime-selection` and `toolkit-installation` describe older-kit consumers, which keep 1.8.0.
 
-The `openspec-runtime-integration` Purpose says "1.8.0 for real projects in this release". A Purpose cannot be changed through a delta. Replacing that phrase needs a separate owner-authorized completion-time Purpose exception, like Item 2's. Without that authorization the text stays as it is and is recorded as a known inaccuracy.
+The `openspec-runtime-integration` Purpose says "1.8.0 for real projects in this release". A Purpose cannot be changed through a delta. The owner approved (D2, Plan Review Stage 2) a completion-time exception: after archive, Change Complete replaces only that Purpose body with the exact text in design Decision 6.
 
 ## Impact
 
 Roadmap trace: `openspec-and-governed-workflows` Item 3, `adopt-qualified-openspec-upgrade`. Items 4 and 5 consume this baseline. This change does not include the Apply pause wording (Item 5), V5 `rules.tasks` text (Item 4), Dagster or any other consumer project, a global default switch or global install change, a release publication, or host extension activation.
 
-Effects outside the repository during Execute: one approved user-scoped 1.14.1 runtime generation via `./osgk runtime prepare --approve` on Linux, and the same on the Windows RDP host.
+Effects outside the repository during Execute are limited to the owner-approved bounded execution authorization (A1) in `design.md`.
 
 ## Confirmed planning authority
 
-The owner wrote "initiate adopt-qualified-openspec-upgrade", replied "yes" to fast-forwarding the change branch from `e8627ea1` to published `origin/main` `cb743d87`, and replied "yes" to the presented scope. With that "yes", the owner directed that Windows proof use the RDP host, accessed through the remote-development MCP tools in `/home/ubuntu/.paseo/worktrees/2yo9muxw/provide-remote-development-mcp-tools`. The owner will supply connection instructions. Planning confirmation grants no implementation, publication or activation authority.
+The owner wrote "initiate adopt-qualified-openspec-upgrade", replied "yes" to fast-forwarding the change branch from `e8627ea1` to published `origin/main` `cb743d87`, and replied "yes" to the presented scope. With that "yes", the owner directed that Windows proof use the RDP host, accessed through the remote-development MCP tools in `/home/ubuntu/.paseo/worktrees/2yo9muxw/provide-remote-development-mcp-tools`. The owner will supply connection instructions. At Plan Review Stage 2 the owner approved D1 Option A, D2 and the bounded execution authorization A1, and directed that the Temporary Supplemental Planning Instructions apply to this plan. Planning confirmation grants no implementation, publication or activation authority; A1 takes effect only in Change Execute.
 
 ## Evidence and Acceptance Plan
 
 ### Automated Evidence 1: Source contract and runtime agree
 
-Fresh `node .openspec-kit/bin/openspec-preflight.mjs --change adopt-qualified-openspec-upgrade` reports `@fission-ai/openspec@1.14.1`, the new descriptor's generation and every structured contract passing. Focused existing tests (`openspec-preflight`, `openspec-runtime`, `osgk-updater`, `osgk-release-bundle`, `agent-action-runtime`, `distribution-boundary`) pass after updating their version expectations. Strict `validate --specs --strict` passes under 1.14.1.
+Task group 1. Fresh `node .openspec-kit/bin/openspec-preflight.mjs --change adopt-qualified-openspec-upgrade` reports `@fission-ai/openspec@1.14.1`, the new descriptor's generation and every structured contract passing. Focused existing tests (`openspec-preflight`, `openspec-runtime`, `osgk-updater`, `osgk-release-bundle`, `agent-action-runtime`, `distribution-boundary`) pass after updating their version expectations. Strict `validate --specs --strict` passes under 1.14.1.
 
 ### Automated Evidence 2: Generated workflows match 1.14.1
 
-The regenerated skill inventory contains every OSGK-required `openspec-*` skill, its diff is reviewed, and the generation used the tracked project configuration rather than user-global preferences.
+Task group 2. The regenerated inventory equals exactly the ten tracked workflow skills, generated with isolated `XDG_CONFIG_HOME`/`CODEX_HOME` from `.openspec-kit/config/openspec-generation/openspec/config.json`; its diff is reviewed; this change's own next checkbox update succeeds through 1.14.1 Apply.
 
 ### Automated Evidence 3: Installer transaction and old-consumer refusal
 
-On scratch repositories: (a) a real upgrade of a 1.8.0-kit project with strict-1.14.1-valid specs succeeds through the documented operator route; (b) a 1.8.0-kit project with a spec that fails strict 1.14.1 validation refuses with the exact failing spec and preparation guidance and leaves the target unchanged; (c) an older-kit 1.8.0 consumer without the shared-runtime contract keeps working through the global 1.8.0 route and the current Pi extension.
+Task groups 3 and 4. The release bundle derives `openSpec` from the contract and bumps `integrationRevision`. On scratch repositories: (a) a real upgrade of a published `v2.0.0` (shared-runtime 1.8.0) project with strict-1.14.1-valid specs succeeds through the documented operator route; (b) a `v2.0.0` project with a spec that fails strict 1.14.1 validation refuses with the exact failing spec and preparation guidance and leaves the target checkout unchanged; (c) a published `v1.17.0` (`openspec-1.8-v1`) consumer keeps working through the global 1.8.0 route and the current Pi extension.
 
 ### Automated Evidence 4: Fresh-session lifecycle on Linux and Windows
 
-On Linux and on the Windows RDP host, a fresh Pi session in a scratch OSGK project on 1.14.1 runs planning, Apply (including a task checkbox update via `sourcePath`/`line`), strict validation and a correct handoff to review. Record identity-bearing output. Missing Windows access stays a named open item and is never recorded as passed.
+Task group 5. On Linux and on the Windows RDP host, a fresh Pi session in a scratch OSGK project on 1.14.1 runs planning, Apply (including a task checkbox update via `sourcePath`/`line`), strict validation and a correct handoff to review. Windows also installs the candidate with `osgk.cmd` and repeats the guard refusal. A fresh Codex session on Linux discovers the generated skills. Record identity-bearing output. Missing Windows access stays a named open item and is never recorded as passed.
 
 ### Human Acceptance 1
 
-The owner reviews the evidence, the generated-skill diff and the old-consumer results, and accepts that the kit source runs on 1.14.1 without disrupting older consumers.
+The owner reviews the evidence, the generated-skill diff, the old-consumer results and the D1 Codex support boundary, and accepts that the kit source runs on 1.14.1 without disrupting older consumers.
 
 ### Proof Method Gate
 

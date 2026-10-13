@@ -139,9 +139,13 @@ invocation-time downloads.
 Codex and Pi SHALL begin as candidates; each SHALL enter the supported set
 only after its real qualification against the source's required
 OpenSpec version (1.14.1), and Codex SHALL enter the
-source selection only after it passes. The selected list SHALL drive both
-supported OpenSpec setup and the later installer's OSGK projection, with
-shared roots deduplicated and unknown, empty, global-only, or unqualified
+source selection only after it passes. When the required version differs from
+the host's global OpenSpec install, Codex qualification SHALL consist of
+supported generation into its repository-local root and actual fresh-session
+discovery of the generated skills; Codex execution of generated bare commands
+in such a project is not part of the support claim. The selected list SHALL
+drive both supported OpenSpec setup and the later installer's OSGK projection,
+with shared roots deduplicated and unknown, empty, global-only, or unqualified
 selections refused.
 
 #### Scenario: Candidate tool has not passed real trials
@@ -155,6 +159,10 @@ selections refused.
 #### Scenario: Selected tools share a root
 - **WHEN** two selected supported tools resolve to the same qualified repository-local skill root
 - **THEN** integration treats that root once and does not create competing duplicate projections
+
+#### Scenario: Codex is qualified under a differing pin
+- **WHEN** the source requires 1.14.1 while the host's global OpenSpec is 1.8.0
+- **THEN** Codex remains selected only after supported 1.14.1 generation produces the exact tracked skill inventory in `.agents/skills` and a fresh Codex session discovers it, and no Codex bare-command workflow support is claimed for that project
 
 ### Requirement: Retained Codex bare commands keep legacy global admission
 Retained Codex generated bare commands SHALL retain their legacy/global 1.8.0
@@ -171,3 +179,44 @@ claimed as supported; explicit runtime exec provides package-bound operation.
 #### Scenario: Required version differs from the global install
 - **WHEN** a shared-contract project requires 1.14.1 and a bare command outside the Pi Bash boundary would resolve global 1.8.0
 - **THEN** documentation directs the caller to `./osgk runtime exec` and does not claim the bare route as supported
+
+### Requirement: OpenSpec preflight uses generic Git placement
+Ordinary and bootstrap preflight SHALL preserve exact required OpenSpec runtime,
+repository-root, schema, name, Status, Instructions, and ordering checks while
+qualifying change-relative mutation through generic Git placement. Bootstrap
+SHALL NOT run change Status or emit change-relative Status before a scaffold
+exists.
+
+#### Scenario: Correct destination runs ordinary preflight
+- **WHEN** a scaffold exists in the unique canonical worktree at the required checkpoint
+- **THEN** ordinary preflight resolves the canonical repository root and evaluates the change there without Paseo health facts
+
+#### Scenario: Local or wrong placement refuses protected mutation
+- **WHEN** preflight is asked to authorize change-relative mutation from the primary/default checkout or another wrong or ambiguous worktree
+- **THEN** it refuses before mutation with the observed Git placement and expected canonical branch/worktree
+
+#### Scenario: Context follows placement
+- **WHEN** a new change is being scaffolded
+- **THEN** bootstrap validates only bootstrap-safe facts, destination placement is verified, the supported scaffold is created, and only then may ordinary Status and artifact Instructions run
+
+#### Scenario: Pre-scaffold Status is prohibited
+- **WHEN** the proposed change does not yet exist
+- **THEN** bootstrap does not call Status or another change-dependent command for that name
+
+#### Scenario: Root canonicalization survives linked worktrees
+- **WHEN** preflight runs inside a registered linked worktree
+- **THEN** it resolves the intended repository/OpenSpec root without substituting the primary checkout path
+
+### Requirement: Behavioral tool support requires actual discovery and fresh-session trials
+A tool SHALL NOT be classified behaviorally supported from generated-file
+inspection or packet simulation alone. Each supported tool SHALL pass actual
+repository-local discovery and public fresh-session workflow trials for every
+route it is claimed to support; a route excluded from the support claim, such as
+Codex generated bare commands under a differing pin, needs no workflow trial
+and SHALL NOT be described as supported. If the Pi
+harness or another prescribed harness cannot run those trials, implementation
+SHALL stop for plan correction rather than weaken the support claim.
+
+#### Scenario: Candidate tool has not passed real trials
+- **WHEN** Codex, Pi, or another prescribed candidate has only generated-file, root, or packet evidence
+- **THEN** it remains absent from the supported and selected sets until actual discovery and public fresh-session workflow trials pass
