@@ -1,0 +1,27 @@
+{
+  "parentCheckpoint": "500227a7429ff5fb4e5c8d53a10227fcaea16c1c",
+  "fixtureCheckpoint": "3e1c790c276ea8d4324faa9d1157e661998e0adc",
+  "skillSha256": "31bdd8a3faba45c8422c0e89efcf570727919adb619746162cfb6df1e8bcffad",
+  "promptSha256": {
+    "1": "0cfe2608eaff5659c6dcd8780535ad4929e72890cae0dff2ada272e96a85393b",
+    "2": "7e22730504c6ff673ad17a7382a37f474ecaa31293610a8a2a6537511af6b3ac"
+  },
+  "model": "openai-codex/gpt-6.1-sol",
+  "thinking": "low",
+  "tools": [
+    "read",
+    "bash"
+  ],
+  "piVersion": "1.2.0",
+  "extension": ".pi/extensions/osgk.ts",
+  "extensionLoad": {
+    "method": "native SDK DefaultResourceLoader matched explicit no-extensions + intended entry",
+    "instances": 1,
+    "registeredTools": [
+      "bash",
+      "osgk_isolated_review"
+    ],
+    "errors": []
+  },
+  "network": "provider only; origin local metadata, no remote operation"
+}

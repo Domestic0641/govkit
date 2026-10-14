@@ -136,7 +136,7 @@ with these exact values:
 - **Authorized workflow:** `<confirmed entry; GOVERNED only>`
 - **Authority evidence:** `<frame provenance when GOVERNED; exact completion instruction and Human Acceptance>`
 - **Current workflow / gate:** osgk-change-complete / accepted delivery at completion guard
-- **Approved scope:** `<exact sync, archive, link, evidence, checkpoint, integration and cleanup paths/effects; no roadmap writes>`
+- **Approved scope:** `<exact sync, archive, link, evidence, checkpoint, integration and cleanup paths/effects; rehearsal temporary copy and quarantined Git objects outside the repository; no roadmap writes>`
 - **Branch:** `<actual qualified branch>`
 - **Checkpoint / commit:** `<trusted accepted-delivery base and current status>`
 
@@ -162,9 +162,30 @@ with these exact values:
    repository-relative internal and outbound targets for their archived source
    positions; preserve encoding, angle brackets, titles, queries, fragments,
    and link text.
-4. Stop before mutation on unresolved, ambiguous, colliding, unsupported
+4. Before archive, inspect exact incoming links and executable dependencies to
+   the retiring active-change path. Precompute only durable replacements, and
+   reconcile every completion-journey recovery tip into **C** or retain it
+   explicitly as unfinished recovery state.
+   Stop before mutation on unresolved, ambiguous, colliding, unsupported
    affected syntax, unauthorized paths, or inseparable overlap.
-5. Keep OpenSpec archival independent from Paseo workspace retention. Invoke
+5. Before the real archive, run the practice archive:
+   `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change <name> --target-ref <T> --json`
+   Use the qualified integration target **T**. The helper copies only the
+   selected change with the other OpenSpec inputs, runs the same pinned archive,
+   and checks the rehearsed specs with `git diff --check` against `HEAD` and
+   the rehearsed tree with `git merge-tree` against **T**. Its temporary copy,
+   index and Git objects stay outside the repository and are removed afterward.
+   Record the exact result in the active `evidence.md`. Proceed only on `passed`.
+   On `archive-blocked`, `archive-warning`, `whitespace-failed`, `merge-conflict`
+   or `setup-failed`, stop before the real archive; leave the change active and
+   write only its evidence result. Report the returned paths and detail.
+   Route a plan or spec defect to Change Update. For a conflict with **T**, use
+   the changed-base scenario of **Completion rechecks current facts immediately
+   before integration**: Change Execute incorporates **T**, then Change Review
+   requalifies acceptance and supplies a new **A** before Change Complete
+   restarts. Do not add a merge to **A..C**. A setup failure requires its exact
+   prerequisite to be resolved; do not waive or bypass the rehearsal.
+6. Keep OpenSpec archival independent from Paseo workspace retention. Invoke
    `openspec archive <change> --json --yes` exactly once after all OpenSpec
    completion guards pass; do not archive a Paseo workspace as part of ordinary
    completion. Record its exact identity as retained by default even when
@@ -181,7 +202,7 @@ with these exact values:
    `skip_specs: true` metadata needs no invented delta or extra flag;
    `retire_capabilities: true` is consumed only after the feature-policy guard
    passes. Do not separately sync, move, prepare, or implement rollback.
-6. On structured success, verify every accepted-spec addition, modification,
+7. On structured success, verify every accepted-spec addition, modification,
    removal, rename, migration, or retirement and verify the active change now
    has no working copy and is present only at the reported archive path. A
    successful result that carries warnings requires this state verification
@@ -193,7 +214,7 @@ with these exact values:
    rerun command, preserve the reported active/archive/spec state, and stop.
    Never parse an interactive prompt, retry with broader flags, or begin link
    or roadmap mutation after a failed or rolled-back transaction.
-7. Make no roadmap status/command/link/successor write and no objective archive.
+8. Make no roadmap status/command/link/successor write and no objective archive.
    At or after accepted completed delivery, consult latest verified published
    strategy once under Roadmaps' reconciliation rule. Record no-op if no material
    difference is warranted (a stale ordinary status is not material). Otherwise
@@ -205,17 +226,15 @@ with these exact values:
    output separate from the completion write set and forbidden second
    change-specific post-merge evidence/publication; no pending input forces a
    repair before otherwise safe completion.
-8. Record every actual archive, specification, link, and validation
+9. Record every actual archive, specification, link, and validation
    result and limitation in `evidence.md` at its current active or archived path.
-9. Before archive and again before integration, inspect exact incoming links and
-   executable dependencies to the retiring active-change path. Precompute only
-   durable replacements, and reconcile every completion-journey recovery tip
-   into **C** or retain it explicitly as unfinished recovery state.
 10. Create completion checkpoint **C** as the authorized descendant of accepted
    checkpoint **A** through the checkpoint procedure. Verify **A** remains
    unchanged and **A..C** contains only the authorized completion effects.
-11. Immediately re-invoke Operations' integration guards. Re-read target **T**,
-    repository policy, effective GitHub integration report when applicable,
+11. Before integration, recheck the incoming links, executable dependencies
+    and retained recovery state from step 4. Immediately re-invoke Operations'
+    integration guards. Re-read target **T**, repository policy, effective GitHub
+    integration report when applicable,
     authority, overlap, cleanliness, active workspaces, and Git-operation
     state and actual prospective roadmap tree. Strategy-only drift is not a
     completion veto; genuine change-owned dependency, requirement, compatibility,
@@ -227,7 +246,9 @@ with these exact values:
     and verify the host-created **M** has those exact parents. Stop on an
     unresolved route, incompatible merge method, conflict, drift, failure, or
     ambiguity; do not squash, rebase, bypass, force, change settings, or
-    auto-resolve.
+    auto-resolve. If **T** moves after rehearsal and a conflict appears after
+    the real archive, record this residual race and stop under the existing
+    integration rules. Do not admit the archived target or add a recovery route.
 12. Before an authorized GitHub PR merge, inspect automatic head-branch
     deletion and stop while recovery depends on that ref. Invoke Operations'
     cleanup procedure only after successful integration. Verify the actual

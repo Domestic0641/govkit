@@ -415,7 +415,7 @@ with these exact values:
    schema-reported artifacts from confirmed meaning, validated realization,
    host results, and recorded divergences. Do not reconstruct unaffected
    advisory substance from the shorter confirmation summary.
-   Use Planning's [settled-realization task rule](../../../.openspec-kit/standards/planning-and-exploration.md#preserve-settled-realization-in-delivery-tasks) when authoring `tasks.md` from confirmed meaning and local sources.
+   Use Planning's [Structure delivery tasks](../../../.openspec-kit/standards/planning-and-exploration.md#structure-delivery-tasks) and [settled-realization task rule](../../../.openspec-kit/standards/planning-and-exploration.md#preserve-settled-realization-in-delivery-tasks) when authoring `tasks.md` from confirmed meaning and local sources.
    Immediately before the existing owner confirmation, invoke the
    [same-context rewrite](../osgk-same-context-rewrite/SKILL.md) over the
    decision-bearing protected-meaning preview. After authoring substantial

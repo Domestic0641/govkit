@@ -316,17 +316,45 @@ why the accepted wording remains compatible. A correct inventory of the deltas
 already written is incomplete if a changed behavior has an omitted accepted
 owner. Keep this reconciliation in the existing plan and readiness result.
 
-Reconcile every CLI-reported tracked checkbox, including nested tasks, as one
-coherent delivery-only unit. A unit must be completable and provable without
-leaving materially independent work unfinished. Split independent work into
-separate tasks or selective subtasks; retain a parent checkbox only for real
-integration or closure work. Keep a flat task when it is already coherent,
-and keep independent review, finding disposition, Human Acceptance,
-completion, archive, and roadmap transitions out of the delivery ledger. This
-excludes requesting, inferring, or recording the owner's Human Acceptance;
-execution may still prepare the concrete prompts and evidence that Change
-Review will present. This rule imposes no fixed hierarchy, task size, or task
-count.
+Check the full CLI-reported task ledger, including nested tasks, against
+[Structure delivery tasks](#structure-delivery-tasks).
+
+### Structure delivery tasks
+
+Use OpenSpec's numbered task groups for multi-step work. Name each group for
+a checkable working result or necessary prerequisite, not an activity such
+as "Testing". Keep its tests and documentation with it.
+
+Each checkbox, including a subtask, owns one small, independently
+completable and verifiable result. State its deliverable, simplest faithful
+check and expected result, or give an exact local design or evidence
+reference. Split materially independent work, not files, commands or
+complementary checks for one result. Use parent checkboxes only for genuine
+integration or delivery closure, not summaries of their children. Keep a
+coherent small change to one group or task; no fixed size, count or nesting
+depth is required.
+
+**Order work for fast feedback.** Check a thin working path early, then use
+short build–check–fix loops with the cheapest useful checks. Run broader
+suites and end-to-end checks when the affected parts are ready and the risk
+needs them. Bring an expensive check forward when it could change the design
+or expose a material integration, safety or permission problem.
+
+Name the required proof and its simplest faithful check. Leave incidental
+test, fixture and debugging choices to the executor unless correctness
+requires a particular method. This guidance changes no execution permission
+or stop.
+
+List foreseeable external effects and steps requiring another host or
+environment, with their purpose, targets, limits, safeguards and stop
+conditions. Propose bounded approval at Execute entry where appropriate;
+identify decisions that must wait. During execution, ask the owner before
+using available remote access. Planning grants no permission.
+
+Groups are not gates. Keep independent review, finding decisions, Human
+Acceptance, completion, archive and roadmap transitions outside the ledger.
+Execution may prepare review evidence and acceptance prompts, but must not
+request, infer or record the owner's Human Acceptance.
 
 ### Preserve settled realization in delivery tasks
 
@@ -335,7 +363,7 @@ meaning. Every task derived from substantial advisory or review realization
 must name one concrete responsibility and its target, contain decision-bearing
 detail or point to the exact repository-local source, identify important
 preserved behavior, boundaries and exclusions, and state proof or completion
-conditions. Split materially independent work. Reject a task that would make
+conditions. Reject a task that would make
 Execute rediscover settled architecture, requirement meaning, documentation
 structure, task decomposition, remediation, evidence strategy, or another
 consequential choice. Apply the repository-only fresh-executor test in

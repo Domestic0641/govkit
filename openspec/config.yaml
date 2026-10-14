@@ -18,3 +18,9 @@ schema: spec-driven
 #       - Always include a "Non-goals" section
 #     tasks:
 #       - Break tasks into chunks of max 2 hours
+
+rules:
+  tasks:
+    - >-
+      Follow .openspec-kit/standards/planning-and-exploration.md section
+      "Structure delivery tasks" when writing the task ledger.

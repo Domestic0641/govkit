@@ -156,8 +156,10 @@ a prose search with a semantic classifier or another proof harness.
 
 - Test deterministic logic when a real failure mode, edge case, state
   transition, parser contract, or error path warrants regression protection.
-- Run the narrowest useful check first. Use broader checks only when shared or
-  integrated behavior creates a corresponding risk.
+- Work in short loops: make one small change, run the cheapest check that
+  could catch a mistake, fix it, and repeat. Use broader suites and
+  end-to-end runs once the integrated behaviour is ready and its risk needs
+  them.
 - Isolate deterministic checks from live services and data unless the check is
   intentionally an integration test.
 - Do not let fixtures, mocks, snapshots, or exact-prose assertions substitute
