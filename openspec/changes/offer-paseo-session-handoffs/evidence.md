@@ -440,3 +440,40 @@ its exact clauses and all accepted scenario inventories. The pinned rehearsal
 against fdd14fab now returns passed, including strict projected-spec validation;
 no real archive occurred. Bounded Verification review is recorded in findings.
 Current H9 and Windows gaps remain pending and no acceptance is inferred.
+
+## Integrated verification and task closure
+
+- **0.1 passed:** approved base fdd14fab was merged at af8af9df. Main is an
+  ancestor of HEAD, and origin/main remains fdd14fab. The sole conflict was the
+  numbered Plan Review isolation step: retained upstream's per-round rehearsal
+  and this change's thin launch pointer, renumbering the pointer to step 4.
+  Strict projected-spec validation, earlier recovery/incremental execution,
+  inventory and extension changes from main remain intact. Six archive-rehearsal
+  tests passed after integration.
+- **5.1.5 passed:** exact four-path reference check, including line-level
+  restriction to the mandatory historical older-updater note. Test matches are
+  the unrelated evaluation provider and the absence/removal assertions.
+- **5.1 passed:** closure suite: 56 tests passed, zero failed; reference closure
+  also passed. This establishes adapter retirement, not contained-review success.
+- **6.1 passed:** integrated whole regression: 304 tests, 302 passed, zero failed,
+  two platform-specific skips. Executable inventory validates; the new helper
+  and extension suites are listed and the retired adapter suite is absent.
+  Generated catalog check, strict change validation and git diff --check passed.
+  [Integrated regression summary](evidence/integrated-regression.json) binds
+  these results to dae2b991 and the qualified integration target. The
+  [integrated rehearsal](evidence/archive-rehearsal-integrated.json) passes strict
+  projected-spec validation, whitespace and prospective merge. No real archive.
+
+Remaining: 1.1, 4.1 and 5.3. H9's missing independent launch-argument proof and
+expired probe window remain unchanged; no passing probe receipt was written.
+Reviewer implementation/dispatch remains dependent on that qualified contract
+and passing record. Owner reports Windows MCP is available, but this running
+agent still exposes no Windows tools; no host command, copy or settings change
+was attempted. Task 5.3 is pending access, not denied approval. Human Acceptance
+1–4 and completed-delivery Change Review remain pending. Only two of the seven
+authorized Paseo launches have been used; this does not reset the H9 time limit.
+
+Writing reconciliation: this closure record was rewritten around completed task
+labels, exact proof and remaining prerequisites. It distinguishes passing
+integrated tests/archive rehearsal from missing reviewer/Windows proof and
+acceptance, retains all effect limits, and claims no additional authority.
