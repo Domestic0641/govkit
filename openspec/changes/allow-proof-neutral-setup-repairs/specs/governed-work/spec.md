@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Recovery is proportionate and escalates when correction stops working
-A dedicated recovery standard SHALL own one recovery rule for every obstacle in authorized work; the shared workflow rules SHALL summarize it and treat its escalation as a stop. A known-cause correction that leaves the result unchanged SHALL proceed under existing authority. Each retry SHALL have a new reason, faster faithful checks SHALL confirm corrections before slow reruns, and repeated failure without progress SHALL escalate. Other surfaces SHALL link to the standard without restating it.
+A recovery standard SHALL own the recovery rule for all authorized work; the shared workflow rules SHALL summarize it faithfully and treat its escalation as a stop. A known-cause correction that leaves the result unchanged SHALL proceed under existing authority. Each retry SHALL have a new reason, an available faster faithful check that can exercise a correction SHALL confirm it before a slow rerun, and failure without progress SHALL escalate. Other surfaces SHALL link to it, not restate it.
 
 #### Scenario: A setup correction leaves the result unchanged
 - **WHEN** an attempt fails for a known cause in setup the work does not test, such as fixture shape or repository metadata, and the correction leaves unchanged the result or claim, behavior under test, inputs, code under test, model or tools, effect targets and limits, and success and failure conditions

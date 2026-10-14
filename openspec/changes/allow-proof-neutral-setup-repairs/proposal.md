@@ -13,7 +13,7 @@ Recovery during execution is too rigid in one place and too open in another.
   - Give each retry a new, specific reason.
   - Escalate when the same failure returns, or when two corrections leave it at the same point.
   - Prefer fast, iterative checks; confirm a correction quickly before repeating a slow, expensive or risky run.
-  - Runs that touch real systems, cost money or take a long time get a default of 2 retries per run, within run, spend and wall-clock limits. A plan may lower this for a named risk, or raise it when it is justified and approved by the owner.
+  - Runs that touch real systems, cost money or take a long time get a default of at most 2 additional attempts per recovery sequence, within run, spend and wall-clock limits. A plan may lower this for a named risk, or raise it when it is justified and approved by the owner.
   - Escalate anything that changes the result, and report usefully when doing so.
   - Plans set permissive, risk-based recovery terms.
 - Revise the existing rules in place to link to it:
@@ -22,7 +22,7 @@ Recovery during execution is too rigid in one place and too open in another.
   - Execute step 4 and its effect envelope;
   - the Plan Review skill.
 - List the new standard in the kit README and the project documentation index.
-- Specs: add one `governed-work` requirement. Modify the related requirements in `change-execution`, `change-initiation` (two), `experiment-readiness` and `plan-review`, and merge Plan Review's two recovery requirements into one.
+- Specs: add one `governed-work` requirement. Modify the related requirements in `change-execution`, `change-initiation` (two), `experiment-readiness`, `change-review` (two) and `plan-review`, and merge Plan Review's two recovery requirements into one.
 
 Exact before/after diffs for every edited passage are in [design.md](design.md#exact-edits).
 
@@ -38,6 +38,7 @@ None.
 - `change-execution`: modifies "Stalled methods are reassessed in the same context" and "Execution qualifies one bounded effect envelope at entry".
 - `change-initiation`: modifies "Plans name anticipated effects and cross-host steps" and "Finite recovery envelopes are optional and bounded".
 - `experiment-readiness`: modifies "Every repair creates a new checked generation".
+- `change-review`: modifies "Change Review states exactly what an experiment proved" and "Recovery successors are verified and historical generations stay immutable", so an authorized known-cause repair without advance pairing is not rejected.
 - `plan-review`: modifies "Finite recovery plans are challenged in full and may authorize no recovery" and removes "Every recovery path is prohibited or bounded by the finite-recovery envelope", which is merged into it.
 
 ## Impact
@@ -104,7 +105,7 @@ Task 3.2. An agent reads the delivered rule and each linking passage and records
 
 Boundary cases: successor exhaustion and cumulative wall-clock; a known-cause failure with no smaller faithful check; setup progress without decision-bearing evidence; a long-running local-only run.
 
-Pass: each result follows the same shared authority, progress and limit rules, and no consumer contradicts it. The consumer check also searches canonical specs for remaining pairing or one-repair wording (Change Review external Stage 1, F1). This is agent-performed static assessment, not an executed automated test.
+Pass: each result follows the same shared authority, progress and limit rules, and no consumer contradicts it. The consumer check also searches canonical specs for remaining pairing, one-repair or `undeclared` repair wording (Change Review external Stage 1, F1; Plan Review round 3, A1). It also classifies an authorized known-cause successor without advance pairing (Change Review does not reject it) and a successor using a repair outside the reviewed recovery terms (rejected). This is agent-performed static assessment, not an executed automated test.
 
 ### Human Acceptance 1: The rule is clear and solves the observed problem
 

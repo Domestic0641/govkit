@@ -27,7 +27,7 @@ The planning standard's effects paragraph asks for "limits, safeguards and stop 
 
 ## Decisions
 
-1. **The rule lives in its own standard, `.openspec-kit/standards/recovery.md`, with a short summary in `workflow-rules.md`.** The summary keeps the `#recover-proportionately` anchor and the "continue or stop" escalation clause, so every workflow still sees the core rule. The detail loads only when an attempt fails, the way the testing and operations standards work. The owner chose this after Change Review (Stage 2, comment on placement). `distribution.txt` already ships all of `.openspec-kit/`, so only the two indexes gain a line. *Rejected:* the full rule inside `workflow-rules.md`, which added about 105 always-loaded lines.
+1. **The rule lives in its own standard, `.openspec-kit/standards/recovery.md`, with a short summary in `workflow-rules.md`.** The summary must not drop any condition of the full rule, such as the "after a correction aimed at it" stop or the conditional fast check (Plan Review round 3, A2). It keeps the `#recover-proportionately` anchor and the "continue or stop" escalation clause, so every workflow still sees the core rule. The detail loads only when an attempt fails, the way the testing and operations standards work. The owner chose this after Change Review (Stage 2, comment on placement). `distribution.txt` already ships all of `.openspec-kit/`, so only the two indexes gain a line. *Rejected:* the full rule inside `workflow-rules.md`, which added about 105 always-loaded lines.
 2. **The ceiling is numeric only where cost or effects are real.** Cheap local loops rely on the new-reason and no-progress rules. A number there would add paperwork without protecting anything. This keeps the reset section's original concern while replacing "never numeric quotas", which was the gap.
 3. **The default is at most 2 additional attempts per recovery sequence, bounded by cumulative wall-clock time as well as runs and spend.** Every retry, replacement or successor in the sequence counts, and a new identity does not reset the count or the time limit. A plan may go lower, including zero, for a named risk, or higher when it is justified and the owner approves. That second option is the owner's amendment. (Plan Review Finding 2.)
 4. **Fast loops come first, where a faithful fast check exists.** "Prefer fast loops" requires an available faster faithful check before repeating a slow run. When none exists, the agent records why and confirms with one already-authorized bounded run; it never repeats a slow run to search for a cause, and builds a faster check only when proportionate and in scope (Plan Review Finding 3). It applies to all work, and it generalizes the testing standard's existing "Work in short loops" bullet, which is unchanged and still holds for tests.
@@ -62,21 +62,22 @@ Each diff is against the merged base `55f36e6d`. Execute applies them byte for b
 
  An automatic mutation-to-review handoff is not a control-return point. After
  the mutation owner creates its working commit and frozen scope packet, its
-@@ -90,6 +92,18 @@ alter unrelated work.
+@@ -90,6 +92,19 @@ alter unrelated work.
  Use the [operations standard](operations-and-handoffs.md) for
  overlap, explicit-path checkpoints, durable records, and detailed handoffs.
 
 +## Recover proportionately
 +
 +When an attempt fails, keep correcting while correction is working and escalate
-+as soon as it is not. A correction rests on a known cause, stays within
-+existing scope and permissions, and leaves unchanged the approved result and
-+anything a run deliberately holds fixed. Give each retry a new reason, and
-+confirm it with a faster faithful check before repeating a slow run. Stop and
-+escalate when the same failure returns or two consecutive corrections leave it
-+at the same point. Runs that touch real systems, cost money or take a long
-+time get a finite retry allowance, 2 by default. Apply the [recovery
-+standard](recovery.md) for the complete rule.
++as soon as it is not. A correction rests on a known cause, stays within existing
++scope and permissions, and leaves unchanged the approved result and anything a
++run deliberately holds fixed. Give each retry a new reason. When a faster
++faithful check can exercise the correction, confirm it before repeating a slow
++run. Stop and escalate when the same failure returns after a correction aimed at
++it, or two consecutive corrections leave the failure at the same point. Runs
++that touch real systems, cost money or take a long time get a finite retry
++allowance, 2 by default. Apply the [recovery standard](recovery.md) for the
++complete rule.
 +
  ## Handoff and final footer
 
@@ -422,7 +423,8 @@ Each diff is against the merged base `55f36e6d`. Execute applies them byte for b
 - `change-initiation`: modifies "Plans name anticipated effects…" and "Finite recovery envelopes are optional and bounded". The second no longer requires each failure to be paired with its one permitted repair, matching the experiment-readiness delta and T1; a plan that makes failure terminal still states that no successor is authorized (Change Review external Stage 1, F1). "Material proof machinery passes a conditional planning gate" and "Experiment plans explain how trustworthy evidence will be produced" stay compatible.
 - `experiment-readiness`: modifies "Every repair creates a new checked generation". It now follows the shared default budget and needs no advance pairing for a fixed-preserving repair with a known cause. "Unknown cause" replaces "undeclared failure or repair" as the stop. Every other requirement, including the terminal states and "never rescore", stays compatible.
 - `plan-review`: merges the two recovery requirements and adds the over-restriction check. "Plan Review challenges experiment readiness without adding ceremony" is unchanged, apart from the duplication noted in Decision 8.
-- `change-review` and `research-and-decisions`: their links to the reset anchor still resolve, and their meaning is compatible.
+- `change-review`: modifies "Change Review states exactly what an experiment proved" and "Recovery successors are verified and historical generations stay immutable". Both carried the scenario "A successor exceeded its recovery envelope", which rejected any "undeclared failure or repair". It now rejects an unknown failure cause or a repair outside the reviewed recovery terms, and a new scenario accepts an authorized known-cause repair without advance pairing. All existing scenarios are kept (Plan Review round 3, A1). Its links to the reset anchor still resolve.
+- `research-and-decisions`: its links to the reset anchor still resolve, and its meaning is compatible.
 - `change-execution` scenarios that apply "the declared repair" describe a matched envelope and do not forbid unpaired known-cause repairs, so they stay compatible.
 
 ## Risks / Trade-offs

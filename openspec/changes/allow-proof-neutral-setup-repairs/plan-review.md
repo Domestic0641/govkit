@@ -30,3 +30,17 @@ Owner approval: "approve" (correction meaning and Change Update route). Route: C
 - **Validation:** strict change and spec validation, `git diff --check`, `isPlanningComplete: true`; archive applicability unchanged from Round 1 (scenario counts preserved; brittle-fixture and budget scenarios modified in place).
 - **Acceptance preview:** Automated Evidence 1–3 assessable after execution; Human Acceptance 1 outstanding.
 - **Status:** stable. Plan stability grants no execution authority.
+
+## Round 3
+
+- **Reviewed checkpoint:** `044a6957` (Change Update after Change Review round 1; see `change-review.md`).
+- **Coverage:** complete corrected plan. **Stage 1:** external advisor at the owner's direction ("route toe xternal reviewer"); packet returned manually, not published. The advisor confirmed that all eight design diffs reconstruct against `55f36e6d`, that strict validation passes, and that archive scenario counts are kept.
+
+| Finding | Summary | Local check | Disposition |
+| --- | --- | --- | --- |
+| A1 (material) | Canonical `change-review` scenario rejects any "undeclared failure or repair" | Confirmed; the same scenario also appears in "Change Review states exactly what an experiment proved", which the advisor missed | Accepted; new `change-review` delta modifies both requirements, adds the known-cause scenario to the successor requirement, and widens Evidence 3 and task 3.2 |
+| A2 (material) | W1 summary dropped the conditional fast check and "after a correction aimed at it"; `governed-work` opening and the proposal's "per run" budget | Confirmed | Accepted; advisor's exact wording in W1, `governed-work` and the proposal |
+
+Not adopted: rewrapping long delta lines that aren't otherwise edited (editorial only). Preserved: the split, F1 to F3, dropping I1, the other diff blocks, the default allowance, cumulative limits, experiment integrity, static proof.
+
+Owner approval: "approve". Route: Change Update, then bounded Plan Review of A1 and A2.
