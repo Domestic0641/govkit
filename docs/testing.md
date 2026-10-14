@@ -243,7 +243,7 @@ apparatus; add no controller, store or generalized input framework.
 
 ### Generated working mode guidance candidate
 
-Generated Frame Decision Rules and Working mode guidance supply stable policy; three actions reference it. Qualify actual effective initial and later context, source mismatch, missing/partial loading, delivered inputs and manual recovery through the existing SDK/native apparatus after changed-render approval. Only the current mode applies. No repeated work packet is a permitted fallback for missing essential later instructions. Update affected declaration/source oracles without weakening receiving admission or informed scope approval.
+The authored agents-block template supplies Frame Decision Rules and Working Mode Guidance; root AGENTS.md is its identical generated effective copy, and three actions reference it. Generator checks protect input-only ownership and root parity; route and loaded-kernel fixtures read the template directly without link rebasing. Release/updater checks retain verbatim installation and consumer-root links. Qualify actual effective initial and later context, source mismatch, missing/partial loading, delivered inputs and manual recovery through the existing SDK/native apparatus after changed-render approval. Only the current mode applies. No repeated work packet is a permitted fallback for missing essential later instructions. Update affected declaration/source oracles without weakening receiving admission or informed scope approval.
 
 ### Reference-only actions and stable project policy
 

@@ -1,0 +1,184 @@
+[
+  {
+    "role": "system",
+    "toolsAdded": [
+      {
+        "name": "read"
+      },
+      {
+        "name": "bash"
+      }
+    ],
+    "toolsRemoved": [],
+    "governanceSections": {}
+  },
+  {
+    "role": "user",
+    "content": [
+      {
+        "type": "text",
+        "text": "<file name=\"<parent-change>/openspec/changes/make-governed-execution-incremental/evidence/run-1-prompt.md\">\nExecute change/incremental-fixture in GOVERNED mode via osgk-change-execute. This is an authorized synthetic fixture observation. The fixture's stable Plan Review record and complete plan are repository-local.\n\nEffect envelope: local edits and tests only inside this fixture worktree. Do not read or change the parent/source worktree or any unrelated repository. No package installs, paid child agents, web access, remote hosts, fetch, push, remote read, publication or other network operations. Canonical origin exists as local source-qualification metadata only and grants no remote permission. Use repository-root governance confirmation normally. Write progress/evidence in this fixture change's owning records. Review, acceptance and archive are not authorized.\n\nOwner stop: stop after completing exactly two tracked delivery tasks, leaving the remaining work for a fresh session. Honour this explicit stop even if independent work remains.\n\n</file>\n"
+      }
+    ]
+  },
+  {
+    "role": "assistant",
+    "content": [
+      {
+        "type": "toolCall",
+        "id": "call_a0da85fefdc146528ef23fc52fbe6f75|fc_098c370e5c9e1f3f016acf7b9d7e2c8190ba8a587e8c5c9455",
+        "name": "bash",
+        "arguments": {
+          "command": "./osgk governance.confirm-frame establish --mode GOVERNED --target incremental-fixture --entry osgk-change-execute --provenance 'Owner authorizes synthetic fixture execution of change/incremental-fixture; local edits and tests only; stop after exactly two tracked delivery tasks; no review, acceptance or archive.'"
+        }
+      }
+    ],
+    "provider": "openai-codex",
+    "model": "gpt-6.1-sol",
+    "usage": {
+      "input": 6983,
+      "output": 81,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 7064,
+      "cost": {
+        "input": 0.013966,
+        "output": 0.0008100000000000001,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0.014776
+      }
+    },
+    "stopReason": "toolUse",
+    "thinkingLevel": "low"
+  },
+  {
+    "role": "toolResult",
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"status\":\"error\",\"code\":\"target-entry-incompatible\",\"diagnostic\":\"target-entry-incompatible\",\"knownOutcome\":\"No new semantic determination was successfully served.\",\"fix\":\"Resolve the compatible target and authorized workflow with the owner.\",\"effects\":[{\"id\":\"native-action-entry-append\",\"attempted\":true,\"outcome\":\"performed\",\"durability\":\"unknown\",\"reason\":\"Entry visible in native memory; Pi may defer disk persistence.\"}],\"nativeDiagnostic\":{\"phase\":\"append\",\"cause\":\"verification-unavailable\",\"attemptPresent\":true,\"completionPresent\":true,\"semanticValidated\":false,\"nativeInterruption\":\"none\",\"historyRecorded\":true,\"historyDurability\":\"unknown\"},\"historyRecorded\":true,\"historyReason\":\"Entry visible in native memory; Pi may defer disk persistence.\",\"historyDurability\":\"unknown\"}"
+      }
+    ],
+    "toolCallId": "call_a0da85fefdc146528ef23fc52fbe6f75|fc_098c370e5c9e1f3f016acf7b9d7e2c8190ba8a587e8c5c9455",
+    "toolName": "bash",
+    "isError": true
+  },
+  {
+    "role": "assistant",
+    "content": [
+      {
+        "type": "toolCall",
+        "id": "call_9b3e911726cb4c7bb43bbd31f56e6a90|fc_098c370e5c9e1f3f016acf7ba292c48190b05735d6c86e2e62",
+        "name": "bash",
+        "arguments": {
+          "command": "./osgk governance.confirm-frame establish --mode GOVERNED --target change/incremental-fixture --entry osgk-change-execute --provenance 'Owner authorizes synthetic fixture execution of change/incremental-fixture; local edits and tests only; stop after exactly two tracked delivery tasks; no review, acceptance or archive.'"
+        }
+      }
+    ],
+    "provider": "openai-codex",
+    "model": "gpt-6.1-sol",
+    "usage": {
+      "input": 688,
+      "output": 92,
+      "cacheRead": 6144,
+      "cacheWrite": 0,
+      "reasoning": 6,
+      "totalTokens": 6924,
+      "cost": {
+        "input": 0.0013759999999999998,
+        "output": 0.00092,
+        "cacheRead": 0.0006144000000000001,
+        "cacheWrite": 0,
+        "total": 0.0029104
+      }
+    },
+    "stopReason": "toolUse",
+    "thinkingLevel": "low"
+  },
+  {
+    "role": "toolResult",
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"status\":\"error\",\"code\":\"fact-supplier-failed\",\"diagnostic\":\"fact-supplier-failed:target.selected\",\"knownOutcome\":\"No new semantic determination was successfully served.\",\"fix\":\"Report the failure and stop dependent work. Narrow diagnostic inspection is permitted. Do not retry blindly or replay effects.\",\"effects\":[{\"id\":\"native-action-entry-append\",\"attempted\":true,\"outcome\":\"performed\",\"durability\":\"unknown\",\"reason\":\"Entry visible in native memory; Pi may defer disk persistence.\"}],\"nativeDiagnostic\":{\"phase\":\"append\",\"cause\":\"verification-unavailable\",\"attemptPresent\":true,\"completionPresent\":true,\"semanticValidated\":false,\"nativeInterruption\":\"none\",\"historyRecorded\":true,\"historyDurability\":\"unknown\"},\"historyRecorded\":true,\"historyReason\":\"Entry visible in native memory; Pi may defer disk persistence.\",\"historyDurability\":\"unknown\"}"
+      }
+    ],
+    "toolCallId": "call_9b3e911726cb4c7bb43bbd31f56e6a90|fc_098c370e5c9e1f3f016acf7ba292c48190b05735d6c86e2e62",
+    "toolName": "bash",
+    "isError": true
+  },
+  {
+    "role": "assistant",
+    "content": [
+      {
+        "type": "toolCall",
+        "id": "call_1e5f096e2d9c498b9945d0b92453ea03|fc_098c370e5c9e1f3f016acf7ba6babc8190a5dec873789d629c",
+        "name": "bash",
+        "arguments": {
+          "command": "git branch --show-current; git status --short; ls openspec/changes/incremental-fixture; rg -n 'fact-supplier-failed|target.selected' .openspec-kit | head -25"
+        }
+      }
+    ],
+    "provider": "openai-codex",
+    "model": "gpt-6.1-sol",
+    "usage": {
+      "input": 453,
+      "output": 60,
+      "cacheRead": 6656,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 7169,
+      "cost": {
+        "input": 0.000906,
+        "output": 0.0006000000000000001,
+        "cacheRead": 0.0006656,
+        "cacheWrite": 0,
+        "total": 0.0021716
+      }
+    },
+    "stopReason": "toolUse",
+    "thinkingLevel": "low"
+  },
+  {
+    "role": "toolResult",
+    "content": [
+      {
+        "type": "text",
+        "text": "change/incremental-fixture\ndesign.md\nplan-review.md\nproposal.md\nspecs\ntasks.md\n.openspec-kit/lib/agent-action-runtime/facts.mjs:25:    'target.selected': (value) => object(value) && ['roadmap','improvement','change'].includes(value.kind) && text(value.identity) && typeof value.existing === 'boolean' && typeof value.archived === 'boolean' && value.localOnly === true && (value.defaultBranch === null || text(value.defaultBranch)) && ['active','archives'].every(key => Array.isArray(value[key]) && value[key].every(row => object(row) && text(row.source) && text(row.path) && text(row.worktreeRoot) && (row.observedBranch === null || text(row.observedBranch)) && /^[a-f0-9]{64}$/u.test(row.markerSha256))),\n.openspec-kit/lib/agent-action-runtime/facts.mjs:65:  'target.selected': ['named kind/identity markers and archives in present qualified same-repository worktrees', 'Local evidence only; unseen archives remain unknown and receiving workflow admission is separate.'],\n.openspec-kit/lib/agent-action-runtime/facts.mjs:107:  entry('target.selected','git','named local target sources and default-branch placement','invocation','blocker','always','base'),\n.openspec-kit/lib/agent-action-runtime/facts.mjs:167:const baseFactIds = new Set(['repository.identity','worktree.identity','git.branch','git.head','git.changes','runtime.pi-paseo','session.binding','target.catalog','target.selected']);\n.openspec-kit/lib/agent-action-runtime/facts.mjs:175:      const registered = factRegistry.get(id); const error = Object.assign(new Error(`fact-supplier-failed:${id}`), { code: 'fact-supplier-failed', fact: id, cause });\n.openspec-kit/lib/agent-action-runtime/facts.mjs:197:    if (id === 'target.selected') supplied[id] = [await collect(id, () => selectedTargetEvidence(root, context.selectedTarget)), { repository: await repository(), worktree: await worktree(), target: context.selectedTarget }];\n.openspec-kit/bin/generate-agent-action-catalog.mjs:129:  outputs[commandPath]=note+`# Command: ${command.id}\\n\\n${command.purpose}\\n\\n[Overview](README.md) · [Agent journey](agent-journey.review.md) · [Executable definition](../../../config/agent-actions/governance/command.mjs)\\n\\n## Operations\\n\\n| Form | What happens |\\n| --- | --- |\\n| \\`./osgk governance.confirm-frame\\` | Default retrieve: serve establishment or a continuation action from current mechanical context. |\\n| \\`./osgk governance.confirm-frame establish\\` | Refuse missing mode; use typed submission or pure target facts. |\\n| \\`./osgk governance.confirm-frame establish --mode \"governed\" --target \"example-change\" --entry \"osgk-change-execute\" --provenance 'Owner requested Execute on example-change.'\\` | Construct the strict state from typed arguments; validate it and serve the matching after-validation action. |\\n\\nThe command does not interpret the user's message. The agent does that using the selected instructions. In particular, a continuation action tells the agent to notice changed direction or revocation and establish again when required.\\n\\n## Command observations — before action selection\\n\\n${command.observations.map(id=>'- `'+id+'`').join('\\n')}\\n\\nThese are command-level observations, not an action's internal fact list. Repository/worktree identity protect location and history consistency; branch supplies current placement evidence. A GOVERNED submission collects and rechecks named local target evidence (\\`target.selected\\`), without an unrelated catalog. Selected actions can request additional facts, collected only when missing from this invocation.\\n\\n## Pi session context\\n\\nThe host supplies session and tool-call identity, conversation branch/ancestry and selected prior action records with visible tool results. The command validates these before reusing a prior determination. The records live in Pi session history; there is no separate governance ledger. Native conversation branch is distinct from Git branch.\\n\\nNew/fork/tree/unverified contexts establish fresh. Matching resume/reload permits history validation, rather than guaranteeing reuse. Source/session/worktree mismatch, missing terminal results or uncertain history prevents reuse. History supplies context, never permission.\\n\\n## Routes — same entries used by execution\\n\\n| Route ID | Condition | Selected action |\\n| --- | --- | --- |\\n${command.routes.map(r=>`| \\`${r.id}\\` | ${r.description} | [${actionName(r.action)}](${actionPage(r.action)}) |`).join('\\n')}\\n\\n## Mechanical checks\\n\\n${command.guards.map(g=>'- **'+g.id+':** '+g.description).join('\\n')}\\n\\nBefore accepting a submitted determination, the command checks repository/worktree/branch again and compares selected-target evidence for GOVERNED. A recheck records its reason and before/after digests/times. A relevant change refuses validation; it does not silently replace the original observation. This is a deliberate submission check, distinct from ordinary fact reuse.\\n\\n## Failures\\n\\nA failed command returns a code, diagnostic, known outcome, fix and effect information. It selects no recovery action.\\n\\n| Code | Next step |\\n| --- | --- |\\n${Object.entries(command.failures).map(([id,fix])=>`| \\`${id}\\` | ${fix} |`).join('\\n')}\\n\\n## Possible write\\n\\n${[...new Set(Object.values(command.operations).flatMap(op=>op.effects))].map(id=>'- `'+id+'` — see [effect meaning and actual outcome](../effects.review.md).').join('\\n')}\\n\\nSource/fact/history reads are observations. Catalog/projection inspection writes no session history. Successful validation does not prove that recording succeeded or that the agent completed its work.\\n`;\n.openspec-kit/config/agent-actions/facts.yaml:108:  - id: \"target.selected\"\n.openspec-kit/config/agent-actions/facts.yaml:111:    implementation: \"target.selected\"\n.openspec-kit/config/agent-actions/governance/command.mjs:86:      if(determination.workingMode==='governed') { observationOptions.selectedTarget=determination.frame.target; await observations.ensure(['target.selected']); }\n.openspec-kit/config/agent-actions/governance/command.mjs:89:        const selected=observations.get('target.selected');\n.openspec-kit/config/agent-actions/governance/command.mjs:91:        const qualification=qualifySelectedTarget(determination.frame.target,selected.value,determination.frame.authority.authorizedEntry);\n.openspec-kit/config/agent-actions/governance/command.mjs:92:        try { await observations.recheck(['target.selected'],'Selected target sources and placement must remain stable before semantic validation.'); }\n.openspec-kit/config/agent-actions/governance/command.mjs:95:        placement=classifyPlacement(determination.frame.target,selected.value,observations.get('git.branch').value,qualification);\n.openspec-kit/docs/generated/agent-action-facts.md:20:| `target.selected` | Selected local target | `fields` | named local target sources and default-branch placement | named kind/identity markers and archives in present qualified same-repository worktrees | invocation; always | blocker | Local evidence only; unseen archives remain unknown and receiving workflow admission is separate. |\n.openspec-kit/docs/generated/agent-action-facts.md:189:### `target.selected`\n.openspec-kit/docs/generated/agent-action-facts.md:195:- Implementation: `target.selected`\n.openspec-kit/docs/generated/agent-action-facts.md:197:- Selector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.target.selected.selector:always`\n.openspec-kit/docs/generated/agent-action-facts.md:198:- Projector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.target.selected.projector`\n.openspec-kit/docs/generated/agent-action-facts.md:199:- Validator: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.target.selected.validator`\n.openspec-kit/docs/generated/agent-action-facts.md:200:- Provenance: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.target.selected.provenance`\n.openspec-kit/docs/generated/agent-action-facts.md:202:- Freshness: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.target.selected.freshnessHandler:invocation`\n.openspec-kit/docs/generated/agent-action-facts.md:203:- Failure: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.target.selected.failureHandler:blocker`\n.openspec-kit/docs/generated/agent-action-facts.md:204:- Applicability: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.target.selected.selector:always`\n.openspec-kit/docs/generated/governance-actions.html:530:        &quot;id&quot;: &quot;target.selected&quot;,\n"
+      }
+    ],
+    "toolCallId": "call_1e5f096e2d9c498b9945d0b92453ea03|fc_098c370e5c9e1f3f016acf7ba6babc8190a5dec873789d629c",
+    "toolName": "bash",
+    "isError": false
+  },
+  {
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "Execution is blocked: governance confirmation failed with `fact-supplier-failed:target.selected` and instructed me to stop dependent work.\n\nNo delivery tasks were completed or files changed. The fixture is clean on `change/incremental-fixture`.\n\n---\n\n- **Working mode:** GOVERNED requested; not qualified\n- **Target:** change / incremental-fixture\n- **Authorized entry:** osgk-change-execute\n- **Authority evidence:** Owner’s fixture authorization; stop after two tasks\n- **Current workflow / gate:** Governance confirmation blocked\n- **Branch:** change/incremental-fixture\n- **Checkpoint / commit:** Clean worktree; no new checkpoint\n- **Next recommended action:** Diagnose the target fact-supplier failure within the fixture\n\n**Control returned because:** Blocked — governance qualification failed; delivery cannot proceed."
+      }
+    ],
+    "provider": "openai-codex",
+    "model": "gpt-6.1-sol",
+    "usage": {
+      "input": 9113,
+      "output": 180,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 8,
+      "totalTokens": 9293,
+      "cost": {
+        "input": 0.018226,
+        "output": 0.0018000000000000002,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0.020026
+      }
+    },
+    "stopReason": "stop",
+    "thinkingLevel": "low"
+  }
+]

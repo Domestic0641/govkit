@@ -20,11 +20,9 @@ directions under the unchanged originating entry; apply this skill's own gate.
 Do not treat the receiver name differing from `authorizedEntry` as stale
 authority. Direct owner invocation needs authentic Plan Review entry authority.
 
-Confirmation qualifies each new owner message before this skill continues,
-including answers to this workflow's own questions.
-After normal confirmation, this skill owns how approval, rejection or
-clarification affects its pending workflow decision. Apply current stops and
-limits immediately. No stored mode or frame supplies admission.
+Apply the Governance instructions supplied for each new owner message, including answers to this workflow’s own questions. When the current frame remains qualified and applicable, do not retrieve or resubmit unchanged confirmation.
+
+This skill owns how approval, rejection or clarification affects its pending workflow decision. Apply current stops and limits immediately. No stored mode or frame supplies admission.
 A remote-only External Advisory actor follows its exact handoff and the
 external-advisory standard; it does not use this local runtime.
 
@@ -40,7 +38,7 @@ external-advisory standard; it does not use this local runtime.
   the complete plan enters Plan Review Stage 2 directly after Preflight
   preserves its source and qualified authority. Interpret the whole request in
   context without a mandatory label; preserve applicable owner directions and mixed
-  restrictions. Explanatory questions may remain read-only.
+  restrictions. Answer questions about an ongoing review under its existing qualified frame without making changes. Do not switch to READ-ONLY merely to provide an explanation. Standalone questions outside the authorized workflow follow normal mode selection.
 - Run Operations' structured OpenSpec diagnostics, `openspec status --change
   <name> --json`, and current validation before any review-record mutation.
 

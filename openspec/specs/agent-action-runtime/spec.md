@@ -2,7 +2,9 @@
 
 ## Purpose
 Provide bounded per-turn confirmation using private session action results and fresh agent judgment, with one shared serving path, truthful effects and qualified Pi-through-Paseo identity, while canonical workflows own authority and lifecycle evidence.
+
 ## Requirements
+
 ### Requirement: One automatic model-context projection per eligible delivered human input
 The qualified Pi integration SHALL prepare the applicable Governance action
 once for each eligible delivered human input and SHALL make one complete
@@ -835,12 +837,7 @@ authority or semantic prepared state.
 - **AND** insufficient evidence returns only the source-correlation realization detail for review without weakening safeguards or reopening the settled action architecture
 
 ### Requirement: Generated stable rules preserve complete effective instructions
-Stable Frame Decision Rules and Working mode guidance SHALL have one
-maintained governed-routing source and SHALL be generated into managed AGENTS
-through existing generation/distribution. Mutable current state, approvals,
-target evidence and workflow position SHALL NOT move into the kernel. The
-selected Establish/Continue procedure and necessary current facts SHALL be
-dynamically delivered once per eligible human input.
+Stable Frame Decision Rules and Working Mode Guidance SHALL be maintained together in .openspec-kit/templates/agents-block.md and generated into root AGENTS.md without a second authored policy copy. Mutable state, approvals, target evidence and workflow position SHALL remain outside the stable kernel. The selected Establish/Continue procedure and needed current facts SHALL be delivered once per eligible human input.
 
 #### Scenario: Matching generated rules are actually loaded
 - **WHEN** supported actual current context contains matching generated policy
@@ -863,11 +860,7 @@ dynamically delivered once per eligible human input.
 - **THEN** dependent effects stop and existing qualified sources/recovery apply without replaying uncertain effects or importing historical question authority
 
 ### Requirement: Stable working mode guidance support minimal actions
-Working mode guidance SHALL be maintained in governed-routing and generated
-into managed AGENTS with Frame Decision Rules. Only the actual
-current/validated mode SHALL apply. GOVERNED initial/new entry SHALL pass
-independent receiving admission; continuing work SHALL resume its actual
-workflow rather than restart authorizedEntry.
+Working Mode Guidance SHALL be maintained with Frame Decision Rules in .openspec-kit/templates/agents-block.md and generated into AGENTS.md. Only the current or validated mode SHALL apply. GOVERNED initial or new entry SHALL pass independent receiving admission; continuing work SHALL resume its actual workflow rather than restart authorizedEntry.
 
 #### Scenario: Both generated policy sections match actual loading
 - **WHEN** actual qualified context has Frame Decision Rules and Working mode guidance
@@ -2247,4 +2240,3 @@ The Bash timeout parameter SHALL be described and forwarded in Pi SDK seconds wi
 #### Scenario: SDK timeout occurs
 - **WHEN** native Bash expires its numeric timeout
 - **THEN** the diagnostic identifies positively observed timeout separately from cancellation and the supplied value retains seconds semantics
-

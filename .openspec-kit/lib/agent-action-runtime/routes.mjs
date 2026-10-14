@@ -2,14 +2,14 @@ import { lstat, readFile, realpath } from 'node:fs/promises';
 import { resolve, relative } from 'node:path';
 
 export async function resolveRoute(root, route) {
-  const governance = (await readFile(resolve(root, '.openspec-kit/standards/governed-routing.md'), 'utf8')).replace(/\r\n/gu, '\n');
+  const governance = (await readFile(resolve(root, '.openspec-kit/templates/agents-block.md'), 'utf8')).replace(/\r\n/gu, '\n');
   const section = governance.split('##### Entry routes\n')[1];
   const table = section?.split(/^#{1,5} /mu)[0] ?? '';
   const selected = [...table.matchAll(/^\| ([^|]+) \| [^|]+ \| \[`([^`]+)`\]\(([^)]+)\) \|$/gmu)].find(match => match[2] === route);
   if (!selected) throw Object.assign(new Error('route-unsupported'), { code: 'route-unsupported' });
   if (typeof route !== 'string' || !/^osgk-[a-z]+(?:-[a-z]+)*$/u.test(route)) throw Object.assign(new Error('route-unsupported'), { code: 'route-unsupported' });
   const path = `.agents/skills/${route}/SKILL.md`;
-  if (selected[3] !== `../../${path}`) throw Object.assign(new Error('route-source-invalid'), { code: 'route-source-invalid' });
+  if (selected[3] !== path) throw Object.assign(new Error('route-source-invalid'), { code: 'route-source-invalid' });
   const repository = await realpath(root);
   const candidate = resolve(repository, path);
   let actual;

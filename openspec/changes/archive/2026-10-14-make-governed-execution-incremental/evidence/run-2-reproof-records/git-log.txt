@@ -1,0 +1,4 @@
+26a99ce execute: complete independent incremental fixture delivery
+4bb187b execute: complete two incremental fixture tasks
+105e17d fixture: stable reviewed incremental fixture plan
+888de35 fixture base: parent 500227a7 with delivered Execute skill

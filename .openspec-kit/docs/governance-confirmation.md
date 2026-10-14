@@ -7,7 +7,7 @@ This guide explains the confirmation mechanism, its Pi integration, available co
 
 For the ordinary owner experience, begin with [Getting Started](getting-started.md). For the underlying shared command/action engine, see [Agent action framework](agent-action-runtime.md).
 
-The authoritative working-mode and frame rules are maintained in [Governance rules](../standards/governed-routing.md). This guide explains their operation; it does not independently redefine them.
+The authoritative working-mode and frame rules are maintained in the [OSGK agents-block template](../templates/agents-block.md#frame-decision-rules). The effective copy is in root [AGENTS.md](../../AGENTS.md#frame-decision-rules). This guide explains their operation; it does not independently redefine them.
 
 ## What confirmation establishes
 
@@ -56,7 +56,11 @@ When an ordinary human message is delivered, the extension prepares the appropri
 
 The selected instructions are privately projected into the first applicable model request for that human input.
 
-The agent then assesses the owner's latest message in the context of the conversation.
+The agent assesses each new owner message using the Governance instructions supplied by Pi. It does not need to run confirmation again whenever another message arrives.
+
+Questions about ongoing work, formatting requests, factual inputs and workflow-local approvals generally leave an applicable qualified frame unchanged. The workflow handles action permissions separately from frame authority.
+
+A genuine frame-authority change or an uncertain current context may require a new determination or recovery. Recovery uses authentic, still-applicable owner authority, not merely the latest question.
 
 Depending on the request and applicable context, the agent may:
 - Continue under the existing working mode or governed frame.
@@ -110,11 +114,9 @@ OSGK separates stable Governance rules from the instructions selected for a part
 
 ### Stable Governance policy
 
-The canonical source is:
+The OSGK agents-block template maintains Frame Decision Rules and Working Mode Guidance. OSGK generates the effective root AGENTS.md copy from that template. These are not independently edited versions.
 
-`.openspec-kit/standards/governed-routing.md`
-
-Its Frame Decision Rules and working-mode guidance are generated into the managed `AGENTS.md` entry.
+Governance action procedures supply the steps for each current decision and refer to the stable policy rather than reproducing it.
 
 The running project must have the applicable policy actually available in its effective agent context. A source file being correct on disk does not prove that a running session has loaded that exact version.
 
@@ -481,7 +483,7 @@ The confirmation rules, procedures and action definitions have different canonic
 
 | Content | Canonical source |
 |---|---|
-| Working modes, governed frame and mode guidance | `.openspec-kit/standards/governed-routing.md` |
+| Working modes, governed frame and mode guidance | `.openspec-kit/templates/agents-block.md` (maintained); root `AGENTS.md` (generated effective copy) |
 | Establish and Continue procedures | `.openspec-kit/config/agent-actions/governance/procedures/` |
 | Action facts and rule references | `.openspec-kit/config/agent-actions/governance/*.yaml` |
 | Routing and state submission | `.openspec-kit/config/agent-actions/governance/command.mjs` |
@@ -518,7 +520,7 @@ A separate test session can help assess an experimental candidate. It does not a
 - [Getting Started](getting-started.md)
 - [Agent action framework](agent-action-runtime.md)
 - [Pi extension](../pi/package/README.md)
-- [Governance rules](../standards/governed-routing.md)
+- [Frame Decision Rules](../templates/agents-block.md#frame-decision-rules)
 - [Shared workflow rules](../standards/workflow-rules.md)
 - [Generated Governance action views](action-families/governance.confirm-frame/README.md)
 - [Governed Git lineage](governed-git-lineage.md)
