@@ -39,6 +39,7 @@ export const factPresenters = Object.freeze({
   scalar,
   path: (value) => `Path:\n\n${scalar(value)}`,
   branch: (value) => value === null ? 'Detached HEAD.' : `Branch:\n\n${scalar(value)}`,
+  'branch-target': (value) => value ? `Current branch target: change ${value.identity} (use --target ${value.identity})` : 'No branch target',
   fields: (value) => value && typeof value === 'object' && !Array.isArray(value) ? table(value) : scalar(value),
   table,
   multiline: (value) => scalar(value),

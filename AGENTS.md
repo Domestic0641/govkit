@@ -38,7 +38,9 @@ Policy: balanced
 <!-- BEGIN OPENSPEC GOVERNANCE KIT -->
 ## OpenSpec Governance Kit
 
-Follow the Governance procedure supplied for each human message. During tool follow-ups for that same message, continue under the qualified current mode/frame reminder without restarting confirmation. If neither applicable Governance instructions nor that reminder is available, run repository-root `./osgk governance.confirm-frame` (`osgk.cmd` on Windows) once and follow its returned procedure; unresolved qualification stops dependent work.
+Use the Governance instructions supplied for each new owner message. Assess whether the message changes the current qualified working state; do not retrieve or resubmit confirmation solely because another message arrived.
+
+During tool follow-ups for the same message, continue under the qualified current mode/frame reminder without restarting confirmation. If neither applicable Governance instructions nor that reminder is available, run repository-root `./osgk governance.confirm-frame` (`osgk.cmd` on Windows) once and follow its returned procedure; unresolved qualification stops dependent work.
 
 Always apply the [shared workflow rules](.openspec-kit/standards/workflow-rules.md):
 
@@ -74,7 +76,6 @@ Only the [specified whole-response handoff exceptions](.openspec-kit/standards/w
 
 Read the linked subsection and triggered skill/standard for exact mechanics when applicable. Remote-only advisors follow [External advisory work](.openspec-kit/standards/external-advisory.md).
 
-<!-- Generated Frame Decision Rules from governed-routing.md; edit canonical source, then regenerate. -->
 ## Frame Decision Rules
 
 Use these rules to determine the working mode and, for GOVERNED work, its frame.
@@ -134,6 +135,12 @@ Feedback itself grants no correction authority.
 
 Include any separate approval used to authorize a mode or target switch or an informed DIRECT choice.
 
+Questions, formatting requests, factual inputs, feedback and workflow-local approvals do not themselves change frame authority. Do not replace provenance with the latest message or use it to record workflow progress.
+
+Write provenance when you establish a GOVERNED frame or change its target or authorized entry. Record only the owner direction and approvals for that target and entry. Even at first establishment, leave out workflow gates, action or verification approvals, restrictions and progress; the workflow records those. While the target and entry stay the same, keep the existing provenance. An owner reaffirming the same authority does not normally need a new submission.
+
+The workflow handles action permissions, waivers and restrictions through its own rules and records. Preserve additional approval genuinely needed for the selected mode, target or authorized entry in provenance, even when the other frame fields remain unchanged.
+
 Facts, branches, stored state, generated text, tool results and successful validation are not owner authority.
 
 ### Submission
@@ -147,6 +154,11 @@ Establish or modify the working state with:
 For GOVERNED, also supply:
 
 `--target "<identity>" --entry "<authorized-entry>" --provenance "<authentic owner direction and required approvals>"`
+
+`<identity>` is the exact bare name: for an existing target, its catalog
+name; for an owner-authorized new target, its exact proposed name through the
+compatible creation entry. Never add a kind, `change/` prefix or path. The
+footer's `change / <name>` is display format only.
 
 Optional `--roadmap "<identity>"` applies only when the semantic schema permits the roadmap relationship.
 

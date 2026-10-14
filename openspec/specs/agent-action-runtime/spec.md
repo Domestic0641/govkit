@@ -835,12 +835,7 @@ authority or semantic prepared state.
 - **AND** insufficient evidence returns only the source-correlation realization detail for review without weakening safeguards or reopening the settled action architecture
 
 ### Requirement: Generated stable rules preserve complete effective instructions
-Stable Frame Decision Rules and Working mode guidance SHALL have one
-maintained governed-routing source and SHALL be generated into managed AGENTS
-through existing generation/distribution. Mutable current state, approvals,
-target evidence and workflow position SHALL NOT move into the kernel. The
-selected Establish/Continue procedure and necessary current facts SHALL be
-dynamically delivered once per eligible human input.
+Stable Frame Decision Rules and Working Mode Guidance SHALL be maintained together in .openspec-kit/templates/agents-block.md and generated into root AGENTS.md without a second authored policy copy. Mutable state, approvals, target evidence and workflow position SHALL remain outside the stable kernel. The selected Establish/Continue procedure and needed current facts SHALL be delivered once per eligible human input.
 
 #### Scenario: Matching generated rules are actually loaded
 - **WHEN** supported actual current context contains matching generated policy
@@ -863,11 +858,7 @@ dynamically delivered once per eligible human input.
 - **THEN** dependent effects stop and existing qualified sources/recovery apply without replaying uncertain effects or importing historical question authority
 
 ### Requirement: Stable working mode guidance support minimal actions
-Working mode guidance SHALL be maintained in governed-routing and generated
-into managed AGENTS with Frame Decision Rules. Only the actual
-current/validated mode SHALL apply. GOVERNED initial/new entry SHALL pass
-independent receiving admission; continuing work SHALL resume its actual
-workflow rather than restart authorizedEntry.
+Working Mode Guidance SHALL be maintained with Frame Decision Rules in .openspec-kit/templates/agents-block.md and generated into AGENTS.md. Only the current or validated mode SHALL apply. GOVERNED initial or new entry SHALL pass independent receiving admission; continuing work SHALL resume its actual workflow rather than restart authorizedEntry.
 
 #### Scenario: Both generated policy sections match actual loading
 - **WHEN** actual qualified context has Frame Decision Rules and Working mode guidance
@@ -2248,3 +2239,33 @@ The Bash timeout parameter SHALL be described and forwarded in Pi SDK seconds wi
 - **WHEN** native Bash expires its numeric timeout
 - **THEN** the diagnostic identifies positively observed timeout separately from cancellation and the supplied value retains seconds semantics
 
+### Requirement: Branch target fact shows the bare change identity
+
+The runtime SHALL provide a `git.branch-target` fact delivered with
+`git.branch` in Establish and Continue. It SHALL report a branch target only
+when the current branch is `change/<name>`, `<name>` is a valid identity other
+than `archive`, and `openspec/changes/<name>/.openspec.yaml` is a regular,
+non-symlink file beneath real, non-symlink directories in the current checkout.
+
+#### Scenario: Active change branch
+
+- **WHEN** the branch is `change/my-change` and that change has a valid marker
+- **THEN** the fact renders `Current branch target: change my-change (use --target my-change)`
+
+#### Scenario: No qualifying change
+
+- **WHEN** the branch is the default branch, HEAD is detached, the branch is
+  `change/archive`, or `change/<name>` has no qualifying marker (absent,
+  archived only, markerless or symlinked)
+- **THEN** the fact renders `No branch target`
+
+### Requirement: Branch target fact stays bounded evidence
+
+The `git.branch-target` fact SHALL use bounded named-path checks only. It
+SHALL NOT read the full target catalog, select a target or grant authority,
+and SHALL report an observation failure as unknown rather than as absence.
+
+#### Scenario: Observation failure is not absence
+
+- **WHEN** the named-path checks fail for a reason other than a missing path
+- **THEN** the fact reports an unknown observation, not `No branch target`

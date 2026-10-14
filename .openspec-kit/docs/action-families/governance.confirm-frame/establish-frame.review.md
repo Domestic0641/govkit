@@ -9,7 +9,7 @@
 
 ## What this action requests
 
-- **Facts shown to the agent:** `git.branch`
+- **Facts shown to the agent:** `git.branch`, `git.branch-target`
 - **Command observations:** separate; see [command observations](command.review.md#command-observations--before-action-selection).
 
 
@@ -17,7 +17,7 @@ Every action fact is delivered to the agent. Command observations precede select
 
 ## Rules
 
-- [frame decision rules](../../../standards/governed-routing.md#frame-decision-rules) — reference link delivered without its body.
+- [frame decision rules](../../../templates/agents-block.md#frame-decision-rules) — reference link delivered without its body.
 
 ## Instruction preview — formatted Markdown
 
@@ -64,6 +64,14 @@ change/example-change
 Source: git branch --show-current · freshness: `every-confirmation`
 
 Use: Branch identity does not activate a phase.
+
+#### Branch target (`git.branch-target`)
+
+No branch target
+
+Source: named openspec/changes/<name>/.openspec.yaml path checks for the current change branch · freshness: `every-confirmation`
+
+Use: Evidence only; it does not select the target.
 
 ## Editable sources
 

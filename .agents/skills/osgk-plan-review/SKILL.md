@@ -20,11 +20,9 @@ directions under the unchanged originating entry; apply this skill's own gate.
 Do not treat the receiver name differing from `authorizedEntry` as stale
 authority. Direct owner invocation needs authentic Plan Review entry authority.
 
-Confirmation qualifies each new owner message before this skill continues,
-including answers to this workflow's own questions.
-After normal confirmation, this skill owns how approval, rejection or
-clarification affects its pending workflow decision. Apply current stops and
-limits immediately. No stored mode or frame supplies admission.
+Apply the Governance instructions supplied for each new owner message, including answers to this workflow’s own questions. When the current frame remains qualified and applicable, do not retrieve or resubmit unchanged confirmation.
+
+This skill owns how approval, rejection or clarification affects its pending workflow decision. Apply current stops and limits immediately. No stored mode or frame supplies admission.
 A remote-only External Advisory actor follows its exact handoff and the
 external-advisory standard; it does not use this local runtime.
 
@@ -40,7 +38,7 @@ external-advisory standard; it does not use this local runtime.
   the complete plan enters Plan Review Stage 2 directly after Preflight
   preserves its source and qualified authority. Interpret the whole request in
   context without a mandatory label; preserve applicable owner directions and mixed
-  restrictions. Explanatory questions may remain read-only.
+  restrictions. Answer questions about an ongoing review under its existing qualified frame without making changes. Do not switch to READ-ONLY merely to provide an explanation. Standalone questions outside the authorized workflow follow normal mode selection.
 - Run Operations' structured OpenSpec diagnostics, `openspec status --change
   <name> --json`, and current validation before any review-record mutation.
 
@@ -275,10 +273,16 @@ with these exact values:
    Whenever Stage 1 assesses evidence, alternatives, recommendations, or
    experiment claims, load and apply the
    [research and decisions standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions).
-   When the plan includes an experiment, find every path that can try again
-   after failure or invalidity and apply the shared [finite-recovery
+   Check recovery terms for runs that touch real systems, cost money or take a
+   long time against the [recovery
+   standard](../../../.openspec-kit/standards/recovery.md#plan-recovery-permissively).
+   Block terms that lock down things the run isn't testing, so that fixing an
+   ordinary setup slip would need new approval. Also block terms that allow no
+   retry without a named risk, or that lack a finite retry allowance or a stop
+   for when correction stops working. When the plan includes an experiment,
+   also find every path that can try again after failure or invalidity and
+   apply the [experiment recovery
    rule](../../../.openspec-kit/standards/testing-and-evidence.md#5-recover-only-within-approved-limits).
-   The experiment may instead make the failure terminal and allow no recovery.
    For reused prerequisite evidence, apply the testing standard's
    [evidence-reuse rule](../../../.openspec-kit/standards/testing-and-evidence.md#reuse-earlier-governed-evidence-truthfully).
    Stop when the authoritative result cannot be reconstructed safely.

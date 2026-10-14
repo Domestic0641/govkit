@@ -22,11 +22,9 @@ description: Improve the completeness, accuracy, organization, and effectiveness
 
 ## Required context
 
-- Read root `AGENTS.md` and confirm each new owner message, including answers
-  to this activity's questions.
-  After normal confirmation, this skill owns how approval, rejection or
-  clarification affects its pending decision. Apply current stops and limits
-  immediately. No stored mode or frame supplies admission.
+- Read root AGENTS.md and apply the supplied Governance instructions to each new owner message, including answers to this activity’s questions. When the working state remains qualified and applicable, do not retrieve or resubmit unchanged confirmation.
+
+  This skill owns how approval, rejection or clarification affects its pending decision. Apply current stops and limits immediately. No stored mode or frame supplies admission.
   Standalone documentation assessment is READ-ONLY when it continues no
   current activity; an approved standalone edit batch is a DIRECT
   specialization with this skill's exact gate. Establish or transition under

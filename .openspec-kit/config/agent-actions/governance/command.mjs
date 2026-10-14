@@ -4,7 +4,7 @@ import {createObservationContext, observationValue} from '../../../lib/agent-act
 import {validateWorkingStateInput, validateWorkingResult} from '../../../lib/agent-action-runtime/contracts.mjs';
 import {nativeContext} from '../../../lib/agent-action-runtime/session.mjs';
 import {projectHistory} from '../../../lib/agent-action-runtime/working-session.mjs';
-import {qualifySelectedTarget, classifyPlacement} from '../../../lib/agent-action-runtime/targets.mjs';
+import {qualifySelectedTarget, classifyPlacement, SLUG} from '../../../lib/agent-action-runtime/targets.mjs';
 import {resolveRoute} from '../../../lib/agent-action-runtime/routes.mjs';
 import {renderFacts} from '../../../lib/agent-action-runtime/template.mjs';
 import {renderConfirmationHeader, renderActionDelivery, nestInstructionHeadings} from '../../../lib/agent-action-runtime/render.mjs';
@@ -38,7 +38,8 @@ export const command = Object.freeze({
     'working-source-context-changed':'Retrieve fresh confirmation before submitting changed sources.',
     'current-facts-changed':'Stop dependent work; retrieve current confirmation before a new submission.',
     'selected-target-source-changed':'Retrieve current target evidence before submitting again.',
-    'target-entry-incompatible':'Resolve the compatible target and authorized workflow with the owner.',
+    'frame-target-invalid':'List valid targets with ./osgk actions facts --fact target.catalog. Correct the identity and resubmit once; this counts as new evidence.',
+    'target-entry-incompatible':'List valid targets with ./osgk actions facts --fact target.catalog. Correct the identity and resubmit once; this counts as new evidence.',
     'required-fact-unavailable':'Resolve the reported repository/worktree/branch observation before dependent work.',
     'establishment-schema-invalid':'Submit only the complete semantic mode/frame fields shown by establishment instructions, with a non-null governed entry.',
     'obsolete-confirm-frame-operation':'Use retrieve or establish; old operations and compatibility are retired.',
@@ -63,6 +64,17 @@ export function confirmationPresentation({state,body,visible,presentations,recor
 }
 export function renderConfirmationInstructions(options) {return renderActionDelivery(confirmationPresentation(options));}
 
+async function targetRecoveryFix(observations) {
+  let hint;
+  try {
+    await observations.ensure(['git.branch-target']);
+    const fact=observations.get('git.branch-target');
+    if(!fact.failureResult && fact.value)hint=`Current branch target: change ${fact.value.identity} (use --target ${fact.value.identity})`;
+  } catch { /* Optional guidance must not replace the original target error. */ }
+  return [hint,'List valid targets with ./osgk actions facts --fact target.catalog.',
+    'Correct the identity and resubmit once; this counts as new evidence.'].filter(Boolean).join('\n');
+}
+
 export async function runConfirmFrame(args, root, input, options={}) {
   const operation=args[0]??'retrieve';
   const loaded=options.loaded??await loadAction(root);
@@ -82,13 +94,22 @@ export async function runConfirmFrame(args, root, input, options={}) {
         }
         throw error;
       }
+      if(determination.workingMode==='governed' && !SLUG.test(determination.frame.target.identity)) {
+        const error=Object.assign(new Error('frame-target-invalid'),{code:'frame-target-invalid'});
+        error.fix=await targetRecoveryFix(observations);throw error;
+      }
       // Target evidence is independently collected for every GOVERNED submission.
       if(determination.workingMode==='governed') { observationOptions.selectedTarget=determination.frame.target; await observations.ensure(['target.selected']); }
       if(prior.instructionSourceChanged)fail('working-source-context-changed');
       if(determination.workingMode==='governed') {
         const selected=observations.get('target.selected');
         if (selected.failureResult) fail('selected-target-source-unavailable');
-        const qualification=qualifySelectedTarget(determination.frame.target,selected.value,determination.frame.authority.authorizedEntry);
+        let qualification;
+        try { qualification=qualifySelectedTarget(determination.frame.target,selected.value,determination.frame.authority.authorizedEntry); }
+        catch(error) {
+          if(error.code==='target-entry-incompatible')error.fix=await targetRecoveryFix(observations);
+          throw error;
+        }
         try { await observations.recheck(['target.selected'],'Selected target sources and placement must remain stable before semantic validation.'); }
         catch (error) { if (error.code === 'current-facts-changed') { error.code='selected-target-source-changed'; error.message=error.code; } throw error; }
         entry=await resolveRoute(root,determination.frame.authority.authorizedEntry);

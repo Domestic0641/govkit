@@ -1,7 +1,9 @@
 ## Purpose
 
 Define durable authority, routing, evidence, and checkpoint expectations for governed work.
+
 ## Requirements
+
 ### Requirement: Proportionate change-local records
 Governed actions SHALL keep authoritative proposal, specification, design, and
 task state in the OpenSpec artifacts defined by the active schema. When
@@ -206,7 +208,7 @@ Every distributed operational skill SHALL remain usable from eligibility through
 
 #### Scenario: Always-loaded trigger differs from the full contract
 - **WHEN** a rule must apply even when no skill is invoked
-- **THEN** the managed `AGENTS.md` block supplies the trigger and generated stable rule body while the shared governance standard remains its sole maintained owner
+- **THEN** the agents-block template maintains its stable policy, root AGENTS.md supplies the generated effective copy, and selected procedures reference that policy without maintaining another copy.
 
 #### Scenario: Reliable-frame work uses only the managed kernel
 - **WHEN** related read-only input, already-authorized in-phase work, or an exact separately invoked next lifecycle action has a reliable frame and raises no requalification, materiality, override, or other unqualified consequential trigger
@@ -230,7 +232,7 @@ Every distributed operational skill SHALL remain usable from eligibility through
 
 #### Scenario: Governance front door stays cohesive
 - **WHEN** shared operational procedure grows without changing frame, authority, mode, transition, stop, safety, or footer semantics
-- **THEN** the kit routes that procedure to the linked operational standard and keeps the governed-state decision rules and entry table together in `.openspec-kit/standards/governed-routing.md`
+- **THEN** the kit routes that procedure to its existing operational owner and keeps Frame Decision Rules and the Entry routes table together in .openspec-kit/templates/agents-block.md.
 
 #### Scenario: Phase-specific authority procedure accumulates in governance
 - **WHEN** correction, execution, review-remediation, concurrency, or another workflow-specific rule has a canonical skill, standard, or guide owner
@@ -1851,13 +1853,7 @@ work or use existing qualified source/recovery.
 - **THEN** affected work stops or uses qualified reconstruction/recovery, without authority resurrection or a new memory subsystem
 
 ### Requirement: Managed entry is generated and canonical safeguards remain
-The managed AGENTS/template entry SHALL carry the generated stable Frame
-Decision Rules from its canonical source and direct current automatic
-Governance instruction use before answers/dependent work and reference shared
-workflow rules. Submission, facts, composition and clarification procedures
-SHALL remain with their canonical instruction/native owners rather than
-independently maintained in the kernel; the stable rules are a generated copy,
-not a second policy owner.
+The OSGK agents-block template SHALL maintain Frame Decision Rules and Working Mode Guidance; generated root AGENTS.md SHALL carry their effective copy, automatic Governance entry instructions and links to shared workflow rules. Submission, facts, composition and clarification procedures SHALL remain with their existing owners rather than be duplicated in stable policy. Root AGENTS.md SHALL NOT become a second authored policy source.
 
 #### Scenario: Automatic instructions arrive
 - **WHEN** the qualified integration supplies current Governance context for a human message
@@ -1908,13 +1904,7 @@ their substance in documentation.
 - **THEN** the agent can answer under the current workflow without changing target; action on it requires confirmation
 
 ### Requirement: Governed frame meaning has one canonical shared owner
-Frame Decision Rules in governed-routing.md SHALL define working modes, exact
-new or existing GOVERNED target, compatible authorized entry, authentic
-provenance and canonical semantic submission syntax once. GOVERNED frame SHALL
-have clear Target / Authorized entry / Authority provenance subsections. There
-SHALL be no compact/full duplicated definition set or enhanced/exception rule
-layer. Strict schemas own shape; GOVERNED alone contains
-target/entry/provenance.
+Frame Decision Rules in .openspec-kit/templates/agents-block.md SHALL define working modes, exact new/existing GOVERNED targets, compatible entries, authentic provenance and canonical submission syntax once. The GOVERNED frame SHALL retain Target, Authorized entry and Authority provenance subsections. No duplicate full/compact definitions or exceptional semantic rule layer is permitted. Strict schemas own shape; only GOVERNED contains a frame.
 
 #### Scenario: New owner input revokes lifecycle entry without a Git delta
 - **WHEN** authentic owner input withdraws entry while Git evidence is unchanged
@@ -2814,7 +2804,7 @@ owner authority or adding conditional rendering.
 
 #### Scenario: Governance front door stays cohesive
 - **WHEN** shared operational procedure grows without changing frame, authority, mode, transition, stop, safety, or footer semantics
-- **THEN** the kit routes that procedure to the linked operational standard and keeps the governed-state decision rules and entry table together in `.openspec-kit/standards/governed-routing.md`
+- **THEN** the kit routes that procedure to the linked operational standard and keeps Frame Decision Rules and the Entry routes table together in .openspec-kit/templates/agents-block.md.
 
 ### Requirement: Managed entry owns delivery and clarification while shared surfaces keep their owners
 Managed root/template SHALL own automatic single-delivery entry and ordinary
@@ -2825,7 +2815,7 @@ owners.
 
 #### Scenario: Always-loaded trigger differs from the full contract
 - **WHEN** a rule must apply even when no skill is invoked
-- **THEN** the managed `AGENTS.md` block supplies the trigger and generated stable rule body while the shared governance standard remains its sole maintained owner
+- **THEN** the agents-block template maintains its stable policy, root AGENTS.md supplies the generated effective copy, and selected procedures reference that policy without maintaining another copy.
 
 #### Scenario: Shared instruction has one owner
 - **WHEN** multiple skills or guidance surfaces need the same governance or working rule
@@ -6784,3 +6774,37 @@ Existing-target qualification and ordinary continuation SHALL NOT run the new-id
 - **WHEN** work only inspects or continues an existing checked-out target
 - **THEN** no creation-scan network request or automatic fetch occurs
 
+### Requirement: Recovery is proportionate and escalates when correction stops working
+A recovery standard SHALL own the recovery rule for all authorized work; the shared workflow rules SHALL summarize it faithfully and treat its escalation as a stop. A known-cause correction that leaves the result unchanged SHALL proceed under existing authority. Each retry SHALL have a new reason, an available faster faithful check that can exercise a correction SHALL confirm it before a slow rerun, and failure without progress SHALL escalate. Other surfaces SHALL link to it, not restate it.
+
+#### Scenario: A setup correction leaves the result unchanged
+- **WHEN** an attempt fails for a known cause in setup the work does not test, such as fixture shape or repository metadata, and the correction leaves unchanged the result or claim, behavior under test, inputs, code under test, model or tools, effect targets and limits, and success and failure conditions
+- **THEN** the agent makes the correction only within the receiving workflow’s existing scope and effect permissions, rechecks what it affects, records it with its reason, preserves the failed run unchanged, and continues subject to the recovery stops and limits
+
+#### Scenario: Ordinary implementation correction preserves the approved result
+- **WHEN** a focused check exposes a known implementation defect, the plan and authority cover its correction, and no deliberately fixed proof subject or condition is being changed
+- **THEN** execution fixes the implementation, repeats affected checks, and continues under the shared recovery limits without another routine owner approval
+
+#### Scenario: A retry has no new reason
+- **WHEN** the agent would retry without a newly stated cause, change and expected difference, or would repeat a correction already tried
+- **THEN** it does not retry and instead reassesses or escalates
+
+#### Scenario: A slow run fails
+- **WHEN** a slow, expensive or risky run fails and a faster faithful check, such as a focused test, dry run, or local or smaller-scope run, can exercise the correction
+- **THEN** the agent confirms the correction with that faster check before repeating the slow run
+
+#### Scenario: Correction stops working
+- **WHEN** the same failure returns after a correction aimed at it, or two consecutive corrections leave the failure at the same point
+- **THEN** the agent stops the affected work and escalates with what failed, each correction tried and its result, its best explanation, the options and a recommendation, while continuing independent authorized work
+
+#### Scenario: A live run uses its retry budget
+- **WHEN** a live, paid, external, shared-system or long-running run fails and the plan sets no other budget
+- **THEN** at most 2 additional attempts follow the original attempt within one cumulative recovery sequence and its approved wall-clock, run, spend and effect limits; successor identities do not reset those limits; a lower allowance names its risk and a higher allowance requires justification and owner approval
+
+#### Scenario: A correction would change the result
+- **WHEN** a proposed correction would change what the work delivers or proves, responds to an unwelcome result rather than a cause, has an unknown cause, or needs effects beyond approval, or privacy, permission, safety or containment fails
+- **THEN** the agent stops before another attempt and asks the owner
+
+#### Scenario: A plan sets recovery terms
+- **WHEN** a plan proposes work that touches real systems, costs money or takes a long time
+- **THEN** its recovery terms name what each run holds fixed, its retry budget and its time limit, freeze nothing else, and set limits from real risk

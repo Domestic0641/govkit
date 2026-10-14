@@ -1,7 +1,9 @@
 # experiment-readiness Specification
 ## Purpose
 Help a worthwhile experiment produce trustworthy evidence or stop with an honest, useful technical failure instead of a misleading conclusion.
+
 ## Requirements
+
 ### Requirement: Readiness work matches the experiment's question and risks
 Before scored observations begin, an experiment SHALL identify:
 
@@ -108,13 +110,15 @@ plan.
 - **WHEN** any scored assignment has been dispatched before an apparatus or protocol defect is found
 - **THEN** the generation reaches its honest terminal state, remains unchanged, and any new attempt uses a separately identified and requalified successor
 
-An experiment plan MAY approve several successor generations in advance for
-named technical-invalid failures. A plan that approves none SHALL state that no
-successor is authorized. When recovery is approved, each eligible
-failure-and-repair pair SHALL state:
+Experiment recovery SHALL follow the shared recovery standard,
+including its default retry budget, unless the plan sets a lower budget for a
+named risk or a higher budget that is justified and approved by the owner. A plan MAY make a
+failure terminal and authorize no successor. When recovery is approved, the
+plan SHALL state:
 
 - the maximum number of successors;
-- the named failure and permitted repair;
+- any named failures and their repairs, while a known-cause repair that
+  leaves every fixed decision unchanged needs no advance pairing;
 - checks that must be repeated;
 - total effort, time, privacy, safety, and other relevant limits;
 - claims, comparisons, subjects, assignments, scoring meaning, permissions,
@@ -131,7 +135,7 @@ plan authorize the changed result.
 Each successor SHALL have its own identity and immutable predecessor. The
 envelope SHALL end before another attempt when a repair responds to the observed
 treatment result, changes an approved decision or material risk, uses an
-undeclared failure or repair, or exceeds any limit. Work outside the envelope
+unknown cause, or exceeds any limit. Work outside the envelope
 requires a new owner decision and reviewed plan.
 
 #### Scenario: A technical successor remains inside the envelope
@@ -139,11 +143,11 @@ requires a new owner decision and reviewed plan.
 - **THEN** a separately identified successor may proceed without another owner approval
 
 #### Scenario: A proposed retry changes the experiment
-- **WHEN** a retry responds to a treatment result, changes an approved claim or condition, uses an undeclared repair, or exceeds a recovery limit
+- **WHEN** a retry responds to a treatment result, changes an approved claim or condition, has an unknown cause, or exceeds a recovery limit
 - **THEN** the envelope ends before another attempt and a new owner decision and reviewed plan are required
 
 #### Scenario: Plan authorizes no recovery
-- **WHEN** an experiment plan does not approve any successor generation
+- **WHEN** an experiment plan makes a failure terminal and approves no successor generation
 - **THEN** every failed generation stops before repair or another dispatch pending a new owner decision and reviewed plan
 
 #### Scenario: Formatting repair stays inside the envelope
@@ -379,4 +383,3 @@ runtime identity.
 #### Scenario: Specialist contract is not activated
 - **WHEN** lifecycle work proceeds without activating the controlled-scored readiness contract
 - **THEN** it still preserves privacy, permission, safety, raw-to-derived provenance, and truthful terminal evidence obligations
-

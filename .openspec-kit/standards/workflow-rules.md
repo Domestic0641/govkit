@@ -61,9 +61,11 @@ existing authority. A routine checkpoint, completed subtask, unexpected conditio
 or uncertainty resolvable through authorized inspection is not a stopping point.
 
 Apply an explicit user stop immediately. Otherwise, stop only when a required
-decision or permission is missing, or an unmet prerequisite or genuine blocker
-cannot be resolved within existing authority. Explain the concrete boundary and
-what is needed to proceed. Entry authority does not waive admission requirements.
+decision or permission is missing, an unmet prerequisite or genuine blocker
+cannot be resolved within existing authority, or [proportionate
+recovery](#recover-proportionately) requires escalation. Explain the concrete
+boundary and what is needed to proceed. Entry authority does not waive admission
+requirements.
 
 An automatic mutation-to-review handoff is not a control-return point. After
 the mutation owner creates its working commit and frozen scope packet, its
@@ -89,6 +91,22 @@ unapproved next action, push, publish, deploy, perform destructive recovery, or
 alter unrelated work.
 Use the [operations standard](operations-and-handoffs.md) for
 overlap, explicit-path checkpoints, durable records, and detailed handoffs.
+
+## Recover proportionately
+
+When an attempt fails, keep correcting while correction is working and escalate
+as soon as it is not. A correction rests on a known cause, stays within existing
+scope and permissions, and leaves unchanged the approved result, its effect
+limits and material risk, and anything a run deliberately holds fixed. Give each
+retry a new reason, and never repeat a correction already tried. When a faster
+faithful check can exercise the correction, confirm it before repeating a slow
+run. Stop and escalate when the same failure returns after a correction aimed at
+it, or two consecutive corrections leave the failure at the same point. Also
+escalate before a correction that responds to an unwelcome result or needs
+effects beyond approval, and whenever privacy, permission, safety or containment
+fails. Runs that touch real systems, cost money or take a long time get at most
+2 additional attempts by default, within cumulative run, spend and wall-clock
+limits. Apply the [recovery standard](recovery.md) for the complete rule.
 
 ## Handoff and final footer
 

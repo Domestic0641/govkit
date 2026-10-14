@@ -89,6 +89,24 @@ test('route resolution accepts the native checkout and refuses unknown entries',
  const route=await resolveRoute(process.cwd(),'osgk-change-execute');
  assert.equal(route.path,'.agents/skills/osgk-change-execute/SKILL.md');
  await assert.rejects(resolveRoute(process.cwd(),'osgk-not-a-route'),{code:'route-unsupported'});
+ const dir=await mkdtemp(join(tmpdir(),'osgk-route-'));
+ const templatePath=join(dir,'.openspec-kit/templates/agents-block.md');
+ const skillPath=join(dir,route.path);
+ const template=await readFile('.openspec-kit/templates/agents-block.md','utf8');
+ const skill=await readFile(route.path,'utf8');
+ try {
+  await mkdir(join(dir,'.openspec-kit/templates'),{recursive:true});
+  await mkdir(join(dir,'.agents/skills/osgk-change-execute'),{recursive:true});
+  await writeFile(templatePath,template);await writeFile(skillPath,skill);
+  assert.equal((await resolveRoute(dir,route.route)).path,route.path);
+  await writeFile(templatePath,template.replace(']('+route.path+')','](../../'+route.path+')'));
+  await assert.rejects(resolveRoute(dir,route.route),{code:'route-source-invalid'});
+  await writeFile(templatePath,template);
+  await writeFile(skillPath,skill.replace('name: osgk-change-execute','name: osgk-other'));
+  await assert.rejects(resolveRoute(dir,route.route),{code:'route-source-invalid'});
+  await rm(skillPath);
+  await assert.rejects(resolveRoute(dir,route.route),{code:'route-source-invalid'});
+ } finally {await rm(dir,{recursive:true,force:true});}
 });
 
 test('only fully correlated pre-serving refusals preserve native history',()=>{

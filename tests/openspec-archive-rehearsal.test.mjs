@@ -1,0 +1,112 @@
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { cp, mkdtemp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import test from 'node:test';
+import { checkTree, rehearse } from '../.openspec-kit/bin/openspec-archive-rehearsal.mjs';
+
+const specPath = 'openspec/specs/canary/spec.md';
+const accepted = '# canary Specification\n\n## Purpose\nCanary purpose.\n\n## Requirements\n\n### Requirement: Existing behavior\nThe system SHALL preserve behavior.\n\n#### Scenario: First\n- **WHEN** one\n- **THEN** preserve\n\n#### Scenario: Second\n- **WHEN** two\n- **THEN** preserve\n';
+const requirement = name => `### Requirement: ${name}\nThe system SHALL add behavior.\n\n#### Scenario: Added\n- **WHEN** invoked\n- **THEN** add\n`;
+const added = `## ADDED Requirements\n\n${requirement('Added behavior')}`;
+const modified = '## MODIFIED Requirements\n\n' + accepted.split('## Requirements\n\n')[1];
+
+function git(root, args) {
+  const output = spawnSync('git', args, { cwd: root, encoding: 'utf8' });
+  assert.equal(output.status, 0, output.stderr);
+  return output.stdout.trim();
+}
+async function fixture(t, delta = added) {
+  const root = await mkdtemp(join(tmpdir(), 'osgk-rehearsal-test-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  git(root, ['init', '-q', '-b', 'main']);
+  git(root, ['config', 'user.name', 'Canary']);
+  git(root, ['config', 'user.email', 'canary@example.invalid']);
+  await cp(new URL('../.openspec-kit/config/', import.meta.url), join(root, '.openspec-kit/config'), { recursive: true });
+  await mkdir(join(root, 'openspec/specs/canary'), { recursive: true });
+  await writeFile(join(root, specPath), accepted);
+  const change = join(root, 'openspec/changes/canary-change');
+  await mkdir(join(change, 'specs/canary'), { recursive: true });
+  await writeFile(join(change, '.openspec.yaml'), 'schema: spec-driven\n');
+  await writeFile(join(change, 'proposal.md'), '## Why\n\nCanary.\n\n## What Changes\n\n- Add behavior.\n\n## Capabilities\n\n### Modified Capabilities\n\n- `canary`: Add behavior.\n\n## Impact\n\nIsolated fixture.\n');
+  await writeFile(join(change, 'design.md'), '## Context\n\nCanary.\n\n## Goals / Non-Goals\n\n- Goal: archive safely.\n\n## Decisions\n\n- Use the transaction.\n\n## Risks / Trade-offs\n\n- Isolated only.\n');
+  await writeFile(join(change, 'tasks.md'), '- [x] 1. Complete\n');
+  await writeFile(join(change, 'specs/canary/spec.md'), delta);
+  await writeFile(join(root, 'openspec/config.yaml'), 'schema: spec-driven\n');
+  git(root, ['add', '.']);
+  git(root, ['commit', '-qm', 'Fixture base']);
+  return root;
+}
+async function bytes(root, prefix = '') {
+  const snapshot = {};
+  for (const entry of await readdir(join(root, prefix), { withFileTypes: true })) {
+    const path = prefix ? `${prefix}/${entry.name}` : entry.name;
+    if (entry.isDirectory()) Object.assign(snapshot, await bytes(root, path));
+    else snapshot[path] = (await readFile(join(root, path))).toString('base64');
+  }
+  return snapshot;
+}
+async function snapshot(root) {
+  return {
+    openspec: await bytes(join(root, 'openspec')),
+    refs: git(root, ['show-ref']),
+    index: (await readFile(join(root, '.git/index'))).toString('base64'),
+    objects: Object.keys(await bytes(join(root, '.git/objects'))).sort(),
+    status: git(root, ['status', '--porcelain']),
+  };
+}
+
+test('clean practice archive passes without changing specs, active change, refs, index or objects', async t => {
+  const root = await fixture(t);
+  // Neither unrelated active nor archived changes belong in the copy.
+  await mkdir(join(root, 'openspec/changes/unrelated'), { recursive: true });
+  await writeFile(join(root, 'openspec/changes/unrelated/tasks.md'), '- [ ] Pending\n');
+  const before = await snapshot(root);
+  const output = await rehearse(root, 'canary-change', 'HEAD');
+  assert.equal(output.status, 'passed', JSON.stringify(output));
+  assert.deepEqual(await snapshot(root), before);
+});
+
+test('synced spec conflict with T stops without changing the real repository', async t => {
+  const root = await fixture(t);
+  const base = git(root, ['rev-parse', 'HEAD']);
+  git(root, ['checkout', '-qb', 'target']);
+  await writeFile(join(root, specPath), `${accepted}\n${requirement('Target behavior')}`);
+  git(root, ['add', specPath]);
+  git(root, ['commit', '-qm', 'Target addition']);
+  git(root, ['checkout', '--detach', base]);
+  const before = await snapshot(root);
+  const output = await rehearse(root, 'canary-change', 'target');
+  assert.equal(output.status, 'merge-conflict', JSON.stringify(output));
+  assert.ok(output.paths.includes(specPath));
+  assert.deepEqual(await snapshot(root), before);
+});
+
+test('tree whitespace check reports the spec path and Git line diagnostic', async t => {
+  const root = await fixture(t);
+  const base = git(root, ['rev-parse', 'HEAD']);
+  await writeFile(join(root, specPath), `${accepted}\n`);
+  git(root, ['add', specPath]);
+  git(root, ['commit', '-qm', 'Craft trailing blank line']);
+  const crafted = git(root, ['rev-parse', 'HEAD']);
+  git(root, ['checkout', '--detach', base]);
+  const output = checkTree(root, crafted, base);
+  assert.equal(output.status, 'whitespace-failed', JSON.stringify(output));
+  assert.deepEqual(output.paths, [specPath]);
+  assert.match(output.detail, /spec\.md:\d+: new blank line at EOF/);
+});
+
+for (const [name, delta, status] of [
+  ['scenario loss', modified.split('\n#### Scenario: Second')[0] + '\n', 'archive-blocked'],
+  ['changed Purpose', '## Purpose\nDifferent delta purpose.\n\n' + modified, 'archive-warning'],
+]) {
+  test(`${name} reports ${status} and leaves the real repository unchanged`, async t => {
+    const root = await fixture(t, delta);
+    const before = await snapshot(root);
+    const output = await rehearse(root, 'canary-change', 'HEAD');
+    assert.equal(output.status, status, JSON.stringify(output));
+    if (status === 'archive-warning') assert.ok(output.detail.archive.warnings.some(value => /delta Purpose ignored/.test(value)));
+    assert.deepEqual(await snapshot(root), before);
+  });
+}

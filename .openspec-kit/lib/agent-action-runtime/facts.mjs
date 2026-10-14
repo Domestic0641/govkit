@@ -6,7 +6,7 @@ import process from 'node:process';
 import { createHash } from 'node:crypto';
 import { parseReadableYaml } from './yaml.mjs';
 import { nativeContext } from './session.mjs';
-import { targetCatalog, selectedTargetEvidence } from './targets.mjs';
+import { targetCatalog, selectedTargetEvidence, branchTarget } from './targets.mjs';
 import { observeProduction } from '../governance-qualification/suppliers.mjs';
 
 function git(root, args) { return execFileSync('git', ['-C', root, ...args], { encoding: 'utf8' }).replace(/\r?\n$/u, ''); }
@@ -18,6 +18,7 @@ const validators = {
     'repository.identity': isAbsoluteIdentity,
     'worktree.identity': isAbsoluteIdentity,
     'git.branch': (value) => value === null || text(value),
+    'git.branch-target': (value) => value === null || object(value) && value.kind === 'change' && text(value.identity),
     'git.head': (value) => typeof value === 'string' && /^[a-f0-9]{40}$/u.test(value),
     'git.changes': (value) => Array.isArray(value) && value.every((line) => typeof line === 'string' && line.length >= 3),
     'runtime.pi-paseo': (value) => object(value) && ['supported','unsupported'].includes(value.status) && ['sessionId','toolCallId'].every((key) => value[key] === null || text(value[key])),
@@ -58,6 +59,7 @@ const provenanceContracts = {
   'repository.identity': ['git rev-parse --show-toplevel', 'Identifies the local filesystem root, not a remote or global repository identity; grants no authority.'],
   'worktree.identity': ['realpath(repository root)', 'Identifies the canonical worktree only.'],
   'git.branch': ['git branch --show-current', 'Branch identity does not activate a phase.'],
+  'git.branch-target': ['named openspec/changes/<name>/.openspec.yaml path checks for the current change branch', 'Evidence only; it does not select the target.'],
   'git.head': ['git rev-parse HEAD', 'Observed HEAD is distinct from the trusted checkpoint.'],
   'git.changes': ['git status --porcelain=v1 --untracked-files=all', 'Dirt requires semantic attribution; presence alone proves no authority.'],
   'runtime.pi-paseo': ['project-trusted pinned Pi bash context and separately observed Paseo identity', 'Native identity permits correlation only; no support or authority is inferred from environment IDs.'],
@@ -72,7 +74,7 @@ const provenanceContracts = {
   'plan.progress': ['Apply task progress', 'Task state is not proof review or acceptance.'],
 };
 
-function baseProject(id) { return (context) => context[id][0]; }
+function baseProject(id) { return (context) => id === 'git.branch-target' ? context[id][0]() : context[id][0]; }
 function targetProject(id) { return ({ observed, change }) => {
   if (id === 'openspec.runtime') return observed.preflight?.value ? { executable: observed.preflight.value.executable, version: observed.preflight.value.version, requiredVersion: observed.preflight.value.requiredVersion, status: observed.preflight.value.status, compatible: observed.preflight.value.ok === true } : null;
   if (id === 'openspec.health') return observed.preflight?.value?.doctor ?? null;
@@ -100,6 +102,7 @@ export const factRegistry = new Map([
   entry('repository.identity','git','absolute repository-root path string','session-binding','unknown','always','base'),
   entry('worktree.identity','git','canonical absolute worktree path string','session-binding','blocker','always','base'),
   entry('git.branch','git','branch-name string or null for detached HEAD','every-confirmation','unknown','always','base'),
+  entry('git.branch-target','git','change target object for the current change branch or null','every-confirmation','unknown','always','base'),
   entry('git.head','git','40-character lowercase hexadecimal commit ID','every-confirmation','blocker','always','base'),
   entry('git.changes','git','array of Git porcelain-v1 status lines','every-confirmation','blocker','always','base'),
   entry('runtime.pi-paseo','environment','qualified Pi adapter status and nullable native session/call identities','every-confirmation','unsupported','always','base'),
@@ -164,7 +167,7 @@ export async function collectRegisteredFacts({ definitions, ids, context = {}, r
     };
   }));
 }
-const baseFactIds = new Set(['repository.identity','worktree.identity','git.branch','git.head','git.changes','runtime.pi-paseo','session.binding','target.catalog','target.selected']);
+const baseFactIds = new Set(['repository.identity','worktree.identity','git.branch','git.branch-target','git.head','git.changes','runtime.pi-paseo','session.binding','target.catalog','target.selected']);
 const targetFactIds = new Set(['openspec.runtime','openspec.health','openspec.schema','change.identity','plan.artifacts','plan.progress']);
 
 async function collectBaseSources(root, env, collectors, ids, context = {}) {
@@ -190,6 +193,11 @@ async function collectBaseSources(root, env, collectors, ids, context = {}) {
     if (id === 'repository.identity') { const value = await repository(); supplied[id] = [value, { repository: value }]; }
     if (id === 'worktree.identity') { const repositoryValue = await repository(); const value = await worktree(); supplied[id] = [value, { repository: repositoryValue, worktree: value }]; }
     if (id === 'git.branch') supplied[id] = [(await collect(id, () => git(root, ['branch','--show-current']))) || null, { worktree: root }];
+    if (id === 'git.branch-target') {
+      const branch = (await collect('git.branch', () => git(root, ['branch','--show-current']))) || null;
+      // Defer this optional observation to registered collection so failure renders unknown.
+      supplied[id] = [() => collect(id, () => branchTarget(root, branch)), { worktree: root, branch }];
+    }
     if (id === 'git.head') supplied[id] = [await head(), { worktree: root }];
     if (id === 'git.changes') { const headValue = await head(); supplied[id] = [await collect(id, () => gitLines(root, ['status','--porcelain=v1','--untracked-files=all'])), { worktree: root, head: headValue }]; }
     if (id === 'runtime.pi-paseo') supplied[id] = [runtime, { worktree: root }];

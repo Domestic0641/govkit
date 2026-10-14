@@ -10,8 +10,11 @@ a narrow correction may need only a brief comparison of its few material
 differences, while a consequential plan needs enough detail to make its lower
 bound credible.
 
-1. **OBJECTIVE:** Identify the governing roadmap or standalone objective, the
-   current item or change boundary, and the complete result required now.
+1. **OBJECTIVE:** Identify the underlying need, the governing roadmap or
+   standalone objective, the current change boundary, and the first useful
+   complete outcome for this change. Say how to show it works and what counts
+   as done. When these are unclear, help the owner settle them from what is already known. Ask only
+   questions that would change the plan.
 2. **BASELINE:** Establish the smallest credible complete outcome that advances
    that objective and the smallest credible complete plan that safely and
    truthfully delivers the outcome. An incomplete partial control is not a
