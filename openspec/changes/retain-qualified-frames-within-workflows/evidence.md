@@ -226,8 +226,11 @@ Change Complete preflight, strict validation and task status passed at `a3ef912f
 
 ## Base update and bounded Change Review recheck
 
-Owner approved Execute incorporating `origin/main` (`f823d683`), a bounded review recheck and then completion. Merge `dd9306b9` (parents `10aad9f4`, `f823d683`). The one conflict, generated `.openspec-kit/docs/generated/governance-actions.html`, was resolved by regenerating with `generate-agent-action-catalog.mjs`. The output is byte-identical to this branch's version, and `--check` passes. Root `AGENTS.md` is unchanged.
+Owner approved Execute incorporating `origin/main`, a bounded review recheck and then completion. Merge `dd9306b9` (parents `10aad9f4`, `127259aa`; `main` moved from `f823d683` to `127259aa` between fetch and merge, so all results below are against `127259aa`). The one conflict, generated `.openspec-kit/docs/generated/governance-actions.html`, was resolved by regenerating with `generate-agent-action-catalog.mjs`. The output is byte-identical to this branch's version, and `--check` passes. Root `AGENTS.md` is unchanged.
 
 Results on the merged tree: `node --test tests/*.test.mjs` 300 tests, 298 pass, 0 fail, 2 skipped. `validate --all --strict` 24/24 passed. `git diff --check` clean.
 
-**Recheck:** `main`'s edits to the auto-merged overlap files (`osgk-change-complete` and `osgk-change-initiate` skills, `docs/testing.md`) are additive: the archive rehearsal step, task-structure link and test-suite row. They leave this change's passages intact, and the render and parity assertions pass. Accepted delivery meaning and Human Acceptance are unchanged. The merge checkpoint is the new accepted checkpoint **A**.
+**Recheck:** `main`'s edits to the auto-merged overlap files (`osgk-change-complete`, `osgk-change-initiate` and `osgk-change-execute` skills, `docs/testing.md`) are additive: the archive rehearsal step, task-structure link, incremental Execute guidance and test-suite row. They leave this change's passages intact, and the render and parity assertions pass. Accepted delivery meaning and Human Acceptance are unchanged. The merge checkpoint is the new accepted checkpoint **A**.
+
+
+Archive rehearsal against target **T** `127259aa`: `passed` (no paths, no detail).
