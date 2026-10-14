@@ -334,3 +334,23 @@ Paths: design.md (frame note, H9 row, H9 recovery terms), tasks.md 1.1,
 proposal.md correction note, this record. No delta specification change; no
 skip_specs change. Return route: Change Update → Plan Review → Change Execute
 1.1 (H9 launch still needs owner execution approval).
+
+## H9 retirement — owner option B (Stage 2)
+
+The wrapper probe (57094639) showed profile flags intact but a Paseo-appended
+session-integration extension beside the bridge. The owner allowed that
+extension, then asked whether proving read-only was overengineering. After the
+risks were explained (instruction drift, prompt injection, review honesty;
+post-check catches repository changes but not pushes or outside writes), the
+owner chose option B.
+
+Disposition: accepted, in-change correction. Changed meaning: the local
+reviewer relies on configured read-only tools plus the repository post-check;
+Paseo's session-integration extension is accepted; H9, the per-host probe
+record, version matching and bridge-digest matching are removed; no further
+probe launches. Preserved: profile snippet and flags, `paseoTools` disabled,
+no `env`, single named bridge entry, post-check, non-sandbox limitation,
+external-reviewer fallback, `contained (pi-reviewer)` label. Paths: proposal,
+design, tasks 1.1/4.1 and new 4.3.5, governed-review delta spec. Task 4.3.5
+revises the already-delivered `isolated-agent-profiles.md`. No skip_specs
+change: behavior-changing deltas remain. Return: Plan Review → Change Execute.

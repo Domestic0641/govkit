@@ -61,10 +61,9 @@ Today's manual handoff remains for when the owner declines or anything fails.
      custom provider that runs Pi with read-only tools only, extension discovery
      disabled and only a verified Claude bridge extension explicitly allowlisted,
      no skills, MCP, web or project instructions. OSGK checks the profile and
-     allowlisted bridge identity before
-     each dispatch but never edits Paseo settings. The bridge runs with process
-     permissions: its hooks and optional tools must pass the containment probe;
-     an allowlist alone is not a sandbox. A wider post-check confirms
+     bridge entry before each dispatch but never edits Paseo settings. Paseo's
+     own session-integration extension is also accepted. This is configured
+     read-only access, not a sandbox. A wider post-check confirms
      the repository is unchanged. If the local reviewer is unavailable, the
      review goes to the external reviewer.
   3. **Other change-lifecycle handoffs into the change workspace,** for
@@ -127,7 +126,7 @@ None.
   handoff, and reports the launch instead of returning the whole-response
   continuation when the launch delivered it.
 - `governed-review`: new requirements add the local-or-external question, the
-  contained `pi-reviewer` profile, a wider post-check, a per-host probe record and the external
+  contained `pi-reviewer` profile, a wider post-check and the external
   fallback; the profile, failure and future-harness requirements are rewritten
   for it; the four Pi adapter requirements are removed; owner-requested review
   sessions are allowed.
@@ -174,9 +173,9 @@ The later approved execution correction preserves the outcome above while
 qualifying upstream `fdd14fab` for integration: strict projected-spec validation
 and per-round Plan Review rehearsal remain intact. Reference closure explicitly
 admits only the required historical older-updater note, not a live adapter route.
-H9 remained unqualified under that correction. A later owner-approved H9
-correction adds a probe-only argument-recording wrapper and one fresh probe
-window; it grants no containment waiver or reduction in local Claude support. Windows host availability
+A later owner Stage 2 decision (option B) retired H9 and the per-host probe
+record: the local reviewer relies on configured read-only access plus the
+repository post-check, and Paseo's session-integration extension is allowed. Windows host availability
 may unblock the already-approved checks, but does not expand their scope.
 
 ## Sequencing and overlap

@@ -20,30 +20,26 @@ Review Preflight SHALL decide whether Stage 1 is isolated under the existing cov
 - **THEN** no local-or-external question is asked and no reviewer starts
 
 ### Requirement: The local reviewer runs on one contained Paseo profile
-The local isolated reviewer SHALL use the per-host `pi-reviewer` profile with the documented read-only flags, one verified Claude bridge entry, Paseo tools disabled and no `env` override. Before dispatch OSGK SHALL verify the profile, Pi binary, bridge identity and configuration against the passing probe, and require matching Paseo and Pi versions. OSGK SHALL NOT edit Paseo configuration.
+The local isolated reviewer SHALL use the per-host `pi-reviewer` profile with the documented read-only flags, one verified Claude bridge entry, Paseo tools disabled and no `env` override. Before dispatch OSGK SHALL verify the profile command, Pi binary and bridge entry against the documented snippet. This is configured read-only access backed by the repository post-check, not a proven sandbox. OSGK SHALL NOT edit Paseo configuration.
 
 #### Scenario: Records label the contained session
 - **WHEN** a `pi-reviewer` review is recorded
 - **THEN** the isolation is labeled `paseo-session: contained (pi-reviewer)`, the profile matches the snippet in `isolated-agent-profiles.md` (flags `--no-extensions --extension <verified-absolute-bridge-entry> --no-skills --no-prompt-templates --no-context-files --no-mcp --no-themes --tools read,grep,find,ls`), and only isolated Plan and Change Review Stage 1 use it
 
-#### Scenario: Profile allows Paseo tools or the probe is stale
-- **WHEN** `pi-reviewer` lacks `paseoTools.enabled: false`, sets `env`, or the installed Paseo or Pi version differs from the last passing H9 record
+#### Scenario: Profile allows Paseo tools or sets env
+- **WHEN** `pi-reviewer` lacks `paseoTools.enabled: false` or sets `env`
 - **THEN** nothing is dispatched, the exact difference is reported, and the external-reviewer route applies
-
-#### Scenario: No probe record matches this host
-- **WHEN** the per-host probe record is absent, failed, or differs from the installed Paseo version, Pi version, profile digest or bridge identity
-- **THEN** nothing is dispatched, the owner is told that an approved probe is needed, and the external-reviewer route applies
 
 #### Scenario: Profile is missing or differs
 - **WHEN** `pi-reviewer` is absent or its command differs from the documented flags
 - **THEN** nothing is dispatched through Paseo, the exact difference is reported, and the external-reviewer route applies
 
-#### Scenario: The verified Claude bridge is allowlisted
-- **WHEN** the profile disables extension discovery and explicitly loads only the verified Claude bridge entry whose package identity and relevant configuration match a passing probe
-- **THEN** its Claude models are available locally, the effective tools remain exactly `read`, `grep`, `find`, `ls`, and no project instructions or additional extensions are loaded
+#### Scenario: The Claude bridge and Paseo integration are allowed
+- **WHEN** the profile disables extension discovery and explicitly names only the documented Claude bridge entry, and Paseo appends its own session-integration extension
+- **THEN** both may load, the configured tools remain exactly `read`, `grep`, `find`, `ls`, and no project instructions are loaded
 
-#### Scenario: The allowlist or bridge differs
-- **WHEN** another extension is named, the bridge identity or relevant configuration changes, or its hooks or tools cannot meet the containment conditions
+#### Scenario: The profile names another extension
+- **WHEN** the profile names any extension other than the documented bridge entry, or the bridge entry is missing
 - **THEN** no review is dispatched, the exact gap is reported and the external-reviewer route applies without silently changing the profile
 
 #### Scenario: Reviewer attempts a write
@@ -108,9 +104,9 @@ fresh session becomes the presiding context and SHALL NOT redispatch Stage
 ### Requirement: Isolated Stage 1 retains one bounded owner-selected profile without web
 Every isolated lifecycle Stage 1 SHALL use the canonical `stage-1-reviewer` semantic profile defining purpose, minimum capability, isolation, context, read-only permission, frozen packet boundary, the local-or-external route, fallback and truthful configuration records. A local reviewer SHALL expose only permitted repository-read tools, SHALL require no web access, and SHALL NOT inherit arbitrary project extensions.
 
-#### Scenario: The sole bridge exception is qualified before use
+#### Scenario: The bridge and Paseo integration exceptions stay bounded
 - **WHEN** a local reviewer explicitly loads the verified Claude bridge
-- **THEN** extension discovery SHALL remain disabled; only the verified Claude bridge MAY be loaded explicitly. Its hooks, optional tools and relevant configuration SHALL be inspected before probing, and the probe SHALL independently confirm the effective read-only tool set and absence of project instructions. This trusted-code exception SHALL NOT be represented as an operating-system sandbox.
+- **THEN** extension discovery SHALL remain disabled; only the documented Claude bridge MAY be named in the profile, and Paseo's own session-integration extension MAY be appended by Paseo. The read-only tool set SHALL be enforced by configuration and the repository post-check. These trusted-code exceptions SHALL NOT be represented as an operating-system sandbox.
 
 #### Scenario: Context-integrated review asks no configuration question
 - **WHEN** Preflight selects context-integrated Stage 1
