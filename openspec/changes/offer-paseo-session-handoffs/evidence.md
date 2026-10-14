@@ -638,3 +638,28 @@ configured read-only access plus the post-check, not a sandbox. Read against
 the corrected `governed-review` delta: each item present. No remaining
 repository reference to the probe section or record outside change history.
 `node --test tests/*.test.mjs`: 304 tests, 302 pass, 0 fail, 2 skipped.
+
+## Task 4.1 — review dispatch
+
+`.openspec-kit/lib/session-handoff/review.mjs` adds `startReview`, routed by
+`sessionHandoff('start', { implementation: 'paseo-review', … })`:
+
+- `checkReviewerProfile` (option B): exact flag vector, one bridge entry that
+  exists, binary equal to provider `pi`, `paseoTools.enabled: false`, no `env`.
+  No probe record, versions or digests. The real host profile passes.
+- Sequence: workspace resolution, pre-snapshot, `run --provider pi-reviewer`
+  with the owner pair and holding prompt, short wait, `inspect` cwd check,
+  private-file `send`, wait within the remaining 10-minute ceiling, collect
+  through `paseo logs <id> --filter text` (H1 choice: `inspect` has no message
+  field), `stop` and `archive`, then the repository post-check.
+- Collection takes the last `<<<OSGK-REVIEW-RESULT` … `OSGK-REVIEW-RESULT>>>`
+  block after the delivered packet; anything else is malformed.
+- Every non-completed result carries the frozen packet, `externalReviewer: true`
+  and `askBeforePublication` when publication is needed. External choice and
+  bad profiles invoke no CLI. Only the session it started is addressed.
+- Tests in `tests/session-handoff.test.mjs`: profile cases (missing, Paseo
+  tools, env, binary, flags, missing bridge, extra extension), completed run
+  with label, timeout, malformed output, post-check mutation, external choice
+  with and without publication, missing and differing profile.
+- `node --test tests/*.test.mjs`: 308 tests, 306 pass, 0 fail, 2 skipped.
+- Not exercised live: no reviewer session was launched for this task.

@@ -26,5 +26,8 @@ export async function sessionHandoff(operation, options = {}) {
   if (implementation === 'paseo' && operation === 'start') {
     return (await import('./paseo.mjs')).startLifecycle(options);
   }
+  if (implementation === 'paseo-review' && operation === 'start') {
+    return (await import('./review.mjs')).startReview(options);
+  }
   return handoffResult(implementation, 'refused', 'implementation-unavailable', packet);
 }

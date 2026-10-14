@@ -166,3 +166,117 @@ test('Paseo mismatch, timeout and failed send never retry a start', async () => 
     }
   } finally { await rm(root, { recursive: true, force: true }); }
 });
+
+
+import { checkReviewerProfile, REVIEW_LABEL } from '../.openspec-kit/lib/session-handoff/review.mjs';
+
+function reviewerConfig(bridge, change = config => config) {
+  return change({ agents: { providers: {
+    pi: { command: ['/bin/pi'] },
+    'pi-reviewer': { extends: 'pi', command: ['/bin/pi', '--no-extensions', '--extension', bridge, '--no-skills',
+      '--no-prompt-templates', '--no-context-files', '--no-mcp', '--no-themes', '--tools', 'read,grep,find,ls'],
+    paseoTools: { enabled: false } },
+  } } });
+}
+
+async function reviewFixture(body) {
+  const root = await mkdtemp(join(tmpdir(), 'osgk-review-stub-'));
+  const repository = join(root, 'repository'); const workspace = join(root, 'workspace');
+  const bridge = join(root, 'bridge.ts');
+  await mkdir(repository); await mkdir(workspace); await writeFile(bridge, '');
+  try { await body({ repository, workspace, bridge }); } finally { await rm(root, { recursive: true, force: true }); }
+}
+
+function reviewOptions({ repository, workspace, bridge }, { failure, calls, config } = {}) {
+  let sent = '';
+  return {
+    implementation: 'paseo-review', choice: 'local', model: 'provider/model', packet, platform: 'linux', env: {},
+    repository, change: 'x', branch: 'change/x', checkpoint: 'abc', config: config ?? reviewerConfig(bridge),
+    launcher: { executable: '/stub/paseo' },
+    inspectCheckout: () => ({ repositoryRoot: repository }),
+    inspectWorktrees: () => [{ cwd: workspace, branch: 'change/x', checkpoint: 'abc' }],
+    snapshot: (() => { let n = 0; return async () => ({ head: failure === 'mutation' && n++ ? 'changed' : 'same' }); })(),
+    run: async args => {
+      calls?.push(args);
+      if (args[0] === 'project') return JSON.stringify([{ projectId: 'p1', name: 'repository', path: repository }]);
+      if (args[0] === 'workspace') return JSON.stringify([{ workspaceId: 'w1', cwd: workspace, project: 'repository', name: 'change/x', isolation: 'worktree' }]);
+      if (args[0] === 'run') return JSON.stringify({ agentId: 'new-review' });
+      if (args[0] === 'wait' && failure === 'timeout' && args[2] !== '30') throw new Error('timeout');
+      if (args[0] === 'inspect') return JSON.stringify({ Id: 'new-review', Cwd: workspace });
+      if (args[0] === 'send') sent = (await import('node:fs/promises')).readFile(args[args.indexOf('--prompt-file') + 1], 'utf8');
+      if (args[0] === 'logs') {
+        const body = failure === 'malformed' ? 'no markers' : '<<<OSGK-REVIEW-RESULT\nNo findings.\nOSGK-REVIEW-RESULT>>>';
+        return `[User] ${await sent}\n${body}`;
+      }
+      return '{}';
+    },
+  };
+}
+
+test('pi-reviewer profile check enforces configured read-only access', async () => {
+  await reviewFixture(async ({ bridge }) => {
+    assert.equal(checkReviewerProfile(reviewerConfig(bridge)).ok, true);
+    const cases = {
+      'reviewer-profile-missing': c => { delete c.agents.providers['pi-reviewer']; return c; },
+      'reviewer-paseo-tools-not-disabled': c => { delete c.agents.providers['pi-reviewer'].paseoTools; return c; },
+      'reviewer-env-present': c => { c.agents.providers['pi-reviewer'].env = { A: '1' }; return c; },
+      'reviewer-binary-differs': c => { c.agents.providers['pi-reviewer'].command[0] = '/other/pi'; return c; },
+      'reviewer-flags-differ': c => { c.agents.providers['pi-reviewer'].command.splice(-1, 1, 'read,bash'); return c; },
+      'reviewer-bridge-entry-missing': c => { c.agents.providers['pi-reviewer'].command[3] = '/missing/bridge.ts'; return c; },
+    };
+    for (const [reason, change] of Object.entries(cases)) {
+      assert.equal(checkReviewerProfile(reviewerConfig(bridge, change)).reason, reason);
+    }
+    const extra = reviewerConfig(bridge, c => { c.agents.providers['pi-reviewer'].command.splice(4, 0, '--extension', bridge); return c; });
+    assert.equal(checkReviewerProfile(extra).ok, false);
+  });
+});
+
+test('local review starts fresh, collects one labeled result and ends the session', async () => {
+  await reviewFixture(async paths => {
+    const calls = [];
+    const result = await sessionHandoff('start', reviewOptions(paths, { calls }));
+    assert.equal(result.status, 'completed');
+    assert.equal(result.label, REVIEW_LABEL);
+    assert.equal(result.review, 'No findings.');
+    assert.equal(result.manualHandoff, undefined);
+    assert.deepEqual(calls.map(args => args[0]), ['project', 'workspace', 'run', 'wait', 'inspect', 'send', 'wait', 'logs', 'stop', 'archive']);
+    const run = calls.find(args => args[0] === 'run');
+    assert.equal(run[run.indexOf('--provider') + 1], 'pi-reviewer');
+    assert(calls.filter(args => ['send', 'wait', 'logs', 'stop', 'archive', 'inspect'].includes(args[0])).every(args => args[1] === 'new-review'));
+    assert(!calls.flat().some(value => value.includes(packet)));
+  });
+});
+
+test('timeout, malformed output and repository mutation return the external handoff without partial results', async () => {
+  await reviewFixture(async paths => {
+    for (const failure of ['timeout', 'malformed', 'mutation']) {
+      const calls = [];
+      const result = await sessionHandoff('start', reviewOptions(paths, { failure, calls }));
+      assert.notEqual(result.status, 'completed', failure);
+      assert.equal(result.review, undefined, failure);
+      assert.equal(result.externalReviewer, true, failure);
+      assert.equal(result.manualHandoff, packet, failure);
+      assert.equal(calls.filter(args => args[0] === 'run').length, 1, failure);
+      assert(calls.some(args => args[0] === 'archive'), failure);
+    }
+  });
+});
+
+test('external choice, bad profiles and publication needs start no session', async () => {
+  await reviewFixture(async paths => {
+    const variants = [
+      { choice: 'external' }, { choice: 'external', needsPublication: true },
+      { config: reviewerConfig(paths.bridge, c => { delete c.agents.providers['pi-reviewer']; return c; }) },
+      { config: reviewerConfig(paths.bridge, c => { c.agents.providers['pi-reviewer'].command[1] = '--extensions'; return c; }) },
+    ];
+    for (const extra of variants) {
+      const calls = [];
+      const result = await sessionHandoff('start', { ...reviewOptions(paths, { calls }), ...extra });
+      assert.equal(calls.length, 0);
+      assert.equal(result.externalReviewer, true);
+      assert.equal(result.manualHandoff, packet);
+      assert.equal(result.askBeforePublication, Boolean(extra.needsPublication));
+    }
+  });
+});

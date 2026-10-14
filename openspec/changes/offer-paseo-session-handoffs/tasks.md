@@ -62,7 +62,7 @@ Execution rules for every task:
 
 ## 4. Local reviewer route for isolated Stage 1
 
-- [ ] 4.1 Profile check, dispatch, wait, collect and end.
+- [x] 4.1 Profile check, dispatch, wait, collect and end.
   - Deliverable: review dispatch that verifies the `pi-reviewer` profile command against the documented flags, checks `paseoTools`, `env` and the single documented bridge entry path, then starts one new session with `--provider pi-reviewer` and the owner-selected pair, waits within the 10-minute ceiling, collects one result using the command chosen in 1.1, and ends the session.
   - Verification: stub-CLI tests for a completed run, a timeout, malformed output, a missing profile, a profile with different flags, and an external choice; `paseoTools` missing, `env` present, a different binary, bridge entry absent, extra extension entry in the profile, and an external fallback that needs publication (asks first); plus an assertion that review never sends to a pre-existing ID.
   - Expected result: a completed run yields one result labeled `paseo-session: contained (pi-reviewer)`. A timeout, malformed output, or missing or differing profile yields no partial result and returns the external-reviewer handoff. An external choice starts no session.
