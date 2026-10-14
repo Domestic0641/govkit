@@ -238,3 +238,46 @@ coverage. Unchanged claims: collection cache/provenance, codes, recovery,
 rendering, guidance, archive applicability, live-use limits and overlap.
 The completed correction returns immediately to Review Preflight; execution
 does not itself decide review stability or Human Acceptance.
+
+## Bounded correction review and acceptance readiness
+
+Correction checkpoint: `1c12ec740b291ee7c2004644346dac536fa92e42`, tree
+`fe6b58abd828c8269f5da809518950756680d574`. Review Preflight verified the exact
+three-path return against published delivery `8d4e3ba6` and classified it as
+automatic, bounded / Verification, context-integrated. Only one existing test
+fixture and qualified records changed; runtime source and protected meaning
+remain identical, effects are known/reversible, and parent-path refusal is
+directly provable without a new proof mechanism. The correction's four-pass
+fact result and fresh generator check/strict validation are sufficient.
+Runtime and parser evidence remain applicable, and the local documentation
+suite's two passes remain applicable. No blanket rerun is required.
+
+Direct inspection of the committed correction confirms that both parent
+positions are tested and restored in finally, with existing cleanup retained.
+No new defect was exposed. CLI progress remains 13/13 complete. The five ADDED
+requirements preserve all reviewed scenarios and have no accepted same-title
+counterparts; archive applicability is supported without an archive effect.
+Automated Evidence 1–3 are supported within tested conditions. The approved
+outcome is achieved: agents receive bare branch-target syntax, wrong non-slug
+submissions retain their actual code and bounded recovery guidance, and the
+fact remains evidence only. This does not certify model recovery or live reload.
+
+CR-1 is resolved; CR-2 is nonblocking and retained. The external packet's
+five unchanged mechanical conclusions remain settled. The incident's unknown
+historical execution/completion is preserved as a limitation, not promoted
+into passing proof or an authority claim. No recorded probe action or retained
+attempt was found; current receiving admission remains independently qualified.
+Stage 2 is stable. Human Acceptance is pending for the complete delivered
+change and its stated limits; acceptance, completion and publication remain
+separate effects.
+
+Review-record rewrite compared a longer chronological review narrative with
+this claim-relative result. The shorter candidate retains source/checkpoint,
+classification reasons, evidence reuse, limits, findings and acceptance
+boundary. Required identifiers and commands were retained. No meaning was
+changed and no reconciliation target is unresolved.
+
+Checkpoint selection: the reviewed correction identity is relied upon and is
+preserved. This terminal record-only batch adds only `findings.md` and
+`evidence.md` in one local successor of `1c12ec74`, retaining the `execute:`
+prefix and message. No amendment, remote push or other lifecycle effect.

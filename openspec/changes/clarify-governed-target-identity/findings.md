@@ -107,5 +107,28 @@ changes are limited to the fact test plus the two records.
 
 ## Status
 
-CR-1 correction pending. CR-2 needs no correction. Human Acceptance remains
-pending; no acceptance is inferred from the external recommendation.
+CR-1 resolved at `1c12ec740b291ee7c2004644346dac536fa92e42`. Automatic
+correction return is bounded / Verification, context-integrated: only the
+existing fact test and qualified review records changed, production source and
+protected plan are identical, both parent cases passed, and no new claim beyond
+parent-path refusal was introduced. Direct inspection confirms fixture
+restoration and unchanged group membership. No new defect was found.
+
+Completeness: CLI Apply reports all 13 tasks complete. Correctness: all five
+delta requirements and their scenarios map to reviewed source and applicable
+proof. Coherence: design Decisions 1–5, generated consumers and the proportional
+test boundary remain intact. Automated Evidence 1–3 are supported within their
+tested conditions; the optional live check is outside scope. CR-2 remains a
+nonblocking retained design. No finding, plan contradiction or required proof
+gap remains open.
+
+Stage 2 is stable and the delivered outcome is ready for Human Acceptance.
+The owner must decide whether to accept the reviewed branch identity guidance
+and deterministic recovery behavior, with the recorded live-use and reviewer
+incident limitations. No live experiment is required for this decision. Human
+Acceptance remains pending; no approval, archive or integration is inferred.
+
+Terminal-record checkpoint: preserve reviewed correction `1c12ec74`; record
+this bounded review result and its evidence in one local linked successor using
+the existing `execute: clarify governed target identity` message. The successor
+changes records only and neither invalidates nor reopens delivery proof.
