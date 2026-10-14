@@ -27,4 +27,16 @@ All four findings were accepted. The owner confirmed the corrections on 2026-10-
 
 ## Round 2 — correction re-review
 
-Recorded with the correction checkpoint below.
+- **Baseline:** `1f8ef7cf` (Change Update correction).
+- **Preflight:** complete-plan readiness `ready`. `isPlanningComplete` is true, there are 11 tracked tasks, labels Automated Evidence 1–4 and Human Acceptance 1 carry full claims, and plan links resolve. Coverage `bounded` (the four approved corrections and their direct effects); rigor Verification; context-integrated Stage 1.
+- **Stage 1:**
+  - Design R2, the spec deltas, proposal evidence, A1 and tasks match the approved correction text, with mechanical renumbering only.
+  - The ADDED group/task requirement was shortened for the strict-length warning. Its "complementary checks" meaning moved into a new scenario, with no change in meaning.
+  - The MODIFIED requirement still carries all eight accepted scenarios. Delta operations are 3 ADDED and 1 MODIFIED, and strict validation passes.
+  - Tasks stay delivery-only, result-grouped and cheap-to-expensive.
+  - No new findings.
+- **Stage 2:** no item needs disposition. **Plan stable.**
+- **Acceptance preview:**
+  - Automated Evidence 1–3 are produced by groups 1–3.
+  - Automated Evidence 4 requires owner approval of A1 at Execute entry.
+  - Human Acceptance 1 is the owner's judgment of clarity and practicality, supplied only by the owner.
