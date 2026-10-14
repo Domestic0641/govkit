@@ -224,7 +224,8 @@ with these exact values:
    and packet, and record `automatic` or `human` entry provenance. Missing or
    conflicting provenance stops without reviewer dispatch.
 2. Run the practice archive on every round, on the clean checkpoint under
-   review, with the default-branch ref that step 1 qualifies (here `main`):
+   review, with the project's default-branch ref qualified through
+   Operations alongside step 1's trusted base:
    `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change <name> --target-ref <default-branch ref> --json`
    Record its status, paths and detail in `plan-review.md`. On `passed`,
    continue. Treat `specs-invalid`, `archive-blocked`, `archive-warning` and

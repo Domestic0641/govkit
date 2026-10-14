@@ -26,3 +26,11 @@
 ## Human Acceptance 1
 
 Pending (Change Review).
+
+## Change Review round 1 — 2026-10-14
+
+- **Stage 1:** an external advisor reviewed checkpoint `9f14c1c4`, with that checkpoint pushed to `origin/change/validate-projected-specs`. The owner pasted the packet back as a manual return, so no Issue was created. Local Preflight found the tip unchanged and the tree clean.
+- **Preserved:** the helper, test, Change Complete step 5, deltas, `docs/testing.md` and the two disclosed evidence limitations all conform, and the advisor's conclusions on them are accepted.
+- **CR1-1 (accepted, implementation-only):** Plan Review Preflight step 2 cited a default-branch ref that "step 1 qualifies", but step 1 doesn't qualify one, and it hard-coded "(here `main`)" in a distributed skill. The first sentence was replaced with the advisor's wording: the default-branch ref is qualified through Operations alongside step 1's trusted base. Corrected under the existing execution authority. Plan and specs are unchanged.
+- **Re-run after correction:** `tests/openspec-archive-rehearsal.test.mjs` 6/6 pass (Automated Evidence 1). The rehearsal against `main` returned `passed` (Automated Evidence 3). Strict change validation and `git diff --check` are clean. Automated Evidence 2 is reused, because no code changed.
+- **Bounded re-review:** only the one sentence changed. It now names no project-specific branch and cites a ref that Preflight qualifies. No new defect. Delivery is stable, and Human Acceptance 1 is pending.
