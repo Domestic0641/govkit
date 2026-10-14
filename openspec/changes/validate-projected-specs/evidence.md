@@ -25,7 +25,7 @@
 
 ## Human Acceptance 1
 
-Pending (Change Review).
+**Passed.** On 2026-10-14, after the Change Review round 1 correction and the incident replay, the owner replied "HA pass. and complete." This accepts Change Complete step 5 and Plan Review Preflight step 2 as delivered at `fc821733`.
 
 ## Change Review round 1 — 2026-10-14
 
