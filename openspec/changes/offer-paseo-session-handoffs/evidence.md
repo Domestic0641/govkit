@@ -527,3 +527,50 @@ failed delivery result and required next decision. Preserved exact diagnostics,
 task labels, effect limits and proof limitations; removed the misleading
 word-presence success claim. The observation retains native diagnostic evidence
 without credentials or private model content.
+
+## Task 5.3 — laptop delivery diagnosis and ordinary `pi -p` check
+
+**Diagnosis (Linux only).** The earlier laptop failure came from the test
+method, not the extension. The staged SDK harness appended its user message
+with one `Date.now()` timestamp, then passed `emitContext` a separately built
+message with a second timestamp. The extension's exact user-entry correlation
+(`.openspec-kit/pi/package/extensions/index.ts`, context handler) correctly
+found no match and reported `osgk-context-receipt-unverified`. The failure
+code also rules out the later receipt step, which would report
+`receipt-uncertain`. The Linux real-session check under 5.4 had already
+delivered with the same source.
+
+**Owner-approved replacement run.** On `work-laptop` (`C3LV99J4`, Pi 0.85.1),
+the same staged bytes (verified equal to HEAD 33d29fee) were unpacked into a
+disposable fixture repository with the canonical `origin` URL configured
+locally (no fetch). One ordinary `pi -p` turn ran with `--no-extensions -e
+.pi/extensions/osgk.ts`, read-only tools and a session directory inside the
+staging session. The first attempt stopped while loading because the fixture
+had no `origin`; this was a known-cause setup slip and no model request was made.
+The corrected attempt is preserved in the
+[observation](evidence/work-laptop-pi-print-check.json):
+
+- Pi loaded the extension and recorded `osgk.action`
+  (`governance.establish-frame`) and one `osgk.cgf-delivery` receipt, with no
+  `osgk.cgf-failed` entry. Governance context was projected into a real turn.
+- The laptop's configured OpenRouter route then rejected the provider request
+  by guardrail policy (HTTP 404). No model reply or provider acceptance is
+  claimed; this is host provider configuration outside OSGK.
+- The fixture repository had no changes afterwards. `windows_cleanup` removed
+  the session directory and verified it clean.
+
+The earlier SDK observation remains the laptop evidence for tool retirement
+(no `osgk_isolated_review`). With this run, the laptop part of 5.3 passes.
+Task 5.3 stays unchecked: `rdp` is still not enabled in this checkout, and no
+RDP action was attempted.
+
+## H9 routing
+
+Owner asked to retry H9 and approved routing it through Plan Review Stage 2.
+Repeating H9 with its approved methods cannot pass: Pi overwrites its process
+arguments and `paseo inspect` omits them. The Paseo daemon log records spawn
+arguments only for failed snapshot refreshes; for `pi-reviewer` those show
+`--mode rpc` appended after the profile flags, which is not H9-session proof.
+The approved design grants no replacement instrumentation or further probe
+launch, so a useful retry needs Plan Review Stage 2 → Change Update → Plan Review.
+No Paseo launch was made in this session.
