@@ -156,3 +156,43 @@ amendable after this review. Use one terminal `update:` record successor for
 these findings and evidence, then resume already-authorized Execute. Writing
 reconciliation: simplified this review into readiness, inspection, disposition
 and proof limits; retained exact baseline, authority and pending acceptance.
+
+## Partial delivery — changed base and unresolved qualification
+
+Automatic Execute input to Plan Review Stage 2 at delivery checkpoint
+`e9d75e38cc52f7dc471efc4dfc7b37ec66bffec7`. This is a bounded execution-discovered
+assessment, not independent Stage 1 or completed-delivery Change Review.
+
+**Disposition: pending owner approval; response class: plan correction.**
+
+- **Changed base:** origin/main advanced to fdd14fab and changes two targeted
+  accepted capabilities: plan-review and change-completion. Archive rehearsal
+  reports a conflict in osgk-plan-review/SKILL.md. Task 0.1 explicitly stops
+  execution for this condition. Preserve upstream meaning and reconcile the plan
+  through Change Update and Plan Review; do not merge or resolve it silently.
+- **H9 evidence gap:** native declarations show four read-only tools and no
+  project context, with no repository mutation, but the required effective-argv
+  observation is unavailable through process listing/inspect. The probe window
+  elapsed without a passing record. Preserve containment obligations and local
+  Claude support; settle an independently observable method before further probes
+  or reviewer implementation/dispatch. No time/launch waiver is inferred.
+- **Reference-check conflict:** 5.2 mandates the historical older-updater note,
+  while 5.1.5's exact expected paths forbid it. Reconcile the proof method to
+  distinguish that required migration note from live adapter routes. Preserve
+  the note and absence/removal assertions; neither requirement is waived.
+- **Windows:** tooling is unavailable for both named hosts. Neither was contacted;
+  keep 5.3 pending, without broadening host actions or treating it as a pass.
+
+Recommended owner-approved scope: Change Update reconciles the changed upstream
+base and affected plan/spec/guidance realization, resolves H9's observation method
+without weakening containment or dropping Claude, and corrects the contradictory
+reference-check expectation. Then run Plan Review before resuming existing Execute
+authority. Any additional probe effects or changed limits must be explicit in
+that reviewed plan and separately covered by owner approval. No publication,
+acceptance, archive or ordinary Pi configuration change is included.
+
+The partial implementation and 301 passing whole-suite tests remain evidence for
+the checkpoint, not proof against the new base or of local reviewer containment.
+Writing reconciliation: this assessment was rewritten around the concrete stop,
+exact unresolved decisions and next authority boundary; historical checks, limits
+and incomplete tasks remain explicit.

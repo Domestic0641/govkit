@@ -386,3 +386,20 @@ Remaining task labels: 1.1 (H9), 4.1 (depends on 1.1), 5.1 and 5.1.5 (mandatory
 migration-note/reference-check conflict), 5.3 (Windows tooling unavailable), and
 6.1 (whole-change closure including archive rehearsal). Human Acceptance remains
 pending. No safe reviewer launch is admitted without the missing passing probe.
+
+## Changed-base stop after partial delivery checkpoint e9d75e38
+
+Archive rehearsal against origin/main returned `merge-conflict`, naming
+`.agents/skills/osgk-plan-review/SKILL.md`; the real worktree was unchanged.
+The [result](evidence/archive-rehearsal-partial-delivery.json) is not a passing
+archive rehearsal. Fresh origin/main is `fdd14fabe9b5fd1a7057345ce517f2cfb1bb92f5`,
+not the initially checked a7e9eb33. Its targeted accepted specs now add strict
+projected-spec validation to change-completion and archive rehearsal on every
+Plan Review round. Task 0.1 is reopened: the initial base observation remains
+historical evidence but no longer establishes current readiness.
+
+The plan explicitly requires a stop and Change Update/Plan Review when targeted
+requirements change. No main merge, conflict repair or protected plan edit was
+performed. Remaining task labels are 0.1, 1.1, 4.1, 5.1, 5.1.5, 5.3 and 6.1.
+No further implementation is eligible before changed-base plan reconciliation.
+Human Acceptance and completed-delivery Change Review remain pending.
