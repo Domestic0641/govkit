@@ -1,13 +1,44 @@
+## ADDED Requirements
+
+### Requirement: Isolated Stage 1 defaults to a fresh Paseo reviewer session
+When automatic Review Preflight selects isolated Plan or Change Review Stage 1 on a supported Linux local Paseo host, the Paseo reviewer route SHALL be the default isolated mechanism. The reviewer pair SHALL be resolved under the existing owner-selection precedence; when no plan or Direction pair applies, review SHALL ask the owner for model and reasoning, offering the models the Paseo `pi` provider reports, including Claude through the Pi Claude bridge.
+
+#### Scenario: Isolation selects the Paseo reviewer by default
+- **WHEN** Preflight selects isolated Stage 1 on a supported Linux local host and no pair is supplied by the plan or Direction
+- **THEN** review asks the owner for model and reasoning, then one fresh Paseo session in the change workspace receives only the frozen packet and its single labeled result returns to the presiding agent
+
+### Requirement: The Paseo reviewer runs one bounded session
+The single supported session-handoff helper SHALL start exactly one new Paseo session in the change workspace, send only the frozen packet, wait within the same ten-minute ceiling, collect one labeled advisory result for the presiding agent, and stop and archive the session. The registered Pi adapter SHALL remain available when the owner chooses it; neither route SHALL be substituted for the other without the owner's choice.
+
+#### Scenario: Owner chooses the Pi adapter instead
+- **WHEN** the owner chooses the registered Pi adapter for an isolated review
+- **THEN** that adapter's existing contained route is used and no Paseo session starts
+
+### Requirement: The Paseo reviewer guarantees fresh context but not containment
+The Paseo route SHALL always start a new session that inherits no conversation or provider session and receives only the frozen packet as its task. Project instructions, extensions and provider tools may load and web access is not disabled, so read-only behavior rests on the packet's instruction and the post-check. Its record SHALL label the isolation `paseo-session: fresh context; not tool-contained`. The launch SHALL request a read-only or plan mode where the provider exposes one.
+
+#### Scenario: Paseo reviewer always starts fresh
+- **WHEN** the Paseo reviewer route dispatches
+- **THEN** it creates a new session and never sends the review packet to, resumes or imports an existing session
+
+### Requirement: A repository post-check guards the Paseo reviewer
+After collection the presiding agent SHALL verify that HEAD, refs including stash, index, working tree including untracked and ignored files, worktree list and shared Git configuration are unchanged from the frozen baseline, apart from paths on a fixed versioned harness-residue allowlist. Any change SHALL make the result inadmissible, be reported, and use the manual-packet route. The record SHALL state that remote effects and writes outside the repository cannot be detected.
+
+#### Scenario: Paseo reviewer changes the repository
+- **WHEN** the post-collection check finds any difference from the frozen baseline outside the harness-residue allowlist
+- **THEN** the result is not admitted, the change is reported to the owner, and the manual-packet route applies
+
+### Requirement: Paseo reviewer failures use the manual packet route
+Failure of the platform, host, Paseo CLI, start, wait or collection on the Paseo reviewer route SHALL admit no partial result and SHALL use the existing frozen manual-packet route.
+
+#### Scenario: Paseo route is unavailable
+- **WHEN** the platform, host or Paseo CLI is unsupported, or start, wait or collection fails
+- **THEN** no partial result is admitted and the existing manual-packet route applies; the Pi adapter is not substituted without the owner's choice
+
 ## MODIFIED Requirements
 
 ### Requirement: Isolated Stage 1 retains one bounded owner-selected profile without web
-Every isolated lifecycle Stage 1 SHALL use the canonical `stage-1-reviewer` semantic profile defining purpose, minimum capability, isolation, context, read-only permission, frozen packet boundary, supported harness choices, fallback and truthful configuration records. Except for the owner-chosen Paseo reviewer route below, it SHALL expose only permitted repository-read tools, SHALL require no web access, and SHALL NOT inherit arbitrary project extensions. Missing external evidence SHALL be disclosed and routed through an eligible manual/external advisory route. No generic worker framework or research-worker capability is supplied.
-
-Only the owner SHALL select reviewer model/reasoning. After automatic Review Preflight selects isolation, selection precedence SHALL remain controlling owner-approved plan, then applicable explicit current owner Direction when the plan supplies none, then one exact owner question. No producer lookup, default or mapping SHALL select a reviewer. A plan choice SHALL be validated before stability and again before dispatch; its authority SHALL be scoped to the controlling plan/checkpoint and never inherited from a superseded, archived, unrelated or earlier review. A still-valid choice MAY govern repeated eligible reviews unless its lifetime, support, replacement Direction or decision-critical comparability invalidates it. Current Direction conflicting with a controlling-plan choice SHALL route plan correction rather than silently override it. Context-integrated/human Stage 1 SHALL ask no reviewer question.
-
-Records SHALL distinguish owner selection source and controlling plan/checkpoint, selected, requested and independently observed actual model/reasoning. Unknown actual values SHALL remain unknown. Unsupported, ambiguous, mismatched or unhonorable choices SHALL stop without substitution. Producer configuration and historical thread transitions MAY remain diagnostic but SHALL have no selection effect.
-
-Automatic isolation SHALL use exactly one sanctioned validated mechanism of the active harness, one fresh context without inherited session, fixed cwd/task, only frozen packet and validated configuration, repository-read containment, one labeled advisory result, bounded timeout/cancellation, termination, cleanup and output validation. The operating agent SHALL NOT directly launch agent CLIs, arbitrary executables or unregistered adapters. A registered qualified Pi adapter MAY internally create exactly one contained no-session child. When the owner explicitly chooses it as the route, the single supported session-handoff helper MAY instead start exactly one fresh Paseo reviewer session in the change workspace on a supported Linux local host, send only the frozen packet, wait within the same bounded deadline, collect one labeled advisory result for the presiding agent, and end the session. The Paseo route SHALL guarantee a fresh context: it SHALL always start a new session that inherits no conversation or provider session, and it SHALL deliver only the frozen packet as the review task. Because it runs as an ordinary workspace session, project instructions, extensions and provider tools may load, web access is not disabled, and read-only behavior rests on the packet's instruction and the post-check below. Its record SHALL label the isolation `paseo-session: fresh context; not tool-contained`. The launch SHALL request the provider's read-only or plan mode when the selected provider exposes one. Because Paseo cannot enforce read-only permission, the presiding agent SHALL verify after collection that the repository's HEAD, refs including stash, index, working tree including untracked and ignored files, worktree list and shared Git configuration are unchanged from the frozen baseline, apart from paths on a fixed versioned harness-residue allowlist; the record SHALL state that remote effects and writes outside the repository cannot be detected; any change SHALL reject the result as inadmissible, be reported, and use the manual-packet route. The Paseo route SHALL NOT be selected by default, by producer settings or without the owner's choice. Failure of required permission, packet, runtime truth, output, termination or cleanup SHALL admit no partial result and use the existing frozen manual-packet route. Selection SHALL grant no mutation authority. Future harness support SHALL extend this one authoritative interface, not another profile configuration. Fresh Reader dispatch SHALL remain absent; historical observations SHALL remain immutable evidence and writing SHALL use same-context rewrite.
+Every isolated lifecycle Stage 1 SHALL use the canonical `stage-1-reviewer` semantic profile defining purpose, minimum capability, isolation, context, read-only permission, frozen packet boundary, supported harness choices, fallback and truthful configuration records. Except for the Paseo reviewer route defined in this capability, it SHALL expose only permitted repository-read tools, SHALL require no web access, and SHALL NOT inherit arbitrary project extensions.
 
 #### Scenario: Context-integrated review asks no configuration question
 - **WHEN** Preflight selects context-integrated Stage 1
@@ -78,18 +109,16 @@ Automatic isolation SHALL use exactly one sanctioned validated mechanism of the 
 - **WHEN** a new isolated-review mechanism is qualified
 - **THEN** it adds one authoritative supported-choice definition and reuses owner selection, packet, evidence and fallback contracts; absent complete mapping blocks dispatch
 
-#### Scenario: Owner selects the Paseo reviewer route
-- **WHEN** isolated Stage 1 is selected and the owner chooses the Paseo reviewer route with a supported pair on a Linux local host
-- **THEN** one fresh Paseo session in the change workspace receives only the frozen packet and its single labeled result is returned to the presiding agent
+### Requirement: Automatic isolation uses one sanctioned contained mechanism
+Automatic isolation SHALL use exactly one sanctioned validated mechanism of the active harness, one fresh context without inherited session, fixed cwd/task, only frozen packet and validated configuration, repository-read containment (except on the Paseo reviewer route, which guarantees fresh context but not tool containment), one labeled advisory result, bounded timeout/cancellation, termination, cleanup and output validation.
 
-#### Scenario: Paseo reviewer changes the repository
-- **WHEN** the post-collection check finds HEAD, index or working tree different from the frozen baseline
-- **THEN** the result is not admitted, the change is reported to the owner, and the manual-packet route applies
+#### Scenario: A qualified sanctioned mechanism exists
+- **WHEN** automatic isolation has one supported owner choice and a qualified active-harness mechanism
+- **THEN** it creates exactly one fresh read-only reviewer and returns one labeled advisory before termination
 
-#### Scenario: Paseo route is unavailable
-- **WHEN** the owner chose the Paseo route but the platform, host or Paseo CLI is unsupported, or start, wait or collection fails
-- **THEN** no partial result is admitted and the existing manual-packet route applies; the Pi route is not substituted without the owner's choice
+### Requirement: Agents launch no agent CLIs and a registered Pi adapter may create one child
+The operating agent SHALL NOT directly launch agent CLIs, arbitrary executables or unregistered adapters. A registered qualified Pi adapter MAY internally create exactly one contained no-session child. The single supported session-handoff helper named in `harness-workspaces.md` is a registered adapter and MAY start the one Paseo reviewer session defined in this capability.
 
-#### Scenario: Paseo reviewer always starts fresh
-- **WHEN** the Paseo reviewer route dispatches
-- **THEN** it creates a new session and never sends the review packet to, resumes or imports an existing session
+#### Scenario: A different agent executable is available
+- **WHEN** the operating agent could launch another CLI or unregistered adapter
+- **THEN** it does not use that route as automatic isolation

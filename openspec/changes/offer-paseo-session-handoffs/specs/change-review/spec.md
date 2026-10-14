@@ -1,8 +1,7 @@
 ## MODIFIED Requirements
 
 ### Requirement: Change Review keeps review and acceptance on the governed branch
-
-Presiding Change Review SHALL retain Stage 2, records, acceptance and routing in the same bound branch and unique registered worktree. A qualified Paseo-bound source session outside that workspace SHALL first use the shared governed-work transfer route and SHALL NOT create or adopt a generic Git worktree merely to satisfy mutation placement. When eligible, it SHALL provision or reuse the exact Paseo workspace, return the workspace action and complete receiving-agent continuation together, and stop. The destination session, whether started by the owner or by the owner-approved session-handoff launch defined by `governed-work`, then verifies generic Git placement, process cwd, trusted base, delivered tip, same-branch ambiguity, active operations, actual startup cwd and canonical `PASEO_AGENT_CWD` before review-record mutation. For native non-Paseo operation it SHALL preserve ordinary generic placement without requiring Paseo installation, daemon, provider, model, version, inventory, workspace, agent identifier, or startup-cwd evidence. Each reviewed delivery checkpoint and accepted result SHALL remain immutable. Remediation SHALL create one coherent successor on the same branch and repeat only invalidated checks or Human Acceptance observations. Review SHALL NOT create a reviewer branch, automatically attach an occupied foreign checkout, launch a provider or replacement agent except through the owner-approved session-handoff launch defined by `governed-work`, silently move the change, or accept command-specific cwd as session placement. An internal isolated Stage 1 reviewer SHALL consume the exact frozen contained packet through the sanctioned harness mechanism without creating a durable local checkout. A genuinely cross-machine or owner-operated external reviewer SHALL inspect the exact verified published checkpoint when that route requires remote access.
+Presiding Change Review SHALL retain Stage 2, records, acceptance and routing in the same bound branch and unique registered worktree.
 
 #### Scenario: Delivered tip enters review
 - **WHEN** Execute hands off completed delivery on the governed branch
@@ -30,4 +29,33 @@ Presiding Change Review SHALL retain Stage 2, records, acceptance and routing in
 
 #### Scenario: Presiding review placement is wrong or ambiguous
 - **WHEN** the presiding process is outside the unique registered canonical worktree, on the wrong branch or delivered checkpoint, or a conflicting same-branch worktree exists
-- **THEN** a Paseo-bound eligible source uses the shared transfer-and-stop route before generic mutation placement, while native or ineligible placement stops and reports the exact contradiction without launching another agent unless the owner approves the session-handoff launch for that transfer
+- **THEN** a Paseo-bound eligible source uses the shared transfer-and-stop route before generic mutation placement, while native or ineligible placement stops and reports the exact contradiction without launching another agent unless the owner has approved a session-handoff launch for that transfer
+
+### Requirement: Paseo-bound review sessions transfer through the shared route and stop
+A qualified Paseo-bound source session outside that workspace SHALL first use the shared governed-work transfer route and SHALL NOT create or adopt a generic Git worktree merely to satisfy mutation placement. When eligible, it SHALL provision or reuse the exact Paseo workspace, return the workspace action and complete receiving-agent continuation together, and stop.
+
+#### Scenario: Presiding review placement is wrong or ambiguous
+- **WHEN** the presiding process is outside the unique registered canonical worktree, on the wrong branch or delivered checkpoint, or a conflicting same-branch worktree exists
+- **THEN** a Paseo-bound eligible source uses the shared transfer-and-stop route before generic mutation placement, while native or ineligible placement stops and reports the exact contradiction without launching another agent unless the owner has approved a session-handoff launch for that transfer
+
+### Requirement: Review destination placement is verified and native operation needs no Paseo
+The destination session, started by the owner or by an owner-approved session-handoff launch defined by `governed-work`, then verifies generic Git placement, process cwd, trusted base, delivered tip, same-branch ambiguity, active operations, actual startup cwd and canonical `PASEO_AGENT_CWD` before review-record mutation. For native non-Paseo operation it SHALL preserve ordinary generic placement without requiring Paseo installation, daemon, provider, model, version, inventory, workspace, agent identifier, or startup-cwd evidence.
+
+#### Scenario: Presiding review placement is wrong or ambiguous
+- **WHEN** the presiding process is outside the unique registered canonical worktree, on the wrong branch or delivered checkpoint, or a conflicting same-branch worktree exists
+- **THEN** a Paseo-bound eligible source uses the shared transfer-and-stop route before generic mutation placement, while native or ineligible placement stops and reports the exact contradiction without launching another agent unless the owner has approved a session-handoff launch for that transfer
+
+### Requirement: Change Review creates no reviewer branch or replacement agent
+Review SHALL NOT create a reviewer branch, automatically attach an occupied foreign checkout, launch a provider or replacement agent except through an owner-approved session-handoff launch or the Paseo reviewer route, silently move the change, or accept command-specific cwd as session placement.
+
+#### Scenario: Independent delivery review is isolated
+- **WHEN** Preflight selects internal isolated Stage 1 and the sanctioned harness mechanism consumes the exact frozen contained packet
+- **THEN** the reviewer writes nothing and creates no durable local branch, worktree, or Paseo workspace
+
+#### Scenario: Presiding review placement is wrong or ambiguous
+- **WHEN** the presiding process is outside the unique registered canonical worktree, on the wrong branch or delivered checkpoint, or a conflicting same-branch worktree exists
+- **THEN** a Paseo-bound eligible source uses the shared transfer-and-stop route before generic mutation placement, while native or ineligible placement stops and reports the exact contradiction without launching another agent unless the owner has approved a session-handoff launch for that transfer
+
+#### Scenario: Owner approves launching the Change Review destination
+- **WHEN** a Paseo-bound Change Review transfer or the Paseo reviewer route is a covered handoff and the owner has approved the launch
+- **THEN** the session-handoff helper starts one new session in the exact canonical workspace with the complete packet, Review performs no write on the launched session's behalf, and the launched session performs the same placement checks before any mutation
