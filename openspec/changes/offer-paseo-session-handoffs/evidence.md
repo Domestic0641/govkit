@@ -663,3 +663,22 @@ repository reference to the probe section or record outside change history.
   with and without publication, missing and differing profile.
 - `node --test tests/*.test.mjs`: 308 tests, 306 pass, 0 fail, 2 skipped.
 - Not exercised live: no reviewer session was launched for this task.
+
+## Task 5.3 — rdp check (completes the task)
+
+`rdp` (Windows Server 2016): Pi upgraded from 0.99.1 to 1.2.0 under the owner's
+current-version direction. Only the global Pi package changed, and no settings
+were touched. The npm call ended `uncertain` (DEADLINE) and was not re-run;
+the installed version read back as 1.2.0. One ordinary `pi -p` run against
+the package staged from `101f747d`:
+
+- Exit 0, model reply `OK`.
+- `osgk.action` and `osgk.cgf-delivery` entries present, no delivery failure.
+- Fixture repository clean, no load errors.
+- Tools `read, bash, edit, write`, with no `osgk_isolated_review`.
+
+Evidence: [`evidence/rdp-pi-print-check-1.2.0.json`](evidence/rdp-pi-print-check-1.2.0.json),
+recorded from the run's stdout because `windows_get` refused the destination
+(`DESTINATION_NOT_ADMITTED`). `windows_cleanup`: clean. Together with the
+`work-laptop` check (`evidence/work-laptop-pi-print-check-1.2.0.json`), both
+hosts pass.
