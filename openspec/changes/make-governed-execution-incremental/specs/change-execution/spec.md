@@ -16,8 +16,12 @@ CLI-reported `blocked` state or mark partial work done.
 - **THEN** execution reads that source and continues
 
 #### Scenario: A pause affects only some tasks
-- **WHEN** a missing prerequisite, plan contradiction, unauthorized effect or external blocker affects one task
+- **WHEN** a missing prerequisite, a question no approved source settles, plan contradiction, unauthorized effect or external blocker affects one task
 - **THEN** execution records the exact unmet condition, continues independent authorized tasks, and returns that condition only when no safe work remains
+
+#### Scenario: A task needs work beyond the plan
+- **WHEN** Apply would pause because a task needs work beyond what the spec and tasks describe, or because finishing it would narrow, defer or except specified behaviour
+- **THEN** execution does not absorb or narrow the work, records the exact condition, routes it through Plan Review Stage 2, and continues independent authorized tasks
 
 #### Scenario: The CLI reports a blocked state
 - **WHEN** OpenSpec Apply instructions report `state: blocked`
@@ -41,11 +45,16 @@ independent review and SHALL NOT launch another agent.
 
 ### Requirement: Execution qualifies one bounded effect envelope at entry
 At execution entry, execution SHALL compare the plan's anticipated effects with
-the owner's existing grants. It SHALL reuse sufficient approval and, for any
-uncovered effect, SHALL request one bounded envelope naming targets, purpose,
-limits and stop conditions. It SHALL NOT request approval again for an
-unchanged covered operation. A plan, passed check or confirmed frame SHALL NOT
-supply that approval.
+the owner's existing grants. The owner's execution invocation SHALL cover the
+plan's local delivery inside the approved paths. For every anticipated
+external, private, paid, destructive or permission-changing effect that no
+grant covers, execution SHALL request one consolidated bounded envelope naming
+targets, purpose, limits and stops, and SHALL NOT request approval again for an
+unchanged covered operation.
+
+#### Scenario: Local delivery needs no extra grant
+- **WHEN** the plan's effects are limited to editing, building, testing and recording inside its approved paths
+- **THEN** execution begins without an envelope request
 
 #### Scenario: A covered effect recurs
 - **WHEN** a later task repeats an operation already inside the approved envelope
@@ -58,29 +67,35 @@ supply that approval.
 ### Requirement: Execution records progress so a resumed session can continue
 Execution SHALL record each completed task's proof in `evidence.md` when the
 task is completed, and SHALL list each blocked task with its exact unmet
-condition. It SHALL keep `evidence.md` concise and SHALL attach bulky
-verbatim source material as linked change-local files. A resumed or compacted session SHALL rebuild its position from the
+condition. A resumed or compacted session SHALL rebuild its position from the
 CLI-tracked task ledger, `evidence.md` and Git without owner reconstruction.
-
-#### Scenario: Bulky source material is worth keeping
-- **WHEN** a log, transcript or output must be retained verbatim as evidence
-- **THEN** execution saves it under the change's `evidence/` folder and links it from a concise `evidence.md` entry instead of pasting it inline
 
 #### Scenario: A session is interrupted mid-delivery
 - **WHEN** a new session resumes an unchanged plan with some tasks complete
 - **THEN** it identifies completed, blocked and remaining tasks from the ledger, `evidence.md` and Git and continues the remaining work
 
+### Requirement: Execution evidence stays concise with linked attachments
+Execution SHALL keep `evidence.md` a concise record of results, decision
+reasons, blocked conditions, replaced methods and limitations, and SHALL attach
+bulky verbatim source material as linked change-local files. An entry for a
+labelled Automated Evidence obligation SHALL still record the fields required
+by the durable evidence record.
+
+#### Scenario: Bulky source material is worth keeping
+- **WHEN** a log, transcript or output must be retained verbatim as evidence
+- **THEN** execution saves it under the change's `evidence/` folder and links it from a concise `evidence.md` entry instead of pasting it inline
+
 ### Requirement: Execution reports progress from the tracked ledger
 Execution SHALL post one short status line in the conversation when it starts a
 task, completes a task, pauses or reassesses, and returns control. Each line
-SHALL name the current task identifier, completed and total task counts from
-the OpenSpec CLI, and any blocked tasks. The control-return report SHALL list
-all remaining and blocked tasks. Progress reports SHALL NOT be stored in a
-separate status file.
+SHALL name the task by its `tasks.md` label, give completed and total counts
+from the `progress` field of the latest Apply instructions, and name any blocked
+tasks. The control-return report SHALL list all remaining and blocked tasks.
+Progress reports SHALL NOT be stored in a separate status file.
 
 #### Scenario: A task completes
 - **WHEN** execution marks a task complete and refreshes Apply instructions
-- **THEN** it posts a status line whose counts match the CLI-reported progress
+- **THEN** it posts a status line whose counts equal the refreshed Apply instructions `progress`
 
 #### Scenario: Execution returns control early
 - **WHEN** execution returns control before delivery is complete
@@ -92,6 +107,10 @@ whether any safe in-scope work remains, and the exact completion, owner
 decision or blocker condition. A checkpoint, a completed task or group, or a
 blocker affecting only some tasks SHALL NOT end execution while safe authorized
 work remains.
+
+#### Scenario: Execution returns control
+- **WHEN** execution returns control for any reason
+- **THEN** it first states the remaining authorized tasks, whether any safe in-scope work remains, and the exact completion, owner-decision or blocker condition
 
 #### Scenario: A group completes with work remaining
 - **WHEN** a task group completes and later authorized tasks are unblocked
@@ -117,7 +136,7 @@ approval.
 
 #### Scenario: A task is split without new obligations
 - **WHEN** a tracked task proves to contain separately verifiable parts and splitting it adds no requirement, effect or proof obligation
-- **THEN** execution adds subtasks under the existing task identity, records the split in `evidence.md`, and continues under the existing approval
+- **THEN** execution keeps the original task line and label, adds nested subtasks labelled from it that together carry its check and pass condition, checks the parent only after every subtask is checked, records the split in `evidence.md`, and continues under the existing approval
 
 #### Scenario: A correction exceeds the existing approval
 - **WHEN** a correction would introduce a new capability, external effect,
