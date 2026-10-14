@@ -170,6 +170,14 @@ a "portable authority grant". This change is consistent with both:
   portable authority grant. Treating an owner's request for a session as
   approval binds it to that requested session only.
 
+The later approved execution correction preserves the outcome above while
+qualifying upstream `fdd14fab` for integration: strict projected-spec validation
+and per-round Plan Review rehearsal remain intact. Reference closure explicitly
+admits only the required historical older-updater note, not a live adapter route.
+H9 remains unqualified; no containment waiver, new probe permission or reduction
+in local Claude support is part of this correction. Windows host availability
+may unblock the already-approved checks, but does not expand their scope.
+
 ## Sequencing and overlap
 
 `improve-governance-confirmation-performance-and-errors` was integrated into

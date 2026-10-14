@@ -32,6 +32,23 @@ handoffs, made the local reviewer a contained Paseo profile (`pi-reviewer`),
 let the owner choose only local or external review, and removed the Pi
 isolated-review adapter.
 
+The approved execution correction qualifies `origin/main` at `fdd14fab` as the
+next integration base. That base adds strict projected-spec validation at
+completion and archive rehearsal in every Plan Review round. Task 0.1 preserves
+both requirements and the launch-pointer change when Execute integrates main;
+Change Update itself does not merge implementation files. A rehearsal merge
+conflict is reported, not a Plan Review defect; strict-validation, archive and
+whitespace failures remain defects. Completion still stops on a rehearsal
+conflict. No delta in this change replaces either new upstream requirement.
+
+Current H9 evidence is incomplete: Pi overwrites its visible process arguments,
+and public Paseo inspect does not expose them. Native tool declarations and
+configured flags alone do not satisfy independent argument observation. No
+passing probe receipt exists. Keep the original proof obligations, bridge
+exception, external fallback and expired-window stop; this correction approves
+no replacement instrumentation or further probe launch. Independent tasks may
+continue, but local reviewer dispatch and whole-change completion remain blocked.
+
 ## Goals / Non-Goals
 
 **Goals**
@@ -329,6 +346,13 @@ The extension, `pi-bundled-source.mjs`, the preflight, the updater (which
 removes the old managed file on upgrade) and the release bundle stop reading it
 in one step. Rejected: renaming it to `pi-extension-protocol.json` (one more
 file to keep in step for no check that code doesn't already make).
+
+Reference closure distinguishes live adapter support from historical migration
+information. The 5.1.5 search admits only the three named test paths and the one
+older-updater migration note in `.openspec-kit/docs/pi-integration-agent.md`.
+Inspect matching lines, not just filenames; additional adapter mentions in that
+documentation path are not allowlisted. Keep 5.2's note and all absence/removal
+assertions. This changes the contradictory check, not the removal outcome.
 
 ### Minimum sufficiency
 

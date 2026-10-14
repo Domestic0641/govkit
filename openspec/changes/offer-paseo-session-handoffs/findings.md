@@ -196,3 +196,32 @@ the checkpoint, not proof against the new base or of local reviewer containment.
 Writing reconciliation: this assessment was rewritten around the concrete stop,
 exact unresolved decisions and next authority boundary; historical checks, limits
 and incomplete tasks remain explicit.
+
+## Owner-approved correction — bounded realization
+
+The owner approved Change Update → Plan Review: "approve. also windows host mcp
+is now available." Original Execute entry and provenance remain unchanged.
+
+- Changed-base correction: accept; qualify fdd14fab as the next integration
+  base, preserve its new requirements and the handoff pointer, integrate only
+  after corrected-plan review under Execute. Existing delta operations do not
+  target either newly added/changed upstream rehearsal requirement; retain both.
+- Reference-check correction: accept; four exact paths, with line-level review
+  limiting the documentation exception to 5.2's required historical note.
+- H9 observation: no substitute method was established by bounded read-only
+  inspection of Paseo 0.11.2's Pi runtime. The installed runtime constructs argv
+  but does not expose the executed vector in public inspect or its RPC process
+  diagnostic logging. That source reading is not independent launch proof.
+  Preserve the current blocker and no-retry boundary; do not invent a passing
+  receipt or turn approval of plan correction into additional probe authority.
+- Windows availability: new owner fact, not a new host-action permission.
+  Existing task 5.3 remains the complete scope. No Windows tools are exposed in
+  this agent's current tool set and no remote host has been contacted this turn.
+
+Correction scope is proposal.md, design.md, tasks.md and qualified change-local
+records. No delta, roadmap, implementation, global setting or host-state edit.
+The settled base/reference subset can be reviewed without deciding an unproved
+H9 substitute; unqualified local-review delivery remains pending. Preserve
+historical test/smoke evidence, invalidating only its use as proof of the newly
+integrated tree. Return to Plan Review, then existing Execute for independent
+work if stable; do not claim completed delivery or acceptance.

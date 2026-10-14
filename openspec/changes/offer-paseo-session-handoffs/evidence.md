@@ -403,3 +403,22 @@ requirements change. No main merge, conflict repair or protected plan edit was
 performed. Remaining task labels are 0.1, 1.1, 4.1, 5.1, 5.1.5, 5.3 and 6.1.
 No further implementation is eligible before changed-base plan reconciliation.
 Human Acceptance and completed-delivery Change Review remain pending.
+
+## Approved base/reference plan correction
+
+Owner approval consumed once; correction applied to existing proposal, design
+and tasks without implementation or delta edits. Bound placement remains this
+registered Paseo workspace; startup cwd and PASEO_AGENT_CWD agree. Only excluded
+`.pi/git/` residue predated this run. Runtime preflight, schema-reported complete
+Status and strict validation passed. The accepted-spec comparison names only
+plan-review and change-completion changes since the old base; the delta blocks
+do not modify the two upstream rehearsal requirements. The reference search
+currently returns the exact four revised expected paths, one matching migration
+note and three test occurrences. No reference is treated as a live adapter route.
+
+Writing reconciliation: rewrote proposal's correction explanation, design's base,
+H9 and reference-closure passages, task 0.1 and 5.1.5, and the findings assessment
+for the owner and next executor. The execution path now states review before
+integration, exact preservation and failure rules, and line-level reference
+inspection. Required hashes, labels, commands and H9 limits were retained;
+H9's unresolved evidence is explicit rather than guessed. No new effect granted.
