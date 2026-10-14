@@ -67,6 +67,15 @@ export async function rehearse(repo, change, targetRef) {
     catch { return result('archive-blocked', [], { stdout: archive.stdout, stderr: archive.stderr, error: archive.error?.message }); }
     if (archive.error || archive.status !== 0 || !detail.archive?.path) return result('archive-blocked', [], detail);
     if (detail.archive.warnings?.length) return result('archive-warning', [], detail);
+    const validation = runRuntime(runtime, ['validate', '--specs', '--strict', '--json'], { cwd: copy });
+    let report;
+    try { report = JSON.parse(validation.stdout); }
+    catch { return result('setup-failed', [], { stdout: validation.stdout, stderr: validation.stderr, error: validation.error?.message }); }
+    if (validation.error || !Array.isArray(report.items)) return result('setup-failed', [], { stdout: validation.stdout, stderr: validation.stderr, error: validation.error?.message });
+    const invalid = report.items.filter(item => !item.valid).map(({ id, issues }) => ({ id, issues }));
+    if (invalid.length || validation.status !== 0) {
+      return result('specs-invalid', invalid.map(item => `openspec/specs/${item.id}/spec.md`), { summary: report.summary, items: invalid });
+    }
 
     const objects = join(temp, 'objects');
     await mkdir(objects);
@@ -101,9 +110,11 @@ export async function rehearse(repo, change, targetRef) {
 }
 
 const help = `Usage: node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change <id> --target-ref <T> [--json]
-Rehearse the pinned archive in a temporary copy; check spec whitespace and merging with T.
+Rehearse the pinned archive in a temporary copy; validate the specs strictly, then check
+spec whitespace and merging with T.
 The real repository is unchanged; temporary files are removed. No result file is written.
-Statuses: passed, archive-blocked, archive-warning, whitespace-failed, merge-conflict, setup-failed.
+Statuses: passed, archive-blocked, archive-warning, specs-invalid, whitespace-failed,
+merge-conflict, setup-failed.
 Exit codes: 0 for passed; 1 for every failure. --json prints {status, paths, detail}.
 `;
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {

@@ -223,7 +223,19 @@ with these exact values:
    require it or use it as a gate. Verify the target-specific review baseline
    and packet, and record `automatic` or `human` entry provenance. Missing or
    conflicting provenance stops without reviewer dispatch.
-2. Record factor evidence, `new`, `bounded`, `effectively new`, or `unbounded`
+2. Run the practice archive on every round, on the clean checkpoint under
+   review, with the project's default-branch ref qualified through
+   Operations alongside step 1's trusted base:
+   `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change <name> --target-ref <default-branch ref> --json`
+   Record its status, paths and detail in `plan-review.md`. On `passed`,
+   continue. Treat `specs-invalid`, `archive-blocked`, `archive-warning` and
+   `whitespace-failed` as Stage 2 plan defects carrying the returned paths and
+   detail; route them through the existing correction route, and the plan
+   cannot be stable while one remains. Report `merge-conflict` paths only; it
+   depends on when other work lands, and Change Complete still stops on it.
+   On `setup-failed`, stop before stability, report the prerequisite and
+   resume once it is resolved; do not waive the check.
+3. Record factor evidence, `new`, `bounded`, `effectively new`, or `unbounded`
    coverage, and Verification, Focused, Deep, or Adversarial rigor. Human entry
    always stays context-integrated; direct a user seeking fresh context to open
    a fresh session and invoke Plan Review there without redispatch. Automatic Verification stays
@@ -233,7 +245,7 @@ with these exact values:
    [installed `openspec-explore` skill](../openspec-explore/SKILL.md) through the
    planning standard's
    [read-only Explore composition](../../../.openspec-kit/standards/planning-and-exploration.md#compose-read-only-explore-for-deep-and-adversarial-review).
-3. For automatic isolation apply the shared contained-packet procedure. It
+4. For automatic isolation apply the shared contained-packet procedure. It
    resolves the applicable owner-selected configuration through the profile
    standard immediately before packet freeze, then uses the canonical
    active-harness mechanism in the shared contained-packet procedure. If the
@@ -243,7 +255,7 @@ with these exact values:
 
 ## Stage 1 — inspect and challenge
 
-4. Apply the shared Stage 1 inspection checklist. Independently challenge the
+5. Apply the shared Stage 1 inspection checklist. Independently challenge the
    producer's OBJECTIVE -> BASELINE -> CHALLENGE -> RECONCILE result for both
    the proposed outcome and complete plan. Reject objective drift, a bare
    minimality conclusion, alternatives that are all incomplete or obviously
@@ -302,23 +314,23 @@ with these exact values:
    Roadmap Develop. When user workflow or burden is material, also challenge
    work shifted to the user, system-owned alternatives, and the timing of the
    planned check starting where the real user or operator starts.
-5. When the plan contains changed delta specifications, independently apply
+6. When the plan contains changed delta specifications, independently apply
    Operations' archive-applicability protocol and block stability on any
    defect.
-6. Verify the plan's `skip_specs` classification against accepted behavior.
+7. Verify the plan's `skip_specs` classification against accepted behavior.
    A true marker passes only when no accepted requirement or scenario changes
    and no schema-reported delta artifact exists. Missing or false metadata passes only when every
    required behavior change has coherent schema-reported deltas. Treat marker,
    delta, or rationale conflict as a blocking plan defect; never infer the
    classification from filenames.
-7. Verify `isPlanningComplete`, every schema-reported artifact path and action
+8. Verify `isPlanningComplete`, every schema-reported artifact path and action
    context constraint, and the full nested capability paths. Do not replace
    CLI state with flat-path or top-level-only inspection.
    When `design.md` contains an optional `Isolated Stage 1 reviewer` choice,
    validate its one model/reasoning pair against the active harness through
    the profile standard before declaring the plan stable. Missing is valid and
    means ask only if a later automatic Preflight selects isolation.
-8. Assess captured origin, change-owned requirements, actual prerequisites and
+9. Assess captured origin, change-owned requirements, actual prerequisites and
    authentic approval under the shared review procedure. Do not require current
    roadmap fit, status/pointer maintenance or repeated strategy reads. Route
    an independent strategic correction separately; it does not reclassify the
