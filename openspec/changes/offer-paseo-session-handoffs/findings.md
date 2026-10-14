@@ -112,3 +112,47 @@ Checkpoint action: preserve relied-upon execution checkpoint `1eecc0ce`. This
 Update run has no working commit; create one `update:` successor containing
 only the five changed planning files and these exact findings/evidence records.
 No amendment or push. Return automatically to bounded Plan Review.
+
+## Bounded Plan Review — Claude bridge correction at `cc52a2cd`
+
+Automatic Update return under the existing Execute frame. Coverage: bounded to
+the allowlist, H9/H10, probe identity, related model claims and delivery tasks.
+Rigor: Verification in the presiding context; no independent reviewer or
+local/external choice is required for this bounded correction. Earlier complete
+plan review is preserved, not represented as rerun.
+
+Readiness: Status reports complete spec-driven planning and all existing paths;
+the 32-task ledger remains 1 complete and 31 pending. Reviewed origin and
+standalone scope remain unchanged. Correction realization is local in design's
+profile/exception sections and tasks 1.1, 4.1 and 4.3.2. Runtime and actual-session
+placement requalification passed. No missing affected artifact or new outcome
+was found. The affected Documentation Plan row remains linked to its canonical
+installed profile guide. Existing evidence/acceptance obligations remain intact
+apart from the explicitly approved exception; the design's inherited evidence
+and acceptance section placement was not changed by this bounded correction.
+
+Stage 1: compared the corrected plan, task references, full affected requirement
+and scenario bodies, and preserved accepted scenario sets. An explicit bridge
+entry with discovery disabled matches the installed public Pi flag behavior.
+The bridge has optional tools and hooks; the plan does not equate allowlisting
+with containment, requires inspection before a probe, independently observed
+tools/context, and retains immediate failure stops. Missing/changed bridge
+identity refuses dispatch. The source/config identity is bound to the probe;
+no arbitrary extension or installation permission was added.
+
+Stage 2: the correction satisfies the approved Claude-support direction without
+the rejected narrowing. No additional plan correction was identified. Result:
+**stable for execution**; containment itself is not yet proved. Automated
+Evidence's profile/refusal checks now include the bridge exception. Human
+Acceptance 1–4 remains pending, including Claude availability. Any discovery
+that needs bridge modification or weaker proof returns to this review route.
+
+Validation: strict OpenSpec 1.14.1 validation and `git diff --check` passed;
+Show and direct scenario comparison preserve affected accepted scenario sets.
+No archive, accepted-spec, roadmap or publication effect occurred.
+
+Checkpoint action: preserve substantive review baseline `cc52a2cd`; it is not
+amendable after this review. Use one terminal `update:` record successor for
+these findings and evidence, then resume already-authorized Execute. Writing
+reconciliation: simplified this review into readiness, inspection, disposition
+and proof limits; retained exact baseline, authority and pending acceptance.
