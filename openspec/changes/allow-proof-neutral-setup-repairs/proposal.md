@@ -1,15 +1,26 @@
 ## Why
 
-When a plan grants paid or external proof effects, such as paid model sessions, its recovery terms tend to freeze the whole setup. A setup slip that leaves the proof unchanged then still has to go back to the owner. This happened twice during `make-governed-execution-incremental`. First, the source guard rejected non-canonical `origin` metadata. Second, the fixture was missing its `.openspec.yaml` marker. Neither repair would have changed what the sessions proved, but A1's terms froze "fixture content" and allowed no setup repair, so the executor correctly stopped and asked.
+Recovery during execution is too rigid in one place and too open in another.
 
-The kit's rules cause this. The finite-recovery rule in `testing-and-evidence.md` allows only "the one repair" paired with each named failure. It also stops on any repair that is "not the exact repair paired". Plan authors therefore either have to predict every setup slip or freeze everything. No rule separates repairs that leave the proof unchanged from repairs that change it.
+- **Too rigid.** Plans that grant live or effectful runs freeze the whole setup and allow no retries. A setup slip that leaves the result unchanged still goes to the owner. This happened twice in `make-governed-execution-incremental`: the source guard rejected non-canonical `origin` metadata, and a fixture lacked its `.openspec.yaml` marker. The cause is the testing standard's experiment recovery rule. It allows only "the one repair" paired with each named failure and stops on any repair "not the exact repair paired".
+- **Too open.** Ordinary correction loops have no firm point at which repeated failure must escalate. Execute's reassessment step can repeat indefinitely, and the testing standard's reset says its signals are "never numeric quotas".
+- **Scattered.** Recovery guidance lives in three places that do not agree: Execute step 4, the testing standard's reset, and experiment recovery.
 
 ## What Changes
 
-- Add one canonical rule to `testing-and-evidence.md` next to the Proof Method Gate. A grant's recovery terms separate **proof-neutral setup repairs**, which Execute makes itself within the grant's existing retries, from any repair that touches the proof, which escalates to the owner.
-- Revise the two finite-recovery passages that force escalation, so that the proof-neutral class counts as a declared repair rather than an undeclared one.
-- Revise the Change Initiate cross-reference where proof grants are drafted, and the Plan Review recovery check, so that both apply the rule.
-- Add one `change-initiation` requirement with two scenarios.
+- Add one shared **"Recover proportionately"** rule to `.openspec-kit/standards/workflow-rules.md`. It covers every obstacle in authorized work: tests, fixtures, live or external runs, builds, tools and environment errors.
+  - Correct freely when the cause is known and the result is unchanged.
+  - Give each retry a new, specific reason.
+  - Escalate when the same failure returns, or when two corrections leave it at the same point.
+  - Live or effectful runs get a default of 2 retries per run. A plan may lower this for a named risk, or raise it when it is justified and approved by the owner.
+  - Escalate anything that changes the result, and report usefully when doing so.
+  - Plans set permissive, risk-based recovery terms.
+- Revise the existing rules in place to link to it:
+  - the testing standard's reset and experiment recovery;
+  - the planning standard's effects paragraph;
+  - Execute step 4 and its effect envelope;
+  - the Initiate and Plan Review skills.
+- Specs: add one `governed-work` requirement. Modify the related requirements in `change-execution`, `change-initiation`, `experiment-readiness` and `plan-review`, and merge Plan Review's two recovery requirements into one.
 
 Exact before/after diffs for every edited passage are in [design.md](design.md#exact-edits).
 
@@ -21,49 +32,75 @@ None.
 
 ### Modified Capabilities
 
-- `change-initiation`: adds the requirement "Proof grants separate proof-neutral setup repairs from proof changes".
+- `governed-work`: adds "Recovery is proportionate and escalates when correction stops working".
+- `change-execution`: modifies "Stalled methods are reassessed in the same context" and "Execution qualifies one bounded effect envelope at entry".
+- `change-initiation`: modifies "Plans name anticipated effects and cross-host steps".
+- `experiment-readiness`: modifies "Every repair creates a new checked generation".
+- `plan-review`: modifies "Finite recovery plans are challenged in full and may authorize no recovery" and removes "Every recovery path is prohibited or bounded by the finite-recovery envelope", which is merged into it.
 
 ## Impact
 
-- Kit-distributed standard: `.openspec-kit/standards/testing-and-evidence.md` (one new subsection and two revised passages).
-- Kit skills: `.agents/skills/osgk-change-initiate/SKILL.md` and `.agents/skills/osgk-plan-review/SKILL.md` (one revised passage each).
-- Consumers receive the changes on their next kit upgrade.
-- No approval requirement, retry count, Execute skill, `change-execution` requirement, test or roadmap changes.
+- Kit-distributed standards: `workflow-rules.md`, `testing-and-evidence.md`, `planning-and-exploration.md`.
+- Kit skills: `osgk-change-execute`, `osgk-change-initiate`, `osgk-plan-review`.
+- The rule now governs every workflow, not only proof work. Consumers receive it on their next kit upgrade.
+- Not changed:
+  - which effects need approval;
+  - the integrity rules for controlled scored experiments;
+  - the managed `AGENTS.md` block and its template;
+  - tests, fixtures, tooling and roadmaps.
 
 ## Origin and planning authority
 
-- **Roadmap:** standalone. After disclosure, the owner chose standalone delivery. The work relates to `roadmaps/openspec-and-governed-workflows` item 5 (Proposed; delivered by the active change `make-governed-execution-incremental`). It runs alongside item 5 with no dependency and no file overlap. It may need reconciling if item 5's correction boundary changes in review. It makes no roadmap writes or links.
-- **Origin:** the owner asked whether the `make-governed-execution-incremental` executor's escalation for a fixture repair was a defect. A READ-ONLY analysis found it was not: A1's recovery terms froze "fixture content" and allowed no setup repair. The owner then asked for an improvement draft and directed: "Actually route this to Change Initiate immediately." Sanitized evidence of both incidents is in that change's `findings.md` and `design.md` (A1 and the Evidence 2 recovery terms). This plan relies only on the owner-confirmed summary above and did not read that worktree.
-- **Confirmation:** the owner confirmed the protected meaning on 2026-10-14, with two binding conditions:
-  1. Revise the existing rules that cause the problem rather than only appending. Each edit should replace or tighten current text where possible.
-  2. Put exact before/after diffs for every edited passage in `design.md` for owner review during planning.
+- **Roadmap:** standalone, chosen by the owner after disclosure. The change relates to `roadmaps/openspec-and-governed-workflows` item 5, delivered by `make-governed-execution-incremental`, which is now archived and merged into `main`. This change builds on item 5's Execute rules and makes no roadmap writes or links.
+- **Origin:** the owner asked whether `make-governed-execution-incremental`'s escalation for a fixture repair was a defect. A READ-ONLY analysis found it was not: A1's recovery terms froze "fixture content" and allowed no setup repair. The owner directed: "Actually route this to Change Initiate immediately."
+- **Protected meaning:** first confirmed on 2026-10-14 for a narrower rule, with two binding conditions:
+  1. Revise the existing rules rather than only appending to them.
+  2. Put exact before/after diffs in `design.md` for owner review.
 
-  Planning confirmation grants no implementation authority.
+  The owner then widened the scope in conversation:
+  - cover all relevant surfaces, streamlined and aligned with the intended meaning;
+  - cover any live test or fixture, not only paid AI sessions;
+  - prefer permissive terms to over-strict ones;
+  - allow retries when there is a reasonable expectation of success;
+  - make loops stop when corrections are not working;
+  - apply the rule to tests and to any other obstacle or error in execution;
+  - use a single shared rule that the other surfaces link to.
+
+  The owner approved the consolidated meaning with one amendment: "a given change plan may include authorization for more than 2 retries where it is justified and approved." The owner excluded the `AGENTS.md` block by approving the recommendation that left it out. Planning confirmation grants no implementation authority.
+- **Base:** branch `change/allow-proof-neutral-setup-repairs`. The first plan commit `17cbbc67` was on `f823d683`. The merge `55f36e6d` brought in `origin/main` at `122166e5` at the owner's direction.
 - **Publication policy:** `balanced`, as recorded in root `AGENTS.md`.
-- **Base:** `main` at `f823d6833086b12053fe40292b31154a614cc341`, branch `change/allow-proof-neutral-setup-repairs`.
 
 ## Evidence and Acceptance Plan
 
 ### Automated Evidence 1: Edits match the approved diffs
 
-Task groups 1–2. For each edited file, compare `git diff` with the corresponding diff in [design.md](design.md#exact-edits). Pass: each diff matches exactly, the replaced text is gone, and no other lines change.
+Task groups 1–2. For each edited file, compare `git diff` against the corresponding diff in [design.md](design.md#exact-edits). Pass: each diff matches exactly, and no other lines change.
 
 ### Automated Evidence 2: Validation, links and whitespace
 
-Task group 3. `./osgk runtime exec -- validate allow-proof-neutral-setup-repairs --strict` and `./osgk runtime exec -- validate --specs --strict` pass. Each new or changed link resolves to an existing heading anchor, and no existing inbound anchor to `#5-recover-only-within-approved-limits` or `#select-the-least-elaborate-faithful-method` breaks. `git diff --check` is clean.
+Task group 3. The following all pass:
 
-### Automated Evidence 3: Read-through against the incidents
+- `./osgk runtime exec -- validate allow-proof-neutral-setup-repairs --strict`;
+- `./osgk runtime exec -- validate --specs --strict`;
+- `git diff --check`.
 
-Task group 3. Read each edited passage and classify three cases under it, recording the reasoning in `evidence.md`:
+Every new link resolves to its heading anchor. Existing inbound links to `#reset-proof-work-when-it-stops-advancing-the-parent-decision` and `#5-recover-only-within-approved-limits` still resolve, including those from `research-and-decisions.md` and the Change Review skill.
 
-- non-canonical `origin` metadata rejected by the source guard: must be proof-neutral;
-- a missing fixture `.openspec.yaml` marker: must be proof-neutral;
-- a counterexample that changes the session prompt or the skill under test to get past the failure: must escalate.
+### Automated Evidence 3: Read-through against six cases
 
-Pass: all three classify as required under every edited passage, and no passage contradicts another.
+Task group 3. Read the delivered rule and each linking passage. Record in `evidence.md` how each of these cases is classified:
+
+1. The source guard rejects non-canonical `origin` metadata. Must be correctable.
+2. A fixture lacks its `.openspec.yaml` marker. Must be correctable.
+3. A non-AI live test runs against an unseeded staging database. Must be correctable within the budget.
+4. A correction rewords the session prompt or edits the code under test to get past a failure. Must escalate.
+5. A retry after an unwelcome but technically valid result. Must escalate.
+6. The same failure returns after two different corrections. Must escalate before the budget is spent.
+
+Pass: every case classifies as required under every edited passage, and no passage contradicts another.
 
 ### Human Acceptance 1: The rule is clear and solves the observed problem
 
-The owner reads the delivered passages and the classification record. The owner judges whether the rule would have let both incidents proceed without escalation while keeping proof changes with the owner. Only the owner supplies this acceptance.
+The owner reads the delivered passages and the classification record. The owner judges whether the rule lets ordinary corrections proceed, makes loops escalate, and keeps changes to the result with the owner. Only the owner supplies this acceptance.
 
-No fixture, paid session or new automated test is planned. Static reading answers the question faithfully because the change is wording only, so no Proof Method Gate is needed.
+No fixture, paid session or new automated test is planned. The change is wording only, and static reading answers the question faithfully, so no Proof Method Gate is needed.

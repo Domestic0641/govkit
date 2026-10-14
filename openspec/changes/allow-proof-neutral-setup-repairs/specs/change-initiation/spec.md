@@ -1,12 +1,19 @@
-## ADDED Requirements
+## MODIFIED Requirements
 
-### Requirement: Proof grants separate proof-neutral setup repairs from proof changes
-When a plan grants paid or external proof effects, Change Initiate SHALL write recovery terms that name what the proof holds fixed and separate proof-neutral setup repairs, which Execute makes within the grant's existing retries, from repairs that touch the proof, which go to the owner. The plan SHALL NOT freeze setup the proof does not test merely to protect the proof. The rule SHALL NOT add retries or relax approval of paid or external effects.
+### Requirement: Plans name anticipated effects and cross-host steps
+Change Initiate SHALL list foreseeable external effects, such as downloads,
+paid model calls, private data access or publication, and any step that must
+run on another host or environment, with purpose, targets, limits, safeguards
+and stop conditions. For live or effectful runs it SHALL add recovery terms
+under the shared proportionate recovery rule, naming what each run holds fixed
+and its retry budget and freezing nothing else. It SHALL distinguish effects suitable for bounded approval
+at Execute entry from consequential decisions requiring later approval.
+Planning SHALL NOT grant permission for them.
 
-#### Scenario: A setup repair stays in Execute
-- **WHEN** a granted proof run fails before its proof-bearing action because of a setup defect with a known cause, such as a missing fixture repository marker or non-canonical remote metadata, and the repair leaves unchanged the claim, behavior under test, prompts or inputs, code or skill under test, model or tools, effect targets and limits, and success and failure conditions
-- **THEN** Execute makes the repair without another owner decision, rechecks the setup, records the repair and keeps the invalid run before spending a retry the grant already permits
+#### Scenario: Delivery needs another host
+- **WHEN** a required test or operation must run on a different host or environment
+- **THEN** the plan names that step, its host, purpose, and limits in its tasks and evidence plan, and execution asks the owner before using any available remote access for it
 
-#### Scenario: A repair that touches the proof escalates
-- **WHEN** a proposed repair would change any of those fixed items, responds to an observed result, has an unknown cause, or would need more runs, spend or effects than the grant allows
-- **THEN** Execute stops before another attempt and asks the owner
+#### Scenario: A live run needs recovery terms
+- **WHEN** the plan grants a live, paid, external or shared-system run
+- **THEN** its recovery terms name what the run holds fixed and its retry budget, and leave setup the run does not test correctable during execution

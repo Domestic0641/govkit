@@ -1,158 +1,336 @@
 ## Context
 
-Two escalations in `make-governed-execution-incremental` came from recovery terms, not from the executor. A1 froze "fixture content" and paired no repair with setup failures. When the source guard rejected non-canonical `origin` metadata, and when the fixture lacked its `.openspec.yaml` marker, the only compliant action was to stop and ask the owner. Neither repair would have changed what the paid sessions proved.
+The kit has three partial recovery rules:
 
-The kit pushes authors toward that shape in two places in `.openspec-kit/standards/testing-and-evidence.md`, "5. Recover only within approved limits":
+1. **Execute step 4.** It was added by item 5 and covers reassessing when a correction does not move the problem forward. It has no trigger that forces escalation.
+2. **Testing standard, "Reset proof work".** It covers proof that stops advancing the decision. It names warning signals but says they are "never numeric quotas", so it has no actual stop.
+3. **Testing standard, "5. Recover only within approved limits".** It covers experiments, but plans copied its terms for other live runs too. It allows only "the one repair allowed" for each named failure and stops on any repair "not the exact repair paired". Unforeseen setup slips therefore always escalate. That is the cause of the two `make-governed-execution-incremental` escalations.
 
-- "the plan must pair each named failure with the one repair allowed for that failure", which makes every unforeseen setup slip an undeclared repair; and
-- the stop condition "the proposed repair is not the exact repair paired with that failure", which escalates any such slip.
-
-No rule tells an author which parts of a setup the proof depends on. Without one, freezing the whole setup is the only safe choice. Change Initiate's proof-planning line and Plan Review's recovery check both point only at the experiment method, so neither prompts the distinction for ordinary paid or external proof grants.
+The planning standard's effects paragraph asks for "limits, safeguards and stop conditions" but says nothing about recovery. Authors therefore fall back on freezing the setup. The governed-work requirement "Approval covers corrections needed for the same result" already states the principle at the level of a whole change. No rule applies it to individual failed attempts.
 
 ## Goals / Non-Goals
 
 **Goals:**
 
-- One canonical rule that separates proof-neutral setup repairs from repairs that touch the proof, placed next to the Proof Method Gate.
-- Revise the two finite-recovery passages that cause the escalation, so that they defer to the rule instead of contradicting it.
-- Point Change Initiate's drafting and Plan Review's recovery check at the rule.
+- One shared recovery rule, owned by `workflow-rules.md`, that every workflow already loads.
+- Revise every surface that currently carries its own recovery logic so it links to the shared rule and keeps only local detail.
+- Permissive defaults: correct freely when the result is unchanged, and allow 2 retries for live or effectful runs, with lower or higher budgets by named risk or owner approval.
+- A firm escalation trigger for loops that stop making progress.
 
 **Non-Goals:**
 
-- No change to the approval of paid or external effects, and no retries beyond what a grant allows.
-- No edit to the Execute skill or `change-execution`; item 5 (`make-governed-execution-incremental`) owns those.
-- No retry counter, registry, fixture, paid session, new test or roadmap effect.
+- No change to which effects need approval.
+- No change to the integrity rules for scored experiments: no rescoring, and a new generation after scoring begins.
+- No change to the managed `AGENTS.md` block or `templates/agents-block.md`.
+- No retry counter, registry, tooling, tests, fixtures, paid sessions or roadmap effects.
 
 ## Decisions
 
-1. **The rule lives in the testing standard, as a subsection after the Proof Method Gate.** Paid or external proof grants are not always controlled experiments, so the rule cannot live only in the experiment method. Placing it in "Select the least elaborate faithful method", the same section as the gate, keeps it next to where proof methods and their machinery are chosen. *Alternative rejected:* putting it only in §5, which applies only to experiments, would leave the A1-style grants uncovered.
-2. **One new subsection, plus two passages revised in place.** Following owner condition 1, the escalating text in §5 is replaced rather than left in place with an exception. The canonical rule has no existing text to revise, so it is the only addition. It is short and defines the term the revised passages use.
-3. **The proof-neutral class is a declared repair.** Recording the class in the grant keeps `experiment-readiness` ("uses an undeclared failure or repair" ends the envelope) and `plan-review` (every recovery path is bounded) true without editing them. The repair still spends only retries the grant allows, and for experiments it still creates a new setup identity.
-4. **A known cause is required.** An unknown cause still escalates, in both the new rule and §5's existing stop list, so a guess cannot pass as a setup fix.
-5. **Skills link rather than restate.** Each skill gets a single revised passage that names the trigger and links to the rule, following the existing "link instead of duplicating" pattern.
-6. **`planning-and-exploration.md`'s effects paragraph is not edited.** Its "List foreseeable external effects … limits, safeguards and stop conditions" does not cause freezing. It is also outside the confirmed surfaces. Change Initiate's revised line reaches authors at the same point.
+1. **The rule lives in `workflow-rules.md`, after "Continue or stop".** Every workflow loads that file, and recovery is the detailed answer to "continue or stop". *Rejected:* a new standard file. It would need updates to the distribution list, the index and the documentation map, with no benefit.
+2. **The ceiling is numeric only where cost or effects are real.** Cheap local loops rely on the new-reason and no-progress rules. A number there would add paperwork without protecting anything. This keeps the reset section's original concern while replacing "never numeric quotas", which was the gap.
+3. **The default is 2 retries per live run.** A plan may go lower for a named risk, or higher when it is justified and the owner approves. That second option is the owner's amendment.
+4. **The no-progress trigger is concrete.** The agent escalates when the same failure returns after a correction aimed at it, or when two consecutive corrections leave the failure at the same point. A failure that moves further counts as progress.
+5. **Experiment recovery keeps only its integrity rules.** §5 is rewritten to defer to the shared rule. It keeps the every-path scope, no in-place repair, new identities, stated fixed decisions, limits, the result-chasing stop and "never rescore". It drops the one-repair pairing and the pairing stop. §3 ("record the exact apparatus…") is unchanged, because for a scored comparison the apparatus is what the proof holds fixed.
+6. **Execute keeps its reassessment content.** Step 4 now opens with the shared rule. The rest is its existing local detail: restate the result, replace brittle methods, keep evidence, launch no other agent. "Apply that rule rather than a second one" is replaced by "also apply the testing standard's parent-relative reset", because the reset now defers to the shared rule.
+7. **Plan Review's recovery requirements are merged.** "Every recovery path is prohibited or bounded…" is removed and folded into "Finite recovery plans are challenged in full…", which also gains the over-restriction check. *Limitation:* the requirement "Plan Review challenges experiment readiness without adding ceremony" still repeats three of the same scenarios. OpenSpec 1.14.1's strict validation rejects a modified requirement that drops scenarios, so that duplication remains.
+8. **The `AGENTS.md` block is left out**, as approved. Its "Continue safe authorized work…" bullet already links to `workflow-rules.md`.
 
 ## Exact edits
 
-Each diff is against `f823d6833086b12053fe40292b31154a614cc341`. Execute applies them byte for byte. Wording changes need a return to planning.
+Each diff is against the merged base `55f36e6d`. Execute applies them byte for byte. Wording changes require a return to planning. The spec deltas are the change's own `specs/` files.
 
-### E1. `.openspec-kit/standards/testing-and-evidence.md`: add the canonical rule after the Proof Method Gate
+### W1. `.openspec-kit/standards/workflow-rules.md`: link from "Continue or stop", add "Recover proportionately"
 
 ```diff
- Ordinary focused tests do not require this expanded explanation, and the gate
- is not a new artifact or lifecycle phase.
- 
-+### Separate proof-neutral setup repairs from proof changes
+@@ -62,6 +62,7 @@ or uncertainty resolvable through authorized inspection is not a stopping point.
+
+ Apply an explicit user stop immediately. Otherwise, stop only when a required
+-decision or permission is missing, or an unmet prerequisite or genuine blocker
+-cannot be resolved within existing authority. Explain the concrete boundary and
++decision or permission is missing, an unmet prerequisite or genuine blocker
++cannot be resolved within existing authority, or [proportionate
++recovery](#recover-proportionately) requires escalation. Explain the concrete boundary and
+ what is needed to proceed. Entry authority does not waive admission requirements.
+
+@@ -91,4 +92,66 @@ Use the [operations standard](operations-and-handoffs.md) for
+ overlap, explicit-path checkpoints, durable records, and detailed handoffs.
+
++## Recover proportionately
 +
-+When a plan grants paid or external proof effects, such as paid model
-+sessions, its recovery terms name what the proof holds fixed: the claim, the
++Apply this rule to every obstacle met during authorized work: a failing test
++or fixture, a live or external run, a build, tool or environment error, or any
++other attempt that did not work. Keep correcting while correction is working,
++and escalate as soon as it is not.
++
++### Correct when the result is unchanged
++
++A correction is within existing authority when its cause is known and it leaves
++unchanged what the work delivers or proves: the approved result or claim, the
 +behavior under test, the prompts or inputs, the code or skill under test, the
-+model or tools, the effect targets and limits, and the success and failure
-+conditions. Do not freeze setup that the proof does not test, such as all
-+fixture content, merely to protect the proof. The terms then separate two
-+kinds of repair:
++model or tools, effect targets and limits, and the success and failure
++conditions. Make it, recheck what it affects, record it with its reason, and
++keep any failed run unchanged. Setup that the work does not test, such as
++fixture shape or repository metadata, is correctable this way.
 +
-+- A **proof-neutral setup repair** has a known cause and leaves every fixed
-+  item unchanged. Examples are a missing repository marker in a fixture, or
-+  non-canonical remote metadata that a guard rejects before the proof-bearing
-+  action. Execute makes the repair without another owner decision. Before
-+  spending a retry that the grant already permits, it rechecks the setup,
-+  records the repair and its reason, and keeps the invalid run unchanged.
-+- **Every other repair touches the proof.** This includes a repair that
-+  changes a fixed item, responds to an observed result, has an unknown cause,
-+  or needs more runs, spend or effects than the grant allows. Stop before
-+  another attempt and ask the owner.
++### Give each retry a new reason
 +
-+A proof-neutral repair never adds retries, runs or spend. For a controlled
-+experiment, it is a declared repair under [finite
-+recovery](#5-recover-only-within-approved-limits) and creates a new setup
-+identity.
++Before trying again, state the cause you now believe, what you changed, and why
++the result should now differ. Do not repeat a correction already tried. An
++intermittent failure counts as a cause only when it is named and checked, such
++as a service outage confirmed to have ended.
 +
- ### Reset proof work when it stops advancing the parent decision
++### Stop when correction stops working
++
++Stop the affected work and escalate when:
++
++- the same failure returns after a correction aimed at it; or
++- two consecutive corrections leave the failure at the same point.
++
++A failure that moves further, such as setup passing and a later step failing,
++is progress. Sunk effort is never a reason to continue.
++
++### Limit retries where cost or effects are real
++
++A live, paid, external or shared-system run has a retry budget of 2 per run by
++default. A plan may set a lower budget for a named risk, such as a high cost
++per run, an irreversible effect, a shared production system, or privacy or
++safety exposure. It may set a higher budget when justified and approved by the
++owner. Retries spend only the approved budget and never add runs, spend or
++effects. Cheap local loops need no numeric budget; the other rules still apply.
++
++### Escalate anything else
++
++Stop before another attempt and ask the owner when a correction would change
++anything listed under "Correct when the result is unchanged", responds to an
++unwelcome result rather than a cause, has an unknown cause, or needs effects
++beyond current approval, or when privacy, permission, safety or containment
++fails. Continue other independent authorized work.
++
++When escalating, report what failed, each correction tried and its result, the
++best current explanation, the options, and a recommendation.
++
++### Plan recovery permissively
++
++When a plan grants live or effectful work, its recovery terms name what each
++run holds fixed and its retry budget, and freeze nothing else. Set limits from
++real risk. Do not write terms that leave a reasonable attempt no way to recover
++from an ordinary setup slip. Specialist methods, such as controlled
++experiments, may add integrity rules but do not replace this rule.
++
+ ## Handoff and final footer
+
 ```
 
-### E2. `.openspec-kit/standards/testing-and-evidence.md`: replace the one-repair pairing in "5. Recover only within approved limits"
+### T1. `.openspec-kit/standards/testing-and-evidence.md`: defer the reset and rewrite experiment recovery
 
 ```diff
- The reviewed plan may allow no retry or a small number of technical retries. If
- it allows none, stop after a failed generation. Do not repair or send it again.
+@@ -69,6 +69,8 @@ next correction directly approaches the decision-bearing action, whether a
+ cheaper direct, sequential, diagnostic, or integration observation is now more
+ faithful, and whether to continue, simplify, stop, split, or seek explicit
+-promotion. These are semantic warning signals, never numeric quotas. Sunk
+-effort supplies no authority to continue.
++promotion. Retries and escalation follow the shared [proportionate recovery
++rule](workflow-rules.md#recover-proportionately); for proof work, progress
++means new decision-bearing evidence. Sunk effort supplies no authority to
++continue.
+
+ Reuse broader evidence while its code basis, assumptions, and covered claims
+@@ -328,43 +330,29 @@ came from.
+ ### 5. Recover only within approved limits
+
+-For an experiment, find every path that can try again after failure or
+-invalidity. Apply this section even when the plan calls the path a repair,
+-correction, rerun, replacement, continuation, redrive, or successor. A plan may
+-instead make the failure terminal and allow no recovery.
++Experiment recovery follows the shared [proportionate recovery
++rule](workflow-rules.md#recover-proportionately), including its default retry
++budget, its stops and its escalation report. This section adds the integrity
++rules a scored comparison needs. Apply them to every path that can try again
++after failure or invalidity, whatever the plan calls it: repair, correction,
++rerun, replacement, continuation, redrive, or successor. A plan may instead
++make a failure terminal and allow no recovery.
+
+ Never repair or reinterpret a scored generation in place. A repair found
+ before scoring creates a new setup identity and repeats every affected check.
+-After scoring begins, another attempt must be a new generation.
+-
+-The reviewed plan may allow no retry or a small number of technical retries. If
+-it allows none, stop after a failed generation. Do not repair or send it again.
 -If it allows a retry, the plan must pair each named failure with the one repair
 -allowed for that failure. It must also state:
-+If it allows a retry, the plan must pair each named failure with the repair
-+allowed for that failure. It may also declare [proof-neutral setup
-+repairs](#separate-proof-neutral-setup-repairs-from-proof-changes) for setup
-+failures with a known cause; that class is a declared repair. The plan must
-+also state:
-```
-
-### E3. `.openspec-kit/standards/testing-and-evidence.md`: tighten the exact-pairing stop condition in the same section
-
-```diff
- - the cause is unknown;
+-
+-- which technical failures qualify;
+-- how many successor generations are allowed;
+-- which repairs are permitted;
+-- which checks each repair must repeat;
+-- the total effort, time, privacy, safety, and other relevant limits;
+-- which claims, comparisons, subjects, assignments, scoring rules,
+-  permissions, and other decisions must stay unchanged; and
+-- what ends the approval.
+-
+-A successor inside those limits receives a new identity and may proceed without
+-another owner decision. Stop before another attempt if the repair reacts to an
+-observed result, changes an approved decision or material risk, uses an
+-undeclared failure or repair, or exceeds any limit. Continuing then requires a
+-new owner decision and a reviewed plan.
+-
+-Lists of common response, formatting, measurement, or monitoring failures are
+-examples only. They do not authorize a repair. Stop and ask for a new owner
+-decision and reviewed plan when:
+-
+-- the cause is unknown;
 -- the proposed repair is not the exact repair paired with that failure;
-+- the proposed repair is neither the exact repair paired with that failure nor
-+  a proof-neutral setup repair that the plan declares;
- - privacy, permission, or safety failed;
+-- privacy, permission, or safety failed;
+-- the experiment could affect systems or data outside its approved limits; or
+-- the repair would change the claim, measure, comparison, permission, external
+-  effect, or material risk.
++After scoring begins, another attempt must be a new generation with its own
++identity.
++
++The plan states what the comparison holds fixed: its claims, comparisons,
++measures, subjects, assignments, scoring rules, and permissions. It also states
++the number of successor generations allowed, the checks each repair repeats,
++and the total effort, time, privacy, safety, and other relevant limits. It may
++name expected failures and their repairs. A repair with a known cause that
++leaves every fixed item unchanged needs no advance pairing.
++
++A successor inside those limits proceeds without another owner decision. Stop
++and ask for a new owner decision and reviewed plan when the repair reacts to an
++observed result, would change a fixed item or material risk, has an unknown
++cause, or exceeds any limit; when privacy, permission, or safety fails; or when
++the experiment could affect systems or data outside its approved limits.
+
+ Never rescore or rewrite an earlier generation.
 ```
 
-### E4. `.agents/skills/osgk-change-initiate/SKILL.md`: revise the proof-planning line in "Create the OpenSpec plan", step 3
+### P1. `.openspec-kit/standards/planning-and-exploration.md`: recovery terms in the effects paragraph
 
 ```diff
+@@ -348,5 +348,8 @@ or stop.
+ List foreseeable external effects and steps requiring another host or
+ environment, with their purpose, targets, limits, safeguards and stop
+-conditions. Propose bounded approval at Execute entry where appropriate;
++conditions. For live or effectful runs, add recovery terms under the shared
++[proportionate recovery rule](workflow-rules.md#recover-proportionately): what
++each run holds fixed and its retry budget. Propose bounded approval at Execute
++entry where appropriate;
+ identify decisions that must wait. During execution, ask the owner before
+ using available remote access. Planning grants no permission.
+```
+
+### X1. `.agents/skills/osgk-change-execute/SKILL.md`: envelope recovery terms and step 4
+
+```diff
+@@ -118,5 +118,6 @@ recording there. Any external, private, paid, destructive or
+ permission-changing effect needs an explicit grant. Reuse a sufficient existing
+ grant. For every anticipated effect still uncovered, ask once, together, for a
+-bounded envelope naming its targets, purpose, limits and stop conditions. Do
++bounded envelope naming its targets, purpose, limits, stop conditions and
++recovery terms. Do
+ not ask again for an unchanged operation inside that envelope. Plan text, a
+ passed check or a confirmed frame is not a grant.
+@@ -194,14 +195,17 @@ Paseo entry behavior only through that shared procedure.
+    serves the approved outcome—stop the affected work and return through Plan
+    Review Stage 2 -> Change Update -> Plan Review.
+-4. When a correction does not move the same problem forward, or you are unsure
+-   of the diagnosis, stop and reassess before another attempt. State the
+-   required result, what the attempts established, and the simplest faithful
+-   in-scope alternative. Replacing a brittle test or fixture method is fine
+-   when the replacement proves the same obligation; record it in `evidence.md`.
+-   Keep valid earlier evidence and rerun only affected proof. If no in-scope
+-   path remains, escalate that exact decision and continue independent work.
+-   This is not independent review and launches no other agent. For proof work,
+-   this is the testing standard's parent-relative reset; apply that rule rather
+-   than a second one.
++4. When an attempt fails, recover under the shared [proportionate recovery
++   rule](../../../.openspec-kit/standards/workflow-rules.md#recover-proportionately):
++   correct when the result is unchanged, give each retry a new reason, and
++   escalate when correction stops working or a retry budget is spent. When a
++   correction does not move the problem forward, or you are unsure of the
++   diagnosis, reassess before another attempt. State the required result, what
++   the attempts established, and the simplest faithful in-scope alternative.
++   Replacing a brittle test or fixture method is fine when the replacement
++   proves the same obligation; record it in `evidence.md`. Keep valid earlier
++   evidence and rerun only affected proof. Escalate an exact decision and
++   continue independent work. This is not independent review and launches no
++   other agent. For proof work, also apply the testing standard's
++   parent-relative reset.
+ 5. Use CLI-reported tracked tasks and progress, including every nested
+    checkbox, rather than parsing a familiar top-level task file. Preserve
+```
+
+### I1. `.agents/skills/osgk-change-initiate/SKILL.md`: recovery terms where proof is planned
+
+```diff
+@@ -426,5 +426,8 @@ with these exact values:
     Apply the canonical [evidence-method selection and conditional Proof Method
     Gate](../../../.openspec-kit/standards/testing-and-evidence.md#select-the-least-elaborate-faithful-method)
 -   when planning material proof machinery. Only when that gate selects a
--   controlled scored experiment, link to and apply the shared
-+   when planning material proof machinery. When the plan grants paid or
-+   external proof effects, write recovery terms that separate [proof-neutral
-+   setup repairs](../../../.openspec-kit/standards/testing-and-evidence.md#separate-proof-neutral-setup-repairs-from-proof-changes)
-+   from repairs that touch the proof, instead of freezing the whole setup.
-+   Only when that gate selects a controlled scored experiment, link to and
-+   apply the shared
++   when planning material proof machinery. Write recovery terms for live or
++   effectful runs under the shared [proportionate recovery
++   rule](../../../.openspec-kit/standards/workflow-rules.md#recover-proportionately),
++   freezing only what each run holds fixed. Only when that gate selects a
+    controlled scored experiment, link to and apply the shared
     [experiment-readiness method](../../../.openspec-kit/standards/testing-and-evidence.md#prepare-a-worthwhile-experiment).
-    Record only Initiate's local planning trigger and consequence; link instead
--   of duplicating either canonical method.
-+   of duplicating any canonical method.
 ```
 
-### E5. `.agents/skills/osgk-plan-review/SKILL.md`: revise the recovery check in Stage 1
+### R1. `.agents/skills/osgk-plan-review/SKILL.md`: recovery check
 
 ```diff
-    When the plan includes an experiment, find every path that can try again
-    after failure or invalidity and apply the shared [finite-recovery
+@@ -274,8 +274,11 @@ with these exact values:
+    experiment claims, load and apply the
+    [research and decisions standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions).
+-   When the plan includes an experiment, find every path that can try again
+-   after failure or invalidity and apply the shared [finite-recovery
++   Check recovery terms for live or effectful runs against the shared
++   [proportionate recovery rule](../../../.openspec-kit/standards/workflow-rules.md#recover-proportionately).
++   Block terms that freeze more than a run holds fixed, leave no reasonable
++   recovery without a named risk, or lack a finite budget or a no-progress
++   stop. When the plan includes an experiment, also find every path that can
++   try again after failure or invalidity and apply the [experiment recovery
     rule](../../../.openspec-kit/standards/testing-and-evidence.md#5-recover-only-within-approved-limits).
 -   The experiment may instead make the failure terminal and allow no recovery.
-+   When the plan grants paid or external proof effects, check that its recovery
-+   terms separate [proof-neutral setup
-+   repairs](../../../.openspec-kit/standards/testing-and-evidence.md#separate-proof-neutral-setup-repairs-from-proof-changes)
-+   from repairs that touch the proof, and do not freeze setup the proof does
-+   not test. Either kind of plan may instead make the failure terminal and
-+   allow no recovery.
+    For reused prerequisite evidence, apply the testing standard's
+    [evidence-reuse rule](../../../.openspec-kit/standards/testing-and-evidence.md#reuse-earlier-governed-evidence-truthfully).
 ```
 
-## Incident check (planned for Automated Evidence 3)
+## Case check (planned for Automated Evidence 3)
 
-| Case | Fixed items changed? | Cause known? | Result under E1–E3 |
+| Case | Changes what is proved? | Cause known? | Expected result |
 | --- | --- | --- | --- |
-| Source guard rejects non-canonical `origin` metadata | No; remote metadata is setup the proof does not test | Yes | Proof-neutral: repair, recheck, record, keep the invalid run, then spend a permitted retry |
-| Fixture lacks `.openspec.yaml` marker | No; the marker is repository shape, not the behavior under test | Yes | Proof-neutral: same |
-| Rewording the session prompt or editing the skill under test to get past a failure | Yes | — | Touches the proof: stop and ask the owner |
+| Non-canonical `origin` metadata rejected by the source guard | No | Yes | Correct, recheck, record, keep the failed run, retry within budget |
+| Fixture lacks `.openspec.yaml` | No | Yes | Same |
+| Live test hits an unseeded staging database | No | Yes | Same |
+| Correction rewords the prompt or edits the code under test | Yes | — | Escalate |
+| Retry after an unwelcome valid result | — | No cause | Escalate |
+| Same failure after two different corrections | — | — | Escalate before the budget is spent |
 
 ## Accepted-spec reconciliation
 
-- `change-initiation`: adds "Proof grants separate proof-neutral setup repairs from proof changes". "Plans name anticipated effects and cross-host steps" stays compatible: it still requires limits and stop conditions and still grants no permission. "Experiment plans explain how trustworthy evidence will be produced" and "Material proof machinery passes a conditional planning gate" also stay compatible. The gate's record list is unchanged.
-- `plan-review`: unchanged and compatible. "Every recovery path is prohibited or bounded by the finite-recovery envelope" and "Finite recovery plans are challenged in full" still hold, because the proof-neutral class is declared, bounded by the grant's retries, and challenged like any declared repair. E5 is a skill-level check that this requirement already implies.
-- `experiment-readiness`: unchanged and compatible. Its envelope ends on an "undeclared failure or repair", and the class is declared. Its stop for a repair that changes a claim, measure, comparison, permission or material risk matches E1's "touches the proof".
-- `change-execution`: unchanged and compatible. Execute acts within a grant's recovery terms. Its existing escalation for new external effects and unresolved permission is preserved by E1. Item 5 owns any Execute wording.
+- `governed-work`: adds the shared requirement. It stays compatible with:
+  - "Approval covers corrections needed for the same result": the same principle, applied to individual attempts;
+  - "Governed actions run to a canonical stop": escalation returns `Approval required` or `Blocked` as before;
+  - "Shared rules have one operational owner": this change follows it.
+- `change-execution`: modifies "Stalled methods…" (links to the shared rule and adds the no-progress scenario) and "bounded effect envelope" (adds recovery terms). "Execute supervises Apply pauses" stays compatible: ordinary defects are still fixed and the work continues.
+- `change-initiation`: modifies "Plans name anticipated effects…". "Material proof machinery passes a conditional planning gate" and "Experiment plans explain how trustworthy evidence will be produced" stay compatible.
+- `experiment-readiness`: modifies "Every repair creates a new checked generation". It now follows the shared default budget and needs no advance pairing for a fixed-preserving repair with a known cause. "Unknown cause" replaces "undeclared failure or repair" as the stop. Every other requirement, including the terminal states and "never rescore", stays compatible.
+- `plan-review`: merges the two recovery requirements and adds the over-restriction check. "Plan Review challenges experiment readiness without adding ceremony" is unchanged, apart from the duplication noted in Decision 7.
+- `change-review` and `research-and-decisions`: their links to the reset anchor still resolve, and their meaning is compatible.
 
 ## Risks / Trade-offs
 
-- An executor could call a proof-changing repair "setup". *Mitigation:* the fixed-item list is explicit, a known cause is required, the record and the invalid run are kept for review, and Plan Review checks the terms.
-- Authors may still over-freeze. *Mitigation:* E1 tells them directly not to, and E4 and E5 apply that at drafting and at review.
-- Item 5 may change Execute's correction boundary in review. *Mitigation:* this change touches no Execute surface. Reconcile then if needed.
+- **The wider reach is a behaviour change for every workflow.** *Mitigation:* the rule only adds stops and permits corrections that existing approval already covers. Effect approval is unchanged.
+- **An agent could call a result-changing correction "setup".** *Mitigation:* the fixed-item list is explicit, a known cause is required, and the record and failed run are kept for review.
+- **"The same point" is a judgement.** *Mitigation:* the rule defines progress concretely (the failure moves further) and gives examples. No counter is added.
 
 ## Documentation Plan
 
-The edited standard and skills are the documentation: E1–E3 in `.openspec-kit/standards/testing-and-evidence.md`, E4 in `.agents/skills/osgk-change-initiate/SKILL.md`, and E5 in `.agents/skills/osgk-plan-review/SKILL.md`. Task group 1 covers E1–E3 and group 2 covers E4–E5. No other documents change.
+The edited standards and skills are the documentation:
+
+- task group 1: W1, T1 and P1;
+- task group 2: X1, I1 and R1.
+
+No other documents change. In particular, the `AGENTS.md` block, `templates/agents-block.md` and the README are unchanged.
 
 ## Open Questions
 
