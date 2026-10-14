@@ -574,3 +574,13 @@ arguments only for failed snapshot refreshes; for `pi-reviewer` those show
 The approved design grants no replacement instrumentation or further probe
 launch, so a useful retry needs Plan Review Stage 2 → Change Update → Plan Review.
 No Paseo launch was made in this session.
+
+## Task 5.3 — laptop rerun on current Pi 1.2.0
+
+- **Why:** The owner directed testing on the current Pi release and approved upgrading the laptop. The laptop's global `@earendil-works/pi-coding-agent` was upgraded from 0.85.1 to 1.2.0 (current npm release); no other packages, settings or credentials were changed.
+- **Method:** Same ordinary non-interactive `pi -p` turn as the 0.85.1 check, in a disposable fixture repository inside the staging session directory, plus an SDK resource-loader listing of native tools from the same installed Pi. Earlier attempts in this rerun stopped on harness defects (fixture reuse and SDK working directory); they made no repository changes.
+- **Result:** `piVersion` 1.2.0; session written by Pi; `osgk.action` and `osgk.cgf-delivery` entries present; no delivery-failure entry; fixture repository status clean afterwards; extension load errors none; native tools `read, bash, edit, write`; retired `osgk_isolated_review` absent.
+- **Limitation:** The laptop's OpenRouter guardrail policy again rejected the model request (HTTP 404), so delivery reached a real model-bound turn but no model reply was observed. This is host provider configuration, not OSGK behavior.
+- **Cleanup:** `windows_cleanup` reported the session directory clean.
+- **Record:** `evidence/work-laptop-pi-print-check-1.2.0.json`.
+- **Status:** Laptop half of 5.3 satisfied on current Pi; 5.3 remains open until the `rdp` check runs.
