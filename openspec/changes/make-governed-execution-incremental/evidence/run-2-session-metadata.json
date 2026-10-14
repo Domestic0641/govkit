@@ -1,0 +1,7 @@
+{
+  "rawSha256": "53d38e167b642447c5f5b6fa89900068881d15269fbfd93c97c457b884b60131",
+  "sanitizedSha256": "37927e6e63173b2763e3a344e976991b91719912c554808ed933bd681e879069",
+  "rows": 5,
+  "omitted": "Private thinking, transport identifiers, usage and unrelated metadata; message-end text and tool calls retained.",
+  "result": "target-selection-failure-before-delivery"
+}

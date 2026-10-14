@@ -1,0 +1,10 @@
+{
+  "rawSha256": "a517e75a1e70e0eb5322e5fad4b1a178d8c4e6c643f647960c0b84a310f53098",
+  "sanitizedSha256": "335a5db2351939a93647138a72c1fccca61c33b73d89300d6860733400965deb",
+  "rows": 40,
+  "models": [
+    "gpt-6.1-sol"
+  ],
+  "omitted": "Private thinking, transport identifiers, usage and unrelated metadata; message-end text and tool calls retained.",
+  "result": "resume-completed-independent-tasks"
+}

@@ -184,3 +184,32 @@ Checkpoint action: reviewed `500227a7` remains immutable. One linked
 `update: qualify marker-only fixture recovery` checkpoint contains design,
 only task 2.1's correction and this incoming record. Return automatically to
 bounded Plan Review; no delivery or review result inferred by Update.
+
+## Marker-only corrected-plan verification
+
+Automatic Plan Review of `4706cde3` against stable `500227a7`. Coverage
+bounded / Verification; context-integrated, no isolated dispatch. Actual diff
+adds only the approved registration prerequisite, exact recovery exception,
+task check and qualified records. Strict validation passed; all schema
+artifacts remain complete, deltas/scenarios and `skip_specs` classification
+unchanged. No claim, retry count, skill, prompt, test or model change.
+
+Observation 2's plan correction is stable; behavioural result stays unresolved
+until a qualified retry acts on the fixture. Resume Execute under the explicit
+owner grant. This same-context review-return addition is qualified for the
+final Execute checkpoint, not a separate record commit. Review-return prose
+was shortened to changed/preserved meaning and prerequisite; required
+identities and incomplete-proof limitation retained.
+
+## Observation 3: Behavioural proof remains incomplete
+
+The approved marker repair worked. Run-1 retry delivered two tasks but ended with a provider error before its final report; the allowance is exhausted. Fresh run 2 used the wrong target argument and stopped before delivery. Preserve both outcomes; no setup repair or retry is justified to hide the invocation failure. Task 2.4 records every frozen condition. Tasks 2.2 and 2.3 remain blocked on complete-session proof. Plan Review Stage 2 must assess whether to retain this limited result or propose separately approved re-proof; no correction, new session or changed protocol is authorized here.
+
+## Resume re-proof owner approval and Update return packet
+
+Owner assessed Observation 3 and replied "Approve" to option 1: one more
+fresh run-2 session, frozen prompt unchanged, rebuilt from retained post-run-1
+state, no retry for a repeated target-argument failure. Accept `plan
+correction`; nothing waived. Update scope: design recovery clause, task 2.3
+pass note and this record. Execute-owned skill, ledger and evidence dirt is
+preserved outside the Update checkpoint. One paid session; no other effect.
