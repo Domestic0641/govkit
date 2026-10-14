@@ -117,7 +117,8 @@ local delivery inside the approved paths: editing, building, testing and
 recording there. Any external, private, paid, destructive or
 permission-changing effect needs an explicit grant. Reuse a sufficient existing
 grant. For every anticipated effect still uncovered, ask once, together, for a
-bounded envelope naming its targets, purpose, limits and stop conditions. Do
+bounded envelope naming its targets, purpose, limits, stop conditions and
+recovery terms. Do
 not ask again for an unchanged operation inside that envelope. Plan text, a
 passed check or a confirmed frame is not a grant.
 
@@ -193,16 +194,17 @@ Paseo entry behavior only through that shared procedure.
    responsibilities, operating burden, or maintenance—or no longer clearly
    serves the approved outcome—stop the affected work and return through Plan
    Review Stage 2 -> Change Update -> Plan Review.
-4. When a correction does not move the same problem forward, or you are unsure
-   of the diagnosis, stop and reassess before another attempt. State the
-   required result, what the attempts established, and the simplest faithful
-   in-scope alternative. Replacing a brittle test or fixture method is fine
-   when the replacement proves the same obligation; record it in `evidence.md`.
-   Keep valid earlier evidence and rerun only affected proof. If no in-scope
-   path remains, escalate that exact decision and continue independent work.
-   This is not independent review and launches no other agent. For proof work,
-   this is the testing standard's parent-relative reset; apply that rule rather
-   than a second one.
+4. When an attempt fails, apply the [recovery
+   standard](../../../.openspec-kit/standards/recovery.md). When a correction
+   does not move the problem forward, or you are unsure of the diagnosis,
+   reassess before another attempt. State the required result, what the
+   attempts established, and the simplest faithful in-scope alternative.
+   Replacing a brittle test or fixture method is fine when the replacement
+   proves the same obligation; record it in `evidence.md`. Keep valid earlier
+   evidence and rerun only affected proof. If no in-scope path remains,
+   escalate that exact decision and continue independent work. This is not
+   independent review and launches no other agent. For proof work, also apply
+   the testing standard's parent-relative reset.
 5. Use CLI-reported tracked tasks and progress, including every nested
    checkbox, rather than parsing a familiar top-level task file. Preserve
    schema-reported artifact and nested capability paths plus action context.

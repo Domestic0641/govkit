@@ -347,7 +347,11 @@ or stop.
 
 List foreseeable external effects and steps requiring another host or
 environment, with their purpose, targets, limits, safeguards and stop
-conditions. Propose bounded approval at Execute entry where appropriate;
+conditions. For runs that touch real systems, cost money or take a long time,
+add recovery terms under the [recovery
+standard](recovery.md#plan-recovery-permissively): what each run holds fixed,
+its retry allowance and its time limit. Propose bounded approval at Execute
+entry where appropriate;
 identify decisions that must wait. During execution, ask the owner before
 using available remote access. Planning grants no permission.
 

@@ -68,8 +68,11 @@ Identify the unresolved parent decision, evidence actually gained, whether the
 next correction directly approaches the decision-bearing action, whether a
 cheaper direct, sequential, diagnostic, or integration observation is now more
 faithful, and whether to continue, simplify, stop, split, or seek explicit
-promotion. These are semantic warning signals, never numeric quotas. Sunk
-effort supplies no authority to continue.
+promotion. Retries and escalation follow the [recovery standard](recovery.md).
+Moving past a setup failure can be recovery progress without yet producing
+decision-bearing evidence. This reset separately assesses whether cumulative
+proof work still advances the parent decision. Sunk effort supplies no authority
+to continue.
 
 Reuse broader evidence while its code basis, assumptions, and covered claims
 remain unchanged. Rerun it only for a named affected shared risk or an
@@ -327,45 +330,30 @@ came from.
 
 ### 5. Recover only within approved limits
 
-For an experiment, find every path that can try again after failure or
-invalidity. Apply this section even when the plan calls the path a repair,
-correction, rerun, replacement, continuation, redrive, or successor. A plan may
-instead make the failure terminal and allow no recovery.
+Experiment recovery follows the [recovery standard](recovery.md), including
+its default retry budget, its stops and its escalation report. This section
+adds the integrity rules a scored comparison needs. Apply them to every path
+that can try again after failure or invalidity, whatever the plan calls it:
+repair, correction, rerun, replacement, continuation, redrive, or successor. A
+plan may instead make a failure terminal and allow no recovery.
 
 Never repair or reinterpret a scored generation in place. A repair found
 before scoring creates a new setup identity and repeats every affected check.
-After scoring begins, another attempt must be a new generation.
+After scoring begins, another attempt must be a new generation with its own
+identity.
 
-The reviewed plan may allow no retry or a small number of technical retries. If
-it allows none, stop after a failed generation. Do not repair or send it again.
-If it allows a retry, the plan must pair each named failure with the one repair
-allowed for that failure. It must also state:
+The plan states what the comparison holds fixed: its claims, comparisons,
+measures, subjects, assignments, scoring rules, and permissions. It also states
+the number of successor generations allowed, the checks each repair repeats,
+and the total effort, time, privacy, safety, and other relevant limits. It may
+name expected failures and their repairs. A repair with a known cause that
+leaves every fixed item unchanged needs no advance pairing.
 
-- which technical failures qualify;
-- how many successor generations are allowed;
-- which repairs are permitted;
-- which checks each repair must repeat;
-- the total effort, time, privacy, safety, and other relevant limits;
-- which claims, comparisons, subjects, assignments, scoring rules,
-  permissions, and other decisions must stay unchanged; and
-- what ends the approval.
-
-A successor inside those limits receives a new identity and may proceed without
-another owner decision. Stop before another attempt if the repair reacts to an
-observed result, changes an approved decision or material risk, uses an
-undeclared failure or repair, or exceeds any limit. Continuing then requires a
-new owner decision and a reviewed plan.
-
-Lists of common response, formatting, measurement, or monitoring failures are
-examples only. They do not authorize a repair. Stop and ask for a new owner
-decision and reviewed plan when:
-
-- the cause is unknown;
-- the proposed repair is not the exact repair paired with that failure;
-- privacy, permission, or safety failed;
-- the experiment could affect systems or data outside its approved limits; or
-- the repair would change the claim, measure, comparison, permission, external
-  effect, or material risk.
+A successor inside those limits proceeds without another owner decision. Stop
+and ask for a new owner decision and reviewed plan when the repair reacts to an
+observed result, would change a fixed item or material risk, has an unknown
+cause, or exceeds any limit; when privacy, permission, or safety fails; or when
+the experiment could affect systems or data outside its approved limits.
 
 Never rescore or rewrite an earlier generation.
 
