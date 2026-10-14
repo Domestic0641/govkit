@@ -30,3 +30,18 @@ None of the corrections changes the owner-confirmed outcome, scope or exclusions
 ## Acceptance preview
 
 Automated Evidence 1–3 remain the acceptance labels; after correction, Evidence 2 moves to `tests/agent-action-runtime.test.mjs` and Evidence 3 becomes risk-scoped. Completion may claim deterministic recovery support, not demonstrated real-agent recovery. The optional live check stays outside the plan.
+
+## Correction return — Change Update `e5e89966`
+
+- **Authority:** owner approved applying F1–F4 ("ok approve.").
+- **Preflight:** coverage bounded to the F1–F4 correction surfaces; rigor Verification, context-integrated. Strict validation passes; `isPlanningComplete: true`; 13 tasks.
+- **Realization check:**
+  - F1: design Decision 2 and task 2.1 name the post-schema, pre-collector boundary; the requirement keeps earlier refusal codes, with an added scenario; Decision 4, its requirement and task 3.1 cover new targets.
+  - F2: Decision 1 and task 1.1 use bounded marker `lstat` checks and reserve `archive`; task 1.2 reuses cached `git.branch`; task 1.4 puts the presenter in `template.mjs`; a separate requirement separates observation failure from absence; tasks 4.1 and 4.2 cover the cases and the injected hint failure.
+  - F3: Decision 3 and task 2.2 use exactly the three-part template, with no owner-resolution sentence or identity-rule text.
+  - F4: tests in `tests/agent-action-runtime.test.mjs`; task 5.2 is risk-scoped; the failure table is regenerated from `command.failures`; the Documentation Plan names its audience and the inspection step.
+  - No superseded text remains (`confirm-frame-eval`, full-suite run, owner-resolution sentence, "stat only").
+- **Delta applicability:** five ADDED requirements, no same-title accepted counterparts; F1 preserves the accepted empty-input and new-target contracts.
+- **New defects:** none.
+
+**Stability:** stable. Planning grants no execution authority; Change Execute needs separate owner authority.
