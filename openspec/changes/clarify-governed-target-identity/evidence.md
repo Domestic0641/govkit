@@ -281,3 +281,82 @@ Checkpoint selection: the reviewed correction identity is relied upon and is
 preserved. This terminal record-only batch adds only `findings.md` and
 `evidence.md` in one local successor of `1c12ec74`, retaining the `execute:`
 prefix and message. No amendment, remote push or other lifecycle effect.
+
+## Human Acceptance and completion attempt
+
+The owner explicitly said “HAS pass and comlete” after stable Change Review.
+Human Acceptance for the complete reviewed delivery is passed at accepted
+checkpoint A = `6cc8c82df883d978f1503b7b058dc1445c9df6c7`, including the
+recorded live-use and reviewer-incident limits. Automated Evidence 1–3 retain
+their supported terminal results; CR-1 is resolved and CR-2 nonblocking.
+Acceptance does not certify unobserved live behavior or waive completion guards.
+
+Completion authority is qualified as `osgk-change-complete`. Fresh exact-version
+preflight uses OpenSpec 1.14.1; Doctor is healthy, Apply is 13/13 complete and
+strict validation passes. Git/Paseo placement matches the clean canonical
+change worktree. Repository policy remains balanced. A fresh fetch verified
+published integration target T = `122166e509a083ab893a90ca08bd490165fd283b`;
+the local primary main checkout matches it and is clean. The GitHub integration
+report is direct-eligible, merge-commit compatible, with no reported blocking
+rules; this report is not reused as authority for a later integration.
+
+T now includes `retain-qualified-frames-within-workflows`, which moves the
+canonical Submission owner to the agents-block template. This is the overlap
+anticipated by design Decision 5. Current delivery still uses its previously
+reviewed source owner, so reconciliation must precede safe completion. No
+roadmap or improvement paths are introduced by the current change lineage.
+The targeted incoming-reference search found no repository-owned dependency
+outside this active change directory. This observation grants no broad link
+or strategic mutation authority.
+
+### Archive rehearsal result — merge-conflict
+
+Command:
+`node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change clarify-governed-target-identity --target-ref 122166e509a083ab893a90ca08bd490165fd283b --json`
+
+The helper returned `status: merge-conflict` with these exact paths:
+
+- `.openspec-kit/docs/action-families/governance.confirm-frame/agent-journey.review.md`
+- `.openspec-kit/docs/generated/governance-actions.html`
+- `.openspec-kit/standards/governed-routing.md`
+- `openspec/specs/agent-action-runtime/spec.md`
+- `tests/agent-action-runtime.test.mjs`
+
+Its diagnostic reports content conflicts in each path while merging the
+rehearsed archive/spec tree into T. The rehearsed prospective tree identifier
+is `f8c1ca5e8e4a7c87109fd283a4cee9ce93630a3e`, a quarantined temporary result,
+not a durable source or recovery ref. The helper removes its temporary copy,
+index and objects; no actual archive was attempted.
+
+The selected change remains active. No accepted specification, delivery code,
+generated documentation, roadmap, integration target, remote ref or workspace
+was changed by this completion attempt. The only authorized durable effect is
+this acceptance/recovery evidence. Completion is blocked; passing acceptance
+and standalone validation do not convert the rehearsal failure into a pass.
+
+### Recovery and checkpoint
+
+Preserve A and all predecessor review/delivery commits. Record this failed
+completion attempt in one local `complete:` evidence-only recovery successor,
+message `complete: record acceptance and blocked archive rehearsal for clarify-governed-target-identity`.
+This is not an archived completion C or integration M. Its exact tip is reported
+by Git at return. The next completion journey must include this recovery
+ancestry or explicitly retain it as unfinished state.
+
+Required route: Change Execute incorporates the qualified current integration
+target before completion, reconciles design Decision 5's identity sentence and
+Continue fact with the new canonical owner, and regenerates documentation.
+It must resolve the named delivery/test/spec overlaps without dropping either
+accepted behavior, preserve historical roadmap content, and repeat affected
+proof. Change Review then assesses the changed-base result and requalifies
+acceptance, supplying a new accepted checkpoint A. Only then may Change Complete
+restart, freshly qualify T and rerun the rehearsal. Completion performs none of
+that implementation remediation itself and adds no merge to old A..C.
+
+Writing reconciliation: the completion evidence and owner handoff were
+rewritten to lead with the failed rehearsal and preserved state. Commands,
+commit identities, five conflict paths, explicit acceptance, source ownership,
+required route and uncertainty were retained. A shorter “archive blocked”
+candidate was rejected because it omits what remained unchanged and the
+changed-base prerequisite. No required check is waived and no mutation result
+is described as successful when it failed.
