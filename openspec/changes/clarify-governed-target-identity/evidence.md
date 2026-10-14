@@ -429,3 +429,35 @@ consumer relies on that provisional identity. Prefix/message remain
 `execute: reconcile clarify-governed-target-identity with main`. The frozen
 final commit/tree and exact paths are supplied to automatic Change Review;
 Execute makes no independent stability or acceptance decision.
+
+## Reconciliation Review and retained acceptance
+
+Automatic bounded / Verification Review inspected frozen delivery `8859918b`,
+tree `8eddf8825b15fb33c30cd41b33a4bdf12f2f3ae1`, against earlier accepted
+change behavior and incorporated main `122166e5`. Preflight is healthy; CLI
+Apply remains 13/13. The canonical source relocation is the reviewed Decision 5,
+not a protected-plan change. The complete source/test/generated diff retains
+both independently accepted behaviors and introduces no unrelated effect.
+
+All Automated Evidence 1–3 are supported within tested conditions on merged
+source. Runtime 98 plus fact/parser/documentation 12 gives 110 passes. The
+added runtime case is T's provenance-content regression, explaining the count
+increase. Both parent-symlink cases remain in the fact suite. Generated-source
+consistency and strict validation pass; accepted-spec and strategy/imported
+improvement trees equal T. The rehearsal is passed for T; completion must run
+its own fresh guard. Historical failed rehearsal and probe limits are retained.
+
+Review finds no blocking or new issue and preserves CR-1/CR-2 dispositions.
+The confirmed outcome is achieved without shifting system-owned work to the
+owner. Human Acceptance from “HAS pass and comlete” remains passed for the
+unchanged target behavior, output, required guidance and existing limits.
+No new acceptance is inferred. Exact completion authority is reused from that
+owner Direction after the now-authorized base reconciliation. The successor
+of the reviewed merge, containing only these Review records, is the new A;
+all earlier accepted and recovery checkpoints are ancestors and retained.
+
+Writing reconciliation for the Review addition and continuation handoff:
+chronological merge narration was shortened into scope, preserved behavior,
+proof and acceptance applicability. Commands, identifiers, classifications,
+evidence limits, authority and prerequisite rechecks were retained. No
+unresolved ambiguity or protected-meaning change is introduced.

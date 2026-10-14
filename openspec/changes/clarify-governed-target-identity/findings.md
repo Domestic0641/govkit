@@ -132,3 +132,49 @@ Terminal-record checkpoint: preserve reviewed correction `1c12ec74`; record
 this bounded review result and its evidence in one local linked successor using
 the existing `execute: clarify governed target identity` message. The successor
 changes records only and neither invalidates nor reopens delivery proof.
+
+## Changed-base reconciliation review
+
+Owner Direction “reconcile” authorized Execute's within-plan changed-base
+recovery after completion rehearsal failed. Delivery checkpoint
+`8859918b0b44dcb68738455aa1263b37303cdc19` merges recovery `d2ca9c2a`
+with published main `122166e5` and preserves all prior delivery/review evidence.
+Automatic Preflight classifies this return as bounded / Verification,
+context-integrated: source-owned effects are known, protected plan meaning is
+stable, and the overlap was already anticipated by design Decision 5.
+Imported main history is independently accepted baseline, not new target scope.
+
+Direct inspection confirms the exact identity sentence in the now-canonical
+agents-block template, its generated root copy, and both facts in Establish
+and Continue. T's continuation/provenance rules are retained. Generated
+conflicts were resolved through the canonical generator; the runtime test
+conflict retains both branches' complete regression cases. No production
+helper/fact/presenter/command line differs from the previously reviewed change.
+Accepted specs, roadmap and improvement trees equal T. Reconciliation of the
+spec conflict occurs by importing the current accepted base before archive,
+not by Execute writing new accepted requirements.
+
+Correctness and coherence are supported by 98 runtime tests and 12
+fact/parser/documentation tests passing on merged source, generation
+consistency, strict validation, direct tree comparisons and a passed archive
+rehearsal against exact T. CLI progress remains 13/13. No new defect, plan
+contradiction, omitted scenario or documentation ownership issue was found.
+CR-1 remains resolved and CR-2 nonblocking. The reviewer-incident and live-use
+limits remain unchanged. The five delta requirements still have no same-title
+accepted counterparts and remain archive-applicable.
+
+Stage 2 is stable. The owner’s explicit “HAS pass and comlete” accepted the
+reviewed target behavior with its limits. That behavior, observable recovery
+output and required guidance are unchanged; the source move was already part
+of the approved Decision 5. Human Acceptance is therefore preserved for the
+unchanged result, not inferred from tests or extended to new behavior. Owner
+Direction “reconcile” authorizes the base incorporation; prior completion
+Direction remains applicable. The terminal review-record successor supplies
+the new accepted checkpoint A for completion. There is no new acceptance
+label or invalidated human observation requiring another owner decision.
+
+Checkpoint route: preserve substantively reviewed `8859918b`; one local
+record-only successor retains `execute: reconcile clarify-governed-target-identity with main`.
+Only this findings addition and the corresponding evidence are included.
+Completion must freshly requalify target and policy and rerun rehearsal before
+its real archive; no completion operation is performed by Review.
