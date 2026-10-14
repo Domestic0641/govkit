@@ -174,8 +174,9 @@ The later approved execution correction preserves the outcome above while
 qualifying upstream `fdd14fab` for integration: strict projected-spec validation
 and per-round Plan Review rehearsal remain intact. Reference closure explicitly
 admits only the required historical older-updater note, not a live adapter route.
-H9 remains unqualified; no containment waiver, new probe permission or reduction
-in local Claude support is part of this correction. Windows host availability
+H9 remained unqualified under that correction. A later owner-approved H9
+correction adds a probe-only argument-recording wrapper and one fresh probe
+window; it grants no containment waiver or reduction in local Claude support. Windows host availability
 may unblock the already-approved checks, but does not expand their scope.
 
 ## Sequencing and overlap

@@ -311,3 +311,26 @@ No launch-window reset, model substitution, containment waiver or publication.
 Writing reconciliation covered the reorganized requirement/scenario and this
 review handoff: structure is shorter, normative conditions and exact checkpoints
 are preserved, and archive success is distinguished from delivery/acceptance.
+
+## H9 argument-observation correction (Stage 2)
+
+Execution showed the approved H9 methods cannot observe effective launch
+arguments: Pi overwrites its process arguments, `paseo inspect` omits them, and
+the daemon log records arguments only on failed launches. Root exec tracing
+needs a privilege effect outside the plan; restarting the daemon under a tracer
+would interrupt sessions. The owner approved the plan change ("approve the plan
+changes") with the recommended probe-only argument-recording wrapper.
+
+Disposition: accepted, in-change correction of task 1.1's observation method.
+Changed meaning: H9 argument proof comes from a wrapper that records the argv it
+receives and executes the real `pi` unchanged; flags, order and bridge entry
+must equal the dispatch profile, only the binary path differs; the profile is
+restored before the probe record is written; one fresh 30-minute H9 window
+within the remaining launches of the seven-launch cap. Preserved: all other H9
+pass conditions, bridge exception, containment-failure stop without retry,
+external-reviewer fallback, dispatch checks against the real binary, and no
+root tracing, daemon restart or other Paseo configuration change.
+Paths: design.md (frame note, H9 row, H9 recovery terms), tasks.md 1.1,
+proposal.md correction note, this record. No delta specification change; no
+skip_specs change. Return route: Change Update → Plan Review → Change Execute
+1.1 (H9 launch still needs owner execution approval).

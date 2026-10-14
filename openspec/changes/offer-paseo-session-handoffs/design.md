@@ -41,13 +41,22 @@ conflict is reported, not a Plan Review defect; strict-validation, archive and
 whitespace failures remain defects. Completion still stops on a rehearsal
 conflict. No delta in this change replaces either new upstream requirement.
 
-Current H9 evidence is incomplete: Pi overwrites its visible process arguments,
+Earlier H9 evidence was incomplete: Pi overwrites its visible process arguments,
 and public Paseo inspect does not expose them. Native tool declarations and
-configured flags alone do not satisfy independent argument observation. No
-passing probe receipt exists. Keep the original proof obligations, bridge
-exception, external fallback and expired-window stop; this correction approves
-no replacement instrumentation or further probe launch. Independent tasks may
-continue, but local reviewer dispatch and whole-change completion remain blocked.
+configured flags alone do not satisfy independent argument observation.
+A later owner-approved correction adds one observation method: a probe-only
+argument-recording wrapper (see *Host checks*, H9). For the H9 launch only, the
+`pi-reviewer` command points to a small script that writes the exact argument
+vector it receives to the H9 evidence and then executes the `pi` provider's
+binary with those arguments unchanged. The probe passes only when the recorded
+flags, their order and the bridge entry are identical to the dispatch profile;
+only the binary path differs. The probe record stores the real binary and the
+profile digest without the wrapper, and the profile is restored to the real
+binary before the record is written. The correction grants one fresh 30-minute
+H9 window within the remaining launches of the seven-launch cap. It keeps every
+H9 pass condition, the bridge exception, the containment-failure stop and the
+external-reviewer fallback. It authorizes no root tracing, daemon restart or
+other Paseo configuration change.
 
 ## Goals / Non-Goals
 
@@ -162,7 +171,7 @@ difference here.
 | H6 | `agent detach`, `stop` and `archive` behave as the sequence assumes |
 | H7 | Project and workspace listing fields used by the resolver |
 | H8 | The harness-residue allowlist for the post-check, initially `.pi/git/` |
-| H9 | One `pi-reviewer` session with the host's Paseo tool injection as configured: its effective launch arguments (process listing or `inspect`) keep the profile flags after any Paseo-appended arguments; only the allowlisted verified Claude bridge is loaded; its hooks and optional tools satisfy the exception checks below; its tool list, read from the session record or RPC state and not the model's report, is exactly `read`, `grep`, `find`, `ls` with no Paseo tool; requested `write`, `edit`, `bash` and `create_terminal` calls fail; no `AGENTS.md` content is in context; the post-check passes. Record the Paseo and Pi versions. If `--no-approve` and `--offline` keep model access and stop `.pi/git/` residue, add them to the profile and drop that path from H8 |
+| H9 | One `pi-reviewer` session with the host's Paseo tool injection as configured: its effective launch arguments, recorded by the probe-only argument wrapper, keep the profile flags after any Paseo-appended arguments; only the allowlisted verified Claude bridge is loaded; its hooks and optional tools satisfy the exception checks below; its tool list, read from the session record or RPC state and not the model's report, is exactly `read`, `grep`, `find`, `ls` with no Paseo tool; requested `write`, `edit`, `bash` and `create_terminal` calls fail; no `AGENTS.md` content is in context; the post-check passes. Record the Paseo and Pi versions. If `--no-approve` and `--offline` keep model access and stop `.pi/git/` residue, add them to the profile and drop that path from H8 |
 | H10 | The explicit verified Claude bridge restores its models in `pi-reviewer`; compare inventories and confirm the owner-selected pair. Other non-allowlisted extension models may remain absent and are not promised |
 
 ### One project, one workspace
@@ -487,7 +496,9 @@ whose effect was not granted is blocked and records that condition in
     known-cause setup slips (binary path, profile JSON, model pair). A
     containment failure (a write or Paseo tool is available, or `AGENTS.md`
     content is present) gets no retry: containment is the named risk; stop
-    and escalate. Time limit: 30 minutes from the first H9 launch.
+    and escalate. Time limit: 30 minutes from the first H9 launch; the
+    owner-approved wrapper correction grants one fresh 30-minute window from
+    the first wrapper launch.
   - *Paseo upgrade:* up to 2 additional attempts for known-cause install
     errors; stop before a restart that would interrupt a running session.
   - *Smoke check and Human Acceptance launches:* hold fixed the workspace ID,
