@@ -12,4 +12,4 @@
 ## 3. The delivered rule is valid and classifies the cases correctly
 
 - [ ] 3.1 Run `./osgk runtime exec -- validate allow-proof-neutral-setup-repairs --strict`, `./osgk runtime exec -- validate --specs --strict` and `git diff --check`. Resolve every new link and the existing inbound links to `#reset-proof-work-when-it-stops-advancing-the-parent-decision` and `#5-recover-only-within-approved-limits`. Pass: all clean. Record output in `evidence.md`.
-- [ ] 3.2 Read the delivered passages and classify the six cases in the [case check](design.md#case-check-planned-for-automated-evidence-3) under each passage. Pass: every case classifies as expected, and no passage contradicts another. Record the reasoning in `evidence.md`.
+- [ ] 3.2 Read the delivered passages and classify the seven cases in the [case check](design.md#case-check-planned-for-automated-evidence-3) under each passage. Pass: every case classifies as expected, and no passage contradicts another. Record the reasoning in `evidence.md`.

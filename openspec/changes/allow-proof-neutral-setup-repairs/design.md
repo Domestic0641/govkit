@@ -14,7 +14,8 @@ The planning standard's effects paragraph asks for "limits, safeguards and stop 
 
 - One shared recovery rule, owned by `workflow-rules.md`, that every workflow already loads.
 - Revise every surface that currently carries its own recovery logic so it links to the shared rule and keeps only local detail.
-- Permissive defaults: correct freely when the result is unchanged, and allow 2 retries for live or effectful runs, with lower or higher budgets by named risk or owner approval.
+- Permissive defaults: correct freely when the result is unchanged, and allow 2 retries for live, effectful or long-running runs, within run, spend and wall-clock limits, with lower or higher budgets by named risk or owner approval.
+- Fast loops first: confirm a correction with the fastest faithful check before repeating a slow, expensive or risky run.
 - A firm escalation trigger for loops that stop making progress.
 
 **Non-Goals:**
@@ -28,12 +29,13 @@ The planning standard's effects paragraph asks for "limits, safeguards and stop 
 
 1. **The rule lives in `workflow-rules.md`, after "Continue or stop".** Every workflow loads that file, and recovery is the detailed answer to "continue or stop". *Rejected:* a new standard file. It would need updates to the distribution list, the index and the documentation map, with no benefit.
 2. **The ceiling is numeric only where cost or effects are real.** Cheap local loops rely on the new-reason and no-progress rules. A number there would add paperwork without protecting anything. This keeps the reset section's original concern while replacing "never numeric quotas", which was the gap.
-3. **The default is 2 retries per live run.** A plan may go lower for a named risk, or higher when it is justified and the owner approves. That second option is the owner's amendment.
-4. **The no-progress trigger is concrete.** The agent escalates when the same failure returns after a correction aimed at it, or when two consecutive corrections leave the failure at the same point. A failure that moves further counts as progress.
-5. **Experiment recovery keeps only its integrity rules.** §5 is rewritten to defer to the shared rule. It keeps the every-path scope, no in-place repair, new identities, stated fixed decisions, limits, the result-chasing stop and "never rescore". It drops the one-repair pairing and the pairing stop. §3 ("record the exact apparatus…") is unchanged, because for a scored comparison the apparatus is what the proof holds fixed.
-6. **Execute keeps its reassessment content.** Step 4 now opens with the shared rule. The rest is its existing local detail: restate the result, replace brittle methods, keep evidence, launch no other agent. "Apply that rule rather than a second one" is replaced by "also apply the testing standard's parent-relative reset", because the reset now defers to the shared rule.
-7. **Plan Review's recovery requirements are merged.** "Every recovery path is prohibited or bounded…" is removed and folded into "Finite recovery plans are challenged in full…", which also gains the over-restriction check. *Limitation:* the requirement "Plan Review challenges experiment readiness without adding ceremony" still repeats three of the same scenarios. OpenSpec 1.14.1's strict validation rejects a modified requirement that drops scenarios, so that duplication remains.
-8. **The `AGENTS.md` block is left out**, as approved. Its "Continue safe authorized work…" bullet already links to `workflow-rules.md`.
+3. **The default is 2 retries per live run, bounded by wall-clock time as well as runs and spend.** A plan may go lower for a named risk, or higher when it is justified and the owner approves. That second option is the owner's amendment.
+4. **Fast loops come first.** "Prefer fast loops" says to use the slow run to confirm a fix, not to search for one. It applies to all work, and it generalizes the testing standard's existing "Work in short loops" bullet, which is unchanged and still holds for tests.
+5. **The no-progress trigger is concrete.** The agent escalates when the same failure returns after a correction aimed at it, or when two consecutive corrections leave the failure at the same point. A failure that moves further counts as progress.
+6. **Experiment recovery keeps only its integrity rules.** §5 is rewritten to defer to the shared rule. It keeps the every-path scope, no in-place repair, new identities, stated fixed decisions, limits, the result-chasing stop and "never rescore". It drops the one-repair pairing and the pairing stop. §3 ("record the exact apparatus…") is unchanged, because for a scored comparison the apparatus is what the proof holds fixed.
+7. **Execute keeps its reassessment content.** Step 4 now opens with the shared rule. The rest is its existing local detail: restate the result, replace brittle methods, keep evidence, launch no other agent. "Apply that rule rather than a second one" is replaced by "also apply the testing standard's parent-relative reset", because the reset now defers to the shared rule.
+8. **Plan Review's recovery requirements are merged.** "Every recovery path is prohibited or bounded…" is removed and folded into "Finite recovery plans are challenged in full…", which also gains the over-restriction check. *Limitation:* the requirement "Plan Review challenges experiment readiness without adding ceremony" still repeats three of the same scenarios. OpenSpec 1.14.1's strict validation rejects a modified requirement that drops scenarios, so that duplication remains.
+9. **The `AGENTS.md` block is left out**, as approved. Its "Continue safe authorized work…" bullet already links to `workflow-rules.md`.
 
 ## Exact edits
 
@@ -52,7 +54,7 @@ Each diff is against the merged base `55f36e6d`. Execute applies them byte for b
 +recovery](#recover-proportionately) requires escalation. Explain the concrete boundary and
  what is needed to proceed. Entry authority does not waive admission requirements.
 
-@@ -91,4 +92,66 @@ Use the [operations standard](operations-and-handoffs.md) for
+@@ -91,4 +92,78 @@ Use the [operations standard](operations-and-handoffs.md) for
  overlap, explicit-path checkpoints, durable records, and detailed handoffs.
 
 +## Recover proportionately
@@ -79,6 +81,14 @@ Each diff is against the merged base `55f36e6d`. Execute applies them byte for b
 +intermittent failure counts as a cause only when it is named and checked, such
 +as a service outage confirmed to have ended.
 +
++### Prefer fast loops
++
++Fix with the fastest faithful check available: a focused test, a dry run, or
++a local or smaller-scope run. Before repeating a slow, expensive or risky run,
++confirm the correction with such a check. Use the slow run to confirm a fix,
++not to search for one. A run that takes long or costs much to reach its first
++failure is a reason to build a faster check, not to retry it repeatedly.
++
 +### Stop when correction stops working
 +
 +Stop the affected work and escalate when:
@@ -89,14 +99,16 @@ Each diff is against the merged base `55f36e6d`. Execute applies them byte for b
 +A failure that moves further, such as setup passing and a later step failing,
 +is progress. Sunk effort is never a reason to continue.
 +
-+### Limit retries where cost or effects are real
++### Limit retries where cost, time or effects are real
 +
-+A live, paid, external or shared-system run has a retry budget of 2 per run by
-+default. A plan may set a lower budget for a named risk, such as a high cost
-+per run, an irreversible effect, a shared production system, or privacy or
-+safety exposure. It may set a higher budget when justified and approved by the
-+owner. Retries spend only the approved budget and never add runs, spend or
-+effects. Cheap local loops need no numeric budget; the other rules still apply.
++A live, paid, external, shared-system or long-running run has a retry budget of
++2 per run by default. Its limits cover wall-clock time as well as runs and
++spend. A plan may set a lower budget for a named risk, such as a high cost or
++long duration per run, an irreversible effect, a shared production system, or
++privacy or safety exposure. It may set a higher budget when justified and
++approved by the owner. Retries spend only the approved budget and never add
++runs, spend, effects or time. Cheap, fast local loops need no numeric budget;
++the other rules still apply.
 +
 +### Escalate anything else
 +
@@ -111,8 +123,10 @@ Each diff is against the merged base `55f36e6d`. Execute applies them byte for b
 +
 +### Plan recovery permissively
 +
-+When a plan grants live or effectful work, its recovery terms name what each
-+run holds fixed and its retry budget, and freeze nothing else. Set limits from
++When a plan grants live, effectful or long-running work, its recovery terms
++name what each run holds fixed, its retry budget and its time limit, and freeze
++nothing else. Where practical, plan a fast check that can catch setup
++problems before the slow run. Set limits from
 +real risk. Do not write terms that leave a reasonable attempt no way to recover
 +from an ordinary setup slip. Specialist methods, such as controlled
 +experiments, may add integrity rules but do not replace this rule.
@@ -210,10 +224,10 @@ Each diff is against the merged base `55f36e6d`. Execute applies them byte for b
  List foreseeable external effects and steps requiring another host or
  environment, with their purpose, targets, limits, safeguards and stop
 -conditions. Propose bounded approval at Execute entry where appropriate;
-+conditions. For live or effectful runs, add recovery terms under the shared
-+[proportionate recovery rule](workflow-rules.md#recover-proportionately): what
-+each run holds fixed and its retry budget. Propose bounded approval at Execute
-+entry where appropriate;
++conditions. For live, effectful or long-running runs, add recovery terms under
++the shared [proportionate recovery rule](workflow-rules.md#recover-proportionately):
++what each run holds fixed, its retry budget and its time limit. Propose bounded
++approval at Execute entry where appropriate;
  identify decisions that must wait. During execution, ask the owner before
  using available remote access. Planning grants no permission.
 ```
@@ -304,6 +318,7 @@ Each diff is against the merged base `55f36e6d`. Execute applies them byte for b
 | Correction rewords the prompt or edits the code under test | Yes | — | Escalate |
 | Retry after an unwelcome valid result | — | No cause | Escalate |
 | Same failure after two different corrections | — | — | Escalate before the budget is spent |
+| A 40-minute live run fails on a configuration error that a dry run can reproduce | No | Yes | Fix it and confirm with the dry run before repeating the live run, within its time limit |
 
 ## Accepted-spec reconciliation
 
@@ -314,7 +329,7 @@ Each diff is against the merged base `55f36e6d`. Execute applies them byte for b
 - `change-execution`: modifies "Stalled methods…" (links to the shared rule and adds the no-progress scenario) and "bounded effect envelope" (adds recovery terms). "Execute supervises Apply pauses" stays compatible: ordinary defects are still fixed and the work continues.
 - `change-initiation`: modifies "Plans name anticipated effects…". "Material proof machinery passes a conditional planning gate" and "Experiment plans explain how trustworthy evidence will be produced" stay compatible.
 - `experiment-readiness`: modifies "Every repair creates a new checked generation". It now follows the shared default budget and needs no advance pairing for a fixed-preserving repair with a known cause. "Unknown cause" replaces "undeclared failure or repair" as the stop. Every other requirement, including the terminal states and "never rescore", stays compatible.
-- `plan-review`: merges the two recovery requirements and adds the over-restriction check. "Plan Review challenges experiment readiness without adding ceremony" is unchanged, apart from the duplication noted in Decision 7.
+- `plan-review`: merges the two recovery requirements and adds the over-restriction check. "Plan Review challenges experiment readiness without adding ceremony" is unchanged, apart from the duplication noted in Decision 8.
 - `change-review` and `research-and-decisions`: their links to the reset anchor still resolve, and their meaning is compatible.
 
 ## Risks / Trade-offs

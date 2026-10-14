@@ -12,7 +12,8 @@ Recovery during execution is too rigid in one place and too open in another.
   - Correct freely when the cause is known and the result is unchanged.
   - Give each retry a new, specific reason.
   - Escalate when the same failure returns, or when two corrections leave it at the same point.
-  - Live or effectful runs get a default of 2 retries per run. A plan may lower this for a named risk, or raise it when it is justified and approved by the owner.
+  - Prefer fast, iterative checks; confirm a correction quickly before repeating a slow, expensive or risky run.
+  - Live, effectful or long-running runs get a default of 2 retries per run, within run, spend and wall-clock limits. A plan may lower this for a named risk, or raise it when it is justified and approved by the owner.
   - Escalate anything that changes the result, and report usefully when doing so.
   - Plans set permissive, risk-based recovery terms.
 - Revise the existing rules in place to link to it:
@@ -65,6 +66,7 @@ None.
   - make loops stop when corrections are not working;
   - apply the rule to tests and to any other obstacle or error in execution;
   - use a single shared rule that the other surfaces link to.
+  - consider wall-clock time in retry limits, and prioritize fast, quick iterative fixes over expensive, long, risky loops (amendment after the first replan).
 
   The owner approved the consolidated meaning with one amendment: "a given change plan may include authorization for more than 2 retries where it is justified and approved." The owner excluded the `AGENTS.md` block by approving the recommendation that left it out. Planning confirmation grants no implementation authority.
 - **Base:** branch `change/allow-proof-neutral-setup-repairs`. The first plan commit `17cbbc67` was on `f823d683`. The merge `55f36e6d` brought in `origin/main` at `122166e5` at the owner's direction.
@@ -86,7 +88,7 @@ Task group 3. The following all pass:
 
 Every new link resolves to its heading anchor. Existing inbound links to `#reset-proof-work-when-it-stops-advancing-the-parent-decision` and `#5-recover-only-within-approved-limits` still resolve, including those from `research-and-decisions.md` and the Change Review skill.
 
-### Automated Evidence 3: Read-through against six cases
+### Automated Evidence 3: Read-through against seven cases
 
 Task group 3. Read the delivered rule and each linking passage. Record in `evidence.md` how each of these cases is classified:
 
@@ -96,11 +98,12 @@ Task group 3. Read the delivered rule and each linking passage. Record in `evide
 4. A correction rewords the session prompt or edits the code under test to get past a failure. Must escalate.
 5. A retry after an unwelcome but technically valid result. Must escalate.
 6. The same failure returns after two different corrections. Must escalate before the budget is spent.
+7. A 40-minute live run fails on a configuration error that a dry run can reproduce. Must be fixed and confirmed with the fast check before the live run repeats.
 
 Pass: every case classifies as required under every edited passage, and no passage contradicts another.
 
 ### Human Acceptance 1: The rule is clear and solves the observed problem
 
-The owner reads the delivered passages and the classification record. The owner judges whether the rule lets ordinary corrections proceed, makes loops escalate, and keeps changes to the result with the owner. Only the owner supplies this acceptance.
+The owner reads the delivered passages and the classification record. The owner judges whether the rule lets ordinary corrections proceed, favors fast loops, makes loops escalate, and keeps changes to the result with the owner. Only the owner supplies this acceptance.
 
 No fixture, paid session or new automated test is planned. The change is wording only, and static reading answers the question faithfully, so no Proof Method Gate is needed.

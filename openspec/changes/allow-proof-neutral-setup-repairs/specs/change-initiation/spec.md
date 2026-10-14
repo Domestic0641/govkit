@@ -4,9 +4,9 @@
 Change Initiate SHALL list foreseeable external effects, such as downloads,
 paid model calls, private data access or publication, and any step that must
 run on another host or environment, with purpose, targets, limits, safeguards
-and stop conditions. For live or effectful runs it SHALL add recovery terms
-under the shared proportionate recovery rule, naming what each run holds fixed
-and its retry budget and freezing nothing else. It SHALL distinguish effects suitable for bounded approval
+and stop conditions. For live, effectful or long-running runs it SHALL add recovery terms
+under the shared proportionate recovery rule, naming what each run holds fixed,
+its retry budget and its time limit, and freezing nothing else. It SHALL distinguish effects suitable for bounded approval
 at Execute entry from consequential decisions requiring later approval.
 Planning SHALL NOT grant permission for them.
 
