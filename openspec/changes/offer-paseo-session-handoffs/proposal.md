@@ -15,11 +15,12 @@ Today's manual handoff remains for when the owner declines or anything fails.
   new Paseo session when the owner has approved it; otherwise it returns
   today's manual, copyable handoff. Approval comes from one of these sources:
   - **the owner asks for a session:** any explicit request to start or open a
-    new session for identified work. The agent acts on it without asking again;
+    new session for identified change-lifecycle work. The agent acts on it
+    without asking again;
   - **Change Initiate:** the owner's approval of the confirmed planning meaning
     also approves creating the branch and workspace and moving the Initiate
     work into a new session there;
-  - **isolated review:** the reviewer-route rules (below);
+  - **isolated review:** the owner's local-or-external choice (below);
   - **otherwise:** the owner's yes to one launch offer, for example "start
     execution in a new session?" after a stable plan.
   A no, silence or no answer gives the manual handoff.
@@ -27,12 +28,13 @@ Today's manual handoff remains for when the owner declines or anything fails.
   names another. The owner may name a model and reasoning level from Pi's model
   list: an OpenAI subscription, Claude through the Pi Claude bridge, or,
   rarely, DeepSeek through OpenRouter. OSGK never picks or substitutes a model
-  or reasoning level. When asking, the agent may recommend one model
-  and reasoning level based on the task's cognitive demand; your choice decides.
+  or reasoning level. When asking, the agent recommends one model
+  and reasoning level with a short reason based on the task's cognitive demand
+  and lists other options; only the owner's choice is used.
 - **One small, harness-neutral session-handoff helper,** a script beside
   `paseo-workspace.mjs` (not an `./osgk` action). Its operations are `start` (a
-  new session in the resolved workspace, with a packet), `send`, `wait`,
-  `collect` and `detach`. It has two implementations:
+  new session in the resolved workspace, with a packet), `wait`, `collect`,
+  `end` and `detach`. It has two implementations:
   - **manual:** today's copyable handoff. It is also the fallback on any
     refusal or failure.
   - **paseo:** drives the public Paseo CLI. It starts a new session in the
@@ -51,17 +53,19 @@ Today's manual handoff remains for when the owner declines or anything fails.
 - **Covered transitions:**
   1. **Change Initiate:** after the existing workspace helper verifies the
      workspace, the Initiate continuation is launched there.
-  2. **Isolated Plan and Change Review:** a Paseo reviewer session in the change
-     workspace is now the **default** isolated route on a supported host.
-     Review asks the owner for the model and reasoning level, unless the plan or
-     current direction already supplies them. The owner accepted that this route
-     guarantees a **fresh context**, not tool isolation. The session receives
-     only the frozen packet, may load project instructions and tools, and is
-     labeled accordingly. A wider post-check confirms the repository is
-     unchanged. The Pi `osgk_isolated_review` route remains available when the
-     owner chooses it.
-  3. **Other lifecycle handoffs and agent-to-agent packets,** for example Plan
-     Review → Execute.
+  2. **Isolated Plan and Change Review:** Review Preflight decides whether
+     Stage 1 is isolated, as today. When it is, the agent asks one question:
+     local reviewer (recommending one model and reasoning level, with other
+     options) or external reviewer. A local reviewer always runs as a new
+     **contained** Paseo session on the `pi-reviewer` profile: a per-host Paseo
+     custom provider that runs Pi with read-only tools only, no extensions,
+     skills, MCP, web or project instructions. OSGK checks the profile before
+     each dispatch but never edits Paseo settings. A wider post-check confirms
+     the repository is unchanged. If the local reviewer is unavailable, the
+     review goes to the external reviewer.
+  3. **Other change-lifecycle handoffs into the change workspace,** for
+     example Plan Review → Execute. Roadmap Develop and Improvement Capture
+     handoffs stay manual.
 - **Authority.** The approval source is recorded in the sent packet and is
   authentic owner direction for that one handoff (its target, entry and quoted
   direction), exactly as a pasted continuation is today. The receiving session
@@ -70,6 +74,11 @@ Today's manual handoff remains for when the owner declines or anything fails.
   doesn't match where it runs. The approval is never reused.
 - **Platform.** Linux with a local Paseo host only. Elsewhere, and on any
   helper refusal, the agent returns the manual handoff.
+- **BREAKING: remove the Pi isolated-review adapter.** The `osgk_isolated_review`
+  tool, its protocol file, compatibility checks and tests are removed; the OSGK
+  Pi extension keeps delivering Governance context. The owner does not use the
+  adapter and wants one local reviewer mechanism. Its accepted requirements in
+  `governed-review` and `openspec-runtime-integration` are removed.
 - **BREAKING (contract relaxation):** these accepted rules gain one exception
   for the owner-approved launch; all other prohibitions remain:
   - `governed-work`: provisioning may not launch a provider, choose a model or
@@ -78,15 +87,16 @@ Today's manual handoff remains for when the owner declines or anything fails.
   - `change-initiation`: no automatic provider launch; the destination is
     started by the owner; the producing session's whole response is the
     continuation;
-  - `governed-review`: no launch of agent CLIs or unregistered adapters, and
-    strict containment (the Paseo route is fresh-context only);
+  - `governed-review`: fresh-context review requires a manually opened
+    session (an owner-requested launch is now allowed and presides);
   - `plan-review`, `change-review`, `change-execution`, `change-completion`,
     `change-update`: "owner-started destination" and no provider or
     replacement-agent launch.
 
 **Out of scope:** remote Paseo hosts (agentless remote command execution belongs
 to the `enable-agentless-windows-command-execution-via-paseo` direction), Windows
-launch, Paseo MCP agent tools, launching without an owner approval source,
+launch, Paseo MCP agent tools, roadmap and improvement launches, contained
+profiles for other workers, launching without an owner approval source,
 schedulers, registries, monitoring loops, persistent session state, and
 delegated execution (`persistent-delegated-change-execute-sessions`).
 
@@ -107,10 +117,13 @@ None.
   session in the verified workspace. The producing session still ends after the
   handoff, and reports the launch instead of returning the whole-response
   continuation when the launch delivered it.
-- `governed-review`: new requirements make the fresh-context Paseo reviewer the
-  default isolated route, with owner-chosen Pi models, a wider post-check and
-  manual fallback. The containment and "no agent CLIs" requirements gain the
-  matching exception.
+- `governed-review`: new requirements add the local-or-external question, the
+  contained `pi-reviewer` profile, a wider post-check and the external
+  fallback; the profile, failure and future-harness requirements are rewritten
+  for it; the four Pi adapter requirements are removed; owner-requested review
+  sessions are allowed.
+- `openspec-runtime-integration`: the three Pi isolated-review requirements are
+  removed; the web-research scenario names the `pi-reviewer` profile.
 - `plan-review`, `change-review`, `change-execution`, `change-completion`,
   `change-update`: the destination may be the owner-approved launched session;
   the provider-launch prohibition gains that single exception.
@@ -152,8 +165,10 @@ Related improvement packets inspected; all remain advisory and none is adopted:
 `improvements/bugs/reuse-qualified-initiate-workspace`,
 `improvements/features/persistent-delegated-change-execute-sessions`,
 `improvements/bugs/require-owner-approval-for-fresh-context-review`. The review
-route stays aligned with the last of these: the owner still selects the
-reviewer model and reasoning before any Paseo reviewer starts.
+route partly diverges from the last of these by owner decision: that packet
+asks that neither route be a default. Here the owner chooses local or external
+before any isolated review, with no default between them, but the workflow,
+not the owner, chooses the local mechanism.
 
 ## Planning provenance
 
@@ -169,7 +184,7 @@ roadmap drift; and work from the latest Paseo version. In a later Change Update
 session is enough; approving the Initiate meaning also approves the launch;
 isolated review opens a Paseo reviewer session after asking for model and
 reasoning; and models come from Pi (OpenAI subscription, Claude through the Pi
-Claude bridge, occasionally DeepSeek through OpenRouter). The owner then added that the agent may recommend a model based on the task's cognitive demand. These approvals cover
+Claude bridge, occasionally DeepSeek through OpenRouter). The owner then added that the agent may recommend a model based on the task's cognitive demand. In Plan Review Round 2 the owner approved: launches cover change-lifecycle handoffs only; Preflight decides isolation and the owner chooses only local or external, with a recommended model and options for local; the local reviewer runs on a contained `pi-reviewer` Paseo profile; an unavailable local reviewer goes to the external reviewer; the Pi isolated-review adapter is removed in this change ("I just want you to remove it"); and two read-only Windows checks. These approvals cover
 planning only. They grant no implementation, publication or Plan Review
 stability.
 
@@ -190,5 +205,12 @@ stability.
   `osgk-change-initiate`, `osgk-plan-review`, `osgk-change-review`,
   `osgk-change-execute`, `osgk-change-complete` and `osgk-change-update`
   skills.
-- Unchanged: the Pi isolated-review adapter and the native (non-Paseo) routes.
+- Removed: the `osgk_isolated_review` tool in `.openspec-kit/pi/package/extensions/index.ts`,
+  `.openspec-kit/config/pi-isolated-review-protocol.json`, adapter parts of
+  `pi-compatibility-preflight.mjs` and `pi-bundled-source.mjs`, release-bundle
+  and test-inventory entries, and `tests/pi-isolated-review.test.mjs`; adapter
+  guidance in the Pi package README and `docs/testing.md`.
+- Host: the owner installs the `pi-reviewer` Paseo profile; one read-only
+  extension check on each Windows host.
+- Unchanged: the native (non-Paseo) routes and Governance context delivery.
 - Dependency: the Paseo CLI on Linux, used only with an owner approval source.

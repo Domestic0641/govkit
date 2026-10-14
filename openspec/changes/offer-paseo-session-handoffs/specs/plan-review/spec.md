@@ -8,7 +8,7 @@ The destination session, started by the owner or by an owner-approved session-ha
 - **THEN** a Paseo-bound eligible source uses the shared transfer-and-stop route before generic mutation placement, while native or ineligible placement stops and reports the exact contradiction
 
 ### Requirement: Plan Review creates no reviewer branch or replacement agent
-Plan Review SHALL NOT create a reviewer branch or durable reviewer workspace, duplicate the canonical workspace, automatically attach an occupied foreign checkout, launch a provider or replacement agent except through an owner-approved session-handoff launch or the Paseo reviewer route, or accept command-specific cwd as session placement.
+Plan Review SHALL NOT create a reviewer branch or durable reviewer workspace, duplicate the canonical workspace, automatically attach an occupied foreign checkout, launch a provider or replacement agent except through an owner-approved session-handoff launch or the local `pi-reviewer` route defined by `governed-review`, or accept command-specific cwd as session placement.
 
 #### Scenario: Automatic isolated Stage 1 is selected
 - **WHEN** Preflight selects internal isolated Stage 1 and the sanctioned harness mechanism can consume the exact frozen contained packet
@@ -19,5 +19,5 @@ Plan Review SHALL NOT create a reviewer branch or durable reviewer workspace, du
 - **THEN** a Paseo-bound eligible source uses the shared transfer-and-stop route before generic mutation placement, while native or ineligible placement stops and reports the exact contradiction
 
 #### Scenario: Owner approves launching the Plan Review destination
-- **WHEN** a Paseo-bound Plan Review transfer, the Paseo reviewer route, or the stable-plan handoff to Change Execute is a covered handoff and the owner has approved the launch
+- **WHEN** a Paseo-bound Plan Review transfer or the stable-plan handoff to Change Execute is a covered handoff and the owner has approved the launch
 - **THEN** the session-handoff helper starts one new session in the exact canonical workspace with the complete packet, Plan Review performs no write on the launched session's behalf, and the launched session performs the same placement checks before any mutation

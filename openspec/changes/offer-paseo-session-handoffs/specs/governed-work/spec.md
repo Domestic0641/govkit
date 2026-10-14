@@ -1,22 +1,26 @@
 ## ADDED Requirements
 
 ### Requirement: Covered lifecycle handoffs launch a Paseo session only with owner approval
-At a covered lifecycle handoff the operating agent SHALL launch a new Paseo session when the owner has approved that launch, and otherwise SHALL return the existing manual copyable handoff. Covered handoffs SHALL be the Paseo-hosted Change Initiate continuation, the Paseo reviewer route defined by `governed-review`, and other governed lifecycle handoffs or agent-to-agent packets whose receiver starts in a fresh session, such as Plan Review to Change Execute.
+At a covered handoff the operating agent SHALL launch a new Paseo session when the owner has approved that launch, and otherwise SHALL return the existing manual copyable handoff. Covered handoffs SHALL be change-lifecycle handoffs into the change workspace whose receiver starts fresh: the Change Initiate continuation and handoffs between Plan Review, Change Execute, Change Review, Change Update and Change Complete. Roadmap Develop and Improvement Capture handoffs SHALL remain manual.
+
+#### Scenario: Owner asks for a roadmap session
+- **WHEN** the owner asks the agent to start a session for roadmap or improvement work
+- **THEN** the agent returns the existing manual handoff and launches nothing
 
 #### Scenario: Owner declines the launch
 - **WHEN** the agent offers a Paseo session at a covered handoff and the owner answers no
 - **THEN** the owner receives the unchanged manual copyable handoff and no Paseo command runs
 
 ### Requirement: Launch approval comes from a named owner source
-Launch approval SHALL come from the owner's explicit request to start a new session for identified work, acted on without a further confirmation question; for Change Initiate, the owner's approval of the confirmed planning meaning, which also approves provisioning the workspace and launching the continuation there; for isolated review, the `governed-review` reviewer-route rules; or otherwise the owner's yes to one launch offer. A no, silence or no answer SHALL produce the manual handoff.
+Launch approval SHALL come from one owner source: an explicit request to start a new session for identified change-lifecycle work; for Change Initiate, approval of the confirmed planning meaning; for isolated review, the local-or-external choice under `governed-review`; or a yes to one launch offer. A no, silence or no answer SHALL produce the manual handoff.
 
 #### Scenario: Owner asks for a new session
-- **WHEN** the owner asks the agent to start or open a new session for identified governed work on a supported Linux local host
+- **WHEN** the owner asks the agent to start or open a new session for identified change-lifecycle work on a supported Linux local host
 - **THEN** the agent launches it through the helper without asking a further confirmation question, records the request as the approval source, and returns the session identity
 
 #### Scenario: Approved Initiate meaning launches the continuation
 - **WHEN** the owner approves the confirmed planning meaning in Change Initiate and provisioning verifies the canonical workspace
-- **THEN** the producing session launches the Initiate continuation into that workspace without a separate launch question and terminates
+- **THEN** that approval also covers provisioning, and the producing session launches the Initiate continuation into that workspace without a separate launch question and terminates
 
 ### Requirement: A review request alone is not a launch request
 An owner request for independent review that does not ask for a session to be started SHALL NOT count as a launch request. Plan Review's and Change Review's direct-entry fresh-session instruction SHALL still apply to it.
@@ -26,18 +30,18 @@ An owner request for independent review that does not ask for a session to be st
 - **THEN** the review returns its existing direct-entry fresh-session instruction and launches nothing
 
 ### Requirement: Launches use the Pi provider with owner-chosen models
-Launches SHALL use the Paseo `pi` provider unless the owner names another installed Paseo provider. The owner MAY name a model and reasoning level from those the selected provider reports; for Pi these are the owner's configured Pi providers, such as an OpenAI subscription, Claude through the Pi Claude bridge, or OpenRouter.
+Lifecycle launches SHALL use the Paseo `pi` provider unless the owner names another installed Paseo provider, and SHALL never use the `pi-reviewer` profile. The owner MAY name a model and reasoning level from those the selected provider reports; for Pi these are the owner's configured Pi providers, such as an OpenAI subscription, Claude through the Pi Claude bridge, or OpenRouter.
 
 #### Scenario: Owner approves with a named model
 - **WHEN** the owner approves a launch and names a Pi model and reasoning level on a supported Linux local host
 - **THEN** the helper starts one detached session in the exact workspace on the `pi` provider with that pair, sends the packet from a file, records the approval and requested pair in the packet, and returns the session identity
 
 ### Requirement: OSGK never chooses the model or reasoning level
-OSGK SHALL NOT choose, default or substitute a model or reasoning level; it MAY recommend one pair, with a short reason based on the task's cognitive demand, which applies only if the owner selects it. Without an owner-named pair a lifecycle launch SHALL use the provider's configured default and record the requested pair as unspecified. For an isolated review launch the pair SHALL be selected under the `stage-1-reviewer` selection rules, and the provider default SHALL NOT apply.
+OSGK SHALL NOT choose, default or substitute a model or reasoning level; when it asks, it SHALL recommend one pair with a short reason, which applies only if the owner selects it. Without an owner-named pair a lifecycle launch SHALL use the provider's configured default. A local isolated reviewer's pair SHALL come from the `governed-review` rules, never the provider default.
 
 #### Scenario: Agent recommends a pair
 - **WHEN** the agent asks the owner for a model and reasoning level
-- **THEN** it may recommend one pair with a short reason, and dispatches only the pair the owner selects
+- **THEN** it recommends one pair with a short reason and lists other options, and dispatches only the pair the owner selects
 
 #### Scenario: Lifecycle launch without a named pair
 - **WHEN** the owner approves a lifecycle launch without naming a model or reasoning level
@@ -58,7 +62,7 @@ A launched session SHALL still run its own placement verification, Governance es
 - **THEN** the session does not use the approval and asks the owner
 
 ### Requirement: One harness-neutral session-handoff helper performs launches
-Launches SHALL go through the single supported session-handoff helper named in `harness-workspaces.md`. It SHALL be harness-neutral, with the operations start (a new session in the resolved workspace, then delivery of a packet), send, wait, collect and detach. Its manual implementation SHALL be the copyable handoff.
+Launches SHALL go through the single supported session-handoff helper named in `harness-workspaces.md`. It SHALL be harness-neutral, with the operations start (a new session in the resolved workspace, then delivery of a packet), wait, collect, end and detach. Its manual implementation SHALL be the copyable handoff.
 
 #### Scenario: Manual implementation returns the handoff
 - **WHEN** the helper runs with its manual implementation

@@ -31,3 +31,29 @@
 - The added complexity (the resolver, the wider post-check, the holding-prompt start) each answers a named finding.
 
 **Correction route:** Change Update, then a return to Plan Review Preflight. The next round's coverage is bounded to the corrected surfaces.
+
+## Round 2 — baseline `7110d7d2`
+
+- **Entry:** Plan Review Preflight after Change Update. Coverage: bounded to corrected surfaces. Rigor: Focused, isolated Stage 1.
+- **Route:** the owner directed an external-style review. Stage 1 was performed in the presiding session and returned as an External Governed Work Packet by manual return. **It is not independent**: the same session and model wrote the plan.
+- **Stage 1 checks:** all 25 MODIFIED blocks matched the accepted text apart from the launch exception; no ADDED name collided; strict validation passed; `origin/main` at `64429a01` changed only unrelated `change-initiation` requirements.
+
+### Stage 2 dispositions (approved by the owner)
+
+| Item | Disposition | Where applied |
+| --- | --- | --- |
+| F1: *Fresh-context review requires a manually opened session* forbids the launch | Accepted | MODIFIED `governed-review` delta: an owner-requested session may be launched and presides; task 4.3 |
+| F2: Paseo reviewer contradicts containment scenarios | Accepted; resolved by the contained profile | `governed-review` delta: one contained mechanism, no uncontained exceptions |
+| F3: covered handoffs too wide | Accepted | `governed-work` delta: change-lifecycle handoffs only; roadmap and improvement handoffs stay manual; proposal, design, task 3.4 |
+| F4: plan field Codex-only; "aligned" claim | Accepted | plan field records `local` + pair or `external` (task 4.3, design); proposal states the partial divergence |
+| F5: H1–H8 undefined | Accepted | design *Host checks* H1–H10 (H2 corrected: Pi has no modes); task 1.1 |
+| F6: recommendation rule and operation list | Accepted | tasks 3.4, 4.3, Documentation Plan; helper operations start, wait, collect, end, detach |
+| Packet line telling a Paseo reviewer to skip Governance setup | Rejected as superseded | the profile disables context files |
+| Task-group names act as gates | Accepted | groups renamed "Plan base is current" and "Whole change passes" |
+| Owner addition: contained `pi-reviewer` profile | Accepted ("Ok I agree"), isolated review only; other worker profiles are a later possibility | `governed-review` ADDED requirements; design *Contained reviewer profile*; tasks 1.1, 4.1, 4.3 |
+| D1: route question | Owner: Preflight decides isolation; the owner chooses only local or external; local gets a recommended model and options; the workflow chooses the local mechanism | `governed-review` ADDED requirement; design; task 4.3 |
+| Owner addition: remove the Pi adapter ("I just want you to remove it") | Accepted, in this change; an unavailable local reviewer goes to the external reviewer | REMOVED deltas in `governed-review` (4) and `openspec-runtime-integration` (3); task group 5; Windows checks (task 5.3) approved in the plan |
+
+**Minimum-sufficiency after correction:** the outcome grows by the owner's adapter removal and the contained profile; it shrinks by dropping roadmap and improvement launches, the `send` operation, plan mode and the uncontained reviewer label. One local reviewer mechanism remains.
+
+**Correction route:** Change Update, then Plan Review Preflight. Coverage is effectively new for the reviewer route and the adapter removal, so isolated review applies.

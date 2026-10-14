@@ -46,7 +46,7 @@ The destination session, started by the owner or by an owner-approved session-ha
 - **THEN** a Paseo-bound eligible source uses the shared transfer-and-stop route before generic mutation placement, while native or ineligible placement stops and reports the exact contradiction without launching another agent unless the owner has approved a session-handoff launch for that transfer
 
 ### Requirement: Change Review creates no reviewer branch or replacement agent
-Review SHALL NOT create a reviewer branch, automatically attach an occupied foreign checkout, launch a provider or replacement agent except through an owner-approved session-handoff launch or the Paseo reviewer route, silently move the change, or accept command-specific cwd as session placement.
+Review SHALL NOT create a reviewer branch, automatically attach an occupied foreign checkout, launch a provider or replacement agent except through an owner-approved session-handoff launch or the local `pi-reviewer` route defined by `governed-review`, silently move the change, or accept command-specific cwd as session placement.
 
 #### Scenario: Independent delivery review is isolated
 - **WHEN** Preflight selects internal isolated Stage 1 and the sanctioned harness mechanism consumes the exact frozen contained packet
@@ -57,5 +57,5 @@ Review SHALL NOT create a reviewer branch, automatically attach an occupied fore
 - **THEN** a Paseo-bound eligible source uses the shared transfer-and-stop route before generic mutation placement, while native or ineligible placement stops and reports the exact contradiction without launching another agent unless the owner has approved a session-handoff launch for that transfer
 
 #### Scenario: Owner approves launching the Change Review destination
-- **WHEN** a Paseo-bound Change Review transfer or the Paseo reviewer route is a covered handoff and the owner has approved the launch
+- **WHEN** a Paseo-bound Change Review transfer is a covered handoff and the owner has approved the launch
 - **THEN** the session-handoff helper starts one new session in the exact canonical workspace with the complete packet, Review performs no write on the launched session's behalf, and the launched session performs the same placement checks before any mutation
