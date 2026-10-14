@@ -48,7 +48,7 @@ remain project-owned.
 
 This repository also tracks OpenSpec-generated integration in
 `.agents/skills/openspec-*/`. Those workflows are generated from exact
-`@fission-ai/openspec@1.8.0`, are outside the distributable payload, and are
+`@fission-ai/openspec@1.14.1`, are outside the distributable payload, and are
 distinct from the Kit-owned `.agents/skills/osgk-*/` workflows. Read the
 [OpenSpec integration guide](.openspec-kit/docs/openspec-integration.md) before
 maintaining them.

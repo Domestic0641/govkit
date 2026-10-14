@@ -6,10 +6,10 @@ import process from 'node:process';
 import { createHash } from 'node:crypto';
 import { parseReadableYaml } from './yaml.mjs';
 import { nativeContext } from './session.mjs';
-import { targetCatalog } from './targets.mjs';
+import { targetCatalog, selectedTargetEvidence } from './targets.mjs';
 import { observeProduction } from '../governance-qualification/suppliers.mjs';
 
-function git(root, args) { return execFileSync('git', ['-C', root, ...args], { encoding: 'utf8' }).trim(); }
+function git(root, args) { return execFileSync('git', ['-C', root, ...args], { encoding: 'utf8' }).replace(/\r?\n$/u, ''); }
 function gitLines(root, args) { return execFileSync('git', ['-C', root, ...args], { encoding: 'utf8' }).replace(/\r?\n$/u, '').split(/\r?\n/u).filter(Boolean); }
 function object(value) { return value !== null && typeof value === 'object' && !Array.isArray(value); }
 function text(value) { return typeof value === 'string' && value.length > 0; }
@@ -22,6 +22,7 @@ const validators = {
     'git.changes': (value) => Array.isArray(value) && value.every((line) => typeof line === 'string' && line.length >= 3),
     'runtime.pi-paseo': (value) => object(value) && ['supported','unsupported'].includes(value.status) && ['sessionId','toolCallId'].every((key) => value[key] === null || text(value[key])),
     'session.binding': (value) => object(value) && text(value.repository) && text(value.worktree) && ['sessionId','toolCallId'].every((key) => value[key] === null || text(value[key])),
+    'target.selected': (value) => object(value) && ['roadmap','improvement','change'].includes(value.kind) && text(value.identity) && typeof value.existing === 'boolean' && typeof value.archived === 'boolean' && value.localOnly === true && (value.defaultBranch === null || text(value.defaultBranch)) && ['active','archives'].every(key => Array.isArray(value[key]) && value[key].every(row => object(row) && text(row.source) && text(row.path) && text(row.worktreeRoot) && (row.observedBranch === null || text(row.observedBranch)) && /^[a-f0-9]{64}$/u.test(row.markerSha256))),
     'target.catalog': (value) => object(value) && value.schema === 'osgk-target-catalog/v1'
       && Array.isArray(value.candidates) && value.candidates.every(item => object(item)
         && ['roadmap', 'improvement', 'change'].includes(item.kind) && text(item.identity)
@@ -61,7 +62,8 @@ const provenanceContracts = {
   'git.changes': ['git status --porcelain=v1 --untracked-files=all', 'Dirt requires semantic attribution; presence alone proves no authority.'],
   'runtime.pi-paseo': ['project-trusted pinned Pi bash context and separately observed Paseo identity', 'Native identity permits correlation only; no support or authority is inferred from environment IDs.'],
   'session.binding': ['repository, worktree and qualified native Pi session/call metadata', 'A matching binding permits lookup, not inheritance or authority.'],
-  'target.catalog': ['current checkout, registered local worktrees and local/already-fetched Git branch target inventory', 'Candidate identities and placement are evidence, not owner meaning or workflow readiness.'],
+  'target.selected': ['named kind/identity markers and archives in present qualified same-repository worktrees', 'Local evidence only; unseen archives remain unknown and receiving workflow admission is separate.'],
+  'target.catalog': ['current checkout and present qualified same-repository registered worktree target inventory', 'Candidate identities and placement are evidence, not owner meaning or workflow readiness.'],
   'openspec.runtime': ['OpenSpec compatibility preflight', 'Runtime identity does not establish plan quality.'],
   'openspec.health': ['OpenSpec Doctor', 'Health does not establish readiness.'],
   'openspec.schema': ['OpenSpec schema diagnostics', 'Schema identity does not establish plan quality.'],
@@ -102,6 +104,7 @@ export const factRegistry = new Map([
   entry('git.changes','git','array of Git porcelain-v1 status lines','every-confirmation','blocker','always','base'),
   entry('runtime.pi-paseo','environment','qualified Pi adapter status and nullable native session/call identities','every-confirmation','unsupported','always','base'),
   entry('session.binding','caller','repository/worktree and nullable native Pi session/call object','every-confirmation','blocker','always','base'),
+  entry('target.selected','git','named local target sources and default-branch placement','invocation','blocker','always','base'),
   entry('target.catalog','git','compact governed target and placement inventory','invocation','blocker','always','base'),
   entry('openspec.runtime','osgk-preflight','structured OpenSpec version and compatibility status','invocation','unknown','openspec-target','target'),
   entry('openspec.health','osgk-preflight','structured Doctor health status','invocation','blocker','openspec-target','target'),
@@ -161,7 +164,7 @@ export async function collectRegisteredFacts({ definitions, ids, context = {}, r
     };
   }));
 }
-const baseFactIds = new Set(['repository.identity','worktree.identity','git.branch','git.head','git.changes','runtime.pi-paseo','session.binding','target.catalog']);
+const baseFactIds = new Set(['repository.identity','worktree.identity','git.branch','git.head','git.changes','runtime.pi-paseo','session.binding','target.catalog','target.selected']);
 const targetFactIds = new Set(['openspec.runtime','openspec.health','openspec.schema','change.identity','plan.artifacts','plan.progress']);
 
 async function collectBaseSources(root, env, collectors, ids, context = {}) {
@@ -191,6 +194,7 @@ async function collectBaseSources(root, env, collectors, ids, context = {}) {
     if (id === 'git.changes') { const headValue = await head(); supplied[id] = [await collect(id, () => gitLines(root, ['status','--porcelain=v1','--untracked-files=all'])), { worktree: root, head: headValue }]; }
     if (id === 'runtime.pi-paseo') supplied[id] = [runtime, { worktree: root }];
     if (id === 'session.binding') { const repositoryValue = await repository(); const worktreeValue = await worktree(); supplied[id] = [{ repository: repositoryValue, worktree: worktreeValue, sessionId, toolCallId }, { repository: repositoryValue, worktree: worktreeValue }]; }
+    if (id === 'target.selected') supplied[id] = [await collect(id, () => selectedTargetEvidence(root, context.selectedTarget)), { repository: await repository(), worktree: await worktree(), target: context.selectedTarget }];
     if (id === 'target.catalog') supplied[id] = [await collect(id, () => targetCatalog(root)), { repository: await repository(), worktree: await worktree() }];
   }
   return supplied;
@@ -234,7 +238,7 @@ export function factExecutionTrace(definition) {
 
 export function createObservationContext(root, options={}) {
   const facts=new Map(),sourceCache=new Map(),rechecks=[];
-  const collect=ids=>collectSelectedFacts({root,...options,ids,context:{sourceCache,native:options.native}});
+  const collect=ids=>collectSelectedFacts({root,...options,ids,context:{sourceCache,native:options.native,selectedTarget:options.selectedTarget}});
   return {
     get:id=>facts.get(id),
     values:()=>[...facts.values()],
@@ -245,7 +249,7 @@ export function createObservationContext(root, options={}) {
       return ids.map(id=>facts.get(id));
     },
     async recheck(ids,reason) {
-      const current=await collectSelectedFacts({root,...options,ids,context:{sourceCache:new Map(),native:options.native}});
+      const current=await collectSelectedFacts({root,...options,ids,context:{sourceCache:new Map(),native:options.native,selectedTarget:options.selectedTarget}});
       const hash=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
       const comparisons=current.map(after=>{const before=facts.get(after.definition);return {definition:after.definition,reason,before:hash(before?.value),after:hash(after.value),beforeObservedAt:before?.observedAt,afterObservedAt:after.observedAt};});
       rechecks.push(...comparisons);

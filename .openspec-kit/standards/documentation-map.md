@@ -96,6 +96,7 @@ installed it:
 | Shared command/action framework and source-engineering reference | `.openspec-kit/docs/agent-action-runtime.md` |
 | Authored working-mode confirmation, Pi session-history integration and bounded recovery guide | `.openspec-kit/docs/governance-confirmation.md` |
 | Agent rules for modes, frame meaning, entry selection and clarification | `.openspec-kit/standards/governed-routing.md` |
+| Shared new-target duplicate observation procedure and Git/record handoffs | `.openspec-kit/standards/operations-and-handoffs.md` |
 
 A project using the kit leaves those kit-owned files unchanged. Project-owned
 skills may share `.agents/skills/`. The documentation standard owns the

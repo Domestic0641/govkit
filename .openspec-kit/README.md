@@ -13,7 +13,7 @@ OSGK supports roadmap planning, individual project changes, improvement capture 
 The Kit uses Git and OpenSpec to maintain project records and governed changes.
 
 **For project installation:**
-- Git, Node.js 20 or newer, GitHub CLI 2.99 or newer, a compatible `tar` utility, and OpenSpec 1.8.0.
+- Git, Node.js 20 or newer, GitHub CLI 2.99 or newer, a compatible `tar` utility, and the project-selected OpenSpec runtime (1.14.1 in this source; older kits retain their accepted 1.8.0 route).
 - A Git repository with a committed baseline and an identifiable GitHub remote.
 
 **For automatic Governance guidance in Pi:**

@@ -46,7 +46,7 @@ Verified incoming compatibility metadata/descriptors select the exact external g
 
 A genuinely blank OpenSpec target may receive separately authorized root-only init in the owned inactive worktree after incoming qualification. Full target preflight must then precede tool generation and final successful admission precede state/commit. Ambiguous, partial, pointer-backed or unhealthy roots cannot use that exception; existing roots require pre-generation admission. The canonical runtime journey owns the exact sequence and unchanged ordinary checks.
 
-Generation uses incoming selected tools and the tracked custom skills-only profile with isolated XDG_CONFIG_HOME/CODEX_HOME, not the operator's global profile. Unchanged integration inputs preserve generated content. See the [canonical runtime journey](../.openspec-kit/docs/openspec-integration.md#shared-runtime-preparation-and-invocation) for setup, support boundaries and safe recovery. This source selects shared 1.8.0; older contracts retain global 1.8.0. Candidate presence does not authorize activation.
+Generation uses incoming selected tools and the tracked custom skills-only profile with isolated XDG_CONFIG_HOME/CODEX_HOME, not the operator's global profile. Unchanged integration inputs preserve generated content. See the [canonical runtime journey](../.openspec-kit/docs/openspec-integration.md#shared-runtime-preparation-and-invocation) for setup, support boundaries and safe recovery. This source selects shared 1.14.1; older contracts retain their accepted shared or global 1.8.0 route. Candidate presence does not authorize activation.
 
 ## Proposed change and acceptance
 

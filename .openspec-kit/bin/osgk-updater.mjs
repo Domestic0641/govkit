@@ -357,7 +357,7 @@ function commitPreparedWorktree(worktree, manifest, message) {
   return { commit, changedPaths: staged };
 }
 
-export async function prepareUpgrade({ targetRoot, bundleRoot, manifest, bundleSha256, manifestSha256, runIntegration, validateRuntime, branchName }) {
+export async function prepareUpgrade({ targetRoot, bundleRoot, manifest, bundleSha256, manifestSha256, runIntegration, validateRuntime, validateSpecs, branchName }) {
   targetRoot = await realpath(targetRoot);
   const base = git(targetRoot, ['rev-parse', 'HEAD']).stdout.trim();
   const compatibilityCatalog = [];
@@ -394,6 +394,10 @@ export async function prepareUpgrade({ targetRoot, bundleRoot, manifest, bundleS
   await rm(worktree, { recursive: true });
   try {
     git(targetRoot, ['worktree', 'add', '-b', branch, worktree, base], { code: 'worktree-create-failed' });
+    if (validateSpecs) {
+      const installed = JSON.parse(git(targetRoot, ['show', `${base}:.openspec-kit/config/openspec-compatibility.json`], { code: 'installed-runtime-contract-missing-at-base' }).stdout);
+      await validateSpecs(worktree, installed.requiredOpenSpecVersion);
+    }
     const applied = await applyTransformation({ targetRoot: worktree, bundleRoot, oldState: recognition.state, manifest, bundleSha256, manifestSha256, runIntegration, validateRuntime });
     const { commit, changedPaths } = commitPreparedWorktree(worktree, manifest, `chore: upgrade OpenSpec Governance Kit to ${manifest.release.tag}`);
     return { status: 'prepared', release: manifest.release.tag, base, branch, worktree, commit, changedPaths, topology, operation: applied.operation };
@@ -604,9 +608,34 @@ export function piCompatibilityRoot(operation, targetRoot) {
   return operation.status === 'already-current' ? targetRoot : operation.worktree ?? targetRoot;
 }
 
+// Incoming package is already qualified by runUpgradeCli; never select the old target runtime.
+export function validateUpgradeSpecs(worktree, installedVersion, incomingRuntime, execute = runRuntime) {
+  if (!incomingRuntime || installedVersion === incomingRuntime.version) return;
+  const details = {
+    installedVersion, requiredVersion: incomingRuntime.version,
+    remediation: { action: 'Prepare the failing accepted specs in a separate governed change on the target, then rerun the upgrade. The updater never edits target specifications.' }
+  };
+  let result, report;
+  try {
+    result = execute(incomingRuntime, ['validate', '--specs', '--strict', '--json'], { cwd: worktree, env: containedGitEnv() });
+    report = JSON.parse(result.stdout);
+  } catch { throw coded('incoming-spec-validation-unreadable', details); }
+  const items = report?.items;
+  const totals = report?.summary?.totals;
+  if (result.error || result.signal || ![0, 1].includes(result.status) || !Array.isArray(items) ||
+      items.some(item => !item || typeof item.id !== 'string' || !item.id || item.type !== 'spec' || typeof item.valid !== 'boolean' || !Array.isArray(item.issues) || item.issues.some(issue => !issue || typeof issue.level !== 'string' || typeof issue.path !== 'string' || typeof issue.message !== 'string')) ||
+      !totals || totals.items !== items.length || totals.passed !== items.filter(item => item.valid).length || totals.failed !== items.filter(item => !item.valid).length ||
+      result.status !== (totals.failed ? 1 : 0)) {
+    throw coded('incoming-spec-validation-unreadable', details);
+  }
+  const failingSpecs = items.filter(item => !item.valid).map(({ id, issues }) => ({ id, issues }));
+  if (failingSpecs.length) throw coded('incoming-spec-validation-failed', { ...details, failingSpecs });
+}
+
 export async function runUpgradeCli({ targetRoot, action = 'upgrade', prepareOnly = false, publish = false, interaction, candidate, inspectPi = inspectPiCompatibility } = {}) {
   const acquired = candidate ? await acquireCandidate(candidate) : await acquireRelease();
   let retainAcquired = false;
+  let incomingRuntime;
   try {
     // Qualify incoming generation before target creation or isolated payload writes.
     const runtimeEntry = acquired.manifest.managedFiles.find(entry => entry.path === '.openspec-kit/config/openspec-compatibility.json');
@@ -619,7 +648,7 @@ export async function runUpgradeCli({ targetRoot, action = 'upgrade', prepareOnl
     const incomingRoot = resolve(acquired.bundleRoot, runtimeEntry.source, '../../..');
     const metadata = runtimeMetadata(incomingRoot);
     if (metadata) {
-      try { preparedRuntime(metadata); }
+      try { incomingRuntime = preparedRuntime(metadata); }
       catch (error) {
         retainAcquired = true;
         throw coded('incoming-runtime-unavailable', {
@@ -661,7 +690,7 @@ export async function runUpgradeCli({ targetRoot, action = 'upgrade', prepareOnl
         targetRoot = await realpath(targetRoot);
       }
     }
-    const prepared = action === 'install' ? await prepareInstall({ targetRoot, ...acquired, runIntegration: runOpenSpecIntegration, validateRuntime: validatePreparedRuntime }) : await prepareUpgrade({ targetRoot, ...acquired, runIntegration: runOpenSpecIntegration, validateRuntime: validatePreparedRuntime });
+    const prepared = action === 'install' ? await prepareInstall({ targetRoot, ...acquired, runIntegration: runOpenSpecIntegration, validateRuntime: validatePreparedRuntime }) : await prepareUpgrade({ targetRoot, ...acquired, runIntegration: runOpenSpecIntegration, validateRuntime: validatePreparedRuntime, validateSpecs: incomingRuntime ? (worktree, installedVersion) => validateUpgradeSpecs(worktree, installedVersion, incomingRuntime) : undefined });
     if (prepared.status === 'already-current') return attachPiCompatibility(prepared, { targetRoot: piCompatibilityRoot(prepared, targetRoot), inspect: inspectPi });
     const compatibilityRoot = piCompatibilityRoot(prepared, targetRoot);
     if (prepareOnly || !prepared.topology || (!publish && !interaction?.isTTY)) return attachPiCompatibility(prepared, { targetRoot: compatibilityRoot, inspect: inspectPi });
@@ -704,6 +733,7 @@ export function updaterFailureResult(error) {
     paths: error.paths, drift: error.drift, branch: error.branch, worktree: error.worktree,
     remoteCommit: error.remoteCommit, stderr: error.stderr,
     ...(error.code === 'incoming-runtime-unavailable' ? { runtimeCode: error.cause, remediation: error.remediation } : {}),
+    ...(error.code?.startsWith('incoming-spec-validation-') ? { installedVersion: error.installedVersion, requiredVersion: error.requiredVersion, failingSpecs: error.failingSpecs, remediation: error.remediation } : {}),
     ...(error.code === 'incoming-preflight-failed' ? { preflight: error.preflight } : {}),
     ...(error.code === 'incoming-legacy-runtime-unavailable' ? { executable: error.executable, version: error.version, requiredVersion: error.requiredVersion, runtimeStatus: error.runtimeStatus, remediation: error.remediation } : {}),
   };
