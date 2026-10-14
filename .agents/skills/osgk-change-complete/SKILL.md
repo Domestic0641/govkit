@@ -172,12 +172,13 @@ with these exact values:
    `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change <name> --target-ref <T> --json`
    Use the qualified integration target **T**. The helper copies only the
    selected change with the other OpenSpec inputs, runs the same pinned archive,
-   and checks the rehearsed specs with `git diff --check` against `HEAD` and
-   the rehearsed tree with `git merge-tree` against **T**. Its temporary copy,
+   validates the rehearsed specs with `validate --specs --strict`, checks them
+   with `git diff --check` against `HEAD`, and checks the rehearsed tree with
+   `git merge-tree` against **T**. Its temporary copy,
    index and Git objects stay outside the repository and are removed afterward.
    Record the exact result in the active `evidence.md`. Proceed only on `passed`.
-   On `archive-blocked`, `archive-warning`, `whitespace-failed`, `merge-conflict`
-   or `setup-failed`, stop before the real archive; leave the change active and
+   On `archive-blocked`, `archive-warning`, `specs-invalid`, `whitespace-failed`,
+   `merge-conflict` or `setup-failed`, stop before the real archive; leave the change active and
    write only its evidence result. Report the returned paths and detail.
    Route a plan or spec defect to Change Update. For a conflict with **T**, use
    the changed-base scenario of **Completion rechecks current facts immediately
