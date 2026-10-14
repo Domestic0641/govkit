@@ -6,15 +6,14 @@ The source evidence is in the adopted [bug packet](../../../improvements/archive
 
 ## What Changes
 
-- Change Complete runs a **practice archive** before the real one. It uses a minimal temporary copy holding the accepted specs, the one change folder and the OpenSpec config, and it runs the same pinned OpenSpec 1.14.1 archive command there.
+- Change Complete runs a **practice archive** before the real one. It uses a temporary copy of `openspec/` that leaves out every other change, and it runs the same pinned OpenSpec 1.14.1 archive command there.
 - Every check that could fail after an archive now runs on the practice result, before the real archive:
-  - strict validation;
-  - whitespace (`git diff --check` semantics);
-  - the merge check against the current default branch, using the specs as they will look after sync.
-- A failed check stops completion **before** any real mutation, while the change is still active. The ordinary active-change routes then handle the fix.
-- After the practice run passes, Change Complete archives for real and verifies that the synced specs match the practice result byte for byte. A mismatch stops completion before the link rewrites, checkpoint or integration.
-- A small kit helper runs the practice archive and the comparison. It lets the procedure and its tests use one deterministic implementation.
-- A regression test protects against extra blank lines at the end of synced specs. OpenSpec 1.14.1 does not produce them today.
+  - a blocked archive or an archive with warnings;
+  - whitespace, using real `git diff --check` against `HEAD`;
+  - the merge with the qualified integration target **T**, using the specs as they will look after sync.
+- The before-archive half of the incoming-link and executable-dependency step moves ahead of the practice run.
+- A failed check stops completion **before** the real archive, while the change is still active. The ordinary active-change routes then handle the fix.
+- A small kit helper runs the practice archive and the checks, so the procedure and its tests share one deterministic implementation. It writes nothing to the real repository.
 
 **Not changing:** archived targets stay refused for every entry, including Change Complete. Nothing reruns or undoes an archive, and nothing changes the A/C/T/M integration lineage, the OpenSpec version or any roadmap.
 
@@ -26,12 +25,13 @@ None.
 
 ### Modified Capabilities
 
-- `change-completion`: two ADDED requirements. The first requires the practice archive and its checks to pass before the real archive. The second requires the real archive to match the practice result before any later completion effect.
+- `change-completion`: one ADDED requirement. It requires the practice archive and its checks to pass before the real archive.
 
 ## Impact
 
-- `.agents/skills/osgk-change-complete/SKILL.md`: the procedure is reordered, and the practice-run and comparison steps are added.
-- New `.openspec-kit/bin/openspec-archive-rehearsal.mjs` and its test `tests/openspec-archive-rehearsal.test.mjs`. The helper is added to `.openspec-kit/distribution.txt` if that file enumerates kit binaries.
+- `.agents/skills/osgk-change-complete/SKILL.md`: the procedure is reordered, and the practice-run step is added.
+- New `.openspec-kit/bin/openspec-archive-rehearsal.mjs` and its test `tests/openspec-archive-rehearsal.test.mjs`. The helper is distributed automatically because `.openspec-kit/distribution.txt` includes `.openspec-kit/`.
+- `scripts/test-inventory.mjs` and `docs/testing.md`: the new test is registered.
 - `openspec/specs/change-completion/spec.md`: changes through the delta when this change is completed.
 - Unchanged: `.openspec-kit/lib/agent-action-runtime/targets.mjs` and Governance admission.
 
@@ -43,6 +43,7 @@ On 2026-10-14 the owner:
 - asked whether Change Complete could be reordered so that the archive happens only after the checks, and whether the whitespace bug was included;
 - accepted the practice-archive design after a cost explanation (seconds of machine time, a minimal copy and no extra prompts);
 - replied "Approve".
+- on 2026-10-14, after Plan Review Stage 2, approved the corrections recorded in `plan-review.md`, including removing the comparison after the real archive and the regression and race tests.
 
 This planning authority does not authorize implementation.
 
@@ -50,38 +51,31 @@ This planning authority does not authorize implementation.
 
 - *Admit archived targets for Change Complete and add recovery steps.* This was the packet's recommendation and the first preview. It was replaced because it weakens archive protection, while reordering avoids the stranded state altogether.
 - *Archive for real, check, and `git restore` on failure.* Rejected because it means undoing an archive.
-- *Merge `main` into the change branch before archiving.* Not adopted. Running the merge check on the practice tree finds the same conflicts without adding a commit to A..C.
+- *Merge **T** into the change branch before archiving.* Not adopted. Running the merge check on the practice tree finds the same conflicts without adding a commit to A..C.
+- *Compare the real archive with the practice result afterwards.* Removed in Plan Review: a mismatch found then would still strand the change.
 
 **Overlap:** `offer-paseo-session-handoffs` modifies a different `change-completion` requirement, and `retain-qualified-frames-within-workflows` edits `governed-work`. Neither touches the archive order. Whichever change integrates later may need an additive spec merge.
 
 ## Evidence and Acceptance Plan
 
-### Automated Evidence 1: Practice archive catches failures before mutation
+### Automated Evidence 1: Practice archive catches failures before the real archive
 
-`tests/openspec-archive-rehearsal.test.mjs` builds small local repositories and runs the pinned runtime. It shows that:
+`tests/openspec-archive-rehearsal.test.mjs` (tasks 2.1–2.4) builds small local repositories and runs the pinned runtime. It shows that:
 
-- a clean change passes;
-- a delta that conflicts with a newer default-branch spec is reported as a merge conflict;
-- synced specs that end in extra blank lines are reported as a whitespace failure;
-- a strict-validation failure is reported.
+- a clean change passes and leaves the real specs, change folder, refs, index and object set unchanged;
+- a delta that conflicts with a newer **T** is reported as `merge-conflict`;
+- a spec ending in an extra blank line is reported as `whitespace-failed`;
+- a scenario-loss delta is reported as `archive-blocked`, and a changed-Purpose delta as `archive-warning`.
 
 In every failing case, the real repository's specs and the active change folder stay byte-identical.
 
-### Automated Evidence 2: Real archive matches the practice run
+### Automated Evidence 2: Existing suites and validation
 
-The same test archives for real after a passing practice run and confirms that the comparison passes. Next, it edits one synced spec and confirms the comparison reports that exact file. Finally, it moves the default branch after the practice run and confirms that the merge recheck before integration reports the conflict.
-
-### Automated Evidence 3: Whitespace regression on 1.14.1
-
-A delta whose spec ends in extra blank lines archives through 1.14.1 without leaving extra blank lines at the end of the accepted spec. This matches the 2026-10-14 probe. If a future runtime changes this behavior, this test fails and Automated Evidence 1 still stops completion.
-
-### Automated Evidence 4: Existing suites and validation
-
-`node --test tests/` passes, and `openspec validate --strict` passes for this change and for every accepted spec. Archived-target refusal is unchanged: the existing Governance target tests pass without being edited.
+`node --test tests/` passes, and `openspec validate --strict` passes for this change and for every accepted spec. Archived-target refusal is unchanged: the existing Governance target tests pass without being edited, and `targets.mjs` is unchanged from the trusted base.
 
 ### Human Acceptance 1
 
-The owner reads the reordered Change Complete procedure and confirms that every failing check now happens before the real archive, and that the remaining race (`main` moving after the archive) is disclosed with its stop.
+The owner reads the reordered Change Complete procedure and confirms that every failing check now happens before the real archive, and that the remaining race (**T** moving after the archive) is disclosed with its stop.
 
 ### Proof Method Gate
 
@@ -89,7 +83,7 @@ The smallest faithful method is local fixture tests against the pinned runtime. 
 
 ## Documentation Plan
 
-- **`.agents/skills/osgk-change-complete/SKILL.md` (executor):** reorder the procedure steps as `design.md` describes. Add the practice-run step before archive step 5 and the comparison after verification step 6. Keep every existing guard.
-- **The helper's `--help` text (executor and maintainer):** usage, outputs and exit codes.
-- **`docs/testing.md` (maintainer):** add one line naming the new test only if the guide lists test groups by purpose.
+- **`.agents/skills/osgk-change-complete/SKILL.md` (executor):** reorder the procedure steps as `design.md` Decision 2 describes. Add the practice-run step before the archive step and move step 9's before-archive half ahead of it. Keep every existing guard.
+- **The helper's `--help` text (executor and maintainer):** usage, statuses and exit codes.
+- **`docs/testing.md` (maintainer):** add the `openspec-archive-rehearsal` group row given in task 4.1.
 - No other durable documentation changes.
