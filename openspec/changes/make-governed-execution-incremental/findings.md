@@ -91,3 +91,19 @@ Create one `update: correct fixture source qualification and placement` commit
 with only design, task-2.1 correction and this incoming finding record. Stage
 only the task-2.1 hunk, not group-1 progress. Uncommitted Execute delivery is
 explicitly outside the reviewed plan snapshot. Return to Plan Review.
+
+## Plan Review correction verification
+
+Automatic return from Update `464c86d6`, against reviewed base `8e479274`.
+Coverage bounded / Verification: only fixture source/topology, task 2.1 and
+this record changed. E1–E6, delta requirements, model, two sessions, retry
+conditions, claim and human acceptance are unchanged. Context-integrated
+verification; no reviewer dispatch. Checked actual canonical source guard and
+Operations' non-primary placement contract. Strict validation passed.
+
+One newly introduced link defect: renaming the A1 heading left task 2's link
+pointing at the old heading. Accepted exact local link correction under the
+existing approval; no protected meaning changes. Preserve `464c86d6` after
+this substantive assessment and create a linked Update correction successor
+containing only the link fix and this qualified review record. Execute-owned
+skill, group-1 checkbox progress and evidence remain excluded.
