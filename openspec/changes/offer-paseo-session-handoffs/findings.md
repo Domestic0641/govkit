@@ -225,3 +225,51 @@ H9 substitute; unqualified local-review delivery remains pending. Preserve
 historical test/smoke evidence, invalidating only its use as proof of the newly
 integrated tree. Return to Plan Review, then existing Execute for independent
 work if stable; do not claim completed delivery or acceptance.
+
+## Plan Review — approved base/reference correction return
+
+Automatic return from Change Update; immutable run base e6297ae5 and reviewed
+plan checkpoint e08b3f7f. Coverage is bounded, rigor Focused, Stage 1 is
+context-integrated: only the base integration task and contradictory historical
+reference check change. No containment, provider/model choice, extension scope,
+launch permission, delta operation or outcome changes. Earlier substantive plan
+review remains relied upon, not repeated. Current target, registered worktree,
+branch, complete schema artifacts and exact correction paths were verified.
+
+Stage 1 independently checked the actual task/proposal/design edits against
+origin/main fdd14fab and the exact matching reference lines. Both upstream
+rehearsal requirements survive: neither is a modified/removed delta target.
+The reference exception is line-bounded to the mandated migration note, not the
+whole documentation file. Minimum sufficient correction is the updated base
+task plus narrow historical exception; a blanket docs exclusion or new reference
+scanner/test framework is unnecessary. No roadmap change or separate outcome.
+
+The per-round practice archive returned merge-conflict in
+`.agents/skills/osgk-plan-review/SKILL.md`, matching the known integration overlap.
+Under the newly accepted upstream Plan Review requirement this is reported,
+not a plan defect or stability block. It is not an archive pass. Task 0.1 names
+both texts to preserve and task 6.1 requires the integrated-tree rerun. Real
+archive/completion remains blocked until its own successful rehearsal.
+
+Stage 2 accepts the two implemented corrections. H9 remains an operational
+qualification blocker, not a newly authorized or silently redesigned probe.
+No substitute launch-argument proof was established; no passing receipt is
+claimed. Local dispatch and completed delivery remain ineligible. Independent
+implementation may resume under the existing Execute authority and task-level
+preconditions. Windows checks retain the existing two-host staging-only scope;
+new host availability does not prove execution or change settings permissions.
+
+Evidence preview: helper/manual, resolver, lifecycle/refusal, snapshot and adapter
+removal evidence is preserved for e9d75e38, not projected onto the unmerged base.
+H1–H8/H10 host observations are historical; H9 remains incomplete. Reviewer
+qualification/dispatch and Windows evidence remain pending. All eight automated
+evidence groups in design are still required, with reviewer evidence unproved.
+Human Acceptance 1–4 are all pending, including a real contained local review;
+none is inferred from smoke, plan stability or the owner approval.
+
+Verdict: the bounded base/reference correction is stable for independent Execute
+work, not proof of reviewer containment or completed delivery. Existing exact
+Execute-after-stable-review authority applies. No publication or acceptance.
+Writing reconciliation: simplified the handoff to distinguish correction stability,
+operational blockers and archive completion; hashes, conditions and limitations
+remain. No new protected meaning was introduced during review.
