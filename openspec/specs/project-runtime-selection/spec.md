@@ -2,9 +2,16 @@
 
 ## Purpose
 Select one qualified external OpenSpec package generation for each project's accepted pin and reuse it safely across worktrees without ordinary invocation downloads.
+
 ## Requirements
+
 ### Requirement: Project pin selects one exact shared generation
-Native Pi Bash SHALL select from each invocation PWD. Direct runtime exec/suppliers SHALL use a qualified explicit target when offered, otherwise intended project cwd; preflight --root SHALL use the qualified inspected target for runtime and structured probes while independently qualifying caller placement. Updater package selection SHALL use verified incoming metadata with isolated target execution context. Unsafe/conflicting identity SHALL refuse. Supported shared-runtime callers SHALL read the authoritative project or incoming contract's requiredOpenSpecVersion and a qualified descriptor identifying its package/dependency generation. They SHALL resolve the same actual package outside checkouts across matching fresh/reused worktrees, preserving cwd, exit status, output and cancellation. Numeric version alone SHALL NOT admit an unqualified dependency generation.
+Native Pi Bash SHALL select from each invocation PWD. Direct runtime
+exec/suppliers SHALL use a qualified explicit target when offered, otherwise
+intended project cwd; preflight --root SHALL use the qualified inspected
+target for runtime and structured probes while independently qualifying caller
+placement. Updater package selection SHALL use verified incoming metadata with
+isolated target execution context. Unsafe/conflicting identity SHALL refuse.
 
 #### Scenario: Worktrees reuse a generation
 - **WHEN** multiple qualified project checkouts and linked worktrees require the same version and descriptor
@@ -44,7 +51,7 @@ Setup or repair SHALL require separate owner authority, pinned manifests/locks a
 The native OSGK Pi Bash boundary SHALL automatically select the invoking project's package on qualified Linux/Windows routes using unchanged generated bare commands, without a manual prelude. It SHALL preserve Governance context, call identity, output and cancellation and prevent missing-guard/inherited-shadow global fallback. Maintenance callers SHALL use explicit selected-package invocation; arbitrary tools and other shells SHALL NOT be claimed as automatically intercepted.
 
 #### Scenario: Retained non-intercepted Codex commands
-- **WHEN** retained Codex generated bare commands run outside the supported Pi Bash boundary
+- **WHEN** retained Codex generated bare commands run outside the supported Pi Bash boundary for an older-kit consumer whose required version matches the global install
 - **THEN** their legacy/global 1.8.0 admission remains supported without claiming shared-generation binding or automatic newer-version safety
 
 #### Scenario: Fresh supported agent uses unchanged commands
@@ -65,3 +72,19 @@ The user-level extension SHALL distinguish older-kit contracts from the new shar
 #### Scenario: New kit metadata is malformed
 - **WHEN** a project declares the new shared-runtime contract but its descriptor is missing or invalid
 - **THEN** the extension refuses that runtime route instead of treating the project as legacy or selecting globally
+
+### Requirement: Shared-runtime callers resolve one qualified package generation
+Supported shared-runtime callers SHALL read the authoritative project or
+incoming contract's requiredOpenSpecVersion and a qualified descriptor
+identifying its package/dependency generation. They SHALL resolve the same
+actual package outside checkouts across matching fresh/reused worktrees,
+preserving cwd, exit status, output and cancellation. Numeric version alone
+SHALL NOT admit an unqualified dependency generation.
+
+#### Scenario: Worktrees reuse a generation
+- **WHEN** multiple qualified project checkouts and linked worktrees require the same version and descriptor
+- **THEN** their supported calls select the same external package without per-worktree extraction
+
+#### Scenario: Invocation changes projects
+- **WHEN** the supported command changes cwd into another qualified project
+- **THEN** selection uses that project's pin and descriptor rather than the agent's startup project

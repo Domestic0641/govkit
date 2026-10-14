@@ -6,8 +6,10 @@ one explicitly requested governance operation without inferring authority or
 replacing the semantic judgment of agents and owners.
 ## Requirements
 ### Requirement: Request exposure never creates semantic authority
-
-A presentation-stage transition SHALL NOT certify completed assessment or grant permission. Repeated exposure to Governance instructions SHALL NOT create a new frame, owner approval, action permission or semantic determination. Retiring entry-only guidance SHALL NOT erase applicable delivered-source evidence or weaken current source/session/worktree/ancestry and receiving qualification. Current same-target continuation SHALL preserve entry and workflow protections; material contradictions SHALL pause affected reliance and obtain current qualification without importing authority from delivery identity, cache, tool results or footer.
+A presentation-stage transition SHALL NOT certify completed assessment or
+grant permission. Repeated exposure to Governance instructions SHALL NOT
+create a new frame, owner approval, action permission or semantic
+determination.
 
 #### Scenario: Same delivery appears in another request
 - **WHEN** an internal provider request follows the successful first projection with no new eligible human input
@@ -22,16 +24,18 @@ A presentation-stage transition SHALL NOT certify completed assessment or grant 
 - **THEN** that observation may select a new agent-owned assessment boundary but cannot determine intent, approve mode/target transition, validate state or replace source/target/entry qualification
 
 ### Requirement: Generated journey represents the actual delivery path
-
-Current source-derived journey SHALL show automatic pre-model Establish delivery, agent-owned interpretation/typed submission where needed, and automatic matching healthy continuation without model-issued retrieval. Manual retrieval SHALL be separately labelled fallback, including automatic absence/failure/uncertainty, with dependent effects paused and successful current manual delivery versus actual recording/uncertainty kept distinct. Generated views SHALL derive from existing source tooling, distinguish automatic delivery from actual tool calls, previews from live transcripts and semantic validation from recording/durability. Corrected actual renders SHALL return for explicit owner review before fixture qualification.
+Current source-derived journey SHALL show automatic pre-model Establish
+delivery, agent-owned interpretation/typed submission where needed, and
+automatic matching healthy continuation without model-issued retrieval.
+Corrected actual renders SHALL return for explicit owner review before fixture
+qualification.
 
 #### Scenario: Owner reviews the normal journey
 - **WHEN** the generated normal journey is presented
 - **THEN** it begins with automatic context before the first model request, not a fictitious agent retrieval, and preserves full selected instruction previews and separate native outcome labels
 
 ### Requirement: CLI-derived target kind retains independent qualification
-
-Entry-derived kind SHALL use the existing finite native compatibility contract, normalizing new/existing change classes without establishing target existence or lifecycle eligibility. Strict semantic validation, current selected-source qualification, native entry resolution, archive/source restrictions, selected-target stability, source/session/worktree correlation and ordinary input/result protections SHALL remain independently applicable to flag submission. Syntactic validity SHALL NOT grant owner permission or workflow admission.
+Entry-derived kind SHALL use the existing finite native compatibility contract, normalizing new/existing change classes without establishing target existence or lifecycle eligibility.
 
 #### Scenario: Derived kind is not target existence
 - **WHEN** syntactically valid governed flags identify a target and entry
@@ -42,8 +46,12 @@ Entry-derived kind SHALL use the existing finite native compatibility contract, 
 - **THEN** existing native source/target/stability safeguards refuse without accepting the flags as authority
 
 ### Requirement: Invocation observations are collected once and explicitly rechecked
-
-The shared engine SHALL resolve requested fact IDs through the existing fact catalog and reusable collectors. Observation reads, including source/history reads, SHALL NOT be classified as state-changing effects. One in-memory invocation observation map is sufficient; named consequential before/after rechecks SHALL NOT introduce persistent accepted state or a general generation framework. It SHALL create one invocation observation set, obtain routing dependencies, then collect only missing selected-action facts and reuse the same values/provenance in routing, invocation records and output. Governance commands SHALL NOT duplicate fact collectors or implicitly recollect all facts after action selection. A necessary consistency recheck SHALL identify its purpose, baseline and later observations; changed relevant values SHALL refuse before a successful protected result. Host binding SHALL belong to shared execution context rather than repeated owner-facing action metadata. Target catalog SHALL be selected for acquisition/target checks, not unconditional healthy continuation. Source/input/selected-target integrity and privacy bounds SHALL remain.
+The shared engine SHALL resolve requested fact IDs through the existing fact
+catalog and reusable collectors. Observation reads, including source/history
+reads, SHALL NOT be classified as state-changing effects. It SHALL create one
+invocation observation set, obtain routing dependencies, then collect only
+missing selected-action facts and reuse the same values/provenance in routing,
+invocation records and output.
 
 #### Scenario: Routing and output share a fact
 - **WHEN** both command routing and selected action require git.branch
@@ -62,20 +70,11 @@ The shared engine SHALL resolve requested fact IDs through the existing fact cat
 - **THEN** the shared collector/validator/presenter is reused without copying Governance collection code
 
 ### Requirement: Each fact owns one reusable presentation
-
 Each selected fact SHALL declare one reusable presentation contract alongside
 its definition, including an owner-readable label, decision purpose or
 limitation, and a registered finite presenter. Actions MAY select facts; their
-Markdown sources MAY place and group them.
-Actions SHALL NOT maintain an alternate rendering that
-changes, omits, or relabels their declared meaning. Presentation SHALL preserve
-meaningful values, provenance, absence/unavailable/conflict/failure
-distinctions, multiline content, definition/freshness identity, and Git
-porcelain columns. Small scalar, table, and multiline presenters MAY be shared.
-Rendering SHALL
-actually dispatch the declared presenter in every selected procedure. Unchanged values SHALL
-appear once; changed values SHALL show before/after. Exact multiline content
-SHALL remain readable rather than hidden inside escaped JSON strings.
+Markdown sources MAY place and group them. Actions SHALL NOT maintain an
+alternate rendering that changes, omits, or relabels their declared meaning.
 
 #### Scenario: One fact is used by several consumers
 - **WHEN** Stage 1, Stage 2, and the disposable alternate action select the same observation
@@ -94,8 +93,12 @@ SHALL remain readable rather than hidden inside escaped JSON strings.
 - **THEN** complete output preserves readable lines, both status columns, all paths, source meaning, and typed failures
 
 ### Requirement: Presentation and direct submission preserve current qualification integrity
-
-Pure fact presentation SHALL preserve actual value/provenance/limitations and grant no semantic state or authority. Semantic submission SHALL independently validate complete current input, required location/source and GOVERNED selected target/entry/archive/stability facts. Native identity qualifies history reuse, not authority. No semantic prepared status, prior.preparation fact hash/source binding or no-state preparation is a submission prerequisite. Automatic private pre-model delivery/receipts and source identity SHALL remain, as SHALL currentDelivery retirement on successful validation, history/context checks, ordinary input qualification and failure/no-authority-resurrection. Source integrity changes and consequential named current recheck changes SHALL refuse without silent rebase; no public copied hash/generation token, note, hot reload or version service is introduced. Unverified history/overlap disables reuse without blocking otherwise sufficient independent current validation or claiming unproved protection.
+Pure fact presentation SHALL preserve actual value/provenance/limitations and
+grant no semantic state or authority. Semantic submission SHALL independently
+validate complete current input, required location/source and GOVERNED
+selected target/entry/archive/stability facts. Native identity qualifies
+history reuse, not authority. No semantic prepared status, prior.preparation
+fact hash/source binding or no-state preparation is a submission prerequisite.
 
 #### Scenario: Bounded source integrity differs before write
 - **WHEN** loaded definition/source identity changes after loading
@@ -176,18 +179,9 @@ universe.
 - **THEN** validation fails with the affected definition and field rather than accepting descriptive text that runtime behavior does not implement
 
 ### Requirement: Observation provenance controls reuse
-
-Every selected observation SHALL identify its exact fact definition and carry a
-value or typed failure plus the dependencies its consumer needs to judge reuse.
-Healthy retrieval SHALL NOT construct a broad observation baseline.
-Supplier description, source role, limitations, freshness and failure policy
-SHALL remain in the matching catalog definition rather than being repeated in
-each observation. Immutable observations MAY be reused only while the exact
-definition and every declared dependency still match. If an older definition
-cannot be resolved, its value SHALL be marked unqualified and recollected; new
-metadata SHALL NOT be attached to old values. Volatile observations SHALL be
-refreshed at their consumer's consequential boundary. A timestamp or matching
-field name alone SHALL NOT make an observation reusable.
+Every selected observation SHALL identify its exact fact definition and carry
+a value or typed failure plus the dependencies its consumer needs to judge
+reuse. Healthy retrieval SHALL NOT construct a broad observation baseline.
 
 #### Scenario: Observation dependencies still match
 - **WHEN** an immutable observation and every declared applicability dependency match the current consumer context
@@ -231,19 +225,12 @@ contract remains applicable.
 - **THEN** validation fails without falling through to another consumer or supplier
 
 ### Requirement: Selected target facts invoke only required source operations
-
-The fact runtime SHALL honor each explicit consumer selection and map selected target fact identities to their required
-finite raw source operations, invoke only those operations, invoke each
-required operation at most once, and share one raw result among selected facts
-that require it. Each fact SHALL retain its own projection, validation,
-provenance, freshness, applicability, and typed failure contract. The mapping
-SHALL NOT introduce a dependency DSL, executable YAML, dynamic imports, a
-generic cache, or a dataflow engine.
-Applicability SHALL NOT imply selection. Frame confirmation, direct establishment submission,
-and pure rendering SHALL each declare and honor their
-own exact selection before suppliers run. Governance SHALL NOT select full
-OpenSpec lifecycle Preflight, template verification, Apply/Archive admission,
-or workflow readiness. The receiving lifecycle SHALL retain those checks.
+The fact runtime SHALL honor each explicit consumer selection and map selected
+target fact identities to their required finite raw source operations, invoke
+only those operations, invoke each required operation at most once, and share
+one raw result among selected facts that require it. The mapping SHALL NOT
+introduce a dependency DSL, executable YAML, dynamic imports, a generic cache,
+or a dataflow engine.
 
 #### Scenario: Unneeded target source is not invoked
 - **WHEN** selected facts require OpenSpec Status but require neither Preflight nor Apply
@@ -277,15 +264,11 @@ or workflow readiness. The receiving lifecycle SHALL retain those checks.
 - **THEN** that workflow invokes the necessary qualified source operations at its own boundary while owner-authorized entry remains a separate semantic determination
 
 ### Requirement: Native Pi facts distinguish session and orchestration identity
-
 Native Pi session/call/active-branch context SHALL come from the pinned public
-interface and qualified actual Pi/Paseo route, separately from runtime invocation
-and Paseo agent/process identity. Facts SHALL preserve source/freshness and
-unverified/unavailable distinctions and SHALL NOT certify consent or applicability.
-Native transcript bodies, Codex identity substitutions and Phoenix context lookup
-SHALL NOT be supplied as Governance facts. Historical tracked frames SHALL NOT
-be selected as current determination context. A projected relevant prior result
-SHALL retain its actual submitted/instructions/error/unknown classification.
+interface and qualified actual Pi/Paseo route, separately from runtime
+invocation and Paseo agent/process identity. Facts SHALL preserve
+source/freshness and unverified/unavailable distinctions and SHALL NOT certify
+consent or applicability.
 
 #### Scenario: Session identity cannot be established
 - **WHEN** native interface or actual binding is unsupported or unverified
@@ -300,10 +283,7 @@ SHALL retain its actual submitted/instructions/error/unknown classification.
 - **THEN** current fact selection does not activate it or use it as a substitute native/history binding
 
 ### Requirement: Governance qualification uses ordered proof gates
-
-An affected Governance change SHALL first present actual materially changed generated-kernel/action/journey renders for required explicit owner review, then complete authorized affected deterministic/native SDK qualification. Separately authorized frozen targeted live correctness with actual owner chronological evidence review SHALL be required when a behavioral claim requires actual interaction. The independently authorized B-only observation using the frozen original five prompts/model/runtime/fixtures/runner SHALL remain mandatory when the original comparative/default-promotion decision is made or remains an actual acceptance dependency; later bounded maintenance SHALL not automatically repeat it when that decision is not implicated. Actual agent continuation or behavioral recovery SHALL require authorized actual interaction and qualified chronological native evidence; command exit status or no-model synthetic output alone SHALL not substantiate that claim. Broader behavioral testing SHALL require a concrete acceptance dependency or systemic targeted failure. Source renders, protocol preparation and plan approval SHALL grant no fixture/host/model dispatch, acceptance, activation or publication. No automatic retries/result-driven substitutions or historical A rerun SHALL occur.
-
-Manual/automatic paths SHALL preserve canonical effective instruction meaning and enumerate truthful transport differences, not normalize away missing safeguards. Actual first/later request contents, delivered native identities, preparation/projection receipts and semantic results SHALL be observed separately; hooks SHALL NOT count as injections. Original prompts/failed evidence SHALL remain immutable; ordinary clarification successor oracles SHALL be separate. Aggregate live numeric limits SHALL be approved before dispatch and cover seeds/replies/partial/recovery attempts without budget reset. Full visible/native/tool/request-context evidence SHALL remain source-scoped and distinct from previews/provider acceptance. Task correctness SHALL precede an efficiency-success claim; all native token/cache/cost/time/request/tool/recovery measures and comparison limits SHALL remain truthful.
+An affected Governance change SHALL first present actual materially changed generated-kernel/action/journey renders for required explicit owner review, then complete authorized affected deterministic/native SDK qualification. Separately authorized frozen targeted live correctness with actual owner chronological evidence review SHALL be required when a behavioral claim requires actual interaction.
 
 #### Scenario: Mechanical parity exposes additional instructions
 - **WHEN** effective manual/automatic initial or continuing instructions differ under matched qualified conditions
@@ -334,10 +314,11 @@ Manual/automatic paths SHALL preserve canonical effective instruction meaning an
 - **THEN** authorized actual interaction and qualified chronological native evidence are required, or the claim remains unresolved; command status or no-model output is insufficient
 
 ### Requirement: Dynamic rule omission requires matching actual loaded context
-
-Stable Governance rules in generated AGENTS SHALL supply common policy only when actual qualified host loading is established. Dynamic Governance entry instructions SHALL be sent once per eligible delivered human input, not repeatedly on later internal requests. An unqualified or missing kernel SHALL NOT be presumed available. The initial delivery MAY use existing self-contained instructions when necessary, but failure to establish essential later context SHALL stop affected work or use existing qualified recovery; it SHALL NOT silently authorize repetitive automatic injection or stale-policy reliance.
-
-A known loaded-A/current-source-B mismatch SHALL refuse or require qualified reconstruction. No source hash, cache hit or historical record SHALL grant owner authority. Source/session/worktree/ancestry, current target/archive/entry/stability, native receipt/result and uncertainty qualification SHALL remain independent of body projection. No native question consumption or terminal formatting SHALL be a precondition for an ordinary clarification answer. No policy hot reload, new receipt database/controller or routine per-turn policy reread SHALL be introduced.
+Stable Governance rules in generated AGENTS SHALL supply common policy only
+when actual qualified host loading is established. Dynamic Governance entry
+instructions SHALL be sent once per eligible delivered human input, not
+repeatedly on later internal requests. An unqualified or missing kernel SHALL
+NOT be presumed available.
 
 #### Scenario: Matching generated rules are actually loaded
 - **WHEN** supported actual context establishes matching complete generated rules/guidance
@@ -360,8 +341,7 @@ A known loaded-A/current-source-B mismatch SHALL refuse or require qualified rec
 - **THEN** dependent work stops while existing bounded current-source recovery remains available when qualified; uncertain effects and historical authority are not replayed
 
 ### Requirement: Local target evidence is available through pure on-demand observation
-
-target.catalog SHALL be available through the pure read-only utility actions facts --fact target.catalog [--json], using current facts.yaml, existing collector/validator and target-catalog presenter. It SHALL create no semantic state/determination/preparation/session append/network, select no target and grant no owner authority/readiness/lifecycle admission. Establish and all continuation actions SHALL NOT unconditionally deliver the catalog. Exact owner-named kind/identity need not retrieve the full candidate list solely to repeat identity; unclear spelling/kind/identity, material new-versus-existing or archive/source coverage MAY require on-demand evidence. Candidates and locations remain evidence, not intent. Failed/incomplete/conflicting/archived source evidence SHALL preserve existing truthful limitations and archive protections, not absence/newness or resurrection. New/existing remains derived, never stored in the frame. Archive restrictions SHALL apply to observed qualified local evidence; unobserved remote archives remain unknown, not disproved. Independent receiving-workflow source, placement, archive, permission and lifecycle admission SHALL remain required. Current native GOVERNED submission SHALL independently recollect/qualify current selected target/entry/archive/source evidence and recheck selected-target stability regardless of prior model lookup. Existing available-worktree grouping, local default placement, title/audit and source-coverage safeguards SHALL remain within the checked-out-only contract. Unchecked-out branch/ref trees SHALL NOT supply ordinary targets. Readable text SHALL support ordinary active-candidate/kind/placement discovery and concise coverage warnings, omitting archive-only/archived-conflict rows without claiming full conflict/provenance disclosure. Structured JSON SHALL retain detailed archive-only/active-archive-conflict/source provenance and coverage evidence. Material archive/conflict/source-audit decisions SHALL use the structured output; collection and presentation SHALL reuse existing owners without a new index or catalog platform.
+target.catalog SHALL be available through the pure read-only utility actions facts --fact target.catalog [--json], using current facts.yaml, existing collector/validator and target-catalog presenter. It SHALL create no semantic state/determination/preparation/session append/network, select no target and grant no owner authority/readiness/lifecycle admission. Establish and all continuation actions SHALL NOT unconditionally deliver the catalog.
 
 #### Scenario: Similar names across kinds
 - **WHEN** one reference could identify a roadmap and change
@@ -406,8 +386,7 @@ target.catalog SHALL be available through the pure read-only utility actions fac
 - **AND** either form remains pure evidence with no state, owner authority or admission
 
 ### Requirement: Target acquisition is concise and checkout-aware
-
-Acquisition SHALL group unarchived targets by kind, deduplicate by kind/identity and inspect canonical markers in present qualified same-repository worktrees only, without unchecked-out ref enumeration, fetching or worktree mutation. Audit-only descriptive titles SHALL come from the same revision as the marker, with identity-only fallback and no generated summaries or mandatory metadata. Ordinary output SHALL omit titles, all archived rows including archived conflict rows, repeated conflict instructions and successful per-source coverage tables. Bug/feature grouping SHALL follow canonical packet paths. Own-branch labels SHALL appear only with inspected default-branch absence and own-branch presence; missing default evidence SHALL be a limitation, not assumed absence. Archive evidence SHALL remain available for narrow named-target qualification; active/archive conflicts SHALL remain explicit in structured audit and named-target qualification and SHALL NOT silently resurrect an archived target. Failed scans SHALL preserve limitations and SHALL NOT establish absence.
+Acquisition SHALL group unarchived targets by kind, deduplicate by kind/identity and inspect canonical markers in present qualified same-repository worktrees only, without unchecked-out ref enumeration, fetching or worktree mutation.
 
 #### Scenario: Target exists only on an unchecked-out fetched branch
 - **WHEN** a canonical marker exists only in an already-fetched remote-tracking tree without a present checkout
@@ -422,7 +401,7 @@ Acquisition SHALL group unarchived targets by kind, deduplicate by kind/identity
 - **THEN** ordinary instructions list only unarchived candidates and conflicts, with full evidence available for owner inspection
 
 ### Requirement: Named checked-out target qualification avoids unrelated inventory
-A complete exact owner-named GOVERNED target submission SHALL obtain current selected local target, archive, entry, source and placement evidence and required consistency rechecks without constructing an unrelated full target catalog or enumerating unchecked-out refs. Per-invocation immutable observations SHALL be shared while their dependencies remain applicable; mutable consequential facts SHALL still be rechecked. Ordinary compatible continuation SHALL retain its cheap core and require no GitHub, full catalog, unsolicited OpenSpec readiness or extra owner prompt. Discovery ambiguity SHALL use pure on-demand local evidence or owner clarification, never an authority shortcut.
+A complete exact owner-named GOVERNED target submission SHALL obtain current selected local target, archive, entry, source and placement evidence and required consistency rechecks without constructing an unrelated full target catalog or enumerating unchecked-out refs. Per-invocation immutable observations SHALL be shared while their dependencies remain applicable; mutable consequential facts SHALL still be rechecked.
 
 #### Scenario: Existing named local target
 - **WHEN** a sufficiently authorized submission names an exact checked-out target
@@ -435,3 +414,357 @@ A complete exact owner-named GOVERNED target submission SHALL obtain current sel
 #### Scenario: Selected evidence changes
 - **WHEN** a selected source or placement changes before success
 - **THEN** validation refuses stale evidence regardless of any performance saving
+
+### Requirement: Retired guidance and same-target continuation preserve current qualification
+Retiring entry-only guidance SHALL NOT erase applicable delivered-source
+evidence or weaken current source/session/worktree/ancestry and receiving
+qualification. Current same-target continuation SHALL preserve entry and
+workflow protections; material contradictions SHALL pause affected reliance
+and obtain current qualification without importing authority from delivery
+identity, cache, tool results or footer.
+
+#### Scenario: Retired entry body leaves source evidence applicable
+- **WHEN** entry guidance retires but subsequent submission depends on its instructions
+- **THEN** retained native source evidence still qualifies the applicable instruction source and stale or uncertain correlation is not presented as successful protection
+
+#### Scenario: Delivered input observation selects assessment opportunity only
+- **WHEN** trusted finalized native evidence identifies a new delivered user occurrence
+- **THEN** that observation may select a new agent-owned assessment boundary but cannot determine intent, approve mode/target transition, validate state or replace source/target/entry qualification
+
+### Requirement: Journey views label manual fallback and distinguish delivery evidence
+Manual retrieval SHALL be separately labelled fallback, including automatic
+absence/failure/uncertainty, with dependent effects paused and successful
+current manual delivery versus actual recording/uncertainty kept distinct.
+Generated views SHALL derive from existing source tooling, distinguish
+automatic delivery from actual tool calls, previews from live transcripts and
+semantic validation from recording/durability.
+
+#### Scenario: Owner reviews the normal journey
+- **WHEN** the generated normal journey is presented
+- **THEN** it begins with automatic context before the first model request, not a fictitious agent retrieval, and preserves full selected instruction previews and separate native outcome labels
+
+### Requirement: Invocation observations stay in memory and are not recollected after action selection
+One in-memory invocation observation map is sufficient; named consequential
+before/after rechecks SHALL NOT introduce persistent accepted state or a
+general generation framework. Governance commands SHALL NOT duplicate fact
+collectors or implicitly recollect all facts after action selection.
+
+#### Scenario: Routing and output share a fact
+- **WHEN** both command routing and selected action require git.branch
+- **THEN** the ordinary invocation collects it once and uses the same observation in routing, record and output
+
+#### Scenario: Another finite action uses the same fact
+- **WHEN** a bounded alternate action selects an existing catalog fact
+- **THEN** the shared collector/validator/presenter is reused without copying Governance collection code
+
+### Requirement: Consistency rechecks name their purpose and refuse on relevant change
+A necessary consistency recheck SHALL identify its purpose, baseline and later
+observations; changed relevant values SHALL refuse before a successful
+protected result.
+
+#### Scenario: Consistency recheck detects a change
+- **WHEN** a named submission-boundary recheck finds relevant repository/worktree/branch/source or selected-target evidence changed
+- **THEN** it records the earlier/later distinction and refuses success rather than silently substituting a second observation
+
+### Requirement: Host binding target catalog selection and integrity bounds stay scoped
+Host binding SHALL belong to shared execution context rather than repeated
+owner-facing action metadata. Target catalog SHALL be selected for
+acquisition/target checks, not unconditional healthy continuation.
+Source/input/selected-target integrity and privacy bounds SHALL remain.
+
+#### Scenario: Healthy continuation runs
+- **WHEN** an invocation performs healthy continuation
+- **THEN** host binding comes from shared execution context, the target catalog is not selected unconditionally, and source, input, selected-target integrity and privacy bounds remain
+
+### Requirement: Presentation preserves fact meaning and dispatches the declared presenter
+Presentation SHALL preserve meaningful values, provenance,
+absence/unavailable/conflict/failure distinctions, multiline content,
+definition/freshness identity, and Git porcelain columns. Small scalar, table,
+and multiline presenters MAY be shared. Rendering SHALL actually dispatch the
+declared presenter in every selected procedure.
+
+#### Scenario: Successful fact has failure policy metadata
+- **WHEN** a fact succeeds but its definition also declares how failure would be handled
+- **THEN** the presentation reports the successful value and does not mislabel it as failed
+
+#### Scenario: Declared presenter is changed
+- **WHEN** a supported presenter selection changes for a suitable fact
+- **THEN** actual rendered output uses that presenter rather than returning identical generic JSON for every selection
+
+### Requirement: Presentation shows changes once and keeps multiline content readable
+Unchanged values SHALL appear once; changed values SHALL show before/after.
+Exact multiline content SHALL remain readable rather than hidden inside
+escaped JSON strings.
+
+#### Scenario: Multiline and Git evidence is rendered
+- **WHEN** either stage renders multiline frame evidence or Git porcelain with meaningful leading spaces
+- **THEN** complete output preserves readable lines, both status columns, all paths, source meaning, and typed failures
+
+### Requirement: Automatic delivery and retirement protections remain
+Automatic private pre-model delivery/receipts and source identity SHALL
+remain, as SHALL currentDelivery retirement on successful validation,
+history/context checks, ordinary input qualification and
+failure/no-authority-resurrection.
+
+#### Scenario: Fresh manual confirmation follows automatic failure
+- **WHEN** automatic delivery is absent, failed or uncertain and fresh manual confirmation is invoked through the existing CLI
+- **THEN** current semantic/source/native session/worktree/ancestry and relevant target/entry/archive/stability qualification apply independently; a historical frame or failure sentinel supplies no mode-switch, target-switch, entry or effect permission
+- **AND** failed-source instructions are not rebound silently, historical question records grant no bypass and unknown recording/result visibility cannot certify reusable history
+
+### Requirement: Source or recheck changes refuse and unverified history only disables reuse
+Source integrity changes and consequential named current recheck changes SHALL
+refuse without silent rebase; no public copied hash/generation token, note,
+hot reload or version service is introduced. Unverified history/overlap
+disables reuse without blocking otherwise sufficient independent current
+validation or claiming unproved protection.
+
+#### Scenario: Bounded source integrity differs before write
+- **WHEN** loaded definition/source identity changes after loading
+- **THEN** successful determination recording refuses without silent rebase or live-rule orchestration
+
+#### Scenario: Current selected evidence changes
+- **WHEN** relevant source/location/selected-target observations change during submission
+- **THEN** current named rechecks refuse without projecting stale facts as authority or relying on preparation
+
+#### Scenario: Current native context is unverified
+- **WHEN** a later unresolved invocation or incompatible native source/session/worktree/ancestry intervenes
+- **THEN** history reuse is unverified or rejected without arbitrary latest-log authority; complete independent current validation remains available
+
+### Requirement: Observation metadata stays in the catalog and reuse requires an exact match
+Supplier description, source role, limitations, freshness and failure policy
+SHALL remain in the matching catalog definition rather than being repeated in
+each observation. Immutable observations MAY be reused only while the exact
+definition and every declared dependency still match.
+
+#### Scenario: Observation dependencies still match
+- **WHEN** an immutable observation and every declared applicability dependency match the current consumer context
+- **THEN** the runtime may preserve that observation with its exact definition and original value/failure identity
+
+### Requirement: Unresolvable or volatile observations are recollected and timestamps never qualify reuse
+If an older definition cannot be resolved, its value SHALL be marked
+unqualified and recollected; new metadata SHALL NOT be attached to old values.
+Volatile observations SHALL be refreshed at their consumer's consequential
+boundary. A timestamp or matching field name alone SHALL NOT make an
+observation reusable.
+
+#### Scenario: Supplier or dependency is unavailable
+- **WHEN** a required supplier fails or applicability cannot be established
+- **THEN** the result is unknown, conflicting, or a bounded mechanical blocker as defined by that consumer and no fact is fabricated
+
+### Requirement: Each fact keeps its own contract over a shared source
+Each fact SHALL retain its own projection, validation, provenance, freshness,
+applicability, and typed failure contract.
+
+#### Scenario: Several facts share one source
+- **WHEN** several selected facts require the same raw source operation
+- **THEN** that operation runs once and each fact independently projects and validates its observation
+
+### Requirement: Governance selects only its own facts
+Applicability SHALL NOT imply selection. Frame confirmation, direct establishment submission, and pure rendering SHALL each declare and honor their own exact selection before suppliers run. Governance SHALL NOT select full OpenSpec lifecycle Preflight, template verification, Apply/Archive admission, or workflow readiness. The receiving lifecycle SHALL retain full OpenSpec lifecycle Preflight, template verification, Apply/Archive admission and workflow readiness.
+
+#### Scenario: Governance does not perform lifecycle admission
+- **WHEN** confirmation, establishment, or rendering needs no
+  OpenSpec lifecycle readiness result
+- **THEN** Preflight, Status, Apply, Archive, templates, and unrelated facts are
+  not invoked, while a later selected lifecycle performs its required checks
+
+#### Scenario: A workflow selects downstream facts
+- **WHEN** Change Review requires OpenSpec Status, Apply, or project health
+- **THEN** that workflow invokes the necessary qualified source operations at its own boundary while owner-authorized entry remains a separate semantic determination
+
+### Requirement: Governance facts exclude native transcripts and historical frames
+Native transcript bodies, Codex identity substitutions and Phoenix context
+lookup SHALL NOT be supplied as Governance facts. Historical tracked frames
+SHALL NOT be selected as current determination context. A projected relevant
+prior result SHALL retain its actual submitted/instructions/error/unknown
+classification.
+
+#### Scenario: Historical frame exists
+- **WHEN** a tracked snapshot or Phoenix record contains a prior frame
+- **THEN** current fact selection does not activate it or use it as a substitute native/history binding
+
+### Requirement: Missing later context stops affected work rather than repeating injection
+The initial delivery MAY use existing self-contained instructions when
+necessary, but failure to establish essential later context SHALL stop
+affected work or use existing qualified recovery; it SHALL NOT silently
+authorize repetitive automatic injection or stale-policy reliance.
+
+#### Scenario: Kernel is absent or loading is unqualified
+- **WHEN** essential host loading cannot be qualified
+- **THEN** existing qualified initial/manual self-contained serving is permitted, but absent essential later context stops affected work or uses qualified recovery
+
+#### Scenario: Unresolved assessment or manual recovery
+- **WHEN** assessment, required instruction availability or authority is unresolved
+- **THEN** dependent work stops while existing bounded current-source recovery remains available when qualified; uncertain effects and historical authority are not replayed
+
+### Requirement: Loaded and current policy mismatches refuse and hashes grant no authority
+A known loaded-A/current-source-B mismatch SHALL refuse or require qualified
+reconstruction. No source hash, cache hit or historical record SHALL grant
+owner authority. Source/session/worktree/ancestry, current
+target/archive/entry/stability, native receipt/result and uncertainty
+qualification SHALL remain independent of body projection.
+
+#### Scenario: Loaded rules A differ from current source B
+- **WHEN** known loaded policy A differs from relevant current source B
+- **THEN** reliance refuses or requires qualified reconstruction/fresh session; hashes and disk B cannot silently rebind policy or grant permission
+
+### Requirement: Clarification answers and policy delivery need no extra machinery
+No native question consumption or terminal formatting SHALL be a precondition
+for an ordinary clarification answer. No policy hot reload, new receipt
+database/controller or routine per-turn policy reread SHALL be introduced.
+
+#### Scenario: New delivered input with matching kernel
+- **WHEN** a clarification answer, ordinary turn or supported steering is newly delivered
+- **THEN** ordinary source/native qualification supplies one initial preparation/projection for that occurrence, without native question bypass
+
+### Requirement: Typed target submission retains independent qualification and permission
+Strict semantic validation, current selected-source qualification, native entry resolution, archive/source restrictions, selected-target stability, source/session/worktree correlation and ordinary input/result protections SHALL remain independently applicable to flag submission. Syntactic validity SHALL NOT grant owner permission or workflow admission.
+
+#### Scenario: Derived kind is not target existence
+- **WHEN** syntactically valid governed flags identify a target and entry
+- **THEN** current repository evidence independently qualifies existence/newness/archive/source and target-entry compatibility before validation succeeds
+
+#### Scenario: Stale source or incompatible target refuses
+- **WHEN** flag-derived input follows stale delivered instructions or current selected evidence changes or entry is incompatible
+- **THEN** existing native source/target/stability safeguards refuse without accepting the flags as authority
+
+### Requirement: Comparative promotion retains the frozen B-only proof dependency
+The independently authorized B-only observation using the frozen original five prompts/model/runtime/fixtures/runner SHALL remain mandatory when the original comparative/default-promotion decision is made or remains an actual acceptance dependency; later bounded maintenance SHALL not automatically repeat it when that decision is not implicated.
+
+#### Scenario: Comparative evaluation waits for transcript review
+- **WHEN** required targeted correctness, owner behavioral review or separate B authority is absent
+- **THEN** no B dispatch occurs regardless of projected savings or planning approval
+
+#### Scenario: Bounded maintenance correction
+- **WHEN** a maintenance repair modifies existing Governance and its decision does not depend on the earlier five-prompt default-promotion comparison
+- **THEN** actual changed-render review, affected deterministic/native proof and specifically necessary live correctness remain required, without automatically repeating the earlier B-only comparison
+
+#### Scenario: Historical comparative decision remains applicable
+- **WHEN** a reviewed decision still depends on the original B-only comparative protocol
+- **THEN** its separately authorized frozen protocol and prerequisite correctness and owner evidence review remain mandatory
+
+### Requirement: Behavioral recovery needs actual interaction and broader tests need a dependency
+Actual agent continuation or behavioral recovery SHALL require authorized actual interaction and qualified chronological native evidence; command exit status or no-model synthetic output alone SHALL not substantiate that claim. Broader behavioral testing SHALL require a concrete acceptance dependency or systemic targeted failure.
+
+#### Scenario: Agent continuation is claimed
+- **WHEN** actual agent continuation or behavioral recovery is part of a proof claim
+- **THEN** authorized actual interaction and qualified chronological native evidence are required, or the claim remains unresolved; command status or no-model output is insufficient
+
+### Requirement: Proof preparation grants no dispatch and permits no automatic retries
+Source renders, protocol preparation and plan approval SHALL grant no fixture/host/model dispatch, acceptance, activation or publication. No automatic retries/result-driven substitutions or historical A rerun SHALL occur.
+
+#### Scenario: Comparative evaluation waits for transcript review
+- **WHEN** required targeted correctness, owner behavioral review or separate B authority is absent
+- **THEN** no B dispatch occurs regardless of projected savings or planning approval
+
+### Requirement: Manual and automatic proof preserves meaning and distinct native observations
+Manual/automatic paths SHALL preserve canonical effective instruction meaning and enumerate truthful transport differences, not normalize away missing safeguards. Actual first/later request contents, delivered native identities, preparation/projection receipts and semantic results SHALL be observed separately; hooks SHALL NOT count as injections.
+
+#### Scenario: Mechanical parity exposes additional instructions
+- **WHEN** effective manual/automatic initial or continuing instructions differ under matched qualified conditions
+- **THEN** a missing safeguard or unapproved semantic addition blocks qualification despite a shared renderer or old SDK pass
+
+### Requirement: Live proof preserves prompts and approved aggregate limits
+Original prompts/failed evidence SHALL remain immutable; ordinary clarification successor oracles SHALL be separate. Aggregate live numeric limits SHALL be approved before dispatch and cover seeds/replies/partial/recovery attempts without budget reset.
+
+#### Scenario: Live proof preserves prompts and approved aggregate limits is preserved
+- **WHEN** a live proof schedule is about to dispatch
+- **THEN** original prompts and failed evidence remain immutable, clarification successors remain separate, and approved aggregate limits cover seeds, replies and partial/recovery attempts without reset
+
+### Requirement: Correctness precedes efficiency with truthful source-scoped measures
+Full visible/native/tool/request-context evidence SHALL remain source-scoped and distinct from previews/provider acceptance. Task correctness SHALL precede an efficiency-success claim; all native token/cache/cost/time/request/tool/recovery measures and comparison limits SHALL remain truthful.
+
+#### Scenario: Correctness precedes efficiency with truthful source-scoped measures is preserved
+- **WHEN** a proof result claims efficiency success
+- **THEN** task correctness precedes the claim, full native evidence stays source-scoped and distinct from previews/provider acceptance, and all token/cache/cost/time/request/tool/recovery measures and limits remain truthful
+
+### Requirement: Exact named target discovery keeps failed-evidence and derived-existence limits
+Exact owner-named kind/identity need not retrieve the full candidate list solely to repeat identity; unclear spelling/kind/identity, material new-versus-existing or archive/source coverage MAY require on-demand evidence. Candidates and locations remain evidence, not intent. Failed/incomplete/conflicting/archived source evidence SHALL preserve existing truthful limitations and archive protections, not absence/newness or resurrection. New/existing remains derived, never stored in the frame.
+
+#### Scenario: Similar names across kinds
+- **WHEN** one reference could identify a roadmap and change
+- **THEN** the ordinary procedure retrieves pure target evidence and asks the owner without branch-based tie breaking
+
+#### Scenario: Branch differs from owner target
+- **WHEN** the owner names roadmap while branch suggests change foo
+- **THEN** foo remains candidate evidence and cannot override owner target
+
+#### Scenario: Incomplete or archived coverage
+- **WHEN** a relevant source is failed/uninspected or archive identity conflicts
+- **THEN** absence is not asserted; the limitation is resolved narrowly or acquisition stops
+
+#### Scenario: Exact owner-named target
+- **WHEN** authentic owner direction identifies exact target kind and identity with no material discovery ambiguity
+- **THEN** Establish/selected Continue need not retrieve or display the complete catalog solely to repeat that identity, while submitted GOVERNED still performs current native qualification before success
+
+#### Scenario: New versus existing needs evidence
+- **WHEN** owner intent names a target whose new/existing status materially affects its interpretation
+- **THEN** the model retrieves target evidence or asks the owner, while complete GOVERNED submission independently validates current existence/entry evidence
+
+### Requirement: Local target archive evidence preserves independent receiving admission
+Archive restrictions SHALL apply to observed qualified local evidence; unobserved remote archives remain unknown, not disproved. Independent receiving-workflow source, placement, archive, permission and lifecycle admission SHALL remain required.
+
+#### Scenario: Incomplete or archived coverage
+- **WHEN** a relevant source is failed/uninspected or archive identity conflicts
+- **THEN** absence is not asserted; the limitation is resolved narrowly or acquisition stops
+
+### Requirement: Named GOVERNED submission independently refreshes selected-target evidence
+Current native GOVERNED submission SHALL independently recollect/qualify current selected target/entry/archive/source evidence and recheck selected-target stability regardless of prior model lookup.
+
+#### Scenario: Prior lookup does not qualify submission
+- **WHEN** target evidence was looked up earlier and a GOVERNED determination is submitted
+- **THEN** native validation recollects current evidence and selected-target stability instead of treating lookup as authority or a preparation token
+
+### Requirement: Target grouping uses checked-out sources rather than ref trees
+Existing available-worktree grouping, local default placement, title/audit and source-coverage safeguards SHALL remain within the checked-out-only contract. Unchecked-out branch/ref trees SHALL NOT supply ordinary targets.
+
+#### Scenario: Branch-only target is not locally available
+- **WHEN** selected identity exists only on an unchecked-out relevant branch
+- **THEN** local inventory omits it, reports the local-only limit and does not claim global absence or authorize duplicate creation
+
+### Requirement: Readable target facts support discovery without full audit claims
+Readable text SHALL support ordinary active-candidate/kind/placement discovery and concise coverage warnings, omitting archive-only/archived-conflict rows without claiming full conflict/provenance disclosure.
+
+#### Scenario: Readable discovery and structured audit have distinct responsibilities
+- **WHEN** target.catalog contains ordinary active candidates, archive-only or archived-conflict rows and detailed source coverage
+- **THEN** readable output supplies ordinary candidate discovery and concise warnings without promising every archive/conflict/provenance detail
+- **AND** JSON retains detailed archive/conflict/source evidence and limitations for decisions materially depending on those facts
+- **AND** either form remains pure evidence with no state, owner authority or admission
+
+### Requirement: Structured target facts own archive conflict and source-audit decisions
+Structured JSON SHALL retain detailed archive-only/active-archive-conflict/source provenance and coverage evidence. Material archive/conflict/source-audit decisions SHALL use the structured output; collection and presentation SHALL reuse existing owners without a new index or catalog platform.
+
+#### Scenario: Readable discovery and structured audit have distinct responsibilities
+- **WHEN** target.catalog contains ordinary active candidates, archive-only or archived-conflict rows and detailed source coverage
+- **THEN** readable output supplies ordinary candidate discovery and concise warnings without promising every archive/conflict/provenance detail
+- **AND** JSON retains detailed archive/conflict/source evidence and limitations for decisions materially depending on those facts
+- **AND** either form remains pure evidence with no state, owner authority or admission
+
+### Requirement: Ordinary target acquisition omits audit titles and archived rows
+Audit-only descriptive titles SHALL come from the same revision as the marker, with identity-only fallback and no generated summaries or mandatory metadata. Ordinary output SHALL omit titles, all archived rows including archived conflict rows, repeated conflict instructions and successful per-source coverage tables. Bug/feature grouping SHALL follow canonical packet paths.
+
+#### Scenario: Ordinary acquisition contains many archives
+- **WHEN** repository archive markers greatly outnumber active targets
+- **THEN** ordinary instructions list only unarchived candidates and conflicts, with full evidence available for owner inspection
+
+### Requirement: Own-branch target labels require actual default coverage
+Own-branch labels SHALL appear only with inspected default-branch absence and own-branch presence; missing default evidence SHALL be a limitation, not assumed absence.
+
+#### Scenario: Own-branch target labels require actual default coverage is preserved
+- **WHEN** an own-branch target label is considered
+- **THEN** the label requires inspected default-branch absence and own-branch presence; missing default evidence is reported as a limitation
+
+### Requirement: Named target acquisition preserves archive conflicts and failed-scan limits
+Archive evidence SHALL remain available for narrow named-target qualification; active/archive conflicts SHALL remain explicit in structured audit and named-target qualification and SHALL NOT silently resurrect an archived target. Failed scans SHALL preserve limitations and SHALL NOT establish absence.
+
+#### Scenario: Stale branch contains an archived identity
+- **WHEN** active branch evidence conflicts with archive evidence
+- **THEN** the audit preserves the conflict, archived effective-status rows stay out of the list, and narrow qualification preserves the archive restriction rather than treating the identity as new
+
+### Requirement: Compatible continuation stays cheap while discovery ambiguity is qualified
+Ordinary compatible continuation SHALL retain its cheap core and require no GitHub, full catalog, unsolicited OpenSpec readiness or extra owner prompt. Discovery ambiguity SHALL use pure on-demand local evidence or owner clarification, never an authority shortcut.
+
+#### Scenario: Ordinary compatible continuation
+- **WHEN** current bound mode/frame remains applicable
+- **THEN** one applicable invocation uses the cheap core with zero creation-scan calls and no full inventory
+

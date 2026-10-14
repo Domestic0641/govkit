@@ -11,7 +11,7 @@ import {
   acquireCandidate, acquireRelease, applyInstallation, applyTransformation, attachPiCompatibility, canonicalize, normalizeRepoPath,
   piCompatibilityRoot, planTransformation, prepareInstall, prepareUpgrade, publishPrepared, recognizeCurrentState, recognizeInstallation, runTarAttempt,
   runUpdaterCommand, runUpgradeCli, requireGitHubCliVersion, sha256, splitManagedBlock, updaterFailureResult,
-  validateArchiveListing, validateInstalledState, validateReleaseManifest,
+  validateArchiveListing, validateInstalledState, validateReleaseManifest, validateUpgradeSpecs,
 } from '../.openspec-kit/bin/osgk-updater.mjs';
 
 const digest = (value) => sha256(Buffer.from(value));
@@ -437,4 +437,53 @@ test('upgrade checks new entry against committed base and active overlap', async
  t.after(()=>rm(prepared.worktree,{recursive:true,force:true}));
  assert.equal(await readFile(join(prepared.worktree,entry),'utf8'),'entry');
  assert.equal((await recognizeCurrentState(prepared.worktree)).status,'recognized');
+});
+
+
+test('incoming spec guard validates once, preserves failure details and fails closed', () => {
+  const runtime = { version: '1.14.1' };
+  let calls = 0;
+  const response = (items) => ({ status: items.some(item => !item.valid) ? 1 : 0, stdout: JSON.stringify({ items, summary: { totals: { items: items.length, passed: items.filter(item => item.valid).length, failed: items.filter(item => !item.valid).length } } }) });
+  const execute = (selected, args, options) => {
+    calls++; assert.equal(selected, runtime); assert.deepEqual(args, ['validate', '--specs', '--strict', '--json']); assert.equal(options.cwd, '/isolated');
+    return response([{ id: 'ready', type: 'spec', valid: true, issues: [] }]);
+  };
+  validateUpgradeSpecs('/isolated', '1.14.1', runtime, execute);
+  validateUpgradeSpecs('/isolated', '1.8.0', null, execute);
+  assert.equal(calls, 0);
+  validateUpgradeSpecs('/isolated', '1.8.0', runtime, execute); assert.equal(calls, 1);
+  validateUpgradeSpecs('/isolated', '1.8.0', runtime, () => response([]));
+  const issues = [{ level: 'WARNING', path: 'spec.md', message: 'Requirement too long' }];
+  assert.throws(() => validateUpgradeSpecs('/isolated', '1.8.0', runtime, () => response([{ id: 'unready', type: 'spec', valid: false, issues }])), error => {
+    const result = updaterFailureResult(error);
+    assert.equal(result.code, 'incoming-spec-validation-failed'); assert.equal(result.installedVersion, '1.8.0'); assert.equal(result.requiredVersion, '1.14.1');
+    assert.deepEqual(result.failingSpecs, [{ id: 'unready', issues }]); assert.match(result.remediation.action, /separate governed change/); return true;
+  });
+  for (const executeBad of [() => { throw Error('launch'); }, () => ({ status: 0, stdout: '{' }), () => ({ status: 0, stdout: '{}' }), () => ({ status: 1, stdout: response([]).stdout }), () => ({ error: Error('spawn'), status: 0, stdout: response([]).stdout })]) {
+    assert.throws(() => validateUpgradeSpecs('/isolated', '1.8.0', runtime, executeBad), error => error.code === 'incoming-spec-validation-unreadable');
+  }
+});
+
+test('upgrade refusal precedes incoming writes and leaves the active checkout unchanged', async t => {
+  const root = await mkdtemp(join(tmpdir(), 'osgk-spec-guard-')); const target = join(root, 'target'), bundle = join(root, 'bundle');
+  t.after(() => rm(root, { recursive: true, force: true }));
+  execFileSync('git', ['init', '-b', 'main', target]);
+  await put(target, '.openspec-kit/a.txt', 'old'); await put(target, 'AGENTS.md', block);
+  await put(target, '.openspec-kit/install-state.json', JSON.stringify(state()));
+  await put(target, '.openspec-kit/config/openspec-compatibility.json', JSON.stringify({ requiredOpenSpecVersion: '1.8.0' }));
+  execFileSync('git', ['-C', target, 'add', '.']); execFileSync('git', ['-C', target, '-c', 'user.name=T', '-c', 'user.email=t@e', 'commit', '-m', 'base']);
+  const head = execFileSync('git', ['-C', target, 'rev-parse', 'HEAD'], { encoding: 'utf8' });
+  const stateBytes = await readFile(join(target, '.openspec-kit/install-state.json'));
+  await put(bundle, '.openspec-kit/a.txt', 'new'); await put(bundle, '.openspec-kit/templates/agents-block.md', block);
+  let calls = 0;
+  await assert.rejects(prepareUpgrade({ targetRoot: target, bundleRoot: bundle, manifest: manifest(), bundleSha256: 'e'.repeat(64), manifestSha256: 'f'.repeat(64), runIntegration: async () => { assert.fail('integration must not run'); }, validateSpecs: async (worktree, installed) => {
+    calls++; assert.equal(installed, '1.8.0'); assert.equal(await readFile(join(worktree, '.openspec-kit/a.txt'), 'utf8'), 'old');
+    t.after(() => rm(worktree, { recursive: true, force: true }));
+    validateUpgradeSpecs(worktree, installed, { version: '1.14.1' }, () => ({ status: 1, stdout: JSON.stringify({ items: [{ id: 'unready', type: 'spec', valid: false, issues: [{ level: 'WARNING', path: 'spec.md', message: 'long' }] }], summary: { totals: { items: 1, passed: 0, failed: 1 } } }) }));
+  } }), error => error.code === 'incoming-spec-validation-failed' && !!error.worktree && !!error.branch);
+  assert.equal(calls, 1); assert.equal(await readFile(join(target, '.openspec-kit/a.txt'), 'utf8'), 'old');
+  assert.deepEqual(await readFile(join(target, '.openspec-kit/install-state.json')), stateBytes);
+  assert.equal(execFileSync('git', ['-C', target, 'rev-parse', 'HEAD'], { encoding: 'utf8' }), head);
+  assert.equal(execFileSync('git', ['-C', target, 'branch', '--show-current'], { encoding: 'utf8' }).trim(), 'main');
+  assert.equal(execFileSync('git', ['-C', target, 'status', '--porcelain'], { encoding: 'utf8' }), '');
 });

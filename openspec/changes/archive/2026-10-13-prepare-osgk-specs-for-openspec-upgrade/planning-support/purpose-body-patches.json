@@ -1,0 +1,20 @@
+[
+  {
+    "owner": "governed-review",
+    "sourceSha256": "87bed0f37d6df70342b7e471e7c7151e0ee91a2f33f9e0230d85a95b26173ddf",
+    "originalPurposeRegion": "TBD - created by archiving change unify-governed-review. Update Purpose after archive.",
+    "replacementPurposeRegion": "Define the shared review, protected-planning confirmation, reviewer isolation, finding disposition and checkpoint contracts used by OSGK's roadmap, plan and change lifecycles, including supported external advisory and Pi review routes.\n",
+    "boundary": "Between ## Purpose newline and newline ## Requirements only",
+    "justification": "Describes the complete accepted owner without candidate runtime activation.",
+    "postArchivePrePurposeSha256": "7cd1c2583a851b2840bf7ebf9a85e6d5386e65fb29ebed1be1f4d8cf866f5b8e"
+  },
+  {
+    "owner": "openspec-runtime-integration",
+    "sourceSha256": "adef996c2ceea3572a34d22a94dc4f85961f0b9b11bc398de2ef7bfd036efc17",
+    "originalPurposeRegion": "TBD - created by archiving change adopt-openspec-1-8. Update Purpose after archive.",
+    "replacementPurposeRegion": "Define OSGK's accepted OpenSpec runtime qualification, structured preflight, generated-skill integration and supported agent invocation contracts, including project-selected shared runtimes (1.8.0 for real projects in this release) and the retained legacy global route for older kits.\n",
+    "boundary": "Between ## Purpose newline and newline ## Requirements only",
+    "justification": "Describes the complete accepted owner without candidate runtime activation.",
+    "postArchivePrePurposeSha256": "8ea3d3323b2a88412784eb5c2fc2529da083864d7285c608a2b1792cbf79f5a9"
+  }
+]

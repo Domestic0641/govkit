@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "package": "@fission-ai/openspec",
+  "version": "1.14.1",
+  "nodeEngine": ">=20.19.0",
+  "manifest": "package.json",
+  "lock": "package-lock.json",
+  "manifestSha256": "6a6ad1d7ab610b8c570b6e11d124be9800b7f130096576d2e15613f92533a6c7",
+  "lockSha256": "d326b6e26007b1081ee7007a31d0c1c622c55869aafd3cfcd215ba8cc9ea680d",
+  "hashInputs": "delivered LF bytes; manifestSha256 + colon + lockSha256",
+  "platforms": [
+    "linux",
+    "win32"
+  ]
+}

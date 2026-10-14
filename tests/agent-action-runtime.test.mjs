@@ -1265,7 +1265,7 @@ test('shell settings: configured native calls preserve correlation, pinned runti
   const confirmed=await h.call('establish',semantic('read-only'));assert.ifError(confirmed.error);
   assert.equal(confirmed.record.native.toolCallId,confirmed.id);assert.equal(confirmed.record.native.sessionId,h.manager.getSessionId());
   assert.equal(confirmed.result.details.osgk.historyRecorded,true);
-  const runtime=await continuityCommand(h,'openspec --version');assert.ifError(runtime.error);assert.equal(runtime.result.content[0].text.trim(),'1.8.0');
+  const runtime=await continuityCommand(h,'openspec --version');assert.ifError(runtime.error);assert.equal(runtime.result.content[0].text.trim(),'1.14.1');
   const shadowDir=join(isolatedAgentDir,'shadow-bin'),shadowMarker=join(fixture,'shadow-openspec-ran');
   await mkdir(shadowDir);
   await writeFile(join(shadowDir,'openspec'),`#!/bin/sh\nprintf shadow > '${shadowMarker}'\n`,{mode:0o755});
@@ -1276,7 +1276,7 @@ test('shell settings: configured native calls preserve correlation, pinned runti
   const contract=join(fixture,'.openspec-kit/config/openspec-compatibility.json');
   const contractSource=await readFile(contract);
   try {
-   const pinned=await continuityCommand(h,'openspec --version');assert.ifError(pinned.error);assert.equal(pinned.result.content[0].text.trim(),'1.8.0');
+   const pinned=await continuityCommand(h,'openspec --version');assert.ifError(pinned.error);assert.equal(pinned.result.content[0].text.trim(),'1.14.1');
    await rm(guard);
    const missing=await continuityCommand(h,'openspec --version');assert.ok(missing.error);
    await writeFile(guard,guardSource);
