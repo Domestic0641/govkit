@@ -2,7 +2,7 @@
 
 Change Complete archives an accepted change first and runs some decisive checks afterwards. When one of those checks fails, the change is already archived. Governance then refuses the archived target (`archived-target-requires-owning-route`), so no governed route can finish the completion. This happened twice: on 2026-10-10 the archive left extra blank lines at the end of synced specs, and on 2026-10-13 the merge with `main` conflicted in three accepted specs. Both completions had to be finished by hand outside the workflow.
 
-The source evidence is in the adopted [bug packet](../../../improvements/archive/2026-10-14-recover-completion-after-archive-whitespace-failure/improvement.md). Its [disposition](../../../improvements/archive/2026-10-14-recover-completion-after-archive-whitespace-failure/disposition.md) records what this change replaces.
+The source evidence is in the adopted [bug packet](../../../../improvements/archive/2026-10-14-recover-completion-after-archive-whitespace-failure/improvement.md). Its [disposition](../../../../improvements/archive/2026-10-14-recover-completion-after-archive-whitespace-failure/disposition.md) records what this change replaces.
 
 ## What Changes
 

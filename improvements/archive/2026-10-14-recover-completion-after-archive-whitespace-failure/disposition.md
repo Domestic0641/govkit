@@ -4,7 +4,7 @@
 - **Authority:** In this Change Initiate conversation, the owner chose to deliver this packet as its own standalone change, picked the approach that reorders Change Complete with a practice archive in a minimal temporary copy, and replied "Approve".
 - **Result:** Adopted as advisory evidence for a standalone change. It grants no implementation authority.
 - **Destination:** `improvements/archive/2026-10-14-recover-completion-after-archive-whitespace-failure/`
-- **Change plan:** [recover-interrupted-change-completion](../../../openspec/changes/recover-interrupted-change-completion/proposal.md)
+- **Change plan:** [recover-interrupted-change-completion](../../../openspec/changes/archive/2026-10-14-recover-interrupted-change-completion/proposal.md)
 
 `improvement.md` is byte-identical to checkpoint `f9dbd7af7c2ea5db7dd0587966f2dc94feb31cd4`.
 

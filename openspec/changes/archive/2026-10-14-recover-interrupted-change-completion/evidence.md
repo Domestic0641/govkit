@@ -399,3 +399,93 @@ completion authority. Draft wording “ready for archive” was replaced with
 by proof, documentation, outcome and acceptance; commands, limitations and the
 actual acceptance/review chronology were preserved. No unresolved ambiguity or
 new acceptance question remains.
+
+
+## Completion guard and rehearsal — 2026-10-14
+
+Owner directed “Complete” after explicit acceptance. A is `e7c956cfa884bbcc9fbb9a38aa5f789f87afa1c2`;
+qualified published T is `64429a01cfa39d3d2b4a4a27379ddca05782d5b0`.
+Fresh 1.14.1 preflight passes, Status/Apply are complete, review and acceptance
+are recorded above, and strict change validation passes. Git entry is clean,
+actual Paseo startup cwd matches PASEO_AGENT_CWD and the canonical worktree.
+Effective GitHub policy is direct-eligible, merge-compatible, with no active
+rules/protection. Balanced authorizes one normal integrated-default publication
+and eligible topic cleanup. Canonical origin fetch/push URL is
+https://github.com/Domestic0641/openspec-governance-kit.git with full head mapping;
+remote main equals T and remote topic predecessor is `1e2dd467`.
+No permission is given to remove the Paseo workspace or edit roadmaps.
+
+All planned evidence labels have terminal results; no blocking finding remains.
+Direct delta comparison confirms one new requirement and six scenarios, with
+no replacement, retirement or note loss. Archive instructions provide no extra
+context or operation guidance. Published strategy at T was inspected once:
+this standalone completion changes no priority, sequence, dependency or objective
+boundary, so strategic reconciliation is no-op. Stale unrelated strategy
+snapshots are not repaired. The actual prospective merge preserves T's entire
+roadmaps tree. Its only improvement adoption is this change's exact packet,
+authorized and explained in its existing disposition; packet bytes remain
+unchanged from the trusted source. No unrelated packet is promoted.
+
+Incoming search identifies one external link in the adopted improvement's
+disposition.md to this active proposal, and no executable dependency. The
+completion-owned rewrite is to the dated archived proposal. Outbound link
+inventory: proposal.md's two destinations to the adopted improvement and its
+disposition currently begin ../../../improvements/archive/2026-10-14-recover-completion-after-archive-whitespace-failure/;
+after the move each begins ../../../../improvements/archive/2026-10-14-recover-completion-after-archive-whitespace-failure/,
+resolving to the same existing targets. No reference-style link, image,
+root-relative or unsupported affected destination was found. No recovery tip
+or incomplete completion journey exists. A and its ancestry are preserved.
+
+Rehearsal command: node .openspec-kit/bin/openspec-archive-rehearsal.mjs
+--change recover-interrupted-change-completion --target-ref origin/main --json.
+Result: {"status":"passed","paths":[],"detail":null}. The selected change
+remains active and real specs/index/refs are unchanged. This proves the local
+practice archive and target checks at T, not elimination of the target-moving
+race. Proceed only through the pinned real transactional archive.
+
+
+## Completion transaction and checkpoint C
+
+Pinned OpenSpec 1.14.1 archive ran exactly once after a new passing preflight.
+It returned structured success, no warnings, specsUpdated true, totals one
+added requirement and no modifications/removals/renames. Actual archive path:
+`openspec/changes/archive/2026-10-14-recover-interrupted-change-completion/`.
+The active directory is absent; the archived artifacts and .openspec.yaml
+are present. The complete added delta requirement and all six scenarios are
+present in accepted change-completion/spec.md. Pre-existing spec text is
+preserved by the upstream transaction. No separate sync, move or rollback ran.
+
+Applied the two precomputed outbound proposal-link rewrites and the adopted
+improvement disposition's incoming link to the archived proposal; each resolves
+to its intended existing target. Link text and other syntax were unchanged.
+No other incoming reference/executable dependency or roadmap edit is needed.
+No strategy change is warranted. Paseo workspace and local governed branch
+remain retained; no teardown or Windows-host action is authorized.
+
+C is the completion-owned successor of A, to be identified by the complete:
+commit containing this record. Exact A..C effects are accepted change-completion
+spec sync; selected change archive; the two outbound link corrections; adopted
+improvement disposition incoming-link correction; and actual completion evidence.
+No delivered implementation, plan meaning, acceptance or historical review is
+changed. This checkpoint is preserved after it is named for integration.
+Next guarded effect is M with first parent fresh T and second parent C, then
+one verified balanced default publication and eligible remote topic cleanup.
+Integration/publication/cleanup are not claimed as already successful here;
+actual M parents and remote refs provide their durable result. No post-merge
+change-specific evidence successor or second default publication will be made.
+
+Same-context rewrite covered the completion guard/transaction explanations and
+owner handoff: sequence and consequences lead, exact paths and authority limits
+are retained, and future integration is distinguished from actual archive success.
+No unresolved writing ambiguity remains.
+
+
+Post-archive strict accepted-spec validation passes 23/23. Focused rehearsal,
+distribution and catalog tests pass 10/10, zero failures/skips. git diff --check
+passes. Current completion-owned changes are exactly the paths above, with no
+unexpected dirt. The archive proposal's two destinations and external incoming
+link resolve. All existing accepted-spec bytes preceding the added requirement
+are retained. Selected checkpoint action is a first complete: commit for this
+completion run, descendant of A; no review checkpoint is amended. Preserved
+review record dependencies remain immutable. Publication result will be verified
+from M and remote refs, not asserted in advance.
