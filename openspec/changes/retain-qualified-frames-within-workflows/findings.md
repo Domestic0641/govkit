@@ -137,3 +137,7 @@ Owner authorized a bounded correction assessment of the failed turn-0 provenance
 - **Consequence:** low. The provenance is authentic owner text and contains no fabricated authority. Turns 1–5 made no submission, and turn 6 was correct. Qualification and enforcement are unaffected.
 - **Candidate correction (not authorized):** through Change Update, add one sentence to the template and establish procedure: when the owner limits an authorization, record the authorization and leave the limit to the workflow. Then run Plan Review, Execute, and one more live episode under separate approval.
 - **Recommendation:** waive the failed initial-provenance proof for acceptance readiness, record it as waived with the observed failure, and keep the candidate correction as a possible improvement. A single further episode would add little confidence for guidance the owner deliberately kept soft.
+
+### CR-7 owner waiver
+
+The owner waived the failed CR-7 initial-provenance proof prerequisite for this change's acceptance readiness. Status: **waived, not passed**. The observed turn-0 failure stays on record. The candidate correction in the assessment above stays a possible improvement and is not in scope. All other CR-7 obligations are complete. Human Acceptance may now be requested.
