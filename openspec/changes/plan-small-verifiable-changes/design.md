@@ -51,38 +51,39 @@ This becomes a new `### Structure delivery tasks` subsection, placed before "Pre
 > ### Structure delivery tasks
 >
 > Use OpenSpec's numbered task groups for multi-step work. Name each group for
-> a working result someone can check, not an activity such as "Testing". Put
-> the tests and documentation for that result in the same group.
+> a checkable working result or necessary prerequisite, not an activity such
+> as "Testing". Keep its tests and documentation with it.
 >
-> Each checkbox, including a subtask, is one small piece of work an agent can
-> finish and check on its own. For each one, state what it produces, the
-> simplest check that proves it, and what a pass looks like, or link the design
-> or evidence that says so. Split work that has separate results or separate
-> checks. Don't split by file or command. Use a parent checkbox only for real
-> integration work. A small change can stay one group or one task.
+> Each checkbox, including a subtask, owns one small, independently
+> completable and verifiable result. State its deliverable, simplest faithful
+> check and expected result, or give an exact local design or evidence
+> reference. Split materially independent work, not files, commands or
+> complementary checks for one result. Use parent checkboxes only for genuine
+> integration or delivery closure, not summaries of their children. Keep a
+> coherent small change to one group or task; no fixed size, count or nesting
+> depth is required.
 >
-> **Order the work for fast feedback.** Get a thin working path running first.
-> Then build in short build–check–fix loops using the cheapest useful checks,
-> such as a focused test, a build or a quick run. Run full suites, end-to-end
-> tests and other slow or costly checks once the parts they cover are ready.
-> Run an expensive check early only when its result could change the design or
-> expose a safety or permission problem.
+> **Order work for fast feedback.** Check a thin working path early, then use
+> short build–check–fix loops with the cheapest useful checks. Run broader
+> suites and end-to-end checks when the affected parts are ready and the risk
+> needs them. Bring an expensive check forward when it could change the design
+> or expose a material integration, safety or permission problem.
 >
-> State what must be proven, not how to prove it. Leave test, fixture and
-> debugging methods to the executor unless they matter for correctness.
+> Name the required proof and its simplest faithful check. Leave incidental
+> test, fixture and debugging choices to the executor unless correctness
+> requires a particular method. This guidance changes no execution permission
+> or stop.
 >
-> If delivery will need downloads, paid model calls, private data,
-> publication or other external effects, list each one with its purpose,
-> targets and limits. Do the same for any step that must run on another host
-> or environment, such as tests that need a different operating system. The
-> owner can then approve them once at Execute entry. During execution, ask the
-> owner before using any available remote access for those steps. Planning
-> proposes these effects; it grants no permission.
+> List foreseeable external effects and steps requiring another host or
+> environment, with their purpose, targets, limits, safeguards and stop
+> conditions. Propose bounded approval at Execute entry where appropriate;
+> identify decisions that must wait. During execution, ask the owner before
+> using available remote access. Planning grants no permission.
 >
-> Task groups are not gates. Keep independent review, finding decisions,
-> Human Acceptance, completion, archive and roadmap steps out of the task
-> list. Execution may prepare the evidence Change Review will present, but it
-> must not request, infer or record the owner's Human Acceptance.
+> Groups are not gates. Keep independent review, finding decisions, Human
+> Acceptance, completion, archive and roadmap transitions outside the ledger.
+> Execution may prepare review evidence and acceptance prompts, but must not
+> request, infer or record the owner's Human Acceptance.
 
 ### R3. `.openspec-kit/standards/testing-and-evidence.md`: replace the "Run the narrowest useful check first" bullet in "Automated checks"
 
@@ -110,7 +111,8 @@ rules:
 - `change-initiation`:
   - "Initiation compares the objective, proposed outcome, and plan" is modified (OBJECTIVE wording).
   - Three requirements are added for groups and tasks, feedback order, and effects including cross-host steps.
-  - "Delivery-only tasks and evidence dependencies", "Initiation splits hidden independent work and keeps parent checkboxes real" and "Lifecycle work stays outside tasks and hierarchy is not required" remain compatible. Numbered groups are native headings, not required hierarchy, and "small" sets no fixed size.
+  - "Delivery-only tasks and evidence dependencies", "Initiation splits hidden independent work and keeps parent checkboxes real" and "Lifecycle work stays outside tasks and hierarchy is not required" remain compatible. R2 keeps parent checkboxes for genuine integration or delivery closure, splits only materially independent work (not complementary checks for one result), and imposes no fixed size, count or nesting depth. Numbered groups are native headings, not required nested checkbox hierarchy.
+  - R2 grants no new execution correction authority, remote-access authority or Item 5 behaviour.
 - `plan-review` (composite-task and readiness checks) and `governed-work` ("Delivery tasks and review or acceptance results", the shared readiness check): compatible unchanged. They check the same ledger against the rewritten rule.
 - `change-execution`: compatible unchanged. The testing loop bullet clarifies the existing "narrowest first" meaning. Execute behaviour changes are Item 5.
 
@@ -121,6 +123,10 @@ rules:
 - **Targets:** three disposable scratch copies of the delivered source under `/tmp`, one per scenario. Each session starts with a fixed prompt that states the scenario and a pre-confirmed planning meaning, and authorizes planning artifacts only in that scratch copy.
 - **Limits:** no writes to this repository except `evidence.md` notes. No push, publication, package download, remote host or Windows action.
 - **Stop:** stop if a session needs a permission outside these limits, or if the retry is exhausted. Record the gap; do not count it as passed.
+- **Retries:** each scenario permits one initial attempt and at most one retry. Retry only an interrupted or invalid setup after identifying a correction within these limits. Retain both attempts and the reason for retry. A substantive failure of the planning guidance is evidence, not a setup failure to erase by retrying; record it and use the existing correction route.
+- **Retention and cleanup:** retain the complete prompts, resulting proposals and task ledgers in this change's `evidence.md` before removing scratch copies. Scratch copies are disposable, not the durable acceptance source. Clean up only the copies created for these observations, after preservation.
+- **Before launch:** confirm the available Pi entry point, selected provider/model, compatible scratch placement and bounded write behaviour. If the sessions cannot run within A1 without installation, broader permissions or additional infrastructure, stop and record the gap.
+- **Windows:** the cross-host scenario plans a Windows step only. No Windows action is authorized or needed.
 
 ## Risks / Trade-offs
 

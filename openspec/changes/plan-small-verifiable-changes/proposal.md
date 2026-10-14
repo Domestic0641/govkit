@@ -61,9 +61,9 @@ None.
 
 ## Evidence and Acceptance Plan
 
-### Automated Evidence 1: Rewritten passages are in place and the standards did not grow
+### Automated Evidence 1: Rewrites replace overlapping instructions and preserve required meaning
 
-Task groups 1–3. A diff of each edited file shows that the old passage was replaced, not kept alongside the new one. A line count of `change-boundaries.md`, `planning-and-exploration.md` and `testing-and-evidence.md` before and after shows no material growth. Every changed link and anchor resolves. `git diff --check` is clean.
+Task groups 1–2. Inspect the changed passages and their directly affected consumers. Confirm that the old passages are replaced, the identified duplicate sentence is removed, and accepted requirements and safeguards remain covered. Explain substantive additions by the owner need they serve. Check changed links and directly affected inbound anchors, and run `git diff --check`. Record unrelated pre-existing link defects separately; they do not authorize repair in this change.
 
 ### Automated Evidence 2: Specs and existing tests still pass
 
@@ -73,29 +73,18 @@ Task groups 1–3. Strict validation of this change and of all accepted specs pa
 
 Task group 3. `openspec instructions tasks --change plan-small-verifiable-changes --json` shows the new `rules.tasks` entry.
 
-### Automated Evidence 4: Representative plans follow the new guidance
+### Automated Evidence 4: Three bounded planning observations follow the task guidance
 
-Task group 4. Three fresh local Pi sessions, each in its own scratch copy of the delivered source, produce plans for:
+Task group 4. After A1 approval, use three fresh local Pi sessions in separate scratch copies for the telemetry-like, cross-host launcher and routine documentation scenarios in tasks 4.1–4.3. Freeze each prompt and its expected observations before running it. Record any supplied outcome or planning decision.
 
-- a telemetry-like ambition;
-- a Dagster-like launcher fix that needs a test on another host;
-- a routine small change.
+Inspect the resulting proposal and task ledger for result-named groups, coherent checkable tasks, proportionate checks, cheap-to-expensive ordering, and applicable effects and cross-host steps. Retain the prompts and complete resulting proposals and task ledgers in `evidence.md`, with model, delivered checkpoint, result and limitations.
 
-Each resulting `tasks.md` and proposal is inspected for:
+These observations support only behaviour under the recorded conditions. A supplied first outcome does not prove independent outcome discovery. R1's outcome-clarification meaning is checked directly against its source and accepted specification. The observations do not establish execution speed, reliability or general success rates.
 
-- a small useful outcome;
-- result-named groups;
-- small checkable tasks;
-- cheap loops before expensive suites;
-- named effects and a cross-host step where one applies;
-- the routine change staying simple, with no added groups or ceremony.
+### Human Acceptance 1: The rewritten guidance and sample plans are clear and practical
 
-This change's own `tasks.md` follows the same structure.
-
-### Human Acceptance 1
-
-The owner reads the rewritten passages and the three representative plans. The owner accepts that the instructions are clear and easy to follow, that they replace rather than add to the old text, and that the plans are built for efficient, reliable execution.
+The owner reads the rewritten passages and all three retained representative plans. The owner judges whether the guidance is clear, replaces overlapping instructions, and produces plans that appear practical to execute. This acceptance concerns clarity and planning usability; it does not establish measured execution speed or reliability. The owner alone supplies this acceptance; a reviewer or executor cannot infer it.
 
 ### Proof Method Gate
 
-Use direct inspection, existing tests and real Pi sessions. No scored experiment, evaluation harness, new test or fixture.
+Direct inspection establishes instruction fidelity and preserved meaning. Existing focused tests and CLI checks cover the affected structural and integration contracts. Three disposable Pi planning observations address the remaining question of whether agents follow the guidance in representative cases. Static inspection alone cannot answer that question; a scored comparison or new harness would exceed it. No claim of causal improvement or execution performance is made. Stop on a substantive failure or an out-of-bounds setup need; preserve narrower valid evidence rather than expanding the apparatus.
