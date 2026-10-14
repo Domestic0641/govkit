@@ -8,8 +8,8 @@ The reasons for this change are in `proposal.md` under Why. These are the facts 
 - **The runtime is OpenSpec 1.14.1**, pinned in `.openspec-kit/config/openspec-compatibility.json`. On 2026-10-14 a local probe archived a delta whose spec ended in extra blank lines. The accepted spec ended in a single newline, and `git diff --check` passed. The latest real archive (`a9be37cd`) is also clean.
 - **Host facts confirmed in Plan Review Stage 2 (2026-10-14):**
   - Git is 2.43.0; `git merge-tree --write-tree` needs 2.38 or later.
-  - The pinned `openspec` wrapper refuses a directory that is not a Git repository (`runtime_project_unqualified`), so the temporary copy must be `git init`ed.
-  - A practice archive of this change in the proposed subset copy and in a full copy of `openspec/` both succeeded in 0.58 s without warnings and produced identical `openspec/specs/`.
+  - The project-bound `openspec` wrapper (`.openspec-kit/bin/openspec-native.mjs`) refuses a temporary copy because it needs a Git project root with `.openspec-kit/config/` runtime metadata. Calling the pinned 1.14.1 CLI directly, resolved through `resolveRuntime` from the real project root, works in a plain copy without `git init`.
+  - Run that way, a practice archive of this change in the proposed subset copy and in a full copy of `openspec/` both succeeded in about 0.44 s without warnings and produced identical `openspec/specs/`.
   - `archive --json` reports warnings in `archive.warnings` on a success result; `tests/openspec-archive-transaction.test.mjs` produces one (`delta Purpose ignored`).
   - The real archive refuses a scenario-loss delta before any mutation (same test), so a separate strict-validation step in the copy adds nothing.
   - `git diff --check` flags only added trailing whitespace and new blank lines at end of file; it does not flag a missing final newline or whitespace already present.
@@ -34,8 +34,8 @@ The reasons for this change are in `proposal.md` under Why. These are the facts 
 
 The helper `openspec-archive-rehearsal.mjs --change <id> --target-ref <T> [--json]` works as follows:
 
-1. Create a temporary directory with `mkdtemp`. Copy everything under `openspec/` except `openspec/changes/**`, then copy `openspec/changes/<id>/**`. This keeps `config.yaml`, `specs/` and any `schemas/` or future top-level inputs while leaving out archived changes, which make up nearly all of the 139 MB `openspec/`. Run `git init -q` in the temporary root; the pinned wrapper refuses a non-Git directory. Any failure here is `setup-failed`.
-2. Run the pinned runtime, resolved the same way as `openspec-preflight.mjs`, with `archive <id> --json --yes` in the copy.
+1. Create a temporary directory with `mkdtemp`. Copy everything under `openspec/` except `openspec/changes/**`, then copy `openspec/changes/<id>/**`. This keeps `config.yaml`, `specs/` and any `schemas/` or future top-level inputs while leaving out archived changes, which make up nearly all of the 139 MB `openspec/`. Any failure here is `setup-failed`.
+2. Resolve the pinned runtime from the real project root with `resolveRuntime` (as `openspec-preflight.mjs` does) and run its `node` and `cli` directly with `archive <id> --json --yes` and the copy as the working directory. Do not call the project-bound `openspec` wrapper, which refuses the copy. A resolution failure is `setup-failed`.
    - A non-success result is `archive-blocked`.
    - A success result with a non-empty `archive.warnings` is `archive-warning`.
 

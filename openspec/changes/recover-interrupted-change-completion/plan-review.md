@@ -6,7 +6,7 @@
 - **Coverage / rigor:** new; Focused. Stage 1 was performed as External Advisory (read-only), with an owner-requested minimum-sufficiency pass. The revised packet replaced the first.
 - **Local checks:** checkpoint unchanged and clean.
   - H1: Git 2.43.0 (≥ 2.38).
-  - H3: practice archive of this change in the subset copy and in a full copy both succeeded (0.58 s, no warnings) with identical `openspec/specs/`. New fact: the pinned wrapper refuses a non-Git directory (`runtime_project_unqualified`), so the copy needs `git init`.
+  - H3: the first run was void: it used a PATH `openspec` at 1.8.0. Rerun with the pinned 1.14.1 CLI resolved by `resolveRuntime` and run directly in the copy: subset copy and full copy both succeeded (about 0.44 s, no warnings) with identical `openspec/specs/`, with or without `git init`. The project-bound wrapper refuses a copy, so the helper must call the resolved CLI directly.
   - H4: `archive.warnings` on success; `tests/openspec-archive-transaction.test.mjs:26-30` produces one.
   - H5: scenario-loss delta refused before mutation (same test, lines 33-39).
 
@@ -25,7 +25,7 @@ All items are protected-plan corrections, routed Change Update → Plan Review. 
 | F3 | Accept. Stop on warnings; move step 9's before-archive half earlier. Warning fixture is producible (H4). | Design Decision 1 step 2 and Decision 2; tasks 1.1, 2.4, 3.1. |
 | F4 | Superseded by M1. | — |
 | F5 | Accept. Inventory and test-guide row unconditional; distribution automatic. | Tasks 1.3, 4.1; proposal Impact and Documentation Plan. |
-| F6 | Accept, with addition (divergence): `git init -q` the copy (H3 fact). | Design Decision 1 step 1. |
+| F6 | Accept. Divergence note: an earlier `git init` addition rested on the void H3 run and was withdrawn; the helper instead runs the `resolveRuntime` CLI directly in the copy, as the packet's "resolved as in `openspec-preflight.mjs`" already required. | Design Decision 1 steps 1–2; task 1.1. |
 | F7 | Accept. Use **T**; `evidence.md`-only write; race scenario moved; concrete conflict route. | Spec; design Decision 2. |
 | F8 | Replaced by M4. | — |
 | F9 | Accept. Diff `targets.mjs` against the trusted base SHA. | Task 3.4. |
@@ -43,4 +43,4 @@ Automated Evidence 1 → tasks 2.1–2.4. Automated Evidence 2 (formerly 4) → 
 ### Change Update notes
 
 - Strict validation rejected the approved requirement text as longer than 500 characters. It was shortened without changing meaning: the failure kinds remain enumerated in the scenarios, and the archived-target refusal became the scenario *Archived targets stay refused*.
-- Archive applicability: a practice archive of the corrected delta in a `git init`ed subset copy succeeded with no warnings.
+- Archive applicability: the note first committed in `bd3e6b55` claimed success but the run had failed in the wrapper. Corrected in the successor commit: the corrected delta archives with the pinned 1.14.1 CLI in a subset copy with exit 0 and no warnings.
