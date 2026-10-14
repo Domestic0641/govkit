@@ -37,7 +37,7 @@ Command-owned observations: `repository.identity`, `worktree.identity`, `git.bra
 | --- | --- |
 | Mode/frame summary | No usable prior determination; the command reports this rather than inventing a frame. |
 | Procedure | [establish-frame.md](../../../config/agent-actions/governance/procedures/establish-frame.md) |
-| Facts shown | `git.branch` Collected through the shared catalog only if missing. |
+| Facts shown | `git.branch`, `git.branch-target` Collected through the shared catalog only if missing. |
 | Rule: frame decision rules | [Canonical section](../../../standards/governed-routing.md#frame-decision-rules); link delivered, body not inserted. |
 
 ### What the agent receives
@@ -88,6 +88,14 @@ change/example-change
 Source: git branch --show-current · freshness: `every-confirmation`
 
 Use: Branch identity does not activate a phase.
+
+#### Branch target (`git.branch-target`)
+
+No branch target
+
+Source: named openspec/changes/<name>/.openspec.yaml path checks for the current change branch · freshness: `every-confirmation`
+
+Use: Evidence only; it does not select the target.
 
 </details>
 
@@ -183,7 +191,7 @@ Command-owned observations: `repository.identity`, `worktree.identity`, `git.bra
 | --- | --- |
 | Mode/frame summary | Current validated or reused state; the command supplies this before action text. |
 | Procedure | [continue-or-modify-frame.md](../../../config/agent-actions/governance/procedures/continue-or-modify-frame.md) |
-| Facts shown | `git.branch` Collected through the shared catalog only if missing. |
+| Facts shown | `git.branch`, `git.branch-target` Collected through the shared catalog only if missing. |
 | Rule: frame decision rules | [Canonical section](../../../standards/governed-routing.md#frame-decision-rules); link delivered, body not inserted. |
 | Rule: working mode guidance | [Canonical section](../../../standards/governed-routing.md#working-mode-guidance); link delivered, body not inserted. |
 
@@ -243,6 +251,14 @@ change/example-change
 Source: git branch --show-current · freshness: `every-confirmation`
 
 Use: Branch identity does not activate a phase.
+
+#### Branch target (`git.branch-target`)
+
+No branch target
+
+Source: named openspec/changes/<name>/.openspec.yaml path checks for the current change branch · freshness: `every-confirmation`
+
+Use: Evidence only; it does not select the target.
 
 </details>
 

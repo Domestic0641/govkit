@@ -43,3 +43,8 @@ test('assembled procedure rules and facts remain children of Agent instructions'
 test('impossible Markdown heading depth refuses instead of flattening hierarchy', () => {
   assert.throws(() => nestInstructionHeadings('# Root\n###### Too deep'), {code:'instruction-heading-depth-invalid'});
 });
+
+
+test('empty and whitespace target values retain the typed parser refusal',()=>{
+ for(const target of ['', '   '])assert.throws(()=>frameInputFromArgs(['establish','--mode','GOVERNED','--target',target,'--entry','osgk-change-execute','--provenance','Owner authorized execution']),{code:'establishment-option-value-required'});
+});

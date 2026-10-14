@@ -21,7 +21,8 @@
     &quot;working-source-context-changed&quot;: &quot;Retrieve fresh confirmation before submitting changed sources.&quot;,
     &quot;current-facts-changed&quot;: &quot;Stop dependent work; retrieve current confirmation before a new submission.&quot;,
     &quot;selected-target-source-changed&quot;: &quot;Retrieve current target evidence before submitting again.&quot;,
-    &quot;target-entry-incompatible&quot;: &quot;Resolve the compatible target and authorized workflow with the owner.&quot;,
+    &quot;frame-target-invalid&quot;: &quot;List valid targets with ./osgk actions facts --fact target.catalog. Correct the identity and resubmit once; this counts as new evidence.&quot;,
+    &quot;target-entry-incompatible&quot;: &quot;List valid targets with ./osgk actions facts --fact target.catalog. Correct the identity and resubmit once; this counts as new evidence.&quot;,
     &quot;required-fact-unavailable&quot;: &quot;Resolve the reported repository/worktree/branch observation before dependent work.&quot;,
     &quot;establishment-schema-invalid&quot;: &quot;Submit only the complete semantic mode/frame fields shown by establishment instructions, with a non-null governed entry.&quot;,
     &quot;obsolete-confirm-frame-operation&quot;: &quot;Use retrieve or establish; old operations and compatibility are retired.&quot;,
@@ -102,7 +103,7 @@ Begin or continue work in the newly established working mode or GOVERNED frame i
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/after-validation.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/after-validation.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;84b3c37f78128825228b0101f0377e8a166bbdbeee09dcd7e362cef764e7708b&quot;,
+  &quot;sourceIdentity&quot;: &quot;f92b0ffdd09dff45e33daa74612fcd68f53064ff91893dbaee48cb9b21ca5665&quot;,
   &quot;facts&quot;: []
 }</pre></details></section><section id="governance.establish-frame"><h3>governance.establish-frame</h3><p>Complete CLI instruction preview — synthetic values; actual Pi recording is separate</p><pre>## Command result
 
@@ -145,11 +146,19 @@ change/example-change
 Source: git branch --show-current · freshness: `every-confirmation`
 
 Use: Branch identity does not activate a phase.
-</pre><p>Requested observations</p><ul><li>git.branch</li></ul><p>Rules</p><ul><li>.openspec-kit/standards/governed-routing.md#frame-decision-rules (reference)</li></ul><details><summary>Advanced source, parameters, suppliers and captures</summary><pre>{
+
+#### Branch target (`git.branch-target`)
+
+No branch target
+
+Source: named openspec/changes/&lt;name&gt;/.openspec.yaml path checks for the current change branch · freshness: `every-confirmation`
+
+Use: Evidence only; it does not select the target.
+</pre><p>Requested observations</p><ul><li>git.branch</li><li>git.branch-target</li></ul><p>Rules</p><ul><li>.openspec-kit/standards/governed-routing.md#frame-decision-rules (reference)</li></ul><details><summary>Advanced source, parameters, suppliers and captures</summary><pre>{
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/establish-frame.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/establish-frame.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;84b3c37f78128825228b0101f0377e8a166bbdbeee09dcd7e362cef764e7708b&quot;,
+  &quot;sourceIdentity&quot;: &quot;f92b0ffdd09dff45e33daa74612fcd68f53064ff91893dbaee48cb9b21ca5665&quot;,
   &quot;facts&quot;: [
     {
       &quot;id&quot;: &quot;git.branch&quot;,
@@ -163,6 +172,19 @@ Use: Branch identity does not activate a phase.
       &quot;failure&quot;: &quot;unknown&quot;,
       &quot;applicability&quot;: &quot;always&quot;,
       &quot;limitation&quot;: &quot;Branch identity does not activate a phase.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;git.branch-target&quot;,
+      &quot;label&quot;: &quot;Branch target&quot;,
+      &quot;presenter&quot;: &quot;branch-target&quot;,
+      &quot;implementation&quot;: &quot;git.branch-target&quot;,
+      &quot;valueContract&quot;: &quot;change target object for the current change branch or null&quot;,
+      &quot;supplier&quot;: &quot;git&quot;,
+      &quot;source&quot;: &quot;named openspec/changes/&lt;name&gt;/.openspec.yaml path checks for the current change branch&quot;,
+      &quot;freshness&quot;: &quot;every-confirmation&quot;,
+      &quot;failure&quot;: &quot;unknown&quot;,
+      &quot;applicability&quot;: &quot;always&quot;,
+      &quot;limitation&quot;: &quot;Evidence only; it does not select the target.&quot;
     }
   ]
 }</pre></details></section><section id="governance.continue-frame"><h3>governance.continue-frame</h3><p>Complete CLI instruction preview — synthetic values; actual Pi recording is separate</p><pre>## Command result
@@ -214,11 +236,19 @@ change/example-change
 Source: git branch --show-current · freshness: `every-confirmation`
 
 Use: Branch identity does not activate a phase.
-</pre><p>Requested observations</p><ul><li>git.branch</li></ul><p>Rules</p><ul><li>.openspec-kit/standards/governed-routing.md#frame-decision-rules (reference)</li><li>.openspec-kit/standards/governed-routing.md#working-mode-guidance (reference)</li></ul><details><summary>Advanced source, parameters, suppliers and captures</summary><pre>{
+
+#### Branch target (`git.branch-target`)
+
+No branch target
+
+Source: named openspec/changes/&lt;name&gt;/.openspec.yaml path checks for the current change branch · freshness: `every-confirmation`
+
+Use: Evidence only; it does not select the target.
+</pre><p>Requested observations</p><ul><li>git.branch</li><li>git.branch-target</li></ul><p>Rules</p><ul><li>.openspec-kit/standards/governed-routing.md#frame-decision-rules (reference)</li><li>.openspec-kit/standards/governed-routing.md#working-mode-guidance (reference)</li></ul><details><summary>Advanced source, parameters, suppliers and captures</summary><pre>{
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/continue-frame.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/continue-or-modify-frame.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;84b3c37f78128825228b0101f0377e8a166bbdbeee09dcd7e362cef764e7708b&quot;,
+  &quot;sourceIdentity&quot;: &quot;f92b0ffdd09dff45e33daa74612fcd68f53064ff91893dbaee48cb9b21ca5665&quot;,
   &quot;facts&quot;: [
     {
       &quot;id&quot;: &quot;git.branch&quot;,
@@ -232,6 +262,19 @@ Use: Branch identity does not activate a phase.
       &quot;failure&quot;: &quot;unknown&quot;,
       &quot;applicability&quot;: &quot;always&quot;,
       &quot;limitation&quot;: &quot;Branch identity does not activate a phase.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;git.branch-target&quot;,
+      &quot;label&quot;: &quot;Branch target&quot;,
+      &quot;presenter&quot;: &quot;branch-target&quot;,
+      &quot;implementation&quot;: &quot;git.branch-target&quot;,
+      &quot;valueContract&quot;: &quot;change target object for the current change branch or null&quot;,
+      &quot;supplier&quot;: &quot;git&quot;,
+      &quot;source&quot;: &quot;named openspec/changes/&lt;name&gt;/.openspec.yaml path checks for the current change branch&quot;,
+      &quot;freshness&quot;: &quot;every-confirmation&quot;,
+      &quot;failure&quot;: &quot;unknown&quot;,
+      &quot;applicability&quot;: &quot;always&quot;,
+      &quot;limitation&quot;: &quot;Evidence only; it does not select the target.&quot;
     }
   ]
 }</pre></details></section><h2>Effects</h2><h3>native-action-entry-append</h3><p>Append bounded invocation/result, model-context projection evidence to the verified native Pi session.</p><pre>No observed write result in this source-only view.</pre><details><summary>Capability and evidence contract</summary><pre>{
@@ -241,7 +284,7 @@ Use: Branch identity does not activate a phase.
   &quot;applicability&quot;: &quot;Qualified native adapter and valid bounded invocation, model-context projection evidence.&quot;,
   &quot;evidence&quot;: &quot;Native delivery/tool details and visible native ancestry report append outcome; visibility alone is not proven disk persistence.&quot;
 }</pre></details><details><summary>Machine contracts and source identity</summary><pre>{
-  &quot;sourceIdentity&quot;: &quot;84b3c37f78128825228b0101f0377e8a166bbdbeee09dcd7e362cef764e7708b&quot;,
+  &quot;sourceIdentity&quot;: &quot;f92b0ffdd09dff45e33daa74612fcd68f53064ff91893dbaee48cb9b21ca5665&quot;,
   &quot;family&quot;: &quot;governance.confirm-frame&quot;,
   &quot;command&quot;: {
     &quot;path&quot;: &quot;.openspec-kit/config/agent-actions/governance/command.mjs&quot;,
@@ -293,7 +336,8 @@ Use: Branch identity does not activate a phase.
       &quot;working-source-context-changed&quot;: &quot;Retrieve fresh confirmation before submitting changed sources.&quot;,
       &quot;current-facts-changed&quot;: &quot;Stop dependent work; retrieve current confirmation before a new submission.&quot;,
       &quot;selected-target-source-changed&quot;: &quot;Retrieve current target evidence before submitting again.&quot;,
-      &quot;target-entry-incompatible&quot;: &quot;Resolve the compatible target and authorized workflow with the owner.&quot;,
+      &quot;frame-target-invalid&quot;: &quot;List valid targets with ./osgk actions facts --fact target.catalog. Correct the identity and resubmit once; this counts as new evidence.&quot;,
+      &quot;target-entry-incompatible&quot;: &quot;List valid targets with ./osgk actions facts --fact target.catalog. Correct the identity and resubmit once; this counts as new evidence.&quot;,
       &quot;required-fact-unavailable&quot;: &quot;Resolve the reported repository/worktree/branch observation before dependent work.&quot;,
       &quot;establishment-schema-invalid&quot;: &quot;Submit only the complete semantic mode/frame fields shown by establishment instructions, with a non-null governed entry.&quot;,
       &quot;obsolete-confirm-frame-operation&quot;: &quot;Use retrieve or establish; old operations and compatibility are retired.&quot;,
@@ -366,7 +410,8 @@ Use: Branch identity does not activate a phase.
       &quot;id&quot;: &quot;governance.establish-frame&quot;,
       &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/establish-frame.md&quot;,
       &quot;facts&quot;: [
-        &quot;git.branch&quot;
+        &quot;git.branch&quot;,
+        &quot;git.branch-target&quot;
       ],
       &quot;rules&quot;: [
         {
@@ -382,7 +427,8 @@ Use: Branch identity does not activate a phase.
       &quot;id&quot;: &quot;governance.continue-frame&quot;,
       &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/continue-or-modify-frame.md&quot;,
       &quot;facts&quot;: [
-        &quot;git.branch&quot;
+        &quot;git.branch&quot;,
+        &quot;git.branch-target&quot;
       ],
       &quot;rules&quot;: [
         {
@@ -415,6 +461,7 @@ Use: Branch identity does not activate a phase.
       &quot;repository.identity&quot;,
       &quot;worktree.identity&quot;,
       &quot;git.branch&quot;,
+      &quot;git.branch-target&quot;,
       &quot;git.head&quot;,
       &quot;git.changes&quot;,
       &quot;runtime.pi-paseo&quot;,
@@ -460,6 +507,19 @@ Use: Branch identity does not activate a phase.
         &quot;failure&quot;: &quot;unknown&quot;,
         &quot;applicability&quot;: &quot;always&quot;,
         &quot;limitation&quot;: &quot;Branch identity does not activate a phase.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;git.branch-target&quot;,
+        &quot;label&quot;: &quot;Branch target&quot;,
+        &quot;presenter&quot;: &quot;branch-target&quot;,
+        &quot;implementation&quot;: &quot;git.branch-target&quot;,
+        &quot;valueContract&quot;: &quot;change target object for the current change branch or null&quot;,
+        &quot;supplier&quot;: &quot;git&quot;,
+        &quot;source&quot;: &quot;named openspec/changes/&lt;name&gt;/.openspec.yaml path checks for the current change branch&quot;,
+        &quot;freshness&quot;: &quot;every-confirmation&quot;,
+        &quot;failure&quot;: &quot;unknown&quot;,
+        &quot;applicability&quot;: &quot;always&quot;,
+        &quot;limitation&quot;: &quot;Evidence only; it does not select the target.&quot;
       },
       {
         &quot;id&quot;: &quot;git.head&quot;,

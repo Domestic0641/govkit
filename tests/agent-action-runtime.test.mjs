@@ -416,7 +416,7 @@ test('owner visible-fact edit preserves continuation route without command edits
  const original=await readFile(path,'utf8'),commandPath=join(fixture,'.openspec-kit/config/agent-actions/governance/command.mjs'),commandSource=await readFile(commandPath,'utf8');
  const before=harness();await before.call('establish',semantic('governed'));const baseline=await before.call();
  try {
-  await writeFile(path,original.replaceAll('\r\n','\n').replace('facts:\n  - "git.branch"','facts: []'));
+  await writeFile(path,original.replaceAll('\r\n','\n').replace('facts:\n  - "git.branch"\n  - "git.branch-target"','facts: []'));
   const edited=harness();assert.ifError((await edited.call('establish',semantic('governed'),{sourceDrift:true})).error);
   const changed=await edited.call('',undefined,{sourceDrift:true});assert.ifError(changed.error);
   assert.equal(changed.record.route.id,baseline.record.route.id);assert.equal(changed.record.action,baseline.record.action);
@@ -970,7 +970,7 @@ test('single frame selectors share canonical rules and native qualification stay
  const kernel=nestInstructionHeadings(instructionSection(rules,'frame-decision-rules',true));
  for(const id of ['governance.establish-frame','governance.continue-frame']) {
   const action=loaded.action.actions[id],body=await renderAction(fixture,action);
-  assert.deepEqual(action.facts,['git.branch']);assert.equal(body.split(kernel).length-1,0);assert.ok(body.includes('AGENTS.md#frame-decision-rules'));
+  assert.deepEqual(action.facts,['git.branch','git.branch-target']);assert.equal(body.split(kernel).length-1,0);assert.ok(body.includes('AGENTS.md#frame-decision-rules'));
   assert.deepEqual(action.rules.filter(r=>r.delivery==='reference').map(r=>r.anchor),id==='governance.establish-frame'?['frame-decision-rules']:['frame-decision-rules','working-mode-guidance']);
   if(id.startsWith('governance.continue-')) {
    assert.equal(action.procedure,'.openspec-kit/config/agent-actions/governance/procedures/continue-or-modify-frame.md');
@@ -1619,4 +1619,36 @@ test('selected evidence refuses a real checkout branch change between collection
    },
   }}),error=>error.code==='selected-target-source-changed'&&error.invocation.result.determination===null&&error.invocation.rechecks.some(check=>check.definition==='target.selected'&&check.before!==check.after));
  } finally {git('switch',original);git('branch','-D','selected-checkout-drift');}
+});
+
+
+test('target identity errors keep their code and bounded recovery guidance',async()=>{
+ const {runConfirmFrame,commandFailure}=await import('../.openspec-kit/config/agent-actions/governance/command.mjs');
+ const tail='List valid targets with ./osgk actions facts --fact target.catalog.\nCorrect the identity and resubmit once; this counts as new evidence.';
+ for(const [branch,hintFails,identity,code] of [
+  ['change/confirm-governed-frame',false,'change/confirm-governed-frame','frame-target-invalid'],
+  ['main',false,'change/confirm-governed-frame','frame-target-invalid'],
+  ['change/confirm-governed-frame',true,'change/confirm-governed-frame','frame-target-invalid'],
+  ['change/confirm-governed-frame',false,'missing-target','target-entry-incompatible'],
+  ['change/confirm-governed-frame',true,'missing-target','target-entry-incompatible'],
+ ]) {
+  const state=semantic('governed');state.frame.target.identity=identity;
+  const collectors={'git.branch':()=>branch};
+  if(hintFails)collectors['git.branch-target']=()=>{throw Object.assign(new Error('unavailable'),{code:'EACCES'});};
+  await assert.rejects(runConfirmFrame(['establish'],fixture,async()=>state,{native:{verified:false,reason:'Recovery fixture'},collectors}),error=>{
+   assert.equal(error.code,code);
+   const hint=branch==='change/confirm-governed-frame'&&!hintFails?'Current branch target: change confirm-governed-frame (use --target confirm-governed-frame)\n':'';
+   assert.equal(commandFailure(error).fix,hint+tail);
+   assert.equal(error.invocation.action,null);return true;
+  });
+ }
+});
+
+test('Establish and Continue deliver branch target evidence through fact presentation',async()=>{
+ const {runConfirmFrame}=await import('../.openspec-kit/config/agent-actions/governance/command.mjs');
+ const fresh=await runConfirmFrame(['retrieve'],fixture,()=>assert.fail(),{native:{verified:false,reason:'Render fixture'}});
+ assert.match(fresh.renderedAgent,/Current branch target: change confirm-governed-frame \(use --target confirm-governed-frame\)/);
+ const h=harness();await h.call('establish',semantic('operate'));
+ const continued=await h.call();assert.ifError(continued.error);
+ assert.match(continued.result.content[0].text,/Current branch target: change confirm-governed-frame \(use --target confirm-governed-frame\)/);
 });

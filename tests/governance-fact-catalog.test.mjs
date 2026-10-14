@@ -7,7 +7,7 @@ import { parseReadableYaml } from '../.openspec-kit/lib/agent-action-runtime/yam
 test('one catalog has explicit non-overclaiming consumer selections', async () => {
   const catalog = parseReadableYaml(await readFile('.openspec-kit/config/agent-actions/facts.yaml', 'utf8'));
   assert.equal(catalog.schema, 'osgk-fact-catalog/v1');
-  assert.equal(catalog.baseSelection.length, 8);
+  assert.equal(catalog.baseSelection.length, 9);
   assert(catalog.baseSelection.includes('target.catalog'));
   const ids = new Set(catalog.facts.map(({ id }) => id)); assert.equal(ids.size, catalog.facts.length);
   for (const id of catalog.baseSelection) assert(ids.has(id), id);
@@ -38,4 +38,37 @@ test('generated catalog is stable and check mode detects drift', async () => {
       assert.notEqual(result.status, 0); assert.ok(result.stderr.includes(path+' drift'));
     } finally { await writeFile(path, original); }
   }
+});
+
+test('branch target checks only safe active markers and shares the branch observation', async () => {
+  const {mkdtemp, mkdir, rm, symlink} = await import('node:fs/promises');
+  const {tmpdir} = await import('node:os');
+  const {join} = await import('node:path');
+  const {collectSelectedFacts, observeFrameFacts} = await import('../.openspec-kit/lib/agent-action-runtime/facts.mjs');
+  const {branchTarget} = await import('../.openspec-kit/lib/agent-action-runtime/targets.mjs');
+  const repo = await mkdtemp(join(tmpdir(), 'branch-target-'));
+  try {
+    await mkdir(join(repo,'openspec/changes/active'),{recursive:true});
+    await writeFile(join(repo,'openspec/changes/active/.openspec.yaml'),'schema: spec-driven\n');
+    await mkdir(join(repo,'openspec/changes/markerless'));
+    await mkdir(join(repo,'openspec/changes/archive/old'),{recursive:true});
+    await writeFile(join(repo,'openspec/changes/archive/old/.openspec.yaml'),'schema: spec-driven\n');
+    await symlink(join(repo,'openspec/changes/active'),join(repo,'openspec/changes/unsafe'),process.platform==='win32'?'junction':'dir');
+    for (const [branch, expected] of [
+      ['change/active',{kind:'change',identity:'active'}], ['main',null], [null,null],
+      ['change/archive',null], ['change/old',null], ['change/markerless',null], ['change/unsafe',null],
+    ]) assert.deepEqual(await branchTarget(repo,branch),expected,branch);
+    let calls=0;
+    const selected=await observeFrameFacts(process.cwd(),{}, {'git.branch':()=>{calls++;return 'main';}}, ['git.branch-target']);
+    assert.equal(calls,1);assert.equal(selected[0].value,null);calls=0;
+    const facts=await collectSelectedFacts({root:repo,ids:['git.branch','git.branch-target'],
+      definitions:new Map(parseReadableYaml(await readFile('.openspec-kit/config/agent-actions/facts.yaml','utf8')).facts.map(f=>[f.id,f])),
+      native:{verified:false},context:{native:{verified:false}},collectors:{'git.branch':()=>{calls++;return 'change/active';}}});
+    assert.equal(calls,1);assert.deepEqual(facts[1].value,{kind:'change',identity:'active'});
+    assert.equal(facts[1].dependencies.branch,'change/active');
+    const unknown=await collectSelectedFacts({root:repo,ids:['git.branch-target'],
+      definitions:new Map(parseReadableYaml(await readFile('.openspec-kit/config/agent-actions/facts.yaml','utf8')).facts.map(f=>[f.id,f])),
+      context:{native:{verified:false}},collectors:{'git.branch':()=> 'change/active','git.branch-target':()=>{throw Object.assign(new Error('unavailable'),{code:'EACCES'});}}});
+    assert.equal(unknown[0].failureResult.kind,'unknown');
+  } finally {await rm(repo,{recursive:true,force:true});}
 });

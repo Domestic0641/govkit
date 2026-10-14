@@ -61,7 +61,8 @@ A failed command returns a code, diagnostic, known outcome, fix and effect infor
 | `working-source-context-changed` | Retrieve fresh confirmation before submitting changed sources. |
 | `current-facts-changed` | Stop dependent work; retrieve current confirmation before a new submission. |
 | `selected-target-source-changed` | Retrieve current target evidence before submitting again. |
-| `target-entry-incompatible` | Resolve the compatible target and authorized workflow with the owner. |
+| `frame-target-invalid` | List valid targets with ./osgk actions facts --fact target.catalog. Correct the identity and resubmit once; this counts as new evidence. |
+| `target-entry-incompatible` | List valid targets with ./osgk actions facts --fact target.catalog. Correct the identity and resubmit once; this counts as new evidence. |
 | `required-fact-unavailable` | Resolve the reported repository/worktree/branch observation before dependent work. |
 | `establishment-schema-invalid` | Submit only the complete semantic mode/frame fields shown by establishment instructions, with a non-null governed entry. |
 | `obsolete-confirm-frame-operation` | Use retrieve or establish; old operations and compatibility are retired. |

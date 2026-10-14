@@ -12,6 +12,7 @@ Use this table to understand what the agent can observe. A fact can inform quali
 | `repository.identity` | Repository root | `path` | absolute repository-root path string | git rev-parse --show-toplevel | session-binding; always | unknown | Identifies the local filesystem root, not a remote or global repository identity; grants no authority. |
 | `worktree.identity` | Canonical worktree | `path` | canonical absolute worktree path string | realpath(repository root) | session-binding; always | blocker | Identifies the canonical worktree only. |
 | `git.branch` | Git branch | `branch` | branch-name string or null for detached HEAD | git branch --show-current | every-confirmation; always | unknown | Branch identity does not activate a phase. |
+| `git.branch-target` | Branch target | `branch-target` | change target object for the current change branch or null | named openspec/changes/<name>/.openspec.yaml path checks for the current change branch | every-confirmation; always | unknown | Evidence only; it does not select the target. |
 | `git.head` | Observed commit | `scalar` | 40-character lowercase hexadecimal commit ID | git rev-parse HEAD | every-confirmation; always | blocker | Observed HEAD is distinct from the trusted checkpoint. |
 | `git.changes` | Worktree changes | `git-porcelain` | array of Git porcelain-v1 status lines | git status --porcelain=v1 --untracked-files=all | every-confirmation; always | blocker | Dirt requires semantic attribution; presence alone proves no authority. |
 | `runtime.pi-paseo` | Pi through Paseo adapter | `fields` | qualified Pi adapter status and nullable native session/call identities | project-trusted pinned Pi bash context and separately observed Paseo identity | every-confirmation; always | unsupported | Native identity permits correlation only; no support or authority is inferred from environment IDs. |
@@ -32,6 +33,7 @@ The catalog makes these facts available. Each procedure declares its selection; 
 - `repository.identity`
 - `worktree.identity`
 - `git.branch`
+- `git.branch-target`
 - `git.head`
 - `git.changes`
 - `runtime.pi-paseo`
@@ -95,6 +97,24 @@ The fields below connect each owner-visible fact to its implementation and valid
 - Failure: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.branch.failureHandler:unknown`
 - Applicability: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.branch.selector:always`
 - Limitation: Branch identity does not activate a phase.
+
+### `git.branch-target`
+
+- Label: Branch target
+- Presenter: `branch-target`
+- Value contract: change target object for the current change branch or null
+- Supplier: `git`
+- Implementation: `git.branch-target`
+- Collector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#collectSelectedFacts`
+- Selector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.branch-target.selector:always`
+- Projector: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.branch-target.projector`
+- Validator: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.branch-target.validator`
+- Provenance: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.branch-target.provenance`
+- Source: named openspec/changes/<name>/.openspec.yaml path checks for the current change branch
+- Freshness: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.branch-target.freshnessHandler:every-confirmation`
+- Failure: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.branch-target.failureHandler:unknown`
+- Applicability: `.openspec-kit/lib/agent-action-runtime/facts.mjs#factRegistry.git.branch-target.selector:always`
+- Limitation: Evidence only; it does not select the target.
 
 ### `git.head`
 

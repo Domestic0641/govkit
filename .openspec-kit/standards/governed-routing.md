@@ -73,6 +73,11 @@ For GOVERNED, also supply:
 
 `--target "<identity>" --entry "<authorized-entry>" --provenance "<authentic owner direction and required approvals>"`
 
+`<identity>` is the exact bare name: for an existing target, its catalog
+name; for an owner-authorized new target, its exact proposed name through the
+compatible creation entry. Never add a kind, `change/` prefix or path. The
+footer's `change / <name>` is display format only.
+
 Optional `--roadmap "<identity>"` applies only when the semantic schema permits the roadmap relationship.
 
 The command derives target kind from the authorized entry, constructs the strict semantic state and independently validates current evidence and target-entry compatibility.
