@@ -6,8 +6,8 @@ Execution rules for every task:
 ## 0. Plan base is current
 
 - [ ] 0.1 Confirm the plan base is still current.
-  - Deliverable: confirmation that no accepted requirement targeted by the twelve delta capabilities (`governed-work`, `change-initiation`, `governed-review`, `plan-review`, `change-review`, `change-execution`, `change-completion`, `change-update`, `openspec-runtime-integration`, `release-readiness`, `distribution-boundary`, `roadmap-development`) changed on `main` since `64429a01`. Reviewed drift: `f823d683` adds the untargeted `change-completion` requirement *Completion rehearses the archive before the real archive* and edits `osgk-change-complete/SKILL.md`, `docs/testing.md` and `scripts/test-inventory.mjs`; integrate `main` before editing those three files. If `make-governed-execution-incremental` has merged, integrate `main` before 3.4.4 edits `osgk-change-execute/SKILL.md`; if it has not, record in `evidence.md` that execution runs under the current Execute skill.
-  - Verification: `git diff 64429a01 origin/main -- openspec/specs/<those capabilities>`; `git log --oneline 64429a01..origin/main`; `openspec validate offer-paseo-session-handoffs --strict`.
+  - Deliverable: confirmation that no accepted requirement targeted by the twelve delta capabilities (`governed-work`, `change-initiation`, `governed-review`, `plan-review`, `change-review`, `change-execution`, `change-completion`, `change-update`, `openspec-runtime-integration`, `release-readiness`, `distribution-boundary`, `roadmap-development`) changed on `main` since `a7e9eb33`, the base merged at `7f755e54` and reviewed in Plan Review Round 5. That base already contains `make-governed-execution-incremental` (execution runs under its Execute skill), the archive rehearsal and the recovery standard. When later tasks edit files `main` changed, keep `main`'s text: the `openspec-archive-rehearsal` row in `docs/testing.md` and its inventory entry, the incremental-Execute text in `osgk-change-execute/SKILL.md`, the archive-rehearsal text in `osgk-change-complete/SKILL.md`, and `qualifiedKernel` reading `.openspec-kit/templates/agents-block.md` in `index.ts`.
+  - Verification: `git diff a7e9eb33 origin/main -- openspec/specs/<those capabilities>`; `git log --oneline a7e9eb33..origin/main`; `openspec validate offer-paseo-session-handoffs --strict`.
   - Expected result: no diff to a targeted requirement and validation passes. If a targeted requirement changed, stop: the plan returns through Change Update and Plan Review.
 
 ## 1. Latest Paseo, reviewer profile and placement resolution
@@ -15,8 +15,8 @@ Execution rules for every task:
 - [ ] 1.1 Confirm the latest Paseo, its CLI surface and the reviewer profile.
   - Precondition: the entry envelope covers the profile installation in `~/.paseo/config.json`, the H9 launches and the probe record write; otherwise this task is blocked.
   - Deliverable: the local Paseo CLI and daemon confirmed at the latest release (0.11.2 at update time; upgrade only if newer, after confirming with the owner); the `pi-reviewer` profile installed from the snippet in `design.md` › *Contained reviewer profile*; a note in `design.md` › *Host checks* recording the result of H1–H10; and this host's first probe record at `${XDG_STATE_HOME:-~/.local/state}/osgk/pi-reviewer-probe.json`, written from the passing H9 run in the format in `design.md` › *Contained reviewer profile* (task 4.3.2 later documents the same procedure for other hosts).
-  - Verification: `paseo --version`; `--help` for `run`, `send`, `wait`, `inspect`, `logs`, `stop`, `archive`, `project` and `workspace create`; `paseo provider` model listings for `pi` and `pi-reviewer`; the H9 probe as defined in `design.md` › *Host checks* (counted within the bounded launches; at most one rerun after a profile correction); then `node --test tests/governed-workspace.test.mjs`.
-  - Expected result: the version equals the npm latest; `pi` and `pi-reviewer` list the same models, including the Claude bridge (H10); H9 passes on independently observed launch arguments and tool list, not the model's report, its Paseo and Pi versions and profile digest are written to the probe record, and the H9 observation is saved under `evidence/`; the start sequence is confirmed or its differences are recorded; existing workspace tests pass. Stop if an upgrade fails or H9 fails.
+  - Verification: `paseo --version`; `--help` for `run`, `send`, `wait`, `inspect`, `logs`, `stop`, `archive`, `project` and `workspace create`; `paseo provider` model listings for `pi` and `pi-reviewer`; the H9 probe as defined in `design.md` › *Host checks* (counted within the bounded launches, under the H9 and upgrade recovery terms in `design.md` › *Anticipated permissions and effects*); then `node --test tests/governed-workspace.test.mjs`.
+  - Expected result: the version equals the npm latest; `pi` and `pi-reviewer` list the same models, including the Claude bridge (H10); H9 passes on independently observed launch arguments and tool list, not the model's report, its Paseo and Pi versions and profile digest are written to the probe record, and the H9 observation is saved under `evidence/`; the start sequence is confirmed or its differences are recorded; existing workspace tests pass. An upgrade or H9 failure follows those recovery terms; a containment failure stops without retry.
 - [ ] 1.2 Shared project/workspace resolver.
   - Deliverable: a resolver in `.openspec-kit/lib/governed-workspace.mjs` that returns the one project and change workspace. It creates a missing project once, and provisioning passes `--project`.
   - Verification: stub-inventory tests for one match, a missing project (one create, plus an ambiguous create without retry), duplicate projects, duplicate workspaces and reuse. Run the existing workspace tests.
@@ -30,7 +30,7 @@ Execution rules for every task:
 
 - [ ] 2.1 Helper contract and `manual` implementation.
   - Deliverable: `.openspec-kit/lib/session-handoff/`, which exposes start/wait/collect/end/detach and returns `implementation`, `status`, `reason`, and `manualHandoff` on every non-success result.
-  - Verification: unit tests in `tests/session-handoff.test.mjs`.
+  - Verification: unit tests in `tests/session-handoff.test.mjs`, added to `FAST_TEST_FILES` in `scripts/test-inventory.mjs`.
   - Expected result: the manual result equals the input packet, and every failure path includes `manualHandoff`.
 - [ ] 2.2 Helper entry.
   - Deliverable: `.openspec-kit/bin/session-handoff.mjs`.
@@ -48,7 +48,7 @@ Execution rules for every task:
   - Verification: stub-CLI tests for non-Linux, a remote host, a missing CLI, a cwd mismatch, a start timeout, a failed send, and a packet checkpoint that doesn't match.
   - Expected result: each case returns `refused`, `ambiguous` or `fallback` with `manualHandoff`. Nothing is sent after a mismatch or timeout, and there is exactly one start call.
 - [ ] 3.3 Real-host smoke check.
-  - Precondition: the entry envelope covers the bounded launches in `design.md` › *Anticipated permissions and effects*; otherwise this task is blocked.
+  - Precondition: the entry envelope covers the bounded launches in `design.md` › *Anticipated permissions and effects*; otherwise this task is blocked. Retries follow the smoke-check recovery terms there.
   - Deliverable: one start and detach against the local Paseo host in this change's workspace.
   - Verification: `paseo inspect <id> --json` and `paseo workspace ls`.
   - Expected result: the session cwd equals the workspace, the packet was received, and the number of workspaces is unchanged. Record the session id and cwd in `evidence.md`, with the `inspect` JSON under `evidence/`.
@@ -58,8 +58,8 @@ Execution rules for every task:
   - [ ] 3.4.1 `harness-workspaces.md`: the "Owner-approved session launch" subsection per the Documentation Plan row. Check: read against the `governed-work` delta. Pass: approval sources, `pi` provider and model choice, helper, platform gate, fallback and authority header are stated.
   - [ ] 3.4.2 `operations-and-handoffs.md`: the one handoff rule per the Documentation Plan row. Check: read against the `governed-work` delta. Pass: change-lifecycle only, roadmap and improvement handoffs stay manual, links to `harness-workspaces.md`.
   - [ ] 3.4.3 `osgk-change-initiate` and `osgk-change-update` skills: one pointer line each replacing "never launch" wording. Check: `git diff` of both skills. Pass: one pointer line each, nothing else changed.
-  - [ ] 3.4.4 `osgk-change-execute` skill: one pointer line replacing "never launches" wording, after the 0.1 integration rule. Check: `git diff`. Pass: one pointer line; any incremental-Execute text from `main` unchanged.
-  - [ ] 3.4.5 `osgk-change-complete` skill: one pointer line, after integrating `main` (0.1). Check: `git diff`. Pass: one pointer line; the archive-rehearsal text from `main` unchanged.
+  - [ ] 3.4.4 `osgk-change-execute` skill: one pointer line replacing "never launches" wording. Check: `git diff`. Pass: one pointer line; any incremental-Execute text from `main` unchanged.
+  - [ ] 3.4.5 `osgk-change-complete` skill: one pointer line. Check: `git diff`. Pass: one pointer line; the archive-rehearsal text from `main` unchanged.
 
 ## 4. Local reviewer route for isolated Stage 1
 
@@ -69,7 +69,7 @@ Execution rules for every task:
   - Expected result: a completed run yields one result labeled `paseo-session: contained (pi-reviewer)`. A timeout, malformed output, missing or differing profile, or a missing, failed or mismatched probe record yields no partial result and returns the external-reviewer handoff. An external choice starts no session.
 - [ ] 4.2 Read-only post-check.
   - Deliverable: a before/after repository snapshot comparison with a versioned harness-residue allowlist (H8).
-  - Verification: tests over a temporary Git repository for no change, a commit, a staged change, a modified tracked file, a new untracked file, a new branch, a new stash entry, a modified ignored file, and allowlisted residue.
+  - Verification: tests over a temporary Git repository (in `tests/session-handoff.test.mjs` or an integration-tier file listed in the inventory; executor's choice) for no change, a commit, a staged change, a modified tracked file, a new untracked file, a new branch, a new stash entry, a modified ignored file, and allowlisted residue.
   - Expected result: only the unchanged and allowlisted cases are admitted.
 - [ ] 4.3 Review guidance. The parent is checked when 4.3.1–4.3.4 are checked and the parent check below passes.
   - Verification: read the guidance against the `governed-review` (including the selection, records and Paseo-authority blocks), `plan-review`, `change-review`, `openspec-runtime-integration` and `roadmap-development` deltas.
@@ -81,23 +81,24 @@ Execution rules for every task:
 
 ## 5. Remove the Pi adapter
 
-- [ ] 5.1 Remove the adapter code and the protocol file, per `design.md` › *No Pi protocol file*. The parent is checked when 5.1.1–5.1.5 are checked.
+- [ ] 5.1 Remove the adapter code and the protocol file, per `design.md` › *No Pi protocol file*. The parent is checked when 5.1.1–5.1.5 are checked and its closure check passes.
+  - Closure check: `node --test tests/pi-extension.test.mjs tests/osgk-release-bundle.test.mjs tests/osgk-updater.test.mjs tests/distribution-boundary.test.mjs` and the 5.1.5 reference check. Pass: all pass together.
   - [ ] 5.1.1 Extension: remove the `osgk_isolated_review` tool, `PROVIDER`, `PROFILES`, the protocol check and child-session code from `.openspec-kit/pi/package/extensions/index.ts`; rebuild the default export as an extension factory that keeps native Bash, progress guidance and Governance delivery, and checks at load and before each agent start that it runs from the project's own bundled source on a supported Pi version. Check: the extension tests moved in 5.1.3. Pass: Governance context and progress guidance still arrive.
-  - [ ] 5.1.2 Protocol readers: delete `.openspec-kit/config/pi-isolated-review-protocol.json`; `pi-bundled-source.mjs`, `pi-compatibility-preflight.mjs`, `osgk-updater.mjs` (old managed file removed on upgrade), `scripts/osgk-release-bundle.mjs`, `scripts/test-inventory.mjs` (after integrating `main`, see 0.1) and `.openspec-kit/distribution.txt` stop reading or listing it. Check: `node --test tests/osgk-release-bundle.test.mjs tests/osgk-updater.test.mjs tests/distribution-boundary.test.mjs` after updating both test files. Pass: all pass.
-  - [ ] 5.1.3 Test split: delete the adapter-only tests in `tests/pi-isolated-review.test.mjs`; move the rest (progress guidance, bundled entry, source development, preflight, legacy inventory, launcher probing, bounded inventory) to `tests/pi-extension.test.mjs` and update them. Check: `node --test tests/pi-extension.test.mjs`. Pass: all pass and every non-adapter test is still present.
+  - [ ] 5.1.2 Protocol readers: delete `.openspec-kit/config/pi-isolated-review-protocol.json`; `pi-bundled-source.mjs`, `pi-compatibility-preflight.mjs`, `osgk-updater.mjs` (old managed file removed on upgrade), `scripts/osgk-release-bundle.mjs`, `scripts/test-inventory.mjs` (keeping the archive-rehearsal entry, see 0.1) and `.openspec-kit/distribution.txt` stop reading or listing it. Check: `node --test tests/osgk-release-bundle.test.mjs tests/osgk-updater.test.mjs tests/distribution-boundary.test.mjs` after updating both test files. Pass: all pass.
+  - [ ] 5.1.3 Test split: delete the adapter-only tests in `tests/pi-isolated-review.test.mjs`; move the rest (progress guidance, bundled entry, source development, preflight, legacy inventory, launcher probing, bounded inventory) to `tests/pi-extension.test.mjs` and update them; rename the `tests/pi-isolated-review.test.mjs` entry in `scripts/test-inventory.mjs` to `tests/pi-extension.test.mjs`. Check: `node --test tests/pi-extension.test.mjs`. Pass: all pass and every non-adapter test is still present.
   - [ ] 5.1.4 New tests: the extension registers no `osgk_isolated_review` tool; an extension copy from another source fails closed; consumer upgrade removes the old protocol file. Check: `node --test tests/pi-extension.test.mjs tests/osgk-updater.test.mjs`. Pass: the three cases exist and pass.
   - [ ] 5.1.5 Reference check. Check: `git grep -l -e osgk_isolated_review -e pi-isolated-review -e openai-codex -- ':!openspec' ':!improvements' ':!roadmaps' ':!evaluation' ':!.pi/settings.json'`. Pass: exactly `tests/guidance-evaluation-harness.mjs` (unrelated evaluation provider), `tests/pi-extension.test.mjs` and `tests/osgk-updater.test.mjs` (absence and removal assertions); any other path is a live reference.
 - [ ] 5.2 Remove adapter guidance.
-  - Deliverable: adapter and protocol mentions removed or rewritten in `.openspec-kit/pi/package/README.md`, `.openspec-kit/docs/pi-integration-agent.md` (isolated reviewer paragraph), `.openspec-kit/docs/openspec-integration.md` (Pi compatibility without Stage 1 or `openai-codex`), `README.md` (source Pi extension development), `.openspec-kit/standards/review-and-response.md`, `.openspec-kit/standards/isolated-agent-profiles.md` and `docs/testing.md` (after integrating `main`, see 0.1). Add to `.openspec-kit/docs/pi-integration-agent.md`: "Upgrading from a release that shipped `pi-isolated-review-protocol.json` with the older updater reports `compatible-osgk-protocol-unavailable` once; rerun `pi-compatibility-preflight` after the upgrade to get the current result."
+  - Deliverable: adapter and protocol mentions removed or rewritten in `.openspec-kit/pi/package/README.md`, `.openspec-kit/docs/pi-integration-agent.md` (isolated reviewer paragraph), `.openspec-kit/docs/openspec-integration.md` (Pi compatibility without Stage 1 or `openai-codex`), `README.md` (source Pi extension development), `.openspec-kit/standards/review-and-response.md`, `.openspec-kit/standards/isolated-agent-profiles.md` and `docs/testing.md` (keeping the archive-rehearsal row, see 0.1). In `docs/testing.md`, replace the `pi-isolated-review` row with a `pi-extension` row, update the `governed-workspace` row for the resolver and duplicate-record cases, and add a `session-handoff` row. Add to `.openspec-kit/docs/pi-integration-agent.md`: "Upgrading from a release that shipped `pi-isolated-review-protocol.json` with the older updater reports `compatible-osgk-protocol-unavailable` once; rerun `pi-compatibility-preflight` after the upgrade to get the current result."
   - Verification: read against the REMOVED and MODIFIED deltas in `governed-review`, `openspec-runtime-integration`, `release-readiness` and `distribution-boundary`.
-  - Expected result: no guidance offers the Pi adapter or Codex local review; Governance context delivery through the extension is still described; the upgrade note is present.
+  - Expected result: no guidance offers the Pi adapter or Codex local review; Governance context delivery through the extension is still described; the upgrade note is present; the three `docs/testing.md` rows match the inventory.
 - [ ] 5.3 Windows extension checks.
-  - Precondition: the entry envelope covers one read-only run on each host. A host that is offline or not granted is recorded as not done for Change Review in `evidence.md`; it blocks no other task.
+  - Precondition: the entry envelope covers one read-only run on each host, with retries under the Windows recovery terms in `design.md`. A host that is offline or not granted is recorded as not done for Change Review in `evidence.md`; it blocks no other task.
   - Deliverable: on `rdp` and on `work-laptop`, one read-only run of Pi against a staged copy of the changed package, staged only through `~/.cache/paseo-windows/<server>/in` and `/out`, with `windows_cleanup` afterwards.
   - Verification: Pi loads the OSGK extension, adds Governance context to a turn, and lists no `osgk_isolated_review` tool.
   - Expected result: both hosts pass, with outputs saved under `evidence/` and linked from `evidence.md`. No settings change on either host.
 - [ ] 5.4 Linux Pi check.
-  - Deliverable: one ordinary Pi session in this worktree with the changed extension (no Paseo launch).
+  - Deliverable: one ordinary Pi session in this worktree with the changed extension (no Paseo launch); retries follow the Linux Pi recovery terms in `design.md`.
   - Verification: it loads the OSGK extension, receives Governance context on a turn, lists no `osgk_isolated_review` tool, and the compatibility preflight reports `prepared`.
   - Expected result: all pass; output saved under `evidence/` and linked from `evidence.md`.
 
@@ -105,5 +106,5 @@ Execution rules for every task:
 
 - [ ] 6.1 Regression and validation.
   - Deliverable: the combined suite passes on the branch with `main` integrated.
-  - Verification: `node --test tests/*.test.mjs`, `node scripts/test-inventory.mjs --check`, `openspec validate offer-paseo-session-handoffs --strict`, `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change offer-paseo-session-handoffs --target-ref origin/main`, and `git diff --check`.
+  - Verification: `node --test tests/*.test.mjs`, `node -e "import('./scripts/test-inventory.mjs').then(m=>m.validateTestInventory())"` plus a check that `tests/session-handoff.test.mjs` and `tests/pi-extension.test.mjs` are listed and `tests/pi-isolated-review.test.mjs` is not, `openspec validate offer-paseo-session-handoffs --strict`, `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change offer-paseo-session-handoffs --target-ref origin/main`, and `git diff --check`.
   - Expected result: everything passes; results recorded in `evidence.md`.

@@ -9,7 +9,7 @@ placement, `plan-review`, `change-review`, `change-execution`,
 `change-completion`, `change-update`); isolated review never launches agent
 CLIs or unregistered adapters, and its only automatic mechanism is the Pi
 `osgk_isolated_review` adapter (`governed-review`, `openspec-runtime-integration`). After this branch merged
-current `main` (`24cc0f59`), these rules sit in many small accepted
+current `main` (`24cc0f59`, then `7f755e54` with `origin/main` `a7e9eb33`), these rules sit in many small accepted
 requirements; the deltas target each one.
 
 These rules keep OSGK from becoming an orchestration system. That concern still
@@ -185,7 +185,7 @@ lists other options; only the owner's selection is used.
 The caller adds a header to the packet:
 
 ```
-Launch approval: <approval source> ("<owner words>") at <handoff>, for <target> / <authorized entry> at <branch>@<checkpoint> in workspace <id>.
+Launch approval: <approval source> ("<owner words>") at <handoff>, for change <name> (submit `--target <name>`) / <authorized entry> at <branch>@<checkpoint> in workspace <id>.
 Provider/model/reasoning requested: pi | <provider>, <pair | unspecified>.
 This approval covers this handoff only. Verify your placement matches, then run your own Governance and admission checks; if anything disagrees, ask the owner.
 ```
@@ -346,8 +346,12 @@ without it, isolated review goes to the external reviewer.
 
 ## Evidence and Acceptance Plan
 
-**Automated evidence** (cheap unit tests with a stub `PASEO_CLI`; no testing
-guide is needed). Each case is written with the increment it proves; test
+**Automated evidence** (cheap unit tests with a stub `PASEO_CLI`). Use and
+update the testing guide `docs/testing.md` and the inventory
+`scripts/test-inventory.mjs`: `tests/session-handoff.test.mjs` joins the fast
+tier with a new `session-handoff` row; the `pi-isolated-review` entry and row
+become `pi-extension`; the `governed-workspace` row gains the resolver and
+duplicate-record cases. Each case is written with the increment it proves; test
 internals are the executor's choice.
 - Helper contract and the manual implementation.
 - Placement: one match, missing project (one create), duplicate projects,
@@ -414,6 +418,26 @@ whose effect was not granted is blocked and records that condition in
   and blocks no other task.
 - **Project creation:** at most one `paseo project create`, only if this
   repository has no project on this host.
+- **Recovery terms** (shared [recovery standard](../../../.openspec-kit/standards/recovery.md)).
+  Every launch and retry counts within the seven-launch cap; when the cap is
+  exhausted, stop and ask. Before retrying a launch, run the fast checks first
+  (`paseo provider` listing, profile JSON validation). Each retry needs a
+  known cause; the shared stops apply.
+  - *H9 probe:* holds fixed the profile flags, `paseoTools` disabled, no
+    `env`, and the H9 pass conditions. Up to 2 additional attempts for
+    known-cause setup slips (binary path, profile JSON, model pair). A
+    containment failure (a write or Paseo tool is available, or `AGENTS.md`
+    content is present) gets no retry: containment is the named risk; stop
+    and escalate. Time limit: 30 minutes from the first H9 launch.
+  - *Paseo upgrade:* up to 2 additional attempts for known-cause install
+    errors; stop before a restart that would interrupt a running session.
+  - *Smoke check and Human Acceptance launches:* hold fixed the workspace ID,
+    the provider, and no `--cwd` or `--new-workspace`. Up to 2 additional
+    attempts each; 15 minutes per sequence.
+  - *Windows checks:* hold fixed read-only use, the staging paths and no
+    settings change. Up to 2 additional attempts per host; 30 minutes per
+    host. Never re-run a `pending` or `uncertain` command.
+  - *Linux Pi check:* up to 2 additional attempts; 15 minutes.
 - **No publication** beyond the `balanced` policy under its own approval.
 - **Owner decisions remaining:** Human Acceptance, and any change to the
   contract relaxations in the specs.

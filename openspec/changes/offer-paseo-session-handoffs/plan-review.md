@@ -135,7 +135,7 @@ The owner asked whether the plan can be executed under `make-governed-execution-
 - **Round 4 corrections.** All are present: the probe-record scenario, the External-fallback and Native-Codex scenarios, the `roadmap-development` delta with 16 scenarios, the subtasks, and the evidence rules.
 - **Host.** Paseo 0.11.2 is installed.
 
-### Findings (Stage 2 dispositions pending owner approval)
+### Findings (Stage 2 dispositions approved by the owner: "pls implement")
 
 | Item | Finding | Recommended disposition |
 | --- | --- | --- |

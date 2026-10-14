@@ -170,7 +170,10 @@ a "portable authority grant". This change is consistent with both:
 
 `improve-governance-confirmation-performance-and-errors` was integrated into
 `main` before this update. This branch merged `origin/main` at `24cc0f59`; the
-merge preserves `a70c0724`, the checkpoint the external review relied on. Every
+merge preserves `a70c0724`, the checkpoint the external review relied on.
+It merged `origin/main` `a7e9eb33` again at `7f755e54`; Plan Review Round 5
+found no targeted requirement changed, and `make-governed-execution-incremental`
+and the recovery standard are now on `main`. Every
 delta is rebuilt on the current accepted text. Upstream split the old long
 requirements into smaller ones, so the deltas now target those smaller
 requirements. The same launch prohibitions also appeared in `change-completion`
