@@ -18,6 +18,7 @@ export const INTEGRATION_TEST_FILES = Object.freeze([
   'tests/guidance-evaluation-harness.test.mjs',
   'tests/openspec-feature-policy.test.mjs',
   'tests/openspec-archive-transaction.test.mjs',
+  'tests/openspec-archive-rehearsal.test.mjs',
   'tests/openspec-runtime.test.mjs',
   'tests/openspec-preflight.test.mjs',
   'tests/pi-isolated-review.test.mjs',
