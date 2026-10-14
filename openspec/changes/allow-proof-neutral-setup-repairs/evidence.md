@@ -129,3 +129,7 @@ Checks repeated locally by the presiding agent:
 The summary adds nothing the standard lacks.
 
 **Result:** Automated Evidence 1–3 are supported within tested conditions. Human Acceptance 1 is still outstanding.
+
+## Human Acceptance 1: The rule is clear and solves the observed problem
+
+**Result: accepted.** The owner wrote "ok i approve HA and pls complete." after Change Review round 3 was stable at `84732e98`. Before accepting, the owner asked why the summary repeats content. They were told about the trade-off with a pointer-only summary and kept the delivered summary.
