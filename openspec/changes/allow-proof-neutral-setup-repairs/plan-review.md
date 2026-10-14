@@ -44,3 +44,11 @@ Owner approval: "approve" (correction meaning and Change Update route). Route: C
 Not adopted: rewrapping long delta lines that aren't otherwise edited (editorial only). Preserved: the split, F1 to F3, dropping I1, the other diff blocks, the default allowance, cumulative limits, experiment integrity, static proof.
 
 Owner approval: "approve". Route: Change Update, then bounded Plan Review of A1 and A2.
+
+## Round 4
+
+- **Reviewed checkpoint:** `6f52d28b` (Update successor of `044a6957`).
+- **Coverage / rigor:** bounded (A1–A2 only) / Verification, context-integrated, automatic entry.
+- **Result:** A1 is present in both `change-review` requirements (scenarios 8→8 and 3→4, all accepted scenarios kept), plus the proposal, design reconciliation, Evidence 3 and task 3.2. A2 is present in W1 (applies to `55f36e6d` and reproduces the draft exactly), the `governed-work` opening sentence, Decision 1 and the proposal. The `governed-work` opening was shortened to stay under OpenSpec's 500-character requirement limit ("every obstacle in authorized work" became "all authorized work"; "dedicated" dropped) with no meaning change. No further findings.
+- **Validation:** strict change and spec validation (23 passed), `git diff --check` clean.
+- **Status:** stable. Route: Change Execute remediation, then return to Change Review.
