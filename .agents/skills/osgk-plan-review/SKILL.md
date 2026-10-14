@@ -273,10 +273,13 @@ with these exact values:
    Whenever Stage 1 assesses evidence, alternatives, recommendations, or
    experiment claims, load and apply the
    [research and decisions standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions).
-   When the plan includes an experiment, find every path that can try again
-   after failure or invalidity and apply the shared [finite-recovery
+   Check recovery terms for live, effectful or long-running runs against the
+   shared [proportionate recovery rule](../../../.openspec-kit/standards/workflow-rules.md#recover-proportionately).
+   Block terms that freeze more than a run holds fixed, leave no reasonable
+   recovery without a named risk, or lack a finite budget or a no-progress
+   stop. When the plan includes an experiment, also find every path that can
+   try again after failure or invalidity and apply the [experiment recovery
    rule](../../../.openspec-kit/standards/testing-and-evidence.md#5-recover-only-within-approved-limits).
-   The experiment may instead make the failure terminal and allow no recovery.
    For reused prerequisite evidence, apply the testing standard's
    [evidence-reuse rule](../../../.openspec-kit/standards/testing-and-evidence.md#reuse-earlier-governed-evidence-truthfully).
    Stop when the authoritative result cannot be reconstructed safely.

@@ -347,7 +347,10 @@ or stop.
 
 List foreseeable external effects and steps requiring another host or
 environment, with their purpose, targets, limits, safeguards and stop
-conditions. Propose bounded approval at Execute entry where appropriate;
+conditions. For live, effectful or long-running runs, add recovery terms under
+the shared [proportionate recovery rule](workflow-rules.md#recover-proportionately):
+what each run holds fixed, its recovery allowance and its time limit. Propose
+bounded approval at Execute entry where appropriate;
 identify decisions that must wait. During execution, ask the owner before
 using available remote access. Planning grants no permission.
 
