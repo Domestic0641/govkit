@@ -52,3 +52,18 @@ Owner approval: "approve". Route: Change Update, then bounded Plan Review of A1 
 - **Result:** A1 is present in both `change-review` requirements (scenarios 8→8 and 3→4, all accepted scenarios kept), plus the proposal, design reconciliation, Evidence 3 and task 3.2. A2 is present in W1 (applies to `55f36e6d` and reproduces the draft exactly), the `governed-work` opening sentence, Decision 1 and the proposal. The `governed-work` opening was shortened to stay under OpenSpec's 500-character requirement limit ("every obstacle in authorized work" became "all authorized work"; "dedicated" dropped) with no meaning change. No further findings.
 - **Validation:** strict change and spec validation (23 passed), `git diff --check` clean.
 - **Status:** stable. Route: Change Execute remediation, then return to Change Review.
+
+## Round 5
+
+- **Reviewed checkpoint:** `f6d9f8eb`, the Update successor of `3f34efb7` after Change Review round 2. Dispositions are in `findings.md`.
+- **Coverage / rigor:** bounded to CR2-1 and CR2-2 / Verification, context-integrated, automatic entry.
+- **Result:**
+  - **CR2-1:** the N1 named-risk list now includes "the integrity of a controlled scored comparison", and the case check has a new terminal-experiment row. The R1 block on "no retry without a named risk" and the experiment terminal option in T1 and the deltas now agree.
+  - **CR2-2:** the W1 summary carries the advisor's paragraph exactly, rewrapped at 80 columns. Decision 1 lists the added conditions. Task 3.2 requires the terminal case and a condition-by-condition summary comparison.
+  - Tasks 1.1, 3.1 and 3.2 are reopened. Every other task stays complete.
+- **Limitation:** T1 does not tell experiment authors to name the risk when choosing terminal failure. The case row assumes they do. A plan that omits the risk is now blocked correctly and has an obvious fix, so this is not a finding.
+- **Validation:**
+  - Both revised diffs apply strictly to `55f36e6d` with their exact hunk headers. The resulting `recovery.md` differs from `62c456da` only in the named-risk paragraph.
+  - Strict change validation passes. Strict spec validation reports 23 passed. `git diff --check` is clean.
+  - No spec delta changed, so archive applicability and the spec classification are unchanged.
+- **Status:** stable. Plan stability grants no execution authority. Route: Change Execute remediation of W1 and N1, then Change Review round 3.
