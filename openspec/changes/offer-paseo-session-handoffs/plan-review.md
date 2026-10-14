@@ -152,3 +152,17 @@ The owner asked whether the plan can be executed under `make-governed-execution-
 **Correction route:** after owner approval, Change Update applies R5-1 to R5-5 to `design.md`, `tasks.md` and `proposal.md`, then returns to Plan Review Preflight with coverage bounded to these surfaces (Verification rigor). No delta spec changes.
 
 **Acceptance preview:** Human Acceptance 1–4 are unchanged. The Automated Evidence list gains the inventory and guide updates from R5-3.
+
+**Change Update result (`5fa3ae19`):** R5-1 to R5-5 were applied to `design.md`, `tasks.md` and `proposal.md`, with no delta spec change. Strict validation and the archive rehearsal against `origin/main` pass.
+
+## Round 6 — baseline `5fa3ae19`
+
+- **Entry:** automatic, from Change Update. Coverage: bounded to the Round 5 surfaces. Rigor: Verification, context-integrated.
+- **Checks:**
+  - R5-1: design › *Anticipated permissions and effects* has *Recovery terms* for every real-host run, and tasks 1.1, 3.3, 5.3 and 5.4 reference them.
+  - R5-2: task 0.1 uses base `a7e9eb33` with keep-`main` notes, the integrate-first preconditions are gone, and the proposal and design merge references are updated.
+  - R5-3: the inventory tier and rename, the three `docs/testing.md` rows, and a real inventory check in 6.1 are present. "No testing guide" is gone.
+  - R5-4: parent 5.1 has a closure check.
+  - R5-5: the header names the bare `--target`.
+- `isPlanningComplete` is true, strict validation passes, and `git diff --check` is clean.
+- **Result:** stable. No new defect was found. Acceptance preview: Human Acceptance 1–4 are unchanged. Automated Evidence adds the inventory and guide checks. Stability grants no Execute authority.
