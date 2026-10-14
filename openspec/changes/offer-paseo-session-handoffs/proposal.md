@@ -58,9 +58,13 @@ Today's manual handoff remains for when the owner declines or anything fails.
      local reviewer (recommending one model and reasoning level, with other
      options) or external reviewer. A local reviewer always runs as a new
      **contained** Paseo session on the `pi-reviewer` profile: a per-host Paseo
-     custom provider that runs Pi with read-only tools only, no extensions,
-     skills, MCP, web or project instructions. OSGK checks the profile before
-     each dispatch but never edits Paseo settings. A wider post-check confirms
+     custom provider that runs Pi with read-only tools only, extension discovery
+     disabled and only a verified Claude bridge extension explicitly allowlisted,
+     no skills, MCP, web or project instructions. OSGK checks the profile and
+     allowlisted bridge identity before
+     each dispatch but never edits Paseo settings. The bridge runs with process
+     permissions: its hooks and optional tools must pass the containment probe;
+     an allowlist alone is not a sandbox. A wider post-check confirms
      the repository is unchanged. If the local reviewer is unavailable, the
      review goes to the external reviewer.
   3. **Other change-lifecycle handoffs into the change workspace,** for
@@ -233,3 +237,13 @@ stability.
 - Unchanged: the native (non-Paseo) lifecycle routes and Governance context
   delivery. Native Codex isolated review now goes to the external reviewer.
 - Dependency: the Paseo CLI on Linux, used only with an owner approval source.
+
+## Approved execution correction — Claude bridge allowlist
+
+Execution observed that disabling extensions removes Claude bridge models.
+The owner rejected narrowing local support and requested an allowlist exception,
+then approved loading only the verified Claude bridge while discovery stays
+disabled. Change Update reconciles the reviewer contract; bounded Plan Review
+precedes resumed execution. No change to ordinary Pi configuration is approved
+or needed. The exact profile and proof obligations are in design.md's
+*Contained reviewer profile* and tasks 1.1, 4.1 and 4.3.2.

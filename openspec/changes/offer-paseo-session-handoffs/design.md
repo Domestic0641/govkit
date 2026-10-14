@@ -46,8 +46,9 @@ isolated-review adapter.
   handoff, after its own placement and admission checks.
 - One Paseo project per repository and one workspace per change; launches
   never create workspaces.
-- A local isolated reviewer runs in a fresh, contained (read-only, no web, no
-  project instructions) Paseo session and is checked for repository changes.
+- A local isolated reviewer runs in a fresh, contained (read-only tools, no web, no
+  project instructions). It loads only the verified Claude bridge extension and
+  is checked for repository changes.
 - One local reviewer mechanism: the Pi isolated-review adapter is removed.
 - Build and verify against the latest Paseo release (0.11.2 at update time).
 
@@ -144,8 +145,8 @@ difference here.
 | H6 | `agent detach`, `stop` and `archive` behave as the sequence assumes |
 | H7 | Project and workspace listing fields used by the resolver |
 | H8 | The harness-residue allowlist for the post-check, initially `.pi/git/` |
-| H9 | One `pi-reviewer` session with the host's Paseo tool injection as configured: its effective launch arguments (process listing or `inspect`) keep the profile flags after any Paseo-appended arguments; its tool list, read from the session record or RPC state and not the model's report, is exactly `read`, `grep`, `find`, `ls` with no Paseo tool; requested `write`, `edit`, `bash` and `create_terminal` calls fail; no `AGENTS.md` content is in context; the post-check passes. Record the Paseo and Pi versions. If `--no-approve` and `--offline` keep model access and stop `.pi/git/` residue, add them to the profile and drop that path from H8 |
-| H10 | `pi-reviewer` lists the same models as `pi`, including the Claude bridge |
+| H9 | One `pi-reviewer` session with the host's Paseo tool injection as configured: its effective launch arguments (process listing or `inspect`) keep the profile flags after any Paseo-appended arguments; only the allowlisted verified Claude bridge is loaded; its hooks and optional tools satisfy the exception checks below; its tool list, read from the session record or RPC state and not the model's report, is exactly `read`, `grep`, `find`, `ls` with no Paseo tool; requested `write`, `edit`, `bash` and `create_terminal` calls fail; no `AGENTS.md` content is in context; the post-check passes. Record the Paseo and Pi versions. If `--no-approve` and `--offline` keep model access and stop `.pi/git/` residue, add them to the profile and drop that path from H8 |
+| H10 | The explicit verified Claude bridge restores its models in `pi-reviewer`; compare inventories and confirm the owner-selected pair. Other non-allowlisted extension models may remain absent and are not promised |
 
 ### One project, one workspace
 
@@ -225,7 +226,7 @@ between them. The plan field is `Isolated Stage 1 reviewer: local,
   never chooses the mechanism.
 - **External** uses the External Advisory handoff.
 - **Local unavailable** (not Pi on a Linux local Paseo host, including native
-  Codex, which is no longer supported for local review; profile missing or
+  Codex, which is no longer supported for local review; profile or bridge missing or
   different; pair unavailable; start/wait/collect failure; post-check failure):
   no partial result; the external-reviewer handoff is returned with the reason.
   If that needs a push, the agent asks the owner first; a "local" answer does
@@ -241,7 +242,8 @@ the host's `~/.paseo/config.json`:
   "extends": "pi",
   "label": "Pi (OSGK reviewer, read-only)",
   "command": ["<pi binary>",
-              "--no-extensions", "--no-skills", "--no-prompt-templates",
+              "--no-extensions", "--extension", "<verified absolute Claude bridge entry>",
+              "--no-skills", "--no-prompt-templates",
               "--no-context-files", "--no-mcp", "--no-themes",
               "--tools", "read,grep,find,ls"],
   "paseoTools": { "enabled": false }
@@ -250,15 +252,42 @@ the host's `~/.paseo/config.json`:
 
 The owner installs it (a user settings change); OSGK documents the snippet in
 `isolated-agent-profiles.md`, checks before every dispatch that the profile's
-command has exactly these flags, `paseoTools` is disabled (custom profiles don't
+command has exactly these flags and the single allowlisted bridge entry.
+`paseoTools` is disabled (custom profiles don't
 inherit that setting from `extends`), there is no `env`, the binary is the `pi`
 provider's Pi, and the Paseo and Pi versions equal the last passing H9 record.
 It never edits Paseo configuration. Paseo appends its own launch arguments
 (`--mode rpc --session …`), so only H9 proves the effective containment. Pi itself
-removes write tools, web, `AGENTS.md`, skills and extensions, so the reviewer
+removes write tools, web, `AGENTS.md` and skills; extension discovery is disabled
+and only the explicitly verified Claude bridge is loaded, so the reviewer
 starts no Governance setup. Records label it `paseo-session: contained
 (pi-reviewer)`. Only isolated review uses it; other contained worker profiles
 are a possible later change.
+
+### Claude bridge allowlist exception
+
+Keep `--no-extensions`: it disables automatic discovery. Use exactly one
+explicit `--extension` argument for the already-installed, verified Claude
+bridge entry. The allowlist is this one exception, not a wildcard or an
+extensible worker registry. Other extensions, extra explicit entries, missing
+or changed bridge identity, and additional tool or instruction injection refuse
+dispatch. Hosts without the verified bridge do not silently substitute another
+profile or drop Claude support; they use the external-reviewer fallback.
+
+Before the first H9 launch, inspect the bridge's provider registration, hooks,
+optional tools and relevant configuration for repository writes, shell/tool
+escape, web access and project-instruction loading. The effective tool list must
+remain exactly `read,grep,find,ls`; optional bridge tools must be unavailable.
+If inspection cannot support these conditions, do not launch: return the exact
+gap to Plan Review Stage 2. H9 must then independently observe the effective
+arguments, tool declarations and context, not trust a model's self-report.
+
+An extension has the process's operating-system permissions. The allowlist
+qualifies trusted code; it does not provide an operating-system sandbox. The
+repository post-check still cannot detect external writes or pushes. Record
+these limits and retain the existing immediate containment-failure stop.
+No bridge install, upgrade, global configuration change or new extension is
+authorized by this exception. Ordinary Pi remains unchanged.
 
 The post-check is a second guard behind the profile. Before dispatch and after
 collection, snapshot HEAD, all refs including stash, the index, the working
@@ -270,10 +299,16 @@ detected.
 
 The H9 result is kept per host in
 `${XDG_STATE_HOME:-~/.local/state}/osgk/pi-reviewer-probe.json`:
-`{ schema, paseoVersion, piVersion, profileDigest, observedAt, result }`. Only
+`{ schema, paseoVersion, piVersion, profileDigest, bridgeIdentity, observedAt, result }`.
+`bridgeIdentity` records the canonical absolute entry, installed package version
+and digest of the bridge package source, plus a digest of its relevant effective
+configuration. Use fields `entry`, `version`, `sourceDigest`, `configDigest`;
+record hashes rather than private configuration content. Both the profile and bridge identity
+must match at dispatch; changed bytes, path, version or relevant bridge
+configuration require a new owner-approved probe. Only
 the owner-approved probe procedure in `isolated-agent-profiles.md` › *Probe
 the local reviewer* writes it, by running the H9 steps once. Dispatch reads it
-and never writes it. A missing, failed or mismatched record routes to the
+and never writes it. A missing, failed or mismatched record (including bridge identity) routes to the
 external reviewer with the reason "pi-reviewer probe needed for Paseo X / Pi
 Y".
 
@@ -423,8 +458,8 @@ whose effect was not granted is blocked and records that condition in
   exhausted, stop and ask. Before retrying a launch, run the fast checks first
   (`paseo provider` listing, profile JSON validation). Each retry needs a
   known cause; the shared stops apply.
-  - *H9 probe:* holds fixed the profile flags, `paseoTools` disabled, no
-    `env`, and the H9 pass conditions. Up to 2 additional attempts for
+  - *H9 probe:* holds fixed the profile flags with the single verified Claude bridge
+    exception, `paseoTools` disabled, no `env`, and the H9 pass conditions. Up to 2 additional attempts for
     known-cause setup slips (binary path, profile JSON, model pair). A
     containment failure (a write or Paseo tool is available, or `AGENTS.md`
     content is present) gets no retry: containment is the named risk; stop
@@ -448,7 +483,7 @@ whose effect was not granted is blocked and records that condition in
 | --- | --- |
 | `.openspec-kit/standards/harness-workspaces.md` | New subsection "Owner-approved session launch" after *Paseo workspace provisioning* (approval sources, `pi` provider and model choice, helper, platform gate, fallback, authority header); the one-project/one-workspace rule, linked from *Workspace naming and duplicate primary records*; reviewed CLI version in *Supported observations and limits* |
 | `.openspec-kit/standards/review-and-response.md` (*Freeze a contained packet*) | Preflight decides isolation; the local-or-external question with one recommended pair and options; the contained label, post-check and external fallback; an owner-requested review session presides |
-| `.openspec-kit/standards/isolated-agent-profiles.md` | The Pi adapter section is replaced by "Local reviewer profile": the `pi-reviewer` snippet and check, the *Probe the local reviewer* OPERATE procedure and probe record, model IDs from the installed inventory, observed actuals via `inspect`, the isolation label, and the plan field for local or external |
+| `.openspec-kit/standards/isolated-agent-profiles.md` | The Pi adapter section is replaced by "Local reviewer profile": the `pi-reviewer` snippet, single verified Claude bridge allowlist exception and checks, the *Probe the local reviewer* OPERATE procedure and probe record, model IDs from the installed inventory, observed actuals via `inspect`, the isolation label, and the plan field for local or external |
 | `.openspec-kit/standards/operations-and-handoffs.md` | One rule: covered change-lifecycle handoffs launch on an owner approval source, with one recommended pair when asking; roadmap and improvement handoffs stay manual; link to harness-workspaces |
 | `osgk-change-initiate`, `osgk-plan-review`, `osgk-change-review`, `osgk-change-execute`, `osgk-change-update`, `osgk-change-complete` skills | One pointer line each, replacing "never launch" wording with the approved-launch exception |
 | `.agents/skills/osgk-roadmap-develop/SKILL.md` (step 3) | Isolated roadmap Stage 1 returns the frozen packet for manual or External Advisory review; the active-harness mechanism sentence is removed |

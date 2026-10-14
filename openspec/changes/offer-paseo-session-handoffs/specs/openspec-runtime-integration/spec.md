@@ -31,7 +31,7 @@ return and SHALL direct the agent not to narrate routine tool calls.
 - **THEN** the progress guidance does not require a timer-driven, tool-count-driven, or per-call update
 
 #### Scenario: Isolated Pi roles keep their fixed prompts
-- **WHEN** a contained `pi-reviewer` session starts with extensions and context files disabled
+- **WHEN** a contained `pi-reviewer` session starts with extension discovery and context files disabled and only the verified Claude bridge explicitly loaded
 - **THEN** it receives no OSGK progress guidance or Governance context
 
 #### Scenario: Incompatible project state gains no prompt adaptation
@@ -45,7 +45,7 @@ project-local Pi prompt file, add elapsed-time or tool-count thresholds,
 or create progress state or polling infrastructure.
 
 #### Scenario: Isolated Pi roles keep their fixed prompts
-- **WHEN** a contained `pi-reviewer` session starts with extensions and context files disabled
+- **WHEN** a contained `pi-reviewer` session starts with extension discovery and context files disabled and only the verified Claude bridge explicitly loaded
 - **THEN** it receives no OSGK progress guidance or Governance context
 
 #### Scenario: Short or routine work does not require mechanical narration

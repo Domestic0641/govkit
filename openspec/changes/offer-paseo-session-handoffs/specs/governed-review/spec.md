@@ -20,23 +20,31 @@ Review Preflight SHALL decide whether Stage 1 is isolated under the existing cov
 - **THEN** no local-or-external question is asked and no reviewer starts
 
 ### Requirement: The local reviewer runs on one contained Paseo profile
-The local isolated reviewer SHALL run on the per-host Paseo custom provider `pi-reviewer`, which extends `pi` with exactly the documented read-only command flags, Paseo tool injection disabled (`paseoTools.enabled: false`) and no `env` override. Before every dispatch OSGK SHALL verify that configuration, that its binary is the `pi` provider's Pi executable, and that the installed Paseo and Pi versions equal those of the last passing H9 probe. OSGK SHALL NOT edit Paseo configuration.
+The local isolated reviewer SHALL use the per-host `pi-reviewer` profile with the documented read-only flags, one verified Claude bridge entry, Paseo tools disabled and no `env` override. Before dispatch OSGK SHALL verify the profile, Pi binary, bridge identity and configuration against the passing probe, and require matching Paseo and Pi versions. OSGK SHALL NOT edit Paseo configuration.
 
 #### Scenario: Records label the contained session
 - **WHEN** a `pi-reviewer` review is recorded
-- **THEN** the isolation is labeled `paseo-session: contained (pi-reviewer)`, the profile matches the snippet in `isolated-agent-profiles.md` (flags `--no-extensions --no-skills --no-prompt-templates --no-context-files --no-mcp --no-themes --tools read,grep,find,ls`), and only isolated Plan and Change Review Stage 1 use it
+- **THEN** the isolation is labeled `paseo-session: contained (pi-reviewer)`, the profile matches the snippet in `isolated-agent-profiles.md` (flags `--no-extensions --extension <verified-absolute-bridge-entry> --no-skills --no-prompt-templates --no-context-files --no-mcp --no-themes --tools read,grep,find,ls`), and only isolated Plan and Change Review Stage 1 use it
 
 #### Scenario: Profile allows Paseo tools or the probe is stale
 - **WHEN** `pi-reviewer` lacks `paseoTools.enabled: false`, sets `env`, or the installed Paseo or Pi version differs from the last passing H9 record
 - **THEN** nothing is dispatched, the exact difference is reported, and the external-reviewer route applies
 
 #### Scenario: No probe record matches this host
-- **WHEN** the per-host probe record is absent, failed, or differs from the installed Paseo version, Pi version or profile digest
+- **WHEN** the per-host probe record is absent, failed, or differs from the installed Paseo version, Pi version, profile digest or bridge identity
 - **THEN** nothing is dispatched, the owner is told that an approved probe is needed, and the external-reviewer route applies
 
 #### Scenario: Profile is missing or differs
 - **WHEN** `pi-reviewer` is absent or its command differs from the documented flags
 - **THEN** nothing is dispatched through Paseo, the exact difference is reported, and the external-reviewer route applies
+
+#### Scenario: The verified Claude bridge is allowlisted
+- **WHEN** the profile disables extension discovery and explicitly loads only the verified Claude bridge entry whose package identity and relevant configuration match a passing probe
+- **THEN** its Claude models are available locally, the effective tools remain exactly `read`, `grep`, `find`, `ls`, and no project instructions or additional extensions are loaded
+
+#### Scenario: The allowlist or bridge differs
+- **WHEN** another extension is named, the bridge identity or relevant configuration changes, or its hooks or tools cannot meet the containment conditions
+- **THEN** no review is dispatched, the exact gap is reported and the external-reviewer route applies without silently changing the profile
 
 #### Scenario: Reviewer attempts a write
 - **WHEN** a `pi-reviewer` session is asked to change a file
@@ -98,7 +106,7 @@ fresh session becomes the presiding context and SHALL NOT redispatch Stage
 - **THEN** the agent launches one lifecycle session through the helper, and that session presides over the review rather than acting as an isolated Stage 1
 
 ### Requirement: Isolated Stage 1 retains one bounded owner-selected profile without web
-Every isolated lifecycle Stage 1 SHALL use the canonical `stage-1-reviewer` semantic profile defining purpose, minimum capability, isolation, context, read-only permission, frozen packet boundary, the local-or-external route, fallback and truthful configuration records. A local reviewer SHALL expose only permitted repository-read tools, SHALL require no web access, and SHALL NOT inherit arbitrary project extensions.
+Every isolated lifecycle Stage 1 SHALL use the canonical `stage-1-reviewer` semantic profile defining purpose, minimum capability, isolation, context, read-only permission, frozen packet boundary, the local-or-external route, fallback and truthful configuration records. A local reviewer SHALL expose only permitted repository-read tools, SHALL require no web access, and SHALL NOT inherit arbitrary project extensions. Extension discovery SHALL remain disabled; only the verified Claude bridge MAY be loaded explicitly. Its hooks, optional tools and relevant configuration SHALL be inspected before probing, and the probe SHALL independently confirm the effective read-only tool set and absence of project instructions. This trusted-code exception SHALL NOT be represented as an operating-system sandbox.
 
 #### Scenario: Context-integrated review asks no configuration question
 - **WHEN** Preflight selects context-integrated Stage 1
@@ -155,7 +163,7 @@ Every isolated lifecycle Stage 1 SHALL use the canonical `stage-1-reviewer` sema
 
 #### Scenario: A project has a web extension
 - **WHEN** Stage 1 begins in a host with independently selected web tools
-- **THEN** the `pi-reviewer` profile disables extensions and MCP and exposes only permitted repository-read tools
+- **THEN** the `pi-reviewer` profile disables extension discovery and MCP, loads only its verified Claude bridge exception, and exposes only permitted repository-read tools
 
 #### Scenario: Material external evidence is missing
 - **WHEN** the reviewer cannot establish a decision-relevant external fact from its frozen packet and permitted evidence

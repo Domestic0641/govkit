@@ -52,3 +52,35 @@ The review owns the correction decision before implementation resumes.
 The entry, base-check, inventory and pause passages were rewritten from a
 chronological account into result-first evidence sections. Commands, authority,
 limits, failure and unobserved checks are retained; no claim was broadened.
+
+## Claude bridge planning correction
+
+The owner approved the one explicit Claude bridge allowlist exception and
+Update → Review → Execute sequence. The plan now preserves local Claude
+support, keeps extension discovery disabled, and requires bridge source and
+configuration identity plus inspection and effective-tool/context proof.
+No implementation task was marked complete by this planning correction.
+
+Reconciled writing targets: proposal's local-review summary and correction
+provenance; design's Goals, H9/H10, profile, bridge exception, probe identity,
+recovery and Documentation Plan; tasks 1.1, 4.1 and 4.3.2; the two affected
+deltas; and the findings/evidence correction records. Rewrote ambiguous
+"extensions disabled" to "discovery disabled; one explicit verified bridge"
+and separated the exception's procedure from its non-sandbox limitation.
+Retained exact tool names, flags, safety stops, approval and probe obligations.
+No unresolved writing ambiguity remains.
+
+The short-checkpoint session-verification invocation was refused because its
+input was abbreviated; rerunning with full `1eecc0ceb8d6ad6f52acdab425be86b743f50177`
+passed. No placement state changed. Strict validation initially warned about
+the added profile requirement's length; shortening it without losing its
+scenarios removed the warning. Strict validation then passed on OpenSpec 1.14.1.
+
+Update validation: OpenSpec Show's full delta inventory was inspected; all
+MODIFIED requirement scenario titles remain present against accepted specs.
+The two affected delta files preserve their existing scenarios; only the
+reviewer extension-discovery condition changes, with explicit bridge exception
+scenarios added. Strict validation and `git diff --check` pass. The initial
+local scenario-comparison helper used a newline-greedy title regex; limiting
+titles to a single line corrected that check without changing plan content.
+`skip_specs` remains absent: accepted behavior changes still require the deltas.

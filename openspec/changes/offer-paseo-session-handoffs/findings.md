@@ -73,3 +73,42 @@ Rewrote the assessment and correction request around the observed conflict,
 owner choice and next route. Preserved the support reduction, containment,
 authority, evidence limitations, task state and checkpoint scope. No protected
 plan text was changed.
+
+## H10 correction — owner-approved Claude bridge exception
+
+The owner rejected dropping local Claude support: "it needs an exception for
+claude bridge... there should be an allow list option." The proposed correction
+was to retain `--no-extensions`, add one explicit verified Claude bridge entry,
+keep project instructions/skills/MCP/Paseo tools disabled, inspect bridge hooks
+and optional tools and independently verify exactly read/grep/find/ls. The
+owner approved Change Update → Plan Review → resumed Execute: "approve."
+
+**Disposition: accept; response class: plan correction.** This supersedes the
+earlier support-narrowing recommendation, not the recorded failed H10 result.
+
+- Scope: the one verified bridge exception; no general extension registry.
+- Authority: the owner's exact exception and sequence approval above.
+- Intended mutation surfaces: proposal.md, design.md, tasks.md, the existing
+  governed-review and openspec-runtime-integration deltas, findings.md and
+  evidence.md under this change.
+- Excluded authority: no ordinary Pi settings change, bridge installation or
+  upgrade, arbitrary extension, weakened read-only proof, publication or acceptance.
+- Authorized sequence: Change Update, bounded Plan Review, resumed existing
+  execution after a stable plan; keep the approved host/launch limits.
+
+Minimum sufficiency: loading only the existing bridge is the smallest route
+that retains local Claude model support. Broad extension discovery is rejected.
+The one explicit path and probe-bound identity are necessary to distinguish the
+trusted exception from arbitrary executable extensions. Operating-system
+containment is not promised. No roadmap consequence or separate outcome arises.
+
+Changed/preserved proof: the original profile's H10 failure remains historical;
+H9 is still unobserved. A new profile/bridge-bound probe is required before
+dispatch. Task 0.1 and base/runtime observations remain usable. Existing seven
+launches, timeout, immediate containment-failure stop and external fallback are
+unchanged. Human Acceptance still includes local Claude availability.
+
+Checkpoint action: preserve relied-upon execution checkpoint `1eecc0ce`. This
+Update run has no working commit; create one `update:` successor containing
+only the five changed planning files and these exact findings/evidence records.
+No amendment or push. Return automatically to bounded Plan Review.
