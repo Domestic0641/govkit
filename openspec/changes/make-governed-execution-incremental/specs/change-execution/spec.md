@@ -58,8 +58,13 @@ supply that approval.
 ### Requirement: Execution records progress so a resumed session can continue
 Execution SHALL record each completed task's proof in `evidence.md` when the
 task is completed, and SHALL list each blocked task with its exact unmet
-condition. A resumed or compacted session SHALL rebuild its position from the
+condition. It SHALL keep `evidence.md` concise and SHALL attach bulky
+verbatim source material as linked change-local files. A resumed or compacted session SHALL rebuild its position from the
 CLI-tracked task ledger, `evidence.md` and Git without owner reconstruction.
+
+#### Scenario: Bulky source material is worth keeping
+- **WHEN** a log, transcript or output must be retained verbatim as evidence
+- **THEN** execution saves it under the change's `evidence/` folder and links it from a concise `evidence.md` entry instead of pasting it inline
 
 #### Scenario: A session is interrupted mid-delivery
 - **WHEN** a new session resumes an unchanged plan with some tasks complete
