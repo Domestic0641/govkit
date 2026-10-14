@@ -18,14 +18,16 @@ bare identity to submit: the branch reads `change/<name>` and the footer reads
   <name>)`; otherwise `No branch target`. It is evidence only and never selects
   a target.
 - **Exact identity rule.** The Submission rule states that `<identity>` is the
-  exact bare catalog name, with no kind, `change/` prefix or path, and that the
-  footer's `change / <name>` is display format only.
-- **Recoverable target errors.** A syntactically invalid identity fails as
-  `frame-target-invalid` instead of `fact-supplier-failed:target.selected`.
-  `frame-target-invalid` and `target-entry-incompatible` fixes include the
-  branch target line when one exists, tell the agent to run
-  `./osgk actions facts --fact target.catalog`, and say: "Correct the identity
-  and resubmit once; this counts as new evidence."
+  exact bare name, with no kind, `change/` prefix or path: the catalog name for
+  an existing target, or the exact proposed name for an owner-authorized new
+  target. The footer's `change / <name>` is display format only.
+- **Recoverable target errors.** A structurally valid submission with a
+  non-slug identity fails as `frame-target-invalid` instead of
+  `fact-supplier-failed:target.selected`; earlier input refusals keep their
+  codes. The `frame-target-invalid` and `target-entry-incompatible` fix is
+  exactly: the branch target line when one exists, an instruction to run
+  `./osgk actions facts --fact target.catalog`, and "Correct the identity and
+  resubmit once; this counts as new evidence."
 
 Out of scope: target schema changes, accepting or normalizing prefixed names,
 fuzzy matching or suggestions, a `frame-target-unknown` code, footer format,
@@ -45,13 +47,15 @@ None.
 
 ## Impact
 
-- `.openspec-kit/lib/agent-action-runtime/facts.mjs`, `targets.mjs`
+- `.openspec-kit/lib/agent-action-runtime/facts.mjs`, `targets.mjs`,
+  `template.mjs`
 - `.openspec-kit/config/agent-actions/facts.yaml`,
   `governance/establish-frame.yaml`, `governance/continue-frame.yaml`,
   `governance/command.mjs`
 - `.openspec-kit/standards/governed-routing.md` (Submission) and the
   regenerated AGENTS managed block and generated fact/review docs
-- `tests/governance-fact-catalog.test.mjs`, `tests/confirm-frame-eval.test.mjs`
+- `tests/governance-fact-catalog.test.mjs`, `tests/agent-action-runtime.test.mjs`,
+  and `tests/frame-cli-mode.test.mjs` only for a missing parser case
 
 ## Confirmed planning authority
 
@@ -78,39 +82,56 @@ None.
 
 ### Automated Evidence 1: Branch target fact
 
-Unit cases in `tests/governance-fact-catalog.test.mjs`: active change branch
-renders the line with the bare name; default branch, detached HEAD, archived
-change and `change/<name>` with no active change render `No branch target`.
+Cases in `tests/governance-fact-catalog.test.mjs`: an active change branch with
+a `.openspec.yaml` marker renders the line with the bare name; the default
+branch, detached HEAD, `change/archive`, an archived-only change, a markerless
+directory and an unsafe (symlinked) path yield no branch target; one assertion
+shows `git.branch` is collected once when both facts are requested.
 
 ### Automated Evidence 2: Recoverable target errors
 
-CLI cases in `tests/confirm-frame-eval.test.mjs`: `--target change/<name>`
-fails with code `frame-target-invalid` (not `fact-supplier-failed`); the fix
-contains the branch target line when on a matching change branch, omits it
-otherwise, always contains the catalog command and the resubmit sentence; a
-`target-entry-incompatible` failure carries the same guidance.
+Cases in `tests/agent-action-runtime.test.mjs`, reusing its command fixtures:
+`--target change/<name>` fails with `frame-target-invalid`, not
+`fact-supplier-failed`; the fix contains the branch target line only on a
+matching change branch and always contains the catalog instruction and the
+resubmit sentence; `target-entry-incompatible` uses the same fix; an injected
+branch-hint observation failure keeps the original code and omits only the
+branch line. Existing empty/whitespace refusal coverage is reused; a case is
+added to `tests/frame-cli-mode.test.mjs` only if missing.
 
 ### Automated Evidence 3: Rendering and generated sources
 
-Establish and Continue renders include the branch target fact; the regenerated
-AGENTS block and generated docs match their sources; the full test suite,
-`openspec validate --strict` and `git diff --check` pass.
+Establish and Continue renders include the branch target fact; generated
+references match their sources (`generate-agent-action-catalog.mjs --check`)
+and the AGENTS block is regenerated. Run the affected fact-catalog,
+runtime/command and any changed parser tests, generated-source consistency,
+affected documentation-link checks, strict change validation and
+`git diff --check`. Run broader groups only for a named affected shared risk.
 
-### Optional live check
+### Limits
 
-A live Pi session submitting a prefixed target. Not part of this plan; it
-requires separate owner approval.
+These tests prove deterministic routing and delivered output, not that a real
+agent recovers. The optional live Pi check stays outside this plan and needs
+separate owner approval.
 
 ### Proof Method Gate
 
-Ordinary unit and CLI tests are sufficient; no experiment.
+Ordinary unit and command tests are sufficient; no experiment.
 
 ## Documentation Plan
 
+- **Audience and placement:** agents read identity syntax at Submission and
+  current branch evidence in Establish and Continue; maintainers read the
+  generated fact and command references.
 - `.openspec-kit/standards/governed-routing.md#submission`: add the exact
-  identity sentence; regenerate the AGENTS managed block.
-- Regenerate `.openspec-kit/docs/generated/agent-action-facts.md` and the
-  affected `.openspec-kit/docs/action-families/` review renders.
-- `.openspec-kit/docs/action-families/governance.confirm-frame/command.review.md`
-  failure table: add `frame-target-invalid` and revise
-  `target-entry-incompatible`.
+  identity sentence (design Decision 4); regenerate the AGENTS managed block.
+  This is the canonical owner at this checkpoint; the second-merging change
+  reconciles ownership with `.openspec-kit/templates/agents-block.md`.
+- Update `command.failures` descriptions in `governance/command.mjs`, then
+  regenerate `command.review.md`, the generated fact reference and affected
+  action-family renders with `node .openspec-kit/bin/generate-agent-action-catalog.mjs`.
+  Do not hand-edit generated files.
+- Inspect actual Establish/Continue renders and actual error output for the
+  conditional branch line, the recovery text and unchanged authority boundaries.
+- `docs/testing.md` and `scripts/test-inventory.mjs` change only if a test
+  group's purpose or membership changes.
