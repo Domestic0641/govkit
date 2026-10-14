@@ -47,3 +47,13 @@
   These are the five over-length requirements that `44faf752` later shortened. All five issues are `WARNING`s.
 - **After the fix, `43136855` (the final pre-archive checkpoint):** exit 0, `passed`.
 - **Limitation:** `--target-ref HEAD` isolates the validation result, so the historical merge with `main` was not exercised. The merge check is unchanged by this change.
+
+## Completion — 2026-10-14
+
+- **A:** `f6f701c3` (Human Acceptance recorded). **T:** `main` = `origin/main` = `a7e9eb33`.
+- **Rehearsal (step 5):** `--target-ref main` returned `passed`. This includes the new strict validation of the projected specs.
+- **Archive:** `openspec archive validate-projected-specs --json --yes` exited 0 with no warnings and moved the change to `openspec/changes/archive/2026-10-14-validate-projected-specs/`. Totals: 1 added, 1 modified, 0 removed. The `change-completion` rehearsal requirement now includes the "Rehearsed specs fail strict validation" scenario. `plan-review` has the "Plan Review rehearses the archive on every round" requirement.
+- **Links:** the one outbound relative link, in `proposal.md` and pointing to the predecessor `design.md`, was rewritten for the archived location and resolves. No incoming links or executable dependencies referenced the active path.
+- **Validation:** after the archive, `openspec validate --specs --strict` passes, 23 passed and 0 failed. `git diff --check` is clean.
+- **Integration route:** direct no-fast-forward merge into `main` under the `balanced` policy, matching the predecessor completion. The result is recorded by the verified **M** parents and remote refs, not by a later evidence commit.
+- **Paseo workspace:** `wks_81068b11b8b46509` is retained.

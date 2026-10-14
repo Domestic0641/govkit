@@ -973,11 +973,15 @@ retain their independent stops.
 - **THEN** completion stops that effect under its existing guards
 
 ### Requirement: Completion rehearses the archive before the real archive
-Before the real OpenSpec archive, Change Complete SHALL rehearse the same pinned archive in a temporary copy of `openspec/` holding only the selected change, check the rehearsed specifications with `git diff --check` against `HEAD`, and merge the rehearsed tree with the integration target **T**. Any rehearsal failure SHALL stop completion before the real archive, leaving the change active and writing only the result to its `evidence.md`.
+Before the real OpenSpec archive, Change Complete SHALL rehearse the same pinned archive in a temporary copy of `openspec/` holding only the selected change, validate the rehearsed specifications strictly, check them with `git diff --check` against `HEAD`, and merge the rehearsed tree with the integration target **T**. Any rehearsal failure SHALL stop completion before the real archive, leaving the change active and writing only the result to its `evidence.md`.
 
 #### Scenario: Rehearsal passes
-- **WHEN** the rehearsed archive succeeds without warnings and the whitespace and merge checks pass
+- **WHEN** the rehearsed archive succeeds without warnings and the strict validation, whitespace and merge checks pass
 - **THEN** Change Complete records the result and proceeds to the real archive
+
+#### Scenario: Rehearsed specs fail strict validation
+- **WHEN** strict validation of the rehearsed specifications reports any warning or error
+- **THEN** Change Complete reports the failing specifications and requirements, stops before archive, and routes the defect to Change Update
 
 #### Scenario: Rehearsed specs conflict with T
 - **WHEN** the rehearsed tree conflicts with **T**

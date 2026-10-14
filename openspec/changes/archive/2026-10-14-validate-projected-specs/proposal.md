@@ -44,7 +44,7 @@ On 2026-10-14 the owner:
 
 This planning authority does not authorize implementation.
 
-**Origin:** the strict-validation failure that appeared after the real archive of `allow-proof-neutral-setup-repairs`, and the 1.14.1 validator lines cited under Why. The predecessor design ([recover-interrupted-change-completion](../archive/2026-10-14-recover-interrupted-change-completion/design.md)) rejected a separate `validate --strict` in the copy, because the archive already refuses invalid deltas. That reasoning holds for delta validity but misses the asymmetric length check, which this change corrects.
+**Origin:** the strict-validation failure that appeared after the real archive of `allow-proof-neutral-setup-repairs`, and the 1.14.1 validator lines cited under Why. The predecessor design ([recover-interrupted-change-completion](../2026-10-14-recover-interrupted-change-completion/design.md)) rejected a separate `validate --strict` in the copy, because the archive already refuses invalid deltas. That reasoning holds for delta validity but misses the asymmetric length check, which this change corrects.
 
 **Alternatives considered:**
 
