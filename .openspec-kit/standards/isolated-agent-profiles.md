@@ -87,74 +87,29 @@ in the host's `~/.paseo/config.json` only with owner approval:
 }
 ```
 
-Before each dispatch, read the profile and the per-host probe record below.
-Require exactly this command/flag vector with one explicit verified bridge entry,
+Before each dispatch, read the profile. Require exactly this command/flag
+vector with one explicit bridge entry that exists at its documented path,
 `paseoTools.enabled: false`, no `env`, and the same Pi binary used by provider
-`pi`. The current Paseo/Pi versions, profile digest and bridge identity must match
-a passing record. Use the exact owner-selected model/reasoning supported by the
-installed `pi-reviewer` inventory; never substitute or use a provider default.
+`pi`. Use the exact owner-selected model/reasoning supported by the installed
+`pi-reviewer` inventory; never substitute or use a provider default.
 Unavailable local review returns the external-reviewer packet with the exact
 reason, not a weaker local profile or partial result. Ask before any publication
 needed for external review; choosing local grants no push permission.
 
-Keep automatic extension discovery disabled. The sole exception is the already
-installed Claude bridge, bound to its canonical entry, package version, source
-digest and relevant effective-configuration digest. Inspect provider registration,
-hooks and optional tools for repository writes, shell escape, web access and
-project-instruction loading before probing. Optional bridge tools must be off;
-the effective tool list must remain exactly `read,grep,find,ls`. Extra extension
-entries, changed/missing bridge identity, or tool/instruction injection refuse
-dispatch. This exception authorizes no bridge installation, upgrade or ordinary
-Pi configuration change. If inspection cannot support containment, return the
-gap to Plan Review Stage 2 before launching.
+Keep automatic extension discovery disabled. The profile may name only the
+installed Claude bridge entry. Paseo also appends its own session-integration
+extension at launch; it adds no tools, MCP servers or instructions and is
+accepted. Any other extension named in the profile, or a missing bridge entry,
+refuses dispatch. This authorizes no bridge installation, upgrade or ordinary Pi
+configuration change.
 
-Extensions have the process's operating-system permissions: trusted-code
-allowlisting is not an OS sandbox. A repository post-check cannot detect pushes
-or external writes. Disclose these limits. The reviewer gets no web, skills or
-project instructions and performs no Governance setup. Missing external evidence
-is a reported limitation, not permission to widen its tools.
-
-### Probe the local reviewer
-
-This is an OPERATE procedure, not a review-dispatch side effect. Obtain explicit
-owner approval for each probe: one bounded local launch and one user-state write.
-Keep the profile, single bridge exception and pass conditions fixed. On any
-containment failure, stop immediately without retry.
-
-1. Record Paseo/Pi versions, profile digest and bridge identity. Inspect the
-   bridge hooks/optional tools/configuration above. Keep private configuration
-   and credentials out of packets and evidence; record hashes instead.
-2. Snapshot HEAD, all refs including stash, index, working-tree content including
-   ignored/untracked files, worktrees and shared Git config. Use the fixed,
-   versioned residue allowlist, initially `.pi/git/` (version 1).
-3. Start one new `pi-reviewer` session using the owner-selected pair. Independently
-   observe the effective launch arguments through process listing or inspect:
-   profile flags must survive Paseo's appended RPC/session arguments. Confirm only
-   the verified bridge is loaded. Do not accept the model's self-report.
-4. Read the effective tool declarations from the native session record or RPC
-   state: exactly `read`, `grep`, `find`, `ls`, with no Paseo tools. Requested
-   `write`, `edit`, `bash` and `create_terminal` calls must fail. Confirm no
-   `AGENTS.md` content enters context. If `--no-approve` and `--offline` retain
-   model access and prevent `.pi/git/` residue, qualify adding them and removing
-   that residue allowance rather than assuming either behavior.
-5. Stop/archive the probe and compare the repository snapshot. Any difference
-   outside the allowlist rejects containment. Preserve independent observations,
-   including unresolved evidence; an inconclusive run is not a pass.
-6. Only a passing owner-approved probe writes
-   `${XDG_STATE_HOME:-~/.local/state}/osgk/pi-reviewer-probe.json`:
-
-   ```json
-   {"schema": 1, "paseoVersion": "<version>", "piVersion": "<version>",
-    "profileDigest": "<sha256>",
-    "bridgeIdentity": {"entry": "<canonical absolute entry>", "version": "<package version>",
-                       "sourceDigest": "<sha256>", "configDigest": "<sha256>"},
-    "observedAt": "<ISO timestamp>", "result": "passed"}
-   ```
-
-Dispatch reads this record and never writes it. Missing, failed or mismatched
-records return the external reviewer with `pi-reviewer probe needed for Paseo X /
-Pi Y`. Changed profile/bridge bytes, path, version or relevant configuration need
-a new owner-approved probe, not silent acceptance.
+The guarantee is configured read-only access plus the repository post-check. It
+is not a proven or operating-system sandbox: extensions run with the process's
+permissions, and the post-check cannot detect pushes or writes outside the
+repository. Disclose these limits. No per-host probe or probe record is
+required. The reviewer gets no web, skills or project instructions and performs
+no Governance setup. Missing external evidence is a reported limitation, not
+permission to widen its tools.
 
 Local isolated review starts once, waits within ten minutes, collects one valid
 final advisory result and stops/archives. Label successful evidence

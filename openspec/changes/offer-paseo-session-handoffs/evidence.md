@@ -627,3 +627,14 @@ and reloaded. Three of seven authorized Paseo launches used.
 - Host check results recorded in `design.md` › *Host checks*. H3 timeout and H5
   large send were not exercised live; stub tests cover them.
 - No probe record written (none required under option B).
+
+## Task 4.3.5 — profile standard revised for option B
+
+`.openspec-kit/standards/isolated-agent-profiles.md`: removed *Probe the local
+reviewer* and every probe-record, version and bridge-digest check; dispatch now
+checks the command vector, bridge entry path, `paseoTools` and `env`. Paseo's
+session-integration extension is accepted, and the guarantee is stated as
+configured read-only access plus the post-check, not a sandbox. Read against
+the corrected `governed-review` delta: each item present. No remaining
+repository reference to the probe section or record outside change history.
+`node --test tests/*.test.mjs`: 304 tests, 302 pass, 0 fail, 2 skipped.
