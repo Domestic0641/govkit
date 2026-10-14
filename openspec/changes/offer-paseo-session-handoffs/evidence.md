@@ -477,3 +477,53 @@ Writing reconciliation: this closure record was rewritten around completed task
 labels, exact proof and remaining prerequisites. It distinguishes passing
 integrated tests/archive rehearsal from missing reviewer/Windows proof and
 acceptance, retains all effect limits, and claims no additional authority.
+
+## Resumed task 5.3 — laptop delivery remains unresolved
+
+Resumed from 7bc39b8e under the owner's execution request and existing
+staging-only Windows approval. Exact-version preflight passed with OpenSpec
+1.14.1, healthy Doctor and matched Git/session placement. Apply reports 29/32
+tasks complete. Only pre-existing `.pi/git/` residue was excluded.
+
+On `work-laptop` (`C3LV99J4`), Node 24.20.0, Pi 0.85.1 and Git 2.55.0
+were observed. Changed source bytes were staged through the approved Linux
+`in` directory into a disposable Windows session. A staging-only Git fixture
+and dependency junctions reused the installed Pi; no software, settings,
+credentials or host project were changed. The native SDK loaded the bundled
+extension without errors and listed `read`, `bash`, `edit`, `write`, with no
+`osgk_isolated_review`.
+
+Governance delivery did **not** pass. The final native context contains
+`osgk-context-projection-unavailable`, with native diagnostic
+`osgk-context-receipt-unverified`. A superficial word-presence check matched
+the failure notice; that boolean is corrected to false in the preserved
+[Windows observation](evidence/work-laptop-extension-check.json). This proves
+load/tool retirement only, not successful instructions or model delivery.
+The check used native SDK turn preparation, not a provider request.
+
+The first check exceeded the output cap after saving its observation; the
+next bounded check exposed the failure notice. The final correction supplied
+the omitted native user-history entry, but the same delivery failure remained.
+Retries stop here under the recovery rule. A preliminary diagnostic command
+also failed from an undefined local variable and was corrected before loading
+the extension; it supplies no behavioral evidence. Both Windows session
+directories were removed and verified clean by `windows_cleanup`.
+
+RDP tools are not exposed in this checkout; no RDP action was attempted.
+Task 5.3 remains unchecked. Remaining tasks: 1.1 (inconclusive H9 and expired
+probe window), 4.1 (depends on its qualified contract and passing probe), and
+5.3 (laptop delivery failure and RDP access). No safe implementation or host
+retry remains under the current prerequisites and recovery limits. No
+completed-delivery Change Review or Human Acceptance is claimed.
+
+Checkpoint route: Execute owns this evidence-only successor to relied-upon
+7bc39b8e; preserve that predecessor and create one `execute:` commit containing
+only this record and the Windows observation. No implementation or plan meaning
+changed; earlier Linux/regression evidence remains valid within its recorded
+conditions.
+
+Writing reconciliation: rewrote this entry and the owner handoff around the
+failed delivery result and required next decision. Preserved exact diagnostics,
+task labels, effect limits and proof limitations; removed the misleading
+word-presence success claim. The observation retains native diagnostic evidence
+without credentials or private model content.
