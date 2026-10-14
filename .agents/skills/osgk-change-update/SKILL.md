@@ -115,7 +115,7 @@ canonical [workspace provisioning](../../../.openspec-kit/standards/harness-work
 once, return its complete owner-started fresh-session handoff, and stop. The
 destination then requires Operations' generic Git placement plus actual startup
 cwd and `PASEO_AGENT_CWD` in the canonical workspace. Native operation uses
-Operations directly. Never launch a replacement.
+Operations directly. A replacement launch follows [Owner-approved session launch](../../../.openspec-kit/standards/harness-workspaces.md#owner-approved-session-launch).
 
 Pass only when Stage 2 or Governance has supplied the exact
 target, protected-meaning effect, classification, authority, affected

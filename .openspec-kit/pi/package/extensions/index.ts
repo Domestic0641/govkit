@@ -3,109 +3,24 @@ import { readFileSync, realpathSync, mkdtempSync, readdirSync, lstatSync, rmSync
 import { tmpdir } from "node:os";
 import { resolve, join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { MINIMUM_PI_VERSION, isSupportedPiVersion } from "../../../lib/pi-version.mjs";
+import { isSupportedPiVersion } from "../../../lib/pi-version.mjs";
 import { inspectBundledSource } from "../../../lib/pi-bundled-source.mjs";
 import {
-  createAgentSession,
   createBashTool,
   VERSION,
-  DefaultResourceLoader,
   getAgentDir,
-  ModelRuntime,
-  SessionManager,
   SettingsManager,
 } from "@earendil-works/pi-coding-agent";
 import { Type } from "typebox";
 
-const PROVIDER = "openai-codex";
-const PROTOCOL_SCHEMA = "osgk-pi-isolated-review-protocol/v4";
-const PROTOCOL_REVISION = "osgk-bundled-review-v4";
-const TIMEOUT_MS = 600_000;
-const MAX_PACKET_BYTES = 96 * 1024;
-const READ_ONLY_TOOLS = ["read", "grep", "find", "ls"] as const;
-const STAGE_1_REASONING = ["low", "medium", "high", "xhigh"] as const;
 const MAIN_PROGRESS_GUIDANCE = "During longer tool work, briefly update the user on meaningful progress and what comes next. Do not narrate routine tool calls. These updates are informational and do not return control.";
 
-type Dependencies = {
-  createAgentSession: typeof createAgentSession;
-  DefaultResourceLoader: typeof DefaultResourceLoader;
-  getAgentDir: typeof getAgentDir;
-  ModelRuntime: typeof ModelRuntime;
-  SessionManager: typeof SessionManager;
-  SettingsManager: typeof SettingsManager;
-};
-
-const DEFAULT_DEPENDENCIES: Dependencies = {
-  createAgentSession,
-  DefaultResourceLoader,
-  getAgentDir,
-  ModelRuntime,
-  SessionManager,
-  SettingsManager,
-};
-
-const PROFILES = {
-  "stage-1-reviewer": {
-    label: "Stage 1 Advisory",
-    instruction:
-      "Review only the frozen packet and referenced repository files. Challenge correctness, completeness, safety, evidence, and simpler alternatives. Do not mutate anything. Return exactly one advisory result beginning with 'Stage 1 Advisory:'.",
-  },
-} as const;
-
-type Profile = keyof typeof PROFILES;
-
 async function assertCompatibleProject(cwd: string) {
-  let protocol: any;
-  try {
-    protocol = JSON.parse(readFileSync(resolve(cwd, ".openspec-kit/config/pi-isolated-review-protocol.json"), "utf8"));
-  } catch {
-    throw new Error("compatible-osgk-protocol-unavailable");
-  }
-  if (protocol?.schema !== PROTOCOL_SCHEMA || protocol?.contractRevision !== PROTOCOL_REVISION || protocol?.extension?.entry !== ".pi/extensions/osgk.ts" || protocol?.extension?.source !== ".openspec-kit/pi/package/extensions/index.ts" || protocol?.provider !== PROVIDER || protocol?.minimumPiVersion !== MINIMUM_PI_VERSION || protocol?.piVersion !== undefined) {
-    throw new Error("incompatible-osgk-protocol");
-  }
-  if (!Array.isArray(protocol.profiles) || protocol.profiles.length !== Object.keys(PROFILES).length || !Object.keys(PROFILES).every((profile) => protocol.profiles.includes(profile))) {
-    throw new Error("incompatible-osgk-profiles");
-  }
   if (!isSupportedPiVersion(VERSION)) throw new Error("unsupported-pi-version");
-  if (realpathSync(fileURLToPath(import.meta.url)) !== realpathSync(resolve(cwd, protocol.extension.source))) {
+  if (realpathSync(fileURLToPath(import.meta.url)) !== realpathSync(resolve(cwd, ".openspec-kit/pi/package/extensions/index.ts"))) {
     throw new Error("bundled-extension-source-mismatch");
   }
   await inspectBundledSource(cwd);
-  return protocol;
-}
-
-function assertInput(packet: string, profile: Profile, model: string, reasoning: string) {
-  const fixed = PROFILES[profile];
-  if (!fixed) throw new Error("unsupported-profile");
-  if (!packet.trim() || Buffer.byteLength(packet, "utf8") > MAX_PACKET_BYTES) throw new Error("invalid-packet");
-  const supported = typeof model === "string" && model.length > 0 && model === model.trim()
-    && STAGE_1_REASONING.includes(reasoning as any);
-  if (!supported) throw new Error("unsupported-profile-configuration");
-  return fixed;
-}
-
-function assistantText(messages: any[]): string {
-  const message = [...messages].reverse().find((entry) => entry?.role === "assistant");
-  return (message?.content ?? [])
-    .filter((entry: any) => entry?.type === "text")
-    .map((entry: any) => entry.text)
-    .join("")
-    .trim();
-}
-
-function abortError(signal: AbortSignal) {
-  return new Error(String(signal.reason ?? "cancelled"));
-}
-
-async function abortable<T>(work: Promise<T>, signal: AbortSignal): Promise<T> {
-  if (signal.aborted) throw abortError(signal);
-  return await Promise.race([
-    work,
-    new Promise<never>((_, reject) =>
-      signal.addEventListener("abort", () => reject(abortError(signal)), { once: true }),
-    ),
-  ]);
 }
 
 function registerMainProgressGuidance(pi: ExtensionAPI) {
@@ -115,143 +30,11 @@ function registerMainProgressGuidance(pi: ExtensionAPI) {
   });
 }
 
-export function createOsgkIsolatedReview(
-  dependencies: Dependencies = DEFAULT_DEPENDENCIES,
-  timeoutMs = TIMEOUT_MS,
-) {
-  return async function osgkIsolatedReview(pi: ExtensionAPI) {
-  await assertCompatibleProject(process.cwd());
-  registerActionBash(pi);
-  registerMainProgressGuidance(pi);
-  let active = false;
-
-  pi.registerTool({
-    name: "osgk_isolated_review",
-    label: "OSGK Isolated Review",
-    description:
-      "Run one frozen OSGK Stage 1 packet in one fresh, read-only, no-session Pi child. Inputs cannot select provider, tools, cwd, sessions, or child count.",
-    parameters: Type.Object({
-      packet: Type.String({ description: "Complete frozen role packet" }),
-      profile: Type.Literal("stage-1-reviewer"),
-      model: Type.String({ description: "Exact model required by the selected profile" }),
-      reasoning: Type.String({ description: "Exact reasoning level required by the selected profile" }),
-    }),
-    async execute(_toolCallId, params, signal) {
-      if (active) throw new Error("isolated-review-already-active");
-      const fixed = assertInput(params.packet, params.profile as Profile, params.model, params.reasoning);
-      active = true;
-
-      const cwd = process.cwd();
-      const startedAt = new Date().toISOString();
-      const startedMs = Date.now();
-      let timeoutPhase = "setup";
-      let lastActivity = "setup";
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort("timeout"), timeoutMs);
-      const onParentAbort = () => controller.abort("cancelled");
-      signal?.addEventListener("abort", onParentAbort, { once: true });
-      let session: any;
-      let observedProvider: string | null = null;
-      let observedModel: string | null = null;
-
-      try {
-        if (signal?.aborted) controller.abort("cancelled");
-        await abortable(assertCompatibleProject(cwd), controller.signal);
-        const modelRuntime = await abortable(dependencies.ModelRuntime.create({ signal: controller.signal }), controller.signal);
-        const model = modelRuntime.getModel(PROVIDER, params.model);
-        if (!model) throw new Error("required-model-unavailable");
-        const auth = await abortable(modelRuntime.checkAuth(PROVIDER, { signal: controller.signal }), controller.signal);
-        if (!auth) throw new Error("required-provider-unavailable");
-
-        const reviewerSettings = dependencies.SettingsManager.inMemory({
-          packages: [], extensions: [], skills: [], prompts: [], themes: [],
-        });
-        const resourceLoader = new dependencies.DefaultResourceLoader({
-          cwd,
-          agentDir: dependencies.getAgentDir(),
-          settingsManager: reviewerSettings,
-          noExtensions: true,
-          noSkills: true,
-          noPromptTemplates: true,
-          noThemes: true,
-          noContextFiles: true,
-          systemPrompt: fixed.instruction,
-        });
-        await abortable(resourceLoader.reload(), controller.signal);
-
-        const sessionCreation = dependencies.createAgentSession({
-          cwd,
-          model,
-          thinkingLevel: params.reasoning,
-          tools: [...READ_ONLY_TOOLS],
-          sessionManager: dependencies.SessionManager.inMemory(cwd),
-          resourceLoader,
-          settingsManager: reviewerSettings,
-          modelRuntime,
-        }).then((created) => {
-          if (controller.signal.aborted) {
-            created.session.dispose();
-            throw abortError(controller.signal);
-          }
-          return created;
-        });
-        ({ session } = await abortable(sessionCreation, controller.signal));
-
-        timeoutPhase = "review";
-        const unsubscribe = session.subscribe((event: any) => {
-          if (event.type === "message_start" && event.message?.role === "assistant") {
-            observedProvider = event.message.provider ?? observedProvider;
-            observedModel = event.message.model ?? observedModel;
-            lastActivity = "assistant-message";
-          } else if (event.type === "tool_execution_start" || event.type === "tool_execution_end") {
-            lastActivity = "tool-execution";
-          } else if (event.type === "message_end") {
-            lastActivity = "message-end";
-          }
-          if (controller.signal.aborted && session?.isStreaming) void session.abort();
-        });
-        try {
-          await abortable(session.prompt(params.packet), controller.signal);
-        } finally {
-          unsubscribe();
-        }
-
-        const output = assistantText(session.messages);
-        if (!output.startsWith(`${fixed.label}:`) || !output.slice(fixed.label.length + 1).trim() || output.length > MAX_PACKET_BYTES) throw new Error("invalid-child-output");
-        if (observedProvider !== PROVIDER || observedModel !== params.model) throw new Error("runtime-identity-mismatch");
-
-        return {
-          content: [{ type: "text", text: output }],
-          details: {
-            schema: "osgk-isolated-review-result/v1",
-            result: "complete",
-            profile: params.profile,
-            requested: { provider: PROVIDER, model: params.model, reasoning: params.reasoning },
-            selected: { provider: PROVIDER, model: params.model, reasoning: params.reasoning },
-            observed: { provider: observedProvider, model: observedModel, reasoning: null },
-            tools: [...READ_ONLY_TOOLS],
-            session: "in-memory-fresh",
-            cwd,
-            startedAt,
-            completedAt: new Date().toISOString(),
-            terminated: true,
-          },
-        };
-      } catch (error) {
-        if (session?.isStreaming) await session.abort().catch(() => undefined);
-        const reason = error instanceof Error ? error.message : "unknown";
-        const diagnostic = reason === "timeout"
-          ? `timeout:${timeoutPhase}:elapsed-ms=${Date.now() - startedMs}:last-activity=${lastActivity}`
-          : reason;
-        throw new Error(`osgk-isolated-review-failed:${diagnostic}`);
-      } finally {
-        clearTimeout(timer);
-        signal?.removeEventListener("abort", onParentAbort);
-        session?.dispose();
-        active = false;
-      }
-    },
-  });
+export function createOsgkExtension() {
+  return async function osgkExtension(pi: ExtensionAPI) {
+    await assertCompatibleProject(process.cwd());
+    registerMainProgressGuidance(pi);
+    registerActionBash(pi);
   };
 }
 
@@ -775,4 +558,4 @@ export function registerActionBash(pi: ExtensionAPI) {
   });
 }
 
-export default createOsgkIsolatedReview();
+export default createOsgkExtension();

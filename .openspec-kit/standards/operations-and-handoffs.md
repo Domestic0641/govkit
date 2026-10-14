@@ -873,6 +873,14 @@ Use the smallest transfer that gives the receiving agent or environment the
 exact governed state it needs. A handoff does not itself authorize publication
 or the next lifecycle action.
 
+For a covered fresh-session change-lifecycle handoff into the change workspace,
+launch on the owner's named approval source under [Owner-approved session
+launch](harness-workspaces.md#owner-approved-session-launch); when asking,
+recommend one model/reasoning pair with a short reason and list options. No,
+silence, unsupported placement or launch failure keeps the complete manual
+handoff. Roadmap and improvement handoffs stay manual. This exception grants
+only that handoff, not publication or the receiver's workflow admission.
+
 Current-session stop, hold, and no-write directions remain in the active
 workflow context without a new record or frame amendment. If the owner
 explicitly directs what must happen at a later workflow boundary, the owning

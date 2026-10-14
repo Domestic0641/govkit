@@ -21,22 +21,7 @@ Internal tool calls and model continuations do not cause another automatic Gover
 
 The extension delivers instructions; **the agent remains responsible for interpreting owner intent, and receiving workflows remain responsible for authorizing effects**.
 
-### 2. Isolated Stage 1 review
-
-The `osgk_isolated_review` tool can run one bounded review assignment in a fresh Pi child context.
-
-It is designed for an independent Stage 1 assessment under an eligible OSGK workflow.
-
-The child:
-- Receives a frozen review packet and the selected review profile.
-- Uses only `read`, `grep`, `find` and `ls`, with inherited resources disabled.
-- Uses the selected supported model and reasoning level.
-- Operates without an ordinary persistent session and within defined time and resource limits.
-- Returns advice to the requesting workflow.
-
-It does not implement corrections, grant Human Acceptance, make lifecycle decisions or replace the presiding review workflow.
-
-### 3. Progress guidance
+### 2. Progress guidance
 
 The extension encourages meaningful progress updates during longer tool work,
 not routine tool-call narration. This is model guidance, not a timer, mandatory
@@ -47,7 +32,7 @@ update frequency or control-return event.
 OSGK registers no `web_search` or `web_read` and has no web-access dependency.
 Projects may independently choose trusted research tooling when external
 evidence would improve their work. That tooling remains project-owned and is
-not inherited by the isolated reviewer. Missing material evidence must be
+not supplied to the contained local reviewer. Missing material evidence must be
 reported and handled through an eligible manual or external advisory route.
 
 ## How OSGK records support session continuity
@@ -97,7 +82,7 @@ mismatch requires planning reconsideration before claiming parity.
 
 ## Supported environment and qualification
 
-The protocol requires stable Pi 0.84.4 or newer with compatible required interfaces. Paseo is qualified through its actual workspace and startup route; recorded host versions describe individual observations.
+The extension requires stable Pi 0.84.4 or newer with compatible required interfaces. Paseo is qualified through its actual workspace and startup route; recorded host versions describe individual observations.
 
 Paseo manages workspaces when used; it is not a separate Governance engine or a universal OSGK installation prerequisite.
 
@@ -115,7 +100,7 @@ Review the bundled source before loading and authorize any package, project-trus
 
 The built-in Pi Bridge supplies bounded session information to subprocesses launched through the trusted Pi bash tool. Same-user programs receiving this context may read or transmit it. The bridge is not a sandbox against untrusted local code.
 
-The isolated reviewer has its own restricted tool configuration, but that does not turn the main extension into an isolated execution environment.
+Local isolated review uses the separate [reviewer profile](../../standards/isolated-agent-profiles.md#local-reviewer-profile); it does not make this main extension an isolated execution environment.
 
 Governance instructions, recorded facts and successful validation never grant permission for unrelated project effects.
 

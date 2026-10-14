@@ -260,7 +260,7 @@ checkout-branch with an explicit Paseo comparison limitation; an exact workspace
 may be reused. An occupied foreign checkout without one remains native or
 stops Paseo-bound initiation with the exact limitation, never an attachment. Do not
 create a worktree directly, delegate into the destination with `git -C`, create
-the scaffold, launch a provider, or continue this session after any helper
+the scaffold, or continue after the handoff; a launch follows [Owner-approved session launch](../../../.openspec-kit/standards/harness-workspaces.md#owner-approved-session-launch) after the helper
 result. Follow canonical
 [workspace provisioning](../../../.openspec-kit/standards/harness-workspaces.md#paseo-workspace-provisioning)
 for exact reuse, eligible manual fallback, unresolved creation, and conflicts.

@@ -6,7 +6,7 @@ import { join, resolve } from 'node:path';
 import test from 'node:test';
 import {
   classifyPrimaryWorkspaces, evaluateGitPlacement, inspectGitCheckout, inspectPaseoComparison, inspectPaseoCreationState, inspectRegisteredWorktrees, parseWorkspaceInventory, prepareCanonicalBranch, provisionWorkspace, reconcileProvisioning,
-  renderManualCommand, resolvePaseoLauncher, workspaceCreateArgs,
+  renderManualCommand, resolvePaseoLauncher, workspaceCreateArgs, parseProjectInventory, resolveProjectWorkspace, resolveOrCreateProject,
 } from '../.openspec-kit/lib/governed-workspace.mjs';
 
 test('launcher resolution honors validated PASEO_CLI before PATH', () => {
@@ -280,12 +280,17 @@ test('helper leaves the branch absent and delegates branch-off creation to Paseo
 import { appendFileSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 const args = process.argv.slice(2);
+if (args[0] === 'project' && args[1] === 'ls') {
+  process.stdout.write(JSON.stringify([{ projectId: 'p1', name: 'repository', path: process.env.TEST_REPOSITORY }]));
+  process.exit(0);
+}
 if (args[0] !== 'workspace') process.exit(2);
 if (args[1] === 'ls') {
-  const value = existsSync(process.env.TEST_ATTEMPTS) ? [{ workspaceId: 'w1', cwd: process.env.TEST_WORKSPACE, name: 'change/x', isolation: 'worktree' }] : [];
+  const value = existsSync(process.env.TEST_ATTEMPTS) ? [{ workspaceId: 'w1', cwd: process.env.TEST_WORKSPACE, name: 'change/x', project: 'repository', isolation: 'worktree' }] : [];
   process.stdout.write(JSON.stringify(value));
 } else if (args[1] === 'create') {
   appendFileSync(process.env.TEST_ATTEMPTS, 'create\\n');
+  if (args[args.indexOf('--project') + 1] !== 'p1') process.exit(4);
   if (args[args.indexOf('--mode') + 1] !== 'branch-off' || args[args.indexOf('--base') + 1] !== 'refs/heads/default' || args[args.indexOf('--new-branch') + 1] !== 'change/x') process.exit(3);
   execFileSync('git', ['-C', process.env.TEST_REPOSITORY, 'worktree', 'add', '-b', 'change/x', process.env.TEST_WORKSPACE, 'refs/heads/default']);
   const gitDir = execFileSync('git', ['-C', process.env.TEST_WORKSPACE, 'rev-parse', '--absolute-git-dir'], { encoding: 'utf8' }).trim();
@@ -359,12 +364,17 @@ test('default-checkout entry delegates an existing unoccupied branch to Paseo be
 import { appendFileSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 const args = process.argv.slice(2);
+if (args[0] === 'project' && args[1] === 'ls') {
+  process.stdout.write(JSON.stringify([{ projectId: 'p1', name: 'repository', path: process.env.TEST_REPOSITORY }]));
+  process.exit(0);
+}
 if (args[0] !== 'workspace') process.exit(2);
 if (args[1] === 'ls') {
-  const value = existsSync(process.env.TEST_ATTEMPTS) ? [{ workspaceId: 'existing-w1', cwd: process.env.TEST_WORKSPACE, name: 'change/existing', isolation: 'worktree' }] : [];
+  const value = existsSync(process.env.TEST_ATTEMPTS) ? [{ workspaceId: 'existing-w1', cwd: process.env.TEST_WORKSPACE, name: 'change/existing', project: 'repository', isolation: 'worktree' }] : [];
   process.stdout.write(JSON.stringify(value));
 } else if (args[1] === 'create') {
   appendFileSync(process.env.TEST_ATTEMPTS, 'create\\n');
+  if (args[args.indexOf('--project') + 1] !== 'p1') process.exit(4);
   if (args[args.indexOf('--mode') + 1] !== 'checkout-branch' || args[args.indexOf('--branch') + 1] !== 'change/existing' || args.includes('--base')) process.exit(3);
   execFileSync('git', ['-C', process.env.TEST_REPOSITORY, 'worktree', 'add', process.env.TEST_WORKSPACE, 'change/existing']);
   process.stdout.write(JSON.stringify({ workspaceId: 'existing-w1' }));
@@ -402,4 +412,44 @@ test('duplicate primary records preserve one useful record and retain active amb
   assert.deepEqual(ready.archive.map(item => item.workspaceId), ['b']);
   assert.deepEqual(ready.rename, { workspaceId: 'a', title: 'default' });
   assert.equal(classifyPrimaryWorkspaces({ inventory, primaryCwd: '/repo', activeWorkspaceIds: ['a', 'b'] }).status, 'ambiguous');
+});
+
+
+test('project/workspace resolution admits only unique canonical membership', () => {
+  const projects = parseProjectInventory([{ projectId: 'p1', name: 'repository', path: '/source/repository' }]);
+  const inventory = [{ workspaceId: 'w1', cwd: '/work/change', project: 'repository' }];
+  const request = { projects, inventory, repositoryRoot: '/source/repository', worktreeRoot: '/work/change' };
+  assert.equal(resolveProjectWorkspace(request).workspace.workspaceId, 'w1');
+  assert.equal(resolveProjectWorkspace({ ...request, projects: [] }).reason, 'project-missing');
+  assert.equal(resolveProjectWorkspace({ ...request, projects: [...projects, ...projects] }).reason, 'duplicate-projects');
+  assert.equal(resolveProjectWorkspace({ ...request, inventory: [...inventory, ...inventory] }).reason, 'duplicate-workspaces');
+  assert.equal(resolveProjectWorkspace({ ...request, inventory: [{ ...inventory[0], project: 'other' }] }).reason, 'workspace-project-mismatch');
+  assert.equal(resolveProjectWorkspace({ ...request, projects: [{ ...projects[0], name: 'wrong' }] }).reason, 'project-name-mismatch');
+  assert.throws(() => parseProjectInventory('[{}]'), /malformed/);
+});
+
+test('missing project creates once; ambiguous completion reconciles without retry', async () => {
+  for (const ambiguity of [false, true]) {
+    let creates = 0;
+    const project = { projectId: 'p1', name: 'repository', path: '/source/repository' };
+    const options = {
+      repositoryRoot: '/source/repository', apply: true,
+      readProjects: async () => creates ? [project] : [],
+      createProject: async () => { creates++; if (ambiguity) throw new Error('timeout'); return project; },
+    };
+    assert.equal((await resolveOrCreateProject(options)).status, 'ready');
+    assert.equal(creates, 1);
+    assert.equal((await resolveOrCreateProject(options)).createAttempts, 0);
+    assert.equal(creates, 1);
+  }
+  let creates = 0;
+  const unresolved = await resolveOrCreateProject({ repositoryRoot: '/source/repository', apply: true,
+    readProjects: async () => [], createProject: async () => { creates++; throw new Error('timeout'); } });
+  assert.equal(unresolved.status, 'ambiguous');
+  assert.equal(creates, 1);
+});
+
+test('provisioning binds an explicit project without changing the remaining vector', () => {
+  const request = { repository: '/repo', branch: 'change/x', baseRef: 'refs/heads/main', slug: 'x', title: 'change/x' };
+  assert.deepEqual(workspaceCreateArgs({ ...request, project: 'p1' }), [...workspaceCreateArgs(request), '--project', 'p1']);
 });

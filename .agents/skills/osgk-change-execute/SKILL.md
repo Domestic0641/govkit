@@ -105,7 +105,7 @@ rule. Do not create or adopt a generic Git worktree as a substitute. Use its
 qualified provision-or-reuse route, return the complete owner-started handoff,
 and stop. The destination then requires Operations' exact generic Git placement
 plus Harness Workspaces' actual-session check. Native operation uses Operations
-directly. Execute never launches or monitors a replacement agent.
+directly. A replacement launch follows [Owner-approved session launch](../../../.openspec-kit/standards/harness-workspaces.md#owner-approved-session-launch).
 
 Pass only when plan/checkpoint are unchanged and stable, dependencies are
 ready, exact execution authority exists, progress is trustworthy, and paths

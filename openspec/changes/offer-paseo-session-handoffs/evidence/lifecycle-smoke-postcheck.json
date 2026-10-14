@@ -1,0 +1,5 @@
+{
+  "status": "completed",
+  "differences": [],
+  "limitation": "Cannot detect pushes or writes outside the repository."
+}

@@ -1,0 +1,168 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { mkdtemp, writeFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { sessionHandoff, handoffResult } from '../.openspec-kit/lib/session-handoff/index.mjs';
+
+const packet = 'Owner-approved continuation\nUnicode: π\n' + 'x'.repeat(140_000);
+
+for (const operation of ['start', 'wait', 'collect', 'end', 'detach']) {
+  test(`manual ${operation} preserves the complete packet`, async () => {
+    assert.deepEqual(await sessionHandoff(operation, { packet }), {
+      implementation: 'manual', status: 'fallback', reason: 'manual-handoff', manualHandoff: packet,
+    });
+  });
+}
+
+test('every non-success result carries the original packet', async () => {
+  for (const status of ['fallback', 'refused', 'ambiguous']) {
+    assert.equal(handoffResult('paseo', status, 'failure', packet).manualHandoff, packet);
+  }
+  for (const options of [{ implementation: 'unknown', packet }, { packet: null }]) {
+    const result = await sessionHandoff('start', options);
+    assert.equal(result.status, 'refused');
+    assert.equal(result.manualHandoff, options.packet);
+  }
+  assert.equal((await sessionHandoff('unknown', { packet })).manualHandoff, packet);
+});
+
+test('manual CLI reads a large UTF-8 packet from a file and returns it intact', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'osgk-manual-handoff-'));
+  try {
+    const path = join(dir, 'packet.txt');
+    await writeFile(path, packet, { mode: 0o600 });
+    const result = JSON.parse(execFileSync(process.execPath, [
+      '.openspec-kit/bin/session-handoff.mjs', 'start', '--implementation', 'manual', '--packet-file', path,
+    ], { encoding: 'utf8', maxBuffer: 1_000_000 }));
+    assert.equal(result.manualHandoff, packet);
+    assert.equal(result.status, 'fallback');
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+
+import { mkdir } from 'node:fs/promises';
+import { snapshotRepository, compareSnapshots } from '../.openspec-kit/lib/session-handoff/snapshot.mjs';
+
+test('repository post-check rejects each protected mutation and admits only residue', async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'osgk-review-snapshot-'));
+  const git = (...args) => execFileSync('git', ['-C', directory, ...args], { encoding: 'utf8' });
+  try {
+    git('init', '-b', 'main');
+    git('config', 'user.email', 'test@example.invalid');
+    git('config', 'user.name', 'Snapshot Test');
+    await writeFile(join(directory, 'tracked'), 'original');
+    await writeFile(join(directory, '.gitignore'), 'ignored\n');
+    git('add', '.'); git('commit', '-m', 'baseline');
+    await writeFile(join(directory, 'ignored'), 'original');
+    const baseline = await snapshotRepository(directory);
+    assert.equal(compareSnapshots(baseline, await snapshotRepository(directory)).status, 'completed');
+    const cases = [
+      ['commit', async () => { git('commit', '--allow-empty', '-m', 'unexpected'); }, async () => { git('reset', '--hard', baseline.head); }],
+      ['staged', async () => { await writeFile(join(directory, 'tracked'), 'staged'); git('add', 'tracked'); }, async () => { git('reset', '--hard', baseline.head); }],
+      ['tracked', async () => { await writeFile(join(directory, 'tracked'), 'modified'); }, async () => { git('checkout', '--', 'tracked'); }],
+      ['untracked', async () => { await writeFile(join(directory, 'new'), 'unexpected'); }, async () => { await rm(join(directory, 'new')); }],
+      ['branch', async () => { git('branch', 'unexpected'); }, async () => { git('branch', '-D', 'unexpected'); }],
+      ['stash', async () => { await writeFile(join(directory, 'tracked'), 'stash'); git('stash', 'push', '-m', 'unexpected'); }, async () => { git('stash', 'drop'); }],
+      ['ignored', async () => { await writeFile(join(directory, 'ignored'), 'modified'); }, async () => { await writeFile(join(directory, 'ignored'), 'original'); }],
+      ['config', async () => { git('config', 'osgk.unexpected', 'true'); }, async () => { git('config', '--unset', 'osgk.unexpected'); }],
+    ];
+    for (const [label, mutate, restore] of cases) {
+      const before = await snapshotRepository(directory);
+      await mutate();
+      assert.equal(compareSnapshots(before, await snapshotRepository(directory)).status, 'refused', label);
+      await restore();
+    }
+    const beforeResidue = await snapshotRepository(directory);
+    await mkdir(join(directory, '.pi', 'git'), { recursive: true });
+    await writeFile(join(directory, '.pi', 'git', 'runtime'), 'allowed');
+    assert.equal(compareSnapshots(beforeResidue, await snapshotRepository(directory)).status, 'completed');
+  } finally { await rm(directory, { recursive: true, force: true }); }
+});
+
+
+test('Paseo lifecycle sequence sends a large packet by private file and detaches once', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'osgk-launch-stub-'));
+  const repository = join(root, 'repository'); const workspace = join(root, 'workspace');
+  await mkdir(repository); await mkdir(workspace);
+  try {
+    for (const named of [false, true]) {
+      const calls = []; let sentPath; let sentText;
+      const options = {
+        implementation: 'paseo', platform: 'linux', env: {}, packet,
+        repository, change: 'x', branch: 'change/x', checkpoint: 'abc', entry: 'osgk-change-execute',
+        approval: { source: 'explicit session request', ownerWords: 'Start execution', handoff: 'Plan Review to Execute' },
+        ...(named ? { model: 'provider/model', thinking: 'high' } : {}),
+        launcher: { executable: '/stub/paseo' },
+        inspectCheckout: () => ({ repositoryRoot: repository }),
+        inspectWorktrees: () => [{ cwd: workspace, branch: 'change/x', checkpoint: 'abc' }],
+        run: async args => {
+          calls.push(args);
+          if (args[0] === 'project') return JSON.stringify([{ projectId: 'p1', name: 'repository', path: repository }]);
+          if (args[0] === 'workspace') return JSON.stringify([{ workspaceId: 'w1', cwd: workspace, project: 'repository', name: 'change/x', isolation: 'worktree' }]);
+          if (args[0] === 'run') return JSON.stringify({ agentId: 'new-session' });
+          if (args[0] === 'inspect') return JSON.stringify({ Id: 'new-session', Cwd: workspace, ParentAgentId: 'parent' });
+          if (args[0] === 'send') { sentPath = args[args.indexOf('--prompt-file') + 1]; sentText = await (await import('node:fs/promises')).readFile(sentPath, 'utf8'); }
+          return '{}';
+        },
+      };
+      const result = await sessionHandoff('start', options);
+      assert.equal(result.status, 'launched');
+      assert.deepEqual(calls.map(args => args[0]), ['project', 'workspace', 'run', 'wait', 'inspect', 'send', 'agent']);
+      assert.equal(calls[2][calls[2].indexOf('--provider') + 1], 'pi');
+      assert.equal(calls[2].includes('--model'), named);
+      assert.equal(calls[2].includes('--thinking'), named);
+      assert(!calls.flat().includes('--cwd')); assert(!calls.flat().includes('--new-workspace'));
+      assert(!calls.flat().some(value => value.includes(packet)));
+      assert(sentText.endsWith(packet)); assert(sentText.includes('Launch approval:'));
+      await assert.rejects((await import('node:fs/promises')).access(sentPath));
+      if (!named) assert(sentText.includes('unspecified / unspecified'));
+    }
+  } finally { await rm(root, { recursive: true, force: true }); }
+});
+
+test('Paseo launch refuses unsupported environments before invoking the CLI', async () => {
+  for (const extra of [{ platform: 'win32' }, { env: { PASEO_HOST: 'ssh://remote' } }, { provider: 'pi-reviewer' },
+    { launcher: { executable: null, error: 'launcher-not-found' } }]) {
+    let calls = 0;
+    const result = await sessionHandoff('start', { implementation: 'paseo', packet, platform: 'linux', env: {},
+      change: 'x', branch: 'change/x', checkpoint: 'abc', entry: 'osgk-change-execute',
+      approval: { source: 'explicit', ownerWords: 'start', handoff: 'execute' },
+      run: () => { calls++; throw new Error('must not run'); }, ...extra });
+    assert.equal(calls, 0); assert.equal(result.manualHandoff, packet);
+  }
+});
+
+test('Paseo mismatch, timeout and failed send never retry a start', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'osgk-refuse-stub-'));
+  const repository = join(root, 'repository'); const workspace = join(root, 'workspace');
+  await mkdir(repository); await mkdir(workspace);
+  try {
+    for (const failure of ['checkpoint', 'cwd', 'timeout', 'send', 'start']) {
+      const calls = [];
+      const result = await sessionHandoff('start', {
+        implementation: 'paseo', packet, platform: 'linux', env: {}, repository,
+        change: 'x', branch: 'change/x', checkpoint: 'abc', entry: 'osgk-change-execute',
+        approval: { source: 'explicit', ownerWords: 'start', handoff: 'execute' },
+        launcher: { executable: '/stub/paseo' }, inspectCheckout: () => ({ repositoryRoot: repository }),
+        inspectWorktrees: () => [{ cwd: workspace, branch: 'change/x', checkpoint: failure === 'checkpoint' ? 'other' : 'abc' }],
+        run: async args => {
+          calls.push(args);
+          if (args[0] === 'project') return JSON.stringify([{ projectId: 'p1', name: 'repository', path: repository }]);
+          if (args[0] === 'workspace') return JSON.stringify([{ workspaceId: 'w1', cwd: workspace, project: 'repository', name: 'change/x', isolation: 'worktree' }]);
+          if (args[0] === 'run') { if (failure === 'start') throw new Error('timeout'); return '{"agentId":"new-session"}'; }
+          if (args[0] === 'wait' && failure === 'timeout') throw new Error('timeout');
+          if (args[0] === 'inspect') return JSON.stringify({ Id: 'new-session', Cwd: failure === 'cwd' ? repository : workspace });
+          if (args[0] === 'send') throw new Error('failed send');
+          return '{}';
+        },
+      });
+      assert.equal(result.manualHandoff, packet, failure);
+      assert.equal(calls.filter(args => args[0] === 'run').length, failure === 'checkpoint' ? 0 : 1);
+      if (failure !== 'send') assert(!calls.some(args => args[0] === 'send'), failure);
+    }
+  } finally { await rm(root, { recursive: true, force: true }); }
+});

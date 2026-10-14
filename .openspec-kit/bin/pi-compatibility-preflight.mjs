@@ -81,36 +81,28 @@ export async function inspectLegacyPiSelections({ cwd, agentDir = process.env.PI
 
 export async function inspectPiCompatibility({ cwd = process.cwd(), agentDir, run = spawnSync, resolvePi = findExecutable, runResolved = spawnPortableCommand } = {}) {
   cwd = resolve(cwd);
-  let protocol;
-  try { protocol = JSON.parse(await readFile(resolve(cwd, '.openspec-kit/config/pi-isolated-review-protocol.json'), 'utf8')); }
-  catch { return result('indeterminate', null, 'compatible-osgk-protocol-unavailable', cwd); }
-  if (protocol?.schema !== 'osgk-pi-isolated-review-protocol/v4' || protocol.contractRevision !== 'osgk-bundled-review-v4'
-    || protocol.extension?.entry !== BUNDLED_ENTRY || protocol.extension?.source !== BUNDLED_SOURCE || protocol.plugin !== undefined
-    || protocol.minimumPiVersion !== MINIMUM_PI_VERSION || protocol.piVersion !== undefined || protocol.provider !== 'openai-codex' || JSON.stringify(protocol.profiles) !== JSON.stringify(['stage-1-reviewer'])) {
-    return result('indeterminate', protocol, 'compatible-osgk-protocol-invalid', cwd);
-  }
   let command = 'pi', versionRun = run(command, ['--version'], { cwd, encoding: 'utf8' });
   if (versionRun.error?.code === 'ENOENT') {
     command = await resolvePi('pi');
-    if (!command) return result('skipped', protocol, 'pi-unavailable', cwd);
+    if (!command) return result('skipped', 'pi-unavailable', cwd);
     versionRun = runResolved(command, ['--version'], { cwd });
   }
-  if (versionRun.status !== 0) return result('indeterminate', protocol, 'pi-version-unavailable', cwd);
+  if (versionRun.status !== 0) return result('indeterminate', 'pi-version-unavailable', cwd);
   const piVersion = String(versionRun.stdout ?? '').trim();
-  if (!isSupportedPiVersion(piVersion)) return result('indeterminate', protocol, 'pi-version-ineligible', cwd, piVersion);
+  if (!isSupportedPiVersion(piVersion)) return result('indeterminate', 'pi-version-ineligible', cwd, piVersion);
   let sourceIdentity;
   try { sourceIdentity = await inspectBundledSource(cwd); }
-  catch (error) { return result('indeterminate', protocol, error.code === 'ENOENT' ? 'bundled-resource-missing' : error.message, cwd, piVersion); }
+  catch (error) { return result('indeterminate', error.code === 'ENOENT' ? 'bundled-resource-missing' : error.message, cwd, piVersion); }
   const legacy = await inspectLegacyPiSelections({ cwd, agentDir });
-  const value = result(legacy.uncertain.length ? 'indeterminate' : legacy.entries.length ? 'action-required' : 'prepared', protocol,
+  const value = result(legacy.uncertain.length ? 'indeterminate' : legacy.entries.length ? 'action-required' : 'prepared',
     legacy.uncertain.length ? 'effective-selection-indeterminate' : legacy.entries.length ? 'legacy-selection-requires-disposition' : 'actual-loading-unobserved', cwd, piVersion);
   return { ...value, sourceIdentity, legacy, projectClassification: sourceIdentity.kind === 'source-development' ? 'source-worktree-requiring-host-qualification' : 'bundled-prepared-project',
     remainingInventory: ['designated-unrelated-projects', 'projects-needing-kit-upgrade', 'known-global-dependents', 'unknown-unsupported-configurations', 'trust-and-session-state'] };
 }
 
-function result(status, protocol, reason, cwd, piVersion = null) {
-  return { schema: 'osgk-pi-compatibility-preflight/v3', status, reason, piVersion, minimumPiVersion: protocol?.minimumPiVersion ?? null,
-    protocolRevision: protocol?.contractRevision ?? null, cwd, intended: protocol?.extension ?? null,
+function result(status, reason, cwd, piVersion = null) {
+  return { schema: 'osgk-pi-compatibility-preflight/v3', status, reason, piVersion, minimumPiVersion: MINIMUM_PI_VERSION,
+    cwd, intended: { entry: BUNDLED_ENTRY, source: BUNDLED_SOURCE },
     loading: 'unobserved', trust: 'unobserved', nativeIntegration: 'unobserved', instruction: null,
     transitionGuide: '.openspec-kit/docs/pi-integration-agent.md' };
 }

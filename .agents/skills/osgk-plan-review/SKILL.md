@@ -233,13 +233,7 @@ with these exact values:
    [installed `openspec-explore` skill](../openspec-explore/SKILL.md) through the
    planning standard's
    [read-only Explore composition](../../../.openspec-kit/standards/planning-and-exploration.md#compose-read-only-explore-for-deep-and-adversarial-review).
-3. For automatic isolation apply the shared contained-packet procedure. It
-   resolves the applicable owner-selected configuration through the profile
-   standard immediately before packet freeze, then uses the canonical
-   active-harness mechanism in the shared contained-packet procedure. If the
-   mapped mechanism is unavailable, stop with the frozen manual packet and
-   later validate its returned identity and output contract. The reviewer
-   remains read-only and one-shot.
+3. For automatic isolation follow [Freeze a contained packet](../../../.openspec-kit/standards/review-and-response.md#freeze-a-contained-packet) for the owner-selected local/external route, validation, fallback and one-shot read-only return.
 
 ## Stage 1 — inspect and challenge
 

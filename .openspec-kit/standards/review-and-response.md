@@ -279,17 +279,24 @@ Exclude the authoring conversation, private reasoning, superseded support
 records, full history, unrelated deltas, and repeated deterministic output
 unless a reviewed claim depends on them.
 
-Validate the packet, then dispatch exactly one sanctioned, validated,
-profile-mapped mechanism of the active harness. For Codex this is one internal
-subagent. For qualified Pi this is the registered `osgk_isolated_review` tool,
-which may create exactly one fresh no-session Pi child. The operating agent
-never directly launches Pi, Codex, another harness, an arbitrary agent
-executable, or an unregistered adapter. The child writes nothing, returns one
-labeled advisory packet, and terminates; never resume or follow up with it. If
-the mapped mechanism, result validation, termination, or cleanup is
-unavailable, reject the result and stop with the complete frozen manual
-packet. Bounded Stage 1 runs in the presiding context and dispatches no
-reviewer.
+Validate the packet. For change Plan/Change Review, use the owner's local-or-
+external choice under the profile standard. Local always starts exactly one fresh
+contained Paseo `pi-reviewer` session through the session-handoff helper; external
+returns the External Advisory packet. The owner chooses the route and, locally,
+the pair, not a mechanism. Native Codex has no local reviewer route. Missing or
+mismatched profile/probe/bridge, unavailable pair, dispatch/wait/collection failure,
+invalid output, cleanup failure or repository post-check failure admits no partial
+result and returns the external-reviewer handoff. Ask before any required push.
+
+The local reviewer writes nothing and returns one labeled advisory result within
+the ten-minute ceiling, then stops/archives; never resume it or send follow-up work.
+Record `paseo-session: contained (pi-reviewer)`, requested/observed identity and the
+repository post-check, including its inability to detect pushes/external writes.
+Roadmap isolation returns only the manual or External Advisory frozen packet.
+Bounded Stage 1 stays in the presiding context and dispatches no reviewer.
+An owner-requested fresh Plan/Change Review session may be launched under
+[Owner-approved session launch](harness-workspaces.md#owner-approved-session-launch)
+and presides over that review; a request for review alone remains manual.
 
 ## Stage 1 — inspect and challenge
 

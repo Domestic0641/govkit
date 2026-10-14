@@ -4,7 +4,7 @@ import { realpathSync } from 'node:fs';
 import { basename, resolve } from 'node:path';
 import {
   evaluateGitPlacement, inspectGitCheckout, inspectRegisteredWorktrees, parseWorkspaceInventory,
-  inspectPaseoComparison, inspectPaseoCreationState, provisionWorkspace, renderManualCommand, resolvePaseoLauncher, workspaceCreateArgs,
+  inspectPaseoComparison, inspectPaseoCreationState, provisionWorkspace, renderManualCommand, resolvePaseoLauncher, workspaceCreateArgs, parseProjectInventory, resolveProjectWorkspace, resolveOrCreateProject,
 } from '../lib/governed-workspace.mjs';
 
 const value = name => { const index = process.argv.indexOf(name); return index < 0 ? null : process.argv[index + 1]; };
@@ -48,7 +48,29 @@ try {
   const branchTrees = initialWorktrees.filter(item => item.branch === branch);
   if (branchTrees.length > 1) throw new Error('Canonical branch worktree is ambiguous');
   const route = !creationState.branchCheckpoint ? 'branch-off' : branchTrees.length === 0 ? 'checkout-branch' : 'occupied';
-  const args = route === 'occupied' ? null : workspaceCreateArgs({ route, repository, branch, baseRef: creationState.defaultRef, slug, title });
+  const readProjects = async () => {
+    const listed = run(['project', 'ls', '--json']);
+    if (listed.status !== 0) throw new Error('Paseo project inventory failed');
+    return listed.stdout;
+  };
+  // Reject duplicate target records before even a missing-project create.
+  if (branchTrees.length === 1) {
+    const listed = run(['workspace', 'ls', '--json']);
+    if (listed.status !== 0) throw new Error('Paseo workspace inventory failed');
+    const canonical = path => { try { return realpathSync.native(path); } catch { return resolve(path); } };
+    const matches = parseWorkspaceInventory(listed.stdout).filter(item => canonical(item.cwd) === canonical(branchTrees[0].cwd));
+    if (matches.length > 1) throw new Error(JSON.stringify({ status: 'conflict', reason: 'duplicate-workspaces', workspaces: matches }));
+  }
+  const projectResolution = await resolveOrCreateProject({ readProjects, repositoryRoot: repository, apply,
+    createProject: async path => {
+      const created = run(['project', 'create', path, '--json']);
+      if (created.status !== 0) throw new Error('Paseo project create failed');
+      return JSON.parse(created.stdout);
+    },
+  });
+  if (projectResolution.status !== 'ready') throw new Error(JSON.stringify(projectResolution));
+  const project = projectResolution.project;
+  const args = route === 'occupied' ? null : workspaceCreateArgs({ route, repository, branch, baseRef: creationState.defaultRef, slug, title, project: project.projectId });
   const readState = async () => {
     const listed = run(['workspace', 'ls', '--json']);
     if (listed.status !== 0) throw new Error(listed.error ?? listed.stderr?.trim() ?? 'Paseo workspace inventory failed');
@@ -56,6 +78,11 @@ try {
     const worktrees = inspectRegisteredWorktrees(repository);
     const freshCreationState = inspectPaseoCreationState({ repositoryRoot: repository, change, branch, checkpoint });
     const branchTree = worktrees.find(item => item.branch === branch);
+    const resolved = resolveProjectWorkspace({ projects: parseProjectInventory(await readProjects()), inventory,
+      repositoryRoot: repository, worktreeRoot: branchTree?.cwd });
+    if (resolved.status === 'conflict' || resolved.project?.projectId !== project.projectId) {
+      throw new Error(JSON.stringify(resolved));
+    }
     const comparison = route === 'branch-off' && branchTree ? inspectPaseoComparison(branchTree.cwd) : null;
     return { inventory, worktrees, ...freshCreationState, comparison };
   };
@@ -76,7 +103,7 @@ try {
       try { return JSON.parse(created.stdout); } catch { throw new Error('Paseo workspace create returned malformed JSON'); }
     }, request })
     : { ...((await import('../lib/governed-workspace.mjs')).reconcileProvisioning({ ...before, ...request })), createAttempts: 0 };
-  process.stdout.write(`${JSON.stringify({ contract: 'osgk-paseo-workspace/v1', branch, checkpoint, title, slug, route, creationState, launcher, manual: { command: manualCommand, eligible: result.manualEligible === true }, result, expectedPostconditions: { branch, checkpoint, title, comparison: route === 'branch-off' ? { baseRef: creationState.defaultRef, baseName: creationState.defaultBranch } : { required: false, limitation: 'Paseo comparison may omit committed changes; inspect exact history with Git.' } } }, null, 2)}\n`);
+  process.stdout.write(`${JSON.stringify({ contract: 'osgk-paseo-workspace/v1', branch, checkpoint, title, slug, route, creationState, projectResolution, launcher, manual: { command: manualCommand, eligible: result.manualEligible === true }, result, expectedPostconditions: { branch, checkpoint, title, comparison: route === 'branch-off' ? { baseRef: creationState.defaultRef, baseName: creationState.defaultBranch } : { required: false, limitation: 'Paseo comparison may omit committed changes; inspect exact history with Git.' } } }, null, 2)}\n`);
   }
 } catch (error) {
   process.stderr.write(`${JSON.stringify({ contract: 'osgk-paseo-workspace/v1', error: error.message, branch, checkpoint, creationState }, null, 2)}\n`);

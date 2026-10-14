@@ -315,6 +315,8 @@ authority needed.
 
 ## Stop and next action
 
+A separately authorized change-lifecycle handoff follows [Owner-approved session launch](../../../.openspec-kit/standards/harness-workspaces.md#owner-approved-session-launch).
+
 - Stop after the exact integration and cleanup or retained-recovery result, or
   at the first unresolved completion guard or partial-failure boundary.
 - Recommend one next governed action only when separately authorized work

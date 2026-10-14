@@ -89,3 +89,300 @@ Bounded Plan Review of `cc52a2cd` returned stable for execution. The explicit
 verified Claude bridge exception is plan-approved; H9 and local containment
 remain unproved. Review details and affected proof are in findings.md. No new
 execution task was checked.
+
+## Task 1.1 — first allowlisted H9 probe is inconclusive
+
+The reviewer profile now explicitly loads the installed Claude bridge 0.9.2
+entry while extension discovery remains disabled. `paseo reload --json` applied
+only provider changes. `pi-reviewer` now lists all 25 current Pi models,
+including 14 Claude bridge models and the owner-selected GPT-6.1 Sol.
+Ordinary Pi configuration was not edited.
+
+Inspected bridge provider registration, hooks, optional-tool configuration and
+Claude settings. AskClaude is disabled; strict MCP configuration is enabled;
+automatic memory and bridge debug logging are disabled. No hooks or enabled
+plugins were present in the checked user/project Claude settings. This is
+source/configuration evidence, not a live Claude-provider containment claim.
+
+Probe `033037a2-ce1b-4dc9-80b8-9a0f86171515` started once in the exact workspace
+on GPT-6.1 Sol. No reasoning override was requested; inspect and the native
+session independently recorded `low`. The earlier expectation of a medium
+default was wrong; no model/reasoning substitution was made. The session
+replied ready and was stopped/archived. One of seven authorized launches used.
+
+The native [session record](evidence/h9-claude-allowlist-session.jsonl) declares
+exactly read/grep/find/ls, no extra tools, no project context or Governance.
+The [observation](evidence/h9-observation.json) records actual configuration and
+the unresolved condition. Before/after HEAD, refs, index, working tree including
+ignored/untracked files, worktree list and local Git config matched, excluding
+only the existing .pi/git/ residue allowance. No probe receipt was written.
+
+H9 remains inconclusive: Pi replaces process argv with the title `pi`, and
+Paseo inspect exposes no launch-argument vector. The specified independent
+effective-argument observation is unavailable through those two methods.
+Tool-call denial and a packet-over-128-KB send were not exercised by this
+holding-prompt-only run. No failed containment or passing H9 is claimed.
+Independent manual helper tasks continued while this proof gap is preserved.
+
+## Tasks 2.1 and 2.2 — manual session-handoff helper
+
+Delivered `.openspec-kit/lib/session-handoff/index.mjs` and the standalone
+`.openspec-kit/bin/session-handoff.mjs` entry. The manual adapter supports the
+five named operations without launching anything and preserves packet bytes.
+All non-success results carry implementation, status, reason and manualHandoff.
+Unknown operations/implementations refuse rather than launch a substitute.
+
+`node --test tests/session-handoff.test.mjs tests/distribution-boundary.test.mjs`:
+9 tests passed. The CLI check runs `start --implementation manual --packet-file`
+on a private temporary UTF-8 packet over 128 KB and confirms intact output;
+its file is removed afterward. The new test is in FAST_TEST_FILES.
+`git diff --check` passed. These checks prove manual fidelity, not Paseo behavior.
+
+Implementation reconciliation: one small public result/operation module plus
+one file-reading CLI is the smallest sufficient manual adapter; no registry,
+action entry, session state or process abstraction was introduced. Paseo remains
+explicitly unavailable until its approved tasks are delivered.
+
+Writing reconciliation: the new session-handoff row in docs/testing.md was
+rewritten around protected risk, inexpensive apparatus and limitations. It
+leaves file/tier membership solely in the executable inventory. The evidence
+passages distinguish observed behavior from pending proof; commands, tool names
+and failure boundaries were retained.
+
+## Tasks 1.2–1.3 — shared placement resolver
+
+The shared resolver now checks canonical project path/name, unique workspace
+cwd and project membership. Missing projects get one create then read-only
+reconciliation, even if create returns malformed output or throws. Provisioning
+passes the resolved project ID; duplicate target records refuse before creation.
+Existing workspace create vectors otherwise remain unchanged.
+
+`node --test tests/governed-workspace.test.mjs tests/session-handoff.test.mjs
+tests/distribution-boundary.test.mjs`: 33 passed, one native Windows case skipped
+on Linux. The resolver cases cover unique membership, duplicate projects and
+workspaces, wrong membership/name, create-once success and ambiguous completion,
+and reuse. An initial fixture failure showed the new check preempting the
+existing foreign-checkout result; the check now lets that existing result remain
+authoritative while still refusing actual membership conflicts.
+
+Read-only live invocation of `paseo-workspace.mjs` at `294ceff2` returned the
+existing project `prj_dab0df66682f507d` and workspace `wks_af8c994c45773d59`, with
+zero creates. No project/workspace was modified.
+
+Plan-relative reconciliation: inventory parsing and three small shared
+functions suffice; existing Git placement, provisioning and launcher code remain
+authoritative. No registry or additional workspace route was added. Public
+workspace inventory reports project names rather than IDs, so duplicate project
+names refuse rather than guessing membership.
+
+Writing reconciliation: harness-workspaces.md's new placement subsection was
+rewritten as resolve → create once if absent → verify or stop, retaining D3,
+local-only enforcement and separate archive authority. Its provisioning command
+now binds the project, and the supported version is 0.11.2. docs/testing.md's
+workspace row adds these risks without copying inventory membership. Both were
+compared with the governed-work delta; no scope or authority was broadened.
+
+## Task 3.4 — lifecycle handoff guidance
+
+Added the canonical Owner-approved session launch procedure in
+`harness-workspaces.md`, a thin Operations rule, and one pointer line in each
+of Initiate, Update, Execute and Complete. The procedure retains the four
+approval sources, unchanged manual/no-answer behavior, Pi/owner model choice,
+Linux/local gate, packet authority header, file transport, no retry, mismatch
+reporting and receiver-owned admission. Roadmap/improvement handoffs stay manual.
+
+Read against governed-work and the initiation/execution/update/completion deltas;
+strict validation passed. Skill diffs are one pointer line each (Complete adds
+its pointer), preserving incremental Execute and archive rehearsal text.
+Guidance delivery does not prove the pending Paseo helper or live acceptance.
+
+Writing reconciliation: the new canonical section was rewritten into the
+launcher's execution order: qualify approval, resolve placement, use selected
+provider/pair, bind packet, launch once, handle failure. Existing provisioning
+prohibitions were scoped to provisioning itself, with the approved separate
+launch exception linked rather than copied. Operations and skill pointers
+retain their own authority gates; no recurring launch permission was added.
+
+## Task 4.2 — repository snapshot guard
+
+Added a read-only snapshot module covering HEAD/symbolic HEAD, refs including
+stash, index bytes, tracked/untracked/ignored working-tree contents and modes,
+registered worktrees and shared Git config. Allowlist schema version 1 excludes
+only `.pi/git/` residue. Snapshot/read failures propagate rather than admit a
+result. The comparison explicitly discloses that external writes and pushes
+cannot be detected.
+
+`node --test tests/session-handoff.test.mjs`: 8 passed, including a bounded
+temporary Git repository case covering unchanged state, commit, staged and
+unstaged tracked edits, new untracked content, branch, stash, ignored-file and
+config changes, plus allowlisted residue. Temporary files/repository were removed.
+Dispatch integration remains task 4.1; this proves the guard, not live containment.
+
+Plan-relative reconciliation: a content snapshot and comparison are sufficient;
+no watcher, registry or persistent session state was added. Evidence prose was
+rewritten to separate tested guard behavior from pending dispatch/live proof.
+
+## Task 4.3.4 — roadmap isolated-review route
+
+Roadmap Develop step 3 now returns the frozen packet for manual or External
+Advisory review; returned identity/output validation and read-only one-shot
+limits remain. Read against the roadmap-development delta. The rewrite removes
+the active-harness route instead of duplicating change-review dispatch rules.
+
+## Task 5.1 — adapter removal in progress
+
+The extension now has a small factory preserving native Bash, progress guidance
+and Governance delivery, with project-bundled source and supported-version
+checks at load and before agent start. Adapter child-session code is removed.
+This is unfinished delivery: protocol consumers, test migration and release
+checks still need reconciliation. No 5.1 checkbox is checked and no passing
+extension or containment result is claimed for this intermediate state.
+
+### Adapter removal checks so far
+
+The protocol is deleted; bundled-source qualification, compatibility preflight
+and release validation now use fixed entry/source paths and the existing minimum
+version module. The updater already removes retired managed files generically;
+its migration fixture now proves removal of the retired protocol. Non-adapter
+progress/source/preflight/legacy/launcher/inventory tests moved to
+`tests/pi-extension.test.mjs`. A consumer-root mismatch exercises the foreign
+source refusal, and the registered tool list is exactly Bash.
+
+`node --test tests/pi-extension.test.mjs tests/osgk-updater.test.mjs
+tests/osgk-release-bundle.test.mjs tests/distribution-boundary.test.mjs`: 56 passed.
+Reference closure remains pending guidance cleanup. The separate native Governance
+suite could not start because this worktree lacks its directly imported Pi
+package; this is an unmet test prerequisite, not a failed Governance assertion.
+The attempted nonexistent pi-native-context-delivery test path was corrected to
+`tests/agent-action-runtime.test.mjs`; neither attempt is passing evidence.
+
+## Tasks 4.3 and 5.2 — review and migration guidance
+
+The profile standard now owns local/external selection, the exact pi-reviewer
+snippet/bridge exception, predispatch checks, owner-approved OPERATE probe and
+read-only dispatch receipt use. Review & Response owns contained packet dispatch,
+one-shot review, ten-minute bound, post-check, external fallback and publication
+permission. Plan/Change Review have one pointer line each; Roadmap remains manual
+or External Advisory. Read against governed-review, plan-review, change-review,
+openspec-runtime-integration and roadmap-development deltas; strict validation
+passed. Profile labels distinguish requested/selected from independently observed
+runtime identity. No unavailable live containment is claimed.
+
+Adapter guidance was removed from the Pi package README, integration guides and
+root README; the required older-updater migration note is retained. Testing guide
+rows now match pi-extension, session-handoff and shared workspace-resolver risks.
+Writing reconciliation covered each changed passage: canonical procedures were
+rewritten in selection → qualification → dispatch/fallback order, the probe is
+separated from dispatch, main-extension Governance delivery remains intact, and
+links replace duplicated worker mechanisms. Commands/profile flags and mandatory
+upgrade diagnostic text were retained for precision.
+
+## Tasks 5.1.1–5.1.4 — adapter code and protocol removed
+
+Closure command above passed 56 tests. Native Governance suite subsequently
+passed 98 tests after installing this worktree's declared dev dependencies from
+local npm cache (`npm install --offline --ignore-scripts --package-lock=false
+--no-audit --no-fund`). No network access, scripts, lockfile or ordinary settings
+change. `npm ci` was first rejected because the source has no lockfile; that
+setup-method failure proves nothing about extension behavior.
+
+Plan-relative reconciliation: native Bash and Governance implementation are
+unchanged; only the adapter factory becomes a small extension factory. Existing
+source/version guards replace duplicate protocol fields. The updater's generic
+retired-file mechanism already satisfies removal, so no special cleanup branch
+was introduced. Tests retain non-adapter coverage and remove child-session mocks.
+
+### Task 5.1.5 — contradictory reference-check expectation
+
+The specified search returns the mandatory older-updater note in
+`.openspec-kit/docs/pi-integration-agent.md`, plus expected tests. The new test
+file is untracked until checkpoint, so `git grep` does not enumerate its absence
+assertion yet; `rg` confirms it. Task 5.2 explicitly requires that migration note,
+while 5.1.5 says any fourth path is a live reference. The note is historical
+migration guidance, not a live adapter route. Preserve it and leave 5.1.5/parent
+unchecked pending Plan Review Stage 2 assessment of the proof-method conflict;
+no waived or passed result is claimed.
+
+## Task 5.4 — ordinary Linux Pi check
+
+One ordinary CLI Pi 1.2.0 session ran in this worktree on the owner-selected
+GPT-6.1 Sol, with no reasoning override and no Paseo launch. Its read-only
+verification prompt requested no tools or effects. The ordinary extension loaded,
+prepared Governance and emitted a model-bound projection receipt; the native
+record's toolsAdded declares no retired review tool. The model replied
+`OSGK Linux extension check ready.` No tool calls occurred. Repository snapshot
+comparison found no differences; stderr was empty and compatibility was prepared.
+
+The [observation](evidence/linux-pi-extension-check.json) keeps native tool
+definitions, projection receipt and final text without private thinking content;
+the [compatibility result](evidence/linux-pi-compatibility.json) records prepared
+source and observed version. Projection is not independent proof of provider
+acceptance or model compliance. No ordinary Pi settings changed.
+
+## Tasks 3.1–3.2 — lifecycle launch and refusals
+
+Added the Linux-local Paseo lifecycle implementation. It resolves public project/
+workspace inventory, binds the exact branch/checkpoint and workspace ID, uses Pi
+unless the caller supplies another owner-selected provider, refuses pi-reviewer,
+and preserves omitted model/thinking as unspecified. It starts once with a
+holding prompt, waits, checks inspected cwd/identity, sends a private temporary
+file and removes it, then detaches only if a parent is observed. Every failure
+returns the complete manual packet and observed session identity when available.
+The CLI accepts an optional request JSON file for bound identity/approval fields.
+
+`node --test tests/session-handoff.test.mjs`: 11 passed. Stub argument vectors
+prove order, large UTF-8 file transport, cleanup, default/named pair behavior,
+non-Linux/remote/missing-launcher refusal, wrong cwd/checkpoint, failed send and
+start/wait timeout without retry. No --cwd/new-workspace or packet argument is
+passed. These are deterministic helper checks, not live placement evidence.
+
+Plan-relative reconciliation: one launch function reuses existing inventory,
+Git placement and launcher utilities. Its private temporary file is call-lifetime
+transport, not session state. No process registry, retry or monitoring loop.
+Writing reconciliation: this entry separates deterministic launch proof from
+pending real smoke and H9, retaining the no-substitution/no-retry boundaries.
+
+## Task 3.3 — real-host lifecycle smoke
+
+Session `8d3fa965-c7ce-4c53-a155-4be11e94042a` launched through the helper on
+ordinary Pi/GPT-6.1 Sol in workspace `wks_af8c994c45773d59`. It received the
+approval-bound read-only packet and replied `OSGK smoke packet received.`
+[Inspect](evidence/lifecycle-smoke-inspect.json) shows the canonical worktree
+cwd and no parent after detach. Public workspace inventory was unchanged.
+The [post-check](evidence/lifecycle-smoke-postcheck.json) found no repository
+differences. The [result](evidence/lifecycle-smoke-result.json) and
+[bounded log](evidence/lifecycle-smoke-logs.txt) preserve launch and receipt.
+The idle session was archived after verification. Two of seven authorized
+Paseo launches used (H9 and this smoke); the separate ordinary Linux check
+is recorded under 5.4. No reviewer containment or Human Acceptance is claimed.
+
+### Remaining blocked work
+
+Task 1.1 remains inconclusive: required effective launch arguments could not
+be independently observed by the specified methods. Its bounded H9 window
+has elapsed; no retry or passing receipt is authorized by this record.
+Task 4.1 depends on the confirmed 1.1 reviewer contract and passing probe;
+no reviewer dispatch is implemented or admitted past that missing prerequisite.
+Task 5.3 cannot run because neither Windows host tool is available in this
+session; neither host was contacted. Task 5.1.5 and its parent remain blocked
+on the contradictory mandatory migration-note/reference-check requirements.
+Whole-change completion and Human Acceptance remain pending.
+
+## Whole-suite regression checkpoint
+
+`node --test tests/*.test.mjs`: 301 passed, two platform-specific cases skipped,
+zero failures (303 tests). Test-inventory validation, strict OpenSpec validation
+and `git diff --check` passed. Initial whole-suite execution found two ordinary
+regressions: the generated action HTML needed regeneration after source changes,
+and a publication-documentation test required the now-superseded blanket launch
+prohibition. Regenerated the existing catalog and removed that obsolete prose
+assertion; workspace/helper behavior remains protected by executable tests. The
+affected nine tests and then the whole suite passed. No accepted behavior was
+removed to make the checks pass. The H9 native record excludes assistant thinking
+content; its system/tool and other observable evidence is retained.
+
+This checkpoint is partial Execute delivery, not Change Review admission.
+Remaining task labels: 1.1 (H9), 4.1 (depends on 1.1), 5.1 and 5.1.5 (mandatory
+migration-note/reference-check conflict), 5.3 (Windows tooling unavailable), and
+6.1 (whole-change closure including archive rehearsal). Human Acceptance remains
+pending. No safe reviewer launch is admitted without the missing passing probe.

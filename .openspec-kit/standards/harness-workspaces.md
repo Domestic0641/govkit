@@ -67,6 +67,25 @@ user-visible Paseo title is `default`; the title never changes Git branch
 identity. Each governed change uses the canonical branch
 `change/<change-name>` and the exact workspace title `change/<change-name>`.
 
+### One project, one change workspace
+
+On each host, use the single project whose path is the repository's primary
+checkout (the parent of the Git common directory), named after the repository.
+Resolve it and the change workspace from public inventory before provisioning
+or launching. The workspace must belong to that project and its canonical cwd
+must equal the registered change worktree. Pass the resolved project ID as
+`--project <project-id>` when provisioning; launches reuse the workspace ID and
+never create a workspace.
+
+If the project is missing, create it once with `paseo project create
+<primary-checkout> --json` under the applicable approval. Verify its path and
+name before proceeding. If the call fails or its result is ambiguous, reconcile
+read-only; never retry the create. Duplicate projects or target workspaces stop
+creation and launch: report the records and return the manual handoff, without
+merging, deleting or archiving them. Existing primary-title reconciliation and
+archive rules remain separate. Enforcement added here is local Linux only;
+other hosts retain these rules as guidance.
+
 Before provisioning, Operations must establish the repository, exact canonical
 branch/checkpoint facts, registered worktrees, and absence of conflicting
 occupancy. Reuse an exact existing workspace without a comparison-base gate.
@@ -83,7 +102,7 @@ For an absent branch, invoke Paseo's public interface once:
 
 ```sh
 paseo workspace create --json \
-  --path <repository> \
+  --path <repository> --project <project-id> \
   --isolation worktree --mode branch-off \
   --base refs/heads/<qualified-default> \
   --new-branch change/<change-name> \
@@ -112,23 +131,25 @@ that ref; without `--apply`, the helper never creates or moves a ref. Native
 initiation continues through Operations without requiring Paseo. The source
 session never substitutes direct
 `git worktree add`, destination scaffolding, or provider launch for this
-transition. Its provisioning result is terminal and becomes either the exact
-owner continuation, one eligible manual command, or a stop.
+transition. Provisioning ends with the exact copyable continuation, one eligible
+manual command, or a stop; a separate approved launch may deliver the continuation
+under [Owner-approved session launch](#owner-approved-session-launch).
 
 At every lifecycle mutation boundary, transfer precedes mutation placement for
 a Paseo-bound agent outside the canonical workspace. After Operations qualifies
 the exact repository, branch and checkpoint, do not create or adopt a generic
 Git worktree merely to satisfy placement. Provision only an eligible route or
-reuse the exact workspace, return the destination handoff, and stop. For an
+reuse the exact workspace and return the destination handoff. Launch only under
+[Owner-approved session launch](#owner-approved-session-launch), then stop. For an
 occupied foreign checkout, retain the native route and report the Paseo-bound
 limitation instead. Native non-Paseo entry continues through Operations' generic
 worktree mechanics.
 
-The owner-started destination invokes the helper with `--verify-session`. Its
+The destination, started manually or through an approved launch, invokes the helper with `--verify-session`. Its
 actual startup cwd and canonical `PASEO_AGENT_CWD` must equal the exact governed
 worktree in addition to generic Git placement. A command-specific cwd is
-insufficient. This read-only check makes no Paseo CLI or daemon call. Never
-launch or wait for a replacement agent.
+insufficient. This read-only check makes no Paseo CLI or daemon call. Any
+separate launch follows [Owner-approved session launch](#owner-approved-session-launch).
 
 After the one create call, reconcile inventory and registered Git worktrees
 read-only for at most 120 seconds. Success requires one workspace whose
@@ -151,17 +172,73 @@ a command when the launcher or supported syntax cannot be established.
 The manual command uses the eligible route's exact public syntax and receives
 the same route-specific postcondition verification. Existing-branch checkout
 commands omit base selection; no automatic attachment command is offered.
-Provisioning ends
-after postcondition verification. Tell the owner to open the
-exact workspace and manually start Codex or Pi there. In that same successful
+Provisioning ends after postcondition verification. With no approved supported
+launch, tell the owner to open the exact workspace and start an agent there. In that same successful
 response, include the complete copyable receiving-agent continuation: lifecycle
 action, repository, change, canonical branch, exact checkpoint, workspace/path
 identity, applicable authority, unresolved evidence, and the requirement to
-requalify generic and actual-session placement before mutation. Do not defer
-the continuation until another owner request. Do not start, resume,
-configure, wait for, or monitor a replacement agent.
+requalify generic and actual-session placement before mutation. Do not defer the continuation until another owner request. Provisioning itself
+never launches a provider, chooses a model or waits for an agent; only the
+separate approved launch below may do so.
+
+## Owner-approved session launch
+
+Use `.openspec-kit/bin/session-handoff.mjs` for a fresh-session change-lifecycle
+handoff into the verified change workspace: an Initiate continuation or a
+handoff between Plan Review, Change Execute, Change Review, Change Update and
+Change Complete. Roadmap Develop and Improvement Capture remain manual.
+A request to start a fresh session for the same Plan or Change Review is
+covered; a request for independent review alone is not a launch request and
+keeps the review's fresh-session instruction.
+
+1. Identify the owner's approval source: an explicit request to start/open a
+   session for identified change-lifecycle work; approval of Initiate's confirmed
+   planning meaning (also covering provisioning and its continuation); the review
+   rules' local-or-external choice; or a yes to one offer at the handoff. Reuse
+   that approval without another confirmation. No, silence or no answer keeps the
+   existing manual handoff and runs no launch command.
+2. Resolve the one project and change workspace above. The Paseo implementation
+   is Linux/local-host only. On Windows, a remote configured host, missing or
+   incompatible CLI, or an unresolved workspace, return the same complete manual
+   packet with the exact reason. Never select or create a workspace at launch.
+3. Use provider `pi` for lifecycle work unless the owner names another installed
+   provider; never use `pi-reviewer` for lifecycle work. Use only the owner's
+   named model/reasoning. Without a named pair, pass neither option and record
+   `unspecified`, leaving the provider's configured default intact. When asking,
+   recommend one available pair with a short task-based reason and list other
+   options; a recommendation applies only if selected. Isolated Stage 1 instead
+   follows [Review and response](review-and-response.md#freeze-a-contained-packet).
+4. Bind the complete packet to the exact repository, change, authorized entry,
+   branch, checkpoint and workspace. Include this approval header:
+
+   ```text
+   Launch approval: <approval source> ("<owner words>") at <handoff>, for change <name> (submit `--target <name>`) / <authorized entry> at <branch>@<checkpoint> in workspace <id>.
+   Provider/model/reasoning requested: pi | <provider>, <pair | unspecified>.
+   This approval covers this handoff only. Verify your placement matches, then run your own Governance and admission checks; if anything disagrees, ask the owner.
+   ```
+
+5. The helper starts once by workspace ID with a holding prompt, waits briefly,
+   inspects canonical cwd, then sends the packet through a private temporary
+   file outside the repository and removes it. It passes no `--cwd`,
+   `--new-workspace` or remote host. Detach a lifecycle session when inspection
+   shows a parent, so it can outlive its launcher. Report the session identity
+   and retain the copyable continuation even after success.
+6. On timeout, ambiguous start, cwd or packet-identity mismatch, or failed send,
+   return the complete manual packet and observed identity/reason. Do not retry
+   the launch or send after a mismatch/timeout. The receiver independently
+   establishes Governance and qualifies placement/admission; mismatched identity
+   means the approval does not apply and it asks the owner. Recorded approval
+   is authentic direction for this handoff only, not reusable session authority.
+
+The helper exposes `start`, `wait`, `collect`, `end` and `detach`, with `manual`
+and `paseo` implementations. `manual` returns the complete packet without
+Paseo effects. Every non-success result includes `manualHandoff`. It is not a
+scheduler, delegated executor or monitoring service: no automatic retries,
+persistent session registry, orchestration loop or Paseo MCP agent tools.
 
 ## Workspace naming and duplicate primary records
+
+Resolve membership under [One project, one change workspace](#one-project-one-change-workspace) before applying these presentation-only rules.
 
 Identify the primary checkout from Git facts, then find Paseo records whose
 cwd is exactly that checkout. Rename the sole record to `default`. When records
@@ -191,7 +268,7 @@ branch deletion always requires separate authority.
 
 ## Supported observations and limits
 
-The reviewed public command surface is Paseo 0.8.0. Installed Windows/Linux
+The reviewed public command surface is Paseo 0.11.2. Installed Windows/Linux
 and Codex/Pi journeys determine compatibility for their exact conditions; a
 version, daemon, provider, model, or mobile client identity is not a global
 governance gate. A concrete incompatible public interface stops provisioning

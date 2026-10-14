@@ -307,7 +307,7 @@ test('instruction migration installs the authored sources and removes only retir
   }
   await put(bundle, '.openspec-kit/templates/agents-block.md', `${block}\n`);
   const retired = ['a', 'b', 'c', 'd', 'e'].map(letter => `.openspec-kit/config/agent-actions/procedures/working-${letter}.md`);
-  retired.push('.openspec-kit/GOVERNANCE.md', '.openspec-kit/standards/governed-frame.md');
+  retired.push('.openspec-kit/GOVERNANCE.md', '.openspec-kit/standards/governed-frame.md', '.openspec-kit/config/pi-isolated-review-protocol.json');
   for (const path of retired) await put(target, path, 'old'); await put(target, 'AGENTS.md', `owner\n${block}\n`); await put(target, 'keep.txt', 'untouched'); await put(target, '.osgk/governed-frame.yaml', 'owner historical snapshot');
   const old = state(retired.map(path => ({ path, type: 'regular-file', sha256: digest('old'), executable: false })));
   await applyTransformation({ targetRoot: target, bundleRoot: bundle, oldState: old, manifest: manifest(files), bundleSha256: 'e'.repeat(64), manifestSha256: 'f'.repeat(64), runIntegration: async () => {} });

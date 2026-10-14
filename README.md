@@ -109,7 +109,7 @@ OSGK maintains custom activity records **inside the corresponding Pi session his
    selects the same entry for that run; it does not prove ordinary discovery.
 5. Start the exact intended session in the qualified worktree. Resolve project trust through normal Pi controls with owner-approved folder scope; do not silently trust parent directories or change global defaults. Non-interactive Paseo/RPC startup cannot present an interactive trust prompt. An authorized restart may be needed before trust changes affect project resources.
 6. Verify the source guard identifies this exact canonical Git root/checkpoint,
-   tracked source/protocol/support and intended entry. A development checkout
+   tracked source/support and intended entry. A development checkout
    may lack consumer install-state; it never fabricates installed-release
    provenance. Consumers still require recognized managed hashes/modes. Inspect
    actual loaded-extension/resource paths, cardinality and conflict diagnostics,
@@ -123,7 +123,7 @@ For normal consumer installation use the [canonical install-or-upgrade guide](.o
 
 OSGK supplies no web tools or web runtime dependency. Independently selected
 research extensions remain project-owned and are never automatically passed
-to the isolated Stage 1 child.
+to the contained local reviewer.
 
 ### Repository line endings
 

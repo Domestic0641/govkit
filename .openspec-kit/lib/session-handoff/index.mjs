@@ -1,0 +1,30 @@
+const OPERATIONS = new Set(['start', 'wait', 'collect', 'end', 'detach']);
+
+/** Every unsuccessful operation preserves the caller's complete fallback packet. */
+export function handoffResult(implementation, status, reason, packet, details = {}) {
+  return {
+    ...details,
+    implementation,
+    status,
+    reason,
+    ...(['launched', 'completed'].includes(status) ? {} : { manualHandoff: packet }),
+  };
+}
+
+/** The manual adapter has no process, filesystem, network or session effects. */
+export async function sessionHandoff(operation, options = {}) {
+  const { implementation = 'manual', packet = '' } = options;
+  if (typeof packet !== 'string') {
+    return handoffResult(implementation, 'refused', 'packet-must-be-text', packet);
+  }
+  if (!OPERATIONS.has(operation)) {
+    return handoffResult(implementation, 'refused', 'unknown-operation', packet);
+  }
+  if (implementation === 'manual') {
+    return handoffResult(implementation, 'fallback', 'manual-handoff', packet);
+  }
+  if (implementation === 'paseo' && operation === 'start') {
+    return (await import('./paseo.mjs')).startLifecycle(options);
+  }
+  return handoffResult(implementation, 'refused', 'implementation-unavailable', packet);
+}

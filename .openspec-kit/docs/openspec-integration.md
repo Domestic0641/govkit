@@ -134,20 +134,19 @@ instructions.
 
 Pi compatibility is separate from OpenSpec source-tool selection. Keep
 `selectedTools: ["codex"]`; do not duplicate generated or Governance Kit skills
-into `.pi/skills`. Automatic Pi Stage 1 requires stable Pi 0.84.4 or newer with compatible interfaces, approved project
-trust, ready `openai-codex` authentication and one actually loaded compatible
+into `.pi/skills`. The Pi extension requires stable Pi 0.84.4 or newer with
+compatible interfaces, approved project trust and one actually loaded compatible
 project-bundled extension. Intended source is qualified by consumer managed
 integrity or the exact documented source-development route, not a universal
 missing-state bypass. File preparation is not loading or session proof.
 
 Follow the [agent Pi qualification and legacy transition](pi-integration-agent.md).
 Toolkit installation manages the local entry/source but changes no Pi packages,
-credentials, trust, global settings or running sessions. Stage 1 retains the
-exact owner-selected model/reasoning validation against the active harness and only repository-read tools;
-it does not inherit extensions or require web access. Ordinary research may use
-an independently selected, explicitly approved web route. Missing material
-external evidence remains a disclosed limitation handled through eligible
-research or advisory work, never invented findings.
+credentials, trust, global settings or running sessions. Isolated review follows
+the separate [local/external reviewer procedure](../standards/isolated-agent-profiles.md).
+Ordinary research may use independently selected, explicitly approved tools;
+missing material external evidence remains a disclosed limitation, not invented
+findings.
 
 ## Preserve the generated workflow profile
 
