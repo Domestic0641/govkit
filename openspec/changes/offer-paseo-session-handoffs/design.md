@@ -165,6 +165,14 @@ difference here.
 | H9 | Retired (owner option B). The one wrapper observation is kept as evidence: profile flags reach Pi unchanged after Paseo's arguments, and Paseo appends its session-integration extension |
 | H10 | The explicit verified Claude bridge restores its models in `pi-reviewer`; compare inventories and confirm the owner-selected pair. Other non-allowlisted extension models may remain absent and are not promised |
 
+**Host check results (task 1.1, Paseo 0.11.2, Pi 1.2.0).** H1–H4 and H6–H7:
+confirmed from CLI help and the task 3.3 smoke session (`inspect --json` cwd and
+parent, logs, detach/stop/archive, workspace listing). H5 (over 128 KB send) and
+H3 timeout exit codes were not exercised live; the helper's stub-CLI tests cover
+them. H8: `.pi/git/` confirmed as the only harness residue. H9: retired (owner
+option B); the wrapper observation is kept. H10: `pi-reviewer` lists 25 models,
+14 from the Claude bridge, including the owner-selected GPT-6.1 Sol.
+
 ### One project, one workspace
 
 The project is the one whose path is the primary checkout (the parent of the

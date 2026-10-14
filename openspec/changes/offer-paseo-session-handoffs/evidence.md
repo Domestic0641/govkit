@@ -612,3 +612,18 @@ and reloaded. Three of seven authorized Paseo launches used.
   [session](evidence/h9-wrapper-session.jsonl). Wrapper and argv captures removed.
 - **Status:** 1.1 open. Needs a Plan Review Stage 2 decision on Paseo's
   integration extension and an independent tool-list source; 4.1 still waits.
+
+## Task 1.1 — complete under option B
+
+- `paseo --version` 0.11.2 equals `npm view @getpaseo/cli version`.
+- `pi-reviewer` installed from the snippet; command restored to
+  `/home/ubuntu/.local/bin/pi` after the wrapper probe.
+- `paseo provider models pi-reviewer --json`: 25 models, 14 Claude bridge,
+  GPT-6.1 Sol present (H10).
+- Wrapper observation (`evidence/h9-wrapper-observation.json`): profile flags
+  reach Pi unchanged and in order; Paseo appends its integration extension,
+  which the owner allowed.
+- `node --test tests/governed-workspace.test.mjs`: 24 pass, 0 fail, 1 skipped.
+- Host check results recorded in `design.md` › *Host checks*. H3 timeout and H5
+  large send were not exercised live; stub tests cover them.
+- No probe record written (none required under option B).

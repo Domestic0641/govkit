@@ -12,7 +12,7 @@ Execution rules for every task:
 
 ## 1. Latest Paseo, reviewer profile and placement resolution
 
-- [ ] 1.1 Confirm the latest Paseo, its CLI surface and the reviewer profile.
+- [x] 1.1 Confirm the latest Paseo, its CLI surface and the reviewer profile.
   - Deliverable: the local Paseo CLI and daemon confirmed at the latest release; the `pi-reviewer` profile installed from the snippet in `design.md` › *Contained reviewer profile*; a note in `design.md` › *Host checks* recording H1–H10, with H9 retired by owner option B and its one wrapper observation kept under `evidence/`.
   - Verification: `paseo --version`; `--help` for the commands in *Host checks*; `paseo provider` model listings for `pi` and `pi-reviewer`; the recorded wrapper observation; then `node --test tests/governed-workspace.test.mjs`.
   - Expected result: the version equals the npm latest; `pi-reviewer` exposes the Claude bridge models and the owner-selected pair (H10); the wrapper observation shows the profile flags intact; existing workspace tests pass. No probe record is written.
