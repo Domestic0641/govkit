@@ -19,11 +19,9 @@ or repeat confirmation solely for a same-turn handoff. Carry any explicit
 later-boundary owner direction in the existing plan record or exact handoff;
 current-session stop, hold, and no-write directions need no durable copy.
 
-Confirmation qualifies each new owner message before this skill continues,
-including answers to this workflow's own questions.
-After normal confirmation, this skill owns how approval, rejection or
-clarification affects its pending workflow decision. Apply current stops and
-limits immediately. No stored mode or frame supplies admission.
+Apply the Governance instructions supplied for each new owner message, including answers to this workflow’s own questions. When the current frame remains qualified and applicable, do not retrieve or resubmit unchanged confirmation.
+
+This skill owns how approval, rejection or clarification affects its pending workflow decision. Apply current stops and limits immediately. No stored mode or frame supplies admission.
 A remote-only External Advisory actor follows its exact handoff and the
 external-advisory standard; it does not use this local runtime.
 

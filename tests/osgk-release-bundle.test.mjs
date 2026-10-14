@@ -65,6 +65,9 @@ test('current manifest hashes the canonical marked block inside the archived tem
   assert.equal(block.sha256, createHash('sha256').update(committedTemplate).digest('hex'));
   const canonical = splitManagedBlock(committedTemplate.toString('utf8')).block;
   assert.equal(manifest.agentsBlock.sha256, createHash('sha256').update(canonical).digest('hex'));
+  for (const match of canonical.matchAll(/\]\((\.agents\/skills\/[^)]+)\)/gu)) {
+    assert.ok(existsSync(join(candidateRoot, match[1])), 'verbatim block skill link resolves from consumer root: '+match[1]);
+  }
 });
 
 test('release publication uses one platform-neutral immutable GitHub sequence', () => {

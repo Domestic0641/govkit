@@ -386,17 +386,17 @@ test('declared rules are served as bodies or deduplicated references and anchors
    assert.equal(rendered.split(delivered).length-1,1,action.id+' included '+rule.anchor);
   }
   for(const rule of action.rules.filter(rule=>rule.delivery==='reference')) {
-   const locator=rule.path === '.openspec-kit/standards/governed-routing.md' ? 'AGENTS.md#'+rule.anchor : rule.path.replace('.openspec-kit/','../../../../')+'#'+rule.anchor;
+   const locator=rule.path === '.openspec-kit/templates/agents-block.md' ? 'AGENTS.md#'+rule.anchor : rule.path.replace('.openspec-kit/','../../../../')+'#'+rule.anchor;
    assert.equal(rendered.split(']('+locator+')').length-1,1,action.id+' '+rule.anchor);
   }
  }
  const declared=loaded.action.actions['governance.continue-frame'];
- const reference={path:'.openspec-kit/standards/governed-routing.md',anchor:'governed-working-mode',delivery:'reference'};
+ const reference={path:'.openspec-kit/templates/agents-block.md',anchor:'governed-working-mode',delivery:'reference'};
  const original={...declared,rules:[reference]};
  const continuation=loaded.action.actions['governance.continue-frame'];assert.equal(continuation.rules.filter(r=>r.delivery==='include').length,0);assert.equal(continuation.rules.length,2);
  const locator='AGENTS.md#governed-working-mode';
  const baseline=await renderAction(fixture,original);
- const referenceBody=instructionSection(await readFile(join(fixture,'.openspec-kit/standards/governed-routing.md'),'utf8'),'frame-decision-rules',true);
+ const referenceBody=instructionSection(await readFile(join(fixture,'.openspec-kit/templates/agents-block.md'),'utf8'),'frame-decision-rules',true);
  assert.ok(!baseline.includes(referenceBody));
  assert.ok(baseline.includes(locator));
  const included=await renderAction(fixture,{...original,rules:[{...reference,delivery:'include'}]});
@@ -681,9 +681,9 @@ test('real Pi SDK delivers CGF before first stream request and removes only old 
   assert.match(JSON.stringify(toolRequests[1].messages),/Working mode:\*\* not established/);
   assert.match(JSON.stringify(toolRequests[1].messages),/Establish Working State procedure/);
   assert.match(JSON.stringify(toolRequests[2].messages),/Working mode:\*\* READ-ONLY/);
-  const policy=await readFile(join(fixture,'.openspec-kit/standards/governed-routing.md'),'utf8');
+  const policy=await readFile(join(fixture,'.openspec-kit/templates/agents-block.md'),'utf8');
   for(const request of toolRequests) {
-   for(const anchor of ['frame-decision-rules','working-mode-guidance'])assert.ok(instructionPresent(request.systemPrompt,instructionSection(policy,anchor,true).replaceAll('](../../.agents/','](.agents/').replaceAll('](../../AGENTS.md#','](#')),'actual SDK stream context retains loaded canonical kernel');
+   for(const anchor of ['frame-decision-rules','working-mode-guidance'])assert.ok(instructionPresent(request.systemPrompt,instructionSection(policy,anchor,true)),'actual SDK stream context retains loaded canonical kernel');
    assert.ok(JSON.stringify(request.messages).includes('Restriction: no project mutation.'));
   }
   assert.ok(toolRequests[2].messages.some(m=>m.role==='toolResult'&&m.toolCallId==='synthetic-state-boundary'&&!m.isError&&JSON.stringify(m.content).includes('READ-ONLY')),'current validated mode result remains in actual third request');
@@ -966,7 +966,7 @@ test('fetched origin default does not establish target presence in the available
 
 test('single frame selectors share canonical rules and native qualification stays independent',async()=>{
  const {runConfirmFrame}=await import('../.openspec-kit/config/agent-actions/governance/command.mjs');
- const loaded=await loadAction(fixture),rules=await readFile(join(fixture,'.openspec-kit/standards/governed-routing.md'),'utf8');
+ const loaded=await loadAction(fixture),rules=await readFile(join(fixture,'.openspec-kit/templates/agents-block.md'),'utf8');
  const kernel=nestInstructionHeadings(instructionSection(rules,'frame-decision-rules',true));
  for(const id of ['governance.establish-frame','governance.continue-frame']) {
   const action=loaded.action.actions[id],body=await renderAction(fixture,action);
@@ -1054,11 +1054,11 @@ test('generated stable policy has one owner and refuses ambiguous or drifting ma
  const outputs=await managedEntryOutputs(fixture);
  const lf=text=>text.replaceAll('\r\n','\n');
  assert.equal(lf(outputs['AGENTS.md']),lf(original));
- assert.equal(lf(outputs['.openspec-kit/templates/agents-block.md']),lf(await readFile(join(fixture,'.openspec-kit/templates/agents-block.md'),'utf8')));
- const canonical=await readFile(join(fixture,'.openspec-kit/standards/governed-routing.md'),'utf8');
+ assert.deepEqual(Object.keys(outputs), ['AGENTS.md'], 'authored template is never a generator output');
+ const canonical=await readFile(join(fixture,'.openspec-kit/templates/agents-block.md'),'utf8');
  for(const anchor of ['frame-decision-rules','working-mode-guidance'])assert.equal(
   instructionSection(original.split('<!-- END OPENSPEC GOVERNANCE KIT -->')[0],anchor,true),
-  instructionSection(canonical,anchor,true).replaceAll('](../../.agents/','](.agents/').replaceAll('](../../AGENTS.md#','](#'));
+  instructionSection(canonical.split('<!-- END OPENSPEC GOVERNANCE KIT -->')[0],anchor,true));
  for(const action of Object.values((await loadAction(fixture)).action.actions)){
   const body=await renderAction(fixture,action);
   assert.ok(action.rules.every(r=>r.delivery==='reference'));
@@ -1069,7 +1069,9 @@ test('generated stable policy has one owner and refuses ambiguous or drifting ma
   await writeFile(agentsPath,original+'\n<!-- BEGIN OPENSPEC GOVERNANCE KIT -->\n');
   await assert.rejects(managedEntryOutputs(fixture),/managed-block-ambiguous/);
   await writeFile(agentsPath,original.replace('## OpenSpec Governance Kit','## Changed managed entry'));
-  await assert.rejects(managedEntryOutputs(fixture),/managed-entry-drift/);
+  assert.equal((await managedEntryOutputs(fixture))['AGENTS.md'], original, 'normal generation refreshes the root copy');
+  process.argv.push('--check');
+  try {await assert.rejects(managedEntryOutputs(fixture),/managed-entry-drift/);} finally {process.argv.pop();}
   await rm(agentsPath);
   await t.test('symbolic managed-entry source is refused',async(linkTest)=>{
    try{await symlink(join(fixture,'.openspec-kit/templates/agents-block.md'),agentsPath);}

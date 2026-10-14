@@ -97,7 +97,7 @@ A file's presence in an action folder does not enroll it as an action. The comma
 
 These are the current Governance command's choices, not a universal routing table for every possible action family.
 
-The complete semantics of determining a working mode and its authority belong to [Working mode confirmation](governance-confirmation.md) and the canonical [Governance rules](../standards/governed-routing.md).
+The complete semantics of determining a working mode and its authority belong to [Working mode confirmation](governance-confirmation.md) and the canonical [Frame Decision Rules](../templates/agents-block.md#frame-decision-rules).
 
 ## Action definitions
 
@@ -119,7 +119,7 @@ procedure: .openspec-kit/config/agent-actions/governance/procedures/continue-or-
 facts:
   - git.branch
 rules:
-  - path: .openspec-kit/standards/governed-routing.md
+  - path: .openspec-kit/templates/agents-block.md
     anchor: frame-decision-rules
     delivery: reference
 ```
@@ -228,9 +228,9 @@ A canonical rule should have one authored owner.
 
 For example, the Governance family's Frame Decision Rules are maintained in:
 
-`.openspec-kit/standards/governed-routing.md`
+`.openspec-kit/templates/agents-block.md`
 
-The managed `AGENTS.md` content and generated views consume that source through the existing generation system.
+The template is an authored input, never a generator output. The existing generator copies its block unchanged into root `AGENTS.md`, preserving project-owned content outside the block, and generates the action review views. Installation also copies the block unchanged; its links therefore use effective root-relative paths.
 
 A generated output is not an independent place to edit the rule.
 
@@ -494,7 +494,7 @@ This is a compatibility destination, not a second policy explanation.
 
 - [Working mode confirmation](governance-confirmation.md) — current family behavior and Pi session-history qualification.
 - [Generated action-family documentation](action-families/README.md) — current command and action projections.
-- [Governance rules](../standards/governed-routing.md) — canonical mode/frame meaning.
+- [Frame Decision Rules](../templates/agents-block.md#frame-decision-rules) — maintained mode/frame meaning; root AGENTS.md is the effective copy.
 - [Shared workflow rules](../standards/workflow-rules.md) — receiving-workflow and permission boundaries.
 - [Pi extension](../pi/package/README.md) — extension capabilities and host dependencies.
 - [Source repository testing guide](../../docs/testing.md) — local link for source
