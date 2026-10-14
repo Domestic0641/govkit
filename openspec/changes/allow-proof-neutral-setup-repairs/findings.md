@@ -88,3 +88,10 @@ Both corrections change protected plan meaning (design diffs, Decision 1 conform
   - both changed link anchors resolve.
 - **New findings:** none. Stage 2 is stable.
 - **Acceptance readiness:** Human Acceptance 1 is open for the owner. Automated Evidence 1–3 are supported within tested conditions.
+
+## Change Review round 4 (bounded, after Plan Review round 6)
+
+- **Reviewed checkpoint:** the spec-wording Update `44faf752`, with records.
+- **Execute:** no delivery work was needed. No implementation file changed; `git diff --quiet c181db25 -- .openspec-kit .agents docs` passes.
+- **Result:** the delta wording keeps every requirement and scenario. The added scenarios restate obligations that were moved out of requirement text. No new findings.
+- **Human Acceptance 1:** remains accepted. The owner accepted the delivered standards and skills, and they are unchanged.

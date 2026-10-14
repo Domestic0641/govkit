@@ -67,3 +67,20 @@ Owner approval: "approve". Route: Change Update, then bounded Plan Review of A1 
   - Strict change validation passes. Strict spec validation reports 23 passed. `git diff --check` is clean.
   - No spec delta changed, so archive applicability and the spec classification are unchanged.
 - **Status:** stable. Plan stability grants no execution authority. Route: Change Execute remediation of W1 and N1, then Change Review round 3.
+
+## Round 6
+
+- **Reviewed checkpoint:** `44faf752`, the Update successor of `c181db25`. Completion stopped after the post-archive strict spec validation failed. The completion commit was never published, so it was discarded.
+- **Coverage / rigor:** bounded to five over-length requirements / Verification, context-integrated.
+- **Correction:** the wording changed with the same meaning. No requirement, scenario or behavior was removed.
+  - `change-execution`, "Stalled methods…": "keep valid earlier evidence and rerun only affected proof" moved to a new scenario, "Reassessment keeps valid evidence".
+  - `change-execution`, "Execution qualifies one bounded effect envelope": the wording is tightened.
+  - `change-initiation`, "Plans name anticipated effects…": the recovery-terms sentence moved into the scenario "A live run needs recovery terms", which now includes the time limit and "freeze nothing else".
+  - `change-initiation`, "Finite recovery envelopes…": the result-chasing prohibition moved to a new scenario, "A repair chases the observed result".
+  - `plan-review`, "Finite recovery plans…": the three blocked kinds of term moved into the scenarios "Recovery terms are over-restrictive" and "Recovery terms have no finite limit or stop". The experiment challenge list moved to a new scenario, "Experiment recovery terms are challenged in full".
+- **Validation:**
+  - All five requirements are now under 500 characters. The longest is 497.
+  - Strict change validation passes, and `git diff --check` is clean.
+  - A trial archive in a throwaway worktree reported 1 added, 8 modified and 1 removed, and strict spec validation then reported 23 passed and 0 failed.
+- **Effect on delivery:** none. No standard, skill or design diff changed. Automated Evidence 1–3 and Human Acceptance 1 still apply.
+- **Status:** stable.
