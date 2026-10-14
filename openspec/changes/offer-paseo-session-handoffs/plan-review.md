@@ -176,3 +176,14 @@ the only "process listing" mention is the historical finding. Pass conditions,
 containment stop, bridge exception and fallback are unchanged; no delta spec
 changed. Strict validation and `git diff --check` pass. Stable; Change Execute
 may resume task 1.1 once the owner approves the H9 launch.
+
+## Option B correction return
+
+Base 57094639; target 0c10d19d. Bounded, context-integrated review against the
+Stage 2 record in `findings.md`. No remaining plan text requires H9, a probe
+record, version matching or bridge digests; the only probe mentions are the
+retirement note and delivered task 4.3.2, which new task 4.3.5 supersedes.
+Spec scenarios now allow the Paseo integration extension, keep the named
+bridge-only profile rule, `paseoTools`/`env` checks, post-check and fallback.
+Strict validation and `git diff --check` pass. Stable; Change Execute resumes
+with 1.1, 4.3.5 and 4.1.
