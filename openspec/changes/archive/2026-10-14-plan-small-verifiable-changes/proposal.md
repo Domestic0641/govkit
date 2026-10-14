@@ -14,7 +14,7 @@ The change rewrites existing passages in place. It adds no new standard, gate, c
   - required proof rather than incidental methods;
   - anticipated effects and steps that must run on another host;
   - groups are not gates.
-  
+
   The overlapping sentence in "Preserve settled realization in delivery tasks" is removed.
 - **Testing and Evidence:** the "Run the narrowest useful check first" bullet is rewritten as the short build–check–fix loop rule.
 - **Change Initiate skill:** its existing task-authoring line also links to the new section. No new instructions.
@@ -47,7 +47,7 @@ None.
   - [Decisions and reasoning ledger](../../../../roadmaps/openspec-and-governed-workflows/references/initial-advisory/owner/decisions-and-reasoning-ledger.md), sections 2–5 and 10.
   - [Temporary supplemental planning instructions](../../../../roadmaps/openspec-and-governed-workflows/references/initial-advisory/owner/temporary-supplemental-planning-instructions.md).
   - [Item 4 candidate wording](../../../../roadmaps/openspec-and-governed-workflows/references/initial-advisory/drafts/item-4-instruction-replacements.md).
-  
+
   All three remain advisory.
 - **Confirmation:** the owner confirmed the planning meaning in conversation on 2026-10-14. The owner asked for the plan to:
   - follow their original requests and feedback;
@@ -55,7 +55,7 @@ None.
   - be clear for people and agents;
   - emphasise cheap, fast loops before expensive suites;
   - name cross-host steps in the plan, with no host-specific remote-access guidance in the kit, and ask to use available remote access during execution.
-  
+
   The owner said everything else looked good. The exact replacement text is in [design.md](design.md#replacement-text). Planning confirmation grants no implementation authority.
 - **Publication policy:** `balanced`, as recorded in root `AGENTS.md`.
 
