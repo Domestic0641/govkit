@@ -2,7 +2,9 @@
 ## Purpose
 
 Define how one authorized outcome becomes a coherent, approved, apply-ready OpenSpec change.
+
 ## Requirements
+
 ### Requirement: Governed change initiation
 `change-initiate` SHALL create or reconcile exactly one new or unfinished
 apply-ready OpenSpec plan under explicit owner authority. Before formal entry,
@@ -588,11 +590,12 @@ needed to decide the audience, durable need, owner, action, and proof.
 - **THEN** it presents the roadmap standard's existing result in a scannable form without changing the item's authority or copying the complete roadmap procedure
 
 ### Requirement: Initiation compares the objective, proposed outcome, and plan
-Before asking the owner to approve a plan, Change Initiate SHALL identify the
-governing roadmap or standalone objective, the current item/change boundary,
-and the result required now. It SHALL establish the smallest credible complete
-outcome that advances that objective and the smallest credible complete plan
-that safely and truthfully delivers that outcome.
+Before owner plan approval, Change Initiate SHALL identify the underlying need,
+governing roadmap or standalone objective, current item/change boundary, first
+useful complete outcome, how to show it works and what counts as done. It SHALL
+clarify these from known context, asking only questions that change the plan.
+It SHALL establish the smallest credible complete outcome advancing the objective
+and the smallest credible complete plan that safely and truthfully delivers it.
 
 #### Scenario: Proposed plan is materially overbroad
 - **WHEN** the proposed outcome can be delivered through a simpler approach without omitting work or safeguards needed for it to succeed
@@ -625,6 +628,9 @@ that safely and truthfully delivers that outcome.
 #### Scenario: Confirmation preview exposes the reconciliation
 - **WHEN** initiation is ready to request protected confirmation
 - **THEN** its preview briefly states the credible baselines, material differences, removed or routed work, and reasons for retained complexity instead of reporting only a minimality conclusion
+#### Scenario: Ambitious solution arrives before its outcome is clear
+- **WHEN** the owner proposes a broad solution but the underlying need, first useful outcome, or completion evidence is unclear
+- **THEN** initiation helps the owner name a first useful complete outcome and how to show it works before treating the broad solution as the change outcome, using known context and asking only consequential questions
 
 ### Requirement: Change Initiation rewrites protected meaning and completed plan writing
 After developing the proposed protected-meaning explanation and immediately
@@ -2161,3 +2167,51 @@ owner relationship decision without inventing a roadmap.
 - **WHEN** the owner approves informed standalone treatment
 - **THEN** the proposal records change-driven status and no roadmap lifecycle effects
 
+### Requirement: Task ledgers use result-named groups and small checkable tasks
+Change Initiate SHALL author a multi-step `tasks.md` as numbered groups named
+for checkable working results, with each group's tests and documentation
+inside it. Each tracked checkbox SHALL own one small, independently
+completable and verifiable result and state its simplest faithful check and
+expected result, or link the design or evidence that does. It SHALL impose no
+fixed task size, count or nesting depth. Task groups SHALL NOT act as gates.
+
+#### Scenario: One result needs several checks
+- **WHEN** one coherent result needs complementary checks
+- **THEN** initiation keeps it as one task rather than splitting it per check
+
+#### Scenario: Routine small change stays simple
+- **WHEN** a change is one coherent small edit with one check
+- **THEN** its ledger uses one group or task without added groups, hierarchy, or ceremony
+
+#### Scenario: Group is named for an activity
+- **WHEN** a draft ledger has groups such as "Implementation" and "Testing" with all tests and documentation at the end
+- **THEN** initiation regroups the work into result-named groups that each carry their own tests and documentation
+
+### Requirement: Task ledgers order cheap feedback loops before expensive checks
+Change Initiate SHALL order delivery so a thin working path is checked early
+through cheap build–check–fix loops. Slow or costly checks SHALL follow once
+the parts they cover are ready, unless an early expensive check could change
+the design or expose a safety or permission problem. The plan SHALL identify
+required proof and its simplest faithful check without prescribing incidental
+test, fixture or debugging methods, unless a particular method is necessary
+for correctness.
+
+#### Scenario: Plan orders cheap loops before expensive checks
+- **WHEN** a change needs both focused checks and a slow end-to-end suite
+- **THEN** its tasks build and check a thin working path with focused checks first and place the full suite where the parts it covers are ready
+
+#### Scenario: Early expensive check can change the design
+- **WHEN** an expensive check could reveal an integration, safety, or permission problem that changes the design
+- **THEN** the plan places that check early instead of deferring it
+
+### Requirement: Plans name anticipated effects and cross-host steps
+Change Initiate SHALL list foreseeable external effects, such as downloads,
+paid model calls, private data access or publication, and any step that must
+run on another host or environment, with purpose, targets, limits, safeguards
+and stop conditions. It SHALL distinguish effects suitable for bounded approval
+at Execute entry from consequential decisions requiring later approval.
+Planning SHALL NOT grant permission for them.
+
+#### Scenario: Delivery needs another host
+- **WHEN** a required test or operation must run on a different host or environment
+- **THEN** the plan names that step, its host, purpose, and limits in its tasks and evidence plan, and execution asks the owner before using any available remote access for it
