@@ -1,6 +1,6 @@
 # Delivery evidence
 
-Execution at `21294901` reported all 17 tasks verified. The owner authorized the specification/navigation corrections; they are now implemented and awaiting the bounded Change Review return. Delivery is not yet acceptance-ready until that review resolves. The completed live observation remains valid within the qualifications below. Human Acceptance is pending, and earlier setup failures remain preserved.
+Execution at `21294901` reported all 17 tasks verified. The owner-authorized specification/navigation corrections are implemented and passed bounded Change Review. Corrected delivery is stable and ready for Human Acceptance; neither acceptance nor Completion has occurred. The completed live observation remains valid within the qualifications below. Human Acceptance is pending, and earlier setup failures remain preserved.
 
 ## Automated Evidence 1: Stable Governance policy has one maintained source
 
@@ -20,11 +20,11 @@ During earlier execution resumption, continuation recovered through manual seman
 
 ## Human Acceptance 1: Ordinary workflow exchanges are easier and correct
 
-Completed conversational evidence is available. Pending required review corrections and the owner’s formal acceptance decision.
+Completed conversational evidence and reviewed corrections are available. Pending the owner’s formal acceptance decision.
 
 ## Human Acceptance 2: Safety and ownership remain clear
 
-Pending independent review and owner decision.
+Independent review is complete; pending the owner’s decision, including the provenance-content and owner-imposed-gate limitations below.
 
 ## Writing and implementation reconciliation
 
@@ -171,3 +171,11 @@ Writing reconciliation covers these evidence interpretations and historical head
 **Writing reconciliation:** navigation now names both the maintained and effective owners at the point of use; merely linking the compatibility stub would leave readers to infer ownership. Current applicability is seven/40, and historical five/36 facts remain labeled. The exact additional scenario outcomes preserve their approved meaning; no complete policy body is copied into the maps. This evidence distinguishes implemented corrections from Review disposition and Human Acceptance.
 
 **Frozen Execute correction handoff:** run base/reviewed corrected plan `b5fadec0`; implemented CR-1 plan reconciliation and CR-2 navigation effects; CR-3/4 qualifications already recorded; CR-5/6 still deferred. Working checkpoint `execute: reconcile reviewed frame-policy navigation` contains only the three navigation documents, tasks/evidence and the unchanged qualified incoming Plan Review addendum. Preserve all relied-upon predecessors. Supply the exact resulting commit/tree, changed paths and proof map automatically to the originating Change Review. The review owns classification, disposition and acceptance readiness; no publication is authorized.
+
+## Bounded Change Review terminal result — acceptance pending
+
+Change Review verified `a8c79054` against the prior independently externally reviewed `21294901` and stable corrected plan `b5fadec0`. CR-1/2 are resolved; CR-3/4 record qualifications are resolved while the real content/gate limitations remain explicit. CR-5/6 stay deferred. All 17 tasks are verified; current strict validation, seven/40 full-block applicability, resulting-spec ownership inspection, generator parity, focused navigation checks and whitespace checks pass. Independent bounded inspection confirmed runtime/policy/test sources and all live packets unchanged from the reviewed source; earlier deterministic/live evidence remains applicable within its original conditions. No new live run or unapproved effect occurred.
+
+Automated Evidence 1/2 retain passed mechanical/source/documentation results plus external reproduced checks on the named SDK. Automated Evidence 3 remains supported within the completed native Pi 1.2.0 candidate episode; both episodes succeeded and no comparative improvement is claimed. Automated Evidence 4 retains the genuine live entry change and scoped deterministic recovery protection; do not infer full provenance-content compliance, normal Paseo/CLI startup or a live recovery fault observation. These limits must accompany the owner acceptance decision.
+
+Human Acceptance 1 and 2 are pending explicit owner decisions after this completed review. The stable review conclusion is not acceptance, completion, archival, integration or release. Preserve original source/observer/failed-attempt evidence and exact history. The current checkpoint contains only the qualified Review-owned records; no publication is authorized.
