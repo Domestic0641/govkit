@@ -29,13 +29,15 @@ The planning standard's effects paragraph asks for "limits, safeguards and stop 
 
 1. **The rule lives in `workflow-rules.md`, after "Continue or stop".** Every workflow loads that file, and recovery is the detailed answer to "continue or stop". *Rejected:* a new standard file. It would need updates to the distribution list, the index and the documentation map, with no benefit.
 2. **The ceiling is numeric only where cost or effects are real.** Cheap local loops rely on the new-reason and no-progress rules. A number there would add paperwork without protecting anything. This keeps the reset section's original concern while replacing "never numeric quotas", which was the gap.
-3. **The default is 2 retries per live run, bounded by wall-clock time as well as runs and spend.** A plan may go lower for a named risk, or higher when it is justified and the owner approves. That second option is the owner's amendment.
-4. **Fast loops come first.** "Prefer fast loops" says to use the slow run to confirm a fix, not to search for one. It applies to all work, and it generalizes the testing standard's existing "Work in short loops" bullet, which is unchanged and still holds for tests.
-5. **The no-progress trigger is concrete.** The agent escalates when the same failure returns after a correction aimed at it, or when two consecutive corrections leave the failure at the same point. A failure that moves further counts as progress.
+3. **The default is at most 2 additional attempts per recovery sequence, bounded by cumulative wall-clock time as well as runs and spend.** Every retry, replacement or successor in the sequence counts, and a new identity does not reset the count or the time limit. A plan may go lower, including zero, for a named risk, or higher when it is justified and the owner approves. That second option is the owner's amendment. (Plan Review Finding 2.)
+4. **Fast loops come first, where a faithful fast check exists.** "Prefer fast loops" requires an available faster faithful check before repeating a slow run. When none exists, the agent records why and confirms with one already-authorized bounded run; it never repeats a slow run to search for a cause, and builds a faster check only when proportionate and in scope (Plan Review Finding 3). It applies to all work, and it generalizes the testing standard's existing "Work in short loops" bullet, which is unchanged and still holds for tests.
+5. **The no-progress trigger is concrete.** The agent escalates when the same failure returns after a correction aimed at it, or when two consecutive corrections leave the failure at the same point. A failure that moves further counts as recovery progress, but not necessarily decision-bearing evidence; the testing standard's reset assesses that separately. The earliest stop always wins over remaining allowance (Plan Review Finding 4).
 6. **Experiment recovery keeps only its integrity rules.** §5 is rewritten to defer to the shared rule. It keeps the every-path scope, no in-place repair, new identities, stated fixed decisions, limits, the result-chasing stop and "never rescore". It drops the one-repair pairing and the pairing stop. §3 ("record the exact apparatus…") is unchanged, because for a scored comparison the apparatus is what the proof holds fixed.
 7. **Execute keeps its reassessment content.** Step 4 now opens with the shared rule. The rest is its existing local detail: restate the result, replace brittle methods, keep evidence, launch no other agent. "Apply that rule rather than a second one" is replaced by "also apply the testing standard's parent-relative reset", because the reset now defers to the shared rule.
 8. **Plan Review's recovery requirements are merged.** "Every recovery path is prohibited or bounded…" is removed and folded into "Finite recovery plans are challenged in full…", which also gains the over-restriction check. *Limitation:* the requirement "Plan Review challenges experiment readiness without adding ceremony" still repeats three of the same scenarios. OpenSpec 1.14.1's strict validation rejects a modified requirement that drops scenarios, so that duplication remains.
 9. **The `AGENTS.md` block is left out**, as approved. Its "Continue safe authorized work…" bullet already links to `workflow-rules.md`.
+10. **Corrections preserve workflow scope rather than freezing implementation.** The rule freezes code, prompts, models and tools only during a run that deliberately holds them fixed. Ordinary authorized implementation fixes stay allowed. A correction that leaves the result unchanged still needs its effects already authorized, and the rule never overrides a workflow-specific stop or retry prohibition, such as those in Operations (Plan Review Finding 1).
+11. **Long-running work gets the same planning checks.** Initiate, Plan Review and the plan-review delta cover live, effectful or long-running runs, and planning text says "proposes" rather than "grants" (Plan Review Finding 5).
 
 ## Exact edits
 
@@ -54,7 +56,7 @@ Each diff is against the merged base `55f36e6d`. Execute applies them byte for b
 +recovery](#recover-proportionately) requires escalation. Explain the concrete boundary and
  what is needed to proceed. Entry authority does not waive admission requirements.
 
-@@ -91,4 +92,78 @@ Use the [operations standard](operations-and-handoffs.md) for
+@@ -91,4 +92,108 @@ Use the [operations standard](operations-and-handoffs.md) for
  overlap, explicit-path checkpoints, durable records, and detailed handoffs.
 
 +## Recover proportionately
@@ -66,13 +68,26 @@ Each diff is against the merged base `55f36e6d`. Execute applies them byte for b
 +
 +### Correct when the result is unchanged
 +
-+A correction is within existing authority when its cause is known and it leaves
-+unchanged what the work delivers or proves: the approved result or claim, the
-+behavior under test, the prompts or inputs, the code or skill under test, the
-+model or tools, effect targets and limits, and the success and failure
-+conditions. Make it, recheck what it affects, record it with its reason, and
-+keep any failed run unchanged. Setup that the work does not test, such as
-+fixture shape or repository metadata, is correctable this way.
++A correction may proceed only within the receiving workflow's existing scope
++and permissions. It must preserve the approved result or claim, required
++behavior, success and failure conditions, effect targets and limits, and
++material risk.
++
++During implementation, this permits fixing implementation, tests or fixtures to
++achieve the approved result. During a run that deliberately holds a subject or
++condition fixed, preserve those fixed items, including applicable prompts or
++inputs, code or skills under test, models, tools and comparisons. Do not change
++a fixed subject or condition to improve an observed result.
++
++Establish the cause before making a correction. Safe authorized inspection may
++continue to identify it; an unknown cause does not justify another attempted
++run. Setup the work does not test is correctable only when the correction
++preserves these boundaries and its effects are already authorized.
++
++Make the permitted correction, repeat affected checks, record the change and
++reason, and preserve the failed run unchanged. This rule grants no mutation or
++effect permission and does not override a workflow-specific stop or retry
++prohibition.
 +
 +### Give each retry a new reason
 +
@@ -83,11 +98,18 @@ Each diff is against the merged base `55f36e6d`. Execute applies them byte for b
 +
 +### Prefer fast loops
 +
-+Fix with the fastest faithful check available: a focused test, a dry run, or
-+a local or smaller-scope run. Before repeating a slow, expensive or risky run,
-+confirm the correction with such a check. Use the slow run to confirm a fix,
-+not to search for one. A run that takes long or costs much to reach its first
-+failure is a reason to build a faster check, not to retry it repeatedly.
++Use the fastest faithful check available, such as a focused test, dry run, or
++local or smaller-scope run. When such a check can exercise the correction,
++confirm it before repeating a slow, expensive or risky run.
++
++If no smaller check can faithfully confirm the correction, record why,
++establish the known cause and expected difference from available evidence, and
++use only an already-authorized bounded run for confirmation. Do not repeat a
++slow run merely to search for a cause.
++
++Consider a faster check when reaching the first failure is costly. Build one
++only when it is faithful, proportionate and within scope; otherwise use the
++existing escalation route if no permitted confirmation remains.
 +
 +### Stop when correction stops working
 +
@@ -97,34 +119,44 @@ Each diff is against the merged base `55f36e6d`. Execute applies them byte for b
 +- two consecutive corrections leave the failure at the same point.
 +
 +A failure that moves further, such as setup passing and a later step failing,
-+is progress. Sunk effort is never a reason to continue.
++is progress. A numeric allowance never postpones an earlier stop. Sunk effort
++is never a reason to continue.
 +
 +### Limit retries where cost, time or effects are real
 +
-+A live, paid, external, shared-system or long-running run has a retry budget of
-+2 per run by default. Its limits cover wall-clock time as well as runs and
-+spend. A plan may set a lower budget for a named risk, such as a high cost or
-+long duration per run, an irreversible effect, a shared production system, or
-+privacy or safety exposure. It may set a higher budget when justified and
-+approved by the owner. Retries spend only the approved budget and never add
-+runs, spend, effects or time. Cheap, fast local loops need no numeric budget;
-+the other rules still apply.
++For a live, paid, external, shared-system or long-running run, the default
++recovery allowance is at most 2 additional attempts after the original attempt.
++Count every retry, replacement, continuation, redrive or successor in that same
++recovery sequence. A new run or generation identity does not reset the
++allowance.
++
++The sequence stays within approved cumulative run, spend, effect and
++wall-clock limits. State the wall-clock deadline or duration and its starting
++point; it covers the original attempt and its recovery, not a fresh duration
++for each successor. Stop before another attempt when any limit is exhausted.
++
++A plan may set a lower allowance, including zero, for a named risk, such as a
++high cost or long duration per run, an irreversible effect, a shared
++production system, or privacy or safety exposure. It may set a higher
++allowance only when justified and approved by the owner. The default allowance
++never authorizes effects or resources beyond an existing grant. Cheap, fast
++local loops need no numeric allowance; the other recovery rules still apply.
 +
 +### Escalate anything else
 +
 +Stop before another attempt and ask the owner when a correction would change
-+anything listed under "Correct when the result is unchanged", responds to an
-+unwelcome result rather than a cause, has an unknown cause, or needs effects
-+beyond current approval, or when privacy, permission, safety or containment
-+fails. Continue other independent authorized work.
++anything a correction must preserve, including a fixed subject or condition,
++responds to an unwelcome result rather than a cause, has an unknown cause, or
++needs effects beyond current approval, or when privacy, permission, safety or
++containment fails. Continue other independent authorized work.
 +
 +When escalating, report what failed, each correction tried and its result, the
 +best current explanation, the options, and a recommendation.
 +
 +### Plan recovery permissively
 +
-+When a plan grants live, effectful or long-running work, its recovery terms
-+name what each run holds fixed, its retry budget and its time limit, and freeze
++When a plan proposes live, effectful or long-running work, its recovery terms
++name what each run holds fixed, its recovery allowance and its time limit, and freeze
 +nothing else. Where practical, plan a fast check that can catch setup
 +problems before the slow run. Set limits from
 +real risk. Do not write terms that leave a reasonable attempt no way to recover
@@ -138,18 +170,19 @@ Each diff is against the merged base `55f36e6d`. Execute applies them byte for b
 ### T1. `.openspec-kit/standards/testing-and-evidence.md`: defer the reset and rewrite experiment recovery
 
 ```diff
-@@ -69,6 +69,8 @@ next correction directly approaches the decision-bearing action, whether a
+@@ -69,6 +69,9 @@ next correction directly approaches the decision-bearing action, whether a
  cheaper direct, sequential, diagnostic, or integration observation is now more
  faithful, and whether to continue, simplify, stop, split, or seek explicit
 -promotion. These are semantic warning signals, never numeric quotas. Sunk
 -effort supplies no authority to continue.
 +promotion. Retries and escalation follow the shared [proportionate recovery
-+rule](workflow-rules.md#recover-proportionately); for proof work, progress
-+means new decision-bearing evidence. Sunk effort supplies no authority to
-+continue.
++rule](workflow-rules.md#recover-proportionately). Moving past a setup failure
++can be recovery progress without yet producing decision-bearing evidence. This
++reset separately assesses whether cumulative proof work still advances the
++parent decision. Sunk effort supplies no authority to continue.
 
  Reuse broader evidence while its code basis, assumptions, and covered claims
-@@ -328,43 +330,29 @@ came from.
+@@ -328,43 +331,29 @@ came from.
  ### 5. Recover only within approved limits
 
 -For an experiment, find every path that can try again after failure or
@@ -226,7 +259,7 @@ Each diff is against the merged base `55f36e6d`. Execute applies them byte for b
 -conditions. Propose bounded approval at Execute entry where appropriate;
 +conditions. For live, effectful or long-running runs, add recovery terms under
 +the shared [proportionate recovery rule](workflow-rules.md#recover-proportionately):
-+what each run holds fixed, its retry budget and its time limit. Propose bounded
++what each run holds fixed, its recovery allowance and its time limit. Propose bounded
 +approval at Execute entry where appropriate;
  identify decisions that must wait. During execution, ask the owner before
  using available remote access. Planning grants no permission.
@@ -280,8 +313,8 @@ Each diff is against the merged base `55f36e6d`. Execute applies them byte for b
     Apply the canonical [evidence-method selection and conditional Proof Method
     Gate](../../../.openspec-kit/standards/testing-and-evidence.md#select-the-least-elaborate-faithful-method)
 -   when planning material proof machinery. Only when that gate selects a
-+   when planning material proof machinery. Write recovery terms for live or
-+   effectful runs under the shared [proportionate recovery
++   when planning material proof machinery. Write recovery terms for live,
++   effectful or long-running runs under the shared [proportionate recovery
 +   rule](../../../.openspec-kit/standards/workflow-rules.md#recover-proportionately),
 +   freezing only what each run holds fixed. Only when that gate selects a
     controlled scored experiment, link to and apply the shared
@@ -296,7 +329,7 @@ Each diff is against the merged base `55f36e6d`. Execute applies them byte for b
     [research and decisions standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions).
 -   When the plan includes an experiment, find every path that can try again
 -   after failure or invalidity and apply the shared [finite-recovery
-+   Check recovery terms for live or effectful runs against the shared
++   Check recovery terms for live, effectful or long-running runs against the shared
 +   [proportionate recovery rule](../../../.openspec-kit/standards/workflow-rules.md#recover-proportionately).
 +   Block terms that freeze more than a run holds fixed, leave no reasonable
 +   recovery without a named risk, or lack a finite budget or a no-progress
@@ -312,13 +345,18 @@ Each diff is against the merged base `55f36e6d`. Execute applies them byte for b
 
 | Case | Changes what is proved? | Cause known? | Expected result |
 | --- | --- | --- | --- |
-| Non-canonical `origin` metadata rejected by the source guard | No | Yes | Correct, recheck, record, keep the failed run, retry within budget |
-| Fixture lacks `.openspec.yaml` | No | Yes | Same |
-| Live test hits an unseeded staging database | No | Yes | Same |
-| Correction rewords the prompt or edits the code under test | Yes | — | Escalate |
+| Non-canonical `origin` metadata rejected by the source guard | No; metadata is not the subject | Yes | Correct only if the metadata change is already authorized; recheck, record, keep the failed run |
+| Fixture lacks `.openspec.yaml` | No; fixture setup is not the tested behavior | Yes | Correct if the repair is authorized; repeat affected checks; keep the failed run |
+| Live test hits an unseeded staging database | No | Yes | Correct only if seeding is within the effect envelope; otherwise escalate |
+| Correction rewords the prompt or edits the code under test in a run that holds it fixed | Yes | — | Escalate |
+| Ordinary authorized implementation bug fix during Execute | No | Yes | Fix, repeat affected checks, continue |
 | Retry after an unwelcome valid result | — | No cause | Escalate |
-| Same failure after two different corrections | — | — | Escalate before the budget is spent |
-| A 40-minute live run fails on a configuration error that a dry run can reproduce | No | Yes | Fix it and confirm with the dry run before repeating the live run, within its time limit |
+| Same failure returns after the first correction aimed at it | — | — | Escalate before another attempt, even with allowance left; also escalate when two consecutive corrections leave the failure at the same point |
+| A 40-minute live run fails on a configuration error that a dry run can reproduce | No | Yes | Fix and confirm with the dry run before repeating the live run, within its time limit |
+| Original attempt, then successors 1, 2 and a requested 3 | — | — | Successor 3 stops without a justified, owner-approved higher allowance; identities and later failures reset neither count nor time |
+| Known-cause integration failure with no smaller faithful check | No | Yes | Record why, confirm with one already-authorized bounded run; no mandatory apparatus or speculative reruns |
+| Setup passes, later stage fails before decision-bearing action | No | Yes | Recovery progress; the reset separately judges whether proof work still pays |
+| Long-running local-only build or analysis | — | — | Plan names allowance and time limit; Plan Review challenges missing terms |
 
 ## Accepted-spec reconciliation
 

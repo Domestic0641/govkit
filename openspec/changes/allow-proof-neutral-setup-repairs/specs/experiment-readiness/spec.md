@@ -20,7 +20,7 @@ plan.
 
 Experiment recovery SHALL follow the shared proportionate recovery rule,
 including its default retry budget, unless the plan sets a lower budget for a
-named risk or a higher budget that the owner approves. A plan MAY make a
+named risk or a higher budget that is justified and approved by the owner. A plan MAY make a
 failure terminal and authorize no successor. When recovery is approved, the
 plan SHALL state:
 

@@ -1,11 +1,15 @@
 ## ADDED Requirements
 
 ### Requirement: Recovery is proportionate and escalates when correction stops working
-The shared workflow rules SHALL own one recovery rule for every obstacle in authorized work. A known-cause correction that leaves the result unchanged SHALL proceed under existing authority. Each retry SHALL have a new reason, fast iterative checks SHALL come before slow, expensive or risky runs, and repeated failure without progress SHALL escalate. Other surfaces SHALL link to this rule and add only local detail.
+The shared workflow rules SHALL own one recovery rule for every obstacle in authorized work. A known-cause correction that leaves the result unchanged SHALL proceed under existing authority. Each retry SHALL have a new reason, available faster faithful checks SHALL confirm corrections before slow, expensive or risky reruns, and repeated failure without progress SHALL escalate. Other surfaces SHALL link to this rule and add only local detail.
 
 #### Scenario: A setup correction leaves the result unchanged
 - **WHEN** an attempt fails for a known cause in setup the work does not test, such as fixture shape or repository metadata, and the correction leaves unchanged the result or claim, behavior under test, inputs, code under test, model or tools, effect targets and limits, and success and failure conditions
-- **THEN** the agent makes the correction, rechecks what it affects, records it with its reason, keeps any failed run, and continues without asking the owner
+- **THEN** the agent makes the correction only within the receiving workflow’s existing scope and effect permissions, rechecks what it affects, records it with its reason, preserves the failed run unchanged, and continues subject to the recovery stops and limits
+
+#### Scenario: Ordinary implementation correction preserves the approved result
+- **WHEN** a focused check exposes a known implementation defect, the plan and authority cover its correction, and no deliberately fixed proof subject or condition is being changed
+- **THEN** execution fixes the implementation, repeats affected checks, and continues under the shared recovery limits without another routine owner approval
 
 #### Scenario: A retry has no new reason
 - **WHEN** the agent would retry without a newly stated cause, change and expected difference, or would repeat a correction already tried
@@ -21,12 +25,12 @@ The shared workflow rules SHALL own one recovery rule for every obstacle in auth
 
 #### Scenario: A live run uses its retry budget
 - **WHEN** a live, paid, external, shared-system or long-running run fails and the plan sets no other budget
-- **THEN** at most 2 retries follow under the other recovery rules within the run's wall-clock, run and spend limits, a plan may set a lower budget for a named risk or a higher budget that the owner approves, and retries never add runs, spend, effects or time beyond approval
+- **THEN** at most 2 additional attempts follow the original attempt within one cumulative recovery sequence and its approved wall-clock, run, spend and effect limits; successor identities do not reset those limits; a lower allowance names its risk and a higher allowance requires justification and owner approval
 
 #### Scenario: A correction would change the result
 - **WHEN** a proposed correction would change what the work delivers or proves, responds to an unwelcome result rather than a cause, has an unknown cause, or needs effects beyond approval, or privacy, permission, safety or containment fails
 - **THEN** the agent stops before another attempt and asks the owner
 
 #### Scenario: A plan sets recovery terms
-- **WHEN** a plan grants live or effectful work
+- **WHEN** a plan proposes live, effectful or long-running work
 - **THEN** its recovery terms name what each run holds fixed, its retry budget and its time limit, freeze nothing else, and set limits from real risk

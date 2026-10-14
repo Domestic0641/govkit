@@ -1,7 +1,7 @@
 ## MODIFIED Requirements
 
 ### Requirement: Finite recovery plans are challenged in full and may authorize no recovery
-Plan Review SHALL check recovery terms for live or effectful runs against the
+Plan Review SHALL check recovery terms for live, effectful or long-running runs against the
 shared proportionate recovery rule and SHALL block terms that freeze more than
 a run holds fixed, leave no reasonable recovery without a named risk, or lack a
 finite budget or a no-progress stop. For an experiment, Plan Review SHALL also

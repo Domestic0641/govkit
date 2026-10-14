@@ -15,5 +15,5 @@ Planning SHALL NOT grant permission for them.
 - **THEN** the plan names that step, its host, purpose, and limits in its tasks and evidence plan, and execution asks the owner before using any available remote access for it
 
 #### Scenario: A live run needs recovery terms
-- **WHEN** the plan grants a live, paid, external or shared-system run
+- **WHEN** the plan proposes a live, paid, external, shared-system or long-running run
 - **THEN** its recovery terms name what the run holds fixed and its retry budget, and leave setup the run does not test correctable during execution

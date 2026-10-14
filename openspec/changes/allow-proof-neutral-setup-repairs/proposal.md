@@ -88,19 +88,21 @@ Task group 3. The following all pass:
 
 Every new link resolves to its heading anchor. Existing inbound links to `#reset-proof-work-when-it-stops-advancing-the-parent-decision` and `#5-recover-only-within-approved-limits` still resolve, including those from `research-and-decisions.md` and the Change Review skill.
 
-### Automated Evidence 3: Read-through against seven cases
+### Automated Evidence 3: Static read-through against the case set
 
-Task group 3. Read the delivered rule and each linking passage. Record in `evidence.md` how each of these cases is classified:
+Task 3.2. An agent reads the delivered rule and each linking passage and records in `evidence.md` a reasoned classification of each case in the [design case check](design.md#case-check-planned-for-automated-evidence-3):
 
-1. The source guard rejects non-canonical `origin` metadata. Must be correctable.
-2. A fixture lacks its `.openspec.yaml` marker. Must be correctable.
-3. A non-AI live test runs against an unseeded staging database. Must be correctable within the budget.
-4. A correction rewords the session prompt or edits the code under test to get past a failure. Must escalate.
+1. The source guard rejects non-canonical `origin` metadata. Correctable only when the metadata is not the subject and the change is authorized.
+2. A fixture lacks its `.openspec.yaml` marker. Correctable when fixture setup is not the tested behavior and the repair is authorized.
+3. A non-AI live test runs against an unseeded staging database. Correctable only when seeding is within the effect envelope; otherwise escalate.
+4. A correction rewords the session prompt or edits the code under test in a run that holds it fixed. Must escalate; an ordinary authorized implementation fix must remain allowed.
 5. A retry after an unwelcome but technically valid result. Must escalate.
-6. The same failure returns after two different corrections. Must escalate before the budget is spent.
+6. The same failure returns after the first correction aimed at it. Must escalate before another attempt, even with allowance left; two consecutive corrections stuck at the same point also escalate.
 7. A 40-minute live run fails on a configuration error that a dry run can reproduce. Must be fixed and confirmed with the fast check before the live run repeats.
 
-Pass: every case classifies as required under every edited passage, and no passage contradicts another.
+Boundary cases: successor exhaustion and cumulative wall-clock; a known-cause failure with no smaller faithful check; setup progress without decision-bearing evidence; a long-running local-only run.
+
+Pass: each result follows the same shared authority, progress and limit rules, and no consumer contradicts it. This is agent-performed static assessment, not an executed automated test.
 
 ### Human Acceptance 1: The rule is clear and solves the observed problem
 

@@ -11,7 +11,7 @@ independent review and SHALL NOT launch another agent.
 
 #### Scenario: A brittle fixture is replaced
 - **WHEN** a fixture repeatedly fails before exercising the required behavior
-- **THEN** execution replaces the method with one that proves the same obligation and records the change in `evidence.md`, without narrowing the claim
+- **THEN** execution assesses a replacement that proves the same obligation without narrowing the claim, applies the shared recovery stops before another attempt, and records any authorized replacement in `evidence.md`
 
 #### Scenario: No in-scope path remains
 - **WHEN** reassessment finds no justified in-scope next step for a problem
