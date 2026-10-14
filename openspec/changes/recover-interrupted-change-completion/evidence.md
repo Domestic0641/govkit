@@ -194,3 +194,63 @@ No amendment, publication, manual `review:` commit or substantive Stage 1
 assessment is performed. Return control only for the exact missing reviewer
 selection; the next action is isolated Change Review Stage 1 against the
 preserved delivery checkpoint after selection is qualified.
+
+
+## Owner-requested Stage 2 disposition
+
+The owner supplied an external Stage 1 review in conversation history and
+requested “Stage 2 disposition.” This authorizes review records, not Issue
+publication, implementation correction, acceptance, archive or integration.
+The receipt and each disposition are in `findings.md`; this is not a claim
+that the prior advisor completed its Issue-return procedure.
+
+Fresh `openspec-preflight.mjs --change recover-interrupted-change-completion`
+passes with pinned OpenSpec 1.14.1, healthy Doctor and matching branch/root/HEAD.
+Actual startup cwd and PASEO_AGENT_CWD both identify this target worktree.
+The baseline remains `1e2dd46750c6c250216e5198a486d7aacad84d28`, with a clean
+entry tree and stable-plan ancestor `53b95ffb`. Status reports planning complete;
+Apply instructions report 15/15 complete and all_done. Entry is human and
+context-integrated, bounded to supplied findings and dependent evidence; the
+original delivery remains new coverage in its earlier Preflight record.
+
+Independent inspection compared the helper's copy, temporary tree construction,
+identity dependency and catch/finally behavior with the approved design and
+delta, and inspected the completion procedure diff, inventory and guide row.
+`node --test tests/openspec-archive-rehearsal.test.mjs` passes 5/5, no skips.
+Strict change validation passes; strict accepted-spec validation passes 23/23.
+The trusted-base targets.mjs comparison passes unchanged. `git diff --check`
+passes. Automated Evidence 1 remains supported within these tested conditions;
+Automated Evidence 2's recorded full-suite result is reused on unchanged code,
+not represented as a new full-suite run. No remote or Windows operation ran.
+
+F1's proposed mismatch is not established: the real archive and rehearsal both
+consume working-tree inputs, while the temporary tree installs the rehearsed
+spec output over HEAD. F2 is a truthful fail-closed prerequisite failure before
+archive, not a false success. F3 is optional coverage beyond the approved five
+cases. Accordingly F1 is rejected; F2 and F3 are deferred with no change.
+No delivery or protected-plan correction is selected. These dispositions do
+not waive the rehearsal, identity errors, acceptance or completion guards.
+Human Acceptance 1 remains pending. This bounded Stage 2 pass does not claim a
+new whole-delivery review or completion readiness beyond the received findings.
+
+### Writing and checkpoint reconciliation
+
+Same-context rewrite covered findings.md's disposition explanations, this
+appendix and the owner-facing disposition summary. Reader: owner and receiving
+reviewer; purpose: distinguish blockers from optional hardening and understand
+that no correction is authorized. The draft recommendation “accept low-severity
+corrections” was replaced with separate evidence-based dispositions. Explanations
+were simplified around actual consequences and preserved surfaces. Identifiers,
+commands, authority limits and uncertainty were retained for precision; no
+unresolved wording ambiguity remains.
+
+Entry route: owner-requested Stage 2 in the existing Execute/Review run. Source
+mutation owner and current message: `execute: rehearse archive before completing
+recover-interrupted-change-completion`. The baseline is substantively reviewed
+and must remain; select one local terminal record successor, retaining that
+prefix/message. Resulting record owner: Change Review. Exact checkpoint paths:
+this evidence.md and findings.md only. Preserve all predecessor identities;
+no amendment or push. No incoming correction batch or unrelated dirt exists.
+The successor records dispositions only and does not trigger a new delivery
+review. Remaining decision: owner may request broader review/acceptance readiness;
+no Human Acceptance has been granted by this disposition request.
