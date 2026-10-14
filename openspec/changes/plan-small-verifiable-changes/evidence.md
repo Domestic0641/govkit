@@ -522,3 +522,133 @@ working commit with prefix/message `execute: deliver small verifiable planning
 guidance`. Reviewed-plan predecessor `f98ec263` is preserved. This run creates
 one first delivery checkpoint after exact-scope inspection and checks, then
 automatically enters Change Review Preflight; it does not select review mode.
+
+## Change Review — first delivery
+
+### Preflight
+
+Automatic entry from Execute at delivery `612abcfef1814f1daec6fe1bf6c4f81cdc6c9773`,
+tree `c25e880e4524a07649fe76bc2c0e2542afa07cda`; reviewed-plan base
+`f98ec263f178baf2dc9ad85ff89ccbf1550c3a8a`. No prior delivery review: coverage
+**new**, with full delivered-result scope and isolated read-only Stage 1.
+
+Scope is the six exact guidance/config edits and task/evidence records. Risks
+are reusable planning meaning, task coherence, proof ordering and remote-access
+authority. Complexity is low, edits are reversible, and fidelity is directly
+inspectable. Agent uptake remains uncertain beyond the three frozen prompted
+observations. No prior delivery claim is invalidated. The credible minimum
+baseline is the reviewed edits plus existing checks and disposable observations,
+not a new harness or gate. Exact source dependencies are pinned by the six
+digests above. Generic and actual-session placement checks passed at the
+delivery checkpoint; the worktree was clean.
+
+The plan supplies no isolated model choice. Current owner Direction supplies
+“Use gpt sol 6.1 low”; this was explicitly applied to the automatic review.
+Selected/requested model: `openai-codex/gpt-6.1-sol`, reasoning `low`. Current
+Pi model listing exposes that exact thinking-capable model and auth readiness
+was `ready`. The sanctioned `osgk_isolated_review` tool ran one fresh read-only
+`stage-1-reviewer` child and returned a valid `Stage 1 Advisory:` packet. The
+visible return provides no separate actual-model/reasoning fields; actual
+identity is unavailable, not inferred from the requested pair.
+
+### Stage 1 advisory return
+
+> Stage 1 Advisory: No material findings.
+>
+> Completeness: All 11 delivery tasks have supporting artifacts or supplied
+> check results. All three ADDED requirements and the MODIFIED requirement map
+> to delivered guidance and pointers. Human Acceptance remains pending,
+> correctly outside delivery tasks.
+>
+> Correctness: Actual R1–R5 text matches the reviewed design, allowing line
+> wrapping. Independent comparison confirms that the MODIFIED delta preserves
+> all eight accepted scenarios and adds the ambitious-solution scenario. Task
+> coherence, complementary checks, early expensive-check exceptions, effects,
+> remote-access approval and lifecycle exclusions remain intact.
+>
+> Coherence: Canonical ownership, preserved anchors, skill/config pointers and
+> the project-owned distribution note agree. Documentation is followable and
+> proportionate. The recorded rewrite reconciliation covers the material
+> passages without changing protected meaning.
+>
+> Evidence and simpler alternatives: The retained drafts support result-named
+> groups, checkable tasks, cheap-before-expensive ordering, planned-only Windows
+> verification with safeguards/access approval, and one small documentation
+> task. They do not establish independent outcome discovery or general agent
+> compliance. No additional harness, controller, gate or tests are warranted.
+> The pre-existing advisory-anchor defect is outside the replacements.
+>
+> Limitations: CLI/test results, checkpoint cleanliness, source digests, session
+> containment and cleanup rely on supplied presiding evidence; no commands were
+> rerun by the reviewer. Historical diffs and hidden producer processes were
+> not independently verified. Actual observation-session model identity is
+> unavailable. Drafts are prompted hypothetical plans, not governed lifecycle
+> runs or execution proof. Owner clarity/practicality judgment remains
+> unverified; no acceptance or lifecycle decision is inferred.
+
+### Presiding Stage 2
+
+No material finding needs disposition or correction. The presiding agent
+checked actual delivery diffs against design, unchanged protected planning
+artifacts, current task progress and recorded primary evidence. All 11 tasks
+are CLI-complete. R1–R5 and the ownership note meet the Documentation Plan;
+the canonical sections and directly affected pointers remain coherent.
+The reviewer limitations are retained rather than promoted into proof.
+No new finding or implementation/plan/strategy correction is required.
+
+- **Automated Evidence 1:** supported by direct passage/diff/link inspection,
+  including replacement, duplicate removal and preserved safeguards. The
+  unrelated pre-existing advisory anchor stays outside scope.
+- **Automated Evidence 2:** supported by fresh strict change validation and
+  23/23 accepted-spec validation, plus the unchanged-source focused test rerun
+  (4/4). These remain structural checks, not acceptance evidence.
+- **Automated Evidence 3:** supported by the native task instruction rule
+  returned earlier; its config and canonical target are unchanged. Visibility
+  is not enforcement.
+- **Automated Evidence 4:** supported within tested conditions by all three
+  complete retained drafts and the frozen prompts. The read-only drafting
+  setup, supplied outcomes, actual-model-report gap and lack of lifecycle or
+  performance proof remain explicit limitations. No broader rerun is justified.
+
+Archive applicability was independently checked under OpenSpec 1.14.1. Show
+reports four deltas: three ADDED (result-named/checkable tasks, cheap feedback
+order, anticipated effects/cross-host steps) and one MODIFIED (objective and
+first useful outcome). The complete eight accepted scenario blocks were
+compared directly against the MODIFIED delta and are preserved; the new
+ambitious-solution scenario is explicit. Strict validation agrees. No removed
+or renamed requirement is implied by omission. `skip_specs` is absent and the
+behavior-guidance changes are covered by the reviewed delta. No synchronization
+or archive occurred.
+
+The confirmed outcome is delivered: owner planning preferences now appear at
+the canonical use points without a new procedure/gate/harness, and the three
+required bounded observations show the guidance in their drafted ledgers.
+This is not proof of execution performance or independent outcome discovery.
+The result does not shift required delivery work to the owner; only their
+reserved judgment of clarity and practicality remains. **Delivery review is
+stable and ready for Human Acceptance 1. Acceptance is pending.**
+
+### Review record checkpoint and owner handoff
+
+Entry automatic; mutation owner Execute; original prefix/message
+`execute: deliver small verifiable planning guidance`. Stage 1 substantively
+relied on `612abcfe`, so that identity is preserved. Selected action: one
+record-only terminal successor on the same branch, prefix `execute:`, recording
+this review result and linking the delivery. No amendment, publication,
+implementation correction or lifecycle completion effect is authorized here.
+Exact record scope is this `evidence.md`; no findings file is needed.
+
+For Human Acceptance 1, the owner reads the delivered passages and the three
+complete retained representative plans, then judges whether the guidance is
+clear, replaces overlap and yields plans that appear practical to execute.
+Expected result is owner satisfaction with clarity and planning usability, not
+measured speed or reliability. The owner may accept, request clarification, or
+identify a concrete concern; no acceptance is inferred. Completion/archive
+requires subsequent explicit owner authority.
+
+The owner-facing handoff was rewritten in this context. “All checks passed;
+accept the change” was rejected because it collapses bounded evidence and owner
+judgment. The faithful handoff separates completed tasks, passing checks,
+review stability, observation limits and the remaining owner decision.
+Review narration was simplified to the concrete claims above; immutable
+identifiers and evidence labels remain. No unresolved meaning was introduced.
