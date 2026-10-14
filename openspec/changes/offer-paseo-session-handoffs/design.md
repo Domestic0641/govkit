@@ -144,7 +144,7 @@ difference here.
 | H6 | `agent detach`, `stop` and `archive` behave as the sequence assumes |
 | H7 | Project and workspace listing fields used by the resolver |
 | H8 | The harness-residue allowlist for the post-check, initially `.pi/git/` |
-| H9 | A `pi-reviewer` session has only `read`, `grep`, `find` and `ls`, loads no `AGENTS.md`, cannot write a file, and leaves the repository unchanged |
+| H9 | One `pi-reviewer` session with the host's Paseo tool injection as configured: its effective launch arguments (process listing or `inspect`) keep the profile flags after any Paseo-appended arguments; its tool list, read from the session record or RPC state and not the model's report, is exactly `read`, `grep`, `find`, `ls` with no Paseo tool; requested `write`, `edit`, `bash` and `create_terminal` calls fail; no `AGENTS.md` content is in context; the post-check passes. Record the Paseo and Pi versions. If `--no-approve` and `--offline` keep model access and stop `.pi/git/` residue, add them to the profile and drop that path from H8 |
 | H10 | `pi-reviewer` lists the same models as `pi`, including the Claude bridge |
 
 ### One project, one workspace
@@ -224,9 +224,12 @@ between them. The plan field is `Isolated Stage 1 reviewer: local,
 - **Local** always uses the contained `pi-reviewer` Paseo session; the owner
   never chooses the mechanism.
 - **External** uses the External Advisory handoff.
-- **Local unavailable** (not Linux, remote host, no Paseo, profile missing or
-  different, pair unavailable, start/wait/collect failure, post-check failure):
+- **Local unavailable** (not Pi on a Linux local Paseo host, including native
+  Codex, which is no longer supported for local review; profile missing or
+  different; pair unavailable; start/wait/collect failure; post-check failure):
   no partial result; the external-reviewer handoff is returned with the reason.
+  If that needs a push, the agent asks the owner first; a "local" answer does
+  not authorize publication.
 
 ### Contained reviewer profile
 
@@ -240,13 +243,18 @@ the host's `~/.paseo/config.json`:
   "command": ["<pi binary>",
               "--no-extensions", "--no-skills", "--no-prompt-templates",
               "--no-context-files", "--no-mcp", "--no-themes",
-              "--tools", "read,grep,find,ls"]
+              "--tools", "read,grep,find,ls"],
+  "paseoTools": { "enabled": false }
 }
 ```
 
 The owner installs it (a user settings change); OSGK documents the snippet in
 `isolated-agent-profiles.md`, checks before every dispatch that the profile's
-command has exactly these flags, and never edits Paseo configuration. Pi itself
+command has exactly these flags, `paseoTools` is disabled (custom profiles don't
+inherit that setting from `extends`), there is no `env`, the binary is the `pi`
+provider's Pi, and the Paseo and Pi versions equal the last passing H9 record.
+It never edits Paseo configuration. Paseo appends its own launch arguments
+(`--mode rpc --session …`), so only H9 proves the effective containment. Pi itself
 removes write tools, web, `AGENTS.md`, skills and extensions, so the reviewer
 starts no Governance setup. Records label it `paseo-session: contained
 (pi-reviewer)`. Only isolated review uses it; other contained worker profiles
@@ -259,6 +267,24 @@ Git config. Any difference rejects the result, except paths on a fixed
 versioned harness-residue allowlist (initially `.pi/git/`, confirmed under H8).
 The record states that pushes and writes outside the repository cannot be
 detected.
+
+### No Pi protocol file
+
+`.openspec-kit/config/pi-isolated-review-protocol.json` is deleted, not
+renamed. Its review fields (`provider`, `profiles`) leave with the adapter, and
+its other fields duplicate checks that already exist in code:
+
+- the extension checks that it was loaded from the project's own bundled
+  source (`realpath` comparison), which also makes a copy from another release
+  fail closed;
+- the minimum Pi version lives in `.openspec-kit/lib/pi-version.mjs` and is
+  checked by the extension, preflight and release bundle;
+- `extension.entry`/`source` are fixed paths and `kitVersion` is informational.
+
+The extension, `pi-bundled-source.mjs`, the preflight, the updater (which
+removes the old managed file on upgrade) and the release bundle stop reading it
+in one step. Rejected: renaming it to `pi-extension-protocol.json` (one more
+file to keep in step for no check that code doesn't already make).
 
 ### Minimum sufficiency
 
@@ -357,9 +383,9 @@ not tracked in `tasks.md`):
   without warning.
 - **Local Paseo session launches** for task 3.3 and Human Acceptance: real
   provider sessions that may incur paid model usage. Proposed bounded
-  authorization for execution: up to five short local launches on this host
+  authorization for execution: up to seven short local launches on this host
   in this change's workspace on the `pi` or `pi-reviewer` provider (including
-  the H9 probe), using an owner-named pair
+  the H9 probe and at most one H9 rerun), using an owner-named pair
   or Pi's default; detach or end each when done; stop on any unexpected repository
   change or wrong workspace.
 - **`pi-reviewer` profile installation** on this host (task 1.1): a user
@@ -382,4 +408,4 @@ not tracked in `tasks.md`):
 | `.openspec-kit/standards/isolated-agent-profiles.md` | The Pi adapter section is replaced by "Local reviewer profile": the `pi-reviewer` snippet and check, model IDs from the installed inventory, observed actuals via `inspect`, the isolation label, and the plan field for local or external |
 | `.openspec-kit/standards/operations-and-handoffs.md` | One rule: covered change-lifecycle handoffs launch on an owner approval source, with one recommended pair when asking; roadmap and improvement handoffs stay manual; link to harness-workspaces |
 | `osgk-change-initiate`, `osgk-plan-review`, `osgk-change-review`, `osgk-change-execute`, `osgk-change-update`, `osgk-change-complete` skills | One pointer line each, replacing "never launch" wording with the approved-launch exception |
-| `.openspec-kit/pi/package/README.md`, `docs/testing.md` | Remove the isolated-review adapter; keep Governance context delivery |
+| `.openspec-kit/pi/package/README.md`, `.openspec-kit/docs/pi-integration-agent.md`, `.openspec-kit/docs/openspec-integration.md`, `README.md`, `docs/testing.md` | Remove the isolated-review adapter, the protocol file and Codex local review; keep Governance context delivery and extension qualification |

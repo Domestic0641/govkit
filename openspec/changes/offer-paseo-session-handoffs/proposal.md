@@ -75,8 +75,13 @@ Today's manual handoff remains for when the owner declines or anything fails.
 - **Platform.** Linux with a local Paseo host only. Elsewhere, and on any
   helper refusal, the agent returns the manual handoff.
 - **BREAKING: remove the Pi isolated-review adapter.** The `osgk_isolated_review`
-  tool, its protocol file, compatibility checks and tests are removed; the OSGK
-  Pi extension keeps delivering Governance context. The owner does not use the
+  tool, its tests and the Pi protocol file (`pi-isolated-review-protocol.json`)
+  are removed; the extension, preflight and release bundle check the bundled
+  source and minimum Pi version directly. The OSGK Pi extension keeps
+  delivering Governance context.
+- **BREAKING: no local reviewer under native Codex.** Codex is no longer
+  supported for local review; under Codex, isolated review uses the external
+  reviewer. The owner does not use the
   adapter and wants one local reviewer mechanism. Its accepted requirements in
   `governed-review` and `openspec-runtime-integration` are removed.
 - **BREAKING (contract relaxation):** these accepted rules gain one exception
@@ -123,7 +128,14 @@ None.
   for it; the four Pi adapter requirements are removed; owner-requested review
   sessions are allowed.
 - `openspec-runtime-integration`: the three Pi isolated-review requirements are
-  removed; the web-research scenario names the `pi-reviewer` profile.
+  removed; a new requirement checks extension compatibility without a protocol
+  file; progress-guidance, diagnostics and web-research text drop the adapter
+  and protocol.
+- `release-readiness`, `distribution-boundary`: the release binds the bundled
+  source and minimum Pi version instead of a protocol file.
+- `plan-review`: rigor informs the recommended reasoning instead of a Codex
+  model mapping, and an unavailable local reviewer goes external instead of a
+  substituted fallback.
 - `plan-review`, `change-review`, `change-execution`, `change-completion`,
   `change-update`: the destination may be the owner-approved launched session;
   the provider-launch prohibition gains that single exception.
@@ -184,7 +196,7 @@ roadmap drift; and work from the latest Paseo version. In a later Change Update
 session is enough; approving the Initiate meaning also approves the launch;
 isolated review opens a Paseo reviewer session after asking for model and
 reasoning; and models come from Pi (OpenAI subscription, Claude through the Pi
-Claude bridge, occasionally DeepSeek through OpenRouter). The owner then added that the agent may recommend a model based on the task's cognitive demand. In Plan Review Round 2 the owner approved: launches cover change-lifecycle handoffs only; Preflight decides isolation and the owner chooses only local or external, with a recommended model and options for local; the local reviewer runs on a contained `pi-reviewer` Paseo profile; an unavailable local reviewer goes to the external reviewer; the Pi isolated-review adapter is removed in this change ("I just want you to remove it"); and two read-only Windows checks. These approvals cover
+Claude bridge, occasionally DeepSeek through OpenRouter). The owner then added that the agent may recommend a model based on the task's cognitive demand. In Plan Review Round 2 the owner approved: launches cover change-lifecycle handoffs only; Preflight decides isolation and the owner chooses only local or external, with a recommended model and options for local; the local reviewer runs on a contained `pi-reviewer` Paseo profile; an unavailable local reviewer goes to the external reviewer; the Pi isolated-review adapter is removed in this change ("I just want you to remove it"); and two read-only Windows checks. In Round 3, after an independent external review, the owner approved deleting the Pi protocol file instead of renaming it, dropping local review under Codex (external reviewer instead), and up to seven bounded launches. These approvals cover
 planning only. They grant no implementation, publication or Plan Review
 stability.
 
@@ -212,5 +224,6 @@ stability.
   guidance in the Pi package README and `docs/testing.md`.
 - Host: the owner installs the `pi-reviewer` Paseo profile; one read-only
   extension check on each Windows host.
-- Unchanged: the native (non-Paseo) routes and Governance context delivery.
+- Unchanged: the native (non-Paseo) lifecycle routes and Governance context
+  delivery. Native Codex isolated review now goes to the external reviewer.
 - Dependency: the Paseo CLI on Linux, used only with an owner approval source.

@@ -20,11 +20,15 @@ Review Preflight SHALL decide whether Stage 1 is isolated under the existing cov
 - **THEN** no local-or-external question is asked and no reviewer starts
 
 ### Requirement: The local reviewer runs on one contained Paseo profile
-The local isolated reviewer SHALL run on the per-host Paseo custom provider `pi-reviewer`, which extends `pi` with exactly `--no-extensions --no-skills --no-prompt-templates --no-context-files --no-mcp --no-themes --tools read,grep,find,ls`. OSGK SHALL verify that command before every dispatch and SHALL NOT create or edit Paseo configuration. Only isolated Plan and Change Review Stage 1 SHALL use this profile.
+The local isolated reviewer SHALL run on the per-host Paseo custom provider `pi-reviewer`, which extends `pi` with exactly the documented read-only command flags, Paseo tool injection disabled (`paseoTools.enabled: false`) and no `env` override. Before every dispatch OSGK SHALL verify that configuration, that its binary is the `pi` provider's Pi executable, and that the installed Paseo and Pi versions equal those of the last passing H9 probe. OSGK SHALL NOT edit Paseo configuration.
 
 #### Scenario: Records label the contained session
 - **WHEN** a `pi-reviewer` review is recorded
-- **THEN** the isolation is labeled `paseo-session: contained (pi-reviewer)` and the profile snippet is the one documented in `isolated-agent-profiles.md`
+- **THEN** the isolation is labeled `paseo-session: contained (pi-reviewer)`, the profile matches the snippet in `isolated-agent-profiles.md` (flags `--no-extensions --no-skills --no-prompt-templates --no-context-files --no-mcp --no-themes --tools read,grep,find,ls`), and only isolated Plan and Change Review Stage 1 use it
+
+#### Scenario: Profile allows Paseo tools or the probe is stale
+- **WHEN** `pi-reviewer` lacks `paseoTools.enabled: false`, sets `env`, or the installed Paseo or Pi version differs from the last passing H9 record
+- **THEN** nothing is dispatched, the exact difference is reported, and the external-reviewer route applies
 
 #### Scenario: Profile is missing or differs
 - **WHEN** `pi-reviewer` is absent or its command differs from the documented flags
@@ -49,7 +53,15 @@ After collection the presiding agent SHALL verify that HEAD, refs including stas
 - **THEN** the result is not admitted, the change is reported to the owner, and the external-reviewer route applies
 
 ### Requirement: An unavailable local reviewer routes to the external reviewer
-When the platform is not Linux, the Paseo host is remote, the Paseo CLI is missing or incompatible, the `pi-reviewer` profile fails verification, the chosen pair is unavailable, or start, wait or collection fails, review SHALL admit no partial result, SHALL NOT substitute a model or an uncontained session, and SHALL prepare the External Advisory handoff.
+When the active harness is not Pi on a Linux local Paseo host, the Paseo host is remote, the Paseo CLI is missing or incompatible, the `pi-reviewer` profile fails verification, the chosen pair is unavailable, or start, wait or collection fails, review SHALL admit no partial result, SHALL NOT substitute a model or an uncontained session, and SHALL prepare the External Advisory handoff.
+
+#### Scenario: External fallback needs publication
+- **WHEN** the local reviewer is unavailable and the review checkpoint is not already remotely reachable
+- **THEN** review asks the owner before the one publication External Advisory allows, and without an answer stops with the frozen packet and the reason
+
+#### Scenario: Native Codex has no local reviewer
+- **WHEN** isolated review runs under native Codex
+- **THEN** the local reviewer is unavailable and the external-reviewer route applies
 
 #### Scenario: Local reviewer is unavailable
 - **WHEN** any local reviewer precondition or step fails
@@ -186,6 +198,97 @@ evidence and writing SHALL use same-context rewrite.
 #### Scenario: Fresh Reader was historically used
 - **WHEN** a writing workflow or historical record mentions Fresh Reader
 - **THEN** historical evidence remains intact but active writing uses same-context rewrite and launches no Fresh Reader child
+
+### Requirement: Only the owner selects reviewer configuration by precedence
+Only the owner SHALL select the isolated reviewer route (local or external) and, for a local reviewer, its model and reasoning. After automatic Review
+Preflight selects isolation, selection precedence SHALL remain controlling
+owner-approved plan, then applicable explicit current owner Direction when the
+plan supplies none, then one exact owner question. An agent recommendation,
+producer lookup, default or mapping SHALL NOT select a reviewer.
+
+#### Scenario: A controlling plan selects one pair
+- **WHEN** automatic isolation is eligible and the controlling plan records a still-supported `local` choice with a pair, or an `external` choice
+- **THEN** review uses that choice without reconfirmation and records its plan/checkpoint provenance
+
+#### Scenario: No applicable pair exists
+- **WHEN** neither controlling plan nor applicable Direction supplies the local-or-external choice and, for local, an exact pair
+- **THEN** review asks the owner and dispatches nothing until the decision exists
+
+#### Scenario: A previous plan or producer suggests a pair
+- **WHEN** superseded plan choices, producer values including xhigh, or earlier thread transitions are available
+- **THEN** none selects or raises/caps reviewer settings; unknown producer state does not block an otherwise qualified owner choice
+
+### Requirement: Plan reviewer choices are validated and scoped to their plan
+A plan choice SHALL be validated before stability and again before dispatch;
+its authority SHALL be scoped to the controlling plan/checkpoint and never
+inherited from a superseded, archived, unrelated or earlier review. A
+still-valid choice MAY govern repeated eligible reviews unless its lifetime,
+support, replacement Direction or decision-critical comparability invalidates
+it.
+
+#### Scenario: The same plan governs repeated reviews
+- **WHEN** the plan's explicit choice remains controlling and no invalidating condition applies
+- **THEN** an eligible later review may reuse it without another confirmation
+
+#### Scenario: A controlling plan selects one pair
+- **WHEN** automatic isolation is eligible and the controlling plan records a still-supported `local` choice with a pair, or an `external` choice
+- **THEN** review uses that choice without reconfirmation and records its plan/checkpoint provenance
+
+### Requirement: Conflicting Direction routes correction and presided review asks nothing
+Current Direction conflicting with a controlling-plan choice SHALL route plan
+correction rather than silently override it. Context-integrated/human Stage 1
+SHALL ask no reviewer question.
+
+#### Scenario: Current Direction supplies or conflicts with a choice
+- **WHEN** current Direction supplies a choice
+- **THEN** it applies only when the plan has none; a conflict with the controlling plan or a frozen evidence condition routes correction before dispatch
+
+#### Scenario: Context-integrated review asks no configuration question
+- **WHEN** Preflight selects context-integrated Stage 1
+- **THEN** no producer lookup, reviewer question or isolated dispatch occurs
+
+### Requirement: Reviewer records distinguish selection from actual configuration
+Records SHALL distinguish owner selection source and controlling
+plan/checkpoint, selected, requested and independently observed actual
+model/reasoning. Unknown actual values SHALL remain unknown. Unsupported,
+ambiguous, mismatched or unhonorable choices SHALL stop without substitution and follow the external-reviewer route.
+Producer configuration and historical thread transitions MAY remain diagnostic
+but SHALL have no selection effect.
+
+#### Scenario: Requested and actual runtime differ or actual is unavailable
+- **WHEN** independent runtime evidence differs from the request or is absent
+- **THEN** the record keeps selected/requested/actual distinct and applies mismatch refusal or truthful unavailable reporting
+
+#### Scenario: A choice is ambiguous unsupported or unhonorable
+- **WHEN** the selected pair is no longer supported or cannot be requested faithfully
+- **THEN** dispatch stops with the exact gap and no guessed or silently substituted configuration
+
+#### Scenario: A previous plan or producer suggests a pair
+- **WHEN** superseded plan choices, producer values including xhigh, or earlier thread transitions are available
+- **THEN** none selects or raises/caps reviewer settings; unknown producer state does not block an otherwise qualified owner choice
+
+### Requirement: Ordinary Pi behavior is qualified separately and newer versions keep safeguards
+Ordinary main-agent confirmation/action/session behavior SHALL remain
+qualified separately from isolated review. Stable Pi versions at or above the
+declared minimum MAY be admitted without an exact-baseline equality check,
+while the bundled-source, native-context and `pi-reviewer` containment
+safeguards remain required.
+
+#### Scenario: Paseo hosts ordinary project loading
+- **WHEN** an authorized supported fresh or resumed Paseo session loads project resources
+- **THEN** it uses the same intended bundled source without a provider wrapper and resume creates no persistent review path
+
+### Requirement: Paseo stays outside the review authority chain
+Paseo hosting, visualization or a `pi-reviewer` session SHALL remain outside
+the authority chain; a reviewer result is advisory input to the presiding agent.
+
+#### Scenario: Paseo hosts ordinary project loading
+- **WHEN** an authorized supported fresh or resumed Paseo session loads project resources
+- **THEN** it uses the same intended bundled source without a provider wrapper and resume creates no persistent review path
+
+#### Scenario: Visualization is unavailable
+- **WHEN** lifecycle metadata cannot populate Paseo's session visualization
+- **THEN** that limitation alone does not weaken isolation or block an otherwise verified local reviewer dispatch
 
 ## REMOVED Requirements
 

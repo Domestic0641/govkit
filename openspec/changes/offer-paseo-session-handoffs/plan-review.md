@@ -57,3 +57,25 @@
 **Minimum-sufficiency after correction:** the outcome grows by the owner's adapter removal and the contained profile; it shrinks by dropping roadmap and improvement launches, the `send` operation, plan mode and the uncontained reviewer label. One local reviewer mechanism remains.
 
 **Correction route:** Change Update, then Plan Review Preflight. Coverage is effectively new for the reviewer route and the adapter removal, so isolated review applies.
+
+## Round 3 — baseline `ad82c896`
+
+- **Entry:** Plan Review Preflight after the Round 2 Change Update. Coverage: effectively new for the reviewer route and adapter removal. Rigor: Focused, isolated Stage 1.
+- **Route:** the owner chose an external reviewer. The branch was pushed once without force and `origin` was verified at `ad82c896`. The External Governed Work Packet came back by manual paste; no Issue was published. This round is independent of the plan's author.
+- **Local checks:** branch and `origin/main` unchanged (H-4); F1 confirmed in `index.ts:57-76,113,123,778` and `scripts/osgk-release-bundle.mjs:35,51`; F5 confirmed at `plan-review` spec lines 192, 932 and 946.
+
+### Stage 2 dispositions (approved by the owner: "agree with your recommendation")
+
+| Item | Disposition | Where applied |
+| --- | --- | --- |
+| F1: the protocol file is shared, not adapter-only | Accepted, modified: **delete** the file instead of renaming it (owner decision) | design *No Pi protocol file*; `openspec-runtime-integration` ADDED and MODIFIED; new `release-readiness` and `distribution-boundary` deltas; task 5.1 |
+| F2: Codex isolation silently removed | Accepted, option B (owner: Codex is no longer supported) | `governed-review` scenario *Native Codex has no local reviewer*; proposal BREAKING; task 4.3 |
+| F3: `pi-reviewer` not sealed; H9 self-reported | Accepted | `paseoTools` disabled, no `env`, binary and version checks; H9 redefined; task 4.1; budget raised to seven launches (owner approved) |
+| F4: external fallback may publish without asking | Accepted | `governed-review` scenario *External fallback needs publication*; design |
+| F5: residual selection text | Accepted | MODIFIED `governed-review` (selection, plan choices, Direction, records, ordinary Pi, Paseo authority) and `plan-review` (rigor mapping, bounded fallback, proportional rigor); task 4.3 |
+| F6: missing documents and grep | Accepted | task 5.2; Documentation Plan; `git grep` in task 5.1 |
+| F7: no Linux real-Pi check | Accepted | task 5.4 |
+| F8: same-workflow fresh review sessions | Accepted | `governed-work` scenario *Owner asks for a fresh session of the same review* |
+| Not a finding: split the adapter removal into its own change | Not taken | the owner keeps it in this change |
+
+**Correction route:** Change Update, then Plan Review Preflight with coverage of the Round 3 surfaces.

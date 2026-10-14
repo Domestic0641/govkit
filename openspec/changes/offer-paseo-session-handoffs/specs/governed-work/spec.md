@@ -3,6 +3,10 @@
 ### Requirement: Covered lifecycle handoffs launch a Paseo session only with owner approval
 At a covered handoff the operating agent SHALL launch a new Paseo session when the owner has approved that launch, and otherwise SHALL return the existing manual copyable handoff. Covered handoffs SHALL be change-lifecycle handoffs into the change workspace whose receiver starts fresh: the Change Initiate continuation and handoffs between Plan Review, Change Execute, Change Review, Change Update and Change Complete. Roadmap Develop and Improvement Capture handoffs SHALL remain manual.
 
+#### Scenario: Owner asks for a fresh session of the same review
+- **WHEN** the owner asks the agent to start a fresh session for the same Plan Review or Change Review
+- **THEN** that launch is a covered handoff, while a fresh Roadmap Develop review session is not
+
 #### Scenario: Owner asks for a roadmap session
 - **WHEN** the owner asks the agent to start a session for roadmap or improvement work
 - **THEN** the agent returns the existing manual handoff and launches nothing
