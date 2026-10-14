@@ -5,9 +5,10 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import { checkTree, rehearse } from '../.openspec-kit/bin/openspec-archive-rehearsal.mjs';
+import { resolveRuntime, runRuntime } from '../.openspec-kit/lib/openspec-runtime/index.mjs';
 
 const specPath = 'openspec/specs/canary/spec.md';
-const accepted = '# canary Specification\n\n## Purpose\nCanary purpose.\n\n## Requirements\n\n### Requirement: Existing behavior\nThe system SHALL preserve behavior.\n\n#### Scenario: First\n- **WHEN** one\n- **THEN** preserve\n\n#### Scenario: Second\n- **WHEN** two\n- **THEN** preserve\n';
+const accepted = '# canary Specification\n\n## Purpose\nCanary purpose long enough for strict spec validation to accept it.\n\n## Requirements\n\n### Requirement: Existing behavior\nThe system SHALL preserve behavior.\n\n#### Scenario: First\n- **WHEN** one\n- **THEN** preserve\n\n#### Scenario: Second\n- **WHEN** two\n- **THEN** preserve\n';
 const requirement = name => `### Requirement: ${name}\nThe system SHALL add behavior.\n\n#### Scenario: Added\n- **WHEN** invoked\n- **THEN** add\n`;
 const added = `## ADDED Requirements\n\n${requirement('Added behavior')}`;
 const modified = '## MODIFIED Requirements\n\n' + accepted.split('## Requirements\n\n')[1];
@@ -95,6 +96,20 @@ test('tree whitespace check reports the spec path and Git line diagnostic', asyn
   assert.equal(output.status, 'whitespace-failed', JSON.stringify(output));
   assert.deepEqual(output.paths, [specPath]);
   assert.match(output.detail, /spec\.md:\d+: new blank line at EOF/);
+});
+
+test('over-length MODIFIED requirement passes change validation but reports specs-invalid', async t => {
+  const long = `The system SHALL preserve behavior${' and keep it stable'.repeat(30)}.`;
+  const root = await fixture(t, modified.replace('The system SHALL preserve behavior.', long));
+  const runtime = resolveRuntime({ root });
+  const change = runRuntime(runtime, ['validate', 'canary-change', '--strict'], { cwd: root });
+  assert.equal(change.status, 0, change.stdout + change.stderr);
+  const before = await snapshot(root);
+  const output = await rehearse(root, 'canary-change', 'HEAD');
+  assert.equal(output.status, 'specs-invalid', JSON.stringify(output));
+  assert.deepEqual(output.paths, [specPath]);
+  assert.ok(output.detail.items[0].issues.some(issue => issue.path === 'requirements[0]'));
+  assert.deepEqual(await snapshot(root), before);
 });
 
 for (const [name, delta, status] of [
