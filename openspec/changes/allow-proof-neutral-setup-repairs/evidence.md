@@ -65,3 +65,15 @@ Every one of these is modified by a delta in this change, and the delta files co
 ## Superseded first delivery
 
 The first delivery (`32ebedf2`, evidence recorded there) applied the earlier design. Change Review round 1 found plan defects (see `change-review.md`), so that delivery is not the evidence for acceptance.
+
+## Change Review round 2 (Stage 2 local checks at `62c456da`)
+
+Checks repeated locally by the presiding agent:
+- **Checkpoint:** local HEAD and `origin/change/allow-proof-neutral-setup-repairs` both equal `62c456dacbcbdb032393c0ec71078102352f0173`; the tree is clean.
+- **Validation:** `validate allow-proof-neutral-setup-repairs --strict` reports the change is valid; `validate --specs --strict` reports 23 passed, 0 failed; `git diff --check 55f36e6d 62c456da` is clean.
+- **Scope:** `git diff --stat 55f36e6d 62c456da` outside `openspec/` touches exactly the eight planned files.
+- **Tasks:** Apply instructions report 6 of 6 tasks complete.
+- **CR2-1:** confirmed by reading `recovery.md:84`, `testing-and-evidence.md:338` and Plan Review skill lines 279–281.
+- **CR2-2:** confirmed by comparing the delivered `workflow-rules.md` "Recover proportionately" paragraph with `recovery.md` and design Decision 1.
+
+**Result:** Automated Evidence 1–2 are supported within tested conditions. Automated Evidence 3 is inconclusive until CR2-1's case and CR2-2's condition-by-condition comparison are added. Human Acceptance 1 is not opened. Dispositions are in `findings.md`.
