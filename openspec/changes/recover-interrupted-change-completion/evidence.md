@@ -146,3 +146,51 @@ Human Acceptance 1 is pending; nothing is inferred accepted.
 - **Required handoff:** current committed delivery and tree, supplied by Git,
   enter Change Review Preflight immediately. Preflight owns coverage, Stage 1
   choice and reviewer configuration; Execute makes no review or acceptance claim.
+
+## Change Review Preflight
+
+- **Provenance:** automatic, from the frozen Execute handoff above.
+- **Delivered checkpoint:** `6c19d33e8cd602ca0d631cc7005278418e2eb199`.
+- **Delivered tree:** `fd54a1e6706361c4173570b32c53149d16e70fa8`.
+- **Plan baseline:** `53b95ffb02db626d40ba0bb5b9171fdaa70d8f47`.
+- **Coverage:** new; there is no prior independently reviewed delivery baseline.
+- **Scope:** the eight exact handoff paths match the committed diff. Authority
+  covers the reviewed delivery plus the exact owner-approved hash correction.
+- **Risk:** completion is an irreversible lifecycle boundary; detecting failures
+  before it matters. The target-moving race is explicitly retained, not solved.
+- **Complexity:** one pinned archive, subset copy and quarantined Git tree checks;
+  object isolation and faithful synced-tree merge behavior need independent review.
+- **Uncertainty:** fixture evidence supports Linux behavior; no live remote merge,
+  Windows host qualification or Human Acceptance is claimed.
+- **Reversibility:** the delivered source changes are local and reversible;
+  rehearsal itself has no intended repository effect, verified in fixtures.
+- **Invalidated claims:** no prior delivery proof exists. The pre-existing catalog
+  drift failure is superseded by the exact approved correction and passing reruns.
+- **Credible alternatives:** the stable plan rejected post-archive comparison,
+  real-tree rollback and additional worktree/merge machinery; review assesses
+  fidelity and minimum sufficiency without reopening those choices silently.
+- **Direct provability:** real-runtime local tests cover clean, conflict,
+  whitespace, blocked and warning results; procedure and preserved guards
+  require independent qualitative inspection.
+- **Stage 1:** isolated read-only review, selected by automatic new-delivery rules.
+- **Reviewer selection:** neither the controlling plan nor current owner Direction
+  specifies a model/reasoning pair. Selection is pending under
+  `isolated-agent-profiles.md`; no reviewer has been dispatched.
+- **Gate:** fresh runtime and actual-session placement pass at the delivered
+  checkpoint; CLI Apply reports 15/15 complete and `all_done`; no overlap or dirt.
+- **Acceptance:** Human Acceptance 1 remains pending. Stage 1 and Stage 2 have
+  not assessed delivery, and no acceptance-readiness result is claimed.
+
+### Record checkpoint decision
+
+This is an automatic Change Review terminal preflight record, with Execute as
+the source mutation owner. The source prefix/message is `execute: rehearse
+archive before completing recover-interrupted-change-completion`. Preserve
+`6c19d33e` as the exact delivery dependency for the resumed isolated review.
+Use one linked terminal record successor with that same Execute prefix and
+message, changing only this evidence record. The resulting owner is Change
+Review; the successor contains no delivery correction or review finding.
+No amendment, publication, manual `review:` commit or substantive Stage 1
+assessment is performed. Return control only for the exact missing reviewer
+selection; the next action is isolated Change Review Stage 1 against the
+preserved delivery checkpoint after selection is qualified.
