@@ -30,6 +30,8 @@ The continuation behavior is restoration of accepted meaning. The separate owner
 
 Affected implementation surfaces are the template, generated root block, routing standard, Continue procedure, nine `osgk-*` skills, three Governance YAML declarations, existing generator/link mapping, route reader, Pi kernel reader and directly affected documentation/generated review views. No action IDs, frame schema, CLI arguments, automatic pre-model delivery or native history architecture change. No new loader, store, controller, harness, telemetry service or provider hook.
 
+Release/updater mechanics stay unchanged; their consumer-root links/hash and the indexed existing fixture/config owner reads are covered by realization Ownership mapping items 8–9.
+
 The full instruction drafts, ownership mapping, live protocol, alternatives and reconsideration conditions are preserved in [the local realization](support/frame-retention-realization.md). Execute must use it, not reconstruct this work from the proposal summary.
 
 ## Roadmap and source origin
@@ -44,7 +46,7 @@ Adopted evidence is the [intact five-file improvement packet](../../../improveme
 
 ### Automated Evidence 1: Stable Governance policy has one maintained source
 
-Inspect the maintained template, generated root block, declarations, route lookup and actual Pi kernel checks through existing source/native fixtures. Expected: one authored body, one equivalent effective copy, intact routes/source binding/safeguards and no duplicate policy delivery.
+Inspect the maintained input-only template, identical generated root block, declarations, root-relative route lookup and direct actual Pi kernel comparison through existing source/native fixtures. Verify installed consumer block links resolve from consumer root and the release compatibility hash reflects the template. Expected: one authored body, one equivalent effective copy, intact routes/source binding/safeguards, preserved generator integrity/drift refusals and no duplicate policy delivery.
 
 ### Automated Evidence 2: Instruction consumers preserve accepted behavior
 

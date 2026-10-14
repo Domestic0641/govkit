@@ -4,7 +4,7 @@ This is accepted change-local realization for Execute, not an active instruction
 
 ## Canonical instruction replacements
 
-This entire section preserves the substantial instruction replacement draft from the inbound packet. Replacement paragraphs are exact approved language, not suggestions for Execute to redesign. Apply only the specified edits; retain other accurate passages. Canonical source-relative links and generated effective-root links may be transformed mechanically. A possible change of authority, behavior, safeguards or protected meaning returns through existing planning/review rules.
+This entire section preserves the substantial instruction replacement draft from the inbound packet. Replacement paragraphs are exact approved language, not suggestions for Execute to redesign. Apply only the specified edits; retain other accurate passages. The template is authored in effective root-relative link form and copied unchanged into root AGENTS.md; do not rebase links between these blocks. Rendered action references still map template anchors to effective AGENTS.md anchors. A possible change of authority, behavior, safeguards or protected meaning returns through existing planning/review rules.
 
 ### Always-loaded Governance instruction
 
@@ -14,7 +14,7 @@ Replace the opening paragraph with:
 
 > Use the Governance instructions supplied for each new owner message. Assess whether the message changes the current qualified working state; do not retrieve or resubmit confirmation solely because another message arrived.
 >
-> During tool follow-ups for the same message, continue under the qualified current mode/frame reminder without restarting confirmation. If neither applicable Governance instructions nor that reminder is available, run repository-root ./osgk governance.confirm-frame (osgk.cmd on Windows) once and follow its returned procedure; unresolved qualification stops dependent work.
+> During tool follow-ups for the same message, continue under the qualified current mode/frame reminder without restarting confirmation. If neither applicable Governance instructions nor that reminder is available, run repository-root `./osgk governance.confirm-frame` (`osgk.cmd` on Windows) once and follow its returned procedure; unresolved qualification stops dependent work.
 
 ### Authority provenance
 
@@ -72,7 +72,13 @@ Keep skill-specific admissibility, external advisory exceptions, correction retu
 
 ### Three other skills
 
-For Roadmap Develop and Improvement Capture, use the same pattern, retaining their unique target-kind, capture and publication permissions.
+For both `osgk-roadmap-develop` and `osgk-improvement-capture`, replace only the repeated confirmation passage with this exact text:
+
+> Apply the Governance instructions supplied for each new owner message, including answers to this workflow’s own questions. When the current frame remains qualified and applicable, do not retrieve or resubmit unchanged confirmation.
+>
+> This skill owns how approval, rejection or clarification affects its pending workflow decision. Apply current stops and limits immediately. No stored mode or frame supplies admission.
+
+Keep every following sentence in place, including Capture’s inline “Require…” continuation. Retain each skill’s unique target-kind, capture, publication and independent admission permissions.
 
 For Manage Documentation, use:
 
@@ -121,19 +127,29 @@ For the explanation of continuation:
 
 Retain existing DIRECT, native session-history, error and permission explanations that remain correct.
 
+### Generated catalog owner paragraph
+
+Update the authored documentation string inside `.openspec-kit/bin/generate-agent-action-catalog.mjs` (inspected line 185), then regenerate Markdown/HTML. Regeneration alone cannot fix the obsolete literal. Replacement draft, with links relative to the generated catalog:
+
+> The distributed [agents-block template](../../../templates/agents-block.md#frame-decision-rules) maintains the stable rules and working mode guidance. The managed [AGENTS block](../../../../AGENTS.md#frame-decision-rules) is generated as an identical copy. Edit the template, then regenerate this catalog and the root block. Do not edit the generated copy.
+
+Reconcile `.openspec-kit/docs/agent-action-runtime.md#generated-stable-rules` with the same ownership and input-only relationship; do not add another policy body.
+
 ## Ownership mapping
 
 The template owns both complete stable sections, including Entry routes and Submission. Root AGENTS.md is the generated effective copy, with project-owned prefix/suffix preserved. The routing standard retains native/workflow ownership and new-target duplication rules; only its former stable bodies become references.
 
 Reconcile these existing readers; introduce no second loader:
 
-1. `.openspec-kit/bin/generate-agent-action-catalog.mjs#managedEntryOutputs`: author from the complete template; preserve safe markers, project-owned content, symlink refusal, missing/ambiguous-source refusal and parity. Template rules use source-correct relative skill links; generation transforms them to root-relative effective links.
+1. `.openspec-kit/bin/generate-agent-action-catalog.mjs#managedEntryOutputs`: the complete template is input only, never a generator output. Template rules use root-relative effective links; generation copies the block unchanged into root AGENTS.md. Remove the obsolete generated-source notice and notice-specific `managed-rules-ambiguous` / `managed-rules-unowned` branches. Preserve marker cardinality/order, single-block, template prefix/suffix-outside-block, root project-owned prefix/suffix, symlink, size and missing-file refusals. Root block equals template block; CRLF-normalized `--check` reports parity refusal `managed-entry-drift`. Normal generation must still refresh a legitimately changed template into root, not refuse every source edit. Drop the old-standard `lstat` dependency only if the generator no longer reads it; protect all live source inputs.
 2. `.openspec-kit/config/agent-actions/governance/{establish-frame,continue-frame,after-validation}.yaml`: retain IDs/facts/reference-only delivery; change rule paths to template anchors.
-3. `.openspec-kit/lib/agent-action-runtime/governance-family.mjs#renderAction`: map canonical template references to effective AGENTS.md anchors.
-4. `.openspec-kit/bin/generate-agent-action-catalog.mjs#rebaseInstructionLinks`: apply the same source/effective mapping to generated action reviews.
-5. `.openspec-kit/lib/agent-action-runtime/routes.mjs#resolveRoute`: read the template Entry routes table; preserve exact membership, safe paths, frontmatter and invalid/conflicting-route refusal. Do not change the current relative-link contract merely because the owner moved; both source files are two levels below root.
-6. `.openspec-kit/pi/package/extensions/index.ts#qualifiedKernel`: compare actual loaded effective policy to maintained template with the same link transformation; retain source/session/receipt safeguards and CRLF handling. Repository bytes alone do not prove effective loading.
+3. `.openspec-kit/lib/agent-action-runtime/governance-family.mjs#renderAction`: map `rule.path === '.openspec-kit/templates/agents-block.md'` to `AGENTS.md#<anchor>`, preserving reference-only delivery.
+4. `.openspec-kit/bin/generate-agent-action-catalog.mjs#rebaseInstructionLinks`: apply the same explicit template-path to effective `AGENTS.md#<anchor>` mapping to generated action reviews.
+5. `.openspec-kit/lib/agent-action-runtime/routes.mjs#resolveRoute`: read the template Entry routes table and require the root-relative link `.agents/skills/<route>/SKILL.md`; preserve exact membership, safe paths, frontmatter and invalid/conflicting-route refusal.
+6. `.openspec-kit/pi/package/extensions/index.ts#qualifiedKernel`: compare actual loaded policy directly with template sections (CRLF-normalized), without link transformation; retain source/session/receipt safeguards. Repository bytes alone do not prove effective loading.
 7. Existing source identity: include the newly declared owner through current source references, not another fingerprint system. The stale policy must still refuse, not hot reload.
+8. `scripts/osgk-release-bundle.mjs` and updater: unchanged installation mechanism. Verify installed-block links resolve from consumer root and the release compatibility hash covers the new template content. “Unchanged copy” means the managed block, not external newlines or project-owned surrounding content.
+9. Existing fixture/config consumers: `tests/agent-action-runtime.test.mjs` at inspected checkpoint lines 389, 394, 399, 525, 684, 969, 1058; `tests/osgk-updater.test.mjs:302`; `tests/documentation-target-review.test.mjs:10`; `tests/guidance-evaluation-c01-config.yaml:6`. These are checkpoint locators, not permanent line selectors. Migrate stable-policy owner-path/section reads to the template and remove old-source link rebasing. Preserve assertions and negative controls for stale kernel, root drift, invalid anchor, invalid route link and missing source. Retain old-standard coverage where it protects unchanged native/workflow/target-creation duties; lists may need both files, not wholesale substitution. Change guidance config only if still evaluated. Obtain owner review of changed source-bound renders before running changed fixtures.
 
 Governance owns mode/frame and authentic authority; receiving workflows own permissions/gates; native integration owns qualified source/session/delivery outcomes. None substitutes for another. Changes to shared source can require a new qualified session; generation is not runtime activation.
 

@@ -24,14 +24,16 @@ Keeping the current owner would not deliver the owner's selected architecture. R
 
 Use [Ownership mapping](support/frame-retention-realization.md#ownership-mapping) as the exact migration index:
 
-- `generate-agent-action-catalog.mjs#managedEntryOutputs` generates root policy from the complete maintained template. Preserve markers, symlink/ambiguous/missing-source refusals and effective parity.
+- `generate-agent-action-catalog.mjs#managedEntryOutputs` generates root policy from the complete maintained template. The template is input only, never an output. Remove obsolete notice-dependent ownership checks, preserving marker cardinality/order, template-outside-block, root prefix/suffix and filesystem-integrity refusals. Normal generation refreshes root; CRLF-normalized `--check` refuses template/root drift as `managed-entry-drift`.
 - Three Governance YAML rule declarations reference template anchors with unchanged IDs, facts and reference-only delivery.
 - `governance-family.mjs#renderAction` and generator `#rebaseInstructionLinks` map template references to effective AGENTS.md anchors.
 - `routes.mjs#resolveRoute` parses the template table, preserving exact entry membership, path/frontmatter checks and invalid/conflicting refusals.
-- Pi `qualifiedKernel()` compares actual loaded policy to maintained template using the same source-to-root link transformation and existing line-ending treatment. Keep source/session/receipt guards; no automatic activation or stale-policy fallback.
+- Pi `qualifiedKernel()` compares actual loaded policy to maintained template directly, without link transformation, using existing CRLF normalization. Keep source/session/receipt guards; no automatic activation or stale-policy fallback.
 - Existing declared-source identity includes the owner through source references; add no fingerprint subsystem.
 
-Canonical links remain correct relative to the template; generation produces correct root-relative links. Both current source directories are two levels below root, so inspect actual links rather than inventing an unnecessary new route format.
+The template is installed verbatim as the effective block, so it is authored in effective root-relative link form, as its existing entry text already is. Root `AGENTS.md` receives an identical block; no link transformation applies between template and root.
+
+Route resolution requires `.agents/skills/<route>/SKILL.md`. The existing release bundle/updater remains unchanged; verify installed-block links from a consumer root and its template-content compatibility hash. Ownership mapping items 8–9 index release and fixture consumers. Migrate only stable-policy reads, retaining coverage for unrelated standard duties and all source/route/stale-kernel negative controls.
 
 ### 3. Apply the exact bounded language edits
 
@@ -71,7 +73,7 @@ Audience: agents consuming policy, operators interpreting confirmation, and main
 - **Nine skills:** thin introductions and two review-question corrections only. Draft: realization's Six Change/Review skills, Three other skills, and Plan Review and Change Review questions subsections. Tasks 2.3–2.5. Proof: each complete local gate/stop/permission path remains intact.
 - **Governance confirmation guide:** replace outdated source statements and continuation explanation with realization's Operator documentation subsection; retain accurate DIRECT/native/error/permission explanation. Task 2.6. Proof: readable complete guide, actual source/command fidelity and live journey.
 - **Agent-action runtime guide and relevant README/index/map navigation:** correct owner/generated relationship and generator editing directions, linking canonical template or effective root by reader purpose. No new full-policy copies. Tasks 1.6, 2.6. Proof: source/reference mapping, link checks and maintainer path inspection.
-- **Generated action Markdown/HTML:** regenerate from current declarations/procedures/mapping, never hand-edit. Task 2.6. Proof: generator `--check`, actual rendered-source agreement and owner render review before changed fixtures.
+- **Generated action Markdown/HTML:** update the generator-authored catalog owner paragraph using realization’s Generated catalog owner paragraph draft, then regenerate from declarations/procedures/mapping, never hand-edit. Task 2.6. Proof: generator `--check`, actual rendered-source agreement and owner render review before changed fixtures.
 - **`docs/testing.md`:** retain existing groups and apparatus; reconcile source owner and update only changed purpose/risk/setup/trigger. Task 3.2. Proof: guide agrees with executable inventory and actual check limits. No new permanent benchmark or registry.
 
 All draft references are section replacements/supporting drafts, not permission for whole-file rewrites. Mechanical paths/links and local layout may adapt without changing approved language or safeguards; material divergences return through Plan Review/Change Update. Every non-NONE action and proof is indexed in tasks.
@@ -82,6 +84,8 @@ Five complete MODIFIED blocks across the two existing capabilities are in this c
 
 - `agent-action-runtime`: Generated stable rules preserve complete effective instructions (all five scenarios); Stable working mode guidance support minimal actions (all four).
 - `governed-work`: Canonical concise governance surfaces (all twenty scenarios, with only two ownership outcomes changed); Managed entry is generated and canonical safeguards remain (all three); Governed frame meaning has one canonical shared owner (all four).
+
+The agents-block is copied/instantiated, so the 'Template is considered' scenario's WHEN excludes it; Submission remains the single subsection within Frame Decision Rules, not a duplicate.
 
 No rename, removal, new capability or Purpose edit. Complete still-valid scenarios remain byte-for-byte except the two expressly changed outcomes. Archive must replace these exact accepted owners, not append near-duplicates.
 
