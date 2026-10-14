@@ -298,3 +298,20 @@ separate observation: one of two fresh sessions copied the branch-style
 `change/<name>` text into `--target`. That is a candidate improvement to
 Governance target handling, outside this change. Scratch copy deleted; raw
 history remains in local cache.
+
+## Change Review Stage 2 host checks (8b417de9)
+
+- Strict change validation: valid. `validate --specs --strict`: 23 passed.
+- `node --test tests/documentation-target-review.test.mjs
+  tests/distribution-boundary.test.mjs`: 4 pass, 0 fail.
+- `git diff --check 8e479274 8b417de9`: fails on
+  `evidence/run-2-reproof-command.txt:1` trailing whitespace (CR-4).
+- Raw histories found in the parent cache; SHA-256 equals each `rawSha256`
+  (run-1 retry `b023feac…`, run 2 `53d38e16…`, re-proof `a517e75a…`).
+- Raw histories contain `usage` records; the sanitized exports omit them (CR-5).
+- Re-proof raw history runs only `node --test fixture/additional.test.mjs`;
+  core and brittle tests were not rerun (CR-7).
+- `git show --stat 0ad72e25`: `design.md` only (CR-3).
+- `findings.md` "option 1" approval covers one run-2 re-proof only (CR-2).
+
+Dispositions are recorded in `findings.md`. Acceptance is not ready.

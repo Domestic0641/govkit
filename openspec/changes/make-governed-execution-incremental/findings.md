@@ -213,3 +213,31 @@ state, no retry for a repeated target-argument failure. Accept `plan
 correction`; nothing waived. Update scope: design recovery clause, task 2.3
 pass note and this record. Execute-owned skill, ledger and evidence dirt is
 preserved outside the Update checkpoint. One paid session; no other effect.
+
+## Change Review Stage 2: external Stage 1 return at 8b417de9
+
+Source: owner-operated external Stage 1 packet (CR-1 to CR-7), received by
+owner direction "receive it as stage 2". Preflight: human entry,
+context-integrated, coverage `new` (whole target); branch tip `8b417de9`
+equals remote; Apply 12/12 `all_done`. Host checks are in `evidence.md`.
+
+No plan defect and no roadmap defect. E1–E6 skill text, Automated Evidence 1,
+the `change-execution` delta with `skip_specs` unset, archive applicability
+and the supported per-condition results are preserved as settled.
+
+| ID | Class | Disposition | Route |
+| --- | --- | --- | --- |
+| CR-1 | evidence record gap | Accept. Add `## Current result`, mark stale "unrun/blocked/unchecked" sections superseded, record the 2.2–2.4 completion basis, add an Observation 3 resolution note. | Execute correction (records) |
+| CR-2 | evidence gap | Accept. Replace the overall claim with frozen result classes: supported within tested conditions; run-1 conversational final report inconclusive; progress-line presence partial (no `✓ 1.2`, no `✓ 1.6`, `▶ 1.6` without counts, run-1 lines omit blocked tasks). Host check: the "option 1" approval covered only the run-2 re-proof, so it did not accept the run-1 limit. | Execute correction for wording; owner decision at Human Acceptance (accept the limits, or grant a re-proof through Change Update) |
+| CR-3 | planning-record gap | Accept. `0ad72e25` changed `design.md` only; the task 2.3 note and approval record landed in `8b417de9`; no verification of the Update exists. Meaning matches the approved design clause. | Owner choice: bounded Plan Review verification record, or an explicit waiver recorded as "waived" |
+| CR-4 | delivery hygiene | Accept. Confirmed: trailing space in `evidence/run-2-reproof-command.txt` line 1. | Execute correction |
+| CR-5 | sanitization/retention | Accept. Raw histories contain `usage`, so restore it in the three exports as A1 requires (no deviation needed); strip re-proof `textSignature`; update `sanitizedSha256`; keep `rawSha256`. `<HOME>` normalisation optional. | Execute correction |
+| CR-6 | evidence characterization | Accept the wording correction; scope boundary preserved. Target-identity diagnostic and footer issue are a separate improvement candidate, not captured here. | Execute correction; optional separate Improvement Capture |
+| CR-7 | unstated limits | Accept all four. Host check: the re-proof ran only `fixture/additional.test.mjs`; "all three focused tests pass" has no session source and must be reworded to say 1.1/1.2 proof was reused, not rerun. | Execute correction |
+
+Correction batch for Execute (records and evidence only; no skill, delta,
+task or design change): CR-1, CR-2 wording, CR-4, CR-5, CR-6 wording, CR-7,
+using the exact text, affected/preserved surfaces, host checks and completion
+conditions in the external packet. Then return to this Change Review with
+`bounded` coverage. Execute authority is not yet qualified; the owner must
+invoke it.
