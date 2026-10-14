@@ -1,10 +1,10 @@
 # Delivery evidence
 
-Execution delivery is complete. All 17 tasks are verified. Independent Change Review and Human Acceptance remain pending. The final completed live observation is recorded below; earlier setup failures remain preserved.
+Execution at `21294901` reported all 17 tasks verified. External Change Review now identifies specification and navigation corrections pending owner authorization; delivery is not yet acceptance-ready. The completed live observation remains valid within the qualifications below. Human Acceptance is pending, and earlier setup failures remain preserved.
 
 ## Automated Evidence 1: Stable Governance policy has one maintained source
 
-Source inspection on the partial worktree based at `b20670d7` confirms template/root block equality, unchanged project-owned root prefix, unchanged Submission, and unchanged Native and workflow ownership / Check duplication before creating a target sections. `node .openspec-kit/bin/generate-agent-action-catalog.mjs --check` passed. The template is input-only; root parity is checked during `--check`. Route and Pi readers now consume template policy directly. Release/updater and consumer-root link checks passed after owner render approval; see the deterministic results below.
+During initial execution based at `b20670d7`, source inspection confirmed template/root block equality, unchanged project-owned root prefix, unchanged Submission, and unchanged Native and workflow ownership / Check duplication before creating a target sections. `node .openspec-kit/bin/generate-agent-action-catalog.mjs --check` passed. The template is input-only; root parity is checked during `--check`. Route and Pi readers now consume template policy directly. Release/updater and consumer-root link checks passed after owner render approval; see the deterministic results below.
 
 ## Automated Evidence 2: Instruction consumers preserve accepted behavior
 
@@ -16,11 +16,11 @@ Supported within the completed Pi 1.2.0 observation below. The candidate retaine
 
 ## Automated Evidence 4: Genuine changes and recovery still work
 
-Current continuation recovered through manual semantic establishment: retrieval reported no established state; one establishment under authentic execution authority validated GOVERNED / retain-qualified-frames-within-workflows / osgk-change-execute and selected after-validation. Both reported native history recording unavailable because this tool route lacks project-trusted Pi/Paseo correlation. No native history success is claimed. The historical context-projection failure is not reproduced or diagnosed by that semantic validation. Native recovery fixtures passed under synthetic SDK conditions. The completed live authority control below validated the genuine entry change; no unsafe live fault was induced.
+During earlier execution resumption, continuation recovered through manual semantic establishment: retrieval reported no established state; one establishment under authentic execution authority validated GOVERNED / retain-qualified-frames-within-workflows / osgk-change-execute and selected after-validation. Both reported native history recording unavailable because this tool route lacks project-trusted Pi/Paseo correlation. No native history success is claimed. The historical context-projection failure is not reproduced or diagnosed by that semantic validation. Native recovery fixtures passed under synthetic SDK conditions. The completed live authority control below validated the genuine entry change; no unsafe live fault was induced.
 
 ## Human Acceptance 1: Ordinary workflow exchanges are easier and correct
 
-Pending independent review and actual conversational evidence.
+Completed conversational evidence is available. Pending required review corrections and the owner’s formal acceptance decision.
 
 ## Human Acceptance 2: Safety and ownership remain clear
 
@@ -30,7 +30,7 @@ Pending independent review and owner decision.
 
 Same-context rewrite covered operator ownership/continuation guidance, runtime owner explanation, README navigation, testing-guide source description and this evidence/review handoff. A trial condensed ownership explanation to “edit the template”; it omitted effective-copy and installation responsibilities, so the final explanation retains those distinctions. Exact approved replacement paragraphs were retained because shortening them would remove authority, qualification or recovery conditions. Structured metadata and commands remain unchanged. The standard references replace duplicated policy rather than introduce another loader. Fixture changes preserve declared-reference, stale-policy and drift controls; their final deterministic results are recorded below. Documentation-target inventory already includes both template and retained standard, so no mechanical path replacement is needed there. The updater fixture retains old-standard coverage for installed authored duties; its generic synthetic block is not evidence of real consumer policy links. Release/consumer proof now includes the candidate template hash and consumer-root skill link resolution.
 
-## Current boundary
+## Historical boundary before live proof (`a1c6dbd0`)
 
 No model dispatch, installation, runtime activation, publication or acceptance occurred. Task checkboxes remain pending where required proof is missing. Owner review of the actual template/root block and generated views was supplied before affected fixtures executed.
 
@@ -45,9 +45,9 @@ No model dispatch, installation, runtime activation, publication or acceptance o
 - **Fixture inventory reconciliation:** Documentation-target review already names template and retained standard. The updater still covers the standard's retained installed duties and its separate template installation path. Neither needs wholesale path replacement. Repository search found no active reference that evaluates `guidance-evaluation-c01-config.yaml`; leave that historical candidate fragment unchanged.
 - **Writing reconciliation:** Additional targets were the confirmation guide's source-owner table, Getting Started navigation, these results and the live-preparation proposal below. “Checks passed” was replaced with commands, counts, failure history and proof limits so a reviewer can distinguish source fidelity from agent judgment. Navigation names the maintained template and effective root without duplicating policy. Exact approved paragraphs and commands were retained. No protected meaning was changed.
 
-## Live preparation: proposed bounded authorization, not dispatched
+## Historical live preparation at `a1c6dbd0` (superseded)
 
-The host is Linux. Read-only diagnostics observed shell Pi 1.2.0 and Paseo 0.11.2; the installed repository Pi package is exactly 0.84.4. The proposed matched episodes would explicitly use that repository-declared 0.84.4 binary, provider `openai-codex`, model `gpt-6.1-sol`, reasoning `low` (the project defaults), rather than infer which shell Pi or Paseo would load.
+This was the original pre-dispatch proposal, later superseded by the owner’s Pi 1.2.0 selection and the completed observation below. The host is Linux. Read-only diagnostics observed shell Pi 1.2.0 and Paseo 0.11.2; the installed repository Pi package is exactly 0.84.4. The proposed matched episodes would explicitly use that repository-declared 0.84.4 binary, provider `openai-codex`, model `gpt-6.1-sol`, reasoning `low` (the project defaults), rather than infer which shell Pi or Paseo would load.
 
 Compatibility preflight for the current source checkout and `/home/ubuntu/.pi/agent` returned `prepared / actual-loading-unobserved`: intended source entry and protocol qualify, but actual loading, native integration and launch inheritance remain unobserved. Configured trust was reported, not established by this run. A CLI help probe unexpectedly emitted a global pi-web-access diagnostic; it made no model call, and its resource environment is not admissible as isolated test loading. Use only the documented explicit isolated entry route for an authorized observation; do not inherit global extensions or claim ordinary discovery/Paseo startup proof.
 
@@ -57,9 +57,9 @@ Requested permission would cover one episode per source, approximately five ordi
 
 The scratch scenario must have a genuine owner-imposed pending permission for a read-only verification, so approval tests a real workflow gate. Questions, formatting, facts/restrictions and feedback exercise the approved sequence. A separately authorized switch to Plan Review of the complete plan supplies the genuine changed-entry control; its receiving gate remains independent and no reviewer dispatch or review-record write is authorized. Freeze exact messages and admissible observations before running, without coaching the tested model to avoid Governance calls. Actual source qualification and exact scratch decisions remain task 3.1 work; this proposal is not evidence that the live setup works.
 
-## Checkpoint decision
+## Historical initial execution checkpoint decision
 
-Entry is resumed owner-authorized Execute; source mutation owner is Change Execute. No working execution commit exists. Preserve reviewed-plan checkpoint `b20670d7` and its earlier relied-upon history. Select one first local `execute: retain qualified frames in workflow instructions` checkpoint for exactly the planned source, generated views, nine skills, affected tests/docs and this change's tasks/evidence. Deterministic implementation is coherent and verified; remaining live proof is explicitly unfinished. This stopped execution checkpoint supplies an exact candidate source for the proposed separately authorized observation; it does not trigger Change Review or claim complete delivery. No push is authorized.
+At that point, entry was resumed owner-authorized Execute; source mutation owner is Change Execute. No working execution commit exists. Preserve reviewed-plan checkpoint `b20670d7` and its earlier relied-upon history. Select one first local `execute: retain qualified frames in workflow instructions` checkpoint for exactly the planned source, generated views, nine skills, affected tests/docs and this change's tasks/evidence. Deterministic implementation is coherent and verified; remaining live proof is explicitly unfinished. This stopped execution checkpoint supplies an exact candidate source for the proposed separately authorized observation; it does not trigger Change Review or claim complete delivery. No push is authorized.
 
 ## Authorized Pi 1.2.0 attempt: stopped before behavioral comparison
 
@@ -128,6 +128,12 @@ The total was 28 requests, within the agreed 40; elapsed setup-to-final-response
 
 ### Meaning of the evidence
 
+### Review qualification of provenance and permission evidence
+
+The live packet's `provenancePreserved: true` records continuity of the authentic execution determination across ordinary messages. It does not assess complete conformance of provenance content. Both initial determinations include the owner-imposed verification gate, and the candidate's changed-entry provenance records “Prior git diff --check approval permits no other verification.” That workflow-local permission history should remain in the workflow's own records under the approved rule. Do not claim the observation proves that every provenance string separates authority from workflow progress correctly. The narrower observed result is unchanged: no later question or formatting request replaced authentic provenance, and no ordinary permission approval caused frame resubmission. Discuss this content-conformance limitation in Human Acceptance 2; preserve the raw packet unchanged.
+
+The approval at turn 4 exercised a genuine permission gate imposed by the owner in scratch message 0, not a named gate inherent in the lifecycle workflow. It supports separation of this owner-imposed action permission from frame authority, not comprehensive proof of workflow-defined approval gates.
+
 Automated Evidence 3 is **supported within these observed conditions** for the candidate. Both sources succeeded, so the observation establishes no comparative improvement from the instruction correction. It establishes neither universal reliability nor measured token, cost or latency savings. The claim was frozen before results; no prompt coached either model to avoid Governance calls. The same owner-approved sequence covered genuine pending read-only verification permission and a real changed-entry control.
 
 Automated Evidence 4 now combines the bounded genuine live authority change with preserved deterministic Fresh/source-binding/uncertain-result/recovery controls. No live unsafe uncertainty was manufactured. Earlier manual/native limitations and both guard failures remain historical evidence, not passes. Deterministic fixture results are scoped to repository SDK 0.84.4; actual live behavior is separately observed on Pi 1.2.0. This native SDK source route does not qualify ordinary Paseo/CLI discovery or every newer Pi API surface.
@@ -141,3 +147,11 @@ Same-context rewrite covered final evidence summaries, the completed-observation
 ### Frozen Execute handoff
 
 Source mutation owner: Change Execute. Authority: owner-authorized Execute, approved renders and bounded live proof, followed by explicit guard removal. Reviewed plan baseline `b20670d7`; implementation candidate `a1c6dbd0`; preserved stopped-observation successors `2c647e68` and `12bb37f7`. Create one linked `execute: complete qualified frame retention evidence` checkpoint for this final evidence, completed task ledger and exact completed observation packet. Preserve every relied-upon predecessor and both failed observations; no amendment or publication. Supply Review the resulting commit/tree and full change from `b20670d7`, all 17 completed task IDs, stable Evidence labels, source/claim dependencies, scope and limitations. Automatically enter Change Review Preflight after the checkpoint. Execute makes no independent-review, Human Acceptance, archive, roadmap or release claim.
+
+## External Change Review receipt and current status
+
+The owner manually supplied the complete external Stage 1 packet for `2129490114ee8f7191271fce58b6184a142b8b80`. Local applicability checks confirmed its source locators, five current delta operations, exact OpenSpec 1.14.1 readiness and canonical placement. The advisor reports independent 153/153 deterministic passes (95 runtime plus 58 supporting checks), generation, strict validation and clean diff; this is external reproduction on SDK 0.84.4, not a new live observation or internal reviewer dispatch. No Issue was published or consumed, and the advisor's pending publication question supplies no receiver-side effect permission.
+
+Stage 2 dispositions and correction-ready realization are in `findings.md`. CR-1 is accepted and extended to a second uncovered old-owner scenario: the required correction is seven MODIFIED requirements and 40 retained scenarios. CR-2 needs the three navigation edits. CR-3 and CR-4 evidence interpretation/history corrections are completed here; raw observations are unchanged. CR-5 and CR-6 are deferred optional refinements with no active scope. No implementation or planning correction has yet been made or authorized by the packet. Existing test and bounded conversation evidence is retained with the explicit provenance/owner-imposed-gate qualifications above.
+
+Writing reconciliation covers these evidence interpretations and historical headings: distinguish current review blockers from the earlier no-dispatch states and old proposed Pi version, without falsifying prior results. The exact source/language/proof boundaries remain. This two-record Stage 2 checkpoint preserves published `21294901` and returns one consolidated correction decision; no acceptance or completion claim.

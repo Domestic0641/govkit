@@ -1,0 +1,101 @@
+# Change Review findings and dispositions
+
+## Feedback Item 1 — owner-supplied external Stage 1 packet
+
+**Source:** complete External Governed Work Packet manually supplied by the owner, reviewing `2129490114ee8f7191271fce58b6184a142b8b80` against stable plan `b20670d7`. Preserve external finding labels CR-1 through CR-6. This is external advisory analysis received through human Stage 2, not an internally dispatched reviewer result. The advisor reports a local READ-ONLY host session and independent 153/153 checks against repository SDK 0.84.4; no live rerun, Paseo/CLI startup or Windows check. Reviewer model/context independence was not independently attested and is not inferred.
+
+The packet's proposed Issue/publication question supplies no local publication or closure permission. No Issue locator was supplied or retrieved. Accept the full manually supplied packet as the advisory source; its separate return-transport decision is not a local correction prerequisite.
+
+**Applicability:** local HEAD equals the exact inspected checkpoint, worktree clean at receipt; exact-version 1.14.1 preflight/Doctor and current placement qualified. The cited source, navigation and evidence passages match. `show --json --deltas-only` reports five operations. Reuse the advisor's unchanged deterministic proof as external reproduction, keeping its version/actor limitations; no blanket local rerun is needed for disposition.
+
+## CR-1 — accept, expanded / plan correction / blocking now
+
+The canonical requirement “The kit assigns canonical owners for mode obligations post-validation and target facts” has two scenarios; its “Governance front door stays cohesive” still places decision rules and the entry table in the old standard. None of the five planned delta blocks covers it. This would make archive preserve a contradiction with the already-approved template-owner architecture.
+
+The materially affected accepted-owner scan finds a second uncovered requirement: “Managed entry owns delivery and clarification while shared surfaces keep their owners”, also with two scenarios. Its “Always-loaded trigger differs from the full contract” still says the shared governance standard is the sole maintained owner. The matching scenario was corrected only in “Canonical concise governance surfaces”. This additional duplicate is an applicability extension of CR-1, not a new architectural decision or a reason to repeat the full external review.
+
+**Correction realization:** add both complete MODIFIED requirement blocks below to the change's `specs/governed-work/spec.md`. Retain each original body, scenario headings/WHEN and every other THEN verbatim; change exactly the two owner outcomes shown. Preserve the requirement's own “linked operational standard” phrase in the first outcome. The corrected delta contains seven MODIFIED requirements: two `agent-action-runtime`, five `governed-work`, and 40 retained scenarios (the original 36 plus two plus two). Four ownership scenario outcomes are changed across the complete delta, including the two already approved in the original five blocks. No requirement/body semantics, purpose, route, mode, Submission, behavior or runtime code change is proposed.
+
+Update proposal Capabilities, design Accepted specification applicability and the realization's current applicability treatment. Preserve the original Initiate readiness statement as historical five/36 evidence and add the corrected seven/40 applicability; do not retroactively claim the original check covered the two missed owners. Review owns an addendum to its Preflight scope/count claim rather than silently rewriting that record's original evidence. Tasks need no new behavior or task decomposition; keep their existing specification reconciliation obligation and reopen/reverify its affected status through the owning correction route if needed.
+
+**Proof:** strict 1.14.1 validation; Show reports seven operations; full-block canonical comparison proves exactly the two additional THEN edits and all four newly covered scenarios retained; the material accepted-owner scan finds no remaining unhandled old-owner claim. Independent archive-applicability assessment remains required before acceptance readiness. Do not mutate canonical accepted specs during Update/Execute; normal authorized completion owns their eventual synchronization.
+
+**Route / authority:** Change Update → Plan Review → Execute reconciliation → originating Change Review. The owner previously approved the architecture, but this packet is feedback and does not itself authorize correction of the complete reviewed planning artifacts. Request one consolidated exact correction approval; do not request the settled architecture or wording again. No roadmap, publication, acceptance or live effect.
+
+### Exact additional MODIFIED blocks for the correction
+
+### Requirement: The kit assigns canonical owners for mode obligations post-validation and target facts
+The kit SHALL also assign one canonical owner for these meanings: generated
+conditional common/mode obligations for current-mode consequences and
+admission; one generic minimal post-validation procedure for the current
+validated-mode next-step prompt with complete effective obligations; pure
+target facts for repository evidence. Runtime finite descriptor/declarations
+select actual mechanical mode and existing include sections without inferring
+owner authority or adding conditional rendering.
+
+#### Scenario: Shared instruction has one owner
+- **WHEN** multiple skills or guidance surfaces need the same governance or working rule
+- **THEN** one canonical surface defines it and each consumer retains only its local trigger, phase-specific values, or consequence plus a reference
+
+#### Scenario: Governance front door stays cohesive
+- **WHEN** shared operational procedure grows without changing frame, authority, mode, transition, stop, safety, or footer semantics
+- **THEN** the kit routes that procedure to the linked operational standard and keeps Frame Decision Rules and the Entry routes table together in .openspec-kit/templates/agents-block.md.
+
+### Requirement: Managed entry owns delivery and clarification while shared surfaces keep their owners
+Managed root/template SHALL own automatic single-delivery entry and ordinary
+conversational clarification; shared
+workflow-rules/skills/Operations/Documentation retain their independent
+scope/permission/placement/declaration/footer/admission/evidence/checkpoint/writing
+owners.
+
+#### Scenario: Always-loaded trigger differs from the full contract
+- **WHEN** a rule must apply even when no skill is invoked
+- **THEN** the agents-block template maintains its stable policy, root AGENTS.md supplies the generated effective copy, and selected procedures reference that policy without maintaining another copy.
+
+#### Scenario: Shared instruction has one owner
+- **WHEN** multiple skills or guidance surfaces need the same governance or working rule
+- **THEN** one canonical surface defines it and each consumer retains only its local trigger, phase-specific values, or consequence plus a reference
+
+## CR-2 — accept / delivery documentation correction / blocking acceptance
+
+Three current navigation entries still name the old standard as the rule owner: `.openspec-kit/standards/documentation-map.md` installed-location row, `docs/README.md` reusable-kit orientation row and root `README.md` Maintain OSGK bullet. The existing Documentation Plan already requires relevant README/index/map reconciliation.
+
+**Exact remediation:** identify the maintained template and generated effective root in each entry, preserving the surrounding navigation. Suggested replacements:
+
+- Documentation map installed-location cell: `[agents-block template](../templates/agents-block.md#frame-decision-rules) (maintained); [root AGENTS.md](../../AGENTS.md#frame-decision-rules) (effective copy)`.
+- Project docs row: `[Frame Decision Rules](../.openspec-kit/templates/agents-block.md#frame-decision-rules) (maintained) and [root AGENTS.md](../AGENTS.md#frame-decision-rules) (effective copy)`.
+- Root README bullet: `[Frame Decision Rules](.openspec-kit/templates/agents-block.md#frame-decision-rules) — maintained mode, target and authorized-entry definitions; [root AGENTS.md](AGENTS.md#frame-decision-rules) carries the generated effective copy.`
+
+Leave the nine skills' compatibility-standard links in place: they resolve through retained canonical pointers and retargeting is unnecessary to the approved passage correction. Repeat focused documentation-target review and inspect these link destinations. No generated instruction/policy behavior or live source changes; preserve existing runtime and conversational proof. Route these three source-document edits through Execute after the corrected plan is stable, under the same consolidated correction sequence. No unrelated documentation cleanup.
+
+## CR-3 — accept with narrower claim / Review-owned evidence correction
+
+Exact recorded provenance confirms that both initial determinations contain owner-imposed verification gating, and the genuine changed-entry determinations include verification permission history. Candidate turn 6 explicitly records “Prior git diff --check approval permits no other verification.” This is not proof of complete conformance to the approved separation of frame-authority provenance from workflow progress.
+
+The observed narrower claim remains supported: authentic mode/target/entry authority is present; ordinary questions and formatting did not replace provenance; the same execution determination persisted until genuine owner entry change. Treat `provenancePreserved: true` in the immutable packet as continuity of that determination, not a content-conformance score. Qualify the evidence accordingly and expose the limitation at Human Acceptance 2. The permission exercised was a genuine owner-imposed scratch verification gate, not an intrinsic named lifecycle gate; it shows separation of that action permission from frame change, not every workflow-defined gate.
+
+Correct only the owning evidence interpretation; preserve all raw packets, commands, outcomes and valid bounded continuation/genuine-entry observations. No new live run, code change, wording change or formal acceptance is required by this disposition. The record correction is completed in this Stage 2 batch.
+
+## CR-4 — accept / Review-owned historical-state correction
+
+The current-boundary paragraph, Human Acceptance 1 prerequisite, initial partial-worktree wording and original 0.84.4 live proposal need clear current/historical treatment. Mark initial pre-live boundary/proposal/checkpoint decisions with `a1c6dbd0` as historical; retain all earlier failures and actual results. State the completed Pi 1.2.0 observation and current pending review corrections separately. Do not rewrite original outcomes or their approval chronology. The owning evidence correction is completed in this Stage 2 batch.
+
+## CR-5 — defer / no change / optional robustness
+
+The library's `process.argv` check and test's temporary argument change are real coupling, but no current required behavior failure is demonstrated. Explicit `{check}` would be a useful independent implementation refinement; it is unnecessary to finish this approved source-owner correction. Add no code, task, improvement packet or active scope.
+
+## CR-6 — defer / no change / optional assurance
+
+The release fixture checks skill-link resolution and block/hash fidelity; broader root-relative link coverage could add assurance. Existing template, distribution and link inspection already protect the named current migration risk. No concrete broken additional link was identified. Add no fixture or active scope; inspect CR-2's actual links as required for its documentation correction.
+
+## Preserved results and consolidated route
+
+Accept the external source migration, exact wording, Submission/Continue, nine skills, source/reference/routing/Pi-reader, generator integrity/parity, release hash and no-product-guard findings as unchanged verified evidence. No need to rediscover their realization or rerun unaffected tests. Preserve completed candidate behavior as bounded correct unchanged-frame continuation with the CR-3 qualification. Both episodes succeeded; no comparative improvement, universal reliability, measured savings, normal Paseo/CLI startup or live fault-recovery claim follows.
+
+Current delivery is not stable or acceptance-ready because CR-1 and CR-2 remain. Recommend one owner approval covering the two additional delta blocks and current applicability/count reconciliation, the three navigation edits, bounded plan/review/Execute/review sequence and local checkpoints. Optional CR-5/6 stay deferred. No new live run or repeated wording approval is requested. CR-3/4 record interpretation/history corrections are already within Review's own scope and require no delivery permission.
+
+## Writing and checkpoint reconciliation
+
+Same-context rewrite covered each disposition, correction realization and owner-facing recommendation. Replace a bare “fix CR-1” with the two exact accepted requirement owners and complete replacement blocks; explain why the result is seven/40, not the advisor's six/38. Preserve source attribution, exact commands, source identities, settled architecture/wording, historical facts and limits. The recommendation describes effects and sequence rather than requiring approval of finding labels.
+
+Stage 2 owns only this file and `evidence.md`. Preserve substantively reviewed/published `21294901`. Create one linked record successor with the predecessor mutation-owner `execute:` prefix/message, `execute: complete qualified frame retention evidence`, containing only these two Review-owned records. No amendment of the published checkpoint and no publication of this successor. Correction admission remains pending the consolidated owner approval.
