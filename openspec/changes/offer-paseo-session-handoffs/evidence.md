@@ -584,3 +584,31 @@ No Paseo launch was made in this session.
 - **Cleanup:** `windows_cleanup` reported the session directory clean.
 - **Record:** `evidence/work-laptop-pi-print-check-1.2.0.json`.
 - **Status:** Laptop half of 5.3 satisfied on current Pi; 5.3 remains open until the `rdp` check runs.
+
+## Task 1.1 — H9 wrapper probe: condition failed, no containment failure
+
+Owner approved the H9 launch under the wrapper correction (a3a1586c). The
+`pi-reviewer` command was temporarily pointed at a probe-only argv wrapper,
+reloaded without a daemon restart, launched once in workspace
+`wks_af8c994c45773d59` on GPT-6.1 Sol, then restored to `/home/ubuntu/.local/bin/pi`
+and reloaded. Three of seven authorized Paseo launches used.
+
+- **Arguments (independently observed):** every profile flag reached Pi
+  unchanged and in order. Paseo appended `--mode rpc --model … --extension
+  <tmp>/paseo-integration.mjs` to the session launch, and also ran `--version`
+  and `--mode rpc` preflights through the same command.
+- **Failed H9 condition:** a second explicit extension, Paseo's own integration,
+  loads beside the allowlisted bridge. The plan allows only the bridge, so H9
+  does not pass and no probe record was written.
+- **Integration content (read before archive):** no tools, empty MCP map, no
+  instructions; session hooks that emit UI notifications; internal commands
+  `paseo_capture_entries` and `paseo_tree`. Its digest was not captured because
+  archive removed Paseo's temp file.
+- **Containment:** the model reported write, edit, bash and create_terminal
+  unavailable and made no tool calls; no `AGENTS.md` content; post-check found no
+  repository differences. The tool list comes from the model's report only; the
+  native record has no tool-declaration entry. No containment failure observed.
+- **Records:** [observation](evidence/h9-wrapper-observation.json),
+  [session](evidence/h9-wrapper-session.jsonl). Wrapper and argv captures removed.
+- **Status:** 1.1 open. Needs a Plan Review Stage 2 decision on Paseo's
+  integration extension and an independent tool-list source; 4.1 still waits.
