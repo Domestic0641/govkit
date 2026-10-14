@@ -2,6 +2,7 @@ id: "governance.establish-frame"
 procedure: ".openspec-kit/config/agent-actions/governance/procedures/establish-frame.md"
 facts:
   - "git.branch"
+  - "git.branch-target"
 rules:
   - path: ".openspec-kit/templates/agents-block.md"
     anchor: "frame-decision-rules"

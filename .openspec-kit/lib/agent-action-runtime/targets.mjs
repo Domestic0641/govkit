@@ -4,7 +4,7 @@ import { projectFile } from './safe-files.mjs';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 
-const SLUG = /^[a-z0-9][a-z0-9-]*$/u;
+export const SLUG = /^[a-z0-9][a-z0-9-]*$/u;
 const ENTRIES = Object.freeze({
   roadmap: ['osgk-roadmap-develop'],
   improvement: ['osgk-improvement-capture'],
@@ -18,6 +18,24 @@ export function targetKindForEntry(entry) {
     .map(([kind]) => kind.endsWith('-change') ? 'change' : kind));
   if (kinds.size !== 1) throw coded('establishment-entry-invalid');
   return [...kinds][0];
+}
+
+// Evidence only: bounded named-path checks for the current change branch; no catalog scan.
+export async function branchTarget(root, branch) {
+  const identity = /^change\/(.+)$/u.exec(branch ?? '')?.[1];
+  if (!identity || identity === 'archive' || !SLUG.test(identity)) return null;
+  let path = root;
+  for (const component of ['openspec', 'changes', identity]) {
+    path = join(path, component);
+    try {
+      const info = await lstat(path);
+      if (!info.isDirectory() || info.isSymbolicLink()) return null;
+    } catch (error) { if (error.code === 'ENOENT') return null; throw error; }
+  }
+  try {
+    const info = await lstat(join(path, '.openspec.yaml'));
+    return info.isFile() && !info.isSymbolicLink() ? { kind: 'change', identity } : null;
+  } catch (error) { if (error.code === 'ENOENT') return null; throw error; }
 }
 
 function coded(code) { return Object.assign(new Error(code), { code }); }

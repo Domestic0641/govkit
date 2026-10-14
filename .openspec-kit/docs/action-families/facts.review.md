@@ -10,6 +10,7 @@ A fact ID names reusable collection code. The command selects routing/safety obs
 | `repository.identity` | Repository root: absolute repository-root path string | git rev-parse --show-toplevel | Identifies the local filesystem root, not a remote or global repository identity; grants no authority. |
 | `worktree.identity` | Canonical worktree: canonical absolute worktree path string | realpath(repository root) | Identifies the canonical worktree only. |
 | `git.branch` | Git branch: branch-name string or null for detached HEAD | git branch --show-current | Branch identity does not activate a phase. |
+| `git.branch-target` | Branch target: change target object for the current change branch or null | named openspec/changes/<name>/.openspec.yaml path checks for the current change branch | Evidence only; it does not select the target. |
 | `git.head` | Observed commit: 40-character lowercase hexadecimal commit ID | git rev-parse HEAD | Observed HEAD is distinct from the trusted checkpoint. |
 | `git.changes` | Worktree changes: array of Git porcelain-v1 status lines | git status --porcelain=v1 --untracked-files=all | Dirt requires semantic attribution; presence alone proves no authority. |
 | `runtime.pi-paseo` | Pi through Paseo adapter: qualified Pi adapter status and nullable native session/call identities | project-trusted pinned Pi bash context and separately observed Paseo identity | Native identity permits correlation only; no support or authority is inferred from environment IDs. |

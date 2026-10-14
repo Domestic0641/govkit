@@ -2,6 +2,7 @@ id: "governance.continue-frame"
 procedure: ".openspec-kit/config/agent-actions/governance/procedures/continue-or-modify-frame.md"
 facts:
   - "git.branch"
+  - "git.branch-target"
 rules:
   - path: ".openspec-kit/templates/agents-block.md"
     anchor: "frame-decision-rules"
