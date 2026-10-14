@@ -6,7 +6,7 @@
 ## 2. Tests (`tests/openspec-archive-rehearsal.test.mjs`)
 
 - [ ] 2.1 Add the over-length MODIFIED requirement test that `design.md` Decision 4 describes. Assert that change validation passes first, then `specs-invalid`, the canary path, a `requirements[0]` issue, and an unchanged snapshot.
-- [ ] 2.2 Keep the clean-change test unchanged and confirm it still returns `passed`.
+- [ ] 2.2 Lengthen the fixture's accepted `canary` Purpose to at least 50 characters (`design.md` Decision 4). Leave the test cases otherwise unchanged and confirm that the clean-change test still returns `passed` and the merge-conflict test still returns `merge-conflict`.
 
 ## 3. Skills
 

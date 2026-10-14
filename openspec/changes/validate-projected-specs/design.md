@@ -62,7 +62,7 @@ Add a step to Plan Review's Preflight, after the Operations verification and the
 Extend `tests/openspec-archive-rehearsal.test.mjs`, reusing its `fixture`, `snapshot` and `modified` helpers:
 
 - A MODIFIED delta that keeps both `canary` scenarios but makes the requirement text longer than 500 characters. The test first asserts that `openspec validate canary-change --strict` passes in the fixture (through the pinned runtime), so the fixture really reproduces the asymmetry. Then it expects `specs-invalid`, `paths` equal to `['openspec/specs/canary/spec.md']`, an issue with `path` `requirements[0]`, and an unchanged real repository.
-- The existing clean-change test keeps covering `passed`. It now also passes through the strict validation.
+- The existing clean-change test keeps covering `passed`. The fixture's accepted `canary` Purpose (`Canary purpose.`) is shorter than the 50 characters that strict validation requires, so lengthen that one string in `accepted` to at least 50 characters. Without it, the clean-change and merge-conflict tests would return `specs-invalid`. No other existing test changes.
 
 ## Risks / Trade-offs
 
