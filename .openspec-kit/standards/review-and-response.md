@@ -284,7 +284,7 @@ external choice under the profile standard. Local always starts exactly one fres
 contained Paseo `pi-reviewer` session through the session-handoff helper; external
 returns the External Advisory packet. The owner chooses the route and, locally,
 the pair, not a mechanism. Native Codex has no local reviewer route. Missing or
-mismatched profile/probe/bridge, unavailable pair, dispatch/wait/collection failure,
+mismatched profile/bridge, unavailable pair, dispatch/wait/collection failure,
 invalid output, cleanup failure or repository post-check failure admits no partial
 result and returns the external-reviewer handoff. Ask before any required push.
 

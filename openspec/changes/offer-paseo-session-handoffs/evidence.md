@@ -682,3 +682,11 @@ recorded from the run's stdout because `windows_get` refused the destination
 (`DESTINATION_NOT_ADMITTED`). `windows_cleanup`: clean. Together with the
 `work-laptop` check (`evidence/work-laptop-pi-print-check-1.2.0.json`), both
 hosts pass.
+
+## Execute correction — stale probe wording
+
+`.openspec-kit/standards/review-and-response.md` still listed "probe" among
+local-review refusal reasons; the 4.3.5 search had used other wording. The
+reason is removed to match option B, with no change of meaning. A
+case-insensitive search for `probe` across the kit standards and `osgk-*`
+skills finds no other reviewer-probe reference.
