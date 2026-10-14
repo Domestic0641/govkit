@@ -194,19 +194,17 @@ Paseo entry behavior only through that shared procedure.
    responsibilities, operating burden, or maintenance—or no longer clearly
    serves the approved outcome—stop the affected work and return through Plan
    Review Stage 2 -> Change Update -> Plan Review.
-4. When an attempt fails, recover under the shared [proportionate recovery
-   rule](../../../.openspec-kit/standards/workflow-rules.md#recover-proportionately):
-   correct when the result is unchanged, give each retry a new reason, and
-   escalate when correction stops working or a retry budget is spent. When a
-   correction does not move the problem forward, or you are unsure of the
-   diagnosis, reassess before another attempt. State the required result, what
-   the attempts established, and the simplest faithful in-scope alternative.
+4. When an attempt fails, apply the [recovery
+   standard](../../../.openspec-kit/standards/recovery.md). When a correction
+   does not move the problem forward, or you are unsure of the diagnosis,
+   reassess before another attempt. State the required result, what the
+   attempts established, and the simplest faithful in-scope alternative.
    Replacing a brittle test or fixture method is fine when the replacement
    proves the same obligation; record it in `evidence.md`. Keep valid earlier
-   evidence and rerun only affected proof. Escalate an exact decision and
-   continue independent work. This is not independent review and launches no
-   other agent. For proof work, also apply the testing standard's
-   parent-relative reset.
+   evidence and rerun only affected proof. If no in-scope path remains,
+   escalate that exact decision and continue independent work. This is not
+   independent review and launches no other agent. For proof work, also apply
+   the testing standard's parent-relative reset.
 5. Use CLI-reported tracked tasks and progress, including every nested
    checkbox, rather than parsing a familiar top-level task file. Preserve
    schema-reported artifact and nested capability paths plus action context.

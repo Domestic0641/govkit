@@ -425,10 +425,7 @@ with these exact values:
    existing confirmation and Plan Review route for any possible meaning change.
    Apply the canonical [evidence-method selection and conditional Proof Method
    Gate](../../../.openspec-kit/standards/testing-and-evidence.md#select-the-least-elaborate-faithful-method)
-   when planning material proof machinery. Write recovery terms for live,
-   effectful or long-running runs under the shared [proportionate recovery
-   rule](../../../.openspec-kit/standards/workflow-rules.md#recover-proportionately),
-   freezing only what each run holds fixed. Only when that gate selects a
+   when planning material proof machinery. Only when that gate selects a
    controlled scored experiment, link to and apply the shared
    [experiment-readiness method](../../../.openspec-kit/standards/testing-and-evidence.md#prepare-a-worthwhile-experiment).
    Record only Initiate's local planning trigger and consequence; link instead

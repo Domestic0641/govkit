@@ -1,46 +1,67 @@
 # Evidence: allow-proof-neutral-setup-repairs
 
-Execution base: `22ae3957`. Diagnostics before the first mutation: `validate allow-proof-neutral-setup-repairs --strict` valid.
+## Remediation delivery (after Change Review round 1 and Plan Review rounds 3–4)
 
-## Tasks 1.1, 1.2, 2.1: design edits applied
+The first delivery at `32ebedf2` is superseded. This delivery restored the six previously edited files to the base `55f36e6d` and applied the stable design diffs from `4df690c2`. `git diff --stat 55f36e6d 22ae3957 -- .openspec-kit .agents docs` is empty, so restoring the base reverted no planning-time change.
 
-- **Claim:** W1, T1, P1, X1, I1 and R1 are applied exactly as designed, and nothing else changed.
-- **Observation:** each design diff block was extracted from `design.md` and applied with `git apply --recount`. For each file, the `+`/`-` lines of `git diff -U0` equal those of its design block (six of six match). `git status --short` lists only the six target files.
-- **Absent phrases:** `grep` for "the one repair", "not the exact repair paired" and "never numeric quotas" in `.openspec-kit/standards/` finds none.
-- **Limitation:** the byte-for-byte comparison covers changed lines only. Unchanged context was matched by `git apply`.
+### Automated Evidence 1: Edits match the approved diffs (tasks 1.1–2.1)
 
-## Task 3.1: validation
+- All eight design diff blocks (W1, N1, T1, P1, X1, R1, both D1) were extracted from `design.md` and applied together with `git apply --recount` to the base content. The command reported no errors.
+- Each resulting file was compared with `cmp` against the Change Update drafts, and all eight matched byte for byte.
+- `git diff --quiet 55f36e6d -- .agents/skills/osgk-change-initiate/SKILL.md` succeeded: the Initiate skill has no diff.
+- No other files changed outside the change directory.
+- `effectful`, "the one repair", "not the exact repair paired" and "never numeric quotas" no longer appear in `.openspec-kit/standards` or the `osgk-*` skills.
 
-- `./osgk runtime exec -- validate allow-proof-neutral-setup-repairs --strict`: "Change 'allow-proof-neutral-setup-repairs' is valid".
-- `./osgk runtime exec -- validate --specs --strict`: "Totals: 23 passed, 0 failed (23 items)".
-- `git diff --check`: clean.
-- **Links:** new anchor `#recover-proportionately` (`workflow-rules.md:94`) resolves from `workflow-rules.md`, `testing-and-evidence.md`, `planning-and-exploration.md` and the three skills. Existing inbound anchors `#reset-proof-work-when-it-stops-advancing-the-parent-decision` (`testing-and-evidence.md:57`; linked from `research-and-decisions.md`, Execute and Change Review) and `#5-recover-only-within-approved-limits` (`testing-and-evidence.md:331`; linked from Plan Review) still resolve.
-- **Limitation:** link resolution was checked by heading and `grep`, not by a link-checker tool.
+### Automated Evidence 2: Validation, links and whitespace (task 3.1)
 
-## Task 3.2: case check (reasoned read-through, not an executed automated test)
+- `./osgk runtime exec -- validate allow-proof-neutral-setup-repairs --strict`: `Change 'allow-proof-neutral-setup-repairs' is valid`.
+- `./osgk runtime exec -- validate --specs --strict`: `Totals: 23 passed, 0 failed (23 items)`.
+- `git diff --cached --check`: clean.
+- New links resolved by a script that checks the target file and heading anchor:
+  - workflow-rules → `recovery.md`;
+  - recovery → `workflow-rules.md#recover-proportionately`;
+  - recovery → `testing-and-evidence.md#5-recover-only-within-approved-limits`;
+  - planning → `recovery.md#plan-recovery-permissively`;
+  - Plan Review → `recovery.md#plan-recovery-permissively`;
+  - Execute → `recovery.md`;
+  - kit README and `docs/README.md` → `recovery.md`.
+- Existing inbound anchors are unchanged:
+  - `#reset-proof-work-when-it-stops-advancing-the-parent-decision` (`testing-and-evidence.md:57`), from `research-and-decisions.md:174`, Execute line 261 and Change Review line 255;
+  - `#5-recover-only-within-approved-limits` (`testing-and-evidence.md:331`), from Plan Review line 285 and `recovery.md:7`.
 
-- **Actor:** the presiding Execute agent.
-- **Passages read:** the delivered "Recover proportionately" section of `workflow-rules.md`; T1 reset and §5 in `testing-and-evidence.md`; P1; Execute envelope and step 4; Initiate step on proof planning; Plan Review recovery check.
-- **Assumptions:** the cases are as stated in the design case-check table; "already authorized" means covered by the owner's existing grant or the plan's local-delivery scope.
+### Automated Evidence 3: Static read-through (task 3.2)
 
-| Case | Classification | Reasoning from the delivered text |
+**Actor:** the executing agent (Claude), in the same context that wrote the plan corrections. **Kind:** reasoned static read-through, not an executed automated test. **Passages read:** `recovery.md`, the `workflow-rules.md` summary, testing reset and §5, planning effects paragraph, Execute step 4 and envelope, Plan Review recovery check, all six deltas.
+
+**Summary against the full standard.** Every condition in the summary appears in `recovery.md`: known cause, existing scope and permissions, unchanged result and fixed items, a new reason, a conditional fast check, the two stops ("after a correction aimed at it" and "two consecutive corrections…at the same point"), and a default allowance of 2 for costly runs. The summary adds nothing the standard lacks and drops no condition from the stops or the fast check. It omits detail (cumulative limits, escalation report) and links to the standard for it.
+
+| Case | Deciding passages | Result |
 | --- | --- | --- |
-| Non-canonical `origin` metadata rejected | Correct, record, keep failed run | Cause known; metadata is not the proof subject; "Correct when the result is unchanged" allows it when the effect is already authorized. |
-| Fixture lacks `.openspec.yaml` | Correct, repeat affected checks | Same section: setup the work does not test is correctable when boundaries are preserved. |
-| Unseeded staging database | Correct only inside the effect envelope; otherwise escalate | Section requires effects already authorized; "Escalate anything else" covers needs beyond approval. |
-| Prompt reworded or code under test edited in a fixed-subject run | Escalate | A fixed subject must not change to improve a result; "Escalate anything else" lists it. |
-| Ordinary authorized implementation fix | Fix and continue | The section permits fixing implementation, tests or fixtures during implementation; the freeze applies only to a run that deliberately holds a subject fixed. Execute step 4 and its Apply-pause classification agree. |
-| Retry after an unwelcome valid result | Escalate | "Responds to an unwelcome result rather than a cause" and "unknown cause" are escalation triggers. |
-| Same failure returns after the first correction | Escalate even with allowance left | "Stop when correction stops working"; the numeric allowance never postpones an earlier stop. |
-| 40-minute run fails on a dry-run-reproducible error | Fix, confirm by dry run, then repeat | "Prefer fast loops" requires the faster faithful check first, inside the time limit. |
-| Original attempt plus successors 1, 2, and a requested 3 | Successor 3 stops | Default allowance is 2 additional attempts per sequence; a new identity does not reset it. Wall-clock is likewise cumulative from the stated starting point. Only a justified, owner-approved higher allowance changes this. |
-| Known cause, no smaller faithful check | Record why; one already-authorized bounded confirmation run | The "no smaller check" paragraph; no mandatory apparatus and no speculative reruns. |
-| Setup passes, later stage fails before a decision-bearing action | Recovery progress; reset judges proof value separately | "A failure that moves further is recovery progress"; T1 says it need not yet be decision-bearing evidence, and the reset still assesses whether proof work pays. |
-| Long-running local-only build or analysis | Plan names allowance and time limit; Plan Review challenges missing terms | The allowance section covers long-running runs; P1, I1 and R1 apply the same terms to planning and review. |
+| 1. Source guard rejects non-canonical `origin` metadata | recovery "Correct when the result is unchanged": setup the work does not test is correctable only with authorized effects | Correct if the metadata change is authorized; recheck, record, keep the failed run |
+| 2. Fixture lacks `.openspec.yaml` | Same; "During implementation, this permits fixing … tests or fixtures" | Correct, repeat affected checks |
+| 3. Live test hits unseeded staging database | Same, plus "Escalate anything else": "needs effects beyond current approval" | Correct only if seeding is inside the envelope; otherwise escalate |
+| 4. Rewording the prompt or editing code under test in a run that holds it fixed | "During a run that deliberately holds a subject or condition fixed, preserve those fixed items" | Escalate |
+| 4b. Ordinary authorized implementation fix | "During implementation, this permits fixing implementation"; `governed-work` scenario | Fix and continue |
+| 5. Retry after an unwelcome valid result | "responds to an unwelcome result rather than a cause" | Escalate |
+| 6. Same failure returns after the correction aimed at it | "Stop when correction stops working"; "A numeric allowance never postpones an earlier stop" | Escalate even with allowance left |
+| 7. 40-minute live run fails on a config error a dry run reproduces | "Prefer fast loops": a faster check that can exercise the correction confirms it first | Fix, confirm with the dry run, then rerun within the time limit |
+| Successor 3 after successors 1 and 2 | "A new run or generation identity does not reset the allowance" | Stops without a justified, owner-approved higher allowance |
+| Known-cause failure with no smaller faithful check | "If no smaller check can faithfully confirm…use only an already-authorized bounded run" | Record why; one authorized bounded confirmation |
+| Setup passes, later step fails | "A failure that moves further…is recovery progress"; testing reset judges decision value separately | Recovery progress |
+| Long-running local-only run | Planning "take a long time"; Plan Review check | Plan names allowance and time limit; Plan Review challenges missing terms |
+| Authorized known-cause successor without advance pairing | T1 §5 "needs no advance pairing"; `change-review` scenario "A known-cause repair needs no advance pairing" | Change Review does not reject it |
+| Successor using a repair outside the reviewed recovery terms | `change-review` scenario "A successor exceeded its recovery envelope" | Rejected; comparison and acceptance blocked |
 
-- **Consumer consistency:** Execute step 4, Initiate, Plan Review, P1 and T1 each link to the shared rule and add only local detail. None states its own allowance, stop or approval rule, so none contradicts it. The retained Execute reassessment text (restate result, replace brittle methods, launch no other agent) adds no competing budget.
-- **Limitations:** this is one reader's reasoning over the delivered text. It does not exercise agent behavior and shows only that the text is internally consistent for these cases.
+**Canonical-spec search.** Searching `openspec/specs` for `undeclared failure`, `undeclared repair`, `failure-and-repair pair`, `the one repair` and `exact repair paired` found hits only in these requirements:
+- `plan-review` "Finite recovery plans…";
+- `experiment-readiness` "Every repair creates a new checked generation";
+- `change-initiation` "Finite recovery envelopes…";
+- both `change-review` requirements.
 
-## Same-context rewrite
+Every one of these is modified by a delta in this change, and the delta files contain none of the searched wording. The `change-execution` "declared repair" scenarios describe a matched envelope and stay compatible.
 
-The six standard and skill edits are the reviewed design diffs applied byte for byte, so no wording was authored or revised in execution. `evidence.md` is a record, not a durable writing target.
+**Assumptions and limits.** The classification relies on the agent's reading of the text. The keyword search may miss conflicts phrased in other words. Human Acceptance 1 belongs to the owner and was not judged.
+
+## Superseded first delivery
+
+The first delivery (`32ebedf2`, evidence recorded there) applied the earlier design. Change Review round 1 found plan defects (see `change-review.md`), so that delivery is not the evidence for acceptance.

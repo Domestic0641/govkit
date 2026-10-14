@@ -66,6 +66,7 @@ For a deeper understanding of how OSGK works:
 - [Generated action-family views](docs/action-families/README.md) — inspect current action sources and rendered instructions.
 - [Frame Decision Rules](templates/agents-block.md#frame-decision-rules) — maintained mode, frame and authorized-entry definitions; root AGENTS.md carries the effective copy.
 - [Shared workflow rules](standards/workflow-rules.md) — admission, permission, communication and control return.
+- [Recovery](standards/recovery.md) — correct, retry and escalate when an attempt fails.
 - [External Advisory](standards/external-advisory.md) — obtain independent review and planning assistance while retaining local governance authority.
 - [Documentation management](docs/documentation-management.md) — understand documentation ownership and correction.
 

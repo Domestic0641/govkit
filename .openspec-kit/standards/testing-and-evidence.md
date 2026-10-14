@@ -68,11 +68,11 @@ Identify the unresolved parent decision, evidence actually gained, whether the
 next correction directly approaches the decision-bearing action, whether a
 cheaper direct, sequential, diagnostic, or integration observation is now more
 faithful, and whether to continue, simplify, stop, split, or seek explicit
-promotion. Retries and escalation follow the shared [proportionate recovery
-rule](workflow-rules.md#recover-proportionately). Moving past a setup failure
-can be recovery progress without yet producing decision-bearing evidence. This
-reset separately assesses whether cumulative proof work still advances the
-parent decision. Sunk effort supplies no authority to continue.
+promotion. Retries and escalation follow the [recovery standard](recovery.md).
+Moving past a setup failure can be recovery progress without yet producing
+decision-bearing evidence. This reset separately assesses whether cumulative
+proof work still advances the parent decision. Sunk effort supplies no authority
+to continue.
 
 Reuse broader evidence while its code basis, assumptions, and covered claims
 remain unchanged. Rerun it only for a named affected shared risk or an
@@ -330,13 +330,12 @@ came from.
 
 ### 5. Recover only within approved limits
 
-Experiment recovery follows the shared [proportionate recovery
-rule](workflow-rules.md#recover-proportionately), including its default retry
-budget, its stops and its escalation report. This section adds the integrity
-rules a scored comparison needs. Apply them to every path that can try again
-after failure or invalidity, whatever the plan calls it: repair, correction,
-rerun, replacement, continuation, redrive, or successor. A plan may instead
-make a failure terminal and allow no recovery.
+Experiment recovery follows the [recovery standard](recovery.md), including
+its default retry budget, its stops and its escalation report. This section
+adds the integrity rules a scored comparison needs. Apply them to every path
+that can try again after failure or invalidity, whatever the plan calls it:
+repair, correction, rerun, replacement, continuation, redrive, or successor. A
+plan may instead make a failure terminal and allow no recovery.
 
 Never repair or reinterpret a scored generation in place. A repair found
 before scoring creates a new setup identity and repeats every affected check.
