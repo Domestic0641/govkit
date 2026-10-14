@@ -1,0 +1,75 @@
+# Execution findings and plan response
+
+## H10 — contained reviewer lacks Claude bridge models
+
+### Source and assessment
+
+Automatic transfer from Change Execute to Plan Review Stage 2 against reviewed
+plan `955f32b2`. This is execution-discovered plan input, not an independent
+Stage 1 review. Coverage is bounded to task 1.1, H10 and their model-support
+claims. No reviewer was dispatched. See evidence.md for commands and results.
+
+The installed reviewer profile exposes 11 models versus ordinary Pi's 25;
+Claude bridge models disappear with `--no-extensions`. GPT-6.1 Sol remains
+available. The bridge is an extension that registers its provider. Matching
+the fixed profile therefore does not satisfy the task's same-model inventory
+and Claude pass condition. Confidence is high for this host; this observation
+does not establish behavior on other hosts or prove containment.
+
+### Disposition
+
+**Pending owner decision; response class: plan correction.** H10 is blocking
+now because omitting it would weaken approved proof and local Claude support.
+Execution cannot silently narrow that obligation or enable an extension.
+
+Recommended correction: keep the read-only/no-extension profile unchanged;
+validate the exact selected pair against the actual `pi-reviewer` inventory,
+rather than require equality with ordinary Pi. Document that extension-supplied
+models, including this host's Claude bridge, are unavailable locally and use
+the external-reviewer route. Continue with owner-selected GPT-6.1 Sol for the
+approved execution probes. For a later isolated review, require an explicit
+owner-selected reasoning level rather than infer one from the provider default.
+
+Affected realization: proposal model-support claims; design Goals, H10 and
+model/profile guidance; task 1.1 pass condition; task 4.3.2 reviewer guidance;
+any delta scenario that promises extension-supplied local model availability.
+Change Update must inspect and reconcile those exact surfaces before review.
+No implementation, accepted spec, roadmap, host permission, launch cap or
+containment flag changes are proposed. Human Acceptance's Claude example must
+be replaced with an actually available selected model; its local-review and
+post-check obligations remain. Earlier base/runtime/placement evidence stays
+valid; H10 remains failed under the current plan, and H9 remains unobserved.
+
+Minimum sufficiency: the baseline remains a contained local reviewer plus the
+external fallback. Removing the unsupported model-equality obligation requires
+no new provider loader, extension exception or containment apparatus. Retaining
+local Claude support instead would need a separately reviewed containment
+design; it is not an execution repair. Roadmap relationship is unchanged.
+
+### Requested sequence and execution consequence
+
+Ask the owner to approve this exact support narrowing, Change Update, bounded
+Plan Review, and resumption of the already-authorized Execute work after a
+stable result. Do not edit protected plan meaning before that approval.
+The 31 remaining task labels are 1.1–1.3, 2.1–2.2, 3.1–3.4 (including
+3.4.1–3.4.5), 4.1–4.3 (including 4.3.1–4.3.4), 5.1 (including
+5.1.1–5.1.5), 5.2–5.4 and 6.1. Independent implementation is not resumed
+while this review owns the unresolved protected-plan decision. No delivery or
+acceptance is claimed.
+
+### Checkpoint decision
+
+Entry: automatic Execute plan-input transfer. Source mutation owner: Execute;
+prefix/message: `execute: record base check and reviewer inventory blocker`.
+No working commit yet exists for this run. The reviewed `955f32b2` remains
+unchanged and reachable. Select the first mutation-prefixed working commit,
+including only tasks.md, evidence.md and this qualified incoming review record.
+Durability is needed to recover the stopped run and its owner decision.
+No push or amendment. Settings effects are host-local, not Git content.
+
+### Writing reconciliation
+
+Rewrote the assessment and correction request around the observed conflict,
+owner choice and next route. Preserved the support reduction, containment,
+authority, evidence limitations, task state and checkpoint scope. No protected
+plan text was changed.

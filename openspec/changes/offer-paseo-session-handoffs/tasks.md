@@ -5,7 +5,7 @@ Execution rules for every task:
 
 ## 0. Plan base is current
 
-- [ ] 0.1 Confirm the plan base is still current.
+- [x] 0.1 Confirm the plan base is still current.
   - Deliverable: confirmation that no accepted requirement targeted by the twelve delta capabilities (`governed-work`, `change-initiation`, `governed-review`, `plan-review`, `change-review`, `change-execution`, `change-completion`, `change-update`, `openspec-runtime-integration`, `release-readiness`, `distribution-boundary`, `roadmap-development`) changed on `main` since `a7e9eb33`, the base merged at `7f755e54` and reviewed in Plan Review Round 5. That base already contains `make-governed-execution-incremental` (execution runs under its Execute skill), the archive rehearsal and the recovery standard. When later tasks edit files `main` changed, keep `main`'s text: the `openspec-archive-rehearsal` row in `docs/testing.md` and its inventory entry, the incremental-Execute text in `osgk-change-execute/SKILL.md`, the archive-rehearsal text in `osgk-change-complete/SKILL.md`, and `qualifiedKernel` reading `.openspec-kit/templates/agents-block.md` in `index.ts`.
   - Verification: `git diff a7e9eb33 origin/main -- openspec/specs/<those capabilities>`; `git log --oneline a7e9eb33..origin/main`; `openspec validate offer-paseo-session-handoffs --strict`.
   - Expected result: no diff to a targeted requirement and validation passes. If a targeted requirement changed, stop: the plan returns through Change Update and Plan Review.
