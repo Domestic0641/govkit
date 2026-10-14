@@ -223,3 +223,11 @@ The owner accepted the delivered change ("approve and complete") after the CR-7 
 ## Completion guard result — stopped before mutation
 
 Change Complete preflight, strict validation and task status passed at `a3ef912f`. Policy `balanced`; GitHub route `direct-eligible`. Target `origin/main` (`f823d683`) has advanced past merge base `f9dbd7af`. A trial `git merge-tree` of `origin/main` with this branch conflicts in the generated `.openspec-kit/docs/generated/governance-actions.html`. The other overlapping files (`osgk-change-complete` and `osgk-change-initiate` skills, `docs/testing.md`) merge without conflict. Completion does not resolve conflicts, so no archive, spec sync, merge, push or cleanup occurred.
+
+## Base update and bounded Change Review recheck
+
+Owner approved Execute incorporating `origin/main` (`f823d683`), a bounded review recheck and then completion. Merge `dd9306b9` (parents `10aad9f4`, `f823d683`). The one conflict, generated `.openspec-kit/docs/generated/governance-actions.html`, was resolved by regenerating with `generate-agent-action-catalog.mjs`. The output is byte-identical to this branch's version, and `--check` passes. Root `AGENTS.md` is unchanged.
+
+Results on the merged tree: `node --test tests/*.test.mjs` 300 tests, 298 pass, 0 fail, 2 skipped. `validate --all --strict` 24/24 passed. `git diff --check` clean.
+
+**Recheck:** `main`'s edits to the auto-merged overlap files (`osgk-change-complete` and `osgk-change-initiate` skills, `docs/testing.md`) are additive: the archive rehearsal step, task-structure link and test-suite row. They leave this change's passages intact, and the render and parity assertions pass. Accepted delivery meaning and Human Acceptance are unchanged. The merge checkpoint is the new accepted checkpoint **A**.
