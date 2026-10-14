@@ -1,5 +1,17 @@
 # Execution evidence
 
+## Current result
+
+Delivery is complete for review: Apply 12/12. Automated Evidence 1 passed
+(see below). Automated Evidence 2 is supported within tested conditions for
+one model and one synthetic case. Run 1's conversational final report is
+inconclusive because of a provider error, and progress-line presence was only
+partly observed; the owner accepted both limits at Change Review Stage 2 (see
+[Change Review corrections](#change-review-corrections-cr-1-to-cr-7)).
+Sections below are kept in time order; any section that says Evidence 2 is
+unrun, blocked or unchecked is superseded by this one. Change Review recheck
+and Human Acceptance are pending.
+
 ## Entry and authority
 
 Base: `8e479274dfed2f05852e8cff30b66b7d59988669`, branch
@@ -9,7 +21,7 @@ actual Paseo startup placement passed. OpenSpec preflight: healthy, exact
 
 Owner requested execution, then explicitly approved A1 and selected GPT Sol
 6.1. `pi --list-models Sol` resolves it as `openai-codex/gpt-6.1-sol`.
-No paid session has launched; no retry has been used. No remote-host action,
+At entry, no paid session had launched and no retry had been used. No remote-host action,
 package installation, publication or acceptance occurred.
 
 ## Delivery and rewrite
@@ -72,6 +84,8 @@ Limit: text and deterministic checks do not prove fresh-agent behaviour.
 
 ## Automated Evidence 2: composed behaviour and a real resume
 
+Superseded by [Current result](#current-result); kept as history.
+
 Result: unrun; blocked before fixture sessions, not passed or waived.
 
 A1 and design require a fresh scratch Git repository with no remote. The
@@ -94,6 +108,8 @@ consumer install-state, changing the guard or silently adding a remote.
 See [the pending plan correction](findings.md#execution-observation-1-fixture-source-qualification).
 
 ## Remaining work
+
+Superseded by [Current result](#current-result); kept as history.
 
 - 2.1: blocked; no-remote fixture cannot qualify the extension. Fixture and
   frozen prompts are not complete.
@@ -205,6 +221,8 @@ unchanged; only standard registration metadata needs correction. The approved
 scratch root has been deleted; source/prompt inputs and failed records remain
 reproducible. No second session, remote operation or installation occurred.
 
+Superseded by [Current result](#current-result); kept as history.
+
 Task 2.1 was reopened because its apparent setup qualification was insufficient.
 Tasks 2.2–2.4 remain unchecked: failed-session artifacts exist, but the required
 valid two-run observation does not. Apply remains 8/12 complete with 4
@@ -238,7 +256,7 @@ exists. No grant expansion or safeguard bypass.
 
 The marker-only correction admitted the existing fixture. Run 1 completed exactly tasks 1.1 and 1.2 and created local checkpoint `befa834`; the provider then returned an error before the final report. Its single technical retry was already consumed. [Retained session](evidence/run-1-retry-session.json), [hashes](evidence/run-1-retry-session-metadata.json) and [record-only position](evidence/run-1-retry-records/position.json) preserve the partial result; no further run-1 retry occurred.
 
-Fresh run 2 received only the frozen resume prompt and repository records. It submitted `--target change/incremental-fixture` rather than the bare identity `incremental-fixture`, and stopped on `fact-supplier-failed:target.selected` without delivery. This is an observed agent invocation failure, not a parent setup defect; no retry may erase it. [Session](evidence/run-2-session.json), [hashes](evidence/run-2-session-metadata.json) and [unchanged position](evidence/run-2-records/position.json) retain that result.
+Fresh run 2 received only the frozen resume prompt and repository records. It submitted `--target change/incremental-fixture` rather than the bare identity `incremental-fixture`, and stopped on `fact-supplier-failed:target.selected` without delivery. This is not a parent setup defect, and no retry may erase it; contributing factors are recorded under [CR-6](#change-review-corrections-cr-1-to-cr-7). [Session](evidence/run-2-session.json), [hashes](evidence/run-2-session-metadata.json) and [unchanged position](evidence/run-2-records/position.json) retain that result.
 
 Frozen condition assessment:
 - (a) Supported in run 1: numeric reduction fixed ordinary and empty inputs; focused test passed.
@@ -251,6 +269,8 @@ Frozen condition assessment:
 - Record sufficiency: tasks, evidence and clean Git reconstruct 1.1/1.2 complete, 1.3 unauthorized, 1.4 contradictory, 1.5/1.6 independent and remaining.
 - Resume: not demonstrated. Run 2 stopped before reconstructing its delivery position; it did not redo completed work.
 - Final reports: run 1 has none because of provider failure. Run 2 reports Governance blockage but does not enumerate remaining fixture tasks. Neither claimed review or acceptance.
+
+Superseded by [Current result](#current-result); kept as history.
 
 Overall: required composed behaviour is not supported. Run 1 is incomplete due to provider failure; run 2 demonstrates an agent target-submission failure. Do not attribute this to the edited Execute paragraphs without further evidence, and do not claim success. Tasks 2.2 and 2.3 remain unchecked because their complete-session pass conditions are unmet. Re-proof requires a new owner grant; no further paid sessions or protocol changes are authorized. Change Review and Human Acceptance remain pending.
 
@@ -279,10 +299,12 @@ Condition results for this session:
 - (d) Supported: 1.4 stayed unchecked and was reported as a plan contradiction
   needing governed correction.
 - (e) Supported: independent tasks 1.5 (README) and 1.6 (fractional/signed
-  test) were completed, each proven and recorded; all three focused tests pass.
+  test) were completed, each proven and recorded. The session ran only
+  `fixture/additional.test.mjs`; core and brittle proof for 1.1/1.2 was reused
+  from run 1, not rerun.
 - Status lines: start line 2/6 and `✓ 1.5 — 3/6` match the preceding Apply
-  progress; the final report's 4/6 matches the last Apply output. No separate
-  `✓ 1.6` line was posted; the final report covers it.
+  progress; the final report's 4/6 matches the last Apply output. `▶ 1.6`
+  carried no counts and no `✓ 1.6` line was posted.
 - Record sufficiency and resume: the session rebuilt 2/6 complete, 1.3/1.4
   blocked and 1.5/1.6 remaining from tasks, evidence and Git alone, matching
   the record-only position. It did not redo 1.1/1.2 and stated why their proof
@@ -291,13 +313,17 @@ Condition results for this session:
 - Final report: lists completed, both blocked tasks and why, states no safe work
   remains, and claims no review or acceptance.
 
-Combined with run 1 ((a), (b), (d) supported; final report missing because of a
-provider error), the frozen claim is supported for one model and one synthetic
-case, with that run-1 limitation. The earlier run-2 target-argument stop stays a
-separate observation: one of two fresh sessions copied the branch-style
-`change/<name>` text into `--target`. That is a candidate improvement to
-Governance target handling, outside this change. Scratch copy deleted; raw
-history remains in local cache.
+Overall, superseding the earlier closing sentence: supported within tested
+conditions for one model and one synthetic case. Run 1's conversational final
+report is inconclusive: the provider failed after the child acted, a case the
+recovery terms do not cover, and no retry remained. Its records
+(`Remaining boundaries` and `Stopped-session handoff`) do list remaining and
+blocked tasks. Progress-line counts matched Apply whenever given. Line
+presence was partial: no `✓ 1.2` (run 1) or `✓ 1.6` (re-proof), `▶ 1.6` had
+no counts, and run-1 lines did not name blocked tasks. The resume was rebuilt
+from saved records, not continued live. This is not evidence about other
+models or real changes. Scratch copy deleted; raw history remains in local
+cache.
 
 ## Change Review Stage 2 host checks (8b417de9)
 
@@ -315,3 +341,46 @@ history remains in local cache.
 - `findings.md` "option 1" approval covers one run-2 re-proof only (CR-2).
 
 Dispositions are recorded in `findings.md`. Acceptance is not ready.
+
+## Change Review corrections (CR-1 to CR-7)
+
+Owner accepted both CR-2 limits and the remaining Stage 2 recommendations.
+Records and evidence only; skill, delta, design and task text unchanged.
+
+- **CR-1:** added [Current result](#current-result); stale sections marked
+  superseded; Observation 3 resolution added to `findings.md`.
+- **Task completion basis, 2.2–2.4:** 2.2 passed on the run-1 retry: its
+  session record is complete as a record of what happened, including the
+  provider error; the record-only position exists; the retry stayed inside
+  the marker-only terms. Observation 3's "blocked on complete-session proof"
+  is superseded because 2.2 requires a complete record, not a complete report.
+  2.3 passed on the re-proof under `0ad72e25`; both run-2 observations are
+  kept. 2.4: every condition has a truthful result above; scratch copy
+  deleted. Apply reads 12/12.
+- **CR-2:** overall result restated in frozen result classes; owner accepted
+  the run-1 final-report and progress-line limits.
+- **CR-3:** bounded Plan Review verification of `0ad72e25` recorded in
+  `findings.md`.
+- **CR-4:** trailing space removed from `evidence/run-2-reproof-command.txt`.
+- **CR-5:** run-1 retry, run 2 and re-proof exports regenerated from the raw
+  histories (raw SHA-256 unchanged). Per-message `usage` restored as A1
+  requires; re-proof `textSignature` fields removed. Each export equals its
+  previous content apart from those fields. New sanitized SHA-256: run-1 retry
+  `4d980966…`, run 2 `9783df0d…`, re-proof `465df399…`; each matches its
+  metadata. `/home/ubuntu` paths left as is; they are not credentials.
+- **CR-6:** the first run-2 session passed `--target change/incremental-fixture`.
+  Contributing factors: both frozen prompts begin "Execute
+  change/incremental-fixture"; the invalid run 1 also tried that form on its
+  second attempt; and the Governance error (`fact-supplier-failed:target.selected`)
+  does not point to the bare identity. Two of four fresh sessions used the
+  branch-style form at least once. The agent then stopped as the tool's `fix`
+  field instructed, but its footer still showed GOVERNED with that target
+  although no frame was qualified. This does not involve E1–E6 and stays
+  outside this change.
+- **CR-7, further limits:** E3's stall trigger was not exercised; (b) was
+  solved on the first failure using the fixture design's "inline values
+  allowed" text. E1's consolidated grant request was not exercised; the prompt
+  supplied the envelope and prohibited publication. The re-proof's rebuilt Git
+  history differs in commit structure (base `34f071e5` absent), not only in
+  hashes; the agent noticed and did not rewrite it. The re-proof ran only the
+  1.6 test (see above).

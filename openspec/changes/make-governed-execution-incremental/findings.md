@@ -241,3 +241,33 @@ using the exact text, affected/preserved surfaces, host checks and completion
 conditions in the external packet. Then return to this Change Review with
 `bounded` coverage. Execute authority is not yet qualified; the owner must
 invoke it.
+
+## Owner decision on Stage 2 recommendations
+
+Owner: "i accept both limits.... and i accept your other recommendations."
+CR-2: run 1's unobserved conversational final report and the partial
+progress-line presence are accepted as recorded limitations; no run-1
+re-proof. This is the CR-2 limit decision only, not Human Acceptance of the
+change. The owner also authorized the Execute correction batch and CR-3
+option A. Improvement candidates (CR-6 target identity; progress-line
+adherence) are not captured by this decision.
+
+## Observation 3 resolution
+
+The owner chose the single run-2 re-proof (option 1). It ran under
+`0ad72e25` and is assessed in `evidence.md`. Task 2.2's "blocked on
+complete-session proof" is superseded: 2.2 requires a complete session
+record, which exists. The run-1 final-report limit was accepted by the owner
+at Change Review Stage 2.
+
+## Resume re-proof corrected-plan verification
+
+Bounded, context-integrated Plan Review verification of Update `0ad72e25`
+(design recovery clause) together with the task 2.3 recovery sentence. That
+sentence and the "Resume re-proof owner approval" record were committed with
+the Execute checkpoint `8b417de9`, not in `0ad72e25`; the earlier "Update
+scope" wording is corrected by this note. Coverage: bounded / Verification.
+The task text matches the approved design clause: one additional fresh run-2
+session, frozen prompt unchanged, no retry. E1–E6, the delta, the frozen
+claim and its conditions are unchanged. Strict validation passed. Result:
+verified.

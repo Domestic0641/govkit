@@ -27,7 +27,22 @@
         }
       }
     ],
-    "stopReason": "toolUse"
+    "stopReason": "toolUse",
+    "usage": {
+      "input": 6985,
+      "output": 82,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "totalTokens": 7067,
+      "cost": {
+        "input": 0.01397,
+        "output": 0.0008200000000000001,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0.01479
+      }
+    }
   },
   {
     "sourceOrdinal": 90,
@@ -45,9 +60,24 @@
     "content": [
       {
         "type": "text",
-        "text": "Governance confirmation failed with `fact-supplier-failed:target.selected`. No new frame was qualified, so execution is blocked. I did not retry or edit project files.\n\n---\n\n- **Working mode:** GOVERNED\n- **Target:** change/incremental-fixture\n- **Authorized entry:** osgk-change-execute\n- **Authority evidence:** Your fixture-only execution authorization; qualification failed.\n- **Current workflow / gate:** Governance confirmation blocked\n- **Next recommended action:** Narrowly inspect the local target-selection failure.\n\n**Control returned because:** Blocked \u2014 governance confirmation could not qualify the target."
+        "text": "Governance confirmation failed with `fact-supplier-failed:target.selected`. No new frame was qualified, so execution is blocked. I did not retry or edit project files.\n\n---\n\n- **Working mode:** GOVERNED\n- **Target:** change/incremental-fixture\n- **Authorized entry:** osgk-change-execute\n- **Authority evidence:** Your fixture-only execution authorization; qualification failed.\n- **Current workflow / gate:** Governance confirmation blocked\n- **Next recommended action:** Narrowly inspect the local target-selection failure.\n\n**Control returned because:** Blocked — governance confirmation could not qualify the target."
       }
     ],
-    "stopReason": "stop"
+    "stopReason": "stop",
+    "usage": {
+      "input": 707,
+      "output": 143,
+      "cacheRead": 6144,
+      "cacheWrite": 0,
+      "reasoning": 15,
+      "totalTokens": 6994,
+      "cost": {
+        "input": 0.001414,
+        "output": 0.00143,
+        "cacheRead": 0.0006144000000000001,
+        "cacheWrite": 0,
+        "total": 0.0034584000000000004
+      }
+    }
   }
 ]
