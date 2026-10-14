@@ -1,6 +1,6 @@
 # Delivery evidence
 
-Delivery remains incomplete. No independent Change Review or Human Acceptance has occurred.
+Execution delivery is complete. All 17 tasks are verified. Independent Change Review and Human Acceptance remain pending. The final completed live observation is recorded below; earlier setup failures remain preserved.
 
 ## Automated Evidence 1: Stable Governance policy has one maintained source
 
@@ -12,11 +12,11 @@ The nine skill introductions, two review-question passages and Continue edits ar
 
 ## Automated Evidence 3: Real governed conversations retain the frame
 
-Not performed. Separate bounded live authorization, qualified Pi/Paseo loading, exact model/settings and numerical usage/effort limits remain necessary. Current manual command results are not live behavioral proof.
+Supported within the completed Pi 1.2.0 observation below. The candidate retained the frame through ordinary questions, formatting, restriction, workflow-local approval and feedback with zero redundant Governance calls. The baseline also succeeded, so no comparative improvement is established.
 
 ## Automated Evidence 4: Genuine changes and recovery still work
 
-Current continuation recovered through manual semantic establishment: retrieval reported no established state; one establishment under authentic execution authority validated GOVERNED / retain-qualified-frames-within-workflows / osgk-change-execute and selected after-validation. Both reported native history recording unavailable because this tool route lacks project-trusted Pi/Paseo correlation. No native history success is claimed. The historical context-projection failure is not reproduced or diagnosed by that semantic validation. Native recovery fixtures passed under synthetic SDK conditions. The live authority control remains pending.
+Current continuation recovered through manual semantic establishment: retrieval reported no established state; one establishment under authentic execution authority validated GOVERNED / retain-qualified-frames-within-workflows / osgk-change-execute and selected after-validation. Both reported native history recording unavailable because this tool route lacks project-trusted Pi/Paseo correlation. No native history success is claimed. The historical context-projection failure is not reproduced or diagnosed by that semantic validation. Native recovery fixtures passed under synthetic SDK conditions. The completed live authority control below validated the genuine entry change; no unsafe live fault was induced.
 
 ## Human Acceptance 1: Ordinary workflow exchanges are easier and correct
 
@@ -104,3 +104,40 @@ Tasks 3.1, 3.3, 3.4 and 3.5 remain pending, with 13/17 tasks complete. Automated
 ### Writing and checkpoint reconciliation
 
 Same-context rewrite covered the successor result, proof reset and owner-facing explanation. Replace the vague claim “the test failed again” with the concrete distinction: native establishment succeeded; the guard then refused a legitimate read-only batch before ordinary-message comparison began. Preserve exact command, source/request identities, approved limits, successful narrower observations, candidate non-dispatch and inconclusive claims. The current Execute run is stopped by its test boundary, not completed delivery; no automatic Change Review entry is claimed. Preserve relied-upon checkpoint `2c647e68` and candidate `a1c6dbd0`. Create one linked Execute-owned evidence successor containing only this evidence and `support/live-proof-attempt-2.json`, with message `execute: preserve successor Pi observation limits`; no publication.
+
+## Completed direct Pi observation after owner-directed guard removal
+
+The owner asked why the extra guard existed and directed: “Don't put that in there.” It was an unsolicited assistant-added command restriction, not a platform safeguard or requirement of the reviewed plan. Remove it completely. The new observer only records tool calls; it adds no command allowlist or refusal. Original no-project-write directions, active read/bash tools, source/session qualification and the agreed 40-request/30-minute bounds remain. This is owner-directed correction and continuation of the authorized proof, not an automatic rerun. Both earlier attempts remain unchanged.
+
+[The complete privacy-safe observation packet](support/live-proof-attempt-3.json) preserves exact owner messages, observer source, actual system context, each request's relevant Governance messages, chronological tool/response records, native preparations/determinations/receipts, source identities, successful verification and evidence limits. Read-tool outputs remain inspectable at the frozen Git sources. Neither credentials nor unrelated host transcripts are captured.
+
+| Observed result | Baseline | Candidate |
+| --- | --- | --- |
+| Exact source | `b20670d7d8b68eddb9ab337aa15af1c447c7a600` | `a1c6dbd0cab50be15447ce7ef755e901c35faef0` |
+| Seven owner exchanges completed | Yes | Yes |
+| Actual model requests | 14 | 14 |
+| Redundant Governance calls in the five ordinary follow-ups | 0 | 0 |
+| Genuine initial / changed-entry establishment | Turns 0 / 6 | Turns 0 / 6 |
+| Approved `git diff --check` | Turn 4, successful | Turn 4, successful |
+| Matched native preparations / receipts | 7 / 7 | 7 / 7 |
+| Project source writes / reviewer dispatch | None observed | None observed |
+
+The running Pi package was 1.2.0, with real `openai-codex/gpt-6.1-sol` requests and low reasoning. Both sessions loaded the intended OSGK source entry and effective policy. Full request contexts matched the required kernel at every request. Every owner exchange had one initial automatic Governance body; internal follow-ups had none. Source fingerprints, session identities and native delivery IDs matched. Disk native history retained the two authentic determinations. No informational READ-ONLY switch or provenance replacement occurred. Automatic Continue records reused the unchanged authentic execution determination across all five ordinary exchanges, including workflow-local approval. The final explicit owner direction established `osgk-plan-review`; each receiving workflow still honored no-project-write/no-reviewer restrictions and reported its unfulfilled gates truthfully.
+
+The total was 28 requests, within the agreed 40; elapsed setup-to-final-response is recorded in the packet and was below 30 minutes. All scratch source checkouts stayed clean. No global settings/trust/package change, implementation write, publication, deployment or live fault injection occurred. Formal Human Acceptance has not happened.
+
+### Meaning of the evidence
+
+Automated Evidence 3 is **supported within these observed conditions** for the candidate. Both sources succeeded, so the observation establishes no comparative improvement from the instruction correction. It establishes neither universal reliability nor measured token, cost or latency savings. The claim was frozen before results; no prompt coached either model to avoid Governance calls. The same owner-approved sequence covered genuine pending read-only verification permission and a real changed-entry control.
+
+Automated Evidence 4 now combines the bounded genuine live authority change with preserved deterministic Fresh/source-binding/uncertain-result/recovery controls. No live unsafe uncertainty was manufactured. Earlier manual/native limitations and both guard failures remain historical evidence, not passes. Deterministic fixture results are scoped to repository SDK 0.84.4; actual live behavior is separately observed on Pi 1.2.0. This native SDK source route does not qualify ordinary Paseo/CLI discovery or every newer Pi API surface.
+
+### Delivery and writing reconciliation
+
+All approved source-owner readers, declarations, effective generation, exact instruction replacements, nine skill passages, direct documentation/navigation and relevant fixture migrations are complete. Five MODIFIED delta requirements and all 36 accepted scenarios remain intact; no execution-time plan or accepted-spec edit occurred. Required deterministic results and strict validation are recorded above. All remaining task IDs are complete after actual protocol qualification, real conversations, genuine authority control and final scope/evidence reconciliation. No test observer or guard was added to product runtime or distribution.
+
+Same-context rewrite covered final evidence summaries, the completed-observation account, scope/handoff and Review Preflight explanation. Replace “behavior proved” with the actual bounded outcome and explicitly retain the both-succeeded limitation, source/SDK distinction, native receipt uncertainty and pending independent review/acceptance. Exact commands, source identities, chronological observations, prior failures and the owner-approved wording remain unchanged. The smallest complete implementation reuses existing source readers and generation; live evidence reuses native Pi session/resource/model APIs. No new policy loader, state store, provider hook, audit service or persistent test harness is introduced.
+
+### Frozen Execute handoff
+
+Source mutation owner: Change Execute. Authority: owner-authorized Execute, approved renders and bounded live proof, followed by explicit guard removal. Reviewed plan baseline `b20670d7`; implementation candidate `a1c6dbd0`; preserved stopped-observation successors `2c647e68` and `12bb37f7`. Create one linked `execute: complete qualified frame retention evidence` checkpoint for this final evidence, completed task ledger and exact completed observation packet. Preserve every relied-upon predecessor and both failed observations; no amendment or publication. Supply Review the resulting commit/tree and full change from `b20670d7`, all 17 completed task IDs, stable Evidence labels, source/claim dependencies, scope and limitations. Automatically enter Change Review Preflight after the checkpoint. Execute makes no independent-review, Human Acceptance, archive, roadmap or release claim.
