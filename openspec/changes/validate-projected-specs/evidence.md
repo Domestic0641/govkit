@@ -34,3 +34,16 @@ Pending (Change Review).
 - **CR1-1 (accepted, implementation-only):** Plan Review Preflight step 2 cited a default-branch ref that "step 1 qualifies", but step 1 doesn't qualify one, and it hard-coded "(here `main`)" in a distributed skill. The first sentence was replaced with the advisor's wording: the default-branch ref is qualified through Operations alongside step 1's trusted base. Corrected under the existing execution authority. Plan and specs are unchanged.
 - **Re-run after correction:** `tests/openspec-archive-rehearsal.test.mjs` 6/6 pass (Automated Evidence 1). The rehearsal against `main` returned `passed` (Automated Evidence 3). Strict change validation and `git diff --check` are clean. Automated Evidence 2 is reused, because no code changed.
 - **Bounded re-review:** only the one sentence changed. It now names no project-specific branch and cites a ref that Preflight qualifies. No new defect. Delivery is stable, and Human Acceptance 1 is pending.
+
+## Supplementary evidence: replay of the real incident (owner-approved, 2026-10-14)
+
+- **Claim:** the delivered helper would have stopped `allow-proof-neutral-setup-repairs` before its real archive.
+- **Method:** a temporary detached worktree at each historical commit ran this branch's helper (`6cd8557e`) with `--change allow-proof-neutral-setup-repairs --target-ref HEAD`. Each worktree was removed afterwards, and the repository is unchanged.
+- **Before the fix, `c181db25` (Human Acceptance recorded, before `44faf752` shortened the deltas):** exit 1, `specs-invalid`, summary 23 items, 20 passed, 3 failed: the same counts as the original incident. The failing specs and requirements were:
+  - `change-execution`: `requirements[65]` and `requirements[66]`;
+  - `change-initiation`: `requirements[68]` and `requirements[129]`;
+  - `plan-review`: `requirements[72]`.
+
+  These are the five over-length requirements that `44faf752` later shortened. All five issues are `WARNING`s.
+- **After the fix, `43136855` (the final pre-archive checkpoint):** exit 0, `passed`.
+- **Limitation:** `--target-ref HEAD` isolates the validation result, so the historical merge with `main` was not exercised. The merge check is unchanged by this change.
