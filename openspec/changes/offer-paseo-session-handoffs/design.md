@@ -151,7 +151,7 @@ A request for independent review that doesn't ask for a session is not a launch
 request. Launches use the Paseo `pi` provider unless the owner names another;
 the owner may name a model and reasoning level from Pi's model list. Without a
 named pair, a lifecycle launch uses Pi's configured default and records the
-pair as unspecified. Review always asks, under the `stage-1-reviewer` rules.
+pair as unspecified. Review always asks, under the `stage-1-reviewer` rules. When asking, the agent may recommend one pair with a short reason based on the task's cognitive demand; only the owner's selection is used.
 
 ### Authority is the recorded approval for one handoff
 

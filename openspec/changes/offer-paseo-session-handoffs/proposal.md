@@ -27,7 +27,8 @@ Today's manual handoff remains for when the owner declines or anything fails.
   names another. The owner may name a model and reasoning level from Pi's model
   list: an OpenAI subscription, Claude through the Pi Claude bridge, or,
   rarely, DeepSeek through OpenRouter. OSGK never picks or substitutes a model
-  or reasoning level.
+  or reasoning level. When asking, the agent may recommend one model
+  and reasoning level based on the task's cognitive demand; your choice decides.
 - **One small, harness-neutral session-handoff helper,** a script beside
   `paseo-workspace.mjs` (not an `./osgk` action). Its operations are `start` (a
   new session in the resolved workspace, with a packet), `send`, `wait`,
@@ -168,7 +169,7 @@ roadmap drift; and work from the latest Paseo version. In a later Change Update
 session is enough; approving the Initiate meaning also approves the launch;
 isolated review opens a Paseo reviewer session after asking for model and
 reasoning; and models come from Pi (OpenAI subscription, Claude through the Pi
-Claude bridge, occasionally DeepSeek through OpenRouter). These approvals cover
+Claude bridge, occasionally DeepSeek through OpenRouter). The owner then added that the agent may recommend a model based on the task's cognitive demand. These approvals cover
 planning only. They grant no implementation, publication or Plan Review
 stability.
 

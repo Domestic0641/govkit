@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Isolated Stage 1 defaults to a fresh Paseo reviewer session
-When automatic Review Preflight selects isolated Plan or Change Review Stage 1 on a supported Linux local Paseo host, the Paseo reviewer route SHALL be the default isolated mechanism. The reviewer pair SHALL be resolved under the existing owner-selection precedence; when no plan or Direction pair applies, review SHALL ask the owner for model and reasoning, offering the models the Paseo `pi` provider reports, including Claude through the Pi Claude bridge.
+When automatic Review Preflight selects isolated Plan or Change Review Stage 1 on a supported Linux local Paseo host, the Paseo reviewer route SHALL be the default isolated mechanism. The reviewer pair SHALL be resolved under the existing owner-selection precedence; when no plan or Direction pair applies, review SHALL ask the owner for model and reasoning, offering the `pi` models, including the Pi Claude bridge, and MAY recommend one pair based on the review's cognitive demand.
 
 #### Scenario: Isolation selects the Paseo reviewer by default
 - **WHEN** Preflight selects isolated Stage 1 on a supported Linux local host and no pair is supplied by the plan or Direction

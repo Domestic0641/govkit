@@ -33,7 +33,11 @@ Launches SHALL use the Paseo `pi` provider unless the owner names another instal
 - **THEN** the helper starts one detached session in the exact workspace on the `pi` provider with that pair, sends the packet from a file, records the approval and requested pair in the packet, and returns the session identity
 
 ### Requirement: OSGK never chooses the model or reasoning level
-OSGK SHALL NOT choose, default or substitute a model or reasoning level. Without an owner-named pair a lifecycle launch SHALL use the provider's configured default and record the requested pair as unspecified. For an isolated review launch the pair SHALL be selected under the `stage-1-reviewer` selection rules, and the provider default SHALL NOT apply.
+OSGK SHALL NOT choose, default or substitute a model or reasoning level; it MAY recommend one pair, with a short reason based on the task's cognitive demand, which applies only if the owner selects it. Without an owner-named pair a lifecycle launch SHALL use the provider's configured default and record the requested pair as unspecified. For an isolated review launch the pair SHALL be selected under the `stage-1-reviewer` selection rules, and the provider default SHALL NOT apply.
+
+#### Scenario: Agent recommends a pair
+- **WHEN** the agent asks the owner for a model and reasoning level
+- **THEN** it may recommend one pair with a short reason, and dispatches only the pair the owner selects
 
 #### Scenario: Lifecycle launch without a named pair
 - **WHEN** the owner approves a lifecycle launch without naming a model or reasoning level
