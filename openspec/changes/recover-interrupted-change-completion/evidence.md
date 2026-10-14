@@ -254,3 +254,148 @@ no amendment or push. No incoming correction batch or unrelated dirt exists.
 The successor records dispositions only and does not trigger a new delivery
 review. Remaining decision: owner may request broader review/acceptance readiness;
 no Human Acceptance has been granted by this disposition request.
+
+
+## Final Change Review and Human Acceptance 1
+
+### Entry, baseline and preserved evidence
+
+After the Stage 2 dispositions, the owner requested an HA walkthrough and then
+replied **“Accept”**. The walkthrough identified steps 4, 5, 6 and 11, the
+pre-archive stop conditions and the residual target-moving race, and explicitly
+excluded archive authority. It also disclosed that final readiness checks were
+outstanding. The acceptance statement is preserved as supplied, not backdated:
+this final review completed afterward without changing the accepted surfaces or
+revealing a new material consequence. No repeat acceptance is required for the
+same unchanged result. No waiver is requested or inferred.
+
+Reviewed delivery is `1e2dd46750c6c250216e5198a486d7aacad84d28` (implementation
+checkpoint `6c19d33e`), with record-only successor `299351e8`. Stable plan is
+`53b95ffb`. All eight delivery paths remain unchanged since external Stage 1.
+This is human-entry context-integrated completion of the presiding review,
+using the supplied external Stage 1 and independent local checks, not a new
+isolated reviewer run. There is no roadmap relationship or skipped-spec claim.
+Fresh preflight before records passes with OpenSpec 1.14.1 and healthy Doctor;
+startup cwd, PASEO_AGENT_CWD, canonical branch, root and clean HEAD match.
+Status and Apply instructions confirm planning complete and 15/15 all_done.
+
+### Verify and whole-delivery review
+
+| Dimension | Result |
+| --- | --- |
+| Completeness | 15/15 tasks; one ADDED requirement mapped to helper and completion step 5. |
+| Correctness | All six scenarios mapped below; automated and procedural evidence distinguished. |
+| Coherence | Approved subset-copy/runtime/quarantine design and minimum sufficient implementation retained. |
+
+The requirement maps to `.openspec-kit/bin/openspec-archive-rehearsal.mjs`
+and `.agents/skills/osgk-change-complete/SKILL.md` step 5. Passing, conflict,
+whitespace, blocked and warning behavior have real-runtime or real-Git fixture
+proof. Copy/setup failures use catch/finally and the step-5 fail-closed route;
+a dedicated setup-failed fixture remains optional under F3. The target-moving
+scenario is implemented procedurally in step 11; no race simulation is claimed,
+as the stable plan explicitly removed that test. Archived-target refusal is
+preserved by unchanged targets.mjs and unchanged admission rules. No requirement
+or scenario is missing; there are no unresolved critical issues or warnings.
+F2/F3 are optional assurance, not skipped requirement verification.
+
+Inspected the helper end to end: direct resolved pinned runtime invocation,
+complete selected OpenSpec input copy, warning/error status handling,
+quarantined index and objects, spec replacement/deletion, active-change removal,
+real whitespace and merge checks, result contract and finally cleanup. No
+persistent state, extra worktree, admission change or rollback was introduced.
+The smallest sufficient implementation is still one practice archive plus two
+Git checks. Quarantine and the temporary commit are necessary for repository
+isolation and a faithful synced-spec merge, not discretionary overbuild.
+
+The executable inventory adds only the new integration test. Its repository
+fixtures are necessary to exercise archive and Git behavior and remain small;
+there is no new harness or production test hook. The guide supplies the purpose,
+apparatus, run trigger and upstream-dry-run reconsideration condition. The four
+generated catalog changes are sourceIdentity-only, matching the separate owner
+approval preserved in execution evidence; no catalog prose or behavior changed.
+
+### Documentation audit and archive applicability
+
+The Documentation Plan is satisfied. Independently read the changed completion
+procedure, declaration, helper help text, testing guide row and inventory,
+generated catalog diff, and change-local plan/review/evidence context.
+Executor entry remains the completion skill; the practice-run command and all
+failure stops precede the real archive. Step 4 preserves incoming dependency
+inspection; steps 5 and 11 retain the active-change correction routes and race
+stop without an archived-target route. Step numbering and later references are
+coherent. Help lists the actual usage, result fields, statuses and exit codes.
+The maintainer guide explains cost and triggers without duplicating file/tier
+membership. Canonical shared guards remain referenced rather than replaced.
+The smallest related consumer set needs no additional documentation changes.
+A focused Markdown destination existence check on the skill, testing guide and
+change-local Markdown files passes; this is link-target evidence, not a claim
+that a link parser proves prose quality. Direct inspection supplies that audit.
+
+`openspec-native.mjs show recover-interrupted-change-completion --json
+--deltas-only` at 1.14.1 reports one ADDED change-completion requirement,
+“Completion rehearses the archive before the real archive,” with six scenarios:
+Rehearsal passes; Rehearsed specs conflict with T; Rehearsed specs fail whitespace;
+Rehearsal is blocked, warns or cannot run; Target moves after the rehearsal;
+Archived targets stay refused. Direct comparison with the current accepted
+change-completion specification confirms the name is new; no existing
+requirement/scenario is replaced, renamed, omitted or retired. Existing guards,
+notes and recovery limits remain applicable. Strict validation agrees; no
+archive-applicability correction is needed. No real archive was invoked.
+
+### Automated Evidence 1 and Automated Evidence 2 — final results
+
+Both are **supported within tested conditions**. The independent final command
+`node --test tests/openspec-archive-rehearsal.test.mjs tests/distribution-boundary.test.mjs tests/governance-fact-catalog.test.mjs`
+passes 10/10, zero failures and skips. This repeats all five rehearsal cases,
+checks the distribution boundary and validates generated catalog stability.
+`openspec-native.mjs validate recover-interrupted-change-completion --strict`
+passes; `openspec-native.mjs validate --specs --strict` passes 23/23.
+The targets.mjs comparison with trusted base `f9dbd7af` passes unchanged.
+Helper --help executes successfully; `git diff --check` passes.
+
+The full-suite delivery evidence (297 passed, zero failed, two Windows-only
+skips) is reused, not rerun: no delivery, shared runtime, fixture, inventory or
+covered assumption changed since that run. Record-only successors do not
+invalidate it. No Windows, live remote merge or real completion proof is
+claimed. Existing Windows limitations and the post-rehearsal target race remain
+explicit; neither was a promised resolved outcome in this plan.
+
+### Outcome and acceptance
+
+The confirmed outcome is achieved within the reviewed scope: deterministic
+archive warnings/blocking, spec whitespace and synced-tree target conflicts
+are checked before the real archive; failure leaves the change active. The
+executor starts at the existing completion skill, invokes one supplied helper
+and follows its result. The system automates the new work rather than shifting
+manual copy/index/merge work to the owner. Human Acceptance 1 requires reading
+the procedure, not performing a live destructive completion.
+
+**Human Acceptance 1: passed.** Source: owner's explicit “Accept” immediately
+after the HA walkthrough. Accepted observation: the reordered checks precede
+the real archive and the residual T-moving race and stop are disclosed.
+This is explicit owner acceptance of the unchanged reviewed delivery, not
+inferred from tests. The final local review above adds proof and records, not
+a changed result requiring a new decision. Overall Change Review: stable,
+accepted; F1 rejected and F2/F3 deferred, with no blocking findings or correction.
+No archive, synchronization, integration, push, Issue publication, roadmap or
+workspace-cleanup permission is included. Change Complete must still qualify
+its own current guards, exact effects and authority when separately invoked.
+
+### Record checkpoint and writing reconciliation
+
+Source mutation owner: Execute. Preserve `1e2dd467` and the already-relied-on
+record checkpoint `299351e8`. Select one local terminal record successor with
+message `execute: rehearse archive before completing recover-interrupted-change-completion`;
+resulting owner is Change Review. Exact paths are evidence.md and findings.md
+for this change only. No amendment, delivery correction or publication. The
+successor is the accepted review-record tip for a later independently authorized
+completion; its ancestry retains the exact reviewed delivery and plan.
+
+Same-context rewrite covered this final review/acceptance appendix, findings
+closure and owner-facing handoff. Readers are the owner and future completion
+agent; purpose is to locate acceptance and distinguish review success from
+completion authority. Draft wording “ready for archive” was replaced with
+“stable, accepted” plus the separate completion guard. The appendix was grouped
+by proof, documentation, outcome and acceptance; commands, limitations and the
+actual acceptance/review chronology were preserved. No unresolved ambiguity or
+new acceptance question remains.
