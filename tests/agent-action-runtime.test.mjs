@@ -1622,3 +1622,15 @@ test('selected evidence refuses a real checkout branch change between collection
   }}),error=>error.code==='selected-target-source-changed'&&error.invocation.result.determination===null&&error.invocation.rechecks.some(check=>check.definition==='target.selected'&&check.before!==check.after));
  } finally {git('switch',original);git('branch','-D','selected-checkout-drift');}
 });
+
+test('provenance content guidance appears once in template, effective root and Continue render',async()=>{
+ const guidance='Write provenance when you establish a GOVERNED frame or change its target or authorized entry.';
+ const sentence='An approval, restriction or reaffirmation within the same target and entry is not a reason to resubmit or rewrite provenance.';
+ for(const path of ['.openspec-kit/templates/agents-block.md','AGENTS.md']){
+  const text=(await readFile(join(root,path),'utf8')).replace(/\r\n/g,'\n');
+  assert.equal(text.split(guidance).length-1,1,path);
+  assert.equal(instructionSection(text,'authority-provenance',true).split(guidance).length-1,1,path+' section');
+ }
+ const loaded=await loadAction(root),body=await renderAction(root,loaded.action.actions['governance.continue-frame']);
+ assert.equal(body.split(sentence).length-1,1);
+});

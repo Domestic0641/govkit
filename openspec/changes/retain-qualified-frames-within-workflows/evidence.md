@@ -179,3 +179,11 @@ Change Review verified `a8c79054` against the prior independently externally rev
 Automated Evidence 1/2 retain passed mechanical/source/documentation results plus external reproduced checks on the named SDK. Automated Evidence 3 remains supported within the completed native Pi 1.2.0 candidate episode; both episodes succeeded and no comparative improvement is claimed. Automated Evidence 4 retains the genuine live entry change and scoped deterministic recovery protection; do not infer full provenance-content compliance, normal Paseo/CLI startup or a live recovery fault observation. These limits must accompany the owner acceptance decision.
 
 Human Acceptance 1 and 2 are pending explicit owner decisions after this completed review. The stable review conclusion is not acceptance, completion, archival, integration or release. Preserve original source/observer/failed-attempt evidence and exact history. The current checkpoint contains only the qualified Review-owned records; no publication is authorized.
+
+## CR-7 provenance guidance delivery
+
+- The owner approved the exact wording; because the rendered text is exactly that wording, the approval stands as the changed-render review.
+- Edits: one paragraph in the template's Authority provenance and one sentence in Continue Step 3. Root `AGENTS.md` and the review views were regenerated; generator `--check` passes.
+- New test `provenance content guidance appears once in template, effective root and Continue render` passes. Runtime plus supporting suites: 154/154 pass. Strict validation and `git diff --check` pass. All run on repository SDK 0.84.4.
+- Session note: editing the loaded policy made this session's automatic Governance delivery unavailable (stale loaded policy, no hot reload, as designed). Manual re-establishment with unchanged target, entry and provenance validated, and work continued on that result.
+- Task 3.7 (live candidate observation) is pending separate approval.
