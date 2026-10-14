@@ -133,3 +133,19 @@ The summary adds nothing the standard lacks.
 ## Human Acceptance 1: The rule is clear and solves the observed problem
 
 **Result: accepted.** The owner wrote "ok i approve HA and pls complete." after Change Review round 3 was stable at `84732e98`. Before accepting, the owner asked why the summary repeats content. They were told about the trade-off with a pointer-only summary and kept the delivered summary.
+
+## Completion
+
+- **First attempt:** archived from A `c181db25`. Strict spec validation then failed, because five requirements were over 500 characters. Completion commit `4078f226` was never published and was discarded. The owner chose to fix the plan ("fix it"). See `plan-review.md` round 6 and `findings.md` round 4.
+- **Accepted checkpoint A:** `43136855`. **Integration target T:** `origin/main` at `5928a38e`.
+- **Archive rehearsal:** `passed`.
+- **Links:**
+  - Outbound repository-relative links appear only inside embedded diff blocks.
+  - Live links point to sibling `design.md` sections and resolve from the archive.
+  - Nothing links into the active path.
+  - No link was rewritten.
+- **Archive:** succeeded with no warnings. Archived as `2026-10-14-allow-proof-neutral-setup-repairs`. Totals: 1 added, 8 modified, 1 removed, 0 renamed. The active path no longer exists.
+- **Validation:** after the archive, `validate --specs --strict` reports 23 passed and 0 failed.
+- **Roadmap reconciliation:** no-op. No roadmap names this change.
+- **Paseo workspace:** retained.
+- **Integration:** recorded below once it has been attempted.

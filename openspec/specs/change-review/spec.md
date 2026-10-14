@@ -2,7 +2,9 @@
 ## Purpose
 
 Define independent verification, durable findings, correction routing, and acceptance readiness for a completed governed change.
+
 ## Requirements
+
 ### Requirement: Independent review qualification
 `change-review` SHALL run only after Change Execute checkpoints first
 completed delivery or a later correction and hands it off automatically, or
@@ -416,7 +418,7 @@ For a delivered experiment, Change Review SHALL assess these claims separately w
 - **THEN** Change Review treats its comparison as invalid and blocks acceptance
 
 #### Scenario: A successor exceeded its recovery envelope
-- **WHEN** a successor changed an approved decision, responded to a treatment result, exceeded a cumulative limit, or used an undeclared failure or repair
+- **WHEN** a successor changed an approved decision, responded to a treatment result, exceeded a cumulative limit, had an unknown failure cause, or used a repair outside the reviewed recovery terms
 - **THEN** Change Review records that the envelope did not authorize the attempt and blocks its comparison and acceptance
 
 #### Scenario: Archived ledger conflicts with raw provenance
@@ -1314,12 +1316,16 @@ reinterpret an immutable historical generation in place.
 - **THEN** Change Review treats its comparison as invalid and blocks acceptance
 
 #### Scenario: A successor exceeded its recovery envelope
-- **WHEN** a successor changed an approved decision, responded to a treatment result, exceeded a cumulative limit, or used an undeclared failure or repair
+- **WHEN** a successor changed an approved decision, responded to a treatment result, exceeded a cumulative limit, had an unknown failure cause, or used a repair outside the reviewed recovery terms
 - **THEN** Change Review records that the envelope did not authorize the attempt and blocks its comparison and acceptance
 
 #### Scenario: Review discovers a historical comparison defect
 - **WHEN** review finds that an immutable completed generation's comparison is unqualified
 - **THEN** it records and routes the defect through the authorized owning workflow without rewriting or rescoring that generation in place
+
+#### Scenario: A known-cause repair needs no advance pairing
+- **WHEN** a separately identified successor uses a known-cause repair without advance pairing, the reviewed recovery terms permit it, affected checks pass, fixed decisions remain unchanged, and cumulative limits remain
+- **THEN** Change Review does not reject the successor merely because the failure or repair was not named in advance, and verifies the remaining recovery and evidence obligations
 
 ### Requirement: The Change Review skill states external eligibility while the presiding agent retains governed duties
 The Change Review skill SHALL state this local eligibility and its retained
@@ -1645,4 +1651,3 @@ truth or require automatic standalone status.
 #### Scenario: Strategic update only
 - **WHEN** the owner requests a strategy correction while delivery remains valid
 - **THEN** separate Roadmap Develop owns the correction without forced change-layer remediation
-
