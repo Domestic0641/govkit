@@ -271,3 +271,17 @@ The task text matches the approved design clause: one additional fresh run-2
 session, frozen prompt unchanged, no retry. E1–E6, the delta, the frozen
 claim and its conditions are unchanged. Strict validation passed. Result:
 verified.
+
+## Change Review bounded recheck at 0ed665ab
+
+Automatic return from Execute correction `0ed665ab`; coverage bounded,
+context-integrated. Changed surfaces: `evidence.md`, `findings.md` and six
+evidence attachments only; skill, delta, design and tasks unchanged since
+`8b417de9`. CR-1 to CR-7 completion conditions met: one consistent current
+result; frozen result classes only; CR-3 verification recorded; range
+`git diff --check 8e479274..0ed665ab` passes; each export equals its earlier
+content apart from restored `usage` and removed signatures, and every
+sanitized hash matches its metadata; limitations match the transcripts.
+Strict validation passed; specs 23/0; Apply 12/12; change-local links
+resolve. No new or exposed defect. Stage 2 stable; delivery is ready for
+Human Acceptance.
