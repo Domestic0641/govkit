@@ -461,3 +461,86 @@ chronological merge narration was shortened into scope, preserved behavior,
 proof and acceptance applicability. Commands, identifiers, classifications,
 evidence limits, authority and prerequisite rechecks were retained. No
 unresolved ambiguity or protected-meaning change is introduced.
+
+## Restarted completion guard
+
+Accepted checkpoint A is `49d27e5cfe218c34e8f8648637bade47504782f4`, the
+terminal Review record after reconciled delivery `8859918b`. All old acceptance
+and recovery checkpoints are ancestors. Owner acceptance/completion Direction
+remains applicable to unchanged protected meaning after bounded requalification.
+Fresh OpenSpec 1.14.1 preflight, 13/13 progress, strict validation and Git/Paseo
+placement pass. No implementation or planning work remains.
+
+Published/local target T remains `122166e509a083ab893a90ca08bd490165fd283b`.
+GitHub policy is direct-eligible and merge-commit compatible. Repository policy
+is balanced, which authorizes final integrated default publication and eligible
+topic reconciliation. No PR, bypass, force or setting change is needed.
+
+The fresh archive rehearsal at new A against exact T returned `passed`,
+`paths: []`, `detail: null`. Supported Markdown link/image inventory in the
+active change is empty; repository tracked-source inspection found no incoming
+active-path reference. Archive-link changes are therefore not applicable.
+The dated archive destination is absent. No retirement, skipped-spec metadata,
+renames or removals are requested: five ADDED requirements in two capabilities
+have no accepted same-title counterpart. All current accepted scenarios remain.
+
+Prospective strategy protection is straightforward: T is an ancestor of A,
+and accepted specs, roadmaps and improvements before archive equal T exactly.
+No inherited strategy or packet change is promoted. Completion reconciliation
+consulted the two active published roadmap documents at T once. This standalone
+identity/recovery correction creates no material priority, sequence, dependency
+or objective change: strategy reconciliation is no-op; stale informational
+statuses remain outside this write set.
+
+Completion C will contain only the archive transaction's two accepted-spec
+updates, selected change move and this evidence. Proposed M has first parent T
+and second parent C; no merge is added to A..C. The existing Paseo workspace,
+managed worktree and local change branch are retained by default. Exact current
+cwd and PASEO_AGENT_CWD match the registered change worktree; no replacement
+agent, workspace archive, teardown or local deletion is requested. Final refs
+and Git parents are verified after integration; no post-merge evidence successor
+or second change-specific publication will be created.
+
+Writing reconciliation retained exact authority, guard results, paths, no-op
+strategy and residual race conditions while replacing chronological narration
+with the completion execution path. No protected meaning or approval scope was
+expanded and no check is waived.
+
+## Archive transaction and completion checkpoint
+
+`openspec archive clarify-governed-target-identity --json --yes` completed once
+with no warning or rollback report. It moved the selected change to
+`openspec/changes/archive/2026-10-14-clarify-governed-target-identity`, updated
+specifications and reported five additions, zero modifications, removals or
+renames. The active path is absent; all nine selected change artifacts are
+present in the archive. The two synchronized capabilities are
+`agent-action-runtime` and `governance-action-qualification`.
+
+Direct comparison verifies all five reviewed requirements and scenario sets
+in the accepted specs; existing requirements are retained. Both accepted specs
+pass strict validation. The transaction's generated agent-action-runtime spec
+had a new blank line at EOF, detected by the post-archive whitespace check;
+that terminal formatting was normalized within the synchronization output,
+without altering a requirement, scenario or note. The final diff check passes.
+This cosmetic correction is recorded as an actual check failure and repair,
+not as an original pass; no broad flag or validation waiver was used.
+No Markdown destinations or incoming dependencies require link edits.
+
+Paseo inventory identifies retained workspace `wks_252df9a2449fddb6`, project
+`openspec-governance-kit`, branch/name `change/clarify-governed-target-identity`,
+at the qualified current worktree. No workspace archive, teardown, worktree
+removal or local branch deletion is authorized or performed.
+
+Exact completion checkpoint C contains only the two synchronized spec files
+and selected archive move/evidence from A (`49d27e5c`). All recovery ancestry
+is retained. Prefix/message: `complete: archive clarify-governed-target-identity and sync specifications`.
+Integration target T is `122166e5`, still freshly observed on remote main and
+in the clean primary checkout. M will use exact first parent T and second
+parent C. Main's roadmap and improvement trees are preserved exactly, and
+separate strategy reconciliation is no-op. No implementation or planning
+artifact is changed by completion.
+
+Final integration/publication/cleanup outcomes are verified through exact Git
+parents, main and topic refs after this checkpoint. This pre-integration record
+does not claim those operations have occurred. The result is reported from
+verified refs without a post-merge evidence successor or second publication.
