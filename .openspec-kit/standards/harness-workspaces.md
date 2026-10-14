@@ -45,8 +45,10 @@ For an exact strategic request from any working context:
    still stops; change mutation never qualifies on a roadmap branch.
 4. Preserve the active change's branch/files/dirt/checkpoint/session. Native Git
    staging may use an exactly authorized isolated worktree. Do not repurpose the
-   change-only Paseo helper, presume automatic provider movement, launch an
-   agent or substitute a command-specific cwd for actual startup placement.
+   change-only Paseo helper, presume automatic provider movement or launch an
+   agent. The current session may write to the qualified roadmap worktree by
+   running commands with that worktree as their working directory; it need not
+   be restarted there.
 5. If the installed host cannot safely create/enter that destination, return one
    owner-started handoff: qualified repository/source to preserve, exact strategic
    request/authority, B, eligible destination branch/path, ownership/creation
