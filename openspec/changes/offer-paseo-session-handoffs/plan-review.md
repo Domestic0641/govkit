@@ -166,3 +166,13 @@ The owner asked whether the plan can be executed under `make-governed-execution-
   - R5-5: the header names the bare `--target`.
 - `isPlanningComplete` is true, strict validation passes, and `git diff --check` is clean.
 - **Result:** stable. No new defect was found. Acceptance preview: Human Acceptance 1–4 are unchanged. Automated Evidence adds the inventory and guide checks. Stability grants no Execute authority.
+
+## H9 wrapper correction return
+
+Base 32a5bbf8; target a3a1586c. Bounded, context-integrated review of the
+changed design, task 1.1 and proposal note against the Stage 2 packet in
+`findings.md`. No remaining text denies new instrumentation or a probe window;
+the only "process listing" mention is the historical finding. Pass conditions,
+containment stop, bridge exception and fallback are unchanged; no delta spec
+changed. Strict validation and `git diff --check` pass. Stable; Change Execute
+may resume task 1.1 once the owner approves the H9 launch.
