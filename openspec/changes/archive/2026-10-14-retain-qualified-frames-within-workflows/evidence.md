@@ -234,3 +234,11 @@ Results on the merged tree: `node --test tests/*.test.mjs` 300 tests, 298 pass, 
 
 
 Archive rehearsal against target **T** `127259aa`: `passed` (no paths, no detail).
+
+## Completion result
+
+- **Accepted checkpoint A:** `367378802157b519c77d487558af6eb6123157de`, which contains target `127259aa`.
+- **Archive:** `openspec archive retain-qualified-frames-within-workflows --json --yes` succeeded with no warnings. Archived as `openspec/changes/archive/2026-10-14-retain-qualified-frames-within-workflows`; no active working copy remains. Specs updated: 7 requirements modified (2 in `agent-action-runtime`, 5 in `governed-work`), with none added, removed or renamed.
+- **Links:** two outbound links in `proposal.md` (improvement packet) and one incoming link in the improvement `disposition.md` were rewritten for the archived location and verified. Pre-existing unresolved links stay unchanged: those inside code spans in `findings.md`, and template-relative links in quoted proposed text in `plan-review.md` and the realization.
+- **Validation:** `validate --all --strict` 23/23 passed (one fewer item because the change is archived). `git diff --check` clean. `node --test tests/*.test.mjs`: 298 pass, 0 fail.
+- **Roadmap:** no roadmap writes. Strategy reconciliation is reported separately.

@@ -40,7 +40,7 @@ This is owner-approved standalone corrective maintenance, not a new roadmap item
 
 The owner approved this standalone route after disclosure of relationship, sequencing, dependencies, overlap, divergence, risks and omitted roadmap lifecycle effects. No roadmap adoption, status, successor or link write is included. Concurrent `plan-small-verifiable-changes`, telemetry and Paseo-handoff work remains separately owned. Refresh overlapping skill, generator, Pi and testing inputs before Execute; repeat only dependent proof or sequence genuinely inseparable edits.
 
-Adopted evidence is the [intact five-file improvement packet](../../../improvements/archive/2026-10-14-retain-qualified-frames-within-workflows/improvement.md), with [disposition](../../../improvements/archive/2026-10-14-retain-qualified-frames-within-workflows/disposition.md). The external first-plan authoring recommendation inspected the same `f9dbd7af` checkpoint; its original improvement-context checkpoint was `bfaba048183a8aee5d3e1a98475f95265da3cbba`. It was authoring advice, not independent Plan Review or authority.
+Adopted evidence is the [intact five-file improvement packet](../../../../improvements/archive/2026-10-14-retain-qualified-frames-within-workflows/improvement.md), with [disposition](../../../../improvements/archive/2026-10-14-retain-qualified-frames-within-workflows/disposition.md). The external first-plan authoring recommendation inspected the same `f9dbd7af` checkpoint; its original improvement-context checkpoint was `bfaba048183a8aee5d3e1a98475f95265da3cbba`. It was authoring advice, not independent Plan Review or authority.
 
 ## Evidence and Acceptance Plan
 
