@@ -70,3 +70,21 @@ Each correction edits one paragraph or sentence in an existing surface and adds 
 ### Route
 
 Both corrections change protected plan meaning (design diffs, Decision 1 conformance and the evidence plan). The route is Change Update, then bounded Plan Review, then Change Execute remediation of W1 and N1, then Change Review round 3. Change Update needs the owner's confirmation of the correction meaning. Human Acceptance 1 is not opened.
+
+## Change Review round 3
+
+- **Reviewed checkpoint:** `bdf07cc7` (Execute remediation of the Round 5 plan `f527b702`).
+- **Entry and coverage:** automatic entry, bounded to W1, N1 and their dependent proof. Stage 1 was context-integrated.
+- **CR2-1: resolved.** The `recovery.md` named-risk list includes comparison integrity. A terminal experiment that names this risk now passes the R1 check and agrees with T1 and the experiment deltas. The new case is recorded in Evidence 3.
+- **CR2-2: resolved.** The `workflow-rules.md` summary matches the stable W1 exactly. Evidence 3 maps every stop, permission and escalation condition to the text that carries it. It lists the remaining items as linked detail.
+- **Preserved, as Round 2 recorded:**
+  - the other six files are byte-identical to `62c456da`;
+  - archive applicability;
+  - delivery of the round 1 items.
+- **Checks:**
+  - strict change validation and strict spec validation (23 passed);
+  - `git diff --check` is clean;
+  - Apply instructions report 6 of 6 tasks complete;
+  - both changed link anchors resolve.
+- **New findings:** none. Stage 2 is stable.
+- **Acceptance readiness:** Human Acceptance 1 is open for the owner. Automated Evidence 1–3 are supported within tested conditions.
