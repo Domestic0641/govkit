@@ -164,6 +164,8 @@ validate the tracked compatibility contract and inspect generated diffs before
 committing a refresh.
 
 Project-specific artifact context and rules belong in `openspec/config.yaml`.
+This source repository's `rules.tasks` entry is project-owned and is not
+distributed to consumers.
 Context and operation guidance are prompt inputs only. They cannot grant
 authority, change an approved plan, prove implementation, waive validation, or
 override Governance, owner direction, or CLI-reported state.
