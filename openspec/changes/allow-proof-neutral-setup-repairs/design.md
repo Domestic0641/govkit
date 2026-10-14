@@ -27,7 +27,7 @@ The planning standard's effects paragraph asks for "limits, safeguards and stop 
 
 ## Decisions
 
-1. **The rule lives in its own standard, `.openspec-kit/standards/recovery.md`, with a short summary in `workflow-rules.md`.** The summary must not drop any condition of the full rule, such as the "after a correction aimed at it" stop or the conditional fast check (Plan Review round 3, A2). It keeps the `#recover-proportionately` anchor and the "continue or stop" escalation clause, so every workflow still sees the core rule. The detail loads only when an attempt fails, the way the testing and operations standards work. The owner chose this after Change Review (Stage 2, comment on placement). `distribution.txt` already ships all of `.openspec-kit/`, so only the two indexes gain a line. *Rejected:* the full rule inside `workflow-rules.md`, which added about 105 always-loaded lines.
+1. **The rule lives in its own standard, `.openspec-kit/standards/recovery.md`, with a short summary in `workflow-rules.md`.** The summary must not drop any condition of the full rule, such as the "after a correction aimed at it" stop or the conditional fast check (Plan Review round 3, A2). It also carries the effect-limit and material-risk conditions, the no-repeat rule, the escalations for an unwelcome result, effects beyond approval and privacy, permission, safety or containment failure, and the cumulative limits (Change Review round 2, CR2-2). It keeps the `#recover-proportionately` anchor and the "continue or stop" escalation clause, so every workflow still sees the core rule. The detail loads only when an attempt fails, the way the testing and operations standards work. The owner chose this after Change Review (Stage 2, comment on placement). `distribution.txt` already ships all of `.openspec-kit/`, so only the two indexes gain a line. *Rejected:* the full rule inside `workflow-rules.md`, which added about 105 always-loaded lines.
 2. **The ceiling is numeric only where cost or effects are real.** Cheap local loops rely on the new-reason and no-progress rules. A number there would add paperwork without protecting anything. This keeps the reset section's original concern while replacing "never numeric quotas", which was the gap.
 3. **The default is at most 2 additional attempts per recovery sequence, bounded by cumulative wall-clock time as well as runs and spend.** Every retry, replacement or successor in the sequence counts, and a new identity does not reset the count or the time limit. A plan may go lower, including zero, for a named risk, or higher when it is justified and the owner approves. That second option is the owner's amendment. (Plan Review Finding 2.)
 4. **Fast loops come first, where a faithful fast check exists.** "Prefer fast loops" requires an available faster faithful check before repeating a slow run. When none exists, the agent records why and confirms with one already-authorized bounded run; it never repeats a slow run to search for a cause, and builds a faster check only when proportionate and in scope (Plan Review Finding 3). It applies to all work, and it generalizes the testing standard's existing "Work in short loops" bullet, which is unchanged and still holds for tests.
@@ -62,7 +62,7 @@ Each diff is against the merged base `55f36e6d`. Execute applies them byte for b
 
  An automatic mutation-to-review handoff is not a control-return point. After
  the mutation owner creates its working commit and frozen scope packet, its
-@@ -90,6 +92,19 @@ alter unrelated work.
+@@ -90,6 +92,22 @@ alter unrelated work.
  Use the [operations standard](operations-and-handoffs.md) for
  overlap, explicit-path checkpoints, durable records, and detailed handoffs.
 
@@ -70,14 +70,17 @@ Each diff is against the merged base `55f36e6d`. Execute applies them byte for b
 +
 +When an attempt fails, keep correcting while correction is working and escalate
 +as soon as it is not. A correction rests on a known cause, stays within existing
-+scope and permissions, and leaves unchanged the approved result and anything a
-+run deliberately holds fixed. Give each retry a new reason. When a faster
++scope and permissions, and leaves unchanged the approved result, its effect
++limits and material risk, and anything a run deliberately holds fixed. Give each
++retry a new reason, and never repeat a correction already tried. When a faster
 +faithful check can exercise the correction, confirm it before repeating a slow
 +run. Stop and escalate when the same failure returns after a correction aimed at
-+it, or two consecutive corrections leave the failure at the same point. Runs
-+that touch real systems, cost money or take a long time get a finite retry
-+allowance, 2 by default. Apply the [recovery standard](recovery.md) for the
-+complete rule.
++it, or two consecutive corrections leave the failure at the same point. Also
++escalate before a correction that responds to an unwelcome result or needs
++effects beyond approval, and whenever privacy, permission, safety or containment
++fails. Runs that touch real systems, cost money or take a long time get at most
++2 additional attempts by default, within cumulative run, spend and wall-clock
++limits. Apply the [recovery standard](recovery.md) for the complete rule.
 +
  ## Handoff and final footer
 
@@ -87,7 +90,7 @@ Each diff is against the merged base `55f36e6d`. Execute applies them byte for b
 ### N1. `.openspec-kit/standards/recovery.md`: new recovery standard
 
 ```diff
-@@ -0,0 +1,110 @@
+@@ -0,0 +1,111 @@
 +# Recovery
 +
 +Use this standard whenever an attempt fails during authorized work. Most
@@ -172,11 +175,12 @@ Each diff is against the merged base `55f36e6d`. Execute applies them byte for b
 +for each successor. Stop before another attempt when any limit is exhausted.
 +
 +A plan may set a lower allowance, including zero, for a named risk, such as a
-+high cost or long duration per run, an irreversible effect, a shared
-+production system, or privacy or safety exposure. It may set a higher
-+allowance only when justified and approved by the owner. The default allowance
-+never authorizes effects or resources beyond an existing grant. Cheap, fast
-+local loops need no numeric allowance; the other recovery rules still apply.
++high cost or long duration per run, an irreversible effect, a shared production
++system, privacy or safety exposure, or the integrity of a controlled scored
++comparison. It may set a higher allowance only when justified and approved by
++the owner. The default allowance never authorizes effects or resources beyond an
++existing grant. Cheap, fast local loops need no numeric allowance; the other
++recovery rules still apply.
 +
 +## Escalate anything else
 +
@@ -412,6 +416,7 @@ Each diff is against the merged base `55f36e6d`. Execute applies them byte for b
 | Known-cause integration failure with no smaller faithful check | No | Yes | Record why, confirm with one already-authorized bounded run; no mandatory apparatus or speculative reruns |
 | Setup passes, later stage fails before decision-bearing action | No | Yes | Recovery progress; the reset separately judges whether proof work still pays |
 | Long-running local-only build or analysis | — | — | Plan names allowance and time limit; Plan Review challenges missing terms |
+| Experiment plan makes failure terminal, naming comparison integrity as the risk | — | — | Zero allowance for a named risk; Plan Review verifies the terminal stop and does not block it as over-restrictive (Change Review round 2, CR2-1) |
 
 ## Accepted-spec reconciliation
 
