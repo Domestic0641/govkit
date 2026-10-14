@@ -2,11 +2,11 @@
 
 ### Requirement: Stalled methods are reassessed in the same context
 Execution SHALL recover from failed attempts under the shared proportionate
-recovery rule. When a correction does not advance the same problem, or confidence in the
-diagnosis is low, execution SHALL reassess before another attempt: restate the
-required result, what the attempts established, and the simplest faithful
-in-scope alternative. It SHALL keep valid earlier evidence and rerun only
-affected proof. A same-context reassessment SHALL NOT be described as
+recovery rule. When a correction does not advance the same problem, or
+confidence in the diagnosis is low, execution SHALL reassess before another
+attempt: restate the required result, what the attempts established, and the
+simplest faithful in-scope alternative. It SHALL keep valid earlier evidence and
+rerun only affected proof. A same-context reassessment SHALL NOT be described as
 independent review and SHALL NOT launch another agent.
 
 #### Scenario: A brittle fixture is replaced

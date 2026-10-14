@@ -1,15 +1,18 @@
 ## MODIFIED Requirements
 
 ### Requirement: Finite recovery plans are challenged in full and may authorize no recovery
-Plan Review SHALL check recovery terms for live, effectful or long-running runs against the
-shared proportionate recovery rule and SHALL block terms that freeze more than
-a run holds fixed, leave no reasonable recovery without a named risk, or lack a
-finite budget or a no-progress stop. For an experiment, Plan Review SHALL also
-identify every path that can repair, correct, rerun, repeat, replace, continue,
-redrive, or create a successor after failure or invalidity, regardless of its
-label, and SHALL challenge maximum successors, successor identity, repeated
-checks, cumulative limits, unchanged decisions and invariants, result-chasing
-barrier, authority end, and stop rules. A plan may authorize no recovery.
+Plan Review SHALL check recovery terms for runs that touch real systems, cost
+money or take a long time against the shared recovery standard and SHALL block
+terms that lock down things the run is not testing, so that fixing an ordinary
+setup slip would need new approval; terms that allow no retry without a named
+risk; and terms that lack a finite retry allowance or a stop for when correction
+stops working. For an experiment, Plan Review SHALL also identify every path
+that can repair, correct, rerun, repeat, replace, continue, redrive, or create a
+successor after failure or invalidity, regardless of its label, and SHALL
+challenge maximum successors, successor identity, repeated checks, cumulative
+limits, unchanged decisions and invariants, result-chasing barrier, authority
+end, and stop rules. Each such path SHALL either be prohibited or satisfy the
+experiment recovery rule. A plan may authorize no recovery.
 
 #### Scenario: Recovery uses another name
 - **WHEN** a correction, rerun, replacement, continuation, redrive, or successor can repeat decision-bearing work after failure
@@ -25,7 +28,7 @@ barrier, authority end, and stop rules. A plan may authorize no recovery.
 
 #### Scenario: Recovery terms are over-restrictive
 - **WHEN** recovery terms freeze setup the run does not test, or allow no retry without a named risk
-- **THEN** Plan Review blocks stability and requires terms under the shared proportionate recovery rule
+- **THEN** Plan Review blocks stability and requires terms under the shared recovery standard
 
 ## REMOVED Requirements
 

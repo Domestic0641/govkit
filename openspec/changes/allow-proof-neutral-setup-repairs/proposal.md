@@ -2,26 +2,27 @@
 
 Recovery during execution is too rigid in one place and too open in another.
 
-- **Too rigid.** Plans that grant live or effectful runs freeze the whole setup and allow no retries. A setup slip that leaves the result unchanged still goes to the owner. This happened twice in `make-governed-execution-incremental`: the source guard rejected non-canonical `origin` metadata, and a fixture lacked its `.openspec.yaml` marker. The cause is the testing standard's experiment recovery rule. It allows only "the one repair" paired with each named failure and stops on any repair "not the exact repair paired".
+- **Too rigid.** Plans that grant live or costly runs freeze the whole setup and allow no retries. A setup slip that leaves the result unchanged still goes to the owner. This happened twice in `make-governed-execution-incremental`: the source guard rejected non-canonical `origin` metadata, and a fixture lacked its `.openspec.yaml` marker. The cause is the testing standard's experiment recovery rule. It allows only "the one repair" paired with each named failure and stops on any repair "not the exact repair paired".
 - **Too open.** Ordinary correction loops have no firm point at which repeated failure must escalate. Execute's reassessment step can repeat indefinitely, and the testing standard's reset says its signals are "never numeric quotas".
 - **Scattered.** Recovery guidance lives in three places that do not agree: Execute step 4, the testing standard's reset, and experiment recovery.
 
 ## What Changes
 
-- Add one shared **"Recover proportionately"** rule to `.openspec-kit/standards/workflow-rules.md`. It covers every obstacle in authorized work: tests, fixtures, live or external runs, builds, tools and environment errors.
+- Add one shared recovery rule in a new **recovery standard**, `.openspec-kit/standards/recovery.md`, with a short **"Recover proportionately"** summary in `.openspec-kit/standards/workflow-rules.md`. It covers every obstacle in authorized work: tests, fixtures, live or external runs, builds, tools and environment errors.
   - Correct freely when the cause is known and the result is unchanged.
   - Give each retry a new, specific reason.
   - Escalate when the same failure returns, or when two corrections leave it at the same point.
   - Prefer fast, iterative checks; confirm a correction quickly before repeating a slow, expensive or risky run.
-  - Live, effectful or long-running runs get a default of 2 retries per run, within run, spend and wall-clock limits. A plan may lower this for a named risk, or raise it when it is justified and approved by the owner.
+  - Runs that touch real systems, cost money or take a long time get a default of 2 retries per run, within run, spend and wall-clock limits. A plan may lower this for a named risk, or raise it when it is justified and approved by the owner.
   - Escalate anything that changes the result, and report usefully when doing so.
   - Plans set permissive, risk-based recovery terms.
 - Revise the existing rules in place to link to it:
   - the testing standard's reset and experiment recovery;
   - the planning standard's effects paragraph;
   - Execute step 4 and its effect envelope;
-  - the Initiate and Plan Review skills.
-- Specs: add one `governed-work` requirement. Modify the related requirements in `change-execution`, `change-initiation`, `experiment-readiness` and `plan-review`, and merge Plan Review's two recovery requirements into one.
+  - the Plan Review skill.
+- List the new standard in the kit README and the project documentation index.
+- Specs: add one `governed-work` requirement. Modify the related requirements in `change-execution`, `change-initiation` (two), `experiment-readiness` and `plan-review`, and merge Plan Review's two recovery requirements into one.
 
 Exact before/after diffs for every edited passage are in [design.md](design.md#exact-edits).
 
@@ -35,14 +36,15 @@ None.
 
 - `governed-work`: adds "Recovery is proportionate and escalates when correction stops working".
 - `change-execution`: modifies "Stalled methods are reassessed in the same context" and "Execution qualifies one bounded effect envelope at entry".
-- `change-initiation`: modifies "Plans name anticipated effects and cross-host steps".
+- `change-initiation`: modifies "Plans name anticipated effects and cross-host steps" and "Finite recovery envelopes are optional and bounded".
 - `experiment-readiness`: modifies "Every repair creates a new checked generation".
 - `plan-review`: modifies "Finite recovery plans are challenged in full and may authorize no recovery" and removes "Every recovery path is prohibited or bounded by the finite-recovery envelope", which is merged into it.
 
 ## Impact
 
-- Kit-distributed standards: `workflow-rules.md`, `testing-and-evidence.md`, `planning-and-exploration.md`.
-- Kit skills: `osgk-change-execute`, `osgk-change-initiate`, `osgk-plan-review`.
+- Kit-distributed standards: new `recovery.md`; edited `workflow-rules.md`, `testing-and-evidence.md`, `planning-and-exploration.md`.
+- Kit skills: `osgk-change-execute`, `osgk-plan-review`.
+- Indexes: `.openspec-kit/README.md`, `docs/README.md`.
 - The rule now governs every workflow, not only proof work. Consumers receive it on their next kit upgrade.
 - Not changed:
   - which effects need approval;
@@ -76,7 +78,7 @@ None.
 
 ### Automated Evidence 1: Edits match the approved diffs
 
-Task groups 1–2. For each edited file, compare `git diff` against the corresponding diff in [design.md](design.md#exact-edits). Pass: each diff matches exactly, and no other lines change.
+Task groups 1–2. For each edited or new file, compare `git diff 55f36e6d` against the corresponding diff in [design.md](design.md#exact-edits). Pass: each diff matches exactly, the Initiate skill is unchanged from the base, and no other lines change.
 
 ### Automated Evidence 2: Validation, links and whitespace
 
@@ -86,7 +88,7 @@ Task group 3. The following all pass:
 - `./osgk runtime exec -- validate --specs --strict`;
 - `git diff --check`.
 
-Every new link resolves to its heading anchor. Existing inbound links to `#reset-proof-work-when-it-stops-advancing-the-parent-decision` and `#5-recover-only-within-approved-limits` still resolve, including those from `research-and-decisions.md` and the Change Review skill.
+Every new link resolves to its file or heading anchor, including `recovery.md`, `recovery.md#plan-recovery-permissively` and `workflow-rules.md#recover-proportionately`. Existing inbound links to `#reset-proof-work-when-it-stops-advancing-the-parent-decision` and `#5-recover-only-within-approved-limits` still resolve, including those from `research-and-decisions.md` and the Change Review skill.
 
 ### Automated Evidence 3: Static read-through against the case set
 
@@ -102,7 +104,7 @@ Task 3.2. An agent reads the delivered rule and each linking passage and records
 
 Boundary cases: successor exhaustion and cumulative wall-clock; a known-cause failure with no smaller faithful check; setup progress without decision-bearing evidence; a long-running local-only run.
 
-Pass: each result follows the same shared authority, progress and limit rules, and no consumer contradicts it. This is agent-performed static assessment, not an executed automated test.
+Pass: each result follows the same shared authority, progress and limit rules, and no consumer contradicts it. The consumer check also searches canonical specs for remaining pairing or one-repair wording (Change Review external Stage 1, F1). This is agent-performed static assessment, not an executed automated test.
 
 ### Human Acceptance 1: The rule is clear and solves the observed problem
 

@@ -18,7 +18,7 @@ plan.
 - **WHEN** any scored assignment has been dispatched before an apparatus or protocol defect is found
 - **THEN** the generation reaches its honest terminal state, remains unchanged, and any new attempt uses a separately identified and requalified successor
 
-Experiment recovery SHALL follow the shared proportionate recovery rule,
+Experiment recovery SHALL follow the shared recovery standard,
 including its default retry budget, unless the plan sets a lower budget for a
 named risk or a higher budget that is justified and approved by the owner. A plan MAY make a
 failure terminal and authorize no successor. When recovery is approved, the
