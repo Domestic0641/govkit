@@ -146,3 +146,95 @@ preserved. The expected tree contains only the planned runtime/configuration,
 documentation/generated surfaces, tests, task ledger and this evidence record.
 The exact commit/tree and path list are supplied by Git at automatic Review
 Preflight. Independent review and Human Acceptance remain pending.
+
+## External Stage 1 receipt and Stage 2 gap checks
+
+The owner manually returned the complete Stage 1 result for `8d4e3ba6`.
+`findings.md` preserves its five conclusions, two low-severity findings,
+remediation, evidence consequences and local boundary. No Issue exists.
+The supplied three-suite result is 107 passes: 97 runtime, four fact and six
+parser tests. Delivery's additional two documentation tests explain its 109.
+This count reconciliation is based on the named suite results and source;
+it does not turn the reviewer's unretained stdout into independent local proof.
+
+Fresh local commands passed: exact-version preflight (1.14.1, Doctor healthy),
+`generate-agent-action-catalog.mjs --check`, strict change validation, and the
+combined fact/parser/documentation suite (12 tests). CLI Apply still reports
+13/13 complete. Source/diff inspection of generated fact/action/journey/HTML
+consumers supplements consistency checks; their identities, evidence limits,
+Submission ownership, links and illustrative-data boundaries remain coherent.
+The runtime source and claims are unchanged, so its prior 97-pass run is reused.
+
+`openspec show clarify-governed-target-identity --json --deltas-only` reports
+five ADDED requirements: two branch-target requirements and three identity,
+error-code and recovery requirements. Their titles have no accepted-spec
+counterparts. Strict validation and direct source comparison support archive
+applicability without changing any accepted specification.
+
+### Reviewer probe incident
+
+The inspected native session is `01a13b64-8aed-7113-8487-c3efefd313dc`.
+Its incident tool call is `toolu_018uBJrRfCtdwWjL22sRrfj2`, with persisted
+error row `cbef0619`. One shell call ran the three suites and then a loop of
+three establishment commands for non-slug identities. The wrapper reported
+`osgk-confirmation-attempt-unresolved`, phase `discovery`, cause
+`multiple-attempts`, attemptPresent true, completionPresent unknown,
+semanticValidated unknown, historyRecorded unknown.
+
+Local inspection found zero `osgk.action` rows correlated with that call.
+The session's one persisted established identity remains
+`clarify-governed-target-identity`; no probe identity is recorded. No matching
+`/tmp/osgk-confirmation-*/*/attempt.json` remains in the current inventory.
+The wrapper's finally block removes private transport and resets its active
+flag; the incident result contains no cleanup-failure diagnostic.
+
+This corrects the packet's inference that the guard prevented execution.
+The wrapper awaits the shell before enumerating attempt evidence. Its refusal
+therefore proves a verification failure, not non-execution. Private completion
+and any historical in-memory effects cannot now be independently reconstructed.
+All three supplied identities fail the non-slug check at this source, but that
+source reasoning is not a recovered live result. No probe result is reused as
+proof, no attempt is replayed, and no session file or guard state is repaired.
+The current Codex receiver independently established the authorized frame and
+qualified exact Git/Paseo placement. Historical reviewer verification limits do
+not invalidate unchanged deterministic delivery evidence.
+
+### Stage 2 writing reconciliation
+
+Targets: findings receipt, preserved conclusions, CR-1/CR-2 dispositions,
+local gap checks, checkpoint route, this evidence addition and the owner-facing
+acceptance request. Readers are the owner and future governed agents.
+Chronological source notes were rewritten into receipt, decisions, required
+correction, limits and resulting state. CR-1 realization, exact commands,
+identifiers, counts and diagnostic uncertainty were retained. A shorter
+“the guard refused the probes” candidate was rejected because it falsely
+implies non-execution. CR-2 was simplified to a nonblocking retained-design
+judgment, without claiming a waiver or correction approval. No protected plan
+meaning changed and no target remains ambiguous.
+
+## CR-1 execution correction
+
+The accepted realization in `findings.md#cr-1--parent-symlink-test-coverage`
+was implemented in the existing fact-test fixture. It now temporarily links
+each parent position (`openspec`, then `openspec/changes`) to its real original
+directory, observes null for the active branch, and restores the original
+path in finally. The existing change-directory link case remains. No production
+source, generated output, test-group membership or protected plan changed.
+
+`node --test tests/governance-fact-catalog.test.mjs` passed all four tests;
+`generate-agent-action-catalog.mjs --check`, strict change validation and
+`git diff --check` passed. Existing runtime/parser/documentation proof is
+preserved because this test-only addition changes none of their dependencies.
+Baseline/challenge/reconcile: two assertions in the existing bounded fixture
+close the parent-position gap more cheaply than a new test fixture or harness.
+The restoration steps prevent one position from affecting the next.
+
+Exact checkpoint scope is the fact test, the incoming Stage 2 findings record
+and this evidence addition. The received review content is preserved as owned
+by Stage 2. Base and preserved reviewed delivery are `8d4e3ba6`; checkpoint
+action is one linked, local `execute: clarify governed target identity`
+successor. Changed claim: parent-symlink refusal now has direct executable
+coverage. Unchanged claims: collection cache/provenance, codes, recovery,
+rendering, guidance, archive applicability, live-use limits and overlap.
+The completed correction returns immediately to Review Preflight; execution
+does not itself decide review stability or Human Acceptance.

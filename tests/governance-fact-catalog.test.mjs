@@ -41,7 +41,7 @@ test('generated catalog is stable and check mode detects drift', async () => {
 });
 
 test('branch target checks only safe active markers and shares the branch observation', async () => {
-  const {mkdtemp, mkdir, rm, symlink} = await import('node:fs/promises');
+  const {mkdtemp, mkdir, rm, symlink, rename} = await import('node:fs/promises');
   const {tmpdir} = await import('node:os');
   const {join} = await import('node:path');
   const {collectSelectedFacts, observeFrameFacts} = await import('../.openspec-kit/lib/agent-action-runtime/facts.mjs');
@@ -70,5 +70,16 @@ test('branch target checks only safe active markers and shares the branch observ
       definitions:new Map(parseReadableYaml(await readFile('.openspec-kit/config/agent-actions/facts.yaml','utf8')).facts.map(f=>[f.id,f])),
       context:{native:{verified:false}},collectors:{'git.branch':()=> 'change/active','git.branch-target':()=>{throw Object.assign(new Error('unavailable'),{code:'EACCES'});}}});
     assert.equal(unknown[0].failureResult.kind,'unknown');
+    for (const parent of [join(repo,'openspec'),join(repo,'openspec/changes')]) {
+      const original=parent+'.real';
+      await rename(parent,original);
+      try {
+        await symlink(original,parent,process.platform==='win32'?'junction':'dir');
+        assert.equal(await branchTarget(repo,'change/active'),null,parent);
+      } finally {
+        await rm(parent,{recursive:true,force:true});
+        await rename(original,parent);
+      }
+    }
   } finally {await rm(repo,{recursive:true,force:true});}
 });
