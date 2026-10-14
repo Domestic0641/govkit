@@ -156,3 +156,10 @@ Preserve substantively reviewed `ce639c99`; add one terminal record-only success
 **Same-context record transfer:** this Plan Review-owned addendum is exact incoming content for Execute. Same agent, branch, worktree and owner-authorized sequence continue; no recipient needs an intermediate record-only SHA. Preserve reviewed plan checkpoint `b5fadec0`; leave only this record as qualified incoming dirt. Execute may include it unchanged with its three navigation paths, tasks and evidence in one correction checkpoint, after checking that combined scope and repeating only affected proof. Execute must not alter this Review disposition. No separate automatic review commit, amendment of relied-upon history or publication.
 
 **Writing reconciliation:** replace a bare stable-plan assertion with complete path/count, preserved semantics and evidence-reuse reasoning. Exact requirement outcomes and approved language remain retained because shortening them would lose canonical/effective ownership. Historical five/36 facts stay historical; current seven/40 scope is explicit. No source, authority, permission or unresolved evidence claim is silently redefined.
+
+## Bounded CR-7 correction review (`2ad0f708..63f5a41b`)
+
+- **Scope:** the owner-directed provenance guidance only: findings CR-7, realization section, tasks 2.7/3.6/3.7, and proposal/design notes.
+- **Checks:** strict validation passes; spec deltas are unchanged (7 MODIFIED, 40 scenarios); the guidance is consistent with the existing provenance paragraphs and does not alter Submission, the CLI or the schema; the new tasks are unchecked and the live task requires separate approval.
+- **Open owner decision:** the inserted wording is new, not pre-approved. Execute applies it only after the owner confirms the exact text.
+- **Result:** stable for Execute, conditional on that confirmation.
