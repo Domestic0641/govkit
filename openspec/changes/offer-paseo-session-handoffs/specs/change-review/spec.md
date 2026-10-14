@@ -39,7 +39,7 @@ A qualified Paseo-bound source session outside that workspace SHALL first use th
 - **THEN** a Paseo-bound eligible source uses the shared transfer-and-stop route before generic mutation placement, while native or ineligible placement stops and reports the exact contradiction without launching another agent unless the owner has approved a session-handoff launch for that transfer
 
 ### Requirement: Review destination placement is verified and native operation needs no Paseo
-The destination session, started by the owner or by an owner-approved session-handoff launch defined by `governed-work`, then verifies generic Git placement, process cwd, trusted base, delivered tip, same-branch ambiguity, active operations, actual startup cwd and canonical `PASEO_AGENT_CWD` before review-record mutation. For native non-Paseo operation it SHALL preserve ordinary generic placement without requiring Paseo installation, daemon, provider, model, version, inventory, workspace, agent identifier, or startup-cwd evidence.
+The destination session, started by the owner or an approved `governed-work` launch, then verifies generic Git placement, process cwd, trusted base, delivered tip, same-branch ambiguity, active operations, actual startup cwd and canonical `PASEO_AGENT_CWD` before review-record mutation. Native non-Paseo operation SHALL keep ordinary generic placement without requiring Paseo installation, daemon, provider, model, version, inventory, workspace, agent identifier, or startup-cwd evidence.
 
 #### Scenario: Presiding review placement is wrong or ambiguous
 - **WHEN** the presiding process is outside the unique registered canonical worktree, on the wrong branch or delivered checkpoint, or a conflicting same-branch worktree exists

@@ -30,6 +30,10 @@ The local isolated reviewer SHALL run on the per-host Paseo custom provider `pi-
 - **WHEN** `pi-reviewer` lacks `paseoTools.enabled: false`, sets `env`, or the installed Paseo or Pi version differs from the last passing H9 record
 - **THEN** nothing is dispatched, the exact difference is reported, and the external-reviewer route applies
 
+#### Scenario: No probe record matches this host
+- **WHEN** the per-host probe record is absent, failed, or differs from the installed Paseo version, Pi version or profile digest
+- **THEN** nothing is dispatched, the owner is told that an approved probe is needed, and the external-reviewer route applies
+
 #### Scenario: Profile is missing or differs
 - **WHEN** `pi-reviewer` is absent or its command differs from the documented flags
 - **THEN** nothing is dispatched through Paseo, the exact difference is reported, and the external-reviewer route applies

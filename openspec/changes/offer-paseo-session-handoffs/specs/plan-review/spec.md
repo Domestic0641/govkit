@@ -1,7 +1,7 @@
 ## MODIFIED Requirements
 
 ### Requirement: Plan review destination placement is verified and native operation needs no Paseo
-The destination session, started by the owner or by an owner-approved session-handoff launch defined by `governed-work`, then verifies generic Git placement, process cwd, same-branch ambiguity, active operations, actual startup cwd and canonical `PASEO_AGENT_CWD` before review-record mutation. For native non-Paseo operation it SHALL preserve ordinary generic placement without requiring Paseo installation, daemon, provider, model, version, inventory, workspace, agent identifier, or startup-cwd evidence.
+The destination session, started by the owner or by an approved `governed-work` launch, then verifies generic Git placement, process cwd, same-branch ambiguity, active operations, actual startup cwd and canonical `PASEO_AGENT_CWD` before review-record mutation. For native non-Paseo operation it SHALL preserve ordinary generic placement without requiring Paseo installation, daemon, provider, model, version, inventory, workspace, agent identifier, or startup-cwd evidence.
 
 #### Scenario: Presiding review placement is wrong or ambiguous
 - **WHEN** the presiding process is outside the unique registered canonical worktree, on the wrong branch or checkpoint, or a conflicting same-branch worktree exists

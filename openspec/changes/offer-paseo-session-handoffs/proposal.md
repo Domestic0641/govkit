@@ -123,7 +123,7 @@ None.
   handoff, and reports the launch instead of returning the whole-response
   continuation when the launch delivered it.
 - `governed-review`: new requirements add the local-or-external question, the
-  contained `pi-reviewer` profile, a wider post-check and the external
+  contained `pi-reviewer` profile, a wider post-check, a per-host probe record and the external
   fallback; the profile, failure and future-harness requirements are rewritten
   for it; the four Pi adapter requirements are removed; owner-requested review
   sessions are allowed.
@@ -132,7 +132,10 @@ None.
   file; progress-guidance, diagnostics and web-research text drop the adapter
   and protocol.
 - `release-readiness`, `distribution-boundary`: the release binds the bundled
-  source and minimum Pi version instead of a protocol file.
+  source and minimum Pi version instead of a protocol file; the minimum Pi
+  version rises only when the extension needs a newer Pi.
+- `roadmap-development`: Roadmap Develop has no local isolated reviewer;
+  isolated roadmap Stage 1 uses the manual or External Advisory packet.
 - `plan-review`: rigor informs the recommended reasoning instead of a Codex
   model mapping, and an unavailable local reviewer goes external instead of a
   substituted fallback.

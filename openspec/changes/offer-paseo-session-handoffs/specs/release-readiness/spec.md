@@ -22,17 +22,15 @@ construction and validation SHALL grant no publication authority.
 
 #### Scenario: Breaking Pi compatibility
 - **WHEN** a release intentionally changes the runtime contract incompatibly
-- **THEN** its reviewed change advances the extension source and minimum Pi version together rather than relying on release numbering alone
+- **THEN** its reviewed change ships the extension and its shared libraries together and raises the minimum Pi version only when required, rather than relying on release numbering alone
 
 #### Scenario: Release has no Pi-owned delta
 - **WHEN** candidate Pi behavior and supported contract are unchanged
 - **THEN** the same-release asset remains coherent without independent extension tag selection or advancement
 
 ### Requirement: Pi protocol and extension compatibility advance together
-A change to the extension's runtime contract SHALL advance the bundled
-extension source and minimum Pi version together and preserve actual
-runtime-version reporting.
+A change to the extension's runtime contract SHALL ship the extension source and its shared libraries in one managed inventory, SHALL advance the minimum Pi version only when the extension needs a newer Pi, and SHALL preserve actual runtime-version reporting.
 
 #### Scenario: Breaking Pi compatibility
 - **WHEN** a release intentionally changes the runtime contract incompatibly
-- **THEN** its reviewed change advances the extension source and minimum Pi version together rather than relying on release numbering alone
+- **THEN** its reviewed change ships the extension and its shared libraries together and raises the minimum Pi version only when required, rather than relying on release numbering alone

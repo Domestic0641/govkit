@@ -19,7 +19,7 @@ A qualified Paseo-bound source session outside that workspace SHALL first use th
 - **THEN** a Paseo-bound eligible source uses the shared transfer-and-stop route before generic mutation placement, while native or ineligible placement refuses and identifies the expected reviewed lineage without launching another agent unless the owner has approved a session-handoff launch for that transfer
 
 ### Requirement: Execution destination placement is verified and foreign checkouts are not attached
-The destination session, started by the owner or by an owner-approved session-handoff launch defined by `governed-work`, then applies generic Git placement and verifies actual startup cwd plus canonical `PASEO_AGENT_CWD` before mutation. An occupied foreign checkout without a reusable workspace stays native or stops Paseo-bound mutation with the exact limitation; it SHALL NOT be automatically attached. A command-specific cwd SHALL NOT replace session placement. Native operation remains independent of Paseo.
+The destination session, started by the owner or by an approved `governed-work` launch, then applies generic Git placement and verifies actual startup cwd plus canonical `PASEO_AGENT_CWD` before mutation. An occupied foreign checkout without a reusable workspace stays native or stops Paseo-bound mutation with the exact limitation; it SHALL NOT be automatically attached. A command-specific cwd SHALL NOT replace session placement. Native operation remains independent of Paseo.
 
 #### Scenario: Execution meets a foreign checkout
 - **WHEN** an occupied foreign checkout has no reusable Paseo workspace

@@ -112,6 +112,38 @@ version-specific adapters or automatic host upgrades.
 - **WHEN** an actual supported-host run cannot discover required resources
 - **THEN** it records the exact gap and returns for appropriate planning correction without introducing custom loader/provider machinery
 
+### Requirement: Project-local Pi discovery remains independent from OpenSpec selection
+Current Pi compatibility SHALL admit stable Pi versions at or above 0.84.4 and
+require compatible integration interfaces and the supported host runtime,
+authoritative Kit/extension source qualified either through recognized
+consumer managed-state integrity or the documented exact OSGK
+source-development route, and a real trusted fresh-session discovery
+observation.
+
+#### Scenario: A qualified source checkout lacks consumer installation state
+- **WHEN** an authorized OSGK source-development checkout selects its tracked source extension without a consumer installed-state manifest
+- **THEN** its documented qualification may proceed using exact checkout/worktree, bundled source identity, intended local entry, dependencies and applicable host/source checks, without claiming immutable installed-release readiness or relaxing ordinary consumer managed-integrity requirements
+
+#### Scenario: Current Pi discovers shared project skills
+- **WHEN** a trusted compatible fresh session discovers root/ancestor AGENTS and canonical/generated `.agents/skills`
+- **THEN** integration uses that shared root without new skill projection or source-tool selection
+
+#### Scenario: Another provider is available
+- **WHEN** Pi exposes or defaults to another provider
+- **THEN** OSGK does not qualify or select it; governed launches and the local reviewer use only the owner-chosen provider and model
+
+#### Scenario: Required provider cannot be selected
+- **WHEN** selection or observed provider identity is unavailable or mismatched
+- **THEN** the launch or local review fails closed without substitution and returns the manual handoff or the external-reviewer route
+
+#### Scenario: Discovery documentation is stale
+- **WHEN** guidance maps current Pi only to duplicated Pi skills despite qualified shared discovery
+- **THEN** the owning discovery guidance is corrected without changing OpenSpec source selection
+
+#### Scenario: Shared discovery or project resource loading fails
+- **WHEN** an actual supported-host run cannot discover required resources
+- **THEN** it records the exact gap and returns for appropriate planning correction without introducing custom loader/provider machinery
+
 ## REMOVED Requirements
 
 ### Requirement: Pi isolated-review compatibility is Stage 1 only

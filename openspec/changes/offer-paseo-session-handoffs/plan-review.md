@@ -105,3 +105,17 @@ The replacement texts are the exact texts in the Round 4 External Governed Work 
 **Minimum-sufficiency after correction:** the scope grows by one per-host probe record and its procedure (R4-1), and by one roadmap delta that makes the existing Codex decision consistent (R4-2). No new mechanism or launch is added; the budget stays at seven. R4-2 removes a local route instead of adding one. The remaining items are wording, length and task repairs.
 
 **Correction route:** Change Update, then Plan Review Preflight. Coverage is effectively new for the probe record and the roadmap route, so isolated Stage 1 applies; R4-3 to R4-8 are bounded.
+
+### Stage 2 addendum: readiness for incremental Execute (approved by the owner: "approve.")
+
+The owner asked whether the plan can be executed under `make-governed-execution-incremental` (rules E1–E6 at `origin/change/make-governed-execution-incremental` `8b417de9`). These items were added to the Round 4 Change Update.
+
+| Item | Disposition | Where applied |
+| --- | --- | --- |
+| X1: tasks ask for approval at each step, conflicting with E1's single approval at entry | Accepted | tasks header rule; 1.1, 3.3 and 5.3 preconditions refer to the entry envelope; design *Anticipated permissions and effects* intro; an offline Windows host blocks no other task |
+| X2: the probe record write is missing from the permission list | Accepted | design *Anticipated permissions and effects* (*Probe record write*) |
+| X3: tasks 3.4, 4.3 and 5.1 bundle independent work | Accepted | subtasks 3.4.1–3.4.5, 4.3.1–4.3.4 and 5.1.1–5.1.5, each with its own check and pass condition; each parent is checked after its subtasks |
+| X4: "the change evidence" is vague | Accepted | tasks header rule; proof in `evidence.md`; bulky output under `evidence/` |
+| X5: unpinned full-suite command; incremental change overlaps `osgk-change-execute/SKILL.md` | Accepted | 6.1 names `node --test tests/*.test.mjs`, `node scripts/test-inventory.mjs --check` and the archive rehearsal; 0.1 integration rule for the incremental change |
+
+**Change Update result:** R4-1 to R4-8 and X1–X5 applied to the proposal, design, tasks and specs, including a new `roadmap-development` delta. R4-2's two roadmap requirements keep every accepted scenario name, including *Harness lacks internal subagents*. Strict validation passes; every requirement text is 500 characters or less; the archive rehearsed onto `origin/main` `f823d683` (+21, ~47, −7) leaves 23 specs passing strict validation. Return: Plan Review Preflight, Round 5.

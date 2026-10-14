@@ -268,6 +268,15 @@ versioned harness-residue allowlist (initially `.pi/git/`, confirmed under H8).
 The record states that pushes and writes outside the repository cannot be
 detected.
 
+The H9 result is kept per host in
+`${XDG_STATE_HOME:-~/.local/state}/osgk/pi-reviewer-probe.json`:
+`{ schema, paseoVersion, piVersion, profileDigest, observedAt, result }`. Only
+the owner-approved probe procedure in `isolated-agent-profiles.md` › *Probe
+the local reviewer* writes it, by running the H9 steps once. Dispatch reads it
+and never writes it. A missing, failed or mismatched record routes to the
+external reviewer with the reason "pi-reviewer probe needed for Paseo X / Pi
+Y".
+
 ### No Pi protocol file
 
 `.openspec-kit/config/pi-isolated-review-protocol.json` is deleted, not
@@ -376,6 +385,11 @@ not tracked in `tasks.md`):
 
 ## Anticipated permissions and effects
 
+Change Execute requests every effect below once, together, at entry, as one
+bounded envelope. Tasks reference this envelope and do not ask again; a task
+whose effect was not granted is blocked and records that condition in
+`evidence.md`, and independent tasks continue.
+
 - **Paseo upgrade** on this host (task 1.1), only if a release newer than
   0.11.2 exists: a package download and a daemon restart. Approved in
   principle by the owner ("upgrade paseo as part of this change"); confirm
@@ -389,10 +403,15 @@ not tracked in `tasks.md`):
   or Pi's default; detach or end each when done; stop on any unexpected repository
   change or wrong workspace.
 - **`pi-reviewer` profile installation** on this host (task 1.1): a user
-  settings change, approved by the owner at that step.
+  settings change.
+- **Probe record write** on this host (task 1.1, and each later owner-approved
+  probe): one write of
+  `${XDG_STATE_HOME:-~/.local/state}/osgk/pi-reviewer-probe.json` per probe
+  run, counted with the H9 launch.
 - **Windows checks** (task 5.3): one read-only run per host on `rdp` and
   `work-laptop`, staged only through `~/.cache/paseo-windows/<server>/in` and
-  `/out`, with no settings change; approved in the plan and again at the step.
+  `/out`, with no settings change. An offline host is recorded as not done
+  and blocks no other task.
 - **Project creation:** at most one `paseo project create`, only if this
   repository has no project on this host.
 - **No publication** beyond the `balanced` policy under its own approval.
@@ -405,7 +424,9 @@ not tracked in `tasks.md`):
 | --- | --- |
 | `.openspec-kit/standards/harness-workspaces.md` | New subsection "Owner-approved session launch" after *Paseo workspace provisioning* (approval sources, `pi` provider and model choice, helper, platform gate, fallback, authority header); the one-project/one-workspace rule, linked from *Workspace naming and duplicate primary records*; reviewed CLI version in *Supported observations and limits* |
 | `.openspec-kit/standards/review-and-response.md` (*Freeze a contained packet*) | Preflight decides isolation; the local-or-external question with one recommended pair and options; the contained label, post-check and external fallback; an owner-requested review session presides |
-| `.openspec-kit/standards/isolated-agent-profiles.md` | The Pi adapter section is replaced by "Local reviewer profile": the `pi-reviewer` snippet and check, model IDs from the installed inventory, observed actuals via `inspect`, the isolation label, and the plan field for local or external |
+| `.openspec-kit/standards/isolated-agent-profiles.md` | The Pi adapter section is replaced by "Local reviewer profile": the `pi-reviewer` snippet and check, the *Probe the local reviewer* OPERATE procedure and probe record, model IDs from the installed inventory, observed actuals via `inspect`, the isolation label, and the plan field for local or external |
 | `.openspec-kit/standards/operations-and-handoffs.md` | One rule: covered change-lifecycle handoffs launch on an owner approval source, with one recommended pair when asking; roadmap and improvement handoffs stay manual; link to harness-workspaces |
 | `osgk-change-initiate`, `osgk-plan-review`, `osgk-change-review`, `osgk-change-execute`, `osgk-change-update`, `osgk-change-complete` skills | One pointer line each, replacing "never launch" wording with the approved-launch exception |
+| `.agents/skills/osgk-roadmap-develop/SKILL.md` (step 3) | Isolated roadmap Stage 1 returns the frozen packet for manual or External Advisory review; the active-harness mechanism sentence is removed |
+| `.openspec-kit/docs/pi-integration-agent.md` (upgrade note) | Upgrading from a release that shipped `pi-isolated-review-protocol.json` with the older updater reports `compatible-osgk-protocol-unavailable` once; rerun `pi-compatibility-preflight` after the upgrade to get the current result |
 | `.openspec-kit/pi/package/README.md`, `.openspec-kit/docs/pi-integration-agent.md`, `.openspec-kit/docs/openspec-integration.md`, `README.md`, `docs/testing.md` | Remove the isolated-review adapter, the protocol file and Codex local review; keep Governance context delivery and extension qualification |
