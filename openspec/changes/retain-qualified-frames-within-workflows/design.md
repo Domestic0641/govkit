@@ -98,3 +98,7 @@ The owner starts in an already-authorized workflow and asks a question, requests
 ## Approved correction realization and proof reuse
 
 `findings.md` CR-1 preserves the two exact additional complete delta blocks and full-block comparison obligations. CR-2 preserves the three navigation replacements for the root README, project documentation index and reusable documentation map. They fall under this Documentation Plan's existing navigation scope. Tasks 2.6 and 3.5 are reopened only for those edits and affected validation, not for another instruction change or live episode. The earlier five-block/36-scenario validation was incomplete applicability coverage and remains historical; the current correction explicitly reconciles all seven owners and 40 scenarios. Preserve all runtime, language, native-binding, permission/recovery and qualified live proof, with the Review-owned provenance-content/owner-imposed-gate qualifications. Repeat only specification applicability/strict validation and the affected navigation checks.
+
+## Provenance content guidance (CR-7)
+
+Influence the model where it decides, rather than refusing commands: one paragraph in Authority provenance and one sentence in Continue Step 3. A CLI refusal was considered and rejected by the owner, because it acts only after the agent has already chosen to resubmit and would block legitimate reaffirmation. The DIRECT-choice clause in provenance is left as it is. Proof: render assertions (3.6) and one approved candidate-only live observation (3.7); success supports bounded guidance compliance only.

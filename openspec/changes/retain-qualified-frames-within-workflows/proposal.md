@@ -89,3 +89,7 @@ The exact pre-write explanation and authorization summary are preserved in [the 
 ## Authorized post-delivery specification reconciliation
 
 The owner approved the consolidated Change Review correction: add the two complete governed-work MODIFIED blocks realized in `findings.md` CR-1, reconcile current applicability/counts, correct the three navigation entries under CR-2, and return through Change Update → Plan Review → Execute reconciliation → the originating Change Review. Exact source architecture and approved instruction wording remain settled. No new runtime behavior, live run, roadmap effect, accepted-spec mutation, publication or acceptance is authorized. The corrected classification is seven MODIFIED requirements (two runtime, five governed-work), retaining 40 scenarios and changing four ownership outcomes in total. Original five/36 observations remain historical, not retroactively widened.
+
+## Owner-directed provenance guidance (CR-7)
+
+Before Human Acceptance, the owner directed this change to also steer agents away from rewriting provenance unless the GOVERNED target or authorized entry changes. This is guidance, not a restriction: reaffirmed authority may still be captured, and the CLI and schema are unchanged. Exact text and proof are in the realization's [Provenance content guidance](support/frame-retention-realization.md#provenance-content-guidance), tasks 2.7, 3.6 and 3.7. The live observation needs separate approval. Spec deltas are unchanged, because this refines the existing rule that provenance does not record workflow progress.

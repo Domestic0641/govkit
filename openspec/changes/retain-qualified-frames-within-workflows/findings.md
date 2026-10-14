@@ -111,3 +111,11 @@ The owner-approved correction completed through Change Update `b5fadec0`, bounde
 CR-3/4 are resolved as evidence-record obligations: raw packets are unchanged, continuity is distinguished from provenance-content compliance, the permission gate is correctly identified as owner-imposed, and original proposed/current states are explicitly historical. The actual provenance-content limitation remains a Human Acceptance 2 discussion item, not a fabricated pass. CR-5/6 remain deferred with no implementation, task or improvement packet.
 
 No material open correction remains under the approved scope. Delivery is stable and ready for the two explicit owner acceptance decisions; neither Human Acceptance nor Completion/publication has occurred. The original findings and permission history above remain historical. Reviewer context and SDK/live/source/route limitations remain intact. Preserve reviewed correction `a8c79054` and checkpoint these Review-owned dispositions with `change-review.md` and `evidence.md` under the same Execute-prefixed correction message.
+
+## CR-7: Owner-directed provenance-content guidance (Stage 2 owner feedback)
+
+- **Source:** owner feedback on the CR-3 qualification before Human Acceptance: "Update the plan for the current change to include this change plus some relevant tests." The owner wants agents influenced not to rewrite provenance unless the target or authorized entry changes, without a hard restriction: reaffirmed authority may still be captured, and the CLI keeps accepting provenance-only resubmission.
+- **Disposition:** accepted into this change through Change Update, then Plan Review, Execute and the originating Change Review.
+- **Changed meaning:** guidance only, as the exact text in the realization's [Provenance content guidance](support/frame-retention-realization.md#provenance-content-guidance). It refines the existing rule that provenance does not record workflow progress. No CLI, schema, refusal or spec-delta change.
+- **Preserved:** Submission; the existing provenance paragraphs, including retention of genuinely needed additional approvals; all earlier evidence.
+- **Proof:** focused render assertions for the template, root block and Continue procedure; one bounded live candidate observation of provenance content, run only with separate approval.

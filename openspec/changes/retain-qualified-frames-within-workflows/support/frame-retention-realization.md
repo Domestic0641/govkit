@@ -328,3 +328,22 @@ Show reports seven MODIFIED operations. Direct full-block comparison retains all
 Tasks 2.6 and 3.5 alone are reopened (15/17 currently verified) for the three precise navigation replacements and final specification/evidence reconciliation. Runtime, generator, native sessions, owner-approved language, source snapshots, live packets and existing deterministic proof are unchanged; no new live run or general fixture rerun is needed. No skip_specs, roadmap, publication, effect-permission or Human Acceptance consequence is introduced. Existing evidence-content limitations remain binding.
 
 Checkpoint selection: create one `update: reconcile remaining frame-policy specification owners` successor to trusted `9ad7dccd`, containing exactly the six authorized planning/incoming-record paths. Prior reviewed/published history remains intact. Return that exact commit/tree, CR-1 and CR-2 scope, current seven/40 inventory, proof preservation and ultimate Change Review route automatically to Plan Review. Plan Review owns scope classification and plan stability; Execute alone owns the three navigation writes after that gate.
+
+## Provenance content guidance
+
+Owner-directed addition (CR-7). This is guidance, not a restriction; the CLI and schema stay unchanged.
+
+File: `.openspec-kit/templates/agents-block.md`, under `#### Authority provenance`, after the paragraph ending "or use it to record workflow progress." Insert:
+
+> Write provenance when you establish a GOVERNED frame or change its target or authorized entry. Record only the owner direction and approvals for that target and entry. Even at first establishment, leave out workflow gates, action or verification approvals, restrictions and progress; the workflow records those. While the target and entry stay the same, keep the existing provenance. An owner reaffirming the same authority does not normally need a new submission.
+
+File: `.openspec-kit/config/agent-actions/governance/procedures/continue-or-modify-frame.md`, Step 3, after "Do not submit a guessed state while a necessary decision remains unresolved." Append:
+
+> An approval, restriction or reaffirmation within the same target and entry is not a reason to resubmit or rewrite provenance.
+
+Regenerate root `AGENTS.md` and review views; never hand-edit them.
+
+### CR-7 proof
+
+- Deterministic: in `tests/agent-action-runtime.test.mjs`, assert that the template and effective root block both contain the inserted paragraph exactly once inside Authority provenance, and that the rendered `governance.continue-frame` instructions contain the Step 3 sentence. Keep the existing parity and stale-kernel checks.
+- Live, under separate approval only: one fresh candidate episode reusing attempt 3's source qualification, model, settings and seven owner messages, with the candidate source at the CR-7 checkpoint. Expected: turn-0 provenance has no gate or verification text; turns 1–5 make no submission; turn-6 provenance records the entry change without earlier workflow permissions. A violation is recorded as a failed guidance claim, with no automatic rerun. Proposed ceiling: 20 requests and 15 minutes.
