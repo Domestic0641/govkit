@@ -44,9 +44,9 @@ None.
 - **Roadmap:** `roadmaps/openspec-and-governed-workflows/roadmap.md`, Item 4 (`plan-small-verifiable-changes`), at checkpoint `f9dbd7af7c2ea5db7dd0587966f2dc94feb31cd4`.
 - **Predecessor:** Item 3 is archived at `openspec/changes/archive/2026-10-14-adopt-qualified-openspec-upgrade/` and merged into `main`. The source requires OpenSpec 1.14.1, and strict accepted-spec validation passes. The roadmap's Item 3 status still reads "Proposed". That is informational and out of scope here.
 - **Owner sources:**
-  - [Decisions and reasoning ledger](../../../roadmaps/openspec-and-governed-workflows/references/initial-advisory/owner/decisions-and-reasoning-ledger.md), sections 2–5 and 10.
-  - [Temporary supplemental planning instructions](../../../roadmaps/openspec-and-governed-workflows/references/initial-advisory/owner/temporary-supplemental-planning-instructions.md).
-  - [Item 4 candidate wording](../../../roadmaps/openspec-and-governed-workflows/references/initial-advisory/drafts/item-4-instruction-replacements.md).
+  - [Decisions and reasoning ledger](../../../../roadmaps/openspec-and-governed-workflows/references/initial-advisory/owner/decisions-and-reasoning-ledger.md), sections 2–5 and 10.
+  - [Temporary supplemental planning instructions](../../../../roadmaps/openspec-and-governed-workflows/references/initial-advisory/owner/temporary-supplemental-planning-instructions.md).
+  - [Item 4 candidate wording](../../../../roadmaps/openspec-and-governed-workflows/references/initial-advisory/drafts/item-4-instruction-replacements.md).
   
   All three remain advisory.
 - **Confirmation:** the owner confirmed the planning meaning in conversation on 2026-10-14. The owner asked for the plan to:

@@ -652,3 +652,212 @@ judgment. The faithful handoff separates completed tasks, passing checks,
 review stability, observation limits and the remaining owner decision.
 Review narration was simplified to the concrete claims above; immutable
 identifiers and evidence labels remain. No unresolved meaning was introduced.
+
+## Human Acceptance 1: The rewritten guidance and sample plans are clear and practical
+
+**Accepted.** After stable Change Review and the explanation of what the three
+observations did and did not establish, the owner said: “Ok I approve please
+complete”. This supplies the reserved clarity/practicality judgment and explicit
+completion authority. It does not extend the bounded observations to speed,
+reliability, causality or independent outcome discovery.
+
+## Completion guard and planned exact effects
+
+Accepted checkpoint A: `6b86e2f9e7694e0db7dde2ef0238c8500f79699f`. All 11 tasks
+and Automated Evidence 1–4 are terminal with honest limitations; Human
+Acceptance 1 is accepted. Review is stable, no blocking findings remain, and
+the confirmed outcome is recorded achieved. Fresh exact-version preflight,
+strict change validation, canonical Git placement and actual Paseo-session
+placement passed. No implementation or plan correction is required.
+
+Qualified target T is local/published `main` at
+`f9dbd7af7c2ea5db7dd0587966f2dc94feb31cd4`. Main worktree is clean. Repository
+`Domestic0641/openspec-governance-kit` has one matching fetch/push origin.
+Fresh GitHub policy reports `direct-eligible`, merge commits compatible, no
+applicable rules requiring PR. Policy is balanced. Owner completion authority
+and that policy cover normal no-fast-forward integration/default publication
+and safe remote-topic cleanup; no PR or settings effect is needed.
+
+The full inherited history changes no roadmap/improvement-owned path; current
+T and change lineage share the trusted base. Prospective integration therefore
+preserves published strategy and packet state unchanged. No active-path incoming
+links or executable dependencies were found outside this change. Inventory of
+active Markdown destinations found three outbound proposal links requiring one
+extra `../` after the archive move; local design links/anchors retain their
+relative positions. No external/image/reference-style affected destination or
+ambiguous syntax was found. Archive destination is absent.
+
+Archive will synchronize the reviewed three ADDED and one MODIFIED
+`change-initiation` requirements, preserving all eight accepted scenarios, and
+move this one change through the OpenSpec transaction. No skip-specs flag is
+needed. Only the three precomputed outbound links will be rewritten afterward.
+Completion checkpoint C will preserve A and include only spec/archive/link/
+evidence effects. Integration M will have first parent T and second parent C.
+No history amendment, roadmap write or additional post-merge evidence commit
+is planned. The canonical Paseo workspace/worktree and local branch are retained
+by default; completion grants no Paseo archive permission.
+
+Published roadmap was consulted once at T: Item 4 still names this change and
+no material priority, sequence, dependency, boundary or objective correction is
+needed. Its ordinary stale status is not material. Reconciliation: **no-op**;
+no roadmap mutation or independently scoped strategy work is required.
+
+Completion writing was rewritten in this producing context: the vague candidate
+“Approved and ready to archive” was replaced by explicit acceptance provenance,
+limits, guards and exact effects. Technical IDs/commands/labels stay unchanged.
+The scope and acceptance explanation is materially simplified without widening
+authority or evidence claims.
+
+### Archive and link results
+
+OpenSpec 1.14.1 archive ran exactly once with `--json --yes` and succeeded
+without warnings. Reported destination:
+`openspec/changes/archive/2026-10-14-plan-small-verifiable-changes/`.
+Specifications updated: 3 added, 1 modified, 0 removed, 0 renamed, in
+`openspec/specs/change-initiation/spec.md`. Active change directory is absent.
+The three outbound proposal source links gained one `../`; all inventoried
+Markdown destinations resolve from their archived locations. No other link,
+roadmap, implementation, generated integration or host state changed.
+
+### Completion stopped after archive: strict accepted-spec warning
+
+The archive transaction succeeded, but post-archive strict accepted-spec
+validation failed: 22 passed, 1 failed. The focused structured check
+`./osgk runtime exec -- validate change-initiation --type spec --strict --json`
+reports `valid: false` with one WARNING at `requirements[19]`:
+
+> Requirement text is very long (>500 characters). Move examples and edge cases into scenarios, or split it into separate requirements that each state one behavior.
+
+The affected requirement is “Initiation compares the objective, proposed
+outcome, and plan”, whose accepted body now contains the reviewed MODIFIED
+text. The earlier strict change validation passed; it did not expose this
+accepted-spec length warning. No missing scenario or semantic validation error
+was reported, but the required strict accepted-spec check is not passed or
+waived. Completion has no authority to rewrite accepted meaning to bypass it.
+
+Focused tests remain 4 passed/0 failed, and diff whitespace check passed.
+No completion commit, merge, push, remote deletion, rollback or second archive
+was attempted after the failure. The archive/spec/link/acceptance record changes
+remain uncommitted in the canonical change worktree at `6b86e2f9`. Main remains
+`f9dbd7af`; remote topic remains `4b621703`. The owner retains recovery control;
+Paseo workspace and local branch remain intact.
+
+Required next decision: explicitly waive only this strict >500-character
+warning for completing this change with the reviewed accepted wording, or
+authorize the owning correction-and-review route. A waiver would be recorded
+as waived, not passed; its risk is retaining an overlong requirement body.
+No correction or expanded authority is inferred from the completion request.
+
+### Owner-authorized DIRECT wording correction
+
+After the completion stop, the owner requested: “Please edit the requirement
+to be shorter and if you need to you can do it in direct work mode.” DIRECT
+was established for this exact wording-only correction, outside the governed
+plan-update/re-review route. No waiver was requested or used.
+
+The accepted requirement “Initiation compares the objective, proposed outcome,
+and plan” in `openspec/specs/change-initiation/spec.md` was shortened from
+595 to 478 characters. Same-context rewrite preserved the actor and SHALL
+obligations, owner-approval timing, underlying need, roadmap/standalone objective,
+item/change boundary, first useful complete outcome, proof and completion
+criteria, known-context clarification, consequential questions, and the smallest
+credible complete outcome/plan with safe and truthful delivery. All nine scenario
+blocks are byte-for-byte unchanged. This materially simplified requirement body
+is the only normative edit; no ambiguity or new behavior was introduced.
+
+The archived delta and design retain the original reviewed wording as history.
+The accepted requirement's later editorial shortening is explicitly attributed
+here rather than silently rewriting that history. Earlier passing evidence
+remains valid for the unchanged behavior; the strict accepted-spec warning is
+now resolved by the actual correction, not waived.
+
+Post-correction checks: strict accepted-spec validation 23 passed/0 failed;
+existing documentation/distribution focused tests 4 passed/0 failed/0 skipped;
+`git diff --check` passed. No commit, merge, publication, remote deletion,
+second archive or workspace cleanup occurred during DIRECT correction.
+Existing completion-owned archive/spec/link recovery changes remain intact and
+uncommitted at `6b86e2f9`. The wording blocker is resolved; completion integration
+is still pending its resumed receiving-workflow and fresh Git/policy guards.
+
+## DIRECT completion recovery — exact owner authority
+
+The owner subsequently requested completion, then explicitly authorized the full
+completion operation including the archived target, with DIRECT fallback:
+
+> I approve through retroactive authority the completion, the full completion operation, including the meeting the archive target. If that's not possible, then fix that through direct work under my direct authority.
+
+Governed admission had returned `archived-target-requires-owning-route`; it did
+not establish a governed completion frame. DIRECT was established for this
+exact interrupted completion. The archived-target governed-admission prerequisite
+is **waived under this exact owner-authorized DIRECT fallback**, not passed.
+The risk is completing outside that receiving-workflow admission path; no
+runtime/platform safeguard or remote branch protection is bypassed. Historical
+failures remain recorded honestly. No governance-tooling repair, new change,
+second archive, force operation or broader effect is authorized or performed.
+
+Owner authority covers the existing archive/spec/link/evidence result, one local
+completion checkpoint, no-fast-forward integration into `main`, normal default
+publication and safe remote-topic cleanup. Existing acceptance and all bounded
+evidence limitations remain unchanged. The original 595-character archived
+delta remains historical; the separately authorized 478-character accepted
+requirement preserves all nine scenario blocks and normative obligations.
+
+### Fresh recovery checks
+
+Project-selected OpenSpec is exactly 1.14.1; Doctor reports healthy root with no
+status warnings. Strict accepted-spec validation: 23 passed, 0 failed. Existing
+focused documentation/distribution tests: 4 passed, 0 failed, 0 skipped. Diff
+whitespace check passes. No length-warning waiver was needed after correction.
+
+The canonical worktree is still on `change/plan-small-verifiable-changes` at
+accepted A `6b86e2f9e7694e0db7dde2ef0238c8500f79699f`; actual Paseo-session
+placement is correct. All dirt belongs to the prior completion plus the exact
+DIRECT wording correction and its evidence. Archived design, tasks, Plan Review,
+delta and metadata match their accepted predecessor bytes; proposal differs
+only in the three precomputed outbound link adjustments, and all those
+destinations resolve. The six delivered guidance/config files are unchanged
+from A. There are no unrelated modifications or recovery commits to omit.
+
+Fresh origin fetch and remote read-back confirm main T
+`f9dbd7af7c2ea5db7dd0587966f2dc94feb31cd4` and remote topic
+`4b62170384e17d203ac05b9d9f70306d5def801d`. Local main equals T in its clean
+registered primary checkout. Sole origin fetch/push endpoints match the
+qualified repository and map all heads. Effective GitHub policy remains
+`direct-eligible`, merge-commit compatible and not PR-required. No PR or
+settings change is needed. The balanced publication policy and explicit full
+completion Direction cover the exact non-force main publication.
+
+### Completion checkpoint and integration contract
+
+Create one `complete: plan-small-verifiable-changes` descendant C preserving A
+and the full relied-upon lineage. Its only new effects are the archived change,
+accepted spec, archive-link adjustments and completion/authority evidence.
+The accepted implementation/guidance remains unchanged. Before integration,
+freshly verify T, clean main and change worktrees, policy and the actual
+prospective merge tree. It must preserve all roadmap and improvement content
+and contain no active copy of this archived change. Create M with parents T
+then C, validate the integrated specs, then perform one ordinary explicit
+main push and verify remote identity before eligible topic deletion. Stop on
+any conflict, drift, failed operation or uncertain result; do not auto-retry.
+
+Remote-topic deletion is eligible only after verified publication contains its
+exact expected tip; stop if the topic changes or is protected. Preserve the
+Paseo worktree, local branch and session by default. No roadmap reconciliation
+change is required: the earlier one-time published-strategy consultation was
+a no-op, and integration preserves those paths.
+
+Final M and publication/cleanup results will be reported from verified Git
+refs and the merge record, not fabricated in this pre-integration evidence.
+No post-merge evidence successor or second default publication is planned.
+This record names actual checks and intended remaining effects separately.
+
+### Writing reconciliation
+
+The completion authority and handoff targets were rewritten for the owner and
+future maintainers. “Retroactive approval fixes governance” was rejected: owner
+permission does not make failed admission successful. The delivered account
+separates exact DIRECT authority, waived admission, passing checks, retained
+history and the normal Git/publication safety contract. The final handoff will
+report concrete archive, spec, merge, publication and retained-workspace results,
+not imply broader tooling repair or re-review. Identifiers, quotations and
+earlier immutable records are retained; no unresolved scope or meaning remains.
