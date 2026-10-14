@@ -124,3 +124,35 @@ Frame Decision Rules in .openspec-kit/templates/agents-block.md SHALL define wor
 #### Scenario: Explicit future workflow continuation
 - **WHEN** the owner explicitly directs a later named workflow boundary
 - **THEN** owning workflow preserves minimum exact direction until applied/discharged/transferred
+
+### Requirement: The kit assigns canonical owners for mode obligations post-validation and target facts
+The kit SHALL also assign one canonical owner for these meanings: generated
+conditional common/mode obligations for current-mode consequences and
+admission; one generic minimal post-validation procedure for the current
+validated-mode next-step prompt with complete effective obligations; pure
+target facts for repository evidence. Runtime finite descriptor/declarations
+select actual mechanical mode and existing include sections without inferring
+owner authority or adding conditional rendering.
+
+#### Scenario: Shared instruction has one owner
+- **WHEN** multiple skills or guidance surfaces need the same governance or working rule
+- **THEN** one canonical surface defines it and each consumer retains only its local trigger, phase-specific values, or consequence plus a reference
+
+#### Scenario: Governance front door stays cohesive
+- **WHEN** shared operational procedure grows without changing frame, authority, mode, transition, stop, safety, or footer semantics
+- **THEN** the kit routes that procedure to the linked operational standard and keeps Frame Decision Rules and the Entry routes table together in .openspec-kit/templates/agents-block.md.
+
+### Requirement: Managed entry owns delivery and clarification while shared surfaces keep their owners
+Managed root/template SHALL own automatic single-delivery entry and ordinary
+conversational clarification; shared
+workflow-rules/skills/Operations/Documentation retain their independent
+scope/permission/placement/declaration/footer/admission/evidence/checkpoint/writing
+owners.
+
+#### Scenario: Always-loaded trigger differs from the full contract
+- **WHEN** a rule must apply even when no skill is invoked
+- **THEN** the agents-block template maintains its stable policy, root AGENTS.md supplies the generated effective copy, and selected procedures reference that policy without maintaining another copy.
+
+#### Scenario: Shared instruction has one owner
+- **WHEN** multiple skills or guidance surfaces need the same governance or working rule
+- **THEN** one canonical surface defines it and each consumer retains only its local trigger, phase-specific values, or consequence plus a reference

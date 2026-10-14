@@ -80,17 +80,21 @@ All draft references are section replacements/supporting drafts, not permission 
 
 ## Accepted specification applicability
 
-Five complete MODIFIED blocks across the two existing capabilities are in this change's `specs/` directory:
+Seven complete MODIFIED blocks across the two existing capabilities are in this change's `specs/` directory, retaining 40 applicable scenarios:
 
 - `agent-action-runtime`: Generated stable rules preserve complete effective instructions (all five scenarios); Stable working mode guidance support minimal actions (all four).
-- `governed-work`: Canonical concise governance surfaces (all twenty scenarios, with only two ownership outcomes changed); Managed entry is generated and canonical safeguards remain (all three); Governed frame meaning has one canonical shared owner (all four).
+- `governed-work`: Canonical concise governance surfaces (all twenty scenarios, with only two ownership outcomes changed); Managed entry is generated and canonical safeguards remain (all three); Governed frame meaning has one canonical shared owner (all four); The kit assigns canonical owners for mode obligations post-validation and target facts (both scenarios, with its ownership outcome corrected); Managed entry owns delivery and clarification while shared surfaces keep their owners (both scenarios, with its ownership outcome corrected).
 
 The agents-block is copied/instantiated, so the 'Template is considered' scenario's WHEN excludes it; Submission remains the single subsection within Frame Decision Rules, not a duplicate.
 
-No rename, removal, new capability or Purpose edit. Complete still-valid scenarios remain byte-for-byte except the two expressly changed outcomes. Archive must replace these exact accepted owners, not append near-duplicates.
+No rename, removal, new capability or Purpose edit. Complete still-valid scenarios remain byte-for-byte except the four expressly changed ownership outcomes. Archive must replace these exact accepted owners, not append near-duplicates.
 
 Other direct owners remain unchanged-compatible: `governance-action-qualification` actual-loaded-context/source integrity; runtime healthy continuation, authentic additional approval, Fresh/manual recovery, native context and uncertainty; `governed-work` question/format/restriction/entry continuity, source-safe complete instruction composition and source-owned frame semantics. Lifecycle-specific initiation/execution/update/review/completion owners retain independent admission, permission, effect and handoff gates. The language fixes restore these contracts rather than expanding them. If complete comparison finds a conflicting owner, stop readiness rather than omit or shorten its obligation to fit strict validation.
 
 ## User/system burden boundary
 
 The owner starts in an already-authorized workflow and asks a question, requests formatting or approves a genuine pending action. The system must assess the input using current supplied instructions, preserve qualified frame authority, apply the actual workflow permission and present the result. The owner must still make genuine authority/permission decisions and authorize bounded live effects; they must not repeat an unchanged frame or explain the system's current facts merely to continue. Task 3.1 checks from this entry point; 3.3 observes actual behavior. Source parity alone is only a partial result. Missing live evidence leaves the behavioral outcome unresolved, and a waiver is never proof of it.
+
+## Approved correction realization and proof reuse
+
+`findings.md` CR-1 preserves the two exact additional complete delta blocks and full-block comparison obligations. CR-2 preserves the three navigation replacements for the root README, project documentation index and reusable documentation map. They fall under this Documentation Plan's existing navigation scope. Tasks 2.6 and 3.5 are reopened only for those edits and affected validation, not for another instruction change or live episode. The earlier five-block/36-scenario validation was incomplete applicability coverage and remains historical; the current correction explicitly reconciles all seven owners and 40 scenarios. Preserve all runtime, language, native-binding, permission/recovery and qualified live proof, with the Review-owned provenance-content/owner-imposed-gate qualifications. Repeat only specification applicability/strict validation and the affected navigation checks.

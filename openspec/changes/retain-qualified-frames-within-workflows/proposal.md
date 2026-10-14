@@ -22,9 +22,9 @@ None.
 ### Modified Capabilities
 
 - `agent-action-runtime`: maintained stable-policy source and its generated/effectively loaded relationship (two MODIFIED requirements).
-- `governed-work`: canonical instruction ownership and directly affected consumer relationships (three MODIFIED requirements).
+- `governed-work`: canonical instruction ownership and directly affected consumer relationships (five MODIFIED requirements).
 
-The continuation behavior is restoration of accepted meaning. The separate ownership decision changes protected architecture and therefore needs deltas; no `skip_specs` marker applies. Complete accepted scenarios are retained.
+The continuation behavior is restoration of accepted meaning. The separate ownership decision changes protected architecture and therefore needs deltas; no `skip_specs` marker applies. Seven MODIFIED requirements retain all 40 applicable accepted scenarios. The authorized correction covers two additional accepted requirement owners whose duplicate ownership outcomes were initially missed.
 
 ## Impact
 
@@ -85,3 +85,7 @@ The exact pre-write explanation and authorization summary are preserved in [the 
 - **Intended mutation surfaces:** This change's schema-reported proposal/design/specs/tasks and support realization; exact intact improvement archive and disposition.
 - **Excluded authority:** Implementation, activation, live model/Windows sessions, publication, roadmap edits and acceptance.
 - **Authorized sequence:** Qualify placement; scaffold and preserve complete advice/scenarios; validate; create local planning checkpoint; automatically enter Plan Review Preflight.
+
+## Authorized post-delivery specification reconciliation
+
+The owner approved the consolidated Change Review correction: add the two complete governed-work MODIFIED blocks realized in `findings.md` CR-1, reconcile current applicability/counts, correct the three navigation entries under CR-2, and return through Change Update → Plan Review → Execute reconciliation → the originating Change Review. Exact source architecture and approved instruction wording remain settled. No new runtime behavior, live run, roadmap effect, accepted-spec mutation, publication or acceptance is authorized. The corrected classification is seven MODIFIED requirements (two runtime, five governed-work), retaining 40 scenarios and changing four ownership outcomes in total. Original five/36 observations remain historical, not retroactively widened.
