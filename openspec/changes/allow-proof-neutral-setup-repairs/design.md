@@ -119,8 +119,8 @@ Each diff is against the merged base `55f36e6d`. Execute applies them byte for b
 +- two consecutive corrections leave the failure at the same point.
 +
 +A failure that moves further, such as setup passing and a later step failing,
-+is progress. A numeric allowance never postpones an earlier stop. Sunk effort
-+is never a reason to continue.
++is recovery progress. A numeric allowance never postpones an earlier stop.
++Sunk effort is never a reason to continue.
 +
 +### Limit retries where cost, time or effects are real
 +
@@ -156,12 +156,12 @@ Each diff is against the merged base `55f36e6d`. Execute applies them byte for b
 +### Plan recovery permissively
 +
 +When a plan proposes live, effectful or long-running work, its recovery terms
-+name what each run holds fixed, its recovery allowance and its time limit, and freeze
-+nothing else. Where practical, plan a fast check that can catch setup
-+problems before the slow run. Set limits from
-+real risk. Do not write terms that leave a reasonable attempt no way to recover
-+from an ordinary setup slip. Specialist methods, such as controlled
-+experiments, may add integrity rules but do not replace this rule.
++name what each run holds fixed, its recovery allowance and its time limit,
++and freeze nothing else. Where practical, plan a fast check that can catch
++setup problems before the slow run. Set limits from real risk. Do not write
++terms that leave a reasonable attempt no way to recover from an ordinary setup
++slip. Specialist methods, such as controlled experiments, may add integrity
++rules but do not replace this rule.
 +
  ## Handoff and final footer
 
@@ -259,8 +259,8 @@ Each diff is against the merged base `55f36e6d`. Execute applies them byte for b
 -conditions. Propose bounded approval at Execute entry where appropriate;
 +conditions. For live, effectful or long-running runs, add recovery terms under
 +the shared [proportionate recovery rule](workflow-rules.md#recover-proportionately):
-+what each run holds fixed, its recovery allowance and its time limit. Propose bounded
-+approval at Execute entry where appropriate;
++what each run holds fixed, its recovery allowance and its time limit. Propose
++bounded approval at Execute entry where appropriate;
  identify decisions that must wait. During execution, ask the owner before
  using available remote access. Planning grants no permission.
 ```
@@ -329,8 +329,8 @@ Each diff is against the merged base `55f36e6d`. Execute applies them byte for b
     [research and decisions standard](../../../.openspec-kit/standards/research-and-decisions.md#research-and-decisions).
 -   When the plan includes an experiment, find every path that can try again
 -   after failure or invalidity and apply the shared [finite-recovery
-+   Check recovery terms for live, effectful or long-running runs against the shared
-+   [proportionate recovery rule](../../../.openspec-kit/standards/workflow-rules.md#recover-proportionately).
++   Check recovery terms for live, effectful or long-running runs against the
++   shared [proportionate recovery rule](../../../.openspec-kit/standards/workflow-rules.md#recover-proportionately).
 +   Block terms that freeze more than a run holds fixed, leave no reasonable
 +   recovery without a named risk, or lack a finite budget or a no-progress
 +   stop. When the plan includes an experiment, also find every path that can

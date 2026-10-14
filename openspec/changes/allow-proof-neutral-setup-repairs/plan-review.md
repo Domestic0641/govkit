@@ -21,3 +21,12 @@ Minimum sufficiency: corrections tighten wording on existing surfaces only; no n
 Proof consequence: Automated Evidence 3 and task 3.2 replaced with the advisor's case set and boundary cases. Automated Evidence 1–2 and Human Acceptance 1 unchanged.
 
 Owner approval: "approve" (correction meaning and Change Update route). Route: Change Update, then Plan Review re-entry with bounded coverage.
+
+## Round 2
+
+- **Reviewed checkpoint:** `ba452535` (Update successor of `ef058b45`).
+- **Coverage / rigor:** bounded (Findings 1–5 corrections only) / Verification, context-integrated.
+- **Result:** every accepted correction is present in W1, T1, I1, R1, the five deltas, proposal Automated Evidence 3 and task 3.2. Three immaterial wording repairs were found: a mis-wrapped paragraph in "Plan recovery permissively", over-80-character lines in R1, P1 and the stop subsection, and "progress" aligned to "recovery progress" to match T1. They were applied as a same-meaning Update successor. No meaning change; no further findings.
+- **Validation:** strict change and spec validation, `git diff --check`, `isPlanningComplete: true`; archive applicability unchanged from Round 1 (scenario counts preserved; brittle-fixture and budget scenarios modified in place).
+- **Acceptance preview:** Automated Evidence 1–3 assessable after execution; Human Acceptance 1 outstanding.
+- **Status:** stable. Plan stability grants no execution authority.
