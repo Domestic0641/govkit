@@ -77,3 +77,55 @@ Checks repeated locally by the presiding agent:
 - **CR2-2:** confirmed by comparing the delivered `workflow-rules.md` "Recover proportionately" paragraph with `recovery.md` and design Decision 1.
 
 **Result:** Automated Evidence 1–2 are supported within tested conditions. Automated Evidence 3 is inconclusive until CR2-1's case and CR2-2's condition-by-condition comparison are added. Human Acceptance 1 is not opened. Dispositions are in `findings.md`.
+
+## Remediation delivery after Change Review round 2 (plan `f527b702`)
+
+### Automated Evidence 1 (task 1.1)
+
+- I extracted the revised W1 and N1 blocks from `design.md`. I restored `workflow-rules.md` to `55f36e6d`, removed `recovery.md`, and applied both blocks with plain `git apply`, without `--recount`. Both applied with no errors, so the hunk headers are exact.
+- `git diff --quiet 62c456da` passes for every path outside `openspec/` other than these two files. The other six delivered files are unchanged.
+- The `recovery.md` change against `62c456da` is limited to the named-risk paragraph. No line in either file's edited text is longer than 80 characters.
+
+### Automated Evidence 2 (task 3.1)
+
+- Strict change validation reports the change as valid. Strict spec validation reports 23 passed and 0 failed.
+- `git diff --check` is clean.
+- Every link anchor into the two files resolves: `recovery.md#plan-recovery-permissively` (line 103) and `workflow-rules.md#recover-proportionately` (line 95). Every other link is unchanged from round 2.
+
+### Automated Evidence 3 (task 3.2): additions
+
+**Actor and kind:** the executing agent (Claude), in the same context that wrote the corrections. This was a reasoned static read-through, not an executed automated test.
+
+**New case:**
+
+| Case | Deciding passages | Result |
+| --- | --- | --- |
+| An experiment plan makes failure terminal and names comparison integrity as the risk | recovery "Limit retries…": zero allowance for "the integrity of a controlled scored comparison"; testing §5 terminal option; Plan Review blocks only "no retry without a named risk" | Not blocked. Plan Review verifies the terminal stop |
+
+**Summary compared with `recovery.md`, condition by condition:**
+
+| Condition in `recovery.md` | Where the summary carries it |
+| --- | --- |
+| Correct only within existing scope and permissions | "stays within existing scope and permissions" |
+| Preserve the result, effect targets and limits, and material risk | "leaves unchanged the approved result, its effect limits and material risk". The required behavior and the success and failure conditions are folded into "approved result" |
+| Preserve fixed subjects and conditions | "anything a run deliberately holds fixed" |
+| Establish the cause first; an unknown cause does not justify an attempt | "rests on a known cause" |
+| Give each retry a new reason; do not repeat a correction | "Give each retry a new reason, and never repeat a correction already tried" |
+| Use a fast faithful check first when it can exercise the correction | "When a faster faithful check can exercise the correction…" |
+| Two stops | "same failure returns after a correction aimed at it" and "two consecutive corrections…same point" |
+| Escalate on an unwelcome result, effects beyond approval, or privacy, permission, safety or containment failure | "Also escalate before…" sentence |
+| At most 2 additional attempts, within cumulative run, spend and wall-clock limits | "at most 2 additional attempts by default, within cumulative run, spend and wall-clock limits" |
+
+**Linked detail only (not stops or permissions):**
+- record and preserve the failed run;
+- the counting rule for successors and identities;
+- the wall-clock starting point;
+- lower and higher allowances;
+- intermittent causes;
+- the route when no smaller check exists;
+- recovery progress;
+- the content of the escalation report.
+
+The summary adds nothing the standard lacks.
+
+**Result:** Automated Evidence 1–3 are supported within tested conditions. Human Acceptance 1 is still outstanding.

@@ -82,11 +82,12 @@ point; it covers the original attempt and its recovery, not a fresh duration
 for each successor. Stop before another attempt when any limit is exhausted.
 
 A plan may set a lower allowance, including zero, for a named risk, such as a
-high cost or long duration per run, an irreversible effect, a shared
-production system, or privacy or safety exposure. It may set a higher
-allowance only when justified and approved by the owner. The default allowance
-never authorizes effects or resources beyond an existing grant. Cheap, fast
-local loops need no numeric allowance; the other recovery rules still apply.
+high cost or long duration per run, an irreversible effect, a shared production
+system, privacy or safety exposure, or the integrity of a controlled scored
+comparison. It may set a higher allowance only when justified and approved by
+the owner. The default allowance never authorizes effects or resources beyond an
+existing grant. Cheap, fast local loops need no numeric allowance; the other
+recovery rules still apply.
 
 ## Escalate anything else
 

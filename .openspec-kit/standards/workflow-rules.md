@@ -96,14 +96,17 @@ overlap, explicit-path checkpoints, durable records, and detailed handoffs.
 
 When an attempt fails, keep correcting while correction is working and escalate
 as soon as it is not. A correction rests on a known cause, stays within existing
-scope and permissions, and leaves unchanged the approved result and anything a
-run deliberately holds fixed. Give each retry a new reason. When a faster
+scope and permissions, and leaves unchanged the approved result, its effect
+limits and material risk, and anything a run deliberately holds fixed. Give each
+retry a new reason, and never repeat a correction already tried. When a faster
 faithful check can exercise the correction, confirm it before repeating a slow
 run. Stop and escalate when the same failure returns after a correction aimed at
-it, or two consecutive corrections leave the failure at the same point. Runs
-that touch real systems, cost money or take a long time get a finite retry
-allowance, 2 by default. Apply the [recovery standard](recovery.md) for the
-complete rule.
+it, or two consecutive corrections leave the failure at the same point. Also
+escalate before a correction that responds to an unwelcome result or needs
+effects beyond approval, and whenever privacy, permission, safety or containment
+fails. Runs that touch real systems, cost money or take a long time get at most
+2 additional attempts by default, within cumulative run, spend and wall-clock
+limits. Apply the [recovery standard](recovery.md) for the complete rule.
 
 ## Handoff and final footer
 
