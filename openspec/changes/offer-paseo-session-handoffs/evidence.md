@@ -431,3 +431,12 @@ checks passed. Per-round rehearsal reports the known skill merge conflict, not
 passed. Findings records the context-integrated Focused review, Stage 2 result,
 all evidence/acceptance limitations and authorized independent Execute return.
 No model/reviewer or remote host was launched by this review.
+
+## Integrated strict archive rehearsal
+
+Correction 6966a641 reorganizes one long governed-review requirement into body
+and scenario without changing its conditions. Independent comparison retains
+its exact clauses and all accepted scenario inventories. The pinned rehearsal
+against fdd14fab now returns passed, including strict projected-spec validation;
+no real archive occurred. Bounded Verification review is recorded in findings.
+Current H9 and Windows gaps remain pending and no acceptance is inferred.

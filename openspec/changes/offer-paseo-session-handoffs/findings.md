@@ -273,3 +273,41 @@ Execute-after-stable-review authority applies. No publication or acceptance.
 Writing reconciliation: simplified the handoff to distinguish correction stability,
 operational blockers and archive completion; hashes, conditions and limitations
 remain. No new protected meaning was introduced during review.
+
+## Strict-rehearsal correction and bounded verification review
+
+The integrated rehearsal at af8af9df exposed one plan defect: governed-review
+requirement 16 exceeded 500 characters. Stage 2 accepted one meaning-preserving
+structural correction: keep the profile requirement's first two sentences and
+move its existing extension-discovery, sole-bridge, inspection, independent-probe
+and non-sandbox conditions into a scenario on that requirement. This was the
+single newly exposed-defect batch; no effect limit or protection was changed.
+Change Update checkpoint 6966a641 contains only that spec edit. No skip_specs
+change: the existing behavior-changing deltas remain present.
+
+Automatic Plan Review return: immutable correction base af8af9df; exact review
+target 6966a641. Bounded coverage, Verification rigor, context-integrated Stage 1.
+Independent text comparison confirms every original normative clause survives,
+with only the first word lowercased after THEN. Direct accepted/delta comparison
+preserves every accepted scenario in every MODIFIED requirement across the
+change. An initial ad hoc comparison script mistakenly allowed newline capture
+in a requirement title; it failed before recording any result. Restricting title
+matches to a single line fixed that inspection method, which then passed.
+
+The current pinned archive rehearsal against origin/main fdd14fab returns
+`passed`, including strict projected-spec validation, whitespace and prospective
+merge. Real specs and active change were not archived. Complete Status, strict
+change validation and diff checks pass. No new Stage 1 finding. Stage 2 accepts
+the correction and returns it stable under existing Execute authority.
+
+Automated evidence preview is unchanged: helper, resolver, lifecycle, snapshot
+and adapter groups have historical passing evidence pending the integrated
+regression rerun; local reviewer qualification/dispatch and Windows checks are
+still incomplete. H1–H8/H10 observations are historical, H9 remains inconclusive.
+All four Human Acceptance labels remain pending, including the contained local
+review. No reviewer, model, Windows host or probe was launched by this review.
+No launch-window reset, model substitution, containment waiver or publication.
+
+Writing reconciliation covered the reorganized requirement/scenario and this
+review handoff: structure is shorter, normative conditions and exact checkpoints
+are preserved, and archive success is distinguished from delivery/acceptance.
