@@ -79,3 +79,29 @@
 | Not a finding: split the adapter removal into its own change | Not taken | the owner keeps it in this change |
 
 **Correction route:** Change Update, then Plan Review Preflight with coverage of the Round 3 surfaces.
+
+## Round 4 — baseline `ecdf59cf`
+
+- **Entry:** Plan Review Preflight after the Round 3 Change Update. Coverage: focused re-review of the Round 3 corrections. Rigor: Focused, isolated Stage 1.
+- **Route:** external reviewer, manual return; no Issue was published. Stage 2 ran in the session that wrote the Round 4 packet, so these findings have no second independent check; the evidence was re-checked locally.
+- **Local checks:** H-4: the branch and `origin` are at `ecdf59cf`, `origin/main` at `f823d683`. H-2: the installed `.openspec-kit/bin/osgk.mjs:4` imports the installed updater directly, so R4-7 stands. H-1 not run (only needed for R4-1 option B). H-3 deferred to task 0.1.
+- **Round 3 resolution:** F1–F8 resolved, except where R4-1 to R4-7 narrow them. The archive rehearsal onto `ecdf59cf` and onto `origin/main` passes, and the resulting specs pass strict validation.
+
+### Stage 2 dispositions (approved by the owner: "Approve")
+
+The replacement texts are the exact texts in the Round 4 External Governed Work Packet. Change Update applies them word for word.
+
+| Item | Disposition | Where applied |
+| --- | --- | --- |
+| R4-1 (Major): the H9 version check has no record, location or refresh procedure | Accepted, option A: a probe record per host at `${XDG_STATE_HOME:-~/.local/state}/osgk/pi-reviewer-probe.json` (`schema`, `paseoVersion`, `piVersion`, `profileDigest`, `observedAt`, `result`). Only the owner-approved OPERATE procedure *Probe the local reviewer* writes it; dispatch only reads it. A missing, failed or mismatched record goes to the external reviewer with the reason | design *Contained reviewer profile*; `governed-review` scenario *No probe record matches this host*; task 4.1 (read-only record check; stubs for a missing record, a failed record and a profile digest mismatch); task 4.3 (*Probe the local reviewer* section); task 1.1 (first record on this host) |
+| R4-2 (Moderate): roadmap isolated review still uses an internal subagent | Accepted: Roadmap Develop has no local reviewer. Isolated roadmap Stage 1 uses only the manual or External Advisory packet | new `roadmap-development` delta (twelfth capability): MODIFIED *Honest roadmap continuation without an isolated reviewer* (all nine scenario names kept) and *Roadmap review remains advisory and nonrecursive* (all seven scenarios verbatim); `osgk-roadmap-develop` skill step 3; proposal, task 0.1, Documentation Plan |
+| R4-3 (Moderate): accepted text still says "qualified provider" and "source protocol" | Accepted | MODIFIED `openspec-runtime-integration` › *Project-local Pi discovery remains independent from OpenSpec selection* (three passages) |
+| R4-4 (Minor): task 5.1's `git grep` cannot pass | Accepted | task 5.1 verification uses `git grep -l`; expected result is exactly `tests/guidance-evaluation-harness.mjs`, `tests/pi-extension.test.mjs`, `tests/osgk-updater.test.mjs` |
+| R4-5 (Minor): four requirement texts over 500 characters | Accepted; shortened texts as supplied | `change-completion`, `change-review`, `change-execution`, `plan-review` destination-placement requirements |
+| R4-6 (Minor): every breaking change forces a minimum-Pi bump | Accepted | `release-readiness` requirement text and both *Breaking Pi compatibility* scenarios |
+| R4-7 (Minor): an older updater misreports the first upgrade | Accepted (H-2 confirmed) | task 5.2; Documentation Plan row for `pi-integration-agent.md` |
+| R4-8 (Minor): `main` has moved | Accepted | task 0.1 drift note (integrate `main` before editing `osgk-change-complete/SKILL.md`, `docs/testing.md`, `scripts/test-inventory.mjs`); task 6.1 archive rehearsal against `origin/main` |
+
+**Minimum-sufficiency after correction:** the scope grows by one per-host probe record and its procedure (R4-1), and by one roadmap delta that makes the existing Codex decision consistent (R4-2). No new mechanism or launch is added; the budget stays at seven. R4-2 removes a local route instead of adding one. The remaining items are wording, length and task repairs.
+
+**Correction route:** Change Update, then Plan Review Preflight. Coverage is effectively new for the probe record and the roadmap route, so isolated Stage 1 applies; R4-3 to R4-8 are bounded.
