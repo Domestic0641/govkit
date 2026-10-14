@@ -106,7 +106,11 @@ fresh session becomes the presiding context and SHALL NOT redispatch Stage
 - **THEN** the agent launches one lifecycle session through the helper, and that session presides over the review rather than acting as an isolated Stage 1
 
 ### Requirement: Isolated Stage 1 retains one bounded owner-selected profile without web
-Every isolated lifecycle Stage 1 SHALL use the canonical `stage-1-reviewer` semantic profile defining purpose, minimum capability, isolation, context, read-only permission, frozen packet boundary, the local-or-external route, fallback and truthful configuration records. A local reviewer SHALL expose only permitted repository-read tools, SHALL require no web access, and SHALL NOT inherit arbitrary project extensions. Extension discovery SHALL remain disabled; only the verified Claude bridge MAY be loaded explicitly. Its hooks, optional tools and relevant configuration SHALL be inspected before probing, and the probe SHALL independently confirm the effective read-only tool set and absence of project instructions. This trusted-code exception SHALL NOT be represented as an operating-system sandbox.
+Every isolated lifecycle Stage 1 SHALL use the canonical `stage-1-reviewer` semantic profile defining purpose, minimum capability, isolation, context, read-only permission, frozen packet boundary, the local-or-external route, fallback and truthful configuration records. A local reviewer SHALL expose only permitted repository-read tools, SHALL require no web access, and SHALL NOT inherit arbitrary project extensions.
+
+#### Scenario: The sole bridge exception is qualified before use
+- **WHEN** a local reviewer explicitly loads the verified Claude bridge
+- **THEN** extension discovery SHALL remain disabled; only the verified Claude bridge MAY be loaded explicitly. Its hooks, optional tools and relevant configuration SHALL be inspected before probing, and the probe SHALL independently confirm the effective read-only tool set and absence of project instructions. This trusted-code exception SHALL NOT be represented as an operating-system sandbox.
 
 #### Scenario: Context-integrated review asks no configuration question
 - **WHEN** Preflight selects context-integrated Stage 1
