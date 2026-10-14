@@ -107,3 +107,80 @@ existing approval; no protected meaning changes. Preserve `464c86d6` after
 this substantive assessment and create a linked Update correction successor
 containing only the link fix and this qualified review record. Execute-owned
 skill, group-1 checkbox progress and evidence remain excluded.
+
+## Corrected-plan stable return
+
+Reviewed successor `500227a7` against `464c86d6`: the A1 link now resolves
+to the actual heading. No other correction introduced. Complete planning
+remains true, Apply ready, strict validation passed, delta operations and
+accepted scenario preservation unchanged from the reviewed base. Coverage
+bounded / Verification; context-integrated inspection, no isolated dispatch.
+The corrected design and task agree on local origin metadata, no remote
+operations, non-primary placement and unchanged proof criteria/recovery.
+Observation 1's plan defect is resolved; actual fixture qualification and
+behaviour remain execution work, not an inferred pass. Original execution
+authority and owner-approved resume sequence cover the corrected plan.
+
+Review record text was simplified from the full correction packet to only
+its verification, preserved meaning and return condition; tokens and outcome
+limits retained. This pending Review-owned addition is qualified for Execute's
+final checkpoint with the skill, tasks, evidence and attachments. No
+intermediate record commit is needed in the same context.
+
+## Execution Observation 2: missing fixture registration marker
+
+Source: run 1 stopped before delivery; parent read-only diagnosis against
+frozen fixture `3e1c790c276ea8d4324faa9d1157e661998e0adc`. The parent omitted
+`openspec/changes/incremental-fixture/.openspec.yaml`; target evidence says
+`existing: false`. Session and post-run records are linked in evidence.
+
+Stage 2: accept as blocking proof-setup defect; response `plan correction`,
+pending owner decision. The claim remains inconclusive, not a skill failure.
+A1's unchanged-content recovery rule forbids silently adding the missing
+marker, even though a pre-delivery fixture defect is an eligible technical
+failure. No retry has been spent. Do not launch run 2 on invalid input.
+
+Recommend exact recovery amendment: rebuild from the same parent checkpoint,
+delivered skill and fixture; add only standard `.openspec.yaml` registration
+metadata (`schema: spec-driven` plus creation date) before freezing a corrected
+fixture checkpoint. Recheck target evidence, frame establishment prerequisites,
+source/non-primary placement, strict validation and Apply. Retain both prompts,
+model/tool set, tests, requirements, tasks, proof conditions and origin-only
+metadata restriction byte-for-byte. Then permit one fresh run-1 replacement
+and the planned fresh resume session, keeping the original A1 finite technical
+retry limits and all network/permission/sanitization/cleanup stops. Preserve
+this failed run as invalid setup, never rewrite it into a pass.
+
+Affected surfaces: design recovery/setup clause, task 2.1 qualification check
+and existing findings/evidence; no runtime/source-guard, requirement/delta,
+E1–E6, roadmap, install, global settings or credential change. Return through
+Change Update → bounded Plan Review → Execute only after exact approval.
+
+Parent-relative reset: one no-model setup check and this pre-delivery session
+have not established behaviour. The next correction directly addresses the
+known registration prerequisite, not a new harness. Do not harden or expand
+proof apparatus. No cheaper inspection proves the two-session behaviour.
+
+Status: pending owner decision; no further safe independent delivery work.
+Preserve reviewed Update checkpoints and bounded uncommitted Execute work;
+no execution checkpoint, review acceptance or completion claim.
+
+## Marker-only owner approval and Update return packet
+
+Owner replied “Approve” to Observation 2's exact marker-only repair, unchanged
+inputs and one permitted retry before the resume. Accept `plan correction`;
+no safeguard or claim waived. Update scope: design before-launch/recovery,
+task 2.1 recognition check and this qualified Review-owned record. Preserve
+Execute's skill, group-1 checks and evidence outside the Update checkpoint.
+All dirt remains known and separable; no new capability or external effect.
+
+Rewrite: replaced implicit “valid fixture” with explicit standard marker and
+existing-target recognition, and stated the one exact exception to frozen
+content before the otherwise unchanged retry rule. Shorter “repair metadata”
+was rejected because it hides the only allowed added file. Required identifiers,
+original failed-result provenance, all input invariants and stops retained.
+
+Checkpoint action: reviewed `500227a7` remains immutable. One linked
+`update: qualify marker-only fixture recovery` checkpoint contains design,
+only task 2.1's correction and this incoming record. Return automatically to
+bounded Plan Review; no delivery or review result inferred by Update.
