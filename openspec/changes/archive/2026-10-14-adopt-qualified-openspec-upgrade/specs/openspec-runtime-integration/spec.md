@@ -136,17 +136,7 @@ invocation-time downloads.
   OpenSpec as part of admission
 
 ### Requirement: Candidate tools enter supported selections only after qualification and drive setup
-Codex and Pi SHALL begin as candidates; each SHALL enter the supported set
-only after its real qualification against the source's required
-OpenSpec version (1.14.1), and Codex SHALL enter the
-source selection only after it passes. When the required version differs from
-the host's global OpenSpec install, Codex qualification SHALL consist of
-supported generation into its repository-local root and actual fresh-session
-discovery of the generated skills; Codex execution of generated bare commands
-in such a project is not part of the support claim. The selected list SHALL
-drive both supported OpenSpec setup and the later installer's OSGK projection,
-with shared roots deduplicated and unknown, empty, global-only, or unqualified
-selections refused.
+Codex and Pi SHALL begin as candidates and enter supported selections only after real qualification against the source's required OpenSpec version (1.14.1). Under a differing global pin, Codex qualification SHALL cover supported repository-local generation and fresh-session skill discovery, not bare-command execution. The selected list SHALL drive OpenSpec setup and installer OSGK projection, deduplicate shared roots and refuse unknown, empty, global-only or unqualified selections.
 
 #### Scenario: Candidate tool has not passed real trials
 - **WHEN** Codex, Pi, or another prescribed candidate has only generated-file, root, or packet evidence
@@ -208,14 +198,7 @@ exists.
 - **THEN** it resolves the intended repository/OpenSpec root without substituting the primary checkout path
 
 ### Requirement: Behavioral tool support requires actual discovery and fresh-session trials
-A tool SHALL NOT be classified behaviorally supported from generated-file
-inspection or packet simulation alone. Each supported tool SHALL pass actual
-repository-local discovery and public fresh-session workflow trials for every
-route it is claimed to support; a route excluded from the support claim, such as
-Codex generated bare commands under a differing pin, needs no workflow trial
-and SHALL NOT be described as supported. If the Pi
-harness or another prescribed harness cannot run those trials, implementation
-SHALL stop for plan correction rather than weaken the support claim.
+A tool SHALL NOT be classified behaviorally supported from generated files or packet simulation alone. Each supported tool SHALL pass actual repository-local discovery and public fresh-session workflow trials for every claimed route. Excluded routes, including Codex bare commands under a differing pin, SHALL NOT be described as supported and need no workflow trial. If Pi or another prescribed harness cannot run required trials, implementation SHALL stop for plan correction, not weaken support.
 
 #### Scenario: Candidate tool has not passed real trials
 - **WHEN** Codex, Pi, or another prescribed candidate has only generated-file, root, or packet evidence

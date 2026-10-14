@@ -1,14 +1,16 @@
 # openspec-runtime-integration Specification
 
 ## Purpose
-Define OSGK's accepted OpenSpec runtime qualification, structured preflight, generated-skill integration and supported agent invocation contracts, including project-selected shared runtimes (1.8.0 for real projects in this release) and the retained legacy global route for older kits.
+
+Define OSGK's accepted OpenSpec runtime qualification, structured preflight, generated-skill integration and supported agent invocation contracts, including the project-selected shared runtime named by each kit's required OpenSpec version and the retained legacy global route for older kits.
 
 ## Requirements
+
 ### Requirement: Exact global OpenSpec runtime prerequisite
 For the shared-runtime contract, the Governance Kit SHALL resolve the actual
 user-scoped package/dependency generation selected by the invoking project's
-requiredOpenSpecVersion and qualified runtime descriptor, 1.8.0 for real
-projects in this release. It SHALL use the same resolver for preflight and
+requiredOpenSpecVersion and qualified runtime descriptor, 1.14.1 for this
+kit source. It SHALL use the same resolver for preflight and
 supported callers, launch the known JavaScript CLI through explicit Node argv,
 and refuse unavailable or inconsistent state without PATH fallback or
 invocation-time downloads.
@@ -364,7 +366,7 @@ old/new incompatible combinations fail closed.
 - **THEN** compatibility fails closed without substituting a role, model, provider or mechanism
 
 ### Requirement: OpenSpec preflight uses generic Git placement
-Ordinary and bootstrap preflight SHALL preserve exact OpenSpec 1.8 runtime,
+Ordinary and bootstrap preflight SHALL preserve exact required OpenSpec runtime,
 repository-root, schema, name, Status, Instructions, and ordering checks while
 qualifying change-relative mutation through generic Git placement. Bootstrap
 SHALL NOT run change Status or emit change-relative Status before a scaffold
@@ -834,12 +836,7 @@ workflow with an actionable diagnostic.
   identified rather than falling through to a generic preflight error
 
 ### Requirement: Candidate tools enter supported selections only after qualification and drive setup
-Codex and Pi SHALL begin as candidates; each SHALL enter the supported set
-only after its real qualification against 1.8.0, and Codex SHALL enter the
-source selection only after it passes. The selected list SHALL drive both
-supported OpenSpec setup and the later installer's OSGK projection, with
-shared roots deduplicated and unknown, empty, global-only, or unqualified
-selections refused.
+Codex and Pi SHALL begin as candidates and enter supported selections only after real qualification against the source's required OpenSpec version (1.14.1). Under a differing global pin, Codex qualification SHALL cover supported repository-local generation and fresh-session skill discovery, not bare-command execution. The selected list SHALL drive OpenSpec setup and installer OSGK projection, deduplicate shared roots and refuse unknown, empty, global-only or unqualified selections.
 
 #### Scenario: Candidate tool has not passed real trials
 - **WHEN** Codex, Pi, or another prescribed candidate has only generated-file, root, or packet evidence
@@ -853,12 +850,12 @@ selections refused.
 - **WHEN** two selected supported tools resolve to the same qualified repository-local skill root
 - **THEN** integration treats that root once and does not create competing duplicate projections
 
+#### Scenario: Codex is qualified under a differing pin
+- **WHEN** the source requires 1.14.1 while the host's global OpenSpec is 1.8.0
+- **THEN** Codex remains selected only after supported 1.14.1 generation produces the exact tracked skill inventory in `.agents/skills` and a fresh Codex session discovers it, and no Codex bare-command workflow support is claimed for that project
+
 ### Requirement: Behavioral tool support requires actual discovery and fresh-session trials
-A tool SHALL NOT be classified behaviorally supported from generated-file
-inspection or packet simulation alone. Each supported tool SHALL pass actual
-repository-local discovery and public fresh-session workflow trials. If the Pi
-harness or another prescribed harness cannot run those trials, implementation
-SHALL stop for plan correction rather than weaken the support claim.
+A tool SHALL NOT be classified behaviorally supported from generated files or packet simulation alone. Each supported tool SHALL pass actual repository-local discovery and public fresh-session workflow trials for every claimed route. Excluded routes, including Codex bare commands under a differing pin, SHALL NOT be described as supported and need no workflow trial. If Pi or another prescribed harness cannot run required trials, implementation SHALL stop for plan correction, not weaken support.
 
 #### Scenario: Candidate tool has not passed real trials
 - **WHEN** Codex, Pi, or another prescribed candidate has only generated-file, root, or packet evidence
@@ -923,13 +920,19 @@ without generation overrides under the new shared-runtime contract.
 
 ### Requirement: Retained Codex bare commands keep legacy global admission
 Retained Codex generated bare commands SHALL retain their legacy/global 1.8.0
-admission, without a shared-generation or automatic cross-version guarantee;
-explicit runtime exec provides package-bound maintenance outside Pi Bash.
-Older kits retain their accepted global path.
+admission only for older-kit consumers whose required version matches that
+global install, without a shared-generation or automatic cross-version
+guarantee. In a shared-contract project whose required version differs from
+the global install, bare commands outside the Pi Bash boundary SHALL NOT be
+claimed as supported; explicit runtime exec provides package-bound operation.
 
 #### Scenario: Retained Codex bare command runs
-- **WHEN** a retained Codex generated bare `openspec` command runs
+- **WHEN** a retained Codex generated bare `openspec` command runs for an older-kit consumer
 - **THEN** it keeps the legacy global 1.8.0 admission without a shared-generation or automatic cross-version guarantee
+
+#### Scenario: Required version differs from the global install
+- **WHEN** a shared-contract project requires 1.14.1 and a bare command outside the Pi Bash boundary would resolve global 1.8.0
+- **THEN** documentation directs the caller to `./osgk runtime exec` and does not claim the bare route as supported
 
 ### Requirement: Generated bare-command workflows are preserved and verified
 Because the generated skills declare and invoke bare `openspec`, the source
@@ -1470,4 +1473,3 @@ contract SHALL NOT imply PowerShell or universal shell interception support.
 #### Scenario: Current execution context changes
 - **WHEN** the Bash tool executes after the project cwd, persisted settings or actual project trust changes on the qualified persisted-settings route
 - **THEN** it resolves configuration for that current context instead of reusing a previous project's shell selection, without claiming equivalence with an unreloaded parent cache
-

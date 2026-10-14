@@ -2,7 +2,9 @@
 
 ## Purpose
 Select one qualified external OpenSpec package generation for each project's accepted pin and reuse it safely across worktrees without ordinary invocation downloads.
+
 ## Requirements
+
 ### Requirement: Project pin selects one exact shared generation
 Native Pi Bash SHALL select from each invocation PWD. Direct runtime
 exec/suppliers SHALL use a qualified explicit target when offered, otherwise
@@ -49,7 +51,7 @@ Setup or repair SHALL require separate owner authority, pinned manifests/locks a
 The native OSGK Pi Bash boundary SHALL automatically select the invoking project's package on qualified Linux/Windows routes using unchanged generated bare commands, without a manual prelude. It SHALL preserve Governance context, call identity, output and cancellation and prevent missing-guard/inherited-shadow global fallback. Maintenance callers SHALL use explicit selected-package invocation; arbitrary tools and other shells SHALL NOT be claimed as automatically intercepted.
 
 #### Scenario: Retained non-intercepted Codex commands
-- **WHEN** retained Codex generated bare commands run outside the supported Pi Bash boundary
+- **WHEN** retained Codex generated bare commands run outside the supported Pi Bash boundary for an older-kit consumer whose required version matches the global install
 - **THEN** their legacy/global 1.8.0 admission remains supported without claiming shared-generation binding or automatic newer-version safety
 
 #### Scenario: Fresh supported agent uses unchanged commands
@@ -86,4 +88,3 @@ SHALL NOT admit an unqualified dependency generation.
 #### Scenario: Invocation changes projects
 - **WHEN** the supported command changes cwd into another qualified project
 - **THEN** selection uses that project's pin and descriptor rather than the agent's startup project
-
