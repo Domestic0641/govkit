@@ -215,3 +215,11 @@ Execute scope packet: run base/source `c7a43966`; task 3.7 only; changed paths a
 **Writing reconciliation:** evidence, CR-7 disposition and owner handoff were rewritten to lead with the concrete violation and separate completed collection from behavioral success. Exact model wording, IDs, supported subclaims, failure consequence and no-rerun restriction are retained; no ambiguity is resolved by inventing permission.
 
 **Checkpoint selection:** entry is automatic bounded Change Review, source mutation owner Execute, predecessor prefix/message `execute: record CR-7 candidate provenance observation`. Substantive review now relies on `be76e463`; preserve it and the live source `c7a43966`. Required durability is the stopped Review result. Select one terminal record successor with the same Execute prefix/message, containing only `findings.md` and `evidence.md`. No amendment, publication or separate automatic `review:` commit. This linked batch records the failed-proof boundary; it authorizes no further delivery effects.
+
+## Human Acceptance result
+
+The owner accepted the delivered change ("approve and complete") after the CR-7 correction assessment and waiver. Human Acceptance 1 and 2: **accepted**. The CR-7 initial-provenance proof stays **waived, not passed** (findings CR-7). The earlier provenance-content and owner-imposed-gate limitations still apply.
+
+## Completion guard result — stopped before mutation
+
+Change Complete preflight, strict validation and task status passed at `a3ef912f`. Policy `balanced`; GitHub route `direct-eligible`. Target `origin/main` (`f823d683`) has advanced past merge base `f9dbd7af`. A trial `git merge-tree` of `origin/main` with this branch conflicts in the generated `.openspec-kit/docs/generated/governance-actions.html`. The other overlapping files (`osgk-change-complete` and `osgk-change-initiate` skills, `docs/testing.md`) merge without conflict. Completion does not resolve conflicts, so no archive, spec sync, merge, push or cleanup occurred.
