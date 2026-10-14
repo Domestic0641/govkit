@@ -1,0 +1,12 @@
+{
+  "rawSessionSha256": "ade10580459172936666a17478238bbb46261a6758b7ab60dd88a0d658097182",
+  "sanitizedSessionSha256": "0306e54e3692774861dc17aeecc40cce17d112ceffd8a16679ce0d59d29c3b0a",
+  "rawRetainedLocally": true,
+  "sanitization": "visible messages, tool calls/results, usage; private-thinking blocks, signatures, raw custom transport records, timestamps, unrelated system context and metadata omitted",
+  "modelMessageIdentities": [
+    "openai-codex/gpt-6.1-sol"
+  ],
+  "completedDeliveryTasks": 0,
+  "attemptClassification": "invalid setup; stopped before fixture delivery",
+  "retryUsed": false
+}

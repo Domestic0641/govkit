@@ -27,8 +27,8 @@ external-advisory standard; it does not use this local runtime.
 ## Eligibility and inputs
 
 - Use for one complete stable Plan-Reviewed plan under exact execution
-  authority. Route changed planning to Update, incomplete planning to Initiate,
-  strategy to Roadmap Develop, and completed delivery to Change Review.
+  authority. Route plan-changing corrections to Update, incomplete planning
+  to Initiate, strategy to Roadmap Develop, and completed delivery to Change Review.
 - Run `openspec status --change <name> --json` and `openspec instructions apply
   --change <name> --json`; compose installed `openspec-apply-change`.
 
@@ -111,7 +111,19 @@ directly. Execute never launches or monitors a replacement agent.
 
 Pass only when plan/checkpoint are unchanged and stable, dependencies are
 ready, exact execution authority exists, progress is trustworthy, and paths
-and overlap are safe. Before mutation emit the shared
+and overlap are safe.
+
+Before the first effect, compare the plan's anticipated effects with the
+owner's existing grants. The owner's execution invocation covers the plan's
+local delivery inside the approved paths: editing, building, testing and
+recording there. Any external, private, paid, destructive or
+permission-changing effect needs an explicit grant. Reuse a sufficient existing
+grant. For every anticipated effect still uncovered, ask once, together, for a
+bounded envelope naming its targets, purpose, limits and stop conditions. Do
+not ask again for an unchanged operation inside that envelope. Plan text, a
+passed check or a confirmed frame is not a grant.
+
+Before mutation emit the shared
 [canonical declaration](../../../.openspec-kit/standards/workflow-rules.md#declare-the-complete-state-before-mutation)
 with these exact values:
 
@@ -138,8 +150,31 @@ Paseo entry behavior only through that shared procedure.
    Direction only when qualified authority covers it. Send plan-changing
    input to Plan Review Stage 2 for assessment; an authorized correction then
    runs Change Update and returns to Plan Review before execution resumes.
-2. Follow upstream Apply through every approved implementation,
-   documentation, cleanup, validation, evidence, and ledger task.
+2. Follow upstream Apply through every approved implementation, documentation,
+   cleanup, validation, evidence, and ledger task. When Apply pauses, Execute
+   supplies the guidance it waits for under this skill's rules. That guidance
+   cannot override a stop in this skill. Classify each pause before returning
+   control:
+
+   - **Ordinary defect** in implementation, test, fixture or debugging method that the plan and grant cover: fix it, rerun the affected check, continue.
+   - **Unclear task or design question that an approved proposal, design, spec, draft or review record answers:** read that source and continue.
+   - **Planning text made inaccurate by an in-scope correction:** update it under the Correction boundary and continue.
+   - **Stopping cause, for the affected tasks only:** a missing prerequisite;
+     an unclear task or design issue that no approved source settles; work
+     beyond what the spec and tasks describe, or any narrowing, deferral or
+     exception to specified behaviour; a material plan contradiction; an
+     unauthorized effect; or an external blocker. Record the exact unmet
+     condition in `evidence.md`, continue tasks that do not depend on it, and
+     return the condition only when no safe work remains. Route plan-changing
+     conditions through Plan Review Stage 2 → Change Update → Plan Review.
+
+   Never implement past a CLI `blocked` state, guess past an unsettled question, absorb or narrow scope to finish a task, or mark partial work done.
+
+   Post one short status line when a task starts or completes, on each pause or
+   reassessment, and when returning control, for example `▶ 2.3 <task> — 7/15 done · 8 remaining · blocked: 4.1 (<condition>)`. Name tasks by their
+   `tasks.md` label (such as `2.3`), not the CLI's sequential `id`. Take the
+   done and total counts from the `progress` field of the latest `openspec instructions apply --json` output, not from memory.
+
    Apply the selected `manual`, `balanced`, or `always` cadence through
    Operations. Before representing a Paseo-style remote view or review as
    bounded, verify that the published comparison base contains the qualified
@@ -160,19 +195,29 @@ Paseo entry behavior only through that shared procedure.
    responsibilities, operating burden, or maintenance—or no longer clearly
    serves the approved outcome—stop the affected work and return through Plan
    Review Stage 2 -> Change Update -> Plan Review.
-4. Use CLI-reported tracked tasks and progress, including every nested
+4. When a correction does not move the same problem forward, or you are unsure
+   of the diagnosis, stop and reassess before another attempt. State the
+   required result, what the attempts established, and the simplest faithful
+   in-scope alternative. Replacing a brittle test or fixture method is fine
+   when the replacement proves the same obligation; record it in `evidence.md`.
+   Keep valid earlier evidence and rerun only affected proof. If no in-scope
+   path remains, escalate that exact decision and continue independent work.
+   This is not independent review and launches no other agent. For proof work,
+   this is the testing standard's parent-relative reset; apply that rule rather
+   than a second one.
+5. Use CLI-reported tracked tasks and progress, including every nested
    checkbox, rather than parsing a familiar top-level task file. Preserve
    schema-reported artifact and nested capability paths plus action context.
    Before marking delivery complete, compare actual behavior with the reviewed
    `skip_specs` classification. If delivery changes an accepted behavior while
    `skip_specs: true` remains, stop and route the contradiction through Change
    Update and stable Plan Review; do not create a delta during execution.
-5. For every materially new or revised durable writing target, invoke the
+6. For every materially new or revised durable writing target, invoke the
    [same-context rewrite](../osgk-same-context-rewrite/SKILL.md) over the actual
    authorized text before validation and record its execution-owned target
    reconciliation. Apply the Documentation requirements separately. A possible
    meaning change returns through Change Update and stable Plan Review.
-6. Record actual behavior and proof under stable evidence labels. Leave
+7. Record actual behavior and proof under stable evidence labels. Leave
    independent review and Human Acceptance pending.
    Build approved tests and supporting apparatus through the testing
    standard's proportional tests-and-verification rule, using the cheapest
@@ -220,12 +265,25 @@ Paseo entry behavior only through that shared procedure.
    owner and planning gates.
    When the selected method is a controlled scored experiment, apply the shared
    [experiment-readiness method](../../../.openspec-kit/standards/testing-and-evidence.md#prepare-a-worthwhile-experiment).
-7. Mark tasks complete only after implementation and required proof exist.
-8. Qualify delivery against the reviewed change artifacts, authentic authority
+8. Mark a task complete only after its implementation and required proof exist.
+   Record that proof in `evidence.md` at the same time, not at the end. A
+   resumed or compacted session then rebuilds its position from the CLI task
+   ledger, `evidence.md` and Git.
+
+   Use judgement about what evidence matters: results, decision reasons,
+   blocked conditions, replaced methods and limitations. Keep `evidence.md` a
+   concise, readable record, not a narrative of every attempt. When source
+   material is worth keeping verbatim, such as a log, transcript or output,
+   save it under the change's `evidence/` folder and link it from the entry
+   with one sentence on what it proves; do not paste large output inline. For a
+   routine passing check, the command and result are enough. An entry for a
+   labelled Automated Evidence obligation still records its label, claim,
+   command or observation, result, path or commit, and limitation.
+9. Qualify delivery against the reviewed change artifacts, authentic authority
    and actual prerequisites. No roadmap status, pointer repair, recurring read
    or phase-caused roadmap write is required. Independent strategy work remains
    separate; it cannot retroactively invalidate change-owned meaning.
-9. Create one `execute:` working commit through Operations and hand its exact
+10. Create one `execute:` working commit through Operations and hand its exact
    delivery scope packet automatically to Change Review Preflight. End the
    Execute mutation phase, but do not return control or emit a terminal
    response at this boundary: the presiding agent immediately enters Change
@@ -235,9 +293,21 @@ Paseo entry behavior only through that shared procedure.
 
 ## Correction boundary
 
-- Apply a bounded implementation correction only when it preserves the stable
-  plan and exact execution authority covers it. Use Change Update for every
-  plan edit and resume only after stable Plan Review.
+- A correction stays in Execute when it preserves the approved outcome,
+  requirements, interfaces, safeguards, proof obligations and authority. That
+  includes replacing a test or fixture method with one that proves the same
+  obligation: a defective method is not a proof defect in the plan unless the
+  fix would change what the proof establishes. When a correction makes a design
+  sentence, task or evidence description inaccurate, update that text under the
+  existing approval, as `change-execution` allows, and record the change in
+  `evidence.md`. You may split a task the same way when the split adds no
+  requirement, effect or proof obligation: keep the original task line and
+  label, add nested subtasks labelled from it (such as `2.3.1`, `2.3.2`) that
+  together carry its check and pass condition, and check the parent only after
+  every subtask is checked. Use Plan Review Stage 2 → Change Update → Plan
+  Review when a correction would narrow a requirement, weaken or change what
+  required proof establishes, add an effect or risk, or change a frozen
+  experiment protocol.
 - Preserve stable Feedback/Review Finding labels. Continue separable safe work
   while one surface waits.
 - For an already-authorized same-context Change Review remediation, receive
@@ -273,7 +343,14 @@ Paseo entry behavior only through that shared procedure.
 
 After every execution-owned task is complete, hand the frozen result to Change
 Review Preflight and continue there before responding. This boundary ends the
-Execute mutation phase but is not a control-return point. Stop earlier only for
-one exact decision or concrete safety, access, external-state, or inseparable-
-overlap blocker. Emit the Governance footer only when the automatically entered
+Execute mutation phase but is not a control-return point.
+
+Before returning control, state the remaining authorized tasks, whether any
+safe in-scope work remains, and the exact completion, decision or blocker
+condition, listing every remaining and blocked task. A checkpoint, a completed
+task or group, or a blocker affecting only some tasks is not a reason to stop
+while safe authorized work remains.
+
+Stop earlier only for one exact decision or concrete safety, access,
+external-state, or inseparable-overlap blocker. Emit the Governance footer only when the automatically entered
 Change Review later returns control or an earlier canonical stop applies.
