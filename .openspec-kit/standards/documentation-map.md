@@ -95,7 +95,7 @@ installed it:
 | Kit-delivered workflow skills named in the installed kit README | Their `.agents/skills/osgk-*/` directories |
 | Shared command/action framework and source-engineering reference | `.openspec-kit/docs/agent-action-runtime.md` |
 | Authored working-mode confirmation, Pi session-history integration and bounded recovery guide | `.openspec-kit/docs/governance-confirmation.md` |
-| Agent rules for modes, frame meaning, entry selection and clarification | `.openspec-kit/standards/governed-routing.md` |
+| Agent rules for modes, frame meaning, entry selection and clarification | [agents-block template](../templates/agents-block.md#frame-decision-rules) (maintained); [root AGENTS.md](../../AGENTS.md#frame-decision-rules) (effective copy) |
 | Shared new-target duplicate observation procedure and Git/record handoffs | `.openspec-kit/standards/operations-and-handoffs.md` |
 
 A project using the kit leaves those kit-owned files unchanged. Project-owned

@@ -33,8 +33,7 @@ distributed into projects that use OSGK.
 
 - [Maintainer documentation index](docs/README.md) — find source architecture,
   release, testing, and maintenance guidance.
-- [Governance rules](.openspec-kit/standards/governed-routing.md) — agent rules
-  for working modes, targets and authorized workflow entries.
+- [Frame Decision Rules](.openspec-kit/templates/agents-block.md#frame-decision-rules) — maintained mode, target and authorized-entry definitions; [root AGENTS.md](AGENTS.md#frame-decision-rules) carries the generated effective copy.
 
 Maintainer documentation belongs under `docs/`. It explains this source
 repository and is not a second installation manual.

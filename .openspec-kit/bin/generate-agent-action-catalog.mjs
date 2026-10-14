@@ -93,7 +93,7 @@ export async function rebaseInstructionLinks(root,action,output,rendered) {
     }
   }
   for(const rule of action.rules.filter(r=>r.delivery==='reference')) {
-    const target=rule.path === '.openspec-kit/standards/governed-routing.md' ? 'AGENTS.md#'+rule.anchor : rule.path+'#'+rule.anchor;
+    const target=rule.path === '.openspec-kit/templates/agents-block.md' ? 'AGENTS.md#'+rule.anchor : rule.path+'#'+rule.anchor;
     links.set(target,target);
     links.set(posix.relative(posix.dirname(action.procedure),rule.path)+'#'+rule.anchor,target);
   }
@@ -182,7 +182,7 @@ This walkthrough has no observed occurrence, assembly, receipt or request-inclus
   journey+=`
 ## Generated stable rules
 
-The managed [AGENTS block](../../../../AGENTS.md#frame-decision-rules) and distributed [template](../../../templates/agents-block.md#frame-decision-rules) contain stable rules and working mode guidance generated from one [canonical governed-routing source](../../../standards/governed-routing.md#working-mode-guidance). Edit the canonical source, then regenerate this catalog and both managed copies. Do not edit generated rules separately.
+The distributed [agents-block template](../../../templates/agents-block.md#frame-decision-rules) maintains the stable rules and working mode guidance. The managed [AGENTS block](../../../../AGENTS.md#frame-decision-rules) is generated as an identical copy. Edit the template, then regenerate this catalog and the root block. Do not edit the generated copy.
 
 The three action views serve procedures and **reference-only rules**. Hosted projects load AGENTS at session initialization and ordinarily keep Governance policy stable during work. Actions refer to that policy instead of repeating it; actual required loaded policy and continuing context must be qualified; no routine reread or new receipt store is introduced. Kit self-development changes need explicit development-time snapshot checks or a fresh test session where necessary, not extra hosted-project machinery. References grant no assessment or effect permission. See the [runtime trial contract](../../agent-action-runtime.md#generated-stable-rules) for the stable-policy baseline, development-time mitigation and independent authority safeguards.
 
@@ -194,8 +194,8 @@ Count the complete request, not just injected text. The predecessor fourteen-req
   return outputs;
 }
 
-// Existing generation owns both distributed template and source-worktree entry.
-// Only the two stable policy sections are generated; the template keeps its maintained entry duties.
+// Generate the source-worktree entry from the input-only distributed template.
+// Preserve project-owned root content.
 export async function managedEntryOutputs(root) {
   const templatePath = '.openspec-kit/templates/agents-block.md';
   const begin = '<!-- BEGIN OPENSPEC GOVERNANCE KIT -->';
@@ -206,33 +206,17 @@ export async function managedEntryOutputs(root) {
     const start = text.indexOf(begin), stop = text.indexOf(end) + end.length;
     return {prefix: text.slice(0, start), block: text.slice(start, stop), suffix: text.slice(stop)};
   };
-  for (const path of [templatePath, 'AGENTS.md', '.openspec-kit/standards/governed-routing.md']) {
+  for (const path of [templatePath, 'AGENTS.md']) {
     const info = await lstat(resolve(root, path));
     if (!info.isFile() || info.isSymbolicLink() || info.size > 1024 * 1024) throw Error('managed-entry-source-invalid');
   }
-  const source = await readFile(resolve(root, '.openspec-kit/standards/governed-routing.md'), 'utf8');
-  const rules = [
-    instructionSection(source, 'frame-decision-rules', true),
-    instructionSection(source, 'working-mode-guidance', true),
-  ].join('\n\n').replaceAll('](../../.agents/', '](.agents/')
-    .replaceAll('](../../AGENTS.md#', '](#');
   const template = split(await readFile(resolve(root, templatePath), 'utf8'));
   if (template.prefix.trim() || template.suffix.trim()) throw Error('managed-template-outside-block');
-  const notice = '<!-- Generated Frame Decision Rules from governed-routing.md; edit canonical source, then regenerate. -->';
-  let entry = template.block.slice(0, -end.length).trimEnd();
-  // The generated sections are last, so canonical heading levels/anchors survive.
-  if (entry.includes(notice)) {
-    if (entry.split(notice).length !== 2) throw Error('managed-rules-ambiguous');
-    entry = entry.slice(0, entry.indexOf(notice)).trimEnd();
-  } else if (/^## Frame Decision Rules$/mu.test(entry)) throw Error('managed-rules-unowned');
-  const block = `${entry}\n\n${notice}\n${rules}\n${end}`;
   const agents = split(await readFile(resolve(root, 'AGENTS.md'), 'utf8'));
-  const rootEntry = agents.block.slice(0, -end.length).split(notice)[0].trimEnd();
-  if (rootEntry !== entry || agents.block.split(notice).length > 2) throw Error('managed-entry-drift');
-  return {
-    [templatePath]: block + '\n',
-    'AGENTS.md': agents.prefix + block + agents.suffix,
-  };
+  if (process.argv.includes('--check') && agents.block.replaceAll('\r\n', '\n') !== template.block.replaceAll('\r\n', '\n')) {
+    throw Error('managed-entry-drift');
+  }
+  return {'AGENTS.md': agents.prefix + template.block + agents.suffix};
 }
 
 async function main() {

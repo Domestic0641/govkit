@@ -212,5 +212,5 @@ See [Manual confirmation and recovery](governance-confirmation.md#manual-confirm
 - [Install or upgrade](install-or-upgrade.md) — prepare the project and Pi extension.
 - [Working mode confirmation](governance-confirmation.md) — understand mode/frame qualification and recovery.
 - [Governed branches and worktrees](governed-git-lineage.md) — understand repository placement.
-- [Governance rules](../standards/governed-routing.md) — inspect the authoritative mode and frame definitions.
+- [Frame Decision Rules](../templates/agents-block.md#frame-decision-rules) — inspect the maintained mode and frame definitions; root AGENTS.md carries the effective copy.
 - [Agent action framework](agent-action-runtime.md) — inspect how commands, actions and rules are assembled.

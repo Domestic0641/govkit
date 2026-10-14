@@ -359,9 +359,9 @@ export function registerActionBash(pi: ExtensionAPI) {
   async function qualifiedKernel(ctx: any) {
     const base = resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime");
     const {readInstructionSource, instructionSection, instructionPresent} = await import(pathToFileURL(resolve(base, "template.mjs")).href);
-    const policy = await readInstructionSource(ctx.cwd, ".openspec-kit/standards/governed-routing.md");
+    const policy = await readInstructionSource(ctx.cwd, ".openspec-kit/templates/agents-block.md");
     const kernel = ["frame-decision-rules", "working-mode-guidance"].map(anchor =>
-      instructionSection(policy, anchor, true).replaceAll("](../../.agents/", "](.agents/").replaceAll("](../../AGENTS.md#", "](#"));
+      instructionSection(policy, anchor, true));
     if (!kernel.every(body => instructionPresent(ctx.getSystemPrompt?.(), body))) throw new Error("osgk-context-binding-changed");
     return kernel;
   }

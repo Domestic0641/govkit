@@ -64,7 +64,7 @@ For a deeper understanding of how OSGK works:
 - [Working mode confirmation](docs/governance-confirmation.md) — how current intent and authority are assessed, validated and related to OSGK's records in Pi session history.
 - [Agent action framework](docs/agent-action-runtime.md) — the shared command, action, fact, rule, rendering and effect machinery.
 - [Generated action-family views](docs/action-families/README.md) — inspect current action sources and rendered instructions.
-- [Governance rules](standards/governed-routing.md) — canonical mode, frame and authorized-entry definitions.
+- [Frame Decision Rules](templates/agents-block.md#frame-decision-rules) — maintained mode, frame and authorized-entry definitions; root AGENTS.md carries the effective copy.
 - [Shared workflow rules](standards/workflow-rules.md) — admission, permission, communication and control return.
 - [External Advisory](standards/external-advisory.md) — obtain independent review and planning assistance while retaining local governance authority.
 - [Documentation management](docs/documentation-management.md) — understand documentation ownership and correction.
