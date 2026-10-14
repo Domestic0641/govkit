@@ -360,3 +360,72 @@ required route and uncertainty were retained. A shorter “archive blocked”
 candidate was rejected because it omits what remained unchanged and the
 changed-base prerequisite. No required check is waived and no mutation result
 is described as successful when it failed.
+
+## Changed-base reconciliation
+
+Owner Direction “reconcile” authorizes Execute to incorporate published main
+T = `122166e509a083ab893a90ca08bd490165fd283b`, resolve the failed rehearsal's
+within-plan overlap and preserve both accepted behaviors. Run base is recovery
+tip `d2ca9c2a8bce9a2206a66f11c28be8737e0fec2b`; original accepted delivery
+`6cc8c82d` and every recovery predecessor are preserved. Fresh entry preflight
+and Git/Paseo placement passed before the merge.
+
+The merge has first parent d2ca9c2a and second parent T. Four source conflicts
+were resolved: generated journey/HTML by regeneration; governed-routing by
+retaining T's canonical-template references; runtime tests by retaining both
+this change's recovery/render tests and T's provenance-guidance test. Imported
+accepted specifications, roadmaps and improvements are byte-identical to T.
+The archive-spec conflict is eliminated by incorporating T's accepted specs,
+not by editing them during execution.
+
+Design Decision 5 is realized: the exact approved bare-identity sentence is
+now authored in `.openspec-kit/templates/agents-block.md`; root AGENTS is its
+generated copy. Establish/Continue request the branch-target fact while
+referencing the new canonical owner. No stale canonical policy body remains
+in governed-routing. Both upstream provenance/frame-continuation policy and
+this change's identity/recovery contracts survive. Branch helper, fact
+collection/presenter and command source are identical to the previously
+reviewed delivery. No planning artifact, requirement or task meaning changed.
+
+Validation at the merged source:
+
+- Full runtime suite: 98 passes, zero failures/skips (82 top-level tests).
+  The additional test is T's provenance-content guidance regression.
+- Combined fact/parser/documentation suite: 12 passes, zero failures/skips.
+- Generated catalog `--check`, strict change validation and both staged and
+  unstaged `git diff --check`: passed.
+- Direct Git comparisons: accepted specs, roadmaps and improvements equal T;
+  the target helper/facts/presenter/command source equal the recovery base.
+- A mid-merge preflight refused placement because the authorized Git merge was
+  still active. After finishing the validated merge, fresh preflight passed;
+  no artifact record was written under that refused admission.
+- The archive rehearsal against exact T now returns `status: passed`,
+  `paths: []`, `detail: null`. No real archive or specification sync occurred.
+
+The full runtime rerun earns its cost because T changed canonical policy
+loading, native integration and generated-source ownership. Narrow code tests
+alone would not cover the merged SDK/request-context boundary. Earlier code
+and parser proof remains applicable but is supplemented by this merged-source
+run. The previous failed rehearsal is preserved historically and superseded
+only for the inspected T. Live-use and reviewer-incident limits remain.
+
+Minimum-sufficiency check: use the accepted main merge, preserve both test
+sets, relocate the unchanged approved sentence as already planned and
+regenerate. No new adapter, dependency engine, schema, recovery framework or
+fixture was added. Imported main history is not new change-owned scope.
+
+Writing reconciliation: canonical identity wording, generated action/journey
+references and this record were compared with shorter candidates. The approved
+sentence is retained because shortened wording loses new-target authority and
+footer-display limits. Generated explanations retain their source ownership,
+evidence boundaries and actual fact list. This record was simplified around
+source decisions, observed proof and limits rather than merge chronology.
+No protected meaning changed or writing target remains unresolved.
+
+Checkpoint action: finish the fully validated merge, then include this exact
+execution record in the still-provisional unpublished merge checkpoint only
+after fresh publication/amendment-safety checks. No substantive review or other
+consumer relies on that provisional identity. Prefix/message remain
+`execute: reconcile clarify-governed-target-identity with main`. The frozen
+final commit/tree and exact paths are supplied to automatic Change Review;
+Execute makes no independent stability or acceptance decision.

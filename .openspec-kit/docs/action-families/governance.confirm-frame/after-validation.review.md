@@ -20,7 +20,7 @@ Every action fact is delivered to the agent. Command observations precede select
 
 ## Rules
 
-- [working mode guidance](../../../standards/governed-routing.md#working-mode-guidance) — reference link delivered without its body.
+- [working mode guidance](../../../templates/agents-block.md#working-mode-guidance) — reference link delivered without its body.
 
 ## Instruction preview — formatted Markdown
 

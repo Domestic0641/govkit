@@ -26,7 +26,7 @@ export async function renderAction(root, action, values={}) {
   }
   const references = [...new Map(action.rules.filter(rule => rule.delivery === 'reference')
     .map(rule => [rule.path+'#'+rule.anchor, rule])).values()]
-    .map(rule => ({label: rule.anchor.replaceAll('-', ' '), locator: rule.path === '.openspec-kit/standards/governed-routing.md' ? 'AGENTS.md#'+rule.anchor : posix.relative(posix.dirname(action.procedure), rule.path)+'#'+rule.anchor}))
+    .map(rule => ({label: rule.anchor.replaceAll('-', ' '), locator: rule.path === '.openspec-kit/templates/agents-block.md' ? 'AGENTS.md#'+rule.anchor : posix.relative(posix.dirname(action.procedure), rule.path)+'#'+rule.anchor}))
     .filter(rule => !body.includes(']('+rule.locator+')'));
   if (references.length) body += '\n\nReferenced rules:\n'+references.map(rule => `- [${rule.label}](${rule.locator})`).join('\n');
   return `${body.trim()}\n`;

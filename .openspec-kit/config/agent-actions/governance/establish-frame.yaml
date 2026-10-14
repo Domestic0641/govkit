@@ -4,6 +4,6 @@ facts:
   - "git.branch"
   - "git.branch-target"
 rules:
-  - path: ".openspec-kit/standards/governed-routing.md"
+  - path: ".openspec-kit/templates/agents-block.md"
     anchor: "frame-decision-rules"
     delivery: "reference"

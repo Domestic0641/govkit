@@ -17,7 +17,7 @@ Every action fact is delivered to the agent. Command observations precede select
 
 ## Rules
 
-- [frame decision rules](../../../standards/governed-routing.md#frame-decision-rules) — reference link delivered without its body.
+- [frame decision rules](../../../templates/agents-block.md#frame-decision-rules) — reference link delivered without its body.
 
 ## Instruction preview — formatted Markdown
 
