@@ -384,3 +384,30 @@ Records and evidence only; skill, delta, design and task text unchanged.
   history differs in commit structure (base `34f071e5` absent), not only in
   hashes; the agent noticed and did not rewrite it. The re-proof ran only the
   1.6 test (see above).
+
+## Human Acceptance
+
+Owner, after Change Review Stage 2 was stable at `4f897d53`: "ok i accept the
+change as it is. approve. and complete." Accepted: E1–E6 delivered skill text,
+Automated Evidence 1 (passed) and Automated Evidence 2 (supported within tested
+conditions, with the two owner-accepted limits). A follow-up readability
+rewrite of the Execute skill was recommended as a separate change; it is not
+part of this acceptance.
+
+## Completion
+
+- Accepted checkpoint A: `4f897d53`. Target T: `main` at `f823d683`
+  (advanced by unrelated `recover-interrupted-change-completion`; no shared
+  paths, no roadmap paths, accepted `change-execution` spec unchanged on T).
+- Pre-archive rehearsal-equivalent: `git merge-tree` of A with T clean; no
+  incoming links to the active path (roadmap names the identity only).
+- `openspec archive make-governed-execution-incremental --json --yes`: success,
+  archived as `2026-10-14-make-governed-execution-incremental`; specs updated:
+  7 added, 1 modified, 0 removed. All eight requirements present in
+  `openspec/specs/change-execution/spec.md`; `git diff --check` on specs clean;
+  `validate --specs --strict` 23/0.
+- Archive links: four outbound `proposal.md` links rewritten one level deeper;
+  every relative link in the archived change resolves.
+- Roadmap reconciliation: no-op within this completion; no roadmap writes.
+  The roadmap item status is left for separately qualified Roadmap Develop.
+- Paseo workspace retained (default).
