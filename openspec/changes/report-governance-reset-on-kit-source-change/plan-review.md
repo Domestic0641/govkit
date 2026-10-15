@@ -88,3 +88,22 @@ Editorial reconciliation: owner briefing and this assessment were rewritten in
 the producing context for the owner deciding the correction. The revision
 leads with practical failures and the exact Update -> Review decision; necessary
 identifiers, safeguards, limitations and permission boundaries are retained.
+
+## Correction authorization and return
+
+Owner response: “Approve”, following the explicit three-correction briefing
+and Change Update → Plan Review request. All three dispositions are accepted
+for that exact planning route, not execution. The Review-owned content carried
+into the correction checkpoint is this approval/route entry; Update owns the
+proposal, design, tasks and existing delta edits. No overlap or unrelated dirt.
+
+The correction retains the minimum complete design: classification delivery,
+next-occurrence recovery and factual documentation proof, without a new
+subsystem or live-host apparatus. `skip_specs` remains absent/false because
+behavior changes and the existing coherent delta remain required.
+
+Editorial reconciliation: revised D3, Documentation Plan, tasks, delta scenario
+and proposal explanation were rewritten in the producing context for the owner
+and future executor. Recovery order is explicit at its point of use; exact
+codes, paths, safeguards and proof obligations are retained. No unresolved
+meaning was introduced.

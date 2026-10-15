@@ -34,13 +34,26 @@ Add one optional field, `sourceChangeReset`, to the `osgk-action-history-context
 
 In `index.ts`, split each of the three source-identity comparisons (lines 160, 210, 236) from its combined condition so a source mismatch throws `osgk-context-source-changed`. Add that code to the allow-list in `markProjectionFailure`. Give `failureDelivery` distinct text for it: the kit source changed during this turn; do not re-establish now; stop dependent work and return control; the next owner message delivers fresh instructions; the change grants no permission. Omit the `./osgk governance.confirm-frame` retry advice for this code.
 
-Hold the stop for the rest of the turn with a turn-scoped flag set when the code is first raised and cleared at the next owner input, where fresh preparation already runs. While set, later context requests in that turn, including after a validated re-establish, return the same failure without appending another `osgk.cgf-failed` entry. Other checks keep their existing `osgk-context-binding-changed` behavior.
+Carry the distinct code through the context hook catch into `failureDelivery`; recording it alone is insufficient. The first outgoing failure message must contain the source-change explanation and stop instruction, not the generic projection-unavailable retry advice.
+
+Hold the stop for the rest of the turn. Later context requests, including after a validated re-establish, return the same failure without another `osgk.cgf-failed` entry. Do not let manual recovery bypass this hold.
+
+A genuinely new delivered owner occurrence ends the hold. Keep native occurrence correlation (including identical messages and ordered batches), session and worktree checks before accepting that boundary. For ordinary input, `before_agent_start` retires the stopped delivery and prepares fresh instructions. For steering/follow-up input without that hook, detect the correlated incoming occurrence before testing an obsolete delivery's source; retire that delivery and retained source binding, clear the old hold, and prepare against the current source. Do not reuse a stale ordinary preparation if the source changed again before delivery: freshly prepare that occurrence instead. This is next-occurrence preparation, not an in-turn rebind. Never carry the old determination across source identities. Source checks still protect every newly prepared delivery; a source change during its preparation/delivery starts a new stop. Other session, worktree, receipt, kernel and source safeguards remain intact; unrelated failures keep their existing behavior.
+
+Proof must inspect complete first and later outgoing messages and cover ordinary and steering/follow-up recovery, including A→B stop, same-turn re-establish, then source C before the next delivered occurrence.
 
 *Alternative rejected (packet's recommendation):* rebind `retainedBinding.sourceIdentity` after re-establish. It conflicts with the accepted no-silent-rebase scenario, and because the extension is part of the source identity and its modules are import-cached, the binding would describe code the process is not running.
 
 ### D4. Operator note
 
 Add a short paragraph under "Source and recording failures" in `.openspec-kit/docs/governance-confirmation.md` explaining the reset, both new messages, and advising that long or irreversible work run from a checkout that nothing else updates.
+
+## Documentation Plan
+
+- **Audience and need:** Agents and operators need to distinguish a reset between owner messages from a stop within a turn, and know that changing extension code does not reload the running process. Contract consumers need the optional reset field's meaning and compatibility rules.
+- **Canonical owner:** `.openspec-kit/docs/governance-confirmation.md` owns recovery guidance. Extend its source-failure section with both messages, ordinary and steering/follow-up recovery, full recorded versus shortened displayed identities, optional/nullable `sourceChangeReset` semantics in history context and working result, clearing rules, no permission gain, and the existing extension reload limitation. Link to the schema files rather than duplicating their definitions.
+- **Reference consumers:** Regenerate `docs/action-families/governance.confirm-frame/command.review.md` with the existing catalog generator. The family README and `docs/agent-action-runtime.md` already delegate specific confirmation behavior to the canonical guide: NONE unless their existing summaries contradict the corrected behavior. No new top-level guide or navigation layer is needed. Machine consumers are covered by tasks 2.1–2.4 and optional-field compatibility checks.
+- **Actions and proof:** Task 4.1 performs a factual walkthrough from both entry paths through between-message reset, in-turn stop, same-turn re-establish, next occurrence (including another source change), and extension-code edits. Check the prose against D1–D3 and fixture results; record discrepancies and resolution in `evidence.md`. Links/structure and generator checks support, but do not replace, this walkthrough.
 
 ## Risks / Trade-offs
 

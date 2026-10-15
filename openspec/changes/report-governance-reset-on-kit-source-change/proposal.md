@@ -52,7 +52,7 @@ In `tests/agent-action-runtime.test.mjs`, project history containing a determina
 
 ### Automated Evidence 2: In-turn change stops once
 
-In `tests/pi-extension.test.mjs`, deliver Governance under source A, change the source to B within the turn, then make later context requests including one after a validated re-establish. **Expected:** the first failing request yields the `osgk-context-source-changed` failure text; later requests in that turn yield no further `osgk-context-binding-changed` failures and no retry instruction; the next owner message receives fresh instructions under B. This test first reproduces the current `binding-changed` loop against the unchanged code, which is the first proof task.
+In `tests/pi-extension.test.mjs`, deliver Governance under source A, change the source to B within the turn, then make later context requests including one after a validated re-establish. **Expected:** the first failing request yields the `osgk-context-source-changed` failure text; later requests in that turn yield no further `osgk-context-binding-changed` failures and no retry instruction; the next genuinely new delivered owner occurrence receives fresh instructions under the then-current source. Exercise both ordinary input and steering/follow-up input without `before_agent_start`, including a further source change before recovery. Inspect the complete first and later messages, not only recorded failure codes, and preserve unrelated failure and occurrence safeguards. This test first reproduces the current `binding-changed` loop against the unchanged code, which is the first proof task.
 
 ### Automated Evidence 3: Generated view and suites
 
@@ -70,3 +70,14 @@ The existing native SessionManager and extension fixtures exercise the real proj
 ### Human Acceptance 1
 
 After Change Review, ask the owner whether the fixture evidence is enough to accept that source-change resets are reported plainly and that the in-turn loop is gone.
+
+## Approved Plan Review correction
+
+The owner answered “Approve” to the three verified findings recorded in
+`plan-review.md` and the Change Update → Plan Review sequence. The correction
+preserves the distinct failure through delivery, defines fresh preparation at
+ordinary and steering/follow-up next occurrences, and completes documentation
+responsibility and factual proof. D3, the Documentation Plan, tasks 3–4 and the
+existing next-message scenario carry the execution detail. The standalone
+objective, no-rebind safeguard, schema compatibility and reload non-goal are
+unchanged. Approval grants planning edits only, not implementation.

@@ -24,4 +24,5 @@ new source.
 - **WHEN** Governance was delivered under source A, the source changes to B during the same turn, and the agent then re-establishes a working state
 - **THEN** automatic context reports one source-changed failure telling the agent not to re-establish now and to return control
 - **AND** later requests in that turn produce no repeated binding failure or confirmation-retry instruction
-- **AND** the next owner message receives fresh instructions under B
+- **AND** the next genuinely new delivered owner occurrence receives fresh instructions under the then-current source, for both ordinary and steering/follow-up input
+- **AND** this recovery holds if the source changes again before that occurrence, without carrying the old determination across or weakening session, worktree or occurrence checks

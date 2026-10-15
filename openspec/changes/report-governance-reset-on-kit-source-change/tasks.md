@@ -11,13 +11,13 @@
 
 ## 3. Stop once within a turn
 
-- [ ] 3.1 In `.openspec-kit/pi/package/extensions/index.ts`, split the source-identity comparisons at the prepared-delivery, current-delivery and retained-binding checks so a mismatch throws `osgk-context-source-changed`; add it to the `markProjectionFailure` allow-list; give `failureDelivery` the distinct text in design D3 without the confirm-frame retry advice. Verify: test 3.3.
-- [ ] 3.2 Add the turn-scoped hold per design D3: set on first raise, clear at next owner input, return the same failure for later requests in the turn without appending another `osgk.cgf-failed` entry. Verify: test 3.3.
-- [ ] 3.3 Convert the 1.1 test to assert exactly one `osgk-context-source-changed` failure entry, no `osgk-context-binding-changed`, no retry instruction in later requests, and fresh instructions under B at the next owner message. Verify: focused test passes.
+- [ ] 3.1 In `.openspec-kit/pi/package/extensions/index.ts`, split the source-identity comparisons at the prepared-delivery, current-delivery and retained-binding checks so a mismatch throws `osgk-context-source-changed`; add it to the `markProjectionFailure` allow-list; preserve that classification through the context catch into `failureDelivery`, with the distinct text in design D3 and no confirm-frame retry advice. Verify: test 3.3.
+- [ ] 3.2 Add the turn-scoped hold and next-occurrence preparation per design D3: hold through same-turn manual re-establishment; return the same failure without another failure entry. At a correlated new owner occurrence, retire obsolete delivery and binding before fresh preparation, for ordinary and steering/follow-up input without `before_agent_start`; replace stale ordinary preparation if source changed again. Preserve session/worktree and ordered occurrence correlation, receipt/kernel and new-delivery source checks. Verify: test 3.3.
+- [ ] 3.3 Convert the 1.1 test to assert exactly one `osgk-context-source-changed` failure entry per stopped turn, no generic binding failure, and complete first/later outgoing messages with the distinct reason, stop and no retry advice, including after validated re-establishment. Cover fresh instructions at both ordinary and steering/follow-up next occurrences, including source C arriving after the A→B stop and before recovery. Check preserved session/worktree and occurrence safeguards using existing fixture cases; preserve unrelated failure behavior. Verify: focused test passes.
 
 ## 4. Documentation and generated view
 
-- [ ] 4.1 Add the operator note under "Source and recording failures" in `.openspec-kit/docs/governance-confirmation.md` per design D4. Verify: links/structure check passes.
+- [ ] 4.1 Update the canonical operator guide `.openspec-kit/docs/governance-confirmation.md` per D4 and the Documentation Plan: both recovery timings/input paths, reset contracts, no permission gain and extension reload limitation. Inspect the family README and runtime overview for contradictory summaries; retain their delegation when consistent. Verify: factual walkthrough against D1–D3 and fixture results recorded in `evidence.md`, plus links/structure check.
 - [ ] 4.2 Regenerate `.openspec-kit/docs/action-families/governance.confirm-frame/command.review.md` with `.openspec-kit/bin/generate-agent-action-catalog.mjs`. Verify: its `--check` mode passes.
 
 ## 5. Verification
