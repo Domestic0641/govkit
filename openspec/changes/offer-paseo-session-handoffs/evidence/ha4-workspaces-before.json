@@ -1,0 +1,65 @@
+[
+  {
+    "workspaceId": "wks_16d2bf24683cbce1",
+    "project": "dagster-etl",
+    "name": "change/generalize-transformation-migration-framework",
+    "isolation": "worktree",
+    "cwd": "/home/ubuntu/.paseo/worktrees/2hj0i1kf/generalize-transformation-migration-framework"
+  },
+  {
+    "workspaceId": "wks_52ca70ec6986c337",
+    "project": "dagster-etl",
+    "name": "change/minimum-viable-data-governance",
+    "isolation": "worktree",
+    "cwd": "/home/ubuntu/.paseo/worktrees/2hj0i1kf/minimum-viable-data-governance"
+  },
+  {
+    "workspaceId": "wks_55cc6d37049a685a",
+    "project": "dagster-etl",
+    "name": "change/restore-arbor-document-refresh",
+    "isolation": "worktree",
+    "cwd": "/home/ubuntu/.paseo/worktrees/2hj0i1kf/restore-arbor-document-refresh"
+  },
+  {
+    "workspaceId": "wks_74c8c0920753ca8a",
+    "project": "paseo-remote-exec",
+    "name": "agent-friendly-calls",
+    "isolation": "worktree",
+    "cwd": "/home/ubuntu/.paseo/worktrees/2yo9muxw/agent-friendly-calls"
+  },
+  {
+    "workspaceId": "wks_8ffc7a65410c8031",
+    "project": "dagster-etl",
+    "name": "default",
+    "isolation": "local",
+    "cwd": "/home/ubuntu/Dev/dagster-etl"
+  },
+  {
+    "workspaceId": "wks_95e480978f0f3766",
+    "project": "paseo-remote-exec",
+    "name": "main",
+    "isolation": "local",
+    "cwd": "/home/ubuntu/Dev/paseo-remote-exec"
+  },
+  {
+    "workspaceId": "wks_9f8fd188c7fbe6b5",
+    "project": "dagster-etl",
+    "name": "change/production-cutover-and-handoff",
+    "isolation": "worktree",
+    "cwd": "/home/ubuntu/.paseo/worktrees/2hj0i1kf/production-cutover-and-handoff"
+  },
+  {
+    "workspaceId": "wks_af8c994c45773d59",
+    "project": "openspec-governance-kit",
+    "name": "change/offer-paseo-session-handoffs",
+    "isolation": "worktree",
+    "cwd": "/home/ubuntu/.paseo/worktrees/2zzjpg1o/offer-paseo-session-handoffs"
+  },
+  {
+    "workspaceId": "wks_c3e2c66ed8e08174",
+    "project": "openspec-governance-kit",
+    "name": "default",
+    "isolation": "local",
+    "cwd": "/home/ubuntu/Dev/openspec-governance-kit"
+  }
+]

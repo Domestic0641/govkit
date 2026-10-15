@@ -744,4 +744,7 @@ New tests: second snapshot throws, start malformed or ID missing (each alone and
 - **2 — local isolated review:** passed (owner: "2 passed"). Observed in the
   Stage 1 rerun, session 8bee62b6: owner chose local and `openai-codex/gpt-6-astra`
   low; `inspect` showed a new `pi-reviewer` session; the post-check passed.
-- **1, 3, 4:** pending; the owner asked how they can be observed before merge.
+- **Subject:** owner chose the active packet `canonicalize-openspec-preflight-root-identity` as a real change, `canonicalize-preflight-root-identity`, stacked on `c63748cc` so its worktree runs this branch's kit ("Let's do 1", "Approve this planing meaning", model "Claude opus 5.5 low").
+- **1 — Initiate launch (launch 6 of 7), observed:** the branch ref was created at `c63748cc` and `paseo-workspace.mjs --apply` created `wks_c3570a72289cacbf` (checkout-branch route). `session-handoff start --implementation paseo` launched `d6efc7ad` on `pi` / `claude-bridge/claude-opus-5-5` low ([inspect](evidence/ha1-inspect.json): canonical cwd, no parent). The session passed `--verify-session`, established GOVERNED / `osgk-change-initiate` from the approval, asked no question, committed its plan `e195bf9a`, and handed off to Plan Review Preflight. Awaiting the owner's pass/fail.
+- **4 — inventory, observed:** before 3 projects and 9 workspaces; after 3 projects and 10 workspaces, with the one addition being `wks_c3570a72289cacbf` ([before](evidence/ha4-workspaces-before.json), [after](evidence/ha4-workspaces-after.json)). Awaiting the owner's pass/fail.
+- **3:** pending until that plan is reviewed.
