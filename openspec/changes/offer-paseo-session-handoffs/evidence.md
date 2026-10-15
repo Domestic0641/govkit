@@ -738,3 +738,10 @@ F4 is held for the owner's decision.
 
 New tests: second snapshot throws, start malformed or ID missing (each alone and with a mutation), and a contract-first fallback on every failure path.
 `node --test tests/*.test.mjs`: 310 tests, 308 pass, 0 fail, 2 skipped. The real host profile still passes.
+
+## Human Acceptance
+
+- **2 — local isolated review:** passed (owner: "2 passed"). Observed in the
+  Stage 1 rerun, session 8bee62b6: owner chose local and `openai-codex/gpt-6-astra`
+  low; `inspect` showed a new `pi-reviewer` session; the post-check passed.
+- **1, 3, 4:** pending; the owner asked how they can be observed before merge.
