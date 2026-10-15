@@ -139,3 +139,177 @@ and reviewer decision, then reports validation and the exact conflict path.
 The longer metadata-first alternative was rejected because it obscures the
 choice. Preserve the missing review approval, merge-conflict limitation,
 planning-only boundary and configured-not-OS-sandbox distinction.
+
+## Isolated Stage 1 return
+
+Owner selection: “Astra medium”, in response to the local/external reviewer
+choice for this plan. Selected and requested: `openai-codex/gpt-6-astra`,
+reasoning `medium`; observed independently by the helper: the same pair.
+Provider: `pi-reviewer`. Reviewed checkpoint:
+`2619c11468bbf6556a7fdad24cff9bdbf1c20cfa`.
+Session: `21620a71-9bad-46ec-9d1d-4e5e1092961f`.
+Result: `completed`, `review-collected`; label:
+`paseo-session: contained (pi-reviewer)`. Cleanup true; repository post-check
+completed. Helper limitation: cannot detect pushes, writes outside the reviewed
+worktree, or changes to other branches, worktrees or stash. No second reviewer
+is planned for this correction cycle.
+
+### Review Finding 2 — Caller-qualified default is not bound
+
+Stage 1 evidence: design §§1–2 takes source B/H and paths but no expected T.
+Roadmap publication requires a caller assessment of fresh T. The command can
+fetch a newer default after that assessment and publish without returning for
+semantic requalification. The proposed pre-push verifier binds only its own T.
+Affected: design §§1–2, default-branch-integration and roadmap-development
+deltas, tasks 1.2–1.3/3.3. Reviewer confidence high; interface gap, not observed
+implementation failure. Suggested remedy: explicit caller-qualified default
+input, mismatch stop and a before-initial-fetch drift test.
+
+Stage 2 independently confirms the missing input and mismatch between caller
+and command duties. **Accept; blocking now; plan correction.** Proposed exact
+realization: require `--expected-default <T>` in integrate; independently resolve
+and fetch default, compare before creating a merge/worktree or pushing, and stop
+with both tips if unequal. Caller requalifies only affected semantic assumptions
+and approval before a new invocation. Keep the advertised-tip pre-push verifier
+for later movement. Propagate T through updater and roadmap/capture calls and
+add the initial-fetch race to Automated Evidence 1 and associated tasks. Existing
+scope, no-force, history, policy and caller-checkout guarantees remain unchanged.
+
+### Review Finding 3 — Non-Git cleanup evidence is undefined
+
+Stage 1 evidence: design §§1,3 and tasks 2.2–2.3 require exclusive ownership,
+unoccupied state, no dependency and no recovery value without an authoritative
+source. `lib/local-residue.mjs` accepts supplied booleans; its tests inject them.
+The workspace adapter observes Git/Paseo facts, not complete ownership or need.
+Git cleanliness/containment alone cannot establish disposability. The result
+could be unsafe heuristics or retention of every historical candidate, missing
+the cleanup outcome. Affected: design, default-branch-integration, tasks 2.2–2.3,
+Automated Evidence 2–3. Reviewer confidence high about the missing contract;
+no claim that a specific implementation deletes unsafe state. Remedy requested:
+small explicit source/scope/freshness/precedence/unknown contract, distinguish
+same-run temporary state from history, and exercise real removable/needed
+historical candidates without injected safety booleans or an unjustified registry.
+
+Stage 2 confirms the missing observation contract. **Accept; blocking now;
+plan correction; pending owner decision.** Recommended realization:
+
+1. Git remains authoritative for repository, canonical path, exact tip,
+   containment, dirt, locks, active operation and worktree membership. The
+   qualified public harness observation is authoritative for Paseo membership;
+   missing/conflicting membership evidence retains affected state.
+2. For temporary state created by the current operation, the creating workflow
+   supplies its in-memory creation identity and explicit end-of-use release after
+   every task/child operation has ended. Bind release to exact repository,
+   canonical worktree path and expected branch/tip. No same-run fact survives
+   implicitly into a later run, and no claim of detecting arbitrary processes
+   is made. Git/harness contradictions override release.
+3. For historical candidates, first collect a read-only candidate list. The
+   owning user explicitly confirms which exact listed candidates are no longer
+   used and carry no outstanding dependency/recovery need. Include that list and
+   release decision in the workflow's existing approval, not a second routine
+   approval. Missing release evidence means retention, not inferred vacancy.
+   Historical branches without a worktree still need a qualified release of
+   dependency/recovery claims; merged ancestry alone is insufficient.
+4. The workflow passes a transient exact-candidate assessment to cleanup,
+   identifying source kind (same-operation release or current owner release),
+   observed path/ref/tip and applicable approval provenance. It is input, not
+   authentication or a new authority ledger. Validate exact identity and recheck
+   Git/harness observations immediately before removal; changed facts invalidate
+   the candidate. No age threshold, process-name heuristic, registry, daemon,
+   persistent token or global lock is introduced. False ownership assertions
+   cannot be eliminated mechanically; disclose this limitation rather than
+   claiming universal proof of non-use.
+5. Start-of-run sweep discovers candidates; approved known-released candidates
+   may be removed, while unknown historical state remains pending the same
+   workflow approval. Use a safe neutral caller context for eligible removals;
+   never delete the active/primary checkout. Final cleanup of same-run state
+   uses the creator's release. A standalone explicit cleanup request names its
+   release/effect scope; it does not override contradictory observations.
+6. Test through the production observation/assessment path: a real temporary Git
+   repository with manually merged historical candidate and explicit release,
+   plus a clean contained candidate whose owner says it is still needed. Exercise
+   absent/stale release and changed path/tip/provider evidence. Do not call
+   pure predicates with all-true booleans and represent that as workflow proof.
+
+This introduces an explicit user knowledge boundary for historical cleanup,
+not live deletion permission. It may retain more historical state than hoped,
+but achieves eligible cleanup without guessing another actor's needs. The
+one-approval promise is retained by batching release with the existing approval;
+ordinary same-run state needs no extra owner action. This substantive choice
+needs owner confirmation before changing the plan.
+
+Minimum-sufficiency reassessment: the baseline remains two small commands and
+thin consumers. Git-only cleanup is incomplete because cleanliness cannot prove
+release. A persistent ownership registry is unnecessary for exact current-run
+or owner-confirmed release and adds maintenance/state. Retain only transient
+bound evidence and fail-closed rechecks for the concrete deletion risk. No
+separate outcome, infrastructure or roadmap write is proposed.
+
+### Review Finding 4 — Retired instructions remain in accepted owners
+
+Stage 1 identified two exact contradictions: the modified governed-work
+requirement “The brief handoff identifies workflow checkpoint target and
+authority” still names later packet/draft-PR effects in its body, despite its
+manual-return scenario. Accepted “Workspace archive needs exact Direction after
+its consequences are disclosed” still directs a safe-workspace archive decision;
+no delta removes that instruction although the new human-managed rule does.
+Affected: governed-work delta, contract reconciliation and associated docs tasks.
+Reviewer confidence high; visible contract contradictions. Suggested remedy:
+reconcile those owners while preserving Issue transport and the temporary-test
+exception.
+
+Stage 2 read both exact bodies/scenarios and confirms the contradictions.
+**Accept; blocking now; plan correction.** Replace the handoff body's capture
+exception with complete manual candidate return and qualified local receipt.
+Explicitly replace the old ordinary-workspace archive-decision requirement with
+human-managed retention/later owner-operated Paseo lifecycle, preserving current
+unknown-state retention and the separately qualified temporary-test exception.
+Do not change Issue transport, unrelated session-launch rules or roadmap bytes.
+Recompute the actual resulting owner/scenario inventory rather than repeat the
+producer's earlier complete-coverage assertion.
+
+## Limitations received and disposition
+
+The reviewer inspected the requested branch ref but did not independently prove
+cleanliness, execute commands/tests/rehearsal or perform mutation. Recorded
+validation is presiding evidence only. The known governed-work archive-rehearsal
+merge conflict remains unresolved. Documentation responsibilities were reviewed,
+not future delivered docs or Human Acceptance. The return supplies no Stage 2,
+correction, execution or stability authority. These limits are accepted as
+accurate; the helper post-check and current clean status separately qualify the
+local record action, not production behavior. No implementation is present.
+
+## Proposed consolidated correction and control return
+
+Recommend one Change Update batch for Findings 2–4, then bounded Plan Review in
+this presiding context. Proposed paths, all under this change: proposal.md,
+design.md, tasks.md, specs/default-branch-integration/spec.md,
+specs/governed-work/spec.md, specs/roadmap-development/spec.md,
+specs/improvement-reporting/spec.md, specs/toolkit-installation/spec.md,
+specs/toolkit-upgrade/spec.md and contract-reconciliation.md; preserve and carry
+this Review-owned disposition without changing it. Completion's own merge and
+local-only scope remain unchanged; revise a consumer only where needed to carry
+the approved expected-default/release input, not to expand its lifecycle duties.
+Stable evidence IDs remain; their tests gain initial-fetch drift and production
+release-evidence cases. Rerun strict validation, direct accepted-owner/scenario
+comparison, task coherence and archive rehearsal. No implementation, real
+cleanup, publication, new service, Issue retirement or roadmap mutation.
+
+Authority requested: approve these precise planning corrections and the
+Update → Plan Review sequence, especially historical-candidate release in the
+existing approval. Until then only this review record changes. Plan is **not
+stable**. No repeated isolated review or next-phase execution is authorized.
+
+Writing reconciliation: targets are this Stage 2 assessment and the owner-facing
+correction request. The owner request replaces “non-Git predicate evidence”
+with “confirmation that historical worktrees are no longer needed,” while this
+record retains the exact source/binding/precedence and uncertainty conditions.
+The default-tip recommendation names the caller-reviewed commit rather than an
+abstract concurrency gap. The stale-text correction names the two retired routes.
+The concise version preserves additional user burden, one-approval batching,
+no-registry choice, retained-state limits and planning-only authority.
+
+Checkpoint action: preserve 2619c114 (substantively reviewed). Create one
+`update:` terminal record successor containing plan-review.md only, with no
+amendment or publication. This captures the exact advice and pending decision
+before control returns; later authorized Update can reference this record.
