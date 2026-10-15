@@ -203,3 +203,16 @@ requirements are unchanged. All targets reconciled; no unresolved ambiguity.
 Checkpoint selection: `e68c0e26` was returned to the owner and is relied upon;
 preserve it. Create one `update:` successor with the three planning files,
 qualified findings receipt and this evidence. No publication is authorized here.
+
+## B1 corrected plan — Plan Review result
+
+The bounded automatic Plan Review is recorded in `findings.md`. Corrected plan
+`5e64410e` is stable. Strict validation and the practice archive against
+`origin/main` passed; existing documentation-target review tests passed.
+Structured Status/Show and direct counterpart comparison found no missing
+accepted scenarios across the 13 unchanged delta owners. Implementation remains
+pending: Apply reports 6/8 complete, with 2.3 and 4.1 open. No implementation,
+acceptance, archive or publication occurred in this Update/Review run.
+
+The owner-approved scope correction does not itself establish the new helper's
+behavior. Human Acceptance 1/2 and independent Change Review remain pending.

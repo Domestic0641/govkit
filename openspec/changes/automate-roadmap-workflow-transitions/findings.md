@@ -90,3 +90,97 @@ Incoming Review-owned content is this accepted disposition/packet; provenance
 is the owner’s response in the producing session. Same-context Update includes
 it with the named planning paths and correction evidence. No unrelated dirt or
 ambiguous ownership was found.
+
+## B1 correction — bounded Plan Review
+
+### Preflight
+
+Entry: automatic from Change Update. Exact correction checkpoint:
+`5e64410eb2355b13d5b15d0ab6be6d6b0ed1bb9a`, successor of the preserved partial
+execution checkpoint `e68c0e2613115e297b2acab53b2e1c07159a657e`. Worktree was
+clean on the canonical branch. Generic placement and actual-session verification
+passed. Default comparison ref remains `origin/main` at
+`62b9a678312a47e3f8ab0203d66a1ba35f415f9f`. No new roadmap-fit condition.
+
+Complete-plan readiness: ready. OpenSpec 1.14.1 Status reports planning complete;
+all schema-reported proposal, design, tasks and four nested delta paths exist.
+There is one Documentation Plan and one Evidence and Acceptance Plan; the latter
+retains Automated Evidence 1/2 and Human Acceptance 1/2. Apply reports 6/8 done:
+new 2.3 plus 4.1 remain. Each has an exact design/proposal realization and proof
+reference. `skip_specs` stays unset/false. No new artifact/glob child was added.
+
+Coverage: bounded. Scope is the five known planning/record files from Update;
+the behavior is already approved, and only the rehearsal input mechanism/proof
+was missing. Risk is omission or overbroad inclusion in a temporary merge tree;
+input confinement, snapshot and conflict checks directly address it. Complexity
+is one optional file on an existing helper, no new service or coordination.
+Uncertainty is confined to implementation still to be exercised. The correction
+is reversible and performs no real integration or archive. Earlier placement and
+status-vocabulary claims are unaffected. The credible smaller alternatives
+(prose-only or commit-first) lose required safety or change checkpoint order.
+Rigor: Focused; context-integrated Stage 1 under the automatic bounded-plan rule.
+No isolated reviewer, model call or agent launch.
+
+Practice archive on the clean corrected checkpoint: `passed`, paths `[]`, detail
+`null`, against the qualified default ref above. This is plan applicability
+proof only; B1's selected-file behavior remains an implementation proof task.
+
+### Stage 1 — correction inspection
+
+Compared the corrected proposal, design D3, tasks 2.3/4.1, Documentation Plan and
+B1 packet with the existing helper and test fixture. The optional path is passed
+only when a prepared edit exists; fallback restores the branch file and omits
+selection. The corrected task names path admission, isolated overlay, public CLI
+and function behavior, unchanged default route, non-roadmap conflict stops,
+real-repository snapshots and its completion-skill consumer. No second helper,
+generic dirty-tree overlay or early completion commit is planned.
+
+The existing temporary Git fixture protects the named archive/merge behavior;
+extending it is cheaper than introducing a new fixture or relying on prose
+presence. Its group purpose and trigger remain those already described in
+`docs/testing.md`; no test-group guide change is needed. CLI help owns the
+option; the completing skill retains its local invocation/stop information.
+The corrected plan supplies the reader's path without duplicating the full
+archive procedure. The actual live tests and owner acceptance remain mandatory.
+
+Delta applicability was rechecked using the current structured Show inventory,
+the complete accepted requirement/scenario counterparts and the reviewed delta
+files. No delta byte changed from the stable prior plan. All 13 modified owners
+(including the explicit roadmap requirement rename) retain every named accepted
+scenario. Direct content comparison confirms that the helper mechanism realizes
+the already-reviewed completion conflict/tree guarantees; it introduces no new
+accepted requirement or scenario replacement. Strict validation passed; the
+practice archive passed. The initial small scenario comparison command had an
+over-greedy title regex; correcting it to stop at newline produced the complete
+13-owner comparison with no omissions. It was not a spec failure.
+
+No material defect in the B1 plan correction was found. Limitation: this review
+is not independent delivery review and does not prove the unimplemented helper.
+
+### Stage 2 — result and authority boundary
+
+B1's approved **plan correction is stable**. The implementation/evidence blocker
+remains until task 2.3 passes and task 4.1 is completed. Preserve the six prior
+task completions and their scoped evidence; do not claim 8/8 or acceptance.
+Automated Evidence 1 remains a projection/fast-suite result. Automated Evidence 2
+now expressly requires selected-roadmap-file regression proof plus the existing
+consistency/validation checks. Human Acceptance 1 remains the live real-repository
+roadmap session, and Human Acceptance 2 remains the live disposable completion
+scenarios. Both are pending owner observation and decision.
+
+Owner approved the correction and Update → Plan Review route. The response did
+not explicitly approve execution of the final corrected plan after review.
+Return the stable plan and request resumption authority for tasks 2.3 and 4.1;
+no implementation is performed in this correction run. No safe authorized
+planning/review work remains.
+
+Same-context rewrite: compared this review and the owner handoff for a decision
+owner choosing the next action. State plan stability separately from pending
+implementation; give remaining tasks and the execution-permission boundary
+before internal evidence. Retained commands, IDs, limitations and approval
+provenance. All writing targets reconciled; no unresolved meaning change.
+
+Checkpoint action: substantive review now relies on `5e64410e`; preserve it.
+Create one terminal `update:` record successor containing only `findings.md`
+and `evidence.md`. The owner receives that exact stable-plan record; no push,
+acceptance or completed-delivery review is implied.
