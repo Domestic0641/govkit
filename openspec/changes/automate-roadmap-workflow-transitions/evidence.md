@@ -609,3 +609,7 @@ Owner decision: **accepted** ("approve ha1").
 ## Human Acceptance 2 — launch record (in progress)
 
 The HA2 session was started with direct `paseo run -d --new-workspace local --cwd /tmp/osgk-roadmap-ha2.KipgZ180/change` (Opus 5.5 / low; agent `1b16f728-5107-417f-8595-d027197da324`, Pi `01a14128-153a-73b2-80a2-b0efab2e4bec`) at the owner's explicit request ("can you just run the native session directly ?"). The session-handoff-only launch rule is **waived** for this one session, not passed. Earlier owner launches (`cdd269d`, `d7d631e5`) inherited this workspace via the agent-scoped `--workspace` default and did nothing.
+
+## Owner DIRECT inclusion — `03751ba1`
+
+`03751ba1` ("Allow owner-approved direct paseo run for sessions the helper cannot start"; `AGENTS.md`, `.openspec-kit/templates/agents-block.md`, `.openspec-kit/standards/harness-workspaces.md`) was made in the owner's DIRECT session Pi `01a14122-aa83-71e2-a012-9b922585dc3e` and confirmed intended by the owner. It is outside this change's planned scope; Change Review must assess it before completion.
