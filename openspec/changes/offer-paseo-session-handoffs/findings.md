@@ -430,3 +430,10 @@ The owner asked whether Initiate's research and discovery before approval is los
 ### Return review — HA-P4 (Initiate source session)
 
 Bounded and context-integrated. The Initiate packet carries only the reference. A non-Initiate entry reads no source. The fallback packet carries the same reference. The guidance and the delta match. The full suite and strict validation pass. No new findings; Stage 2 is stable.
+
+### HA-P5, HA-P6 — Initiate re-observation (session 01a13d84 → 2abd06fe)
+
+The owner launched Initiate for `restore-governance-reminder-after-compaction` from session `01a13d84` at `a6f5cda0`. Receiver: the minimal packet with the source reference arrived; `2abd06fe` planned, committed `0242eb76` and entered Plan Review.
+- **HA-P5:** after `launched`, the source still returned the whole `# Governed Change Initiate Continuation` with a meaning summary, because the Initiate skill still required it. Valid.
+- **HA-P6:** the source passed a custom `--title` to provisioning, so the launch refused with `workspace-identity-mismatch`; it then renamed the workspace in Paseo. Valid.
+Owner: "Approve". Both routed to task 4.7.

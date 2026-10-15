@@ -150,6 +150,24 @@ When more than one project or more than one workspace matches, OSGK SHALL create
 - **WHEN** more than one project matches the primary checkout or more than one workspace matches the target cwd
 - **THEN** OSGK reports the records, creates and launches nothing, and returns the manual handoff
 
+### Requirement: A launched handoff ends with a short launch report
+After a successful launch the source session SHALL end with a short launch report (session, workspace, status) and SHALL NOT also return the copyable continuation, including Change Initiate's whole-response continuation, or restate the meaning. The copyable continuation SHALL be returned only when no session was launched.
+
+#### Scenario: Initiate launch succeeds
+- **WHEN** an approved Change Initiate launch reports `launched`
+- **THEN** the source session ends with the launch report only
+
+#### Scenario: No launch
+- **WHEN** the launch is declined, unavailable or falls back
+- **THEN** the complete copyable continuation is returned as before
+
+### Requirement: Workspace title is the branch
+Provisioning SHALL title the workspace with its exact branch and SHALL accept no other title, so that the launch identity check agrees. An agent SHALL NOT rename a workspace to pass a launch check.
+
+#### Scenario: Caller supplies another title
+- **WHEN** the provisioning helper is given a title other than the branch
+- **THEN** it refuses before any Paseo command
+
 ## MODIFIED Requirements
 
 ### Requirement: Governed mutation uses generic Git placement
