@@ -12,7 +12,7 @@ The accepted runtime remains **1.8.0**. **1.14.1** is the compared candidate at 
 
 - **Identity:** `select-project-openspec-runtime`
 - **Status:** Done; reviewed and accepted change archived at `openspec/changes/archive/2026-10-11-select-project-openspec-runtime/`; task 8.5 is owner-waived, not passed.
-- **Next action:** `change-initiate prepare-osgk-specs-for-openspec-upgrade` for Ready Item 2; no successor work started.
+- **Next action:** `change-initiate prepare-osgk-specs-for-openspec-upgrade` for Proposed Item 2; no successor work started.
 - **Outcome:** Supported invocations use one qualified user-scoped installation per exact version/dependency generation outside checkouts, selected from the project's existing compatibility contract and reused across worktrees. Missing or inconsistent runtimes refuse without global fallback or invocation-time download.
 - **Why first:** Establish independent version selection while actual OSGK and older consumers retain 1.8.0. This is useful before candidate activation.
 - **Dependencies:** Current accepted host/action integration; resolve overlap and exact supported invocation routes during initiation. No new broad feasibility round.
@@ -23,7 +23,7 @@ The accepted runtime remains **1.8.0**. **1.14.1** is the compared candidate at 
 ### 2. Meaning-preserving OSGK specification migration
 
 - **Identity:** `prepare-osgk-specs-for-openspec-upgrade`
-- **Status:** Ready; predecessor Item 1 is accepted and archived.
+- **Status:** Proposed; predecessor Item 1 is accepted and archived.
 - **Next action:** `change-initiate prepare-osgk-specs-for-openspec-upgrade`; requires separate owner authorization.
 - **Outcome:** The accepted OSGK specification set satisfies the candidate's strict rules while preserving every obligation, condition, exception, responsibility and scenario; purposes accurately describe their owners.
 - **Why separate:** This necessary upgrade support has a different semantic-loss risk, review and recovery boundary from runtime selection or activation. It remains tied to this objective, not a separate general cleanup programme.
@@ -83,4 +83,4 @@ No runtime installation, source-spec rewrite, change scaffold, implementation, l
 
 ## Review and next action
 
-[Current review](review.md) owns confirmation, source disposition and review progress. Strategy is review-stable; the current review record preserves the reviewed baseline and limitations. Item 1 is Done with its reviewed and accepted change at `openspec/changes/archive/2026-10-11-select-project-openspec-runtime/`; task 8.5 is owner-waived, not passed. Item 2 is Ready with next action `change-initiate prepare-osgk-specs-for-openspec-upgrade`, subject to separate owner authorization; successor work has not started. The attached second handoff does not start it. OpenSpec changes will own detailed plans/tasks/evidence after initiation; this roadmap owns strategy, sequence, item identity/status and inter-item boundaries only.
+[Current review](review.md) owns confirmation, source disposition and review progress. Strategy is review-stable; the current review record preserves the reviewed baseline and limitations. Item 1 is Done with its reviewed and accepted change at `openspec/changes/archive/2026-10-11-select-project-openspec-runtime/`; task 8.5 is owner-waived, not passed. Item 2 is Proposed with next action `change-initiate prepare-osgk-specs-for-openspec-upgrade`, subject to separate owner authorization; successor work has not started. The attached second handoff does not start it. OpenSpec changes will own detailed plans/tasks/evidence after initiation; this roadmap owns strategy, sequence, item identity/status and inter-item boundaries only.
