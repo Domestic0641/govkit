@@ -134,7 +134,7 @@ consistent interpretation of unchanged qualified frame authority.
   new packet as an execution prerequisite.
 - [Preserve Pi confirmation continuity](../../../openspec/changes/archive/2026-10-11-preserve-pi-confirmation-continuity/evidence.md)
   provides historical controls and explicitly bounded positive evidence.
-- [Simplify cross-kit instruction ownership](../../features/simplify-cross-kit-instruction-ownership/improvement.md)
+- [Simplify cross-kit instruction ownership](../2026-10-15-simplify-cross-kit-instruction-ownership/improvement.md)
   concerns broader instruction architecture. This bug proposes only the
   directly implicated decision/consumer wording, not that whole deferred batch.
 - The [CLI agent actions roadmap](../../../roadmaps/cli-agent-actions/roadmap.md)
