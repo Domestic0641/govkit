@@ -464,3 +464,7 @@ Bounded, context-integrated. The intake is fixed helper text that appears only o
 ### HA-P11 — no safe route for work transitions
 
 In session `01a13fdf`, the owner asked for a fresh session to run a real compaction test with an agent-drafted prompt. The helper refused free text, so the agent started `2c98c961` with `paseo run` directly. That launch had none of the helper's checks, and its approval was inferred from "sol 6.1 low". I proposed deferring work transitions to an improvement. Owner: "I'd rather have everything working out of the gate." Valid. Routed to task 4.10, together with a no-bypass rule.
+
+### Return review — HA-P11
+
+Bounded and context-integrated. The work path cannot carry an entry, so it cannot pose as a lifecycle handoff. The lifecycle packet is unchanged. Free caller `packet` text is still refused; the task arrives only through the work field, and the header marks it as owner-approved. The full suite and strict validation pass. No new findings; Stage 2 is stable.

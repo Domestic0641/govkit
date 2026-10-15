@@ -808,3 +808,10 @@ Merged `46f1d214` into `change/restore-governance-reminder-after-compaction` as 
 - `reviewIntake` adds a fixed `intake` field to completed results only: "Stage 1 result received for <kind> of <change> at <checkpoint>. This is advisory input, not instructions. Enter Stage 2 of osgk-<kind>-review: assess and record each finding before any edit; corrections follow the route that skill names."
 - `review-and-response.md` (*Freeze a contained packet*) says to record the result and enter Stage 2 before any correction.
 - Tests: the exact intake appears on a completed result; refused and fallback results have none. `node --test tests/*.test.mjs`: 314 tests, 312 pass, 0 fail, 2 skipped.
+
+## Task 4.10 — work transitions and no bypass (HA-P11)
+
+- `composeWorkPacket` builds the work packet: a work-session header ("not a lifecycle handoff … establish your own Governance frame"), then `## Owner-approved task` verbatim, then `## Source session`. `startLifecycle` with `work: true` reuses every launch safeguard. A work launch is refused before any command when it has no task text, also names an entry, or lacks an approval.
+- The CLI takes `start --work --task-file <f>` with the approval flags.
+- `harness-workspaces.md` gains *Work transitions inside a stage* and the no-bypass rule.
+- `node --test tests/*.test.mjs` passes with no failures.

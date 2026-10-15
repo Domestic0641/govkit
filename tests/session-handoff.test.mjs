@@ -328,7 +328,7 @@ test('external choice, bad profiles and publication needs start no session', asy
 });
 
 import { readStage1Contract, composeReviewPacket, reviewIdentity, reviewIntake } from '../.openspec-kit/lib/session-handoff/review.mjs';
-import { composeLifecyclePacket, readSourceSession } from '../.openspec-kit/lib/session-handoff/paseo.mjs';
+import { composeLifecyclePacket, composeWorkPacket, readSourceSession } from '../.openspec-kit/lib/session-handoff/paseo.mjs';
 
 const approval = { source: 'approval of Initiate confirmed planning meaning', ownerWords: 'Approve', handoff: 'Initiate continuation' };
 
@@ -416,4 +416,31 @@ test('one command derives the target from the worktree', async () => {
     assert(launch.manualHandoff.includes(`for change demo (submit --target demo) / osgk-roadmap-develop at change/demo@${head}`));
     assert.equal((await main(['start', '--kind', 'plan', '--bogus', 'x'], directory)).status, 'refused');
   } finally { await rm(directory, { recursive: true, force: true }); }
+});
+
+test('a work session carries the owner-approved task verbatim and starts nothing without it', async () => {
+  const task = 'Run the real compaction check: establish READ-ONLY, make 8 reads, stop.';
+  const sourceSession = { paseoAgentId: 'a1', piSessionId: 'p1', sessionFile: '/s.jsonl' };
+  const parts = composeWorkPacket({ approval, change: 'x', branch: 'change/x', checkpoint: 'abc', workspaceId: 'w1',
+    model: 'm', thinking: 'low', sourceSession, task }).split('\n\n');
+  assert(parts[0].startsWith('Work session approval:') && parts[0].includes('not a lifecycle handoff'));
+  assert.deepEqual(parts.slice(1, 3), ['## Owner-approved task', task]);
+  assert.equal(parts[3], '## Source session'); assert.equal(parts.length, 5);
+  const base = { implementation: 'paseo', platform: 'linux', env: {}, change: 'x', branch: 'change/x', checkpoint: 'abc',
+    approval, work: true, readSource: () => null, launcher: { executable: '/stub/paseo' } };
+  for (const [extra, reason] of [[{ task: '' }, 'work-task-required-without-entry'],
+    [{ task, entry: 'osgk-change-execute' }, 'work-task-required-without-entry'],
+    [{ task, approval: { source: 's' } }, 'handoff-authority-or-identity-missing']]) {
+    let calls = 0;
+    const result = await sessionHandoff('start', { ...base, ...extra, run: () => { calls++; } });
+    assert.equal(result.reason, reason); assert.equal(calls, 0);
+  }
+  const { main } = await import('../.openspec-kit/bin/session-handoff.mjs');
+  const dir = await mkdtemp(join(tmpdir(), 'osgk-work-'));
+  try {
+    const path = join(dir, 'task.txt'); await writeFile(path, task);
+    const cli = await main(['start', '--work', '--task-file', path, '--model', 'm', '--thinking', 'low'], process.cwd());
+    assert.equal(cli.reason, 'handoff-authority-or-identity-missing');
+    assert(cli.manualHandoff.includes(`## Owner-approved task\n\n${task}`));
+  } finally { await rm(dir, { recursive: true, force: true }); }
 });
