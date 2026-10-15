@@ -48,3 +48,27 @@ Owner approval: "approve." to the six fixes, with live tests 1–5 as the accept
 - F6: the docs and harness paragraph are named in the Documentation Plan and task 1.1.
 
 Validation: strict change validation passed; practice archive `passed`; `git diff --check` clean. Returns to Plan Review Preflight.
+
+## Round 2 — Preflight and review
+
+- Entry: automatic return from Change Update. Coverage: bounded (round 1 corrections only). Stage 1: context-integrated.
+- Checkpoint: `bfa32511b348905de0014f2a0bb6a0fc6b4de2c2`; clean; `isPlanningComplete: true`; practice archive `passed`.
+- Stage 1: each round 1 finding was rechecked against the corrected artifacts.
+  - F1: the edit is in the rehearsed tree and has a fallback.
+  - F2: the edit unit is defined consistently in the design and both deltas.
+  - F3: the frame change, provenance and the rules to amend are named.
+  - F4: every cited duplicate is modified or has a recorded compatibility reason. Remaining `Ready`/`Active` mentions in the deltas describe legacy labels only.
+  - F5: both acceptance labels are reachable before completion.
+  - F6: the passages are planned.
+
+  No newly introduced defect was found.
+- Stage 2: no item requires further disposition. **Plan stable.**
+
+### Acceptance preview
+
+- Automated Evidence 1: `classifyPlacement` roadmap projection test and `./osgk-test`.
+- Automated Evidence 2: leftover-contradiction search including `openspec/specs/`, strict validation, practice archive, links, `git diff --check`.
+- Human Acceptance 1: owner-observed live roadmap update from this change's worktree in the real repository; publication only with owner approval.
+- Human Acceptance 2: five owner-observed live completion scenarios in a disposable repository (ordinary, diverged-elsewhere, diverged-status conflict, wrapped Status, final item with automatic Roadmap Develop entry).
+
+None is inferred; each needs its observation and the owner's decision.
