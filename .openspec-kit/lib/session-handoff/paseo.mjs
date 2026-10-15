@@ -8,11 +8,29 @@ import { handoffResult } from './index.mjs';
 
 const HOLD = 'OSGK session-handoff launch. Take no action and reply only ready; your task arrives in the next message.';
 
+const ENTRIES = new Set(['osgk-change-initiate', 'osgk-plan-review', 'osgk-change-execute', 'osgk-change-review',
+  'osgk-change-update', 'osgk-change-complete']);
+
+/** The whole lifecycle packet: approval header, one routing line, and Initiate's confirmed meaning or owner feedback verbatim. */
+export function composeLifecyclePacket({ approval, change, entry, branch, checkpoint, workspaceId, provider = 'pi', model, thinking,
+  meaning, advisoryPacket, feedback }) {
+  const parts = [`Launch approval: ${approval?.source} (${JSON.stringify(approval?.ownerWords)}) at ${approval?.handoff}, for change ${change} (submit --target ${change}) / ${entry} at ${branch}@${checkpoint} in workspace ${workspaceId ?? 'the change workspace'}.\nProvider/model/reasoning requested: ${provider}, ${model ?? 'unspecified'} / ${thinking ?? 'unspecified'}.\nThis approval covers this handoff only. Verify your placement matches, then run your own Governance and admission checks; if anything disagrees, ask the owner.`,
+    `Invoke the ${entry} skill (.agents/skills/${entry}/SKILL.md) for target ${change}.`];
+  if (meaning) parts.push(`## Confirmed planning meaning\n\n${meaning}`);
+  if (advisoryPacket) parts.push(`## External Governed Work Packet\n\n${advisoryPacket}`);
+  if (feedback) parts.push(`## Owner feedback\n\n${feedback}`);
+  return parts.join('\n\n');
+}
+
 /** Lifecycle-only launch. Review dispatch must add its own admission before using start. */
 export async function startLifecycle(options) {
-  const { packet, repository, change, branch, checkpoint, entry, approval,
+  const { repository, change, branch, checkpoint, entry, approval,
     provider = 'pi', model, thinking, platform = process.platform, env = process.env } = options;
+  let packet = composeLifecyclePacket({ ...options, provider });
   const result = (status, reason, details = {}) => handoffResult('paseo', status, reason, packet, details);
+  if (!ENTRIES.has(entry)) return result('refused', 'lifecycle-entry-unknown');
+  if ((entry === 'osgk-change-initiate') !== Boolean(options.meaning)) return result('refused', 'meaning-only-and-always-for-initiate');
+  if (options.advisoryPacket && entry !== 'osgk-change-initiate') return result('refused', 'meaning-only-and-always-for-initiate');
   if (platform !== 'linux') return result('fallback', 'linux-local-only');
   if (env.PASEO_HOST || options.host) return result('refused', 'remote-or-explicit-host-unsupported');
   if (provider === 'pi-reviewer') return result('refused', 'reviewer-profile-not-for-lifecycle');
@@ -53,11 +71,11 @@ export async function startLifecycle(options) {
         await realpath(observed.Cwd) !== await realpath(workspace.cwd)) {
       return result('refused', 'started-session-placement-mismatch', { sessionId: id, observed });
     }
-    const header = `Launch approval: ${approval.source} (${JSON.stringify(approval.ownerWords)}) at ${approval.handoff}, for change ${change} (submit --target ${change}) / ${entry} at ${branch}@${checkpoint} in workspace ${workspace.workspaceId}.\nProvider/model/reasoning requested: ${provider}, ${model ?? 'unspecified'} / ${thinking ?? 'unspecified'}.\nThis approval covers this handoff only. Verify your placement matches, then run your own Governance and admission checks; if anything disagrees, ask the owner.\n\n`;
+    packet = composeLifecyclePacket({ ...options, provider, workspaceId: workspace.workspaceId });
     const directory = await mkdtemp(join(tmpdir(), 'osgk-handoff-'));
     try {
       const path = join(directory, 'packet.txt');
-      await writeFile(path, header + packet, { mode: 0o600 });
+      await writeFile(path, packet, { mode: 0o600 });
       await run(['send', id, '--prompt-file', path, '--no-wait']);
     } finally { await rm(directory, { recursive: true, force: true }); }
     if (observed.ParentAgentId) await run(['agent', 'detach', id, '--json']);

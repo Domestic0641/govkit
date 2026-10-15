@@ -92,7 +92,7 @@ test('Paseo lifecycle sequence sends a large packet by private file and detaches
     for (const named of [false, true]) {
       const calls = []; let sentPath; let sentText;
       const options = {
-        implementation: 'paseo', platform: 'linux', env: {}, packet,
+        implementation: 'paseo', platform: 'linux', env: {}, feedback: packet,
         repository, change: 'x', branch: 'change/x', checkpoint: 'abc', entry: 'osgk-change-execute',
         approval: { source: 'explicit session request', ownerWords: 'Start execution', handoff: 'Plan Review to Execute' },
         ...(named ? { model: 'provider/model', thinking: 'high' } : {}),
@@ -117,7 +117,9 @@ test('Paseo lifecycle sequence sends a large packet by private file and detaches
       assert.equal(calls[2].includes('--thinking'), named);
       assert(!calls.flat().includes('--cwd')); assert(!calls.flat().includes('--new-workspace'));
       assert(!calls.flat().some(value => value.includes(packet)));
-      assert(sentText.endsWith(packet)); assert(sentText.includes('Launch approval:'));
+      assert.equal(sentText, composeLifecyclePacket({ ...options, workspaceId: 'w1' }));
+      assert(sentText.startsWith('Launch approval:') && sentText.endsWith(packet));
+      assert(sentText.includes('\n\nInvoke the osgk-change-execute skill (.agents/skills/osgk-change-execute/SKILL.md) for target x.\n\n## Owner feedback\n\n'));
       await assert.rejects((await import('node:fs/promises')).access(sentPath));
       if (!named) assert(sentText.includes('unspecified / unspecified'));
     }
@@ -128,11 +130,11 @@ test('Paseo launch refuses unsupported environments before invoking the CLI', as
   for (const extra of [{ platform: 'win32' }, { env: { PASEO_HOST: 'ssh://remote' } }, { provider: 'pi-reviewer' },
     { launcher: { executable: null, error: 'launcher-not-found' } }]) {
     let calls = 0;
-    const result = await sessionHandoff('start', { implementation: 'paseo', packet, platform: 'linux', env: {},
+    const result = await sessionHandoff('start', { implementation: 'paseo', feedback: packet, platform: 'linux', env: {},
       change: 'x', branch: 'change/x', checkpoint: 'abc', entry: 'osgk-change-execute',
       approval: { source: 'explicit', ownerWords: 'start', handoff: 'execute' },
       run: () => { calls++; throw new Error('must not run'); }, ...extra });
-    assert.equal(calls, 0); assert.equal(result.manualHandoff, packet);
+    assert.equal(calls, 0); assert(result.manualHandoff.startsWith('Launch approval:') && result.manualHandoff.endsWith(packet));
   }
 });
 
@@ -144,7 +146,7 @@ test('Paseo mismatch, timeout and failed send never retry a start', async () => 
     for (const failure of ['checkpoint', 'cwd', 'timeout', 'send', 'start']) {
       const calls = [];
       const result = await sessionHandoff('start', {
-        implementation: 'paseo', packet, platform: 'linux', env: {}, repository,
+        implementation: 'paseo', feedback: packet, platform: 'linux', env: {}, repository,
         change: 'x', branch: 'change/x', checkpoint: 'abc', entry: 'osgk-change-execute',
         approval: { source: 'explicit', ownerWords: 'start', handoff: 'execute' },
         launcher: { executable: '/stub/paseo' }, inspectCheckout: () => ({ repositoryRoot: repository }),
@@ -160,7 +162,7 @@ test('Paseo mismatch, timeout and failed send never retry a start', async () => 
           return '{}';
         },
       });
-      assert.equal(result.manualHandoff, packet, failure);
+      assert(result.manualHandoff.startsWith('Launch approval:') && result.manualHandoff.endsWith(packet), failure);
       assert.equal(calls.filter(args => args[0] === 'run').length, failure === 'checkpoint' ? 0 : 1);
       if (failure !== 'send') assert(!calls.some(args => args[0] === 'send'), failure);
     }
@@ -191,8 +193,8 @@ async function reviewFixture(body) {
 function reviewOptions({ root, repository, workspace, bridge }, { failure, calls, config } = {}) {
   let sent = '';
   const options = {
-    implementation: 'paseo-review', choice: 'local', model: 'provider/model', thinking: 'low', packet, platform: 'linux', env: { HOME: root },
-    repository, change: 'x', branch: 'change/x', checkpoint: 'abc', config: config ?? reviewerConfig(bridge),
+    implementation: 'paseo-review', choice: 'local', model: 'provider/model', thinking: 'low', feedback: packet, platform: 'linux', env: { HOME: root },
+    repository, change: 'x', branch: 'change/x', checkpoint: 'abc', reviewKind: 'change', baseline: 'base', config: config ?? reviewerConfig(bridge),
     launcher: { executable: '/stub/paseo' }, readContract: () => (failure === 'contract' ? null : STUB_CONTRACT),
     inspectCheckout: () => ({ repositoryRoot: repository }),
     inspectWorktrees: () => [{ cwd: workspace, branch: 'change/x', checkpoint: 'abc' }],
@@ -255,8 +257,11 @@ test('local review starts fresh, collects one labeled result and ends the sessio
     const options = reviewOptions(paths, { calls });
     const result = await sessionHandoff('start', options);
     const sentText = await options.sent;
-    const contractAt = sentText.indexOf(STUB_CONTRACT); const supplementalAt = sentText.indexOf('## Supplemental instructions');
-    assert(contractAt > 0 && supplementalAt > contractAt && sentText.indexOf(packet) > supplementalAt);
+    assert.equal(sentText, composeReviewPacket(STUB_CONTRACT, reviewIdentity(options), packet));
+    assert(sentText.startsWith(STUB_CONTRACT));
+    assert(sentText.includes('Isolated Change Review Stage 1 for change x at change/x@abc, review baseline base.'));
+    assert(sentText.indexOf('## Feedback to assess') > sentText.indexOf('## Review identity'));
+    assert(!sentText.includes('Supplemental'));
     assert.equal(result.status, 'completed');
     assert.equal(result.label, REVIEW_LABEL);
     assert.equal(result.review, 'No findings.\n## Limitations\nNone.');
@@ -306,13 +311,57 @@ test('external choice, bad profiles and publication needs start no session', asy
       assert.equal(result.externalReviewer, true);
       const contractIncluded = !extra.readContract;
       assert.equal(result.stage1ContractIncluded, contractIncluded);
-      assert.equal(result.manualHandoff, contractIncluded ? `${STUB_CONTRACT}\n\n${result.manualHandoff.split('\n\n')[1]}\n\n${packet}` : packet);
+      assert.equal(result.manualHandoff, composeReviewPacket(contractIncluded ? STUB_CONTRACT : null, reviewIdentity(reviewOptions(paths)), packet));
       assert.equal(result.askBeforePublication, Boolean(extra.needsPublication));
     }
   });
 });
 
-import { readStage1Contract } from '../.openspec-kit/lib/session-handoff/review.mjs';
+import { readStage1Contract, composeReviewPacket, reviewIdentity } from '../.openspec-kit/lib/session-handoff/review.mjs';
+import { composeLifecyclePacket } from '../.openspec-kit/lib/session-handoff/paseo.mjs';
+
+const approval = { source: 'approval of Initiate confirmed planning meaning', ownerWords: 'Approve', handoff: 'Initiate continuation' };
+
+test('Paseo packets are composed from fields; free text and misplaced meaning start nothing', async () => {
+  const base = { platform: 'linux', env: {}, change: 'x', branch: 'change/x', checkpoint: 'abc', approval,
+    launcher: { executable: '/stub/paseo' } };
+  const cases = [
+    [{ implementation: 'paseo', entry: 'osgk-change-execute', packet: 'Implement tasks 1-3 only.' }, 'free-packet-text-refused'],
+    [{ implementation: 'paseo-review', choice: 'local', reviewKind: 'plan', packet: 'Focus on X.' }, 'free-packet-text-refused'],
+    [{ implementation: 'paseo', entry: 'osgk-change-execute', meaning: 'M' }, 'meaning-only-and-always-for-initiate'],
+    [{ implementation: 'paseo', entry: 'osgk-change-initiate' }, 'meaning-only-and-always-for-initiate'],
+    [{ implementation: 'paseo', entry: 'osgk-roadmap-develop' }, 'lifecycle-entry-unknown'],
+    [{ implementation: 'paseo-review', choice: 'local', model: 'm', thinking: 'low', reviewKind: 'change' }, 'review-identity-missing'],
+  ];
+  for (const [extra, reason] of cases) {
+    let calls = 0;
+    const result = await sessionHandoff('start', { ...base, ...extra, readContract: () => STUB_CONTRACT, run: () => { calls++; } });
+    assert.equal(result.reason, reason, reason); assert.equal(calls, 0, reason);
+  }
+});
+
+test('the Initiate packet is the header, the routing line and the confirmed meaning only', () => {
+  const meaning = 'Outcome: preflight compares real folders.';
+  const text = composeLifecyclePacket({ approval, change: 'x', entry: 'osgk-change-initiate', branch: 'change/x',
+    checkpoint: 'abc', workspaceId: 'w1', model: 'm', thinking: 'low', meaning });
+  const parts = text.split('\n\n');
+  assert(parts[0].startsWith('Launch approval:') && parts[0].includes('in workspace w1.'));
+  assert.equal(parts[1], 'Invoke the osgk-change-initiate skill (.agents/skills/osgk-change-initiate/SKILL.md) for target x.');
+  assert.deepEqual(parts.slice(2), ['## Confirmed planning meaning', meaning]);
+});
+
+test('the Paseo CLI takes request fields without a packet file', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'osgk-cli-fields-'));
+  try {
+    const path = join(dir, 'request.json');
+    await writeFile(path, JSON.stringify({ choice: 'external', reviewKind: 'plan', change: 'x', branch: 'change/x', checkpoint: 'abc', feedback: 'F' }));
+    const stdout = execFileSync(process.execPath, ['.openspec-kit/bin/session-handoff.mjs', 'start',
+      '--implementation', 'paseo-review', '--request-file', path], { encoding: 'utf8' });
+    const result = JSON.parse(stdout);
+    assert.equal(result.reason, 'external-choice');
+    assert(result.manualHandoff.includes('## Review identity') && result.manualHandoff.endsWith('## Feedback to assess\n\nF'));
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
 
 test('the shared Stage 1 contract is read whole from the standard', () => {
   const contract = readStage1Contract(process.cwd());

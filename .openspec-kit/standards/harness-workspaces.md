@@ -210,8 +210,15 @@ keeps the review's fresh-session instruction.
    recommend one available pair with a short task-based reason and list other
    options; a recommendation applies only if selected. Isolated Stage 1 instead
    follows [Review and response](review-and-response.md#freeze-a-contained-packet).
-4. Bind the complete packet to the exact repository, change, authorized entry,
-   branch, checkpoint and workspace. Include this approval header:
+4. The helper composes the packet from request fields; it refuses free caller
+   text. The packet only routes the session: this approval header, then
+   `Invoke the <entry> skill (.agents/skills/<entry>/SKILL.md) for target <name>.`
+   It restates no scope, files, tasks, procedure or plan content; the
+   receiver's Governance and skill take those from the repository. Change
+   Initiate alone adds the owner-confirmed planning meaning verbatim (and any
+   External Governed Work Packet initiation requires), because that meaning is
+   not yet in the repository. Owner feedback the owner asks the receiver to
+   assess may follow verbatim. The manual handoff is the same packet.
 
    ```text
    Launch approval: <approval source> ("<owner words>") at <handoff>, for change <name> (submit `--target <name>`) / <authorized entry> at <branch>@<checkpoint> in workspace <id>.
