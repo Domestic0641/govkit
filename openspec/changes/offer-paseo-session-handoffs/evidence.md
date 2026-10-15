@@ -864,3 +864,6 @@ Preflight at `e20d9628`: branch and worktree matched; 43/43 tasks complete; only
 
 - **1 — Initiate launch:** passed (owner: "1 - pass").
 - **3 — Plan Review → Execute launch:** passed (owner: "3 - pass").
+- **4 — inventory:** passed (owner: "approve that"). Rechecked 2026-10-15: still 3 projects; 13 workspaces, every "after" workspace present and the 3 additions each one branch-named workspace for a separate later change, no duplicates.
+
+**Human Acceptance complete:** 1–4 passed, 5 waived (not observed live; duplication-check reuse question unverified).
