@@ -266,3 +266,136 @@ test('nonregular HEAD source cannot fall through to regular T, and nonregular T 
   assert.equal(targetRejected.status, 'setup-failed');
   assert.deepEqual(await roadmapSnapshot(root), absent);
 });
+
+
+test('real CLI detects inherited archived JSON and non-spec branch whitespace before archive', async t => {
+  const root = await fixture(t);
+  git(root, ['branch', 'target']);
+  await mkdir(join(root, 'openspec/changes/canary-change/evidence'), { recursive: true });
+  await writeFile(join(root, 'openspec/changes/canary-change/evidence/live-packet.json'), '{"captured":true}\n\n');
+  await writeFile(join(root, 'source.txt'), 'ordinary source  \n');
+  git(root, ['add', '.']);
+  git(root, ['commit', '-qm', 'Incident-shaped branch content']);
+  const before = await snapshot(root);
+  const output = cli(root);
+  assert.equal(output.code, 1);
+  assert.equal(output.output.status, 'whitespace-failed', JSON.stringify(output));
+  assert.ok(output.output.paths.some(path => /archive\/.*canary-change\/evidence\/live-packet.json$/.test(path)));
+  assert.ok(output.output.paths.includes('source.txt'));
+  assert.deepEqual(await snapshot(root), before);
+});
+
+
+const capturedPath = 'openspec/changes/canary-change/evidence/live-packet.json';
+async function capturedFixture(t) {
+  const root = await fixture(t);
+  git(root, ['branch', 'target']);
+  await mkdir(join(root, 'openspec/changes/canary-change/evidence'), { recursive: true });
+  await writeFile(join(root, capturedPath), '{"captured":true}\n\n');
+  git(root, ['add', '.']);
+  git(root, ['commit', '-qm', 'Captured output']);
+  return root;
+}
+test('explicit captured evidence preserves bytes and exposes raw failure in JSON and ordinary CLI', async t => {
+  const root = await capturedFixture(t);
+  const before = await snapshot(root);
+  const run = cli(root, ['--preserved-evidence', capturedPath]);
+  assert.equal(run.code, 0, JSON.stringify(run));
+  const whitespace = run.output.whitespace;
+  assert.ok(whitespace.checks.some(check => check.status === 2));
+  assert.ok(whitespace.findings.every(finding => finding.disposition === 'preserved-evidence'));
+  assert.equal(whitespace.proofs[0].sourceBlob, git(root, ['rev-parse', `HEAD:${capturedPath}`]));
+  assert.equal(whitespace.proofs[0].sourceBlob, whitespace.proofs[0].destinationBlob);
+  const ordinary = spawnSync(process.execPath, [rehearsalCli, '--change', 'canary-change', '--target-ref', 'target', '--preserved-evidence', capturedPath], { cwd: root, encoding: 'utf8' });
+  assert.equal(ordinary.status, 0);
+  assert.match(ordinary.stdout, /preserved-evidence/);
+  assert.match(ordinary.stdout, /new blank line at EOF/);
+  assert.deepEqual(await snapshot(root), before);
+});
+test('invalid evidence claims fail closed even without raw whitespace findings', async t => {
+  const root = await capturedFixture(t);
+  for (const path of ['source.txt', capturedPath + '.missing', capturedPath.replace('/evidence/', '/evidence/../evidence/')]) {
+    assert.equal(cli(root, ['--preserved-evidence', path]).output.status, 'setup-failed');
+  }
+  assert.equal(cli(root, ['--preserved-evidence', capturedPath, '--preserved-evidence', capturedPath]).output.status, 'setup-failed');
+  await writeFile(join(root, capturedPath), '{"captured":false}\n');
+  const before = await snapshot(root);
+  const changed = cli(root, ['--preserved-evidence', capturedPath]);
+  assert.equal(changed.output.status, 'setup-failed');
+  assert.match(changed.output.detail, /bytes differ/);
+  assert.deepEqual(await snapshot(root), before);
+  const hash = git(root, ['rev-parse', `HEAD:${capturedPath}`]);
+  git(root, ['update-index', '--cacheinfo', `120000,${hash},${capturedPath}`]);
+  git(root, ['commit', '-qm', 'Nonregular evidence']);
+  assert.equal(cli(root, ['--preserved-evidence', capturedPath]).output.status, 'setup-failed');
+});
+
+
+test('optional EOF correction changes only disposable eligible terminal bytes', async t => {
+  const root = await fixture(t);
+  await mkdir(join(root, 'openspec/specs/untouched'), { recursive: true });
+  await writeFile(join(root, 'openspec/specs/untouched/spec.md'), accepted + '\n');
+  git(root, ['add', '.']);
+  git(root, ['commit', '-qm', 'Surplus spec EOF']);
+  const before = await snapshot(root);
+  const output = await rehearse(root, 'canary-change', 'HEAD', null, { normalizeSpecEof: true });
+  assert.equal(output.status, 'passed', JSON.stringify(output));
+  assert.ok(output.corrections.length > 0);
+  for (const edit of output.corrections) {
+    const original = Buffer.from(edit.original, 'base64');
+    const corrected = Buffer.from(edit.corrected, 'base64');
+    assert.ok(original.subarray(0, corrected.length).equals(corrected));
+    assert.match(original.subarray(corrected.length).toString(), /^\n+$/);
+  }
+  assert.deepEqual(await snapshot(root), before);
+});
+
+
+for (const suffix of ['hard break  ', '    indented code', '```\ncode\n```', '~~~\ncode']) {
+  test(`EOF correction refuses ambiguous Markdown: ${JSON.stringify(suffix)}`, async t => {
+    const root = await fixture(t);
+    await mkdir(join(root, 'openspec/specs/untouched'), { recursive: true });
+    await writeFile(join(root, 'openspec/specs/untouched/spec.md'), accepted + '\n' + suffix + '\n\n');
+    git(root, ['add', '.']);
+    git(root, ['commit', '-qm', 'Meaningful boundary']);
+    const before = await snapshot(root);
+    const output = await rehearse(root, 'canary-change', 'HEAD', null, { normalizeSpecEof: true });
+    assert.equal(output.corrections?.length || 0, 0);
+    assert.deepEqual(await snapshot(root), before);
+  });
+}
+
+
+test('standalone final checker preserves quarantine and rechecks trusted evidence after later edits', async t => {
+  const root = await capturedFixture(t);
+  const sourceRef = git(root, ['rev-parse', 'HEAD']);
+  const archivePath = 'openspec/changes/archive/2026-01-01-canary-change';
+  await mkdir(join(root, 'openspec/changes/archive'), { recursive: true });
+  git(root, ['mv', 'openspec/changes/canary-change', archivePath]);
+  git(root, ['commit', '-qm', 'Prepared archive']);
+  const prepared = git(root, ['rev-parse', 'HEAD']);
+  const options = { sourceRef, change: 'canary-change', archivePath, preservedEvidence: [capturedPath] };
+  const before = await snapshot(root);
+  const output = checkTree(root, prepared, 'target', process.env, options);
+  assert.equal(output.status, 'passed', JSON.stringify(output));
+  assert.ok(output.whitespace.checks.some(check => check.status === 2));
+  assert.deepEqual(await snapshot(root), before);
+  await writeFile(join(root, archivePath, 'evidence/live-packet.json'), '{"captured":false}\n');
+  git(root, ['add', '.']);
+  git(root, ['commit', '-qm', 'Later changed capture']);
+  const changed = await snapshot(root);
+  assert.equal(checkTree(root, 'HEAD', 'target', process.env, options).status, 'setup-failed');
+  assert.deepEqual(await snapshot(root), changed);
+});
+test('archive destination attributes cannot silently transform preserved evidence', async t => {
+  const root = await capturedFixture(t);
+  await writeFile(join(root, capturedPath), '{"captured":true}\r\n\r\n');
+  await writeFile(join(root, '.gitattributes'), 'openspec/changes/canary-change/evidence/* -text\nopenspec/changes/archive/** text eol=lf\n');
+  git(root, ['add', '.']);
+  git(root, ['commit', '-qm', 'Different source and destination attributes']);
+  const before = await snapshot(root);
+  const output = cli(root, ['--preserved-evidence', capturedPath]);
+  assert.equal(output.output.status, 'setup-failed', JSON.stringify(output));
+  assert.match(output.output.detail, /bytes differ/);
+  assert.deepEqual(await snapshot(root), before);
+});

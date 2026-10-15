@@ -197,11 +197,19 @@ with these exact values:
    quarantined merge tree. Omit it for standalone, no-write or already-Done
    cases. Use the qualified integration target **T**. The helper copies only the
    selected change with the other OpenSpec inputs, runs the same pinned archive,
-   validates the rehearsed specs with `validate --specs --strict`, checks them
-   with `git diff --check` against `HEAD`, and checks the rehearsed tree with
-   `git merge-tree` against **T**. Its temporary copy,
+   validates the rehearsed specs with `validate --specs --strict`, retains the
+   HEAD-to-spec whitespace safeguard, and checks the full prospective merge
+   against **T**, including the archived payload. Its temporary copy,
    index and Git objects stay outside the repository and are removed afterward.
-   Record the exact result in the active `evidence.md`. Proceed only on `passed`.
+   Apply [bounded completion whitespace checks](../../../.openspec-kit/standards/operations-and-handoffs.md#apply-bounded-completion-whitespace-checks).
+   Append repeatable `--preserved-evidence <source-path>` only for reviewed
+   immutable captured outputs. Record raw diagnostics, exact byte proofs and
+   policy dispositions in active `evidence.md`; `passed` is not a clean raw check.
+   For a qualified spec-EOF defect, preserve the original result, restore any
+   prepared roadmap entry as below, then rerun with `--normalize-spec-eof` and
+   the same qualified inputs. Record the exact intended post-sync correction.
+   Proceed only on policy `passed`; unsupported or unresolved findings retain
+   the stops below.
    On every non-passing rehearsal result, first restore the prepared roadmap
    file's exact entry-state bytes; if it was absent, remove only the file this
    preparation created. Leave unrelated dirt unchanged. Record the failure and
@@ -222,6 +230,12 @@ with these exact values:
    requalifies acceptance and supplies a new **A** before Change Complete
    restarts. Do not add a merge to **A..C**. A setup failure requires its exact
    prerequisite to be resolved; do not waive or bypass the rehearsal.
+   After real synchronization, apply only the prequalified exact spec-output
+   correction after comparing original bytes; output drift stops. Rerun strict
+   specs validation and the shared final-tree policy after actual archive/link/
+   evidence effects, using accepted **A** and the actual archive destination.
+   Repeat if **T** or the prepared tree changes; never reuse the projection as
+   proof of later writes or rewrite preserved evidence.
 6. Keep OpenSpec archival independent from Paseo workspace retention. Invoke
    `openspec archive <change> --json --yes` exactly once after all OpenSpec
    completion guards pass; do not archive a Paseo workspace as part of ordinary
@@ -353,7 +367,9 @@ authority needed.
 - Verify every proposal evidence and acceptance label, delta, accepted
   capability, archived artifact, link, separate reconciliation input and limitation.
 - Run strict OpenSpec validation, focused documentation and roadmap checks,
-  inspect the complete completion-owned diff, and run `git diff --check`.
+  inspect the complete completion-owned diff, and run `git diff --check` on
+  ordinary owned edits. Apply the linked bounded whitespace policy separately
+  to the full final integration tree; retain raw preserved-evidence findings.
 - Record `not applicable` with a reason and `waived` with the exact owner
   instruction and known limitation.
 
