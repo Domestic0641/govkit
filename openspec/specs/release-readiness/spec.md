@@ -2,7 +2,9 @@
 
 ## Purpose
 Define the green, immutable, and internally consistent evidence gate for the Governance Kit's first usable `0.3.0` source release candidate.
+
 ## Requirements
+
 ### Requirement: A release candidate starts from one reviewed green source state
 Release preparation SHALL bind one clean source commit whose accepted specifications, active changes, distribution checks, documentation checks, focused automated portfolio, required platform journeys, and known product consistency all pass. A known unexplained failure or conflicting source, bundle, manifest, tag, or release identity SHALL block publication. Qualification SHALL reuse still-applicable accepted evidence and rerun only claims whose implementation or assumptions changed.
 
@@ -66,19 +68,19 @@ pre-tag installed sources `a893484a8bb4a88b427b722dde9ab64fd0b5aa12`,
 - **THEN** release evidence identifies that exact predecessor as legacy-adapter or manual-migration only and does not broaden routine recognition
 
 ### Requirement: Release binds bundled Pi source and protocol coherently
-Candidate construction SHALL bind the project's bundled extension source,
-local entry and protocol to the same immutable Kit asset and exact managed
-inventory. It SHALL verify agreement of extension/runtime protocol revision,
-minimum stable Pi/profile contract, shared version-check support and
-distributed source identity before publication. Candidate construction and
-validation SHALL grant no publication authority.
+Candidate construction SHALL bind the project's bundled extension source and
+local entry to the same immutable Kit asset and exact managed inventory. It
+SHALL verify agreement of extension source identity, minimum stable Pi version,
+shared version-check support and distributed source identity before
+publication. No Pi protocol file is part of the contract. Candidate
+construction and validation SHALL grant no publication authority.
 
 #### Scenario: Pi extension changes in a candidate
 - **WHEN** a candidate changes extension source or its local entry
-- **THEN** the manifest contains the candidate's exact bytes and the coherent bundled protocol without depending on a stale source package recommendation
+- **THEN** the manifest contains the candidate's exact bytes and the coherent bundled source without depending on a stale source package recommendation
 
 #### Scenario: Protocol identities disagree
-- **WHEN** extension/runtime and distributed protocol identify incompatible contracts
+- **WHEN** the extension source and the distributed managed source disagree
 - **THEN** candidate construction fails before publication
 
 #### Scenario: Bundled entry is missing
@@ -87,7 +89,7 @@ validation SHALL grant no publication authority.
 
 #### Scenario: Breaking Pi compatibility
 - **WHEN** a release intentionally changes the runtime contract incompatibly
-- **THEN** its reviewed change advances protocol and extension compatibility together rather than relying on release numbering alone
+- **THEN** its reviewed change ships the extension and its shared libraries together and raises the minimum Pi version only when required, rather than relying on release numbering alone
 
 #### Scenario: Release has no Pi-owned delta
 - **WHEN** candidate Pi behavior and supported contract are unchanged
@@ -156,14 +158,11 @@ activating legacy archaeology.
 - **THEN** release evidence identifies that exact predecessor as legacy-adapter or manual-migration only and does not broaden routine recognition
 
 ### Requirement: Pi protocol and extension compatibility advance together
-A change from exact-version to minimum-version semantics SHALL advance
-protocol and extension revision together and preserve actual runtime-version
-reporting. A breaking runtime contract SHALL advance coordinated
-protocol/extension compatibility together.
+A change to the extension's runtime contract SHALL ship the extension source and its shared libraries in one managed inventory, SHALL advance the minimum Pi version only when the extension needs a newer Pi, and SHALL preserve actual runtime-version reporting.
 
 #### Scenario: Breaking Pi compatibility
 - **WHEN** a release intentionally changes the runtime contract incompatibly
-- **THEN** its reviewed change advances protocol and extension compatibility together rather than relying on release numbering alone
+- **THEN** its reviewed change ships the extension and its shared libraries together and raises the minimum Pi version only when required, rather than relying on release numbering alone
 
 ### Requirement: Pi release needs no separate package release or tag advancement
 Candidate construction SHALL NOT prepare or require a second recommended OSGK
@@ -173,4 +172,3 @@ package-tag advancement.
 #### Scenario: Release has no Pi-owned delta
 - **WHEN** candidate Pi behavior and supported contract are unchanged
 - **THEN** the same-release asset remains coherent without independent extension tag selection or advancement
-

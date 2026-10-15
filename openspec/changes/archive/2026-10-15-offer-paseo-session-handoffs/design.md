@@ -504,7 +504,7 @@ whose effect was not granted is blocked and records that condition in
   and blocks no other task.
 - **Project creation:** at most one `paseo project create`, only if this
   repository has no project on this host.
-- **Recovery terms** (shared [recovery standard](../../../.openspec-kit/standards/recovery.md)).
+- **Recovery terms** (shared [recovery standard](../../../../.openspec-kit/standards/recovery.md)).
   Every launch and retry counts within the seven-launch cap; when the cap is
   exhausted, stop and ask. Before retrying a launch, run the fast checks first
   (`paseo provider` listing, profile JSON validation). Each retry needs a

@@ -867,3 +867,14 @@ Preflight at `e20d9628`: branch and worktree matched; 43/43 tasks complete; only
 - **4 — inventory:** passed (owner: "approve that"). Rechecked 2026-10-15: still 3 projects; 13 workspaces, every "after" workspace present and the 3 additions each one branch-named workspace for a separate later change, no duplicates.
 
 **Human Acceptance complete:** 1–4 passed, 5 waived (not observed live; duplication-check reuse question unverified).
+
+## Completion
+
+- **Authority:** owner "complete." after Human Acceptance 1–4 passed and 5 waived.
+- **Guards:** OpenSpec status complete, 44/44 tasks; every acceptance label terminal; A = `ecdbcb31`; T = `main` = `origin/main` = `2aea82e9`, not protected, merge commits allowed; main checkout clean.
+- **Archive rehearsal** (`--target-ref main`): `passed`.
+- **Archive:** `openspec archive offer-paseo-session-handoffs --json --yes` → `2026-10-15-offer-paseo-session-handoffs`, specs updated: 32 added, 48 modified, 7 removed, 0 renamed. Active copy gone. `openspec validate --specs --strict`: 23 passed, 0 failed.
+- **Links:** no incoming links to the active path. Three outbound links (`plan-review.md` ×2, `design.md` ×1) to `.openspec-kit/standards/` rewritten one level deeper; zero broken relative links in the archive.
+- **Roadmap reconciliation (no write):** standalone change. Its one-project/one-workspace placement and session launch overlap the `cli-agent-actions` conditional item "canonical target placement and workspace routing"; the owner accepted that drift. Pending input for a separately authorized Roadmap Develop run; it does not block completion.
+- **Improvement packet:** `reuse-qualified-initiate-workspace` was delivered here (HA-P14, task 4.14). Its disposition is not a completion effect; it remains for a separate improvement disposition.
+- **Paseo:** workspace `wks_af8c994c45773d59` and its worktree retained.

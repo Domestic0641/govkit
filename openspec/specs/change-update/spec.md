@@ -3,7 +3,9 @@
 ## Purpose
 
 Define bounded, owner-approved corrections to an existing OpenSpec plan without authorizing implementation.
+
 ## Requirements
+
 ### Requirement: Outcome-preserving planning revision
 `change-update` SHALL own every authorized edit to an existing complete plan
 when new information, owner feedback, observed behavior, false assumptions,
@@ -846,10 +848,7 @@ or published predecessors.
 - **THEN** Update modifies only its owned planning files and checkpoints the combined corrected target before Plan Review
 
 ### Requirement: Update provisioning returns the shared handoff without suffix branches or Paseo authority
-Change Update SHALL return the same verified provider-start handoff or exact
-manual-command fallback when provisioning is required and SHALL NOT create a
-suffix branch, launch a provider, ask the owner to repair Git, or treat Paseo
-health as update authority.
+Change Update SHALL return the same verified provider-start handoff or exact manual-command fallback when provisioning is required and SHALL NOT create a suffix branch, launch a provider except through an owner-approved session-handoff launch, ask the owner to repair Git, or treat Paseo health as update authority.
 
 #### Scenario: Established branch lacks a workspace
 - **WHEN** the canonical branch exists at its trusted checkpoint but has no registered worktree/workspace
@@ -898,4 +897,3 @@ delivery corrections.
 #### Scenario: Later strategy differs
 - **WHEN** published strategy changes after initiation or strategy reconciliation is deferred
 - **THEN** Update preserves origin and change-layer authority without recurring alignment gates or automatic standalone status
-

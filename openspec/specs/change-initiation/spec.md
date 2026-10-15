@@ -721,12 +721,7 @@ rule.
 - **THEN** initiation permits the ordinary lightweight case and requires a guidance update only if the family’s meaning or apparatus changes
 
 ### Requirement: New-change initiation qualifies runtime then provisions the canonical branch
-Change Initiate SHALL run bootstrap-safe exact-version preflight, establish
-the unsuffixed `change/<change-name>` ref at the exact qualified governed base
-without switching the primary checkout, and, when initiation is operating
-through Paseo, SHALL perform branch preparation and workspace provisioning
-through the accepted bounded Paseo workspace operation rather than separately
-creating a Git worktree.
+Change Initiate SHALL run bootstrap-safe exact-version preflight, establish the unsuffixed `change/<change-name>` ref at the exact qualified governed base without switching the primary checkout, and, when initiation is operating through Paseo, SHALL perform branch preparation and workspace provisioning through the accepted bounded Paseo workspace operation rather than separately creating a Git worktree.
 
 #### Scenario: Primary checkout stays on default
 - **WHEN** initiation establishes the canonical branch ref from the qualified default or prerequisite base
@@ -741,7 +736,7 @@ creating a Git worktree.
 - **THEN** it reports the state without creating or moving the ref
 
 #### Scenario: Provisioning stops for manual provider start
-- **WHEN** the exact Paseo workspace has been automatically verified
+- **WHEN** the exact Paseo workspace has been automatically verified and no session-handoff launch is approved
 - **THEN** initiation returns the complete continuation handoff and terminates the producing session before provider selection, scaffold creation, or planning-artifact mutation
 
 #### Scenario: Initiation returns the exact manual provisioning fallback
@@ -757,7 +752,7 @@ creating a Git worktree.
 - **THEN** Change Initiate stops with the exact unresolved state and does not scaffold, create another worktree, issue a suffix identity, or treat generic placement as proof that provisioning completed
 
 #### Scenario: Fresh destination session scaffolds
-- **WHEN** the owner opens the verified canonical Paseo workspace and starts Codex or Pi there, generic Git placement passes, and canonical `PASEO_AGENT_CWD` equals the current governed worktree
+- **WHEN** the owner opens the verified canonical Paseo workspace and starts Codex or Pi there, or an owner-approved session-handoff launch starts the destination session there, generic Git placement passes, and canonical `PASEO_AGENT_CWD` equals the current governed worktree
 - **THEN** destination Change Initiate invokes the supported scaffold exactly once without a Paseo CLI/daemon check, runs ordinary existing-change preflight immediately afterward, and only then permits planning-artifact work
 
 #### Scenario: External advisory survives the fresh-session handoff
@@ -1969,13 +1964,22 @@ preparation and fail closed on disagreement.
 - **THEN** initiation stops before scaffold or protected planning mutation and reports the mismatch without renaming, recreating, or retrying
 
 ### Requirement: The producing initiation session terminates before scaffold
-The producing Change Initiate session SHALL terminate after a verified
-workspace handoff, an eligible exact manual provisioning handoff, an
-unresolved provisioning result, or a concrete blocker. It SHALL NOT invoke the
-OpenSpec scaffold or begin protected planning from the producing session.
+Before provisioning or a launch offer, Paseo Change Initiate SHALL run the existing read-only `--verify-session` check on the current session; on `ready-for-scaffold` that session is the destination and SHALL continue. Otherwise the producing session SHALL terminate after a verified workspace handoff, an eligible exact manual provisioning handoff, an unresolved provisioning result, or a concrete blocker, and SHALL NOT invoke the scaffold or begin protected planning.
+
+#### Scenario: Already-qualified session continues
+- **WHEN** the current session's exact canonical repository, worktree, branch and checkpoint qualify and its actual startup cwd and canonical `PASEO_AGENT_CWD` equal the governed worktree, so `--verify-session` returns `ready-for-scaffold`
+- **THEN** Change Initiate continues in that session to scaffold and existing-change preflight under normal authority and scaffold-once admission, without provisioning, a launch offer, a continuation handoff or a restart
+
+#### Scenario: Wrong or ambiguous placement does not continue
+- **WHEN** the self-check reports a different worktree, a cwd or `PASEO_AGENT_CWD` mismatch, or an ambiguous result
+- **THEN** the session does not scaffold and the existing provisioning, handoff or launch, and stop route applies
+
+#### Scenario: Command cwd is not session placement
+- **WHEN** only a command-specific working directory points at the governed worktree while the session started elsewhere
+- **THEN** the self-check does not return `ready-for-scaffold` and the session does not scaffold
 
 #### Scenario: Provisioning stops for manual provider start
-- **WHEN** the exact Paseo workspace has been automatically verified
+- **WHEN** the exact Paseo workspace has been automatically verified and no session-handoff launch is approved
 - **THEN** initiation returns the complete continuation handoff and terminates the producing session before provider selection, scaffold creation, or planning-artifact mutation
 
 #### Scenario: Initiation returns the exact manual provisioning fallback
@@ -1986,21 +1990,24 @@ OpenSpec scaffold or begin protected planning from the producing session.
 - **WHEN** automatic or owner-run provisioning remains ambiguous under the shared provisioning contract
 - **THEN** Change Initiate stops with the exact unresolved state and does not scaffold, create another worktree, issue a suffix identity, or treat generic placement as proof that provisioning completed
 
+#### Scenario: Approved launch starts the destination session
+- **WHEN** the exact Paseo workspace has been verified and the owner approved the launch, including by approving the confirmed planning meaning
+- **THEN** the producing session launches one destination session in that workspace with the complete continuation through the single supported session-handoff helper named in `harness-workspaces.md`, performs no scaffold or planning write itself, and terminates; on any launch failure it returns the copyable continuation instead
+
 ### Requirement: The destination verifies placement without Paseo calls before scaffold
-After the owner opens the exact returned workspace and starts Codex or Pi
-there, the destination continuation SHALL invoke one daemon-independent mode
-on the existing helper before scaffold. That mode SHALL verify exact ordinary
-generic Git placement and require canonical `PASEO_AGENT_CWD` to equal the
-current governed worktree. It SHALL make no Paseo CLI, daemon, provider,
-model, or version call.
+After the owner opens the exact returned workspace and starts Codex or Pi there, or an owner-approved session-handoff launch starts the destination session there, the destination continuation SHALL invoke one daemon-independent mode on the existing helper before scaffold. That mode SHALL verify exact ordinary generic Git placement and require canonical `PASEO_AGENT_CWD` to equal the current governed worktree. It SHALL make no Paseo CLI, daemon, provider, model, or version call.
 
 #### Scenario: Plain Git worktree does not complete Paseo initiation
 - **WHEN** the source/default hosted session targets a correct canonical change worktree and generic Git placement passes but canonical `PASEO_AGENT_CWD` still identifies the source worktree
 - **THEN** destination Change Initiate refuses scaffold creation without invoking Paseo inventory or another Paseo CLI/daemon operation
 
 #### Scenario: Fresh destination session scaffolds
-- **WHEN** the owner opens the verified canonical Paseo workspace and starts Codex or Pi there, generic Git placement passes, and canonical `PASEO_AGENT_CWD` equals the current governed worktree
+- **WHEN** the owner opens the verified canonical Paseo workspace and starts Codex or Pi there, or an owner-approved session-handoff launch starts the destination session there, generic Git placement passes, and canonical `PASEO_AGENT_CWD` equals the current governed worktree
 - **THEN** destination Change Initiate invokes the supported scaffold exactly once without a Paseo CLI/daemon check, runs ordinary existing-change preflight immediately afterward, and only then permits planning-artifact work
+
+#### Scenario: Launched destination verifies placement
+- **WHEN** a destination session started by an approved launch receives the continuation
+- **THEN** it runs the same daemon-independent `--verify-session` check and proceeds to scaffold only on `ready-for-scaffold`
 
 ### Requirement: Generic placement alone does not prove the Paseo transition
 Generic Git placement by itself SHALL NOT prove that the Paseo-hosted
@@ -2016,7 +2023,7 @@ mutation SHALL retain the shared actual-session placement check, including
 When generic Git placement and canonical `PASEO_AGENT_CWD` checks pass, the destination Change Initiate continuation MAY invoke the supported OpenSpec scaffold exactly once and SHALL immediately run ordinary existing-change preflight before any proposal, specification, design, task, or other protected planning write.
 
 #### Scenario: Fresh destination session scaffolds
-- **WHEN** the owner opens the verified canonical Paseo workspace and starts Codex or Pi there, generic Git placement passes, and canonical `PASEO_AGENT_CWD` equals the current governed worktree
+- **WHEN** the owner opens the verified canonical Paseo workspace and starts Codex or Pi there, or an owner-approved session-handoff launch starts the destination session there, generic Git placement passes, and canonical `PASEO_AGENT_CWD` equals the current governed worktree
 - **THEN** destination Change Initiate invokes the supported scaffold exactly once without a Paseo CLI/daemon check, runs ordinary existing-change preflight immediately afterward, and only then permits planning-artifact work
 
 #### Scenario: Scaffold rejection preserves identity
@@ -2024,10 +2031,7 @@ When generic Git placement and canonical `PASEO_AGENT_CWD` checks pass, the dest
 - **THEN** initiation preserves the upstream diagnostic and the existing canonical branch/workspace without retrying under another name or writing planning artifacts
 
 ### Requirement: Advisory-informed handoffs return one self-contained continuation
-When applicable external advisory work materially informs the first plan and
-the mandatory Paseo handoff occurs before that advisory work has been durably
-incorporated, the producing Change Initiate session's entire final response
-SHALL be one self-contained continuation packet.
+When applicable external advisory work materially informs the first plan and the mandatory Paseo handoff occurs before that advisory work has been durably incorporated, the producing Change Initiate session's entire final response SHALL be one self-contained continuation packet, unless an owner-approved session-handoff launch delivered that complete packet to the destination session, in which case the final response reports the launch outcome.
 
 #### Scenario: External advisory survives the fresh-session handoff
 - **WHEN** a Paseo-hosted Change Initiate has applicable External Governed Work Packet input and provisioning requires a fresh destination agent before the first OpenSpec plan exists
@@ -2118,13 +2122,7 @@ presiding Plan Review SHALL remain on the same canonical branch and worktree.
 - **THEN** its automatic Plan Review handoff names the same branch, trusted base, current tip, and worktree without creating a review branch or workspace
 
 ### Requirement: The Paseo transition reuses shared provisioning without new machinery
-The transition SHALL reuse the shared provisioning implementation and its
-one-shot, exact-manual-fallback, and ambiguous-result safeguards. It SHALL NOT
-impose Paseo daemon-health admission or provider/model qualification,
-automatic provider launch, persistent transition state, transient worktree
-handoff files, a workspace or packet registry, automatic conversation
-transfer, a new lifecycle phase, another Change Initiate CLI system, or a
-generic workflow controller.
+The transition SHALL reuse the shared provisioning implementation and its one-shot, exact-manual-fallback, and ambiguous-result safeguards. It SHALL NOT impose Paseo daemon-health admission or provider/model qualification, provider launch without owner approval, persistent transition state, transient worktree handoff files, a workspace or packet registry, automatic conversation transfer, a new lifecycle phase, another Change Initiate CLI system, or a generic workflow controller.
 
 #### Scenario: Initiation returns the exact manual provisioning fallback
 - **WHEN** automatic provisioning is unavailable before a create attempt and the shared provisioning contract returns an eligible exact manual command
