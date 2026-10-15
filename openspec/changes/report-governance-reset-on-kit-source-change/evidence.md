@@ -404,3 +404,47 @@ and the owner handoff. The rewritten passages lead with the passed decision,
 retain its exact source and limitations, and distinguish accepted delivery from
 separately directed completion. Required identifiers and authority boundaries
 are retained; no unresolved meaning or expanded permission was introduced.
+
+## Completion guard — archive rehearsal blocked
+
+After Human Acceptance 1 passed, the owner approved the recommendation to
+authorize Change Complete to archive and integrate. This grants that completion
+sequence, subject to its guards; it does not waive conflicts or permit bypass.
+Accepted checkpoint A is `abccc3e4ad88ab57d54801617df235762c36ce6e`.
+Fresh `git fetch origin` qualified target T as
+`db520a3c89e2bb533895103492ef8ef64fd61723` (`origin/main`). Repository policy
+is balanced; the unique origin fetch/push endpoint is
+`https://github.com/Domestic0641/openspec-governance-kit.git`, with complete
+head mapping. The GitHub policy helper reports direct-eligible, compatible
+merge commits, unprotected default branch and automatic PR head deletion.
+No PR, merge, publication or deletion was attempted.
+
+Exact OpenSpec 1.14.1 preflight is healthy and placement correct; status reports
+complete planning; supported Archive context loads; strict change validation
+passes. Previously verified Apply progress is 17/17 and all evidence labels
+have terminal results. This is a standalone change, so origin roadmap Status
+preparation is not applicable. No roadmap file was prepared or needs restoration.
+
+Command: `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change report-governance-reset-on-kit-source-change --target-ref origin/main --json`.
+Result: `merge-conflict`, only path
+`.openspec-kit/docs/generated/governance-actions.html`. This confirms the earlier
+reported integration risk against freshly qualified T. The temporary rehearsal
+did not change active specifications, the active change or the worktree.
+
+Change Complete stops before real archive, link rewriting, integration and
+publication. No C or M exists. Incoming active-change link in the adopted
+packet's disposition remains unchanged. A and its reviewed delivery ancestry
+are preserved; acceptance is not revoked. Recovery owner is Change Execute:
+incorporate the qualified target and reconcile the generated HTML conflict,
+then Change Review requalifies affected evidence/acceptance and supplies a new
+A before completion restarts. Do not add a merge in A..C or auto-resolve the
+conflict inside Completion. No prerequisite is waived.
+
+Checkpoint action: one evidence-only `complete:` successor of A, exact path
+`evidence.md`, preserving all relied-upon identities. This is retained recovery
+state, not successful completion. Paseo workspace `wks_85be82fdb14ea874` and its
+branch/worktree remain retained; no workspace archive or cleanup attempted.
+
+Same-context rewrite reconciled the blocker record and owner handoff: lead with
+the exact conflict and recovery route, retain target/A, approval, failed guard
+and unchanged-state limits; no new authority or success claim introduced.
