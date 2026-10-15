@@ -244,12 +244,13 @@ budgeting, and reviewer infrastructure when production evidence and supported
 harness controls were absent. Current long-session use and native harness
 controls support this narrower proposal without invalidating that history.
 
-[`persistent-delegated-change-execute-sessions`](../persistent-delegated-change-execute-sessions/improvement.md)
+[`persistent-delegated-change-execute-sessions`](../../archive/2026-10-15-persistent-delegated-change-execute-sessions/improvement.md)
 concerns execution delegation and session reuse. It may independently reduce
 capable-model usage, but it does not control context inside a long-lived
 session.
 
-[`durable-agent-session-provenance`](../durable-agent-session-provenance/improvement.md)
+`durable-agent-session-provenance`, since superseded by
+[`establish-cross-agent-observability-and-provenance`](../establish-cross-agent-observability-and-provenance/improvement.md),
 concerns optional provenance and recovery. Compaction may interact with that
 evidence, but this proposal must not become an archive or provenance system.
 

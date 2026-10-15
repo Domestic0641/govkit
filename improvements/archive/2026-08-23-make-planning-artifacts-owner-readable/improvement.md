@@ -94,7 +94,7 @@ defect that owner comprehension is not an explicit planning and Plan Review
 result.
 
 It is also distinct from the active
-[operational documentation architecture](../../features/operational-documentation-architecture/improvement.md)
+[operational documentation architecture](../2026-09-06-operational-documentation-architecture/improvement.md)
 proposal, which concerns canonical ownership, consumer relationships,
 duplication, and corpus structure. This proposal concerns whether a complete
 plan is understandable to its decision-maker.

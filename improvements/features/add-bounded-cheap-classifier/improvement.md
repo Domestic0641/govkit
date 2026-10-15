@@ -1,13 +1,14 @@
-# Add a bounded semantic decision layer for agent safety and low-cost repository judgment
+# Add a bounded cheap classifier for agent safety and low-cost repository judgment
 
 This is an advisory preserved packet. Completing it grants no roadmap, change,
 implementation, configuration, provider, experiment, or other lifecycle
 authority.
 
-- **Title:** Add a bounded semantic decision layer for agent safety and low-cost repository judgment
+- **Title:** Add a bounded cheap classifier for agent safety and low-cost repository judgment
 - **Classification:** feature
 - **Likely owner:** Governance Kit
 - **Status:** active
+- **Former slug:** `add-bounded-semantic-decision-layer` (renamed 2026-10-15 by owner direction)
 
 ## Observation and desired outcome
 

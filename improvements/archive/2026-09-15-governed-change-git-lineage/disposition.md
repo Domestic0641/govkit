@@ -8,7 +8,7 @@
   harness behavior was implemented through completed OpenSpec changes. The
   packet is preserved intact as historical advisory evidence.
 - **Destination:**
-  [Continue in an existing qualified worktree](../../bugs/continue-in-existing-qualified-worktree/improvement.md)
+  [Continue in an existing qualified worktree](../2026-09-16-continue-in-existing-qualified-worktree/improvement.md)
 
 The successor bug is narrower. It addresses an observed defect in the accepted
 Codex-through-Paseo continuation behavior; it does not reopen or adopt the
