@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync, execSync } from 'node:child_process';
-import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import test from 'node:test';
@@ -307,6 +307,8 @@ if (args[1] === 'ls') {
     const helper = resolve('.openspec-kit/bin/paseo-workspace.mjs');
     const env = { ...process.env, PASEO_CLI: launcher, TEST_REPOSITORY: repository, TEST_WORKSPACE: workspace, TEST_ATTEMPTS: attempts };
     const baseArgs = [helper, '--repository', repository, '--change', 'x', '--branch', 'change/x', '--checkpoint', checkpoint, '--title', 'change/x'];
+    assert.throws(() => execFileSync(process.execPath, [...baseArgs.slice(0, -1), 'Readable title', '--apply'], { encoding: 'utf8', env, stdio: 'pipe' }), /--title must equal the branch/);
+    assert.equal(existsSync(attempts) ? readFileSync(attempts, 'utf8') : '', '');
     const readOnly = JSON.parse(execFileSync(process.execPath, baseArgs, { encoding: 'utf8', env }));
     assert.equal(readOnly.creationState.branchCheckpoint, null);
     assert.equal(execFileSync('git', ['-C', repository, 'branch', '--list', 'change/x'], { encoding: 'utf8' }).trim(), '');

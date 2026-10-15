@@ -92,7 +92,7 @@ Execution rules for every task:
   - Verification: `node --test tests/session-handoff.test.mjs`, then `node --test tests/*.test.mjs`; read the guidance against the `governed-work` and `governed-review` deltas.
   - Expected result: tests show the exact packet parts per launch kind (lifecycle, Initiate, review), refusal of free text before any command, and an identical manual packet; the full suite passes.
 
-- [ ] 4.7 Launch report and workspace title.
+- [x] 4.7 Launch report and workspace title.
   - Deliverable: `osgk-change-initiate/SKILL.md` ends a successful launch with a short launch report and keeps the whole-response continuation for no-launch cases; `harness-workspaces.md` step 5 says the same for every launch and forbids renaming a workspace to pass the check; `paseo-workspace.mjs` refuses a `--title` other than the branch.
   - Verification: test that a foreign `--title` is refused before any Paseo command; `node --test tests/*.test.mjs`; read the skill and standard against the `governed-work` delta.
   - Expected result: the receiver path is unchanged; the source path ends with a report and no rename is possible or needed.

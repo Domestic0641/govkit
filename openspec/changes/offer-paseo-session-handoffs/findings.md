@@ -437,3 +437,7 @@ The owner launched Initiate for `restore-governance-reminder-after-compaction` f
 - **HA-P5:** after `launched`, the source still returned the whole `# Governed Change Initiate Continuation` with a meaning summary, because the Initiate skill still required it. Valid.
 - **HA-P6:** the source passed a custom `--title` to provisioning, so the launch refused with `workspace-identity-mismatch`; it then renamed the workspace in Paseo. Valid.
 Owner: "Approve". Both routed to task 4.7.
+
+### Return review — HA-P5/HA-P6
+
+Bounded, context-integrated. The skill, the standard and the helper match the two deltas. The title refusal runs before any Paseo command. The receiver-side code (packet, verification, scaffold) is untouched, so the observed receiver behaviour still holds. The full suite and strict validation pass. No new findings; Stage 2 is stable.

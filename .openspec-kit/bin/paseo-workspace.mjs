@@ -29,6 +29,7 @@ const run = args => {
 let creationState;
 try {
   if (!change || !branch || !checkpoint) throw new Error('Usage: paseo-workspace.mjs --change <name> --checkpoint <sha> [--repository <path>]');
+  if (title !== branch) throw new Error(`--title must equal the branch ${branch}; the launch identity check requires it`);
   const apply = process.argv.includes('--apply');
   if (verifySession) {
     if (apply) throw new Error('--verify-session is read-only');
