@@ -49,7 +49,7 @@ None.
 - **Roadmap relationship:** standalone owner objective. No active roadmap
   owns this defect; the source packet found no credible active-roadmap owner.
 - **Source:** adopted improvement packet
-  [Canonicalize OpenSpec preflight root identity](../../../improvements/archive/2026-10-15-canonicalize-openspec-preflight-root-identity/improvement.md).
+  [Canonicalize OpenSpec preflight root identity](../../../../improvements/archive/2026-10-15-canonicalize-openspec-preflight-root-identity/improvement.md).
   A retired change used the name `canonicalize-openspec-preflight-root-identity`,
   so this change uses `canonicalize-preflight-root-identity`.
 - **Dependency:** stacked on change `offer-paseo-session-handoffs`, branched

@@ -186,3 +186,34 @@ conflict, different repositories are still rejected, nothing outside
 preflight changed, and CR-2 is accepted as delivered. Human Acceptance 1 is
 accepted, including CR-2 without correction. Change Complete remains blocked
 by CR-3 until `offer-paseo-session-handoffs` is completed and on `main`.
+
+## Change Complete
+
+The owner instructed "complete." after Human Acceptance 1. CR-3 is resolved:
+`offer-paseo-session-handoffs` is archived and merged into `origin/main`
+(`9b27ce27`), which contains this change's trusted base and all of that
+change's later work.
+
+- **Accepted checkpoint A:** `a87be025`. **Target T:** `origin/main`
+  `9b27ce27`. The repository policy report shows `direct-eligible` with merge
+  commits allowed. Publication policy is `balanced`.
+- **Preflight:** ready, with OpenSpec 1.14.1.
+- **Practice archive** against `origin/main`: `passed`. `git merge-tree`
+  against T is clean, and the prospective diff contains only this change, its
+  adopted improvement packet, and the two delivery files. No roadmap paths
+  are touched.
+- **Archive:** `openspec archive canonicalize-preflight-root-identity --json
+  --yes` moved the change to
+  `openspec/changes/archive/2026-10-15-canonicalize-preflight-root-identity`.
+  It modified one requirement in `openspec-runtime-integration` and reported
+  no warnings. The accepted requirement now carries canonical root identity
+  and `root_unresolvable`. Its five earlier scenarios and three new scenarios
+  are present.
+- **Links:** two precomputed rewrites were applied. This proposal now links to
+  the improvement packet from its archived location, and the packet's
+  disposition now links to the archived proposal. Both targets resolve. No
+  links to the retired active path remain.
+- **Roadmap reconciliation:** not applicable. This is a standalone change
+  with no roadmap relationship.
+- **Paseo workspace and worktree:** retained, as ordinary completion
+  requires.
