@@ -31,3 +31,9 @@
 - **Disclosure:** the RF-1 Stage 2 disposition and the Execute correction (`6cd8c10e`) were done before owner approval, and round 2 (`9fd8a768`) was a self-review by the producing agent. The owner was told this and given options.
 - **Owner decision:** "1. **Accept** the RF-1 correction as authorized, and treat the round 2 record as the bounded re-review. Human Acceptance 1 is then the only thing left."
 - **Effect:** the RF-1 correction is authorized after the fact. Round 2 stands as the bounded re-review. Stage 2 is stable. Human Acceptance 1 is pending.
+
+## Human Acceptance 1
+
+- **Reviewed result:** Change Review round 2 found no open findings and declared the delivery stable and ready for acceptance. The real-compaction observation in `evidence.md` supplements that reviewed proof and preserves its provider-acceptance limitation.
+- **Owner decision:** “ok i approve HA.” The owner reaffirmed the approval with “approve.”
+- **Result:** Human Acceptance 1 accepted. No implementation correction or plan change was requested.

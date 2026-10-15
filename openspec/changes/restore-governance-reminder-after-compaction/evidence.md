@@ -51,4 +51,11 @@ Editing `index.ts` changed the loaded source identity in this live Pi session. T
 - **Results:** focused `compaction` run, pass 4/4. Whole `agent-action-runtime`, pass 101, fail 0. The production code is unchanged, so the `pi-extension` and `documentation-target-review` results above still stand.
 - **Remaining limitation:** a state retained with no record at all, after a refused append, is not tested under compaction. Condition 3 rejects it by construction, and variant (a) covers the no-record predicate.
 
-Independent Change Review and Human Acceptance 1 remain pending.
+Change Review is stable, and Human Acceptance 1 is recorded in `findings.md`.
+
+## Real-compaction observation
+
+- **Source:** Pi session `01a1400d-ccf0-73a0-95b3-78c575aade57` in the canonical change workspace at `ab4888c3`.
+- **Observation:** the append-only session branch contains two Pi `compaction` entries, `5249d8cb` and `2820a35a`. After the first compaction, three later preparations selected `governance.continue-frame` for the original READ-ONLY determination, and the session contains no `osgk.cgf-failed` entry. The agent also reported that the Governance reminder remained available without reconfirmation.
+- **Result:** supported within the observed session conditions. Real Pi compaction preserved qualified continuation instead of forcing Establish. This supplements, but does not replace, Automated Evidence 1–3.
+- **Limitation:** the delivery records say `providerAcceptance: not-observed`; they do not independently measure provider receipt of each projected reminder.
