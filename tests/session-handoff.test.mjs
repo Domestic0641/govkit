@@ -65,8 +65,7 @@ test('repository post-check rejects each protected mutation and admits only resi
       ['staged', async () => { await writeFile(join(directory, 'tracked'), 'staged'); git('add', 'tracked'); }, async () => { git('reset', '--hard', baseline.head); }],
       ['tracked', async () => { await writeFile(join(directory, 'tracked'), 'modified'); }, async () => { git('checkout', '--', 'tracked'); }],
       ['untracked', async () => { await writeFile(join(directory, 'new'), 'unexpected'); }, async () => { await rm(join(directory, 'new')); }],
-      ['branch', async () => { git('branch', 'unexpected'); }, async () => { git('branch', '-D', 'unexpected'); }],
-      ['stash', async () => { await writeFile(join(directory, 'tracked'), 'stash'); git('stash', 'push', '-m', 'unexpected'); }, async () => { git('stash', 'drop'); }],
+      ['own branch', async () => { git('update-ref', 'refs/heads/main', git('commit-tree', 'HEAD^{tree}', '-p', 'HEAD', '-m', 'moved').trim()); }, async () => { git('reset', '--hard', baseline.head); }],
       ['ignored', async () => { await writeFile(join(directory, 'ignored'), 'modified'); }, async () => { await writeFile(join(directory, 'ignored'), 'original'); }],
       ['config', async () => { git('config', 'osgk.unexpected', 'true'); }, async () => { git('config', '--unset', 'osgk.unexpected'); }],
     ];
@@ -76,6 +75,15 @@ test('repository post-check rejects each protected mutation and admits only resi
       assert.equal(compareSnapshots(before, await snapshotRepository(directory)).status, 'refused', label);
       await restore();
     }
+    const beforeParallel = await snapshotRepository(directory);
+    const other = `${directory}-other`;
+    git('branch', 'parallel'); git('worktree', 'add', other, 'parallel');
+    execFileSync('git', ['-C', other, 'commit', '--allow-empty', '-m', 'parallel work'], { encoding: 'utf8' });
+    await writeFile(join(other, 'tracked'), 'stash');
+    execFileSync('git', ['-C', other, 'stash', 'push', '-m', 'parallel'], { encoding: 'utf8' });
+    const parallel = compareSnapshots(beforeParallel, await snapshotRepository(directory));
+    assert.equal(parallel.status, 'completed', `parallel work elsewhere: ${parallel.differences}`);
+    git('stash', 'drop'); git('worktree', 'remove', '--force', other);
     const beforeResidue = await snapshotRepository(directory);
     await mkdir(join(directory, '.pi', 'git'), { recursive: true });
     await writeFile(join(directory, '.pi', 'git', 'runtime'), 'allowed');
@@ -388,4 +396,22 @@ test('Paseo exposes only start and refuses other operations without running a co
       assert.equal(result.reason, 'paseo-start-only'); assert.equal(result.manualHandoff, packet); assert.equal(calls, 0);
     }
   }
+});
+
+test('one command derives the target from the worktree', async () => {
+  const { main } = await import('../.openspec-kit/bin/session-handoff.mjs');
+  const directory = await mkdtemp(join(tmpdir(), 'osgk-derive-'));
+  const git = (...args) => execFileSync('git', ['-C', directory, ...args], { encoding: 'utf8' }).trim();
+  try {
+    git('init', '-b', 'change/demo'); git('-c', 'user.email=t@example.invalid', '-c', 'user.name=T', 'commit', '--allow-empty', '-m', 'c');
+    const head = git('rev-parse', 'HEAD');
+    const review = await main(['start', '--kind', 'change', '--baseline', 'base', '--choice', 'external'], directory);
+    assert.equal(review.reason, 'external-choice');
+    assert(review.manualHandoff.includes(`Isolated Change Review Stage 1 for change demo at change/demo@${head}, review baseline base.`));
+    assert(review.manualHandoff.includes(`Change files: openspec/changes/demo/ at ${head}.`));
+    const launch = await main(['start', '--entry', 'osgk-roadmap-develop', '--model', 'm', '--thinking', 'low'], directory);
+    assert.equal(launch.reason, 'lifecycle-entry-unknown');
+    assert(launch.manualHandoff.includes(`for change demo (submit --target demo) / osgk-roadmap-develop at change/demo@${head}`));
+    assert.equal((await main(['start', '--kind', 'plan', '--bogus', 'x'], directory)).status, 'refused');
+  } finally { await rm(directory, { recursive: true, force: true }); }
 });

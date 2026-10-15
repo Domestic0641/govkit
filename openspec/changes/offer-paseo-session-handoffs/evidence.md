@@ -777,3 +777,10 @@ New tests: second snapshot throws, start malformed or ID missing (each alone and
 - **Receiver:** packet = approval header, routing line, source-session reference (no meaning summary). It planned from the referenced session, committed `0242eb76` and entered Plan Review in `wks_c83a27312c7e7f6f`.
 - **Source:** returned the deprecated continuation and renamed the workspace (HA-P5, HA-P6). Fixed in 4.7; the receiver path is unchanged by the fix.
 - Verdicts for checks 1 and 4 remain the owner's.
+
+## Task 4.8 — scoped post-check and one derived command (HA-P7..P9)
+
+- `snapshot.mjs` compares only the reviewed worktree's own branch ref and worktree entry (plus HEAD, index, files, shared config). Test: another branch's commit, another worktree and a stash from it during a review → `completed`; an own-branch move → `refused`; the earlier tracked, staged, untracked, ignored, commit and config cases still refuse.
+- `reviewIdentity` adds `Change files: openspec/changes/<change>/ at <checkpoint>.`
+- `session-handoff.mjs start --kind plan|change` or `--entry <skill>` with model, thinking, approval, baseline and feedback flags; repository, branch, change and checkpoint are derived from the worktree. Tested on a fixture repository. `review-and-response.md` and `harness-workspaces.md` give the exact commands; the skills already point to those sections.
+- `node --test tests/*.test.mjs`: 314 tests, 312 pass, 0 fail, 2 skipped.

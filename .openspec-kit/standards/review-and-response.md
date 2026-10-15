@@ -282,7 +282,17 @@ the session-handoff helper composes from request fields:
 The reviewer reads the normative artifacts, the diff from the baseline and the
 evidence from the named checkpoint itself. Add nothing else: no focus list,
 claim map, summary, risk list, evidence index, conversation or return format.
-The helper refuses free caller text. The reviewer returns material findings and
+The helper refuses free caller text. Dispatch with one command from the
+change's worktree; the helper derives repository, branch, change and
+checkpoint:
+
+```sh
+node .openspec-kit/bin/session-handoff.mjs start --kind plan|change \
+  --model <model> --thinking <level> [--baseline <sha>] [--feedback-file <f>]
+```
+
+`--baseline` is required for Change Review. Do not read the helper source or
+write a request file. The reviewer returns material findings and
 a Limitations section; a result without limitations is malformed. The profile
 standard's configuration record goes in the review record, not the packet.
 

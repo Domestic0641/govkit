@@ -210,7 +210,16 @@ keeps the review's fresh-session instruction.
    recommend one available pair with a short task-based reason and list other
    options; a recommendation applies only if selected. Isolated Stage 1 instead
    follows [Review and response](review-and-response.md#freeze-a-contained-packet).
-4. The helper composes the packet from request fields; it refuses free caller
+4. Launch with one command from the change's worktree; the helper derives
+   repository, branch, change and checkpoint:
+
+   ```sh
+   node .openspec-kit/bin/session-handoff.mjs start --entry <osgk-skill> \
+     --model <model> --thinking <level> --approval-source <source> \
+     --owner-words <words> --handoff <handoff> [--feedback-file <f>]
+   ```
+
+   The helper composes the packet from these fields; it refuses free caller
    text. The packet only routes the session: this approval header, then
    `Invoke the <entry> skill (.agents/skills/<entry>/SKILL.md) for target <name>.`
    It restates no scope, files, tasks, procedure or plan content; the

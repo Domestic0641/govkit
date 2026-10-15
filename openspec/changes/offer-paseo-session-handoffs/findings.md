@@ -448,3 +448,7 @@ Bounded, context-integrated. The skill, the standard and the helper match the tw
 - **HA-P8:** in the canonicalize Change Review (old kit `c63748cc`, hand-written packet), Opus 5.5 low read only `design.md` and `tasks.md` and said so. Nothing named where the change files are. Valid as a gap: the identity block should name `openspec/changes/<change>/`.
 - **HA-P9:** both presiding agents spent several turns reading helper source and building requests before dispatch. Valid: there was no single documented command.
 Owner: "I approve". All routed to task 4.8. The canonicalize branch stays as is.
+
+### Return review — HA-P7..P9
+
+Bounded, context-integrated. The narrowed post-check matches the MODIFIED requirement and states its limitation; the read-only tool profile is unchanged. The derived command overrides any caller identity, so a presiding agent cannot misname the target. Full suite and strict validation pass. No new findings; Stage 2 is stable.

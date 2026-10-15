@@ -50,7 +50,7 @@ export function readStage1Contract(root) {
 /** The review identity the helper builds from request fields, with the fixed result markers. */
 export function reviewIdentity({ reviewKind, change, branch, checkpoint, baseline }) {
   const kind = reviewKind === 'plan' ? 'Plan Review' : 'Change Review';
-  return `## Review identity\n\nIsolated ${kind} Stage 1 for change ${change} at ${branch}@${checkpoint}${baseline ? `, review baseline ${baseline}` : ''}. You are read-only and advisory.\nPut your complete result between a line ${OPEN} and a line ${CLOSE}.`;
+  return `## Review identity\n\nIsolated ${kind} Stage 1 for change ${change} at ${branch}@${checkpoint}${baseline ? `, review baseline ${baseline}` : ''}. You are read-only and advisory.\nChange files: openspec/changes/${change}/ at ${checkpoint}.\nPut your complete result between a line ${OPEN} and a line ${CLOSE}.`;
 }
 
 /** The whole packet: the contract, the identity, then owner feedback to assess verbatim. Nothing else. */
