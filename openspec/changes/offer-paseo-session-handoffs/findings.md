@@ -414,3 +414,11 @@ The owner observed that launch packets restated scope, files, tasks and procedur
 | HA-P3 the review packet carries presiding text | Packet = contract + helper-built identity + owner feedback | Change Update → task 4.6 |
 
 Checks 1, 3 and 4 must be re-observed with minimal packets. All 7 approved launches are used, so re-observation needs new owner launch approval.
+
+### Return review — minimal packets (d29a5f93)
+
+Bounded and context-integrated, covering HA-P1..P3 and PRR-2.
+- **Code:** `free-packet-text-refused` runs before any implementation, so no free text reaches a session or fallback. The lifecycle packet is recomposed with the resolved workspace before the send. The review packet is recomposed after the reviewed worktree's contract is read, and the result tail still finds the result after the packet.
+- **Guidance:** `harness-workspaces.md` and `review-and-response.md` match the three deltas. The old packet-contents paragraph is gone.
+- **Checks:** the full suite, test inventory, archive rehearsal against `origin/main` and strict validation pass, and `origin/main` is integrated.
+- **No new findings; Stage 2 is stable.** Human Acceptance checks 1, 3 and 4 still need re-observation with minimal packets. All 7 approved launches are used.
