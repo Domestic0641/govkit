@@ -169,11 +169,6 @@ Paseo entry behavior only through that shared procedure.
 
    Never implement past a CLI `blocked` state, guess past an unsettled question, absorb or narrow scope to finish a task, or mark partial work done.
 
-   Post one short status line when a task starts or completes, on each pause or
-   reassessment, and when returning control, for example `▶ 2.3 <task> — 7/15 done · 8 remaining · blocked: 4.1 (<condition>)`. Name tasks by their
-   `tasks.md` label (such as `2.3`), not the CLI's sequential `id`. Take the
-   done and total counts from the `progress` field of the latest `openspec instructions apply --json` output, not from memory.
-
    Apply the selected `manual`, `balanced`, or `always` cadence through
    Operations. Before representing a Paseo-style remote view or review as
    bounded, verify that the published comparison base contains the qualified
@@ -212,12 +207,36 @@ Paseo entry behavior only through that shared procedure.
    `skip_specs` classification. If delivery changes an accepted behavior while
    `skip_specs: true` remains, stop and route the contradiction through Change
    Update and stable Plan Review; do not create a delta during execution.
-6. For every materially new or revised durable writing target, invoke the
+6. Report progress from the CLI-tracked ledger at each ledger action:
+
+   - Before starting a task, use the latest Apply instructions and post its
+     start line. Name the task by its `tasks.md` label (such as `2.3`), not the
+     CLI's sequential `id`.
+   - After the task implementation and required proof exist, record the proof
+     in `evidence.md`, mark its completion checkbox, and refresh `openspec
+     instructions apply --change <name> --json`. Immediately post that task's
+     completion line before starting another task. Do not combine completed
+     tasks into a range or replace their individual lines with a group summary.
+   - On each pause or reassessment, post the current task's status with the
+     authoritative counts and every blocked task label and exact condition.
+     Preserve every existing pause and stop rule.
+   - Only when control actually returns to the owner, include the status line
+     in the control-return report and list every remaining and blocked task;
+     state `none` when either list is empty. First apply the existing check for
+     safe remaining work: reporting never permits an early return.
+
+   Use the completed and total counts from the `progress` field of the latest
+   Apply instructions, not from memory. Keep reports in the conversation, not
+   in a separate status file. For example: `▶ 2.3 <task> — 7/15 done · 8
+   remaining · blocked: 4.1 (<condition>)`. The final task's completion line is
+   informational; continue immediately into Change Review Preflight under step
+   11 without a terminal response or another owner prompt.
+7. For every materially new or revised durable writing target, invoke the
    [same-context rewrite](../osgk-same-context-rewrite/SKILL.md) over the actual
    authorized text before validation and record its execution-owned target
    reconciliation. Apply the Documentation requirements separately. A possible
    meaning change returns through Change Update and stable Plan Review.
-7. Record actual behavior and proof under stable evidence labels. Leave
+8. Record actual behavior and proof under stable evidence labels. Leave
    independent review and Human Acceptance pending.
    Build approved tests and supporting apparatus through the testing
    standard's proportional tests-and-verification rule, using the cheapest
@@ -265,8 +284,10 @@ Paseo entry behavior only through that shared procedure.
    owner and planning gates.
    When the selected method is a controlled scored experiment, apply the shared
    [experiment-readiness method](../../../.openspec-kit/standards/testing-and-evidence.md#prepare-a-worthwhile-experiment).
-8. Mark a task complete only after its implementation and required proof exist.
-   Record that proof in `evidence.md` at the same time, not at the end. A
+9. Mark a task complete only after its implementation and required proof exist.
+   Follow step 6 for the proof, checkbox, refreshed Apply instructions, and
+   individual completion line before starting the next task. Record that proof
+   in `evidence.md` at the same time, not at the end. A
    resumed or compacted session then rebuilds its position from the CLI task
    ledger, `evidence.md` and Git.
 
@@ -279,11 +300,11 @@ Paseo entry behavior only through that shared procedure.
    routine passing check, the command and result are enough. An entry for a
    labelled Automated Evidence obligation still records its label, claim,
    command or observation, result, path or commit, and limitation.
-9. Qualify delivery against the reviewed change artifacts, authentic authority
+10. Qualify delivery against the reviewed change artifacts, authentic authority
    and actual prerequisites. No roadmap status, pointer repair, recurring read
    or phase-caused roadmap write is required. Independent strategy work remains
    separate; it cannot retroactively invalidate change-owned meaning.
-10. Create one `execute:` working commit through Operations and hand its exact
+11. Create one `execute:` working commit through Operations and hand its exact
    delivery scope packet automatically to Change Review Preflight. End the
    Execute mutation phase, but do not return control or emit a terminal
    response at this boundary: the presiding agent immediately enters Change
