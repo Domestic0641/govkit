@@ -64,6 +64,7 @@ Non-goals:
 ## Dependencies and risks
 
 - **Inherited unmerged work.** This branch contains `report-execute-ledger-progress` commits. Integrating this change before that change completes would carry its commits into default. Change Complete for this change must stop unless `report-execute-ledger-progress` is integrated first or the owner explicitly accepts carrying it.
+- **Live tests.** Human Acceptance runs real agent sessions (about 15–30 minutes each). Human Acceptance 1 publishes a real roadmap edit, only with owner approval at publication.
 - **Shared skill surfaces.** CLI Agent Actions items may later edit the same skills, which could cause merge conflicts. Those items must preserve the corrected placement and completion rules.
 
 ## Evidence and Acceptance Plan
@@ -74,23 +75,38 @@ A focused test in `tests/agent-action-runtime.test.mjs` asserts that `classifyPl
 
 ### Automated Evidence 2: Contract consistency
 
-After editing, search the distributable kit (`.openspec-kit/`, `.agents/skills/osgk-*`) and the deltas for these leftovers:
+After editing, search `.openspec-kit/`, `.agents/skills/osgk-*`, `openspec/specs/` and the deltas for these leftovers:
 
 - `PASEO_AGENT_CWD` or startup-cwd requirements applied to roadmap work;
 - "command-cwd substitution" prohibitions on the roadmap lane;
 - `Ready` or `Active` offered as roadmap statuses;
-- statements that Complete makes no roadmap status write.
+- statements that Complete makes no roadmap status write, or that roadmap continuation from Complete is manual.
 
-Record each remaining hit with its disposition in `evidence.md`. Run `openspec validate automate-roadmap-workflow-transitions --strict`, focused link checks on edited Markdown and `git diff --check`. Expected: no unresolved contradiction, validation passes.
+`openspec/specs/` hits are judged against the post-archive result (the deltas). Record each remaining hit with its disposition in `evidence.md`. Run `openspec validate automate-roadmap-workflow-transitions --strict`, the practice archive, focused link checks on edited Markdown and `git diff --check`. Expected: no unresolved contradiction, validation passes.
 
-### Human Acceptance 1: Roadmap update from a topic workspace
+### Human Acceptance 1: Live roadmap update from a change workspace (real repository)
 
-The owner starts a real authorized Roadmap Develop request (for example, marking stale statuses) from a Paseo change workspace with the updated kit. Expected: the agent qualifies a `roadmap/<identity>` worktree from verified default and authors there by command cwd. It must not say to stop and start a fresh session on default. It then follows normal review and publication approval. Record the session locator and observation in `evidence.md`. Pending until observed and accepted by the owner.
+After Execute, the owner starts a real Paseo/Pi session in this change's worktree, which carries the updated kit. The owner asks for a real roadmap update: normalizing the legacy `Ready`/`Active` labels in `roadmaps/cli-agent-actions` and `roadmaps/openspec-and-governed-workflows` to the two-value vocabulary. Expected:
 
-### Human Acceptance 2: Completion marks the item Done
+- Governance's placement line reads "workflow-qualified", not "expected main";
+- the agent does not tell the owner to stop and start a fresh session on default;
+- it qualifies a `roadmap/<identity>` worktree from verified default and authors there by command cwd;
+- it obtains review and explicit publication approval, then merges;
+- the change worktree is untouched.
 
-At a real roadmap-origin change completion with the updated kit (this change is standalone, so a later change), observe the following and record them in `evidence.md`. Pending until observed and accepted; may be accepted later by the owner or explicitly waived.
+This publishes a real roadmap edit only with the owner's approval at that point. Record the session locator, observations and owner decision in `evidence.md`.
 
-- Change Complete writes only that item's `Status: Done` line with the archive link in C.
-- The merge-tree guard passes for that line alone.
-- A material strategic consequence, if any, enters Roadmap Develop without a manual owner start.
+### Human Acceptance 2: Live completion in a disposable repository
+
+Before Change Review completes, the executor prepares one disposable repository outside this repository, under `/tmp`. It has a local bare `origin`, the kit from this branch installed, a roadmap with three items, and small roadmap-origin changes ready for completion. The owner, or an owner-approved session, runs the real Change Complete for each scenario:
+
+1. **Ordinary:** item 1's change completes. C changes only item 1's Status entry to `Done` with the archive link; the guard passes; `origin/main` shows Done.
+2. **Diverged:**
+   - (a) Other text in the roadmap file (not item 2's Status) is first changed on `main`. Completion still marks item 2 Done, and `origin/main` keeps the other change.
+   - (b) Item 2's Status lines are first changed on `main`. The practice archive reports the conflict. Completion drops the edit, still finishes, and continues into Roadmap Develop with the conflict as pending input.
+3. **Wrapped:** item 2's Status spans several lines. The whole entry is replaced by one line with no orphaned text.
+4. **Final item:** item 3's completion makes every item Done. After the Done edit, the session switches into Roadmap Develop by itself (new frame submitted) and asks about archiving the objective, writing no strategy before the owner confirms.
+
+Each scenario starts from a fresh copy of the disposable setup. Record the repository setup script, session locators and per-scenario observations in `evidence.md`. The disposable repository is deleted after evidence is recorded. Acceptance requires the owner's decision after these observations; nothing is inferred.
+
+Recovery: a setup slip in the disposable repository may be fixed and the scenario rerun, up to two reruns per scenario. A behavioral failure is not retried to get a pass; it returns through the existing correction route.

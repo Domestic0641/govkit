@@ -34,16 +34,19 @@ Rejected alternative: a roadmap Paseo helper or auto-launch. It adds machinery t
 
 Inputs: the change's recorded roadmap origin (proposal "Origin" or trace: roadmap collection and item heading) and the freshly qualified integration target T.
 
-Rule, applied at Change Complete procedure step 8 (replacing "Make no roadmap status/command/link/successor write"):
+**Edit unit.** The item's whole Status list item: the `- **Status:**` marker line plus any following indented continuation lines, up to the next list item, heading or blank line. A replacement is always the single line `- **Status:** Done; [<change-name>](<relative link to archived change>).`
+
+**When.** In Change Complete, before the step 5 practice archive, so the rehearsed tree contains the edit. The step 8 reconciliation reuses the prepared result.
 
 1. If the change is standalone or records no exact item, record a no-op.
-2. Locate the item in `roadmaps/<collection>/roadmap.md` at T. If T lacks the collection or item, the heading is ambiguous, or the item has no single `- **Status:**` line, write nothing. Route to Roadmap Develop (D4).
-3. Otherwise replace only that item's Status line with `- **Status:** Done; [<change-name>](<relative link to archived change>).` in the completion working tree. It is included in C with the archive, specs, links and evidence.
-4. If the line already says Done for this change, record a no-op.
+2. Read `roadmaps/<collection>/roadmap.md` **at T** (`git show T:<path>`). Locate the item. If T lacks the collection or item, the heading is ambiguous, or the item does not have exactly one Status list item, write nothing and treat the case as material (D4).
+3. Otherwise write T's version of that file, with only the edit unit replaced, into the completion working tree. The resulting file equals T's except for the edit unit, so it carries no older branch strategy into default and reverts nothing T added.
+4. Run the step 5 practice archive with this edit present. If it reports `merge-conflict` only on that roadmap file, restore the branch's version of the file and rerun the practice archive. Record the case as material (D4) with the conflict as pending input. Do not restart Execute or Review for this reason. Any other rehearsal result is handled by the existing step 5 rules.
+5. If T's edit unit already says Done for this change, record a no-op.
 
-The Operations historical-roadmap guard compares the prospective T/C tree with T across roadmap-owned paths. It admits exactly one difference: the origin item's Status line, matching step 3's form and computed from T's content. Any other roadmap difference still stops under the existing rule. The guard's evidence record names the admitted line.
+The Operations historical-roadmap guard compares the prospective T/C tree with T across roadmap-owned paths. It admits exactly one difference: the origin item's Status edit unit replaced by the Done line. Any other roadmap difference still stops under the existing rule. The guard's evidence record names the admitted item.
 
-Rejected alternative: a pre-approved Roadmap Develop updater. The owner chose the direct edit. It avoids a second worktree, review and publication cycle for one status line.
+Rejected alternative: a pre-approved Roadmap Develop updater. The owner chose the direct edit. It avoids a second worktree, review and publication cycle for one status entry.
 
 ### D4. Automatic Roadmap Develop entry for material consequences
 
@@ -51,9 +54,13 @@ At the same step, completion still compares the accepted outcome with current st
 
 - resequencing, a dependency, boundary or objective change;
 - an archive decision because every item in the objective is now Done;
-- resolution of D3's missing or ambiguous item.
+- resolution of a D3 no-write case (missing or ambiguous item, or a rehearsed conflict).
 
-Completion then finishes its own safe effects (C, integration under policy, cleanup) and continues in the same run into Roadmap Develop with the reconciliation packet: accepted result and evidence, T and roadmap checkpoint, exact difference and proposed scope. This is a lifecycle handoff under the shared workflow rules. The owner does not start it manually. Roadmap Develop applies its own isolated-workspace placement (D1), protected-strategy confirmation, review and publication approval. If Roadmap Develop cannot proceed, for example because the owner declines or placement is unsupported, the pending input is reported and accepted change truth stands.
+Completion first finishes its own safe effects (C, integration under policy, cleanup). It then continues **in the same session** into Roadmap Develop with the reconciliation packet: accepted result and evidence, T and roadmap checkpoint, exact difference and proposed scope. The owner does not start it manually.
+
+**Frame change.** Before any Roadmap Develop work, the agent runs `./osgk governance.confirm-frame establish --mode GOVERNED --target <roadmap-collection> --entry osgk-roadmap-develop --provenance "<...>"`. The provenance cites the accepted rule "Change Complete continues material roadmap consequences into Roadmap Develop", the completed change's identity and archive path, and the owner's completion authority. This is a permitted lifecycle handoff, so the workflow rules' "switch lifecycle owners outside permitted handoffs" prohibition does not apply. `workflow-rules.md` names it explicitly. Operations' "Roadmap and improvement handoffs stay manual" refers to launching a *new* agent session; D4 launches none. That sentence gains the clarification.
+
+Roadmap Develop then applies its own isolated-workspace placement (D1), protected-strategy confirmation, review and publication approval. It writes no strategy before the owner confirms. If Roadmap Develop cannot proceed, for example because the owner declines, placement is unsupported or the frame submission fails, the pending input is reported and accepted change truth stands.
 
 ### D5. Two-value status vocabulary
 
@@ -74,27 +81,33 @@ Deltas are created (behavior changes; `skip_specs` not set):
 | change-completion | Completion performs one separate strategic reconciliation | MODIFIED |
 | change-completion | Completion consults the published roadmap once and supplies retrospective input | MODIFIED |
 | change-initiation | The initiation skill may present roadmap status rules without owning them | MODIFIED |
+| change-initiation | Documentation responsibility planning | MODIFIED: duplicate status-presentation scenario |
+| roadmap-development | Minimum viable strategic sequence | MODIFIED: duplicate parallel-candidates scenario |
+| roadmap-development | Owner-approved project-owned artifacts | MODIFIED: duplicate template-status scenario |
+| roadmap-development | Roadmaps identify dependencies and may mark independent items active | RENAMED to "Roadmaps identify dependencies and independent items" |
+| governed-work | Paseo-bound lifecycles transfer before placement without adopting a worktree | MODIFIED: change lifecycles only; the roadmap worktree is the lane, not a placement substitute |
 
-Unchanged-compatible (reviewed): change-completion "Roadmap publication is not a completion condition", "Completion verifies archive results before link roadmap and checkpoint effects" and "Historical roadmap merge-tree protection applies before integration". Each delegates to the modified owners. Also unchanged: change-execution "Execution and delivery handoff are roadmap-pointer independent", where Execute still writes no roadmap bytes and legacy labels still never gate. Change-initiation "Stale Ready or Proposed snapshot" and "Initiation captures strategic origin without roadmap mutation" are also unchanged, because Initiate still writes nothing. Governed-work "Roadmap-only placement is a narrow default-based exception" and "Unsupported roadmap lanes return one exact owner-started instruction" are unchanged; the fallback remains.
+Unchanged-compatible (reviewed): change-completion "Roadmap publication is not a completion condition", "Completion verifies archive results before link roadmap and checkpoint effects" and "Historical roadmap merge-tree protection applies before integration". Each delegates to the modified owners. Also unchanged: change-execution "Execution and delivery handoff are roadmap-pointer independent", where Execute still writes no roadmap bytes and legacy labels still never gate. Change-initiation "Stale Ready or Proposed snapshot" and "Initiation captures strategic origin without roadmap mutation" are also unchanged, because Initiate still writes nothing. Governed-work "Roadmap-only placement is a narrow default-based exception" and "Unsupported roadmap lanes return one exact owner-started instruction" are unchanged; the fallback remains. Governed-work "Governed mutation uses generic Git placement" is unchanged-compatible: its statement is scoped to "governed change mutation", so its session-placement scenarios apply only to change workspaces. Governed-work "The roadmap exception applies only after independent destination admission" is unchanged-compatible: "host-session safety" means the host's own safe-entry limits, which D1 keeps (step 5 fallback).
 
 ## Documentation Plan
 
 Durable documents edited during Execute:
 
-- `.openspec-kit/standards/workflow-rules.md`: placement paragraph (D1).
-- `.openspec-kit/standards/harness-workspaces.md`: "Classify target placement" and "Isolated roadmap workspace" (D1).
+- `.openspec-kit/standards/workflow-rules.md`: placement paragraph (D1); the "outside permitted handoffs" sentence names the D4 Complete→Roadmap Develop continuation (D4).
+- `.openspec-kit/docs/governed-git-lineage.md` (the "At every lifecycle mutation, actual startup cwd and `PASEO_AGENT_CWD`…" bullet) and `.openspec-kit/docs/openspec-integration.md` (the "check at every mutation boundary" sentence): say "change lifecycle mutation" and note the roadmap lane uses command cwd (D1).
+- `.openspec-kit/standards/harness-workspaces.md`: "Classify target placement", "Isolated roadmap workspace" and the "At every lifecycle mutation boundary, transfer precedes mutation placement…" paragraph, which becomes "every change lifecycle mutation boundary" with a note that creating the qualified roadmap worktree is the roadmap lane, not a placement substitute (D1).
 - `.openspec-kit/standards/roadmaps.md`: "Define bounded items", "Move from an item to a change", "When a roadmap item may start…" and "Reconcile completion once" (D3–D5).
-- `.openspec-kit/standards/operations-and-handoffs.md`: "Protect historical roadmap content in change integration" (D3 admitted line).
+- `.openspec-kit/standards/operations-and-handoffs.md`: "Protect historical roadmap content in change integration" (D3 admitted edit unit); the "Roadmap and improvement handoffs stay manual" sentence clarified as new-session launches only (D4).
 - `.openspec-kit/templates/roadmap.md`: Status line (D5).
-- `.agents/skills/osgk-roadmap-develop/SKILL.md`: "Placement and separate publication" (D1); Status vocabulary wherever stated (D5).
-- `.agents/skills/osgk-change-complete/SKILL.md`: Required context bullet, approved-scope template, procedure steps 2, 7 and 8 (D3, D4).
+- `.agents/skills/osgk-roadmap-develop/SKILL.md`: "Placement and separate publication" (D1); the "supplies accepted evidence or pending input" sentence now also names automatic entry from Change Complete (D4); Status vocabulary wherever stated (D5).
+- `.agents/skills/osgk-change-complete/SKILL.md`: Required context bullet, approved-scope template, a new D3 preparation step before step 5, procedure steps 2, 7 and 8 (D3, D4).
 - `.agents/skills/osgk-change-initiate/SKILL.md`: the "Informational Proposed/Ready/Active snapshots" sentence (D5).
 
 Apply the documentation writing rules and same-context rewrite to each materially revised section. Root `README.md` and `docs/` need no change; neither describes these rules. `roadmaps/**` is out of scope.
 
 ## Risks / Trade-offs
 
-- **Roadmap bytes in C.** The guard admits one computed line, so a malformed or ambiguous item falls back to D4 instead of a guessed edit.
+- **Roadmap bytes in C.** The guard admits one computed edit unit taken from T, so a malformed or ambiguous item, or a rehearsed conflict, falls back to D4 instead of a guessed edit. The edit is in the rehearsed tree, so it cannot cause a conflict first seen after the archive.
 - **Inherited branch work.** See the proposal's dependency. Change Complete for this change must not integrate unaccepted `report-execute-ledger-progress` commits without owner direction.
 - **Same-run Roadmap Develop entry lengthens completion.** It occurs only for material consequences; the ordinary case is one status line.
 

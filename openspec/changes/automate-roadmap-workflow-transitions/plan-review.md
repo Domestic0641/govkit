@@ -35,3 +35,16 @@ Limitations: read-only; no validation, Git or tests run; source owner session un
 Minimum sufficiency: the corrections add one rehearsal and spec/document coverage needed for the confirmed outcome. They add no new capability. Dropping D4 (the reviewer's simpler alternative) was rejected because it would remove an owner-approved part of the outcome.
 
 Result: **not stable**. One correction batch routes to Change Update after owner approval of the finding 5 acceptance restatement.
+
+## Change Update — round 1 corrections
+
+Owner approval: "approve." to the six fixes, with live tests 1–5 as the acceptance plan and test 1 in the real repository.
+
+- F1: design D3 rewritten. The edit is computed from T's file and applied before the step 5 practice archive. A rehearsed conflict restores the branch file and becomes D4 pending input. The first draft (no write on any file divergence) was rejected during Update because it would skip most real completions.
+- F2: the edit unit is the whole Status list item, with deltas and a scenario added.
+- F3: design D4 specifies the `confirm-frame establish` frame change and provenance. Operations, workflow-rules and the Roadmap Develop sentence are added to the Documentation Plan and tasks.
+- F4: MODIFIED deltas for roadmap-development "Minimum viable strategic sequence" and "Owner-approved project-owned artifacts", change-initiation "Documentation responsibility planning" and governed-work "Paseo-bound lifecycles transfer…"; one RENAMED requirement. Unchanged-compatible reasons are recorded for governed-work "Governed mutation uses generic Git placement" and "…independent destination admission". The Evidence 2 search now includes `openspec/specs/`.
+- F5: Human Acceptance 1 is a live real-repository roadmap update. Human Acceptance 2 is five live completion scenarios in a disposable repository, run before Change Review completes, with bounded setup recovery. Task 4.2 prepares the setup.
+- F6: the docs and harness paragraph are named in the Documentation Plan and task 1.1.
+
+Validation: strict change validation passed; practice archive `passed`; `git diff --check` clean. Returns to Plan Review Preflight.
