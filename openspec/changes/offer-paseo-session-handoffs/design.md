@@ -131,13 +131,14 @@ the result markers.
 A lifecycle launch packet only routes the session: the approval header, then
 `Invoke <skill> for target <name>.` The receiving Governance and skill take
 scope, tasks and procedure from the repository, so a restated plan cannot
-conflict with them. Change Initiate adds the owner-confirmed planning meaning
-verbatim (and any External Governed Work Packet that initiation already
-requires), because it is not yet in the repository; owner feedback may follow
-verbatim. The helper composes the packet from request fields and refuses free
-caller text. Transferring the source session or pointing to its log was
-rejected: neither separates the approved meaning from the rest of the
-conversation.
+conflict with them. Change Initiate instead references its source session (Paseo agent ID,
+Pi session ID and file, read by the helper from `PASEO_AGENT_ID` and
+`OSGK_PI_ACTION_CONTEXT`), because the confirmed meaning and the discovery
+behind it exist only there. A copied summary lost that discovery in Human
+Acceptance launch 6. The owner chose the reference over a new handoff
+contract; rigorous handoff packets belong to the later CLI roadmap. Owner
+feedback may follow verbatim. The helper composes the packet from request
+fields and refuses free caller text.
 
 Every result carries `implementation`, `status` (`launched`, `completed`,
 `fallback`, `refused` or `ambiguous`), `reason`, and, for any non-success

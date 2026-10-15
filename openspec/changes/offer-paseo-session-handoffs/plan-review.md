@@ -209,3 +209,7 @@ Bounded, context-integrated return check of the HA-P1..P3 Change Update (`7445f3
 - The old "supplemental instructions" requirement is replaced, not kept beside it; the "Reviewer omits limitations" scenario remains under the contract requirement's limitations rule.
 - No other requirement is affected. Verdict: **Stable**; hand off to Change Execute (task 4.6).
 - **PRR-2, found during Execute and fixed by Change Update:** the accepted *Isolated review packets contain only current claim-relevant material* had the packet carry artifacts, a diff, a claim map, risks and an evidence index, which conflicts with HA-P3. It is now MODIFIED: the packet is the contract, the identity and owner feedback; the reviewer reads the delivery from the named checkpoint. This follows the owner's "correct change review similarly"; no other accepted requirement names packet contents (`roadmap-development` keeps its own roadmap packet). Verdict: **Stable**.
+
+## HA-P4 return — Initiate source-session reference
+
+Bounded, context-integrated. The `governed-work` requirement now references the source session instead of carrying meaning. `change-initiation`'s External Governed Work Packet rule covers the manual whole-response continuation, which is unchanged; in a launch, the packet is read from the referenced session, which holds it. Same host and Linux only, so the file is readable by the receiver. No other requirement is affected. Verdict: **Stable**.

@@ -65,12 +65,16 @@ The helper SHALL compose every lifecycle launch packet from structured fields: t
 - **WHEN** a lifecycle launch request carries free packet text
 - **THEN** the helper refuses before any Paseo command and launches nothing
 
-### Requirement: Initiate carries only the confirmed planning meaning
-Because Change Initiate works from meaning the owner confirmed in conversation, its packet SHALL add that meaning verbatim under a *Confirmed planning meaning* heading, plus any External Governed Work Packet the `change-initiation` rules require, and nothing else. Owner feedback the owner asks the receiver to assess MAY follow verbatim under *Owner feedback*.
+### Requirement: Initiate references its source session
+Because Change Initiate works from meaning confirmed in conversation, its packet SHALL add a reference to the source session (the Paseo agent and the Pi session ID and file), which the helper reads from the source session's own environment. The receiver reads the confirmed meaning, the discovery behind it and any External Governed Work Packet there. The packet SHALL carry no summary of them. Without a readable source session the helper SHALL return the manual handoff.
 
 #### Scenario: Initiate launch
 - **WHEN** an approved Change Initiate continuation launches
-- **THEN** the packet is the header, the routing line and the confirmed meaning, with no planning instructions
+- **THEN** the packet is the header, the routing line and the source-session reference, with no meaning summary or planning instructions
+
+#### Scenario: Source session unknown
+- **WHEN** the helper cannot identify a readable source session file
+- **THEN** no session starts and the manual handoff is returned
 
 ### Requirement: Launched sessions still qualify placement and admission
 A launched session SHALL still run its own placement verification, Governance establishment and workflow admission; a refusal there SHALL stop that session without retry. When the packet's repository, change, branch, checkpoint or workspace disagrees with the session's actual placement, the approval SHALL NOT apply and the session SHALL ask the owner.
