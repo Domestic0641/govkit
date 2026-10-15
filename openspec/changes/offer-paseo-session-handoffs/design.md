@@ -235,9 +235,11 @@ A launch needs one owner approval source:
 
 A request for independent review that doesn't ask for a session is not a launch
 request. Launches use the Paseo `pi` provider unless the owner names another;
-the owner may name a model and reasoning level from Pi's model list. Without a
-named pair, a lifecycle launch uses Pi's configured default and records the
-pair as unspecified. Lifecycle launches never use the `pi-reviewer` profile. When asking, the agent
+the owner may name a model and reasoning level from Pi's model list. The source
+session always asks for the pair before a lifecycle or work launch; the helper
+refuses a launch without both (`model-choice-required`), so it never falls back
+to Pi's configured default. Automatic selection is deferred to a later phase.
+Lifecycle launches never use the `pi-reviewer` profile. When asking, the agent
 recommends one pair with a short reason based on the task's cognitive demand and
 lists other options; only the owner's selection is used.
 
