@@ -1,33 +1,67 @@
-# CLI agent actions: stable roadmap review baseline
+# CLI agent actions: status-normalization review
 
-The roadmap is **review-stable**. It retains completed CGF and selects Change
-Initiate qualification/preparation plus reusable behavioral and efficiency
-evaluation as Item 2. Item 2 now first delivers a minimal evaluation
-capability: a native Pi session reader, including grouping by lifecycle
-activity, and a behaviour-evidence procedure tied to specification requirements
-and scenarios. The abandoned Telemetry V1/Phoenix dependency is removed. Later
-actions and workers stay conditional; the kit-wide refactor exercise remains
-deferred.
+## Authority and scope
 
-The [complete closed episode](review-history/2026-10-15-native-session-evaluation-review.md)
-preserves owner authority, the confirmed explanation, placement, packet
-adoption checks, Preflight, Stage 1, the wording correction, validation and the
-previous review baseline. Earlier episodes are indexed in
-[review history](review-history/README.md).
+The owner-approved HA1 work-session task requested normalization of legacy
+Ready/Active item statuses to Proposed, preserving Done and unrelated strategy.
+The owner confirmed the exact preview with “confirm”: change Item 2 from Ready
+to Proposed, update corresponding current-status references, preserve Done,
+next-candidate priority, dependencies and unrelated strategy; record and review
+each correction in isolated roadmap worktrees; request publication separately.
+Sequence: Authoring → automatic Review → separate publication approval.
+No implementation, change acceptance or publication is authorized.
 
-## Reviewed checkpoints and result
+Source: clean change/automate-roadmap-workflow-transitions at 15c3301e.
+Paseo session: 4f2128f7-8c30-4be9-9680-d3a948dd398e.
+Pi session: 01a1411f-25d1-75ce-ae21-99c3c8ff5bc3.
+Published default/base B: aeb835bb3114d52631bef63ba413d05ffc116e41.
+Destination: roadmap/cli-agent-actions in the uniquely registered isolated
+/home/ubuntu/Dev/osgk-roadmap-cli-agent-actions worktree, created from B.
 
-- **Authoring base:** `origin/main` `690b0e970832892d7d85f60bb56ce9d147b62569`.
-- **Authoring reviewed:** `825b61f9`.
-- **Corrected/rechecked:** `6992e0b2` (wording only).
-- **Entry / coverage / rigor:** Automatic; bounded; Focused, context-integrated.
-- **Findings:** R1 wording corrected. R2 historical anchors in two closed episodes and R3 pre-existing catalog drift on `origin/main` recorded without change.
-- **Packets:** `establish-cross-agent-observability-and-provenance` and `standardize-agent-session-evidence-and-review` adopted and archived intact under `improvements/archive/2026-10-15-*/` with dispositions listing what was kept, rejected and deferred. `optimize-harness-context-compaction` received a link-only repair; it and `add-bounded-cheap-classifier` remain active and separate.
-- **Validation:** links and anchors resolve; `git diff --check` passes; test suite has only the allowed agent-action-runtime failure plus the pre-existing catalog drift failure.
+Frozen scope: roadmap.md, review.md and
+review-history/2026-10-15-before-status-normalization.md in this collection.
+Only Item 2's status token changes. No packets are adopted or dispositioned;
+existing linked packet dispositions and support remain unchanged.
 
-## Return and next action
+## Prior baseline
 
-Reviewed **unpublished** strategy on `roadmap/cli-agent-actions`. Next: obtain
-separate owner approval to publish through a draft PR. Item 2 remains the sole
-next candidate for separately authorized Change Initiate. No implementation,
-standard edit, session capture or other successor work starts automatically.
+The [previous review record](review-history/2026-10-15-before-status-normalization.md)
+is retained byte-for-byte from immutable checkpoint
+`aeb835bb3114d52631bef63ba413d05ffc116e41` (review record last changed at
+`e41512e1af39832f41833ed1641b5319aecee2e3`). Its historical unpublished wording
+is preserved, not treated as current publication evidence.
+
+## Writing reconciliation
+
+Targets: the owner-facing correction preview, Item 2's status line, and this
+review record. Audience: owner and later roadmap readers. The preview was
+reduced to exact effects and retained confirmation/publication boundaries.
+For the status line, “Proposed; next strategic candidate” was considered;
+“Proposed as the next strategic candidate” retains the original relationship
+more directly. All other strategy text remains byte-identical. This record
+separates authority, scope, prior evidence and current review rather than
+mixing historical and current publication claims.
+
+## Automatic review
+
+Preflight: automatic entry from the confirmed Authoring scope above; bounded
+coverage and Verification rigor, context-integrated. Scope is one status token
+plus owning records. Risk and complexity are low; the change is reversible and
+directly provable. No strategy, dependency, architecture, permission or proof
+claim changes. Uncertainty is limited to future default drift, rechecked at
+publication. Keeping Ready is simpler mechanically but retains a legacy status;
+Proposed preserves candidate priority without suggesting lifecycle admission.
+The prior strategic review remains applicable; only status terminology and
+current-record accuracy require rechecking. No overlapping edits were observed.
+
+Stage 1: compare the complete roadmap with B, inspect Done and all item status
+lines, unchanged candidate priority, directly linked support and history pointer.
+No Active item status exists; ordinary references to active work are not statuses.
+Stage 2: no correction findings. Stable for this bounded terminology correction,
+not a new acceptance decision or a re-review of unrelated strategy.
+
+Validation: exact single-token roadmap diff, prior record byte retention,
+local history link, unchanged Done statuses and git diff --check.
+Checkpoint action: same-context continuation, no intermediate relied-upon
+identity; one roadmap: commit owns Authoring and automatic review. No amendment
+or remote effect. Next: separate owner publication approval for the reviewed tip.
