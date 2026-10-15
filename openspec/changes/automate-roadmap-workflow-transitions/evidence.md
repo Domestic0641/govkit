@@ -613,3 +613,5 @@ The HA2 session was started with direct `paseo run -d --new-workspace local --cw
 ## Owner DIRECT inclusion — `03751ba1`
 
 `03751ba1` ("Allow owner-approved direct paseo run for sessions the helper cannot start"; `AGENTS.md`, `.openspec-kit/templates/agents-block.md`, `.openspec-kit/standards/harness-workspaces.md`) was made in the owner's DIRECT session Pi `01a14122-aa83-71e2-a012-9b922585dc3e` and confirmed intended by the owner. It is outside this change's planned scope; Change Review must assess it before completion.
+
+Update: at the owner's request ("merge the separate direct commit directly with main separately from the change"), `03751ba1` was cherry-picked unchanged onto `origin/main` as `3b80baf3` in DIRECT mode. It is no longer scope this change introduces; integration will see identical content already on main.
