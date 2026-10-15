@@ -253,6 +253,26 @@ keeps the review's fresh-session instruction.
    means the approval does not apply and it asks the owner. Recorded approval
    is authentic direction for this handoff only, not reusable session authority.
 
+### Work transitions inside a stage
+
+To continue or split work on the same change without changing the lifecycle
+stage, such as a test session, show the owner the exact task text, or use text
+the owner wrote. After the owner approves it verbatim, launch with:
+
+```sh
+node .openspec-kit/bin/session-handoff.mjs start --work --task-file <f> \
+  --model <model> --thinking <level> --approval-source <source> \
+  --owner-words <words> --handoff <handoff>
+```
+
+The packet is a work-session header (not a lifecycle handoff; the receiver
+establishes its own frame), the task under *Owner-approved task*, and the
+source-session reference. All launch safeguards above apply.
+
+Never start or message a Paseo session with direct `paseo run` or `paseo send`
+to get around the helper. When neither launch kind fits, return the prompt for
+the owner to start.
+
 The helper exposes `start`, `wait`, `collect`, `end` and `detach`, with `manual`
 and `paseo` implementations. `manual` returns the complete packet without
 Paseo effects. On Paseo only `start` exists: a review start waits, collects and

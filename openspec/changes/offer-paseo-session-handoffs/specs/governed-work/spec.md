@@ -168,6 +168,24 @@ Provisioning SHALL title the workspace with its exact branch and SHALL accept no
 - **WHEN** the provisioning helper is given a title other than the branch
 - **THEN** it refuses before any Paseo command
 
+### Requirement: Work transitions launch with owner-approved task text
+Within a lifecycle stage, the owner MAY have the agent start a session for the same change to continue or split work. The helper SHALL launch it through the same workspace, start, placement and report safeguards. The packet SHALL be a work-session header (not a lifecycle handoff; no stage change; the receiver establishes its own frame), the task text verbatim under *Owner-approved task*, and the source-session reference when readable. The task text SHALL be written or approved verbatim by the owner before launch.
+
+#### Scenario: Owner asks for a test session in the same stage
+- **WHEN** the owner approves the exact task text for a new session on the same change
+- **THEN** the helper starts one session in the change workspace with the work packet and returns a launch report
+
+#### Scenario: Work launch without task text
+- **WHEN** a work launch has no task text or no recorded approval
+- **THEN** no session starts and the manual handoff is returned
+
+### Requirement: Agents do not bypass the helper
+An agent SHALL NOT start or message a Paseo session with direct Paseo commands to get around the helper. When no helper launch fits, it SHALL return the prompt for the owner to start.
+
+#### Scenario: No launch kind fits
+- **WHEN** the owner asks for a session that neither a lifecycle nor a work launch covers
+- **THEN** the agent returns the prompt and runs no direct Paseo start or send
+
 ## MODIFIED Requirements
 
 ### Requirement: Governed mutation uses generic Git placement

@@ -452,3 +452,19 @@ Owner: "I approve". All routed to task 4.8. The canonicalize branch stays as is.
 ### Return review — HA-P7..P9
 
 Bounded, context-integrated. The narrowed post-check matches the MODIFIED requirement and states its limitation; the read-only tool profile is unchanged. The derived command overrides any caller identity, so a presiding agent cannot misname the target. Full suite and strict validation pass. No new findings; Stage 2 is stable.
+
+### HA-P10 — the review return names no intake
+
+In `restore-governance-reminder-after-compaction` Change Review, reviewer `01a13fe5` returned a valid result. The presiding session `01a13fdf` began editing tests right away, without assessing or recording the finding in Stage 2. The returned result carried nothing that said what it was. Owner: "maybe there needs to be some instruction to the presiding agent: RECEIVE this as stage 1 review packet for intake into stage 2"; "ok approve that". Valid. Routed to task 4.9.
+
+### Return review — HA-P10
+
+Bounded, context-integrated. The intake is fixed helper text that appears only on completed results and points to the existing Stage 2. The standard matches the delta. Full suite and strict validation pass. No new findings; Stage 2 is stable.
+
+### HA-P11 — no safe route for work transitions
+
+In session `01a13fdf`, the owner asked for a fresh session to run a real compaction test with an agent-drafted prompt. The helper refused free text, so the agent started `2c98c961` with `paseo run` directly. That launch had none of the helper's checks, and its approval was inferred from "sol 6.1 low". I proposed deferring work transitions to an improvement. Owner: "I'd rather have everything working out of the gate." Valid. Routed to task 4.10, together with a no-bypass rule.
+
+### Return review — HA-P11
+
+Bounded and context-integrated. The work path cannot carry an entry, so it cannot pose as a lifecycle handoff. The lifecycle packet is unchanged. Free caller `packet` text is still refused; the task arrives only through the work field, and the header marks it as owner-approved. The full suite and strict validation pass. No new findings; Stage 2 is stable.

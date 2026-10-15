@@ -97,6 +97,13 @@ When the active harness is not Pi on a Linux local Paseo host, the Paseo host is
 - **WHEN** any local reviewer precondition or step fails
 - **THEN** no partial result is admitted and the external-reviewer handoff is returned with the exact reason
 
+### Requirement: A returned review result names its intake
+A completed local review result SHALL carry a fixed helper-written intake line stating that it is advisory Stage 1 input for the named review, change and checkpoint, and that the presiding agent enters that review's Stage 2 and assesses and records each finding before any edit. Unsuccessful results SHALL NOT carry it. After collection the presiding agent SHALL record the result and enter Stage 2 before any correction.
+
+#### Scenario: Result returns with a finding
+- **WHEN** the local reviewer returns a completed result with findings
+- **THEN** the presiding agent assesses and records each finding in Stage 2 before editing anything
+
 ## MODIFIED Requirements
 
 ### Requirement: Fresh-context review requires a manually opened session

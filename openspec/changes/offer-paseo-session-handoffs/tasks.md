@@ -102,6 +102,16 @@ Execution rules for every task:
   - Verification: tests that another branch's commit and another worktree during a review keep the post-check completed while an own-branch move is refused; the CLI derives fields from a fixture worktree; `node --test tests/*.test.mjs`.
   - Expected result: parallel work no longer voids reviews, and presiding agents dispatch with one command.
 
+- [x] 4.9 Review result intake line.
+  - Deliverable: `review.mjs` adds a fixed `intake` field to completed results only; `review-and-response.md` (*Freeze a contained packet*) says to record the result and enter Stage 2 before any correction.
+  - Verification: `tests/session-handoff.test.mjs` shows the exact intake on a completed result and none on refused or fallback results; `node --test tests/*.test.mjs`.
+  - Expected result: the return leg names its Stage 2 intake.
+
+- [x] 4.10 Work transitions and no bypass.
+  - Deliverable: `paseo.mjs` `composeWorkPacket` and a `work` start path that reuses the lifecycle safeguards; `session-handoff.mjs start --work --task-file <f>` with the approval flags; `harness-workspaces.md` describes both launch kinds, the exact-text approval, and the no-bypass rule; the lifecycle skills' launch pointers already lead there.
+  - Verification: tests for the exact work packet, refusal without task text or approval before any command, and the CLI path; `node --test tests/*.test.mjs`.
+  - Expected result: owner-approved work sessions launch safely, and no direct Paseo route is needed.
+
 ## 5. Remove the Pi adapter
 
 - [x] 5.1 Remove the adapter code and the protocol file, per `design.md` › *No Pi protocol file*. The parent is checked when 5.1.1–5.1.5 are checked and its closure check passes.
