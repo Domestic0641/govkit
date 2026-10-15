@@ -343,3 +343,18 @@ terminal record successor with the same `execute: continue authorized Governance
 source edits` prefix/message, containing only findings/evidence. No amendment
 of the reviewed target. Required durability is the final advisory/disposition
 and acceptance status; no unrelated dirt or delivery changes.
+
+## Post-review owner acceptance
+
+Owner response to the final Human Acceptance question: “Ha pass and approve”.
+Human Acceptance 1 passes; corrected delivery is accepted with the recorded
+fixture, adoption and reload limits. No blocking findings remain. This supersedes
+the earlier pending acceptance status, not the immutable historical records.
+
+Current workflow remains Change Review for this acceptance-record effect.
+Completion admission was inspected but not entered: the exact pending question
+asked for delivery acceptance, and the plan excludes archive/publication from
+the current scope. Next eligible action is owner-directed Change Complete.
+Preserve reviewed `a4b3a436` and final review `36616b39`; checkpoint only these
+two record paths in one local `execute:` successor, retaining the predecessor
+message. No implementation, archive, integration or remote effect.
