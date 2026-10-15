@@ -1086,9 +1086,10 @@ test('manual recovery requires exact outgoing result and retained source binding
  const path=join(fixture,'.openspec-kit/config/agent-actions/governance/procedures/establish-frame.md'),saved=await readFile(path,'utf8');
  try {
   await writeFile(path,saved+'\nSynthetic changed instruction source.\n');
+  const failures=h.manager.getBranch().filter(e=>e.customType==='osgk.cgf-failed').length;
   projected=await h.events.get('context')({messages:h.manager.buildSessionContext().messages},h.ctx);
-  assert.ok(projected.messages.some(m=>m.customType==='osgk.cgf'));
-  assert.equal(h.manager.getBranch().filter(e=>e.customType==='osgk.cgf-failed').at(-1).data.diagnostic,'osgk-context-source-changed');
+  assert.ok(!projected.messages.some(m=>m.customType==='osgk.cgf'));
+  assert.equal(h.manager.getBranch().filter(e=>e.customType==='osgk.cgf-failed').length,failures,'candidate drift adds no failure; prior recording uncertainty remains');
  } finally {await writeFile(path,saved);}
 });
 
@@ -1235,8 +1236,15 @@ test('native compaction fails closed unless the single native record and every o
    const messages=h.manager.buildSessionContext().messages.filter(m=>!(variant.drop&&m.role==='toolResult'&&m.toolCallId===state.id));
    assert.ok(!messages.some(m=>m.role==='toolResult'&&m.toolCallId===state.id),name);
    const next=(await h.events.get('context')({messages},h.ctx)).messages;
-   assert.match(next.find(m=>m.customType==='osgk.cgf')?.content??'',name==='source changed'?/kit source changed during this turn/:/osgk-context-projection-unavailable/,name);
-   assert.equal(h.manager.getBranch().filter(e=>e.customType==='osgk.cgf-failed').at(-1)?.data.diagnostic,name==='source changed'?'osgk-context-source-changed':'osgk-context-binding-changed',name);
+   if(name==='source changed') {
+    assert.equal(next.filter(m=>m.customType==='osgk.cgf').length,0);
+    assert.match(JSON.stringify(reminderOnly(next)),/Candidate rules have not been adopted/);
+    assert.match(JSON.stringify(reminderOnly(next)),/unexpected, outside scope, unattributed or uncertain, stop dependent work/);
+    assert.equal(count(h,'osgk.cgf-failed'),0);
+   } else {
+    assert.match(next.find(m=>m.customType==='osgk.cgf')?.content??'',/osgk-context-projection-unavailable/,name);
+    assert.equal(h.manager.getBranch().filter(e=>e.customType==='osgk.cgf-failed').at(-1)?.data.diagnostic,'osgk-context-binding-changed',name);
+   }
   } finally {await writeFile(path,original);await h.cleanup?.();}
  }
 });
@@ -1522,6 +1530,25 @@ test('confirmation continuity: overflow and discovery failures cannot revive an 
 });
 
 
+test('explicit fresh confirmation retires the candidate-source reminder binding',async()=>{
+ const h=harness();h.events.get('session_start')({reason:'startup'},h.ctx);
+ assert.ifError((await h.call('establish',semantic('governed'))).error);
+ await beforeTurn(h,'Continue the authorized fixture work');
+ const path=join(fixture,'.openspec-kit/config/agent-actions/governance/procedures/continue-or-modify-frame.md'),saved=await readFile(path,'utf8');
+ try {
+  await writeFile(path,saved+'\nCandidate source B.\n');
+  const candidate=await h.events.get('context')({messages:h.manager.buildSessionContext().messages},h.ctx);
+  assert.match(JSON.stringify(reminderOnly(candidate.messages)),/Working mode:\*\* GOVERNED/);
+  const fresh=await h.call();assert.ifError(fresh.error);
+  assert.equal(fresh.record.result.state,null);
+  assert.ok(fresh.record.result.sourceChangeReset);
+  const adopted=await h.events.get('context')({messages:h.manager.buildSessionContext().messages},h.ctx);
+  assert.equal(reminderOnly(adopted.messages).length,0,'fresh-source result cannot be followed by the prior frame');
+  assert.equal(adopted.messages.filter(m=>m.customType==='osgk.cgf').length,0);
+  assert.ifError((await h.call('establish',semantic('direct'))).error);
+ } finally {await writeFile(path,saved);}
+});
+
 test('source-owned reminder renders unchanged fields and binds passive source integrity',async()=>{
  const path=join(fixture,withinTurnReminderSource),original=await readFile(path,'utf8');
  const identity=await actionSourceIdentity(fixture,await loadAction(fixture));
@@ -1539,11 +1566,15 @@ test('source-owned reminder renders unchanged fields and binds passive source in
  assert.doesNotMatch(pending,/^##/m);
  assert.equal(await renderWithinTurnReminder(fixture,{}),null);
  const h=harness();await h.call('establish',semantic('direct'));await beforeTurn(h);
+ const expected=await renderWithinTurnReminder(fixture,{state:validateWorkingStateInput(semantic('direct')),includeCandidateNotice:true});
  try {
   await writeFile(path,original+'\n<!-- disposable source mutation -->\n');
   assert.notEqual(await actionSourceIdentity(fixture,await loadAction(fixture)),identity);
   const context=await h.events.get('context')({messages:h.manager.buildSessionContext().messages},h.ctx);
-  assert.ok(!JSON.stringify(context.messages).includes('Governance context for this response'));
+  assert.ok(JSON.stringify(context.messages).includes('Governance context for this response'));
+  assert.match(JSON.stringify(reminderOnly(context.messages)),/Candidate rules have not been adopted/);
+  assert.equal(count(h,'osgk.cgf-failed'),0);
+  assert.equal(reminderOnly(context.messages)[0].content[0].text,expected,'retained reminder and notice use the one declared source');
   for(const invalid of [original.replace('## Common','## Other'),original+'\n## Common\nDuplicate',original.replace('{{state-header}}','{{unknown}}'),original.replace('{{state-header}}','{{state-header}} {{state-header}}')]) {
    await writeFile(path,invalid);
    await assert.rejects(renderWithinTurnReminder(fixture,{state:validateWorkingStateInput(semantic('direct'))}));

@@ -389,7 +389,7 @@ A smaller instruction body alone does not demonstrate successful, cheaper or fas
 
 ## Within-turn continuation
 
-The selected complete Governance procedure is supplied once for each eligible human message. If that turn uses tools, later model requests receive one compact qualified mode/frame reminder rather than another complete procedure or semantic preparation. The [passive Governance-family source](../config/agent-actions/governance/procedures/within-turn-reminder.md) owns its wording; the Pi adapter owns qualification and delivery timing. The reminder continues the same turn; it grants no permission and does not replace current scope, receiving-workflow or changed-state checks. A validated state change replaces its frame; stale or uncertain source/session/worktree/state evidence suppresses it.
+The selected complete Governance procedure is supplied once for each eligible human message. If that turn uses tools, later model requests receive one compact qualified mode/frame reminder rather than another complete procedure or semantic preparation. The [passive Governance-family source](../config/agent-actions/governance/procedures/within-turn-reminder.md) owns its wording; the Pi adapter owns qualification and delivery timing. The reminder continues the same turn; it grants no permission and does not replace current scope, receiving-workflow or changed-state checks. A validated state change replaces its frame. Missing or inconsistent governing instruction/session/worktree/state evidence suppresses it; authorized candidate edits can retain the delivered instructions as described under [source and recording failures](#source-and-recording-failures).
 
 The managed project entry uses repository-root `./osgk governance.confirm-frame` (`osgk.cmd` on Windows) once only when neither applicable instructions nor a qualified reminder is available. The returned action selects Continue, Establish or failure handling. A previous footer is not qualification, and clients without native integration cannot infer native continuity from manual retrieval.
 
@@ -448,20 +448,37 @@ A parser error message by itself does not prove the absence of every previous ef
 
 ### Source and recording failures
 
-When the kit source changes between owner messages, Governance clears the saved
-working state and reports the earlier and current source identities after
-`Working mode: not established`. Re-establish from the owner's still-applicable
-authority. The source change grants no permission.
+An agent continues authorized Governance source edits without stopping merely
+because the source fingerprint changed. After a qualified
+delivery, the adapter retains the original source-bound frame, reminder and
+candidate-edit guidance. Edited rules do not become governing instructions.
 
-If the source changes during a turn, automatic context records
-`osgk-context-source-changed` and tells the agent to stop dependent work and
-return control without re-establishing. Later requests repeat the same stop without
-recording another source-change failure, even after manual re-establishment.
-The next correlated owner occurrence receives fresh instructions under the
-then-current source. This applies both to ordinary input and to steering or
-follow-up input without `before_agent_start`. If source changes again before
-delivery, the adapter replaces stale preparation with current instructions;
-session, worktree and ordered occurrence checks still apply.
+When that guidance reports changed or unavailable candidate source:
+
+1. Use native edit results, actual diffs and the approved scope to determine
+   whether these are your own authorized edits. If so, continue the same work
+   under the delivered instructions and existing authority. Do not re-establish
+   or require another owner message solely because of those edits.
+2. If changes are unexpected, outside scope, unattributed or uncertain, stop
+   dependent work and qualify the change. A hash, successful write or tool-call
+   time window alone does not certify authorship or authorization. The adapter
+   supplies evidence and guidance; it does not make that semantic judgment.
+3. Keep applying current restrictions and native guards. Missing kernel,
+   session/worktree, receipt or current-state-result evidence is still a real
+   qualification failure. Candidate instruction files can be incomplete during
+   editing without replacing intact delivered instructions; unavailable
+   candidate identity is disclosed without inventing a hash or unsafe reads.
+
+Fresh preparation for ordinary input, correlated steering/follow-up input,
+explicit fresh confirmation or a new/reloaded session qualifies the then-current
+source. This retires obsolete delivery and replaces stale preparation; new
+semantic submission still requires applicable source qualification. If adopting
+source B discards state established under A, the result reports both identities
+after `Working mode: not established`. Reconstruct from the owner's
+still-applicable authority without asking for an unchanged sufficient grant
+again. Source changes grant no permission. Failed initial/fresh source
+qualification retains the distinct `osgk-context-source-changed` diagnostic;
+it does not certify successful delivery or automatic recovery.
 
 Contract consumers can inspect optional nullable `sourceChangeReset` in the
 [history context](../config/agent-actions/schemas/action-history-context.schema.json)
@@ -473,10 +490,11 @@ clears the reason when a later current-source determination, observed null state
 or uncertain projection applies. Neither the field nor its message carries the
 old determination across the source change.
 
-For long or irreversible work, use a qualified checkout that nothing else
-updates. Editing extension code does not reload the running extension. Even
-after fresh instructions arrive, qualify a reload or fresh process before
-relying on the edited implementation.
+Editing extension code does not reload the running extension or guarantee a
+coherent set of imported candidate modules. Continuing authorized source edits
+does not certify the edited implementation as governing runtime. Qualify an
+appropriate reload or fresh process before relying on it. Long or irreversible
+operations should use a qualified runtime that is not being edited concurrently.
 
 On missing, stale, altered, duplicate or uncertain essential context:
 - Stop affected work.

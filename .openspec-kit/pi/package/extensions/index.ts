@@ -73,14 +73,12 @@ export function registerActionBash(pi: ExtensionAPI) {
   let coveredUsers: string[] = [];
   let awaitingOrdinaryInput = false;
   let retainedBinding: any = null;
-  let sourceChangeStop: any = null;
   const userEntries = (ctx: any) => ctx.sessionManager.getBranch().filter((entry: any) => entry.type === "message" && entry.message?.role === "user");
   pi.on("session_start", (event: any, ctx: any) => {
     coveredUsers = userEntries(ctx).map((entry: any) => entry.id);
     awaitingOrdinaryInput = false;
     retainedBinding = null;
     currentDelivery = null;
-    sourceChangeStop = null;
     // Process startup is neutral: reuse still requires the native history
     // validator. Explicit discontinuities remain fresh.
     forceFresh = !["startup", "resume", "reload"].includes(event.reason ?? "startup");
@@ -92,7 +90,6 @@ export function registerActionBash(pi: ExtensionAPI) {
     awaitingOrdinaryInput = false;
     retainedBinding = null;
     currentDelivery = null;
-    sourceChangeStop = null;
     forceFresh = true;
     historyUncertain = false;
     eventReason = "tree";
@@ -132,8 +129,6 @@ export function registerActionBash(pi: ExtensionAPI) {
     };
   }
   function failureDelivery(code: string, detail: any = null) {
-    if (code === "osgk-context-source-changed") return {failed: true, message: {role: "custom", customType: "osgk.cgf", display: false,
-      content: "The kit source changed during this turn. Do not re-establish Governance now. Stop dependent work and return control; the next owner message will deliver fresh instructions. The source change grants no permission."}};
     return {failed: true, message: {role: "custom", customType: "osgk.cgf", display: false,
       content: `Automatic Governance instructions are unavailable (${code}). Frame-dependent work is paused. Previous determinations and failed delivery grant no current permission. Known native effects may be uncertain. You may inspect the failure and obtain fresh instructions with ./osgk governance.confirm-frame from the repository root if current tools/source qualification is available. Use only a successfully delivered current result and normal approval/workflow gates. Do not replay uncertain effects or infer permission from historical clarification records. If fresh qualification is unavailable, report the concrete blocker. Narrow read-only diagnosis does not require restored frame-dependent permission. Do not repeat a failed confirmation without new evidence.` + (detail ? "\n\n" + JSON.stringify(detail) : "")}};
   }
@@ -178,16 +173,34 @@ export function registerActionBash(pi: ExtensionAPI) {
       const prior = delivery.record.priorDeterminationRef;
       const stateEntry = prior ? ctx.sessionManager.getBranch().find((entry: any) => entry.id === prior.entryId && entry.data?.invocationId === prior.invocationId) : null;
       if (prior && !stateEntry?.data?.native?.toolCallId) throw new Error("osgk-context-binding-changed");
-      retainedBinding = {sessionId: receipt.sessionId, worktree: receipt.worktree, sourceIdentity: receipt.sourceIdentity, entryId: visible[0].id, kernel: delivery.kernel, state: delivery.record.result.state, action: delivery.record.action, stateToolCallId: stateEntry?.data?.native?.toolCallId ?? null};
+      const binding = {sessionId: receipt.sessionId, worktree: receipt.worktree, sourceIdentity: receipt.sourceIdentity, entryId: visible[0].id, kernel: delivery.kernel, state: delivery.record.result.state, action: delivery.record.action, stateToolCallId: stateEntry?.data?.native?.toolCallId ?? null};
+      retainedBinding = {...binding, ...await reminderSnapshot(ctx, binding, delivery.loaded)};
     }
     delivery.projected = delivery.historyRecorded === true && !delivery.failed;
     // Ephemeral initial projection only; no chat event or persistent message.
     return delivery.message;
   }
-  async function withinTurnReminder(ctx: any, binding: any) {
+  async function reminderSnapshot(ctx: any, binding: any, loaded: any) {
+    const {actionSourceIdentity} = await import(pathToFileURL(resolve(ctx.cwd, '.openspec-kit/lib/agent-action-runtime/action.mjs')).href);
     const {renderWithinTurnReminder} = await import(pathToFileURL(resolve(ctx.cwd, '.openspec-kit/lib/agent-action-runtime/governance-family.mjs')).href);
-    const text = await renderWithinTurnReminder(ctx.cwd, {state:binding?.state, selectedAction:binding?.action});
-    return text === null ? null : {role:"user", content:[{type:"text", text}], timestamp:Date.now()};
+    if (await actionSourceIdentity(ctx.cwd, loaded) !== binding.sourceIdentity) throw new Error('osgk-context-source-changed');
+    const options = {state:binding.state, selectedAction:binding.action};
+    const reminder = await renderWithinTurnReminder(ctx.cwd, options);
+    const candidateReminder = await renderWithinTurnReminder(ctx.cwd, {...options, includeCandidateNotice:true});
+    if (Buffer.byteLength((reminder ?? '') + (candidateReminder ?? '')) > 64 * 1024) throw new Error('osgk-context-body-too-large');
+    if (await actionSourceIdentity(ctx.cwd, loaded) !== binding.sourceIdentity) throw new Error('osgk-context-source-changed');
+    return {reminder, candidateReminder, loaded};
+  }
+  async function withinTurnReminder(_ctx: any, binding: any) {
+    if (!binding) return null;
+    const text = binding?.candidateSourceChanged ? binding.candidateReminder : binding?.reminder;
+    return text == null ? null : {role:"user", content:[{type:"text", text}], timestamp:Date.now()};
+  }
+  async function replaceBindingState(ctx: any, state: any, toolCallId: string, sourceIdentity: string) {
+    if (!retainedBinding) return;
+    if (retainedBinding.sourceIdentity !== sourceIdentity) { retainedBinding = null; return; }
+    const binding = {...retainedBinding, state, stateToolCallId:toolCallId};
+    retainedBinding = {...binding, ...await reminderSnapshot(ctx, binding, binding.loaded)};
   }
   pi.on("context", async (event: any, ctx: any) => {
     const messages = event.messages.filter((message: any) => message.role !== "custom" || message.customType !== "osgk.cgf");
@@ -208,11 +221,6 @@ export function registerActionBash(pi: ExtensionAPI) {
           while (cursor < messages.length && JSON.stringify(messages[cursor]) !== JSON.stringify(entry.message)) cursor++;
           if (cursor === messages.length) throw new Error("osgk-context-receipt-unverified");
           cursor++;
-        }
-        if (sourceChangeStop) {
-          if (ctx.sessionManager.getSessionId() !== sourceChangeStop.sessionId || ctx.cwd !== sourceChangeStop.worktree) throw new Error("osgk-context-binding-changed");
-          sourceChangeStop = null;
-          retainedBinding = null;
         }
         if (currentDelivery?.record) {
           const {actionSourceIdentity} = await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/action.mjs")).href);
@@ -243,17 +251,16 @@ export function registerActionBash(pi: ExtensionAPI) {
       } else if (awaitingOrdinaryInput) {
         throw new Error("osgk-context-receipt-unverified");
       }
-      if (sourceChangeStop) {
-        if (ctx.sessionManager.getSessionId() !== sourceChangeStop.sessionId || ctx.cwd !== sourceChangeStop.worktree) throw new Error("osgk-context-binding-changed");
-        return {messages: [...messages, sourceChangeStop.delivery.message]};
-      }
       if (retainedBinding && !currentDelivery?.failed) {
-        const {loadAction, actionSourceIdentity} = await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/action.mjs")).href);
+        const {actionSourceIdentity} = await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/action.mjs")).href);
         const {instructionPresent} = await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/template.mjs")).href);
         if (ctx.sessionManager.getSessionId() !== retainedBinding.sessionId || ctx.cwd !== retainedBinding.worktree
           || !ctx.sessionManager.getBranch().some((entry: any) => entry.id === retainedBinding.entryId)
           || !retainedBinding.kernel?.every((body: string) => instructionPresent(ctx.getSystemPrompt?.(), body))) throw new Error("osgk-context-binding-changed");
-        if (await actionSourceIdentity(ctx.cwd, await loadAction(ctx.cwd)) !== retainedBinding.sourceIdentity) throw new Error("osgk-context-source-changed");
+        // Observe candidate bytes using the original safe path inventory. Do
+        // not parse/import unfinished candidate instructions as governing rules.
+        try { retainedBinding.candidateSourceChanged = await actionSourceIdentity(ctx.cwd, retainedBinding.loaded) !== retainedBinding.sourceIdentity; }
+        catch { retainedBinding.candidateSourceChanged = true; } // Unknown identity, never fabricated or an authorship claim.
         // The initial body supplies current state once. Later requests need the
         // actual current validation result, not just a loaded policy kernel.
         if (!initialProjections.length && retainedBinding.stateToolCallId) {
@@ -298,7 +305,8 @@ export function registerActionBash(pi: ExtensionAPI) {
           && ctx.sessionManager.getSessionId() === manual.sessionId && ctx.cwd === manual.worktree
           && await actionSourceIdentity(ctx.cwd, await loadAction(ctx.cwd)) === manual.sourceIdentity) {
           const kernel = await qualifiedKernel(ctx);
-          retainedBinding = {sessionId: manual.sessionId, worktree: manual.worktree, sourceIdentity: manual.sourceIdentity, entryId: visible[0].id, kernel, state: manual.state, action: manual.action, stateToolCallId: manual.stateToolCallId};
+          const binding = {sessionId: manual.sessionId, worktree: manual.worktree, sourceIdentity: manual.sourceIdentity, entryId: visible[0].id, kernel, state: manual.state, action: manual.action, stateToolCallId: manual.stateToolCallId};
+          retainedBinding = {...binding, ...await reminderSnapshot(ctx, binding, await loadAction(ctx.cwd))};
           currentDelivery = null; // Retain failure history and recording uncertainty.
           return {messages};
         }
@@ -311,7 +319,6 @@ export function registerActionBash(pi: ExtensionAPI) {
       const diagnostic = error instanceof Error ? error.message : "unknown";
       markProjectionFailure(ctx, diagnostic);
       currentDelivery = failureDelivery(diagnostic === "osgk-context-source-changed" ? diagnostic : "osgk-context-projection-unavailable");
-      if (diagnostic === "osgk-context-source-changed") sourceChangeStop = {sessionId:ctx.sessionManager.getSessionId(),worktree:ctx.cwd,delivery:currentDelivery};
       return {messages:[...messages,currentDelivery.message]};
     }
   });
@@ -358,7 +365,6 @@ export function registerActionBash(pi: ExtensionAPI) {
   pi.on("before_agent_start", async (_event: any, ctx: any) => {
     coveredUsers = userEntries(ctx).map((entry: any) => entry.id);
     awaitingOrdinaryInput = true;
-    if (sourceChangeStop) retainedBinding = null;
     await prepareDelivery(ctx);
   });
   const parameters = Type.Object({command: Type.String(), timeout: Type.Optional(Type.Number({description: "Timeout in seconds (optional, no default timeout)"}))});
@@ -495,7 +501,7 @@ export function registerActionBash(pi: ExtensionAPI) {
             diagnostic.semanticValidated = Boolean(result.determination);
             if (result.determination) {
               currentDelivery = null; // Valid state, even without reusable recording.
-              if (retainedBinding) { retainedBinding.state = result.state; retainedBinding.stateToolCallId = toolCallId; }
+              await replaceBindingState(ctx, result.state, toolCallId, qualifiedSourceIdentity ?? '');
             }
             markProjectionFailure(ctx, "osgk-confirmation-attempt-unresolved");
             return {...toolResult,content:[{type:"text",text:transport.presentation?(await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/render.mjs")).href)).renderActionDelivery(transport.presentation,{historyRecorded:false,reason:result.historyReason}):transport.renderedAgent}],details:{...toolResult?.details,osgk:result}};
@@ -511,7 +517,14 @@ export function registerActionBash(pi: ExtensionAPI) {
           // Retire it before append: recording uncertainty does not undo validity.
           if (record.result.determination) {
             currentDelivery = null;
-            if (retainedBinding) { retainedBinding.state = record.result.state; retainedBinding.stateToolCallId = toolCallId; }
+            await replaceBindingState(ctx, record.result.state, toolCallId, record.sourceIdentity);
+          }
+          if (record.result.kind === 'instructions-served' && retainedBinding
+            && record.sourceIdentity !== retainedBinding.sourceIdentity) {
+            // Explicit current-source retrieval is an adoption boundary. Its
+            // visible result must not be followed by the older-source frame.
+            retainedBinding = null;
+            currentDelivery = null;
           }
           diagnostic.phase = "append";
           let historyRecorded: boolean | "unknown" = false;

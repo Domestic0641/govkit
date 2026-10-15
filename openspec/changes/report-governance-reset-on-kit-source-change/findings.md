@@ -184,3 +184,99 @@ Reviewer limitations: supplied artifacts, standards, accepted requirements and
 diff inspection only; no independent Git/worktree verification, tests,
 validation, generation or archive rehearsal. Historical stop code was not
 treated as corrected delivery. No Human Acceptance inferred.
+
+## Corrected Plan Review — bounded stable return
+
+Reviewed `e60cf005fbe28e853b3e615c1437d2a7782f86c3` against isolated-reviewed
+`081ef09f`. Automatic bounded return, Focused rigor, context-integrated Stage 1:
+both corrections clarify/reconcile the already-approved continuation outcome;
+every affected path/effect is known and no new protected meaning or subsystem
+was added. Last historical stable plan `4182045` and delivered checkpoints remain.
+
+Finding 1 resolved: the complete MODIFIED automatic-projection requirement
+retains 11 accepted scenarios verbatim, explicitly refines the post-retirement
+scenario and adds the authorized-candidate-edit case. No silent omission or
+ADDED-only contradiction remains. Finding 2 resolved: the declared reminder
+Markdown mandatorily owns the candidate notice, its existing renderer produces
+the original-source snapshot, and tasks/Evidence 2 require source ownership and
+binding proof. Adapter code owns observation/guards/timing only.
+
+Complete-plan readiness passes: four concrete schema artifacts, canonical plans,
+sequential evidence labels and 17 CLI-tracked tasks (six pending correction tasks).
+Source/adoption/semantic-submission duties are coherent; native safeguards,
+scope, standalone objective, no new permission, no hot reload and proof limits
+are retained. The smallest complete design is a bounded rendered snapshot plus
+source-owned conditional guidance; no runtime copy or edit-ownership registry.
+Practice archive again reports only the generated-HTML merge-conflict path;
+strict validation and whitespace checks pass. No further material plan defect.
+
+Automated Evidence 1 retains reset/clearing controls; Evidence 2 must replace
+the historical stop proof with native edit→continued work and source-bound
+notice/snapshot controls; Evidence 3 covers affected suites/docs/generation.
+Human Acceptance 1 remains pending until corrected delivery and Change Review.
+This is plan stability, not proof that continuation is implemented.
+
+Execution authority: original implementation grant plus the owner-approved
+correction explanation explicitly includes Update → Plan Review, then
+implementation and Change Review. Resume the exact group-6 realization now.
+Incoming Review-owned dirt is this stable-return record and its evidence note;
+Execute may carry them unchanged into its correction checkpoint, alongside
+only approved implementation/docs/tests and evidence. Same agent/worktree,
+known ownership and no unrelated dirt; no intermediate record SHA is needed.
+Preserve substantively reviewed `e60cf005` and create an `execute:` successor.
+
+Same-context rewrite reconciled the two-finding resolution and execution
+handoff for the owner/executor: retained the explicit scenario/ownership duties,
+proof limits and scope; shortened the result to stable planning and the six
+authorized delivery tasks. No new approval or review configuration is inferred.
+
+## Corrected delivery Change Review Preflight
+
+Automatic handoff from completed corrected Execute: provisional checkpoint
+`34595411fb7aa29ca4fecc965d90d23b15be7dab`, tree
+`788079aade1a1453ee672082c36ae4f0721ffcd7`. Corrected stable plan: `e60cf005`;
+last reviewed old delivery/result baseline: `3225fde7` (implementation lineage
+`4f7e980a` → `dea20630`). Immutable origin and all reviewed checkpoints remain.
+Final containing checkpoint will be the current review target; no substantive
+review has relied on this provisional Execute identity.
+
+Fresh exact-version diagnostics and CLI Apply confirm 17/17 complete. All dirt
+was delivery-owned or exact incoming Review transfer. The Execute evidence
+packet names the 11 delivery paths and affected claims; full suites pass 118
+tests with no failures/skips. Strict validation, generation, operator links and
+whitespace checks pass. This is producer evidence, not a Stage 1 verdict.
+
+Coverage: **effectively new delivery**, because the central contract differs
+from the old reviewed forced-stop result. Corrected Plan Review established its
+meaning but did not inspect this implementation as delivery. Risk now includes
+retained instruction/current-state integrity, conditional edit qualification,
+candidate parse/identity unavailability, and explicit/ordinary/steering adoption.
+The implementation is small and revertible, with known paths/effects and no new
+CLI, persistent permission state, dependency or reload controller. Earlier
+schema/reset proof is preserved; stop-behavior proof is superseded, and current
+native-edit/snapshot/adoption proof directly covers the changed claims. Known
+limits are live semantic judgment, exclusive attribution, import caching and
+provider acceptance. Existing generated-HTML integration conflict is still a
+Completion concern, not an undisclosed implementation mutation.
+
+Automatic effectively-new Change Review requires isolated Stage 1. The owner
+selected Astra/low for the just-completed corrected Plan Review, not this new
+delivered-implementation target. No controlling plan choice preselects this
+delivery reviewer. Ask whether to use Astra/low here; do not silently launch a
+new review. Source edits themselves caused no control return during corrected
+execution. Independent delivery review and Human Acceptance 1 remain pending.
+
+Checkpoint action: preflight-only record amendment of the provisional Execute
+checkpoint is eligible only after fresh publication/ordinary safety checks;
+retain `execute: continue authorized Governance source edits`. Stage 1 has not
+started. Exact added paths are findings/evidence. Same-context rewrite retained
+the practical result, native proof and reviewer-choice boundary while removing
+repeated procedural explanation from the owner handoff.
+
+Fresh `git fetch origin` succeeded; no mapped remote-tracking branch contains
+`34595411`, and no dependent commit names it as parent. HEAD/parent match the
+Execute packet and only these two authorized record paths are dirty. No Stage 1
+or other meaningful reliance occurred. Safe action: amend the provisional
+Execute checkpoint with preflight records, retaining its prefix/message.
+This proves declared-ref non-containment, not historical non-publication or
+protection against a concurrent publisher.

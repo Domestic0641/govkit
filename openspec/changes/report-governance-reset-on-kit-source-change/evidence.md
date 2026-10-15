@@ -186,3 +186,156 @@ Checkpoint: preserve relied-upon `081ef09f`; create one linked
 artifacts, Update evidence and exact Stage 2 record transfer. No code or accepted
 spec mutation. Return automatically to Plan Review with this exact scope;
 origin, dependencies, owner approval and ultimate Change Review return remain.
+
+## Corrected Plan Review — stable and returned to Execute
+
+Bounded presiding review of `e60cf005` resolves both Plan Review findings.
+Readiness, accepted-scenario comparison, strict validation and whitespace checks
+pass; practice archive reports only the generated-HTML integration conflict.
+Group 6 remains pending (11/17 historical tasks complete). Native edit
+continuation is not yet delivered. Existing execution authority and the exact
+approved correction sequence admit group 6; originating Change Review and Human
+Acceptance remain later gates. The stable-review records are qualified for
+same-context transfer into the next Execute checkpoint without an interim SHA.
+
+## Corrected Execute — tasks 6.1–6.3
+
+The extension now retains bounded normal/candidate-notice reminder variants
+rendered from the declared Markdown under the original qualified source, with
+source checks before/after rendering. Qualified state replacement refreshes the
+snapshot; native result/kernel/session/worktree checks still qualify its use.
+Source drift alone no longer records a failure, marks history uncertain or holds
+the turn. Candidate observation hashes the original safe path inventory without
+parsing candidate instructions; missing identity produces the retained notice.
+
+`node --test --test-name-pattern='authorized source edits' tests/pi-extension.test.mjs`
+passed. For ordinary and steering adoption paths, the registered native tool
+established a synthetic governed frame, edited reminder/notice source, performed
+further work, edited instruction YAML to incomplete syntax and temporarily
+removed candidate reminder source. Repeated context requests retained original
+frame/guidance with unchanged action/receipt/failure counts and no confirmation
+or owner continuation. Restored source and later C were freshly qualified at
+adoption without rebinding old state. This fixture proves mechanical context
+and tool sequencing, not authentic approval or model authorship judgment.
+
+Focused runtime checks passed for exact/modified native results, validated mode
+replacement, stale submission and compaction (5 cases). The source-owned
+reminder case passed after moving its expected original-source snapshot before
+the disposable edit. The initial assertion had mistakenly compared the retained
+text against the edited candidate; correcting that test method preserved its
+ownership proof. No production safeguard was weakened for it.
+
+Minimum reconciliation: retain two bounded rendered variants inside the existing
+binding rather than a copied runtime or template/permission registry. Conditional
+procedure wording is source-owned; the adapter handles observations/timing.
+Initial/fresh qualification still reports its distinct failure code through the
+existing bounded recovery guidance, without the obsolete next-owner-only stop.
+
+## Corrected Execute — task 6.4 safeguards
+
+The full affected runtime/Pi suites passed: 117 tests, 0 failures/skips. Native
+session/worktree, ordered occurrences/batches, receipt/kernel/state-result,
+compaction, new mode, stale semantic submission and unrelated failure controls
+remain. Source drift after an already-qualified delivery now retains conditional
+guidance, while actual missing/modified native state evidence still fails.
+The Pi fixture proves both ordinary/steering adoption and stale-preparation
+replacement after C arrives, with old state excluded at adoption. No new
+semantic submission was admitted solely by a candidate-source notice.
+
+## Corrected Execute — task 6.5 documentation
+
+Replaced the canonical operator guide's blanket stop with the D3 procedure and
+updated its within-turn summary. The notice is owned by the existing declared
+reminder Markdown; the renderer has one optional candidate-notice variant and
+the adapter retains bounded rendered text. Family README/runtime overview still
+delegate accurately, so remain unchanged. Updated the existing testing-guide
+paragraph for native edit→continued work, candidate files, adoption and limits;
+no file/tier inventory duplication or new guide.
+
+Walked the guide from initial qualification through real native edit evidence,
+continued work, candidate reminder changes, incomplete/missing candidate files,
+unexpected edits and both fresh-adoption paths against code and fixture results.
+No source-adoption or reload guarantee was invented. Generator/regenerator check,
+documentation checks (2 tests) and source-owned reminder proof pass.
+
+Same-context rewrite inventory: canonical candidate notice for the agent;
+operator continuation/recovery passages; testing note for maintainers; correction
+evidence and handoff for reviewers/owner. The notice lead now states the observed
+change/unknown identity directly; the guide leads with continued authorized work
+and puts qualification steps before adoption details. Testing/evidence text
+retains exact fixture scope and limits after comparison with shorter candidates.
+All four durable targets and the final handoff were reconciled; required source
+identifiers, restrictions, negative controls and authority boundaries remain.
+
+## Corrected Execute — task 6.6 final proof
+
+- Full `node --test tests/agent-action-runtime.test.mjs tests/pi-extension.test.mjs`: 117 passed, 0 failed/skipped.
+- After the faithful notice wording rewrite, final full Pi suite: 12 passed; focused source-owned reminder test: 1 passed. Runtime code and unrelated test assumptions were unchanged, so the prior full runtime result remains applicable.
+- Exact OpenSpec 1.14.1 strict validation, catalog generator `--check` and `git diff --check`: passed. Documentation checks passed (2 tests).
+
+Automated Evidence 1 remains supported: unchanged reset schemas, full/short
+identities, reason clearing and historical-null regression. Corrected Automated
+Evidence 2 is supported within native fixture conditions: actual source edit
+followed by work/context without another owner message, retained original
+frame/notice, incomplete/missing candidates and both adoption paths. Automated
+Evidence 3 covers current documentation/source ownership, generation and suites.
+Historical stop assertions are superseded, not reused as continuity proof.
+This does not prove model compliance, exclusive authorship, hot reload or provider
+acceptance. Human Acceptance 1 remains pending after corrected Change Review.
+
+### Final source-adoption regression and complete rerun
+
+Final diff inspection exposed the required explicit-adoption edge: a successful
+fresh confirmation under B must retire an A-source reminder, rather than show
+that old frame after a new result says no state. Added the small result-handling
+guard and a native regression. Focused manual recovery/state replacement/source
+ownership/adoption checks passed (5 tests). This completes D3's existing explicit
+fresh-confirmation boundary without changing plan meaning.
+
+Final `node --test tests/agent-action-runtime.test.mjs tests/pi-extension.test.mjs`
+passed **118 tests, 0 failures/skips**. This replaces earlier suite totals for
+the final code basis. Catalog freshness, strict OpenSpec validation, operator
+links and whitespace checks pass. All corrected proof labels remain limited to
+the specified native fixtures; no live-model or reload outcome is inferred.
+
+## Corrected Execute checkpoint and Review packet
+
+Immutable origin `8cff3d592628df43964ce99004a846efcca676b9`; preserved original
+stable-plan/delivery/feedback lineage through `2b5cdc45`; corrected stable plan
+`e60cf005fbe28e853b3e615c1437d2a7782f86c3`. Last independently reviewed old
+delivery/result lineage is `4f7e980a` → `dea20630` → `3225fde7` and covered the
+superseded mandatory stop. Current delivery completes group 6; the corrected
+continuation, snapshot and adoption implementation requires current Review.
+
+Exact paths: extension, existing Governance renderer, declared reminder
+Markdown, runtime/Pi suites, canonical operator guide, testing guide, generated
+HTML identity values, tasks/evidence and qualified incoming findings. Direct
+effects: source drift no longer interrupts qualified authorized self-edits;
+original instructions remain governing, source-owned notice requires agent
+qualification, candidate parse/missing failures do not replace the snapshot,
+and fresh adoption retires old context. Native/new-submission guards remain.
+No schema, dependency, roadmap, public CLI, installation or external effect.
+
+Old stop behavior/proof is superseded. Reset reporting and native negative
+controls are retained with their recorded assumptions; current full-suite and
+native-edit fixture proof covers the changed surfaces. Earlier archive rehearsal
+reported only generated-HTML integration conflict, still a Completion concern.
+Human Acceptance remains pending; no acceptance or publication is inferred.
+
+Checkpoint selection: no working commit exists for this corrected Execute run.
+Create one local `execute: continue authorized Governance source edits`
+successor of `e60cf005`, preserving all relied-upon commits. Include only the
+exact approved paths above and unchanged Review-owned stable-plan transfer.
+No unrelated dirt. Pass the resulting exact commit/tree and this packet
+automatically to originating Change Review Preflight; Execute does not choose
+the next review mode or reviewer.
+
+## Corrected delivery review admission
+
+Fresh Change Review Preflight confirms complete delivered scope and 17/17 tasks.
+It classifies the changed continuation/snapshot/adoption contract effectively
+new against old reviewed delivery `3225fde7`; automatic isolated Stage 1 needs
+an owner-selected reviewer for this delivered target. The corrected Plan Review
+selection is not silently inherited. No corrected delivery Stage 1 or Human
+Acceptance is claimed yet. Preflight record content is eligible for a safe
+amendment before meaningful reliance on the provisional Execute identity.
