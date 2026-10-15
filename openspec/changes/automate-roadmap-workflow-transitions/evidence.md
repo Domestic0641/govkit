@@ -467,3 +467,52 @@ decisions. Detailed safe run steps remain in the task 4.2 evidence; recreate
 sandboxes from the final kit. No new agent, live roadmap write, source publication
 or completion was run. Ledger: 9/9 complete, remaining tasks none, blocked
 implementation tasks none. Review pauses only for the required live acceptance.
+
+## Human Acceptance preparation — owner approved both items
+
+Owner direction: “ok proceed with both.” following the HA1/HA2 explanation.
+This authorizes the named acceptance activities, not inferred acceptance or
+bypassing their session, review, publication and owner-decision gates.
+
+Fresh HA2 setups from reviewed kit `33043455`:
+
+- ordinary: `/tmp/osgk-roadmap-ha2.s4EdKejZ/change`, change `ha2-ordinary`,
+  checkpoint `af15de4c40f864d82ad9f3d6a30f84d785bc5548`.
+- diverged-elsewhere: `/tmp/osgk-roadmap-ha2.0LJIYA6x/change`, change
+  `ha2-diverged-elsewhere`, checkpoint `4521b8d84571706ea1047971f74a4406b39ef48b`.
+- diverged-status: `/tmp/osgk-roadmap-ha2.hg8NP5Te/change`, change
+  `ha2-diverged-status`, checkpoint `22a479343fd63fe1dfe199fe2397c8fd1314168e`.
+- wrapped: `/tmp/osgk-roadmap-ha2.eKT7D4RP/change`, change `ha2-wrapped`,
+  checkpoint `ac37b4d67e2ffae7469e4358b5b0b92552945a3b`.
+- final: `/tmp/osgk-roadmap-ha2.dvOXPp1V/change`, change `ha2-final`,
+  checkpoint `1b05713fd96e4755160cfb61f8617ab936697370`.
+
+Each setup completed its clean-state/local-origin assertions and Apply reported
+1/1 all_done. Ordinary also passed fresh exact OpenSpec 1.14.1 preflight with
+healthy Doctor and exact canonical non-primary Git placement. No live Change
+Complete scenario, fixture acceptance, real roadmap edit or publication ran.
+These are setup facts, not acceptance observations. Preserve the sandboxes until
+their live observations are retained, then remove only those exact directories.
+
+HA1 can use the approved work-session launch route in the existing change
+workspace, after owner approval of its exact task and a model/reasoning pair.
+The earlier Opus choice was for isolated review and is not reusable as a work
+launch selection. A task should request the two named roadmap collections'
+Ready/Active-to-Proposed normalization, preserve Done and other strategy, and
+retain normal strategy confirmation/review/publication approvals.
+
+HA2 has no supported automatic launch into these unregistered temporary native
+worktrees: session-handoff derives the existing source change workspace, and
+Paseo-bound command-cwd does not qualify sandbox change mutation. Return an
+owner-started native handoff instead; never direct-launch another agent or
+invent a sandbox Paseo workspace. The fresh native receiver must qualify its
+own Governance, Git/runtime and scope, review the marker fixture, obtain genuine
+owner acceptance before Change Complete and obey local-origin publication and
+pending strategy-confirmation limits. The owner can preserve results back here
+for the parent HA2 decision. No Windows action is needed.
+
+Same-context rewrite: compared the preparation report, HA1 task and HA2 native
+handoff for the owner deciding session startup. Explain the supported route and
+missing model plainly; retain exact sandbox/checkpoint, acceptance and publication
+limits. No hidden launch, acceptance inference or new scope. All targets
+reconciled. Preserve relied-on `33043455` with one `execute:` evidence successor.
