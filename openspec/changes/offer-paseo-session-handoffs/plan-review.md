@@ -229,3 +229,7 @@ Bounded, context-integrated. ADDED *A returned review result names its intake*. 
 ## HA-P11 return
 
 Bounded, context-integrated. Two ADDED `governed-work` requirements. The exception to "no free text" is narrow: owner-written or owner-approved task text, verbatim, marked as such, for the same change and workspace. It never changes the lifecycle stage. The lifecycle packet is unchanged. Task 4.10. Verdict: **Stable**.
+
+## HA-P14/HA-P15 return
+
+Bounded, context-integrated, from Change Update `201d7c17` (base `7507bb9b`). HA-P14: MODIFIED *The producing initiation session terminates before scaffold* now first runs the existing `--verify-session` on the current session and continues on `ready-for-scaffold`; three scenarios cover same-session continuation, wrong/ambiguous placement and command-only cwd. The helper already compares canonical `PASEO_AGENT_CWD`, which Paseo sets at session start, so a command cwd cannot pass; no new helper mode is needed. The destination, scaffold-once, launch and manual-fallback scenarios are unchanged and now apply only when the self-check fails. Task 4.14 and Human Acceptance 5 added. HA-P15: *Review and launch start from one derived command* moved unchanged to ADDED; four over-long requirements shortened by moving detail into scenarios with no meaning change. Strict validation and the archive rehearsal against `origin/main` pass. Verdict: **Stable**; hand off to Change Execute (task 4.14), then back to Change Review.
