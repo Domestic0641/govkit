@@ -65,9 +65,10 @@ export async function rehearse(repo, change, targetRef, roadmapFile = null) {
           throw new Error('The selected roadmap file and its parents must be regular, non-symlink entries.');
         }
       }
-      const tracked = checked(repo, ['ls-tree', 'HEAD', '--', roadmapFile]);
+      const atHead = checked(repo, ['ls-tree', 'HEAD', '--', roadmapFile]);
+      const tracked = atHead || checked(repo, ['ls-tree', targetRef, '--', roadmapFile]);
       const match = /^(100644|100755) blob [a-f0-9]+\t/.exec(tracked);
-      if (!match) throw new Error('The selected roadmap must be a tracked regular file at HEAD.');
+      if (!match) throw new Error('The selected roadmap must be regular at HEAD, or at T when absent at HEAD.');
       roadmapMode = match[1];
     }
     temp = await mkdtemp(join(tmpdir(), 'osgk-archive-rehearsal-'));
@@ -118,7 +119,7 @@ export async function rehearse(repo, change, targetRef, roadmapFile = null) {
     }
     if (roadmapFile !== null) {
       const hash = checked(repo, ['hash-object', '-w', `--path=${roadmapFile}`, join(repo, roadmapFile)], env);
-      checked(repo, ['update-index', '--cacheinfo', `${roadmapMode},${hash},${roadmapFile}`], env);
+      checked(repo, ['update-index', '--add', '--cacheinfo', `${roadmapMode},${hash},${roadmapFile}`], env);
     }
     const tree = checked(repo, ['write-tree'], env);
     const commit = checked(repo, ['commit-tree', tree, '-p', 'HEAD', '-m', 'Temporary archive rehearsal'], env);
@@ -134,7 +135,8 @@ const help = `Usage: node .openspec-kit/bin/openspec-archive-rehearsal.mjs --cha
 Rehearse the pinned archive in a temporary copy; validate the specs strictly, then check
 spec whitespace and merging with T.
 --roadmap-file includes only that prepared working file in the temporary merge tree.
-It must be a tracked regular roadmap file, without symlink parents. The option
+It must be regular and tracked at HEAD, or at T if absent at HEAD, without
+symlink file or parents. A nonregular HEAD entry is rejected. The option
 neither authorizes its edit nor includes other dirty files. Without it, only the
 existing HEAD/spec archive tree is rehearsed.
 The real repository is unchanged; temporary files are removed. No result file is written.

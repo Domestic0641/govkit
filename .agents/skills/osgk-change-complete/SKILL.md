@@ -178,6 +178,10 @@ with these exact values:
      If the collection or item is missing, the heading is ambiguous, or the item
      lacks exactly one Status list item, write nothing and retain material
      Roadmap Develop input for step 8.
+   - Before writing, preserve the exact preparation-entry file bytes or its
+     absence. Do not overwrite unrelated dirt. Record the item, **T**, edit unit,
+     intended archive link and preserved entry state in evidence. This includes
+     a roadmap present only at **T**, whose prepared file is new on this branch.
    - The edit unit is the whole `- **Status:**` list item: its marker line and
      following indented continuation lines, ending before the next list item,
      heading or blank line. Replace it with one line:
@@ -185,8 +189,6 @@ with these exact values:
      Write **T**'s file with only that replacement into the completion tree;
      never carry older branch strategy or revert other text added at **T**.
      If the entry already says Done for this change, record a no-op.
-   - Retain the branch's original file for the conflict fallback below and
-     record the item, **T**, edit unit and intended archive link in evidence.
 
    Before the real archive, run the practice archive:
    `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change <name> --target-ref <T> --json`
@@ -200,9 +202,14 @@ with these exact values:
    `git merge-tree` against **T**. Its temporary copy,
    index and Git objects stay outside the repository and are removed afterward.
    Record the exact result in the active `evidence.md`. Proceed only on `passed`.
+   On every non-passing rehearsal result, first restore the prepared roadmap
+   file's exact entry-state bytes; if it was absent, remove only the file this
+   preparation created. Leave unrelated dirt unchanged. Record the failure and
+   restoration result. If restoration fails or its outcome is uncertain, stop
+   with the actual residual state; do not claim evidence-only state or retry.
    If `merge-conflict` names only the roadmap file carrying the prepared status
-   edit, restore that file's branch version and rerun the practice archive
-   without `--roadmap-file`.
+   edit and restoration succeeded, rerun the practice archive without
+   `--roadmap-file`.
    Record the conflict as material Roadmap Develop input for step 8. This
    fallback does not restart Execute or Review; only a passing rerun permits
    archive. All other results follow the rules below.

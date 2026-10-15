@@ -215,3 +215,54 @@ test('roadmap input rejects missing, untracked, outside, duplicate and symlink s
   await symlink(join(root, 'roadmaps/strategy'), join(root, 'roadmaps/linked'));
   assert.equal((await rehearse(root, 'canary-change', 'target', 'roadmaps/linked/roadmap.md')).status, 'setup-failed');
 });
+
+
+test('roadmap tracked only at T reaches add/add merge evaluation without touching the real repository', async t => {
+  const root = await roadmapFixture(t);
+  git(root, ['rm', roadmapPath]);
+  git(root, ['commit', '-qm', 'Branch has no roadmap']);
+  const base = git(root, ['rev-parse', 'HEAD']);
+  git(root, ['checkout', '-qb', 'target']);
+  await mkdir(join(root, 'roadmaps/strategy'), { recursive: true });
+  await writeFile(join(root, roadmapPath), roadmap);
+  git(root, ['add', roadmapPath]);
+  git(root, ['commit', '-qm', 'Target introduces roadmap']);
+  git(root, ['checkout', '--detach', base]);
+  await mkdir(join(root, 'roadmaps/strategy'), { recursive: true });
+  await writeFile(join(root, roadmapPath), roadmap.replace('Proposed', 'Done'));
+  const before = await roadmapSnapshot(root);
+  const result = await rehearse(root, 'canary-change', 'target', roadmapPath);
+  assert.equal(result.status, 'merge-conflict', JSON.stringify(result));
+  assert.deepEqual(result.paths, [roadmapPath]);
+  const publicResult = cli(root, ['--roadmap-file', roadmapPath]);
+  assert.equal(publicResult.code, 1);
+  assert.equal(publicResult.output.status, 'merge-conflict');
+  assert.deepEqual(publicResult.output.paths, [roadmapPath]);
+  assert.deepEqual(await roadmapSnapshot(root), before);
+  // Model the completion workflow's absence restoration, not a helper side effect.
+  await rm(join(root, roadmapPath));
+  const restored = await roadmapSnapshot(root);
+  const retry = await rehearse(root, 'canary-change', 'target');
+  assert.equal(retry.status, 'passed', JSON.stringify(retry));
+  assert.deepEqual(await roadmapSnapshot(root), restored);
+});
+
+test('nonregular HEAD source cannot fall through to regular T, and nonregular T is rejected', async t => {
+  const root = await roadmapFixture(t);
+  // A committed symlink-mode entry can be modeled without host symlink privileges.
+  const hash = git(root, ['rev-parse', `HEAD:${roadmapPath}`]);
+  git(root, ['branch', 'target']);
+  git(root, ['update-index', '--cacheinfo', `120000,${hash},${roadmapPath}`]);
+  git(root, ['commit', '-qm', 'Nonregular HEAD entry']);
+  const before = await roadmapSnapshot(root);
+  const rejected = await rehearse(root, 'canary-change', 'target', roadmapPath);
+  assert.equal(rejected.status, 'setup-failed');
+  assert.deepEqual(await roadmapSnapshot(root), before);
+  git(root, ['branch', 'nonregular-target']);
+  git(root, ['rm', '--cached', roadmapPath]);
+  git(root, ['commit', '-qm', 'No HEAD source']);
+  const absent = await roadmapSnapshot(root);
+  const targetRejected = await rehearse(root, 'canary-change', 'nonregular-target', roadmapPath);
+  assert.equal(targetRejected.status, 'setup-failed');
+  assert.deepEqual(await roadmapSnapshot(root), absent);
+});

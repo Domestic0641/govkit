@@ -406,3 +406,53 @@ No new helper, acceptance waiver or roadmap effect. All targets reconciled.
 Checkpoint selection: `f8b97f09` is owner-relied-on. Preserve it and create one
 `update:` successor with only the three planning files and these two records.
 No implementation edit occurs during Update.
+
+## Review Findings 1/2 — bounded Plan Review return
+
+Automatic Update handoff at clean `ad176c849d6fd44fc760018d639dd36838302756`,
+with trusted predecessor `f8b97f09`. Exact-version preflight, actual-session
+placement, Status and Apply contracts passed; planning remains complete, 7/9
+tasks complete with 2.4/4.1 open. All schema artifact paths remain unchanged;
+exactly one Documentation Plan and Evidence and Acceptance Plan remain, with
+Automated Evidence 1/2 and Human Acceptance 1/2. Strict validation passed.
+Practice archive against published default `2aea82e9` passed, paths empty and
+detail null. No new delta bytes; prior complete counterpart/scenario comparison
+remains applicable because the corrections realize existing T-based completion
+and failure stops without changing a delta requirement/scenario.
+
+Coverage bounded; Focused rigor; context-integrated Stage 1. Known scope is
+proposal/design/task realization and two records. Risks are stopped-operation
+residue and an inconsistent T-vs-HEAD input boundary. Both are directly addressed
+by exact restoration precedence and a narrow source fallback, rather than new
+state management. The change is local/reversible; no live archive/publication
+or ownership platform is introduced. Uncertainty is deferred only to actual
+implementation tests and already-required live acceptance. No new reviewer.
+
+Stage 1 compared all revised passages with the reviewer findings, Stage 2
+packet, existing helper/skill and fixture. Restoration occurs on every non-pass
+before stop/fallback, preserves entry-state absence and unrelated dirt, and
+retains uncertainty as a stop. HEAD source takes precedence; T is consulted
+only on absence, not as an escape from a nonregular HEAD entry. Addition affects
+only the quarantined index. The fixture obligation permits the actual add/add
+conflict rather than claiming a clean merge. Task 2.4 and reopened 4.1 own the
+necessary implementation/proof. CLI help is the option owner and the completion
+skill retains only local use/recovery information. No evidence/acceptance
+waiver or extra user burden is introduced. No new material plan defect found.
+
+Stage 2: the corrected plan is **stable**. This resolves the planning portion
+of Review Findings 1/2; their delivery dispositions remain open until Execute
+and bounded originating Change Review. Owner explicitly approved that full
+sequence, so execution continues without another permission question.
+Automated Evidence 1 remains reusable; Automated Evidence 2 must add T-only
+admission/conflict snapshots and recovery-procedure inspection, without claiming
+live recovery proof. Human Acceptance 1/2 remain pending and unchanged.
+
+Same-context rewrite: compared the plan-review result and next-step explanation
+with the approved packet. Distinguish stable plan from unresolved delivery
+findings, state the limited evidence reuse and retain failure/permission limits.
+No unresolved meaning change. Preserve reviewed plan checkpoint `ad176c84`;
+carry these qualified Review-owned records into the same-context Execute
+checkpoint under Operations. Content provenance is this bounded Plan Review;
+mutation destination is the existing helper/test/skill plus tasks/evidence.
+All dirt is these two records; no recipient needs an intermediate SHA. Combined
+checkpoint will use `execute:` and preserve the reviewed plan ancestor.

@@ -363,3 +363,90 @@ Update revised only proposal/design/tasks plus findings/evidence. New task 2.4
 and reopened 4.1 await stable review then execution. No live acceptance, actual
 completion, publication or implementation mutation occurred in this Update.
 The exact receipt, preserved claims and rewrite reconciliation are in findings.
+
+## Review Findings 1/2 — stable corrected plan
+
+Bounded automatic Plan Review of `ad176c84` is stable; exact factors and source
+comparison are in findings. Strict validation and practice archive passed.
+Owner-approved full route permits execution of 2.4 and reopened 4.1, followed by
+bounded originating Change Review. Incoming review records are only this result
+and the corresponding findings section; no independent acceptance is implied.
+
+## Task 2.4 — Review Findings 1/2 remediation
+
+Implemented the stable correction at `ad176c84`. Completion step 5 now captures
+exact preparation-entry bytes/absence before writing, preserves unrelated dirt,
+and restores that state on every failed rehearsal before fallback/stop. Failed
+or uncertain restoration remains an explicit residual-state stop. This is a
+procedure change; no automated cleanup service or live completion was run.
+
+The helper now selects a regular source at HEAD, or at qualified T only when
+absent at HEAD, and adds only the selected path in its quarantined index. A
+nonregular HEAD entry cannot use a regular T as a bypass. Help states that
+precedence; path and working-file/parent symlink checks remain unchanged.
+
+Automated Evidence 2: `node --test tests/openspec-archive-rehearsal.test.mjs`
+— 11 passed, zero failed. New T-only case exercises function and CLI: a normal
+roadmap add/add merge conflict is reported, not setup-failed. Snapshot checks
+preserve real refs/index/object entries/specs/roadmap and unrelated bytes. The
+fixture explicitly removes its newly prepared file to model absence restoration,
+then no-option rehearsal passes with the real state unchanged. This models the
+mechanics; it does not prove that a live agent performs restoration correctly.
+A second small case uses Git index modes (no host symlink privilege) to reject
+nonregular HEAD and T source entries. All nine earlier tests still pass.
+
+Recovery-procedure inspection compared each listed failure status, capture-before-
+write ordering, restoration uncertainty stop, roadmap-only rerun and other
+failure stops with the approved Stage 2 packet. Every non-pass first restores;
+none gains a new retry/waiver. No broader helper or cleanup effect was added.
+
+Same-context rewrite: compared Change Complete's preparation/failure passages
+and helper help with D3 for completion agents. Moved state preservation before
+the write instruction, kept restoration before failure routing, and stated
+HEAD/T precedence in help. Commands, identifiers, isolation and stops retained;
+no unresolved meaning change. Minimum sufficiency is the existing isolated
+helper plus one source fallback, index addition and two focused fixture cases.
+`node --check` and `git diff --check` passed. Findings await bounded independent
+review disposition; Human Acceptance remains pending.
+
+## Task 4.1 — post-remediation verification
+
+Automated Evidence 2 rerun: 11/11 rehearsal tests, 64/64 fast tests and 2/2
+Documentation-target review tests passed. Strict OpenSpec 1.14.1 validation and
+practice archive against pinned published default
+`2aea82e934c31f2596abed65ebf1dead15e566cb` passed; rehearsal paths empty, detail
+null. `git diff --check` passed. Contract search again dispositioned all 58 hits;
+157 local Markdown destinations resolved. Whole-target diff still has no
+`roadmaps/**`, accepted-spec or generated upstream-skill change.
+
+Prior placement/setup evidence is reused only for unchanged source/claims;
+old copied setup repositories must not serve as live tests of the corrected kit.
+Owner should run the unchanged setup script afresh for Human Acceptance 2.
+No live acceptance, completion, archive or publication was performed here.
+
+Same-context rewrite: compared the updated search/evidence and correction
+handoff with actual output and the approved packet. Separate mechanical source
+fallback evidence from live restoration, keep uncertainty and owner acceptance
+pending, and preserve exact technical commands/labels. All targets reconciled.
+
+## Remediation → originating Change Review packet
+
+Run base `ad176c849d6fd44fc760018d639dd36838302756` is the corrected reviewed
+plan. Reviewed delivery `123d232f` and review record `f8b97f09` remain preserved.
+Tasks 2.4 and reopened 4.1 are complete; refreshed Apply reports 9/9. Incoming
+Plan Review record content is the bounded correction result above and in
+findings; provenance is the owner-approved same-context correction sequence.
+
+Changed delivery surfaces: completion skill preparation/recovery, existing
+helper source-precedence/index addition/help, and its existing test suite.
+Changed records: tasks, findings, evidence and contract-search. Direct effects
+are restoration instructions on every failed rehearsal and T-only selected-file
+admission into quarantine. Preserve all other placement/vocabulary/isolation,
+archive/spec validation and non-roadmap failure handling. New proof supersedes
+HEAD-only admission sufficiency, not other valid earlier checks. No new helper,
+external effect, strategy change, acceptance waiver or consequential uncertainty.
+
+Create one `execute:` remediation successor preserving reviewed ancestors, then
+continue directly into the originating Change Review. The reviewer workflow
+will qualify actual bounded coverage, assess both findings and review the whole
+combined effect before acceptance readiness.
