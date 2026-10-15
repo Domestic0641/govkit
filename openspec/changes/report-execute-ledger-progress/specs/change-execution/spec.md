@@ -1,9 +1,10 @@
 ## ADDED Requirements
 
 ### Requirement: Execution narrates task progress in plain language
-Execution SHALL follow each task-start, task-completion and pause, reassessment
-or blocked status line with at least one plain sentence describing the actual
-work: what it will do and why, what it completed, or what is blocked and why.
+Execution SHALL explain each task start (what and why) and each pause,
+reassessment or blocked status (what is blocked and why) in at least one plain
+sentence below its status line. It SHALL explain a completion only after long
+or complex work or when issues arose, omitting that explanation for routine tasks.
 It SHALL give additional regular, timely updates where needed, especially
 during long runs or complex work. Narration SHALL NOT replace or change the
 status line.
@@ -12,9 +13,13 @@ status line.
 - **WHEN** execution begins a task
 - **THEN** its start line is followed by at least one plain sentence saying what it will work on and why
 
-#### Scenario: A task completes
-- **WHEN** execution posts a task's completion line
-- **THEN** at least one plain sentence directly below it says what was completed
+#### Scenario: Routine work completes
+- **WHEN** a routine task completes without long or complex work or issues
+- **THEN** execution posts its completion status line without an extra completion explanation
+
+#### Scenario: Long, complex or problematic work completes
+- **WHEN** a task completes after long or complex work or issues arose
+- **THEN** its completion status line is followed by a plain explanation of what was completed
 
 #### Scenario: Work is blocked or paused
 - **WHEN** execution pauses, reassesses or reports a blocked task

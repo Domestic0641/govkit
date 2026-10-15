@@ -13,3 +13,8 @@
 ## Workflow follow-up
 
 - Change Review assesses the delivered instruction and validation; the owner runs another separately authorized change end to end with the updated kit for Human Acceptance 1. Assess its actual transcript and record observed coverage, untested triggers and owner acceptance before completion/archive. A prepared handoff alone is not live evidence or acceptance.
+
+## 3. Explain completions only when useful
+
+- [ ] 3.1 Revise Execute skill Procedure step 6 using design.md “Conditional completion narration (Feedback Item 2)”: preserve every completion status line, explain what finished only after long or complex work or when issues arose, and omit routine completion explanations. Preserve start narration, paused/blocked explanations, timely updates, counts, labels, proof ordering, step 9 and all stops. Rewrite the changed instruction and inspect it against the corrected delta; record proof in evidence.md.
+- [ ] 3.2 Refresh Automated Evidence 1 and Human Acceptance 1 in evidence.md for conditional completion narration, identifying the delivered skill revision and superseded unconditional claim. Keep live observation/acceptance pending. Run strict validation, focused links/structure checks and git diff --check; no launch, installation, acceptance, completion or archive.

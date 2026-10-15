@@ -41,3 +41,11 @@ Targets were this review’s Preflight, Stage 1 result, and Stage 2 disposition 
 - **Preserved:** CLI ledger ownership, `evidence.md` proof placement, the immediate Execute-to-Review continuation, and no status file.
 
 **Route:** Change Update → Plan Review → Change Execute → this Change Review.
+
+## Feedback Item 2 — conditional completion explanations
+
+Source: owner feedback after delivery `a89c304e`: routine completion explanations feel repetitive; retain them for long or complex work or when issues arose. The owner approved the exact recommendation: keep every short completion status line, omit the extra sentence for routine tasks, preserve task-start explanations, and run plan/spec correction → review → skill adjustment.
+
+Disposition: **accept / plan correction**. This changes the reviewed narration requirement, not the accepted status-line contract. The smallest complete result replaces only unconditional completion narration; deleting completion lines would lose required counts and task transitions. Start narration, paused/blocked explanations, timely updates, proof ordering, stops and pending live acceptance remain unchanged. No roadmap, runtime, host, installation, publication or other-change effects.
+
+Qualified packet: revise proposal.md, design.md, specs/change-execution/spec.md and tasks.md; preserve completed tasks as historical delivery, add bounded correction work. Incoming Review-owned content is this Feedback Item 2 entry in findings.md, authored in this presiding conversation. Include it unchanged with the planning correction; no conflicting dirt. Evidence must distinguish old unconditional-completion proof from the conditional result. Validate strictly, check local links/structure/whitespace and delta archive applicability; return Update → Plan Review → authorized Execute → originating Change Review. Human Acceptance remains pending. Checkpoint: new `update:` successor to relied-upon `a89c304e`, not amendment.
