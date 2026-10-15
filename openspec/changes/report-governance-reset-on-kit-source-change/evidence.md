@@ -65,3 +65,9 @@ Automated Evidence 1's original multiple-source clearing claim was incomplete; i
 Checkpoint selection: preserve substantively reviewed `4f7e980a8235874986b7553b331a55fab50ebe35`. Create one linked `execute: resolve source-reset review finding` successor with runtime projection, its regression, generated source identities, correction evidence and the exact incoming Review record. No unrelated dirt or external effect. All original tasks remain complete; return automatically to bounded Change Review.
 
 Same-context rewrite inventory: correction assessment/findings for the presiding reviewer; correction evidence for future reviewers; final acceptance explanation for the owner. A shorter candidate led with the incorrect repeated-reset behavior and its correction, then proof and the remaining acceptance decision. Exact diagnostics, model/session/checkpoint values, test results, safeguards and limits were retained for traceability. No protected meaning or unresolved wording changed.
+
+## Stable Change Review return
+
+Bounded presiding review of correction `dea206306e091787cda8ff571b809e133dc38be3` resolves Finding 1; see `findings.md` for the full disposition, Verify composition, additive-delta applicability and acceptance readiness. Exact-version diagnostics, CLI progress (11/11), strict validation, generator freshness and whitespace checks pass. Runtime proof is 105 passing tests; unchanged Pi evidence is 12 passing tests. No additional model/session/reviewer effect occurred. Human Acceptance 1 is pending.
+
+Both reviewed implementation checkpoints are preserved. Final local review-record successor contains only findings/evidence and retains the correction's `execute:` prefix/message. Nothing has been pushed, archived, integrated or accepted on the owner's behalf.
