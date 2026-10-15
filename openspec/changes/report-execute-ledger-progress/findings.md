@@ -26,7 +26,7 @@ Targets were this review’s Preflight, Stage 1 result, and Stage 2 disposition 
 
 ### Feedback Item 1 — owner-readable task narration
 
-**Source:** Owner feedback after observing Change Execute session `01a14096-4c8c-72e9-b276-2648daf65a11` (change `automate-roadmap-workflow-transitions`, revision `e30b28413c2b9134df74878343ba59deab50d2c1`): the start lines work well, but the owner wants a one-sentence explanation so they can follow the work; later expanded to "at minimum one sentence with task begin and completion... announce what they will be working on at task start/what they completed at task end (or what was blocked)", plus any other regular, timely updates.
+**Source:** Owner feedback after observing Change Execute session `01a14096-4c8c-72e9-b276-2648daf65a11` (change `automate-roadmap-workflow-transitions`, revision `e30b28413c2b9134df74878343ba59deab50d2c1`): the start lines work well, but the owner wants a one-sentence explanation so they can follow the work; later expanded to "at minimum one sentence with task begin and completion... announce what they will be working on at task start/what they completed at task end (or what was blocked)", and then additional regular, timely updates where needed, "especially for long runs or complex work".
 
 **Verified claim:** The session posted a correct start line for tasks 1.1–4.1 with labels, titles, and Apply counts, but no plain explanation. The stable plan restores only the existing line contract under `skip_specs: true`, so the explanation is a new requirement, not a delivery defect.
 
@@ -34,7 +34,7 @@ Targets were this review’s Preflight, Stage 1 result, and Stage 2 disposition 
 
 **Correction for Change Update:**
 
-- **Requirement:** add scenarios to `change-execution` "Execution reports progress from the tracked ledger". Each task-start line is followed by at least one plain sentence saying what the agent will work on and why. Each completion line is followed by at least one sentence saying what was completed. A blocked or paused report says what is blocked and why. Explanations come from the task, plan, and actual work, not invention. The agent also gives other regular, timely updates where useful during longer work. `skip_specs` no longer applies.
+- **Requirement:** add scenarios to `change-execution` "Execution reports progress from the tracked ledger". Each task-start line is followed by at least one plain sentence saying what the agent will work on and why. Each completion line is followed by at least one sentence saying what was completed. A blocked or paused report says what is blocked and why. Explanations come from the task, plan, and actual work, not invention. Beyond that minimum, the agent gives additional regular, timely updates where needed, especially during long runs or complex work. `skip_specs` no longer applies.
 - **Design:** revise the reporting decision to add the narration sentences and timely updates; keep the line format, labels, Apply counts, individual completion lines, and the pause, blocker, stop, and control-return rules unchanged.
 - **Tasks:** one Execute task revising step 6 of `.agents/skills/osgk-change-execute/SKILL.md`, plus refreshed delivery evidence.
 - **Evidence and acceptance:** Human Acceptance 1 needs a real run showing the start, completion, and blocked narration. Session `01a14096…` is supporting evidence for the existing line contract only.
