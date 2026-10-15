@@ -823,3 +823,7 @@ Owner: "approve". `c302dd22` was merged into `change/restore-governance-reminder
 ## 4.11 Always-on launch reference
 
 Owner approved ("approve that change. then merge into the worktree"). Added the launch rule line to the managed AGENTS block (template and this repository copy) and regenerated the governance action catalog. Full suite: 315 tests, 313 pass, 0 fail, 2 skipped. Strict validation passes.
+
+## Live work-transition test
+
+Owner reported the work launch from a fresh restore-worktree session "worked", using a prompt that did not name the helper (tests the always-on AGENTS.md line, 4.11).
