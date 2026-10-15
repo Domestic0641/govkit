@@ -89,7 +89,11 @@ For D3, extend the existing practice-archive helper as specified in design D3
 and run `node --test tests/openspec-archive-rehearsal.test.mjs`. A focused
 fixture must prove that the selected uncommitted roadmap Status edit affects
 the merge result, reports a roadmap conflict when T changed that entry, and
-leaves unrelated working-tree files excluded. Check the no-option route and
+leaves unrelated working-tree files excluded. Also exercise a roadmap absent at branch HEAD but tracked at T: selection must
+reach normal merge evaluation, including any roadmap add/add conflict, rather
+than fail setup. Inspect the completion procedure's restoration of exact
+preparation-entry bytes or absence before every failure stop/fallback; do not
+claim live restoration from prose inspection. Check the no-option route and
 invalid path refusal, and preserve real refs, index, working files and objects.
 This adds mechanical evidence, not a substitute for either live acceptance.
 

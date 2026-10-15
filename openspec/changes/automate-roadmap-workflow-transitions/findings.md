@@ -372,3 +372,37 @@ Checkpoint action: substantive Stage 1 reviewed `123d232f`; preserve it. Create
 one terminal `execute:` review-record successor with only findings/evidence,
 linked to that frozen delivery. No plan, task, implementation, acceptance or
 publication mutation occurs in this Stage 2 batch.
+
+## Review Findings 1/2 — approved Update receipt
+
+Owner replied “approve.” to the two concrete corrections and the complete
+Update → Plan Review → Execute → originating Change Review sequence. Both
+accepted plan-correction dispositions are now authorized for that bounded batch.
+Change Update receives the Stage 2 packet above unchanged; proposal/design/tasks
+and these qualified review/evidence records are the planning write set. No
+unrelated dirt or overlapping ownership was found at `f8b97f09`.
+
+Preserved: D1/D2/D4/D5, D3's Done edit unit/T-based source and real conflict
+fallback, helper isolation, original archive/spec and non-roadmap failure stops,
+all accepted delta requirements/scenarios, both live Human Acceptance obligations
+and genuine owner acceptance. `skip_specs` remains unset/false. The correction
+clarifies failure recovery and implements the already-approved T-based behavior;
+no delta byte change is required. Owner approves automatic execution only after
+stable Plan Review, then a bounded return to this Change Review.
+
+Update edits: D3 now preserves preparation-entry bytes/absence and restores it
+on every non-pass, with truthful residual-state stop; the narrow helper admits
+HEAD regular source or T regular source only when absent at HEAD. Proposal
+Automated Evidence 2 and Documentation Plan cover the T-only test and procedural
+comparison. New 2.4 carries exact realization; 4.1 is reopened for affected proof.
+Previous eight checked tasks become seven checked with two remaining (9 total);
+previous proof remains historical, not fabricated success for new work.
+
+Same-context rewrite: compared all changed planning passages with the approved
+Stage 2 packet. Put restoration before fallback/stop, keep source precedence
+explicit, and distinguish normal merge evaluation from a guaranteed merge.
+No new helper, acceptance waiver or roadmap effect. All targets reconciled.
+
+Checkpoint selection: `f8b97f09` is owner-relied-on. Preserve it and create one
+`update:` successor with only the three planning files and these two records.
+No implementation edit occurs during Update.

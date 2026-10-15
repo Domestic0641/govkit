@@ -355,3 +355,11 @@ approval for Update → Plan Review → Execute → originating Change Review.
 No acceptance readiness: Human Acceptance 1/2 remain pending; no completion,
 publication, new reviewer or remediation execution was performed. CLI delivery
 ledger remains 8/8, but passing tests do not cover these two untested cases.
+
+## Review Findings 1/2 — plan correction
+
+Owner approved the bounded two-finding correction and full return sequence.
+Update revised only proposal/design/tasks plus findings/evidence. New task 2.4
+and reopened 4.1 await stable review then execution. No live acceptance, actual
+completion, publication or implementation mutation occurred in this Update.
+The exact receipt, preserved claims and rewrite reconciliation are in findings.
