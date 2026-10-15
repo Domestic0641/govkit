@@ -212,13 +212,7 @@ SHALL create and verify that boundary locally before publication.
 - **WHEN** read-only inventory finds a missing worktree directory whose administrative record is reported as prunable
 - **THEN** Operations distinguishes it from an active workspace or branch, inspects a prune dry-run, and prunes only under exact cleanup authority
 ### Requirement: Required pull-request rules and unresolved protection evidence constrain the route
-A ruleset `pull_request` rule or classic required-pull-request protection
-SHALL stop the direct-only integration route without a PR fallback. An empty ruleset listing or HTTP 404
-from classic-protection inspection SHALL NOT establish that classic protection
-is absent when the branch is protected. Unavailable, contradictory,
-incomplete, or identity-ambiguous evidence SHALL remain unresolved;
-unavailable classic constraints that could affect merge-commit compatibility
-SHALL stop integration rather than infer permission.
+A ruleset `pull_request` rule or classic required-PR protection SHALL stop integration without a PR fallback. Empty rulesets or HTTP 404 SHALL NOT prove classic protection absent for a protected branch. Unavailable, contradictory, incomplete or identity-ambiguous evidence SHALL remain unresolved. Missing classic constraints affecting merge-commit compatibility SHALL stop integration, not imply permission.
 
 #### Scenario: Effective GitHub rule requires a pull request
 - **WHEN** active rules or classic protection require pull-request integration
