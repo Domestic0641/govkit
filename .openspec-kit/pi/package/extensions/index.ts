@@ -73,12 +73,14 @@ export function registerActionBash(pi: ExtensionAPI) {
   let coveredUsers: string[] = [];
   let awaitingOrdinaryInput = false;
   let retainedBinding: any = null;
+  let sourceChangeStop: any = null;
   const userEntries = (ctx: any) => ctx.sessionManager.getBranch().filter((entry: any) => entry.type === "message" && entry.message?.role === "user");
   pi.on("session_start", (event: any, ctx: any) => {
     coveredUsers = userEntries(ctx).map((entry: any) => entry.id);
     awaitingOrdinaryInput = false;
     retainedBinding = null;
     currentDelivery = null;
+    sourceChangeStop = null;
     // Process startup is neutral: reuse still requires the native history
     // validator. Explicit discontinuities remain fresh.
     forceFresh = !["startup", "resume", "reload"].includes(event.reason ?? "startup");
@@ -90,6 +92,7 @@ export function registerActionBash(pi: ExtensionAPI) {
     awaitingOrdinaryInput = false;
     retainedBinding = null;
     currentDelivery = null;
+    sourceChangeStop = null;
     forceFresh = true;
     historyUncertain = false;
     eventReason = "tree";
@@ -129,12 +132,14 @@ export function registerActionBash(pi: ExtensionAPI) {
     };
   }
   function failureDelivery(code: string, detail: any = null) {
+    if (code === "osgk-context-source-changed") return {failed: true, message: {role: "custom", customType: "osgk.cgf", display: false,
+      content: "The kit source changed during this turn. Do not re-establish Governance now. Stop dependent work and return control; the next owner message will deliver fresh instructions. The source change grants no permission."}};
     return {failed: true, message: {role: "custom", customType: "osgk.cgf", display: false,
       content: `Automatic Governance instructions are unavailable (${code}). Frame-dependent work is paused. Previous determinations and failed delivery grant no current permission. Known native effects may be uncertain. You may inspect the failure and obtain fresh instructions with ./osgk governance.confirm-frame from the repository root if current tools/source qualification is available. Use only a successfully delivered current result and normal approval/workflow gates. Do not replay uncertain effects or infer permission from historical clarification records. If fresh qualification is unavailable, report the concrete blocker. Narrow read-only diagnosis does not require restored frame-dependent permission. Do not repeat a failed confirmation without new evidence.` + (detail ? "\n\n" + JSON.stringify(detail) : "")}};
   }
   function markProjectionFailure(ctx: any, diagnostic: string) {
     // Never project or retain host exception text, paths or private arguments.
-    diagnostic = ["osgk-context-body-too-large", "osgk-context-binding-changed", "osgk-context-receipt-uncertain", "osgk-context-receipt-unverified", "osgk-confirmation-attempt-unresolved"].includes(diagnostic) ? diagnostic : "osgk-automatic-preparation-unavailable";
+    diagnostic = ["osgk-context-body-too-large", "osgk-context-binding-changed", "osgk-context-source-changed", "osgk-context-receipt-uncertain", "osgk-context-receipt-unverified", "osgk-confirmation-attempt-unresolved"].includes(diagnostic) ? diagnostic : "osgk-automatic-preparation-unavailable";
     historyUncertain = true;
     try { pi.appendEntry("osgk.cgf-failed", {schema:"osgk-cgf-failure/v1",sessionId:ctx.sessionManager.getSessionId(),worktree:ctx.cwd,diagnostic:diagnostic.slice(0,1024)}); }
     catch { /* No claim of durable failure recording; reuse stays uncertain. */ }
@@ -156,8 +161,8 @@ export function registerActionBash(pi: ExtensionAPI) {
     if (delivery.record && delivery.historyRecorded === true) {
       const {createHash} = await import("node:crypto");
       const {actionSourceIdentity} = await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/action.mjs")).href);
-      if (ctx.sessionManager.getSessionId() !== delivery.record.native.sessionId || ctx.cwd !== delivery.record.worktree
-        || await actionSourceIdentity(ctx.cwd, delivery.loaded) !== delivery.record.sourceIdentity) throw new Error("osgk-context-binding-changed");
+      if (ctx.sessionManager.getSessionId() !== delivery.record.native.sessionId || ctx.cwd !== delivery.record.worktree) throw new Error("osgk-context-binding-changed");
+      if (await actionSourceIdentity(ctx.cwd, delivery.loaded) !== delivery.record.sourceIdentity) throw new Error("osgk-context-source-changed");
       const receipt = {schema:"osgk-cgf-delivery/v1",scope:"model-bound-context-projection",providerAcceptance:"not-observed",durability:"unknown",deliveryId:delivery.record.native.deliveryId,invocationId:delivery.record.invocationId,
         preparationId:delivery.preparationId,sessionId:delivery.record.native.sessionId,worktree:delivery.record.worktree,
         sourceIdentity:delivery.record.sourceIdentity,outputSha256:delivery.record.output.sha256,
@@ -204,11 +209,22 @@ export function registerActionBash(pi: ExtensionAPI) {
           if (cursor === messages.length) throw new Error("osgk-context-receipt-unverified");
           cursor++;
         }
+        if (sourceChangeStop) {
+          if (ctx.sessionManager.getSessionId() !== sourceChangeStop.sessionId || ctx.cwd !== sourceChangeStop.worktree) throw new Error("osgk-context-binding-changed");
+          sourceChangeStop = null;
+          retainedBinding = null;
+        }
         if (currentDelivery?.record) {
           const {actionSourceIdentity} = await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/action.mjs")).href);
-          if (ctx.sessionManager.getSessionId() !== currentDelivery.record.native.sessionId || ctx.cwd !== currentDelivery.record.worktree
-            || await actionSourceIdentity(ctx.cwd, currentDelivery.loaded) !== currentDelivery.record.sourceIdentity) throw new Error("osgk-context-binding-changed");
-          if (!awaitingOrdinaryInput && !currentDelivery.projected) historyUncertain = true;
+          if (ctx.sessionManager.getSessionId() !== currentDelivery.record.native.sessionId || ctx.cwd !== currentDelivery.record.worktree) throw new Error("osgk-context-binding-changed");
+          if (await actionSourceIdentity(ctx.cwd, currentDelivery.loaded) !== currentDelivery.record.sourceIdentity) {
+            // A correlated new occurrence prepares from current source, including
+            // replacement of an ordinary preparation that became stale.
+            currentDelivery = null;
+            retainedBinding = null;
+            awaitingOrdinaryInput = false;
+          }
+          if (currentDelivery && !awaitingOrdinaryInput && !currentDelivery.projected) historyUncertain = true;
         }
         // Reuse the ordinary hook preparation for the first occurrence only.
         // Every additional delivered occurrence gets its own initial projection,
@@ -227,13 +243,17 @@ export function registerActionBash(pi: ExtensionAPI) {
       } else if (awaitingOrdinaryInput) {
         throw new Error("osgk-context-receipt-unverified");
       }
+      if (sourceChangeStop) {
+        if (ctx.sessionManager.getSessionId() !== sourceChangeStop.sessionId || ctx.cwd !== sourceChangeStop.worktree) throw new Error("osgk-context-binding-changed");
+        return {messages: [...messages, sourceChangeStop.delivery.message]};
+      }
       if (retainedBinding && !currentDelivery?.failed) {
         const {loadAction, actionSourceIdentity} = await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/action.mjs")).href);
         const {instructionPresent} = await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/template.mjs")).href);
         if (ctx.sessionManager.getSessionId() !== retainedBinding.sessionId || ctx.cwd !== retainedBinding.worktree
           || !ctx.sessionManager.getBranch().some((entry: any) => entry.id === retainedBinding.entryId)
-          || !retainedBinding.kernel?.every((body: string) => instructionPresent(ctx.getSystemPrompt?.(), body))
-          || await actionSourceIdentity(ctx.cwd, await loadAction(ctx.cwd)) !== retainedBinding.sourceIdentity) throw new Error("osgk-context-binding-changed");
+          || !retainedBinding.kernel?.every((body: string) => instructionPresent(ctx.getSystemPrompt?.(), body))) throw new Error("osgk-context-binding-changed");
+        if (await actionSourceIdentity(ctx.cwd, await loadAction(ctx.cwd)) !== retainedBinding.sourceIdentity) throw new Error("osgk-context-source-changed");
         // The initial body supplies current state once. Later requests need the
         // actual current validation result, not just a loaded policy kernel.
         if (!initialProjections.length && retainedBinding.stateToolCallId) {
@@ -288,8 +308,10 @@ export function registerActionBash(pi: ExtensionAPI) {
       const reminder = !initialProjections.length && !projected && !delivery.failed && !historyUncertain ? await withinTurnReminder(ctx, retainedBinding) : null;
       return {messages: [...messages, ...initialProjections, ...(projected ? [projected] : []), ...(reminder ? [reminder] : [])]};
     } catch (error) {
-      markProjectionFailure(ctx, error instanceof Error ? error.message : "unknown");
-      currentDelivery = failureDelivery("osgk-context-projection-unavailable");
+      const diagnostic = error instanceof Error ? error.message : "unknown";
+      markProjectionFailure(ctx, diagnostic);
+      currentDelivery = failureDelivery(diagnostic === "osgk-context-source-changed" ? diagnostic : "osgk-context-projection-unavailable");
+      if (diagnostic === "osgk-context-source-changed") sourceChangeStop = {sessionId:ctx.sessionManager.getSessionId(),worktree:ctx.cwd,delivery:currentDelivery};
       return {messages:[...messages,currentDelivery.message]};
     }
   });
@@ -336,6 +358,7 @@ export function registerActionBash(pi: ExtensionAPI) {
   pi.on("before_agent_start", async (_event: any, ctx: any) => {
     coveredUsers = userEntries(ctx).map((entry: any) => entry.id);
     awaitingOrdinaryInput = true;
+    if (sourceChangeStop) retainedBinding = null;
     await prepareDelivery(ctx);
   });
   const parameters = Type.Object({command: Type.String(), timeout: Type.Optional(Type.Number({description: "Timeout in seconds (optional, no default timeout)"}))});

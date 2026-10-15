@@ -448,6 +448,36 @@ A parser error message by itself does not prove the absence of every previous ef
 
 ### Source and recording failures
 
+When the kit source changes between owner messages, Governance clears the saved
+working state and reports the earlier and current source identities after
+`Working mode: not established`. Re-establish from the owner's still-applicable
+authority. The source change grants no permission.
+
+If the source changes during a turn, automatic context records
+`osgk-context-source-changed` and tells the agent to stop dependent work and
+return control without re-establishing. Later requests repeat the same stop without
+recording another source-change failure, even after manual re-establishment.
+The next correlated owner occurrence receives fresh instructions under the
+then-current source. This applies both to ordinary input and to steering or
+follow-up input without `before_agent_start`. If source changes again before
+delivery, the adapter replaces stale preparation with current instructions;
+session, worktree and ordered occurrence checks still apply.
+
+Contract consumers can inspect optional nullable `sourceChangeReset` in the
+[history context](../config/agent-actions/schemas/action-history-context.schema.json)
+and [working result](../config/agent-actions/schemas/working-confirmation-result.schema.json).
+Its `{from, to}` values retain full identities; the summary displays only their
+first eight characters. Older records may omit it. The history projection uses
+`null` when no determination was discarded solely for a source mismatch, and
+clears the reason when a later current-source determination, observed null state,
+or uncertain projection applies. Neither the field nor its message carries the
+old determination across the source change.
+
+For long or irreversible work, use a qualified checkout that nothing else
+updates. Editing extension code does not reload the running extension. Even
+after fresh instructions arrive, qualify a reload or fresh process before
+relying on the edited implementation.
+
 On missing, stale, altered, duplicate or uncertain essential context:
 - Stop affected work.
 - Inspect the precise failure and any known effects.

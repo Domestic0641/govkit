@@ -207,6 +207,30 @@ test('lost native result, duplicate identity, source drift, malformed records an
  const lost=await h.call('',undefined,{lostResult:true});assert.ifError(lost.error);
  assert.match((await h.call()).result.content[0].text,/## Selected action\n\ngovernance.establish-frame/);
 });
+test('source-change reset is projected, reported once and cleared by a later determination',async()=>{
+ const h=harness(),initial=await h.call();assert.ifError(initial.error);
+ assert.equal(initial.record.result.sourceChangeReset,undefined);
+ assert.ok(!initial.result.content[0].text.includes('kit source changed'));
+ const established=await h.call('establish',semantic('governed'));assert.ifError(established.error);
+ const sourcePath=join(fixture,'.openspec-kit/config/agent-actions/governance/procedures/continue-or-modify-frame.md');
+ const source=await readFile(sourcePath,'utf8');
+ try {
+  await writeFile(sourcePath,source+'\nSynthetic source B.\n');
+  const reset=await h.call();assert.ifError(reset.error);
+  assert.deepEqual(reset.record.result.sourceChangeReset,{from:established.record.sourceIdentity,to:reset.record.sourceIdentity});
+  assert.equal(reset.record.route.id,'fresh');
+  assert.match(reset.result.content[0].text,/Working mode:\*\* not established\nWorking state was cleared because the kit source changed/);
+  assert.match(reset.result.content[0].text,new RegExp(established.record.sourceIdentity.slice(0,8)+'.*'+reset.record.sourceIdentity.slice(0,8)));
+  assert.match(reset.result.content[0].text,/grants no permission/);
+  assert.equal(reset.result.content[0].text.includes(established.record.sourceIdentity),false);
+  assert.equal(reset.result.content[0].text.includes(reset.record.sourceIdentity),false);
+  const later=await h.call('establish',semantic('governed'));assert.ifError(later.error);
+  const continued=await h.call();assert.ifError(continued.error);
+  assert.equal(continued.record.result.sourceChangeReset,undefined);
+  assert.ok(!continued.result.content[0].text.includes('kit source changed'));
+  assert.equal(continued.record.result.state.workingMode,'governed');
+ } finally {await writeFile(sourcePath,source);}
+});
 test('retired operations fail clearly and pure inspection has no session effects',()=>{
  // This direct, unbridged CLI fixture must not borrow the invoking agent's
  // call/worktree-bound context or private completion transport.
@@ -1043,7 +1067,7 @@ test('manual recovery requires exact outgoing result and retained source binding
   await writeFile(path,saved+'\nSynthetic changed instruction source.\n');
   projected=await h.events.get('context')({messages:h.manager.buildSessionContext().messages},h.ctx);
   assert.ok(projected.messages.some(m=>m.customType==='osgk.cgf'));
-  assert.equal(h.manager.getBranch().filter(e=>e.customType==='osgk.cgf-failed').at(-1).data.diagnostic,'osgk-context-binding-changed');
+  assert.equal(h.manager.getBranch().filter(e=>e.customType==='osgk.cgf-failed').at(-1).data.diagnostic,'osgk-context-source-changed');
  } finally {await writeFile(path,saved);}
 });
 
@@ -1190,8 +1214,8 @@ test('native compaction fails closed unless the single native record and every o
    const messages=h.manager.buildSessionContext().messages.filter(m=>!(variant.drop&&m.role==='toolResult'&&m.toolCallId===state.id));
    assert.ok(!messages.some(m=>m.role==='toolResult'&&m.toolCallId===state.id),name);
    const next=(await h.events.get('context')({messages},h.ctx)).messages;
-   assert.match(next.find(m=>m.customType==='osgk.cgf')?.content??'',/osgk-context-projection-unavailable/,name);
-   assert.equal(h.manager.getBranch().filter(e=>e.customType==='osgk.cgf-failed').at(-1)?.data.diagnostic,'osgk-context-binding-changed',name);
+   assert.match(next.find(m=>m.customType==='osgk.cgf')?.content??'',name==='source changed'?/kit source changed during this turn/:/osgk-context-projection-unavailable/,name);
+   assert.equal(h.manager.getBranch().filter(e=>e.customType==='osgk.cgf-failed').at(-1)?.data.diagnostic,name==='source changed'?'osgk-context-source-changed':'osgk-context-binding-changed',name);
   } finally {await writeFile(path,original);await h.cleanup?.();}
  }
 });

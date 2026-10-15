@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
-import { access, mkdir, mkdtemp as makeTemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { cp, access, mkdir, mkdtemp as makeTemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { homedir, tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -235,3 +235,59 @@ test('bounded inventory reports configured-only trust and unverified clone prese
  for(const version of ['0.84.3','0.84.4-rc.1','malformed']) assert.equal((await inspectPiCompatibility({...fixture,run:()=>({status:0,stdout:version})})).reason,'pi-version-ineligible');
 
  });
+
+// Disposable native-session reproduction; no model or remote effects.
+test('in-turn source change stops once and recovers on ordinary and steering occurrences', async () => {
+  const { SessionManager } = await import(pathToFileURL(join(localPi, 'dist/index.js')).href);
+  const { registerActionBash } = await jiti.import(join(process.cwd(), '.openspec-kit/pi/package/extensions/index.ts'));
+  for (const recovery of ['ordinary', 'steering']) {
+  const root = await mkdtemp(join(tmpdir(), 'osgk-source-change-'));
+  try {
+  for (const path of ['.openspec-kit', '.agents', 'AGENTS.md', 'osgk']) await cp(path, join(root, path), { recursive: true });
+  execFileSync('git', ['init', '-b', 'main'], { cwd: root, stdio: 'ignore' });
+  const manager = SessionManager.inMemory(root), events = new Map(), tools = new Map();
+  registerActionBash({ on: (name, fn) => events.set(name, fn), registerTool: tool => tools.set(tool.name, tool), appendEntry: (type, data) => manager.appendCustomEntry(type, data) });
+  const ctx = { cwd: root, sessionManager: manager, getSystemPrompt: () => readPrompt, isProjectTrusted: () => true };
+  const readPrompt = await readFile(join(root, 'AGENTS.md'), 'utf8');
+  events.get('session_start')({ reason: 'startup' }, ctx);
+  await events.get('before_agent_start')({ prompt: 'Synthetic reproduction' }, ctx);
+  manager.appendMessage({ role: 'user', content: 'Synthetic reproduction', timestamp: Date.now() });
+  const context = () => events.get('context')({ messages: manager.buildSessionContext().messages }, ctx);
+  await context();
+  const path = join(root, '.openspec-kit/config/agent-actions/governance/procedures/continue-or-modify-frame.md');
+  await writeFile(path, await readFile(path, 'utf8') + '\nSynthetic source B.\n');
+  const first = await context();
+  const id = 'source-change-establish';
+  const result = await tools.get('bash').execute(id, { command: './osgk governance.confirm-frame establish --mode READ-ONLY', timeout: 10 }, undefined, undefined, ctx);
+  manager.appendMessage({ role: 'toolResult', toolCallId: id, toolName: 'bash', content: result.content, isError: false, timestamp: Date.now() });
+  const later = await context();
+  const repeated = await context();
+  const failures = manager.getBranch().filter(e => e.customType === 'osgk.cgf-failed').map(e => e.data.diagnostic);
+  assert.deepEqual(failures, ['osgk-context-source-changed']);
+  assert.match(result.content[0].text, /Determination semantically validated/);
+  for (const outgoing of [first, later, repeated]) {
+    const message = outgoing.messages.at(-1);
+    assert.match(message.content, /kit source changed during this turn/);
+    assert.match(message.content, /Do not re-establish Governance now/);
+    assert.match(message.content, /Stop dependent work and return control/);
+    assert.match(message.content, /next owner message/);
+    assert.match(message.content, /grants no permission/);
+    assert.doesNotMatch(message.content, /\.\/osgk governance.confirm-frame|projection-unavailable/);
+    assert.deepEqual(message, first.messages.at(-1));
+  }
+  if (recovery === 'ordinary') await events.get('before_agent_start')({ prompt: 'Next occurrence' }, ctx);
+  await writeFile(path, await readFile(path, 'utf8') + '\nSynthetic source C.\n');
+  manager.appendMessage({ role: 'user', content: 'Next occurrence', timestamp: Date.now() });
+  const recovered = await context();
+  const fresh = recovered.messages.filter(message => message.customType === 'osgk.cgf');
+  assert.equal(fresh.length, 1, recovery);
+  assert.match(fresh[0].content, /Automatic pre-model Governance context/);
+  assert.doesNotMatch(fresh[0].content, /Do not re-establish Governance now/);
+  const { loadAction, actionSourceIdentity } = await import('../.openspec-kit/lib/agent-action-runtime/action.mjs');
+  const recoveredRecord = manager.getBranch().filter(e => e.customType === 'osgk.action').at(-1).data;
+  assert.equal(recoveredRecord.sourceIdentity, await actionSourceIdentity(root, await loadAction(root)));
+  assert.equal(recoveredRecord.result.state, null, 'no earlier determination survives source C');
+  assert.deepEqual(manager.getBranch().filter(e => e.customType === 'osgk.cgf-failed').map(e => e.data.diagnostic), failures);
+  } finally { await rm(root, { recursive: true, force: true }); }
+  }
+});
