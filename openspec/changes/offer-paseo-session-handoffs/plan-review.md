@@ -187,3 +187,16 @@ Spec scenarios now allow the Paseo integration extension, keep the named
 bridge-only profile rule, `paseoTools`/`env` checks, post-check and fallback.
 Strict validation and `git diff --check` pass. Stable; Change Execute resumes
 with 1.1, 4.3.5 and 4.1.
+
+## Stage 1 contract and F4 correction return
+
+Base 7d17c8af; target 31bd961b plus the design mapping row. Bounded,
+context-integrated review against the Change Review Stage 2 record in
+`findings.md` (owner: "Approve both"). New `governed-review` requirements make
+every isolated packet begin with the shared Stage 1 contract, keep presiding
+additions supplemental, and treat a result without limitations as malformed.
+New `governed-work` requirement: Paseo exposes only `start`, which composes
+the other operations. Remaining wait/collect wording describes steps inside a
+review start and agrees. Tasks 4.4 and 4.5 carry the delivery and proof.
+Strict validation and `git diff --check` pass. Stable; Change Execute resumes
+with 4.4 and 4.5, then isolated Change Review Stage 1 reruns.
