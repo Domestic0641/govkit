@@ -17,3 +17,11 @@
 - **Repository access:** the reviewer had no diff or shell access and did not rerun the checks. Presiding check: `git diff --stat d995264f..b31dd9f5` shows only the six planned paths.
 - **Execution authority:** not visible to the reviewer. It came from the owner's launch approval: "handoff to execution agent", at `d995264f`.
 - **Merged dependency:** the inherited `offer-paseo-session-handoffs` merge is out of scope here; Change Complete reconciles it.
+
+## Change Review — round 2 (bounded)
+
+- **Preflight:** automatic, from the RF-1 Execute correction at `6cd8c10e`. Coverage `bounded`: only the test file, `evidence.md` and `findings.md` changed. Stage 1 is context-integrated, with no dispatch.
+- **Stage 1:** RF-1 is resolved at its surfaces. The new variants and the new test pass: focused 4/4, whole suite 101/101. The production code is unchanged since `b31dd9f5`, so its proof is reused. No new defect found.
+- **Archive applicability:** the delta has one ADDED requirement, "Compaction does not by itself disqualify the current state". The accepted `agent-action-runtime` spec has no requirement of that name, and the design table confirms the accepted requirements stay compatible. Result: applicable.
+- **Stage 2:** no open findings. Delivery is stable and ready for acceptance.
+- **Pending:** Human Acceptance 1.
