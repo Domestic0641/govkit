@@ -30,6 +30,14 @@ Completed groups 1–5 record the original delivery; they do not establish the
 corrected outcome. The current realization is design D1–D4, approved Change
 Review Feedback Item 1 and proposal Automated Evidence 1–3.
 
+Tasks 6.1–6.2 must place the mandatory Candidate source edits guidance in
+`.openspec-kit/config/agent-actions/governance/procedures/within-turn-reminder.md`
+and render it through `governance-family.mjs` into the qualified retained
+snapshot. Verify that editing the candidate notice cannot replace the original
+source-owned guidance; `index.ts` must contain timing/qualification, not a
+duplicate procedure. Task 6.4 covers every preserved automatic-projection
+scenario and the revised post-retirement/candidate-edit scenarios in the delta.
+
 - [ ] 6.1 In `.openspec-kit/pi/package/extensions/index.ts`, retain a bounded rendered reminder alongside the qualified binding per D3, with source checks around initial snapshot preparation. Use that snapshot during later same-frame requests instead of rereading candidate reminder/procedure bytes. Verify in the existing runtime fixture that candidate reminder edits cannot change the governing reminder, and qualified new state replaces it through existing rules.
 - [ ] 6.2 Replace the continuing-binding `sourceChangeStop` path with D3's complete conditional notice and preserve the original source identity/frame. In the existing Pi fixture, perform a governed source edit through the registered native tool, retain its result, perform further work and make repeated context requests without re-establishment or another owner message. Verify no drift-only failure/uncertainty/mandatory stop or retry; inspect the full notice and original reminder/frame.
 - [ ] 6.3 Cover a further candidate edit and temporarily unparsable candidate instruction source under D3. Continuing context must use the existing snapshot without importing/parsing candidate policy; disclose unavailable candidate identity safely and require agent qualification from existing evidence/scope. Verify native work/context can continue, without unsafe file reads, fabricated identity or automatic authorship claims.

@@ -84,6 +84,15 @@ candidate-source notice alongside the retained context. Its complete meaning is:
 4. Changed intent, withdrawal and actual native failures still apply immediately.
    This notice grants no permission.
 
+The canonical wording belongs in a mandatory `Candidate source edits` section
+of the existing declared source
+`.openspec-kit/config/agent-actions/governance/procedures/within-turn-reminder.md`.
+`governance-family.mjs` renders it using existing safe reader/link/template
+conventions. Prepare and retain the notice alongside the reminder under the
+same qualified original source; never reread edited notice text or embed a
+competing procedure in `index.ts`. The adapter owns observation, qualification
+and timing only. Bound the retained texts together.
+
 The agent owns this semantic judgment, as it already owns authority assessment.
 The adapter does not certify every change as an authorized self-edit. Candidate
 drift alone creates no `osgk.cgf-failed` entry, `historyUncertain` flag,
@@ -114,7 +123,13 @@ preparation if source changes before delivery. Every new delivery remains checke
 New semantic submission stays bound to applicable model-visible source. Fresh
 serving against candidate source is not silent rebasing of an earlier decision.
 
-Accepted-owner reconciliation: the semantic-submission requirement and both
+Accepted-owner reconciliation: explicitly MODIFY `One automatic model-context
+projection per eligible delivered human input`, preserving every accepted
+scenario except the intentional refinement of `Source changes after body
+retirement`. That scenario retains refusal/reconstruction for adopted-source
+inconsistency, unexpected/unattributed drift or uncertain qualification. An
+additional candidate-edit scenario specifies continued work under delivered
+source. Reconcile this in the delta, not only in design prose. The semantic-submission requirement and both
 scenarios remain unchanged because a new submission still requires matching
 model-visible/current source. Later-reminder source qualification binds the
 retained snapshot, not unadopted candidate bytes. The existing source-owned

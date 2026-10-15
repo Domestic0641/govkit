@@ -34,13 +34,18 @@ None.
 continuation during authorized candidate edits. The original proposed
 unconditional-stop requirement is superseded before acceptance or archive.
 The accepted semantic-submission source-binding requirement remains unchanged.
+Explicitly modify the accepted automatic-projection requirement's post-retirement
+source scenario to distinguish authorized candidate edits from adopted-source
+inconsistency, retaining its other scenarios in full.
 
 ## Impact
 
 - Runtime: `.openspec-kit/lib/agent-action-runtime/working-session.mjs`,
   `.openspec-kit/config/agent-actions/governance/command.mjs`, and
-  `.openspec-kit/pi/package/extensions/index.ts`; existing source-owned
-  within-turn reminder wording only if needed for D3's candidate-context meaning.
+  `.openspec-kit/pi/package/extensions/index.ts` and the existing
+  `governance-family.mjs` renderer. The declared source-owned
+  `governance/procedures/within-turn-reminder.md` must own D3's candidate notice;
+  the adapter observes/qualifies/delivers it without embedding procedure prose.
 - Contracts: existing optional nullable reset fields in history-context and
   working-result schemas; no new public command or permission token.
 - Tests: existing `tests/agent-action-runtime.test.mjs` and
@@ -99,6 +104,10 @@ the reason. Keep the reviewed A→B reset→C historical-null regression. This
 proves adoption/reset behavior, not that candidate edits invalidate a continuing frame.
 
 ### Automated Evidence 2: Authorized source edits permit continued work
+
+Verify canonical notice ownership in the declared within-turn reminder source
+and delivery through the original-source snapshot. Candidate notice edits cannot
+replace it; adapter code owns qualification/timing rather than copied procedure.
 
 Use the existing Pi native SessionManager/extension fixture. After qualified
 source-A delivery and frame establishment, edit governed source via the registered

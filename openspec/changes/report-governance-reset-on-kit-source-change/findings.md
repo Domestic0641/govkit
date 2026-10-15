@@ -137,3 +137,50 @@ the final containing checkpoint and the last stable plan baseline. Rewrite
 reconciliation leads the owner handoff with uninterrupted approved edits,
 retained qualification and the one remaining reviewer choice; model/authority
 boundaries and the generated-HTML integration conflict are retained.
+
+## Corrected Plan Review — isolated Stage 1 and Stage 2
+
+Owner selection: “Yes” to routing this revised Plan Review to Astra/low.
+Selected/requested/independently observed pair: `openai-codex/gpt-6-astra`,
+reasoning `low`, provider `pi-reviewer`. Session
+`9c336c04-3bc0-4e5a-a37a-9b76b421045c`; `paseo-session: contained (pi-reviewer)`.
+Cleanup succeeded; repository post-check completed. The exact owner-selected
+local route waives the native-Codex local-route restriction for this dispatch;
+no sandbox or ability to detect external writes/pushes is claimed.
+
+Intake: Stage 1 advisory at `081ef09f3e7d42bca9bcbd19ab645e66ef22a68f`,
+entered Plan Review Stage 2 before edits. This checkpoint is relied upon.
+
+### Review Finding 1 — accepted post-retirement scenario needs reconciliation
+
+Reviewer inspected accepted `agent-action-runtime/spec.md:48–50`: “Source
+changes after body retirement” still requires refusal/reconstruction when A
+becomes inconsistent with B. The ADDED-only correction left this central
+accepted scenario ambiguous against D3. High-confidence source inspection;
+not executed independently. Stage 2 accepts / plan correction: replace that
+scenario explicitly within a complete MODIFIED parent requirement, distinguish
+unadopted authorized candidate edits from adopted-source inconsistency and
+unexpected/unattributed changes, and preserve every other accepted scenario.
+
+### Review Finding 2 — mandatory notice needs a canonical instruction owner
+
+Reviewer found D3's continuation/stop/qualification procedure assigned to adapter
+code, with source-owned wording optional. Stage 2 verifies the omission and
+accepts / plan correction. Require the existing declared
+`governance/procedures/within-turn-reminder.md` to own a Candidate source edits
+section, rendered through `governance-family.mjs` and retained in the qualified
+snapshot. Adapter code owns observations, guards and timing only. Add explicit
+ownership/binding proof to tasks and Evidence 2.
+
+Both corrections preserve the owner-approved continuation/adoption contract,
+native safeguards, scope and outcomes. Existing approval covers these exact
+specification/ownership reconciliations; no new consequential choice or effect.
+Update may revise existing proposal/design/delta/tasks and evidence, carrying
+only this Review-owned assessment into one linked `update:` checkpoint.
+No implementation, accepted-spec edit, roadmap or external effect. Return to
+bounded Plan Review and ultimately originating Change Review after delivery.
+
+Reviewer limitations: supplied artifacts, standards, accepted requirements and
+diff inspection only; no independent Git/worktree verification, tests,
+validation, generation or archive rehearsal. Historical stop code was not
+treated as corrected delivery. No Human Acceptance inferred.

@@ -156,3 +156,33 @@ stable planning, corrected implementation and Human Acceptance remain pending.
 The existing execution authority can resume only after stable review and its
 applicable authority check. No repeated approval of the already-confirmed
 correction is requested.
+
+## Corrected Plan Review findings — authorized reconciliation
+
+Astra/low session `9c336c04-3bc0-4e5a-a37a-9b76b421045c` returned two planning
+findings at `081ef09f`: an unreconciled accepted post-retirement source-change
+scenario and an unspecified canonical owner for the continuation notice.
+Requested and independently observed model/reasoning matched; cleanup and
+repository post-check passed. Stage 2 accepted both under the approved
+contract/surfaces; exact remedies and limitations are in `findings.md`.
+
+Update includes a complete MODIFIED automatic-projection requirement:
+11 unchanged accepted scenarios are retained verbatim, the source-change
+scenario explicitly distinguishes adopted/unexpected/unattributed changes, and
+an authorized-candidate-edit scenario specifies the approved continuation.
+OpenSpec 1.14.1 Show reports 2 ADDED + 1 MODIFIED operations. Direct comparison
+and strict validation pass. Other accepted requirements remain unchanged.
+
+The existing declared within-turn reminder Markdown is now the mandatory owner
+of the Candidate source edits notice; the existing Governance renderer supplies
+it to the qualified retained snapshot. Proposal, D3, tasks and Evidence 2 agree
+on ownership and source-binding proof. This implements the approved meaning
+without a new command or subsystem. Same-context rewrite replaced optional
+source-owner wording and the ambiguous accepted-scenario explanation with
+concrete duties; all revised targets were reconciled to the two findings.
+
+Checkpoint: preserve relied-upon `081ef09f`; create one linked
+`update: reconcile self-edit plan source safeguards` with existing planning
+artifacts, Update evidence and exact Stage 2 record transfer. No code or accepted
+spec mutation. Return automatically to Plan Review with this exact scope;
+origin, dependencies, owner approval and ultimate Change Review return remain.
