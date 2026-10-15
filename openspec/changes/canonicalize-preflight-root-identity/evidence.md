@@ -177,3 +177,12 @@ conditions (Linux, synthetic fixtures). The unresolvable Git role was not
 exercised. Windows short-name and junction behavior and case-only differences
 remain unproven, as planned. Dispositions are in `findings.md`. Stage 2 is
 stable; Human Acceptance 1 is pending. Change Complete is blocked by CR-3.
+
+## Human Acceptance 1 — accepted
+
+The owner answered "i approve ha" to the Human Acceptance 1 request. That
+request asked the owner to confirm four items: aliased paths no longer
+conflict, different repositories are still rejected, nothing outside
+preflight changed, and CR-2 is accepted as delivered. Human Acceptance 1 is
+accepted, including CR-2 without correction. Change Complete remains blocked
+by CR-3 until `offer-paseo-session-handoffs` is completed and on `main`.
