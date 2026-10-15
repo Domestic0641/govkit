@@ -2458,7 +2458,8 @@ Before eligible change integration or authorized PR merge, Operations SHALL
 inspect the actual proposed merge tree against the freshly qualified default
 target T across roadmap-owned paths and necessary strategy links, including
 historical additions, removals and modifications outside the latest change
-commit.
+commit. A change completion MAY carry only the origin item's completion-owned
+Done `Status` entry computed from T.
 
 #### Scenario: Conflict-free historical addition
 - **WHEN** a topic branch carries an unpublished roadmap addition absent from T and its normal merge is conflict-free
@@ -2467,6 +2468,10 @@ commit.
 #### Scenario: Historical overwrite or deletion
 - **WHEN** the prospective merge changes current default strategy through old topic content
 - **THEN** integration detects the difference before effect rather than checking only the latest commit paths
+
+#### Scenario: Completion status line is admitted
+- **WHEN** the prospective tree differs from T only by the origin item's completion-owned Status entry
+- **THEN** the guard admits that entry, meaning the Status marker line and its continuation lines in T replaced by one `Done` line with the archived-change link, records it, and continues; any additional roadmap difference still stops
 
 #### Scenario: Required PR cannot preserve strategy
 - **WHEN** the host-permitted merge cannot prove the required preserved tree and T/C parents
@@ -5472,22 +5477,41 @@ worktree of an intentionally retained Paseo workspace.
 - **THEN** only that workspace is archived, inactive state and worktree release are verified, history remains retained, and any remaining eligible merged-branch cleanup follows without reopening or changing OpenSpec archive state
 
 ### Requirement: Paseo-bound lifecycles transfer before placement without adopting a worktree
-For a Paseo-bound lifecycle entered outside the canonical workspace, exact repository, branch and checkpoint transfer qualification SHALL precede generic mutation placement. The source session SHALL NOT create or adopt a generic Git worktree merely to satisfy placement. When an eligible route exists, OSGK SHALL provision or reuse the Paseo workspace, return the exact workspace action and complete copyable receiving-agent continuation in the same response, and stop.
+For a Paseo-bound change lifecycle entered outside the canonical workspace,
+exact repository, branch and checkpoint transfer qualification SHALL precede
+generic mutation placement. The source session SHALL NOT create or adopt a
+generic Git worktree merely to satisfy change placement. When an eligible route
+exists, OSGK SHALL provision or reuse the Paseo workspace, return the exact
+workspace action and complete copyable receiving-agent continuation in the
+same response, and stop.
 
 #### Scenario: Command cwd cannot replace session placement
-- **WHEN** the agent session is outside the canonical Paseo workspace even though a command runs inside it
-- **THEN** OSGK does not create a generic Git worktree for placement, hands off to the exact existing workspace or provisions once when absent and eligible, returns the workspace action and complete continuation together, and stops without launching a replacement agent unless the owner has approved a session-handoff launch for that transfer
+- **WHEN** the agent session is outside the canonical Paseo change workspace even though a command runs inside it
+- **THEN** OSGK does not create a generic Git worktree for placement, hands off to the exact existing workspace or provisions once when absent and eligible, returns the workspace action and complete continuation together, and stops without launching a replacement agent
+
+#### Scenario: Roadmap work from a Paseo change workspace
+- **WHEN** a Paseo-bound session in a change workspace receives an authorized roadmap request and the isolated roadmap worktree qualifies
+- **THEN** creating that qualified worktree is the roadmap lane, not a change placement substitute, and the session authors there by command working directory without a startup-cwd or PASEO_AGENT_CWD handoff and without restarting on the default branch
 
 ### Requirement: Only the destination session applies Paseo session placement checks
-Only the destination session, started by the owner or by an owner-approved session-handoff launch, SHALL apply ordinary Git placement, checkpoint and lifecycle cleanliness checks plus actual session/startup cwd and canonical `PASEO_AGENT_CWD` equality before mutation; changing a command cwd SHALL NOT substitute for actual session placement.
+Only the owner-started destination session SHALL apply ordinary Git placement,
+checkpoint and lifecycle cleanliness checks plus actual session/startup cwd
+and canonical `PASEO_AGENT_CWD` equality before change lifecycle mutation;
+changing a command cwd SHALL NOT substitute for actual session placement for
+that mutation. These session checks SHALL NOT apply to the qualified isolated
+roadmap lane, where the current session operates by command working directory.
 
 #### Scenario: Later lifecycle mutation requires the actual Paseo session
 - **WHEN** a Paseo-bound agent prepares planning, update, execution, review-record or completion mutation
 - **THEN** its actual session/startup cwd and PASEO_AGENT_CWD identify the canonical branch workspace before mutation, in addition to ordinary Git, checkpoint, cleanliness and OpenSpec checks
 
 #### Scenario: Command cwd cannot replace session placement
-- **WHEN** the agent session is outside the canonical Paseo workspace even though a command runs inside it
-- **THEN** OSGK does not create a generic Git worktree for placement, hands off to the exact existing workspace or provisions once when absent and eligible, returns the workspace action and complete continuation together, and stops without launching a replacement agent unless the owner has approved a session-handoff launch for that transfer
+- **WHEN** the agent session is outside the canonical Paseo change workspace even though a command runs inside it
+- **THEN** OSGK does not create a generic Git worktree for placement, hands off to the exact existing workspace or provisions once when absent and eligible, returns the workspace action and complete continuation together, and stops without launching a replacement agent
+
+#### Scenario: Roadmap work from a Paseo change workspace
+- **WHEN** a Paseo-bound session in a change workspace receives an authorized roadmap request and the isolated roadmap worktree qualifies
+- **THEN** the session authors in that worktree by command working directory without a startup-cwd or PASEO_AGENT_CWD handoff and without restarting on the default branch
 
 ### Requirement: Foreign checkouts are not attached and provisioning failures stay local
 An occupied foreign checkout without an exact reusable workspace SHALL NOT be
@@ -6588,10 +6612,11 @@ adoption permission.
 ### Requirement: The roadmap lane keeps host safety and never qualifies change mutation
 The roadmap-only placement exception SHALL retain repository/common-directory,
 worktree ownership, occupancy, active-operation, branch/checkpoint, scope and
-host-session safety. The roadmap-only placement exception SHALL not qualify
-change mutation in a roadmap workspace or allow commands in another cwd to
-stand in for actual session placement. The source active change, dirt and
-session SHALL remain untouched.
+host-safety checks. The current session SHALL operate in the qualified roadmap
+worktree by running commands with that worktree as their working directory.
+The roadmap-only placement exception SHALL not qualify change mutation in a
+roadmap workspace. The source active change, dirt and session SHALL remain
+untouched.
 
 #### Scenario: Lane contains unfinished change work
 - **WHEN** the proposed roadmap diff contains unrelated active change files or ambiguous ownership
@@ -6600,6 +6625,10 @@ session SHALL remain untouched.
 #### Scenario: Scoped roadmap lane qualifies
 - **WHEN** a separate unique default-based lineage contains only approved roadmap-owned files, required links and exact separately authorized same-workflow packet adoption/disposition effects
 - **THEN** Roadmap Develop may author/review there under its existing authority and host safety checks
+
+#### Scenario: Governance placement display for a roadmap target
+- **WHEN** Governance confirms a roadmap target while the current branch is a change branch
+- **THEN** the placement check reports the roadmap isolated-workspace route as workflow-qualified rather than a default-branch mismatch
 
 ### Requirement: Unsupported roadmap lanes return one exact owner-started instruction
 Unsupported host creation/transfer SHALL return one exact owner-started

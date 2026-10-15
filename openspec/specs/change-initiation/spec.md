@@ -586,8 +586,8 @@ needed to decide the audience, durable need, owner, action, and proof.
 - **THEN** the Documentation Plan makes the intended complete owner, retained local content, relationship and navigation changes, followability, tasks, and structural proof clear without prewriting the guide or inventorying the repository
 
 #### Scenario: Roadmap status decision is presented
-- **WHEN** initiation explains whether a `Proposed`, `Ready`, or `Active` roadmap item may enter planning
-- **THEN** it presents the roadmap standard's existing result in a scannable form without changing the item's authority or copying the complete roadmap procedure
+- **WHEN** initiation explains whether a `Proposed` roadmap item, or one with a legacy informational label, may enter planning
+- **THEN** it presents the roadmap standard's existing result in a scannable form, based on actual dependencies and authority, without changing the item's authority or copying the complete roadmap procedure
 
 ### Requirement: Initiation compares the objective, proposed outcome, and plan
 Before owner plan approval, Change Initiate SHALL identify the underlying need,
@@ -1671,8 +1671,8 @@ rules as a concise structured list, but SHALL preserve that standard as the
 canonical owner and SHALL NOT create another status or authority rule.
 
 #### Scenario: Roadmap status decision is presented
-- **WHEN** initiation explains whether a `Proposed`, `Ready`, or `Active` roadmap item may enter planning
-- **THEN** it presents the roadmap standard's existing result in a scannable form without changing the item's authority or copying the complete roadmap procedure
+- **WHEN** initiation explains whether a `Proposed` roadmap item, or one with a legacy informational label, may enter planning
+- **THEN** it presents the roadmap standard's existing result in a scannable form, based on actual dependencies and authority, without changing the item's authority or copying the complete roadmap procedure
 
 ### Requirement: Initiation places the documentation plan canonically
 Initiation SHALL place the canonical documentation plan in `design.md` when

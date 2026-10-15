@@ -642,3 +642,13 @@ Merged `origin/main` `8ec8bc404b058cc40fe71f90e7f30d685dde01e8` into the branch 
 ## Change Review — bounded requalification after incorporating T
 
 Scope: incoming T content only. Incoming startup-cwd / `PASEO_AGENT_CWD` requirements apply to change, review and completion destinations, not the roadmap lane, so D1 stands; no `Ready`/`Active` roadmap status or manual-roadmap-continuation text was reintroduced. Delivered behavior, HA1/HA2 observations and the owner's acceptances are unaffected (spec wording only). No findings; acceptance requalified. New accepted checkpoint A is this commit.
+
+## Change Complete — result
+
+- Accepted checkpoint A: `47ccdee28cec9d2cacc897116d8d597561da7571`. Target T: `8ec8bc404b058cc40fe71f90e7f30d685dde01e8`.
+- Practice archive at A against T: **passed** (standalone; no `--roadmap-file`).
+- `openspec archive automate-roadmap-workflow-transitions --json --yes`: success, no warnings; archived as `2026-10-15-automate-roadmap-workflow-transitions`; specs updated (13 modified, 1 renamed) in `change-completion`, `change-initiation`, `governed-work`, `roadmap-development`. Active path removed. `openspec validate --specs --strict`: 23/23.
+- Links: one outbound link rewritten in `proposal.md` (`../../../.openspec-kit/…` → `../../../../.openspec-kit/…#isolated-roadmap-workspace`), target and anchor verified. Internal `evidence/contract-search.md` unchanged and resolves. Two link-shaped texts are inside code spans and unchanged. No incoming references to the active path.
+- Roadmap: standalone change with no recorded origin item — Status edit **not applicable**. Strategy reconciliation: no material consequence (the legacy-status normalization was already published by HA1 as `668dbc25`/`e013a289`); no Roadmap Develop continuation.
+- Waivers carried: session-handoff-only launch rule for the HA2 session (owner request); isolated reviewer for the disposable HA2 fixture only.
+- Paseo workspace `wks_d04adfbbd6fc8e93` retained (default).
