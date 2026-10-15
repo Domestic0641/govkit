@@ -86,3 +86,10 @@ After verified integration, installation SHALL invoke the shared branch-cleanup 
 #### Scenario: Cleanup partly fails
 - **WHEN** verified integration is followed by a cleanup error
 - **THEN** the result identifies removed and retained state without rollback or claiming residue-free success
+
+### Requirement: Caller binds assessed default and cleanup release evidence
+Installation SHALL pass the verified preparation/default tip as expected-default to integration and supply current creator end-of-use evidence for its temporary cleanup candidates. Drift SHALL stop for caller requalification; absent release or contradictory observations SHALL retain state.
+
+#### Scenario: Caller supplies exact integration and cleanup inputs
+- **WHEN** validated installation preparation is ready for integration
+- **THEN** the caller supplies its assessed default and current exact release evidence, and does not turn changed or unknown facts into approval

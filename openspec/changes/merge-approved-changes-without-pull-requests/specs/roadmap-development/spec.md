@@ -108,3 +108,10 @@ Roadmap Develop SHALL invoke branch-cleanup sweep at entry under applicable auth
 #### Scenario: Workspace is held or uncertain
 - **WHEN** a candidate belongs to Paseo or lacks reliable ownership/cleanup facts
 - **THEN** the workflow reports retention and does not tear down the workspace
+
+### Requirement: Caller binds assessed default and cleanup release evidence
+Roadmap publication SHALL pass its caller-assessed T to integration. Entry cleanup SHALL inventory unknown historical candidates and include exact owner release in the existing approval; final same-operation cleanup SHALL use creator release. Missing or conflicting evidence SHALL retain state.
+
+#### Scenario: Caller supplies exact integration and cleanup inputs
+- **WHEN** a reviewed roadmap is ready for publication
+- **THEN** the caller supplies its assessed default and current exact release evidence, and does not turn changed or unknown facts into approval

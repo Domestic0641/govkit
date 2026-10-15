@@ -217,3 +217,10 @@ A captured or integrated improvement packet SHALL remain advisory. Capture SHALL
 #### Scenario: Packet reaches default
 - **WHEN** approved capture integrates successfully
 - **THEN** the packet remains advisory and any adoption or implementation requires its own qualified workflow
+
+### Requirement: Caller binds assessed default and cleanup release evidence
+Capture SHALL pass its caller-assessed default tip to integration. Historical entry-sweep candidates SHALL require exact owner release batched into the existing approval, while final same-operation cleanup uses creator release. Missing or conflicting release SHALL retain state.
+
+#### Scenario: Caller supplies exact integration and cleanup inputs
+- **WHEN** an approved capture is ready for integration
+- **THEN** the caller supplies its assessed default and current exact release evidence, and does not turn changed or unknown facts into approval

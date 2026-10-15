@@ -114,7 +114,8 @@ Run the actual CLI against disposable Git repositories and a local bare remote,
 with a bounded injected GitHub-policy supplier at the existing process boundary.
 Prove exact default and approved-tip parents, approved-path tree differences,
 unchanged caller HEAD/index/files, non-force publication/read-back and cleanup.
-Exercise moved topic/default, conflict, out-of-scope paths, failed policy,
+Exercise default movement between caller assessment and the command’s first
+fetch, as well as moved topic/default before push, conflict, out-of-scope paths, failed policy,
 ambiguous remote outcome and existing integration. Refusals preserve recovery
 state and never launch a PR or retry a potentially completed push.
 
@@ -126,6 +127,10 @@ and ignored recovery content, unmerged/divergent/moved refs, occupied and locked
 worktrees, missing metadata, ambiguous ownership, default/archive/other refs,
 Paseo-held branches and unknown provider evidence. Verify local and remote
 absence after successful deletion; keep and report every unsafe candidate.
+Use production Git/harness observations and current exact release evidence:
+a manually merged historical candidate explicitly released by its owner must
+be removable; a clean contained candidate still needed by its owner, or lacking
+current release, must remain. Pure all-true predicate inputs are insufficient.
 No actual Paseo workspace is created or deleted by this rehearsal.
 
 ### Automated Evidence 3: All adopting workflows finish the approved journey
@@ -176,3 +181,13 @@ experiment or paid-agent run is needed. Stop/reframe if the fixture ceases to
 exercise the production command or requires live permissions. Existing policy
 and residue tests are discovery/regression inputs, not evidence that the new
 end-to-end behavior already works.
+
+## Approved review corrections
+
+After Astra/medium isolated review, the owner approved the correction-and-review
+sequence for Findings 2–4 in plan-review.md: bind the caller-assessed default tip;
+use same-operation release evidence or explicit current owner release for
+historical cleanup candidates, batched into the existing approval; and remove
+stale external-PR and ordinary Paseo archive-decision instructions. No registry,
+implementation, live cleanup, Issue transport change or roadmap mutation is
+authorized. Unknown or contradictory release evidence retains state.

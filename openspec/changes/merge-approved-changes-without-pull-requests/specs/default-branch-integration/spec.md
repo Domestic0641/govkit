@@ -147,3 +147,45 @@ satisfy the normal integrate command's publication outcome.
 #### Scenario: Manual completion remains local
 - **WHEN** Completion supplies its qualified local merge tip and local-only scope without remote authority
 - **THEN** cleanup considers only independently safe local state and reports remote state as retained or unobserved without a push or deletion
+
+### Requirement: Integration binds the caller assessed default tip
+Integration SHALL require an exact expected default tip from its caller. Before
+creating a worktree or merge it SHALL resolve and fetch current default and
+compare that tip with the caller's expected value. A mismatch SHALL stop with
+both identities for caller-owned semantic and authority requalification; the
+command SHALL NOT silently adopt a newer default.
+
+#### Scenario: Default moves before initial fetch
+- **WHEN** default advances after caller assessment but before the command fetches it
+- **THEN** integration stops before merge or publication and returns expected and observed tips
+
+#### Scenario: Caller default is missing
+- **WHEN** invocation lacks the exact caller-assessed default tip
+- **THEN** the command refuses rather than substituting its own freshly fetched tip
+
+### Requirement: Cleanup binds current release evidence rather than inferring non-use
+Cleanup SHALL require current exact-candidate release evidence from the creating
+operation after end of use or from the owning user for historical state. Git and
+harness observations SHALL override release on conflict. Missing, stale or
+ambiguous release SHALL retain state. Transient input SHALL NOT authenticate
+approval or establish a persistent ownership registry.
+
+#### Scenario: Same operation finishes with temporary state
+- **WHEN** the creator supplies its current creation identity and end-of-use release and every observed safeguard passes
+- **THEN** cleanup may remove only the bound candidate without a further routine owner approval
+
+#### Scenario: Historical candidate is released
+- **WHEN** the owning user releases the exact inventoried candidate and its dependency/recovery need in the existing workflow approval
+- **THEN** cleanup rechecks production Git and harness observations before eligible removal
+
+#### Scenario: Clean contained candidate is still needed
+- **WHEN** an owner withholds release or current evidence shows continued use or a dependency
+- **THEN** cleanup retains it despite clean state and merged history
+
+#### Scenario: Candidate or evidence changes
+- **WHEN** the repository, path, branch, expected tips or current release provenance no longer matches
+- **THEN** cleanup retains the candidate and never substitutes new state into the old approval
+
+#### Scenario: Sweep has no release evidence
+- **WHEN** a sweep discovers historical candidates without qualified current release
+- **THEN** it reports them for release in the existing approval and makes no deletion; read-only inventory grants no effect authority

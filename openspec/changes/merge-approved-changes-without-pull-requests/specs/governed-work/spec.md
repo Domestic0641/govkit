@@ -44,6 +44,10 @@
 **Reason**: The former route is replaced by the approved direct-only integration and cleanup contract.
 **Migration**: Use the direct-only integration, human-managed Paseo and external manual-capture requirements below and default-branch-integration; no new PR or ordinary agent-owned workspace teardown route remains; preserve the unaffected safety and lifecycle obligations described in contract-reconciliation.md.
 
+### Requirement: Workspace archive needs exact Direction after its consequences are disclosed
+**Reason**: Ordinary Paseo workspace lifecycle is human-managed, not an agent-proposed archival decision.
+**Migration**: Retain and report ordinary workspaces; the owner manages their later lifecycle through Paseo. Preserve the separately qualified creation-recorded temporary-test exception and fresh Git cleanup guards after release.
+
 ## MODIFIED Requirements
 
 ### Requirement: Governed publication uses a qualified repository policy
@@ -591,8 +595,8 @@ The brief handoff SHALL identify the workflow, repository, applicable
 inspectable ref, exact repository checkpoint, target, root `AGENTS.md`, the
 read-only cognitive assignment and lack of write authority from the handoff
 itself, and the required External Governed Work Packet. For Improvement
-Capture only, it SHALL point to the separate exact owner-authorization gates
-before any later packet or draft-PR effect.
+Capture, it SHALL require complete manual candidate return and qualified local
+receipt, without an external repository-write exception.
 
 #### Scenario: Every eligible outbound assignment identifies both jobs
 - **WHEN** the presiding governed agent prepares an external outbound assignment for Improvement Capture, Roadmap Develop, Change Initiate, Plan Review Stage 1, or Change Review Stage 1

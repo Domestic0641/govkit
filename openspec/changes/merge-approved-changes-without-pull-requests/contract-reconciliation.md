@@ -392,3 +392,31 @@ The base above remains an ancestor; no roadmap, implementation or unrelated
 worktree bytes enter the commit. Exact commit/tree are obtained from Git after
 checkpoint and supplied to automatic Plan Review Preflight. This record grants
 no publication, merge, cleanup or implementation permission.
+
+## Approved correction of the first coverage account
+
+The earlier 111-operation inventory describes the initial plan, not the corrected
+result. Independent review found two omitted/contradictory owners; its original
+complete-coverage conclusion is superseded to that extent. Owner approval of
+Findings 2–4 authorizes this correction. The handoff requirement body now matches
+manual external Capture; an explicit REMOVED operation replaces “Workspace
+archive needs exact Direction after its consequences are disclosed” and both
+ordinary archive-decision scenarios with human-managed retention. Existing
+Issue transport remains unchanged, and the temporary-test exception stays exact.
+
+New default-branch-integration requirements bind caller-qualified T and current
+release evidence. Four adopting capability deltas carry those inputs; no
+Completion merge change is added. Existing scenario sets are preserved; new
+scenarios cover pre-fetch drift, released historical state, still-needed clean
+state, stale evidence and inventory-only sweep. The proposal and tasks preserve
+all stable evidence labels and add production-boundary observations rather than
+all-true predicate tests. No roadmap, implementation or external effect changes.
+
+Writing reconciliation: design now puts the expected-default input before the
+first merge effect and the release-evidence contract before removal. The owner
+approval and proof changes are placed in proposal/tasks at their point of use.
+The eight affected delta/support targets preserve exact identifiers, scenarios,
+Issue boundaries and the distinction between release assertions and observable
+Git facts. Shorter “safe ownership” wording was rejected because it would
+reintroduce the ambiguity identified by review. No substantial external draft
+exists beyond the correction realization preserved in plan-review.md.

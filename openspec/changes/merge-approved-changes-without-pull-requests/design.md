@@ -20,7 +20,7 @@ GitHub or calculate routine Git inputs.
 
 Use two small commands with shared Git helpers, not a new lifecycle engine. Calling workflows own approval, semantic review and
 accepted scope. The commands own executable Git safety and observable results.
-No state registry, daemon, hook installation, force update, automatic conflict
+No persistent state registry, daemon, hook installation, force update, automatic conflict
 resolution, configurable PR fallback or new package dependency is needed.
 OpenSpec continues to own plan/apply/archive mechanics unchanged.
 
@@ -35,10 +35,13 @@ entry points continue to dispatch the same Node implementation. Preserve the
 existing CLI JSON transport where applicable; its `result` contains the
 versioned command object. Human output leads with integrated/retained/stopped.
 
-Integration inputs: `--branch`, `--tip`, `--base`, repeatable `--path`, and
+Integration inputs: `--branch`, `--tip`, `--base`, required `--expected-default <T>`, repeatable `--path`, and
 `--json`; use `--target` for a qualified repository if needed by the updater.
 `--base` is the reviewed source base B, not a guessed current default.
 `--tip` must name the exact approved commit H held by the named branch.
+`--expected-default` binds the exact default commit assessed by the caller;
+it is distinct from source base B. Missing or mismatched T stops before merge
+or worktree creation and reports expected/observed tips for caller requalification.
 Paths are literal repository-relative file paths, including both sides of a
 rename/deletion; reject absolute paths, traversal, option-like values and
 ambiguous wildcards. Callers derive this explicit set from their approved
@@ -47,14 +50,17 @@ of owner authority: the workflow owns that gate.
 
 Result schema `osgk-integrate/v1`: status (`integrated`, `already-integrated`,
 `stopped`, `partial`), repository, remote, defaultBranch, sourceBranch,
-base B, approvedTip H, targetTip T, mergeTip M or null, changedPaths,
+base B, approvedTip H, expectedDefaultTip, observedDefaultTip, targetTip T,
+mergeTip M or null, changedPaths,
 publication (`verified`, `not-attempted`, `uncertain`), cleanup result or null,
 reason and recoverable worktree when present. Exit nonzero for stopped or
 partial; verified integration with intentionally retained cleanup reports both
 facts, not a claim of residue-free success.
 
 Cleanup inputs: exactly one of `--branch <name>` or `--sweep`, optional
-`--json`, same target selection. Completion may supply `--integration-tip <M> --local-only`
+`--json`, `--dry-run` for observation only and optional `--release-file <path>`
+for the transient assessment defined below, with the same target selection.
+Absent release evidence retains candidates even in effect mode. Completion may supply `--integration-tip <M> --local-only`
 for its separately qualified local-only result; that mode performs no remote
 mutation and does not claim published containment. Result `osgk-branch-cleanup/v1`: repository,
 mode, defaultBranch/defaultTip, status and per-candidate branch, observed tips,
@@ -68,7 +74,10 @@ interface for later roadmap items; avoid exporting a general orchestration API.
 
 1. Resolve one repository/common directory and one unambiguous named remote
    with compatible fetch/push identity. Resolve remote symbolic default and
-   fetch its exact current tip T. Verify B is an ancestor of H and branch still
+   fetch its exact current tip T. Compare T with required caller-qualified
+   `--expected-default` before any worktree/merge effect; mismatch returns both
+   tips without silently adopting the new default. The caller reassesses affected
+   meaning and authority before another invocation. Verify B is an ancestor of H and branch still
    equals H. Inspect complete B..H history and changed paths; reject unrelated
    inherited effects and active Git operations that affect this action.
 2. Obtain a fresh bound `direct-eligible` report through the existing policy
@@ -126,6 +135,50 @@ no live Paseo service when reliable evidence establishes no Paseo ownership.
 The temporary-test exception remains with the harness test's creation record
 and qualified public teardown, not a general cleanup-command bypass. No live
 Paseo test is planned here.
+
+#### Release evidence for non-Git facts
+
+Git supplies identity, containment, dirt, locks and operation state, not proof
+that another actor no longer needs the checkout. Use this evidence contract:
+
+1. **Same-operation temporary state:** its creator supplies the in-memory
+   creation identity and an end-of-use release only after all work and child
+   operations using it have ended. Bind repository/common directory, canonical
+   path, branch and expected local/remote tips. This evidence expires with the
+   operation; a later run cannot infer it from a prefix or leftover directory.
+2. **Historical candidates:** run read-only inventory first. In the existing
+   workflow approval, the owning user explicitly identifies which exact listed
+   candidates are no longer used and have no outstanding dependency or recovery
+   need. Branches without a worktree also need that release. Missing or withheld
+   release retains the candidate; do not infer non-use from age or process names.
+3. **Transport:** pass an ephemeral assessment through `--release-file` (or the
+   same in-memory object for a library caller), with repository/common-directory
+   identity and a candidate array. Each entry carries canonical worktree path or
+   null, branch, expected local/remote tips, source kind `same-operation` or
+   `owner-release`, release source/provenance and the current operation identity.
+   Same-operation entries reference the creator's current-run creation/end-of-use
+   evidence; historical entries reference the exact current owner approval and
+   previewed candidate identity. This object transmits the workflow's qualified
+   assertion; it is not authentication, a boolean bypass, a persistent registry
+   or an authority grant. Remove the transport file after its owning operation.
+4. **Freshness and precedence:** consume only current-operation evidence and
+   exact identities; reobserve Git and qualified public harness membership before
+   every removal. Moved tips/paths, active use, dirt, lock, dependency, recovery
+   evidence or Paseo membership override a positive release. Missing, stale or
+   contradictory observations retain affected candidates. Never substitute a new
+   observed candidate into an earlier approval. Unknown Paseo membership retains.
+5. **Effect boundary:** run removals from a safe neutral checkout, never the
+   active or primary checkout. Start-of-run sweep may remove already-qualified
+   candidates; otherwise it inventories and batches historical release into the
+   upcoming existing approval. Final cleanup uses same-operation release where
+   applicable. A standalone cleanup approval must cover both release and exact
+   deletion effects; it does not override contradictory evidence.
+
+The system cannot authenticate arbitrary assertions or prove the absence of
+all external filesystem users. The workflow owns truthful release qualification;
+the command binds it and enforces observable contradictions. Report that limit.
+Tests use real Git/harness observations plus explicit release/withheld-release
+input through this production boundary, not injected all-true safety booleans.
 
 For each plain worktree, recheck immediately before ordinary non-force removal;
 then delete only the unchanged contained branch using expected-old-OID ref
@@ -201,7 +254,8 @@ preservation, incoming exact runtime admission and narrow generated integration.
 
 Prepare `osgk/install-*` or `osgk/upgrade-*` from T, validate and checkpoint only
 disclosed paths, then invoke the shared integration implementation using those
-facts. Replace `publishPrepared()` PR creation with this call. Normal approval
+facts, including caller-qualified `--expected-default T`. Replace
+`publishPrepared()` PR creation with this call. Normal approval
 covers preparation through integration/cleanup; exact release, target, intended
 scope and conditional effects are disclosed before mutation. Prepare-only
 remains local and does not gain publication authority. No remote/default means
