@@ -216,9 +216,11 @@ Paseo entry behavior only through that shared procedure.
    - After the task implementation and required proof exist, record the proof
      in `evidence.md`, mark its completion checkbox, and refresh `openspec
      instructions apply --change <name> --json`. Immediately post that task's
-     completion line before starting another task. Directly below that line,
-     give at least one plain sentence saying what was completed. Do not combine
-     completed tasks into a range or replace their individual lines with a group summary.
+     completion line before starting another task. Add a plain explanation of
+     what was completed directly below that line only after long or complex
+     work or when issues arose; omit the extra explanation for routine tasks.
+     Do not combine completed tasks into a range or replace their individual
+     lines with a group summary.
    - On each pause or reassessment, post the current task's status with the
      authoritative counts and every blocked task label and exact condition.
      Directly below the status line, explain in plain language what is blocked
