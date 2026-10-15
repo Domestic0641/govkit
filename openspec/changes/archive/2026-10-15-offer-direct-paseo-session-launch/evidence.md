@@ -57,3 +57,17 @@ Owner supplied Pi session `01a141a5-813f-751e-a22d-48b7c67c7d2e`, inspected from
 Limitation: the offer named `openai/gpt-5.4` without first validating availability; it explicitly conditioned launch on availability and refused silent substitution. The presiding assessment disclosed this to the owner. Decline and approved-launch paths were not observed. This observation supports the proactive-offer and approval-wait behavior only, not universal compliance.
 
 After that assessment, the owner explicitly confirmed **“Ha passes”**. Human Acceptance 1: **passed by owner**, within these stated observation limits. No checks were waived and no further session launch or integration was authorized. This result supersedes earlier pending status for Human Acceptance 1.
+
+## Completion preparation
+
+Owner directed “Complete”. Accepted checkpoint A: `00b509fe`; target T: `af1f49c2f947c05d7b0ee2a3dba1d4828ea92e4e` (`origin/main`). Balanced publication policy applies. Main protection reports unprotected and branch rules are empty; direct no-fast-forward integration is eligible. Main checkout is clean.
+
+Preflight ready; strict validation valid; all five Apply tasks complete; independent review and owner Human Acceptance are terminal. Archive rehearsal against T passed with no paths. No incoming repository links or executable dependencies name the active change path. Internal document links are sibling/fragment links and remain valid after archive. No external link rewrite is required.
+
+Standalone origin: roadmap Status edit is not applicable. Published strategy adds only the unrelated direct-integration-and-clean-branches roadmap since the plan base. No roadmap or improvement-packet bytes are contributed by this change; preserve T strategy unchanged. No material strategy consequence from this delivery was identified. Paseo workspace `wks_5dbd83eaa114cdb4` and its branch/worktree are retained by default.
+
+## Completion transaction
+
+`openspec archive offer-direct-paseo-session-launch --json --yes` succeeded once: archived as `2026-10-15-offer-direct-paseo-session-launch`, specsUpdated true, one requirement added and one removed. Verified the accepted replacement and all four scenarios in `openspec/specs/governed-work/spec.md`; the active directory is absent. Sibling/fragment links remain valid; no rewrites required. Strict specs validation: 23 passed, 0 failed; whitespace check clean.
+
+Fresh GitHub policy inspection reports direct-eligible, merge commits compatible, no rules or protection. T remains `af1f49c2`. Completion C is this record's enclosing commit; intended M has T first and C second. Final integration identities and publication are reported by verified Git refs and the owner-facing completion report, with no post-merge evidence successor. Remote topic ref was absent before integration. Retain the Paseo workspace, local topic branch and worktree; no workspace teardown or branch deletion is authorized while it remains active.
