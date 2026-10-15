@@ -250,7 +250,7 @@ capable-model usage, but it does not control context inside a long-lived
 session.
 
 `durable-agent-session-provenance`, since superseded by
-[`establish-cross-agent-observability-and-provenance`](../establish-cross-agent-observability-and-provenance/improvement.md),
+[`establish-cross-agent-observability-and-provenance`](../../archive/2026-10-15-establish-cross-agent-observability-and-provenance/improvement.md),
 concerns optional provenance and recovery. Compaction may interact with that
 evidence, but this proposal must not become an archive or provenance system.
 

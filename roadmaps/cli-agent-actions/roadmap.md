@@ -30,10 +30,10 @@ detailed plan, prerequisites, evidence and acceptance.
 ## Supported environment
 
 Pi remains the sole harness targeted for new OSGK runtime behavior, actions and
-telemetry; Pi through the owner's existing Paseo environment is the initial
-route. Pin and qualify actual integration versions and host conditions before
-claiming support. Keep action and authority contracts independent of the host
-behind a small integration boundary. Standalone Pi, Codex parity and every
+session evaluation; Pi through the owner's existing Paseo environment is the
+initial route. Pin and qualify actual integration versions and host conditions
+before claiming support. Keep action and authority contracts independent of the
+host behind a small integration boundary. Standalone Pi, Codex parity and every
 operating-system/launch combination are not standing proof obligations.
 
 Retain necessary platform safeguards. Codex maintenance does not establish Pi
@@ -70,11 +70,11 @@ A proposed change to this rule returns to the owner.
 - **Status:** Ready as the next strategic candidate; no change is initiated here.
 - **Outcome:** One useful qualification/preparation action combines relevant current facts with concrete entry/resume instructions and workflow-owned judgment. It helps an agent develop the smallest sufficient owner-readable proposal. The same delivery establishes a reusable method for testing both behavior and reduction of model work, owner intervention and editing burden.
 - **Why next:** Recent sessions show substantial instruction acquisition and repeated preparation. Initiate offers a useful boundary before project writes, using the accepted runtime. This is a supported first choice, not a measured claim that it offers the largest savings.
-- **Dependencies:** Accepted Item 1; the qualified supported host route; current Initiate and OpenSpec contracts. Coordinate actual overlapping sources with the separate specification migration. Neither Phoenix completion nor the whole OpenSpec upgrade is a blanket prerequisite.
+- **Dependencies:** Accepted Item 1; the qualified supported host route; current Initiate and OpenSpec contracts. Coordinate actual overlapping sources with the separate specification migration. The whole OpenSpec upgrade is not a blanket prerequisite. This item delivers the [evaluation capability](#evaluation-capability--native-session-reader-and-behaviour-evidence) itself.
 - **Boundaries:** Use existing accepted requirements, shared standards and procedures with precise source references. Share fact collection and delivery, while Initiate retains its admission judgments. Replace the existing work rather than add another qualification gate. No second governance library, specification copy, state database or universal qualification engine.
-- **Delivery substance:** Reconcile the affected behavioral contract, draft understandable instructions, then mechanize suitable observations. Include meaningful behavioral scenarios, a reusable evaluation procedure with change-specific inputs, native-session analysis where sufficient, and a readable view of the actual changed instructions. The [entry/resume and preparation drafts](architecture-brief.md#concrete-change-initiate-example) are the starting realization; they are proposed examples, not accepted replacement instructions.
+- **Delivery substance:** First deliver the [evaluation capability](#evaluation-capability--native-session-reader-and-behaviour-evidence) and use it to record the current Initiate baseline. Then reconcile the affected behavioral contract, draft understandable instructions and mechanize suitable observations. Include meaningful behavioral scenarios, a reusable evaluation procedure with change-specific inputs, native-session analysis where sufficient, and a readable view of the actual changed instructions. The [entry/resume and preparation drafts](architecture-brief.md#concrete-change-initiate-example) are the starting realization; they are proposed examples, not accepted replacement instructions.
 - **Effect limit:** Preparation does not provision, scaffold, write planning artifacts, checkpoint, publish, select reviewers or implement. It recognizes prior exact approval and routes to the existing mutation admission rather than requesting it again. New targets do not require nonexistent-change Status/Apply evidence. Existing targets use supported artifact discovery. Native session-record effects must be reported separately from project effects.
-- **Primary real-use proof:** An authentic request, including a realistic mid-workflow reply, reaches the correct next step and a sufficient proposal with less reconstruction. Test partial approval, changed/revoked authority, incomplete planning, complete-plan routing, missing/conflicting evidence and required fresh checks. Inspect actual decisions, effects and written material; a successful call or shorter packet is insufficient if the same reading and qualification recur afterward.
+- **Primary real-use proof:** An authentic request, including a realistic mid-workflow reply, reaches the correct next step and a sufficient proposal with less reconstruction. Test partial approval, changed/revoked authority, incomplete planning, complete-plan routing, missing/conflicting evidence and required fresh checks. Inspect actual decisions, effects and written material; a successful call or shorter packet is insufficient if the same reading and qualification recur afterward. Compare the baseline and post-change sessions with the reader.
 - **Next usable state:** Owners can use and maintain the accepted operation, and subsequent changes can reuse its evaluation method without designing another test platform. The actual benefit and limits determine what deserves expansion.
 
 ## Follow-on candidates
@@ -127,32 +127,82 @@ source preservation, exact destination, destination requalification and
 occupied/divergent refusals. No universal host matrix, duplicate worktree,
 portable authority grant or universal improvement topology is selected.
 
-## Evaluation dependency — separately owned telemetry
+## Evaluation capability — native session reader and behaviour evidence
 
-Use the least elaborate faithful evidence for the decision throughout this
-roadmap, extending the earlier initial-CGF rule to future items. Native session
-records may suffice. Phoenix is required only for a necessary observation it
-supplies or a telemetry-specific claim; a missing Phoenix record alone does
-not invalidate an otherwise interpretable comparison or disable accepted
-runtime operation. Missing necessary observations leave the affected decision
-unresolved.
+Each item follows one loop: find an opportunity in real sessions, set a
+baseline, make the change, observe again, then judge behaviour and efficiency
+separately. The loop needs two small tools. Item 2 delivers them first; later
+items reuse them.
 
-Evaluate behavior and efficiency separately. Record operation-window usage
-without calling it causal overhead or savings. Distinguish necessary owner
-decisions from avoidable clarification, transfers, repair and editing. Include
-review and remediation in accepted-delivery cost; report model usage, monetary
-cost, active owner effort and elapsed waiting separately. Preserve missing data,
-failed attempts and source/host limitations.
+1. **Native Pi session reader.** For each selected Pi session record, report
+   the model and reasoning level; input, cached and output tokens; tool calls
+   and failed calls; elapsed and per-call time; and compactions. Link each
+   session to the change, branch and checkpoint it served. Take that link from
+   Git, the evidence record or OSGK action entries, never by matching
+   timestamps, and report a missing link as missing.
 
-Reusable evaluation belongs with the existing Testing and Evidence owner and
-project testing guidance. The [brief](architecture-brief.md#reusable-evaluation-method)
-preserves its concrete procedure, observation scenarios and interpretation
-rules. Neither a new platform nor an A/B campaign is mandatory for every edit.
-Controlled comparisons freeze conditions before observation and use the same
-qualified harness/model/settings when attributing an instruction change.
+   Also group the session's tokens, tool calls and failures by lifecycle
+   activity, so optimization can target the activities that cost most. Base
+   the grouping only on recorded signals:
 
-Telemetry V1 remains separately owned. This strategy neither adopts its plan
-nor activates collection or supplies its acceptance proof.
+   - the mode and target in Governance entries;
+   - workflow skill reads; and
+   - checkpoint commits.
+
+   The authorized entry in a Governance entry is not the current workflow, so
+   label inferred groupings as inferred and report unattributed work
+   separately. Use Pi's usage fields as recorded, and remember that a large
+   cached context includes earlier work. The reader reads local records and
+   prints plain tables. It starts no collection, stores nothing and judges
+   nothing.
+2. **Behaviour-evidence procedure.** Use it only when real agent behaviour
+   decides the question and cheaper evidence can't.
+   1. Before observing, name the behaviour being tested by its specification
+      requirement and scenario (`openspec/specs/<capability>/spec.md`,
+      *Requirement*, *Scenario*). Use the scenario's expected result as the
+      expected behaviour, and record when to stop. If no requirement covers
+      the behaviour, record that gap as a finding for the owning change
+      instead of inventing the expected result. Don't coach the agent being
+      observed.
+   2. Keep raw session records local and out of Git.
+   3. Publish only sanitized plain-text excerpts that a reviewer can open with
+      ordinary repository tools. Never let a compressed archive be the only
+      copy. Record the source session, cutoff and anything removed.
+   4. Keep failed and invalid observations alongside successful ones.
+   5. The governing workflow reviews the evidence first. An independent
+      challenge against the same excerpts is optional, used when the decision
+      warrants it.
+
+Report correctness, authority handling, effects, tokens, time and owner effort
+separately; do not combine them into a weighted score. Separate necessary owner
+decisions from avoidable clarification, transfers, repair and editing, and
+include review and remediation in accepted-delivery cost. Usage within an
+operation's time window is not proof of savings. Missing data leaves the
+affected decision open; preserve failed attempts and host limits. Controlled
+comparisons fix their conditions before observing and use the same harness,
+model and settings when attributing an instruction change; neither a controlled
+comparison nor new tooling is required for every edit. The promotion rule (no
+worse correctness, authority handling and cost) still applies.
+
+Both tools belong to the existing Testing and Evidence owner: the procedure
+in the Testing and Evidence standard, the reader as project tooling described
+in `docs/testing.md`. The brief's [reusable evaluation method](architecture-brief.md#reusable-evaluation-method)
+keeps the detailed steps, and its [native evidence](architecture-brief.md#native-evidence)
+section maps Pi record fields to the report.
+
+**Not included:** an observability backend or collector, Phoenix or another
+tracing product, dashboards, a transcript archive, a scoring platform, an
+automatic or model-based classifier of lifecycle activity, scoring sessions
+against specifications, cross-harness or cross-platform matrices, or recovering
+sessions after local records are lost. Whether a session met a requirement
+stays a judgment for the governing review. Telemetry V1 was abandoned and is
+preserved on branch `archive/change/collect-agent-session-telemetry`; nothing
+here depends on it. Propose anything larger through Roadmap Develop, and only
+when a recurring decision can't be answered from native records.
+
+Adopted proposals: [cross-agent observability and provenance](../../improvements/archive/2026-10-15-establish-cross-agent-observability-and-provenance/disposition.md)
+and [session evidence and review](../../improvements/archive/2026-10-15-standardize-agent-session-evidence-and-review/disposition.md).
+Each disposition records what was kept, rejected and deferred.
 
 ## Minimum-sufficiency decision
 
@@ -173,7 +223,7 @@ not require exhaustive instruction cleanup before that result can be useful.
 ## Shared architecture and authority boundaries
 
 Reuse delivered runtime mechanisms; retain Governance-specific semantic
-ownership. Facts, prior results, files, status labels, hashes and telemetry
+ownership. Facts, prior results, files, status labels, hashes and session records
 supply evidence, not permission. Applicable authentic owner direction supplies
 authority. A receiving workflow independently qualifies its own effects;
 shared preparation does not make its result a portable permission certificate.

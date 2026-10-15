@@ -1,49 +1,33 @@
 # CLI agent actions: stable roadmap review baseline
 
-The specification-led roadmap is **review-stable**. It retains completed CGF,
-selects Change Initiate qualification/preparation plus reusable behavioral and
-benefit evaluation as the next result, and keeps later actions/workers
-conditional. The detailed kit-wide refactor exercise remains deferred.
+The roadmap is **review-stable**. It retains completed CGF and selects Change
+Initiate qualification/preparation plus reusable behavioral and efficiency
+evaluation as Item 2. Item 2 now first delivers a minimal evaluation
+capability: a native Pi session reader, including grouping by lifecycle
+activity, and a behaviour-evidence procedure tied to specification requirements
+and scenarios. The abandoned Telemetry V1/Phoenix dependency is removed. Later
+actions and workers stay conditional; the kit-wide refactor exercise remains
+deferred.
 
-The [complete closed episode](review-history/2026-10-13-specification-led-actions-review.md)
-preserves owner authority, source recovery, advisory realization/dispositions,
-exact write scope, Preflight, isolated Stage 1, the factual correction and
-bounded recheck. The [pre-revision baseline](review-history/pre-revision-baseline-44fd84e1.md)
-preserves earlier review history without semantic rewriting; its local link
-destinations alone were adjusted after relocation.
+The [complete closed episode](review-history/2026-10-15-native-session-evaluation-review.md)
+preserves owner authority, the confirmed explanation, placement, packet
+adoption checks, Preflight, Stage 1, the wording correction, validation and the
+previous review baseline. Earlier episodes are indexed in
+[review history](review-history/README.md).
 
 ## Reviewed checkpoints and result
 
-- **Authoring base:** `44fd84e111d61d6ff45e246d0d90f3eee82f2545`, verified published default at qualification.
-- **Authoring reviewed:** `26e20f9ddb2b2408fad2849135c70a57beaa8414`.
-- **Corrected/rechecked:** `9aafe78ab12cab5a54b7eb29c8693baffa55496d`.
-- **Entry / coverage / rigor:** Automatic; effectively new strategy; isolated Deep Stage 1, followed by bounded presiding Verification.
-- **Reviewer selection / request:** Owner-selected `gpt-6-astra`, reasoning `high`, passed to the sanctioned Codex internal subagent. Actual runtime model identity was not independently reported.
-- **Finding:** CLI-AA-R1-F1 resolved. The brief now links locally preserved durable-session-provenance bodies and records their supersession, while retaining the advisor's historical retrieval gap and no-adoption boundary.
-- **Validation:** Five focused documentation/roadmap tests pass, current local file/heading links resolve, history prose/external-reference fidelity and whitespace checks pass. The initial history relocation link failure and its repair remain in the episode.
-- **Unchanged scope:** No runtime, accepted-spec, active-change or improvement mutation; no experiment, implementation, publication or deferred refactor work.
-
-The roadmap's accepted-direction account derives from the owner-authorized
-private source prefix (179 records, SHA256
-`efe34f41fc274fd03db29fc711508657c816685ab76fb8651e97d255ed71abc6`), with later
-owner refinements taking precedence over the original advisory sequence. The
-raw transcript is not stored here. The isolated reviewer did not independently
-authenticate that private conversation or its session measurements. Those
-measurements remain exploratory usage, not causal savings, billing or a measured
-candidate ranking. CGF waivers, deferrals and host/source limits remain intact;
-future benefit and worker feasibility are not established by this review.
+- **Authoring base:** `origin/main` `690b0e970832892d7d85f60bb56ce9d147b62569`.
+- **Authoring reviewed:** `825b61f9`.
+- **Corrected/rechecked:** `6992e0b2` (wording only).
+- **Entry / coverage / rigor:** Automatic; bounded; Focused, context-integrated.
+- **Findings:** R1 wording corrected. R2 historical anchors in two closed episodes and R3 pre-existing catalog drift on `origin/main` recorded without change.
+- **Packets:** `establish-cross-agent-observability-and-provenance` and `standardize-agent-session-evidence-and-review` adopted and archived intact under `improvements/archive/2026-10-15-*/` with dispositions listing what was kept, rejected and deferred. `optimize-harness-context-compaction` received a link-only repair; it and `add-bounded-cheap-classifier` remain active and separate.
+- **Validation:** links and anchors resolve; `git diff --check` passes; test suite has only the allowed agent-action-runtime failure plus the pre-existing catalog drift failure.
 
 ## Return and next action
 
-This is reviewed **unpublished** strategy on `roadmap/cli-agent-actions`.
-The local terminal record successor preserves both reviewed checkpoints and
-changes only this record, the episode and its collection-local index.
-Source main remains at the verified base and its existing `.pi/settings.json`
-modification is untouched. Destination `.pi/git/.gitignore` is unrelated
-untracked material and remains excluded.
-
-Next: obtain separate authority to publish the reviewed roadmap. Item 2 remains
-the sole next candidate for separately authorized Change Initiate, using the
-required shared-strategy route or exact owner authorization for reviewed
-unpublished input. No successor work starts automatically. The later kit-wide
-refactor exercise awaits its own owner request.
+Reviewed **unpublished** strategy on `roadmap/cli-agent-actions`. Next: obtain
+separate owner approval to publish through a draft PR. Item 2 remains the sole
+next candidate for separately authorized Change Initiate. No implementation,
+standard edit, session capture or other successor work starts automatically.
