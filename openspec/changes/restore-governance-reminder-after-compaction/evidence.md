@@ -1,0 +1,46 @@
+# Evidence
+
+Base: `d995264f` (stable reviewed plan). Runtime: Node 22.23.3, Pi `@earendil-works/pi-coding-agent` 0.84.4 (installed into gitignored `node_modules/` from `package.json`), OpenSpec 1.14.1.
+
+## 1.1 Record-qualified check
+
+`.openspec-kit/pi/package/extensions/index.ts`: the retained-binding block keeps the one-outgoing-result branch unchanged. With zero outgoing copies it now accepts only when the local helper `compactedFromRecord` passes design conditions 1–3. The diff touches only that block and the helper; the preceding session, worktree, `entryId`, kernel and source checks are unchanged.
+
+## Automated Evidence 1 — task 1.2
+
+- **Test:** "native compaction of the current state result keeps one record-qualified reminder" (renamed from "native compaction omitting current state blocks rather than trusting the policy alone").
+- **Claim:** after compaction, two successive `context` calls each return exactly one GOVERNED reminder and no `osgk.cgf` message, and the counts of `osgk.action`, `osgk.cgf-delivery` and `osgk.cgf-failed` do not change.
+- **Command:** `node --test --test-name-pattern "compaction" tests/agent-action-runtime.test.mjs`. **Result:** pass (3/3).
+
+## Automated Evidence 2 — task 1.3
+
+- **Test:** "native compaction fails closed unless the single native record and every other check qualify". It has eight variants, (a)–(h) exactly as in tasks 1.3. Each asserts its setup cardinality, then the `osgk-context-projection-unavailable` notice and a last `osgk-context-binding-changed` failure entry. **Result:** pass.
+- **Isolation check (not committed):** with the helper temporarily forced to return `true`, (a)–(e) were accepted and (f)–(h) were still rejected. So (a)–(e) are rejected only by the new predicate, and (f)–(h) by the preceding kernel, source and session checks. The original code was then restored.
+- **Unchanged tests:** "continuation cannot silently lose its current validated state result", "current-state binding rejects modified, duplicated or errored outgoing results" and "new validated mode, including uncertain recording, must remain visible rather than old state" pass in the full run below.
+- **Limitation:** none; every variant was expressible in the existing fixture.
+
+## Automated Evidence 3 — task 1.4
+
+- **Test:** "owner message after native compaction continues the record-qualified state".
+- **Claim:** after compaction, the next owner message's `osgk.cgf` projection is for the GOVERNED state and not "Establish Working State". One further `context` call returns exactly one reminder and no failure. **Result:** pass.
+
+## 1.5 Documentation
+
+Rewrote both whole paragraphs, `.openspec-kit/docs/governance-confirmation.md` § "Current-result availability and uncertainty" (first paragraph) and the continuation rationale in `docs/testing.md`, and read each against the ADDED requirement. Neither says unconditionally that the result must remain available or visible. Each states the compaction exception through the single native record, and says that every other loss blocks. Neither paragraph contains links.
+
+## 2.1 Integration
+
+- `node --test tests/agent-action-runtime.test.mjs`: pass 100, fail 0.
+- `node --test tests/pi-extension.test.mjs`: pass 11, fail 0.
+- `node --test tests/documentation-target-review.test.mjs`: pass 2, fail 0.
+
+## 2.2 Validation
+
+- `openspec validate restore-governance-reminder-after-compaction --strict`: "Change 'restore-governance-reminder-after-compaction' is valid".
+- `git diff --check`: clean.
+
+## Observation during execution
+
+Editing `index.ts` changed the loaded source identity in this live Pi session. The extension then failed closed with `osgk-context-projection-unavailable`, and a fresh `./osgk governance.confirm-frame establish` restored the frame. That is existing, intended behavior and unrelated to compaction.
+
+Independent Change Review and Human Acceptance 1 remain pending.
