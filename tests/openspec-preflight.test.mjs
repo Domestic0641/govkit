@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtemp as makeTemp, mkdir, readFile, rm, symlink, writeFile } from 'node:fs/promises';
+import { mkdtemp as makeTemp, mkdir, readFile, realpath, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { delimiter, join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -198,9 +198,49 @@ test('bootstrap admission fails for wrong runtime, malformed contracts, and exis
   assert.notEqual(missingSchema.status, 0);
   assertFailure(missingSchema, 'missing_schema');
 
-  const wrongRoot = invokeBootstrap(await createFixture('1.8.0', { doctorRoot: '/different-root' }));
-  assert.notEqual(wrongRoot.status, 0);
-  assertFailure(wrongRoot, 'doctor_root_mismatch', { failedContract: 'doctor.root' });
+});
+
+test('direct root reports its real repository identity', async () => {
+  const fixture = await createFixture('1.8.0');
+  const result = invoke(fixture);
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(JSON.parse(result.stdout).repositoryIdentity, await realpath(fixture));
+});
+
+test('aliased root agrees with direct upstream roots in ordinary and bootstrap modes', async t => {
+  const fixture = await createFixture('1.8.0');
+  const alias = join(await mkdtemp(join(tmpdir(), 'osgk-alias-')), 'checkout');
+  try { await symlink(fixture, alias, 'dir'); }
+  catch (error) {
+    if (['EPERM', 'EACCES', 'ENOSYS', 'ENOTSUP'].includes(error.code)) {
+      t.skip(`Symbolic links unavailable: ${error.code}`);
+      return;
+    }
+    throw error;
+  }
+  for (const result of [invoke(alias), invokeBootstrap(alias)]) {
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(JSON.parse(result.stdout).repositoryIdentity, await realpath(fixture));
+  }
+});
+
+test('real separate Doctor root keeps the mismatch failure', async () => {
+  const doctorRoot = await mkdtemp(join(tmpdir(), 'osgk-other-root-'));
+  const result = invokeBootstrap(await createFixture('1.8.0', { doctorRoot }));
+  assert.notEqual(result.status, 0);
+  assertFailure(result, 'doctor_root_mismatch', { failedContract: 'doctor.root' });
+  assert.equal(JSON.parse(result.stderr).doctorRoot, doctorRoot);
+});
+
+test('nonexistent Doctor root fails closed with its role and path', async () => {
+  const doctorRoot = join(await mkdtemp(join(tmpdir(), 'osgk-missing-root-')), 'missing');
+  const result = invokeBootstrap(await createFixture('1.8.0', { doctorRoot }));
+  assert.notEqual(result.status, 0);
+  assertFailure(result, 'root_unresolvable', { failedContract: 'root.doctor' });
+  const failure = JSON.parse(result.stderr);
+  assert.equal(failure.role, 'doctor');
+  assert.equal(failure.path, doctorRoot);
+  assert.equal(failure.reason, 'ENOENT');
 });
 
 test('wrong-typed structured values fail at their exact contract paths', async () => {
@@ -264,7 +304,8 @@ test('Context runs only when Status root facts are incomplete', async () => {
 });
 
 test('unresolved Context ambiguity blocks', async () => {
-  const fixture = await createFixture('1.8.0', { incompleteStatusRoot: true, contextRoot: '/different-root' });
+  const contextRoot = await mkdtemp(join(tmpdir(), 'osgk-other-root-'));
+  const fixture = await createFixture('1.8.0', { incompleteStatusRoot: true, contextRoot });
   const result = invoke(fixture);
   assert.notEqual(result.status, 0);
   assertFailure(result, 'context_unresolved', { failedContract: 'context.root' });
