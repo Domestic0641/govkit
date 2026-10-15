@@ -142,3 +142,38 @@ Same-context rewrite covered this review result and owner handoff. It
 simplified the distinction between session completion and review completion,
 retained exact provenance and limitations, and left the optional observation
 undecided. No protected meaning changed.
+
+## Change Review — context-integrated Stage 1 and Stage 2
+
+Human entry at branch tip `59c340fb`; delivery `1e571d70`. The owner
+waived the external-Stage-1 fallback above; this is recorded as waived, not
+passed. Coverage: new. Stage 1 ran in the presiding context of a fresh
+session. Every change file was read, along with the delivery diff
+`2ddac2b0..1e571d70`. Merge `59c340fb` touches neither delivery file.
+
+Reproduced at `59c340fb` with OpenSpec 1.14.1:
+
+- `node --test tests/openspec-preflight.test.mjs`: 36 passed, 0 failed,
+  0 skipped.
+- `openspec validate canonicalize-preflight-root-identity --strict`: valid.
+- `git diff --check c63748cc HEAD`: clean.
+- Archive rehearsal against `main`: passed. `show --deltas-only` reports one
+  MODIFIED requirement, and its five accepted scenarios are kept verbatim.
+- Status reports all 6 tasks complete.
+
+Presiding-review probes ran from a copy of the suite in a temporary folder
+outside the repository, which was then removed. Repository status was clean
+afterwards.
+
+- Alias root with incomplete Status (Context comparison): ready, with
+  `repositoryIdentity` equal to the real fixture path.
+- Nonexistent Context root: `root_unresolvable`, `root.context`.
+- Nonexistent project root: `root_unresolvable`, `root.project`, role
+  `project`, reason `ENOENT`.
+- Ordinary mode with a nonexistent Doctor root: `root_unresolvable` (CR-2).
+
+Claim status: Automated Evidence 1–4 are supported within the tested
+conditions (Linux, synthetic fixtures). The unresolvable Git role was not
+exercised. Windows short-name and junction behavior and case-only differences
+remain unproven, as planned. Dispositions are in `findings.md`. Stage 2 is
+stable; Human Acceptance 1 is pending. Change Complete is blocked by CR-3.
