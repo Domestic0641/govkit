@@ -859,3 +859,8 @@ Preflight at `e20d9628`: branch and worktree matched; 43/43 tasks complete; only
 ## Human Acceptance 5 — waived
 
 - **5 — same-session Initiate:** waived, not passed (owner: "waive"). Basis: the `--verify-session` gate already passed live in HA 1 and is unit-tested for the refusal cases; the only untested part is the skill's ordering, and an agent that skips it falls back to the old provision-handoff-stop route, not a wrong-place scaffold. Limitation: not observed live. Unverified risk: the new-target duplication check, which runs before the self-check, may report the already-provisioned `change/<name>` branch and ask the owner to confirm reuse, leaving one question instead of none. Watch the next real Initiate started inside its workspace; if that happens, capture a follow-up improvement.
+
+## Human Acceptance 1 and 3 — passed
+
+- **1 — Initiate launch:** passed (owner: "1 - pass").
+- **3 — Plan Review → Execute launch:** passed (owner: "3 - pass").
