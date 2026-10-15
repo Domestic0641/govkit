@@ -711,3 +711,20 @@ Tests now also cover another existing file as the bridge, missing thinking, a
 pair mismatch, cleanup failure, and malformed output or timeout combined with
 mutation. `node --test tests/*.test.mjs`: 308 tests, 306 pass, 0 fail, 2 skipped.
 F4 is held for the owner's decision.
+
+## Tasks 4.4 and 4.5 — Stage 1 contract and Paseo start-only
+
+- **4.4:** `review.mjs` reads *Stage 1 — inspect and challenge* (through the next
+  level-2 heading) from the reviewed worktree's `review-and-response.md` before
+  any Paseo command, puts it first in the delivered packet, and appends caller
+  text under *Supplemental instructions*. A missing section falls back with no
+  CLI call. A result without a *Limitations* section is malformed.
+  `review-and-response.md` (*Freeze a contained packet*) states the rule for
+  local and external packets.
+- **4.5:** `index.mjs` refuses Paseo `wait`, `collect`, `end` and `detach`
+  (`paseo-start-only`); `harness-workspaces.md` and `proposal.md` describe
+  `start` as composing them.
+- Tests: contract first and supplemental after, in the sent packet; missing
+  limitations is malformed; unavailable contract starts nothing; the real
+  standard yields the whole section; Paseo non-start operations refuse with
+  no command. `node --test tests/*.test.mjs`: 310 tests, 308 pass, 0 fail, 2 skipped.

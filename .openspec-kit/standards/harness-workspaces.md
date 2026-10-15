@@ -234,7 +234,9 @@ keeps the review's fresh-session instruction.
 
 The helper exposes `start`, `wait`, `collect`, `end` and `detach`, with `manual`
 and `paseo` implementations. `manual` returns the complete packet without
-Paseo effects. Every non-success result includes `manualHandoff`. It is not a
+Paseo effects. On Paseo only `start` exists: a review start waits, collects and
+ends, and a lifecycle start detaches, always for the session that call started.
+Separate Paseo calls are refused, so the helper never addresses another session. Every non-success result includes `manualHandoff`. It is not a
 scheduler, delegated executor or monitoring service: no automatic retries,
 persistent session registry, orchestration loop or Paseo MCP agent tools.
 

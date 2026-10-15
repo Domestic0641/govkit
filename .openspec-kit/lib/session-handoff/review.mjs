@@ -34,13 +34,33 @@ export function checkReviewerProfile(config, home = homedir()) {
   return { ok: true, bridge };
 }
 
+const CONTRACT_HEADING = '## Stage 1 — inspect and challenge';
+const SUPPLEMENTAL = '## Supplemental instructions (presiding agent; these follow and never narrow or replace the Stage 1 contract above)';
+
+/** The shared Stage 1 contract, read from the reviewed checkout; null when absent. */
+export function readStage1Contract(root) {
+  try {
+    const text = readFileSync(join(root, '.openspec-kit', 'standards', 'review-and-response.md'), 'utf8');
+    const start = text.indexOf(`\n${CONTRACT_HEADING}\n`);
+    if (start < 0) return null;
+    const end = text.indexOf('\n## ', start + CONTRACT_HEADING.length + 2);
+    return text.slice(start + 1, end < 0 ? undefined : end).trim();
+  } catch { return null; }
+}
+
+/** The contract always comes first; caller text is supplemental. */
+export function composeReviewPacket(contract, header, packet) {
+  return `${header}${contract}\n\n${SUPPLEMENTAL}\n\n${packet}`;
+}
+
 /** The last marked block after the packet is the one result; anything else is malformed. */
 export function extractReviewResult(log, packetTail) {
   const after = packetTail ? log.slice(log.lastIndexOf(packetTail) + packetTail.length) : log;
   const start = after.lastIndexOf(OPEN); const end = after.lastIndexOf(CLOSE);
   if (start < 0 || end < start) return null;
   const text = after.slice(start + OPEN.length, end).trim();
-  return text && Buffer.byteLength(text) <= MAX_RESULT ? text : null;
+  if (!text || Buffer.byteLength(text) > MAX_RESULT || !/^(#+\s*)?\**Limitations\b/im.test(text)) return null;
+  return text;
 }
 
 /** One fresh pi-reviewer session: check, start, deliver, wait, collect, end, post-check. */
@@ -81,6 +101,8 @@ export async function startReview(options) {
     const trees = (options.inspectWorktrees ?? inspectRegisteredWorktrees)(checkout.repositoryRoot);
     const targets = trees.filter(tree => tree.branch === branch);
     if (targets.length !== 1 || targets[0].checkpoint !== checkpoint) return result('refused', 'packet-checkpoint-or-worktree-mismatch');
+    const contract = (options.readContract ?? readStage1Contract)(targets[0].cwd);
+    if (!contract) return result('fallback', 'stage1-contract-unavailable');
     const resolved = resolveProjectWorkspace({
       projects: parseProjectInventory(await run(['project', 'ls', '--json'])),
       inventory: parseWorkspaceInventory(await run(['workspace', 'ls', '--json'])),
@@ -108,12 +130,12 @@ export async function startReview(options) {
     if (observed.Provider !== 'pi-reviewer' || observed.Model !== model || observed.Thinking !== thinking) {
       return finish('refused', 'observed-pair-mismatch', { observed: { provider: observed.Provider, model: observed.Model, thinking: observed.Thinking } });
     }
-    const instructions = `Isolated Stage 1 review for change ${change} at ${branch}@${checkpoint}. You are read-only and advisory.\nWhen finished, reply with your complete result between a line ${OPEN} and a line ${CLOSE}.\n\n`;
+    const instructions = `Isolated Stage 1 review for change ${change} at ${branch}@${checkpoint}. You are read-only and advisory.\nFollow the Stage 1 contract below in full. Return material findings and a Limitations section, with your complete result between a line ${OPEN} and a line ${CLOSE}.\n\n`;
     const tail = `${packet.slice(-200)}`;
     const directory = await mkdtemp(join(tmpdir(), 'osgk-review-'));
     try {
       const path = join(directory, 'packet.txt');
-      await writeFile(path, instructions + packet, { mode: 0o600 });
+      await writeFile(path, composeReviewPacket(contract, instructions, packet), { mode: 0o600 });
       await run(['send', id, '--prompt-file', path, '--no-wait']);
     } finally { await rm(directory, { recursive: true, force: true }); }
     try { const wait = remaining(); await run(['wait', id, '--timeout', String(wait), '--json'], wait * 1000); }

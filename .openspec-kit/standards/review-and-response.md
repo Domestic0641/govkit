@@ -279,6 +279,13 @@ Exclude the authoring conversation, private reasoning, superseded support
 records, full history, unrelated deltas, and repeated deterministic output
 unless a reviewed claim depends on them.
 
+Every isolated Stage 1 packet, local or external, begins with the complete
+*Stage 1 — inspect and challenge* section of this standard; for the local route
+the helper inserts it. Presiding-agent additions, such as a focus list or
+feedback to assess, follow under a supplemental heading and never narrow,
+override or replace it. The reviewer returns material findings and a
+Limitations section; a result without limitations is malformed.
+
 Validate the packet. For change Plan/Change Review, use the owner's local-or-
 external choice under the profile standard. Local always starts exactly one fresh
 contained Paseo `pi-reviewer` session through the session-handoff helper; external

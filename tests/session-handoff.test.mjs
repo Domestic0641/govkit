@@ -190,10 +190,10 @@ async function reviewFixture(body) {
 
 function reviewOptions({ root, repository, workspace, bridge }, { failure, calls, config } = {}) {
   let sent = '';
-  return {
+  const options = {
     implementation: 'paseo-review', choice: 'local', model: 'provider/model', thinking: 'low', packet, platform: 'linux', env: { HOME: root },
     repository, change: 'x', branch: 'change/x', checkpoint: 'abc', config: config ?? reviewerConfig(bridge),
-    launcher: { executable: '/stub/paseo' },
+    launcher: { executable: '/stub/paseo' }, readContract: () => (failure === 'contract' ? null : STUB_CONTRACT),
     inspectCheckout: () => ({ repositoryRoot: repository }),
     inspectWorktrees: () => [{ cwd: workspace, branch: 'change/x', checkpoint: 'abc' }],
     snapshot: (() => { let n = 0; return async () => ({ head: failure?.includes('mutation') && n++ ? 'changed' : 'same' }); })(),
@@ -206,15 +206,20 @@ function reviewOptions({ root, repository, workspace, bridge }, { failure, calls
       if (args[0] === 'inspect') return JSON.stringify({ Id: 'new-review', Cwd: workspace, Provider: 'pi-reviewer',
         Model: failure === 'pair' ? 'provider/default' : 'provider/model', Thinking: 'low' });
       if (args[0] === 'archive' && failure === 'cleanup') throw new Error('archive failed');
-      if (args[0] === 'send') sent = (await import('node:fs/promises')).readFile(args[args.indexOf('--prompt-file') + 1], 'utf8');
+      if (args[0] === 'send') sent = options.sent = (await import('node:fs/promises')).readFile(args[args.indexOf('--prompt-file') + 1], 'utf8');
       if (args[0] === 'logs') {
-        const body = failure?.includes('malformed') ? 'no markers' : '<<<OSGK-REVIEW-RESULT\nNo findings.\nOSGK-REVIEW-RESULT>>>';
+        const body = failure?.includes('malformed') ? 'no markers'
+          : failure === 'no-limitations' ? '<<<OSGK-REVIEW-RESULT\nNo findings.\nOSGK-REVIEW-RESULT>>>'
+          : '<<<OSGK-REVIEW-RESULT\nNo findings.\n## Limitations\nNone.\nOSGK-REVIEW-RESULT>>>';
         return `[User] ${await sent}\n${body}`;
       }
       return '{}';
     },
   };
+  return options;
 }
+
+const STUB_CONTRACT = '## Stage 1 — inspect and challenge\nStub contract.';
 
 test('pi-reviewer profile check enforces configured read-only access', async () => {
   await reviewFixture(async ({ root, bridge }) => {
@@ -241,10 +246,14 @@ test('pi-reviewer profile check enforces configured read-only access', async () 
 test('local review starts fresh, collects one labeled result and ends the session', async () => {
   await reviewFixture(async paths => {
     const calls = [];
-    const result = await sessionHandoff('start', reviewOptions(paths, { calls }));
+    const options = reviewOptions(paths, { calls });
+    const result = await sessionHandoff('start', options);
+    const sentText = await options.sent;
+    const contractAt = sentText.indexOf(STUB_CONTRACT); const supplementalAt = sentText.indexOf('## Supplemental instructions');
+    assert(contractAt > 0 && supplementalAt > contractAt && sentText.indexOf(packet) > supplementalAt);
     assert.equal(result.status, 'completed');
     assert.equal(result.label, REVIEW_LABEL);
-    assert.equal(result.review, 'No findings.');
+    assert.equal(result.review, 'No findings.\n## Limitations\nNone.');
     assert.equal(result.manualHandoff, undefined);
     assert.deepEqual(calls.map(args => args[0]), ['project', 'workspace', 'run', 'wait', 'inspect', 'send', 'wait', 'logs', 'stop', 'archive']);
     const run = calls.find(args => args[0] === 'run');
@@ -256,7 +265,7 @@ test('local review starts fresh, collects one labeled result and ends the sessio
 
 test('timeout, malformed output and repository mutation return the external handoff without partial results', async () => {
   await reviewFixture(async paths => {
-    for (const failure of ['timeout', 'malformed', 'mutation', 'malformed+mutation', 'timeout+mutation', 'cleanup', 'pair']) {
+    for (const failure of ['timeout', 'malformed', 'no-limitations', 'mutation', 'malformed+mutation', 'timeout+mutation', 'cleanup', 'pair']) {
       const calls = [];
       const result = await sessionHandoff('start', reviewOptions(paths, { failure, calls }));
       assert.notEqual(result.status, 'completed', failure);
@@ -276,6 +285,7 @@ test('external choice, bad profiles and publication needs start no session', asy
   await reviewFixture(async paths => {
     const variants = [
       { choice: 'external' }, { choice: 'external', needsPublication: true }, { thinking: undefined },
+      { readContract: () => null },
       { config: reviewerConfig(paths.bridge, c => { delete c.agents.providers['pi-reviewer']; return c; }) },
       { config: reviewerConfig(paths.bridge, c => { c.agents.providers['pi-reviewer'].command[1] = '--extensions'; return c; }) },
     ];
@@ -288,4 +298,25 @@ test('external choice, bad profiles and publication needs start no session', asy
       assert.equal(result.askBeforePublication, Boolean(extra.needsPublication));
     }
   });
+});
+
+import { readStage1Contract } from '../.openspec-kit/lib/session-handoff/review.mjs';
+
+test('the shared Stage 1 contract is read whole from the standard', () => {
+  const contract = readStage1Contract(process.cwd());
+  assert(contract.startsWith('## Stage 1 — inspect and challenge\n'));
+  assert(contract.includes('Stage 1 returns only material findings and limitations.'));
+  assert(contract.includes('#### For a delivered target'));
+  assert(!/^## (?!Stage 1 — inspect)/m.test(contract));
+  assert.equal(readStage1Contract('/nonexistent'), null);
+});
+
+test('Paseo exposes only start and refuses other operations without running a command', async () => {
+  for (const implementation of ['paseo', 'paseo-review']) {
+    for (const operation of ['wait', 'collect', 'end', 'detach']) {
+      let calls = 0;
+      const result = await sessionHandoff(operation, { implementation, packet, run: () => { calls++; } });
+      assert.equal(result.reason, 'paseo-start-only'); assert.equal(result.manualHandoff, packet); assert.equal(calls, 0);
+    }
+  }
 });
