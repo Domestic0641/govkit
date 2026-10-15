@@ -10,7 +10,7 @@ import {execFileSync,spawnSync} from 'node:child_process';
 import {loadAction,serveAction,telemetryProjection,actionSourceIdentity} from '../.openspec-kit/lib/agent-action-runtime/action.mjs';
 import {validateWorkingStateInput,validateActionInvocation,validatePublicSchemaValue} from '../.openspec-kit/lib/agent-action-runtime/contracts.mjs';
 import {instructionSection,instructionPresent,factPresenters} from '../.openspec-kit/lib/agent-action-runtime/template.mjs';
-import {targetCatalog,qualifyTarget,selectedTargetEvidence} from '../.openspec-kit/lib/agent-action-runtime/targets.mjs';
+import {targetCatalog,qualifyTarget,selectedTargetEvidence,classifyPlacement} from '../.openspec-kit/lib/agent-action-runtime/targets.mjs';
 import {familyCatalog,renderAction,renderWithinTurnReminder,withinTurnReminderSource} from '../.openspec-kit/lib/agent-action-runtime/governance-family.mjs';
 import {projectHistory} from '../.openspec-kit/lib/agent-action-runtime/working-session.mjs';
 import {nativeContext} from '../.openspec-kit/lib/agent-action-runtime/session.mjs';
@@ -1732,4 +1732,32 @@ test('provenance content guidance appears once in template, effective root and C
  }
  const loaded=await loadAction(root),body=await renderAction(root,loaded.action.actions['governance.continue-frame']);
  assert.equal(body.split(sentence).length-1,1);
+});
+
+
+test('roadmap placement defers to its isolated lane while change placement still requires its branch', () => {
+ const catalog = {schema:'osgk-target-catalog/v1',defaultBranch:'main',candidates:[
+  {kind:'roadmap',identity:'strategy',status:'active'},
+  {kind:'change',identity:'delivery',status:'active'}
+ ]};
+ const roadmap = {kind:'roadmap',identity:'strategy'};
+ assert.equal(qualifyTarget(roadmap,catalog,'osgk-roadmap-develop').requiredBranch,'main');
+ assert.deepEqual(classifyPlacement(roadmap,catalog,'change/delivery'),{
+  status:'roadmap-isolated-workspace',currentBranch:'change/delivery',requiredBranch:null
+ });
+ assert.deepEqual(classifyPlacement({kind:'change',identity:'delivery'},catalog,'main'),{
+  status:'mismatch',currentBranch:'main',requiredBranch:'change/delivery'
+ });
+ assert.deepEqual(classifyPlacement({kind:'improvement',identity:'opportunity'},catalog,'main'),{
+  status:'deferred-improvement-topology',currentBranch:'main',requiredBranch:null
+ });
+});
+
+test('roadmap-isolated-workspace placement passes the strict confirmation result schema', () => {
+ const schema = JSON.parse(fs.readFileSync(new URL('../.openspec-kit/config/agent-actions/schemas/working-confirmation-result.schema.json', import.meta.url)));
+ const placementSchema = schema.properties.placement;
+ const catalog = {schema:'osgk-target-catalog/v1',defaultBranch:'main',candidates:[{kind:'roadmap',identity:'strategy',status:'active'}]};
+ const placement = classifyPlacement({kind:'roadmap',identity:'strategy'},catalog,'change/delivery');
+ assert.doesNotThrow(() => validatePublicSchemaValue(placement, placementSchema));
+ assert.throws(() => validatePublicSchemaValue({...placement,status:'arbitrary'}, placementSchema), /judgment-schema-invalid/);
 });

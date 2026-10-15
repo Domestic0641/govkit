@@ -77,7 +77,9 @@ handled separately by the lifecycle owner. Paseo environment, daemon,
 provider, model, version, and client facts are not preflight inputs, so ordinary
 preflight does not prove actual Paseo session placement. A Paseo-bound agent
 must separately pass Harness Workspaces' startup-cwd and `PASEO_AGENT_CWD`
-check at every mutation boundary. When such an agent starts outside the
+check at every change lifecycle mutation boundary. The qualified isolated
+roadmap lane instead uses command working directory in the current session.
+When such an agent starts outside the
 destination workspace, eligible Harness transfer occurs before generic mutation
 placement; an ordinary Git worktree is not a substitute. The first successful
 handoff response includes the workspace action and complete receiving-agent

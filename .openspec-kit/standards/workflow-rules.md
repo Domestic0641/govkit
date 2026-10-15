@@ -11,11 +11,14 @@ registered worktree through Operations' generic Git placement rule. Refuse the
 primary checkout and any missing, wrong, or ambiguous placement. Paseo may
 provision the exact workspace through the
 [harness adapter](harness-workspaces.md#paseo-workspace-provisioning),
-but daemon, provider, model, and client state do not govern mutation. When the
+but daemon, provider, model, and client state do not govern mutation. For change lifecycle mutation, when the
 current agent is Paseo-bound, its actual startup cwd and `PASEO_AGENT_CWD` must
 also identify that workspace; a command-specific cwd is not session placement.
 Provision or reuse the exact workspace and return an owner-started handoff when
-that check fails. Native operation remains independent of Paseo.
+that check fails. Native operation remains independent of Paseo. In the qualified isolated roadmap
+lane, the current session operates by command working directory under
+[Harness Workspaces](harness-workspaces.md#isolated-roadmap-workspace); these
+change-session equality checks do not apply.
 
 After the receiving workflow qualifies the action, declare the state before
 mutation. For DIRECT or OPERATE, first establish the action's scope, permission
@@ -88,7 +91,10 @@ Return control only when:
 
 Do not expand scope, switch lifecycle owners outside permitted handoffs, begin an
 unapproved next action, push, publish, deploy, perform destructive recovery, or
-alter unrelated work.
+alter unrelated work. Change Complete’s same-session continuation into Roadmap
+Develop for material roadmap consequences is a permitted handoff; Roadmap
+Develop still owns destination admission, strategy confirmation, review and
+publication approval.
 Use the [operations standard](operations-and-handoffs.md) for
 overlap, explicit-path checkpoints, durable records, and detailed handoffs.
 

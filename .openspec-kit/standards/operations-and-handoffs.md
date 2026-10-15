@@ -353,8 +353,14 @@ before direct integration or PR merge, compare the actual three-way prospective
 T/C merge tree against freshly qualified T across all roadmap-owned paths and
 necessary strategy links. Inspect historical additions, edits and deletions,
 not only the latest commit's changed paths; conflict-free is not safety proof.
-Preserve T strategy unless distinct confirmed/reviewed roadmap publication
-explicitly authorizes the difference. Change acceptance alone never does.
+Admit exactly one completion-owned difference: the recorded origin item's
+whole Status entry at T (marker line plus indented continuation lines, ending
+before the next list item, heading or blank line) replaced by one Done line
+linking the archived change, prepared from T under Change Complete. Record the
+admitted item, path, T and replacement in completion evidence. Every other
+roadmap difference still requires preservation of T or a stop, unless distinct
+confirmed/reviewed roadmap publication explicitly authorizes it. Change
+acceptance alone never authorizes other strategy edits.
 
 Inspect attributable accompanying roadmap-owned packet adoption/disposition
 history too: use disposition destination/authority, roadmap references and
@@ -878,7 +884,9 @@ launch on the owner's named approval source under [Owner-approved session
 launch](harness-workspaces.md#owner-approved-session-launch); when asking,
 recommend one model/reasoning pair with a short reason and list options. No,
 silence, unsupported placement or launch failure keeps the complete manual
-handoff. Roadmap and improvement handoffs stay manual. This exception grants
+handoff. New-session roadmap and improvement handoffs stay manual; Change
+Complete’s permitted same-session Roadmap Develop continuation launches no
+agent. This exception grants
 only that handoff, not publication or the receiver's workflow admission.
 
 Current-session stop, hold, and no-write directions remain in the active

@@ -139,6 +139,7 @@
         "status": {
           "enum": [
             "deferred-improvement-topology",
+            "roadmap-isolated-workspace",
             "change-initiate-creation",
             "unknown-default",
             "matched",
