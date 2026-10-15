@@ -788,3 +788,17 @@ New tests: second snapshot throws, start malformed or ID missing (each alone and
 ## Real test setup (owner-approved)
 
 Merged `46f1d214` into `change/restore-governance-reminder-after-compaction` as `f88cdbf9`: clean merge with no conflicts, and the tree stays clean. Next: the owner asks session `2abd06fe` to retry Plan Review.
+
+## Real test result: Plan Review retry in restore-governance-reminder-after-compaction
+
+- **Owner:** "Retry Plan Review" at 13:31:26.
+- **Timing:** the presiding agent dispatched at 13:31:45, 19 seconds after the request. The result came back at 13:33:27, about 1 minute 40 seconds later.
+- **Reviewer:** session `94de366b` (pi session `01a13fc3`), `openai-codex/gpt-6-astra` low. The requested model and reasoning matched the observed ones. `postCheck: completed` under the scoped check. Cleanup succeeded. Status `completed`.
+- **What the reviewer read:**
+  - The packet included the `Change files:` line.
+  - It read `proposal.md`, `design.md`, the spec delta, `tasks.md` and `plan-review.md`.
+  - Its result had a Limitations section.
+- **Outcome:** two valid findings (PR-1, PR-2). The owner approved the correction. Change Update is `eb143bfb`, and round 2 is stable at `d995264f`.
+- **Observations:**
+  - The presiding agent still wrote a request JSON instead of the new single command. Its context had learned the old way before the merge. A new session would read the updated standard.
+  - The reused model pair was the owner's earlier "Use Astra low". The owner asked why they weren't asked again, and the agent explained it was reused.
