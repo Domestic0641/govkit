@@ -107,3 +107,61 @@ and proposal explanation were rewritten in the producing context for the owner
 and future executor. Recovery order is explicit at its point of use; exact
 codes, paths, safeguards and proof obligations are retained. No unresolved
 meaning was introduced.
+
+## Bounded return review — stable
+
+Reviewed correction checkpoint `24a2fc669d760a7073041474aa759a4c9f111d13`
+against `5abd582c2f8ce0ce3343f358286d6ebadd66fa2d`, preserving original
+plan baseline `f8ad940993e0b0bacde39d7a3bacd736cbd481ec` and immutable base
+`8cff3d592628df43964ce99004a846efcca676b9`. Exact changed paths: proposal,
+design, tasks, existing agent-action-runtime delta, and this review record.
+
+Automatic return, bounded coverage, Focused rigor, context-integrated Stage 1:
+the changes implement exactly Findings 1–3 without a new objective, dependency,
+subsystem or authority. No further isolated dispatch is needed. Structured
+preflight and schema-reported complete-plan status pass; tasks remain unchecked.
+Practice archive against `origin/main` passes with paths [] and detail null.
+Reviewed the complete correction diff and affected plan relationships.
+
+- **Finding 1 resolved:** D3 and task 3.1 explicitly preserve classification
+  through the catch; task 3.3 and Automated Evidence 2 inspect full first and
+  subsequent messages, including the same-turn manual-recovery case.
+- **Finding 2 resolved:** D3 and task 3.2 specify retiring stale delivery and
+  binding at a correlated new occurrence before fresh preparation, for both
+  ordinary and steering/follow-up delivery. The delta and proof require the
+  then-current source, including a further change before recovery. Session,
+  worktree, ordered occurrence and new-delivery source safeguards remain.
+- **Finding 3 resolved:** The Documentation Plan names audience, canonical
+  ownership, schema contracts, reference consumers and bounded NONE treatment.
+  Task 4.1 requires factual recovery walkthroughs, not prose-presence proof.
+
+Stage 2 accepts these resolutions; no new blocking defect was found. The
+original source-binding/no-rebind requirements, optional schema compatibility,
+standalone route and extension reload limitation remain intact. No roadmap,
+security permission, external effect or host operation was added. Reset-field
+proof remains unchanged; expanded delivery/recovery proof is required later.
+Strict validation and whitespace checks pass; archive applicability passes.
+This is plan evidence, not evidence that runtime behavior has been fixed.
+
+### Evidence and acceptance preview
+
+- **Automated Evidence 1:** feasible history fixture, names the reset/identity,
+  no-permission and clearing controls; retain unchanged.
+- **Automated Evidence 2:** existing extension fixture, first reproduces the
+  observed failure before fixes, then proves distinct first/later text, one
+  failure per stopped turn and both next-occurrence paths, including source C.
+  Preserve existing unrelated-failure and correlation tests. No live model
+  behavior claim or new harness is needed.
+- **Automated Evidence 3:** regenerate/check the view, run the two affected
+  suites, strict validation and whitespace checks. Both suites protect the
+  touched shared projection and extension paths. Task 4.1 separately supplies
+  factual documentation proof in the existing evidence record.
+- **Human Acceptance 1:** after delivery and Change Review, ask whether the
+  fixture evidence suffices for the reporting and no-loop outcome. Still
+  pending; no acceptance is inferred here.
+
+Plan status: stable / Plan-Reviewed. Execution requires separately qualified
+owner authority. No implementation, acceptance, publication or completion is
+approved by this result. This review-record successor preserves all reviewed
+checkpoints. Owner-facing result was shortened to the stable-plan decision,
+checks, and execution boundary, retaining exact identifiers and limitations.
