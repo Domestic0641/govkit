@@ -211,19 +211,28 @@ Paseo entry behavior only through that shared procedure.
 
    - Before starting a task, use the latest Apply instructions and post its
      start line. Name the task by its `tasks.md` label (such as `2.3`), not the
-     CLI's sequential `id`.
+     CLI's sequential `id`. Directly below the start line, give at least one
+     plain sentence saying what the task will work on and why.
    - After the task implementation and required proof exist, record the proof
      in `evidence.md`, mark its completion checkbox, and refresh `openspec
      instructions apply --change <name> --json`. Immediately post that task's
-     completion line before starting another task. Do not combine completed
-     tasks into a range or replace their individual lines with a group summary.
+     completion line before starting another task. Directly below that line,
+     give at least one plain sentence saying what was completed. Do not combine
+     completed tasks into a range or replace their individual lines with a group summary.
    - On each pause or reassessment, post the current task's status with the
      authoritative counts and every blocked task label and exact condition.
-     Preserve every existing pause and stop rule.
+     Directly below the status line, explain in plain language what is blocked
+     or paused and why. Preserve every existing pause and stop rule.
    - Only when control actually returns to the owner, include the status line
      in the control-return report and list every remaining and blocked task;
      state `none` when either list is empty. First apply the existing check for
      safe remaining work: reporting never permits an early return.
+
+   Base narration on the actual task, reviewed plan and completed work. Give
+   additional regular, timely updates where needed, especially during long
+   runs or complex work, so the owner can follow without reading tool output.
+   Narration does not replace or change the status line. Use no fixed narration
+   template or separate status file.
 
    Use the completed and total counts from the `progress` field of the latest
    Apply instructions, not from memory. Keep reports in the conversation, not
