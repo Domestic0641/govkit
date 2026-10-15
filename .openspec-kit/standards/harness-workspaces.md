@@ -277,18 +277,20 @@ The packet is a work-session header (not a lifecycle handoff; the receiver
 establishes its own frame), the task under *Owner-approved task*, and the
 source-session reference. All launch safeguards above apply.
 
-Never start or message a Paseo session with direct `paseo run` or `paseo send`
-to get around the helper. When neither launch kind fits, return the prompt for
-the owner to start.
+Always use the helper for governed work and handoffs when a lifecycle or work
+launch fits, and never use direct Paseo commands to get around it.
 
-**Owner-requested exception.** When the owner explicitly asks for a new Paseo
-session that neither launch kind supports (for example, to continue work in a
-fresh session or to use a different model for the next phase), the agent may
-run `paseo run` itself. First show the exact command: working directory,
-provider/model, thinking level and full prompt. Run it only after the owner
-explicitly approves that command; the approval covers that one command only.
-`paseo send` to an existing session remains prohibited, and the exception
-never replaces a launch the helper supports.
+**Offered direct launch.** When the owner asks for a handoff or new session
+that the helper cannot start, or when a new session would help fulfil the
+owner's request, consider whether a direct `paseo run` would work. If it would,
+offer it without waiting to be asked. State exactly what the session will do
+(working directory or workspace, workflow and target), the full prompt it will
+receive, and the provider, model and thinking level, with a recommendation.
+Then ask for approval. The raw command need not be shown. One offer may list
+several sessions. Run only the approved launches, each exactly as described.
+If the owner declines or does not answer, return the prompt for the owner to
+start. The launched session establishes its own Governance and admission and
+inherits no authority. `paseo send` to an existing session remains prohibited.
 
 The helper exposes `start`, `wait`, `collect`, `end` and `detach`, with `manual`
 and `paseo` implementations. `manual` returns the complete packet without

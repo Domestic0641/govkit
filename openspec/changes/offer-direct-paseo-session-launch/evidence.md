@@ -1,0 +1,45 @@
+# Evidence
+
+## Task 1.1: Plan base current
+
+`origin/main` = `8cff3d59`, the plan base. `git log 8cff3d59..origin/main` shows no commits touching the four target files. OpenSpec preflight: `ok: true`.
+
+## Tasks 1.2 and 1.3: Edits
+
+- **`.openspec-kit/standards/harness-workspaces.md`:** the "Never start…" paragraph and the "Owner-requested exception" were replaced with the helper-first and **Offered direct launch** wording from `design.md` › *Standard wording*. The text is unchanged apart from wrapping.
+- **`.openspec-kit/templates/agents-block.md`:** the third shared-workflow bullet was replaced verbatim from `design.md` › *Managed-block wording*.
+- **`node .openspec-kit/bin/generate-agent-action-catalog.mjs`:** regenerated the `AGENTS.md` block (one line) and `.openspec-kit/docs/generated/governance-actions.html`. In the HTML, only the four `sourceIdentity` hashes changed. `AGENTS.md` was not edited by hand.
+- **Side effect observed:** after the `AGENTS.md` change, automatic Governance context reported `osgk-context-projection-unavailable`. The frame was re-established with the same owner authority. This is the known kit-source reset behavior, not a defect in this change.
+
+## Automated Evidence 1: Text and generated-copy consistency
+
+| Check | Result |
+| --- | --- |
+| `openspec validate offer-direct-paseo-session-launch --strict` | valid |
+| `node .openspec-kit/bin/generate-agent-action-catalog.mjs --check` | exit 0 |
+| `node --test tests/agent-action-runtime.test.mjs` | 103 pass, 0 fail, including the test that the `AGENTS.md` block equals the template |
+| `git diff --check` | clean |
+
+The worktree has no `node_modules`. For the test run only, a temporary symlink pointed at the main checkout's `node_modules`, and it was removed afterwards. The first run without it failed with `ERR_MODULE_NOT_FOUND`, which is an environment issue.
+
+**Consistency read.** The spec delta, standard and managed bullet were compared, and all three state the same rule:
+
+- the helper is used first and never bypassed;
+- an offer is made in both cases (the owner asks for a session the helper can't start, or a session would help the owner's request) without waiting to be asked;
+- the offer states what the session will do, its full prompt, and the provider, model and thinking level, then asks for approval;
+- only approved launches run;
+- if the owner declines or doesn't answer, the agent returns the prompt instead;
+- `paseo send` stays prohibited.
+
+The standard adds the procedural details: the raw command is optional, one offer may list several sessions, a recommendation is included, and the launched session gets no inherited authority. The spec scenarios carry the same details. No text that requires the owner to ask first or to approve an exact command remains in any of the three.
+
+## Human Acceptance 1: Unprompted offer in a real session (pending)
+
+After delivery, the owner should use a fresh session on the updated kit where a new session would help and no helper launch fits. Look for these:
+
+1. The agent offers the session without being asked.
+2. The offer states the session's purpose and location, the full prompt, and the provider, model and thinking level.
+3. Nothing runs before approval.
+4. A declined offer produces the prompt instead.
+
+Record the session locator and a short excerpt here. Status: **pending**, not passed.
