@@ -200,3 +200,11 @@ the other operations. Remaining wait/collect wording describes steps inside a
 review start and agrees. Tasks 4.4 and 4.5 carry the delivery and proof.
 Strict validation and `git diff --check` pass. Stable; Change Execute resumes
 with 4.4 and 4.5, then isolated Change Review Stage 1 reruns.
+
+## Minimal-packet correction return (base a009a044)
+
+Bounded, context-integrated return check of the HA-P1..P3 Change Update (`7445f373`).
+- **PRR-1, fixed:** "nothing else" for Initiate conflicted with `change-initiation`'s required attached External Governed Work Packet; the requirement, design and task 4.6 now allow it.
+- `harness-workspaces.md` step 4 ("Bind the complete packet") and `review-and-response.md` (*Freeze a contained packet*) still describe the old packet; task 4.6 owns them.
+- The old "supplemental instructions" requirement is replaced, not kept beside it; the "Reviewer omits limitations" scenario remains under the contract requirement's limitations rule.
+- No other requirement is affected. Verdict: **Stable**; hand off to Change Execute (task 4.6).

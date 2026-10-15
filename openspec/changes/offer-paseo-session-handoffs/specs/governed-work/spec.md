@@ -66,7 +66,7 @@ The helper SHALL compose every lifecycle launch packet from structured fields: t
 - **THEN** the helper refuses before any Paseo command and launches nothing
 
 ### Requirement: Initiate carries only the confirmed planning meaning
-Because Change Initiate works from meaning the owner confirmed in conversation, its packet SHALL add that meaning verbatim under a *Confirmed planning meaning* heading and nothing else. Owner feedback the owner asks the receiver to assess MAY follow verbatim under *Owner feedback*.
+Because Change Initiate works from meaning the owner confirmed in conversation, its packet SHALL add that meaning verbatim under a *Confirmed planning meaning* heading, plus any External Governed Work Packet the `change-initiation` rules require, and nothing else. Owner feedback the owner asks the receiver to assess MAY follow verbatim under *Owner feedback*.
 
 #### Scenario: Initiate launch
 - **WHEN** an approved Change Initiate continuation launches

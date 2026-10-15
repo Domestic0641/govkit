@@ -132,7 +132,8 @@ A lifecycle launch packet only routes the session: the approval header, then
 `Invoke <skill> for target <name>.` The receiving Governance and skill take
 scope, tasks and procedure from the repository, so a restated plan cannot
 conflict with them. Change Initiate adds the owner-confirmed planning meaning
-verbatim, because it is not yet in the repository; owner feedback may follow
+verbatim (and any External Governed Work Packet that initiation already
+requires), because it is not yet in the repository; owner feedback may follow
 verbatim. The helper composes the packet from request fields and refuses free
 caller text. Transferring the source session or pointing to its log was
 rejected: neither separates the approved meaning from the rest of the

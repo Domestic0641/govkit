@@ -88,7 +88,7 @@ Execution rules for every task:
   - Expected result: plan, docs and code agree.
 
 - [ ] 4.6 Minimal launch and review packets.
-  - Deliverable: `paseo.mjs` and `review.mjs` compose packets from request fields (`meaning` for Initiate, `feedback`, `baseline`, `reviewKind`) and refuse free caller text; the CLI accepts these fields without `--packet-file`; the manual handoff carries the same packet; `harness-workspaces.md` (*Owner-approved session launch*), `review-and-response.md` (*Freeze a contained packet*) and the lifecycle skills' launch pointers describe the minimal packet.
+  - Deliverable: `paseo.mjs` and `review.mjs` compose packets from request fields (`meaning` and `advisoryPacket` for Initiate, `feedback`, `baseline`, `reviewKind`) and refuse free caller text; the CLI accepts these fields without `--packet-file`; the manual handoff carries the same packet; `harness-workspaces.md` (*Owner-approved session launch*), `review-and-response.md` (*Freeze a contained packet*) and the lifecycle skills' launch pointers describe the minimal packet.
   - Verification: `node --test tests/session-handoff.test.mjs`, then `node --test tests/*.test.mjs`; read the guidance against the `governed-work` and `governed-review` deltas.
   - Expected result: tests show the exact packet parts per launch kind (lifecycle, Initiate, review), refusal of free text before any command, and an identical manual packet; the full suite passes.
 
