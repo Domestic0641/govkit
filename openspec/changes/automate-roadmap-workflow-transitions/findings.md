@@ -693,3 +693,9 @@ and distinguish implementation approval from live recovery/model selection.
 Every target reconciled; no unresolved diagnosis or protected-meaning change.
 Preserve owner-relied-on `e4dd7ec3`; one `execute:` record-only successor records
 this finding and evidence. Do not edit the strict schema during diagnosis.
+
+## HA simplification — Change Update and bounded Plan Review
+
+Owner approved ("approve.") correcting HA defects and simplifying HA. Update: HA2 reduced to one live final-item run launched as a Paseo agent in the sandbox worktree (fixes the `hosted-session-cwd-mismatch` route defect) whose session produces the fixture's genuine reviews (fixes the missing-prerequisite defect); ordinary, wrapped and diverged-elsewhere checks fold into that run; Status-conflict and recovery cases rely on existing rehearsal tests. Automated Evidence 1 now names the strict-schema check. Tasks 4.3–4.4 added. Disclosed deviation from the proposal shown to the owner: no separate "scripted Done-edit check" — the edit is agent-performed, so a script would test a reimplementation, not the skill; the live run covers it instead.
+
+Bounded Plan Review: strict validation passes; HA1 unchanged; no requirement or spec delta changed; non-goals and safeguards preserved; tasks are executable and bounded. No findings. Plan stable.

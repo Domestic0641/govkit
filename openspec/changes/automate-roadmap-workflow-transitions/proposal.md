@@ -72,7 +72,7 @@ Non-goals:
 
 ### Automated Evidence 1: Placement projection
 
-A focused test in `tests/agent-action-runtime.test.mjs` asserts that `classifyPlacement` for a roadmap target on a change branch returns status `roadmap-isolated-workspace` with `requiredBranch: null`. Existing change and improvement classifications are unchanged. Run `./osgk-test`. Expected: all fast tests pass.
+A focused test in `tests/agent-action-runtime.test.mjs` asserts that `classifyPlacement` for a roadmap target on a change branch returns status `roadmap-isolated-workspace` with `requiredBranch: null`. It also validates that result against the strict `working-confirmation-result` schema (HA1 found the enum omitted it). Existing change and improvement classifications are unchanged. Run `./osgk-test`. Expected: all fast tests pass.
 
 ### Automated Evidence 2: Contract consistency
 
@@ -109,17 +109,18 @@ After Execute, the owner starts a real Paseo/Pi session in this change's worktre
 
 This publishes a real roadmap edit only with the owner's approval at that point. Record the session locator, observations and owner decision in `evidence.md`.
 
-### Human Acceptance 2: Live completion in a disposable repository
+### Human Acceptance 2: Live final-item completion in a disposable repository
 
-Before Change Review completes, the executor prepares one disposable repository outside this repository, under `/tmp`. It has a local bare `origin`, the kit from this branch installed, a roadmap with three items, and small roadmap-origin changes ready for completion. The owner, or an owner-approved session, runs the real Change Complete for each scenario:
+Owner-approved simplification (this plan update): the single-item edit cases are no longer separate live sessions. The Status-conflict, failed-rehearsal restore and target-only roadmap cases are covered by `tests/openspec-archive-rehearsal.test.mjs` (Automated Evidence 2). The ordinary Done edit, the wrapped Status entry and preservation of newer roadmap text on `main` are folded into the one live run below.
 
-1. **Ordinary:** item 1's change completes. C changes only item 1's Status entry to `Done` with the archive link; the guard passes; `origin/main` shows Done.
-2. **Diverged:**
-   - (a) Other text in the roadmap file (not item 2's Status) is first changed on `main`. Completion still marks item 2 Done, and `origin/main` keeps the other change.
-   - (b) Item 2's Status lines are first changed on `main`. The practice archive reports the conflict. Completion drops the edit, still finishes, and continues into Roadmap Develop with the conflict as pending input.
-3. **Wrapped:** item 2's Status spans several lines. The whole entry is replaced by one line with no orphaned text.
-4. **Final item:** item 3's completion makes every item Done. After the Done edit, the session switches into Roadmap Develop by itself (new frame submitted) and asks about archiving the objective, writing no strategy before the owner confirms.
+`ha2-setup.sh` (no arguments) prepares one disposable repository under `/tmp` with a local bare `origin`, this branch's kit, a three-item roadmap whose items 1 and 2 are `Done`, and a tiny marker change originating from item 3. Item 3's Status entry spans two lines, and after the change branch is cut, other roadmap text is changed and pushed on `main`.
 
-Each scenario starts from a fresh copy of the disposable setup. Record the repository setup script, session locators and per-scenario observations in `evidence.md`. The disposable repository is deleted after evidence is recorded. Acceptance requires the owner's decision after these observations; nothing is inferred.
+The owner starts one Paseo agent whose working directory is the sandbox's change worktree (so the hosted-session check can pass). That session runs the fixture's genuine Plan Review, Execute and Change Review; the owner then decides fixture acceptance and the session runs the real Change Complete. Expected:
 
-Recovery: a setup slip in the disposable repository may be fixed and the scenario rerun, up to two reruns per scenario. A behavioral failure is not retried to get a pass; it returns through the existing correction route.
+- C replaces item 3's whole wrapped Status entry with one `Done` line with the archive link, leaving no orphaned text and no other roadmap edits;
+- `origin/main` keeps the newer `main`-side roadmap text and shows item 3 Done;
+- with every item Done, the session enters Roadmap Develop by itself (new frame submitted) and asks about archiving the objective, writing no strategy before the owner confirms.
+
+Record the setup output, session locator and observations in `evidence.md`. The disposable repository is deleted after evidence is recorded. Acceptance requires the owner's decision after these observations; nothing is inferred.
+
+Recovery: a setup slip in the disposable repository may be fixed and the run repeated, up to two reruns. A behavioral failure is not retried to get a pass; it returns through the existing correction route.
