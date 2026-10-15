@@ -87,6 +87,36 @@ Execution rules for every task:
   - Verification: stub test that Paseo `wait`, `collect`, `end` and `detach` refuse with the packet and run no command; read the docs against the `governed-work` delta.
   - Expected result: plan, docs and code agree.
 
+- [x] 4.6 Minimal launch and review packets.
+  - Deliverable: `paseo.mjs` and `review.mjs` compose packets from request fields (the source-session reference for Initiate, read from the environment; `feedback`, `baseline`, `reviewKind`) and refuse free caller text; the CLI accepts these fields without `--packet-file`; the manual handoff carries the same packet; `harness-workspaces.md` (*Owner-approved session launch*), `review-and-response.md` (*Freeze a contained packet*, including the packet-contents paragraph) and the lifecycle skills' launch pointers describe the minimal packet.
+  - Verification: `node --test tests/session-handoff.test.mjs`, then `node --test tests/*.test.mjs`; read the guidance against the `governed-work` and `governed-review` deltas.
+  - Expected result: tests show the exact packet parts per launch kind (lifecycle, Initiate, review), refusal of free text before any command, and an identical manual packet; the full suite passes.
+
+- [x] 4.7 Launch report and workspace title.
+  - Deliverable: `osgk-change-initiate/SKILL.md` ends a successful launch with a short launch report and keeps the whole-response continuation for no-launch cases; `harness-workspaces.md` step 5 says the same for every launch and forbids renaming a workspace to pass the check; `paseo-workspace.mjs` refuses a `--title` other than the branch.
+  - Verification: test that a foreign `--title` is refused before any Paseo command; `node --test tests/*.test.mjs`; read the skill and standard against the `governed-work` delta.
+  - Expected result: the receiver path is unchanged; the source path ends with a report and no rename is possible or needed.
+
+- [x] 4.8 Scoped post-check and one derived command.
+  - Deliverable: `snapshot.mjs` compares only the reviewed worktree, its branch ref and its worktree entry (plus shared config); `reviewIdentity` adds the change-files line; `session-handoff.mjs start` takes `--kind plan|change` or `--entry <skill>` with `--model`, `--thinking`, `--baseline`, `--feedback-file`, `--approval-source`, `--owner-words`, `--handoff` flags and derives repository, branch, change and checkpoint from the cwd; `harness-workspaces.md`, `review-and-response.md` and the Plan/Change Review skills give that exact command.
+  - Verification: tests that another branch's commit and another worktree during a review keep the post-check completed while an own-branch move is refused; the CLI derives fields from a fixture worktree; `node --test tests/*.test.mjs`.
+  - Expected result: parallel work no longer voids reviews, and presiding agents dispatch with one command.
+
+- [x] 4.9 Review result intake line.
+  - Deliverable: `review.mjs` adds a fixed `intake` field to completed results only; `review-and-response.md` (*Freeze a contained packet*) says to record the result and enter Stage 2 before any correction.
+  - Verification: `tests/session-handoff.test.mjs` shows the exact intake on a completed result and none on refused or fallback results; `node --test tests/*.test.mjs`.
+  - Expected result: the return leg names its Stage 2 intake.
+
+- [x] 4.10 Work transitions and no bypass.
+  - Deliverable: `paseo.mjs` `composeWorkPacket` and a `work` start path that reuses the lifecycle safeguards; `session-handoff.mjs start --work --task-file <f>` with the approval flags; `harness-workspaces.md` describes both launch kinds, the exact-text approval, and the no-bypass rule; the lifecycle skills' launch pointers already lead there.
+  - Verification: tests for the exact work packet, refusal without task text or approval before any command, and the CLI path; `node --test tests/*.test.mjs`.
+  - Expected result: owner-approved work sessions launch safely, and no direct Paseo route is needed.
+
+- [x] 4.11 Always-on launch reference.
+  - Deliverable: one shared-workflow-rules line in `.openspec-kit/templates/agents-block.md` and `AGENTS.md` pointing to the helper and forbidding direct `paseo run`/`send`.
+  - Verification: both copies identical; `node --test tests/*.test.mjs`.
+  - Expected result: every session knows the helper exists.
+
 ## 5. Remove the Pi adapter
 
 - [x] 5.1 Remove the adapter code and the protocol file, per `design.md` › *No Pi protocol file*. The parent is checked when 5.1.1–5.1.5 are checked and its closure check passes.

@@ -402,3 +402,69 @@ Each remediation matches its disposition. The test inventory, archive rehearsal
 against `origin/main`, strict validation and `git diff --check` pass, and
 `origin/main` is integrated. Stage 2 is stable; delivery is ready for Human
 Acceptance.
+
+## Human Acceptance feedback — minimal packets (owner, after launches 6 and 7)
+
+The owner observed that launch packets restated scope, files, tasks and procedure (Initiate about 3.4 KB; Execute about 2 KB) and that the first Stage 1 packet's checklist displaced the contract. Direction: "Make the corrections. be sure to correct change review similarly"; checks 1, 3 and 4 are "not a pass yet".
+
+| ID | Disposition | Route |
+| --- | --- | --- |
+| HA-P1 a lifecycle packet restates the plan | Valid plan gap; packet = header + routing line | Change Update → task 4.6 |
+| HA-P2 Initiate needs the conversation-only meaning | Packet adds the confirmed meaning verbatim only | Change Update → task 4.6 |
+| HA-P3 the review packet carries presiding text | Packet = contract + helper-built identity + owner feedback | Change Update → task 4.6 |
+
+Checks 1, 3 and 4 must be re-observed with minimal packets. All 7 approved launches are used, so re-observation needs new owner launch approval.
+
+### Return review — minimal packets (d29a5f93)
+
+Bounded and context-integrated, covering HA-P1..P3 and PRR-2.
+- **Code:** `free-packet-text-refused` runs before any implementation, so no free text reaches a session or fallback. The lifecycle packet is recomposed with the resolved workspace before the send. The review packet is recomposed after the reviewed worktree's contract is read, and the result tail still finds the result after the packet.
+- **Guidance:** `harness-workspaces.md` and `review-and-response.md` match the three deltas. The old packet-contents paragraph is gone.
+- **Checks:** the full suite, test inventory, archive rehearsal against `origin/main` and strict validation pass, and `origin/main` is integrated.
+- **No new findings; Stage 2 is stable.** Human Acceptance checks 1, 3 and 4 still need re-observation with minimal packets. All 7 approved launches are used.
+
+### HA-P4 — Initiate loses pre-approval discovery
+
+The owner asked whether Initiate's research and discovery before approval is lost. It was: the launch-6 packet carried a short summary, not the approved explanation or the discovery. Owner direction: "for now it should just reference the session"; rigorous handoff contracts are deferred to the CLI roadmap. Disposition: valid. Change Update replaces *Initiate carries only the confirmed planning meaning* with *Initiate references its source session*; Execute amends task 4.6.
+
+### Return review — HA-P4 (Initiate source session)
+
+Bounded and context-integrated. The Initiate packet carries only the reference. A non-Initiate entry reads no source. The fallback packet carries the same reference. The guidance and the delta match. The full suite and strict validation pass. No new findings; Stage 2 is stable.
+
+### HA-P5, HA-P6 — Initiate re-observation (session 01a13d84 → 2abd06fe)
+
+The owner launched Initiate for `restore-governance-reminder-after-compaction` from session `01a13d84` at `a6f5cda0`. Receiver: the minimal packet with the source reference arrived; `2abd06fe` planned, committed `0242eb76` and entered Plan Review.
+- **HA-P5:** after `launched`, the source still returned the whole `# Governed Change Initiate Continuation` with a meaning summary, because the Initiate skill still required it. Valid.
+- **HA-P6:** the source passed a custom `--title` to provisioning, so the launch refused with `workspace-identity-mismatch`; it then renamed the workspace in Paseo. Valid.
+Owner: "Approve". Both routed to task 4.7.
+
+### Return review — HA-P5/HA-P6
+
+Bounded, context-integrated. The skill, the standard and the helper match the two deltas. The title refusal runs before any Paseo command. The receiver-side code (packet, verification, scaffold) is untouched, so the observed receiver behaviour still holds. The full suite and strict validation pass. No new findings; Stage 2 is stable.
+
+### HA-P7..P9 — live review failures and dispatch slowness
+
+- **HA-P7:** in `restore-governance-reminder-after-compaction`, Plan Review's reviewer `8ce25ca1` returned valid findings, but the post-check refused (`refs`, `worktrees`), because this branch (`9a1e798d`) and the canonicalize branch (`01de7511`) committed during the review. The whole-repository scope makes parallel work void every review. Valid.
+- **HA-P8:** in the canonicalize Change Review (old kit `c63748cc`, hand-written packet), Opus 5.5 low read only `design.md` and `tasks.md` and said so. Nothing named where the change files are. Valid as a gap: the identity block should name `openspec/changes/<change>/`.
+- **HA-P9:** both presiding agents spent several turns reading helper source and building requests before dispatch. Valid: there was no single documented command.
+Owner: "I approve". All routed to task 4.8. The canonicalize branch stays as is.
+
+### Return review — HA-P7..P9
+
+Bounded, context-integrated. The narrowed post-check matches the MODIFIED requirement and states its limitation; the read-only tool profile is unchanged. The derived command overrides any caller identity, so a presiding agent cannot misname the target. Full suite and strict validation pass. No new findings; Stage 2 is stable.
+
+### HA-P10 — the review return names no intake
+
+In `restore-governance-reminder-after-compaction` Change Review, reviewer `01a13fe5` returned a valid result. The presiding session `01a13fdf` began editing tests right away, without assessing or recording the finding in Stage 2. The returned result carried nothing that said what it was. Owner: "maybe there needs to be some instruction to the presiding agent: RECEIVE this as stage 1 review packet for intake into stage 2"; "ok approve that". Valid. Routed to task 4.9.
+
+### Return review — HA-P10
+
+Bounded, context-integrated. The intake is fixed helper text that appears only on completed results and points to the existing Stage 2. The standard matches the delta. Full suite and strict validation pass. No new findings; Stage 2 is stable.
+
+### HA-P11 — no safe route for work transitions
+
+In session `01a13fdf`, the owner asked for a fresh session to run a real compaction test with an agent-drafted prompt. The helper refused free text, so the agent started `2c98c961` with `paseo run` directly. That launch had none of the helper's checks, and its approval was inferred from "sol 6.1 low". I proposed deferring work transitions to an improvement. Owner: "I'd rather have everything working out of the gate." Valid. Routed to task 4.10, together with a no-bypass rule.
+
+### Return review — HA-P11
+
+Bounded and context-integrated. The work path cannot carry an entry, so it cannot pose as a lifecycle handoff. The lifecycle packet is unchanged. Free caller `packet` text is still refused; the task arrives only through the work field, and the header marks it as owner-approved. The full suite and strict validation pass. No new findings; Stage 2 is stable.

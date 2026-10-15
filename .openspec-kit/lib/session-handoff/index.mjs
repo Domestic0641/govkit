@@ -26,6 +26,10 @@ export async function sessionHandoff(operation, options = {}) {
   if (['paseo', 'paseo-review'].includes(implementation) && operation !== 'start') {
     return handoffResult(implementation, 'refused', 'paseo-start-only', packet);
   }
+  // Paseo packets are composed from request fields only; free caller text could restate or contradict the plan.
+  if (['paseo', 'paseo-review'].includes(implementation) && packet) {
+    return handoffResult(implementation, 'refused', 'free-packet-text-refused', packet);
+  }
   if (implementation === 'paseo' && operation === 'start') {
     return (await import('./paseo.mjs')).startLifecycle(options);
   }

@@ -120,9 +120,30 @@ for every operation.
 Every isolated Stage 1 packet begins with the shared Stage 1 contract, read at
 dispatch from `review-and-response.md` (*Stage 1 — inspect and challenge* to the
 next level-2 heading). `review.mjs` inserts it for the local route; the external
-packet carries the same text. Presiding-agent additions follow under a
-*Supplemental instructions* heading and cannot narrow or replace it. The result
-must contain findings and a *Limitations* section inside the result markers.
+packet carries the same text. After it comes a review identity block the
+helper builds from structured fields, then owner feedback to assess, verbatim
+under *Feedback to assess*, when there is some. Nothing else is added: no
+presiding-agent focus, claim map, summary or return format (owner direction
+after Human Acceptance: the first Stage 1 packet's own checklist displaced the
+contract). The result must contain findings and a *Limitations* section inside
+the result markers.
+
+A lifecycle launch packet only routes the session: the approval header, then
+`Invoke <skill> for target <name>.` The receiving Governance and skill take
+scope, tasks and procedure from the repository, so a restated plan cannot
+conflict with them. Change Initiate instead references its source session (Paseo agent ID,
+Pi session ID and file, read by the helper from `PASEO_AGENT_ID` and
+`OSGK_PI_ACTION_CONTEXT`), because the confirmed meaning and the discovery
+behind it exist only there. A copied summary lost that discovery in Human
+Acceptance launch 6. The owner chose the reference over a new handoff
+contract; rigorous handoff packets belong to the later CLI roadmap. After a
+successful launch the source ends with a short launch report, not the
+copyable continuation, and provisioning always titles the workspace with its
+branch (HA-P5, HA-P6). Work transitions inside a stage use the same
+launcher with the owner-approved task text verbatim and a header saying they
+are not lifecycle handoffs; direct Paseo starts are forbidden (HA-P11). Owner
+feedback may follow verbatim. The helper composes the packet from request
+fields and refuses free caller text.
 
 Every result carries `implementation`, `status` (`launched`, `completed`,
 `fallback`, `refused` or `ambiguous`), `reason`, and, for any non-success

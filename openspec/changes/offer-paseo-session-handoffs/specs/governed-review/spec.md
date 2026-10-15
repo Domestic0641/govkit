@@ -60,19 +60,23 @@ Every isolated Stage 1 packet, local or external, SHALL begin with the complete 
 - **WHEN** the helper cannot read the Stage 1 contract section
 - **THEN** no session starts and the external-reviewer handoff applies
 
-### Requirement: Supplemental instructions never replace the Stage 1 contract
-The presiding agent MAY add supplemental instructions or ask the reviewer to assess supplied feedback. These SHALL follow the contract under a supplemental label and SHALL NOT narrow, override or replace it. The reviewer SHALL return material findings and limitations; a result without a limitations section is malformed.
+### Requirement: The isolated review packet is the contract and the review identity
+The helper SHALL compose the isolated Stage 1 packet as the full contract, then a review identity block built from structured fields (review kind, change, branch, checkpoint and, for Change Review, baseline), then any owner feedback to assess, verbatim. It SHALL add no presiding-agent instructions, focus lists, claim maps, summaries or return formats. A result without a limitations section is malformed.
 
 #### Scenario: Presiding agent adds instructions
-- **WHEN** the presiding agent supplies a focus list, return format or feedback to assess
-- **THEN** the packet carries the full contract first and the additions after it, labeled supplemental
+- **WHEN** a review request carries free text other than owner feedback to assess
+- **THEN** the helper refuses before any Paseo command and starts nothing
 
 #### Scenario: Reviewer omits limitations
 - **WHEN** the collected result has findings but no limitations section
 - **THEN** the result is malformed, no partial result is admitted, and the external-reviewer handoff applies
 
 ### Requirement: A repository post-check guards the local reviewer
-After collection the presiding agent SHALL verify that HEAD, refs including stash, index, working tree including untracked and ignored files, worktree list and shared Git configuration are unchanged from the frozen baseline, apart from paths on a fixed versioned harness-residue allowlist. Any change SHALL make the result inadmissible and be reported, and the external-reviewer route SHALL apply.
+After collection the presiding agent SHALL verify that the reviewed worktree's HEAD, its own branch ref, index, working tree including untracked and ignored files, its own worktree entry and shared Git configuration are unchanged from the frozen baseline, apart from paths on a fixed versioned harness-residue allowlist. Other branches, other worktrees and the shared stash SHALL NOT be compared, because parallel sessions change them; that is a stated limitation alongside the read-only tool profile. Any compared change SHALL make the result inadmissible and be reported, and the external-reviewer route SHALL apply.
+
+#### Scenario: Parallel work elsewhere during a review
+- **WHEN** another session commits on another branch or worktree while the reviewer runs
+- **THEN** the post-check still completes and the result is admitted
 
 #### Scenario: Local reviewer changes the repository
 - **WHEN** the post-collection check finds any difference outside the harness-residue allowlist
@@ -92,6 +96,13 @@ When the active harness is not Pi on a Linux local Paseo host, the Paseo host is
 #### Scenario: Local reviewer is unavailable
 - **WHEN** any local reviewer precondition or step fails
 - **THEN** no partial result is admitted and the external-reviewer handoff is returned with the exact reason
+
+### Requirement: A returned review result names its intake
+A completed local review result SHALL carry a fixed helper-written intake line stating that it is advisory Stage 1 input for the named review, change and checkpoint, and that the presiding agent enters that review's Stage 2 and assesses and records each finding before any edit. Unsuccessful results SHALL NOT carry it. After collection the presiding agent SHALL record the result and enter Stage 2 before any correction.
+
+#### Scenario: Result returns with a finding
+- **WHEN** the local reviewer returns a completed result with findings
+- **THEN** the presiding agent assesses and records each finding in Stage 2 before editing anything
 
 ## MODIFIED Requirements
 
@@ -319,6 +330,20 @@ the authority chain; a reviewer result is advisory input to the presiding agent.
 #### Scenario: Visualization is unavailable
 - **WHEN** lifecycle metadata cannot populate Paseo's session visualization
 - **THEN** that limitation alone does not weaken isolation or block an otherwise verified local reviewer dispatch
+
+### Requirement: Isolated review packets contain only current claim-relevant material
+The packet for an isolated Stage 1 SHALL be the Stage 1 contract, the helper-built review identity (review kind, change, branch, checkpoint and, for Change Review, the review baseline) and any owner feedback to assess. The reviewer SHALL read the normative artifacts, the diff from the baseline and the evidence from the named checkpoint itself. The packet SHALL NOT carry presiding-agent summaries, claim maps, risk lists, evidence indexes, conversations or validation output.
+
+#### Scenario: Complete delivery reaches Change Review
+- **WHEN** a complete or effectively new delivery reaches Change Review
+- **THEN** preflight routes Stage 1 to one isolated reviewer with the contract and review identity, and the reviewer reads the delivery from the named checkpoint
+
+### Requirement: Review and launch start from one derived command
+The documented entry for a local review or a lifecycle launch SHALL be one helper command run from the change's worktree. The helper SHALL derive the repository, branch, change and checkpoint (HEAD) itself; the caller supplies only the review kind or entry, the model and reasoning, the approval for a launch, the baseline for Change Review, and owner feedback. The review identity SHALL also name the change files as `openspec/changes/<change>/` at the checkpoint.
+
+#### Scenario: Presiding agent dispatches a review
+- **WHEN** Plan Review or Change Review dispatches the local reviewer
+- **THEN** it runs the documented command without reading the helper source or writing a request file
 
 ## REMOVED Requirements
 

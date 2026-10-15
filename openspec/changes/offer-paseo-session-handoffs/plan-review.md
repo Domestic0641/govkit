@@ -200,3 +200,32 @@ the other operations. Remaining wait/collect wording describes steps inside a
 review start and agrees. Tasks 4.4 and 4.5 carry the delivery and proof.
 Strict validation and `git diff --check` pass. Stable; Change Execute resumes
 with 4.4 and 4.5, then isolated Change Review Stage 1 reruns.
+
+## Minimal-packet correction return (base a009a044)
+
+Bounded, context-integrated return check of the HA-P1..P3 Change Update (`7445f373`).
+- **PRR-1, fixed:** "nothing else" for Initiate conflicted with `change-initiation`'s required attached External Governed Work Packet; the requirement, design and task 4.6 now allow it.
+- `harness-workspaces.md` step 4 ("Bind the complete packet") and `review-and-response.md` (*Freeze a contained packet*) still describe the old packet; task 4.6 owns them.
+- The old "supplemental instructions" requirement is replaced, not kept beside it; the "Reviewer omits limitations" scenario remains under the contract requirement's limitations rule.
+- No other requirement is affected. Verdict: **Stable**; hand off to Change Execute (task 4.6).
+- **PRR-2, found during Execute and fixed by Change Update:** the accepted *Isolated review packets contain only current claim-relevant material* had the packet carry artifacts, a diff, a claim map, risks and an evidence index, which conflicts with HA-P3. It is now MODIFIED: the packet is the contract, the identity and owner feedback; the reviewer reads the delivery from the named checkpoint. This follows the owner's "correct change review similarly"; no other accepted requirement names packet contents (`roadmap-development` keeps its own roadmap packet). Verdict: **Stable**.
+
+## HA-P4 return — Initiate source-session reference
+
+Bounded, context-integrated. The `governed-work` requirement now references the source session instead of carrying meaning. `change-initiation`'s External Governed Work Packet rule covers the manual whole-response continuation, which is unchanged; in a launch, the packet is read from the referenced session, which holds it. Same host and Linux only, so the file is readable by the receiver. No other requirement is affected. Verdict: **Stable**.
+
+## HA-P5/HA-P6 return
+
+Bounded, context-integrated. Two ADDED `governed-work` requirements. `change-initiation`'s whole-response scenarios still apply when no session launched; the new requirement limits them to that case, without contradiction. Task 4.7 covers both. Verdict: **Stable**.
+
+## HA-P7..P9 return
+
+Bounded, context-integrated. MODIFIED *A repository post-check guards the local reviewer* narrows the comparison to the reviewed worktree, with the limitation stated; the read-only tool profile remains the primary containment. ADDED *Review and launch start from one derived command*. Task 4.8. No other requirement is affected. Verdict: **Stable**.
+
+## HA-P10 return
+
+Bounded, context-integrated. ADDED *A returned review result names its intake*. Task 4.9. The intake line is fixed helper text that points to the existing Stage 2 and restates no rules. Verdict: **Stable**.
+
+## HA-P11 return
+
+Bounded, context-integrated. Two ADDED `governed-work` requirements. The exception to "no free text" is narrow: owner-written or owner-approved task text, verbatim, marked as such, for the same change and workspace. It never changes the lifecycle stage. The lifecycle packet is unchanged. Task 4.10. Verdict: **Stable**.

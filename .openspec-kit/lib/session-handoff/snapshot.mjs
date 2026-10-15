@@ -35,13 +35,18 @@ export async function snapshotRepository(repository) {
     try { return digest(await readFile(path)); }
     catch (error) { if (error.code === 'ENOENT') return null; throw error; }
   }
-  const refs = git('for-each-ref', '--format=%(refname) %(objectname)').trim().split('\n').filter(Boolean).sort();
+  // Only the reviewed worktree's own branch and worktree entry: parallel sessions move other refs, worktrees and the stash.
+  let ownRef = null;
+  try { ownRef = git('symbolic-ref', '-q', 'HEAD').trim() || null; } catch { ownRef = null; }
+  const refs = ownRef ? git('for-each-ref', '--format=%(refname) %(objectname)', ownRef).trim().split('\n').filter(Boolean) : [];
+  const ownWorktree = git('worktree', 'list', '--porcelain', '-z').split('\0\0')
+    .find(entry => entry.split('\0')[0] === `worktree ${root}`) ?? null;
   return {
     schema: 1, residueAllowlistVersion: RESIDUE_ALLOWLIST.version, root,
     head: git('rev-parse', 'HEAD').trim(),
     symbolicHead: await optionalDigest(gitPath('HEAD')),
     refs, index: await optionalDigest(gitPath('index')),
-    files, worktrees: git('worktree', 'list', '--porcelain', '-z'),
+    files, worktrees: ownWorktree,
     sharedConfig: await optionalDigest(gitPath('config')),
   };
 }
@@ -50,5 +55,5 @@ export function compareSnapshots(before, after) {
   const differences = [...new Set([...Object.keys(before), ...Object.keys(after)])]
     .filter(key => JSON.stringify(before[key]) !== JSON.stringify(after[key]));
   return { status: differences.length ? 'refused' : 'completed', differences,
-    limitation: 'Cannot detect pushes or writes outside the repository.' };
+    limitation: 'Cannot detect pushes, writes outside the reviewed worktree, or changes to other branches, worktrees or the stash.' };
 }

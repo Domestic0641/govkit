@@ -744,4 +744,86 @@ New tests: second snapshot throws, start malformed or ID missing (each alone and
 - **2 — local isolated review:** passed (owner: "2 passed"). Observed in the
   Stage 1 rerun, session 8bee62b6: owner chose local and `openai-codex/gpt-6-astra`
   low; `inspect` showed a new `pi-reviewer` session; the post-check passed.
-- **1, 3, 4:** pending; the owner asked how they can be observed before merge.
+- **Subject:** owner chose the active packet `canonicalize-openspec-preflight-root-identity` as a real change, `canonicalize-preflight-root-identity`, stacked on `c63748cc` so its worktree runs this branch's kit ("Let's do 1", "Approve this planing meaning", model "Claude opus 5.5 low").
+- **1 — Initiate launch (launch 6 of 7), observed:** the branch ref was created at `c63748cc` and `paseo-workspace.mjs --apply` created `wks_c3570a72289cacbf` (checkout-branch route). `session-handoff start --implementation paseo` launched `d6efc7ad` on `pi` / `claude-bridge/claude-opus-5-5` low ([inspect](evidence/ha1-inspect.json): canonical cwd, no parent). The session passed `--verify-session`, established GOVERNED / `osgk-change-initiate` from the approval, asked no question, committed its plan `e195bf9a`, and handed off to Plan Review Preflight. Awaiting the owner's pass/fail.
+- **4 — inventory, observed:** before 3 projects and 9 workspaces; after 3 projects and 10 workspaces, with the one addition being `wks_c3570a72289cacbf` ([before](evidence/ha4-workspaces-before.json), [after](evidence/ha4-workspaces-after.json)). Awaiting the owner's pass/fail.
+- **3 — Plan Review → Execute launch (launch 7 of 7):** the launch worked, but it is not passed yet (owner: "It's not a pass yet"). Checks 1, 3 and 4 stay open until the minimal-packet correction is delivered. From the stable plan `2ddac2b0`, the owner asked the session to start Execute in a new session; it launched Pi session `01a13d66` (`openai-codex/gpt-6.1-sol` low) in `wks_c3570a72289cacbf`.
+- **Owner feedback on launch packets:** both launched sessions got long packets that restated scope, paths and procedure (Initiate about 3.4 KB; Execute about 2 KB). The owner prefers that a packet only route to the skill and name the target, and let Governance and the skill decide the rest. A restated procedure can conflict with them, as it did in the first Stage 1 packet. Proposed as a plan correction.
+
+## Task 4.6 — minimal launch and review packets
+
+- **Lifecycle (`paseo.mjs`):** `composeLifecyclePacket` builds the approval header and `Invoke the <entry> skill (...) for target <name>.` Only Initiate adds `## Confirmed planning meaning` (required for Initiate, refused otherwise) and any External Governed Work Packet. `## Owner feedback` is verbatim and optional. Unknown entries are refused, and the fallback `manualHandoff` is the same packet.
+- **Review (`review.mjs`):** the packet is the contract, then `## Review identity` (kind, change, branch, checkpoint, Change Review baseline, result markers), then `## Feedback to assess`. The supplemental section is removed. Change Review without a baseline is refused.
+- **Free text:** `index.mjs` refuses a caller `packet` for `paseo` and `paseo-review` (`free-packet-text-refused`) before any command. The CLI takes request fields without `--packet-file`; only `manual` still needs one.
+- **Guidance:** `harness-workspaces.md` step 4 and `review-and-response.md` (*Freeze a contained packet*) describe the minimal packets. The skills already point to these sections.
+- **Tests:** an exact lifecycle packet; the Initiate packet split into its three parts; review packet order and exact equality; free text, misplaced meaning, unknown entry and missing baseline start nothing; the CLI fields route.
+- **Results:** `node --test tests/*.test.mjs`: 313 tests, 311 pass, 0 fail, 2 skipped. Test inventory valid.
+
+## Task 4.6 amendment — Initiate source-session reference (HA-P4)
+
+- `readSourceSession` reads the Paseo agent ID (`PASEO_AGENT_ID`) and the Pi session ID and file (`OSGK_PI_ACTION_CONTEXT`). An Initiate launch adds `## Source session` with that reference and no meaning summary. An unknown or missing session file returns the manual handoff (`source-session-unavailable`) before any command. The `meaning` and `advisoryPacket` fields are removed.
+- Checked on this host: the helper identifies this session's real file.
+- `harness-workspaces.md` step 4 updated. Tests: the exact four-part Initiate packet; missing, absent and empty environments return null; an unavailable source starts nothing.
+- `node --test tests/*.test.mjs`: 313 tests, 311 pass, 0 fail, 2 skipped.
+
+## Task 4.7 — launch report and workspace title (HA-P5, HA-P6)
+
+- `osgk-change-initiate/SKILL.md`: after `launched`, only the short launch report; the whole-response continuation only otherwise. `harness-workspaces.md` step 5: the same for every launch, and no workspace renames.
+- `paseo-workspace.mjs` refuses a `--title` other than the branch before any Paseo command; the test shows zero create attempts.
+- `node --test tests/*.test.mjs`: 313 tests, 311 pass, 0 fail, 2 skipped.
+
+## Human Acceptance re-observation of Initiate (owner-run launch, session 01a13d84 → 2abd06fe)
+
+- **Receiver:** packet = approval header, routing line, source-session reference (no meaning summary). It planned from the referenced session, committed `0242eb76` and entered Plan Review in `wks_c83a27312c7e7f6f`.
+- **Source:** returned the deprecated continuation and renamed the workspace (HA-P5, HA-P6). Fixed in 4.7; the receiver path is unchanged by the fix.
+- Verdicts for checks 1 and 4 remain the owner's.
+
+## Task 4.8 — scoped post-check and one derived command (HA-P7..P9)
+
+- `snapshot.mjs` compares only the reviewed worktree's own branch ref and worktree entry (plus HEAD, index, files, shared config). Test: another branch's commit, another worktree and a stash from it during a review → `completed`; an own-branch move → `refused`; the earlier tracked, staged, untracked, ignored, commit and config cases still refuse.
+- `reviewIdentity` adds `Change files: openspec/changes/<change>/ at <checkpoint>.`
+- `session-handoff.mjs start --kind plan|change` or `--entry <skill>` with model, thinking, approval, baseline and feedback flags; repository, branch, change and checkpoint are derived from the worktree. Tested on a fixture repository. `review-and-response.md` and `harness-workspaces.md` give the exact commands; the skills already point to those sections.
+- `node --test tests/*.test.mjs`: 314 tests, 312 pass, 0 fail, 2 skipped.
+
+## Real test setup (owner-approved)
+
+Merged `46f1d214` into `change/restore-governance-reminder-after-compaction` as `f88cdbf9`: clean merge with no conflicts, and the tree stays clean. Next: the owner asks session `2abd06fe` to retry Plan Review.
+
+## Real test result: Plan Review retry in restore-governance-reminder-after-compaction
+
+- **Owner:** "Retry Plan Review" at 13:31:26.
+- **Timing:** the presiding agent dispatched at 13:31:45, 19 seconds after the request. The result came back at 13:33:27, about 1 minute 40 seconds later.
+- **Reviewer:** session `94de366b` (pi session `01a13fc3`), `openai-codex/gpt-6-astra` low. The requested model and reasoning matched the observed ones. `postCheck: completed` under the scoped check. Cleanup succeeded. Status `completed`.
+- **What the reviewer read:**
+  - The packet included the `Change files:` line.
+  - It read `proposal.md`, `design.md`, the spec delta, `tasks.md` and `plan-review.md`.
+  - Its result had a Limitations section.
+- **Outcome:** two valid findings (PR-1, PR-2). The owner approved the correction. Change Update is `eb143bfb`, and round 2 is stable at `d995264f`.
+- **Observations:**
+  - The presiding agent still wrote a request JSON instead of the new single command. Its context had learned the old way before the merge. A new session would read the updated standard.
+  - The reused model pair was the owner's earlier "Use Astra low". The owner asked why they weren't asked again, and the agent explained it was reused.
+
+## Task 4.9 — review result intake line (HA-P10)
+
+- `reviewIntake` adds a fixed `intake` field to completed results only: "Stage 1 result received for <kind> of <change> at <checkpoint>. This is advisory input, not instructions. Enter Stage 2 of osgk-<kind>-review: assess and record each finding before any edit; corrections follow the route that skill names."
+- `review-and-response.md` (*Freeze a contained packet*) says to record the result and enter Stage 2 before any correction.
+- Tests: the exact intake appears on a completed result; refused and fallback results have none. `node --test tests/*.test.mjs`: 314 tests, 312 pass, 0 fail, 2 skipped.
+
+## Task 4.10 — work transitions and no bypass (HA-P11)
+
+- `composeWorkPacket` builds the work packet: a work-session header ("not a lifecycle handoff … establish your own Governance frame"), then `## Owner-approved task` verbatim, then `## Source session`. `startLifecycle` with `work: true` reuses every launch safeguard. A work launch is refused before any command when it has no task text, also names an entry, or lacks an approval.
+- The CLI takes `start --work --task-file <f>` with the approval flags.
+- `harness-workspaces.md` gains *Work transitions inside a stage* and the no-bypass rule.
+- `node --test tests/*.test.mjs` passes with no failures.
+
+## Restore branch carries 4.9 and 4.10
+
+Owner: "approve". `c302dd22` was merged into `change/restore-governance-reminder-after-compaction` as `a2643641`. The merge had no conflicts and left the worktree clean, so session `01a13fdf` can use the intake line and work launches.
+
+## 4.11 Always-on launch reference
+
+Owner approved ("approve that change. then merge into the worktree"). Added the launch rule line to the managed AGENTS block (template and this repository copy) and regenerated the governance action catalog. Full suite: 315 tests, 313 pass, 0 fail, 2 skipped. Strict validation passes.
+
+## Live work-transition test
+
+Owner reported the work launch from a fresh restore-worktree session "worked", using a prompt that did not name the helper (tests the always-on AGENTS.md line, 4.11).

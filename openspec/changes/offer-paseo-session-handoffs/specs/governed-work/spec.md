@@ -58,6 +58,24 @@ The approval source, the requested provider, model and reasoning, and the handof
 - **WHEN** a launched session receives a packet carrying the owner's launch approval
 - **THEN** it establishes its working state from the recorded owner approval for that handoff only, without asking the owner again
 
+### Requirement: A launch packet only routes the session
+The helper SHALL compose every lifecycle launch packet from structured fields: the approval header, then one line naming the skill to invoke and the target. The packet SHALL NOT restate scope, files, tasks, procedure or plan content, which the receiving Governance and skill take from the repository. Free caller text SHALL be refused. The manual handoff SHALL carry the same packet.
+
+#### Scenario: Caller supplies extra instructions
+- **WHEN** a lifecycle launch request carries free packet text
+- **THEN** the helper refuses before any Paseo command and launches nothing
+
+### Requirement: Initiate references its source session
+Because Change Initiate works from meaning confirmed in conversation, its packet SHALL add a reference to the source session (the Paseo agent and the Pi session ID and file), which the helper reads from the source session's own environment. The receiver reads the confirmed meaning, the discovery behind it and any External Governed Work Packet there. The packet SHALL carry no summary of them. Without a readable source session the helper SHALL return the manual handoff.
+
+#### Scenario: Initiate launch
+- **WHEN** an approved Change Initiate continuation launches
+- **THEN** the packet is the header, the routing line and the source-session reference, with no meaning summary or planning instructions
+
+#### Scenario: Source session unknown
+- **WHEN** the helper cannot identify a readable source session file
+- **THEN** no session starts and the manual handoff is returned
+
 ### Requirement: Launched sessions still qualify placement and admission
 A launched session SHALL still run its own placement verification, Governance establishment and workflow admission; a refusal there SHALL stop that session without retry. When the packet's repository, change, branch, checkpoint or workspace disagrees with the session's actual placement, the approval SHALL NOT apply and the session SHALL ask the owner.
 
@@ -131,6 +149,42 @@ When more than one project or more than one workspace matches, OSGK SHALL create
 #### Scenario: Duplicate projects or workspaces stop placement
 - **WHEN** more than one project matches the primary checkout or more than one workspace matches the target cwd
 - **THEN** OSGK reports the records, creates and launches nothing, and returns the manual handoff
+
+### Requirement: A launched handoff ends with a short launch report
+After a successful launch the source session SHALL end with a short launch report (session, workspace, status) and SHALL NOT also return the copyable continuation, including Change Initiate's whole-response continuation, or restate the meaning. The copyable continuation SHALL be returned only when no session was launched.
+
+#### Scenario: Initiate launch succeeds
+- **WHEN** an approved Change Initiate launch reports `launched`
+- **THEN** the source session ends with the launch report only
+
+#### Scenario: No launch
+- **WHEN** the launch is declined, unavailable or falls back
+- **THEN** the complete copyable continuation is returned as before
+
+### Requirement: Workspace title is the branch
+Provisioning SHALL title the workspace with its exact branch and SHALL accept no other title, so that the launch identity check agrees. An agent SHALL NOT rename a workspace to pass a launch check.
+
+#### Scenario: Caller supplies another title
+- **WHEN** the provisioning helper is given a title other than the branch
+- **THEN** it refuses before any Paseo command
+
+### Requirement: Work transitions launch with owner-approved task text
+Within a lifecycle stage, the owner MAY have the agent start a session for the same change to continue or split work. The helper SHALL launch it through the same workspace, start, placement and report safeguards. The packet SHALL be a work-session header (not a lifecycle handoff; no stage change; the receiver establishes its own frame), the task text verbatim under *Owner-approved task*, and the source-session reference when readable. The task text SHALL be written or approved verbatim by the owner before launch.
+
+#### Scenario: Owner asks for a test session in the same stage
+- **WHEN** the owner approves the exact task text for a new session on the same change
+- **THEN** the helper starts one session in the change workspace with the work packet and returns a launch report
+
+#### Scenario: Work launch without task text
+- **WHEN** a work launch has no task text or no recorded approval
+- **THEN** no session starts and the manual handoff is returned
+
+### Requirement: Agents do not bypass the helper
+An agent SHALL NOT start or message a Paseo session with direct Paseo commands to get around the helper. When no helper launch fits, it SHALL return the prompt for the owner to start.
+
+#### Scenario: No launch kind fits
+- **WHEN** the owner asks for a session that neither a lifecycle nor a work launch covers
+- **THEN** the agent returns the prompt and runs no direct Paseo start or send
 
 ## MODIFIED Requirements
 

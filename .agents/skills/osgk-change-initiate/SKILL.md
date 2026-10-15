@@ -318,7 +318,10 @@ with these exact values:
    conflicting result terminates the source session with its exact owner
    action.
 
-   A successful automatic or reused result returns exactly one final response
+   When the owner-approved launch then reports `launched`, end with only the
+   short launch report from [Owner-approved session launch](../../../.openspec-kit/standards/harness-workspaces.md#owner-approved-session-launch);
+   the referenced session carries the meaning. Otherwise, a successful
+   automatic or reused result returns exactly one final response
    titled `# Governed Change Initiate Continuation`. The whole response must
    contain the workflow, repository, change, branch, qualified base,
    checkpoint, exact Paseo workspace identity, lifecycle position, and fresh

@@ -271,20 +271,31 @@ Only after automatic Preflight selects isolated Stage 1, apply the canonical
 The profile standard owns the choice, validation, stop, and evidence semantics;
 this review standard owns when packet freeze and dispatch occur.
 
-The isolated Stage 1 packet includes the configuration record required by the
-profile standard and contains current normative artifacts, the change from the review baseline,
-the invalidated/preserved claim map, material risks, and an evidence index.
-Include only directly necessary primary evidence.
-Exclude the authoring conversation, private reasoning, superseded support
-records, full history, unrelated deltas, and repeated deterministic output
-unless a reviewed claim depends on them.
+Every isolated Stage 1 packet, local or external, is exactly three parts, which
+the session-handoff helper composes from request fields:
 
-Every isolated Stage 1 packet, local or external, begins with the complete
-*Stage 1 — inspect and challenge* section of this standard; for the local route
-the helper inserts it. Presiding-agent additions, such as a focus list or
-feedback to assess, follow under a supplemental heading and never narrow,
-override or replace it. The reviewer returns material findings and a
-Limitations section; a result without limitations is malformed.
+1. the complete *Stage 1 — inspect and challenge* section of this standard;
+2. the review identity: review kind, change, branch, checkpoint and, for Change
+   Review, the review baseline; and
+3. owner feedback to assess, verbatim, when there is some.
+
+The reviewer reads the normative artifacts, the diff from the baseline and the
+evidence from the named checkpoint itself. Add nothing else: no focus list,
+claim map, summary, risk list, evidence index, conversation or return format.
+The helper refuses free caller text. Dispatch with one command from the
+change's worktree; the helper derives repository, branch, change and
+checkpoint:
+
+```sh
+node .openspec-kit/bin/session-handoff.mjs start --kind plan|change \
+  --model <model> --thinking <level> [--baseline <sha>] [--feedback-file <f>]
+```
+
+`--baseline` is required for Change Review. Do not read the helper source or
+write a request file. A completed result carries the helper's `intake` line:
+record the result and enter Stage 2 before any correction. The reviewer returns material findings and
+a Limitations section; a result without limitations is malformed. The profile
+standard's configuration record goes in the review record, not the packet.
 
 Validate the packet. For change Plan/Change Review, use the owner's local-or-
 external choice under the profile standard. Local always starts exactly one fresh
