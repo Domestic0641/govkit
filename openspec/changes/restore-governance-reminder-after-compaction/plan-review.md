@@ -47,3 +47,34 @@ The reviewer found two unconditional statements that the plan left in place: `.o
 - **Baseline:** both corrections keep the confirmed outcome, design and spec delta. They add no scope, apparatus or files beyond the two paragraphs already planned.
 - **Reviewer limitations:** noted. The reviewer did not verify the owner's confirmation or run any tests.
 - **Stability:** blocked until Change Update applies PR-1 and PR-2 and Plan Review re-enters with `bounded` coverage.
+
+## Change Update — PR-1, PR-2
+
+- **Authority:** owner "I approve correction".
+- **Commit:** `eb143bfb` (`update:`), which touches `proposal.md` Evidence 2, `design.md` Documentation Plan and `tasks.md` 1.3 and 1.5.
+- **PR-1 applied:** task 1.3 now has eight variants, each isolating one predicate, and each asserts its setup cardinality first. Variants (a) and (b) alter the in-memory branch rather than refusing the append, because a refused append fails earlier through history uncertainty and would never exercise the new check. Variant (d) uses `lostResult` plus a single errored result. The substitution clause is replaced by a proof-limitation record.
+- **PR-2 applied:** the Documentation Plan and task 1.5 rewrite both whole paragraphs and specify the required statements. Verification reads each complete paragraph rather than relying on `grep`.
+
+## Round 2 — Preflight and Stage 1
+
+- **Entry:** automatic, from Change Update.
+- **Placement:** branch and worktree as in Round 1; tip `eb143bfb`; clean.
+- **Readiness:** `isPlanningComplete: true`; seven tracked tasks; strict validation valid; `git diff --check` clean.
+- **Practice archive:** against `origin/main`, `passed`, with no paths.
+- **Coverage:** `bounded`. The changed surfaces are exactly the four sections above. The outcome, design decision, spec delta and the other tasks are unchanged.
+- **Rigor:** Verification. **Stage 1 mode:** context-integrated, with no dispatch.
+- **Stage 1 result:**
+  - Each Round 1 finding is resolved at its named surface.
+  - (a) and (b) now reach the new predicate, and (c) and (d) separate duplicate detection from state and error checks.
+  - The two doc paragraphs are fully in scope.
+  - No new defect was found.
+  - Proposal Evidence 2 and tasks 1.3 agree; the design's conditions 1–3 are covered by (a)–(e).
+
+## Stage 2 and stability
+
+- **Result:** no open findings. **The plan is stable.**
+- **Acceptance preview:**
+  - Automated Evidence 1–3 are fixture tests in `tests/agent-action-runtime.test.mjs`.
+  - Human Acceptance 1 is the owner's judgment after Change Review, using that fixture evidence. No live run is planned.
+- **Waiver carried:** the one-dispatch limit for baseline `0242eb76`, waived by the owner's retry direction.
+- **Execution authority:** none. Plan stability does not authorize Change Execute.
