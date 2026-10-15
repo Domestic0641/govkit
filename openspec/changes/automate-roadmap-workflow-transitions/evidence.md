@@ -597,3 +597,15 @@ Schema fix `81f71e6e` is covered by Automated Evidence 1's strict-schema test. `
 ## Change Review — bounded recheck (schema fix and HA simplification)
 
 Reviewed `33043455..HEAD`: one enum value plus a regression test that also rejects an arbitrary status; acceptance-plan rewrite with tasks 4.3–4.4; setup script reduced to the planned fixture. No other delivery files changed; prior review findings stay resolved. No findings. Delivery review stable; HA1 and HA2 pending.
+
+## Human Acceptance 1 — live roadmap update (accepted)
+
+Session: Paseo `4f2128f7-8c30-4be9-9680-d3a948dd398e`, Pi `01a1411f-25d1-75ce-ae21-99c3c8ff5bc3` (GPT-6.1-sol / low), launched through `session-handoff.mjs` from this worktree at `15c3301e` after schema fix `81f71e6e`. Earlier attempt `5ecfa8fa` failed on the schema defect and is preserved as the defect evidence.
+
+Observations: Governance placement `roadmap-isolated-workspace` (no restart-on-main instruction); only legacy statuses were Item 2 `Ready` in each roadmap (no `Active`); owner confirmed the correction; edits authored and reviewed in `roadmap/cli-agent-actions` (`39ad7df8`) and `roadmap/openspec-and-governed-workflows` (`47dd91dc`) worktrees from published `aeb835bb`; after explicit owner publication approval, merged to `origin/main` as `668dbc25` and `e013a289` with parents, scoped trees and read-back verified; this change worktree was not modified by that session. The two roadmap worktrees remain on disk.
+
+Owner decision: **accepted** ("approve ha1").
+
+## Human Acceptance 2 — launch record (in progress)
+
+The HA2 session was started with direct `paseo run -d --new-workspace local --cwd /tmp/osgk-roadmap-ha2.KipgZ180/change` (Opus 5.5 / low; agent `1b16f728-5107-417f-8595-d027197da324`, Pi `01a14128-153a-73b2-80a2-b0efab2e4bec`) at the owner's explicit request ("can you just run the native session directly ?"). The session-handoff-only launch rule is **waived** for this one session, not passed. Earlier owner launches (`cdd269d`, `d7d631e5`) inherited this workspace via the agent-scoped `--workspace` default and did nothing.
