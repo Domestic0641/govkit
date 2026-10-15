@@ -25,3 +25,9 @@
 - **Archive applicability:** the delta has one ADDED requirement, "Compaction does not by itself disqualify the current state". The accepted `agent-action-runtime` spec has no requirement of that name, and the design table confirms the accepted requirements stay compatible. Result: applicable.
 - **Stage 2:** no open findings. Delivery is stable and ready for acceptance.
 - **Pending:** Human Acceptance 1.
+
+## Owner ratification of RF-1 correction
+
+- **Disclosure:** the RF-1 Stage 2 disposition and the Execute correction (`6cd8c10e`) were done before owner approval, and round 2 (`9fd8a768`) was a self-review by the producing agent. The owner was told this and given options.
+- **Owner decision:** "1. **Accept** the RF-1 correction as authorized, and treat the round 2 record as the bounded re-review. Human Acceptance 1 is then the only thing left."
+- **Effect:** the RF-1 correction is authorized after the fact. Round 2 stands as the bounded re-review. Stage 2 is stable. Human Acceptance 1 is pending.
