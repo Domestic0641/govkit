@@ -204,7 +204,7 @@ passed. Together these are related predecessors and recurrence evidence, but
 this active bug owns the residual cross-document evaluation-effectiveness gap.
 
 The active
-[`operational-documentation-architecture`](../../features/operational-documentation-architecture/improvement.md)
+[`operational-documentation-architecture`](../2026-09-06-operational-documentation-architecture/improvement.md)
 packet is related but separate. It owns placement, canonical ownership,
 duplication, local-versus-linked content, consumer relationships, and
 collection-level architecture. The current episode supplies secondary evidence

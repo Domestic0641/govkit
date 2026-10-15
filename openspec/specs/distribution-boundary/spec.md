@@ -1,7 +1,9 @@
 ## Purpose
 
 Define the human-auditable boundary between the distributable governance kit and repository maintenance content.
+
 ## Requirements
+
 ### Requirement: Maintenance content remains outside distribution
 The repository SHALL keep its maintenance `openspec/`, `roadmaps/`, `maintenance/`, root `README.md`, root `AGENTS.md`, and `docs/` outside the distributable payload.
 
@@ -172,8 +174,7 @@ and outside this inventory.
 - **THEN** the file may appear in the proposed Git diff but not in the OSGK-managed state inventory
 
 ### Requirement: Bundled Pi integration stays narrow and avoids user-global administration
-Qualified integration SHALL retain its narrow protocol and fail-closed
-interface. The updater SHALL NOT administer user-global packages, credentials,
+Qualified integration SHALL retain its narrow fail-closed interface. The updater SHALL NOT administer user-global packages, credentials,
 trust or active sessions.
 
 #### Scenario: Host integration is unavailable
@@ -183,4 +184,3 @@ trust or active sessions.
 #### Scenario: An unrelated repository is opened
 - **WHEN** a migrated host has no competing global OSGK selection and the repository has no OSGK integration
 - **THEN** that repository receives no OSGK tools, automatic Governance injection or missing-Kit failure from this integration
-

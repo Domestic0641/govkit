@@ -229,7 +229,7 @@ preferable now that recent changes provide representative present failures.
 ## Related proposals and roadmap fit
 
 This proposal is separate from and complementary to
-[`strengthen-writing-evaluation-for-human-usability`](../../bugs/strengthen-writing-evaluation-for-human-usability/improvement.md).
+[`strengthen-writing-evaluation-for-human-usability`](../2026-09-06-strengthen-writing-evaluation-for-human-usability/improvement.md).
 That active packet owns reader effectiveness, producer challenge, and
 conditional Fresh Reader questions. This proposal owns placement, canonical
 ownership, duplication, consumer relationships, and structural proof. One

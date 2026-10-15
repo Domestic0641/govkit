@@ -7,7 +7,7 @@ failed child processes provide string output. Those choices work on the VPS but
 mis-handle the ordinary npm launcher set on Windows.
 
 The fix changes one platform boundary in one existing utility. The active
-[`proportional-test-evidence-architecture`](../../../../improvements/features/proportional-test-evidence-architecture/improvement.md)
+[`proportional-test-evidence-architecture`](../../../../improvements/archive/2026-09-06-proportional-test-evidence-architecture/improvement.md)
 packet and its support brief were inspected only as advisory evidence. Their
 relevant warning is directly applicable: proof machinery can become a second
 implementation and displace the practical Windows outcome. This plan therefore

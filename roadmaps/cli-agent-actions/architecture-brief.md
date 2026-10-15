@@ -377,7 +377,7 @@ debugging, documentation repair and verification shifted to the owner. Message
 gaps do not measure active effort. More telemetry cannot supply semantic
 classification or invisible out-of-chat work by itself.
 
-### Native evidence and optional telemetry
+### Native evidence
 
 Native records can support retained visible prompts/responses, calls/results,
 ordering, usage and custom action correlations. They do not alone prove
@@ -386,12 +386,29 @@ receipt does not reconstruct a private projected model request. Capture selected
 content only if that exact-content claim requires it; never collect unrelated
 private instructions or hidden reasoning.
 
-Phoenix earns its cost when it answers a material recurring question more
-reliably or cheaply than native records, or supplies an otherwise unavailable
-necessary observation. It is neither automatically worthless nor a blanket
-prerequisite. Telemetry owns authorized capture, filtering, retention and
-observational views, never current runtime authority or a second action-state
-store. Its wider cross-host/provenance work remains separate.
+Native Pi records are the evaluation source for this roadmap. The roadmap's
+[evaluation capability](roadmap.md#evaluation-capability--native-session-reader-and-behaviour-evidence)
+reads them directly; Telemetry V1 and Phoenix are no longer part of the plan.
+The fields below were observed in local Pi session records on 2026-10-15. They
+show what a reader can use, not qualified support for every Pi version.
+
+| Report field | Native Pi source |
+| --- | --- |
+| Model and reasoning level | Assistant message `model` and `thinkingLevel`; `model_change` and `thinking_level_change` entries |
+| Input, cached and output tokens | Assistant message `usage.input`, `usage.cacheRead`, `usage.cacheWrite`, `usage.output`; `usage.reasoning` is already included and is not added again |
+| Tool calls and failures | `toolCall` content items in assistant messages; `toolResult` messages with `toolName`, `isError` and `durationMs` |
+| Timing | Entry `timestamp`; assistant message and tool result `durationMs` |
+| Compactions | `compaction` entries with `tokensBefore` and `firstKeptEntryId` |
+| Governed target and mode | `osgk.action` custom entries: working mode, target kind and identity, authorized entry |
+| Workflow activity | Reads of `osgk-*` workflow skill files, together with checkpoint commit prefixes in Git |
+| Workspace | Session `cwd` and the `osgk.action` worktree; branch and checkpoint come from Git, not from the session record |
+
+The authorized entry in an `osgk.action` entry records what the owner
+authorized, not the workflow currently running. Grouping by current workflow
+is therefore inferred from skill reads and checkpoints and must say so.
+Within-workflow steps, such as Stage 1 versus Stage 2 of a review, are not
+recorded; report that work as unattributed unless another recorded signal
+separates it.
 
 A useful session analysis identifies episode members/roles/checkpoints and
 limits, divides visible work into meaningful operations, returns exact call/read
@@ -429,8 +446,9 @@ in CGF's archived evidence, attributed to accepted CGF `592c8334`. That record
 confirms supersession by the broader cross-agent observability proposal, not a
 second active missing opportunity. Preserve its historical reasoning without
 inferring lifecycle adoption, archival disposition or new delivery scope.
-Telemetry V1 at `a106d63997a03980ff520da37a1c3657df124e4e` is separately owned
-and defers whole-delivery comparison; do not replace it with an older plan.
+Telemetry V1, last at `a106d63997a03980ff520da37a1c3657df124e4e`, was later
+abandoned and is preserved on branch `archive/change/collect-agent-session-telemetry`;
+this roadmap no longer depends on it.
 Dagster's inspected Governance contract differed from current OSGK, and its
 physical-host proof differed from mocks/runtime profiles. Those observations
 can expose questions but are not a direct current-CGF benchmark.
@@ -537,20 +555,20 @@ permission follows from an evidence need.
 
 ## Related proposals and independent work
 
-The four linked improvement packets remain active advisory sources. The table
-also identifies a superseded predecessor and the separately owned telemetry
-change; neither is another active improvement packet. All source records remain
-unchanged. Using their reasoning here does not adopt, narrow in place, close or
-archive a packet.
+All four linked improvement packets are archived. Each `disposition.md` records
+its date, authority, result and destination; the packets remain advisory
+support, and this roadmap owns strategy. The table also identifies a superseded
+predecessor and the abandoned telemetry change; neither is an improvement
+packet.
 
-| Source | Preserved contribution and proposed treatment |
+| Source | Preserved contribution and treatment |
 | --- | --- |
-| [Session evidence and review](../../improvements/features/standardize-agent-session-evidence-and-review/improvement.md) | Item 2 draws on decision-based observation, primary evidence, integrity, semantic review and honest retries. The advisor proposed narrowed adoption; that effect is not authorized here. No mandatory full capture, duplicate archive or fixed session count. |
-| [Persistent delegated Execute](../../improvements/features/persistent-delegated-change-execute-sessions/improvement.md) | Conditional Item 5 retains serial persistence, existing tasks and compact returns. Prefer coherent units and qualified native/manual routes; no automatic leaf-task dispatch. |
-| [Luna execution evaluation](../../improvements/features/evaluate-luna-change-execution/improvement.md) | Advisory model evidence: useful deliveries also had material safety/evidence/instruction findings. Token-equivalent pricing is not billing or a controlled alternative executor. No model selection or fixed pilot is adopted. |
-| [Cross-agent observability/provenance](../../improvements/features/establish-cross-agent-observability-and-provenance/improvement.md) | Retain ownership/identity reasoning; broader platform proof and durable lookup remain deferred, not prerequisites. |
-| Durable agent-session provenance | Superseded by cross-agent observability; both predecessor bodies remain in the linked CGF evidence section above. The advisor's retrieval gap is historical, not a current recovery blocker. No lifecycle adoption or new prerequisite is inferred. |
-| Telemetry V1 | Separate change and authority; supplementary observations only where actually qualified. |
+| [Session evidence and review](../../improvements/archive/2026-10-15-standardize-agent-session-evidence-and-review/improvement.md) | Adopted into the roadmap's [evaluation capability](roadmap.md#evaluation-capability--native-session-reader-and-behaviour-evidence) as the behaviour-evidence procedure. Its [disposition](../../improvements/archive/2026-10-15-standardize-agent-session-evidence-and-review/disposition.md) lists what was kept, rejected and deferred. No mandatory full capture, transcript database, scoring service or fixed session count. |
+| [Persistent delegated Execute](../../improvements/archive/2026-10-15-persistent-delegated-change-execute-sessions/improvement.md) | Conditional Item 5 retains serial persistence, existing tasks and compact returns. Prefer coherent units and qualified native/manual routes; no automatic leaf-task dispatch. |
+| [Luna execution evaluation](../../improvements/archive/2026-10-15-evaluate-luna-change-execution/improvement.md) | Advisory model evidence: useful deliveries also had material safety/evidence/instruction findings. Token-equivalent pricing is not billing or a controlled alternative executor. No model selection or fixed pilot is adopted. |
+| [Cross-agent observability/provenance](../../improvements/archive/2026-10-15-establish-cross-agent-observability-and-provenance/improvement.md) | Adopted into the evaluation capability as the native session reader, including grouping by lifecycle activity. Its [disposition](../../improvements/archive/2026-10-15-establish-cross-agent-observability-and-provenance/disposition.md) rejects a backend, vendor product and dashboards, and defers durable session archives, other harnesses and cross-platform proof. |
+| Durable agent-session provenance | Superseded by cross-agent observability, which is now itself archived and adopted; both predecessor bodies remain in the linked CGF evidence section above. The advisor's retrieval gap is historical, not a current recovery blocker. Durable lookup remains deferred. |
+| Telemetry V1 | Abandoned change, preserved on branch `archive/change/collect-agent-session-telemetry`. Not a dependency of this roadmap; its sessions remain usable evidence of a difficult delivery. |
 
 The [OpenSpec roadmap](../openspec-and-governed-workflows/roadmap.md) independently
 owns migration, upgrade, task-authoring and sustained Apply improvements.
@@ -579,7 +597,7 @@ Reconsider Initiate first if preparation is already cheap or the action moves
 rather than removes work. Reconsider workers if supervision consumes savings,
 actual controls cannot support their boundary or review finds recurring
 semantic/evidence defects. Expand shared abstractions only for real consumers
-and stable boundaries; expand telemetry only when recurring questions repay
+and stable boundaries; expand session tooling only when recurring questions repay
 collection and maintenance costs. Return material strategy changes to the
 owner. The [review record](review.md) preserves incorporation decisions and
 remaining limits; historical sources remain in [references](references/README.md)

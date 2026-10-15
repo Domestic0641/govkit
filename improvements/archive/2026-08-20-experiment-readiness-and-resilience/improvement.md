@@ -117,11 +117,11 @@ owns why and whether an experiment is warranted, the practical decision it can
 change, proportional effort, escalation, and stopping. This packet begins only
 after that decision and owns readiness of the selected apparatus.
 
-[`harness-experiments`](../../features/harness-experiments/improvement.md) is a subject-
+[`harness-experiments`](../2026-08-31-harness-experiments/improvement.md) is a subject-
 specific consumer for cross-harness capability and continuity questions. It
 does not own the reusable readiness contract.
 
-[`proportional-test-evidence-architecture`](../../features/proportional-test-evidence-architecture/improvement.md)
+[`proportional-test-evidence-architecture`](../2026-09-06-proportional-test-evidence-architecture/improvement.md)
 owns proportional verification of developed functionality, including test
 suites and fixtures. Research and future-idea experiments are outside that
 packet's scope.

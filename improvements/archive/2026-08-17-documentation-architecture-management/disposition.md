@@ -4,7 +4,7 @@
 - **Authority:** Owner direction to clean up the incorrectly filed
   `Strengthen documentation architecture and management` improvement
 - **Disposition:** Superseded by the active
-  [`operational-documentation-architecture`](../../features/operational-documentation-architecture/improvement.md)
+  [`operational-documentation-architecture`](../2026-09-06-operational-documentation-architecture/improvement.md)
   feature packet and archived intact
 - **Destination:**
   `improvements/archive/2026-08-17-documentation-architecture-management/`

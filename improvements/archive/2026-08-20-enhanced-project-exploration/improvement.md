@@ -134,7 +134,7 @@ This packet retains the active identity of enhanced project exploration and
 incorporates the unimplemented remainder of the archived evidence-led
 development opportunity rather than creating a competing proposal.
 
-[Harness portability experiments](../../features/harness-experiments/improvement.md) owns
+[Harness portability experiments](../2026-08-31-harness-experiments/improvement.md) owns
 evidence about sanctioned dispatch and cross-harness behavior. An isolated
 research executor is only a candidate experiment here: it must not be assumed
 available, independent, or superior to in-context Explore or a manual handoff.

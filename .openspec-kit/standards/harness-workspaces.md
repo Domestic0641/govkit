@@ -127,8 +127,11 @@ and Linux executables directly. The helper
 `.openspec-kit/bin/paseo-workspace.mjs` exposes the structured precheck and
 optional one-shot operation.
 
-For a Paseo-hosted new change, Change Initiate invokes that helper as the one
-source transition. The helper verifies that the canonical branch is absent and
+For a Paseo-hosted new change, Change Initiate first runs the helper's
+read-only `--verify-session` on the current session. On `ready-for-scaffold`
+that session is already the destination and continues to scaffold without
+provisioning, a launch or a restart. Otherwise Change Initiate invokes that
+helper as the one source transition. The helper verifies that the canonical branch is absent and
 that the qualified local default ref still equals the authorized checkpoint.
 With `--apply`, Paseo creates the branch and managed worktree together from
 that ref; without `--apply`, the helper never creates or moves a ref. Native

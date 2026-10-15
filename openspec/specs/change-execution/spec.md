@@ -460,18 +460,15 @@ regression risk.
 - **THEN** execution updates the maintained project guidance while leaving file and tier membership in the executable inventory
 
 ### Requirement: Change Execute uses the already-open canonical worktree
-Change Execute SHALL mutate only in the unique registered worktree for the
-reviewed canonical branch and checkpoint, using generic Git placement plus its
-independent execution cleanliness, authority, dependency, and checkpoint
-gates.
+Change Execute SHALL mutate only in the unique registered worktree for the reviewed canonical branch and checkpoint, using generic Git placement plus its independent execution cleanliness, authority, dependency, and checkpoint gates.
 
 #### Scenario: Correct open worktree executes
-- **WHEN** the owner-started session is in the reviewed canonical worktree and all execution gates pass
+- **WHEN** the owner-started or launched session is in the reviewed canonical worktree and all execution gates pass
 - **THEN** execution proceeds without a Paseo health or inventory check
 
 #### Scenario: Wrong placement refuses
 - **WHEN** execution starts from the primary checkout, wrong branch, wrong worktree, or ambiguous same-branch placement
-- **THEN** a Paseo-bound eligible source uses the shared transfer-and-stop route before generic mutation placement, while native or ineligible placement refuses and identifies the expected reviewed lineage without launching another agent
+- **THEN** a Paseo-bound eligible source uses the shared transfer-and-stop route before generic mutation placement, while native or ineligible placement refuses and identifies the expected reviewed lineage without launching another agent unless the owner has approved a session-handoff launch for that transfer
 
 ### Requirement: Execution and delivery handoff are roadmap-pointer independent
 Change Execute SHALL qualify current owner authority, stable complete
@@ -1060,36 +1057,24 @@ Repository-wide scope SHALL NOT require every family to change.
 - **THEN** execution retains the family and records its value, trigger, burden, and reconsideration condition
 
 ### Requirement: Paseo-bound execution transfers through the shared route and stops
-A qualified Paseo-bound source session outside that workspace SHALL first use
-the shared governed-work transfer route; it SHALL NOT create or adopt a
-generic Git worktree merely to satisfy mutation placement. When an eligible
-route exists, it SHALL provision or reuse the exact Paseo workspace, return
-the workspace action and complete receiving-agent continuation together, and
-stop.
+A qualified Paseo-bound source session outside that workspace SHALL first use the shared governed-work transfer route; it SHALL NOT create or adopt a generic Git worktree merely to satisfy mutation placement. When an eligible route exists, it SHALL provision or reuse the exact Paseo workspace, return the workspace action and complete receiving-agent continuation together, and stop.
 
 #### Scenario: Wrong placement refuses
 - **WHEN** execution starts from the primary checkout, wrong branch, wrong worktree, or ambiguous same-branch placement
-- **THEN** a Paseo-bound eligible source uses the shared transfer-and-stop route before generic mutation placement, while native or ineligible placement refuses and identifies the expected reviewed lineage without launching another agent
+- **THEN** a Paseo-bound eligible source uses the shared transfer-and-stop route before generic mutation placement, while native or ineligible placement refuses and identifies the expected reviewed lineage without launching another agent unless the owner has approved a session-handoff launch for that transfer
 
 ### Requirement: Execution destination placement is verified and foreign checkouts are not attached
-The owner-started destination session then applies generic Git placement and
-verifies actual startup cwd plus canonical `PASEO_AGENT_CWD` before mutation.
-An occupied foreign checkout without a reusable workspace stays native or
-stops Paseo-bound mutation with the exact limitation; it SHALL NOT be
-automatically attached. A command-specific cwd SHALL NOT replace session
-placement. Native operation remains independent of Paseo.
+The destination session, started by the owner or by an approved `governed-work` launch, then applies generic Git placement and verifies actual startup cwd plus canonical `PASEO_AGENT_CWD` before mutation. An occupied foreign checkout without a reusable workspace stays native or stops Paseo-bound mutation with the exact limitation; it SHALL NOT be automatically attached. A command-specific cwd SHALL NOT replace session placement. Native operation remains independent of Paseo.
 
 #### Scenario: Execution meets a foreign checkout
 - **WHEN** an occupied foreign checkout has no reusable Paseo workspace
 - **THEN** execution does not attach it automatically and stays native or stops Paseo-bound mutation with the exact limitation
 
 ### Requirement: Execute imposes no Paseo health gate or agent orchestration
-Change Execute SHALL NOT impose Paseo daemon-health admission, start a
-provider, choose a model, automatically transfer a conversation, or wait for a
-replacement agent.
+Change Execute SHALL NOT impose Paseo daemon-health admission, choose a model, automatically transfer a conversation, or wait for a replacement agent, and SHALL NOT start a provider except through an owner-approved session-handoff launch.
 
 #### Scenario: Correct open worktree executes
-- **WHEN** the owner-started session is in the reviewed canonical worktree and all execution gates pass
+- **WHEN** the owner-started or launched session is in the reviewed canonical worktree and all execution gates pass
 - **THEN** execution proceeds without a Paseo health or inventory check
 
 ### Requirement: Completed delivery hands off without losing real stops
@@ -1229,3 +1214,32 @@ work remains.
 #### Scenario: A group completes with work remaining
 - **WHEN** a task group completes and later authorized tasks are unblocked
 - **THEN** execution continues to the next task without returning control
+
+### Requirement: Execution narrates task progress in plain language
+Execution SHALL explain each task start (what and why) and each pause,
+reassessment or blocked status (what is blocked and why) in at least one plain
+sentence below its status line. It SHALL explain a completion only after long
+or complex work or when issues arose, omitting that explanation for routine tasks.
+It SHALL give additional regular, timely updates where needed, especially
+during long runs or complex work. Narration SHALL NOT replace or change the
+status line.
+
+#### Scenario: A task starts
+- **WHEN** execution begins a task
+- **THEN** its start line is followed by at least one plain sentence saying what it will work on and why
+
+#### Scenario: Routine work completes
+- **WHEN** a routine task completes without long or complex work or issues
+- **THEN** execution posts its completion status line without an extra completion explanation
+
+#### Scenario: Long, complex or problematic work completes
+- **WHEN** a task completes after long or complex work or issues arose
+- **THEN** its completion status line is followed by a plain explanation of what was completed
+
+#### Scenario: Work is blocked or paused
+- **WHEN** execution pauses, reassesses or reports a blocked task
+- **THEN** its status line is followed by a plain statement of what is blocked and why
+
+#### Scenario: Long or complex work continues
+- **WHEN** a task involves a long run or complex work between its start and completion reports
+- **THEN** execution gives additional timely updates where needed so the owner can follow progress without reading tool output

@@ -1,49 +1,67 @@
-# CLI agent actions: stable roadmap review baseline
+# CLI agent actions: status-normalization review
 
-The specification-led roadmap is **review-stable**. It retains completed CGF,
-selects Change Initiate qualification/preparation plus reusable behavioral and
-benefit evaluation as the next result, and keeps later actions/workers
-conditional. The detailed kit-wide refactor exercise remains deferred.
+## Authority and scope
 
-The [complete closed episode](review-history/2026-10-13-specification-led-actions-review.md)
-preserves owner authority, source recovery, advisory realization/dispositions,
-exact write scope, Preflight, isolated Stage 1, the factual correction and
-bounded recheck. The [pre-revision baseline](review-history/pre-revision-baseline-44fd84e1.md)
-preserves earlier review history without semantic rewriting; its local link
-destinations alone were adjusted after relocation.
+The owner-approved HA1 work-session task requested normalization of legacy
+Ready/Active item statuses to Proposed, preserving Done and unrelated strategy.
+The owner confirmed the exact preview with “confirm”: change Item 2 from Ready
+to Proposed, update corresponding current-status references, preserve Done,
+next-candidate priority, dependencies and unrelated strategy; record and review
+each correction in isolated roadmap worktrees; request publication separately.
+Sequence: Authoring → automatic Review → separate publication approval.
+No implementation, change acceptance or publication is authorized.
 
-## Reviewed checkpoints and result
+Source: clean change/automate-roadmap-workflow-transitions at 15c3301e.
+Paseo session: 4f2128f7-8c30-4be9-9680-d3a948dd398e.
+Pi session: 01a1411f-25d1-75ce-ae21-99c3c8ff5bc3.
+Published default/base B: aeb835bb3114d52631bef63ba413d05ffc116e41.
+Destination: roadmap/cli-agent-actions in the uniquely registered isolated
+/home/ubuntu/Dev/osgk-roadmap-cli-agent-actions worktree, created from B.
 
-- **Authoring base:** `44fd84e111d61d6ff45e246d0d90f3eee82f2545`, verified published default at qualification.
-- **Authoring reviewed:** `26e20f9ddb2b2408fad2849135c70a57beaa8414`.
-- **Corrected/rechecked:** `9aafe78ab12cab5a54b7eb29c8693baffa55496d`.
-- **Entry / coverage / rigor:** Automatic; effectively new strategy; isolated Deep Stage 1, followed by bounded presiding Verification.
-- **Reviewer selection / request:** Owner-selected `gpt-6-astra`, reasoning `high`, passed to the sanctioned Codex internal subagent. Actual runtime model identity was not independently reported.
-- **Finding:** CLI-AA-R1-F1 resolved. The brief now links locally preserved durable-session-provenance bodies and records their supersession, while retaining the advisor's historical retrieval gap and no-adoption boundary.
-- **Validation:** Five focused documentation/roadmap tests pass, current local file/heading links resolve, history prose/external-reference fidelity and whitespace checks pass. The initial history relocation link failure and its repair remain in the episode.
-- **Unchanged scope:** No runtime, accepted-spec, active-change or improvement mutation; no experiment, implementation, publication or deferred refactor work.
+Frozen scope: roadmap.md, review.md and
+review-history/2026-10-15-before-status-normalization.md in this collection.
+Only Item 2's status token changes. No packets are adopted or dispositioned;
+existing linked packet dispositions and support remain unchanged.
 
-The roadmap's accepted-direction account derives from the owner-authorized
-private source prefix (179 records, SHA256
-`efe34f41fc274fd03db29fc711508657c816685ab76fb8651e97d255ed71abc6`), with later
-owner refinements taking precedence over the original advisory sequence. The
-raw transcript is not stored here. The isolated reviewer did not independently
-authenticate that private conversation or its session measurements. Those
-measurements remain exploratory usage, not causal savings, billing or a measured
-candidate ranking. CGF waivers, deferrals and host/source limits remain intact;
-future benefit and worker feasibility are not established by this review.
+## Prior baseline
 
-## Return and next action
+The [previous review record](review-history/2026-10-15-before-status-normalization.md)
+is retained byte-for-byte from immutable checkpoint
+`aeb835bb3114d52631bef63ba413d05ffc116e41` (review record last changed at
+`e41512e1af39832f41833ed1641b5319aecee2e3`). Its historical unpublished wording
+is preserved, not treated as current publication evidence.
 
-This is reviewed **unpublished** strategy on `roadmap/cli-agent-actions`.
-The local terminal record successor preserves both reviewed checkpoints and
-changes only this record, the episode and its collection-local index.
-Source main remains at the verified base and its existing `.pi/settings.json`
-modification is untouched. Destination `.pi/git/.gitignore` is unrelated
-untracked material and remains excluded.
+## Writing reconciliation
 
-Next: obtain separate authority to publish the reviewed roadmap. Item 2 remains
-the sole next candidate for separately authorized Change Initiate, using the
-required shared-strategy route or exact owner authorization for reviewed
-unpublished input. No successor work starts automatically. The later kit-wide
-refactor exercise awaits its own owner request.
+Targets: the owner-facing correction preview, Item 2's status line, and this
+review record. Audience: owner and later roadmap readers. The preview was
+reduced to exact effects and retained confirmation/publication boundaries.
+For the status line, “Proposed; next strategic candidate” was considered;
+“Proposed as the next strategic candidate” retains the original relationship
+more directly. All other strategy text remains byte-identical. This record
+separates authority, scope, prior evidence and current review rather than
+mixing historical and current publication claims.
+
+## Automatic review
+
+Preflight: automatic entry from the confirmed Authoring scope above; bounded
+coverage and Verification rigor, context-integrated. Scope is one status token
+plus owning records. Risk and complexity are low; the change is reversible and
+directly provable. No strategy, dependency, architecture, permission or proof
+claim changes. Uncertainty is limited to future default drift, rechecked at
+publication. Keeping Ready is simpler mechanically but retains a legacy status;
+Proposed preserves candidate priority without suggesting lifecycle admission.
+The prior strategic review remains applicable; only status terminology and
+current-record accuracy require rechecking. No overlapping edits were observed.
+
+Stage 1: compare the complete roadmap with B, inspect Done and all item status
+lines, unchanged candidate priority, directly linked support and history pointer.
+No Active item status exists; ordinary references to active work are not statuses.
+Stage 2: no correction findings. Stable for this bounded terminology correction,
+not a new acceptance decision or a re-review of unrelated strategy.
+
+Validation: exact single-token roadmap diff, prior record byte retention,
+local history link, unchanged Done statuses and git diff --check.
+Checkpoint action: same-context continuation, no intermediate relied-upon
+identity; one roadmap: commit owns Authoring and automatic review. No amendment
+or remote effect. Next: separate owner publication approval for the reviewed tip.

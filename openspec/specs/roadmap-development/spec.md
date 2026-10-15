@@ -1,7 +1,9 @@
 ## Purpose
 
 Define evidence-led, owner-approved roadmap development for tangible multi-change objectives.
+
 ## Requirements
+
 ### Requirement: Evidence-led roadmap development
 The `roadmap-develop` skill SHALL explicitly invoke or follow installed
 `openspec-explore` for a new objective. It SHALL also use that upstream skill
@@ -219,12 +221,7 @@ or Adversarial.
   depends on it
 
 ### Requirement: Roadmap review remains advisory and nonrecursive
-For a first or effectively new roadmap, Roadmap Develop Preflight SHALL
-dispatch one isolated read-only Stage 1 through the shared `stage-1-reviewer`
-profile after Authoring mode builds a frozen scope packet containing the
-checkpointed canonical roadmap, prior-baseline diff and claim map when
-applicable, material risks, evidence index, challenge instructions, and output
-contract.
+For a first or effectively new roadmap, Roadmap Develop Preflight SHALL require one isolated read-only Stage 1 under the shared `stage-1-reviewer` profile, obtained through the manual or External Advisory packet, after Authoring mode builds a frozen scope packet containing the checkpointed canonical roadmap, prior-baseline diff and claim map when applicable, material risks, evidence index, challenge instructions, and output contract.
 
 #### Scenario: Reviewer challenges the strategic result
 - **WHEN** a first or effectively new roadmap review runs
@@ -255,16 +252,11 @@ contract.
 - **THEN** Roadmap Develop obtains exact owner approval before that mutation
 
 ### Requirement: Honest roadmap continuation without an isolated reviewer
-Roadmap Develop SHALL preserve a checkpointed result as review-pending only
-when Preflight selected isolated Stage 1 and the active harness cannot run an
-internal subagent. It SHALL return an exact packet for read-only review and
-SHALL NOT represent context-integrated Stage 1 as independent or the roadmap
-as stable. It SHALL NOT launch another harness or agent CLI.
+Roadmap Develop has no local isolated reviewer. When Preflight selects isolated Stage 1, it SHALL preserve the checkpointed result as review-pending and return an exact packet for manual or External Advisory review. It SHALL NOT represent context-integrated Stage 1 as independent or the roadmap as stable, and SHALL NOT launch another harness, agent CLI or Paseo session.
 
 #### Scenario: Harness lacks internal subagents
 
-- **WHEN** isolated roadmap review is required and the active harness cannot
-  dispatch an internal subagent
+- **WHEN** isolated roadmap review is required
 - **THEN** the workflow returns the frozen packet and stops before Stage 1
 
 #### Scenario: Owner returns a manual fresh-session review
@@ -275,8 +267,7 @@ as stable. It SHALL NOT launch another harness or agent CLI.
 
 #### Scenario: Selected isolated review waits for manual review
 
-- **WHEN** proportional routing selects isolation but internal subagents are
-  unavailable
+- **WHEN** proportional routing selects isolation
 - **THEN** the workflow returns the packet and waits for manual review output
 
 #### Scenario: Manual review output returns
@@ -288,7 +279,7 @@ as stable. It SHALL NOT launch another harness or agent CLI.
 #### Scenario: Context-integrated review needs no isolated worker
 
 - **WHEN** complete roadmap review qualifies as context-integrated verification
-- **THEN** absence of internal subagents does not block Stage 1
+- **THEN** absence of a local reviewer does not block Stage 1
 
 #### Scenario: Owner waives selected isolated review
 
@@ -298,14 +289,13 @@ as stable. It SHALL NOT launch another harness or agent CLI.
 
 #### Scenario: Mandatory isolated review waits for manual review
 
-- **WHEN** isolated roadmap review is mandatory and internal subagents are
-  unavailable
+- **WHEN** isolated roadmap review is mandatory
 - **THEN** the workflow stops with the frozen packet
 
 #### Scenario: Bounded review needs no isolated worker
 
 - **WHEN** roadmap review coverage is bounded
-- **THEN** Stage 1 runs in the presiding context regardless of subagent support
+- **THEN** Stage 1 runs in the presiding context
 
 #### Scenario: Owner waives mandatory isolated review
 
@@ -1453,4 +1443,3 @@ Existing qualified target work SHALL remain offline with no routine scan; duplic
 #### Scenario: Existing identity continues
 - **WHEN** Roadmap Develop continues a qualified existing identity without creating a new canonical target
 - **THEN** no creation scan is required and existing permission/source checks remain independent
-
