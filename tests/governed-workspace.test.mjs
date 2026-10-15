@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { execFileSync, execSync } from 'node:child_process';
+import { execFileSync, execSync, spawnSync } from 'node:child_process';
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -330,6 +330,15 @@ if (args[1] === 'ls') {
     const session = JSON.parse(execFileSync(process.execPath, [...baseArgs, '--verify-session'], { cwd: workspace, encoding: 'utf8', env: { ...env, PASEO_AGENT_CWD: workspace, PASEO_CLI: '/must-not-run' } }));
     assert.equal(session.result.status, 'ready-for-scaffold');
     assert.throws(() => execFileSync(process.execPath, [...baseArgs, '--verify-session'], { cwd: workspace, encoding: 'utf8', env: { ...env, PASEO_AGENT_CWD: repository, PASEO_CLI: '/must-not-run' }, stdio: 'pipe' }));
+    const selfCheck = (cwd, hosted) => {
+      const run = spawnSync(process.execPath, [...baseArgs, '--verify-session'], { cwd, encoding: 'utf8', env: { ...env, PASEO_AGENT_CWD: hosted, PASEO_CLI: '/must-not-run' } });
+      return JSON.parse(run.stdout).result;
+    };
+    // An Initiate session started in the source checkout, or with no hosted cwd, must not continue in place (HA-P14).
+    assert.equal(selfCheck(repository, repository).status, 'blocked');
+    assert.equal(selfCheck(workspace, '').reason, 'hosted-session-cwd-mismatch');
+    // A command-only cwd in the workspace does not count as session placement.
+    assert.equal(selfCheck(workspace, repository).reason, 'hosted-session-cwd-mismatch');
     const foreign = join(directory, 'foreign checkout');
     execFileSync('git', ['-C', repository, 'worktree', 'add', '-b', 'change/y', foreign, 'refs/heads/default']);
     const occupiedArgs = [helper, '--repository', repository, '--change', 'y', '--branch', 'change/y', '--checkpoint', checkpoint, '--title', 'change/y', '--apply'];
