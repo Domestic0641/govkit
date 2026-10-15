@@ -112,6 +112,11 @@ Execution rules for every task:
   - Verification: tests for the exact work packet, refusal without task text or approval before any command, and the CLI path; `node --test tests/*.test.mjs`.
   - Expected result: owner-approved work sessions launch safely, and no direct Paseo route is needed.
 
+- [x] 4.11 Always-on launch reference.
+  - Deliverable: one shared-workflow-rules line in `.openspec-kit/templates/agents-block.md` and `AGENTS.md` pointing to the helper and forbidding direct `paseo run`/`send`.
+  - Verification: both copies identical; `node --test tests/*.test.mjs`.
+  - Expected result: every session knows the helper exists.
+
 ## 5. Remove the Pi adapter
 
 - [x] 5.1 Remove the adapter code and the protocol file, per `design.md` › *No Pi protocol file*. The parent is checked when 5.1.1–5.1.5 are checked and its closure check passes.
