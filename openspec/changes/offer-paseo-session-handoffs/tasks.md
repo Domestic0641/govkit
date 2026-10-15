@@ -122,6 +122,11 @@ Execution rules for every task:
   - Verification: `node --test tests/session-handoff.test.mjs`, full suite, strict validation.
   - Expected result: no launch silently uses the provider default.
 
+- [ ] 4.13 Helper-written review diff (HA-P13).
+  - Deliverable: with a baseline, `startReview` writes `git diff --stat` plus `git diff <baseline>..<checkpoint>` to a private temp file outside the worktree, names it in the identity block, removes it at finish; diff failure refuses before Paseo.
+  - Verification: `node --test tests/session-handoff.test.mjs`, full suite, strict validation.
+  - Expected result: read-only reviewers see the delivery diff without git access.
+
 ## 5. Remove the Pi adapter
 
 - [x] 5.1 Remove the adapter code and the protocol file, per `design.md` › *No Pi protocol file*. The parent is checked when 5.1.1–5.1.5 are checked and its closure check passes.
