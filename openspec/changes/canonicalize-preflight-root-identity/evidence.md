@@ -88,3 +88,57 @@ completion checkboxes. Proof above is current for the delivered code; no
 previous independent-review claim is reused. No execution task remains.
 Create one local `execute: canonicalize preflight root identity` checkpoint;
 then enter Change Review Preflight automatically. No push is authorized.
+
+## Change Review Preflight and incomplete Stage 1
+
+Automatic entry from Execute at delivery checkpoint
+`1e571d7008aca9c687ac1f86319a3ae5f3cdb949`. Coverage is new: first delivery
+of the reviewed root-identity plan, not a bounded correction. All six CLI
+tracked tasks are complete. Fresh exact-runtime preflight and full-SHA
+actual-session placement checks passed; the worktree was clean. The initial
+short-SHA session check refused checkpoint equality; supplying the observed
+full SHA resolved that input mismatch without any state change.
+
+The owner selected local `claude-bridge/claude-opus-5-5`, reasoning `low`.
+Selected, requested and independently observed model/reasoning matched.
+Session `04ef6211-a2e6-4c1e-a215-c10040965461` used the validated read-only
+profile and contract-first exact-scope packet. It was stopped and archived.
+Repository post-check completed with no differences. Containment is configured
+read-only access plus a repository post-check, not an OS sandbox; pushes and
+writes outside the repository cannot be detected.
+
+The returned result is **partial, not an admissible completed Stage 1**. The
+reviewer explicitly did not directly read proposal.md, the delta specification,
+plan-review.md or evidence.md, nor compare the delivery diff or accepted-spec
+consumer surfaces. No claim of independent review completion, stability or
+acceptance readiness is made. Do not resume, follow up or automatically
+redispatch this reviewer. The required fallback is external Stage 1 against
+an exact remotely inspectable checkpoint; publication requires owner approval.
+
+### Review Finding 1 — observation retained, disposition pending
+
+The reviewer observed that the alias fixture's ordinary run resolves Status
+successfully and therefore never invokes Context. It suggested optionally
+forcing incomplete Status in an additional alias run, or documenting this
+coverage limit. This observation does not establish a defect in the approved
+four-case proof plan: the reviewed task and design specify the existing
+ordinary/bootstrap fixture approach. No implementation change or reduced
+requirement was authorized or performed. Preserve the current passing proof;
+a complete Stage 1 and presiding Stage 2 must assess whether additional
+Context-alias protection is necessary. Unresolvable Status/Context/Git roles
+are likewise not independently exercised by the new Doctor-focused cases.
+
+### Checkpoint and return
+
+Entry route: automatic Change Review, source mutation owner Change Execute.
+The `execute: canonicalize preflight root identity` delivery is now relied on
+by substantive isolated inspection and must not be amended. Select a local
+terminal record-only successor with the same `execute:` prefix, explicitly
+linked to `1e571d70`, containing only this evidence update. No publication is
+authorized. External Stage 1, its Stage 2 dispositions and Human Acceptance 1
+remain pending; no safe review can certify completion from this partial return.
+
+Same-context rewrite covered this review result and owner handoff. It
+simplified the distinction between session completion and review completion,
+retained exact provenance and limitations, and left the optional observation
+undecided. No protected meaning changed.
