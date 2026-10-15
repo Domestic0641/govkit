@@ -815,3 +815,7 @@ Merged `46f1d214` into `change/restore-governance-reminder-after-compaction` as 
 - The CLI takes `start --work --task-file <f>` with the approval flags.
 - `harness-workspaces.md` gains *Work transitions inside a stage* and the no-bypass rule.
 - `node --test tests/*.test.mjs` passes with no failures.
+
+## Restore branch carries 4.9 and 4.10
+
+Owner: "approve". `c302dd22` was merged into `change/restore-governance-reminder-after-compaction` as `a2643641`. The merge had no conflicts and left the worktree clean, so session `01a13fdf` can use the intake line and work launches.
