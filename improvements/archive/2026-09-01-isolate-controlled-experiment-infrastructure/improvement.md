@@ -236,7 +236,7 @@ diagnostic investigation can answer it faithfully with less machinery.
 
 ## Related proposals and roadmap fit
 
-[`proportional-test-evidence-architecture`](../../features/proportional-test-evidence-architecture/improvement.md)
+[`proportional-test-evidence-architecture`](../2026-09-06-proportional-test-evidence-architecture/improvement.md)
 owns the broad forensic review of test, fixture, runtime, and evidence-system
 cost. This proposal is distinct but complementary: it uses that method for one
 test family while owning the narrower architectural question of whether
@@ -244,7 +244,7 @@ controlled-experiment methodology should remain central to installed general
 evidence infrastructure. A future plan should coordinate them and avoid two
 inventories or duplicate governance rules.
 
-[`operational-documentation-architecture`](../../features/operational-documentation-architecture/improvement.md)
+[`operational-documentation-architecture`](../2026-09-06-operational-documentation-architecture/improvement.md)
 owns general canonical-owner, consumer, duplication, and documentation-
 neighborhood rules. This proposal supplies a bounded subject where those rules
 apply, but also includes accepted behavioral contracts and maintenance-only
