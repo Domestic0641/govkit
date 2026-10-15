@@ -71,3 +71,7 @@ Same-context rewrite inventory: correction assessment/findings for the presiding
 Bounded presiding review of correction `dea206306e091787cda8ff571b809e133dc38be3` resolves Finding 1; see `findings.md` for the full disposition, Verify composition, additive-delta applicability and acceptance readiness. Exact-version diagnostics, CLI progress (11/11), strict validation, generator freshness and whitespace checks pass. Runtime proof is 105 passing tests; unchanged Pi evidence is 12 passing tests. No additional model/session/reviewer effect occurred. Human Acceptance 1 is pending.
 
 Both reviewed implementation checkpoints are preserved. Final local review-record successor contains only findings/evidence and retains the correction's `execute:` prefix/message. Nothing has been pushed, archived, integrated or accepted on the owner's behalf.
+
+## Owner outcome correction — acceptance withheld
+
+After clarification that the delivered behavior still intentionally stops on an in-turn source change, the owner required uninterrupted continuation for the agent's own authorized Governance edits. `findings.md` Feedback Item 1 records the exact Direction and Stage 2 plan-mismatch assessment. Earlier tests remain evidence for the earlier contract; they do not establish the newly requested continuity behavior. No tests were rerun for this record-only assessment. The affected reviewed planning surfaces and Update → Plan Review route require confirmation before protected-plan mutation; no implementation was changed.
