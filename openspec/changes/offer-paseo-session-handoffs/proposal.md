@@ -34,7 +34,7 @@ Today's manual handoff remains for when the owner declines or anything fails.
 - **One small, harness-neutral session-handoff helper,** a script beside
   `paseo-workspace.mjs` (not an `./osgk` action). Its operations are `start` (a
   new session in the resolved workspace, with a packet), `wait`, `collect`,
-  `end` and `detach`. It has two implementations:
+  `end` and `detach` (on Paseo, `start` composes the others). It has two implementations:
   - **manual:** today's copyable handoff. It is also the fallback on any
     refusal or failure.
   - **paseo:** drives the public Paseo CLI. It starts a new session in the

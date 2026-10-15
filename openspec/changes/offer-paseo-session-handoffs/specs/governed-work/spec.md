@@ -72,6 +72,13 @@ Launches SHALL go through the single supported session-handoff helper named in `
 - **WHEN** the helper runs with its manual implementation
 - **THEN** it returns the complete copyable handoff and runs no Paseo command
 
+### Requirement: The Paseo implementation exposes only start
+The helper's Paseo implementation SHALL expose only start, composing the other operations for the session that call started: a review start waits, collects and ends; a lifecycle start detaches. Separate Paseo wait, collect, end and detach calls SHALL be refused, so the helper never addresses a session it did not start.
+
+#### Scenario: Separate Paseo operation is requested
+- **WHEN** the helper receives a Paseo wait, collect, end or detach call
+- **THEN** it refuses with the manual handoff and runs no Paseo command
+
 ### Requirement: The Paseo implementation verifies placement before delivering a packet
 The helper's Paseo implementation SHALL use only the public Paseo CLI, SHALL deliver packet text from a file rather than a single command argument, SHALL target the workspace by its resolved identifier, SHALL verify that the started session's working directory equals the target workspace before sending the packet, and SHALL detach lifecycle sessions so they outlive the launching session.
 

@@ -78,6 +78,14 @@ Execution rules for every task:
   - [x] 4.3.3 Pointer lines in the `osgk-plan-review` and `osgk-change-review` skills. Check: `git diff` of both. Pass: one pointer line each, nothing else changed.
   - [x] 4.3.4 `osgk-roadmap-develop` skill step 3: replace "uses the canonical active-harness mechanism in the shared contained-packet procedure. If the mapped mechanism is unavailable, stop with the frozen manual packet" with "returns the frozen packet for manual or External Advisory review". Check: read against the `roadmap-development` delta. Pass: no local or internal-subagent route remains in the skill; identity and output-contract validation of the returned review is kept.
   - [x] 4.3.5 `isolated-agent-profiles.md` (option B correction): remove *Probe the local reviewer* and every probe-record check; state that Paseo's session-integration extension is accepted and that the guarantee is configured read-only access plus the post-check, not a sandbox. Check: read against `governed-review`. Pass: no probe procedure or record remains; both exceptions and the non-sandbox limit are explicit.
+- [ ] 4.4 Stage 1 contract in every isolated packet (Change Review correction).
+  - Deliverable: `review.mjs` reads the shared Stage 1 section from `review-and-response.md`, places it first in the delivered packet, and appends caller text under *Supplemental instructions*; collection requires a *Limitations* section. `review-and-response.md` (*Freeze a contained packet*) states that every isolated packet, local or external, begins with the contract and that additions cannot narrow or replace it.
+  - Verification: stub-CLI tests that the sent packet starts with the contract text and carries caller text after it under the supplemental heading; a result without *Limitations* is malformed; a missing or unreadable contract section refuses before any session starts. Read the standard against the `governed-review` delta.
+  - Expected result: tests pass; no isolated packet can omit the contract.
+- [ ] 4.5 Paseo helper exposes only `start` (F4 option A).
+  - Deliverable: `harness-workspaces.md` and `proposal.md` say Paseo `start` composes the other operations and separate Paseo calls are refused; `index.mjs` refuses them with a dedicated reason.
+  - Verification: stub test that Paseo `wait`, `collect`, `end` and `detach` refuse with the packet and run no command; read the docs against the `governed-work` delta.
+  - Expected result: plan, docs and code agree.
 
 ## 5. Remove the Pi adapter
 

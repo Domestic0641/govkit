@@ -110,6 +110,20 @@ entry, and `.openspec-kit/` is already distributed as a whole.
 | `end` | stop and archive a review session |
 | `detach` | detach a lifecycle session from its launcher |
 
+The Paseo implementation exposes only `start`: a review start composes wait,
+collect and end, and a lifecycle start composes detach, always for the session
+that call started. Separate Paseo `wait`, `collect`, `end` and `detach` calls
+are refused, so the helper never addresses a session it did not start (owner
+decision on Change Review finding F4). `manual` returns the copyable handoff
+for every operation.
+
+Every isolated Stage 1 packet begins with the shared Stage 1 contract, read at
+dispatch from `review-and-response.md` (*Stage 1 — inspect and challenge* to the
+next level-2 heading). `review.mjs` inserts it for the local route; the external
+packet carries the same text. Presiding-agent additions follow under a
+*Supplemental instructions* heading and cannot narrow or replace it. The result
+must contain findings and a *Limitations* section inside the result markers.
+
 Every result carries `implementation`, `status` (`launched`, `completed`,
 `fallback`, `refused` or `ambiguous`), `reason`, and, for any non-success
 result, the complete `manualHandoff`.

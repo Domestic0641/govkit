@@ -53,6 +53,24 @@ The single supported session-handoff helper SHALL start exactly one new `pi-revi
 - **WHEN** the local reviewer route dispatches
 - **THEN** it creates a new session and never reuses an existing one
 
+### Requirement: Every isolated reviewer follows the Stage 1 contract
+Every isolated Stage 1 packet, local or external, SHALL begin with the complete shared Stage 1 contract from `review-and-response.md` (*Stage 1 — inspect and challenge*, including the documentation questions for its target). For the local route the helper SHALL insert it, so the presiding agent cannot omit or replace it.
+
+#### Scenario: Contract section is unavailable
+- **WHEN** the helper cannot read the Stage 1 contract section
+- **THEN** no session starts and the external-reviewer handoff applies
+
+### Requirement: Supplemental instructions never replace the Stage 1 contract
+The presiding agent MAY add supplemental instructions or ask the reviewer to assess supplied feedback. These SHALL follow the contract under a supplemental label and SHALL NOT narrow, override or replace it. The reviewer SHALL return material findings and limitations; a result without a limitations section is malformed.
+
+#### Scenario: Presiding agent adds instructions
+- **WHEN** the presiding agent supplies a focus list, return format or feedback to assess
+- **THEN** the packet carries the full contract first and the additions after it, labeled supplemental
+
+#### Scenario: Reviewer omits limitations
+- **WHEN** the collected result has findings but no limitations section
+- **THEN** the result is malformed, no partial result is admitted, and the external-reviewer handoff applies
+
 ### Requirement: A repository post-check guards the local reviewer
 After collection the presiding agent SHALL verify that HEAD, refs including stash, index, working tree including untracked and ignored files, worktree list and shared Git configuration are unchanged from the frozen baseline, apart from paths on a fixed versioned harness-residue allowlist. Any change SHALL make the result inadmissible and be reported, and the external-reviewer route SHALL apply.
 

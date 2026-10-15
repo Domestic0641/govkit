@@ -367,4 +367,13 @@ Result: [`evidence/change-review-stage1-gpt-6-astra.md`](evidence/change-review-
 | F3 thinking optional; observed pair unchecked | Valid: the exact owner pair is required, and `inspect` reports Model/Thinking | Execute |
 | F5 ceiling starts after launch; collection unbounded | Valid, minor: use one deadline from before launch | Execute |
 | F6 post-check skipped on failure exits | Valid: every post-launch exit must report mutation | Execute |
-| F4 Paseo `wait`/`collect`/`end`/`detach` unavailable separately | Plan–delivery mismatch: Paseo composes them inside `start` | Owner decision |
+| F4 Paseo `wait`/`collect`/`end`/`detach` unavailable separately | Plan–delivery mismatch: Paseo composes them inside `start` | Owner chose A: correct the plan (task 4.5) |
+| S1 (owner feedback) the reviewer was not given the Stage 1 contract | Plan defect: nothing required the packet to carry it, and the presiding packet replaced it with a narrower checklist and a findings-only format | Change Update (task 4.4); rerun isolated Stage 1 |
+
+Owner approval "Approve both" (Stage 2): the Stage 1 contract correction and F4
+option A. Owner direction: the reviewer always follows the Stage 1 contract;
+the presiding agent may add supplemental instructions or feedback to assess,
+but never in place of it. The baseline 3c18841f Stage 1 did not meet the
+contract: its findings stand as verified input, but it does not complete
+isolated Stage 1. After Execute, isolated Change Review Stage 1 reruns
+(launch 5 of 7, same route and pair unless the owner changes them).
