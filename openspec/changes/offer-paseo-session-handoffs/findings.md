@@ -354,3 +354,17 @@ external-reviewer fallback, `contained (pi-reviewer)` label. Paths: proposal,
 design, tasks 1.1/4.1 and new 4.3.5, governed-review delta spec. Task 4.3.5
 revises the already-delivered `isolated-agent-profiles.md`. No skip_specs
 change: behavior-changing deltas remain. Return: Plan Review → Change Execute.
+
+## Change Review Stage 2 — first delivery (baseline 3c18841f)
+
+Stage 1: isolated, local `pi-reviewer`, owner choice "Use gpt Astra low".
+Result: [`evidence/change-review-stage1-gpt-6-astra.md`](evidence/change-review-stage1-gpt-6-astra.md).
+
+| Finding | Disposition | Route |
+| --- | --- | --- |
+| F1 any existing file accepted as the bridge | Valid implementation defect: the bridge-only rule needs the installed bridge path | Execute |
+| F2 stop/archive failures swallowed | Valid: the standard requires cleanup failure to refuse | Execute |
+| F3 thinking optional; observed pair unchecked | Valid: the exact owner pair is required, and `inspect` reports Model/Thinking | Execute |
+| F5 ceiling starts after launch; collection unbounded | Valid, minor: use one deadline from before launch | Execute |
+| F6 post-check skipped on failure exits | Valid: every post-launch exit must report mutation | Execute |
+| F4 Paseo `wait`/`collect`/`end`/`detach` unavailable separately | Plan–delivery mismatch: Paseo composes them inside `start` | Owner decision |

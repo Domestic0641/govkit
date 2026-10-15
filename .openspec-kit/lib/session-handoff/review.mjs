@@ -13,10 +13,11 @@ export const REVIEWER_FLAGS = Object.freeze(['--no-extensions', '--extension', n
   '--no-context-files', '--no-mcp', '--no-themes', '--tools', 'read,grep,find,ls']);
 export const REVIEW_LABEL = 'paseo-session: contained (pi-reviewer)';
 const OPEN = '<<<OSGK-REVIEW-RESULT'; const CLOSE = 'OSGK-REVIEW-RESULT>>>';
+const BRIDGE_ENTRY = '.pi/agent/npm/node_modules/pi-claude-bridge/src/index.ts';
 const CEILING_SECONDS = 600; const MAX_RESULT = 256 * 1024;
 
 /** Configured read-only check (owner option B): no probe record, versions or digests. */
-export function checkReviewerProfile(config) {
+export function checkReviewerProfile(config, home = homedir()) {
   const providers = config?.agents?.providers ?? {};
   const profile = providers['pi-reviewer']; const pi = providers.pi;
   if (!profile) return { ok: false, reason: 'reviewer-profile-missing' };
@@ -29,7 +30,7 @@ export function checkReviewerProfile(config) {
     if (REVIEWER_FLAGS[i] !== null && command[i + 1] !== REVIEWER_FLAGS[i]) return { ok: false, reason: 'reviewer-flags-differ' };
   }
   const bridge = command[3];
-  if (typeof bridge !== 'string' || !bridge.startsWith('/') || !existsSync(bridge)) return { ok: false, reason: 'reviewer-bridge-entry-missing' };
+  if (bridge !== join(home, BRIDGE_ENTRY) || !existsSync(bridge)) return { ok: false, reason: 'reviewer-bridge-entry-missing' };
   return { ok: true, bridge };
 }
 
@@ -49,22 +50,32 @@ export async function startReview(options) {
   const result = (status, reason, details = {}) => handoffResult('paseo-review', status, reason, packet,
     { ...details, ...(status === 'completed' ? {} : { externalReviewer: true, askBeforePublication: Boolean(needsPublication) }) });
   if (choice === 'external') return result('fallback', 'external-choice');
-  if (choice !== 'local' || !model) return result('refused', 'local-choice-and-pair-required');
+  if (choice !== 'local' || !model || !thinking) return result('refused', 'local-choice-and-pair-required');
   if (platform !== 'linux') return result('fallback', 'linux-local-only');
   if (env.PASEO_HOST || options.host) return result('refused', 'remote-or-explicit-host-unsupported');
   if (!change || branch !== `change/${change}` || !checkpoint) return result('refused', 'review-identity-missing');
   let config;
   try { config = options.config ?? JSON.parse(readFileSync(join(env.HOME ?? homedir(), '.paseo', 'config.json'), 'utf8')); }
   catch { return result('fallback', 'reviewer-profile-unreadable'); }
-  const profile = (options.checkProfile ?? checkReviewerProfile)(config);
+  const profile = (options.checkProfile ?? checkReviewerProfile)(config, env.HOME ?? homedir());
   if (!profile.ok) return result('fallback', profile.reason);
   const launcher = options.launcher ?? resolvePaseoLauncher({ env });
   if (!launcher.executable) return result('fallback', launcher.error ?? 'launcher-unavailable');
   const run = options.run ?? ((args, timeout = 30_000) => execFileSync(launcher.executable, args,
     { encoding: 'utf8', env, timeout, maxBuffer: 4 * 1024 * 1024 }));
   const snapshot = options.snapshot ?? snapshotRepository;
-  let id; let workspace;
-  const end = async () => { try { await run(['stop', id]); } catch {} try { await run(['archive', id]); } catch {} };
+  let id; let workspace; let before; let deadline;
+  const remaining = () => Math.max(1, Math.ceil((deadline - Date.now()) / 1000));
+  /** Every post-launch exit ends the session and runs the post-check; either failure overrides success. */
+  const finish = async (status, reason, details = {}) => {
+    let ended = true;
+    try { await run(['stop', id]); await run(['archive', id]); } catch { ended = false; }
+    const check = compareSnapshots(before, await snapshot(workspace.cwd));
+    const facts = { sessionId: id, postCheck: check.status, limitation: check.limitation };
+    if (check.status !== 'completed') return result('refused', 'review-post-check-failed', { ...facts, differences: check.differences });
+    if (!ended) return result('refused', 'review-cleanup-failed', facts);
+    return result(status, reason, { ...facts, ...details });
+  };
   try {
     const checkout = (options.inspectCheckout ?? inspectGitCheckout)(repository);
     const trees = (options.inspectWorktrees ?? inspectRegisteredWorktrees)(checkout.repositoryRoot);
@@ -78,22 +89,24 @@ export async function startReview(options) {
     if (resolved.status !== 'ready') return result('refused', resolved.reason, { placement: resolved });
     workspace = resolved.workspace;
     if (workspace.title !== branch || workspace.isolation !== 'worktree') return result('refused', 'workspace-identity-mismatch');
-    const before = await snapshot(workspace.cwd);
+    before = await snapshot(workspace.cwd);
     const args = ['run', '--background', '--json', '--workspace', workspace.workspaceId,
-      '--title', `OSGK isolated review ${change}`, '--provider', 'pi-reviewer', '--model', model];
-    if (thinking !== undefined) args.push('--thinking', thinking);
+      '--title', `OSGK isolated review ${change}`, '--provider', 'pi-reviewer', '--model', model, '--thinking', thinking];
+    deadline = Date.now() + CEILING_SECONDS * 1000;
     let started;
     try { started = JSON.parse(await run([...args, HOLD])); }
     catch { return result('ambiguous', 'start-unproved-no-retry'); }
     id = started.agentId;
     if (typeof id !== 'string' || !id) return result('ambiguous', 'start-identity-unavailable');
-    const began = Date.now();
     try { await run(['wait', id, '--timeout', '30', '--json'], 35_000); }
-    catch { await end(); return result('ambiguous', 'start-wait-failed-no-retry', { sessionId: id }); }
+    catch { return finish('ambiguous', 'start-wait-failed-no-retry'); }
     const observed = JSON.parse(await run(['inspect', id, '--json']));
     if (observed.Id !== id || typeof observed.Cwd !== 'string' ||
         await realpath(observed.Cwd) !== await realpath(workspace.cwd)) {
-      await end(); return result('refused', 'started-session-placement-mismatch', { sessionId: id });
+      return finish('refused', 'started-session-placement-mismatch');
+    }
+    if (observed.Provider !== 'pi-reviewer' || observed.Model !== model || observed.Thinking !== thinking) {
+      return finish('refused', 'observed-pair-mismatch', { observed: { provider: observed.Provider, model: observed.Model, thinking: observed.Thinking } });
     }
     const instructions = `Isolated Stage 1 review for change ${change} at ${branch}@${checkpoint}. You are read-only and advisory.\nWhen finished, reply with your complete result between a line ${OPEN} and a line ${CLOSE}.\n\n`;
     const tail = `${packet.slice(-200)}`;
@@ -103,19 +116,16 @@ export async function startReview(options) {
       await writeFile(path, instructions + packet, { mode: 0o600 });
       await run(['send', id, '--prompt-file', path, '--no-wait']);
     } finally { await rm(directory, { recursive: true, force: true }); }
-    const remaining = Math.max(1, CEILING_SECONDS - Math.ceil((Date.now() - began) / 1000));
-    try { await run(['wait', id, '--timeout', String(remaining), '--json'], (remaining + 5) * 1000); }
-    catch { await end(); return result('ambiguous', 'review-timeout', { sessionId: id }); }
-    const text = extractReviewResult(String(await run(['logs', id, '--filter', 'text'], 60_000)), tail);
-    await end();
-    if (!text) return result('refused', 'review-result-malformed', { sessionId: id });
-    const check = compareSnapshots(before, await snapshot(workspace.cwd));
-    if (check.status !== 'completed') return result('refused', 'review-post-check-failed', { sessionId: id, differences: check.differences });
-    return result('completed', 'review-collected', { sessionId: id, workspaceId: workspace.workspaceId, label: REVIEW_LABEL,
-      requested: { provider: 'pi-reviewer', model, thinking: thinking ?? null }, review: text, limitation: check.limitation });
+    try { const wait = remaining(); await run(['wait', id, '--timeout', String(wait), '--json'], wait * 1000); }
+    catch { return finish('ambiguous', 'review-timeout'); }
+    if (Date.now() >= deadline) return finish('ambiguous', 'review-timeout');
+    const text = extractReviewResult(String(await run(['logs', id, '--filter', 'text'], remaining() * 1000)), tail);
+    if (!text) return finish('refused', 'review-result-malformed');
+    return finish('completed', 'review-collected', { workspaceId: workspace.workspaceId, label: REVIEW_LABEL,
+      requested: { provider: 'pi-reviewer', model, thinking }, observed: { provider: observed.Provider, model: observed.Model, thinking: observed.Thinking },
+      review: text });
   } catch (error) {
-    if (id) await end();
-    return result(id ? 'ambiguous' : 'fallback', 'paseo-operation-failed', { sessionId: id ?? null,
-      diagnostic: error.code ?? 'invalid-or-unavailable-cli-result' });
+    if (id) return finish('ambiguous', 'paseo-operation-failed', { diagnostic: error.code ?? 'invalid-or-unavailable-cli-result' });
+    return result('fallback', 'paseo-operation-failed', { sessionId: null, diagnostic: error.code ?? 'invalid-or-unavailable-cli-result' });
   }
 }

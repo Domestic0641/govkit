@@ -690,3 +690,24 @@ local-review refusal reasons; the 4.3.5 search had used other wording. The
 reason is removed to match option B, with no change of meaning. A
 case-insensitive search for `probe` across the kit standards and `osgk-*`
 skills finds no other reviewer-probe reference.
+
+## Change Review remediation — F1, F2, F3, F5, F6 (Execute)
+
+Stage 1 (local `pi-reviewer`, `openai-codex/gpt-6-astra` low) completed. Paseo
+inspect independently reported the same provider, model and thinking; the
+session closed and archived, and the post-check found no repository change.
+This was launch 4 of 7 and the first live run of `review.mjs`. Record:
+[`evidence/change-review-stage1-gpt-6-astra.md`](evidence/change-review-stage1-gpt-6-astra.md).
+
+Fixes in `.openspec-kit/lib/session-handoff/review.mjs`:
+
+- **F1:** the bridge must be exactly `~/.pi/agent/npm/node_modules/pi-claude-bridge/src/index.ts` and exist; any other existing file is refused.
+- **F2:** a stop or archive failure refuses with `review-cleanup-failed`.
+- **F3:** thinking is required, and the inspected provider, model and thinking must equal the request before the packet is sent (`observed-pair-mismatch`).
+- **F5:** one ten-minute deadline set at launch bounds both the wait and collection.
+- **F6:** every post-launch exit ends the session and runs the post-check, and a mutation overrides any other result.
+
+Tests now also cover another existing file as the bridge, missing thinking, a
+pair mismatch, cleanup failure, and malformed output or timeout combined with
+mutation. `node --test tests/*.test.mjs`: 308 tests, 306 pass, 0 fail, 2 skipped.
+F4 is held for the owner's decision.
