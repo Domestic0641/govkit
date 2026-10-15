@@ -441,3 +441,10 @@ Owner: "Approve". Both routed to task 4.7.
 ### Return review — HA-P5/HA-P6
 
 Bounded, context-integrated. The skill, the standard and the helper match the two deltas. The title refusal runs before any Paseo command. The receiver-side code (packet, verification, scaffold) is untouched, so the observed receiver behaviour still holds. The full suite and strict validation pass. No new findings; Stage 2 is stable.
+
+### HA-P7..P9 — live review failures and dispatch slowness
+
+- **HA-P7:** in `restore-governance-reminder-after-compaction`, Plan Review's reviewer `8ce25ca1` returned valid findings, but the post-check refused (`refs`, `worktrees`), because this branch (`9a1e798d`) and the canonicalize branch (`01de7511`) committed during the review. The whole-repository scope makes parallel work void every review. Valid.
+- **HA-P8:** in the canonicalize Change Review (old kit `c63748cc`, hand-written packet), Opus 5.5 low read only `design.md` and `tasks.md` and said so. Nothing named where the change files are. Valid as a gap: the identity block should name `openspec/changes/<change>/`.
+- **HA-P9:** both presiding agents spent several turns reading helper source and building requests before dispatch. Valid: there was no single documented command.
+Owner: "I approve". All routed to task 4.8. The canonicalize branch stays as is.

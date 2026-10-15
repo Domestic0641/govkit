@@ -72,7 +72,11 @@ The helper SHALL compose the isolated Stage 1 packet as the full contract, then 
 - **THEN** the result is malformed, no partial result is admitted, and the external-reviewer handoff applies
 
 ### Requirement: A repository post-check guards the local reviewer
-After collection the presiding agent SHALL verify that HEAD, refs including stash, index, working tree including untracked and ignored files, worktree list and shared Git configuration are unchanged from the frozen baseline, apart from paths on a fixed versioned harness-residue allowlist. Any change SHALL make the result inadmissible and be reported, and the external-reviewer route SHALL apply.
+After collection the presiding agent SHALL verify that the reviewed worktree's HEAD, its own branch ref, index, working tree including untracked and ignored files, its own worktree entry and shared Git configuration are unchanged from the frozen baseline, apart from paths on a fixed versioned harness-residue allowlist. Other branches, other worktrees and the shared stash SHALL NOT be compared, because parallel sessions change them; that is a stated limitation alongside the read-only tool profile. Any compared change SHALL make the result inadmissible and be reported, and the external-reviewer route SHALL apply.
+
+#### Scenario: Parallel work elsewhere during a review
+- **WHEN** another session commits on another branch or worktree while the reviewer runs
+- **THEN** the post-check still completes and the result is admitted
 
 #### Scenario: Local reviewer changes the repository
 - **WHEN** the post-collection check finds any difference outside the harness-residue allowlist
@@ -326,6 +330,13 @@ The packet for an isolated Stage 1 SHALL be the Stage 1 contract, the helper-bui
 #### Scenario: Complete delivery reaches Change Review
 - **WHEN** a complete or effectively new delivery reaches Change Review
 - **THEN** preflight routes Stage 1 to one isolated reviewer with the contract and review identity, and the reviewer reads the delivery from the named checkpoint
+
+### Requirement: Review and launch start from one derived command
+The documented entry for a local review or a lifecycle launch SHALL be one helper command run from the change's worktree. The helper SHALL derive the repository, branch, change and checkpoint (HEAD) itself; the caller supplies only the review kind or entry, the model and reasoning, the approval for a launch, the baseline for Change Review, and owner feedback. The review identity SHALL also name the change files as `openspec/changes/<change>/` at the checkpoint.
+
+#### Scenario: Presiding agent dispatches a review
+- **WHEN** Plan Review or Change Review dispatches the local reviewer
+- **THEN** it runs the documented command without reading the helper source or writing a request file
 
 ## REMOVED Requirements
 

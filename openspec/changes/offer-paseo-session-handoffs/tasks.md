@@ -97,6 +97,11 @@ Execution rules for every task:
   - Verification: test that a foreign `--title` is refused before any Paseo command; `node --test tests/*.test.mjs`; read the skill and standard against the `governed-work` delta.
   - Expected result: the receiver path is unchanged; the source path ends with a report and no rename is possible or needed.
 
+- [ ] 4.8 Scoped post-check and one derived command.
+  - Deliverable: `snapshot.mjs` compares only the reviewed worktree, its branch ref and its worktree entry (plus shared config); `reviewIdentity` adds the change-files line; `session-handoff.mjs start` takes `--kind plan|change` or `--entry <skill>` with `--model`, `--thinking`, `--baseline`, `--feedback-file`, `--approval-source`, `--owner-words`, `--handoff` flags and derives repository, branch, change and checkpoint from the cwd; `harness-workspaces.md`, `review-and-response.md` and the Plan/Change Review skills give that exact command.
+  - Verification: tests that another branch's commit and another worktree during a review keep the post-check completed while an own-branch move is refused; the CLI derives fields from a fixture worktree; `node --test tests/*.test.mjs`.
+  - Expected result: parallel work no longer voids reviews, and presiding agents dispatch with one command.
+
 ## 5. Remove the Pi adapter
 
 - [x] 5.1 Remove the adapter code and the protocol file, per `design.md` › *No Pi protocol file*. The parent is checked when 5.1.1–5.1.5 are checked and its closure check passes.

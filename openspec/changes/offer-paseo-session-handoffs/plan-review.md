@@ -217,3 +217,7 @@ Bounded, context-integrated. The `governed-work` requirement now references the 
 ## HA-P5/HA-P6 return
 
 Bounded, context-integrated. Two ADDED `governed-work` requirements. `change-initiation`'s whole-response scenarios still apply when no session launched; the new requirement limits them to that case, without contradiction. Task 4.7 covers both. Verdict: **Stable**.
+
+## HA-P7..P9 return
+
+Bounded, context-integrated. MODIFIED *A repository post-check guards the local reviewer* narrows the comparison to the reviewed worktree, with the limitation stated; the read-only tool profile remains the primary containment. ADDED *Review and launch start from one derived command*. Task 4.8. No other requirement is affected. Verdict: **Stable**.
