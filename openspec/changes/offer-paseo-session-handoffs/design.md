@@ -136,7 +136,10 @@ Pi session ID and file, read by the helper from `PASEO_AGENT_ID` and
 `OSGK_PI_ACTION_CONTEXT`), because the confirmed meaning and the discovery
 behind it exist only there. A copied summary lost that discovery in Human
 Acceptance launch 6. The owner chose the reference over a new handoff
-contract; rigorous handoff packets belong to the later CLI roadmap. Owner
+contract; rigorous handoff packets belong to the later CLI roadmap. After a
+successful launch the source ends with a short launch report, not the
+copyable continuation, and provisioning always titles the workspace with its
+branch (HA-P5, HA-P6). Owner
 feedback may follow verbatim. The helper composes the packet from request
 fields and refuses free caller text.
 

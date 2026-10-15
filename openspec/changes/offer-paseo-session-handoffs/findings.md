@@ -430,3 +430,25 @@ The owner asked whether Initiate's research and discovery before approval is los
 ### Return review — HA-P4 (Initiate source session)
 
 Bounded and context-integrated. The Initiate packet carries only the reference. A non-Initiate entry reads no source. The fallback packet carries the same reference. The guidance and the delta match. The full suite and strict validation pass. No new findings; Stage 2 is stable.
+
+### HA-P5, HA-P6 — Initiate re-observation (session 01a13d84 → 2abd06fe)
+
+The owner launched Initiate for `restore-governance-reminder-after-compaction` from session `01a13d84` at `a6f5cda0`. Receiver: the minimal packet with the source reference arrived; `2abd06fe` planned, committed `0242eb76` and entered Plan Review.
+- **HA-P5:** after `launched`, the source still returned the whole `# Governed Change Initiate Continuation` with a meaning summary, because the Initiate skill still required it. Valid.
+- **HA-P6:** the source passed a custom `--title` to provisioning, so the launch refused with `workspace-identity-mismatch`; it then renamed the workspace in Paseo. Valid.
+Owner: "Approve". Both routed to task 4.7.
+
+### Return review — HA-P5/HA-P6
+
+Bounded, context-integrated. The skill, the standard and the helper match the two deltas. The title refusal runs before any Paseo command. The receiver-side code (packet, verification, scaffold) is untouched, so the observed receiver behaviour still holds. The full suite and strict validation pass. No new findings; Stage 2 is stable.
+
+### HA-P7..P9 — live review failures and dispatch slowness
+
+- **HA-P7:** in `restore-governance-reminder-after-compaction`, Plan Review's reviewer `8ce25ca1` returned valid findings, but the post-check refused (`refs`, `worktrees`), because this branch (`9a1e798d`) and the canonicalize branch (`01de7511`) committed during the review. The whole-repository scope makes parallel work void every review. Valid.
+- **HA-P8:** in the canonicalize Change Review (old kit `c63748cc`, hand-written packet), Opus 5.5 low read only `design.md` and `tasks.md` and said so. Nothing named where the change files are. Valid as a gap: the identity block should name `openspec/changes/<change>/`.
+- **HA-P9:** both presiding agents spent several turns reading helper source and building requests before dispatch. Valid: there was no single documented command.
+Owner: "I approve". All routed to task 4.8. The canonicalize branch stays as is.
+
+### Return review — HA-P7..P9
+
+Bounded, context-integrated. The narrowed post-check matches the MODIFIED requirement and states its limitation; the read-only tool profile is unchanged. The derived command overrides any caller identity, so a presiding agent cannot misname the target. Full suite and strict validation pass. No new findings; Stage 2 is stable.

@@ -210,7 +210,16 @@ keeps the review's fresh-session instruction.
    recommend one available pair with a short task-based reason and list other
    options; a recommendation applies only if selected. Isolated Stage 1 instead
    follows [Review and response](review-and-response.md#freeze-a-contained-packet).
-4. The helper composes the packet from request fields; it refuses free caller
+4. Launch with one command from the change's worktree; the helper derives
+   repository, branch, change and checkpoint:
+
+   ```sh
+   node .openspec-kit/bin/session-handoff.mjs start --entry <osgk-skill> \
+     --model <model> --thinking <level> --approval-source <source> \
+     --owner-words <words> --handoff <handoff> [--feedback-file <f>]
+   ```
+
+   The helper composes the packet from these fields; it refuses free caller
    text. The packet only routes the session: this approval header, then
    `Invoke the <entry> skill (.agents/skills/<entry>/SKILL.md) for target <name>.`
    It restates no scope, files, tasks, procedure or plan content; the
@@ -232,8 +241,11 @@ keeps the review's fresh-session instruction.
    inspects canonical cwd, then sends the packet through a private temporary
    file outside the repository and removes it. It passes no `--cwd`,
    `--new-workspace` or remote host. Detach a lifecycle session when inspection
-   shows a parent, so it can outlive its launcher. Report the session identity
-   and retain the copyable continuation even after success.
+   shows a parent, so it can outlive its launcher. After success the source
+   session ends with a short launch report (session, workspace, status) and
+   returns no copyable continuation; the continuation is only for no launch.
+   Never rename a workspace to pass the identity check; provisioning always
+   titles it with the branch.
 6. On timeout, ambiguous start, cwd or packet-identity mismatch, or failed send,
    return the complete manual packet and observed identity/reason. Do not retry
    the launch or send after a mismatch/timeout. The receiver independently

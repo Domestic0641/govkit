@@ -213,3 +213,11 @@ Bounded, context-integrated return check of the HA-P1..P3 Change Update (`7445f3
 ## HA-P4 return — Initiate source-session reference
 
 Bounded, context-integrated. The `governed-work` requirement now references the source session instead of carrying meaning. `change-initiation`'s External Governed Work Packet rule covers the manual whole-response continuation, which is unchanged; in a launch, the packet is read from the referenced session, which holds it. Same host and Linux only, so the file is readable by the receiver. No other requirement is affected. Verdict: **Stable**.
+
+## HA-P5/HA-P6 return
+
+Bounded, context-integrated. Two ADDED `governed-work` requirements. `change-initiation`'s whole-response scenarios still apply when no session launched; the new requirement limits them to that case, without contradiction. Task 4.7 covers both. Verdict: **Stable**.
+
+## HA-P7..P9 return
+
+Bounded, context-integrated. MODIFIED *A repository post-check guards the local reviewer* narrows the comparison to the reviewed worktree, with the limitation stated; the read-only tool profile remains the primary containment. ADDED *Review and launch start from one derived command*. Task 4.8. No other requirement is affected. Verdict: **Stable**.
