@@ -50,3 +50,25 @@
 - **PR-2:** accepted as a task clarification under the same meaning. Routed
   through the same Change Update: `tasks.md` 2.1(a) and 2.1(b).
 - Minimum sufficiency is unchanged: no work was added or removed.
+
+## Round 2 — Preflight, Stage 1 and Stage 2
+
+- **Baseline:** `c4e2eedc`, clean, same branch and worktree.
+- **Practice archive** (`--target-ref main`): `passed`.
+- **Coverage:** bounded (one requirement body and two task clauses).
+  **Rigor:** Verification, in the presiding context.
+- **Stage 1:** the requirement body is 474 characters and keeps every
+  normative duty; the five accepted scenarios are unchanged; tasks 2.1(a) and
+  (b) match the fixture behavior. No new findings.
+- **Stage 2:** no items need disposition. **Result: stable.**
+
+### Acceptance preview
+
+- **Automated Evidence 1–3:** tasks 2.1(a)–(d) and 2.2 produce them in the
+  existing suite.
+- **Automated Evidence 4:** task 2.3 (full suite, strict validation,
+  `git diff --check`).
+- **Human Acceptance 1:** the owner reviews `evidence.md` after Change Review;
+  not inferred.
+- **Limitations:** no Windows host run; case-only path differences out of
+  scope; must merge after `offer-paseo-session-handoffs`.
