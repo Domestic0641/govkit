@@ -593,3 +593,103 @@ Checkpoint action: substantive recheck relies on `f98d6041`; preserve it. One
 terminal `execute:` successor contains only findings/evidence and links the
 stable disposition to that delivery. No tasks, plan, implementation, acceptance,
 roadmap or publication mutation occurs in this review-record batch.
+
+## Review Finding 3 — HA1 rejects the approved roadmap placement status
+
+Source: owner-requested diagnosis of HA1's failed live session, not another
+isolated reviewer. HA1 Paseo session `5ecfa8fa-a75c-4581-8c9c-0f8e70187bf5`,
+Pi session `01a140fd-87f7-70e1-af1e-cf3e4690cabe`, source file
+`/home/ubuntu/.pi/agent/sessions/--home-ubuntu-.paseo-worktrees-2zzjpg1o-automate-roadmap-workflow-transitions--/2026-10-15T19-15-19-672Z_01a140fd-87f7-70e1-af1e-cf3e4690cabe.jsonl`.
+Inspected the exact approved work packet, Governance submission, failure and
+terminal response. Model GPT-6.1-sol / low, current agent idle. Submission used
+bare `cli-agent-actions` and compatible Roadmap Develop entry; this is not a
+wrong target/branch or missing owner task problem. No roadmap mutation occurred.
+
+### Verified cause
+
+`targets.mjs` D2 returns placement status `roadmap-isolated-workspace`.
+`working-confirmation-result.schema.json` enumerates only
+`deferred-improvement-topology`, `change-initiate-creation`, `unknown-default`,
+`matched` and `mismatch`. `command.mjs` builds that placement into its result and
+calls `validateWorkingResult`; contracts.mjs rejects the unlisted enum value as
+`judgment-schema-invalid`. This occurs before a successful determination is
+served. The Pi wrapper additionally labels its failed native result as
+`verification-unavailable`; that generic diagnostic is not evidence that the
+root cause is append/storage or that tooling must be reinstalled.
+
+Pure reproduction: `node --input-type=module` imported the existing classifier,
+working-state/result validators and schema. A synthetic, non-authoritative
+roadmap result with the real classifier output failed `validateWorkingResult`
+with the same code. Changing only the synthetic placement status to the existing
+`matched` enum validated. Adding only `roadmap-isolated-workspace` to an
+in-memory clone of the schema validated the unchanged roadmap result, while an
+arbitrary status stayed rejected. No repository file, native session history,
+frame or live confirmation was changed by this diagnostic.
+
+The D2 focused regression checks classifier output only; it never passes that
+result through the public result schema/native transport. The fast suite omits
+`tests/agent-action-runtime.test.mjs`, which is in the integration tier. That
+existing suite's three-target compatible-entry case would exercise roadmap
+establishment; the recorded focused projection pass does not establish that
+larger claim. This is a delivered integration defect, not an external outage.
+
+### Stage 2 impact and recovery recommendation
+
+Blocking now; response **local correction**, pending exact correction scope
+approval. The intended result and value are already approved in D2; do not
+change them, weaken schema validation, bypass verification or restart on main.
+The missing strict-schema allowance and contract-aware regression are the
+smallest complete correction. New implementation path requiring approval:
+`.openspec-kit/config/agent-actions/schemas/working-confirmation-result.schema.json`.
+Existing test destination: `tests/agent-action-runtime.test.mjs`. Any design/
+evidence wording reconciliation must remain meaning-preserving under Execute's
+correction boundary; no new requirement or acceptance waiver is proposed.
+
+Recommended ordered recovery:
+
+1. Obtain approval for that bounded implementation correction and its Execute
+   → bounded Change Review route. Preserve failed HA1 evidence and the stable
+   reviewed checkpoints. HA1 is blocked/inconclusive, never passed.
+2. Add exactly the approved status to the strict placement enum. Extend the
+   regression through result validation and compatible roadmap establishment;
+   retain change/improvement validation and arbitrary-status refusal.
+3. Run the cheap contract check first, then the focused native three-target/
+   roadmap cases and the complete affected native runtime suite, plus normal
+   scoped validation. Never disable the wrapper or loosen general validation.
+4. Checkpoint and recheck the correction in the originating Change Review.
+   Source-level stable-delivery claims are reopened only for this roadmap
+   establishment defect; unaffected proof stays reusable.
+5. Only after review and explicit live-recovery authorization, rerun HA1 with
+   the same approved normalization task on the corrected reviewed kit. Prefer
+   a fresh correctly placed Pi/Paseo session so stale module/schema caches are
+   not assumed to reload. The work-session launch still needs an owner-selected
+   model/reasoning or explicit permission to reuse the previous choice. Use
+   session-handoff only; never send directly to the idle agent or erase its
+   failure/history. Reestablish under the original still-valid roadmap task
+   authority; no duplicate target/mode approval is needed solely due to recovery.
+6. Preserve the original failed observation as superseded only by bounded proof
+   of the corrected version and a separately observed live result; never count
+   the synthetic diagnostic as HA1 acceptance. Real strategy confirmation,
+   review and publication approval remain unchanged. Stop if the same failure
+   recurs after its targeted correction; do not consume retries blindly.
+
+HA2 is independently owner-operated and is not modified by this diagnosis.
+Do not overwrite its active sandbox or manufacture missing lifecycle records.
+Its current copied kit still contains this schema defect; any later scenario
+requiring automatic Roadmap Develop entry may encounter it. After an approved
+fix, qualify fresh or explicitly reconciled sandbox kit versions for affected
+observations, preserving earlier sessions and valid unaffected evidence. Do
+not silently change the subject underneath an active acceptance run.
+
+Combined correction assessment: this is one newly exposed integration defect
+after the initial two-finding correction batch, not permission for unlimited
+review/remediation cycles. No further code, package, configuration, roadmap,
+session launch, live confirmation or native sandbox effect is performed now.
+
+Same-context rewrite: compared cause and recovery passages with schema, command,
+validator, test inventory and exact failed session. Lead with the enum mismatch,
+separate root error from native diagnostic, preserve no-retry/no-bypass conditions
+and distinguish implementation approval from live recovery/model selection.
+Every target reconciled; no unresolved diagnosis or protected-meaning change.
+Preserve owner-relied-on `e4dd7ec3`; one `execute:` record-only successor records
+this finding and evidence. Do not edit the strict schema during diagnosis.

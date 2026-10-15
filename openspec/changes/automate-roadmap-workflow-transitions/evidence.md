@@ -562,3 +562,22 @@ Keep the missing records, clean checkpoint and native-history limitation
 explicit. HA1 task text is retained verbatim from the owner's offered/selected
 task so the launch does not expand authority. All writing targets reconciled.
 Preserve the owner-relied-on `64b08795` with this exact evidence successor.
+
+## HA1 failure diagnosis — strict result-schema mismatch
+
+Owner clarified the request: diagnose HA1 while HA2 is working. Read-only session
+inspection and a pure synthetic classifier/result-schema reproduction identify
+a concrete defect: D2 emits `roadmap-isolated-workspace`, absent from the strict
+placement enum. The same result is rejected by the current schema, accepted by
+an in-memory copy adding only that value, and arbitrary statuses stay rejected.
+No schema file, code, global tooling, session history or live run was altered.
+Full sources, reproduction, impact and ordered recovery are Review Finding 3
+in `findings.md`.
+
+HA1 has not passed; no roadmap edits or publication happened. Its failed run is
+preserved. Parent acceptance/completion remains blocked pending a qualified
+correction, review and separately authorized live recovery. Native HA2 work is
+left untouched; copied-kit versions must be requalified before later affected
+roadmap-entry observations. Earlier code tests are not retroactively a pass for
+this missing integration boundary. Ledger completion is historical delivery,
+not a resolution of the newly exposed defect.
