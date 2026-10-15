@@ -278,6 +278,15 @@ Never start or message a Paseo session with direct `paseo run` or `paseo send`
 to get around the helper. When neither launch kind fits, return the prompt for
 the owner to start.
 
+**Owner-requested exception.** When the owner explicitly asks for a new Paseo
+session that neither launch kind supports (for example, to continue work in a
+fresh session or to use a different model for the next phase), the agent may
+run `paseo run` itself. First show the exact command: working directory,
+provider/model, thinking level and full prompt. Run it only after the owner
+explicitly approves that command; the approval covers that one command only.
+`paseo send` to an existing session remains prohibited, and the exception
+never replaces a launch the helper supports.
+
 The helper exposes `start`, `wait`, `collect`, `end` and `detach`, with `manual`
 and `paseo` implementations. `manual` returns the complete packet without
 Paseo effects. On Paseo only `start` exists: a review start waits, collects and
