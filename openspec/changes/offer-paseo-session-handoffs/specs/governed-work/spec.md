@@ -41,15 +41,15 @@ Lifecycle launches SHALL use the Paseo `pi` provider unless the owner names anot
 - **THEN** the helper starts one detached session in the exact workspace on the `pi` provider with that pair, sends the packet from a file, records the approval and requested pair in the packet, and returns the session identity
 
 ### Requirement: OSGK never chooses the model or reasoning level
-OSGK SHALL NOT choose, default or substitute a model or reasoning level; when it asks, it SHALL recommend one pair with a short reason, which applies only if the owner selects it. Without an owner-named pair a lifecycle launch SHALL use the provider's configured default. A local isolated reviewer's pair SHALL come from the `governed-review` rules, never the provider default.
+OSGK SHALL NOT choose, default, inherit or substitute a model or reasoning level. Before every lifecycle or work launch the source session SHALL ask the owner for the pair, recommending one with a short reason that applies only if the owner selects it; an earlier choice applies only when the owner says to reuse it. The helper SHALL refuse a lifecycle or work launch without both a model and a reasoning level before any Paseo command runs. Automatic model selection is deferred to a later phase. A local isolated reviewer's pair SHALL come from the `governed-review` rules, never the provider default.
 
 #### Scenario: Agent recommends a pair
 - **WHEN** the agent asks the owner for a model and reasoning level
 - **THEN** it recommends one pair with a short reason and lists other options, and dispatches only the pair the owner selects
 
-#### Scenario: Lifecycle launch without a named pair
-- **WHEN** the owner approves a lifecycle launch without naming a model or reasoning level
-- **THEN** the session starts on the provider's configured default and the packet records the requested pair as unspecified
+#### Scenario: Launch without a named pair
+- **WHEN** a lifecycle or work launch is requested without both a model and a reasoning level
+- **THEN** the helper returns `refused` with `model-choice-required`, runs no Paseo command, and the source session asks the owner
 
 ### Requirement: The recorded approval is owner direction for one handoff only
 The approval source, the requested provider, model and reasoning, and the handoff identity SHALL be recorded in the sent packet. The recorded approval SHALL be authentic owner direction for that one handoff: its stated target, authorized entry and any quoted owner direction, exactly as a continuation pasted by the owner would be. It SHALL authorize nothing beyond that handoff and SHALL NOT be reused for another session or handoff.

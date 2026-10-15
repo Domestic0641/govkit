@@ -118,6 +118,7 @@ test('Paseo lifecycle sequence sends a large packet by private file and detaches
         },
       };
       const result = await sessionHandoff('start', options);
+      if (!named) { assert.equal(result.status, 'refused'); assert.equal(result.reason, 'model-choice-required'); assert.equal(calls.length, 0); continue; }
       assert.equal(result.status, 'launched');
       assert.deepEqual(calls.map(args => args[0]), ['project', 'workspace', 'run', 'wait', 'inspect', 'send', 'agent']);
       assert.equal(calls[2][calls[2].indexOf('--provider') + 1], 'pi');
@@ -129,7 +130,6 @@ test('Paseo lifecycle sequence sends a large packet by private file and detaches
       assert(sentText.startsWith('Launch approval:') && sentText.endsWith(packet));
       assert(sentText.includes('\n\nInvoke the osgk-change-execute skill (.agents/skills/osgk-change-execute/SKILL.md) for target x.\n\n## Owner feedback\n\n'));
       await assert.rejects((await import('node:fs/promises')).access(sentPath));
-      if (!named) assert(sentText.includes('unspecified / unspecified'));
     }
   } finally { await rm(root, { recursive: true, force: true }); }
 });
@@ -156,7 +156,7 @@ test('Paseo mismatch, timeout and failed send never retry a start', async () => 
       const result = await sessionHandoff('start', {
         implementation: 'paseo', feedback: packet, platform: 'linux', env: {}, repository,
         change: 'x', branch: 'change/x', checkpoint: 'abc', entry: 'osgk-change-execute',
-        approval: { source: 'explicit', ownerWords: 'start', handoff: 'execute' },
+        approval: { source: 'explicit', ownerWords: 'start', handoff: 'execute' }, model: 'm', thinking: 'low',
         launcher: { executable: '/stub/paseo' }, inspectCheckout: () => ({ repositoryRoot: repository }),
         inspectWorktrees: () => [{ cwd: workspace, branch: 'change/x', checkpoint: failure === 'checkpoint' ? 'other' : 'abc' }],
         run: async args => {
@@ -427,10 +427,11 @@ test('a work session carries the owner-approved task verbatim and starts nothing
   assert.deepEqual(parts.slice(1, 3), ['## Owner-approved task', task]);
   assert.equal(parts[3], '## Source session'); assert.equal(parts.length, 5);
   const base = { implementation: 'paseo', platform: 'linux', env: {}, change: 'x', branch: 'change/x', checkpoint: 'abc',
-    approval, work: true, readSource: () => null, launcher: { executable: '/stub/paseo' } };
+    approval, work: true, model: 'm', thinking: 'low', readSource: () => null, launcher: { executable: '/stub/paseo' } };
   for (const [extra, reason] of [[{ task: '' }, 'work-task-required-without-entry'],
     [{ task, entry: 'osgk-change-execute' }, 'work-task-required-without-entry'],
-    [{ task, approval: { source: 's' } }, 'handoff-authority-or-identity-missing']]) {
+    [{ task, approval: { source: 's' } }, 'handoff-authority-or-identity-missing'],
+    [{ task, model: undefined }, 'model-choice-required'], [{ task, thinking: undefined }, 'model-choice-required']]) {
     let calls = 0;
     const result = await sessionHandoff('start', { ...base, ...extra, run: () => { calls++; } });
     assert.equal(result.reason, reason); assert.equal(calls, 0);

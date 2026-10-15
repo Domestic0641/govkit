@@ -117,6 +117,11 @@ Execution rules for every task:
   - Verification: both copies identical; `node --test tests/*.test.mjs`.
   - Expected result: every session knows the helper exists.
 
+- [x] 4.12 Always ask for the model (HA-P12).
+  - Deliverable: lifecycle and work launches without both `--model` and `--thinking` are refused with `model-choice-required` before any Paseo command; the launch standard requires asking every time and drops the provider-default fallback.
+  - Verification: `node --test tests/session-handoff.test.mjs`, full suite, strict validation.
+  - Expected result: no launch silently uses the provider default.
+
 ## 5. Remove the Pi adapter
 
 - [x] 5.1 Remove the adapter code and the protocol file, per `design.md` › *No Pi protocol file*. The parent is checked when 5.1.1–5.1.5 are checked and its closure check passes.
