@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { spawnSync } from 'node:child_process';
-import { cp, mkdtemp, mkdir, readdir, rm } from 'node:fs/promises';
+import { cp, mkdtemp, mkdir, readdir, rm, lstat } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { isAbsolute, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -46,13 +46,30 @@ async function files(root, prefix = '') {
   return found;
 }
 
-export async function rehearse(repo, change, targetRef) {
+export async function rehearse(repo, change, targetRef, roadmapFile = null) {
   let temp;
   try {
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(change)) throw new Error('Expected an active change identity.');
     const runtime = resolveRuntime({ root: repo });
     if (!runtime) throw new Error('A project-selected shared runtime is required.');
     checked(repo, ['rev-parse', '--verify', `${targetRef}^{commit}`]);
+    let roadmapMode;
+    if (roadmapFile !== null) {
+      if (typeof roadmapFile !== 'string' || !/^roadmaps\/[a-z0-9]+(?:-[a-z0-9]+)*\/roadmap\.md$/.test(roadmapFile)) {
+        throw new Error('Expected one repository-relative roadmaps/<collection>/roadmap.md file.');
+      }
+      const parts = roadmapFile.split('/');
+      for (let i = 1; i <= parts.length; i++) {
+        const entry = await lstat(join(repo, ...parts.slice(0, i)));
+        if (entry.isSymbolicLink() || (i < parts.length ? !entry.isDirectory() : !entry.isFile())) {
+          throw new Error('The selected roadmap file and its parents must be regular, non-symlink entries.');
+        }
+      }
+      const tracked = checked(repo, ['ls-tree', 'HEAD', '--', roadmapFile]);
+      const match = /^(100644|100755) blob [a-f0-9]+\t/.exec(tracked);
+      if (!match) throw new Error('The selected roadmap must be a tracked regular file at HEAD.');
+      roadmapMode = match[1];
+    }
     temp = await mkdtemp(join(tmpdir(), 'osgk-archive-rehearsal-'));
     const copy = join(temp, 'copy');
     const openspec = join(copy, 'openspec');
@@ -99,6 +116,10 @@ export async function rehearse(repo, change, targetRef) {
     for (const path of [...trackedSpecs.filter(path => !remaining.has(path)), ...retiring]) {
       checked(repo, ['update-index', '--force-remove', '--', path], env);
     }
+    if (roadmapFile !== null) {
+      const hash = checked(repo, ['hash-object', '-w', `--path=${roadmapFile}`, join(repo, roadmapFile)], env);
+      checked(repo, ['update-index', '--cacheinfo', `${roadmapMode},${hash},${roadmapFile}`], env);
+    }
     const tree = checked(repo, ['write-tree'], env);
     const commit = checked(repo, ['commit-tree', tree, '-p', 'HEAD', '-m', 'Temporary archive rehearsal'], env);
     return checkTree(repo, commit, targetRef, env);
@@ -109,9 +130,13 @@ export async function rehearse(repo, change, targetRef) {
   }
 }
 
-const help = `Usage: node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change <id> --target-ref <T> [--json]
+const help = `Usage: node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change <id> --target-ref <T> [--roadmap-file roadmaps/<collection>/roadmap.md] [--json]
 Rehearse the pinned archive in a temporary copy; validate the specs strictly, then check
 spec whitespace and merging with T.
+--roadmap-file includes only that prepared working file in the temporary merge tree.
+It must be a tracked regular roadmap file, without symlink parents. The option
+neither authorizes its edit nor includes other dirty files. Without it, only the
+existing HEAD/spec archive tree is rehearsed.
 The real repository is unchanged; temporary files are removed. No result file is written.
 Statuses: passed, archive-blocked, archive-warning, specs-invalid, whitespace-failed,
 merge-conflict, setup-failed.
@@ -121,15 +146,19 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   const args = process.argv.slice(2);
   if (args.includes('--help')) process.stdout.write(help);
   else {
-    let change, targetRef, json = false, invalid = false;
+    let change, targetRef, roadmapFile = null, json = false, invalid = false;
     for (let i = 0; i < args.length; i++) {
       if (args[i] === '--change') change = args[++i];
       else if (args[i] === '--target-ref') targetRef = args[++i];
+      else if (args[i] === '--roadmap-file') {
+        if (roadmapFile !== null || !args[i + 1] || args[i + 1].startsWith('--')) invalid = true;
+        else roadmapFile = args[++i];
+      }
       else if (args[i] === '--json') json = true;
       else invalid = true;
     }
     const output = invalid || !change || !targetRef ? result('setup-failed', [], help)
-      : await rehearse(process.cwd(), change, targetRef);
+      : await rehearse(process.cwd(), change, targetRef, roadmapFile);
     process.stdout.write(json || output.status !== 'passed' ? `${JSON.stringify(output, null, 2)}\n` : 'Archive rehearsal passed.\n');
     process.exitCode = output.status === 'passed' ? 0 : 1;
   }

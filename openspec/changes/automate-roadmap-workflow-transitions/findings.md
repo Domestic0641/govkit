@@ -184,3 +184,64 @@ Checkpoint action: substantive review now relies on `5e64410e`; preserve it.
 Create one terminal `update:` record successor containing only `findings.md`
 and `evidence.md`. The owner receives that exact stable-plan record; no push,
 acceptance or completed-delivery review is implied.
+
+## Change Review — first completed delivery Preflight
+
+Entry: automatic from completed Execute, including approved B1 correction.
+The source mutation checkpoint is provisionally `0b3c7a63`; its full delivery
+scope and proof packet is in `evidence.md`. Whole-target comparison base is
+`e30b28413c2b9134df74878343ba59deab50d2c1`; inherited predecessor work is not
+this change's delivery. All prior relied-on plan/partial-delivery checkpoints
+remain ancestors. No branch, workspace or lineage movement occurred.
+
+Admission: fresh exact OpenSpec 1.14.1 compatibility/Doctor/Status checks and
+actual-session verification passed. Apply reports 8/8 complete, state all_done.
+Proposal/design/four nested delta paths/tasks remain consistent. The worktree
+was clean and the named branch/checkpoint matched. Review consumes the whole
+27-file target diff plus its exact evidence dependencies, not just this latest
+helper correction. No unrelated dirt or inseparable overlap is present.
+
+Coverage: **new**, the first completed-delivery review; Plan Review is not a
+prior delivery review. Scope is known: D1–D5 skills/standards/template, placement
+projection, rehearsal helper, focused tests and change-local records/setup.
+Risk is incorrect lifecycle placement, completion status ownership or conflict
+handling; code checks cannot prove agent obedience or owner approval handling.
+Complexity includes interactions between T-based edit preparation, isolated
+rehearsal and deferred strategy continuation. Uncertainty is live behavior,
+reserved to the two acceptance obligations. Local implementation changes are
+reversible; actual archive/publication remains guarded. Existing automated
+claims are scoped, and B1's prior deficient rehearsal claim is superseded by
+new selected-file proof. The smallest credible alternative retains these
+safeguards rather than deleting required behavior or introducing generic
+workspace/dirty-tree machinery.
+
+Selected Stage 1: **isolated read-only**, under automatic first-delivery rules.
+No substantive Stage 1 or Stage 2 delivery assessment has run. Upstream Verify
+has been loaded for composition in that review; no verification verdict is
+inferred from the Apply ledger. Acceptance remains pending.
+
+Reviewer choice: controlling design has no explicit reviewer configuration.
+Current execution/continuation directions select no reviewer. Earlier Plan
+Review's interactive model choice is for different work and is not inherited.
+Installed Pi inventory includes `claude-bridge/claude-opus-5-5`,
+`claude-bridge/claude-sonnet-5-5` and `openai-codex/gpt-6.1-sol`, all supporting
+thinking. Recommend local Opus 5.5 / medium for cross-document lifecycle
+interactions; offer Sonnet 5.5 / medium, GPT-6.1-sol / medium, or external review.
+No reviewer session, paid call, remote publication or model dispatch occurred.
+The selected local profile/pair must be validated before actual dispatch.
+Configured read-only tools and repository post-check are not an OS sandbox and
+cannot detect every external write/push; this limitation must accompany local
+review selection.
+
+Checkpoint choice: only Preflight has used the provisional Execute checkpoint;
+no substantive review, external handoff, publication or dependent artifact relies
+on that identity. Parent and tree are known and all new dirt is these two exact
+review records. Amend the safe unrelied-on `execute:` commit with these records;
+preserve all relied-on ancestors. The resulting checkpoint is the frozen
+handoff for the owner's reviewer selection, after which its identity is retained.
+
+Same-context rewrite: compared the preflight result, recommendation and owner
+question with the actual admission/choice rules. Lead with 8/8 delivered and the
+remaining reviewer choice; distinguish tests from review/acceptance, preserve
+local containment limits, and keep the options concrete. All response/record
+targets reconciled; no unresolved meaning change.

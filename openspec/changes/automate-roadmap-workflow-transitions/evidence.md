@@ -216,3 +216,126 @@ acceptance, archive or publication occurred in this Update/Review run.
 
 The owner-approved scope correction does not itself establish the new helper's
 behavior. Human Acceptance 1/2 and independent Change Review remain pending.
+
+## Task 2.3 — prepared roadmap rehearsal input
+
+Implemented stable design D3's B1 correction in the existing rehearsal helper,
+its existing fixture suite and Change Complete step 5. Optional `--roadmap-file`
+and the fourth `rehearse` argument admit one tracked regular
+`roadmaps/<collection>/roadmap.md`; missing/untracked/outside/multiple/symlink
+inputs fail closed. The selected file is hashed with repository attributes into
+the existing quarantined index/object store. No other dirt is overlaid. The
+completion invocation selects it only for an actual prepared status edit and
+omits it on no-op/no-write and restored-file fallback paths.
+
+Automated Evidence 2, B1 mechanical claim: `node --test
+tests/openspec-archive-rehearsal.test.mjs` — 9 passed, zero failed. The new
+function/CLI conflict case passes without the option and reports only the
+roadmap conflict with it. A success case ignores unrelated conflicting staged
+and working-tree edits. Invalid input is refused. Snapshots preserve real refs,
+index, object entries, OpenSpec files and roadmap/unrelated working bytes.
+Linux symlink file/parent refusal was exercised; Windows privileges are not
+assumed, and no Windows execution is claimed. Existing six archive/spec checks
+remain passing. This is not live completion or owner acceptance.
+
+The first suite run timed out at 120 seconds after one passing case during high
+host load; process inspection found no remaining test process. An isolated new
+conflict case passed, then the full unchanged suite passed in about 10 seconds
+with a sufficient bounded command timeout. No test behavior was weakened and
+no completion command was run in the source repository.
+
+Minimum sufficiency: one optional parameter/CLI flag, narrow path checks and an
+overlay into existing quarantine; three cases reuse the existing fixture.
+Rejected generic dirty-tree overlay and early completion commits remain absent.
+
+Same-context rewrite: compared helper help and Change Complete step 5 with
+reviewed D3 for completing agents. The help explains the selected-file-only
+and no-authority limits; the skill puts selection/omission at invocation and
+fallback. Retained exact names, failure handling and upstream ownership. No
+unresolved meaning change. `node --check` and `git diff --check` passed.
+B1's implementation gap is resolved by this evidence; final delivery validation
+and independent review remain task 4.1 and the review workflow.
+
+## Task 4.1 — final validation
+
+Automated Evidence 2: supported within the tested conditions. Final contract
+search found 58 hits, individually dispositioned in
+`evidence/contract-search.md`; no unresolved contradiction. B1 now has the
+selected-file/conflict/exclusion/refusal evidence recorded under task 2.3.
+`node --test tests/openspec-archive-rehearsal.test.mjs`: 9 passed.
+`./osgk-test`: 64 passed. Documentation-target review: 2 passed. Strict
+OpenSpec 1.14.1 change validation passed. Practice archive passed against pinned
+published default `2aea82e934c31f2596abed65ebf1dead15e566cb`; paths `[]`, detail
+`null`. Default advanced during execution, so this pinned repeat supersedes
+rehearsal of the earlier comparison ref. It changes no plan or delivery scope.
+Focused local Markdown destination inspection checked 157 links across revised
+Markdown, zero missing. `git diff --check` passed. Full target diff contains no
+`roadmaps/**` changes, accepted-spec changes or generated upstream skill edits.
+
+Automated Evidence 1 is preserved: the D2 implementation/test is unchanged from
+its passing focused projection check; the final fast suite passes. No native
+Windows, live roadmap/completion workflow or owner acceptance is claimed.
+Human Acceptance 1/2 and independent Change Review remain pending. Setup-script
+proof is preserved because the script and scenario construction are unchanged;
+owner live tests must create fresh sandboxes from the final kit, not reuse the
+older copied kit. No execution of those scenarios occurred here.
+
+Delivered file list (whole target, excluding inherited predecessor work):
+
+- `.agents/skills/osgk-change-complete/SKILL.md`
+- `.agents/skills/osgk-change-initiate/SKILL.md`
+- `.agents/skills/osgk-roadmap-develop/SKILL.md`
+- `.openspec-kit/bin/openspec-archive-rehearsal.mjs`
+- `.openspec-kit/docs/governed-git-lineage.md`
+- `.openspec-kit/docs/openspec-integration.md`
+- `.openspec-kit/lib/agent-action-runtime/targets.mjs`
+- `.openspec-kit/standards/harness-workspaces.md`
+- `.openspec-kit/standards/operations-and-handoffs.md`
+- `.openspec-kit/standards/roadmaps.md`
+- `.openspec-kit/standards/workflow-rules.md`
+- `.openspec-kit/templates/roadmap.md`
+- `tests/agent-action-runtime.test.mjs`
+- `tests/openspec-archive-rehearsal.test.mjs`
+- This change's proposal/design/tasks, four reviewed delta specs, plan-review,
+  findings/evidence, evidence/contract-search and `ha2-setup.sh`.
+
+Same-context rewrite reconciliation: all material writing targets have their
+execution-owned reconciliation above. For final evidence/search and the handoff,
+compared the actual text with reviewed proof obligations: separate source
+inspection, deterministic tests, fixture preparation and pending live acceptance;
+name exact commands and limits rather than claim general success. No material
+writing target is omitted; no unresolved meaning change was applied.
+
+## Execute → Change Review scope packet
+
+Owner requested “exeute.” after stable corrected Plan Review, then “continue.”;
+these authorize finishing tasks 2.3/4.1 and the automatic review handoff.
+Immutable run base: `fefe5156f13f022da625ae3b9b4b969f1aba1ae8`; earlier partial
+delivery `e68c0e26` and corrected plan `5e64410e` remain preserved. Whole-change
+lineage starts at `e30b28413c2b9134df74878343ba59deab50d2c1`; inherited
+`report-execute-ledger-progress` work is excluded from this delivery's claims.
+This continuation changes helper/test/skill plus task/evidence/search records
+only. All eight tracked tasks are complete on the refreshed Apply ledger.
+
+Direct effects: selected prepared file participates in quarantined merge proof;
+no-option behavior and real archive ownership stay unchanged. B1's former
+standalone-rehearsal sufficiency claim is superseded by focused proof. Preserve
+unaffected placement, vocabulary and setup evidence. Real dependencies are the
+reviewed helper/runtime, exact plan/deltas and named kit surfaces; separate
+worktree changes do not enter this checkpoint. No roadmap, Windows, acceptance,
+archive, deployment or source-repository publication effect was performed.
+
+Remaining uncertainty is live agent behavior under Human Acceptance 1/2 and
+independent delivery review, not an incomplete ledger task. Do not infer either
+acceptance or stable reviewed delivery from task completion. Create one new
+`execute:` successor (prior checkpoints are relied upon), then immediately enter
+Change Review Preflight. That workflow chooses coverage and Stage 1.
+
+## Change Review Preflight handoff
+
+Automatic first-delivery Preflight passed; full target scope is new and requires
+isolated Stage 1. `findings.md` records the factors and unchanged acceptance
+limits. No eligible reviewer selection exists for this review, so dispatch is
+pending the owner’s local model/reasoning or external choice. Delivery ledger:
+8/8 complete; remaining tasks none; blocked implementation tasks none. No safe
+review dispatch can proceed without that selection. No acceptance is inferred.

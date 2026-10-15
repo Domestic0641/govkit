@@ -190,7 +190,10 @@ with these exact values:
 
    Before the real archive, run the practice archive:
    `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change <name> --target-ref <T> --json`
-   Use the qualified integration target **T**. The helper copies only the
+   When a Status edit was prepared, append
+   `--roadmap-file roadmaps/<collection>/roadmap.md` to include that file in the
+   quarantined merge tree. Omit it for standalone, no-write or already-Done
+   cases. Use the qualified integration target **T**. The helper copies only the
    selected change with the other OpenSpec inputs, runs the same pinned archive,
    validates the rehearsed specs with `validate --specs --strict`, checks them
    with `git diff --check` against `HEAD`, and checks the rehearsed tree with
@@ -198,7 +201,8 @@ with these exact values:
    index and Git objects stay outside the repository and are removed afterward.
    Record the exact result in the active `evidence.md`. Proceed only on `passed`.
    If `merge-conflict` names only the roadmap file carrying the prepared status
-   edit, restore that file's branch version and rerun the practice archive.
+   edit, restore that file's branch version and rerun the practice archive
+   without `--roadmap-file`.
    Record the conflict as material Roadmap Develop input for step 8. This
    fallback does not restart Execute or Review; only a passing rerun permits
    archive. All other results follow the rules below.
