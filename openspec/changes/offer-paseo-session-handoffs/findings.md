@@ -402,3 +402,15 @@ Each remediation matches its disposition. The test inventory, archive rehearsal
 against `origin/main`, strict validation and `git diff --check` pass, and
 `origin/main` is integrated. Stage 2 is stable; delivery is ready for Human
 Acceptance.
+
+## Human Acceptance feedback — minimal packets (owner, after launches 6 and 7)
+
+The owner observed that launch packets restated scope, files, tasks and procedure (Initiate about 3.4 KB; Execute about 2 KB) and that the first Stage 1 packet's checklist displaced the contract. Direction: "Make the corrections. be sure to correct change review similarly"; checks 1, 3 and 4 are "not a pass yet".
+
+| ID | Disposition | Route |
+| --- | --- | --- |
+| HA-P1 a lifecycle packet restates the plan | Valid plan gap; packet = header + routing line | Change Update → task 4.6 |
+| HA-P2 Initiate needs the conversation-only meaning | Packet adds the confirmed meaning verbatim only | Change Update → task 4.6 |
+| HA-P3 the review packet carries presiding text | Packet = contract + helper-built identity + owner feedback | Change Update → task 4.6 |
+
+Checks 1, 3 and 4 must be re-observed with minimal packets. All 7 approved launches are used, so re-observation needs new owner launch approval.

@@ -120,9 +120,23 @@ for every operation.
 Every isolated Stage 1 packet begins with the shared Stage 1 contract, read at
 dispatch from `review-and-response.md` (*Stage 1 — inspect and challenge* to the
 next level-2 heading). `review.mjs` inserts it for the local route; the external
-packet carries the same text. Presiding-agent additions follow under a
-*Supplemental instructions* heading and cannot narrow or replace it. The result
-must contain findings and a *Limitations* section inside the result markers.
+packet carries the same text. After it comes a review identity block the
+helper builds from structured fields, then owner feedback to assess, verbatim
+under *Feedback to assess*, when there is some. Nothing else is added: no
+presiding-agent focus, claim map, summary or return format (owner direction
+after Human Acceptance: the first Stage 1 packet's own checklist displaced the
+contract). The result must contain findings and a *Limitations* section inside
+the result markers.
+
+A lifecycle launch packet only routes the session: the approval header, then
+`Invoke <skill> for target <name>.` The receiving Governance and skill take
+scope, tasks and procedure from the repository, so a restated plan cannot
+conflict with them. Change Initiate adds the owner-confirmed planning meaning
+verbatim, because it is not yet in the repository; owner feedback may follow
+verbatim. The helper composes the packet from request fields and refuses free
+caller text. Transferring the source session or pointing to its log was
+rejected: neither separates the approved meaning from the rest of the
+conversation.
 
 Every result carries `implementation`, `status` (`launched`, `completed`,
 `fallback`, `refused` or `ambiguous`), `reason`, and, for any non-success

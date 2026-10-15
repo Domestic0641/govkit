@@ -60,12 +60,12 @@ Every isolated Stage 1 packet, local or external, SHALL begin with the complete 
 - **WHEN** the helper cannot read the Stage 1 contract section
 - **THEN** no session starts and the external-reviewer handoff applies
 
-### Requirement: Supplemental instructions never replace the Stage 1 contract
-The presiding agent MAY add supplemental instructions or ask the reviewer to assess supplied feedback. These SHALL follow the contract under a supplemental label and SHALL NOT narrow, override or replace it. The reviewer SHALL return material findings and limitations; a result without a limitations section is malformed.
+### Requirement: The isolated review packet is the contract and the review identity
+The helper SHALL compose the isolated Stage 1 packet as the full contract, then a review identity block built from structured fields (review kind, change, branch, checkpoint and, for Change Review, baseline), then any owner feedback to assess, verbatim. It SHALL add no presiding-agent instructions, focus lists, claim maps, summaries or return formats. A result without a limitations section is malformed.
 
 #### Scenario: Presiding agent adds instructions
-- **WHEN** the presiding agent supplies a focus list, return format or feedback to assess
-- **THEN** the packet carries the full contract first and the additions after it, labeled supplemental
+- **WHEN** a review request carries free text other than owner feedback to assess
+- **THEN** the helper refuses before any Paseo command and starts nothing
 
 #### Scenario: Reviewer omits limitations
 - **WHEN** the collected result has findings but no limitations section

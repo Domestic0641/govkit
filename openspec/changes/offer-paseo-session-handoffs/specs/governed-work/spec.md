@@ -58,6 +58,20 @@ The approval source, the requested provider, model and reasoning, and the handof
 - **WHEN** a launched session receives a packet carrying the owner's launch approval
 - **THEN** it establishes its working state from the recorded owner approval for that handoff only, without asking the owner again
 
+### Requirement: A launch packet only routes the session
+The helper SHALL compose every lifecycle launch packet from structured fields: the approval header, then one line naming the skill to invoke and the target. The packet SHALL NOT restate scope, files, tasks, procedure or plan content, which the receiving Governance and skill take from the repository. Free caller text SHALL be refused. The manual handoff SHALL carry the same packet.
+
+#### Scenario: Caller supplies extra instructions
+- **WHEN** a lifecycle launch request carries free packet text
+- **THEN** the helper refuses before any Paseo command and launches nothing
+
+### Requirement: Initiate carries only the confirmed planning meaning
+Because Change Initiate works from meaning the owner confirmed in conversation, its packet SHALL add that meaning verbatim under a *Confirmed planning meaning* heading and nothing else. Owner feedback the owner asks the receiver to assess MAY follow verbatim under *Owner feedback*.
+
+#### Scenario: Initiate launch
+- **WHEN** an approved Change Initiate continuation launches
+- **THEN** the packet is the header, the routing line and the confirmed meaning, with no planning instructions
+
 ### Requirement: Launched sessions still qualify placement and admission
 A launched session SHALL still run its own placement verification, Governance establishment and workflow admission; a refusal there SHALL stop that session without retry. When the packet's repository, change, branch, checkpoint or workspace disagrees with the session's actual placement, the approval SHALL NOT apply and the session SHALL ask the owner.
 
