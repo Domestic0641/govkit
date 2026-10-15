@@ -238,10 +238,25 @@ export function registerActionBash(pi: ExtensionAPI) {
         // actual current validation result, not just a loaded policy kernel.
         if (!initialProjections.length && retainedBinding.stateToolCallId) {
           const matches = (message: any) => message?.role === "toolResult" && message.toolCallId === retainedBinding.stateToolCallId;
+          // A compaction may summarize the result; only its single native
+          // record for the same call, never the summary, then qualifies state.
+          const compactedFromRecord = (branch: any[]) => {
+            const compaction = branch.findLastIndex((entry: any) => entry.type === "compaction");
+            if (compaction < 0) return false;
+            const kept = branch.findIndex((entry: any) => entry.id === branch[compaction].firstKeptEntryId);
+            const keptIndex = kept < 0 || kept === compaction ? compaction : kept;
+            const results = branch.map((entry: any, index: number) => ({entry, index})).filter(({entry}) => entry.type === "message" && matches(entry.message));
+            const records = branch.filter((entry: any) => entry.type === "custom" && entry.customType === "osgk.action"
+              && entry.data?.native?.toolCallId === retainedBinding.stateToolCallId);
+            return results.length === 1 && results[0].index < keptIndex && results[0].entry.message.isError !== true
+              && records.length === 1 && JSON.stringify(records[0].data?.result?.state) === JSON.stringify(retainedBinding.state);
+          };
           const outgoing = messages.filter(matches);
-          const visible = ctx.sessionManager.getBranch().filter((entry: any) => entry.type === "message" && matches(entry.message));
-          if (outgoing.length !== 1 || visible.length !== 1 || outgoing[0].isError || visible[0].message.isError
-            || JSON.stringify(outgoing[0].content) !== JSON.stringify(visible[0].message.content)) throw new Error("osgk-context-binding-changed");
+          const branch = ctx.sessionManager.getBranch();
+          const visible = branch.filter((entry: any) => entry.type === "message" && matches(entry.message));
+          if (outgoing.length === 0 ? !compactedFromRecord(branch)
+            : outgoing.length !== 1 || visible.length !== 1 || outgoing[0].isError || visible[0].message.isError
+              || JSON.stringify(outgoing[0].content) !== JSON.stringify(visible[0].message.content)) throw new Error("osgk-context-binding-changed");
         }
       }
       if (!currentDelivery) {

@@ -161,9 +161,11 @@ projection across reopen, zero native guidance-message events/history rows,
 pre-model versus tool origin, explicit validated submission, healthy
 continuation without retrieval, filtering old context without history edits, and
 ordinary clarification answers after interruption, failed append, source drift or
-rejection. Loaded policy and the current validated state result must remain visible
-on continuation; missing, altered, duplicate, errored or compacted-away state
-results block affected work rather than causing another healthy instruction body.
+rejection. Loaded policy must remain visible on continuation. The current
+validated state result must also remain visible or, after a compaction summarized
+it, be qualified by its single native record. All other missing, altered,
+duplicate or errored state results block affected work rather than causing
+another healthy instruction body.
 The synthetic stream exercises two real tools across three requests and captures
 one initial body followed by zero additional bodies. This is a prompt-content
 observation, not a measured token or cost saving. Run these checks when changing delivery or question handling. Reuse

@@ -338,11 +338,15 @@ The custom entries help OSGK maintain *continuity and truthful observations*. Th
 
 ### Current-result availability and uncertainty
 
-After a valid native submission, the actual matching successful tool result must
-remain available in the model context. The adapter keeps its tool-call reference
-and updates it after validation, even if appending the history record is uncertain.
-A missing, altered, duplicate, errored or compacted-away current result stops
-dependent continuation; it does not trigger another healthy automatic packet.
+After a valid native submission, the matching successful tool result normally
+stays in the model context. The adapter keeps its tool-call reference and updates
+it after validation, even if appending the history record is uncertain. When a
+session compaction has summarized that result, the state qualifies only from its
+single matching native `osgk.action` record, and only if the source, session,
+worktree and kernel checks all still pass. The compaction summary text never
+qualifies the state. Any other missing, altered, duplicate or errored current
+result stops dependent continuation; it does not trigger another healthy
+automatic packet.
 
 Validation retires the old pre-model preparation without collecting a replacement.
 Missing-mode Establish refuses before semantic serving and does not retire valid

@@ -1139,14 +1139,81 @@ test('new validated mode, including uncertain recording, must remain visible rat
  }
 });
 
-test('native compaction omitting current state blocks rather than trusting the policy alone',async()=>{
- const h=harness();h.events.get('session_start')({reason:'startup'},h.ctx);
- const state=await h.call('establish',semantic('governed'));assert.ifError(state.error);await beforeTurn(h,'Continue with current scope');
+const count=(h,type)=>h.manager.getBranch().filter(e=>e.customType===type).length;
+const reminderOnly=messages=>messages.filter(m=>String(JSON.stringify(m.content)).includes('Governance context for this response'));
+async function compacted(h,options={}) {
+ h.events.get('session_start')({reason:'startup'},h.ctx);
+ const state=await h.call('establish',semantic('governed'),options);assert.ifError(state.error);
+ if(options.lostResult)h.manager.appendMessage({role:'toolResult',toolCallId:state.id,toolName:'bash',content:[{type:'text',text:'Synthetic errored result'}],isError:true,timestamp:Date.now()});
+ await beforeTurn(h,'Continue with current scope');
  const user=h.manager.getBranch().findLast(e=>e.message?.role==='user');
  h.manager.appendCompaction('Synthetic incomplete summary: original state and scope are omitted.',user.id,3000);
+ return state;
+}
+
+test('native compaction of the current state result keeps one record-qualified reminder',async()=>{
+ const h=harness();const state=await compacted(h);
  const messages=h.manager.buildSessionContext().messages;assert.ok(!messages.some(m=>m.role==='toolResult'&&m.toolCallId===state.id));
- const next=await h.events.get('context')({messages},h.ctx);
- assert.match(next.messages.find(m=>m.customType==='osgk.cgf').content,/osgk-context-projection-unavailable/);
+ const before=['osgk.action','osgk.cgf-delivery','osgk.cgf-failed'].map(type=>count(h,type));
+ for(let i=0;i<2;i++) {
+  const next=(await h.events.get('context')({messages},h.ctx)).messages;
+  assert.equal(next.filter(m=>m.customType==='osgk.cgf').length,0);
+  const reminders=reminderOnly(next);assert.equal(reminders.length,1);
+  assert.match(JSON.stringify(reminders[0].content),/Working mode:\*\* GOVERNED/);
+ }
+ assert.deepEqual(['osgk.action','osgk.cgf-delivery','osgk.cgf-failed'].map(type=>count(h,type)),before);
+});
+
+test('native compaction fails closed unless the single native record and every other check qualify',async()=>{
+ const path=join(fixture,'.openspec-kit/config/agent-actions/governance/continue-frame.yaml');
+ const variants={
+  'no record':{records:0,results:1,errored:false,setup(h,state){const branch=h.manager.getBranch.bind(h.manager);h.manager.getBranch=()=>branch().filter(e=>!(e.customType==='osgk.action'&&e.data?.native?.toolCallId===state.id));}},
+  'one mismatched record':{records:1,results:1,errored:false,setup(h,state){const branch=h.manager.getBranch.bind(h.manager);h.manager.getBranch=()=>branch().map(e=>e.customType==='osgk.action'&&e.data?.native?.toolCallId===state.id?{...e,data:{...e.data,result:{...e.data.result,state:semantic('operate')}}}:e);}},
+  'duplicate records':{records:2,results:1,errored:false,setup(h,state){h.manager.appendCustomEntry('osgk.action',state.record);}},
+  'one errored result':{records:1,results:1,errored:true,options:{lostResult:true}},
+  'result in the kept range':{records:1,results:1,errored:false,setup(h){h.manager.appendCompaction('Synthetic summary keeping everything.',h.manager.getBranch()[0].id,3000);},drop:true},
+  'kernel missing':{records:1,results:1,errored:false,setup(h){h.ctx.getSystemPrompt=()=>'';}},
+  'source changed':{records:1,results:1,errored:false,async setup(){await writeFile(path,(await readFile(path,'utf8'))+'# Synthetic source drift\n');}},
+  'session changed':{records:1,results:1,errored:false,setup(h){h.manager.getSessionId=()=>'different-session';}},
+  'worktree changed':{records:1,results:1,errored:false,async setup(h){const alias=join(tmpdir(),'cgf-alias-'+(++serial));await symlink(fixture,alias,process.platform==='win32'?'junction':'dir');h.ctx.cwd=alias;h.cleanup=()=>rm(alias,{force:true});}},
+  'delivery entry missing':{records:1,results:1,errored:false,setup(h){const branch=h.manager.getBranch.bind(h.manager);h.manager.getBranch=()=>branch().filter(e=>e.customType!=='osgk.cgf-delivery');}},
+ };
+ const original=await readFile(path,'utf8');
+ for(const [name,variant] of Object.entries(variants)) {
+  const h=harness();
+  try {
+   const state=await compacted(h,variant.options);await variant.setup?.(h,state);
+   const branch=h.manager.getBranch();
+   assert.equal(branch.filter(e=>e.customType==='osgk.action'&&e.data?.native?.toolCallId===state.id).length,variant.records,name);
+   const results=branch.filter(e=>e.message?.role==='toolResult'&&e.message.toolCallId===state.id);
+   assert.equal(results.length,variant.results,name);assert.equal(results.every(e=>e.message.isError===true),variant.errored,name);
+   const messages=h.manager.buildSessionContext().messages.filter(m=>!(variant.drop&&m.role==='toolResult'&&m.toolCallId===state.id));
+   assert.ok(!messages.some(m=>m.role==='toolResult'&&m.toolCallId===state.id),name);
+   const next=(await h.events.get('context')({messages},h.ctx)).messages;
+   assert.match(next.find(m=>m.customType==='osgk.cgf')?.content??'',/osgk-context-projection-unavailable/,name);
+   assert.equal(h.manager.getBranch().filter(e=>e.customType==='osgk.cgf-failed').at(-1)?.data.diagnostic,'osgk-context-binding-changed',name);
+  } finally {await writeFile(path,original);await h.cleanup?.();}
+ }
+});
+
+test('uncertain recording after native compaction shows no qualified reminder',async()=>{
+ const h=harness({appendFailure:type=>type==='osgk.action'?'after':false});const state=await compacted(h);
+ assert.notEqual(state.result.details.osgk.historyRecorded,true);
+ assert.equal(h.manager.getBranch().filter(e=>e.customType==='osgk.action'&&e.data?.native?.toolCallId===state.id).length,1);
+ const next=(await h.events.get('context')({messages:h.manager.buildSessionContext().messages},h.ctx)).messages;
+ assert.equal(reminderOnly(next).length,0);
+});
+
+test('owner message after native compaction continues the record-qualified state',async()=>{
+ const h=harness();await compacted(h);
+ const projected=await beforeTurn(h,'Next owner message');
+ assert.ok(projected,'next owner message receives a projection');
+ assert.doesNotMatch(projected.message.content,/Establish Working State/);
+ assert.match(projected.message.content,/## Selected action\n\ngovernance.continue-frame/);
+ assert.match(projected.message.content,/Working mode:\*\* GOVERNED/);
+ const next=(await h.events.get('context')({messages:h.manager.buildSessionContext().messages},h.ctx)).messages;
+ assert.equal(next.filter(m=>m.customType==='osgk.cgf').length,0);
+ assert.equal(reminderOnly(next).length,1);
 });
 
 test('qualified manual recovery clears missing-state failure without reviving an old frame',async()=>{
