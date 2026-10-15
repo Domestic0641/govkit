@@ -56,6 +56,7 @@ export async function startLifecycle(options) {
   if (platform !== 'linux') return result('fallback', 'linux-local-only');
   if (env.PASEO_HOST || options.host) return result('refused', 'remote-or-explicit-host-unsupported');
   if (provider === 'pi-reviewer') return result('refused', 'reviewer-profile-not-for-lifecycle');
+  if (!model || !thinking) return result('refused', 'model-choice-required');
   if (!approval?.source || !approval?.ownerWords || !approval?.handoff || (!work && !entry) || !change || branch !== `change/${change}` || !checkpoint) {
     return result('refused', 'handoff-authority-or-identity-missing');
   }

@@ -205,8 +205,10 @@ keeps the review's fresh-session instruction.
    packet with the exact reason. Never select or create a workspace at launch.
 3. Use provider `pi` for lifecycle work unless the owner names another installed
    provider; never use `pi-reviewer` for lifecycle work. Use only the owner's
-   named model/reasoning. Without a named pair, pass neither option and record
-   `unspecified`, leaving the provider's configured default intact. When asking,
+   named model/reasoning, and ask for it before every lifecycle or work launch;
+   reuse an earlier choice only when the owner says so. The helper refuses a
+   launch without both `--model` and `--thinking` (`model-choice-required`) and
+   never falls back to the provider's configured default. When asking,
    recommend one available pair with a short task-based reason and list other
    options; a recommendation applies only if selected. Isolated Stage 1 instead
    follows [Review and response](review-and-response.md#freeze-a-contained-packet).

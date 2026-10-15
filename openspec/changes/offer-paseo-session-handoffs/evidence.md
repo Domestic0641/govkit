@@ -831,3 +831,7 @@ Owner reported the work launch from a fresh restore-worktree session "worked", u
 ## Preflight branch carries the current kit
 
 Owner approved ("proceed w merge"). Merged `9393694b` into `change/canonicalize-preflight-root-identity` as 59c340fb; clean, no conflicts.
+
+## 4.12 Always ask for the model (HA-P12)
+
+Owner direction: "lets just have it always ask for now and defer automatic model selection to a later phase." Trigger: the report-execute-ledger-progress Initiate launch (source session 01a14048) passed no pair, so plan writer 44814638 started on the Pi default (openai-codex/gpt-6.1-sol low) instead of the expected Opus 5.5 low. The helper now refuses lifecycle and work launches without both model and thinking (`model-choice-required`) before any Paseo command; the launch standard requires asking each time. Full suite: see commit; strict validation passes. Return review: bounded to one refusal line, three test updates and the standard sentence; no new findings.
