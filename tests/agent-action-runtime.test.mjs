@@ -1685,3 +1685,12 @@ test('roadmap placement defers to its isolated lane while change placement still
   status:'deferred-improvement-topology',currentBranch:'main',requiredBranch:null
  });
 });
+
+test('roadmap-isolated-workspace placement passes the strict confirmation result schema', () => {
+ const schema = JSON.parse(fs.readFileSync(new URL('../.openspec-kit/config/agent-actions/schemas/working-confirmation-result.schema.json', import.meta.url)));
+ const placementSchema = schema.properties.placement;
+ const catalog = {schema:'osgk-target-catalog/v1',defaultBranch:'main',candidates:[{kind:'roadmap',identity:'strategy',status:'active'}]};
+ const placement = classifyPlacement({kind:'roadmap',identity:'strategy'},catalog,'change/delivery');
+ assert.doesNotThrow(() => validatePublicSchemaValue(placement, placementSchema));
+ assert.throws(() => validatePublicSchemaValue({...placement,status:'arbitrary'}, placementSchema), /judgment-schema-invalid/);
+});

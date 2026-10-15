@@ -581,3 +581,7 @@ left untouched; copied-kit versions must be requalified before later affected
 roadmap-entry observations. Earlier code tests are not retroactively a pass for
 this missing integration boundary. Ledger completion is historical delivery,
 not a resolution of the newly exposed defect.
+
+## HA1 defect fix — roadmap placement schema value
+
+Owner directed correcting what the HA runs exposed. Added `roadmap-isolated-workspace` to the strict `placement.status` enum in `working-confirmation-result.schema.json` and a regression test validating the classifier's roadmap result through that schema (an arbitrary status is still rejected). Focused tests: 2/2 pass. `./osgk-test`: pass, 0 failures. Temporary `node_modules` symlink used for the run and removed. Change Review recheck pending; HA1 live retry not yet run.
