@@ -452,3 +452,7 @@ Owner: "I approve". All routed to task 4.8. The canonicalize branch stays as is.
 ### Return review — HA-P7..P9
 
 Bounded, context-integrated. The narrowed post-check matches the MODIFIED requirement and states its limitation; the read-only tool profile is unchanged. The derived command overrides any caller identity, so a presiding agent cannot misname the target. Full suite and strict validation pass. No new findings; Stage 2 is stable.
+
+### HA-P10 — the review return names no intake
+
+In `restore-governance-reminder-after-compaction` Change Review, reviewer `01a13fe5` returned a valid result. The presiding session `01a13fdf` began editing tests right away, without assessing or recording the finding in Stage 2. The returned result carried nothing that said what it was. Owner: "maybe there needs to be some instruction to the presiding agent: RECEIVE this as stage 1 review packet for intake into stage 2"; "ok approve that". Valid. Routed to task 4.9.

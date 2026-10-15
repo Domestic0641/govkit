@@ -102,6 +102,11 @@ Execution rules for every task:
   - Verification: tests that another branch's commit and another worktree during a review keep the post-check completed while an own-branch move is refused; the CLI derives fields from a fixture worktree; `node --test tests/*.test.mjs`.
   - Expected result: parallel work no longer voids reviews, and presiding agents dispatch with one command.
 
+- [ ] 4.9 Review result intake line.
+  - Deliverable: `review.mjs` adds a fixed `intake` field to completed results only; `review-and-response.md` (*Freeze a contained packet*) says to record the result and enter Stage 2 before any correction.
+  - Verification: `tests/session-handoff.test.mjs` shows the exact intake on a completed result and none on refused or fallback results; `node --test tests/*.test.mjs`.
+  - Expected result: the return leg names its Stage 2 intake.
+
 ## 5. Remove the Pi adapter
 
 - [x] 5.1 Remove the adapter code and the protocol file, per `design.md` › *No Pi protocol file*. The parent is checked when 5.1.1–5.1.5 are checked and its closure check passes.

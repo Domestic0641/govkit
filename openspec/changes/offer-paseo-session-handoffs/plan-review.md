@@ -221,3 +221,7 @@ Bounded, context-integrated. Two ADDED `governed-work` requirements. `change-ini
 ## HA-P7..P9 return
 
 Bounded, context-integrated. MODIFIED *A repository post-check guards the local reviewer* narrows the comparison to the reviewed worktree, with the limitation stated; the read-only tool profile remains the primary containment. ADDED *Review and launch start from one derived command*. Task 4.8. No other requirement is affected. Verdict: **Stable**.
+
+## HA-P10 return
+
+Bounded, context-integrated. ADDED *A returned review result names its intake*. Task 4.9. The intake line is fixed helper text that points to the existing Stage 2 and restates no rules. Verdict: **Stable**.
