@@ -35,6 +35,7 @@ None.
 - Skills: `.agents/skills/osgk-roadmap-develop/SKILL.md`, `osgk-change-complete/SKILL.md`, `osgk-change-initiate/SKILL.md`.
 - Template: `.openspec-kit/templates/roadmap.md`.
 - Runtime: `.openspec-kit/lib/agent-action-runtime/targets.mjs` `classifyPlacement` and its focused test in `tests/agent-action-runtime.test.mjs`.
+- Practice archive: `.openspec-kit/bin/openspec-archive-rehearsal.mjs` and focused coverage in `tests/openspec-archive-rehearsal.test.mjs`; include only the explicitly selected prepared roadmap file in the quarantined tree.
 - Accepted specifications through the deltas above.
 - No roadmap files under `roadmaps/` are edited by this change. No Windows host actions, no publication beyond the repository's recorded `balanced` policy at completion, and no new helper, registry or workspace manager.
 
@@ -83,6 +84,14 @@ After editing, search `.openspec-kit/`, `.agents/skills/osgk-*`, `openspec/specs
 - statements that Complete makes no roadmap status write, or that roadmap continuation from Complete is manual.
 
 `openspec/specs/` hits are judged against the post-archive result (the deltas). Record each remaining hit with its disposition in `evidence.md`. Run `openspec validate automate-roadmap-workflow-transitions --strict`, the practice archive, focused link checks on edited Markdown and `git diff --check`. Expected: no unresolved contradiction, validation passes.
+
+For D3, extend the existing practice-archive helper as specified in design D3
+and run `node --test tests/openspec-archive-rehearsal.test.mjs`. A focused
+fixture must prove that the selected uncommitted roadmap Status edit affects
+the merge result, reports a roadmap conflict when T changed that entry, and
+leaves unrelated working-tree files excluded. Check the no-option route and
+invalid path refusal, and preserve real refs, index, working files and objects.
+This adds mechanical evidence, not a substitute for either live acceptance.
 
 ### Human Acceptance 1: Live roadmap update from a change workspace (real repository)
 

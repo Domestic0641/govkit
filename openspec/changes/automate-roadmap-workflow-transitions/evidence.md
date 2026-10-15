@@ -182,3 +182,24 @@ instructions for maintainers/owner. Separated observed checks from blocked
 claims, described fixture gates directly, and retained technical evidence labels,
 commands and limitations. No unresolved wording ambiguity; B1 is a substantive
 plan assumption, not a writing defect.
+
+## B1 plan correction — Change Update
+
+Owner approved the bounded helper-input correction and Update → Plan Review.
+Proposal, design and tasks now name the existing rehearsal helper, optional
+single roadmap file input and focused existing-suite/public CLI proof. No code
+was changed by Update. Six prior task completions are preserved; new task 2.3
+and blocked task 4.1 await execution after stable review and applicable authority.
+B1’s source diagnosis remains valid until implementation and proof exist.
+
+Same-context rewrite: compared proposal Impact/Automated Evidence 2, design D3,
+Documentation Plan/risks and tasks 2.3/4.1 with the approved B1 packet for the
+owner and a fresh executor. The design names when selection is supplied and
+omitted, keeps input limits beside the overlay step, and separates mechanical
+proof from acceptance. The task points to that complete realization instead of
+leaving a redesign to execution. Existing D1–D5 meaning and both live acceptance
+requirements are unchanged. All targets reconciled; no unresolved ambiguity.
+
+Checkpoint selection: `e68c0e26` was returned to the owner and is relied upon;
+preserve it. Create one `update:` successor with the three planning files,
+qualified findings receipt and this evidence. No publication is authorized here.

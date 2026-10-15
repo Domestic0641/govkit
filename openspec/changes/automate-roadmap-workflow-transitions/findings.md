@@ -29,8 +29,8 @@ paid service, source-repository publication or acceptance changes are required.
 ### Stage 2 disposition
 
 Recommendation: accept as **blocking now**; response **plan correction**.
-Disposition: **pending owner decision** on the exact expanded implementation
-scope below. Do not represent delivery as complete or start Change Review of
+Disposition: **accepted** under the owner’s “approve.” response to the bounded
+helper correction and Change Update → Plan Review request. Do not represent delivery as complete or start Change Review of
 completed delivery. No further safe ledger work remains; only 4.1 is open.
 
 The smallest credible correction is to extend the existing practice-archive
@@ -73,3 +73,20 @@ failure explanation, alternatives and request with D3 and helper source.
 Replaced abstract proof language with the actual index/roadmap omission,
 separated recommendation from permission, and preserved affected claims,
 limits and the Update → Plan Review route. No changed meaning was applied.
+
+## B1 approved correction packet — Update receipt
+
+Owner source: “approve.” following the request to include the one prepared
+roadmap file and add focused regression coverage, with acceptance requirements
+unchanged. This authorizes the plan correction and return to Plan Review, not
+implementation before that review or inferred acceptance.
+
+Existing planning targets: proposal Impact/Automated Evidence 2; design D3,
+Documentation Plan and risks; tasks new 2.3 and affected 4.1. Preserve all delta
+requirements/scenarios unchanged: the mechanism now supports their already
+approved behavior rather than changing it. `skip_specs` remains unset/false
+because D1–D5 still change accepted behavior. No strategy or Windows effects.
+Incoming Review-owned content is this accepted disposition/packet; provenance
+is the owner’s response in the producing session. Same-context Update includes
+it with the named planning paths and correction evidence. No unrelated dirt or
+ambiguous ownership was found.

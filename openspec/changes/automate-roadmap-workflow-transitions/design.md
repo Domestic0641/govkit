@@ -41,8 +41,36 @@ Inputs: the change's recorded roadmap origin (proposal "Origin" or trace: roadma
 1. If the change is standalone or records no exact item, record a no-op.
 2. Read `roadmaps/<collection>/roadmap.md` **at T** (`git show T:<path>`). Locate the item. If T lacks the collection or item, the heading is ambiguous, or the item does not have exactly one Status list item, write nothing and treat the case as material (D4).
 3. Otherwise write T's version of that file, with only the edit unit replaced, into the completion working tree. The resulting file equals T's except for the edit unit, so it carries no older branch strategy into default and reverts nothing T added.
-4. Run the step 5 practice archive with this edit present. If it reports `merge-conflict` only on that roadmap file, restore the branch's version of the file and rerun the practice archive. Record the case as material (D4) with the conflict as pending input. Do not restart Execute or Review for this reason. Any other rehearsal result is handled by the existing step 5 rules.
+4. Run the step 5 practice archive with this edit present, selecting that file
+   with `--roadmap-file roadmaps/<collection>/roadmap.md`. If it reports `merge-conflict` only on that roadmap file, restore the branch's version of the file and rerun the practice archive. Record the case as material (D4) with the conflict as pending input. Do not restart Execute or Review for this reason. Any other rehearsal result is handled by the existing step 5 rules.
 5. If T's edit unit already says Done for this change, record a no-op.
+
+**Practice-archive input (B1 correction).** Extend the existing
+`.openspec-kit/bin/openspec-archive-rehearsal.mjs`, not a new helper. Its optional
+single `--roadmap-file <repository-relative path>` input selects the prepared
+`roadmaps/<collection>/roadmap.md`; the exported `rehearse` function accepts the
+same optional file after its existing arguments. Without it, preserve existing
+behavior. The completion skill supplies it only when an actual status edit was
+prepared; standalone/no-write/already-Done cases omit it. On the conflict
+fallback, restore the branch file and omit the option for the rerun.
+
+Before copying the selected file into the quarantined index, require the exact
+roadmap path shape, a tracked regular file, repository containment and no
+symlink file or parent. Invalid, missing, multiple or out-of-scope input returns
+`setup-failed`; do not broaden to arbitrary dirty files. Hash the file with its
+repository attributes and tracked mode into the existing quarantined object
+store/index before writing the prospective tree. The real index, refs, objects
+and working files remain untouched. Selection is not permission to edit: the
+completion workflow and historical-roadmap guard still qualify the exact T-based
+Status-only difference. Keep upstream archive/spec validation, whitespace checks
+and non-roadmap conflict stops unchanged.
+
+Reuse `tests/openspec-archive-rehearsal.test.mjs`'s temporary Git fixture and
+snapshot checks. Prove selected edit participation and roadmap conflict,
+unrelated dirty-file exclusion, absent-option compatibility and invalid-input
+refusal. Exercise the public CLI option as well as the exported function. Keep
+all effects local/disposable. A passing standalone rehearsal cannot replace this
+focused evidence.
 
 The Operations historical-roadmap guard compares the prospective T/C tree with T across roadmap-owned paths. It admits exactly one difference: the origin item's Status edit unit replaced by the Done line. Any other roadmap difference still stops under the existing rule. The guard's evidence record names the admitted item.
 
@@ -100,13 +128,15 @@ Durable documents edited during Execute:
 - `.openspec-kit/standards/operations-and-handoffs.md`: "Protect historical roadmap content in change integration" (D3 admitted edit unit); the "Roadmap and improvement handoffs stay manual" sentence clarified as new-session launches only (D4).
 - `.openspec-kit/templates/roadmap.md`: Status line (D5).
 - `.agents/skills/osgk-roadmap-develop/SKILL.md`: "Placement and separate publication" (D1); the "supplies accepted evidence or pending input" sentence now also names automatic entry from Change Complete (D4); Status vocabulary wherever stated (D5).
-- `.agents/skills/osgk-change-complete/SKILL.md`: Required context bullet, approved-scope template, a new D3 preparation step before step 5, procedure steps 2, 7 and 8 (D3, D4).
+- `.agents/skills/osgk-change-complete/SKILL.md`: Required context bullet, approved-scope template, a new D3 preparation step before step 5, procedure steps 2, 7 and 8 (D3, D4). Its rehearsal invocation selects the prepared roadmap file only for the first status-edit rehearsal and omits it after fallback.
+- `.openspec-kit/bin/openspec-archive-rehearsal.mjs` help: document the optional single `--roadmap-file`, its narrow input limits, unchanged no-option route and isolated/no-authority effect. The implementation remains the canonical option owner. Agent readers use Change Complete’s local invocation; no new guide or duplicated procedure. Proof: public CLI regression plus the existing fixture/snapshot suite.
 - `.agents/skills/osgk-change-initiate/SKILL.md`: the "Informational Proposed/Ready/Active snapshots" sentence (D5).
 
 Apply the documentation writing rules and same-context rewrite to each materially revised section. Root `README.md` and `docs/` need no change; neither describes these rules. `roadmaps/**` is out of scope.
 
 ## Risks / Trade-offs
 
+- **Prepared-file rehearsal.** The old helper overlays only specs onto HEAD. The B1 correction explicitly selects one roadmap file before the temporary tree is written; no generic working-tree overlay or early C commit is admitted.
 - **Roadmap bytes in C.** The guard admits one computed edit unit taken from T, so a malformed or ambiguous item, or a rehearsed conflict, falls back to D4 instead of a guessed edit. The edit is in the rehearsed tree, so it cannot cause a conflict first seen after the archive.
 - **Inherited branch work.** See the proposal's dependency. Change Complete for this change must not integrate unaccepted `report-execute-ledger-progress` commits without owner direction.
 - **Same-run Roadmap Develop entry lengthens completion.** It occurs only for material consequences; the ordinary case is one status line.
