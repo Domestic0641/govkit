@@ -1,0 +1,19 @@
+# Findings
+
+## Change Review — round 1
+
+- **Preflight:** automatic entry from Execute at `b31dd9f5`, baseline `d995264f`, coverage `new`, so Stage 1 is isolated. The owner selected the reviewer: "route to opus 5.5 medium for change review".
+- **Dispatch:** `pi-reviewer`, requested and observed `claude-bridge/claude-opus-5-5` / `medium`. Session `699ddf2b-eade-4ea4-8956-f990fb765450`; cleanup `true`; post-check `completed`. Label `paseo-session: contained (pi-reviewer)`. Limitation: the post-check cannot detect pushes, writes outside the reviewed worktree, or changes to other branches, worktrees or the stash.
+
+### RF-1 — Some ADDED-requirement cases had no proof, while evidence said "Limitation: none"
+
+- **Source:** isolated Stage 1.
+- **Stage 2:** accepted. This is an implementation-only proof gap. The correction adds tests for scenarios the approved spec already requires and changes no behavior, plan meaning or authority.
+- **Route:** bounded Execute correction under the existing execution handoff.
+- **Result:** delivered. Worktree and delivery-entry variants added, an uncertain-recording test added, a Continue-selection assertion added, and the `evidence.md` limitation corrected. See `evidence.md` § RF-1 correction.
+
+### Stage 1 limitations noted
+
+- **Repository access:** the reviewer had no diff or shell access and did not rerun the checks. Presiding check: `git diff --stat d995264f..b31dd9f5` shows only the six planned paths.
+- **Execution authority:** not visible to the reviewer. It came from the owner's launch approval: "handoff to execution agent", at `d995264f`.
+- **Merged dependency:** the inherited `offer-paseo-session-handoffs` merge is out of scope here; Change Complete reconciles it.

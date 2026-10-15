@@ -1175,6 +1175,8 @@ test('native compaction fails closed unless the single native record and every o
   'kernel missing':{records:1,results:1,errored:false,setup(h){h.ctx.getSystemPrompt=()=>'';}},
   'source changed':{records:1,results:1,errored:false,async setup(){await writeFile(path,(await readFile(path,'utf8'))+'# Synthetic source drift\n');}},
   'session changed':{records:1,results:1,errored:false,setup(h){h.manager.getSessionId=()=>'different-session';}},
+  'worktree changed':{records:1,results:1,errored:false,async setup(h){const alias=join(tmpdir(),'cgf-alias-'+(++serial));await symlink(fixture,alias,process.platform==='win32'?'junction':'dir');h.ctx.cwd=alias;h.cleanup=()=>rm(alias,{force:true});}},
+  'delivery entry missing':{records:1,results:1,errored:false,setup(h){const branch=h.manager.getBranch.bind(h.manager);h.manager.getBranch=()=>branch().filter(e=>e.customType!=='osgk.cgf-delivery');}},
  };
  const original=await readFile(path,'utf8');
  for(const [name,variant] of Object.entries(variants)) {
@@ -1190,8 +1192,16 @@ test('native compaction fails closed unless the single native record and every o
    const next=(await h.events.get('context')({messages},h.ctx)).messages;
    assert.match(next.find(m=>m.customType==='osgk.cgf')?.content??'',/osgk-context-projection-unavailable/,name);
    assert.equal(h.manager.getBranch().filter(e=>e.customType==='osgk.cgf-failed').at(-1)?.data.diagnostic,'osgk-context-binding-changed',name);
-  } finally {await writeFile(path,original);}
+  } finally {await writeFile(path,original);await h.cleanup?.();}
  }
+});
+
+test('uncertain recording after native compaction shows no qualified reminder',async()=>{
+ const h=harness({appendFailure:type=>type==='osgk.action'?'after':false});const state=await compacted(h);
+ assert.notEqual(state.result.details.osgk.historyRecorded,true);
+ assert.equal(h.manager.getBranch().filter(e=>e.customType==='osgk.action'&&e.data?.native?.toolCallId===state.id).length,1);
+ const next=(await h.events.get('context')({messages:h.manager.buildSessionContext().messages},h.ctx)).messages;
+ assert.equal(reminderOnly(next).length,0);
 });
 
 test('owner message after native compaction continues the record-qualified state',async()=>{
@@ -1199,6 +1209,7 @@ test('owner message after native compaction continues the record-qualified state
  const projected=await beforeTurn(h,'Next owner message');
  assert.ok(projected,'next owner message receives a projection');
  assert.doesNotMatch(projected.message.content,/Establish Working State/);
+ assert.match(projected.message.content,/## Selected action\n\ngovernance.continue-frame/);
  assert.match(projected.message.content,/Working mode:\*\* GOVERNED/);
  const next=(await h.events.get('context')({messages:h.manager.buildSessionContext().messages},h.ctx)).messages;
  assert.equal(next.filter(m=>m.customType==='osgk.cgf').length,0);
