@@ -39,6 +39,18 @@ guessing.
   - The agent re-established the state three times and reported that the
     working state "isn't persisting". One re-establish attempt also recorded an
     `osgk-context-binding-changed` delivery failure.
+- **Second observed session.** Later on 2026-10-15, Pi session `01a14136` ran
+  an OPERATE release from the same canonical checkout on `main`.
+  - At 20:27:54 UTC the agent established OPERATE under kit source identity
+    `48c3bd56`.
+  - At 20:27:59 an external pull, not run by the session, fast-forwarded
+    `main`. It changed two runtime files (`targets.mjs` and a result schema),
+    so the source identity became `32fe0340`.
+  - At 20:28:02 the session recorded `osgk-context-binding-changed`. At 20:28:04
+    a retrieve reported "not established". At 20:28:09 the agent re-established
+    OPERATE, and the same failure was recorded immediately.
+  - The agent stopped before an irreversible release because the working state
+    appeared broken.
 - **Code.**
   - `.openspec-kit/lib/agent-action-runtime/working-session.mjs` clears the
     saved determination when a recorded entry's `sourceIdentity` differs from
@@ -46,14 +58,22 @@ guessing.
   - `.openspec-kit/config/agent-actions/governance/command.mjs` uses that flag
     only to refuse a stale submission (`working-source-context-changed`).
   - No agent-facing output says the source changed.
+  - In `.openspec-kit/pi/package/extensions/index.ts`, a validated
+    re-establish clears the current delivery but updates only
+    `retainedBinding.state` and `stateToolCallId` (lines 475 and 489). It keeps
+    the old `retainedBinding.sourceIdentity`. Every later model request compares
+    that identity with the current source (line 234) and throws
+    `osgk-context-binding-changed`. Within the turn where the source changes,
+    the prepared delivery's identity check (line 210) can also fail.
 - **Specification.** The `agent-action-runtime` requirement "Semantic
   submission remains bound to applicable model-visible Governance source"
   requires fresh confirmation after a source change. The reset is intended. No
   requirement says the agent must be told why.
 - **Limitations.**
-  - The evidence is one session.
-  - The `osgk-context-binding-changed` failure was not diagnosed. It may have a
-    different cause.
+  - The evidence is two sessions on one day in one checkout.
+  - The `osgk-context-binding-changed` diagnosis comes from reading the code.
+    It has not been reproduced. The recorded entry doesn't show which check
+    (line 210 or 234) caused the first failure.
   - Raw session content is not included.
 
 ## Exploration, ideas, and options
@@ -63,6 +83,14 @@ guessing.
   change, say so: for example, "Working state was cleared because the kit
   source changed (A → B); reconfirm from the owner's existing authority." The
   safeguard is unchanged.
+- **Rebind after a validated re-establish (recommended, added).** When the
+  agent re-establishes under the new source, the retained binding should
+  adopt the new source identity. If rebinding is not possible, return one plain
+  "kit source changed; send a new message to continue" result instead of
+  repeated `binding-changed` failures. Reporting the reason alone would still
+  leave the session failing after a correct re-establish.
+- **Skip the binding check after a re-establish.** Rejected. It weakens the
+  source binding.
 - **Carry the state across source changes.** Rejected. It weakens the specified
   rule that a decision must not be silently rebased onto new instructions.
 - **Documentation only.** Rejected. Agents would still see a misleading
@@ -71,15 +99,18 @@ guessing.
 ## Recommendation and likely value
 
 Add a distinct, plainly worded reason to the Governance retrieve output, and to
-its recorded route, for a reset caused by a source change. Add a test that
-reproduces a source change between two owner messages.
+its recorded route, for a reset caused by a source change. Make a validated
+re-establish rebind to the new source identity, or report plainly that a new
+message is needed. Add tests that change the source between two owner messages
+and within a turn followed by a re-establish.
 
-**Value:** fewer confused re-confirmations, no false "persistence" defect
+**Value:** sessions that recover after a source change, fewer confused re-confirmations, no false "persistence" defect
 reports, and faster recovery during long sessions in active repositories.
 
 **Operator note:** a session run from a checkout whose `main` is being updated
-will reset each time `main` moves. Working from a dedicated worktree avoids
-this. That note may belong in operator guidance, but it isn't a separate fix.
+will reset each time `main` moves, including pulls or merges made by other
+agents or scripts. Run long or irreversible work from a checkout that nothing
+else updates. That note may belong in operator guidance, but it isn't a separate fix.
 
 ## Related proposals and roadmap fit
 
@@ -97,5 +128,6 @@ this. That note may belong in operator guidance, but it isn't a separate fix.
 
 ## Boundaries and limitations
 
-- Doesn't change the source-binding safeguard or when a reset occurs.
+- Doesn't change the source-binding safeguard or when a reset occurs; state is
+  still discarded when the kit source changes.
 - Grants no roadmap, change, implementation or publication authority.
