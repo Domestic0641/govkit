@@ -30,10 +30,10 @@ detailed plan, prerequisites, evidence and acceptance.
 ## Supported environment
 
 Pi remains the sole harness targeted for new OSGK runtime behavior, actions and
-session evaluation; Pi through the owner's existing Paseo environment is the initial
-route. Pin and qualify actual integration versions and host conditions before
-claiming support. Keep action and authority contracts independent of the host
-behind a small integration boundary. Standalone Pi, Codex parity and every
+session evaluation; Pi through the owner's existing Paseo environment is the
+initial route. Pin and qualify actual integration versions and host conditions
+before claiming support. Keep action and authority contracts independent of the
+host behind a small integration boundary. Standalone Pi, Codex parity and every
 operating-system/launch combination are not standing proof obligations.
 
 Retain necessary platform safeguards. Codex maintenance does not establish Pi
@@ -72,7 +72,7 @@ A proposed change to this rule returns to the owner.
 - **Why next:** Recent sessions show substantial instruction acquisition and repeated preparation. Initiate offers a useful boundary before project writes, using the accepted runtime. This is a supported first choice, not a measured claim that it offers the largest savings.
 - **Dependencies:** Accepted Item 1; the qualified supported host route; current Initiate and OpenSpec contracts. Coordinate actual overlapping sources with the separate specification migration. The whole OpenSpec upgrade is not a blanket prerequisite. This item delivers the [evaluation capability](#evaluation-capability--native-session-reader-and-behaviour-evidence) itself.
 - **Boundaries:** Use existing accepted requirements, shared standards and procedures with precise source references. Share fact collection and delivery, while Initiate retains its admission judgments. Replace the existing work rather than add another qualification gate. No second governance library, specification copy, state database or universal qualification engine.
-- **Delivery substance:** First deliver the [evaluation capability](#evaluation-capability--native-session-reader-and-behaviour-evidence) and use it to record the current Initiate baseline. Then reconcile the affected behavioral contract, draft understandable instructions, then mechanize suitable observations. Include meaningful behavioral scenarios, a reusable evaluation procedure with change-specific inputs, native-session analysis where sufficient, and a readable view of the actual changed instructions. The [entry/resume and preparation drafts](architecture-brief.md#concrete-change-initiate-example) are the starting realization; they are proposed examples, not accepted replacement instructions.
+- **Delivery substance:** First deliver the [evaluation capability](#evaluation-capability--native-session-reader-and-behaviour-evidence) and use it to record the current Initiate baseline. Then reconcile the affected behavioral contract, draft understandable instructions and mechanize suitable observations. Include meaningful behavioral scenarios, a reusable evaluation procedure with change-specific inputs, native-session analysis where sufficient, and a readable view of the actual changed instructions. The [entry/resume and preparation drafts](architecture-brief.md#concrete-change-initiate-example) are the starting realization; they are proposed examples, not accepted replacement instructions.
 - **Effect limit:** Preparation does not provision, scaffold, write planning artifacts, checkpoint, publish, select reviewers or implement. It recognizes prior exact approval and routes to the existing mutation admission rather than requesting it again. New targets do not require nonexistent-change Status/Apply evidence. Existing targets use supported artifact discovery. Native session-record effects must be reported separately from project effects.
 - **Primary real-use proof:** An authentic request, including a realistic mid-workflow reply, reaches the correct next step and a sufficient proposal with less reconstruction. Test partial approval, changed/revoked authority, incomplete planning, complete-plan routing, missing/conflicting evidence and required fresh checks. Inspect actual decisions, effects and written material; a successful call or shorter packet is insufficient if the same reading and qualification recur afterward. Compare the baseline and post-change sessions with the reader.
 - **Next usable state:** Owners can use and maintain the accepted operation, and subsequent changes can reuse its evaluation method without designing another test platform. The actual benefit and limits determine what deserves expansion.
