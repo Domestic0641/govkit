@@ -150,7 +150,7 @@ test('release binding needs one coherent bundled source, not a package recommend
   assert.throws(()=>validatePiReleaseBinding(candidateRoot,{candidateTag:'v2.0.0',sourceCommit:candidateCommit}),/pi-predecessor-required/u);
 });
 
-test('bundled staged asset binds exact entry, implementation, protocol and guard bytes', async () => {
+test('bundled staged asset binds exact entry, implementation and guard bytes', async () => {
   const manifest=await currentReleaseManifest(candidateRoot,{tag:'v2.0.0',sourceCommit:candidateCommit});
   const before=JSON.stringify(manifest);
   assert.equal(await validateBundledPiAsset(manifest,candidateRoot),manifest);
@@ -168,14 +168,14 @@ test('bundled staged asset binds exact entry, implementation, protocol and guard
   await assert.rejects(()=>validateBundledPiAsset(mismatch,candidateRoot),/release-source-entry-invalid/u);
 });
 
-test('bundled source rejects missing entry and mismatched protocol before release construction', () => {
+test('bundled source rejects missing entry and mismatched entry before release construction', () => {
  const root=mkdtempSync(join(tmpdir(),'osgk-binding-contract-'));
  const git=args=>execFileSync('git',['-C',root,...args],{encoding:'utf8'}).trim();
  const write=(path,value)=>{mkdirSync(dirname(join(root,path)),{recursive:true});writeFileSync(join(root,path),value);};
  const commit=()=>{git(['add','.']);git(['-c','user.name=T','-c','user.email=t@e','commit','-q','-m','fixture']);return git(['rev-parse','HEAD']);};
  try {
   git(['init','-q']);
-  for(const path of ['package.json','.pi/extensions/osgk.ts','.openspec-kit/config/pi-isolated-review-protocol.json','.openspec-kit/pi/package/extensions/index.ts','.openspec-kit/lib/pi-bundled-source.mjs', '.openspec-kit/lib/pi-version.mjs'])write(path,readFileSync(path));
+  for(const path of ['package.json','.pi/extensions/osgk.ts','.openspec-kit/pi/package/extensions/index.ts','.openspec-kit/lib/pi-bundled-source.mjs', '.openspec-kit/lib/pi-version.mjs'])write(path,readFileSync(path));
   const predecessorCommit=commit();git(['tag','v1.0.0']);
   const opts={predecessorTag:'v1.0.0',predecessorCommit,candidateTag:'v2.0.0'};
   assert.equal(validatePiReleaseBinding(root,{...opts,sourceCommit:predecessorCommit}).changed,false);
@@ -183,8 +183,7 @@ test('bundled source rejects missing entry and mismatched protocol before releas
   write(helper,helperBytes.replace("'0.84.4'","'0.85.1'"));
   assert.throws(()=>validatePiReleaseBinding(root,{...opts,sourceCommit:commit()}),/pi-release-binding-mismatch/u);
   write(helper,helperBytes);
-  const protocol=JSON.parse(readFileSync(join(root,'.openspec-kit/config/pi-isolated-review-protocol.json')));
-  protocol.extension.entry='other.ts';write('.openspec-kit/config/pi-isolated-review-protocol.json',JSON.stringify(protocol));
+  write('.pi/extensions/osgk.ts', 'export { default } from "other.ts";\n');
   assert.throws(()=>validatePiReleaseBinding(root,{...opts,sourceCommit:commit()}),/pi-release-binding-mismatch/u);
   git(['rm','.pi/extensions/osgk.ts']);
   assert.throws(()=>validatePiReleaseBinding(root,{...opts,sourceCommit:commit()}),/pi-release-binding-mismatch/u);
@@ -204,7 +203,7 @@ const tarUsable = (() => { try { execFileSync('tar', ['--version'], { stdio: 'ig
 test('release bundle preserves same-source Pi bytes without independent package pins', { skip: tarUsable ? false : 'no usable tar on this host; the undeclared prerequisite is tracked by make-windows-launcher-diagnostics-accurate' }, async () => {
   const output = join(tmpdir(), `osgk-recommendation-build-${process.pid}.tar.gz`);
   const secondOutput = `${output}.second.tar.gz`;
-  const protocolPath = '.openspec-kit/config/pi-isolated-review-protocol.json';
+  const sourcePath = '.openspec-kit/pi/package/extensions/index.ts';
   const readFlags = process.platform === 'win32' && execFileSync('tar', ['--version'], { encoding: 'utf8' }).includes('GNU tar') ? ['--force-local'] : [];
   const predecessorCommit = execFileSync('git', ['rev-parse', 'v1.12.0^{commit}'], { encoding: 'utf8' }).trim();
   try {
@@ -224,12 +223,11 @@ test('release bundle preserves same-source Pi bytes without independent package 
       entries++;
     }
     assert.ok(entries > 0);
-    const protocolBytes = execFileSync('tar', [...readFlags, '-xzOf', output, protocolPath]);
-    const protocol = JSON.parse(protocolBytes.toString('utf8'));
-    assert.equal(protocol.plugin,undefined);assert.equal(protocol.extension.entry,'.pi/extensions/osgk.ts');
+    const sourceBytes = execFileSync('tar', [...readFlags, '-xzOf', output, sourcePath]);
+    assert.match(sourceBytes.toString('utf8'), /export default createOsgkExtension/);
     const written = JSON.parse(execFileSync('tar', [...readFlags, '-xzOf', output, 'release-manifest.json'], { encoding: 'utf8' }));
-    const entry = written.managedFiles.find(({ source }) => source === protocolPath);
-    assert.equal(entry.sha256, createHash('sha256').update(protocolBytes).digest('hex'));
+    const entry = written.managedFiles.find(({ source }) => source === sourcePath);
+    assert.equal(entry.sha256, createHash('sha256').update(sourceBytes).digest('hex'));
   } finally {
     rmSync(output, { force: true });
     rmSync(secondOutput, { force: true });

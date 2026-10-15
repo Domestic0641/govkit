@@ -7,7 +7,7 @@ not permission to alter host packages/settings/trust/sessions or use credentials
 ## Inspect the designated project
 
 Run the installed read-only compatibility preflight with exact project and agent
-configuration roots. Record the actual Pi version and declared minimum, protocol
+configuration roots. Record the actual Pi version and declared minimum, source contract
 revision, consumer managed integrity or qualified source-development identity,
 local entry, legacy selectors and unknown launch inheritance. A greater version
 number is numeric eligibility, not proof of loaded/API-compatible integration.
@@ -51,13 +51,10 @@ A running session does not automatically replace its loaded extension when proje
 
 Qualify native action/session/history and source binding independently, retaining
 fixed provider/model/profile/tool containment. A missing SDK interface or broken
-protocol/source/session contract stops the relevant operation explicitly. Report
+source/session contract stops the relevant operation explicitly. Report
 which interface/operation is incompatible and use the existing manual route;
 do not add silent provider substitution, weaker containment or automatic downgrade.
-The isolated reviewer uses its own empty in-memory package/resource settings
-for both resource loading and session creation. Parent package selections remain
-unchanged and do not trigger acquisition during reviewer setup. Model access
-still uses the required provider authentication.
+Isolated review uses the separate [local reviewer profile](../standards/isolated-agent-profiles.md#local-reviewer-profile), not this Governance extension.
 
 Faithful model-bound behavior still needs separately authorized evidence when
 no-model observations cannot establish it. Keep actual versions in evidence.
@@ -81,7 +78,7 @@ output without loading resources:
 node .openspec-kit/bin/pi-compatibility-preflight.mjs --cwd "<project-root>" --agent-dir "<Pi-agent-directory>" --json
 ```
 
-The result identifies intended source/protocol, observed Pi version, applicable
+The result identifies intended source, observed Pi version, applicable
 settings paths, identifiable legacy package refs/direct resources, conditional
 filter dependencies, conventional clone presence and configured-only trust.
 It reports unknown aliases, launch inheritance, running sessions and dependents
@@ -93,7 +90,7 @@ named by the owner; do not turn the remaining inventory into a private scan.
 
 1. Identify host, Pi user/configuration identity, Pi and applicable Paseo versions and designated project/worktree roots.
 2. Inspect supported package/configuration diagnostics for global OSGK package entries, exact source/ref/clone, direct global extensions and known launch-time `-e` selections. Inspect project `.pi/settings.json` pins, direct paths, filters and autoload state. A package entry suppressed by an effective filter is not automatically an active duplicate, but remains a migration dependency. Classify every project declaration, including `autoload:false` deltas, against its matching global package identity. Without that base Pi 0.84.4 may resolve the declaration as a project package and acquire a missing clone. Record exact removal/replacement before trusted startup following global removal. Distinguish global package selections from independently configured paths and auto-discovered global OSGK extension files: package removal does not remove those selectors. Unknown inheritance or launch state remains unknown.
-3. Inspect designated projects' installed Kit versions/protocols and source-development exceptions. Identify every known project still relying on the global old extension.
+3. Inspect designated projects' installed Kit versions/source contracts and source-development exceptions. Identify every known project still relying on the global old extension.
 4. Record applicable exact-worktree trust conditions and known active/resumed sessions that may retain old loaded sources, without reading unrelated transcripts or credentials.
 5. Classify: unrelated projects that should lose OSGK exposure; bundled-ready projects; projects needing a Kit upgrade; source worktrees needing deduplication; unknown/unsupported configurations needing disposition.
 
@@ -163,7 +160,7 @@ Verify:
 2. Two Kit versions on one host: respective source paths without substitution.
 3. Designated unrelated repository: no OSGK tools/automatic instructions from this integration.
 4. Existing migration: qualified dependents, identified old selection removed, one new effective source.
-5. Source worktree: one deliberately selected local source qualified by exact checkout/protocol/dependencies and host evidence without fabricated consumer installed state; stable-governing/test-source boundary and consumer integrity retained.
+5. Source worktree: one deliberately selected local source qualified by exact checkout/source/dependencies and host evidence without fabricated consumer installed state; stable-governing/test-source boundary and consumer integrity retained.
 6. New worktree: tracked local entry present, explicit trust, no second package clone.
 7. Approved resume/reload: no silent incompatible old source/session reuse.
 
@@ -178,3 +175,9 @@ Combine observations when one approved fixture/host journey faithfully covers se
 5. Reenter normal install/upgrade only once its own prerequisites hold. Record unresolved host/project states explicitly rather than call rollback/migration successful.
 
 After successful one-time cutover, future Kit upgrades update ordinary local managed files. They do not repeatedly administer global packages, trust, sessions or host inventory.
+
+## Upgrade from the retired review protocol
+
+Upgrading from a release that shipped `pi-isolated-review-protocol.json` with
+the older updater reports `compatible-osgk-protocol-unavailable` once. Rerun
+`pi-compatibility-preflight` after the upgrade to get the current result.

@@ -1,6 +1,6 @@
 import { accessSync, constants, existsSync, readFileSync, realpathSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
-import { delimiter, dirname, isAbsolute, posix, resolve, win32 } from 'node:path';
+import { basename, delimiter, dirname, isAbsolute, posix, resolve, win32 } from 'node:path';
 
 const apiFor = platform => platform === 'win32' ? win32 : posix;
 
@@ -42,7 +42,7 @@ export function parseWorkspaceInventory(value) {
     if (!item || typeof item !== 'object' || typeof item.workspaceId !== 'string' || typeof item.cwd !== 'string') {
       throw new Error(`Paseo workspace inventory item ${index} is malformed`);
     }
-    return { workspaceId: item.workspaceId, cwd: resolve(item.cwd), title: String(item.name ?? item.title ?? ''), isolation: item.isolation ?? null };
+    return { workspaceId: item.workspaceId, cwd: resolve(item.cwd), title: String(item.name ?? item.title ?? ''), isolation: item.isolation ?? null, project: item.project ?? null };
   });
 }
 
@@ -160,14 +160,15 @@ export function evaluateGitPlacement({ checkout, worktrees, branch, checkpoint, 
   return { outcome: 'placed-here', target, dirty: checkout.dirty };
 }
 
-export function workspaceCreateArgs({ route = 'branch-off', repository, branch, baseRef, slug, title }) {
+export function workspaceCreateArgs({ route = 'branch-off', repository, branch, baseRef, slug, title, project }) {
   for (const [name, value] of Object.entries({ repository, branch, slug, title })) if (typeof value !== 'string' || !value) throw new Error(`${name} is required`);
+  const projectArgs = project ? ['--project', project] : [];
   if (route === 'checkout-branch') {
-    return ['workspace', 'create', '--json', '--path', repository, '--isolation', 'worktree', '--mode', 'checkout-branch', '--branch', branch, '--worktree-slug', slug, '--title', title];
+    return ['workspace', 'create', '--json', '--path', repository, '--isolation', 'worktree', '--mode', 'checkout-branch', '--branch', branch, '--worktree-slug', slug, '--title', title, ...projectArgs];
   }
   if (route !== 'branch-off') throw new Error(`Unsupported workspace creation route: ${route}`);
   if (typeof baseRef !== 'string' || !baseRef) throw new Error('baseRef is required');
-  return ['workspace', 'create', '--json', '--path', repository, '--isolation', 'worktree', '--mode', 'branch-off', '--base', baseRef, '--new-branch', branch, '--worktree-slug', slug, '--title', title];
+  return ['workspace', 'create', '--json', '--path', repository, '--isolation', 'worktree', '--mode', 'branch-off', '--base', baseRef, '--new-branch', branch, '--worktree-slug', slug, '--title', title, ...projectArgs];
 }
 
 const quotePosix = value => `'${String(value).replaceAll("'", "'\\''")}'`;
@@ -247,4 +248,52 @@ export function classifyPrimaryWorkspaces({ inventory, primaryCwd, activeWorkspa
 function samePath(left, right) {
   const canonical = value => { try { return realpathSync.native(value); } catch { return resolve(value); } };
   return canonical(left) === canonical(right);
+}
+
+
+export function parseProjectInventory(value) {
+  const input = typeof value === 'string' ? JSON.parse(value) : value;
+  if (!Array.isArray(input)) throw new Error('Paseo project inventory must be an array');
+  return input.map((item, index) => {
+    if (!item || typeof item.projectId !== 'string' || !item.projectId ||
+        typeof item.path !== 'string' || !item.path || typeof item.name !== 'string' || !item.name) {
+      throw new Error(`Paseo project inventory item ${index} is malformed`);
+    }
+    return { projectId: item.projectId, path: resolve(item.path), name: item.name };
+  });
+}
+
+export function resolveProjectWorkspace({ projects, inventory = [], repositoryRoot, worktreeRoot } = {}) {
+  const matches = projects.filter(item => samePath(item.path, repositoryRoot));
+  if (matches.length > 1) return { status: 'conflict', reason: 'duplicate-projects', projects: matches };
+  if (!matches.length) return { status: 'missing', reason: 'project-missing' };
+  const project = matches[0];
+  if (project.name !== basename(repositoryRoot)) return { status: 'conflict', reason: 'project-name-mismatch', project };
+  // The public workspace listing exposes the project name, not its ID.
+  if (projects.some(item => item.projectId !== project.projectId && item.name === project.name)) {
+    return { status: 'conflict', reason: 'ambiguous-project-name', project };
+  }
+  if (!worktreeRoot) return { status: 'ready', project, workspace: null };
+  const workspaces = inventory.filter(item => samePath(item.cwd, worktreeRoot));
+  if (workspaces.length > 1) return { status: 'conflict', reason: 'duplicate-workspaces', project, workspaces };
+  if (!workspaces.length) return { status: 'missing', reason: 'workspace-missing', project };
+  const workspace = workspaces[0];
+  if (workspace.project !== project.name) return { status: 'conflict', reason: 'workspace-project-mismatch', project, workspace };
+  return { status: 'ready', project, workspace };
+}
+
+/** Create at most once, then reconcile only by reading, including ambiguous returns. */
+export async function resolveOrCreateProject({ readProjects, createProject, repositoryRoot, apply = false } = {}) {
+  const read = async () => resolveProjectWorkspace({ projects: parseProjectInventory(await readProjects()), repositoryRoot });
+  const before = await read();
+  if (before.status !== 'missing' || !apply) return { ...before, createAttempts: 0 };
+  const fresh = await read();
+  if (fresh.status !== 'missing') return { ...fresh, createAttempts: 0 };
+  let createResult;
+  try { createResult = await createProject(repositoryRoot); }
+  catch (error) { createResult = { error: error.message }; }
+  let after;
+  try { after = await read(); }
+  catch (error) { after = { status: 'ambiguous', reason: 'project-reconciliation-unavailable', error: error.message }; }
+  return { ...after, ...(after.status === 'missing' ? { status: 'ambiguous', reason: 'project-create-unproved' } : {}), createAttempts: 1, createResult };
 }

@@ -342,28 +342,12 @@ return and SHALL direct the agent not to narrate routine tool calls.
 - **THEN** the progress guidance does not require a timer-driven, tool-count-driven, or per-call update
 
 #### Scenario: Isolated Pi roles keep their fixed prompts
-- **WHEN** the package creates an isolated Stage 1 session with extensions and project context discovery disabled
-- **THEN** that session receives only its fixed role-specific system prompt and does not inherit the ordinary main-agent progress guidance
+- **WHEN** a contained `pi-reviewer` session starts with extension discovery and context files disabled and only the verified Claude bridge explicitly loaded
+- **THEN** it receives no OSGK progress guidance or Governance context
 
 #### Scenario: Incompatible project state gains no prompt adaptation
-- **WHEN** the installed Pi package cannot validate the compatible project-owned protocol state for the ordinary main-agent turn
+- **WHEN** the installed Pi package cannot verify that it loaded the project's own bundled source on a supported Pi version for the ordinary main-agent turn
 - **THEN** it fails closed without adding the Governance Kit progress guidance
-
-### Requirement: Pi isolated-review compatibility is Stage 1 only
-The qualified Pi protocol and bundled extension SHALL expose one contained
-isolated lifecycle Stage 1 role and SHALL keep Fresh Reader absent from
-configured profiles, input unions, fixed selectors, prompts, output labels,
-runtime branches and compatibility claims. The bundled-source transition SHALL
-update protocol revision and extension compatibility metadata together so
-old/new incompatible combinations fail closed.
-
-#### Scenario: Compatible Stage 1 child runs
-- **WHEN** a qualified Pi installation receives a valid lifecycle Stage 1 packet and supported owner-selected configuration
-- **THEN** it runs the contained reviewer with its retained safeguards and truthful runtime evidence without requiring web access
-
-#### Scenario: Old protocol or package is mixed with the new contract
-- **WHEN** project protocol, extension revision, profile set or source identity does not match the coordinated contract
-- **THEN** compatibility fails closed without substituting a role, model, provider or mechanism
 
 ### Requirement: OpenSpec preflight uses generic Git placement
 Ordinary and bootstrap preflight SHALL preserve exact required OpenSpec runtime,
@@ -402,7 +386,7 @@ observation.
 
 #### Scenario: A qualified source checkout lacks consumer installation state
 - **WHEN** an authorized OSGK source-development checkout selects its tracked source extension without a consumer installed-state manifest
-- **THEN** its documented qualification may proceed using exact checkout/worktree, source protocol, intended local entry, dependencies and applicable host/source checks, without claiming immutable installed-release readiness or relaxing ordinary consumer managed-integrity requirements
+- **THEN** its documented qualification may proceed using exact checkout/worktree, bundled source identity, intended local entry, dependencies and applicable host/source checks, without claiming immutable installed-release readiness or relaxing ordinary consumer managed-integrity requirements
 
 #### Scenario: Current Pi discovers shared project skills
 - **WHEN** a trusted compatible fresh session discovers root/ancestor AGENTS and canonical/generated `.agents/skills`
@@ -410,11 +394,11 @@ observation.
 
 #### Scenario: Another provider is available
 - **WHEN** Pi exposes or defaults to another provider
-- **THEN** OSGK does not qualify or silently select it and governed invocations explicitly request the qualified provider
+- **THEN** OSGK does not qualify or select it; governed launches and the local reviewer use only the owner-chosen provider and model
 
 #### Scenario: Required provider cannot be selected
 - **WHEN** selection or observed provider identity is unavailable or mismatched
-- **THEN** the relevant qualified invocation fails closed without substitution
+- **THEN** the launch or local review fails closed without substitution and returns the manual handoff or the external-reviewer route
 
 #### Scenario: Discovery documentation is stale
 - **WHEN** guidance maps current Pi only to duplicated Pi skills despite qualified shared discovery
@@ -429,7 +413,7 @@ The read-only compatibility preflight SHALL use the installed consumer Kit's
 recognized managed local entry and extension source as intended identity,
 distinguish the documented exact OSGK source-development qualification when
 consumer installation state is absent without a universal integrity bypass,
-retain the minimum stable Pi version and protocol/profile checks, and
+retain the minimum stable Pi version and bundled-source identity checks, and
 distinguish configuration/source integrity from observed loading and
 session/runtime qualification.
 
@@ -443,7 +427,7 @@ session/runtime qualification.
 
 #### Scenario: A newer stable Pi version is installed
 - **WHEN** the observed Pi version is at or above the declared minimum
-- **THEN** numeric admission proceeds through the retained protocol/source/profile/session checks and diagnostics do not reject it solely for differing from the baseline
+- **THEN** numeric admission proceeds through the retained source/session checks and diagnostics do not reject it solely for differing from the baseline
 
 #### Scenario: Pi is older, malformed or prerelease
 - **WHEN** Pi is below the minimum or its observed version cannot be qualified as a stable numeric version
@@ -478,7 +462,7 @@ OSGK SHALL register no web-search or web-reading tools and require no web-access
 
 #### Scenario: A project chooses research tooling
 - **WHEN** the owner independently selects a supported web extension
-- **THEN** OSGK leaves that provider, tools and configuration project-owned and does not automatically pass them to the isolated reviewer
+- **THEN** OSGK leaves that provider, tools and configuration project-owned, and the contained `pi-reviewer` profile does not load them
 
 #### Scenario: External evidence is required but unavailable
 - **WHEN** a workflow needs material current external evidence and has no approved available route
@@ -1282,36 +1266,19 @@ spec skipping, retirement, or archive success from filenames or local parsers.
 The adaptation SHALL remain local to the compatible ordinary Pi main-agent
 path. It SHALL NOT alter shared Governance or Codex instructions, require a
 project-local Pi prompt file, add elapsed-time or tool-count thresholds,
-create progress state or polling infrastructure, or change the fixed isolated
-Stage 1 prompt.
+or create progress state or polling infrastructure.
 
 #### Scenario: Isolated Pi roles keep their fixed prompts
-- **WHEN** the package creates an isolated Stage 1 session with extensions and project context discovery disabled
-- **THEN** that session receives only its fixed role-specific system prompt and does not inherit the ordinary main-agent progress guidance
+- **WHEN** a contained `pi-reviewer` session starts with extension discovery and context files disabled and only the verified Claude bridge explicitly loaded
+- **THEN** it receives no OSGK progress guidance or Governance context
 
 #### Scenario: Short or routine work does not require mechanical narration
 - **WHEN** a compatible ordinary Pi main agent performs only short or routine tool work with no meaningful progress insight to report
 - **THEN** the progress guidance does not require a timer-driven, tool-count-driven, or per-call update
 
 #### Scenario: Incompatible project state gains no prompt adaptation
-- **WHEN** the installed Pi package cannot validate the compatible project-owned protocol state for the ordinary main-agent turn
+- **WHEN** the installed Pi package cannot verify that it loaded the project's own bundled source on a supported Pi version for the ordinary main-agent turn
 - **THEN** it fails closed without adding the Governance Kit progress guidance
-
-### Requirement: The retained Stage 1 route preserves its safeguards without web access
-The retained route SHALL preserve fixed provider and working directory,
-owner-selected supported model/reasoning, one fresh in-memory
-repository-read-only child, runtime identity evidence, output validation,
-termination, cancellation, timeout, cleanup and manual fallback. It SHALL
-require no web access and SHALL NOT inherit arbitrary host extensions or widen
-repository-read tools for networking.
-
-#### Scenario: Compatible Stage 1 child runs
-- **WHEN** a qualified Pi installation receives a valid lifecycle Stage 1 packet and supported owner-selected configuration
-- **THEN** it runs the contained reviewer with its retained safeguards and truthful runtime evidence without requiring web access
-
-#### Scenario: Old protocol or package is mixed with the new contract
-- **WHEN** project protocol, extension revision, profile set or source identity does not match the coordinated contract
-- **THEN** compatibility fails closed without substituting a role, model, provider or mechanism
 
 ### Requirement: New-change placement precedes scaffolding and preflight ignores Paseo admission
 For a new change, branch and destination placement SHALL be established before
@@ -1351,24 +1318,11 @@ project resource loading SHALL remain a reported limitation.
 - **WHEN** guidance maps current Pi only to duplicated Pi skills despite qualified shared discovery
 - **THEN** the owning discovery guidance is corrected without changing OpenSpec source selection
 
-### Requirement: Qualified invocation selects only the qualified provider
-OSGK's qualified invocation SHALL explicitly select only `openai-codex`, never
-infer or substitute a provider, and SHALL NOT disable unrelated user-global
-providers.
-
-#### Scenario: Another provider is available
-- **WHEN** Pi exposes or defaults to another provider
-- **THEN** OSGK does not qualify or silently select it and governed invocations explicitly request the qualified provider
-
-#### Scenario: Required provider cannot be selected
-- **WHEN** selection or observed provider identity is unavailable or mismatched
-- **THEN** the relevant qualified invocation fails closed without substitution
-
 ### Requirement: Pi version eligibility and history stay bounded and failures stay explicit
 Historical evidence SHALL remain limited to its recorded
 source/version/configuration. Numeric version eligibility SHALL NOT establish
 API compatibility or observed loading. Required
-interface/protocol/source/session failures SHALL remain explicit without
+interface/source/session failures SHALL remain explicit without
 version-specific adapters or automatic host upgrades.
 
 #### Scenario: Shared discovery or project resource loading fails
@@ -1473,3 +1427,14 @@ contract SHALL NOT imply PowerShell or universal shell interception support.
 #### Scenario: Current execution context changes
 - **WHEN** the Bash tool executes after the project cwd, persisted settings or actual project trust changes on the qualified persisted-settings route
 - **THEN** it resolves configuration for that current context instead of reusing a previous project's shell selection, without claiming equivalence with an unreloaded parent cache
+
+### Requirement: The bundled Pi extension checks compatibility without a protocol file
+The bundled Pi extension SHALL verify, at load and before each agent start, that it was loaded from the project's own bundled extension source and that the running Pi version meets the minimum declared in `.openspec-kit/lib/pi-version.mjs`. OSGK SHALL ship no Pi protocol file; the compatibility preflight and release bundle SHALL use the same source-identity and minimum-version checks.
+
+#### Scenario: An extension copy from another release is loaded
+- **WHEN** the loaded extension file is not the project's own bundled source
+- **THEN** compatibility fails closed without Governance delivery and without substituting a role, model, provider or mechanism
+
+#### Scenario: Consumer upgrade from a protocol-file release
+- **WHEN** a consumer upgrades from a release that shipped `pi-isolated-review-protocol.json`
+- **THEN** the updater removes that managed file and the extension loads without it

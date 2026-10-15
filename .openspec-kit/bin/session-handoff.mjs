@@ -1,0 +1,62 @@
+#!/usr/bin/env node
+import { readFile } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
+import { pathToFileURL } from 'node:url';
+import { sessionHandoff, handoffResult } from '../lib/session-handoff/index.mjs';
+
+const USAGE = 'Usage: session-handoff.mjs start --kind plan|change --model <m> --thinking <t> [--baseline <sha>] [--feedback-file <f>] [--choice local|external]'
+  + ' | start --entry <osgk-skill> --model <m> --thinking <t> --approval-source <s> --owner-words <w> --handoff <h> [--feedback-file <f>]'
+  + ' | start --work --task-file <f> --model <m> --thinking <t> --approval-source <s> --owner-words <w> --handoff <h>'
+  + ' | <operation> --implementation manual --packet-file <f>';
+const FLAGS = { '--implementation': 'implementation', '--packet-file': 'packetFile', '--request-file': 'requestFile',
+  '--kind': 'reviewKind', '--entry': 'entry', '--model': 'model', '--thinking': 'thinking', '--provider': 'provider',
+  '--baseline': 'baseline', '--feedback-file': 'feedbackFile', '--choice': 'choice', '--approval-source': 'approvalSource',
+  '--owner-words': 'ownerWords', '--handoff': 'handoff', '--task-file': 'taskFile' };
+
+/** Repository, branch, change and checkpoint come from the current worktree, never from the caller. */
+export function deriveTarget(cwd = process.cwd()) {
+  const git = (...args) => execFileSync('git', ['-C', cwd, ...args], { encoding: 'utf8' }).trim();
+  const branch = git('branch', '--show-current');
+  return { repository: git('rev-parse', '--show-toplevel'), branch, change: branch.startsWith('change/') ? branch.slice(7) : null,
+    checkpoint: git('rev-parse', 'HEAD') };
+}
+
+export async function main(args = process.argv.slice(2), cwd = process.cwd()) {
+  const [operation, ...rest] = args;
+  const flags = {};
+  let packet = '';
+  let implementation = 'manual';
+  try {
+    const work = rest.includes('--work');
+    if (work) rest.splice(rest.indexOf('--work'), 1);
+    for (let i = 0; i < rest.length; i += 2) {
+      const key = FLAGS[rest[i]];
+      if (!key || !rest[i + 1]) throw new Error(USAGE);
+      if (Object.hasOwn(flags, key)) throw new Error(`duplicate-option: ${rest[i]}`);
+      flags[key] = rest[i + 1];
+    }
+    implementation = flags.implementation ?? (flags.reviewKind ? 'paseo-review' : flags.entry || work ? 'paseo' : 'manual');
+    // Paseo packets are composed from fields; only manual takes a free packet.
+    if (implementation === 'manual' && !flags.packetFile) throw new Error('packet-file-required');
+    if (flags.packetFile) packet = await readFile(flags.packetFile, 'utf8');
+    const request = flags.requestFile ? JSON.parse(await readFile(flags.requestFile, 'utf8')) : {};
+    const derived = implementation === 'manual' ? {} : deriveTarget(cwd);
+    const fields = Object.fromEntries(['reviewKind', 'entry', 'model', 'thinking', 'provider', 'baseline', 'choice']
+      .filter(key => flags[key]).map(key => [key, flags[key]]));
+    if (work) { fields.work = true; fields.task = flags.taskFile ? await readFile(flags.taskFile, 'utf8') : ''; }
+    if (flags.feedbackFile) fields.feedback = await readFile(flags.feedbackFile, 'utf8');
+    if (flags.approvalSource || flags.ownerWords || flags.handoff) {
+      fields.approval = { source: flags.approvalSource, ownerWords: flags.ownerWords, handoff: flags.handoff };
+    }
+    if (implementation === 'paseo-review' && !fields.choice && !request.choice) fields.choice = 'local';
+    return await sessionHandoff(operation, { ...request, ...derived, ...fields, implementation, packet });
+  } catch (error) {
+    return handoffResult(implementation, 'refused', error.message, packet);
+  }
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const result = await main();
+  process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
+  if (result.status === 'refused') process.exitCode = 1;
+}

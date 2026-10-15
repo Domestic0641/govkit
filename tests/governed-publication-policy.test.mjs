@@ -34,7 +34,6 @@ test('publication documentation retains cadence and separates workspace provisio
   const harness = await readFile('.openspec-kit/standards/harness-workspaces.md', 'utf8');
   for (const policy of ['manual', 'balanced', 'always']) assert.match(`${operations}\n${guide}`, new RegExp(`\`${policy}\``, 'u'));
   assert.match(harness, /## Paseo workspace provisioning/u);
-  assert.match(harness, /Do not start, resume,\s+configure, wait for, or monitor a replacement agent/u);
   assert.doesNotMatch(`${operations}\n${guide}\n${harness}`, /paseo-workspace-admission|missing-capability:|providerQualification/u);
 });
 

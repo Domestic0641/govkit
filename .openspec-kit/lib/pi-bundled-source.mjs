@@ -4,7 +4,6 @@ import { resolve } from 'node:path';
 
 export const BUNDLED_ENTRY = '.pi/extensions/osgk.ts';
 export const BUNDLED_SOURCE = '.openspec-kit/pi/package/extensions/index.ts';
-export const BUNDLED_PROTOCOL = '.openspec-kit/config/pi-isolated-review-protocol.json';
 const VERSION_GUARD = '.openspec-kit/lib/pi-version.mjs';
 const SOURCE_GUARD = '.openspec-kit/lib/pi-bundled-source.mjs';
 const ENTRY_TEXT = 'export { default } from "../../.openspec-kit/pi/package/extensions/index.ts";\n';
@@ -13,7 +12,7 @@ const ENTRY_TEXT = 'export { default } from "../../.openspec-kit/pi/package/exte
 // receipt that a running session loaded these resources.
 export async function inspectBundledSource(cwd) {
   const root = await realpath(cwd);
-  for (const path of [BUNDLED_ENTRY, BUNDLED_SOURCE, BUNDLED_PROTOCOL, SOURCE_GUARD, VERSION_GUARD]) {
+  for (const path of [BUNDLED_ENTRY, BUNDLED_SOURCE, SOURCE_GUARD, VERSION_GUARD]) {
     let current = root;
     const parts = path.split('/');
     for (let index = 0; index < parts.length; index++) {
@@ -42,7 +41,7 @@ export async function inspectBundledSource(cwd) {
     const { recognizeCurrentState } = await import('../bin/osgk-updater.mjs');
     const recognized = await recognizeCurrentState(root, state);
     if (recognized.status !== 'recognized') throw new Error('bundled-managed-drift');
-    for (const path of [BUNDLED_ENTRY, BUNDLED_SOURCE, BUNDLED_PROTOCOL, SOURCE_GUARD, VERSION_GUARD]) {
+    for (const path of [BUNDLED_ENTRY, BUNDLED_SOURCE, SOURCE_GUARD, VERSION_GUARD]) {
       if (!recognized.state.managedFiles.some((entry) => entry.path === path)) {
         throw new Error(`bundled-resource-unmanaged:${path}`);
       }
@@ -62,6 +61,6 @@ export async function inspectBundledSource(cwd) {
   if (manifest.name !== 'openspec-governance-kit' || manifest.private !== true || manifest.pi !== undefined || manifest.dependencies?.['pi-web-access'] !== undefined) {
     throw new Error('source-checkout-metadata-invalid');
   }
-  git('ls-files', '--error-unmatch', 'package.json', BUNDLED_SOURCE, BUNDLED_PROTOCOL, VERSION_GUARD, 'scripts/osgk-release-bundle.mjs');
+  git('ls-files', '--error-unmatch', 'package.json', BUNDLED_SOURCE, VERSION_GUARD, 'scripts/osgk-release-bundle.mjs');
   return { kind: 'source-development', checkpoint: git('rev-parse', 'HEAD'), loading: 'unobserved', release: null };
 }

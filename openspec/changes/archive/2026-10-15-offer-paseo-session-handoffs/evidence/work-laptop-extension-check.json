@@ -1,0 +1,169 @@
+{
+  "phase": "turn-preparation",
+  "piVersion": "0.85.1",
+  "tools": [
+    "read",
+    "bash",
+    "edit",
+    "write"
+  ],
+  "retiredToolAbsent": true,
+  "governancePresent": false,
+  "context": [
+    {
+      "role": "user",
+      "content": "Read-only extension check.",
+      "timestamp": 1792015317256
+    },
+    {
+      "role": "custom",
+      "customType": "osgk.cgf",
+      "display": false,
+      "content": "Automatic Governance instructions are unavailable (osgk-context-projection-unavailable). Frame-dependent work is paused. Previous determinations and failed delivery grant no current permission. Known native effects may be uncertain. You may inspect the failure and obtain fresh instructions with ./osgk governance.confirm-frame from the repository root if current tools/source qualification is available. Use only a successfully delivered current result and normal approval/workflow gates. Do not replay uncertain effects or infer permission from historical clarification records. If fresh qualification is unavailable, report the concrete blocker. Narrow read-only diagnosis does not require restored frame-dependent permission. Do not repeat a failed confirmation without new evidence."
+    }
+  ],
+  "nativeDiagnostics": [
+    {
+      "type": "custom",
+      "customType": "osgk.action",
+      "data": {
+        "schema": "osgk-action-invocation/v1",
+        "invocationId": "ea42113e-6d79-4911-913d-7ac12d07272d",
+        "family": "governance.confirm-frame",
+        "operation": "retrieve",
+        "action": "governance.establish-frame",
+        "route": {
+          "id": "fresh",
+          "action": "governance.establish-frame",
+          "observations": [
+            "repository.identity",
+            "worktree.identity",
+            "git.branch",
+            "git.branch-target"
+          ]
+        },
+        "rechecks": [],
+        "sourceIdentity": "8efbc0ee5684ee3175ed89de3ca30ba9355dfcda43aa905c0aa76a56f90c4388",
+        "startedAt": "2026-10-14T22:01:56.878Z",
+        "completedAt": "2026-10-14T22:01:57.249Z",
+        "native": {
+          "sessionId": "01a13c6f-b4be-71e4-8074-bc9051f64c00",
+          "origin": "pre-model",
+          "deliveryId": "bc804322-fc1d-41a0-b44e-c980b75e5a43"
+        },
+        "paseoAgent": null,
+        "worktree": "C:\\Users\\millard1\\AppData\\Local\\paseo-remote-mcp\\session-de2f7fec6cbba66c",
+        "inputs": {},
+        "facts": [
+          {
+            "definition": "repository.identity",
+            "definitionDigest": "e2a5e7da36efa0a9a5b7de1706ebe3b52e59140314d35493d2c44019aedc9f2b",
+            "source": "git rev-parse --show-toplevel",
+            "supplier": "git",
+            "observedAt": "2026-10-14T22:01:57.193Z",
+            "capture": "inline",
+            "value": "C:/Users/millard1/AppData/Local/paseo-remote-mcp/session-de2f7fec6cbba66c",
+            "bytes": 75,
+            "sha256": "0e0e55532c26e0f6111ad644d0898fb05ff5a0421f7bdfd8b278645e6af158c1"
+          },
+          {
+            "definition": "worktree.identity",
+            "definitionDigest": "93dcfacbe7890c269eea886b47e717569662ac870eb07f195c7bebbc1acefa25",
+            "source": "realpath(repository root)",
+            "supplier": "git",
+            "observedAt": "2026-10-14T22:01:57.193Z",
+            "capture": "inline",
+            "value": "C:\\Users\\millard1\\AppData\\Local\\paseo-remote-mcp\\session-de2f7fec6cbba66c",
+            "bytes": 81,
+            "sha256": "e7db79d31686e91f513ff0576cd25b43e7c3ace7aefd5a0617f336e24b892fb3"
+          },
+          {
+            "definition": "git.branch",
+            "definitionDigest": "9c07a716075d78f7657ce7d7bfb6757c426fef6444119e7ba975e01c098c846e",
+            "source": "git branch --show-current",
+            "supplier": "git",
+            "observedAt": "2026-10-14T22:01:57.193Z",
+            "capture": "inline",
+            "value": "master",
+            "bytes": 8,
+            "sha256": "fb0c284bf3e3ce017b395ae5f36004dd07e5fd7ab990e8dea222fecea35952cb"
+          },
+          {
+            "definition": "git.branch-target",
+            "definitionDigest": "3dc20fa76a5f0a988aac8ed75f8efa9f6cb1fa731c4ddb09e70863c0e3f0c872",
+            "source": "named openspec/changes/<name>/.openspec.yaml path checks for the current change branch",
+            "supplier": "git",
+            "observedAt": "2026-10-14T22:01:57.195Z",
+            "capture": "inline",
+            "value": null,
+            "bytes": 4,
+            "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+          }
+        ],
+        "priorDeterminationRef": null,
+        "result": {
+          "schema": "osgk-working-confirmation-result/v2",
+          "status": "observed",
+          "kind": "instructions-served",
+          "state": null,
+          "determination": null,
+          "candidateMode": null,
+          "semanticApplicability": "not-recorded",
+          "effects": [
+            {
+              "id": "native-action-entry-append",
+              "attempted": false,
+              "outcome": "uncertain",
+              "durability": "unknown",
+              "reason": "Native append pending; disk durability is not established."
+            }
+          ],
+          "historyRecorded": "unknown",
+          "historyReason": "Native append pending; disk durability is not established.",
+          "historyDurability": "unknown"
+        },
+        "output": {
+          "bytes": 2170,
+          "sha256": "c291330b2f7f6b1604b819aac37bd79d1b3abcde6fbea12a7f5f7a66d6172a30",
+          "capture": "digest-only",
+          "scope": "runtime-rendered-instructions"
+        },
+        "effects": [
+          {
+            "id": "native-action-entry-append",
+            "attempted": false,
+            "outcome": "uncertain",
+            "durability": "unknown",
+            "reason": "Native append pending; disk durability is not established."
+          }
+        ],
+        "recording": {
+          "historyRecorded": "unknown",
+          "reason": "Native append pending; disk durability is not established.",
+          "durability": "unknown"
+        }
+      },
+      "id": "f6c56312",
+      "parentId": "f99ba482",
+      "timestamp": "2026-10-14T22:01:57.251Z"
+    },
+    {
+      "type": "custom",
+      "customType": "osgk.cgf-failed",
+      "data": {
+        "schema": "osgk-cgf-failure/v1",
+        "sessionId": "01a13c6f-b4be-71e4-8074-bc9051f64c00",
+        "worktree": "C:\\Users\\millard1\\AppData\\Local\\paseo-remote-mcp\\session-de2f7fec6cbba66c",
+        "diagnostic": "osgk-context-receipt-unverified"
+      },
+      "id": "576333e0",
+      "parentId": "f6c56312",
+      "timestamp": "2026-10-14T22:01:57.256Z"
+    }
+  ],
+  "limitation": "Native SDK turn preparation only; no provider request or model compliance claimed.",
+  "governanceDelivery": "failed: osgk-context-receipt-unverified",
+  "sourceCheckpoint": "7bc39b8ec6c7f0bb0c6c3fa3d695ea01eb175763",
+  "host": "work-laptop / C3LV99J4",
+  "cleanup": "Both temporary Windows session directories removed and verified clean."
+}

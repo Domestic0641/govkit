@@ -260,7 +260,7 @@ checkout-branch with an explicit Paseo comparison limitation; an exact workspace
 may be reused. An occupied foreign checkout without one remains native or
 stops Paseo-bound initiation with the exact limitation, never an attachment. Do not
 create a worktree directly, delegate into the destination with `git -C`, create
-the scaffold, launch a provider, or continue this session after any helper
+the scaffold, or continue after the handoff; a launch follows [Owner-approved session launch](../../../.openspec-kit/standards/harness-workspaces.md#owner-approved-session-launch) after the helper
 result. Follow canonical
 [workspace provisioning](../../../.openspec-kit/standards/harness-workspaces.md#paseo-workspace-provisioning)
 for exact reuse, eligible manual fallback, unresolved creation, and conflicts.
@@ -312,13 +312,19 @@ with these exact values:
    identity only; it authorizes no change-relative mutation or scaffold.
    For native initiation, invoke Operations' governed-lineage procedure and
    create or adopt `change/<change-name>` at the verified default-branch
-   checkpoint. For Paseo-hosted initiation, call the existing helper once with
-   `--apply`; do not separately run branch, worktree, scaffold, or destination
-   commands. Every automatic, reused, manual-eligible, unresolved, or
-   conflicting result terminates the source session with its exact owner
-   action.
+   checkpoint. For Paseo-hosted initiation, first run the existing helper with
+   `--verify-session` on the current session. On `ready-for-scaffold` this
+   session is already the destination: skip provisioning, any launch offer and
+   the continuation, and resume at the scaffold step below. Any other result
+   does not scaffold; call the existing helper once with `--apply`; do not
+   separately run branch, worktree, scaffold, or destination commands. Every
+   automatic, reused, manual-eligible, unresolved, or conflicting result
+   terminates the source session with its exact owner action.
 
-   A successful automatic or reused result returns exactly one final response
+   When the owner-approved launch then reports `launched`, end with only the
+   short launch report from [Owner-approved session launch](../../../.openspec-kit/standards/harness-workspaces.md#owner-approved-session-launch);
+   the referenced session carries the meaning. Otherwise, a successful
+   automatic or reused result returns exactly one final response
    titled `# Governed Change Initiate Continuation`. The whole response must
    contain the workflow, repository, change, branch, qualified base,
    checkpoint, exact Paseo workspace identity, lifecycle position, and fresh
@@ -330,8 +336,8 @@ with these exact values:
    input is missing, truncated, inaccessible, or inconsistent, stop instead of
    reconstructing or summarizing it.
 
-   The fresh destination session resumes this procedure by invoking the same
-   helper with `--verify-session`. That daemon-independent mode requires exact
+   The fresh destination session, or an already-qualified current session,
+   resumes this procedure by invoking the same helper with `--verify-session`. That daemon-independent mode requires exact
    generic Git placement at the bound branch and checkpoint plus canonical
    `PASEO_AGENT_CWD` equality with the current governed worktree. It makes no
    Paseo CLI or daemon call. Only after that gate passes invoke

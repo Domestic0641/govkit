@@ -271,10 +271,8 @@ no strategy or publication authority.
    [read-only Explore composition](../../../.openspec-kit/standards/planning-and-exploration.md#compose-read-only-explore-for-deep-and-adversarial-review).
 3. For authorized automatic isolation apply the shared contained-packet
    procedure. It resolves the applicable owner-selected configuration through
-   the profile standard immediately before packet freeze, then uses the
-   canonical active-harness mechanism in the shared contained-packet
-   procedure. If the mapped mechanism is unavailable, stop with the frozen
-   manual packet and later validate its returned identity and output contract.
+   the profile standard immediately before packet freeze, then returns the frozen packet for manual or External Advisory review.
+   Validate the returned identity and output contract before using the result.
    The reviewer remains read-only and one-shot.
 
 ### Stage 1 — inspect and challenge

@@ -271,25 +271,52 @@ Only after automatic Preflight selects isolated Stage 1, apply the canonical
 The profile standard owns the choice, validation, stop, and evidence semantics;
 this review standard owns when packet freeze and dispatch occur.
 
-The isolated Stage 1 packet includes the configuration record required by the
-profile standard and contains current normative artifacts, the change from the review baseline,
-the invalidated/preserved claim map, material risks, and an evidence index.
-Include only directly necessary primary evidence.
-Exclude the authoring conversation, private reasoning, superseded support
-records, full history, unrelated deltas, and repeated deterministic output
-unless a reviewed claim depends on them.
+Every isolated Stage 1 packet, local or external, is exactly three parts, which
+the session-handoff helper composes from request fields:
 
-Validate the packet, then dispatch exactly one sanctioned, validated,
-profile-mapped mechanism of the active harness. For Codex this is one internal
-subagent. For qualified Pi this is the registered `osgk_isolated_review` tool,
-which may create exactly one fresh no-session Pi child. The operating agent
-never directly launches Pi, Codex, another harness, an arbitrary agent
-executable, or an unregistered adapter. The child writes nothing, returns one
-labeled advisory packet, and terminates; never resume or follow up with it. If
-the mapped mechanism, result validation, termination, or cleanup is
-unavailable, reject the result and stop with the complete frozen manual
-packet. Bounded Stage 1 runs in the presiding context and dispatches no
-reviewer.
+1. the complete *Stage 1 — inspect and challenge* section of this standard;
+2. the review identity: review kind, change, branch, checkpoint and, for Change
+   Review, the review baseline, plus the path of the helper-written delivery
+   diff (`git diff --stat` and `git diff <baseline>..<checkpoint>`, kept outside
+   the worktree and deleted afterwards) whenever a baseline is given; and
+3. owner feedback to assess, verbatim, when there is some.
+
+The reviewer reads the normative artifacts, the diff file and the evidence from
+the named checkpoint itself; it has no git access. Add nothing else: no focus list,
+claim map, summary, risk list, evidence index, conversation or return format.
+The helper refuses free caller text. Dispatch with one command from the
+change's worktree; the helper derives repository, branch, change and
+checkpoint:
+
+```sh
+node .openspec-kit/bin/session-handoff.mjs start --kind plan|change \
+  --model <model> --thinking <level> [--baseline <sha>] [--feedback-file <f>]
+```
+
+`--baseline` is required for Change Review. Do not read the helper source or
+write a request file. A completed result carries the helper's `intake` line:
+record the result and enter Stage 2 before any correction. The reviewer returns material findings and
+a Limitations section; a result without limitations is malformed. The profile
+standard's configuration record goes in the review record, not the packet.
+
+Validate the packet. For change Plan/Change Review, use the owner's local-or-
+external choice under the profile standard. Local always starts exactly one fresh
+contained Paseo `pi-reviewer` session through the session-handoff helper; external
+returns the External Advisory packet. The owner chooses the route and, locally,
+the pair, not a mechanism. Native Codex has no local reviewer route. Missing or
+mismatched profile/bridge, unavailable pair, dispatch/wait/collection failure,
+invalid output, cleanup failure or repository post-check failure admits no partial
+result and returns the external-reviewer handoff. Ask before any required push.
+
+The local reviewer writes nothing and returns one labeled advisory result within
+the ten-minute ceiling, then stops/archives; never resume it or send follow-up work.
+Record `paseo-session: contained (pi-reviewer)`, requested/observed identity and the
+repository post-check, including its inability to detect pushes/external writes.
+Roadmap isolation returns only the manual or External Advisory frozen packet.
+Bounded Stage 1 stays in the presiding context and dispatches no reviewer.
+An owner-requested fresh Plan/Change Review session may be launched under
+[Owner-approved session launch](harness-workspaces.md#owner-approved-session-launch)
+and presides over that review; a request for review alone remains manual.
 
 ## Stage 1 — inspect and challenge
 

@@ -14,14 +14,14 @@ implementation, review records, dispositions, routes, staging, or checkpoints.
 
 ## Select an isolated lifecycle reviewer
 
-The owner chooses the model for an isolated lifecycle review. They can choose
+The owner chooses local or external review and, for local review, the model and reasoning pair. They can choose
 it in the approved plan so review runs automatically later, or choose it when
 the review is about to run.
 
 This standard is the sole model-selection authority. Workflow prose and
 structured profile data must not implement another procedure or a second
 model ladder. Only after automatic Review Preflight selects isolated Stage 1,
-resolve one model and reasoning choice in this order:
+resolve the local-or-external choice in this order:
 
 1. Inspect the currently controlling approved plan. Use an explicit
    supported `Isolated Stage 1 reviewer` choice when it applies to this review.
@@ -29,9 +29,7 @@ resolve one model and reasoning choice in this order:
 2. Only when the plan supplies no choice, use an explicit supported choice in
    the current owner Direction when it applies to this review. Record current
    Direction as its source and do not ask again.
-3. Otherwise ask: `Which model and reasoning level should I use for the
-   isolated Stage 1 review?` Present supported choices compactly when useful.
-   Do not dispatch until the answer identifies exactly one supported choice.
+3. Otherwise ask: `This review needs an isolated reviewer. Do you want a local reviewer (I recommend <pair>, because <short reason>; other options: <options>), or an external reviewer?` Use the installed Pi inventory for options. Do not dispatch locally until the owner selects one supported pair.
 
 Human entry and context-integrated Stage 1 perform none of these steps and ask
 no reviewer-model question. Producer model or reasoning may be recorded when
@@ -46,12 +44,13 @@ A complete plan may add this owner-readable section to `design.md`:
 ```md
 ## Review configuration
 
-- **Isolated Stage 1 reviewer:** `<supported-model>`, reasoning `<supported-level>`
+- **Isolated Stage 1 reviewer:** local, `<provider>/<model>`, reasoning `<level>`
+<!-- Or: Isolated Stage 1 reviewer: external -->
 ```
 
 The section is optional and scoped only to isolated lifecycle Stage 1. Plan
 Review validates that the label is unambiguous and that its model/reasoning
-pair appears under Supported Codex choices below. Missing means ask
+pair is available under Local reviewer profile below; `external` needs no local pair. Missing means ask
 later if isolation is selected, not choose a default. The field neither
 predicts whether isolation will occur nor configures a producer.
 
@@ -68,59 +67,61 @@ choice. Route a conflict through the plan or evidence correction mechanism
 that owns the frozen condition. When the plan is silent, the current exact
 choice governs and the record names its source.
 
-### Supported Codex choices
+### Local reviewer profile
 
-Use the exact models exposed by the active sanctioned Codex harness. OSGK
-maintains no separate model-name allowlist. Validate the owner-selected model
-against that harness before dispatch and record its current support evidence.
-Qualified reasoning levels remain `low`, `medium`, `high`, and `xhigh`;
-selection does not request `max`. An absent or incomplete harness definition,
-an unavailable or unhonorable pair, or an ambiguous answer stops before dispatch
-without guessing or substitution.
+Local always means a fresh Paseo `pi-reviewer` session, never an internal
+subagent or another adapter. It is supported only through Pi on a Linux local
+Paseo host. Native Codex uses the external reviewer. Install this custom provider
+in the host's `~/.paseo/config.json` only with owner approval:
 
-Review owns lifecycle triggers, the contained packet, one-shot internal-agent
-dispatch, and the frozen manual-packet route. This standard only supplies and
-validates the owner-selected configuration.
+```json
+"pi-reviewer": {
+  "extends": "pi",
+  "label": "Pi (OSGK reviewer, read-only)",
+  "command": ["<pi binary>",
+              "--no-extensions", "--extension", "<verified absolute Claude bridge entry>",
+              "--no-skills", "--no-prompt-templates",
+              "--no-context-files", "--no-mcp", "--no-themes",
+              "--tools", "read,grep,find,ls"],
+  "paseoTools": { "enabled": false }
+}
+```
 
-### Qualified Pi choices
+The only accepted bridge entry is
+`$HOME/.pi/agent/npm/node_modules/pi-claude-bridge/src/index.ts`, where Pi's
+package manager installs the bridge. Any other layout refuses dispatch and uses
+the external reviewer; this grants no install, move or upgrade.
 
-Pi 0.84.4 is qualified only in a trusted repository with ready
-`openai-codex` OAuth and one actually loaded compatible project-bundled OSGK
-extension. Consumer managed-state integrity or the documented exact
-[source-development route](https://github.com/Domestic0641/openspec-governance-kit/blob/main/README.md#source-pi-extension-development)
-qualifies intended source; files alone do not qualify loading. Follow the
-[canonical installation guide](../docs/pi-integration-agent.md)
-for setup and legacy transition. `stage-1-reviewer` accepts an exact model ID
-available from the installed Pi ModelRuntime for `openai-codex`, with a qualified
-low, medium, high, or xhigh reasoning level. OSGK imposes no separate model-name
-allowlist. The existing native runtime lookup refuses an unavailable exact ID;
-authentication and the complete isolated-child contract remain required.
-Resolve the controlling plan first, use current exact owner choice only when
-the plan is silent, and ask when neither supplies one. Never infer or substitute
-a pair.
-The registered tool fixes provider, cwd, read-only tools, one in-memory fresh
-session, timeout, cancellation, output validation, and cleanup; callers may
-provide only the frozen packet, profile, exact model, and exact reasoning.
-A Pi runtime with incompatible interfaces, another provider, an unavailable or
-unhonorable model/reasoning pair, incompatible extension source/protocol,
-unqualified trust, or a different tool boundary requires requalification. Missing or
-mismatched configuration uses the frozen manual packet without substitution.
+Before each dispatch, read the profile. Require exactly this command/flag
+vector with one explicit bridge entry that exists at its documented path,
+`paseoTools.enabled: false`, no `env`, and the same Pi binary used by provider
+`pi`. Use the exact owner-selected model/reasoning supported by the installed
+`pi-reviewer` inventory; never substitute or use a provider default.
+Unavailable local review returns the external-reviewer packet with the exact
+reason, not a weaker local profile or partial result. Ask before any publication
+needed for external review; choosing local grants no push permission.
 
-### Pi Stage 1 evidence boundary
+Keep automatic extension discovery disabled. The profile may name only the
+installed Claude bridge entry. Paseo also appends its own session-integration
+extension at launch; it adds no tools, MCP servers or instructions and is
+accepted. Any other extension named in the profile, or a missing bridge entry,
+refuses dispatch. This authorizes no bridge installation, upgrade or ordinary Pi
+configuration change.
 
-The child exposes only `read`, `grep`, `find` and `ls`. It disables inherited
-extensions, skills, prompt templates, themes and context-file discovery. A
-project's independently selected web tools are not inherited. Provider
-authentication is still required to execute the selected model.
+The guarantee is configured read-only access plus the repository post-check. It
+is not a proven or operating-system sandbox: extensions run with the process's
+permissions, and the post-check cannot detect pushes or writes outside the
+repository. Disclose these limits. No per-host probe or probe record is
+required. The reviewer gets no web, skills or project instructions and performs
+no Governance setup. Missing external evidence is a reported limitation, not
+permission to widen its tools.
 
-If the frozen packet and permitted repository evidence cannot establish a
-material external fact, the reviewer reports that limitation. Presiding review
-then uses an eligible manual or external advisory route; it does not invent
-research results, widen the child's tools or create a research worker.
-Credentials never enter packets, results, logs or evidence. The fixed fresh
-in-memory session, ten-minute ceiling, parent cancellation, runtime/output
-validation and disposal requirements remain binding. Failure admits no partial
-result and uses the existing frozen manual packet.
+Local isolated review starts once, waits within ten minutes, collects one valid
+final advisory result and stops/archives. Label successful evidence
+`paseo-session: contained (pi-reviewer)`. Compare repository snapshots again after
+collection; reject mutations, malformed/partial results, timeout or cleanup
+failure and return the frozen external-reviewer handoff. Never resume or follow
+up with the reviewer or send a packet to an existing session.
 
 ## Validate and record runtime truth
 
@@ -139,9 +140,9 @@ unavailable when no independent source exposes it. Record overrides, frozen-
 condition conflicts, unsupported choices, request mismatches, fallback,
 findings, and limitations without silently substituting another selector.
 
-If the active harness cannot honor one of these listed choices, stop before
-dispatch and obtain a new supported owner choice. If internal review dispatch
-is unavailable, use only the manual frozen-packet path. Reviewer selection
+If local dispatch cannot honor the selected pair or any containment check,
+return the frozen external-reviewer handoff with the reason; no partial result
+is admitted. Reviewer selection
 grants no mutation authority.
 
 ## Keep role-specific behavior with its owner
