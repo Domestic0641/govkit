@@ -9,11 +9,11 @@ and scenarios. The abandoned Telemetry V1/Phoenix dependency is removed. Later
 actions and workers stay conditional; the kit-wide refactor exercise remains
 deferred.
 
-The [complete closed episode](review-history/2026-10-15-native-session-evaluation-review.md)
+The [complete closed episode](2026-10-15-native-session-evaluation-review.md)
 preserves owner authority, the confirmed explanation, placement, packet
 adoption checks, Preflight, Stage 1, the wording correction, validation and the
 previous review baseline. Earlier episodes are indexed in
-[review history](review-history/README.md).
+[review history](README.md).
 
 ## Reviewed checkpoints and result
 
