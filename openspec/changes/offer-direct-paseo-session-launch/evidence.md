@@ -49,3 +49,11 @@ Record the session locator and a short excerpt here. Status: **pending**, not pa
 Reviewer session `2bc0cde9-ce73-4206-ad7b-2318b76ccc50` returned no material findings. Selected/requested/observed model: `openai-codex/gpt-6.1-sol`, medium. Cleanup and repository post-check completed. See `findings.md` for provenance, limitations and Stage 2 disposition.
 
 Presiding rechecks at `7f8e4118`: strict validation valid; generator `--check` exit 0; archive rehearsal against `origin/main` passed with no paths; `git diff --check` clean. The 103-test Execute result remains supported within its recorded conditions, not independently rerun here. Human Acceptance 1 remains pending.
+
+## Human Acceptance 1 — owner accepted
+
+Owner supplied Pi session `01a141a5-813f-751e-a22d-48b7c67c7d2e`, inspected from its local session transcript. The agent proactively offered three direct sessions after identifying that the helper did not fit standalone improvement assessments. It supplied the purposes/location, all three full prompts and provider/model/thinking, asked for approval and did not launch.
+
+Limitation: the offer named `openai/gpt-5.4` without first validating availability; it explicitly conditioned launch on availability and refused silent substitution. The presiding assessment disclosed this to the owner. Decline and approved-launch paths were not observed. This observation supports the proactive-offer and approval-wait behavior only, not universal compliance.
+
+After that assessment, the owner explicitly confirmed **“Ha passes”**. Human Acceptance 1: **passed by owner**, within these stated observation limits. No checks were waived and no further session launch or integration was authorized. This result supersedes earlier pending status for Human Acceptance 1.

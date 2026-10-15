@@ -30,3 +30,7 @@ Use a fresh session with the updated instructions where a new session would help
 ### Writing reconciliation
 
 For this review record, evidence addendum and owner-facing acceptance request, the reader needs the result, proof limits and next observation. The rewrite candidate “Review passed; accept the change” was rejected because it loses the pending live check and implies acceptance. The adopted wording separates stable delivery from pending Human Acceptance and retains exact session/model identifiers. Historical producer process is not rewritten or inferred.
+
+## Acceptance update
+
+The owner accepted Human Acceptance 1 with “Ha passes” after reviewing session `01a141a5-813f-751e-a22d-48b7c67c7d2e` and the disclosed model-availability caveat. See `evidence.md` for observed behavior and untested paths. Delivery is reviewed and owner-accepted; earlier pending status is superseded. Change Complete still requires separate authority.
