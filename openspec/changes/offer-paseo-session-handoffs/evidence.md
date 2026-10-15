@@ -819,3 +819,7 @@ Merged `46f1d214` into `change/restore-governance-reminder-after-compaction` as 
 ## Restore branch carries 4.9 and 4.10
 
 Owner: "approve". `c302dd22` was merged into `change/restore-governance-reminder-after-compaction` as `a2643641`. The merge had no conflicts and left the worktree clean, so session `01a13fdf` can use the intake line and work launches.
+
+## 4.11 Always-on launch reference
+
+Owner approved ("approve that change. then merge into the worktree"). Added the launch rule line to the managed AGENTS block (template and this repository copy) and regenerated the governance action catalog. Full suite: 315 tests, 313 pass, 0 fail, 2 skipped. Strict validation passes.
