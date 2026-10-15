@@ -827,3 +827,7 @@ Owner approved ("approve that change. then merge into the worktree"). Added the 
 ## Live work-transition test
 
 Owner reported the work launch from a fresh restore-worktree session "worked", using a prompt that did not name the helper (tests the always-on AGENTS.md line, 4.11).
+
+## Preflight branch carries the current kit
+
+Owner approved ("proceed w merge"). Merged `9393694b` into `change/canonicalize-preflight-root-identity` as 59c340fb; clean, no conflicts.
