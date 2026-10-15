@@ -217,7 +217,8 @@ with these exact values:
      If **T**, its source bytes or the authorized edit changed, requalify instead
      of claiming identical inputs. Keep the original entry-state snapshot,
      including absence; do not replace it with the prepared Done bytes.
-   - Rerun with `--normalize-spec-eof`, the same qualified evidence arguments
+   - For that qualified spec-EOF retry only, rerun with `--normalize-spec-eof`,
+     the same qualified evidence arguments
      and the same `--roadmap-file` option when a status edit was prepared.
      Record the exact intended post-sync correction. A policy `passed` result
      handles the first whitespace failure and permits continuation; it does not

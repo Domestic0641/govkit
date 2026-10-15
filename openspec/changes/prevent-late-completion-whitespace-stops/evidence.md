@@ -381,3 +381,23 @@ stable plan `24107d5`. Changed paths are Completion skill step 5, existing
 rehearsal test and this evidence append. Finding 1 implementation is complete;
 Review owns resolution. All prior proof except retry coherence is preserved.
 No remaining execution task or blocker; Human Acceptance remains pending.
+
+
+### Bounded return — branch qualifier clarification
+
+Automatic Change Review Preflight received `a92c8885` against `dc21644a`:
+three exact paths, reliable bounded correction, no new interface, authority,
+dependency or operational effect. Context-integrated Stage 1 applies. Direct
+instruction walk exposed a new ambiguity: a separate imperative bullet could
+be read as normalizing every failure. Stage 2 retains Finding 1's exact scope
+and routes one follow-up local clarification to Execute under existing owner
+correction authority: explicitly limit that command to the qualified spec-EOF
+retry. No other delivery edit is permitted or made. This is the allowed
+newly-exposed-defect follow-up, not a new reviewer dispatch.
+
+Execute changed that bullet to “For that qualified spec-EOF retry only”.
+Same-context rewrite retained this explicit condition rather than the shorter
+“Rerun”, because the shorter form hid the branch constraint. The initial link
+probe also matched the documented `<relative link to archived change>` example;
+that is a placeholder, not a repository file target. The zero-missing-file
+claim above excludes that placeholder. No actual local link was missing.
