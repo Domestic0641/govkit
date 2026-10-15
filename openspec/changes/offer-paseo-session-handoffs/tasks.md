@@ -127,6 +127,11 @@ Execution rules for every task:
   - Verification: `node --test tests/session-handoff.test.mjs`, full suite, strict validation.
   - Expected result: read-only reviewers see the delivery diff without git access.
 
+- [ ] 4.14 Continue Initiate in an already-qualified session (HA-P14).
+  - Deliverable: `osgk-change-initiate` (**Create the OpenSpec plan**) and `harness-workspaces.md` (**Paseo workspace provisioning**) run the existing `paseo-workspace.mjs --verify-session` on the current session before provisioning or a launch offer; `ready-for-scaffold` continues to scaffold in that session; anything else keeps the existing provision, handoff/launch and stop route. No new helper mode.
+  - Verification: focused cases in `tests/governed-workspace.test.mjs`: a qualified session yields `ready-for-scaffold`; wrong worktree, `PASEO_AGENT_CWD` mismatch and command-only cwd do not; plus a guidance check that the transfer route still stops. Full suite, strict validation, archive rehearsal.
+  - Expected result: no redundant Initiate restart; wrong or ambiguous placement still cannot scaffold.
+
 ## 5. Remove the Pi adapter
 
 - [x] 5.1 Remove the adapter code and the protocol file, per `design.md` › *No Pi protocol file*. The parent is checked when 5.1.1–5.1.5 are checked and its closure check passes.

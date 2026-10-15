@@ -263,7 +263,7 @@ Governance decides.
 
 | Transition | Where the launch is described | Operations |
 | --- | --- | --- |
-| Change Initiate continuation | `osgk-change-initiate`, after a verified helper result | start, detach |
+| Change Initiate continuation | `osgk-change-initiate`, after a verified helper result, only when the current session does not already pass `--verify-session` (HA-P14) | start, detach |
 | Isolated Plan/Change Review Stage 1, local reviewer (`pi-reviewer`) | `review-and-response.md`, `osgk-plan-review`, `osgk-change-review` | start, wait, collect, end |
 | Other change-lifecycle handoffs into the change workspace (Plan Review → Execute, Update or Complete transfers) | `operations-and-handoffs.md`, `osgk-change-execute`, `osgk-change-update`, `osgk-change-complete` | start, detach |
 
@@ -475,6 +475,7 @@ not tracked in `tasks.md`):
 4. Before and after one provisioning and one launch, `paseo project ls` and
    `paseo workspace ls` show no new project and at most the one new change
    workspace.
+5. Initiate started in an already-qualified change workspace session continues to scaffold in that session with no launch or restart (HA-P14).
 
 ## Anticipated permissions and effects
 

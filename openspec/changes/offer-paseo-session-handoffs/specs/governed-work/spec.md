@@ -41,11 +41,15 @@ Lifecycle launches SHALL use the Paseo `pi` provider unless the owner names anot
 - **THEN** the helper starts one detached session in the exact workspace on the `pi` provider with that pair, sends the packet from a file, records the approval and requested pair in the packet, and returns the session identity
 
 ### Requirement: OSGK never chooses the model or reasoning level
-OSGK SHALL NOT choose, default, inherit or substitute a model or reasoning level. Before every lifecycle or work launch the source session SHALL ask the owner for the pair, recommending one with a short reason that applies only if the owner selects it; an earlier choice applies only when the owner says to reuse it. The helper SHALL refuse a lifecycle or work launch without both a model and a reasoning level before any Paseo command runs. Automatic model selection is deferred to a later phase. A local isolated reviewer's pair SHALL come from the `governed-review` rules, never the provider default.
+OSGK SHALL NOT choose, default, inherit or substitute a model or reasoning level. Before every lifecycle or work launch the source session SHALL ask the owner for the pair. The helper SHALL refuse a lifecycle or work launch without both a model and a reasoning level before any Paseo command runs. A local isolated reviewer's pair SHALL come from the `governed-review` rules, never the provider default. Automatic model selection is deferred to a later phase.
 
 #### Scenario: Agent recommends a pair
 - **WHEN** the agent asks the owner for a model and reasoning level
-- **THEN** it recommends one pair with a short reason and lists other options, and dispatches only the pair the owner selects
+- **THEN** it recommends one pair with a short reason and lists other options, and dispatches only the pair the owner selects; the recommendation applies only if the owner selects it
+
+#### Scenario: Earlier choice is not reused silently
+- **WHEN** the owner chose a pair for an earlier launch
+- **THEN** the agent asks again and reuses that pair only when the owner says to
 
 #### Scenario: Launch without a named pair
 - **WHEN** a lifecycle or work launch is requested without both a model and a reasoning level
@@ -169,11 +173,11 @@ Provisioning SHALL title the workspace with its exact branch and SHALL accept no
 - **THEN** it refuses before any Paseo command
 
 ### Requirement: Work transitions launch with owner-approved task text
-Within a lifecycle stage, the owner MAY have the agent start a session for the same change to continue or split work. The helper SHALL launch it through the same workspace, start, placement and report safeguards. The packet SHALL be a work-session header (not a lifecycle handoff; no stage change; the receiver establishes its own frame), the task text verbatim under *Owner-approved task*, and the source-session reference when readable. The task text SHALL be written or approved verbatim by the owner before launch.
+Within a lifecycle stage, the owner MAY have the agent start a session for the same change to continue or split work. The helper SHALL launch it through the same workspace, start, placement and report safeguards. The task text SHALL be written or approved verbatim by the owner before launch.
 
 #### Scenario: Owner asks for a test session in the same stage
 - **WHEN** the owner approves the exact task text for a new session on the same change
-- **THEN** the helper starts one session in the change workspace with the work packet and returns a launch report
+- **THEN** the helper starts one session in the change workspace and returns a launch report; the packet is a work-session header (not a lifecycle handoff, no stage change, the receiver establishes its own frame), the task text verbatim under *Owner-approved task*, and the source-session reference when readable
 
 #### Scenario: Work launch without task text
 - **WHEN** a work launch has no task text or no recorded approval

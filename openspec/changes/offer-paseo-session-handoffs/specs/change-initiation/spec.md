@@ -88,7 +88,19 @@ Change Initiate SHALL run bootstrap-safe exact-version preflight, establish the 
 - **THEN** it retains its existing adapter and is not forced through Paseo merely because the Paseo-specific Change Initiate transition exists
 
 ### Requirement: The producing initiation session terminates before scaffold
-The producing Change Initiate session SHALL terminate after a verified workspace handoff, an eligible exact manual provisioning handoff, an unresolved provisioning result, or a concrete blocker. It SHALL NOT invoke the OpenSpec scaffold or begin protected planning from the producing session.
+Before provisioning or a launch offer, Paseo Change Initiate SHALL run the existing read-only `--verify-session` check on the current session; on `ready-for-scaffold` that session is the destination and SHALL continue. Otherwise the producing session SHALL terminate after a verified workspace handoff, an eligible exact manual provisioning handoff, an unresolved provisioning result, or a concrete blocker, and SHALL NOT invoke the scaffold or begin protected planning.
+
+#### Scenario: Already-qualified session continues
+- **WHEN** the current session's exact canonical repository, worktree, branch and checkpoint qualify and its actual startup cwd and canonical `PASEO_AGENT_CWD` equal the governed worktree, so `--verify-session` returns `ready-for-scaffold`
+- **THEN** Change Initiate continues in that session to scaffold and existing-change preflight under normal authority and scaffold-once admission, without provisioning, a launch offer, a continuation handoff or a restart
+
+#### Scenario: Wrong or ambiguous placement does not continue
+- **WHEN** the self-check reports a different worktree, a cwd or `PASEO_AGENT_CWD` mismatch, or an ambiguous result
+- **THEN** the session does not scaffold and the existing provisioning, handoff or launch, and stop route applies
+
+#### Scenario: Command cwd is not session placement
+- **WHEN** only a command-specific working directory points at the governed worktree while the session started elsewhere
+- **THEN** the self-check does not return `ready-for-scaffold` and the session does not scaffold
 
 #### Scenario: Provisioning stops for manual provider start
 - **WHEN** the exact Paseo workspace has been automatically verified and no session-handoff launch is approved

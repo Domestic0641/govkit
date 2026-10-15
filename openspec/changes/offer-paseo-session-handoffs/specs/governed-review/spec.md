@@ -61,11 +61,15 @@ Every isolated Stage 1 packet, local or external, SHALL begin with the complete 
 - **THEN** no session starts and the external-reviewer handoff applies
 
 ### Requirement: The isolated review packet is the contract and the review identity
-The helper SHALL compose the isolated Stage 1 packet as the full contract, then a review identity block built from structured fields (review kind, change, branch, checkpoint and, for Change Review, baseline), then any owner feedback to assess, verbatim. When a review baseline is supplied, the helper SHALL itself write `git diff --stat` and the full `git diff <baseline>..<checkpoint>` of the reviewed worktree to one private file outside the worktree, name its path in the identity block, and delete it when the review ends; a failed diff SHALL refuse before any Paseo command. It SHALL add no presiding-agent instructions, focus lists, claim maps, summaries or return formats. A result without a limitations section is malformed.
+The helper SHALL compose the isolated Stage 1 packet as the full contract, then a review identity block built from structured fields (review kind, change, branch, checkpoint and, for Change Review, baseline), then any owner feedback to assess, verbatim. It SHALL add no presiding-agent instructions, focus lists, claim maps, summaries or return formats. A result without a limitations section is malformed.
 
 #### Scenario: Read-only reviewer receives the delivery diff
 - **WHEN** an isolated review with a baseline is started
-- **THEN** the identity names a helper-written diff file the reviewer can read, the file lies outside the reviewed worktree so the post-check is unaffected, and it is removed after the review
+- **THEN** the helper writes `git diff --stat` and the full `git diff <baseline>..<checkpoint>` of the reviewed worktree to one private file outside the worktree, names its path in the identity block so the reviewer can read it without affecting the post-check, and deletes it when the review ends
+
+#### Scenario: Review diff cannot be written
+- **WHEN** writing the baseline diff fails
+- **THEN** the helper refuses before any Paseo command and starts nothing
 
 #### Scenario: Presiding agent adds instructions
 - **WHEN** a review request carries free text other than owner feedback to assess
@@ -76,11 +80,11 @@ The helper SHALL compose the isolated Stage 1 packet as the full contract, then 
 - **THEN** the result is malformed, no partial result is admitted, and the external-reviewer handoff applies
 
 ### Requirement: A repository post-check guards the local reviewer
-After collection the presiding agent SHALL verify that the reviewed worktree's HEAD, its own branch ref, index, working tree including untracked and ignored files, its own worktree entry and shared Git configuration are unchanged from the frozen baseline, apart from paths on a fixed versioned harness-residue allowlist. Other branches, other worktrees and the shared stash SHALL NOT be compared, because parallel sessions change them; that is a stated limitation alongside the read-only tool profile. Any compared change SHALL make the result inadmissible and be reported, and the external-reviewer route SHALL apply.
+After collection the presiding agent SHALL verify that the reviewed worktree's HEAD, its own branch ref, index, working tree including untracked and ignored files, its own worktree entry and shared Git configuration are unchanged from the frozen baseline, apart from paths on a fixed versioned harness-residue allowlist. Any compared change SHALL make the result inadmissible.
 
 #### Scenario: Parallel work elsewhere during a review
 - **WHEN** another session commits on another branch or worktree while the reviewer runs
-- **THEN** the post-check still completes and the result is admitted
+- **THEN** the post-check does not compare other branches, other worktrees or the shared stash, still completes, and admits the result; that exclusion is a stated limitation alongside the read-only tool profile
 
 #### Scenario: Local reviewer changes the repository
 - **WHEN** the post-collection check finds any difference outside the harness-residue allowlist
@@ -107,6 +111,13 @@ A completed local review result SHALL carry a fixed helper-written intake line s
 #### Scenario: Result returns with a finding
 - **WHEN** the local reviewer returns a completed result with findings
 - **THEN** the presiding agent assesses and records each finding in Stage 2 before editing anything
+
+### Requirement: Review and launch start from one derived command
+The documented entry for a local review or a lifecycle launch SHALL be one helper command run from the change's worktree. The helper SHALL derive the repository, branch, change and checkpoint (HEAD) itself; the caller supplies only the review kind or entry, the model and reasoning, the approval for a launch, the baseline for Change Review, and owner feedback. The review identity SHALL also name the change files as `openspec/changes/<change>/` at the checkpoint.
+
+#### Scenario: Presiding agent dispatches a review
+- **WHEN** Plan Review or Change Review dispatches the local reviewer
+- **THEN** it runs the documented command without reading the helper source or writing a request file
 
 ## MODIFIED Requirements
 
@@ -341,13 +352,6 @@ The packet for an isolated Stage 1 SHALL be the Stage 1 contract, the helper-bui
 #### Scenario: Complete delivery reaches Change Review
 - **WHEN** a complete or effectively new delivery reaches Change Review
 - **THEN** preflight routes Stage 1 to one isolated reviewer with the contract and review identity, and the reviewer reads the delivery from the named checkpoint
-
-### Requirement: Review and launch start from one derived command
-The documented entry for a local review or a lifecycle launch SHALL be one helper command run from the change's worktree. The helper SHALL derive the repository, branch, change and checkpoint (HEAD) itself; the caller supplies only the review kind or entry, the model and reasoning, the approval for a launch, the baseline for Change Review, and owner feedback. The review identity SHALL also name the change files as `openspec/changes/<change>/` at the checkpoint.
-
-#### Scenario: Presiding agent dispatches a review
-- **WHEN** Plan Review or Change Review dispatches the local reviewer
-- **THEN** it runs the documented command without reading the helper source or writing a request file
 
 ## REMOVED Requirements
 
