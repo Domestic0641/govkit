@@ -339,3 +339,45 @@ an owner-selected reviewer for this delivered target. The corrected Plan Review
 selection is not silently inherited. No corrected delivery Stage 1 or Human
 Acceptance is claimed yet. Preflight record content is eligible for a safe
 amendment before meaningful reliance on the provisional Execute identity.
+
+## Corrected delivery final Review evidence
+
+The final delivery is `a4b3a43611c8a180bd8ee4a4ec1277e67e99a69e`, parent
+`e60cf005fbe28e853b3e615c1437d2a7782f86c3`. Owner-selected Astra/low advisory
+session `f1cddb84-93c5-4b03-8f14-e1797972de40` found no additional material
+findings; requested/observed profile, helper outcome, limitations and Stage 2
+disposition are recorded in `findings.md`. Worktree remained clean through
+review collection, with the same branch and delivery HEAD.
+
+Presiding checks after return:
+
+- Exact-version preflight: OpenSpec 1.14.1, healthy diagnostics and correct placement.
+- `openspec status --change report-governance-reset-on-kit-source-change --json` and supported Apply context: complete artifacts and 17/17 tasks, zero remaining.
+- `openspec show report-governance-reset-on-kit-source-change --json --deltas-only`: 3 operations. Direct accepted/delta comparison preserves 11 unaffected scenarios, explicitly changes post-retirement qualification and adds authorized-candidate continuity.
+- `openspec validate report-governance-reset-on-kit-source-change --strict`: passed.
+- `node .openspec-kit/bin/generate-agent-action-catalog.mjs --check`: passed.
+- `node --test tests/documentation-target-review.test.mjs`: 2 passed, no failures/skips.
+- `git diff --check`: passed.
+
+Inspected the final full-suite log `/tmp/osgk-continuation-final-suites.log`:
+118 passed, zero failures/skips. Reuse is valid because no implementation,
+fixture or source-owned guidance changed after that final run; Review writes
+only these records. Astra did not independently execute those tests. Automated
+Evidence 1 (reset reporting/clearing), 2 (native edit → continued work and guarded
+adoption) and 3 (affected suites, documentation and generation) are each
+supported within tested conditions. Old stop-only evidence is superseded.
+Fixture success is not live model compliance, exclusive authorship, provider
+acceptance or extension reload proof. Human Acceptance 1 remains pending.
+
+Same-context rewrite inventory and reconciliation: final findings disposition
+for future reviewers; final evidence explanation for maintainers; owner-facing
+result and acceptance request. Reworked the assessment to lead with continued
+authorized work and separate candidate editing from adoption. Shortened the
+owner request to the bounded acceptance decision. Retained exact identifiers,
+test counts, profile truth, exception/containment limits, genuine qualification
+stops and pending acceptance. All three targets reconciled; no new authority
+or changed technical meaning. No delivery document was edited in Review.
+
+Terminal record checkpoint: preserve substantively reviewed `a4b3a436`, create
+one linked successor with only findings/evidence and the existing Execute
+prefix/message. No push, installation, reload, archive or integration effect.

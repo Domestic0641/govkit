@@ -280,3 +280,66 @@ or other meaningful reliance occurred. Safe action: amend the provisional
 Execute checkpoint with preflight records, retaining its prefix/message.
 This proves declared-ref non-containment, not historical non-publication or
 protection against a concurrent publisher.
+
+## Corrected delivery Change Review — stable, acceptance pending
+
+Owner selection: “Astra low” for this final delivery. The supported session
+handoff reviewed exact checkpoint `a4b3a43611c8a180bd8ee4a4ec1277e67e99a69e`
+against baseline `3225fde7201eae7ba2d78c506b937d9d4ab51b6b`.
+Session `f1cddb84-93c5-4b03-8f14-e1797972de40`, workspace
+`wks_85be82fdb14ea874`: requested and observed provider `pi-reviewer`, model
+`openai-codex/gpt-6-astra`, thinking `low`, matched. Owner-selected local
+Astra route is the exact route exception (waived, not a passed native-Codex
+route check). Helper reported completed, cleanup true and postCheck completed.
+Containment is the helper's `paseo-session: contained (pi-reviewer)` label,
+not an OS sandbox guarantee. It cannot detect pushes, writes elsewhere, or
+changes to other branches, worktrees or the stash.
+
+Stage 1 returned: “No additional material findings identified in the inspected
+delivery.” This is advisory inspection, not an acceptance grant. It did not
+independently run tests, strict validation, generation, Git verification or
+archive rehearsal. It explicitly limited the 118 tests to producer evidence
+and retained the model-compliance, exclusive-attribution, reload and provider
+acceptance limits. No new finding requires a correction disposition.
+
+Stage 2: stable / no change. Presiding inspection of the corrected plan, code,
+source-owned notice, guide, testing note and proof supports the approved
+outcome: an already-qualified agent can edit governed candidate source and do
+more native work/context requests without another owner message, forced return
+or routine confirmation. Its original frame/instructions remain governing;
+candidate policy is not silently adopted. Unexpected, unattributed, uncertain
+or out-of-scope changes still require qualification. Genuine native failures
+and fresh-source adoption/submission checks remain. The bounded rendered
+snapshot is necessary to retain delivered instructions while candidate files
+are incomplete; no edit registry, copied runtime or automatic authorship claim
+is added. No implementation overbuild or new consequential scope identified.
+
+Verify composition: completeness 17/17 CLI-tracked tasks; correctness covers
+both ADDED requirements and the MODIFIED projection requirement; coherence
+matches D1–D4 and the Documentation Plan. Reset/clearing evidence is retained;
+old forced-stop proof is superseded. Current native fixtures cover continuity,
+original-source guidance, invalid/missing candidate files, ordinary/steering
+and explicit-confirmation adoption, with existing native negative controls.
+Guidance supports semantic judgment but tests do not prove model obedience or
+exclusive edit attribution. These limits do not contradict the bounded claim.
+
+Archive applicability independently rechecked with OpenSpec 1.14.1 Show and
+direct accepted/delta comparison: 2 ADDED and 1 MODIFIED requirements; all 11
+unaffected accepted scenarios are preserved verbatim, the post-retirement
+scenario is explicitly refined, and the authorized-candidate scenario is
+added. Strict validation passes. Earlier practice-archive generated-HTML merge
+conflict remains a Completion integration concern; no active archive performed.
+
+Human Acceptance 1 is now eligible and remains pending: ask whether the native
+edit/work fixtures and controls sufficiently demonstrate uninterrupted
+authorized Governance editing under delivered instructions, with the documented
+adoption/reload and model-judgment limits. The owner may accept this bounded
+proof, request a specific additional observation, or decline. No installation,
+reload, publication, integration or acceptance is inferred.
+
+Checkpoint decision: automatic Execute → Review; source mutation owner Execute;
+preserve reviewed `a4b3a436` and its immutable origin `8cff3d59`. Create one
+terminal record successor with the same `execute: continue authorized Governance
+source edits` prefix/message, containing only findings/evidence. No amendment
+of the reviewed target. Required durability is the final advisory/disposition
+and acceptance status; no unrelated dirt or delivery changes.
