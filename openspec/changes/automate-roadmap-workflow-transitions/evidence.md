@@ -339,3 +339,19 @@ limits. No eligible reviewer selection exists for this review, so dispatch is
 pending the owner’s local model/reasoning or external choice. Delivery ledger:
 8/8 complete; remaining tasks none; blocked implementation tasks none. No safe
 review dispatch can proceed without that selection. No acceptance is inferred.
+
+## Change Review — isolated Stage 1 and Stage 2 result
+
+Owner chose Opus 5.5 / low. Session
+`fa60a352-182c-49d9-a301-1603afdd3668` reviewed delivery `123d232f` read-only;
+requested/observed pair matched, cleanup true and repository post-check
+completed. Full provenance, limits, advice and Stage 2 dispositions are in
+`findings.md`.
+
+Two blocking plan/failure-contract corrections are accepted for proposal:
+restore prepared roadmap state on every failed rehearsal, and handle a selected
+roadmap tracked at T but absent at HEAD. The exact correction batch awaits owner
+approval for Update → Plan Review → Execute → originating Change Review.
+No acceptance readiness: Human Acceptance 1/2 remain pending; no completion,
+publication, new reviewer or remediation execution was performed. CLI delivery
+ledger remains 8/8, but passing tests do not cover these two untested cases.

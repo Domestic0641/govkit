@@ -245,3 +245,130 @@ question with the actual admission/choice rules. Lead with 8/8 delivered and the
 remaining reviewer choice; distinguish tests from review/acceptance, preserve
 local containment limits, and keep the options concrete. All response/record
 targets reconciled; no unresolved meaning change.
+
+## Change Review Stage 1 return and Stage 2
+
+### Reviewer provenance
+
+Owner selected “opus 5.5 low” for this Change Review. Local configured profile
+matched the required read-only vector, exact Pi binary, bridge entry and
+`paseoTools.enabled: false`, with no reviewer-specific env. Dispatched once via
+`session-handoff.mjs start --kind change --model
+claude-bridge/claude-opus-5-5 --thinking low --baseline
+e30b28413c2b9134df74878343ba59deab50d2c1`.
+
+Result: `paseo-session: contained (pi-reviewer)`, session
+`fa60a352-182c-49d9-a301-1603afdd3668`, workspace `wks_d04adfbbd6fc8e93`,
+review checkpoint `123d232f4cf78873ce0eef27baa803762365add0`. Requested and
+independently observed model/reasoning were both
+`claude-bridge/claude-opus-5-5` / `low`. Cleanup true; repository post-check
+completed. The profile and post-check are not an OS sandbox and cannot detect
+pushes, outside-worktree writes or changes to other branches/worktrees/stash.
+No follow-up or second reviewer was launched.
+
+The reviewer inspected the full 27-file diff, tasks/evidence, four deltas and
+current accepted/kit wording. It found D1 placement and preserved safeguards,
+D2's one-line projection/test, narrow helper input/isolation, D5 vocabulary and
+MODIFIED delta coverage coherent. It relied on recorded test/validation results;
+it did not rerun tests, rehearsal or setup. Both live Human Acceptance labels
+remain pending. Historical open-task entries are superseded by final 8/8 ledger
+entries, not a current task discrepancy.
+
+### Review Finding 1 — failed rehearsal leaves prepared roadmap state
+
+Source: isolated Stage 1, additional defect. Reviewer confidence high in the
+procedural gap, no live reproduction claimed. Target: completion step 5 and
+design D3 step 4. Preparation changes the real completion working file; only a
+roadmap-only merge conflict explicitly restores it. Other failing statuses say
+stop and write only evidence, without restoration. Suggested restoration on
+failure or explicit retention as evidence; no correction authority granted.
+
+Stage 2 source check confirms the missing cleanup instruction. Narrow the
+reviewer's “unrecorded” characterization: preparation already records item/T/
+edit unit/link in evidence. The defect is residual prepared working-tree state
+on a stopped operation and ambiguous recovery, not complete absence of a record.
+
+Disposition: **accept**, blocking now; response **plan correction**, with exact
+correction approval pending. Make the completion workflow preserve the file's
+preparation-entry state (bytes or absence), then restore only that prepared file
+on every non-passing rehearsal result before fallback or stop. If originally
+absent, remove only the file this preparation created. Preserve unrelated dirt;
+record the failed result and restoration. A failed/uncertain restoration stops
+with its actual residual state, not a success claim. Keep original failure
+classification, spec/non-roadmap stops, and roadmap-only fallback/rerun rules.
+Reject silently keeping a draft because it perpetuates the ambiguous stop state.
+
+Affected: D3 failure/recovery, completion skill step 5 and its task/evidence.
+No implementation, strategy or acceptance edit is made by Review. This expands
+the protected failure procedure and therefore goes through Update/Plan Review,
+not an unreviewed prose patch.
+
+### Review Finding 2 — T-only roadmap rejected at branch HEAD
+
+Source: isolated Stage 1, additional edge-case defect; reviewer confidence
+medium, with no live reproduction. Targets: helper `ls-tree HEAD` admission and
+completion preparation. A recorded origin is located at freshly qualified T,
+but a collection created/moved there after branching may be absent at HEAD.
+The selected file then fails setup instead of reaching the already-defined
+roadmap-conflict/no-write route. Reviewer suggested a no-write case or recording
+a limitation; neither suggestion grants scope or permission.
+
+Stage 2 confirms directly that the helper requires `100644`/`100755` at HEAD
+and returns setup-failed for absence, while D3's origin lookup is T-based.
+Disposition: **accept**, blocking now; response **plan correction**, with exact
+correction approval pending. Preserve the promised T-based behavior rather than
+add a new no-write exception or known-limitation waiver. Admit the single
+selected file when it is a regular tracked roadmap at HEAD, or, if absent there,
+at the already-qualified T. Use that regular source mode for the quarantined
+index; add the file there when absent. Keep exact path, real working-file and
+parent non-symlink checks, no unrelated dirty-tree overlay and no real Git/file
+mutation by the helper. Reject absent-at-both or nonregular source entries.
+
+Extend the existing rehearsal fixture with a roadmap absent at branch HEAD but
+present at T, prepared with the Done line: assert no setup-failed admission,
+its actual merge result (including normal add/add roadmap conflict), and real
+repository snapshot preservation. A roadmap-only conflict still restores the
+preparation-entry state (absence here), reruns without selection and becomes
+material Roadmap Develop input under D3/D4. Do not weaken other conflict stops.
+This does not promise conflict-free integration where Git reports a conflict.
+
+Affected: B1 helper input contract in design D3/help, helper implementation,
+focused tests, completing skill and task/evidence plan. Existing HEAD-backed
+input and isolation checks must remain passing; update their expected admission
+boundary only for the exact T-only case. Reuse unrelated placement/vocabulary
+proof. No new helper, session platform or actual roadmap change is proposed.
+
+### Combined recommendation and route
+
+The confirmed outcome still needs safe origin status completion and automatic
+separate strategy continuation. The minimum sufficient correction restores
+preparation state on failure and allows the T-based file into the existing
+quarantined rehearsal. The smaller apparent alternatives—retain unexplained
+dirt, waive T-only cases or weaken rehearsal—lose approved safety or outcome.
+No generalized cleanup or dirty-tree ingestion is needed.
+
+Requested owner approval: one bounded batch through Change Update → Plan Review
+→ Change Execute → this originating Change Review, subject to stable plan and
+execution admission. Update proposal/design/tasks/Documentation and Evidence
+plans plus affected deltas only if their protected contract changes; preserve
+D1/D2/D4/D5, origin attribution, all unrelated requirements, both Human Acceptance
+labels and their owner decisions. Implementation touches the existing helper,
+its test and completion skill; no Windows, paid experiment, publication or
+source roadmap write. Review-owned records carry this exact correction packet.
+
+Delivery ledger is 8/8 done but **not stable** under independent review. Both
+findings need correction/recheck before acceptance. No new remediation tasks
+are invented or marked done by Review. No safe authorized correction remains
+without the plan/failure-contract approval. Earlier Automated Evidence results
+are supported only in their tested conditions, not these uncovered cases.
+
+Same-context rewrite: compared finding explanations, dispositions and owner
+request with source and reviewer advice. Separate residual state from missing
+recording; explain the T/HEAD difference as current target versus old branch;
+lead with concrete corrections, preserve restoration uncertainty and unchanged
+acceptance. Every record/response target reconciled; no unapproved meaning edit.
+
+Checkpoint action: substantive Stage 1 reviewed `123d232f`; preserve it. Create
+one terminal `execute:` review-record successor with only findings/evidence,
+linked to that frozen delivery. No plan, task, implementation, acceptance or
+publication mutation occurs in this Stage 2 batch.
