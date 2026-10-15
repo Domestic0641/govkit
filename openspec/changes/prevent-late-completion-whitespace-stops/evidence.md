@@ -401,3 +401,56 @@ Same-context rewrite retained this explicit condition rather than the shorter
 probe also matched the documented `<relative link to archived change>` example;
 that is a placeholder, not a repository file target. The zero-missing-file
 claim above excludes that placeholder. No actual local link was missing.
+
+
+## Bounded Change Review — corrected retry
+
+Automatic provenance; coverage **bounded**, context-integrated Stage 1.
+Baseline `dc21644a`; correction tips `a92c8885` and `2ebac4b0`. Fresh exact-version
+preflight and actual-session placement passed at the latter clean tip. Scope is
+one Completion retry passage, one existing-family test and execution evidence;
+all changes and their combination were inspected. The original reviewed plan,
+requirements, helper, test apparatus and acceptance boundary remain unchanged.
+Risk is misordered retry/restoration, not a new architecture or external effect.
+No reviewer launch is required or performed for this bounded return.
+
+Verify completeness: CLI context reports 8/8 complete, no remaining tasks.
+Correctness: the corrected sequence matches Finding 1's four remediation steps;
+normalization is now explicitly conditional, preserved evidence arguments and
+roadmap option remain, failed retries restore entry state, and terminal routes
+apply only to unresolved results. Coherence: shared whitespace policy remains
+in Operations; Completion owns the local retry. No duplicate controller or
+spec/API change. No new blocking issue remains after the one branch-qualifier
+follow-up. Earlier delta applicability proof is reused because no delta or
+accepted requirement changed; skip_specs remains inapplicable.
+
+Evidence assessment: Automated Evidence 1–2 remain supported within tested
+conditions on unchanged helper code. Automated Evidence 3's contradicted retry
+portion is superseded by the corrected ordered instructions and combined test;
+its corrected claim is supported within tested conditions. The full 22/22 run
+and fresh 1/1 focused run exercise the delivered test; strict validation and
+`git diff --check dc21644a..HEAD` pass. Fresh actual local-link target resolution
+reports zero missing targets, excluding the explicit example placeholder.
+Inspection verifies the source-byte/T/edit requalification rule and preservation
+of absent entry state, while the new runtime case covers an existing entry.
+Existing target-only roadmap tests retain absent-entry boundary evidence.
+Manual restoration in the fixture is not proof of an automated workflow;
+actual instructions were assessed separately. No live consumer, Windows,
+publication, real archive or Human Acceptance was performed.
+
+Stage 2 resolves Review Finding 1. Delivery is stable for Human Acceptance 1,
+not accepted or ready for authorized completion by inference. The owner should
+decide whether visible preserved findings, exact unchanged capture bytes,
+bounded formatting correction and retained integrity/substantive stops meet the
+approved interruption-reduction goal. They may accept, request detail or decline.
+No remaining execution task or safe unperformed implementation work remains.
+
+Same-context rewrite invoked for the resolution paragraph, this review result
+and the owner-facing acceptance request. Replaced “acceptance readiness
+re-established” with “delivery is stable for Human Acceptance 1”; replaced a
+generic request to approve evidence with the concrete satisfaction decision.
+Retained finding/evidence labels, exact checkpoints, manual-sequence limitation,
+unchanged evidence claims and pending acceptance. All targets reconciled without
+changing disposition, authority or scope. Select one terminal record successor,
+retaining the execute prefix/message and only findings/evidence paths; preserve
+the substantively reviewed delivery identity. No push or amendment.

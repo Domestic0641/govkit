@@ -107,3 +107,18 @@ Governance and Execute admission and consume the complete remediation above.
 No plan, roadmap, Human Acceptance, archive, publication, Windows or live
 consumer effect is approved. No new reviewer launch is approved by this reply;
 the executor must follow the owning Review's receiving and launch gates.
+
+
+## Review Finding 1 — bounded correction resolution
+
+Automatic bounded Change Review assessed `2ebac4b067e895ad5e97f4211e9a96fd5c5693ba`,
+with initial correction `a92c8885` and predecessor `dc21644a` preserved.
+Disposition remains **accept / local correction**; status: **resolved**.
+Completion now explicitly limits normalization to the qualified EOF branch,
+re-prepares and verifies the same Done overlay, retains the original entry-state
+snapshot, restores it on failed retry, and distinguishes a handled first failure
+from the unresolved result. Roadmap-only conflict fallback and all other stops
+remain. Direct instruction inspection plus the real-runtime combined fixture
+support resolution within the stated manual-sequence limits; no claim of future
+agent compliance or live completion is made. No plan or roadmap correction.
+Human Acceptance 1 is now eligible and remains pending; no archive authorized.
