@@ -460,3 +460,7 @@ In `restore-governance-reminder-after-compaction` Change Review, reviewer `01a13
 ### Return review — HA-P10
 
 Bounded, context-integrated. The intake is fixed helper text that appears only on completed results and points to the existing Stage 2. The standard matches the delta. Full suite and strict validation pass. No new findings; Stage 2 is stable.
+
+### HA-P11 — no safe route for work transitions
+
+In session `01a13fdf`, the owner asked for a fresh session to run a real compaction test with an agent-drafted prompt. The helper refused free text, so the agent started `2c98c961` with `paseo run` directly. That launch had none of the helper's checks, and its approval was inferred from "sol 6.1 low". I proposed deferring work transitions to an improvement. Owner: "I'd rather have everything working out of the gate." Valid. Routed to task 4.10, together with a no-bypass rule.

@@ -225,3 +225,7 @@ Bounded, context-integrated. MODIFIED *A repository post-check guards the local 
 ## HA-P10 return
 
 Bounded, context-integrated. ADDED *A returned review result names its intake*. Task 4.9. The intake line is fixed helper text that points to the existing Stage 2 and restates no rules. Verdict: **Stable**.
+
+## HA-P11 return
+
+Bounded, context-integrated. Two ADDED `governed-work` requirements. The exception to "no free text" is narrow: owner-written or owner-approved task text, verbatim, marked as such, for the same change and workspace. It never changes the lifecycle stage. The lifecycle packet is unchanged. Task 4.10. Verdict: **Stable**.

@@ -139,7 +139,9 @@ Acceptance launch 6. The owner chose the reference over a new handoff
 contract; rigorous handoff packets belong to the later CLI roadmap. After a
 successful launch the source ends with a short launch report, not the
 copyable continuation, and provisioning always titles the workspace with its
-branch (HA-P5, HA-P6). Owner
+branch (HA-P5, HA-P6). Work transitions inside a stage use the same
+launcher with the owner-approved task text verbatim and a header saying they
+are not lifecycle handoffs; direct Paseo starts are forbidden (HA-P11). Owner
 feedback may follow verbatim. The helper composes the packet from request
 fields and refuses free caller text.
 
