@@ -53,8 +53,21 @@ None: this is extension logic only, with no persisted format change. Rollback re
 
 ## Documentation Plan
 
-- **`.openspec-kit/docs/governance-confirmation.md`, § "Current-result availability and uncertainty".** Replace "A missing, altered, duplicate, errored or compacted-away current result stops dependent continuation" with two statements. First, a missing, altered, duplicate or errored result still stops dependent continuation. Second, when a session compaction summarized the result, its single matching native record qualifies the state if all other source, session, worktree and kernel checks pass; the summary text never does. Keep the paragraph's other sentences.
-- **`docs/testing.md`, the continuation rationale near line 165.** Change "missing, altered, duplicate, errored or compacted-away state results block affected work" so that compaction-summarized results qualify only through their native record, and all other loss still blocks. The suite table row purposes are unchanged, so no inventory or row update is needed.
+Rewrite each target paragraph as a whole. Partial edits would leave unconditional "must remain available/visible" statements that contradict the exception.
+
+- **`.openspec-kit/docs/governance-confirmation.md`, § "Current-result availability and uncertainty", first paragraph (around lines 341–345).** It must say:
+  - after a valid native submission, the matching successful tool result normally stays in the model context, and the adapter keeps and updates its tool-call reference as now;
+  - when a session compaction has summarized that result, the state qualifies only from its single matching native `osgk.action` record, and only if all other source, session, worktree and kernel checks pass;
+  - the summary text never qualifies the state;
+  - any other missing, altered, duplicate or errored result stops dependent continuation and does not trigger another healthy automatic packet.
+
+  Leave the section's later paragraphs unchanged.
+- **`docs/testing.md`, the continuation-rationale sentences starting "Loaded policy and the current validated state result must remain visible" (around lines 164–166).** The rewrite must say:
+  - loaded policy must remain visible;
+  - the current state result must remain visible or, after compaction, be qualified by its native record;
+  - all other missing, altered, duplicate or errored results block affected work.
+
+  The suite table rows are unchanged.
 - `.openspec-kit/pi/package/README.md` and the reminder source are unaffected; no other documentation names this behavior.
 
 ## Accepted-owner and delta reconciliation

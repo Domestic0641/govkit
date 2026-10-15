@@ -49,14 +49,15 @@ In the existing native fixture, run: confirm a GOVERNED state, start a turn, app
 
 ### Automated Evidence 2: Everything else still fails closed
 
-Under compaction, each of the following still yields the failure notice and an `osgk-context-binding-changed` failure entry:
-- recording of the state was uncertain or failed, so there is no matching `osgk.action` record;
-- the recorded state differs from the retained state;
-- the branch's tool result is errored;
-- the state's tool result lies in the kept range but is missing from the outgoing messages;
-- a source-identity change, a session mismatch or a missing kernel.
+Under compaction, each variant isolates one predicate and asserts its setup cardinality first. Each must yield the failure notice and an `osgk-context-binding-changed` failure entry:
+- no matching record;
+- exactly one record with a different state;
+- duplicate matching records;
+- exactly one errored branch result;
+- a result in the kept range that is missing from the outgoing messages;
+- a missing kernel, a source-identity change, or a session mismatch.
 
-Without compaction, the existing "continuation cannot silently lose", "modified/duplicate/error" and "new validated mode" tests still pass unchanged.
+A predicate the fixture cannot express is recorded as a proof limitation, not covered by a different rejection path. Without compaction, the existing "continuation cannot silently lose", "modified/duplicate/error" and "new validated mode" tests still pass unchanged.
 
 ### Automated Evidence 3: Next owner message after compaction
 
