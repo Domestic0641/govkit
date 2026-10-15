@@ -67,6 +67,14 @@ integration rule instead of each defining its own.
 ## Related proposals and roadmap fit
 
 - No duplicate active packet was found.
+- Consolidated 2026-10-15:
+  [`target-upgrade-pull-requests-to-default-branch`](../../archive/2026-10-15-target-upgrade-pull-requests-to-default-branch/improvement.md).
+  `./osgk` install and upgrade take both the preparation base and the pull
+  request target from the current branch (`resolveGitHubTopology()` in
+  `.openspec-kit/bin/osgk-updater.mjs`). Run from a feature branch, the upgrade
+  carried unrelated feature commits and targeted that branch. The shared
+  integration rule must start from and target the verified default-branch tip,
+  without changing the operator's branch or working tree.
 - Candidate fit: roadmap `openspec-and-governed-workflows`. Not assigned.
 
 ## Optional supporting material
