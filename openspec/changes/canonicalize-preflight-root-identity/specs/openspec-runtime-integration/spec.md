@@ -5,12 +5,9 @@ Ordinary and bootstrap preflight SHALL preserve exact required OpenSpec runtime,
 repository-root, schema, name, Status, Instructions, and ordering checks while
 qualifying change-relative mutation through generic Git placement. Bootstrap
 SHALL NOT run change Status or emit change-relative Status before a scaffold
-exists. Preflight SHALL resolve the selected project root, the Git top level,
-and every Doctor, Status and Context root it compares to the real filesystem
-folder before comparison. It SHALL report the real Git top-level folder as
-`repositoryIdentity`. When a required root cannot be resolved, preflight SHALL
-fail with a structured `root_unresolvable` result naming the root role and
-path. It SHALL NOT fall back to lexical comparison.
+exists. Root comparisons and `repositoryIdentity` SHALL use each root's
+resolved real folder; an unresolvable root SHALL fail closed with
+`root_unresolvable`.
 
 #### Scenario: Correct destination runs ordinary preflight
 - **WHEN** a scaffold exists in the unique canonical worktree at the required checkpoint
