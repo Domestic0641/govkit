@@ -231,6 +231,27 @@ test('source-change reset is projected, reported once and cleared by a later det
   assert.equal(continued.record.result.state.workingMode,'governed');
  } finally {await writeFile(sourcePath,source);}
 });
+test('historical null state retires the reset reason after another source change',async()=>{
+ const h=harness();assert.ifError((await h.call('establish',semantic('read-only'))).error);
+ const path=join(fixture,'.openspec-kit/config/agent-actions/governance/procedures/continue-or-modify-frame.md');
+ const source=await readFile(path,'utf8');
+ try {
+  await writeFile(path,source+'\nSynthetic source B.\n');
+  const reset=await h.call();assert.ifError(reset.error);
+  assert.ok(reset.record.result.sourceChangeReset);
+  assert.equal(reset.record.result.state,null);
+  await writeFile(path,source+'\nSynthetic source C.\n');
+  const entries=h.manager.getBranch().filter(e=>e.customType==='osgk.action').map(e=>({id:e.id,data:e.data}));
+  const projection=projectHistory(entries,{sessionId:h.manager.getSessionId(),worktree:fixture,resultCallIds:entries.map(e=>e.data.native.toolCallId),sourceIdentity:await actionSourceIdentity(fixture,await loadAction(fixture))});
+  assert.equal(projection.available,true);
+  assert.equal(projection.determination,null);
+  assert.equal(projection.sourceChangeReset,null);
+  const next=await h.call();assert.ifError(next.error);
+  assert.equal(next.record.result.sourceChangeReset,undefined);
+  assert.equal(next.record.result.state,null);
+  assert.doesNotMatch(next.result.content[0].text,/kit source changed/);
+ } finally {await writeFile(path,source);}
+});
 test('retired operations fail clearly and pure inspection has no session effects',()=>{
  // This direct, unbridged CLI fixture must not borrow the invoking agent's
  // call/worktree-bound context or private completion transport.

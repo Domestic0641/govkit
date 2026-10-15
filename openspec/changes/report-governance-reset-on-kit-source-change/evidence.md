@@ -51,3 +51,17 @@ Run: owner-authorized execution resumed in the canonical change worktree; sessio
 Checkpoint selection: no working commit exists for this execution run. Create one local `execute: report governance resets on kit source changes` commit containing only the three runtime/extension files, two schemas, two suites, canonical operator guide, generated HTML companion, tasks and evidence. The expected tree is that exact inspected path set; predecessor is the reviewed-plan base above. No remote, acceptance, archive or integration effect is included. This provisional delivery checkpoint passes its exact tree and complete task/evidence scope automatically to Change Review Preflight; Execute does not select a reviewer.
 
 Writing reconciliation also covered the final result and handoff: shortened the account to delivered behavior, proof and the remaining review/acceptance gate, preserving exact checks, limitations, paths and commit metadata.
+
+## Review Finding 1 — correction evidence
+
+The owner selected local Astra/low for the required isolated review. Helper session `14815907-2e8d-458e-a608-650dbef80b33` requested and independently observed `openai-codex/gpt-6-astra`, reasoning `low`; cleanup and repository post-check succeeded. Stage 2 accepted its one material finding as an in-scope implementation defect; full disposition and containment limits are in `findings.md`.
+
+Correction: retire `sourceChangeReset` on later observed absence or uncertainty before excluding a mismatched-source record. Existing determination/source/instruction and native checks remain unchanged. The new A→B reset→C regression directly asserts null projected state/reset, no reset field in the command result, and no rendered source-change reason.
+
+Proof: focused projection/schema/regression checks passed (3 tests). `node --test tests/agent-action-runtime.test.mjs` passed (105 tests, 0 failures/skips). Strict OpenSpec validation, generator `--check` and `git diff --check` passed. The source identity companion was regenerated. The 12-test Pi result and operator-guide walkthrough remain applicable because the correction does not change extension sequencing or documentation; the full runtime suite covers the changed projection and native consumers.
+
+Automated Evidence 1's original multiple-source clearing claim was incomplete; it is now supported within the added A→B→C conditions. Automated Evidence 2 and unaffected Evidence 3 claims are preserved. No live-model or reload claim is added. Parent-relative reconciliation retains the four-line correction and one existing-harness regression as the smallest complete D1 implementation.
+
+Checkpoint selection: preserve substantively reviewed `4f7e980a8235874986b7553b331a55fab50ebe35`. Create one linked `execute: resolve source-reset review finding` successor with runtime projection, its regression, generated source identities, correction evidence and the exact incoming Review record. No unrelated dirt or external effect. All original tasks remain complete; return automatically to bounded Change Review.
+
+Same-context rewrite inventory: correction assessment/findings for the presiding reviewer; correction evidence for future reviewers; final acceptance explanation for the owner. A shorter candidate led with the incorrect repeated-reset behavior and its correction, then proof and the remaining acceptance decision. Exact diagnostics, model/session/checkpoint values, test results, safeguards and limits were retained for traceability. No protected meaning or unresolved wording changed.

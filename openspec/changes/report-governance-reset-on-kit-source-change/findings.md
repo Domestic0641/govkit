@@ -17,3 +17,23 @@ Pending: owner selects the external-review route or continues the owning review 
 Checkpoint selection: this is preflight-only record content in the same run; the provisional Execute commit has not been substantively reviewed or otherwise relied on. Preserve its `execute:` prefix/message and amend only after current publication and ordinary amendment-safety checks pass. Do not create a separate automatic `review:` commit. Rewrite reconciliation shortened the owner-facing explanation to completed delivery, proof and the required reviewer choice, retaining limitations and all remaining gates.
 
 Amendment evidence: the sole publishing remote is `origin`; fresh `git fetch origin` succeeded and no mapped remote-tracking branch contains the captured provisional predecessor. No dependent commit names it as parent. HEAD, parent, tree and immutable ancestry match the packet; only this authorized preflight record is dirty. This proves current declared-ref non-containment, not historical non-publication or absence of a concurrent publisher. Selected action: amend the provisional `execute:` checkpoint with this record, retaining message and delivery content. Stage 1 has not started.
+
+## Isolated Stage 1 — received
+
+Owner Direction: “Route to Astra low”. This supersedes the earlier pending selection and explicitly selects the local route despite the native-Codex route restriction; that restriction is waived for this exact dispatch, not reported passed. Selected and requested: `openai-codex/gpt-6-astra`, reasoning `low`, provider `pi-reviewer`. The helper independently observed the same pair. Session `14815907-2e8d-458e-a608-650dbef80b33`, workspace `wks_85be82fdb14ea874`; `paseo-session: contained (pi-reviewer)`. Cleanup succeeded and repository post-check completed. The configured read-only profile is not an OS sandbox; the post-check cannot detect pushes, external writes, other branch/worktree changes or stash changes.
+
+Intake: Stage 1 advisory received for Change Review at `4f7e980a8235874986b7553b331a55fab50ebe35`; entered Stage 2 before any correction. This reviewed checkpoint is now relied upon and will be preserved.
+
+### Review Finding 1 — an already-cleared reset reason can return
+
+Source: independent Stage 1 inspection of `working-session.mjs:27–35`. High-confidence control-flow finding, not independently executed by the reviewer. A determination under A followed by observed null state under B and retrieval under C can report another A→C reset. The B record takes the source-mismatch `continue`, bypassing reset-reason clearing. This contradicts D1 and the operator guide. Suggested remedy: let later observed-null records retire the reason even when their source is no longer current, preserve source checks and stale-state exclusion, and prove A→B reset→C projection/rendering.
+
+Reviewer limitations: read-only inspection of supplied diff and artifacts; no independent Git/worktree verification, test execution, generator or strict-validation rerun. Producer reconciliation was assessed from the durable record. No live model/reload/provider-acceptance or Human Acceptance claim was established. No other material finding was returned.
+
+## Stage 2 — Finding 1 accepted for local correction
+
+Presiding inspection confirms the early `continue` bypasses D1's clearing rule. Disposition: **accept / local correction**, blocking accurate reset reporting now. Existing execution authority covers this exact implementation/test correction; it changes no protected plan meaning or effects.
+
+Execute packet: clear only the reset explanation when later observed-null or uncertain records apply before the source-mismatch branch. Preserve determination exclusion, instruction-source submission checks, native correlation, schemas, routing, turn hold, documentation and prior evidence. Add the missing A→B reset→C regression checking projected `sourceChangeReset` and rendered absence of the reason. Repeat affected projection/schema tests and the runtime suite; retain Pi and documentation results because their code and assumptions are unchanged. Return through bounded context-integrated Change Review. No roadmap, dependency, external or acceptance effects.
+
+Same-context transfer: incoming Review-owned content is this Stage 1/Stage 2 addition in `findings.md`; Execute owns `working-session.mjs`, `tests/agent-action-runtime.test.mjs`, and correction evidence. All paths are in the existing approved delivery, with no unrelated dirt. Preserve `4f7e980a` and create one linked `execute:` correction successor carrying these records and the implementation. No separate intermediate record commit or reviewer dispatch is needed.

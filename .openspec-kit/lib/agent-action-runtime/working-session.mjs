@@ -24,6 +24,10 @@ export function projectHistory(entries, { sessionId, worktree, resultCallIds, de
       if (record.native.sessionId !== sessionId || record.worktree !== worktree) return empty('Cross-session/worktree history excluded.');
       if (record.family !== 'governance.confirm-frame') continue;
       if (record.native.origin === 'pre-model' ? !deliveryIds.includes(record.native.deliveryId) : !resultCallIds.includes(record.native.toolCallId)) return empty('Invocation has no visible native terminal result or pre-model delivery.');
+      // A later absence or uncertainty retires the explanation even if its
+      // source has since changed again; it cannot revive a determination.
+      if (record.result.kind === 'error' || record.result.kind === 'incomplete'
+        || (record.result.status === 'observed' && record.result.state === null)) sourceChangeReset = null;
       if (record.sourceIdentity !== sourceIdentity) {
         determination = null; priorDeterminationRef = null;
         if (record.result.determination != null) sourceChangeReset = { from: record.sourceIdentity, to: sourceIdentity };
