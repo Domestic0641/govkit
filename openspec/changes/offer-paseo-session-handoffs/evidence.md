@@ -835,3 +835,11 @@ Owner approved ("proceed w merge"). Merged `9393694b` into `change/canonicalize-
 ## 4.12 Always ask for the model (HA-P12)
 
 Owner direction: "lets just have it always ask for now and defer automatic model selection to a later phase." Trigger: the report-execute-ledger-progress Initiate launch (source session 01a14048) passed no pair, so plan writer 44814638 started on the Pi default (openai-codex/gpt-6.1-sol low) instead of the expected Opus 5.5 low. The helper now refuses lifecycle and work launches without both model and thinking (`model-choice-required`) before any Paseo command; the launch standard requires asking each time. Full suite: see commit; strict validation passes. Return review: bounded to one refusal line, three test updates and the standard sentence; no new findings.
+
+## Ledger-progress branch carries 4.12
+
+Owner approved ("please merge it"). Merged `54a02dd2` into `change/report-execute-ledger-progress` as f0327b10; clean, and its untracked in-progress `plan-review.md` was left untouched.
+
+## 4.13 Helper-written review diff (HA-P13)
+
+Owner direction: "the helper should write the git diffs." Context: the pi-reviewer profile runs `--tools read,grep,find,ls`, and pi-claude-bridge starts Claude Code with `tools: []` on the provider path (installed `src/index.ts` lines 576, 908, 1989), so reviewers cannot run git; reviewer 01a13fe5 used only read/grep/find. With a baseline, `startReview` now writes `git diff --stat` plus the full `git diff <baseline>..<checkpoint>` to a private temp file outside the worktree, names it in the identity block, and deletes it in a `finally`. A diff failure refuses with `review-diff-unavailable` before any Paseo start. Tests: stubbed path, outside-worktree and removal checks; a real-git diff check; the refusal case. Full suite 316: 314 pass, 0 fail, 2 skipped; strict validation and `git diff --check` pass. Return review: bounded to the diff writer, identity line, cleanup and one standard paragraph; no new findings.

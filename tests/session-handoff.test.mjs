@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { mkdtemp, writeFile, rm } from 'node:fs/promises';
+import { mkdtemp, writeFile, rm, readFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -204,6 +205,10 @@ function reviewOptions({ root, repository, workspace, bridge }, { failure, calls
     implementation: 'paseo-review', choice: 'local', model: 'provider/model', thinking: 'low', feedback: packet, platform: 'linux', env: { HOME: root },
     repository, change: 'x', branch: 'change/x', checkpoint: 'abc', reviewKind: 'change', baseline: 'base', config: config ?? reviewerConfig(bridge),
     launcher: { executable: '/stub/paseo' }, readContract: () => (failure === 'contract' ? null : STUB_CONTRACT),
+    writeDiff: async ({ directory }) => {
+      if (failure === 'diff') throw new Error('bad baseline');
+      const path = join(directory, 'delivery.diff'); await writeFile(path, 'stub diff'); options.diffPath = path; return path;
+    },
     inspectCheckout: () => ({ repositoryRoot: repository }),
     inspectWorktrees: () => [{ cwd: workspace, branch: 'change/x', checkpoint: 'abc' }],
     snapshot: (() => { let n = 0; return async () => {
@@ -266,6 +271,9 @@ test('local review starts fresh, collects one labeled result and ends the sessio
     const result = await sessionHandoff('start', options);
     const sentText = await options.sent;
     assert.equal(sentText, composeReviewPacket(STUB_CONTRACT, reviewIdentity(options), packet));
+    assert(sentText.includes(`Delivery diff: ${options.diffPath} (git diff --stat and git diff base..abc, written by the helper).`));
+    assert(!options.diffPath.startsWith(paths.workspace));
+    assert(!existsSync(options.diffPath));
     assert(sentText.startsWith(STUB_CONTRACT));
     assert(sentText.includes('Isolated Change Review Stage 1 for change x at change/x@abc, review baseline base.'));
     assert(sentText.indexOf('## Feedback to assess') > sentText.indexOf('## Review identity'));
@@ -286,6 +294,10 @@ test('local review starts fresh, collects one labeled result and ends the sessio
 
 test('timeout, malformed output and repository mutation return the external handoff without partial results', async () => {
   await reviewFixture(async paths => {
+    const diffCalls = [];
+    const diffResult = await sessionHandoff('start', reviewOptions(paths, { failure: 'diff', calls: diffCalls }));
+    assert.equal(diffResult.reason, 'review-diff-unavailable');
+    assert(!diffCalls.some(args => ['run', 'send'].includes(args[0])));
     for (const failure of ['timeout', 'malformed', 'no-limitations', 'mutation', 'malformed+mutation', 'timeout+mutation', 'cleanup', 'pair', 'snapshot-error',
       'start-malformed', 'start-no-id', 'start-malformed+mutation', 'start-no-id+mutation']) {
       const calls = [];
@@ -444,4 +456,20 @@ test('a work session carries the owner-approved task verbatim and starts nothing
     assert.equal(cli.reason, 'handoff-authority-or-identity-missing');
     assert(cli.manualHandoff.includes(`## Owner-approved task\n\n${task}`));
   } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+test('the helper writes the delivery diff, and a bad baseline refuses before Paseo', async () => {
+  const { writeReviewDiff } = await import('../.openspec-kit/lib/session-handoff/review.mjs');
+  const directory = await mkdtemp(join(tmpdir(), 'osgk-diff-repo-'));
+  const out = await mkdtemp(join(tmpdir(), 'osgk-diff-out-'));
+  const git = (...args) => execFileSync('git', ['-C', directory, ...args], { encoding: 'utf8' });
+  try {
+    git('init', '-q'); git('config', 'user.email', 'f@example.test'); git('config', 'user.name', 'F');
+    await writeFile(join(directory, 'a.txt'), 'one\n'); git('add', '.'); git('commit', '-qm', 'base');
+    const base = git('rev-parse', 'HEAD').trim();
+    await writeFile(join(directory, 'a.txt'), 'two\n'); git('commit', '-qam', 'tip');
+    const tip = git('rev-parse', 'HEAD').trim();
+    const text = await readFile(await writeReviewDiff({ cwd: directory, baseline: base, checkpoint: tip, directory: out }), 'utf8');
+    assert(text.includes('a.txt | 2 +-') && text.includes('-one') && text.includes('+two'));
+  } finally { await rm(directory, { recursive: true, force: true }); await rm(out, { recursive: true, force: true }); }
 });

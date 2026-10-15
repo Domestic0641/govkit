@@ -61,7 +61,11 @@ Every isolated Stage 1 packet, local or external, SHALL begin with the complete 
 - **THEN** no session starts and the external-reviewer handoff applies
 
 ### Requirement: The isolated review packet is the contract and the review identity
-The helper SHALL compose the isolated Stage 1 packet as the full contract, then a review identity block built from structured fields (review kind, change, branch, checkpoint and, for Change Review, baseline), then any owner feedback to assess, verbatim. It SHALL add no presiding-agent instructions, focus lists, claim maps, summaries or return formats. A result without a limitations section is malformed.
+The helper SHALL compose the isolated Stage 1 packet as the full contract, then a review identity block built from structured fields (review kind, change, branch, checkpoint and, for Change Review, baseline), then any owner feedback to assess, verbatim. When a review baseline is supplied, the helper SHALL itself write `git diff --stat` and the full `git diff <baseline>..<checkpoint>` of the reviewed worktree to one private file outside the worktree, name its path in the identity block, and delete it when the review ends; a failed diff SHALL refuse before any Paseo command. It SHALL add no presiding-agent instructions, focus lists, claim maps, summaries or return formats. A result without a limitations section is malformed.
+
+#### Scenario: Read-only reviewer receives the delivery diff
+- **WHEN** an isolated review with a baseline is started
+- **THEN** the identity names a helper-written diff file the reviewer can read, the file lies outside the reviewed worktree so the post-check is unaffected, and it is removed after the review
 
 #### Scenario: Presiding agent adds instructions
 - **WHEN** a review request carries free text other than owner feedback to assess
