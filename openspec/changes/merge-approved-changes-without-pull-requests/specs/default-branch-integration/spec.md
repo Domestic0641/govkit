@@ -1,0 +1,149 @@
+## Purpose
+
+Integrate exactly approved work into the verified default branch and remove
+only conclusively safe OSGK branch/worktree residue without burdening the owner
+with a pull request or disturbing the operator checkout.
+
+## ADDED Requirements
+
+### Requirement: Integration binds approved scope and qualified default facts
+`./osgk integrate` SHALL bind one repository, compatible remote, symbolic default,
+reviewed source base, exact approved branch tip and literal approved paths. It
+SHALL fetch and verify current default and require a bound `direct-eligible`
+policy report. Missing authority remains a calling-workflow stop; command
+arguments and policy facts SHALL NOT grant lifecycle or effect permission.
+
+#### Scenario: Qualified approved tip
+- **WHEN** the source branch equals the approved tip, its reviewed base is an ancestor, scope is exact and default policy is direct-eligible
+- **THEN** integration proceeds only within those bound facts and disclosed effects
+
+#### Scenario: Policy is not direct eligible
+- **WHEN** policy reports pull-request, incompatible, unresolved or cannot be bound to the repository/default
+- **THEN** integration stops with the reason without a PR fallback, settings change, bypass or default update
+
+#### Scenario: Source or scope is ambiguous
+- **WHEN** the tip moved, base ancestry fails, paths escape the repository or inherited changes exceed approved scope
+- **THEN** integration stops before publication and reports retained state
+
+### Requirement: Integration preserves checkout and verifies the actual merge tree
+Integration SHALL work in an owned temporary worktree without switching,
+stashing, resetting or modifying the operator checkout. A new integration
+SHALL preserve source history in a no-fast-forward merge with exact first
+parent current default and second parent approved tip. Its actual tree change
+from default SHALL contain only approved paths.
+
+#### Scenario: Caller has unrelated work
+- **WHEN** a qualified integration is invoked from a topic checkout with unrelated changes
+- **THEN** the caller branch, HEAD, index and working files remain unchanged and the merge is built separately
+
+#### Scenario: Conflict or unexpected result
+- **WHEN** the merge conflicts, has unexpected parents or changes an unapproved path
+- **THEN** no publication occurs and exact recoverable temporary state is retained and reported
+
+#### Scenario: Approved tip is already integrated
+- **WHEN** the exact approved tip is contained in freshly qualified default history
+- **THEN** the command reports already-integrated without another merge or push and performs only independently qualified cleanup
+
+### Requirement: Publication is an exact non-force update with independent read-back
+Integration SHALL requalify source/default tips and scope before publication,
+bind the push to the expected advertised old default tip and use a non-force
+exact-ref update. It SHALL independently verify the resulting remote identity,
+tree and parents before cleanup. Drift or uncertainty SHALL preserve state,
+with no blind retry, force update or rollback of verified publication.
+
+#### Scenario: Default moves at publication
+- **WHEN** the remote advertised old tip differs from the qualified tip or moves during receive
+- **THEN** the update is refused without overwriting the new default
+
+#### Scenario: Push result is uncertain
+- **WHEN** the push is interrupted or reports failure after a possible effect
+- **THEN** the command reads the exact ref back, reports verified or uncertain state and issues no automatic second push
+
+#### Scenario: Cleanup fails after publication
+- **WHEN** default publication is verified but cleanup fails
+- **THEN** the published result is preserved and the command reports integration success separately from exact residual cleanup failure
+
+### Requirement: Cleanup selects only approved branch families
+`./osgk branch-cleanup` SHALL support exactly one of `--branch <name>` or
+`--sweep`. Eligible families SHALL be `improvement/*`, `roadmap/*`, `change/*`,
+`osgk/upgrade-*` and `osgk/install-*`. It SHALL never select the default branch,
+`archive/*` or other families, and prefix membership alone SHALL NOT prove
+ownership, authority, integration or safe removal.
+
+#### Scenario: Manual merge leaves eligible residue
+- **WHEN** a sweep discovers an eligible branch whose exact tip is contained in qualified integration and every removal guard passes
+- **THEN** it removes only that eligible residue and verifies the result
+
+#### Scenario: Excluded branch is named
+- **WHEN** the caller names default, archive or another excluded branch
+- **THEN** cleanup reports refusal or retention and makes no deletion
+
+#### Scenario: Cleanup is rerun
+- **WHEN** eligible state was already removed and absence is verified
+- **THEN** the command reports absent with no additional effect
+
+### Requirement: Cleanup requires current safe local and remote state
+Cleanup SHALL require exact tip containment, unchanged refs, clean unoccupied
+plain worktrees, exclusive qualified ownership and no dependency or recovery
+value. It SHALL recheck before each destructive effect, use non-force removal
+and expected-old ref semantics, and independently verify absence. Remote
+deletion additionally SHALL require authority and containment in verified
+published default history.
+
+#### Scenario: Unsafe local state remains
+- **WHEN** state is unmerged, dirty, has untracked or ignored recovery content, locked, occupied, moved, divergent, missing or ambiguous
+- **THEN** cleanup retains affected state with its reason, without force removal or automatic prune
+
+#### Scenario: Remote branch differs
+- **WHEN** the observed remote tip changes before deletion or cannot be proved contained and authorized
+- **THEN** deletion stops and the remote ref is retained rather than substituting the new tip
+
+#### Scenario: Removal only partly succeeds
+- **WHEN** an earlier qualified removal succeeds but a later operation fails
+- **THEN** the result identifies each removed and remaining object honestly and does not claim that all state was removed or retained
+
+### Requirement: Paseo workspaces remain human managed
+Ordinary integration and cleanup SHALL report and preserve every Paseo-held
+workspace, backing worktree and held branch. Unknown ownership SHALL retain
+affected state. Only the actor that created a workspace for testing and
+recorded it as temporary at creation MAY remove it through the qualified
+public harness route after the test; the ordinary cleanup command SHALL NOT
+supply that exception as a bypass.
+
+#### Scenario: Completed change has a Paseo workspace
+- **WHEN** its branch is integrated but the workspace still holds it
+- **THEN** cleanup reports retained Paseo state and performs no workspace teardown
+
+#### Scenario: Provider evidence is unavailable
+- **WHEN** necessary ownership evidence cannot distinguish plain Git state from Paseo-held state
+- **THEN** cleanup retains the affected candidate with an uncertainty reason
+
+#### Scenario: Temporary test workspace finishes
+- **WHEN** its creator has the creation-time temporary designation, exact teardown authority and passing current safety checks
+- **THEN** that actor uses the harness teardown route and verifies release, without extending permission to human-managed workspaces
+
+### Requirement: Command results distinguish integration cleanup and uncertainty
+Commands SHALL expose versioned JSON results `osgk-integrate/v1` and
+`osgk-branch-cleanup/v1`, identifying bound refs/tips, performed effects,
+verification, retained objects and reasons. Human output SHALL distinguish
+verified integration from cleanup completion and report actionable stops.
+Stopped/uncertain effects SHALL NOT be represented as success.
+
+#### Scenario: Machine consumer reads retained cleanup
+- **WHEN** integration is verified and a Paseo-held branch is retained
+- **THEN** the result records both facts and does not claim a residue-free result
+
+#### Scenario: Operator sees a refusal
+- **WHEN** a safety predicate fails
+- **THEN** output names the failed condition and exact recoverable state without exposing credentials or proposing force recovery
+
+### Requirement: Local-only completion cleanup preserves its publication boundary
+Cleanup SHALL support Completion's explicitly supplied verified local integration
+tip without requiring remote publication or issuing remote mutation. It SHALL
+verify that tip against the qualified local default result and apply every
+local removal safeguard. This mode SHALL NOT claim published containment or
+satisfy the normal integrate command's publication outcome.
+
+#### Scenario: Manual completion remains local
+- **WHEN** Completion supplies its qualified local merge tip and local-only scope without remote authority
+- **THEN** cleanup considers only independently safe local state and reports remote state as retained or unobserved without a push or deletion
