@@ -320,6 +320,13 @@ the authority chain; a reviewer result is advisory input to the presiding agent.
 - **WHEN** lifecycle metadata cannot populate Paseo's session visualization
 - **THEN** that limitation alone does not weaken isolation or block an otherwise verified local reviewer dispatch
 
+### Requirement: Isolated review packets contain only current claim-relevant material
+The packet for an isolated Stage 1 SHALL be the Stage 1 contract, the helper-built review identity (review kind, change, branch, checkpoint and, for Change Review, the review baseline) and any owner feedback to assess. The reviewer SHALL read the normative artifacts, the diff from the baseline and the evidence from the named checkpoint itself. The packet SHALL NOT carry presiding-agent summaries, claim maps, risk lists, evidence indexes, conversations or validation output.
+
+#### Scenario: Complete delivery reaches Change Review
+- **WHEN** a complete or effectively new delivery reaches Change Review
+- **THEN** preflight routes Stage 1 to one isolated reviewer with the contract and review identity, and the reviewer reads the delivery from the named checkpoint
+
 ## REMOVED Requirements
 
 ### Requirement: Agents launch no agent CLIs and a registered Pi adapter may create one child
