@@ -87,3 +87,53 @@ Exact planning paths: proposal, design, existing agent-action-runtime delta and
 tasks, plus Update-owned evidence and this exact Review-owned approval transfer.
 No unrelated dirt. Ultimate return remains originating Change Review after
 stable Plan Review and corrected Execute delivery.
+
+## Corrected Plan Review Preflight — reviewer choice pending
+
+Automatic entry from Update `4d7c3b57de13144e1f502d72202589f748693498`,
+tree `ff245c645814ad62909881e4d8a26715523c4a5f`. Last independently reviewed
+stable plan is `4182045ac14bea42698c7400a29caf3b2441223d`; preserve the complete
+reviewed-delivery and owner-feedback lineage through `2b5cdc45`.
+
+Complete-plan readiness passes: schema-reported artifacts exist and are
+coherent; canonical Documentation Plan and Evidence and Acceptance Plan occur
+in their owning design/proposal; stable evidence labels remain sequential;
+CLI tracks 17 tasks, 11 historical complete and six correction tasks pending.
+The group-6 tasks resolve to current local D1–D4 and concrete fixtures/proof.
+`skip_specs` remains absent/false and the two ADDED delta requirements express
+the current changed behavior. Exact-version diagnostics, strict validation and
+whitespace checks pass. Source code is unchanged by Update.
+
+Practice archive against qualified `origin/main`: **merge-conflict**, path
+`.openspec-kit/docs/generated/governance-actions.html`. No worktree mutation.
+Under the rehearsal rule this is a future integration conflict, not a
+spec/archive-applicability failure; Completion must resolve it. No other
+conflict path was reported.
+
+Coverage: **effectively new** plan. The central contract changes from a
+mandatory source stop to qualified continuation with retained instructions;
+the prior stop tests/review cannot establish its authority and source-adoption
+claims. Rigor: **Focused**. Scope and effects are fully known; risk concentrates
+on retaining correct instruction/state evidence, unexpected-edit judgment and
+new-source adoption; no new service, public command, dependency, persistent
+permission state or host matrix is proposed. The bounded snapshot/conditional
+guidance alternative is smaller than copying a runtime or introducing an
+ownership registry. Implementation is revertible, but its correctness needs
+the planned native-edit/continued-work and safeguard tests. Uncertainty is
+explicitly limited to semantic edit attribution/model compliance, not disguised
+as a machine guarantee. These factors require fresh challenge of the revised
+contract, not another review of unchanged historical stop behavior.
+
+Automatic effectively-new Focused Plan Review requires isolated Stage 1. No
+controlling plan reviewer configuration exists. The previous “Route to Astra
+low” selected the completed delivery review, not this new plan-review target;
+do not silently inherit it. Request the owner's choice for this Plan Review.
+No reviewer was launched, no Stage 1 verdict or plan stability is claimed, and
+corrected implementation has not begun.
+
+Checkpoint: preserve Update `4d7c3b57`; checkpoint only this preflight record and
+its evidence note in one linked `update:` successor. The next reviewer receives
+the final containing checkpoint and the last stable plan baseline. Rewrite
+reconciliation leads the owner handoff with uninterrupted approved edits,
+retained qualification and the one remaining reviewer choice; model/authority
+boundaries and the generated-HTML integration conflict are retained.

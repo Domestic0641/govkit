@@ -139,3 +139,20 @@ six pending delivery tasks. No dependency, security permission, roadmap or
 external effect; existing native/source-adoption safeguards are preserved.
 Plan Review owns scope classification, rigor and reviewer choice; Update does
 not select them.
+
+## Corrected plan Preflight result
+
+Update checkpoint `4d7c3b57` passed complete-plan readiness, exact-version
+preflight, strict validation and whitespace checks. Apply reports 11/17 tasks
+complete, six pending correction tasks. Practice archive against `origin/main`
+reported only a merge conflict in `.openspec-kit/docs/generated/governance-actions.html`;
+no implementation or accepted specification was modified. The generated conflict
+is deferred to integration under the rehearsal rule.
+
+Automatic Plan Review classifies the corrected central contract effectively new,
+Focused rigor. The isolated reviewer choice is missing for this plan target;
+the earlier Astra/low delivery review is preserved, not silently reused. Stage 1,
+stable planning, corrected implementation and Human Acceptance remain pending.
+The existing execution authority can resume only after stable review and its
+applicable authority check. No repeated approval of the already-confirmed
+correction is requested.
