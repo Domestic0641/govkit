@@ -67,7 +67,7 @@ A proposed change to this rule returns to the owner.
 
 ### 2. Prepare Change Initiate work through clear behavioral contracts
 
-- **Status:** Ready as the next strategic candidate; no change is initiated here.
+- **Status:** Proposed as the next strategic candidate; no change is initiated here.
 - **Outcome:** One useful qualification/preparation action combines relevant current facts with concrete entry/resume instructions and workflow-owned judgment. It helps an agent develop the smallest sufficient owner-readable proposal. The same delivery establishes a reusable method for testing both behavior and reduction of model work, owner intervention and editing burden.
 - **Why next:** Recent sessions show substantial instruction acquisition and repeated preparation. Initiate offers a useful boundary before project writes, using the accepted runtime. This is a supported first choice, not a measured claim that it offers the largest savings.
 - **Dependencies:** Accepted Item 1; the qualified supported host route; current Initiate and OpenSpec contracts. Coordinate actual overlapping sources with the separate specification migration. The whole OpenSpec upgrade is not a blanket prerequisite. This item delivers the [evaluation capability](#evaluation-capability--native-session-reader-and-behaviour-evidence) itself.
