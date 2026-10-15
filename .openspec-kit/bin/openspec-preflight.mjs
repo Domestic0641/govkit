@@ -19,10 +19,9 @@ async function main() {
   failureContext.change = args.change;
   failureContext.mode = args.bootstrap ? 'bootstrap' : 'existing-change';
   failureContext.schema = args.schema;
-  projectRoot = resolve(args.root ?? process.cwd());
-  const configPath = resolve(projectRoot, args.config ?? '.openspec-kit/config/openspec-compatibility.json');
-
   try {
+  projectRoot = await canonicalRoot('project', args.root ?? process.cwd());
+  const configPath = resolve(projectRoot, args.config ?? '.openspec-kit/config/openspec-compatibility.json');
   const config = JSON.parse(await readFile(configPath, 'utf8'));
   failureContext = {
     ...failureContext,
@@ -60,11 +59,16 @@ async function main() {
   if (args.bootstrap && !schemaName) {
     fail('missing_schema', { message: 'Bootstrap admission requires --schema <schema-name>.' });
   }
-  if (args.bootstrap && doctor.root?.path && resolve(doctor.root.path) !== projectRoot) {
+  const doctorRoot = doctor.root?.path ? await canonicalRoot('doctor', doctor.root.path) : null;
+  if (args.bootstrap && doctorRoot && doctorRoot !== projectRoot) {
     fail('doctor_root_mismatch', { failedContract: 'doctor.root', doctorRoot: doctor.root.path, projectRoot });
   }
-  const context = status && needsContext(status, projectRoot) ? probe(before, ['context', '--json'], 'context', config) : null;
-  if (context && !contextResolvesStatus(context, status, projectRoot)) {
+  const statusRoot = typeof status?.root?.path === 'string' && status.root.path.length > 0
+    ? await canonicalRoot('status', status.root.path) : null;
+  const context = status && needsContext(status, projectRoot, statusRoot) ? probe(before, ['context', '--json'], 'context', config) : null;
+  const contextRoot = typeof context?.root?.path === 'string' && context.root.path.length > 0
+    ? await canonicalRoot('context', context.root.path) : null;
+  if (context && !contextResolvesStatus(context, status, projectRoot, contextRoot, statusRoot)) {
     fail('context_unresolved', { failedContract: 'context.root', statusRoot: status.root, context });
   }
   if (args.bootstrap) {
@@ -95,7 +99,7 @@ async function main() {
   const after = await realpath(selectedAfter?.cli ?? await resolveExecutable(args.executable ?? 'openspec'));
   if (after !== before) fail('executable_changed', { failedContract: 'executable.identity', before, after });
   const identity = await packageIdentity(before);
-  const repositoryIdentity = run('git', ['rev-parse', '--show-toplevel']).stdout.trim();
+  const repositoryIdentity = await canonicalRoot('git', run('git', ['rev-parse', '--show-toplevel']).stdout.trim());
   succeed({
     status: 'ready', executable: before, version, requiredVersion: config.requiredOpenSpecVersion,
     packageIdentity: identity, repositoryIdentity,
@@ -293,17 +297,24 @@ function explicitDoctorErrors(doctor) {
   });
 }
 
-function needsContext(status, expectedRoot) {
-  if (!status.root || typeof status.root.path !== 'string' || status.root.path.length === 0) return true;
-  if (typeof status.root.source !== 'string' || status.root.source.length === 0) return true;
-  return resolve(status.root.path) !== expectedRoot;
+async function canonicalRoot(role, path) {
+  try { return await realpath(resolve(path)); }
+  catch (error) {
+    fail('root_unresolvable', { failedContract: `root.${role}`, role, path, reason: error.code ?? error.message });
+  }
 }
 
-function contextResolvesStatus(context, status, expectedRoot) {
+function needsContext(status, expectedRoot, statusRoot) {
+  if (!status.root || typeof status.root.path !== 'string' || status.root.path.length === 0) return true;
+  if (typeof status.root.source !== 'string' || status.root.source.length === 0) return true;
+  return statusRoot !== expectedRoot;
+}
+
+function contextResolvesStatus(context, status, expectedRoot, contextRoot, statusRoot) {
   if (!context.root || typeof context.root.path !== 'string' || context.root.path.length === 0) return false;
   if (typeof context.root.role !== 'string' || context.root.role.length === 0) return false;
-  if (resolve(context.root.path) !== expectedRoot) return false;
-  return !status.root?.path || resolve(status.root.path) === resolve(context.root.path);
+  if (contextRoot !== expectedRoot) return false;
+  return !status.root?.path || statusRoot === contextRoot;
 }
 
 function requirePath(value, path, contract) {
