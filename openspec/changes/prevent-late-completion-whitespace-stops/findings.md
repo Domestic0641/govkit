@@ -92,3 +92,18 @@ its risk was another launch failure or ambiguous session. This receiver's exact
 cwd, canonical branch, delivery SHA and workspace inventory match the handoff,
 and its own admission passed. That observation does not rewrite the earlier
 failure or grant another launch, correction, acceptance or publication effect.
+
+
+## Owner-authorized correction handoff
+
+After the review recommended the exact Review Finding 1 correction and return
+to Change Review, the owner replied: “Yes handoff to sol 6.1 low”. This approves
+Change Execute for the recorded retry-sequence correction, its focused proof,
+and the required bounded return to Change Review. It also approves one fresh
+Pi `openai-codex/gpt-6.1-sol` / low executor launch in this change workspace.
+The earlier missing-authority stop is now resolved for this correction only;
+the finding itself remains open. The receiver must independently qualify
+Governance and Execute admission and consume the complete remediation above.
+No plan, roadmap, Human Acceptance, archive, publication, Windows or live
+consumer effect is approved. No new reviewer launch is approved by this reply;
+the executor must follow the owning Review's receiving and launch gates.

@@ -296,3 +296,27 @@ sequence. Retained commands, hashes, evidence labels, failure limitations, waive
 wording and missing-authority stop because shortening them would hide scope or
 proof. All targets reconciled; no unresolved meaning, new permission or changed
 finding was introduced by the rewrite.
+
+
+## Correction launch approval and checkpoint
+
+Owner reply to the exact proposed correction and review return: “Yes handoff to
+sol 6.1 low”. Preserved the approved correction scope in findings.md. Current
+review frame remains unchanged; the destination establishes its Execute frame.
+Fresh Git, workspace inventory and actual-session checks match workspace
+`wks_3a54515b0d45f8ce` at `b3876bcb011a9c6df53b78044775e42f32606113`;
+worktree clean before these approval appends. Fresh exact-version preflight
+passed. Only these two review records are owned; no overlap or delivery edit.
+
+Preserve the relied-upon review checkpoint `b3876bcb`; select one linked local
+approval-record successor retaining `execute: prevent late completion whitespace
+stops`. This gives the fresh executor durable exact correction authority, without
+amending review history. Strict validation and owned/staged whitespace checks
+must pass before launch. No push is needed for shared-local access.
+
+Same-context rewrite targets: this handoff explanation and findings.md's approval
+paragraph, for the owner and receiving executor. Replaced “correction authority
+qualified by affirmative response” with the direct owner quotation and exact
+approved correction; separated implementation approval from launch and excluded
+effects. Retained model, target, gate and restriction details for precision.
+Both targets reconciled; no extra authority or changed remediation introduced.
