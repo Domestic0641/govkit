@@ -149,3 +149,150 @@ Independent review and Human Acceptance remain pending.
 Writing reconciliation: simplified the final summary around observed results,
 limits and the later owner decision. Retained commands, evidence labels, exact
 baseline and unperformed effects. No protected meaning or approval changed.
+
+
+## Independent Change Review — first delivery
+
+### Preflight and scope
+
+Fresh owner-requested review at `381098c5a8b9b3cdce8024ad3e093d4d8306b613`,
+tree `c4cc19523ebf9eeb888c366027488782af9ee099`. Entry provenance: **human**;
+coverage: **new**, the first independent delivery review. This fresh presiding
+session uses context-integrated Stage 1, not an internal isolated reviewer and
+not another automatic dispatch. Requested runtime: Pi,
+`openai-codex/gpt-6.1-sol` / medium. Actual model/reasoning were not independently
+observed; they are not a claim of the delivered behavior.
+
+Verified canonical registered non-primary worktree and startup cwd:
+`/home/ubuntu/.paseo/worktrees/2zzjpg1o/prevent-late-completion-whitespace-stops`;
+`PASEO_AGENT_CWD` matches. `paseo workspace ls --json` identifies exact workspace
+`wks_3a54515b0d45f8ce`, canonical title and project. Read-only
+`paseo-workspace.mjs --change prevent-late-completion-whitespace-stops --checkpoint
+381098c5a8b9b3cdce8024ad3e093d4d8306b613 --verify-session` passed. Ordinary
+preflight independently admitted Git placement, OpenSpec 1.14.1 and healthy Doctor.
+Status and Apply JSON report repo-local spec-driven artifacts and 8/8 tasks done.
+No store, package, host or remote action is needed.
+
+Stable reviewed-plan checkpoint: `24107d555c241568a04454e7193df3e0d24992b0`;
+original complete plan and independent Plan Review are preserved in plan-review.
+Immutable run base `db520a3c89e2bb533895103492ef8ef64fd61723` is an ancestor.
+Compared all eight delivery paths against the frozen scope and read proposal,
+design, deltas, tasks, review, implementation, test and evidence. No unexpected
+dirt or Git operation was present. Other registered worktrees do not own these
+review records. The local direct-integration topic has no differing bytes from
+the trusted base in the helper, Completion skill or Operations; no composition,
+merge or strategy update is implied. Standalone authority and captured roadmap
+relationship remain unchanged, with no new dependency.
+
+Factor evidence: scope is the existing rehearsal and its direct consumers; risk
+is missed full-tree defects or misclassified captures; complexity is bounded
+projection plus a shared classifier and optional EOF handling; uncertainty is
+principally the instruction-to-helper retry composition; reversibility is normal
+source succession with no real archive; invalidated claim is spec-only integration
+coverage, while strict validation/conflict guards remain; credible simpler
+manual-only classification repeats integrity policy across consumers, and
+trimming evidence violates the objective; direct provability is high for Git
+objects, diagnostics and byte equality, but not future agent compliance. Whole
+first-delivery inspection with focused challenge of composition is proportionate.
+No controlled experiment or broader suite is justified by the changed risks.
+
+### Independent validation and Verify result
+
+- `node --test tests/openspec-archive-rehearsal.test.mjs`: 21/21 passed,
+  no failures or skips, about 29 seconds. Actual pinned archive/runtime and Git
+  paths exercise full-tree source/evidence detection, qualification, raw failure
+  visibility, negative identity cases, EOF boundaries, final-tree rechecks,
+  attributes, conflicts and quarantine. Snapshot assertions stayed passing.
+- `./osgk runtime exec -- validate prevent-late-completion-whitespace-stops --strict`:
+  passed. `show --json --deltas-only` reports the reviewed five operations.
+  Direct requirement/scenario comparison confirms Completion retains seven
+  scenarios with only the intended whitespace THEN change; Plan Review retains
+  four unchanged and adds two; three Completion additions have no collisions.
+  All accepted requirement blocks remain applicable; no note-loss, removal,
+  retirement or skip_specs contradiction was observed.
+- `git diff --check 24107d5..HEAD`: passed for delivery-owned edits. Focused local
+  link-file resolution for Completion, Plan Review, Operations and test guidance:
+  zero missing targets. Direct inspection also checked the new canonical anchor
+  and the instruction relationships; file resolution is not qualitative proof.
+- Verify completeness: 8/8 tracked tasks marked complete, all five changed
+  requirements have delivered surfaces. Correctness: full-tree detection and
+  integrity/format components are supported within tested conditions, but the
+  combined roadmap/EOF retry scenario is defective. Coherence: helper reuse,
+  upstream transaction ownership and bounded fixture fit the design; Completion
+  followability needs Review Finding 1. Passing components do not establish
+  acceptance or archive readiness.
+
+Documentation review inspected Operations' canonical sequence, Completion and
+Plan Review's local actions/stops, helper help, test guide and existing index/
+inventory navigation. No new guide or duplicated policy framework is needed.
+The test guide earns its small retained real-runtime fixture by naming the Git/
+archive/attributes risk, cost, trigger and later-edit limitation. Producer rewrite
+reconciliations exist for the changed guidance and evidence; their presence is
+not proof of quality. Actual inspection found the retry-sequence defect despite
+the executor's documentation-path claim. Automated Evidence 3's broad coherence
+claim is therefore **contradicted** to this extent, while its validation/link
+results remain supported. Automated Evidence 1 and 2 are **supported within tested
+conditions**; they do not prove the missing combined workflow sequence.
+
+### Additional focused observation and limitations
+
+To challenge the newly composed retry, an in-memory Node probe reused only the
+existing test file's fixture setup and imported the actual helper. It created a
+shared tracked Proposed roadmap, branched T, added an untouched accepted spec
+with surplus EOF, and prepared Done in the working roadmap. Initial rehearsal
+was `whitespace-failed`. Restoring Proposed and rerunning with identical arguments
+plus normalization passed, but left Proposed; re-preparing Done produced a
+different passing projected tree. Exact tree identities and remediation are in
+[Review Finding 1](findings.md#review-finding-1--restore-and-re-prepare-the-roadmap-before-an-eof-retry).
+All fixture directories were removed in `finally`; no repository delivery changed.
+The probe is exploratory counterevidence, not a retroactively frozen confirmatory
+experiment, and is not retained as a new harness.
+
+Diagnostic limits: one initial probe failed during setup because checkout removed
+a fixture directory; adding its explicit temporary mkdir resolved that setup.
+An intermediate target-only-roadmap probe produced the already-known add/add
+merge conflict and was not evidence of an EOF retry. The final shared-roadmap
+case isolated the reported issue. A read-only scenario-comparison probe first
+used a multiline-greedy heading expression; restricting headings to one line
+produced the inventories above. `paseo workspace list` was unsupported; public
+`workspace ls` supplied inventory. None of these were delivery fixes or waived
+verification. No failed setup was reported as successful behavior.
+
+No live source-consumer incident, real archive, Human Acceptance, Windows host,
+publication, integration or future agent compliance was tested or inferred.
+Quoted diagnostic paths and ambiguous Markdown remain conservative refusal
+limits. Existing checks are useful but do not cover every input or filesystem.
+
+### Stage 2, checkpoint and return
+
+Stage 2 accepts one implementation-only documentation correction, recorded with
+exact work, preserved surfaces and proof in findings.md. No plan or roadmap
+correction is indicated. Owner correction authority is missing, so no Execute
+entry or launch occurs. Human Acceptance 1 is withheld until stable corrected
+review; its existing evidence and later satisfaction decision remain unchanged.
+
+This is the owner-requested review in the active Execute-to-Review sequence.
+Source mutation owner/prefix/message: Execute /
+`execute: prevent late completion whitespace stops`. Substantive review relies
+on `381098c5a8b9b3cdce8024ad3e093d4d8306b613`; preserve it, never amend it.
+Select one local **terminal record successor** with the same execute prefix and
+message, containing only findings.md and this evidence append. No push or other
+ref effect. Its predecessor is the reviewed delivery; obtain the successor SHA
+from Git after commit rather than embedding a self-reference. Review records
+do not certify the open finding resolved. Final validation and exact dirt are
+reported with that successor at control return.
+
+### Review communication rewrite reconciliation
+
+Invoked the same-context rewrite for findings.md's result, defect explanation,
+Stage 2 correction/authority, this appended assessment/limits, and the owner-facing
+return. Readers: owner deciding whether to authorize correction, then executor
+and returning reviewer applying the exact packet. Replaced “normalized retry
+drops qualified overlay from prospective result” with “the retry can check the
+restored roadmap instead of the intended Done-status edit”; separated reproduction,
+correction sequence, preserved proof and authority. Replaced a generic “tests pass
+but review fails” summary with the concrete component success and missing retry
+sequence. Retained commands, hashes, evidence labels, failure limitations, waiver
+wording and missing-authority stop because shortening them would hide scope or
+proof. All targets reconciled; no unresolved meaning, new permission or changed
+finding was introduced by the rewrite.
