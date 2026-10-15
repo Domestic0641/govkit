@@ -784,3 +784,7 @@ New tests: second snapshot throws, start malformed or ID missing (each alone and
 - `reviewIdentity` adds `Change files: openspec/changes/<change>/ at <checkpoint>.`
 - `session-handoff.mjs start --kind plan|change` or `--entry <skill>` with model, thinking, approval, baseline and feedback flags; repository, branch, change and checkpoint are derived from the worktree. Tested on a fixture repository. `review-and-response.md` and `harness-workspaces.md` give the exact commands; the skills already point to those sections.
 - `node --test tests/*.test.mjs`: 314 tests, 312 pass, 0 fail, 2 skipped.
+
+## Real test setup (owner-approved)
+
+Merged `46f1d214` into `change/restore-governance-reminder-after-compaction` as `f88cdbf9`: clean merge with no conflicts, and the tree stays clean. Next: the owner asks session `2abd06fe` to retry Plan Review.
