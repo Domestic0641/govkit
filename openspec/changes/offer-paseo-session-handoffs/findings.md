@@ -456,3 +456,7 @@ Bounded, context-integrated. The narrowed post-check matches the MODIFIED requir
 ### HA-P10 — the review return names no intake
 
 In `restore-governance-reminder-after-compaction` Change Review, reviewer `01a13fe5` returned a valid result. The presiding session `01a13fdf` began editing tests right away, without assessing or recording the finding in Stage 2. The returned result carried nothing that said what it was. Owner: "maybe there needs to be some instruction to the presiding agent: RECEIVE this as stage 1 review packet for intake into stage 2"; "ok approve that". Valid. Routed to task 4.9.
+
+### Return review — HA-P10
+
+Bounded, context-integrated. The intake is fixed helper text that appears only on completed results and points to the existing Stage 2. The standard matches the delta. Full suite and strict validation pass. No new findings; Stage 2 is stable.

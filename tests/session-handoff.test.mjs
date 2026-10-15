@@ -271,6 +271,8 @@ test('local review starts fresh, collects one labeled result and ends the sessio
     assert(sentText.indexOf('## Feedback to assess') > sentText.indexOf('## Review identity'));
     assert(!sentText.includes('Supplemental'));
     assert.equal(result.status, 'completed');
+    assert.equal(result.intake, reviewIntake(options));
+    assert(result.intake.startsWith('Stage 1 result received for Change Review of x at abc.'));
     assert.equal(result.label, REVIEW_LABEL);
     assert.equal(result.review, 'No findings.\n## Limitations\nNone.');
     assert.equal(result.manualHandoff, undefined);
@@ -288,7 +290,7 @@ test('timeout, malformed output and repository mutation return the external hand
       'start-malformed', 'start-no-id', 'start-malformed+mutation', 'start-no-id+mutation']) {
       const calls = [];
       const result = await sessionHandoff('start', reviewOptions(paths, { failure, calls }));
-      assert.notEqual(result.status, 'completed', failure);
+      assert.notEqual(result.status, 'completed', failure); assert.equal(result.intake, undefined, failure);
       assert.equal(result.review, undefined, failure);
       assert.equal(result.externalReviewer, true, failure);
       assert(result.manualHandoff.startsWith(STUB_CONTRACT) && result.manualHandoff.endsWith(packet), failure);
@@ -325,7 +327,7 @@ test('external choice, bad profiles and publication needs start no session', asy
   });
 });
 
-import { readStage1Contract, composeReviewPacket, reviewIdentity } from '../.openspec-kit/lib/session-handoff/review.mjs';
+import { readStage1Contract, composeReviewPacket, reviewIdentity, reviewIntake } from '../.openspec-kit/lib/session-handoff/review.mjs';
 import { composeLifecyclePacket, readSourceSession } from '../.openspec-kit/lib/session-handoff/paseo.mjs';
 
 const approval = { source: 'approval of Initiate confirmed planning meaning', ownerWords: 'Approve', handoff: 'Initiate continuation' };

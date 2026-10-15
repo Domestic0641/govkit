@@ -292,7 +292,8 @@ node .openspec-kit/bin/session-handoff.mjs start --kind plan|change \
 ```
 
 `--baseline` is required for Change Review. Do not read the helper source or
-write a request file. The reviewer returns material findings and
+write a request file. A completed result carries the helper's `intake` line:
+record the result and enter Stage 2 before any correction. The reviewer returns material findings and
 a Limitations section; a result without limitations is malformed. The profile
 standard's configuration record goes in the review record, not the packet.
 

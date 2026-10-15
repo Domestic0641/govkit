@@ -102,7 +102,7 @@ Execution rules for every task:
   - Verification: tests that another branch's commit and another worktree during a review keep the post-check completed while an own-branch move is refused; the CLI derives fields from a fixture worktree; `node --test tests/*.test.mjs`.
   - Expected result: parallel work no longer voids reviews, and presiding agents dispatch with one command.
 
-- [ ] 4.9 Review result intake line.
+- [x] 4.9 Review result intake line.
   - Deliverable: `review.mjs` adds a fixed `intake` field to completed results only; `review-and-response.md` (*Freeze a contained packet*) says to record the result and enter Stage 2 before any correction.
   - Verification: `tests/session-handoff.test.mjs` shows the exact intake on a completed result and none on refused or fallback results; `node --test tests/*.test.mjs`.
   - Expected result: the return leg names its Stage 2 intake.
