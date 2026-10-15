@@ -63,3 +63,79 @@ recorded, not overwritten or described as passed.
 Writing reconciliation: the finding explanation was shortened to the practical
 failure and exact paragraph replacement. Diagnostic, authority, failed result,
 scenario preservation and return route are retained. No scope ambiguity remains.
+
+## Correction return and current Preflight
+
+Change Update returned `4e75d27a7f61043ae9eec6400395a5f69747d1da`, tree
+`3d55911c5385c68294a7b2163fc3cddcd8fcd8a1`, preserving c449085d.
+Finding 1's description is now 408 characters; its header and both scenarios
+are unchanged. Only that paragraph and the exact incoming Review record changed.
+All other plan, security, permission, acceptance, evidence, dependency and
+roadmap meaning remains intact. Strict change validation passes with 1.14.1.
+No implementation or planned delivery tests have run.
+
+Independent readiness recheck: Status reports planning complete, the same eight
+capability paths and repo-local context; the full CLI ledger still has 22
+pending delivery tasks. Evidence and Documentation Plan placement, stable IDs,
+scenario applicability and behavior-to-owner coverage remain as recorded above.
+No current plan-readiness defect remains from the paragraph correction.
+
+Repeated clean-checkpoint archive rehearsal: **merge-conflict**, path
+`openspec/specs/governed-work/spec.md`. The earlier synchronized-spec length
+failure is no longer returned. This is not an overall passed rehearsal.
+Current verified remote main is `db520a3c89e2bb533895103492ef8ef64fd61723`,
+advanced from the planning base by another completed change. Report the conflict
+path without resolving it here; Change Complete retains its current-tree merge
+stop. No default/topic merge, rebase or roadmap refresh was performed.
+
+Coverage: **new**. The target has no substantive independent Plan Review yet;
+a mechanical preflight correction does not supply a reviewed baseline.
+Rigor: **Deep challenge**. Factor evidence:
+
+- Scope is exact: two commands and four adopting routes, Completion cleanup,
+  direct-only retirement and the named documentation/contract changes.
+- Risk is consequential: default publication and branch/worktree removal can
+  affect recoverable work; authority and retention conditions must compose.
+- Complexity lies in the interactions among policy, expected tips, checkout
+  isolation, cleanup ownership and existing lifecycle gates, not file count.
+- Uncertainty remains in production realization of race checks and workflow
+  burden; the plan provides early bounded tests rather than claiming proof.
+- Plan files are reversible; future deletion/publication effects are not safely
+  reversible by automatic rollback. Strong review is justified before execution.
+- Invalidated claims are existing PR route and caller-HEAD preparation behavior;
+  acceptance, archive, release/runtime, privacy and unrelated Issue transport
+  remain preserved claims needing selective compatibility review.
+- Credible alternatives include per-caller Git procedures versus shared commands
+  and pre-read-only tip checks versus the command-local advertised-tip guard.
+- Direct provability is high for disposable Git behavior but lower for actual
+  agent approval burden; walkthrough and later Human Acceptance remain necessary.
+
+Automatic new/Deep review selects isolated read-only Stage 1. The read-only
+Explore composition applies to that challenge; it creates no plan or code
+writes. No reviewer has been launched and no Stage 1 advice or plan stability
+is claimed. The plan has no Isolated Stage 1 reviewer selection. The prior
+“Astra low” approval applied only to the producer continuation, not review.
+
+Read-only `paseo provider models pi-reviewer --json` shows supported choices
+including openai-codex/gpt-6-astra high, openai-codex/gpt-5.5 high and
+claude-bridge/claude-opus-4-8 high. Recommend local GPT-6 Astra/high for the
+interacting Git safety and contract changes; offer the other pairs or external
+review. Selected/requested/observed reviewer identities remain unavailable
+until the owner chooses and the helper qualifies and dispatches. Local review
+uses configured read-only tools plus repository post-check, not an OS sandbox;
+that check cannot detect outside-repository writes or pushes. No publication
+is authorized by reviewer selection, and external transfer needs its own gate.
+
+Checkpoint choice: terminal Preflight-record successor using the source
+`update:` prefix. Preserve 4e75d27a because its exact tree was used by the
+rehearsal. Stage only plan-review.md; no amendment or publication. On owner
+selection, requalify current placement and clean target before dispatch through
+the session-handoff helper. Scope remains the complete first plan, not only
+the length correction. Next action: owner selects local model/reasoning or
+external review; no implementation is authorized.
+
+Writing reconciliation: the owner-facing handoff leads with the written plan
+and reviewer decision, then reports validation and the exact conflict path.
+The longer metadata-first alternative was rejected because it obscures the
+choice. Preserve the missing review approval, merge-conflict limitation,
+planning-only boundary and configured-not-OS-sandbox distinction.
