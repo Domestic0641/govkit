@@ -628,3 +628,9 @@ Verified independently against the sandbox repository:
 Local `change/ha2-final` and `roadmap/ha2` worktrees remain in the sandbox.
 
 Owner decision for Human Acceptance 2: **accepted** ("pass, move to completion.").
+
+## Change Complete — practice archive (stopped)
+
+Guards before rehearsal: preflight pass; `isPlanningComplete` true; 11/11 tasks; strict validation pass; session placement `ready-for-scaffold` with matching `hostedCwd`; `report-execute-ledger-progress` already archived on `origin/main`; standalone change, so the origin-item Status edit is a no-op (no `--roadmap-file`). Accepted checkpoint A `1642ad44106f4709ad4747f7c7484faed208afe8`.
+
+`openspec-archive-rehearsal.mjs --target-ref 8ec8bc404b058cc40fe71f90e7f30d685dde01e8`: **merge-conflict** in `openspec/specs/governed-work/spec.md`. On T, `861f3b0f complete: archive offer-paseo-session-handoffs` changed that accepted spec; this change's archived delta changes the same region. No real archive, spec, link or integration effect was made; the change remains active. Route: Change Execute incorporates T, Change Review requalifies acceptance and supplies a new A, then Change Complete restarts.
