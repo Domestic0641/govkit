@@ -20,7 +20,7 @@ None.
 
 ### Modified Capabilities
 
-- `change-execution`: modify "Execution reports progress from the tracked ledger" to require the plain task narration and timely updates above, with start, completion, blocked/paused and long-work scenarios. The existing line, count, blocker, remaining-task and no-status-file rules are preserved. `skip_specs` was removed by the Feedback Item 1 correction; the first delivery's restoration alone needed no delta.
+- `change-execution`: add requirement "Execution narrates task progress in plain language" for the narration and timely updates above, with start, completion, blocked/paused and long-work scenarios. The accepted "Execution reports progress from the tracked ledger" requirement stays unchanged. `skip_specs` was removed by the Feedback Item 1 correction; the first delivery's restoration alone needed no delta.
 
 ## Impact
 

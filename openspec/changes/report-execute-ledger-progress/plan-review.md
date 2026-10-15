@@ -150,3 +150,24 @@ Result: **Plan-Reviewed / stable** for the corrected plan at `05bdaf1b`, subject
 Same-context rewrite invoked for this review result and owner handoff. Reader/purpose: owner must know the plan is ready to implement, what remains unapproved and how live acceptance will occur. Candidate “The corrected protected meaning is stable under bounded Stage 2 reconciliation” became “The revised plan passed review; implementation has not started.” Exact labels/checkpoints and pending-acceptance/permission conditions are retained. Revised record covers readiness, scope, findings, proof preview and terminal next step; no unresolved meaning or scope expansion found. Editorial reconciliation is separate from substantive review.
 
 Checkpoint decision: `05bdaf1b` is now substantively reviewed and must remain unchanged. Record-only terminal successor, prefix `update:`, message “update: record stable progress plan review”, parent `05bdaf1b`, exact path plan-review.md only; no amendment, publication or new plan effects. This preserves the original mutation/checkpoint lineage and records completion of the approved Update→Plan Review run. Next eligible action is owner-authorized Change Execute; live acceptance remains later owner-run work.
+
+## Correction review — Feedback Item 1
+
+**Entry:** automatic from Change Update commit `b21f34410021f9bd5a40bbe6c06042354954b6c1` (base `026d5579910092781d8d1ffec35b0903bcb24d23`). The correction came from Change Review [Feedback Item 1](findings.md#feedback-item-1--owner-readable-task-narration), which the owner confirmed. The changed paths are `.openspec.yaml`, `proposal.md`, `design.md`, `tasks.md` and the new `specs/change-execution/spec.md`. Delivered tasks 1.1 and 1.2 are preserved.
+
+**Coverage and rigor:**
+- **Coverage: bounded.** The changed surfaces are known, the reviewed restoration meaning is unchanged, and the change adds one local reporting behavior.
+- **Rigor: Focused challenge.** The plan moves from `skip_specs` to a delta, which needs applicability and validity challenge.
+- **Stage 1: context-integrated,** under the bounded-automatic rule.
+
+**Stage 1 findings, corrected in this run:**
+1. The renamed design heading broke completed task 1.1's reference to "Preserve the specification boundary". The original heading was restored.
+2. The first delta modified "Execution reports progress from the tracked ledger". The practice archive then failed: the merged requirement exceeded OpenSpec's 500-character warning threshold. The narration became a separate ADDED requirement, "Execution narrates task progress in plain language", whose details sit in its scenarios. The accepted requirement and its scenarios are now untouched.
+
+**Stage 2 verification:**
+- **Owner meaning:** the delta, design decision "Add plain task narration", and tasks 2.1–2.2 carry it exactly: a sentence at task start (what and why), a sentence at completion (what was completed), a statement for blocked or paused work (what and why), and additional timely updates where needed, especially in long runs or complex work. The status line, counts, completion-line individuality and stop rules are preserved, and there is no template or status file.
+- **Evidence plan:** Automated Evidence 1 and Human Acceptance 1 now cover narration. Session `01a14096…` is limited to supporting the line contract.
+- **Archive applicability (OpenSpec 1.14.1):** the delta has no MODIFIED or REMOVED blocks, so no accepted scenario is lost.
+- **Checks:** strict validation passed. `openspec-archive-rehearsal.mjs --target-ref origin/main` (`62b9a678312a47e3f8ab0203d66a1ba35f415f9f`) returned `passed`. `git diff --check` passed. Apply progress is 2/4.
+
+**Result: stable.** Change Execute may resume tasks 2.1–2.2 under execution authority and then return to the originating Change Review. Plan stability grants no execution authority by itself.
