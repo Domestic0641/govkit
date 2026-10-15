@@ -161,11 +161,13 @@ A request may arrive from any context; it does not authorize writes in an active
 change. Apply [Harness' isolated roadmap workspace](../../../.openspec-kit/standards/harness-workspaces.md#isolated-roadmap-workspace)
 before Authoring: verified published default base, one qualified roadmap-only
 lineage/worktree, exact collection/link scope and separately authorized
-same-workflow packet effects under Improvement Proposals, source preservation and actual
-session admission. Preliminary Governance default-placement evidence is
+same-workflow packet effects under Improvement Proposals, source preservation and destination
+admission. Preliminary Governance default-placement evidence is
 superseded only by this independent narrow admission, never a branch name.
 Unsupported creation/transfer returns one exact owner-started destination and
-return handoff, without provider launch or command-cwd substitution.
+return handoff, without provider launch. Otherwise the current session operates
+in the qualified roadmap worktree by command working directory; change-session
+startup-cwd and `PASEO_AGENT_CWD` equality do not apply.
 
 After stable Review, publication is separately authorized under
 [Operations' roadmap-only contract](../../../.openspec-kit/standards/operations-and-handoffs.md#publish-reviewed-roadmap-only-work):
@@ -176,7 +178,10 @@ review claims before affected Authoring/Review; unrelated drift adds no gate.
 
 Roadmap Develop owns separately confirmed objective realization,
 abandonment/supersession and intact archive under Roadmaps. Change Complete
-supplies accepted evidence or pending input, not an automatic archive grant.
+continues here in the same session for material consequences, supplying
+accepted evidence or pending input through its new frame submission. That
+continuation grants no automatic strategy write or objective archive; apply
+this skill’s destination, confirmation, review and publication requirements.
 
 ## Authoring procedure
 

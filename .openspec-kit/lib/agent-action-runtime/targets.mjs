@@ -249,6 +249,7 @@ export function qualifyTarget(target, catalog, entry) {
 }
 
 export function classifyPlacement(target, catalog, currentBranch, qualification = qualifyTarget(target, catalog, null)) {
+  if (target.kind === 'roadmap') return { status: 'roadmap-isolated-workspace', currentBranch, requiredBranch: null };
   if (target.kind === 'improvement') return { status: 'deferred-improvement-topology', currentBranch, requiredBranch: null };
   if (target.kind === 'change' && !qualification.existing) return { status: 'change-initiate-creation', currentBranch, requiredBranch: null };
   const requiredBranch = qualification.requiredBranch;

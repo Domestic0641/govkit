@@ -37,7 +37,7 @@ that exceeds the change boundary.
 
 Each roadmap item is a candidate OpenSpec change. State:
 
-- its informational strategy snapshot: `Proposed`, `Ready`, `Active`, or `Done` (not lifecycle admission or authority);
+- its informational strategy snapshot: `Proposed` or `Done` (not lifecycle admission or authority);
 - its coherent outcome;
 - why it belongs at that point in the sequence;
 - important dependencies and boundaries; and
@@ -178,11 +178,17 @@ prerequisite gates. Origin remains attribution, not a second lifecycle cursor.
 A later roadmap revision does not retroactively invalidate initiated meaning.
 Do not mirror detailed plan corrections into strategy.
 
-Informational Proposed/Ready/Active/Done snapshots and historical next-command
-fields neither qualify nor block planning, execution, review or completion.
-Initiate makes no status/command/link write; Execute and Complete make no
-phase-caused roadmap write. A stale Proposed item with real prerequisites and
-owner authority may be planned; a Ready label cannot satisfy a real dependency.
+Proposed and Done are informational snapshots. Legacy Ready/Active labels and
+historical next-command fields also neither qualify nor block planning,
+execution, review or completion. Express independent parallel candidates
+through their Dependencies, not through status labels. Existing legacy labels
+remain informational until separately authorized Roadmap Develop work changes
+them.
+Initiate makes no status/command/link write; Execute makes no phase-caused
+roadmap write. Complete may write only the origin item’s Done Status entry
+linking the archived change, under its T-based preparation and rehearsal rules.
+A stale Proposed item with real prerequisites and owner authority may be planned;
+a legacy Ready label cannot satisfy a real dependency.
 Early planning before a genuine prerequisite needs exact target, missing
 prerequisite, reason, planning-only authority and later dependent-effect
 condition. Never infer execution permission or launder missing evidence.
@@ -202,6 +208,8 @@ effect, not snapshot labels. Initiate records genuine constraints and any
 planning-only exception. No change workflow activates an item, selects a
 successor, fixes a command or archives the objective. Those are separately
 confirmed Roadmap Develop decisions, never implied by a completed task/phase.
+The origin item’s completion-owned Done status is the only exception; it does
+not select or activate the next item.
 
 ## Develop strategy separately
 
@@ -218,13 +226,22 @@ No branch synchronization, daemon or generic placement platform is needed.
 ## Reconcile completion once
 
 At or after accepted completed delivery, Complete consults latest verified
-published strategy once. An ordinary stale completion label is not material.
-Record a no-op when no strategic difference is warranted. Otherwise supply
-accepted result/evidence, current default/roadmap checkpoint, exact material
-priority/sequence/dependency/boundary/objective difference, proposed scoped
-correction and placement/publication limits to Roadmap Develop. Its owner decides
-strategy and any intact objective archive. A final outcome is evidence, not
-archive authority. Pending reconciliation remains separate from accepted truth.
+published strategy once. Its prepared origin-item Done status is not itself a
+material strategic difference. Record no strategic follow-up when none is
+warranted. Changed priority, sequence, dependency, boundary or objective,
+every item now Done, and a missing/ambiguous origin item or rehearsed status
+conflict are material consequences.
+
+Complete first finishes its own safe completion, integration and cleanup.
+Then it continues in the same session into Roadmap Develop, without a manual
+owner start, with accepted result/evidence, T and the roadmap checkpoint, exact
+difference or unresolved origin, proposed scope and placement/publication
+limits. Change Complete owns the required new frame submission and its
+provenance. Roadmap Develop independently qualifies its destination and obtains
+protected-strategy confirmation before writing, review and explicit publication
+approval. The owner decides strategy and any intact objective archive; final
+outcome is evidence, not archive authority. If that workflow cannot proceed,
+report the pending input without reversing accepted change truth.
 
 ## Decide whether a review response changes the roadmap
 

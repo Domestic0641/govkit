@@ -176,9 +176,11 @@ provisioning operation.
 - When automatic invocation is unavailable before a call, the owner receives
   one exact eligible command. After an unresolved call, the command is
   ineligible until later facts prove absence again.
-- You start Codex or Pi from that handoff. At every lifecycle mutation, actual
+- You start Codex or Pi from that handoff. At every change lifecycle mutation, actual
   startup cwd and `PASEO_AGENT_CWD` must identify the exact workspace. Changing
-  a command's cwd does not count as placement. The successful handoff response
+  a command's cwd does not count as change placement. The qualified isolated
+  roadmap lane instead uses command working directory in the current session.
+  The successful handoff response
   includes both the workspace/open action and the complete continuation to
   paste into that fresh destination session.
 - OpenSpec archival does not archive Paseo. The completed Paseo workspace and

@@ -13,7 +13,7 @@ on the qualified default/main branch. Roadmap work uses the narrowly qualified
 isolated exception below, not the active change workspace. An existing
 change belongs on `change/<identity>` in its exact registered worktree. Change
 Initiate owns the existing route for creating a new change branch and
-workspace. If current and required placement differ, report both and use only
+workspace. For change lifecycle work, if current and required placement differ, report both and use only
 an already qualified handoff or stop. The frame never stores placement.
 
 This classification does not decide a universal improvement branch or move an
@@ -57,10 +57,12 @@ For an exact strategic request from any working context:
    installed public syntax and route postconditions are verified; otherwise
    state the exact missing capability. No new roadmap helper is required.
 
-A Paseo destination's actual startup cwd and `PASEO_AGENT_CWD` must identify
-that separately qualified workspace. Existing change provisioning remains
-unchanged. Once placed, Roadmap Develop confirms strategy, authors, checkpoints
-and reviews normally; default publication is a separate authorized effect.
+Only an owner-started fresh session under step 5 must have its actual startup
+cwd and `PASEO_AGENT_CWD` identify the separately qualified roadmap workspace.
+Otherwise the current session operates there by command working directory.
+Existing change provisioning remains unchanged. Once the destination qualifies,
+Roadmap Develop confirms strategy, authors, checkpoints and reviews normally;
+default publication is a separate authorized effect.
 
 ## Paseo workspace provisioning
 
@@ -137,7 +139,7 @@ transition. Provisioning ends with the exact copyable continuation, one eligible
 manual command, or a stop; a separate approved launch may deliver the continuation
 under [Owner-approved session launch](#owner-approved-session-launch).
 
-At every lifecycle mutation boundary, transfer precedes mutation placement for
+At every change lifecycle mutation boundary, transfer precedes mutation placement for
 a Paseo-bound agent outside the canonical workspace. After Operations qualifies
 the exact repository, branch and checkpoint, do not create or adopt a generic
 Git worktree merely to satisfy placement. Provision only an eligible route or
@@ -145,7 +147,8 @@ reuse the exact workspace and return the destination handoff. Launch only under
 [Owner-approved session launch](#owner-approved-session-launch), then stop. For an
 occupied foreign checkout, retain the native route and report the Paseo-bound
 limitation instead. Native non-Paseo entry continues through Operations' generic
-worktree mechanics.
+worktree mechanics. Creating and using a qualified isolated roadmap worktree is
+the roadmap lane, not a substitute for change placement.
 
 The destination, started manually or through an approved launch, invokes the helper with `--verify-session`. Its
 actual startup cwd and canonical `PASEO_AGENT_CWD` must equal the exact governed

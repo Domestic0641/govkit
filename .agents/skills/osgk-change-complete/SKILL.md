@@ -61,7 +61,8 @@ not load it merely because it is listed.
 - The testing standard's [evidence completion rules](../../../.openspec-kit/standards/testing-and-evidence.md#observable-evidence-and-completion):
   terminal Automated Evidence and explicit Human Acceptance.
 - The roadmap standard's [one-time completion reconciliation](../../../.openspec-kit/standards/roadmaps.md#reconcile-completion-once):
-  separate no-op, material, pending or final-objective input; no roadmap writes.
+  origin-item Done status in C, plus automatic separate Roadmap Develop entry
+  for material consequences.
 - The documentation standard's [current-document rules](../../../.openspec-kit/standards/documentation.md#keep-documentation-complete-accurate-and-current)
   and the map's [project locations](../../../.openspec-kit/standards/documentation-map.md#project-owned-documentation):
   archive-link and durable documentation integrity.
@@ -97,7 +98,8 @@ the [Paseo archive boundary](../../../.openspec-kit/standards/harness-workspaces
   bounded review passes; blocking
   items are resolved and re-reviewed; owner acceptance is current; dependencies
   are closed; Git state is safe; sync, archive, link, and checkpoint
-  paths and authority are exact; no roadmap effects are included. Operations also resolves accepted checkpoint
+  paths and authority are exact; only the qualified origin-item Status edit
+  is included among roadmap effects. Operations also resolves accepted checkpoint
   **A**, proposed completion descendant **C**, qualified target **T**, intended
   no-fast-forward merge **M**, repository policy, and exact integration and
   cleanup authority before any completion mutation.
@@ -136,7 +138,7 @@ with these exact values:
 - **Authorized workflow:** `<confirmed entry; GOVERNED only>`
 - **Authority evidence:** `<frame provenance when GOVERNED; exact completion instruction and Human Acceptance>`
 - **Current workflow / gate:** osgk-change-complete / accepted delivery at completion guard
-- **Approved scope:** `<exact sync, archive, link, evidence, checkpoint, integration and cleanup paths/effects; rehearsal temporary copy and quarantined Git objects outside the repository; no roadmap writes>`
+- **Approved scope:** `<exact sync, archive, link, evidence, checkpoint, integration and cleanup paths/effects; rehearsal temporary copy and quarantined Git objects outside the repository; only the qualified origin-item Done Status entry>`
 - **Branch:** `<actual qualified branch>`
 - **Checkpoint / commit:** `<trusted accepted-delivery base and current status>`
 
@@ -156,7 +158,8 @@ with these exact values:
 2. Apply Operations' historical-roadmap prospective-tree guard before archive
    whenever the unsafe integration condition is knowable. Qualify permitted
    preservation-or-stop with actual target T and proposed completion lineage;
-   no roadmap phase write or objective archive belongs in C.
+   only the qualified origin-item Done Status entry may enter C; no other
+   roadmap phase write or objective archive belongs there.
 3. Inventory every supported Markdown link and image destination in the active
    change. Classify fragment-only and external links as unchanged; resolve
    repository-relative internal and outbound targets for their archived source
@@ -168,7 +171,24 @@ with these exact values:
    explicitly as unfinished recovery state.
    Stop before mutation on unresolved, ambiguous, colliding, unsupported
    affected syntax, unauthorized paths, or inseparable overlap.
-5. Before the real archive, run the practice archive:
+5. Prepare the origin item's completion status before the practice archive:
+   - For a standalone change or no recorded exact roadmap item, record a no-op.
+   - For a recorded origin, read `roadmaps/<collection>/roadmap.md` at freshly
+     qualified **T** with `git show <T>:<path>`. Use the recorded item heading.
+     If the collection or item is missing, the heading is ambiguous, or the item
+     lacks exactly one Status list item, write nothing and retain material
+     Roadmap Develop input for step 8.
+   - The edit unit is the whole `- **Status:**` list item: its marker line and
+     following indented continuation lines, ending before the next list item,
+     heading or blank line. Replace it with one line:
+     `- **Status:** Done; [<change-name>](<relative link to archived change>).`
+     Write **T**'s file with only that replacement into the completion tree;
+     never carry older branch strategy or revert other text added at **T**.
+     If the entry already says Done for this change, record a no-op.
+   - Retain the branch's original file for the conflict fallback below and
+     record the item, **T**, edit unit and intended archive link in evidence.
+
+   Before the real archive, run the practice archive:
    `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change <name> --target-ref <T> --json`
    Use the qualified integration target **T**. The helper copies only the
    selected change with the other OpenSpec inputs, runs the same pinned archive,
@@ -177,6 +197,11 @@ with these exact values:
    `git merge-tree` against **T**. Its temporary copy,
    index and Git objects stay outside the repository and are removed afterward.
    Record the exact result in the active `evidence.md`. Proceed only on `passed`.
+   If `merge-conflict` names only the roadmap file carrying the prepared status
+   edit, restore that file's branch version and rerun the practice archive.
+   Record the conflict as material Roadmap Develop input for step 8. This
+   fallback does not restart Execute or Review; only a passing rerun permits
+   archive. All other results follow the rules below.
    On `archive-blocked`, `archive-warning`, `specs-invalid`, `whitespace-failed`,
    `merge-conflict` or `setup-failed`, stop before the real archive; leave the change active and
    write only its evidence result. Report the returned paths and detail.
@@ -207,26 +232,40 @@ with these exact values:
    removal, rename, migration, or retirement and verify the active change now
    has no working copy and is present only at the reported archive path. A
    successful result that carries warnings requires this state verification
-   but blocks link effects until every warning is dispositioned; no roadmap write
-   is a completion effect.
+   but blocks link effects until every warning is dispositioned. The prepared
+   origin-item Status entry is the only roadmap completion write.
    Then apply only precomputed
    archived link rewrites and verify the inventory from archived locations.
    On a structured warning or blocked/error result, record the exact result and
    rerun command, preserve the reported active/archive/spec state, and stop.
    Never parse an interactive prompt, retry with broader flags, or begin link
    or roadmap mutation after a failed or rolled-back transaction.
-8. Make no roadmap status/command/link/successor write and no objective archive.
-   At or after accepted completed delivery, consult latest verified published
-   strategy once under Roadmaps' reconciliation rule. Record no-op if no material
-   difference is warranted (a stale ordinary status is not material). Otherwise
-   return accepted result/evidence, current roadmap/default checkpoint, exact
-   priority/sequence/dependency/boundary/objective difference, proposed scope
-   and placement/publication limits to separately qualified Roadmap Develop.
-   Its owner decides strategy/archive; a final outcome is evidence, not authority.
-   Pending reconciliation does not invalidate accepted change truth. Keep this
-   output separate from the completion write set and forbidden second
-   change-specific post-merge evidence/publication; no pending input forces a
-   repair before otherwise safe completion.
+8. Reuse the status preparation and rehearsal result from step 5. Consult the
+   latest verified published strategy once under Roadmaps' reconciliation rule
+   and compare it with accepted delivery. The Done edit alone is not material.
+   Record no strategic follow-up when nothing else changes. Treat changed
+   priority, sequence, dependency, boundary or objective, every item now Done,
+   and a missing/ambiguous origin item or rehearsed status conflict as material.
+   Prepare accepted result/evidence, **T** and roadmap checkpoint, exact
+   difference or unresolved origin, proposed scope and placement/publication
+   limits. Do not write other roadmap fields, successor status, command
+   pointers or an objective archive in C.
+
+   Finish steps 9–13's safe completion, integration and cleanup effects first.
+   Then continue in the same session into Roadmap Develop for material input;
+   do not ask the owner to start it manually. Before any Roadmap Develop work,
+   submit the new frame:
+   `./osgk governance.confirm-frame establish --mode GOVERNED --target <roadmap-collection> --entry osgk-roadmap-develop --provenance "<accepted continuation rule, completed change identity and archive path, owner's completion authority>"`.
+   Cite the rule “Change Complete continues material roadmap consequences into
+   Roadmap Develop” in that provenance. Follow the selected action and invoke
+   Roadmap Develop with the reconciliation packet. Its isolated destination,
+   protected-strategy confirmation, review and explicit publication approval
+   remain mandatory; write no strategy before owner confirmation.
+
+   If the owner declines, placement is unsupported, frame submission fails or
+   Roadmap Develop otherwise cannot proceed, report the exact pending input.
+   Accepted change truth stands. Keep strategy work separate from the completion
+   write set and create no second change-specific post-merge publication.
 9. Record every actual archive, specification, link, and validation
    result and limitation in `evidence.md` at its current active or archived path.
 10. Create completion checkpoint **C** as the authorized descendant of accepted
@@ -270,7 +309,7 @@ with these exact values:
 ## Permitted writes
 
 - Write only the exact accepted-spec sync, selected change archive, precomputed
-  archive-link, evidence, validation-support, checkpoint,
+  archive-link, qualified origin-item Done Status entry, evidence, validation-support, checkpoint,
   integration, and cleanup paths or effects. Retaining a Paseo workspace is the
   completion default; its later archival is a separately directed operation,
   not implied cleanup.

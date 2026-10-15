@@ -2,23 +2,23 @@
 
 ## 1. Restore roadmap placement from any workspace
 
-- [ ] 1.1 Apply design.md D1 to every placement surface in the Documentation Plan:
+- [x] 1.1 Apply design.md D1 to every placement surface in the Documentation Plan:
   - `.openspec-kit/standards/workflow-rules.md` placement paragraph;
   - `.openspec-kit/standards/harness-workspaces.md`: "Classify target placement", "Isolated roadmap workspace" and the "At every lifecycle mutation boundary…" paragraph;
   - `.openspec-kit/docs/governed-git-lineage.md` and `.openspec-kit/docs/openspec-integration.md` (the named sentences);
   - `.agents/skills/osgk-roadmap-develop/SKILL.md` "Placement and separate publication".
 
   Scope the startup-cwd/`PASEO_AGENT_CWD` rule to change lifecycle mutation. State that the current session operates in the qualified roadmap worktree by command cwd. Restrict the session-cwd requirement to the step-5 owner-started fallback. Keep destination qualification, scope isolation, review, publication approval, merge verification and "never qualifies change mutation" intact; return to planning if any of those would weaken. Proof: the Automated Evidence 2 search.
-- [ ] 1.2 Apply design.md D2 in `.openspec-kit/lib/agent-action-runtime/targets.mjs` `classifyPlacement`: roadmap targets return `{status:'roadmap-isolated-workspace', currentBranch, requiredBranch:null}`. Leave `qualifyTarget`/`qualifySelectedTarget` and the change/improvement branches unchanged. Add one focused test to `tests/agent-action-runtime.test.mjs` for a roadmap target on a change branch, also asserting that an existing change target still reports `mismatch` off its branch. Proof: Automated Evidence 1; `./osgk-test` passes.
+- [x] 1.2 Apply design.md D2 in `.openspec-kit/lib/agent-action-runtime/targets.mjs` `classifyPlacement`: roadmap targets return `{status:'roadmap-isolated-workspace', currentBranch, requiredBranch:null}`. Leave `qualifyTarget`/`qualifySelectedTarget` and the change/improvement branches unchanged. Add one focused test to `tests/agent-action-runtime.test.mjs` for a roadmap target on a change branch, also asserting that an existing change target still reports `mismatch` off its branch. Proof: Automated Evidence 1; `./osgk-test` passes.
 
 ## 2. Completion marks the item Done and routes strategy automatically
 
-- [ ] 2.1 Apply design.md D3 and D4 to `.agents/skills/osgk-change-complete/SKILL.md`:
+- [x] 2.1 Apply design.md D3 and D4 to `.agents/skills/osgk-change-complete/SKILL.md`:
   - Edit the Required-context roadmap bullet, the approved-scope template ("no roadmap writes"), step 2 ("no roadmap phase write … in C"), step 7 ("no roadmap write is a completion effect") and step 8.
   - Add the D3 preparation before the step 5 practice archive: edit unit, the read-at-T rule, the no-op and no-write cases, and the conflict fallback that restores the branch file and reruns the rehearsal.
   - In step 8, reuse the prepared result and add the D4 same-session continuation: the exact `confirm-frame establish` frame change with its provenance, Roadmap Develop's own approvals, and pending reporting when it cannot proceed.
   - Do not add other roadmap fields, successor writes or objective archive.
-- [ ] 2.2 Apply design.md D3 and D4 to the standards:
+- [x] 2.2 Apply design.md D3 and D4 to the standards:
   - `.openspec-kit/standards/operations-and-handoffs.md` "Protect historical roadmap content in change integration": admit exactly the origin item's computed Done Status entry and record it; every other roadmap difference still stops. Clarify that "Roadmap and improvement handoffs stay manual" covers only new-session launches.
   - `.openspec-kit/standards/workflow-rules.md`: name the Complete→Roadmap Develop continuation as a permitted handoff.
   - `.openspec-kit/standards/roadmaps.md` "Move from an item to a change", "When a roadmap item may start…" and "Reconcile completion once": the Done status is not material, and Roadmap Develop entry is automatic.
@@ -26,7 +26,7 @@
 
 ## 3. Reduce roadmap status vocabulary
 
-- [ ] 3.1 Apply design.md D5:
+- [x] 3.1 Apply design.md D5:
   - `.openspec-kit/templates/roadmap.md`: the Status line becomes `Proposed` or `Done`.
   - `.openspec-kit/standards/roadmaps.md` "Define bounded items" and "Move from an item to a change": two values; independent items are expressed through Dependencies; legacy labels are informational.
   - `.agents/skills/osgk-change-initiate/SKILL.md`: the "Informational Proposed/Ready/Active snapshots" sentence.
@@ -36,7 +36,7 @@
 ## 4. Evidence
 
 - [ ] 4.1 Run Automated Evidence 2 (proposal) over `.openspec-kit/`, `.agents/skills/osgk-*`, `openspec/specs/` and the deltas, and disposition every hit in `evidence.md`. Apply same-context rewrite to each materially revised section. Run strict validation, the practice archive against the default ref, focused link checks, `./osgk-test` and `git diff --check`. Record the results and the delivered file list in `evidence.md`, and confirm the diff touches no `roadmaps/**` path.
-- [ ] 4.2 Prepare Human Acceptance 2 (proposal): write a setup script under this change's directory (`ha2-setup.sh`) that creates the disposable `/tmp` repository with a local bare `origin`, this branch's kit, a three-item roadmap and the scenario changes, plus a reset per scenario. Verify that the script runs and produces the expected starting state. Record the exact owner run steps in `evidence.md`. Do not run the Change Complete scenarios as ledger work, and do not infer acceptance. Human Acceptance 1 and 2 stay pending for the owner.
+- [x] 4.2 Prepare Human Acceptance 2 (proposal): write a setup script under this change's directory (`ha2-setup.sh`) that creates the disposable `/tmp` repository with a local bare `origin`, this branch's kit, a three-item roadmap and the scenario changes, plus a reset per scenario. Verify that the script runs and produces the expected starting state. Record the exact owner run steps in `evidence.md`. Do not run the Change Complete scenarios as ledger work, and do not infer acceptance. Human Acceptance 1 and 2 stay pending for the owner.
 
 ## Workflow follow-up
 

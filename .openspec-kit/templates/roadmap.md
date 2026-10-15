@@ -18,7 +18,7 @@ only when those roadmap-owned materials exist. -->
 
 ### 1. <Coherent outcome>
 
-- **Status:** <Informational `Proposed`, `Ready`, `Active`, or `Done` snapshot; not admission or authority.>
+- **Status:** <Informational `Proposed` or `Done` snapshot; not admission or authority.>
 - **Outcome:** <What becomes true.>
 - **Primary real use scenario:** <How the outcome will be shown to work in real use.>
 - **Dependencies:** <What must already be true, or `None`.>
