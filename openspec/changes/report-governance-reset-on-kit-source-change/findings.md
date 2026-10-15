@@ -67,3 +67,23 @@ Affected protected meaning: proposal outcome/non-goals, design D3 and any depend
 Minimum complete direction: qualify continuation under the delivered instructions for authorized candidate edits, then adopt changed rules at a defined boundary. Merely changing the warning or ignoring every source mismatch does not satisfy both continuity and source qualification. Detailed correlation/adoption realization needs the correction plan; this assessment does not invent a completed design or authorize implementation past that gate.
 
 Record-only checkpoint: preserve `3225fde7` and all reviewed predecessors. This feedback assessment and its evidence note form one local linked `execute:` record successor; no plan/source edits, reviewer dispatch, push or acceptance effect. Same-context rewrite inventory covered the owner's correction, the before/after behavior and the authorization summary. The final explanation leads with uninterrupted authorized editing, retains source-adoption and safeguard boundaries, and requests only the newly interpreted plan correction and review sequence.
+
+## Feedback Item 1 — approval and Update transfer
+
+The owner answered “Approve” to the interpreted qualified-continuation outcome,
+the existing proposal/design/spec/tasks/proof-documentation planning surfaces,
+and Change Update → Plan Review, then implementation and Change Review subject
+to stable planning and sufficient execution authority. No new confirmation of
+that same correction is needed. No acceptance, publication, installation or
+runtime reload was approved.
+
+Update consumes the complete Feedback Item 1 packet above. Its concrete
+realization uses agent-owned judgment from native edit evidence and scope,
+conditional source-change guidance, and a bounded reminder from delivered
+source. It does not add automatic authorship certification. D1–D2 remain;
+unconditional D3 stopping and its old proof are superseded. The existing
+standalone target and accepted semantic-submission/native safeguards remain.
+Exact planning paths: proposal, design, existing agent-action-runtime delta and
+tasks, plus Update-owned evidence and this exact Review-owned approval transfer.
+No unrelated dirt. Ultimate return remains originating Change Review after
+stable Plan Review and corrected Execute delivery.

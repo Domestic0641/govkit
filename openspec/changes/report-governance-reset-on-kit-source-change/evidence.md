@@ -75,3 +75,67 @@ Both reviewed implementation checkpoints are preserved. Final local review-recor
 ## Owner outcome correction — acceptance withheld
 
 After clarification that the delivered behavior still intentionally stops on an in-turn source change, the owner required uninterrupted continuation for the agent's own authorized Governance edits. `findings.md` Feedback Item 1 records the exact Direction and Stage 2 plan-mismatch assessment. Earlier tests remain evidence for the earlier contract; they do not establish the newly requested continuity behavior. No tests were rerun for this record-only assessment. The affected reviewed planning surfaces and Update → Plan Review route require confirmation before protected-plan mutation; no implementation was changed.
+
+## Approved self-edit plan correction — Update packet
+
+Owner approval: “Approve”, following the exact qualified-continuation
+interpretation, planning path set and Update → Plan Review sequence. Preserve
+`2b5cdc458daef35322f0e0ccb5c1c6c4aebcbe63` and the reviewed delivery lineage.
+No working commit exists for this Update run; create one local
+`update: plan uninterrupted authorized Governance self-edits` successor with
+the four planning artifacts, this evidence and exact incoming Review approval.
+No implementation, roadmap, accepted-spec or external mutation is included.
+
+Before/after: old D3 forced a source-change stop for the rest of the turn;
+current D3 retains the qualified instruction/frame snapshot and gives conditional
+guidance to continue native-evidenced authorized self-edits. Unexpected or
+unattributed edits still require qualification. Native semantic judgment remains
+with the agent; no classifier or approval token is introduced. Initial serving,
+source adoption, new semantic submission and native failures keep their guards.
+Temporarily unparsable candidate instruction files cannot invalidate intact
+retained instruction bytes merely by being in progress.
+
+Complete-plan readiness: Status reports spec-driven proposal, design, specs and
+tasks complete at the concrete existing paths. Proposal has the single canonical
+Evidence and Acceptance Plan with Automated Evidence 1–3 and Human Acceptance 1;
+design has the single Documentation Plan. Existing completed tasks remain
+historical; six unchecked group-6 tasks carry exact D3 realization and proof.
+`skip_specs` remains absent/false: this correction changes behavior. Strict
+validation on exact OpenSpec 1.14.1 and `git diff --check` pass.
+
+Archive applicability: Show reports two ADDED requirements, plain reset
+reporting and authorized candidate-edit continuation. The unaccepted old
+stop-once addition is replaced before archive, so it is not a REMOVED accepted
+requirement. Compared accepted semantic-submission and both scenarios, later
+reminder source qualification, source-owned reminder and ephemeral/current-state
+owners. The corrected design states why each remains compatible: bind retained
+context to delivered source, never adopt candidate rules silently, retain native
+evidence, and freshly qualify new submissions/source adoption. No accepted
+scenario is omitted. Plan Review repeats this comparison and practice archive.
+
+Proof reuse: schema/reset-rendering and historical-null regressions remain;
+old mandatory-stop assertions cannot prove corrected continuity and must be
+replaced. New proof uses the existing native tool to edit source then perform
+more work/context without another owner message, plus candidate-reminder and
+unparsable-source controls and both adoption paths. No live-model outcome is
+claimed. Human Acceptance 1 is revised and remains pending.
+
+Same-context rewrite covered each revised proposal, design, delta and task
+passage for owner/executor comprehension, plus the Update handoff and approval
+record. The revised proposal leads with interrupted self-development; design
+organizes initial qualification, retained snapshot, conditional continuation and
+adoption in execution order; delta scenarios separate authorized edits from
+unattributed changes; tasks retain history while identifying new proof. Necessary
+technical identifiers and the original authority provenance were retained.
+No unresolved wording or new permission is introduced. Readiness: ready for
+Plan Review, not implementation evidence or plan stability.
+
+Handoff: immutable origin `8cff3d592628df43964ce99004a846efcca676b9`, last stable
+plan baseline `4182045ac14bea42698c7400a29caf3b2441223d`, preserved delivered and
+feedback checkpoints through `2b5cdc45`. Exact changed paths are the four
+planning artifacts plus findings/evidence. Direct effects are the approved
+continuation contract, revised native proof/documentation/acceptance duties and
+six pending delivery tasks. No dependency, security permission, roadmap or
+external effect; existing native/source-adoption safeguards are preserved.
+Plan Review owns scope classification, rigor and reviewer choice; Update does
+not select them.

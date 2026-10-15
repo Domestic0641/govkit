@@ -1,28 +1,40 @@
 ## ADDED Requirements
 
 ### Requirement: Source-change resets are reported plainly
-When Governance discards a saved working state only because the kit source
-identity changed, the next Governance result SHALL say so plainly, naming the
-earlier and current source identities, and SHALL state that the change grants
-no permission. No state SHALL be carried across the source change.
+When Governance discards saved working state during source qualification, the
+result SHALL name the earlier and current source identities and state that the
+change grants no permission. Old state SHALL NOT be silently rebound.
 
-#### Scenario: Source changes between owner messages
-- **WHEN** a working state was established under source A and the next owner message is prepared under source B
-- **THEN** the result reports no working state and states that it was cleared because the kit source changed from A to B
-- **AND** it directs re-establishment from the owner's still-applicable authority without granting permission
-- **AND** a result with no source change shows no such reason
+#### Scenario: Current source is adopted after a change
+- **WHEN** state was established under A and a qualified fresh preparation or confirmation uses B
+- **THEN** discarded state is reported with both identities and the reason
+- **AND** re-establishment uses still-applicable authentic authority without asking the owner to repeat an unchanged sufficient grant
+- **AND** no source change shows no reset reason
 
-### Requirement: An in-turn source change stops once
-When the kit source identity changes within a turn, automatic context SHALL
-report one distinct source-changed failure that tells the agent not to
-re-establish in that turn and to stop dependent work and return control. It
-SHALL NOT produce repeated generic binding failures or confirmation-retry
-instructions for the rest of that turn, and SHALL NOT silently rebind to the
-new source.
+#### Scenario: A previous reset left no state
+- **WHEN** A state was cleared and observed null under B, then source C is qualified without another determination
+- **THEN** the historical null state retires the reset reason rather than reporting another A→C reset
 
-#### Scenario: Source changes within a turn followed by re-establish
-- **WHEN** Governance was delivered under source A, the source changes to B during the same turn, and the agent then re-establishes a working state
-- **THEN** automatic context reports one source-changed failure telling the agent not to re-establish now and to return control
-- **AND** later requests in that turn produce no repeated binding failure or confirmation-retry instruction
-- **AND** the next genuinely new delivered owner occurrence receives fresh instructions under the then-current source, for both ordinary and steering/follow-up input
-- **AND** this recovery holds if the source changes again before that occurrence, without carrying the old determination across or weakening session, worktree or occurrence checks
+### Requirement: Authorized candidate edits preserve continuing Governance context
+An already-qualified agent SHALL continue its own authorized source edits under
+delivered instructions without a forced turn return or routine re-establishment.
+Candidate rules SHALL NOT silently replace governing instructions or grant permission.
+Unattributed or unexpected edits SHALL require qualification.
+
+#### Scenario: The agent edits governed source during its work
+- **WHEN** native edit results, actual diffs and approved scope establish that changes after qualified delivery are the agent's own authorized edits
+- **THEN** work continues with the original qualified frame and source-bound instruction snapshot
+- **AND** further tool/context requests and candidate edits require no owner continuation message, mandatory stop or confirmation retry
+- **AND** edited reminder/policy bytes are not rendered as the original instructions
+- **AND** source drift alone creates no failure entry or mechanical permission claim
+
+#### Scenario: Changed bytes cannot be attributed to authorized work
+- **WHEN** changes are unexpected, outside scope, unattributed or uncertain
+- **THEN** guidance requires stopping dependent work and qualifying the change
+- **AND** hashes, successful writes or tool-call timing alone do not certify authorship or authorization
+
+#### Scenario: Fresh qualification adopts current source
+- **WHEN** ordinary input, correlated steering/follow-up, explicit fresh confirmation or a new/reloaded session prepares current-source instructions
+- **THEN** obsolete delivery/binding is retired and current source is qualified without relabelling old state
+- **AND** stale ordinary preparation is replaced if source changes again before delivery
+- **AND** initial delivery, semantic submission, session/worktree, ordered occurrences, receipts, loaded kernel and current-state-result safeguards remain
