@@ -758,3 +758,10 @@ New tests: second snapshot throws, start malformed or ID missing (each alone and
 - **Guidance:** `harness-workspaces.md` step 4 and `review-and-response.md` (*Freeze a contained packet*) describe the minimal packets. The skills already point to these sections.
 - **Tests:** an exact lifecycle packet; the Initiate packet split into its three parts; review packet order and exact equality; free text, misplaced meaning, unknown entry and missing baseline start nothing; the CLI fields route.
 - **Results:** `node --test tests/*.test.mjs`: 313 tests, 311 pass, 0 fail, 2 skipped. Test inventory valid.
+
+## Task 4.6 amendment — Initiate source-session reference (HA-P4)
+
+- `readSourceSession` reads the Paseo agent ID (`PASEO_AGENT_ID`) and the Pi session ID and file (`OSGK_PI_ACTION_CONTEXT`). An Initiate launch adds `## Source session` with that reference and no meaning summary. An unknown or missing session file returns the manual handoff (`source-session-unavailable`) before any command. The `meaning` and `advisoryPacket` fields are removed.
+- Checked on this host: the helper identifies this session's real file.
+- `harness-workspaces.md` step 4 updated. Tests: the exact four-part Initiate packet; missing, absent and empty environments return null; an unavailable source starts nothing.
+- `node --test tests/*.test.mjs`: 313 tests, 311 pass, 0 fail, 2 skipped.

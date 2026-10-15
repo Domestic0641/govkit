@@ -426,3 +426,7 @@ Bounded and context-integrated, covering HA-P1..P3 and PRR-2.
 ### HA-P4 — Initiate loses pre-approval discovery
 
 The owner asked whether Initiate's research and discovery before approval is lost. It was: the launch-6 packet carried a short summary, not the approved explanation or the discovery. Owner direction: "for now it should just reference the session"; rigorous handoff contracts are deferred to the CLI roadmap. Disposition: valid. Change Update replaces *Initiate carries only the confirmed planning meaning* with *Initiate references its source session*; Execute amends task 4.6.
+
+### Return review — HA-P4 (Initiate source session)
+
+Bounded and context-integrated. The Initiate packet carries only the reference. A non-Initiate entry reads no source. The fallback packet carries the same reference. The guidance and the delta match. The full suite and strict validation pass. No new findings; Stage 2 is stable.

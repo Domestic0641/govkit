@@ -318,7 +318,7 @@ test('external choice, bad profiles and publication needs start no session', asy
 });
 
 import { readStage1Contract, composeReviewPacket, reviewIdentity } from '../.openspec-kit/lib/session-handoff/review.mjs';
-import { composeLifecyclePacket } from '../.openspec-kit/lib/session-handoff/paseo.mjs';
+import { composeLifecyclePacket, readSourceSession } from '../.openspec-kit/lib/session-handoff/paseo.mjs';
 
 const approval = { source: 'approval of Initiate confirmed planning meaning', ownerWords: 'Approve', handoff: 'Initiate continuation' };
 
@@ -328,8 +328,7 @@ test('Paseo packets are composed from fields; free text and misplaced meaning st
   const cases = [
     [{ implementation: 'paseo', entry: 'osgk-change-execute', packet: 'Implement tasks 1-3 only.' }, 'free-packet-text-refused'],
     [{ implementation: 'paseo-review', choice: 'local', reviewKind: 'plan', packet: 'Focus on X.' }, 'free-packet-text-refused'],
-    [{ implementation: 'paseo', entry: 'osgk-change-execute', meaning: 'M' }, 'meaning-only-and-always-for-initiate'],
-    [{ implementation: 'paseo', entry: 'osgk-change-initiate' }, 'meaning-only-and-always-for-initiate'],
+    [{ implementation: 'paseo', entry: 'osgk-change-initiate', readSource: () => null }, 'source-session-unavailable'],
     [{ implementation: 'paseo', entry: 'osgk-roadmap-develop' }, 'lifecycle-entry-unknown'],
     [{ implementation: 'paseo-review', choice: 'local', model: 'm', thinking: 'low', reviewKind: 'change' }, 'review-identity-missing'],
   ];
@@ -340,14 +339,23 @@ test('Paseo packets are composed from fields; free text and misplaced meaning st
   }
 });
 
-test('the Initiate packet is the header, the routing line and the confirmed meaning only', () => {
-  const meaning = 'Outcome: preflight compares real folders.';
-  const text = composeLifecyclePacket({ approval, change: 'x', entry: 'osgk-change-initiate', branch: 'change/x',
-    checkpoint: 'abc', workspaceId: 'w1', model: 'm', thinking: 'low', meaning });
-  const parts = text.split('\n\n');
-  assert(parts[0].startsWith('Launch approval:') && parts[0].includes('in workspace w1.'));
-  assert.equal(parts[1], 'Invoke the osgk-change-initiate skill (.agents/skills/osgk-change-initiate/SKILL.md) for target x.');
-  assert.deepEqual(parts.slice(2), ['## Confirmed planning meaning', meaning]);
+test('the Initiate packet is the header, the routing line and the source-session reference only', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'osgk-source-'));
+  try {
+    const sessionFile = join(dir, 'session.jsonl'); await writeFile(sessionFile, '');
+    const env = { PASEO_AGENT_ID: 'agent-1', OSGK_PI_ACTION_CONTEXT: JSON.stringify({ sessionId: 'pi-1', sessionFile }) };
+    const sourceSession = readSourceSession(env);
+    assert.deepEqual(sourceSession, { paseoAgentId: 'agent-1', piSessionId: 'pi-1', sessionFile });
+    assert.equal(readSourceSession({ OSGK_PI_ACTION_CONTEXT: JSON.stringify({ sessionFile: join(dir, 'missing') }) }), null);
+    assert.equal(readSourceSession({}), null);
+    const parts = composeLifecyclePacket({ approval, change: 'x', entry: 'osgk-change-initiate', branch: 'change/x',
+      checkpoint: 'abc', workspaceId: 'w1', model: 'm', thinking: 'low', sourceSession }).split('\n\n');
+    assert(parts[0].startsWith('Launch approval:') && parts[0].includes('in workspace w1.'));
+    assert.equal(parts[1], 'Invoke the osgk-change-initiate skill (.agents/skills/osgk-change-initiate/SKILL.md) for target x.');
+    assert.equal(parts[2], '## Source session');
+    assert(parts[3].startsWith(`Paseo agent agent-1; Pi session pi-1, file ${sessionFile}.`));
+    assert.equal(parts.length, 4);
+  } finally { await rm(dir, { recursive: true, force: true }); }
 });
 
 test('the Paseo CLI takes request fields without a packet file', async () => {

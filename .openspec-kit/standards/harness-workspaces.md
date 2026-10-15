@@ -215,10 +215,12 @@ keeps the review's fresh-session instruction.
    `Invoke the <entry> skill (.agents/skills/<entry>/SKILL.md) for target <name>.`
    It restates no scope, files, tasks, procedure or plan content; the
    receiver's Governance and skill take those from the repository. Change
-   Initiate alone adds the owner-confirmed planning meaning verbatim (and any
-   External Governed Work Packet initiation requires), because that meaning is
-   not yet in the repository. Owner feedback the owner asks the receiver to
-   assess may follow verbatim. The manual handoff is the same packet.
+   Initiate alone adds a reference to its source session (Paseo agent, Pi
+   session ID and file, read from the environment), because the confirmed
+   meaning, the discovery behind it and any External Governed Work Packet are
+   only there; without a readable session file the manual handoff applies.
+   Owner feedback the owner asks the receiver to assess may follow verbatim.
+   The manual handoff is the same packet.
 
    ```text
    Launch approval: <approval source> ("<owner words>") at <handoff>, for change <name> (submit `--target <name>`) / <authorized entry> at <branch>@<checkpoint> in workspace <id>.
