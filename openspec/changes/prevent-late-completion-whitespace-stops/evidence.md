@@ -320,3 +320,64 @@ qualified by affirmative response” with the direct owner quotation and exact
 approved correction; separated implementation approval from launch and excluded
 effects. Retained model, target, gate and restriction details for precision.
 Both targets reconciled; no extra authority or changed remediation introduced.
+
+
+## Review Finding 1 — execution correction
+
+Approved correction received at `dc21644a`; exact canonical branch, clean tip,
+registered non-primary worktree and actual Paseo session matched. Fresh preflight
+qualified OpenSpec 1.14.1 and healthy Doctor. Apply remains 8/8 complete; this
+repairs task 2.4 and its task 3.1 proof, without changing the ledger or plan.
+
+Completion step 5 now restores and verifies entry state, retains that original
+snapshot (including absence), re-prepares the identical authorized Done edit
+from unchanged T/source/edit, and retries with the same evidence and roadmap
+options. A passing retry handles only the first whitespace failure; an unresolved
+retry restores entry state and reaches existing failure routes. The separate
+roadmap-only conflict fallback remains. No helper, Operations, Plan Review,
+accepted specification, roadmap or API changed.
+
+`node --test --test-name-pattern='EOF retry' tests/openspec-archive-rehearsal.test.mjs`:
+1/1 passed. The existing small fixture branches T before introducing an untouched
+spec's surplus EOF. Initial prepared-roadmap rehearsal fails whitespace; the
+normalized restored-Proposed projection differs from the re-prepared-Done
+projection. The latter passes and leaves exact Done working bytes. An invalid
+evidence claim makes the normalized retry fail setup; explicit restoration
+recovers original roadmap bytes, specs, refs, object inventory and status.
+The test follows the documented manual sequence; it is not an automated
+Completion agent or proof of future instruction compliance.
+
+First focused attempt exposed a fixture assertion issue: our own roadmap writes
+plus `git status` refresh index stat metadata. Compare immediate before/after
+snapshots around helper calls; across deliberate restoration compare file state
+and unchanged staged content rather than stat metadata. The corrected focused
+run passed; no helper behavior was changed to accommodate the fixture.
+
+`node --test tests/openspec-archive-rehearsal.test.mjs`: 22/22 passed, no failures
+or skips. Strict change validation passed. Completion local-link target check:
+zero missing files. `git diff --check` passed. Manual walk of Completion step 5
+through Operations and helper confirms preservation of qualification, original
+findings, restoration stops, roadmap-only fallback, post-sync drift checks and
+final complete-tree recheck. No delta changed, so earlier applicability proof
+remains valid. Automated Evidence 1–2 component proof is preserved; this replaces
+the contradicted retry-coherence portion of Automated Evidence 3 only.
+
+Implementation comparison: ordered local instructions plus one existing-family
+regression are sufficient; no retry controller, overlay engine or extra API is
+needed. No Windows, publication, real archive or consumer operation occurred.
+
+Same-context rewrite invoked for Completion step 5's retry/failure passage and
+this evidence, for the completion operator and returning reviewer. Replaced the
+ambiguous restore-then-rerun sentence with ordered restore, re-prepare, retry and
+unresolved-result routes. Shortened “terminal failure applicability” to the
+concrete unresolved retry result. Retained commands, original snapshot, unchanged
+T/source/edit condition, qualification options and separate fallback because each
+constrains safe execution. Evidence rewrite separates observed component results
+from manual sequence and future-compliance limits. Both targets reconciled;
+no protected meaning or authority changed.
+
+Frozen correction packet: predecessor `dc21644a`, reviewed delivery `381098c5`,
+stable plan `24107d5`. Changed paths are Completion skill step 5, existing
+rehearsal test and this evidence append. Finding 1 implementation is complete;
+Review owns resolution. All prior proof except retry coherence is preserved.
+No remaining execution task or blocker; Human Acceptance remains pending.

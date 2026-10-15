@@ -351,6 +351,43 @@ test('optional EOF correction changes only disposable eligible terminal bytes', 
 });
 
 
+test('EOF retry re-prepares the same roadmap overlay and restores entry state after failure', async t => {
+  const root = await roadmapFixture(t);
+  git(root, ['branch', 'target']);
+  await mkdir(join(root, 'openspec/specs/untouched'), { recursive: true });
+  await writeFile(join(root, 'openspec/specs/untouched/spec.md'), accepted + '\n');
+  git(root, ['add', '.']);
+  git(root, ['commit', '-qm', 'Branch adds surplus spec EOF']);
+  const entry = await readFile(join(root, roadmapPath));
+  const done = roadmap.replace('Proposed', 'Done');
+  await writeFile(join(root, roadmapPath), done);
+  const prepared = await roadmapSnapshot(root);
+  const first = cli(root, ['--roadmap-file', roadmapPath]);
+  assert.equal(first.output.status, 'whitespace-failed', JSON.stringify(first));
+  assert.deepEqual(await roadmapSnapshot(root), prepared);
+  await writeFile(join(root, roadmapPath), entry);
+  const restored = await roadmapSnapshot(root);
+  const withoutOverlay = cli(root, ['--roadmap-file', roadmapPath, '--normalize-spec-eof']);
+  assert.equal(withoutOverlay.output.status, 'passed', JSON.stringify(withoutOverlay));
+  await writeFile(join(root, roadmapPath), done);
+  const retryBefore = await roadmapSnapshot(root);
+  const retry = cli(root, ['--roadmap-file', roadmapPath, '--normalize-spec-eof']);
+  assert.equal(retry.output.status, 'passed', JSON.stringify(retry));
+  assert.notEqual(retry.output.whitespace.tree, withoutOverlay.output.whitespace.tree);
+  assert.equal(await readFile(join(root, roadmapPath), 'utf8'), done);
+  assert.deepEqual(await roadmapSnapshot(root), retryBefore);
+  const failed = cli(root, ['--roadmap-file', roadmapPath, '--normalize-spec-eof',
+    '--preserved-evidence', 'openspec/changes/canary-change/evidence/missing.json']);
+  assert.equal(failed.output.status, 'setup-failed', JSON.stringify(failed));
+  await writeFile(join(root, roadmapPath), entry);
+  const afterRestore = await roadmapSnapshot(root);
+  // Our writes and git status may refresh index stat metadata; compare staged
+  // content separately rather than treating that metadata as restoration bytes.
+  assert.equal(git(root, ['diff', '--cached']), '');
+  assert.deepEqual({ ...afterRestore, index: null }, { ...restored, index: null });
+});
+
+
 for (const suffix of ['hard break  ', '    indented code', '```\ncode\n```', '~~~\ncode']) {
   test(`EOF correction refuses ambiguous Markdown: ${JSON.stringify(suffix)}`, async t => {
     const root = await fixture(t);

@@ -205,23 +205,36 @@ with these exact values:
    Append repeatable `--preserved-evidence <source-path>` only for reviewed
    immutable captured outputs. Record raw diagnostics, exact byte proofs and
    policy dispositions in active `evidence.md`; `passed` is not a clean raw check.
-   For a qualified spec-EOF defect, preserve the original result, restore any
-   prepared roadmap entry as below, then rerun with `--normalize-spec-eof` and
-   the same qualified inputs. Record the exact intended post-sync correction.
-   Proceed only on policy `passed`; unsupported or unresolved findings retain
-   the stops below.
-   On every non-passing rehearsal result, first restore the prepared roadmap
-   file's exact entry-state bytes; if it was absent, remove only the file this
-   preparation created. Leave unrelated dirt unchanged. Record the failure and
-   restoration result. If restoration fails or its outcome is uncertain, stop
-   with the actual residual state; do not claim evidence-only state or retry.
+   Handle a non-passing result before deciding whether to retry or stop:
+   - Preserve the original result and diagnostics. Restore the prepared roadmap
+     file's exact preparation-entry bytes; if it was absent, remove only the
+     file this preparation created. Leave unrelated dirt unchanged and retain
+     the original entry-state snapshot for any later restoration.
+   - Record and verify restoration. If it fails or its outcome is uncertain,
+     stop with the actual residual state; do not claim evidence-only state or retry.
+   - For a qualified spec-EOF defect, re-prepare and verify the identical
+     authorized Done-status edit from the same qualified **T** before retrying.
+     If **T**, its source bytes or the authorized edit changed, requalify instead
+     of claiming identical inputs. Keep the original entry-state snapshot,
+     including absence; do not replace it with the prepared Done bytes.
+   - Rerun with `--normalize-spec-eof`, the same qualified evidence arguments
+     and the same `--roadmap-file` option when a status edit was prepared.
+     Record the exact intended post-sync correction. A policy `passed` result
+     handles the first whitespace failure and permits continuation; it does not
+     erase that failure or its diagnostics. Do not omit the roadmap to obtain
+     a normalization pass.
+   - On any non-passing retry, restore and verify the original preparation-entry
+     state again before following the failure routes below. Uncertain restoration
+     stops immediately. Apply those routes to the unresolved retry result, not
+     the first whitespace failure already handled by a passing retry.
    If `merge-conflict` names only the roadmap file carrying the prepared status
    edit and restoration succeeded, rerun the practice archive without
    `--roadmap-file`.
    Record the conflict as material Roadmap Develop input for step 8. This
    fallback does not restart Execute or Review; only a passing rerun permits
    archive. All other results follow the rules below.
-   On `archive-blocked`, `archive-warning`, `specs-invalid`, `whitespace-failed`,
+   For an unresolved result after the applicable retry or fallback, on
+   `archive-blocked`, `archive-warning`, `specs-invalid`, `whitespace-failed`,
    `merge-conflict` or `setup-failed`, stop before the real archive; leave the change active and
    write only its evidence result. Report the returned paths and detail.
    Route a plan or spec defect to Change Update. For a conflict with **T**, use
