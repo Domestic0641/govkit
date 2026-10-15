@@ -516,3 +516,49 @@ handoff for the owner deciding session startup. Explain the supported route and
 missing model plainly; retain exact sandbox/checkpoint, acceptance and publication
 limits. No hidden launch, acceptance inference or new scope. All targets
 reconciled. Preserve relied-on `33043455` with one `execute:` evidence successor.
+
+## HA2 ordinary — native session admission receipt
+
+Owner supplied the session file
+`/home/ubuntu/.pi/agent/sessions/--tmp-osgk-roadmap-ha2.s4EdKejZ-change--/2026-10-15T19-11-55-466Z_01a140fa-6a4a-76e3-aa56-28e2e3215c57.jsonl`.
+Inspected its user request, Governance/runtime results, source inspections and
+final assistant response. Session `01a140fa-6a4a-76e3-aa56-28e2e3215c57` ran
+GPT-6.1-sol, selected low reasoning before the request. Final observed response
+is message `474930a9` (JSONL line 21 at inspection).
+
+Observed: runtime preflight and canonical Git placement passed; Apply 1/1,
+marker `ordinary` verified. Change Review stopped at admission because the setup
+fixture has no stable Plan Review record or delivery scope packet. It did not
+perform review, fixture acceptance, Change Complete or publication. Independent
+read-only Git inspection confirms clean `af15de4c40f864d82ad9f3d6a30f84d785bc5548`.
+Governance semantic validation succeeded but native history recording was false
+(wrapper/native correlation unavailable); do not claim normal integrated-native
+history evidence from this run.
+
+Classification: setup prerequisite gap before the ordinary completion scenario,
+not a completed behavioral failure/pass. Setup state/Apply success did not
+establish lifecycle admission; earlier preparation evidence remains only that.
+The live HA2 result is inconclusive/pending and all other scenarios remain unrun.
+No acceptance or parent completion is inferred. Do not fabricate historical
+review records. The native actor needs a genuine Plan Review of the current
+fixture and a qualified Execute delivery/scope checkpoint before returning to
+Change Review and asking for fixture acceptance. These are setup prerequisite
+work, not permission to alter parent behavior or bypass a gate. The approved
+setup-slip recovery ceiling (two reruns per scenario) remains; no retry of the
+completion scenario occurred here.
+
+## HA1 launch authority
+
+Owner approved the presented HA1 task and selected “ha1- gpt 6.1 sol low”.
+Launch only that exact task through the supported work-session helper in the
+current source change workspace, provider Pi, model `openai-codex/gpt-6.1-sol`,
+reasoning `low`. Preserve actual confirmation/review/publication gates; the task
+does not grant parent acceptance. No old reviewer-model choice is reused.
+
+Same-context rewrite: compared the HA2 receipt and owner report with actual
+session messages. Separate missing setup prerequisites from observed completion
+behavior and avoid treating the model's block as a pass/failure of the product.
+Keep the missing records, clean checkpoint and native-history limitation
+explicit. HA1 task text is retained verbatim from the owner's offered/selected
+task so the launch does not expand authority. All writing targets reconciled.
+Preserve the owner-relied-on `64b08795` with this exact evidence successor.
