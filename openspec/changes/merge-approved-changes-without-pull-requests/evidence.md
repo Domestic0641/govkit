@@ -427,3 +427,36 @@ packet, new/Deep scope assessment, isolated Stage 1 requirement and missing
 owner reviewer selection. No Stage 1, independent stability or acceptance is
 claimed. Preserve c9f10569 and checkpoint only this continuation plus findings.md
 as one terminal Execute-prefixed review-record successor. No push is authorized.
+
+## Opus 5.5 / medium isolated review and Stage 2
+
+Owner selected “Opus 5.5 medium”; selected/requested/observed pair matched under
+pi-reviewer. Session bc3b80a6-55bf-4511-9396-3e4e709ce101 completed, stop/archive
+cleanup true, repository post-check completed. Full advisory return and presiding
+dispositions are preserved in findings.md. The containment limit includes pushes,
+outside-worktree writes and other branch/worktree/stash effects; no OS sandbox
+claim is made. No implementation mutation occurred during this review.
+
+The reviewer supplied eight findings. Stage 2 accepted blocking qualification,
+history, caller protection, approval-scope, interface and evidence corrections,
+qualified the inaccurate always-partial subclaim, deferred optional headless
+flag redesign and accepted the redundant predicate simplification for the same
+batch. Native ownership evidence, default-history attribution and canonical /
+local-default inputs require a reviewed plan correction; owner approval is
+pending. The exact proposed meaning, preserved safeguards, write set and
+Update -> Plan Review -> Execute -> Change Review sequence are in findings.md.
+
+Supersession: 22 checked tasks and prior passing test counts do not establish
+stable delivery. Automated Evidence 1 is contradicted for approved topics merging
+default and potentially released current callers. Complete Evidence 2/3 claims
+remain inconclusive for missing negative cases, native hosts, approval scope and
+real manual-merge sweep; code-inspection-only guards are not executed proof.
+Evidence 4 remains the actual recorded check results, with platform and fixture
+limits. Existing represented successes/refusals are preserved, not retracted as
+if their runs never occurred. No Human Acceptance is requested or inferred.
+
+Stage 2 performed source/fixture inspection only; it ran fresh OpenSpec preflight,
+Status/Apply and exact-session qualification for record safety. No new functional
+reproduction is claimed. Preserve the reviewed checkpoint; checkpoint only the
+two review records in an Execute-prefixed successor. Await the one protected
+correction decision before shared-boundary implementation resumes.
