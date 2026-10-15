@@ -394,3 +394,11 @@ post-check passed.
 
 All four preserve approved meaning; this is the one permitted exposed-defect
 batch. A bounded context-integrated return review follows.
+
+### Return review — RF1 to RF4 (1dd06163)
+
+Bounded and context-integrated. The `review.mjs` diff introduces no new defect.
+Each remediation matches its disposition. The test inventory, archive rehearsal
+against `origin/main`, strict validation and `git diff --check` pass, and
+`origin/main` is integrated. Stage 2 is stable; delivery is ready for Human
+Acceptance.
