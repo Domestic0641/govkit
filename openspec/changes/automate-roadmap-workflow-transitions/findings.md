@@ -456,3 +456,140 @@ checkpoint under Operations. Content provenance is this bounded Plan Review;
 mutation destination is the existing helper/test/skill plus tasks/evidence.
 All dirt is these two records; no recipient needs an intermediate SHA. Combined
 checkpoint will use `execute:` and preserve the reviewed plan ancestor.
+
+## Originating Change Review — bounded remediation recheck
+
+### Preflight
+
+Automatic return from Execute. Frozen remediation delivery:
+`f98d604169d2b5ccb0e063231821c86004954160`; prior isolated review baseline:
+`123d232f4cf78873ce0eef27baa803762365add0`. Corrected plan `ad176c84` and
+intermediate review record `f8b97f09` remain preserved ancestors. Generic Git,
+actual-session and exact OpenSpec 1.14.1 admission passed; worktree clean,
+canonical branch, Status planning complete and Apply 9/9 all_done.
+
+Coverage **bounded**: every changed surface is known and linked to Review
+Findings 1/2, plus exact proposal/design/tasks and evidence records. The source
+precedence and failed-rehearsal procedure are the only changed delivery claims.
+Risk remains isolation and faithful recovery; no new architecture, persistent
+state, permission, publication or consequential uncertainty. Earlier D1/D2/D4/D5
+source and projection evidence retain their unchanged basis. Stage 1 is
+context-integrated under the automatic bounded-return rule; no second isolated
+reviewer is needed or launched. This is the approved remediation batch, not a
+new review episode or permission to expand scope.
+
+### Stage 1 — Verify and independent source recheck
+
+| Dimension | Result |
+| --- | --- |
+| Completeness | 9/9 CLI-tracked tasks; all 13 MODIFIED delta requirements mapped; explicit rename checked with its MODIFIED owner. |
+| Correctness | Changed helper admission/isolation/conflict mechanics verified; procedural scenario branches reviewed. Live agent outcomes not yet verified: Human Acceptance 1/2 pending. |
+| Coherence | D1–D5 and approved correction realization align; existing helper/fixture boundaries retained. |
+
+Capability mapping: governed-work's four modified owners map to placement docs/
+skills, the exact projection and historical-tree guard; roadmap-development's
+five owners map to bounded dependencies, Proposed/Done template/standard and
+legacy compatibility; change-initiation's two owners map to its concise status
+summary and documentation responsibilities; change-completion's two owners map
+to step 5's T-based prepared edit/recovery and step 8's deferred same-session
+strategy entry. No accepted behavior was omitted because of the correction.
+Scenario inspection is not a live execution verdict.
+
+Review Finding 1: independently inspected the completed skill in execution order.
+Entry-state bytes/absence are captured before writing; every non-pass restores
+only the prepared file before either fallback or stop. Absence removes only the
+created file; unrelated dirt stays untouched. A restoration failure/uncertainty
+stops with actual residual state. Roadmap-only conflict reruns without selection;
+all other status/spec/conflict failures keep their previous routes. This closes
+the reviewed procedure gap without adding a generic cleanup service or silently
+retaining prepared state. Live compliance remains an acceptance limitation.
+
+Review Finding 2: independently inspected the helper's `atHead || ls-tree T`
+selection, regular-mode check and `update-index --add` in quarantine. A nonempty
+nonregular HEAD entry cannot fall through. Missing-at-both and nonregular T
+remain setup failures. The path/symlink checks and actual archive ownership are
+unchanged. The new fixture demonstrates actual add/add roadmap conflict through
+function and CLI, unchanged real snapshots, explicit modeled absence restoration
+and a passing no-option rerun. It promises neither a conflict-free add/add merge
+nor live agent compliance. Nonregular source checks use existing Git modes,
+not privileged platform setup. No unnecessary framework or new helper added.
+
+Independently reran `node --test tests/openspec-archive-rehearsal.test.mjs`:
+11 passed. Reviewed the recorded 64 fast and 2 documentation test passes,
+157 resolved local links, 58 dispositioned consistency hits and strict change
+validation/rehearsal results. The new tests inherit the existing named repository
+archive/merge risk and fixtures; group guidance and executable tier placement
+remain accurate, so no inventory or guide change is required.
+
+Archive applicability: current structured Show inventory, unchanged delta bytes
+and complete accepted counterparts were rechecked; all 13 owners retain every
+applicable named accepted scenario and the explicit rename resolves. Direct
+content comparison confirms recovery/source fallback implements already-reviewed
+failure and T-based guarantees, not a narrowed contract. Exact-version strict
+validation and pinned practice archive passed. `skip_specs` remains unset/false,
+consistent with changed behavior and four deltas. No accepted specs were edited.
+
+No newly introduced or exposed material defect was found in the bounded return.
+Limits: no real roadmap publication or Change Complete scenario has been run;
+no Windows proof or blanket live-agent compliance claim. A test that models
+restoration is not proof of a live agent's recovery behavior.
+
+### Stage 2 dispositions and outcome
+
+- **Review Finding 1:** resolved by the approved plan/skill correction and source
+  recheck; live restoration observations remain part of the existing acceptance
+  boundary, not inferred.
+- **Review Finding 2:** resolved by the approved HEAD-or-T input correction,
+  passing function/CLI conflict and refusal tests, and unchanged snapshots.
+- **B1:** resolved; selected working roadmap participates in isolated rehearsal,
+  including target-only cases, without a generic dirty-tree overlay.
+
+**Reviewed delivery is stable for Human Acceptance.** The source-level outcome
+is delivered: qualified command-cwd roadmap lane, non-mismatching display,
+completion-owned Done entry, automatic separate strategy entry and reduced
+status vocabulary. The primary real-use claims are not yet accepted: the two
+live tests remain necessary to establish behavior in actual sessions. No work
+was shifted from the system to the owner beyond the reviewed owner observations
+and genuine authority/acceptance decisions. No known blocking outcome or plan
+contradiction remains after this approved batch.
+
+Automated Evidence 1: supported within tested projection/fast-suite conditions.
+Automated Evidence 2: supported within the stated source, temporary-repository,
+CLI and snapshot conditions; not a live workflow result. Human Acceptance 1/2
+remain pending. No completion/archive/publication permission follows stability.
+
+### Remaining Human Acceptance and safe routes
+
+**Human Acceptance 1:** owner starts a real Paseo/Pi session in this change's
+worktree and requests the planned normalization of legacy labels in the two
+named roadmap collections. Observe workflow-qualified placement, no default-
+session restart, isolated command-cwd authoring, source-worktree preservation,
+review and explicit publication approval. Publication is a real separate effect;
+if withheld, record the pending outcome rather than infer a pass.
+
+**Human Acceptance 2:** use fresh `ha2-setup.sh` invocations from this corrected
+kit for ordinary, diverged-elsewhere, diverged-status, wrapped and final cases.
+The existing evidence's exact run steps require real fixture review/owner
+acceptance before completion. Observe the bounded Done write, target-text
+preservation, conflict fallback, wrapped-entry replacement and automatic strategy
+entry with no strategy written before confirmation. Retain exact session locators
+and observations, then the owner's decision. Old fixture copies do not qualify.
+
+Safe alternative: leave acceptance pending and perform no live publication or
+completion. An owner-approved test session may perform the observations under
+the stated sandbox/real-repository limits; no agent is launched here without
+that approval. Never mark acceptance based only on tests, review or satisfaction
+with the code. Change Complete remains ineligible until both labels and all
+its independent guards are resolved.
+
+Same-context rewrite: compared the actual bounded-review assessment and owner
+handoff against evidence, prior findings and acceptance plan. Lead with stable
+review and remaining observations; distinguish mechanical proof, procedure
+inspection and live behavior. Keep failure/publication/permission limits and
+all acceptance labels. All writing targets reconciled, no ambiguity or new
+protected meaning applied.
+
+Checkpoint action: substantive recheck relies on `f98d6041`; preserve it. One
+terminal `execute:` successor contains only findings/evidence and links the
+stable disposition to that delivery. No tasks, plan, implementation, acceptance,
+roadmap or publication mutation occurs in this review-record batch.
