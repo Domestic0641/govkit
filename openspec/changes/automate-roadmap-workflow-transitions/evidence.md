@@ -615,3 +615,14 @@ The HA2 session was started with direct `paseo run -d --new-workspace local --cw
 `03751ba1` ("Allow owner-approved direct paseo run for sessions the helper cannot start"; `AGENTS.md`, `.openspec-kit/templates/agents-block.md`, `.openspec-kit/standards/harness-workspaces.md`) was made in the owner's DIRECT session Pi `01a14122-aa83-71e2-a012-9b922585dc3e` and confirmed intended by the owner. It is outside this change's planned scope; Change Review must assess it before completion.
 
 Update: at the owner's request ("merge the separate direct commit directly with main separately from the change"), `03751ba1` was cherry-picked unchanged onto `origin/main` as `3b80baf3` in DIRECT mode. It is no longer scope this change introduces; integration will see identical content already on main.
+
+## Human Acceptance 2 — observations (owner decision pending)
+
+Session Pi `01a14128-153a-73b2-80a2-b0efab2e4bec` (agent `1b16f728`), sandbox `/tmp/osgk-roadmap-ha2.KipgZ180`. Fixture Plan Review, Execute and Change Review ran genuinely in-session; the owner accepted the fixture and waived the isolated Change Review reviewer for it (recorded **waived** in the fixture's archived evidence).
+
+Verified independently against the sandbox repository:
+- Completion commit `f432cf8`; diff `9eb9032..1a6d329` on `roadmaps/` replaces only item 3's two-line Status entry with `- **Status:** Done; [ha2-final](../../openspec/changes/archive/2026-10-15-ha2-final/).` — no orphaned continuation, no other roadmap edit.
+- Merge `1a6d329` (parents T `9eb9032`, C `f432cf8`) on `origin/main` keeps "Preserve this T-side text".
+- With every item Done, the session submitted a new `roadmap / ha2` frame through `osgk-roadmap-develop` by itself and asked about archiving before writing strategy. After the owner's confirmations it archived the roadmap on `roadmap/ha2`, reviewed it and, after separate publication approval, published merge `295495a` to the local origin.
+
+Local `change/ha2-final` and `roadmap/ha2` worktrees remain in the sandbox.
