@@ -59,3 +59,15 @@ Change Review is stable, and Human Acceptance 1 is recorded in `findings.md`.
 - **Observation:** the append-only session branch contains two Pi `compaction` entries, `5249d8cb` and `2820a35a`. After the first compaction, three later preparations selected `governance.continue-frame` for the original READ-ONLY determination, and the session contains no `osgk.cgf-failed` entry. The agent also reported that the Governance reminder remained available without reconfirmation.
 - **Result:** supported within the observed session conditions. Real Pi compaction preserved qualified continuation instead of forcing Establish. This supplements, but does not replace, Automated Evidence 1–3.
 - **Limitation:** the delivery records say `providerAcceptance: not-observed`; they do not independently measure provider receipt of each projected reminder.
+
+## Completion
+
+- **Accepted checkpoint A:** `3691d440137907448923a150e2986ec913a235b2`; Human Acceptance 1 is accepted in `findings.md`. Automated Evidence 1–3 passed; the supplementary live observation retains its provider-receipt limitation.
+- **Dependency and target T:** `offer-paseo-session-handoffs` landed in published `main` at `9b27ce27f4abe449d034458e3d3e57cdeb65200a`. Its required tip is contained in T.
+- **Guards:** exact OpenSpec 1.14.1 preflight, strict change validation, clean canonical placement and direct-eligible GitHub policy passed. The prospective merge is conflict-free and has no roadmap differences. No incoming path links or executable dependencies require replacement; the change's relative document links remain within the archived change.
+- **Practice archive:** `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change restore-governance-reminder-after-compaction --target-ref 9b27ce27f4abe449d034458e3d3e57cdeb65200a --json` returned `passed`, with no affected warning paths.
+- **Checkpoint route:** preserve relied-upon A; create one `complete:` descendant C for archive/spec/evidence effects, then a no-fast-forward integration M with parents T and C. Balanced policy permits publication of integrated main. No prior checkpoint is amended.
+- **Strategy and retention:** standalone change; no material strategy reconciliation or roadmap write is needed. Paseo workspace `wks_c83a27312c7e7f6f` and its branch/worktree remain retained.
+
+- **Archive result:** `openspec archive restore-governance-reminder-after-compaction --json --yes` succeeded without warnings. Archive: `openspec/changes/archive/2026-10-15-restore-governance-reminder-after-compaction/`; active change removed; one requirement added to `openspec/specs/agent-action-runtime/spec.md`, with no modifications, removals or renames.
+- **Post-archive validation:** `openspec validate --specs --strict` passed 23/23; `git diff --check` passed. Existing implementation proof remains unchanged. Integration/publication results are carried by the verified Git merge and remote refs, without a post-merge evidence successor.
