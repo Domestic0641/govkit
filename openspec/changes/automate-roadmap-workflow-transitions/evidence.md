@@ -585,3 +585,15 @@ not a resolution of the newly exposed defect.
 ## HA1 defect fix — roadmap placement schema value
 
 Owner directed correcting what the HA runs exposed. Added `roadmap-isolated-workspace` to the strict `placement.status` enum in `working-confirmation-result.schema.json` and a regression test validating the classifier's roadmap result through that schema (an arbitrary status is still rejected). Focused tests: 2/2 pass. `./osgk-test`: pass, 0 failures. Temporary `node_modules` symlink used for the run and removed. Change Review recheck pending; HA1 live retry not yet run.
+
+## Task 4.3 — simplified HA2 fixture
+
+`ha2-setup.sh` now takes no arguments (extra arguments exit 2) and builds one final-item fixture. Run output: sandbox `/tmp/osgk-roadmap-ha2.KipgZ180`, change worktree `/tmp/osgk-roadmap-ha2.KipgZ180/change`, change `ha2-final`, origin Item 3, checkpoint `36f17c051a5d024ca83a03f5b6e17e9f01f5b1c7`. Verified: `origin/main` carries the newer T-side text and the change branch does not; item 3 Status spans two lines; sandbox kit includes the schema fix; fixture preflight passes. Owner launch: one Paseo agent with cwd at the change worktree. The five earlier sandboxes (pre-fix kit) are obsolete and are not acceptance evidence.
+
+## Task 4.4 — verification
+
+Schema fix `81f71e6e` is covered by Automated Evidence 1's strict-schema test. `./osgk-test` pass; `tests/openspec-archive-rehearsal.test.mjs` 11/11 pass; strict validation pass; `git diff --check` clean.
+
+## Change Review — bounded recheck (schema fix and HA simplification)
+
+Reviewed `33043455..HEAD`: one enum value plus a regression test that also rejects an arbitrary status; acceptance-plan rewrite with tasks 4.3–4.4; setup script reduced to the planned fixture. No other delivery files changed; prior review findings stay resolved. No findings. Delivery review stable; HA1 and HA2 pending.

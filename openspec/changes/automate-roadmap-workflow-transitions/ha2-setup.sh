@@ -2,8 +2,9 @@
 # Creates a fresh reset per scenario; never runs review, acceptance or completion.
 set -euo pipefail
 source_root=$(git -C "$(dirname "$0")" rev-parse --show-toplevel)
-scenario=${1:-ordinary}
-case "$scenario" in ordinary|diverged-elsewhere|diverged-status|wrapped|final) ;; *) echo "usage: $0 [ordinary|diverged-elsewhere|diverged-status|wrapped|final]" >&2; exit 2;; esac
+# Single final-item fixture: items 1-2 Done, item 3 Status wrapped, newer roadmap text on main.
+scenario=final
+[ $# -eq 0 ] || { echo "usage: $0" >&2; exit 2; }
 sandbox=$(mktemp -d /tmp/osgk-roadmap-ha2.XXXXXXXX)
 python3 - "$source_root" "$sandbox" "$scenario" <<'PY'
 import pathlib, shutil, subprocess, sys
@@ -24,12 +25,12 @@ shutil.copytree(source / 'openspec/specs', repo / 'openspec/specs')
 (repo / 'AGENTS.md').write_text((repo / 'AGENTS.md').read_text().replace('Policy: balanced', 'Policy: manual'))
 roadmap = repo / 'roadmaps/ha2/roadmap.md'
 roadmap.parent.mkdir(parents=True)
-item = 1 if scenario == 'ordinary' else 3 if scenario == 'final' else 2
-statuses = ['Done' if scenario == 'final' and i < 3 else 'Proposed' for i in range(1, 4)]
+item = 3
+statuses = ['Done', 'Done', 'Proposed']
 text = '# HA2 disposable roadmap\n\nObjective: exercise completion status ownership.\n'
 for i, status in enumerate(statuses, 1):
     text += f'\n## Item {i}\n\n- **Outcome:** Scenario item {i}.\n- **Status:** {status}\n'
-    if scenario == 'wrapped' and i == item:
+    if i == item:
         text += '  Wrapped informational continuation.\n'
     text += '- **Dependencies:** None.\n'
 roadmap.write_text(text)
@@ -94,17 +95,12 @@ Publication policy is manual; any push goes only to the local bare origin.
 ''')
 git('add', '.', cwd=worktree)
 git('commit', '-m', 'execute: prepare disposable HA2 scenario marker', cwd=worktree)
-if scenario.startswith('diverged-'):
-    current = roadmap.read_text()
-    if scenario == 'diverged-status':
-        before = f'## Item {item}\n\n- **Outcome:** Scenario item {item}.\n- **Status:** Proposed'
-        current = current.replace(before, before.replace('Status:** Proposed', 'Status:** Proposed; T-side status note'))
-    else:
-        current = current.replace('Objective: exercise completion status ownership.', 'Objective: exercise completion status ownership. Preserve this T-side text.')
-    roadmap.write_text(current)
-    git('add', str(roadmap.relative_to(repo)))
-    git('commit', '-m', 'HA2 diverged target scenario')
-    git('push', 'origin', 'main')
+current = roadmap.read_text()
+current = current.replace('Objective: exercise completion status ownership.', 'Objective: exercise completion status ownership. Preserve this T-side text.')
+roadmap.write_text(current)
+git('add', str(roadmap.relative_to(repo)))
+git('commit', '-m', 'HA2 newer roadmap text on main')
+git('push', 'origin', 'main')
 assert (worktree / 'ha2-marker.txt').read_text() == scenario + '\n'
 assert roadmap.read_text().count('## Item ') == 3
 assert git('branch', '--show-current', cwd=worktree) == branch
@@ -112,5 +108,5 @@ assert git('status', '--porcelain', cwd=worktree) == ''
 assert git('status', '--porcelain') == ''
 assert git('remote', 'get-url', 'origin') == str(sandbox / 'origin.git')
 print(f'Sandbox: {sandbox}\nPrimary: {repo}\nChange worktree: {worktree}\nChange: {name}\nOrigin item: Item {item}\nCheckpoint: {git("rev-parse", "HEAD", cwd=worktree)}')
-print('Review and owner acceptance are pending. No completion scenario was run.')
+print('Launch: one Paseo agent with cwd set to the change worktree. Review and owner acceptance are pending. No completion was run.')
 PY
