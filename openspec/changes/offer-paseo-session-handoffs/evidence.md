@@ -847,3 +847,7 @@ Owner direction: "the helper should write the git diffs." Context: the pi-review
 ## Ledger-progress branch carries 4.13
 
 Owner approved ("yes merge it pls"). Merged `f57dac62` into `change/report-execute-ledger-progress` as `e30b2841`; clean before and after, no conflicts.
+
+### HA-P14 record
+
+Preflight at `e20d9628`: branch and worktree matched; 43/43 tasks complete; only untracked `.pi/git/`. No new delivery evidence; correction routed to Change Update.
