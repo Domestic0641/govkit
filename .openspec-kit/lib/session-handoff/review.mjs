@@ -48,9 +48,18 @@ export function readStage1Contract(root) {
 }
 
 /** The review identity the helper builds from request fields, with the fixed result markers. */
-export function reviewIdentity({ reviewKind, change, branch, checkpoint, baseline }) {
+export function reviewIdentity({ reviewKind, change, branch, checkpoint, baseline, diffPath }) {
   const kind = reviewKind === 'plan' ? 'Plan Review' : 'Change Review';
-  return `## Review identity\n\nIsolated ${kind} Stage 1 for change ${change} at ${branch}@${checkpoint}${baseline ? `, review baseline ${baseline}` : ''}. You are read-only and advisory.\nChange files: openspec/changes/${change}/ at ${checkpoint}.\nPut your complete result between a line ${OPEN} and a line ${CLOSE}.`;
+  return `## Review identity\n\nIsolated ${kind} Stage 1 for change ${change} at ${branch}@${checkpoint}${baseline ? `, review baseline ${baseline}` : ''}. You are read-only and advisory.\nChange files: openspec/changes/${change}/ at ${checkpoint}.\n${diffPath ? `Delivery diff: ${diffPath} (git diff --stat and git diff ${baseline}..${checkpoint}, written by the helper).\n` : ''}Put your complete result between a line ${OPEN} and a line ${CLOSE}.`;
+}
+
+/** Helper-written diff for a read-only reviewer: one private file outside the reviewed worktree. */
+export async function writeReviewDiff({ cwd, baseline, checkpoint, directory }) {
+  const git = args => execFileSync('git', ['-C', cwd, ...args], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  const range = `${baseline}..${checkpoint}`;
+  const path = join(directory, 'delivery.diff');
+  await writeFile(path, `${git(['diff', '--stat', range])}\n${git(['diff', range])}`, { mode: 0o600 });
+  return path;
 }
 
 /** Fixed return-leg text: what a completed result is and where it goes. Restates no rules. */
@@ -81,7 +90,8 @@ export async function startReview(options) {
     platform = process.platform, env = process.env } = options;
   const readContract = options.readContract ?? readStage1Contract;
   let contract = repository ? readContract(repository) : null;
-  const identity = reviewIdentity({ reviewKind, change, branch, checkpoint, baseline });
+  let identity = reviewIdentity({ reviewKind, change, branch, checkpoint, baseline });
+  let diffDirectory = null;
   // The external fallback carries the same packet as the local route.
   let packet = composeReviewPacket(contract, identity, feedback);
   const result = (status, reason, details = {}) => handoffResult('paseo-review', status, reason, packet,
@@ -125,6 +135,14 @@ export async function startReview(options) {
     contract = readContract(targets[0].cwd);
     packet = composeReviewPacket(contract, identity, feedback);
     if (!contract) return result('fallback', 'stage1-contract-unavailable');
+    if (baseline) {
+      try {
+        diffDirectory = await mkdtemp(join(tmpdir(), 'osgk-review-diff-'));
+        const diffPath = await (options.writeDiff ?? writeReviewDiff)({ cwd: targets[0].cwd, baseline, checkpoint, directory: diffDirectory });
+        identity = reviewIdentity({ reviewKind, change, branch, checkpoint, baseline, diffPath });
+        packet = composeReviewPacket(contract, identity, feedback);
+      } catch { return result('refused', 'review-diff-unavailable'); }
+    }
     const resolved = resolveProjectWorkspace({
       projects: parseProjectInventory(await run(['project', 'ls', '--json'])),
       inventory: parseWorkspaceInventory(await run(['workspace', 'ls', '--json'])),
@@ -170,5 +188,7 @@ export async function startReview(options) {
   } catch (error) {
     if (id) return await finish('ambiguous', 'paseo-operation-failed', { diagnostic: error.code ?? 'invalid-or-unavailable-cli-result' });
     return result('fallback', 'paseo-operation-failed', { sessionId: null, diagnostic: error.code ?? 'invalid-or-unavailable-cli-result' });
+  } finally {
+    if (diffDirectory) await rm(diffDirectory, { recursive: true, force: true });
   }
 }

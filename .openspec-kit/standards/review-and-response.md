@@ -276,11 +276,13 @@ the session-handoff helper composes from request fields:
 
 1. the complete *Stage 1 — inspect and challenge* section of this standard;
 2. the review identity: review kind, change, branch, checkpoint and, for Change
-   Review, the review baseline; and
+   Review, the review baseline, plus the path of the helper-written delivery
+   diff (`git diff --stat` and `git diff <baseline>..<checkpoint>`, kept outside
+   the worktree and deleted afterwards) whenever a baseline is given; and
 3. owner feedback to assess, verbatim, when there is some.
 
-The reviewer reads the normative artifacts, the diff from the baseline and the
-evidence from the named checkpoint itself. Add nothing else: no focus list,
+The reviewer reads the normative artifacts, the diff file and the evidence from
+the named checkpoint itself; it has no git access. Add nothing else: no focus list,
 claim map, summary, risk list, evidence index, conversation or return format.
 The helper refuses free caller text. Dispatch with one command from the
 change's worktree; the helper derives repository, branch, change and
