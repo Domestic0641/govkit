@@ -67,8 +67,13 @@ export function extractReviewResult(log, packetTail) {
 export async function startReview(options) {
   const { packet, repository, change, branch, checkpoint, choice, model, thinking, needsPublication,
     platform = process.platform, env = process.env } = options;
-  const result = (status, reason, details = {}) => handoffResult('paseo-review', status, reason, packet,
-    { ...details, ...(status === 'completed' ? {} : { externalReviewer: true, askBeforePublication: Boolean(needsPublication) }) });
+  const readContract = options.readContract ?? readStage1Contract;
+  let contract = repository ? readContract(repository) : null;
+  // The external fallback carries the same contract-first packet as the local route.
+  const result = (status, reason, details = {}) => handoffResult('paseo-review', status, reason,
+    status === 'completed' || !contract ? packet : composeReviewPacket(contract, '', packet),
+    { ...details, ...(status === 'completed' ? {} : { externalReviewer: true, stage1ContractIncluded: Boolean(contract),
+      askBeforePublication: Boolean(needsPublication) }) });
   if (choice === 'external') return result('fallback', 'external-choice');
   if (choice !== 'local' || !model || !thinking) return result('refused', 'local-choice-and-pair-required');
   if (platform !== 'linux') return result('fallback', 'linux-local-only');
@@ -88,10 +93,12 @@ export async function startReview(options) {
   const remaining = () => Math.max(1, Math.ceil((deadline - Date.now()) / 1000));
   /** Every post-launch exit ends the session and runs the post-check; either failure overrides success. */
   const finish = async (status, reason, details = {}) => {
-    let ended = true;
-    try { await run(['stop', id]); await run(['archive', id]); } catch { ended = false; }
-    const check = compareSnapshots(before, await snapshot(workspace.cwd));
-    const facts = { sessionId: id, postCheck: check.status, limitation: check.limitation };
+    let ended = id ? true : null;
+    if (id) { try { await run(['stop', id]); await run(['archive', id]); } catch { ended = false; } }
+    let check;
+    try { check = compareSnapshots(before, await snapshot(workspace.cwd)); }
+    catch { return result('refused', 'review-post-check-unavailable', { sessionId: id ?? null, cleanup: ended }); }
+    const facts = { sessionId: id ?? null, cleanup: ended, postCheck: check.status, limitation: check.limitation };
     if (check.status !== 'completed') return result('refused', 'review-post-check-failed', { ...facts, differences: check.differences });
     if (!ended) return result('refused', 'review-cleanup-failed', facts);
     return result(status, reason, { ...facts, ...details });
@@ -101,7 +108,7 @@ export async function startReview(options) {
     const trees = (options.inspectWorktrees ?? inspectRegisteredWorktrees)(checkout.repositoryRoot);
     const targets = trees.filter(tree => tree.branch === branch);
     if (targets.length !== 1 || targets[0].checkpoint !== checkpoint) return result('refused', 'packet-checkpoint-or-worktree-mismatch');
-    const contract = (options.readContract ?? readStage1Contract)(targets[0].cwd);
+    contract = readContract(targets[0].cwd);
     if (!contract) return result('fallback', 'stage1-contract-unavailable');
     const resolved = resolveProjectWorkspace({
       projects: parseProjectInventory(await run(['project', 'ls', '--json'])),
@@ -117,18 +124,18 @@ export async function startReview(options) {
     deadline = Date.now() + CEILING_SECONDS * 1000;
     let started;
     try { started = JSON.parse(await run([...args, HOLD])); }
-    catch { return result('ambiguous', 'start-unproved-no-retry'); }
+    catch { return await finish('ambiguous', 'start-unproved-no-retry'); }
     id = started.agentId;
-    if (typeof id !== 'string' || !id) return result('ambiguous', 'start-identity-unavailable');
+    if (typeof id !== 'string' || !id) { id = null; return await finish('ambiguous', 'start-identity-unavailable'); }
     try { await run(['wait', id, '--timeout', '30', '--json'], 35_000); }
-    catch { return finish('ambiguous', 'start-wait-failed-no-retry'); }
+    catch { return await finish('ambiguous', 'start-wait-failed-no-retry'); }
     const observed = JSON.parse(await run(['inspect', id, '--json']));
     if (observed.Id !== id || typeof observed.Cwd !== 'string' ||
         await realpath(observed.Cwd) !== await realpath(workspace.cwd)) {
-      return finish('refused', 'started-session-placement-mismatch');
+      return await finish('refused', 'started-session-placement-mismatch');
     }
     if (observed.Provider !== 'pi-reviewer' || observed.Model !== model || observed.Thinking !== thinking) {
-      return finish('refused', 'observed-pair-mismatch', { observed: { provider: observed.Provider, model: observed.Model, thinking: observed.Thinking } });
+      return await finish('refused', 'observed-pair-mismatch', { observed: { provider: observed.Provider, model: observed.Model, thinking: observed.Thinking } });
     }
     const instructions = `Isolated Stage 1 review for change ${change} at ${branch}@${checkpoint}. You are read-only and advisory.\nFollow the Stage 1 contract below in full. Return material findings and a Limitations section, with your complete result between a line ${OPEN} and a line ${CLOSE}.\n\n`;
     const tail = `${packet.slice(-200)}`;
@@ -139,15 +146,15 @@ export async function startReview(options) {
       await run(['send', id, '--prompt-file', path, '--no-wait']);
     } finally { await rm(directory, { recursive: true, force: true }); }
     try { const wait = remaining(); await run(['wait', id, '--timeout', String(wait), '--json'], wait * 1000); }
-    catch { return finish('ambiguous', 'review-timeout'); }
-    if (Date.now() >= deadline) return finish('ambiguous', 'review-timeout');
+    catch { return await finish('ambiguous', 'review-timeout'); }
+    if (Date.now() >= deadline) return await finish('ambiguous', 'review-timeout');
     const text = extractReviewResult(String(await run(['logs', id, '--filter', 'text'], remaining() * 1000)), tail);
-    if (!text) return finish('refused', 'review-result-malformed');
-    return finish('completed', 'review-collected', { workspaceId: workspace.workspaceId, label: REVIEW_LABEL,
+    if (!text) return await finish('refused', 'review-result-malformed');
+    return await finish('completed', 'review-collected', { workspaceId: workspace.workspaceId, label: REVIEW_LABEL,
       requested: { provider: 'pi-reviewer', model, thinking }, observed: { provider: observed.Provider, model: observed.Model, thinking: observed.Thinking },
       review: text });
   } catch (error) {
-    if (id) return finish('ambiguous', 'paseo-operation-failed', { diagnostic: error.code ?? 'invalid-or-unavailable-cli-result' });
+    if (id) return await finish('ambiguous', 'paseo-operation-failed', { diagnostic: error.code ?? 'invalid-or-unavailable-cli-result' });
     return result('fallback', 'paseo-operation-failed', { sessionId: null, diagnostic: error.code ?? 'invalid-or-unavailable-cli-result' });
   }
 }

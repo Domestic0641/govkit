@@ -196,12 +196,18 @@ function reviewOptions({ root, repository, workspace, bridge }, { failure, calls
     launcher: { executable: '/stub/paseo' }, readContract: () => (failure === 'contract' ? null : STUB_CONTRACT),
     inspectCheckout: () => ({ repositoryRoot: repository }),
     inspectWorktrees: () => [{ cwd: workspace, branch: 'change/x', checkpoint: 'abc' }],
-    snapshot: (() => { let n = 0; return async () => ({ head: failure?.includes('mutation') && n++ ? 'changed' : 'same' }); })(),
+    snapshot: (() => { let n = 0; return async () => {
+      if (failure === 'snapshot-error' && n++) throw new Error('unreadable');
+      return { head: failure?.includes('mutation') && n++ ? 'changed' : 'same' };
+    }; })(),
     run: async args => {
       calls?.push(args);
       if (args[0] === 'project') return JSON.stringify([{ projectId: 'p1', name: 'repository', path: repository }]);
       if (args[0] === 'workspace') return JSON.stringify([{ workspaceId: 'w1', cwd: workspace, project: 'repository', name: 'change/x', isolation: 'worktree' }]);
-      if (args[0] === 'run') return JSON.stringify({ agentId: 'new-review' });
+      if (args[0] === 'run') {
+        if (failure?.includes('start-malformed')) return 'not json';
+        return JSON.stringify(failure?.includes('start-no-id') ? {} : { agentId: 'new-review' });
+      }
       if (args[0] === 'wait' && failure?.includes('timeout') && args[2] !== '30') throw new Error('timeout');
       if (args[0] === 'inspect') return JSON.stringify({ Id: 'new-review', Cwd: workspace, Provider: 'pi-reviewer',
         Model: failure === 'pair' ? 'provider/default' : 'provider/model', Thinking: 'low' });
@@ -265,15 +271,19 @@ test('local review starts fresh, collects one labeled result and ends the sessio
 
 test('timeout, malformed output and repository mutation return the external handoff without partial results', async () => {
   await reviewFixture(async paths => {
-    for (const failure of ['timeout', 'malformed', 'no-limitations', 'mutation', 'malformed+mutation', 'timeout+mutation', 'cleanup', 'pair']) {
+    for (const failure of ['timeout', 'malformed', 'no-limitations', 'mutation', 'malformed+mutation', 'timeout+mutation', 'cleanup', 'pair', 'snapshot-error',
+      'start-malformed', 'start-no-id', 'start-malformed+mutation', 'start-no-id+mutation']) {
       const calls = [];
       const result = await sessionHandoff('start', reviewOptions(paths, { failure, calls }));
       assert.notEqual(result.status, 'completed', failure);
       assert.equal(result.review, undefined, failure);
       assert.equal(result.externalReviewer, true, failure);
-      assert.equal(result.manualHandoff, packet, failure);
+      assert(result.manualHandoff.startsWith(STUB_CONTRACT) && result.manualHandoff.endsWith(packet), failure);
+      assert.equal(result.stage1ContractIncluded, true, failure);
       assert.equal(calls.filter(args => args[0] === 'run').length, 1, failure);
-      assert(calls.some(args => args[0] === 'archive'), failure);
+      if (!failure.startsWith('start-')) assert(calls.some(args => args[0] === 'archive'), failure);
+      if (failure === 'snapshot-error') assert.equal(result.reason, 'review-post-check-unavailable');
+      if (failure.startsWith('start-')) assert(!calls.some(args => ['stop', 'archive', 'send'].includes(args[0])), failure);
       if (failure.includes('mutation')) assert.equal(result.reason, 'review-post-check-failed', failure);
       if (failure === 'cleanup') assert.equal(result.reason, 'review-cleanup-failed');
       if (failure === 'pair') { assert.equal(result.reason, 'observed-pair-mismatch'); assert(!calls.some(args => args[0] === 'send')); }
@@ -294,7 +304,9 @@ test('external choice, bad profiles and publication needs start no session', asy
       const result = await sessionHandoff('start', { ...reviewOptions(paths, { calls }), ...extra });
       assert.equal(calls.length, 0);
       assert.equal(result.externalReviewer, true);
-      assert.equal(result.manualHandoff, packet);
+      const contractIncluded = !extra.readContract;
+      assert.equal(result.stage1ContractIncluded, contractIncluded);
+      assert.equal(result.manualHandoff, contractIncluded ? `${STUB_CONTRACT}\n\n${result.manualHandoff.split('\n\n')[1]}\n\n${packet}` : packet);
       assert.equal(result.askBeforePublication, Boolean(extra.needsPublication));
     }
   });

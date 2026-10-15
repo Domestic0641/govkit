@@ -728,3 +728,13 @@ F4 is held for the owner's decision.
   limitations is malformed; unavailable contract starts nothing; the real
   standard yields the whole section; Paseo non-start operations refuse with
   no command. `node --test tests/*.test.mjs`: 310 tests, 308 pass, 0 fail, 2 skipped.
+
+## Change Review remediation — RF1 to RF4 (Execute)
+
+- **RF1:** every `finish()` is awaited, and a failing post-check snapshot refuses with `review-post-check-unavailable`, keeping the session and cleanup facts.
+- **RF2:** ambiguous starts (unparseable output or no ID) run the post-check, report `cleanup: null` (no identity to end), and neither guess an ID nor retry.
+- **RF3:** every non-completed result's `manualHandoff` is the contract-first packet, with `stage1ContractIncluded`. When the contract is unreadable, the raw packet returns with `stage1ContractIncluded: false`, marking the missing prerequisite.
+- **RF4:** `isolated-agent-profiles.md` names the one accepted bridge path and the external route for other layouts.
+
+New tests: second snapshot throws, start malformed or ID missing (each alone and with a mutation), and a contract-first fallback on every failure path.
+`node --test tests/*.test.mjs`: 310 tests, 308 pass, 0 fail, 2 skipped. The real host profile still passes.

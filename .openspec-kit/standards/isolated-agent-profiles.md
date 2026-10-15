@@ -87,6 +87,11 @@ in the host's `~/.paseo/config.json` only with owner approval:
 }
 ```
 
+The only accepted bridge entry is
+`$HOME/.pi/agent/npm/node_modules/pi-claude-bridge/src/index.ts`, where Pi's
+package manager installs the bridge. Any other layout refuses dispatch and uses
+the external reviewer; this grants no install, move or upgrade.
+
 Before each dispatch, read the profile. Require exactly this command/flag
 vector with one explicit bridge entry that exists at its documented path,
 `paseoTools.enabled: false`, no `env`, and the same Pi binary used by provider

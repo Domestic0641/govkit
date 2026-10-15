@@ -377,3 +377,20 @@ but never in place of it. The baseline 3c18841f Stage 1 did not meet the
 contract: its findings stand as verified input, but it does not complete
 isolated Stage 1. After Execute, isolated Change Review Stage 1 reruns
 (launch 5 of 7, same route and pair unless the owner changes them).
+
+## Change Review Stage 2 — Stage 1 rerun (tip 327fdd33)
+
+Isolated Stage 1 rerun under the contract (launch 5 of 7): [`evidence/change-review-stage1-rerun-gpt-6-astra.md`](evidence/change-review-stage1-rerun-gpt-6-astra.md).
+It follows the contract (findings with evidence, impact, remedy and confidence,
+plus a Limitations section). Paseo inspect matched the requested pair, and the
+post-check passed.
+
+| Finding | Disposition | Route |
+| --- | --- | --- |
+| RF1 a snapshot failure in `finish()` escapes the catch (`return` without `await`) | Valid implementation defect | Execute |
+| RF2 the ambiguous-start exits skip the post-check | Valid; the F6 claim overstated coverage | Execute |
+| RF3 the fallback `manualHandoff` lacks the contract | Valid; violates "every isolated packet, local or external" | Execute |
+| RF4 the profile doc does not name the one accepted bridge path | Valid documentation defect | Execute |
+
+All four preserve approved meaning; this is the one permitted exposed-defect
+batch. A bounded context-integrated return review follows.
