@@ -56,16 +56,25 @@ marked `AGENTS.md` block, and runs OpenSpec generation only on installation or
 when its declared integration revision changes. It writes and re-recognizes
 the new state last.
 
-The transformation runs in a linked worktree at the exact committed base.
-Only disclosed paths are staged. The active checkout and project-owned
-`AGENTS.md` prefix and suffix remain untouched. Closing the pull request
-cancels the proposal; merging applies it; ordinary Git revert is rollback.
+Recognition and transformation use freshly verified symbolic default T, not
+caller HEAD. Recognition reads a detached T snapshot; the active checkout remains
+an overlap input. Only disclosed paths enter the preparation commit. Caller
+branch, files and project-owned AGENTS prefix/suffix remain untouched.
 
-`--prepare` always stops locally. Interactive publication has one final
-confirmation for the exact non-force branch push and pull request. If a push
-or PR command reports an ambiguous result, the updater queries the exact
-remote branch and PR and reports either the verified outcome or a retained
-branch requiring manual recovery.
+One pre-write approval discloses preparation, validation/checkpoint, conditional
+direct integration/publication and safe cleanup. `--prepare` remains local;
+absent-target bootstrap cannot claim an integrated route. Missing or ambiguous
+default evidence stops. publishPrepared delegates B/H/T and exact paths to the
+shared integrate implementation, with creator end-of-use release for preparation
+state. It creates no PR and does not duplicate Git publication mechanics.
+
+The shared command reads back a possibly completed push instead of retrying.
+Verified publication survives later cleanup failure; retained state is reported
+honestly. Required-PR or unknown policy stops without bypass/settings changes.
+Pi diagnostics inspect incoming preparation before cleanup may remove it.
+The [canonical integration procedure](../.openspec-kit/standards/operations-and-handoffs.md#integrate-approved-work-directly)
+owns exact Git and recovery rules. Reverting a delivered release remains a
+separate authorized operation, never an automatic rollback push.
 
 Linux uses `./osgk`; Windows uses `.\osgk.cmd`. Both are managed release files
 and forward to the same updater. Maintainer release construction and

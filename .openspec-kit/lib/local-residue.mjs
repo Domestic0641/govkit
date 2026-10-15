@@ -20,7 +20,7 @@ export function assessLocalResidue(facts = {}) {
   for (const name of required) if (facts[name] !== true) return retained(name, facts);
   const integration = proveTerminalIntegration(facts);
   if (!integration.terminal) return retained(integration.reason, facts);
-  if (!['improvement', 'upgrade', 'install', 'completed-change'].includes(facts.producer)) return retained('producer-unsupported', facts);
+  if (!['improvement', 'roadmap', 'upgrade', 'install', 'completed-change'].includes(facts.producer)) return retained('producer-unsupported', facts);
   if (facts.producer === 'completed-change' && facts.workspaceReleased !== true) return retained('workspace-still-owned-by-paseo', facts);
   return { action: 'remove-local', branch: facts.branch, worktree: facts.worktree ?? null, expectedTip: facts.expectedTip, integration };
 }

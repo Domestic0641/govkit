@@ -46,19 +46,20 @@ a copied status label or creating phase-specific branches. Completion creates
 its authorized descendant, verifies incoming links and post-archive consumers
 before the active path retires, then verifies an explicit merge boundary into
 the qualified target. Necessary recovery work must be in that descendant or
-remain clearly retained recovery state. A direct route creates and verifies
-the merge locally. A repository that requires a pull request uses an
-authorized merge commit and OSGK verifies the host-created merge and its
-parents. Direct completion publishes and verifies the integrated default tip
-once and uses the verified default and topic refs as its result. A required-PR
-route uses the durable pull-request and merge record plus verified refs and
-sends no bypassing default-branch push. Local temporary state is removed only after the actual
-integration, cleanliness, reachability, and recovery checks pass.
+remain clearly retained recovery state. A direct route creates and verifies the merge locally, publishes once when
+authorized, and independently verifies default/topic refs. Required-PR or
+unresolved policy stops without fallback. Safe cleanup reports retained state
+separately and never disturbs the caller checkout.
 
 The Governance footer reports `Branch: <name>`. For detached work it reports
 `none (detached HEAD at <commit>)`; outside Git it reports `not applicable
 outside Git`. This is current location only. Authority and checkpoint trust
 come from their own fields.
+
+When an active topic needs a qualified default update, merge default history
+rather than rebasing or rewriting relied-upon checkpoints. The agent requalifies
+only affected meaning, evidence and authority; it never silently resolves
+conflicts or broadens publication permission.
 
 ## Correct strategy without disrupting an active change
 
@@ -83,15 +84,14 @@ Develop admits the narrow roadmap-only exception only after its own full
 qualification. A branch named roadmap/reporting is not sufficient. Strategy
 then receives its normal confirmation, Authoring checkpoint and Review.
 
-A stable reviewed tip R remains unpublished until you separately authorize
-publication. OSGK inspects full B..R scope/history, fresh default T and policy.
+The initial approval may cover publication conditional on stable Review.
+Otherwise stable R remains unpublished until that missing authority is supplied. OSGK inspects full B..R scope/history, fresh default T and policy.
 An eligible merge result P has parents T then R, only reviewed strategy changes
 and necessary links, any exact separately approved roadmap-owned improvement
 packet adoption/disposition, and all unrelated T content preserved. Packet
 permission is explicit—not implied by the roadmap branch or publication grant.
 Its intact move, disposition, source absence and roadmap reference remain
-subject to the existing improvement contract and full review/tree checks. An incompatible PR
-route or missing permission retains R pending; pushing R is not default
+subject to the existing improvement contract and full review/tree checks. A non-direct policy result or missing permission retains R pending; pushing R is not default
 publication. OSGK verifies the actual published tree before calling it current.
 Published-but-review-pending bytes also remain explicitly attributed; a default
 ref alone does not prove approval, dependency satisfaction or acceptance.
@@ -109,8 +109,7 @@ and merge M with parents T then C. Before archive/integration, OSGK examines
 the actual prospective tree against current T strategy, including additions,
 edits and deletions inherited from earlier topic history. A conflict-free merge
 is not enough. A separately authorized source-bounded resolution may preserve T
-strategy and accepted non-roadmap meaning without rewriting A/C. If the host's
-required-PR route cannot realize and verify that tree/parent contract, completion
+strategy and accepted non-roadmap meaning without rewriting A/C. If direct policy or the prospective result cannot satisfy that tree/parent contract, completion
 stops recoverably before the effect; no force, bypass or post-merge repair.
 
 Real changed dependencies or accepted-result drift still need affected
@@ -129,7 +128,7 @@ and [completion reconciliation](../standards/roadmaps.md#reconcile-completion-on
 | Area | Required | Recommended | Optional |
 | --- | --- | --- | --- |
 | Git | A supported repository, exact commit identity, stable porcelain worktree inspection, and ordinary non-force operations | Keep each governed change on `change/<change-name>` and permit merge commits on its integration target | Additional local worktrees |
-| GitHub | Read access to effective default-branch rules; explicit authority for pushes, pull requests, merges, settings, and OSGK-issued remote deletion | Permit merge commits and protect relied-upon refs from force updates | Require pull requests; automatically delete merged head branches |
+| GitHub | Read access to effective default-branch rules; explicit authority for publication and OSGK-issued remote deletion | Permit merge commits and protect relied-upon refs from force updates | Required PR policy stops OSGK integration |
 | Codex | Treat managed worktrees as detached until Git proves their state; respect one-branch-per-worktree | Use Handoff for supported Worktree/Local transfer | Permanent worktrees and `.worktreeinclude` for selected ignored setup files |
 | Pi | Start or resume the session in the selected worktree | Treat the initial working directory as fixed unless the installed version is directly proven otherwise | Version-qualified additional workspace automation |
 | Paseo | Use the exact established branch for resumption and let OSGK supply the governed branch and workspace | Create a new branch/workspace from the qualified local default; check out an eligible unoccupied existing branch with an explicit inaccurate-diff warning; reuse exact workspaces unchanged; leave occupied foreign checkouts native | Qualified `paseo.json` setup/teardown and archive behavior |
@@ -186,11 +185,9 @@ provisioning operation.
 - OpenSpec archival does not archive Paseo. The completed Paseo workspace and
   backing worktree remain available by default, including when archive-safety
   checks pass.
-- If you later direct archival of one exact workspace after receiving its
-  worktree, session, and teardown consequences, OSGK freshly qualifies safety,
-  asks Paseo to archive only that workspace, verifies inactive state, worktree
-  release, and retained history, and then performs any still-eligible
-  merged-branch cleanup.
+- Human-managed Paseo state remains retained; OSGK does not archive it as an
+  integration/cleanup step. Only creation-time temporary test workspaces have
+  the narrowly qualified creator teardown exception.
 
 The owner chooses outcomes and lifecycle decisions. The agent handles these
 workspace steps and reports a specific recovery action if one fails. Newly
@@ -247,9 +244,8 @@ needs it. `always` publishes every durable checkpoint. After successful local
 completion, `balanced` and `always` publish and verify the integrated default
 branch through the permitted route, then may delete an eligible integrated
 remote topic branch after verification. Direct completion creates no
-post-merge evidence commit or second default publication. A required-PR route
-uses GitHub's durable pull-request and merge record plus independently verified refs. A pull request is a
-separate collaboration and merge rule, not a policy value.
+post-merge evidence commit or second default publication. Required-PR protection stops direct integration without a fallback; it is not
+a publication cadence value.
 
 `local-only`, `publish-on-reliance`, and `pull-request` are legacy declarations.
 They require an explicit migration because the new policies can publish the
@@ -297,22 +293,11 @@ active rule that restricts updates to bypass actors or requires an unsupported
 route such as merge queue also stops integration; OSGK does not use bypass
 authority or silently substitute another route.
 
-To require pull requests in GitHub, open **Settings -> Rules -> Rulesets**, add
-or edit a branch ruleset targeting the default branch, enable **Require a pull
-request before merging**, and keep merge commits allowed. OSGK's governed merge
-boundary is incompatible with a repository or rule that permits only squash,
-rebase, or linear history. GitHub rules determine the permitted route; they do
-not grant OSGK publication, pull-request, merge, bypass, or settings authority.
-
-**Automatically delete head branches** is optional under **Settings -> General
--> Pull Requests**. If enabled, GitHub may remove a same-repository PR head as
-part of the merge, and branch rules may still prevent deletion. OSGK therefore
-checks for recovery dependencies before merge and verifies the actual ref
-afterward. An already absent ref is recorded without another delete request. A
-remaining ref receives OSGK's normal authority, expected-tip, containment,
-protection, and recovery checks. Under `manual`, authorizing the merge includes
-understanding GitHub's configured automatic side effect but does not authorize
-OSGK to issue a later deletion.
+Only a direct-eligible report permits this route. Required pull requests,
+merge queues, incompatible merge settings or unknown constraints stop; OSGK
+does not change settings or use bypass authority. Policy facts do not grant
+publication or deletion permission. Existing host PR records may still be
+inspected for ownership safety, but OSGK creates or merges no PR.
 
 ## Trial two exact changes safely
 
@@ -331,21 +316,15 @@ exact inputs, commands, result, and recovery owner.
 
 ## Inspect retained state
 
-For a completed Paseo workspace, safe cleanup establishes only eligibility:
-OSGK retains the workspace until exact later owner Direction names it for
-archival. That later route discloses that archival ends workspace activity,
-releases its worktree, and may run configured teardown while preserving agent
-history; it then rechecks every safety guard before acting. After verified
-Paseo archival, OSGK may use ordinary worktree and merged-branch cleanup only
-for state Paseo did not release and only when it remains eligible.
-
-Other historical cleanup is a separate, explicitly invoked maintenance
-operation that starts with an exact inventory. A local
-container must be clean, contained, and merged into the selected target; a
-remote ref also needs authority, current inspection, and containment in the
-published default branch. `git worktree prune` only removes inspected stale
-administrative records for directories already missing; it runs dry first and
-is not a substitute for either operation.
+Paseo-held workspaces, backing worktrees and branches remain human managed.
+For plain Git residue, use `./osgk branch-cleanup --sweep --dry-run --json` to
+inventory candidates. Exact current owner release of use/dependency/recovery
+need is required before historical deletion; clean merged state alone is not
+enough. The agent batches that release into the existing workflow approval.
+Only the five approved branch families qualify; unsafe/unknown state remains.
+See [the canonical cleanup procedure](../standards/operations-and-handoffs.md#assess-and-clean-integrated-residue)
+for release transport, expected-tip verification and partial-effect reporting.
+No force removal, recursive deletion or automatic prune is used.
 
 If anything is dirty, untracked, unmerged, occupied, failed, missing, or
 ambiguous, OSGK does not force cleanup. Its recovery report identifies the

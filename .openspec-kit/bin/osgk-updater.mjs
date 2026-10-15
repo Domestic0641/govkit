@@ -9,6 +9,7 @@ import { createInterface } from 'node:readline/promises';
 import process from 'node:process';
 import { resolveExecutable, findExecutable, spawnPortableCommand, completePreflight, run as runPortableCommand } from './openspec-preflight.mjs';
 import { resolveRuntime, runtimeMetadata, preparedRuntime, runRuntime } from '../lib/openspec-runtime/index.mjs';
+import {resolveIntegrationTopology,fetchDefault,integrate} from '../lib/integrate.mjs';
 import { inspectPiCompatibility, renderPiCompatibility } from './pi-compatibility-preflight.mjs';
 
 export const REPOSITORY = 'Domestic0641/openspec-governance-kit';
@@ -317,9 +318,8 @@ export function resolveGitHubTopology(targetRoot) {
   if (fetchUrls.length !== 1 || pushUrls.length !== 1 || fetchUrls[0] !== pushUrls[0]) throw coded('remote-topology-ambiguous');
   const match = fetchUrls[0].match(/^(?:https:\/\/github\.com\/|git@github\.com:)([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+?)(?:\.git)?$/u);
   if (!match) throw coded('remote-topology-ambiguous');
-  const branch = git(targetRoot, ['branch', '--show-current']).stdout.trim();
-  if (!branch) throw coded('detached-base-unsupported');
-  return { remote, repository: match[1], base: branch };
+  const topology=resolveIntegrationTopology(targetRoot);
+  return {remote,repository:match[1],base:topology.defaultBranch,defaultBranch:topology.defaultBranch,ref:topology.ref,url:topology.url,root:topology.root};
 }
 
 async function activeManagedOverlap(targetRoot, state, manifest) {
@@ -357,16 +357,28 @@ function commitPreparedWorktree(worktree, manifest, message) {
   return { commit, changedPaths: staged };
 }
 
+function preparationBase(targetRoot){
+  if(!git(targetRoot,['remote']).stdout.trim())return {base:git(targetRoot,['rev-parse','HEAD']).stdout.trim(),topology:null,localOnly:true};
+  const topology=resolveGitHubTopology(targetRoot);
+  return {base:fetchDefault(topology),topology,localOnly:false};
+}
+
 export async function prepareUpgrade({ targetRoot, bundleRoot, manifest, bundleSha256, manifestSha256, runIntegration, validateRuntime, validateSpecs, branchName }) {
   targetRoot = await realpath(targetRoot);
-  const base = git(targetRoot, ['rev-parse', 'HEAD']).stdout.trim();
+  const {base,topology,localOnly}=preparationBase(targetRoot);
+  const recognitionRoot=await mkdtemp(join(tmpdir(),'osgk-recognition-'));
+  await rm(recognitionRoot,{recursive:true});
+  git(targetRoot,['worktree','add','--detach',recognitionRoot,base]);
+  let recognition;
   const compatibilityCatalog = [];
   for (const pointer of manifest.compatibility) {
     normalizeRepoPath(pointer.path);
     compatibilityCatalog.push(JSON.parse(await readFile(resolve(bundleRoot, pointer.path), 'utf8')));
   }
-  const committedState = JSON.parse(git(targetRoot, ['show', `HEAD:${STATE_PATH}`], { code: 'installed-state-missing-at-base' }).stdout);
-  const recognition = await recognizeInstallation(targetRoot, compatibilityCatalog, committedState);
+  try {
+    const committedState=JSON.parse(git(targetRoot,['show',`${base}:${STATE_PATH}`],{code:'installed-state-missing-at-base'}).stdout);
+    recognition=await recognizeInstallation(recognitionRoot,compatibilityCatalog,committedState);
+  } finally {git(targetRoot,['worktree','remove',recognitionRoot]);}
   if (recognition.status !== 'recognized') throw coded('managed-drift', { drift: recognition.drift });
   if (recognition.state.release.tag === manifest.release.tag && recognition.state.release.manifestSha256 === manifestSha256) return { status: 'already-current', release: manifest.release.tag, base };
   const oldPaths = new Set(recognition.state.managedFiles.map(({ path }) => path));
@@ -384,8 +396,6 @@ export async function prepareUpgrade({ targetRoot, bundleRoot, manifest, bundleS
       throw coded('upgrade-managed-collision', { path: entry.path });
     }
   }
-  let topology = null;
-  try { topology = resolveGitHubTopology(targetRoot); } catch (error) { if (error.code !== 'remote-topology-ambiguous' || git(targetRoot, ['remote']).stdout.trim()) throw error; }
   const branch = branchName ?? `osgk/upgrade-${manifest.release.tag.replace(/^v/u, '')}-${randomBytes(3).toString('hex')}`;
   if (!/^[-A-Za-z0-9_./]+$/u.test(branch) || branch.startsWith('-') || branch.includes('..')) throw coded('unsafe-branch-name');
   if (git(targetRoot, ['show-ref', '--verify', '--quiet', `refs/heads/${branch}`], { allowFailure: true }).status === 0) throw coded('branch-collision');
@@ -400,7 +410,7 @@ export async function prepareUpgrade({ targetRoot, bundleRoot, manifest, bundleS
     }
     const applied = await applyTransformation({ targetRoot: worktree, bundleRoot, oldState: recognition.state, manifest, bundleSha256, manifestSha256, runIntegration, validateRuntime });
     const { commit, changedPaths } = commitPreparedWorktree(worktree, manifest, `chore: upgrade OpenSpec Governance Kit to ${manifest.release.tag}`);
-    return { status: 'prepared', release: manifest.release.tag, base, branch, worktree, commit, changedPaths, topology, operation: applied.operation };
+    return { status: 'prepared', release: manifest.release.tag, base, branch, worktree, commit, changedPaths, topology, targetRoot, localOnly, operation: applied.operation };
   } catch (error) {
     error.worktree = pathToFileURL(worktree).href;
     error.branch = branch;
@@ -410,13 +420,11 @@ export async function prepareUpgrade({ targetRoot, bundleRoot, manifest, bundleS
 
 export async function prepareInstall({ targetRoot, bundleRoot, manifest, bundleSha256, manifestSha256, runIntegration, validateRuntime, branchName }) {
   targetRoot = await realpath(targetRoot);
-  const base = git(targetRoot, ['rev-parse', 'HEAD']).stdout.trim();
+  const {base,topology,localOnly}=preparationBase(targetRoot);
   validateReleaseManifest(manifest);
   for (const entry of manifest.managedFiles) {
-    if (await noFollowFile(targetRoot, entry.path)) throw coded('install-managed-collision', { path: entry.path });
+    if (git(targetRoot,['cat-file','-e',`${base}:${entry.path}`],{allowFailure:true}).status===0 || await noFollowFile(targetRoot,entry.path)) throw coded('install-managed-collision',{path:entry.path});
   }
-  let topology = null;
-  try { topology = resolveGitHubTopology(targetRoot); } catch (error) { if (error.code !== 'remote-topology-ambiguous' || git(targetRoot, ['remote']).stdout.trim()) throw error; }
   const branch = branchName ?? `osgk/install-${manifest.release.tag.replace(/^v/u, '')}-${randomBytes(3).toString('hex')}`;
   if (!/^[-A-Za-z0-9_./]+$/u.test(branch) || branch.startsWith('-') || branch.includes('..')) throw coded('unsafe-branch-name');
   const worktree = await mkdtemp(join(tmpdir(), 'osgk-install-'));
@@ -425,26 +433,21 @@ export async function prepareInstall({ targetRoot, bundleRoot, manifest, bundleS
     git(targetRoot, ['worktree', 'add', '-b', branch, worktree, base], { code: 'worktree-create-failed' });
     await applyInstallation({ targetRoot: worktree, bundleRoot, manifest, bundleSha256, manifestSha256, runIntegration, validateRuntime });
     const { commit, changedPaths } = commitPreparedWorktree(worktree, manifest, `chore: install OpenSpec Governance Kit ${manifest.release.tag}`);
-    return { status: 'prepared', action: 'install', release: manifest.release.tag, base, branch, worktree, commit, changedPaths, topology };
+    return { status: 'prepared', action: 'install', release: manifest.release.tag, base, branch, worktree, commit, changedPaths, topology, targetRoot, localOnly };
   } catch (error) { error.worktree = pathToFileURL(worktree).href; error.branch = branch; throw error; }
 }
 
-export async function publishPrepared(prepared, { execute = run } = {}) {
+export async function publishPrepared(prepared, {integrateWork = integrate} = {}) {
   if (prepared.status !== 'prepared') throw coded('prepared-upgrade-required');
   if (!prepared.topology) throw coded('github-remote-required');
-  const { topology, branch, commit } = prepared;
-  const refspec = `${commit}:refs/heads/${branch}`;
-  const authentication = ['-c', 'credential.helper=', '-c', 'credential.helper=!gh auth git-credential', '-c', 'credential.useHttpPath=true'];
-  const push = execute('git', [...authentication, 'push', '--porcelain', topology.remote, refspec], { cwd: prepared.worktree, allowFailure: true });
-  const remote = execute('git', [...authentication, 'ls-remote', '--heads', topology.remote, `refs/heads/${branch}`], { cwd: prepared.worktree, allowFailure: true });
-  const remoteCommit = remote.stdout.trim().split(/\s+/u)[0] || null;
-  if (remoteCommit !== commit) throw coded(push.status === 0 ? 'remote-branch-mismatch' : 'push-result-ambiguous', { remoteCommit, stderr: push.stderr?.trim() });
-  const created = execute('gh', ['pr', 'create', '--repo', topology.repository, '--base', topology.base, '--head', branch, '--title', `Upgrade OSGK to ${prepared.release}`, '--body', `Automated OSGK managed-state upgrade to ${prepared.release}.\n\nBase: ${prepared.base}\nCommit: ${commit}`], { cwd: prepared.worktree, allowFailure: true });
-  const viewed = execute('gh', ['pr', 'view', branch, '--repo', topology.repository, '--json', 'url,headRefOid,baseRefName'], { cwd: prepared.worktree, allowFailure: true });
-  let pr = null;
-  try { pr = JSON.parse(viewed.stdout); } catch {}
-  if (!pr || pr.headRefOid !== commit || pr.baseRefName !== topology.base) throw coded(created.status === 0 ? 'pull-request-mismatch' : 'pull-request-result-ambiguous', { remoteBranch: branch });
-  return { status: 'published', branch, commit, url: pr.url };
+  const {branch,commit,base,worktree,targetRoot}=prepared;
+  const operationId=`updater-${randomBytes(12).toString('hex')}`;
+  const repository=await realpath(targetRoot??worktree);
+  const commonDirectory=await realpath(resolve(worktree,git(worktree,['rev-parse','--git-common-dir']).stdout.trim()));
+  const result=await integrateWork({target:repository,branch,tip:commit,base,expectedDefault:base,paths:prepared.changedPaths,
+    operationId,release:{repository,commonDirectory,operationId,candidates:[{branch,worktreePath:await realpath(worktree),expectedLocalTip:commit,expectedRemoteTip:null,
+      sourceKind:'same-operation',creationIdentity:`${branch}@${base}`,endOfUse:true,provenance:'updater preparation and child validations complete',operationId}]}});
+  return {...result,branch,commit,release:prepared.release};
 }
 
 export function validateArchiveListing(listing, verbose) {
@@ -680,6 +683,13 @@ export async function runUpgradeCli({ targetRoot, action = 'upgrade', prepareOnl
         });
       }
     }
+    const preview={action,release:acquired.manifest.release.tag,targetRoot:resolve(targetRoot),prepareOnly,
+      sequence:prepareOnly?'isolated local preparation/checkpoint only':'isolated preparation, validation/checkpoint, conditional direct integration/publication and safe cleanup',
+      paths:[STATE_PATH,'AGENTS.md',...acquired.manifest.managedFiles.map(entry=>entry.path)],
+      boundaries:'Verified default base; policy/drift/conflict stops; no PR fallback; unsafe/Paseo state retained. Absent-target bootstrap is local-only.'};
+    let approved=publish;
+    if(!approved&&interaction?.isTTY)approved=(await interaction.confirm(preview))==='yes';
+    if(!approved)return {status:'declined',...preview};
     if (action === 'install') {
       try { targetRoot = await realpath(targetRoot); }
       catch (error) {
@@ -693,11 +703,10 @@ export async function runUpgradeCli({ targetRoot, action = 'upgrade', prepareOnl
     const prepared = action === 'install' ? await prepareInstall({ targetRoot, ...acquired, runIntegration: runOpenSpecIntegration, validateRuntime: validatePreparedRuntime }) : await prepareUpgrade({ targetRoot, ...acquired, runIntegration: runOpenSpecIntegration, validateRuntime: validatePreparedRuntime, validateSpecs: incomingRuntime ? (worktree, installedVersion) => validateUpgradeSpecs(worktree, installedVersion, incomingRuntime) : undefined });
     if (prepared.status === 'already-current') return attachPiCompatibility(prepared, { targetRoot: piCompatibilityRoot(prepared, targetRoot), inspect: inspectPi });
     const compatibilityRoot = piCompatibilityRoot(prepared, targetRoot);
-    if (prepareOnly || !prepared.topology || (!publish && !interaction?.isTTY)) return attachPiCompatibility(prepared, { targetRoot: compatibilityRoot, inspect: inspectPi });
-    let approved = publish;
-    if (!approved) approved = (await interaction.confirm(prepared)) === 'yes';
-    if (!approved) return attachPiCompatibility(prepared, { targetRoot: compatibilityRoot, inspect: inspectPi });
-    return attachPiCompatibility(await publishPrepared(prepared), { targetRoot: compatibilityRoot, inspect: inspectPi });
+    if (prepareOnly || !prepared.topology) return attachPiCompatibility(prepared, { targetRoot: compatibilityRoot, inspect: inspectPi });
+    // Diagnose the incoming checkout before successful cleanup may remove it.
+    const diagnostic=await attachPiCompatibility({}, {targetRoot:compatibilityRoot,inspect:inspectPi});
+    return {...await publishPrepared(prepared),...diagnostic};
   } finally {
     if (!retainAcquired) await rm(acquired.root, { recursive: true, force: true });
   }
@@ -716,9 +725,9 @@ export async function main() {
   const reader = createInterface({ input: process.stdin, output: process.stdout });
   const interaction = {
     isTTY: process.stdin.isTTY === true && process.stdout.isTTY === true,
-    async confirm(prepared) {
-      process.stdout.write(`Release: ${prepared.release}\nBase: ${prepared.base}\nBranch: ${prepared.branch}\nCommit: ${prepared.commit}\nRemote: ${prepared.topology.repository}\nPR: ${prepared.topology.repository}:${prepared.branch} -> ${prepared.topology.base}\n`);
-      return (await reader.question('Push this branch and open the pull request? [yes/no]: ')).trim();
+    async confirm(preview) {
+      process.stdout.write(`Release: ${preview.release}\nTarget: ${preview.targetRoot}\nSequence: ${preview.sequence}\nPaths: ${preview.paths.join(', ')}\nLimits: ${preview.boundaries}\n`);
+      return (await reader.question('Approve this disclosed sequence? [yes/no]: ')).trim();
     },
   };
   try {

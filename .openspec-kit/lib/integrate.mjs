@@ -1,0 +1,172 @@
+import {createHash} from 'node:crypto';
+import {spawnSync} from 'node:child_process';
+import {mkdtempSync, writeFileSync, chmodSync, existsSync, realpathSync, unlinkSync, rmdirSync, readFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {inspectGitHubRepositoryPolicy, createGhApiReader} from './github-repository-policy.mjs';
+import {resolve, posix, join} from 'node:path';
+
+export const INTEGRATE_SCHEMA = 'osgk-integrate/v1';
+export const INTEGRATE_HELP = `Usage: ./osgk integrate --branch <name> --tip <H> --base <B> --expected-default <T> --path <file> [--path <file> ...] [--target <repository>] [--json]
+Integrate an approved exact tip; calling workflows must qualify authority first.
+Paths are literal repository-relative files, including both sides of renames.
+Example: ./osgk integrate --branch improvement/example --tip <H> --base <B> --expected-default <T> --path improvements/example/improvement.md --json
+Stops retain recovery state; never force, retry blindly or fall back to a PR.
+`;
+export function parseIntegrationArgs(args, root) {
+  const options = {target: resolve(root), paths: []}, seen = new Set();
+  for (let i = 0; i < args.length; i++) {
+    const key = args[i];
+    if (!['--branch','--tip','--base','--expected-default','--path','--target','--release-file','--operation-id','--json'].includes(key)) throw Error('unknown integration option');
+    if (seen.has(key) && key !== '--path') throw Error('duplicate integration option');
+    seen.add(key);
+    if (key === '--json') continue;
+    const value = args[++i];
+    if (!value || value.startsWith('-')) throw Error('missing or option-like integration value');
+    if (key === '--path') {
+      if (value.includes('\\') || /[\x00-\x1f*?\[\]]/u.test(value) || value.startsWith('/') || /^[A-Za-z]:/u.test(value) || value.split('/').some(p => !p || p === '.' || p === '..') || posix.normalize(value) !== value) throw Error('unsafe integration path');
+      options.paths.push(value);
+    } else options[key.slice(2).replace(/-([a-z])/gu, (_, c) => c.toUpperCase())] = value;
+  }
+  for (const key of ['tip','base','expectedDefault']) if (!/^(?:[0-9a-f]{40}|[0-9a-f]{64})$/u.test(options[key] ?? '')) throw Error(`exact ${key} commit required`);
+  const branch = options.branch;
+  if (!branch || branch.startsWith('-') || branch.startsWith('/') || branch.endsWith('/') || branch.endsWith('.') || branch.includes('..') || branch.includes('@{') || /[\x00-\x20~^:?*\[\]\\]/u.test(branch) || branch.split('/').some(p => !p || p.startsWith('.') || p.endsWith('.lock'))) throw Error('unsafe source branch');
+  if (!options.paths.length || new Set(options.paths).size !== options.paths.length) throw Error('unique approved paths required');
+  options.target = resolve(options.target);
+  return options;
+}
+export function integrationResult(options = {}, reason = null) {
+  return {schema: INTEGRATE_SCHEMA, status: 'stopped', repository: options.target ?? null,
+    remote: null, defaultBranch: null, sourceBranch: options.branch ?? null,
+    base: options.base ?? null, approvedTip: options.tip ?? null,
+    expectedDefaultTip: options.expectedDefault ?? null, observedDefaultTip: null,
+    targetTip: null, mergeTip: null, changedPaths: [], publication: 'not-attempted',
+    cleanup: null, reason, recoverableWorktree: null};
+}
+export function git(root, args, {allowFailure = false, input} = {}) {
+  const result = spawnSync('git', ['--no-optional-locks', '-C', root, ...args], {encoding: 'utf8', input, maxBuffer: 16 * 1024 * 1024});
+  if (!allowFailure && (result.error || result.status !== 0)) throw Error(`git ${args[0]} failed (status ${result.status ?? 'unavailable'})`);
+  return result;
+}
+function output(root, args) { return git(root, args).stdout.trim(); }
+export function remoteTip(root, remote, ref) {
+  const lines = output(root, ['ls-remote','--refs',remote,ref]).split('\n').filter(Boolean);
+  if (lines.length > 1 || (lines.length && lines[0].split('\t')[1] !== ref)) throw Error('ambiguous remote ref');
+  return lines[0]?.split('\t')[0] ?? null;
+}
+export function resolveIntegrationTopology(root) {
+  root = realpathSync(output(root, ['rev-parse','--show-toplevel']));
+  const remotes = output(root,['remote']).split('\n').filter(Boolean);
+  if (remotes.length !== 1) throw Error('one unambiguous remote required');
+  const remote = remotes[0];
+  const fetch = output(root,['remote','get-url','--all',remote]);
+  const push = output(root,['remote','get-url','--push','--all',remote]);
+  if (!fetch || fetch !== push || fetch.includes('\n')) throw Error('fetch/push remote identity mismatch');
+  const symbolic = output(root,['ls-remote','--symref',remote,'HEAD']);
+  const match = symbolic.match(/^ref: refs\/heads\/([^\n\t]+)\tHEAD$/mu);
+  if (!match) throw Error('remote symbolic default unavailable');
+  const defaultBranch = match[1];
+  if (git(root,['check-ref-format',`refs/heads/${defaultBranch}`],{allowFailure:true}).status !== 0) throw Error('invalid default branch');
+  return {root, remote, url: fetch, defaultBranch, ref: `refs/heads/${defaultBranch}`};
+}
+export function fetchDefault(topology) {
+  const {root, remote, ref} = topology;
+  const tip = remoteTip(root,remote,ref);
+  if (!tip) throw Error('default tip unavailable');
+  git(root,['fetch','--no-tags',remote,ref]);
+  if (output(root,['rev-parse','FETCH_HEAD']) !== tip || remoteTip(root,remote,ref) !== tip) throw Error('default moved during fetch');
+  return tip;
+}
+export function guardedPush(root, remote, {localRef, localTip, remoteRef, oldTip}) {
+  const hooks = mkdtempSync(join(tmpdir(),'osgk-push-'));
+  const verifier = join(hooks,'verify.cjs');
+  writeFileSync(verifier, `const fs=require('node:fs'); const rows=fs.readFileSync(0,'utf8').trim().split('\\n'); const p=rows[0]?.split(' '); process.exit(rows.length===1 && p?.length===4 && p[0]===${JSON.stringify(localRef)} && p[1]===${JSON.stringify(localTip)} && p[2]===${JSON.stringify(remoteRef)} && p[3]===${JSON.stringify(oldTip)} ? 0 : 1);\n`);
+  // A command-local hook binds Git's advertised old OID, not an earlier read.
+  writeFileSync(join(hooks,'pre-push'), `#!/bin/sh\nexec node '${verifier.replaceAll("'", "'\\''")}'\n`);
+  chmodSync(join(hooks,'pre-push'),0o700);
+  const result = git(root,['-c',`core.hooksPath=${hooks}`,'push','--porcelain',remote,`${localRef==='(delete)'?'':localRef}:${remoteRef}`],{allowFailure:true});
+  // Only known command-owned files are removed; no recursive cleanup.
+  unlinkSync(join(hooks,'pre-push')); unlinkSync(verifier); rmdirSync(hooks);
+  return result;
+}
+function ancestor(root, older, newer) { return git(root,['merge-base','--is-ancestor',older,newer],{allowFailure:true}).status === 0; }
+function changed(root, base, tip) { return git(root,['diff','--no-renames','--name-only','-z',base,tip,'--']).stdout.split('\0').filter(Boolean); }
+function verifyScope(root, base, tip, paths, history = false) {
+  const observed = changed(root,base,tip);
+  if (history) {
+    for (const commit of output(root,['rev-list',`${base}..${tip}`]).split('\n').filter(Boolean)) {
+      observed.push(...git(root,['diff-tree','--root','-m','--no-commit-id','--no-renames','--name-only','-r','-z',commit]).stdout.split('\0').filter(Boolean));
+    }
+  }
+  if (observed.some(path => !paths.includes(path))) throw Error('changes exceed approved paths');
+  return [...new Set(observed)].sort();
+}
+async function policy(topology) {
+  const match = topology.url.match(/^(?:https:\/\/github\.com\/|git@github\.com:)([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+?)(?:\.git)?$/u);
+  if (!match) throw Error('GitHub policy repository identity unavailable');
+  const report = await inspectGitHubRepositoryPolicy({repository:match[1],branch:topology.defaultBranch,request:createGhApiReader({cwd:topology.root})});
+  if (report.route !== 'direct-eligible') throw Error(`policy ${report.route}: ${report.problems.join('; ')}`);
+}
+function callerSnapshot(root){
+  const index=resolve(root,output(root,['rev-parse','--git-path','index']));
+  return JSON.stringify({head:output(root,['rev-parse','HEAD']),branch:git(root,['symbolic-ref','--quiet','HEAD'],{allowFailure:true}).stdout,
+    index:existsSync(index)?createHash('sha256').update(readFileSync(index)).digest('hex'):null,
+    staged:git(root,['diff','--cached','--binary','--no-ext-diff']).stdout,
+    working:git(root,['diff','--binary','--no-ext-diff']).stdout,
+    status:git(root,['status','--porcelain=v1','-z','--untracked-files=all']).stdout});
+}
+export async function integrate(options) {
+  const result = integrationResult(options);
+  let topology,snapshot;
+  try {
+    topology = resolveIntegrationTopology(options.target);
+    const {root,remote,defaultBranch,ref} = topology;
+    snapshot=callerSnapshot(root);
+    Object.assign(result,{repository:root,remote,defaultBranch});
+    const T = fetchDefault(topology);
+    Object.assign(result,{observedDefaultTip:T,targetTip:T});
+    if (T !== options.expectedDefault) throw Error('default differs from caller-qualified expected tip');
+    const verifySource = () => {
+      if (output(root,['rev-parse',`refs/heads/${options.branch}`]) !== options.tip) throw Error('source tip moved');
+      if (!ancestor(root,options.base,options.tip)) throw Error('reviewed base is not an ancestor');
+      verifyScope(root,options.base,options.tip,options.paths,true);
+    };
+    verifySource();
+    for (const marker of ['MERGE_HEAD','CHERRY_PICK_HEAD','REVERT_HEAD','rebase-merge','rebase-apply']) {
+      if (existsSync(resolve(root,output(root,['rev-parse','--git-path',marker])))) throw Error('active Git operation');
+    }
+    await policy(topology);
+    if (ancestor(root,options.tip,T)) { result.status='already-integrated'; result.publication='verified'; result.reason='approved tip contained in verified default';
+      const {cleanupBranches}=await import('./branch-cleanup.mjs');
+      result.cleanup=await cleanupBranches({target:root,branch:options.branch,release:options.release,releaseFile:options.releaseFile,operationId:options.operationId});
+      if(['stopped','partial'].includes(result.cleanup.status))result.status='partial';
+      if(callerSnapshot(root)!==snapshot)throw Error('caller state changed; publication retained without rollback');
+      return result; }
+    const temporary = mkdtempSync(join(tmpdir(),'osgk-integrate-'));
+    const worktree = join(temporary,'worktree');
+    git(root,['worktree','add','--detach',worktree,T]);
+    result.recoverableWorktree=worktree;
+    git(worktree,['-c','core.hooksPath=/dev/null','-c','user.name=OpenSpec Governance Kit','-c','user.email=osgk@users.noreply.github.com','merge','--no-ff','--no-edit',options.tip]);
+    const M = output(worktree,['rev-parse','HEAD']);
+    result.mergeTip=M;
+    if (output(root,['show','-s','--format=%P',M]) !== `${T} ${options.tip}`) throw Error('unexpected merge parents');
+    result.changedPaths=verifyScope(root,T,M,options.paths);
+    verifySource(); await policy(topology);
+    if (remoteTip(root,remote,ref) !== T) throw Error('default moved before publication');
+    result.publication='uncertain';
+    const push = guardedPush(worktree,remote,{localRef:M,localTip:M,remoteRef:ref,oldTip:T});
+    if (remoteTip(root,remote,ref) !== M) throw Error(push.status === 0 ? 'publication read-back mismatch' : 'push failed; publication not verified');
+    git(root,['fetch','--no-tags',remote,ref]);
+    if (output(root,['rev-parse','FETCH_HEAD']) !== M || output(root,['show','-s','--format=%P',M]) !== `${T} ${options.tip}`) throw Error('published merge verification failed');
+    result.publication='verified'; result.status='integrated'; result.reason='merge independently verified';
+    const {cleanupBranches}=await import('./branch-cleanup.mjs');
+    result.cleanup=await cleanupBranches({target:worktree,branch:options.branch,release:options.release,releaseFile:options.releaseFile,operationId:options.operationId,assessmentRepository:root});
+    if(['stopped','partial'].includes(result.cleanup.status)){result.status='partial';result.reason='publication verified; cleanup incomplete';}
+    git(root,['worktree','remove',worktree]); rmdirSync(temporary); result.recoverableWorktree=null;
+    if(callerSnapshot(root)!==snapshot)throw Error('caller state changed; publication retained without rollback');
+    return result;
+  } catch (error) {
+    result.reason=error.message;
+    if (result.publication === 'verified' || result.publication === 'uncertain') result.status='partial';
+    return result;
+  }
+}
