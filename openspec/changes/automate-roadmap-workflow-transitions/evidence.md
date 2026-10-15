@@ -626,3 +626,5 @@ Verified independently against the sandbox repository:
 - With every item Done, the session submitted a new `roadmap / ha2` frame through `osgk-roadmap-develop` by itself and asked about archiving before writing strategy. After the owner's confirmations it archived the roadmap on `roadmap/ha2`, reviewed it and, after separate publication approval, published merge `295495a` to the local origin.
 
 Local `change/ha2-final` and `roadmap/ha2` worktrees remain in the sandbox.
+
+Owner decision for Human Acceptance 2: **accepted** ("pass, move to completion.").
