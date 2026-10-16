@@ -33,3 +33,7 @@ Baseline `58ef2d3d` (Plan Review round 2) → delivery `fff4fe42`. Compared agai
 ## Stage 2
 
 Both items are nonblocking and accepted without correction. No implementation, plan or roadmap correction is routed. Delivery is stable and acceptance-ready. Human Acceptance 1 is pending.
+
+### Owner-requested live checks
+
+The owner required live tests wherever agent judgement is involved; see `evidence.md` "Live checks". Live runs reproduced the refusal state loss on pre-fix code, and the fix removes it. A live agent diagnosed missing and declined trust correctly and handled provisioning guidance as specified. No new defects. CR-1 is unchanged: `osgk-context-binding-changed` did not reproduce live, even on pre-fix code. Minor note CR-3 (nonblocking): in the decline case the agent recommended allowing trust instead of asking whether to; no correction. During the review the branch tip moved to `2a5e78ad` by an unrelated `main` merge (`update-default-model-roles`) that touches no reviewed surface.

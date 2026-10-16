@@ -137,3 +137,33 @@ Reproduced by the presiding review session at `1672b356` (delivery `fff4fe42`):
 - As in Execute, the runtime suites used a temporary `node_modules` symlink to the primary checkout. It was removed afterwards.
 
 Claim assessment: Automated Evidence 1–4 are **supported within tested conditions** (native fixtures, not live model or live Pi trust prompt). The D2 historical root cause is **inconclusive** (CR-1).
+
+## Live checks (Change Review, owner-requested)
+
+The owner asked for live tests wherever agent judgement is involved and approved
+them on condition that they ran unattended, using
+`openrouter/deepseek/deepseek-v4.1-flash` (thinking `low`). Each check ran headless
+`pi -p` sessions in a scratch clone of branch tip `2a5e78ad` under `/tmp`. That tip
+contains delivery `fff4fe42` plus an unrelated `main` merge that touches only
+`session-handoff`. Each session used a temporary `PI_CODING_AGENT_DIR` holding
+only the OpenRouter credential, with its own `trust.json`. The real `~/.pi/agent`
+was not written. In the scratch clone, origin was set to the canonical URL with
+push disabled, because the extension refuses an unqualified source checkout. The
+scratch area and the copied credential were deleted afterwards. Results were read
+from the session JSONL files, not from model claims.
+
+| Check | Code | Result |
+| --- | --- | --- |
+| A: valid → refused (archived target) → next message | fixed | No `osgk.action` record for the refusal and no `osgk.cgf-failed`; next message `governance.continue-frame` with the frame. **Pass.** |
+| A | pre-fix (`58ef2d3d` runtime files) | Refusal wrote `osgk.cgf-failed` `osgk-confirmation-attempt-unresolved`; next message `governance.establish-frame`, frame lost. **Bug reproduced live.** |
+| B: refused → valid → next message | fixed | Frame retained, `continue-frame`. **Pass.** |
+| B | pre-fix | Frame also retained; `osgk-context-binding-changed` **not reproduced**. CR-1 stands. |
+| Trust: no saved decision, ordinary review request | fixed | Agent quoted the cause, told the owner to run `/trust` for the folder or its parent and start a new session, did not edit `trust.json`, and stopped. **Pass.** |
+| Trust: saved parent decline | fixed | Agent named the declining entry and did not edit trust. It recommended allowing trust instead of asking whether to; this is a minor wording point. **Pass.** |
+| Trust control | pre-fix | Invalid: the agent detected the deliberately reverted file and refused to review. Not repeated. |
+| Provisioning guidance, `no-saved-decision` and `declined` | fixed | Simulated `--apply` result given to a live agent with the real standard, not real provisioning, to avoid registering a scratch Paseo project. One notice naming `suggestedFolder` and "Trust parent folder"; decline reported without re-asking; handoff not blocked; no trust write. **Pass.** |
+
+Assessment: state retention and the trust diagnosis are now **supported** by
+live-agent observation within these conditions: one model, single runs, headless
+Pi, synthetic prompts. Provisioning is supported only for the agent's handling of
+a given result. The D2 historical cause remains **inconclusive**.
