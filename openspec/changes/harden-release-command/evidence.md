@@ -313,3 +313,30 @@ within tested conditions** (Linux and one Windows host). The
 caller-unchanged guarantee is **contradicted** for symlinked temp paths
 (CR-1). Live GitHub attestation timing remains **inconclusive** and
 unclaimed.
+
+## Review correction CR-1 / CR-2 (Execute, 2026-10-16)
+
+- **CR-1 fix:** `scripts/release.mjs` `buildCanonicalCandidate` cleanup now
+  deletes the temp directory first and then runs `git worktree prune`. This
+  replaces the exact-path `worktree list` match and the conditional
+  `remove --force`. Prune drops any registration whose directory is gone,
+  whatever path spelling Git recorded, and that includes a partial
+  registration left by a failed `add`. Errors still raise
+  `release-source-cleanup-failed`.
+- **CR-1 proof:** the real-Git source test now repeats success and forced
+  build failure with `TMPDIR` reached through a symlink, then asserts the
+  caller snapshot (`worktree list --porcelain` included) is unchanged. Before
+  the fix it failed with `prunable gitdir file points to non-existent
+  location`; after the fix it passes. That case skips on `win32`, where
+  `tmpdir()` ignores `TMPDIR` and creating a symlink may need privilege.
+- **Results (Linux):** `node --test tests/osgk-release-bundle.test.mjs` gave
+  18 passed, 0 failed, 0 skipped. `./osgk-test` gave 89 passed, 0 failed,
+  0 skipped.
+- **Windows:** E7 (18/18) predates this change to the cleanup block, so it no
+  longer covers cleanup behavior on Windows. It is still valid for every
+  other release surface. No Windows rerun was performed, because that needs
+  separate owner approval.
+- **CR-2:** the earlier statement that the whitespace checks passed covered
+  authored files only. `git diff --check` over the delivery range flags the
+  verbatim Windows captures under `evidence/*.log`. Those captures are kept
+  byte-faithful on purpose and are excluded from that claim.

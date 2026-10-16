@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
@@ -240,6 +240,21 @@ console.log(JSON.stringify({output, bundleSha256: 'b'.repeat(64), manifestSha256
     assert.deepEqual(snapshot(), before);
     await assert.rejects(main(['v1.0.1', '--output', output], { ...options, spawn: () => ({ status: 0, stdout: '{}' }) }), (error) => error.code === 'release-candidate-output-invalid');
     assert.deepEqual(snapshot(), before);
+    if (process.platform !== 'win32') {
+      // Git registers the resolved path, so cleanup must not depend on how the temp root is spelled.
+      mkdirSync(join(directory, 'real-tmp'));
+      symlinkSync(join(directory, 'real-tmp'), join(directory, 'linked-tmp'));
+      const savedTmp = process.env.TMPDIR;
+      process.env.TMPDIR = join(directory, 'linked-tmp');
+      try {
+        await main(['v1.0.1', '--output', output], options);
+        assert.deepEqual(snapshot(), before);
+        await assert.rejects(main(['v1.0.1', '--output', output], { ...options, spawn: () => ({ status: 1, stderr: 'forced build failure' }) }), (error) => error.code === 'release-command-failed');
+        assert.deepEqual(snapshot(), before);
+      } finally {
+        if (savedTmp === undefined) delete process.env.TMPDIR; else process.env.TMPDIR = savedTmp;
+      }
+    }
     const callsBefore = ghCalls.length;
     await assert.rejects(main(['--publish', '--yes'], options), (error) => error.code === 'release-source-required');
     assert.equal(ghCalls.length, callsBefore, 'missing source stops before fetching or GitHub inspection');

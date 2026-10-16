@@ -95,11 +95,10 @@ async function buildCanonicalCandidate(root, output, tag, selection, sourceCommi
     throw error;
   } finally {
     try {
-      // Even a failed add can have registered a partial worktree.
-      const registered = git(['-C', root, 'worktree', 'list', '--porcelain']);
-      if (registered.split(/\r?\n/u).includes(`worktree ${worktree.replaceAll('\\', '/')}`)) git(['-C', root, 'worktree', 'remove', '--force', worktree]);
-      git(['-C', root, 'worktree', 'prune']);
+      // Delete first, then prune: Git may register a resolved spelling of the
+      // temp path, and prune drops any registration whose directory is gone.
       rmSync(directory, { recursive: true, force: true });
+      git(['-C', root, 'worktree', 'prune']);
     } catch (cause) {
       const cleanup = Object.assign(new Error('release-source-cleanup-failed'), { code: 'release-source-cleanup-failed', path: worktree, cause });
       if (originalError) originalError.cleanup = cleanup;
