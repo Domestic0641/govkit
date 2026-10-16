@@ -321,3 +321,80 @@ Stability and acceptance preview are withheld while these blockers remain.
 - **Return packet:** immutable base `db520a3c`; reviewed predecessor `aac7d564`; correction successor will preserve that commit and `b5925001`. Changed claims are AE2, AE5, AE6 and the recovery/approval plan; AE7 still blocks mismatched sends. AE1, AE3, AE4, AE8, AE9 and HA1 retain their obligations, not a claim of completion. Dependencies, standalone origin, settings/overlay, reviewer ceiling, model invariants, no-new-path/Windows/registry boundaries and Execute-entry effect approvals are preserved.
 - **Checkpoint action:** separately authorized coherent correction successor, `update: resolve round 6 plan review findings`, exact five paths above. No amendment of reviewed predecessors; no push. This supplies the committed corrected plan required before substantive final review.
 - **Rewrite reconciliation:** all four materially revised planning targets were rewritten in this producing context: proposal explains safe recovery before its evidence detail; design replaces title-word classification with an explicit predicate and colocated source proof; the delta separates concise obligations from edge-case scenarios; tasks name the actual inspection and negative-proof obligations. Comparison retained approved settings, scope cuts, identifiers, authority, exception, evidence limitations and stops. Record text and the owner-facing result use concrete actions rather than a finding-only handoff. This is editorial reconciliation, not plan stability or proof that execution occurred.
+
+
+## Round 7 — final bounded in-context Plan Review
+
+**Result: stable plan at `8962f0fe6f91de3b5894012e8f08ece4e58be905`.**
+The approved corrections resolve round 6 Findings 1–4. No new material finding
+or additional correction cycle is required. This is plan stability, not
+implementation proof, Human Acceptance or permission to execute.
+
+### Preflight and review scope
+
+- **Entry:** automatic return from the owner-authorized Change Update, with the owner's explicit “final bounded in context review” direction. Frame remains `osgk-plan-review`; no new confirmation or reviewer launch.
+- **Placement and checkpoint:** same canonical branch/worktree and actual session cwd; fresh exact-version preflight and read-only session-placement check passed at `8962f0fe`. Corrected tree `08b68bde4d181c0b90ccdce16f244af4f9503555`, parent `aac7d564`, immutable base `db520a3c`. Tracked tree clean; the original untracked round 6 report is unchanged (SHA-256 still `33f7b1ea971c2ae1a9f28ecc82dc2e5963219df84908f6279c38d82e9474748b`) and remains excluded.
+- **Complete-plan readiness:** ready. Fresh Status and Apply Instructions confirm proposal/design/tasks and the three nested spec files, `isPlanningComplete: true`, and the full 14-task ledger with zero completed tasks. Canonical Documentation Plan and sequential AE1–9/HA1 placement remain valid. Actual plan text and task references preserve the settled correction detail for a repository-only executor.
+- **Coverage:** bounded to the approved scope cuts, launch confirmation, rejection proof, candidate inspection and their direct consumers/proof. **Rigor:** Verification, context-integrated, owner-directed. Earlier Deep review is not rerun or represented as newly independent. No material architecture, roadmap or outcome expansion was found.
+- **Archive rehearsal:** on the committed corrected plan against `origin/main` `4aa43e9e2790789c3fad3844e89b1f9d0eb297bd`, result `merge-conflict`; path `openspec/specs/governed-work/spec.md`. Detail: temporary rehearsal commit `51936c7c17cd7c23058ec5a52ee6836218d59f1d`, auto-merge conflict in that accepted spec; `plan-review/spec.md` auto-merged. Report-only at this gate, not passed or waived. Completion still must stop on unresolved integration conflict. No active merge state was introduced here.
+- **Delta applicability:** independently repeated CLI inventory and full accepted-scenario inclusion checks for all 35 operations. Reviewed affected additions/removal and preserved MODIFIED scenario sets; accepted-owner reconciliation remains accurate. The newly advanced default changes other requirements, not this plan's affected accepted owners, and introduces none of its ADDED names. The reported merge conflict does not itself establish semantic incompatibility or authorize resolution.
+
+### Stage 1 and Stage 2 resolution
+
+| Original item | Bounded inspection and disposition |
+| --- | --- |
+| Round 6 Finding 1 | Resolved. Default-tier `always-ask` requires recorded launch-statement yes; higher-tier escalation approval confirms that launch. The general requirement, explicit scenario, D3, AE2, Task 3.2 and removal rationale agree. Helper tests in Tasks 4.1/4.2 exercise the default-tier context; higher-tier approval is separately covered by Task 3.2. Owner-named precedence and escalation permission remain unchanged. |
+| Round 6 Finding 2 | Resolved within the stated source conditions. D4 ties retry to local pre-send validation, the exact error issue and submitted title exceeding the verified cap, not a title-word match or empty list. Pure local schema parsing supports the issue shape; source inspection supports its pre-send location and outer wrapper. No live CLI rejection/retry was observed. Conditional fixtures are explicitly not production-reachability proof; unknown signatures and source drift stop/return rather than broaden recovery. Shortening cannot change marker, request identity or approval. |
+| Round 6 Finding 3 | Resolved. A unique marker/workspace candidate is inspected before adoption; missing listing model is not a failure or an assumed field. Explicit archived state, every identity field, inspection failure and multiple/no candidates have settled outcomes and task-level tests. Adoption remains limited to this attempt; review ceiling, cleanup and no-send-on-mismatch safeguards remain. |
+| Round 5 Finding 5 / round 6 Finding 4 | Resolved by the exact owner confirmation recorded above, not by reinterpreting the historical numbered reply. Exact IDs only, no tier alternatives/choice-index/separate confirm, and one source-proven title retry are now confirmed. `never-ask` remains deferred. |
+
+The current no-change baseline would retain repeated model questions and
+fail to recover an already-created session. A cap-only safe-stop variant is
+simpler but omits the approved profiles and adoption outcome. The corrected
+plan retains those outcomes through two config layers, a fixed table and one
+shared module; it removes the unsafe broad classifier rather than adding a
+recovery framework. Source-qualified conditional retry, one-candidate inspection
+and focused failure-path tests serve current permission/duplicate-prevention
+claims. No new registry, service, launch path or automatic escalation is added.
+
+### Evidence and acceptance preview
+
+These are future delivery obligations, not evidence passed by this review.
+
+| Label | Planned claim, feasible proof and timing |
+| --- | --- |
+| Automated Evidence 1 | Fixed file merge, references and malformed/cyclic fallback: deterministic loader tests during Tasks 3.1/3.2. No live session needed. |
+| Automated Evidence 2 | Approval table for both workflows, default yes versus escalation-only approval and explicit overrides: focused selection/helper tests during Tasks 3.2/4.1/4.2. |
+| Automated Evidence 3 | Exact inventory IDs and read-only profile refusal: stubbed inventory and no-start assertions during Tasks 2.1/4.1. Live model availability is separately rechecked at Task 1.2. |
+| Automated Evidence 4 | Builder cap, marker preservation and no handoff text: bounded long-input tests during Task 2.1. |
+| Automated Evidence 5 | Source-proven rejection classifier and conditional one-retry branch; uncertainty/delayed creation never retries: focused signature/request fixtures and invariant assertions during Task 2.2. No claimed live retry or generalized error classifier. |
+| Automated Evidence 6 | Inspect-before-adoption, including lists without model, every missing/mismatched identity, archived state, inspection/list failure, multiple/no candidates: existing stubbed-run tests during Task 2.2. |
+| Automated Evidence 7 | Both helper integrations prevent packet send on wrong observed identity and report selection/attempts: Tasks 4.1/4.2, preserving review cleanup. |
+| Automated Evidence 8 | Existing regressions and strict validation once the integrated behavior is ready, Task 4.3. Shared helper routing, approval and managed-payload changes justify the planned repository regression boundary; this planning-only review does not run that suite. |
+| Automated Evidence 9 | One separately approved real Linux lifecycle launch, withheld packet and matching identity, followed by stop/archive and repository/session checks: Task 4.4. This is the bounded integration observation; if approval is declined it remains not run, not passed. |
+| Human Acceptance 1 | After delivery, the owner reads the shipped default, canonical Model roles and launch rule and confirms intended roles/tiers/settings/approval. No acceptance requested or inferred at planning time. |
+
+The new negative tests protect actual approval and duplicate-session risks;
+the exact validation tokens are machine-consumed, not prose-quality checks.
+They need only inline inputs and existing stubbed runs, not repository-shaped
+fixtures, scoring, new test infrastructure or a real retry probe. One bounded
+real launch checks the integration gap mocks cannot establish. Existing broader
+regressions are retained for changed shared helper/managed-payload boundaries,
+not rerun for review-record edits. No test-group purpose, apparatus or trigger
+is expanded by these corrections; no new testing guide is warranted by them.
+
+Documentation responsibility remains one canonical Model roles owner plus
+specific launch/reviewer/skill/upgrade consumers in D5 and Tasks 5.1–5.4.
+Separately, the actual revised proposal, design, delta and tasks were inspected
+for readable owner decisions and executable correction detail. The source
+qualification remains change-local evidence, not a reusable protocol guarantee.
+There is no hidden requirement to redesign the classifier or inventory flow
+in Execute. The owner-visible Kit default/overlay/upgrade effects remain as
+confirmed; standalone origin and separately owned roadmap mapping are preserved.
+
+### Final handoff and record checkpoint
+
+- **Next eligible workflow:** owner-authorized Change Execute, not automatic execution. It must requalify placement/default overlap, address Task 1.1 against the advanced default without rewriting reviewed history, and request the specified Linux effects at entry. Any conflict requiring a protected choice returns through its owning gate. No Windows actions are planned.
+- **Changed and preserved proof:** AE2/AE5/AE6 now describe the approved corrections; AE7 retains identity-send protection. Other evidence/acceptance obligations remain unchanged and uncompleted. Strict validation and focused CLI owner/scenario/completeness checks pass; no implementation tests, live launches, probes, publication or acceptance occurred.
+- **Checkpoint action:** preserve substantively reviewed correction `8962f0fe`; create one terminal automatic-review record successor with `update:` prefix, message `update: record final bounded plan review`. Only `plan-review.md` changes. This is not the human record-only `review:` exception and does not amend a relied-upon commit. No push. Original incoming report stays unchanged/untracked.
+- **Communication reconciliation:** the record and final owner-facing result were rewritten from a finding-centric “dispositions resolved” summary to “plan stable, execution not authorized” followed by the concrete integration-conflict consequence. Both passages were materially simplified; the exact plan checkpoint, report-only rehearsal status, evidence/acceptance limits, next authority boundary and remaining dirt were retained. No meaning ambiguity remains for this authorized correction/review scope.
