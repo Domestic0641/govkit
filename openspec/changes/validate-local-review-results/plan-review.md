@@ -95,3 +95,86 @@ Update to Plan Review, in the same context, as an `update:` successor.
   substantively reviewed `ca82ca74` predecessor. Create one local `update:`
   successor containing the corrected scenario and this qualified Review-owned
   record. No intermediate record commit or amendment of reviewed history.
+
+### Correction return and bounded review
+
+- **Automatic Preflight:** Update returned `4c39dd6ebca97ded22edef1c6a799f5a88531a6e`
+  from immutable run base `ca82ca747492f2fdf74c5d69e7cc2092be04a49c`.
+  Only the scenario clause and this record changed. Git and actual-session
+  placement passed; the worktree was clean before review. The prior review
+  baseline and its approved design/test claims remain reconstructable.
+- **Classification:** bounded / Verification / context-integrated Stage 1.
+  Scope is one fallback clause; risk is contract inconsistency, complexity and
+  uncertainty are low, reversal is a one-line edit, and the change is directly
+  comparable with Decision 1 and task 1.4(b). No alternative design or new
+  mechanism is warranted. Prior review is retained except for coherence claims
+  disproved below; no independent review is claimed for this pass.
+- **Checks:** OpenSpec 1.14.1 strict validation passed. Show reports the same
+  five delta requirements (two ADDED, three MODIFIED). Direct comparison of all
+  three MODIFIED blocks with their accepted counterparts preserves the accepted
+  scenarios, changing only the intended format-defect behavior. Practice archive
+  against `main` at `4aa43e9e2790789c3fad3844e89b1f9d0eb297bd` passed with
+  no paths or detail; synchronized-spec and prospective-integration whitespace
+  checks both returned 0. `git diff --check` passed.
+- **F6 result:** fixed. The scenario now agrees with Decision 1 and task 1.4(b).
+  No implementation, acceptance, publication, host or roadmap effects occurred.
+
+### F7: other accepted rules still reject format defects
+
+- **Source:** context-integrated Stage 1 inspection of accepted
+  `openspec/specs/governed-review/spec.md` and the complete delta.
+- **Evidence:** the scenario `Child output deadline cancellation or cleanup
+  fails` under `Isolated Stage 1 retains one bounded owner-selected profile
+  without web` (near line 670) still requires fallback for malformed output.
+  The same scenario under `Isolation failures admit no partial result and
+  selection grants no authority` (near line 2081), and that requirement's
+  broad failure-of-output text, do the same. Neither requirement has a delta.
+  Thus the current archive would leave contradictory accepted rules. Task 2.4
+  cannot truthfully report that all format-only refusal text is reconciled.
+- **Disposition:** accept / plan correction, pending owner approval. Add
+  MODIFIED blocks for those two requirements, preserving every unaffected
+  scenario and safety boundary. State that format defects use the recorded
+  usability decision, while empty, oversized or unlocated output and safety
+  failures retain fallback. Do not edit accepted specs directly.
+- **Consequence:** blocks plan stability, not a new product outcome. The
+  smallest complete correction extends the existing delta to the two live
+  owners; adding implementation mechanisms or weakening safety is unnecessary.
+
+### F8: the planned broad test command does not exist
+
+- **Source:** `package.json`, `osgk-test`, `scripts/test-inventory.mjs`, and a
+  local `npm test` observation at the corrected checkpoint.
+- **Evidence:** `npm test` returned `Missing script: "test"`; `package.json`
+  has no scripts. The repository runner is `./osgk-test`, with a separate
+  `./osgk-test --integration` tier. No tests ran through npm.
+- **Disposition:** accept / plan correction, pending owner approval. Replace
+  the nonexistent command in tasks 1.4 and 3.1 and the acceptance preview with
+  the existing runner for both tiers. Retain the focused session-handoff test,
+  strict OpenSpec validation, whitespace, link and structure obligations. Do
+  not add a package script or new test infrastructure.
+- **Consequence:** preserves broad proof rather than waiving it. Full-suite
+  results remain pending; source inspection and the failed npm invocation
+  establish command incompatibility only, not implementation correctness.
+
+### Result and checkpoint
+
+The approved F6 correction is complete, but the plan is not stable while F7
+and F8 remain. `skip_specs` remains unset and behavior-changing; automated
+implementation evidence and acceptance are pending. All nine Execute tasks
+remain unchecked. No implementation work can resume before coherent plan
+review; no additional safe correction is authorized by the F6-only approval.
+
+The requested next sequence is one bounded Change Update for F7/F8, then Plan
+Review, then the previously authorized Execute after stable review. Proposed
+paths are this record, `specs/governed-review/spec.md`, `tasks.md` and only the
+corresponding validation references in `design.md`, all in this change.
+Preserve interfaces, implementation scope, non-goals, safety, dependencies and
+acceptance meaning; no roadmap, host, publication or installation effects.
+
+Checkpoint decision: automatic review record, source mutation owner Change
+Update, `update:` prefix. Substantive review relied on `4c39dd6e`, so preserve
+it and create a local linked record successor rather than amend it. This
+successor records only the review result and pending decisions, authorizing no
+further correction. Rewrite reconciliation: the review account was rewritten
+into result, evidence, proposed remedy and authority boundaries; exact paths,
+commands, identifiers and limitations were retained.
