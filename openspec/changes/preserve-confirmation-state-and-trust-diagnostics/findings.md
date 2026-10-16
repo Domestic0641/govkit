@@ -14,4 +14,22 @@
 - **Stage 1 selection:** Isolated read-only Stage 1, required for automatic new coverage.
 - **Move reason:** The Execute session cannot perform isolated Stage 1 itself. A fresh planner session must consume this record, dispatch the contained reviewer, and preside over Stage 2. No implementation, planning, acceptance or publication authority transfers with this record.
 
-Stage 1 and Stage 2 remain pending.
+## Stage 1 route
+
+- **Owner override:** The presiding planner session was launched for this review. It prepared the always-ask launch statement for a contained `pi-reviewer`. The owner answered "no you ARE the review session." Isolated Stage 1 was therefore **waived** and not passed. Stage 1 ran context-integrated in this fresh presiding session. No contained reviewer was dispatched.
+- **Risk of the waiver:** No independent second context; reviewer and presiding judgement are the same session. This is partly mitigated because this session did not take part in planning or execution.
+
+## Stage 1 — findings
+
+Baseline `58ef2d3d` (Plan Review round 2) → delivery `fff4fe42`. Compared against the proposal, design D1–D5, both delta specifications, tasks and evidence.
+
+- **CR-1 (nonblocking, limitation):** D2's historical `osgk-context-binding-changed` throw was not reproduced. The fix clears `historyUncertain` for recorded pre-model determinations, which is plausible but not proven to be the historical cause. The spec scenario "Valid establish after a refusal survives" is met in the native fixture. Execute disclosed this truthfully. The residual risk is that the original live cause may recur. Disposition: accept as a disclosed limitation; reopen as a new improvement if it is observed again.
+- **CR-2 (nonblocking, test strength):** The `pi-extension` fixture asserts `/active/u` on the projected text. This is weak, but the paired action-count and failure-marker assertions carry the protection. Disposition: no correction.
+- **Conformance:** `TARGET_REFUSALS` holds exactly the five codes. The check runs only after session/tool-call/worktree/source correlation. The `invocation === null` and all other failure paths are unchanged. `pi-trust.mjs` is read-only and matches D3, including null-skip, closest-wins, missing-file and malformed→unknown. The `nativeContext` messages match D4, and the no-Pi message is byte-identical. `paseo-workspace.mjs` adds `piTrust` without changing status. The guide and harness standard match D5 and the Documentation Plan. `docs/testing.md` correctly needed no change.
+- **Overbuild / complexity:** None found; the delivery is minimal for the plan.
+- **skip_specs / deltas:** Deltas present, as planned. Both are ADDED requirements, with no archive-applicability conflict.
+- **Tasks:** 11/11 complete per CLI.
+
+## Stage 2
+
+Both items are nonblocking and accepted without correction. No implementation, plan or roadmap correction is routed. Delivery is stable and acceptance-ready. Human Acceptance 1 is pending.

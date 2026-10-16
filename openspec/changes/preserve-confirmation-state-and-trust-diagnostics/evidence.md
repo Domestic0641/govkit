@@ -127,3 +127,13 @@ The runtime suite used a temporary worktree-local symlink to the primary
 checkout's existing `node_modules`; the symlink was removed after each run.
 No package was installed or changed. Human Acceptance 1 remains pending for
 Change Review and the owner.
+
+## Change Review verification
+
+Reproduced by the presiding review session at `1672b356` (delivery `fff4fe42`):
+
+- `pi-trust` 3/3, `distribution-boundary` 2/2, `governed-workspace` 24 pass / 1 skip, `agent-action-runtime` 107/107, `pi-extension` 13/13, `documentation-target-review` 2/2.
+- `openspec validate --strict`, catalog `--check` and `git diff --check 58ef2d3d fff4fe42` all passed.
+- As in Execute, the runtime suites used a temporary `node_modules` symlink to the primary checkout. It was removed afterwards.
+
+Claim assessment: Automated Evidence 1–4 are **supported within tested conditions** (native fixtures, not live model or live Pi trust prompt). The D2 historical root cause is **inconclusive** (CR-1).
