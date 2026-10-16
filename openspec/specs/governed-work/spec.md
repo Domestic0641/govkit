@@ -1052,7 +1052,7 @@ this requirement.
 
 #### Scenario: Every eligible outbound assignment identifies both jobs
 - **WHEN** the presiding governed agent prepares an external outbound assignment for Improvement Capture, Roadmap Develop, Change Initiate, Plan Review Stage 1, or Change Review Stage 1
-- **THEN** the concise handoff names the exact lifecycle work and its canonical skill and applicable shared procedure, names External Advisory as an additional read-only cognitive extension, directs the advisor to complete both before return without copying those procedures, and grants no write authority; an Improvement Capture packet or draft-PR effect still requires its separate exact owner gates
+- **THEN** the concise handoff names the exact lifecycle work and its canonical skill and applicable shared procedure, names External Advisory as an additional read-only cognitive extension, directs the advisor to complete both before return without copying those procedures, and grants no write authority; external Improvement Capture returns its candidate manually and grants no repository-write exception
 
 #### Scenario: External advisor has remote access only
 - **WHEN** ChatGPT or another chatbot or agent serves as external advisor through either entry source
@@ -1479,12 +1479,12 @@ supply authority before the owner selects it.
 - **THEN** it treats the value as migration input rather than new remote authority and obtains an explicit `manual`, `balanced`, or `always` selection before relying on the policy
 
 #### Scenario: Pull request is independent
-- **WHEN** a repository rule or owner decision requires a pull request
-- **THEN** the workflow applies that collaboration requirement alongside the selected publication cadence without changing the cadence's other effects
+- **WHEN** repository rules or owner intent require a pull request
+- **THEN** the workflow reports that the direct-only route cannot proceed, without changing cadence or creating a PR
 
 #### Scenario: Effective GitHub rule requires a pull request
-- **WHEN** active rules for the qualified default branch or applicable classic branch protection require pull-request integration
-- **THEN** the workflow publishes the governed topic checkpoint according to its cadence and uses the authorized pull-request route without a direct default-branch push or bypass
+- **WHEN** active rules or classic protection require pull-request integration
+- **THEN** the workflow stops integration with the policy reason and performs no PR fallback, direct default push or bypass
 
 #### Scenario: GitHub integration rule is unresolved
 - **WHEN** effective rules cannot be tied reliably to the qualified repository and default branch or protected-branch evidence is incomplete or contradictory
@@ -1526,11 +1526,11 @@ SHALL create and verify that boundary locally before publication.
 
 #### Scenario: Clean local integration completes
 - **WHEN** a direct route is permitted and accepted checkpoint **A**, completion tip **C**, authorized **A..C** effects, exact no-fast-forward merge parents **T** and **C**, clean worktree, absence of recovery artifacts, inactive workspace status, and resolved Git state are all verified
-- **THEN** the workflow retains a completed Paseo workspace and its backing worktree absent exact archive Direction; otherwise it removes the temporary worktree through ordinary Git and deletes the merged local governed branch
+- **THEN** the workflow retains every Paseo workspace, backing worktree and held branch; it invokes shared cleanup only for independently eligible plain Git state
 
 #### Scenario: Pull-request integration preserves governed checkpoints
-- **WHEN** a pull request is required, merge commits are allowed, every OSGK and repository gate passes, and the host reports an integrated result with exact parents **T** and **C**
-- **THEN** the workflow verifies preserved checkpoint **A**, merge identity and parents, updates the qualified local target safely, retains any completed Paseo workspace absent exact archive Direction, and only then performs other eligible local cleanup
+- **WHEN** the repository requires a pull-request route even if merge commits could preserve checkpoints
+- **THEN** the workflow retains the governed lineage and stops because PR integration is unsupported
 
 #### Scenario: Repository merge method is incompatible
 - **WHEN** the effective repository rules permit only squash, rebase, linear history, or another result that cannot preserve and verify the governed checkpoints and merge parents
@@ -1561,16 +1561,16 @@ SHALL create and verify that boundary locally before publication.
 - **THEN** the workflow deletes that remote ref, independently verifies its absence, and records its cleaned disposition
 
 #### Scenario: GitHub automatically deletes the merged head branch
-- **WHEN** an authorized pull-request merge occurs after recovery eligibility is verified and the expected remote topic ref is absent afterward
-- **THEN** the workflow verifies and records the absent ref from the GitHub merge result and sends no duplicate deletion
+- **WHEN** a historical or owner-performed merge has already removed the expected remote topic ref
+- **THEN** cleanup verifies actual absence without issuing duplicate deletion or granting authority for an OSGK PR merge
 
 #### Scenario: GitHub automatic deletion is configured but prevented
-- **WHEN** `delete_branch_on_merge` is enabled but a repository rule or another observable condition leaves the topic ref present
-- **THEN** the workflow treats the ref as present and applies normal cleanup authority and safety checks without claiming that configuration proves deletion
+- **WHEN** a topic ref remains after an independently performed historical merge
+- **THEN** cleanup applies actual expected-tip, containment, ownership and authority checks rather than relying on the setting
 
 #### Scenario: Recovery needs the topic ref before merge
-- **WHEN** GitHub may automatically delete the PR head branch and retained recovery state still depends on that ref
-- **THEN** the workflow blocks merge until the dependency is preserved in another qualified recovery container
+- **WHEN** retained recovery state still depends on a topic ref proposed for removal
+- **THEN** cleanup stops until the dependency is preserved in a separately qualified recovery container
 
 #### Scenario: Dirty worktree blocks cleanup
 - **WHEN** the worktree contains modified, deleted, staged, or untracked recovery state
@@ -1615,34 +1615,6 @@ failure route.
 #### Scenario: Materially affected accepted owner is absent from the delta set
 - **WHEN** every listed delta is coherent but material planned behavior affects an accepted owner absent from the delta set and no reasoned unchanged-compatible result exists
 - **THEN** readiness fails and identifies that owner before first-plan checkpoint or substantive Plan Review
-
-### Requirement: Completed Paseo workspaces are retained until explicitly archived
-OpenSpec change archival SHALL remain an ordinary Change Complete
-responsibility and SHALL be independent of Paseo workspace archival. After
-successful integration, a Paseo workspace SHALL be retained by default even
-when every existing archive-safety predicate passes. Passing those predicates
-SHALL establish only that archival would be safe; it SHALL NOT authorize or
-select archival.
-
-#### Scenario: Completed workspace is retained by default
-- **WHEN** integration succeeds and every workspace archive-safety predicate passes but no exact owner archive Direction exists
-- **THEN** Change Complete archives the OpenSpec change, retains the Paseo workspace and its backing worktree, and produces no Paseo archive operation
-
-#### Scenario: Archive eligibility does not grant authority
-- **WHEN** the retained workspace is safe to archive
-- **THEN** the workflow returns an owner decision for that exact workspace instead of treating passing guards as archive authority
-
-#### Scenario: Owner sees the archive consequence
-- **WHEN** archival of a retained workspace is proposed
-- **THEN** the owner is told that archival releases or removes the backing worktree and may terminate the hosted agent session before Direction is requested
-
-#### Scenario: Explicit archive direction still requires fresh safety qualification
-- **WHEN** the owner directs archival of the exact retained workspace
-- **THEN** every existing archive-safety predicate is freshly qualified and any failed predicate retains the workspace without archival
-
-#### Scenario: Retained workspace can be archived later
-- **WHEN** a completed retained workspace is later requalified and exact archive Direction is present
-- **THEN** only that workspace is archived, inactive state and worktree release are verified, history remains retained, and any remaining eligible merged-branch cleanup follows without reopening or changing OpenSpec archive state
 
 ### Requirement: Governed mutation uses generic Git placement
 Governed change mutation SHALL qualify the exact repository, canonical `change/<change-name>` branch, registered worktree in the repository's common Git directory, process cwd, same-branch worktree ambiguity, relevant active Git operation, lifecycle checkpoint, and any independently required cleanliness. Native non-Paseo placement SHALL NOT depend on Paseo installation, launcher, daemon, provider, model, version, inventory, agent identifier, or startup-cwd environment variables.
@@ -2490,7 +2462,7 @@ Done `Status` entry computed from T.
 - **THEN** the affected tree/meaning/authority checks are repeated before the effect
 
 ### Requirement: New governed target creation requires fresh GitHub duplicate evidence
-Before a permitted actor performs first creation effects for a new canonical change, improvement or roadmap identity, the owning workflow SHALL resolve exact kind/slug and owning GitHub repository and obtain a fresh read-only duplicate observation. First effects include branch/worktree provisioning, scaffold, packet or collection writes; for existing explicitly authorized GitHub-only Improvement Capture, preparatory Git-object or branch-ref creation is included.
+Before a permitted actor performs first creation effects for a new canonical change, improvement or roadmap identity, the owning workflow SHALL resolve exact kind/slug and owning GitHub repository and obtain a fresh read-only duplicate observation. First effects include branch/worktree provisioning, scaffold, packet or collection writes; GitHub-only Improvement Capture SHALL return a manual packet and perform no preparatory Git-object or branch-ref creation.
 
 #### Scenario: Remote-only exact identity in draft PR or branch
 - **WHEN** a proposed new identity collides with an accessible live GitHub branch or open draft PR source
@@ -2513,8 +2485,8 @@ Before a permitted actor performs first creation effects for a new canonical cha
 - **THEN** no creation-scan network request or automatic fetch occurs
 
 #### Scenario: Equivalent GitHub-only intake observation
-- **WHEN** an existing explicitly authorized external Improvement Capture actor creates a new identity through supported GitHub API operations
-- **THEN** equivalent complete evidence satisfying the shared contract is qualified before preparatory Git objects or refs, without requiring a VPS CLI or granting effect permission
+- **WHEN** a GitHub-only external Capture actor develops a new candidate
+- **THEN** it returns a complete manual packet without preparatory Git objects or refs; the local receiver applies its own duplicate admission
 
 #### Scenario: Equivalent observation unavailable
 - **WHEN** the creating actor cannot obtain necessary qualified API evidence
@@ -3877,7 +3849,7 @@ owners.
 
 #### Scenario: Every eligible outbound assignment identifies both jobs
 - **WHEN** the presiding governed agent prepares an external outbound assignment for Improvement Capture, Roadmap Develop, Change Initiate, Plan Review Stage 1, or Change Review Stage 1
-- **THEN** the concise handoff names the exact lifecycle work and its canonical skill and applicable shared procedure, names External Advisory as an additional read-only cognitive extension, directs the advisor to complete both before return without copying those procedures, and grants no write authority; an Improvement Capture packet or draft-PR effect still requires its separate exact owner gates
+- **THEN** the concise handoff names the exact lifecycle work and its canonical skill and applicable shared procedure, names External Advisory as an additional read-only cognitive extension, directs the advisor to complete both before return without copying those procedures, and grants no write authority; external Improvement Capture returns its candidate manually and grants no repository-write exception
 
 ### Requirement: The presiding agent determines advisory direction before any packet work
 Before preparing an external handoff or consuming returned external work, the
@@ -3957,12 +3929,12 @@ The brief handoff SHALL identify the workflow, repository, applicable
 inspectable ref, exact repository checkpoint, target, root `AGENTS.md`, the
 read-only cognitive assignment and lack of write authority from the handoff
 itself, and the required External Governed Work Packet. For Improvement
-Capture only, it SHALL point to the separate exact owner-authorization gates
-before any later packet or draft-PR effect.
+Capture, it SHALL require complete manual candidate return and qualified local
+receipt, without an external repository-write exception.
 
 #### Scenario: Every eligible outbound assignment identifies both jobs
 - **WHEN** the presiding governed agent prepares an external outbound assignment for Improvement Capture, Roadmap Develop, Change Initiate, Plan Review Stage 1, or Change Review Stage 1
-- **THEN** the concise handoff names the exact lifecycle work and its canonical skill and applicable shared procedure, names External Advisory as an additional read-only cognitive extension, directs the advisor to complete both before return without copying those procedures, and grants no write authority; an Improvement Capture packet or draft-PR effect still requires its separate exact owner gates
+- **THEN** the concise handoff names the exact lifecycle work and its canonical skill and applicable shared procedure, names External Advisory as an additional read-only cognitive extension, directs the advisor to complete both before return without copying those procedures, and grants no write authority; external Improvement Capture returns its candidate manually and grants no repository-write exception
 
 ### Requirement: Every outbound assignment names the lifecycle work its skill and External Advisory
 For every outbound assignment to an external advisor—Improvement Capture,
@@ -3973,7 +3945,7 @@ External Advisory standard.
 
 #### Scenario: Every eligible outbound assignment identifies both jobs
 - **WHEN** the presiding governed agent prepares an external outbound assignment for Improvement Capture, Roadmap Develop, Change Initiate, Plan Review Stage 1, or Change Review Stage 1
-- **THEN** the concise handoff names the exact lifecycle work and its canonical skill and applicable shared procedure, names External Advisory as an additional read-only cognitive extension, directs the advisor to complete both before return without copying those procedures, and grants no write authority; an Improvement Capture packet or draft-PR effect still requires its separate exact owner gates
+- **THEN** the concise handoff names the exact lifecycle work and its canonical skill and applicable shared procedure, names External Advisory as an additional read-only cognitive extension, directs the advisor to complete both before return without copying those procedures, and grants no write authority; external Improvement Capture returns its candidate manually and grants no repository-write exception
 
 ### Requirement: The handoff directs both jobs and points to canonical procedures
 The brief handoff SHALL direct the advisor to complete the eligible read-only
@@ -3985,7 +3957,7 @@ their rules or the workflow skill.
 
 #### Scenario: Every eligible outbound assignment identifies both jobs
 - **WHEN** the presiding governed agent prepares an external outbound assignment for Improvement Capture, Roadmap Develop, Change Initiate, Plan Review Stage 1, or Change Review Stage 1
-- **THEN** the concise handoff names the exact lifecycle work and its canonical skill and applicable shared procedure, names External Advisory as an additional read-only cognitive extension, directs the advisor to complete both before return without copying those procedures, and grants no write authority; an Improvement Capture packet or draft-PR effect still requires its separate exact owner gates
+- **THEN** the concise handoff names the exact lifecycle work and its canonical skill and applicable shared procedure, names External Advisory as an additional read-only cognitive extension, directs the advisor to complete both before return without copying those procedures, and grants no write authority; external Improvement Capture returns its candidate manually and grants no repository-write exception
 
 ### Requirement: Owners may start with an external advisor without a prior governed session
 For external-advisory-agent-first entry, the owner MAY start directly with an
@@ -4063,7 +4035,7 @@ source manifest, or generic field model for workflow judgments.
 Before return, the external advisory agent SHALL re-read the shared
 requirements and the named skill's applicable work and correct observable
 defects: omitted assigned work; work outside the eligible read-only cognitive
-role or the exact owner-authorized Improvement Capture intake exception.
+role with no external Improvement Capture repository-write exception.
 
 #### Scenario: Owner starts with the external agent
 - **WHEN** the owner directly asks an external advisory agent to perform one eligible OSGK external-advisory workflow
@@ -4478,23 +4450,6 @@ Stage 2, acceptance, merge, or release authority.
 - **WHEN** an advisor can technically update a GitHub advisory return surface
 - **THEN** that credential grants no authority to edit governed files, branches, lifecycle records, or release state
 
-### Requirement: Only an authorized Improvement Capture intake uses the packet route and published returns match the preview
-Only an exact owner-authorized Improvement Capture intake MAY use the existing
-improvement packet and draft-PR route under `improvement-reporting`; for a
-GitHub-only advisor, packet capture confirmation makes no repository effect
-and only separate remote Direction permits the disclosed branch, packet,
-commit, and draft-PR effects. The other four external workflows remain
-read-only. The published substantive return SHALL match the displayed
-authorized return in full.
-
-#### Scenario: Published response differs from preview
-- **WHEN** post-write read-back is truncated, altered, or fails whole-response comparison with the authorized preview
-- **THEN** the advisor reports the exact observed state, does not claim successful delivery, and retains the complete manual return
-
-#### Scenario: Advisory assignment is not an authorized intake
-- **WHEN** an external advisory assignment is not an exact owner-authorized Improvement Capture intake
-- **THEN** the advisor remains read-only and does not use the improvement packet and draft-PR route
-
 ### Requirement: Advisors keep manual return when publication cannot be established
 The advisor SHALL retain manual return when content, destination, capability,
 authority, single-writer ownership, or verification cannot be established.
@@ -4681,7 +4636,7 @@ first-class `## External Advisory` section.
 
 #### Scenario: Every eligible outbound assignment identifies both jobs
 - **WHEN** the presiding governed agent prepares an external outbound assignment for Improvement Capture, Roadmap Develop, Change Initiate, Plan Review Stage 1, or Change Review Stage 1
-- **THEN** the concise handoff names the exact lifecycle work and its canonical skill and applicable shared procedure, names External Advisory as an additional read-only cognitive extension, directs the advisor to complete both before return without copying those procedures, and grants no write authority; an Improvement Capture packet or draft-PR effect still requires its separate exact owner gates
+- **THEN** the concise handoff names the exact lifecycle work and its canonical skill and applicable shared procedure, names External Advisory as an additional read-only cognitive extension, directs the advisor to complete both before return without copying those procedures, and grants no write authority; external Improvement Capture returns its candidate manually and grants no repository-write exception
 
 ### Requirement: Operations owns transport and realization is preserved in local records
 Operations alone SHALL own Git and Issue transport mechanics. The packet SHALL
@@ -5004,19 +4959,6 @@ checkpoint and SHALL perform the same completion publication and cleanup as
 - **WHEN** an exact checkpoint will be used by a qualified remote-aware consumer, cross-machine review or handoff, remote-cited evidence, downstream work, a pull request, or remote integration
 - **THEN** `balanced` or `always` publishes and verifies the bound ref according to its cadence, while `manual` requires separate exact authority
 
-### Requirement: Pull-request collaboration is independent of the publication cadence
-Pull-request collaboration SHALL be an independent repository requirement or
-owner choice rather than a publication-policy value, while an effective
-repository rule SHALL constrain the permitted integration route.
-
-#### Scenario: Pull request is independent
-- **WHEN** a repository rule or owner decision requires a pull request
-- **THEN** the workflow applies that collaboration requirement alongside the selected publication cadence without changing the cadence's other effects
-
-#### Scenario: Effective GitHub rule requires a pull request
-- **WHEN** active rules for the qualified default branch or applicable classic branch protection require pull-request integration
-- **THEN** the workflow publishes the governed topic checkpoint according to its cadence and uses the authorized pull-request route without a direct default-branch push or bypass
-
 ### Requirement: GitHub route qualification returns one bounded result
 For a qualified GitHub repository, Operations SHALL return only
 `direct-eligible`, `pull-request`, `incompatible`, or `unresolved` after
@@ -5031,17 +4973,11 @@ when it may apply.
 - **THEN** the workflow stops direct integration and reports the unresolved rule without treating an empty repository-ruleset list as permission
 
 ### Requirement: Required pull-request rules and unresolved protection evidence constrain the route
-A ruleset `pull_request` rule or classic required-pull-request protection
-SHALL require the pull-request route. An empty ruleset listing or HTTP 404
-from classic-protection inspection SHALL NOT establish that classic protection
-is absent when the branch is protected. Unavailable, contradictory,
-incomplete, or identity-ambiguous evidence SHALL remain unresolved;
-unavailable classic constraints that could affect merge-commit compatibility
-SHALL stop integration rather than infer permission.
+A ruleset `pull_request` rule or classic required-PR protection SHALL stop integration without a PR fallback. Empty rulesets or HTTP 404 SHALL NOT prove classic protection absent for a protected branch. Unavailable, contradictory, incomplete or identity-ambiguous evidence SHALL remain unresolved. Missing classic constraints affecting merge-commit compatibility SHALL stop integration, not imply permission.
 
 #### Scenario: Effective GitHub rule requires a pull request
-- **WHEN** active rules for the qualified default branch or applicable classic branch protection require pull-request integration
-- **THEN** the workflow publishes the governed topic checkpoint according to its cadence and uses the authorized pull-request route without a direct default-branch push or bypass
+- **WHEN** active rules or classic protection require pull-request integration
+- **THEN** the workflow stops integration with the policy reason and performs no PR fallback, direct default push or bypass
 
 #### Scenario: Classic protection cannot be distinguished from missing access
 - **WHEN** branch metadata reports the qualified branch protected, active rules are visible, and classic-protection inspection returns HTTP 404 without an authoritative absence discriminator
@@ -5063,27 +4999,6 @@ for another external effect.
 #### Scenario: GitHub required PR disallows merge commits
 - **WHEN** a pull request is required and repository metadata or an effective rule disables or disallows the merge-commit method needed to preserve governed checkpoints
 - **THEN** the workflow reports the incompatible setting and performs no merge, bypass, setting change, or cleanup
-
-### Requirement: GitHub automatic head deletion is inspected before merge and never relied on as authority
-Operations SHALL treat GitHub's `delete_branch_on_merge` as optional
-observable automation. Before an authorized pull-request merge, it SHALL
-inspect the setting and verify that no retained recovery dependency requires
-the topic ref. The setting alone SHALL NOT prove that deletion occurred or
-authorize OSGK deletion.
-
-#### Scenario: Pull-request merge may delete the head
-- **WHEN** an authorized pull-request merge is prepared on a repository that may delete the merged head branch automatically
-- **THEN** Operations inspects the setting, verifies that no retained recovery dependency needs the topic ref, and does not treat the setting as proof or authority for deletion
-
-### Requirement: The topic ref is inspected after merge
-After merge it SHALL inspect the actual ref: verified absence attributable to
-the merge SHALL be recorded without a duplicate deletion; a remaining ref
-SHALL receive the ordinary expected-tip, containment, protection, recovery,
-and authority checks; and an unknown or unsafe result SHALL retain the ref.
-
-#### Scenario: Topic ref is inspected after merge
-- **WHEN** an authorized pull-request merge completes
-- **THEN** Operations records verified absence without a duplicate deletion, applies ordinary checks to a remaining ref, and retains an unknown or unsafe ref
 
 ### Requirement: Legacy publication values need explicit migration
 The legacy values `local-only`, `publish-on-reliance`, and `pull-request`
@@ -5178,23 +5093,8 @@ repository and refs.
 - **WHEN** `manual` is selected and the owner supplies exact authority for one safe publication
 - **THEN** the workflow performs and verifies only that publication without treating the policy as standing authority for another remote effect
 
-### Requirement: Required pull-request integration verifies a merge-commit boundary
-A required-PR route SHALL require an allowed merge-commit method and SHALL
-verify the resulting remote merge identity, exact parents, and preserved
-checkpoints before cleanup. Squash, rebase, an incompatible linear-history
-rule, or a merge result whose parents cannot be verified SHALL NOT satisfy
-this checkpoint-preserving integration contract.
-
-#### Scenario: Pull-request integration preserves governed checkpoints
-- **WHEN** a pull request is required, merge commits are allowed, every OSGK and repository gate passes, and the host reports an integrated result with exact parents **T** and **C**
-- **THEN** the workflow verifies preserved checkpoint **A**, merge identity and parents, updates the qualified local target safely, retains any completed Paseo workspace absent exact archive Direction, and only then performs other eligible local cleanup
-
-#### Scenario: Repository merge method is incompatible
-- **WHEN** the effective repository rules permit only squash, rebase, linear history, or another result that cannot preserve and verify the governed checkpoints and merge parents
-- **THEN** the workflow reports the incompatibility and performs no merge, bypass, setting change, or cleanup
-
 ### Requirement: The integration rule stays scoped to governed change integration
-The workflow SHALL scope the rule to governed change integration and SHALL NOT
+The workflow SHALL scope the shared direct integration rule to approved capture, roadmap publication, installation and upgrade, while Completion retains its own merge procedure and uses shared cleanup and SHALL NOT
 change repository settings, mandate a pull request, bypass a rule, or impose
 the method on unrelated branches.
 
@@ -5212,31 +5112,21 @@ remains.
 
 #### Scenario: Clean local integration completes
 - **WHEN** a direct route is permitted and accepted checkpoint **A**, completion tip **C**, authorized **A..C** effects, exact no-fast-forward merge parents **T** and **C**, clean worktree, absence of recovery artifacts, inactive workspace status, and resolved Git state are all verified
-- **THEN** the workflow retains a completed Paseo workspace and its backing worktree absent exact archive Direction; otherwise it removes the temporary worktree through ordinary Git and deletes the merged local governed branch
+- **THEN** the workflow retains every Paseo workspace, backing worktree and held branch; it invokes shared cleanup only for independently eligible plain Git state
 
 #### Scenario: Dirty worktree blocks cleanup
 - **WHEN** the worktree contains modified, deleted, staged, or untracked recovery state
 - **THEN** cleanup retains the branch and worktree and reports their exact recovery facts without force deletion
 
 ### Requirement: Non-retained worktrees are removed after verified integration
-When the worktree is not an intentionally retained completed Paseo workspace,
+When the worktree is qualified as plain Git state, not a Paseo workspace,
 it SHALL then update the qualified local target to the verified integration
 result when necessary and safe, and use ordinary Git worktree removal and
 merged local-branch deletion without force.
 
 #### Scenario: Clean local integration completes
 - **WHEN** a direct route is permitted and accepted checkpoint **A**, completion tip **C**, authorized **A..C** effects, exact no-fast-forward merge parents **T** and **C**, clean worktree, absence of recovery artifacts, inactive workspace status, and resolved Git state are all verified
-- **THEN** the workflow retains a completed Paseo workspace and its backing worktree absent exact archive Direction; otherwise it removes the temporary worktree through ordinary Git and deletes the merged local governed branch
-
-### Requirement: Retained Paseo workspaces keep their worktree until archive
-When the worktree belongs to a completed Paseo workspace retained by default,
-ordinary completion SHALL preserve that worktree and local branch until exact
-later owner archive Direction, successful Paseo archive, and verified worktree
-release make the remaining merged-branch cleanup eligible.
-
-#### Scenario: Clean local integration completes
-- **WHEN** a direct route is permitted and accepted checkpoint **A**, completion tip **C**, authorized **A..C** effects, exact no-fast-forward merge parents **T** and **C**, clean worktree, absence of recovery artifacts, inactive workspace status, and resolved Git state are all verified
-- **THEN** the workflow retains a completed Paseo workspace and its backing worktree absent exact archive Direction; otherwise it removes the temporary worktree through ordinary Git and deletes the merged local governed branch
+- **THEN** the workflow retains every Paseo workspace, backing worktree and held branch; otherwise shared cleanup removes only qualified plain Git residue
 
 ### Requirement: Cleanup failure retains the branch and worktree
 Failure or uncertainty SHALL retain the branch and worktree and report exact
@@ -5259,8 +5149,8 @@ through an explicitly qualified continuing branch.
 - **THEN** Completion blocks integration or cleanup until the result uses an authorized descendant that preserves it or records an exact continuing recovery branch
 
 #### Scenario: Recovery needs the topic ref before merge
-- **WHEN** GitHub may automatically delete the PR head branch and retained recovery state still depends on that ref
-- **THEN** the workflow blocks merge until the dependency is preserved in another qualified recovery container
+- **WHEN** retained recovery state still depends on a topic ref proposed for removal
+- **THEN** cleanup stops until the dependency is preserved in a separately qualified recovery container
 
 ### Requirement: The merge commit is the boundary and may be finalized on direct routes
 The final no-fast-forward merge commit SHALL be the integration boundary for
@@ -5273,19 +5163,10 @@ name the actual local integration and cleanup result.
 - **WHEN** local integration and cleanup succeed and the provisional merge commit remains unpublished, dependency-free `HEAD`
 - **THEN** Completion finalizes that merge commit's message with the actual integration and cleanup result, re-verifies its unchanged tree and exact parents, and creates no follow-up lifecycle commit on the integration branch
 
-### Requirement: Pull-request merges are verified rather than amended
-On a PR route, the host creates the merge identity, so OSGK SHALL verify
-rather than amend it. Completion SHALL NOT bypass the qualified route merely
-to record facts learned after the merge.
-
-#### Scenario: Pull-request integration preserves governed checkpoints
-- **WHEN** a pull request is required, merge commits are allowed, every OSGK and repository gate passes, and the host reports an integrated result with exact parents **T** and **C**
-- **THEN** the workflow verifies preserved checkpoint **A**, merge identity and parents, updates the qualified local target safely, retains any completed Paseo workspace absent exact archive Direction, and only then performs other eligible local cleanup
-
 ### Requirement: Balanced and always publish the integrated result and reconcile the remote branch
 After successful integration and eligible local cleanup, `balanced` and
 `always` SHALL publish and verify the exact integrated default-branch result
-through the permitted direct or pull-request route and SHALL reconcile the
+through the permitted direct route and SHALL reconcile the
 exact remote governed branch when it exists, is fully contained in the
 published integration result, matches the expected tip, and no retained
 recovery state depends on it.
@@ -5315,38 +5196,19 @@ exact recovery condition; no policy SHALL authorize force deletion.
 - **WHEN** the integrated default branch is published but eligible remote topic deletion fails or cannot be verified
 - **THEN** Completion preserves the safe default publication, retains and reports the exact remote ref and recovery condition, and performs no force deletion, automatic retry, or another publication
 
-### Requirement: Automatic GitHub head deletion is disclosed before merge
-A configured GitHub merge may itself remove the head branch after an
-authorized merge, so that possible effect SHALL be disclosed and
-recovery-qualified before merge under every cadence.
-
-#### Scenario: GitHub automatically deletes the merged head branch
-- **WHEN** an authorized pull-request merge occurs after recovery eligibility is verified and the expected remote topic ref is absent afterward
-- **THEN** the workflow verifies and records the absent ref from the GitHub merge result and sends no duplicate deletion
-
-#### Scenario: GitHub automatic deletion is configured but prevented
-- **WHEN** `delete_branch_on_merge` is enabled but a repository rule or another observable condition leaves the topic ref present
-- **THEN** the workflow treats the ref as present and applies normal cleanup authority and safety checks without claiming that configuration proves deletion
-
-#### Scenario: Recovery needs the topic ref before merge
-- **WHEN** GitHub may automatically delete the PR head branch and retained recovery state still depends on that ref
-- **THEN** the workflow blocks merge until the dependency is preserved in another qualified recovery container
-
 ### Requirement: Verified refs establish the remote result without extra records
 The verified merge/default ref and independently verified topic-ref presence
 or absence SHALL establish the successful remote completion result. Completion
 SHALL create no post-merge evidence successor, second default publication,
-tag, note, side branch, registry, or hidden state for those observations. When
-an effective rule requires a pull request, the durable GitHub pull-request and
-merge record plus independently verified refs SHALL carry the result.
+tag, note, side branch, registry, or hidden state for those observations. When an effective rule requires a pull request, integration SHALL stop without a PR fallback.
 
 #### Scenario: Qualified automatic remote deletion applies
 - **WHEN** verified integration and cleanup predicates pass and `balanced` or `always` authorizes deletion of the exact expected remote governed branch contained in the published default branch
 - **THEN** the workflow deletes that remote ref, independently verifies its absence, and records its cleaned disposition
 
 #### Scenario: GitHub automatically deletes the merged head branch
-- **WHEN** an authorized pull-request merge occurs after recovery eligibility is verified and the expected remote topic ref is absent afterward
-- **THEN** the workflow verifies and records the absent ref from the GitHub merge result and sends no duplicate deletion
+- **WHEN** a historical or owner-performed merge has already removed the expected remote topic ref
+- **THEN** cleanup verifies actual absence without issuing duplicate deletion or granting authority for an OSGK PR merge
 
 ### Requirement: Partial remote failure preserves safe publication
 A partial remote failure SHALL preserve the safe publication, retain and
@@ -5369,8 +5231,7 @@ parallel disposition state machine in prose.
 - **THEN** Completion finalizes that merge commit's message with the actual integration and cleanup result, re-verifies its unchanged tree and exact parents, and creates no follow-up lifecycle commit on the integration branch
 
 ### Requirement: Historical cleanup is an explicit maintenance procedure
-Historical cleanup SHALL be an explicitly invoked Operations maintenance
-procedure and SHALL NOT be a prerequisite, stage, proof obligation, or
+Historical cleanup SHALL use explicitly authorized branch-cleanup invocation or the qualified Capture/Roadmap entry sweep and SHALL NOT be a prerequisite, stage, proof obligation, or
 acceptance condition of ordinary Change Complete. It SHALL begin with an exact
 read-only inventory and remove only a clean worktree contained in the intended
 repository and a local branch already merged into the selected local target,
@@ -5379,18 +5240,6 @@ using ordinary worktree removal followed by merged branch deletion.
 #### Scenario: Historical clean merged container is eligible
 - **WHEN** an authorized historical-cleanup run verifies a contained clean worktree and its branch is already merged into the selected local target
 - **THEN** it removes that exact worktree and deletes that exact local branch through ordinary non-force operations
-
-### Requirement: Retained Paseo worktrees and remote branches need exact cleanup authority
-A worktree backing an intentionally retained completed Paseo workspace SHALL
-remain ineligible until exact owner Direction authorizes archive of that
-workspace and the Paseo archive route verifies worktree release. Remote
-deletion SHALL additionally require exact or standing authority, current
-remote inspection, and proof that the remote branch tip is contained in the
-published default branch.
-
-#### Scenario: Historical remote branch is eligible
-- **WHEN** an authorized historical-cleanup run verifies the expected remote branch tip is contained in the published default branch
-- **THEN** it deletes and verifies only that exact remote ref under applicable standing or explicit authority
 
 ### Requirement: Unsafe historical state is retained and prune is limited
 Dirty, occupied, unmerged, divergent, missing, or ambiguous state SHALL be
@@ -5447,34 +5296,6 @@ completeness.
 #### Scenario: Materially affected accepted owner is absent from the delta set
 - **WHEN** every listed delta is coherent but material planned behavior affects an accepted owner absent from the delta set and no reasoned unchanged-compatible result exists
 - **THEN** readiness fails and identifies that owner before first-plan checkpoint or substantive Plan Review
-
-### Requirement: Workspace archive needs exact Direction after its consequences are disclosed
-Archival SHALL require later exact owner Direction for the named retained
-workspace after the owner is told that the operation releases/removes the
-backing worktree and may terminate the hosted agent session.
-
-#### Scenario: Owner sees the archive consequence
-- **WHEN** archival of a retained workspace is proposed
-- **THEN** the owner is told that archival releases or removes the backing worktree and may terminate the hosted agent session before Direction is requested
-
-#### Scenario: Archive eligibility does not grant authority
-- **WHEN** the retained workspace is safe to archive
-- **THEN** the workflow returns an owner decision for that exact workspace instead of treating passing guards as archive authority
-
-### Requirement: Workspace archive is freshly requalified and ordinary cleanup never removes it
-The later route SHALL freshly requalify every existing archive guard, archive
-only that exact workspace, verify inactive state, worktree release, and
-retained history, and then perform any remaining eligible merged-branch
-cleanup. Ordinary Git cleanup SHALL NOT independently remove the backing
-worktree of an intentionally retained Paseo workspace.
-
-#### Scenario: Explicit archive direction still requires fresh safety qualification
-- **WHEN** the owner directs archival of the exact retained workspace
-- **THEN** every existing archive-safety predicate is freshly qualified and any failed predicate retains the workspace without archival
-
-#### Scenario: Retained workspace can be archived later
-- **WHEN** a completed retained workspace is later requalified and exact archive Direction is present
-- **THEN** only that workspace is archived, inactive state and worktree release are verified, history remains retained, and any remaining eligible merged-branch cleanup follows without reopening or changing OpenSpec archive state
 
 ### Requirement: Paseo-bound lifecycles transfer before placement without adopting a worktree
 For a Paseo-bound change lifecycle entered outside the canonical workspace,
@@ -6730,8 +6551,8 @@ integration SHALL remain pending.
 The transport-independent fresh duplicate-observation contract SHALL be satisfied through the shared local CLI adapter or an equivalent supported direct GitHub API observation by the remote-only creating actor. Missing equivalent capability SHALL stop the actor’s creation, not silently retire the supported route or bypass admission.
 
 #### Scenario: Equivalent GitHub-only intake observation
-- **WHEN** an existing explicitly authorized external Improvement Capture actor creates a new identity through supported GitHub API operations
-- **THEN** equivalent complete evidence satisfying the shared contract is qualified before preparatory Git objects or refs, without requiring a VPS CLI or granting effect permission
+- **WHEN** a GitHub-only external Capture actor develops a new candidate
+- **THEN** it returns a complete manual packet without preparatory Git objects or refs; the local receiver applies its own duplicate admission
 
 #### Scenario: Equivalent observation unavailable
 - **WHEN** the creating actor cannot obtain necessary qualified API evidence
@@ -7028,3 +6849,73 @@ An agent SHALL use the helper whenever a lifecycle or work launch fits and SHALL
 #### Scenario: Existing session
 - **WHEN** work would require messaging an existing session
 - **THEN** the agent does not use `paseo send`
+
+### Requirement: OSGK integration is direct only and retains cadence boundaries
+OSGK SHALL use only direct integration when the bound repository policy is direct-eligible. Every other policy result SHALL stop with a reason, not select a PR route. Manual, balanced and always SHALL retain their publication cadences; one exact disclosed conditional approval MAY cover a sequence of effects without granting unrelated standing authority.
+
+#### Scenario: Protected repository refuses route
+- **WHEN** policy requires PRs or is incompatible or unresolved
+- **THEN** no PR is created or merged and no protection is bypassed or changed
+
+#### Scenario: One approved sequence includes publication
+- **WHEN** the owner approves exact write/checkpoint/integration/push/cleanup effects
+- **THEN** the caller reuses that authority while meaning and effect scope remain unchanged, including under manual cadence
+
+#### Scenario: Speculative work is local
+- **WHEN** balanced applies and no remote reliance or authorized integration requires publication
+- **THEN** the speculative checkpoint remains local
+
+### Requirement: Shared integration and cleanup have one procedural owner
+Operations SHALL own Integrate approved work directly and compose osgk integrate plus branch-cleanup for approved Capture, roadmap publication, installation and upgrade. Completion SHALL retain its own merge procedure and invoke shared cleanup. Consumers SHALL retain their review, acceptance, authority and scope gates rather than duplicate Git procedures.
+
+#### Scenario: Consumer integrates approved work
+- **WHEN** its exact workflow gates and approval pass
+- **THEN** it invokes the shared route with bound base, tip and approved paths and reports verified integration and cleanup separately
+
+#### Scenario: Completion integrates a change
+- **WHEN** Completion has qualified A, C, T and its own merge procedure
+- **THEN** it preserves that procedure and uses branch-cleanup at its eligible final cleanup boundary, without migrating onto integrate
+
+### Requirement: Topic branches preserve checkpoints when taking default updates
+An authorized update of a topic branch from default SHALL merge qualified default history rather than rebase, squash or force-rewrite relied-upon checkpoints. Drift affecting meaning or evidence SHALL return to its owning workflow; conflicts SHALL remain recoverable rather than automatically resolved.
+
+#### Scenario: Topic needs newer default
+- **WHEN** the default advances and an authorized update is needed
+- **THEN** the topic merges the qualified default while preserving prior checkpoint identities
+
+#### Scenario: Conflict needs a choice
+- **WHEN** the update cannot preserve the approved result without a decision
+- **THEN** the workflow stops with exact retained state and the required decision
+
+### Requirement: Human-managed Paseo workspaces are not ordinary cleanup targets
+OSGK SHALL report and preserve human-managed Paseo workspaces and their backing worktrees/held branches. The owner SHALL manage their later lifecycle through Paseo; ordinary agent cleanup SHALL not archive them even when safe. The creation-recorded temporary test exception SHALL remain narrowly governed by default-branch-integration.
+
+#### Scenario: Completed workspace is safe
+- **WHEN** all safety predicates pass for an ordinary completed workspace
+- **THEN** OSGK reports retention and does not request or perform automatic archival
+
+#### Scenario: Owner later releases workspace
+- **WHEN** the owner independently releases the workspace through Paseo
+- **THEN** OSGK may reconcile remaining Git residue only after fresh release, containment and exact cleanup authority checks
+
+#### Scenario: Temporary test workspace finishes
+- **WHEN** its creator recorded it as temporary at creation and exact safety/teardown authority passes
+- **THEN** the creator performs only that test teardown through the public harness route
+
+### Requirement: External Capture has no repository-write exception
+External Capture SHALL return complete candidate substance by manual handoff without packet, Git-object, branch, commit or PR effects. The local receiver SHALL qualify its own admission and approval. Existing separately authorized advisory Issue transport, whole-return verification and manual fallback SHALL remain unchanged.
+
+#### Scenario: External capture approval arrives
+- **WHEN** a GitHub-only advisor receives approval of candidate substance
+- **THEN** it returns the complete manual packet without creating canonical repository state
+
+#### Scenario: Published advisory response differs
+- **WHEN** an independently authorized Issue response fails whole-response read-back
+- **THEN** the existing transport failure rule preserves observed state and the complete manual return
+
+### Requirement: Shared cleanup protects canonical identity and active callers
+Workflows SHALL bind release to canonical repository/common-directory and exact current operation/candidate facts. Original caller and primary paths SHALL remain protected through neutral cleanup. Native release SHALL use the reliable absence rule; provider uncertainty or contradictions SHALL retain state.
+
+#### Scenario: Neutral cleanup receives caller release
+- **WHEN** release includes the original active caller checkout
+- **THEN** cleanup retains that checkout despite running from a different neutral worktree

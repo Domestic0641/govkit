@@ -896,3 +896,44 @@ Writing reconciliation: the review assessment was rewritten to separate reused
 proof, direct compatibility judgment, and the preserved owner decision. Exact
 acceptance scope and platform limitations were retained rather than shortened
 into an unconditional all-tests or all-platforms claim.
+
+## Change Complete — archive and integration preparation
+
+Accepted A = 763863f88222788b5bd62d1c8bc8e3e2d594721c; qualified T =
+2016f042b49f87d9ee7638f848ecf7333f5c2413. Owner's completion restart covers
+this continuation; balanced publication policy and current direct-eligible
+GitHub policy apply. Canonical Git/Paseo placement and fresh 1.14.1 preflight
+passed. No remote topic ref exists. Recovery checkpoints are all ancestors.
+
+Historical-roadmap/packet guard: A differs from T on no roadmap or improvement
+path. Prepared only item 1's whole Status entry in
+roadmaps/direct-integration-and-clean-branches/roadmap.md from T, replacing
+Proposed with Done and the dated archive link; original entry was Proposed.
+Other strategy and packet bytes remain T-identical. Other items remain Proposed;
+no new strategic consequence is identified beyond this authorized Done edit.
+
+Link inventory: proposal has local design/tasks links, two outbound roadmap
+links and one adopted-packet link; design has local proposal/reconciliation
+links. Local links remain valid after move; adjusted only the three outbound
+proposal links by one parent level. No executable dependency or incoming link
+to the retiring active directory was found. Historical identity mentions are
+not active-path dependencies.
+
+Practice archive including the prepared roadmap file passed: both raw
+whitespace checks returned 0 with no findings, exceptions or normalization.
+Real pinned archive ran once and succeeded without warnings: 43 added,
+36 modified, 48 removed requirements, zero renames, all eight capability deltas.
+Active directory is absent; the sole archive is this dated directory.
+Pre-existing current-main rehearsal/whitespace and session-launch requirements
+remain accepted alongside the applied deltas.
+
+Completion creates C as a descendant of A. The final-tree checker and strict
+spec validation must pass before the one authorized default publication.
+Current/Paseo-held branch and workspace are intentionally retained; no live
+historical residue release or deletion is authorized. Verified Git refs, not
+a post-publication evidence successor, will establish M/publication.
+
+Writing reconciliation: outbound link destinations preserve their original
+targets. This completion record was rewritten to separate completed archive
+effects from the still-conditional integration/publication. Exact counts,
+identities, retention and no-second-publication conditions are retained.
