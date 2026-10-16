@@ -36,7 +36,15 @@ planning if an edit would change that meaning.
 - [x] 5.3 Add the used-packet drift-check invocation at Change Complete step 11 and Operations' accepted-change integration paragraph per Decision 6; inspect existing scope/history/tree guards for enumerated archive/remainder support and record the result, stopping for Review if code changes would be needed.
 - [x] 5.4 Rewrite and reconcile every revised consumer, extend Manual Check 1 through placement and integration with exact delivered references, correct the earlier six-surface sufficiency claim, and repeat Automated Evidence 1; record proof and limitations in `evidence.md`.
 
+## 6. Recommend a route for split-ownership overlap
+
+- [ ] 6.1 Update `## Inspect relevant proposals and roadmaps` in `.openspec-kit/standards/improvement-proposals.md` per design Decision 7 (split-ownership step with recommended route and strategic stop; step 6 and roadmap-fit stop recommend when supportable); verify single-owner overlap and the portfolio paragraph are unchanged.
+- [ ] 6.2 Update `osgk-improvement-capture` §4 and the owner guide's `## What the agent does before writing` per Decision 7; verify both link the standard without restating its routes.
+- [ ] 6.3 Apply the same-context rewrite to the revised targets, add case 6 to Manual Check 1 with exact line citations, repeat Automated Evidence 1, and record results in `evidence.md`.
+
 ## Workflow follow-up
+
+- After the correction's Change Review, rerun live case 5 against the same observation (READ-ONLY afterwards, no writes); record it in `evidence.md`.
 
 - Human Acceptance 1 (owner decision on Manual Check 1) is presented after Change Review.
 - After completion, observe the next real overlapping capture and the next planning run that uses a packet.

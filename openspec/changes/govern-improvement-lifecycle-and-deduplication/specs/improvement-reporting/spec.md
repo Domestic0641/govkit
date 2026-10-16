@@ -93,6 +93,9 @@ Before creating a packet, Improvement Capture SHALL compare the observation's
 meaning with every active packet's title and summary and with active roadmap
 items and changes. On overlap it SHALL propose a fully reconciling
 enhancement, never a new packet; unclear overlap SHALL stop for the owner.
+When an observation clearly overlaps more than one owner and their routes
+conflict, Capture SHALL recommend one route (split, consolidate or one owner)
+with reasons and stop for the owner or Roadmap Develop without writing.
 Capture SHALL record the compared candidates and its reasons, using agent
 judgment rather than a classifier, and SHALL assess roadmap fit.
 
@@ -103,6 +106,10 @@ judgment rather than a classifier, and SHALL assess roadmap fit.
 #### Scenario: Overlap is unclear
 - **WHEN** Capture cannot tell whether an observation belongs in an existing active packet
 - **THEN** it stops for the owner's decision with the compared candidates and its reasoning, and writes nothing
+
+#### Scenario: Observation overlaps more than one owner
+- **WHEN** an observation clearly overlaps an active packet and an active roadmap item or change, and their routes conflict
+- **THEN** Capture names each part and its owner, recommends splitting, consolidating or routing to one owner with reasons and the main alternative, treats the choice as strategic, and stops for the owner or Roadmap Develop without writing
 
 #### Scenario: No overlap is found
 - **WHEN** Capture finds no overlapping active packet, roadmap item or change

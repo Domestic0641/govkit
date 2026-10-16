@@ -49,6 +49,12 @@ Settled edits to `.openspec-kit/standards/improvement-proposals.md`:
      Unclear overlap stops for an owner decision with the record above and no
      write. An overlap with an active roadmap item or change is reported for
      Roadmap Develop or that change, not captured as a competitor.
+     When the observation clearly overlaps more than one owner and those
+     routes conflict, name each part and its owner, recommend one route
+     (split, consolidate, or one owner) with reasons and the main
+     alternative, and stop for the owner or Roadmap Develop; write nothing.
+     An unclear-overlap stop, and the roadmap-fit stop below, include a
+     recommended route when the evidence supports one.
   6. The existing bounded portfolio-request and roadmap-fit paragraphs stay.
 - **New `## Reconcile an enhanced or partly used packet`**, placed after
   `## Inspect relevant proposals and roadmaps`. One procedure for both cases:
@@ -99,8 +105,8 @@ Settled edits to `.openspec-kit/standards/improvement-proposals.md`:
 - **`osgk-improvement-capture` §4** (`Check related proposals and roadmap
   fit`): replace "Recommend enhancing a duplicate or materially reinforced
   packet instead of creating a competitor" with: on overlap, propose a fully
-  reconciling enhancement under the standard; on unclear overlap, stop for the
-  owner. §7 confirmation already states "creates or enhances"; add that an
+  reconciling enhancement under the standard; on unclear or split-ownership
+  overlap, stop for the owner with the standard's recommended route. §7 confirmation already states "creates or enhances"; add that an
   enhancement preview summarizes what is corrected or removed. §8 fidelity
   checks the reconciliation result.
 - **`osgk-roadmap-develop` step 4**: replace "Inspect and compare only linked
@@ -136,7 +142,7 @@ proposal does. Roadmap Develop: the roadmap's `review.md`. No new file.
   proposals and roadmap fit` asking for the compared candidates.
 - `.openspec-kit/docs/improvement-proposals.md` `## What the agent does
   before writing` and `## What can happen later`: owner-level explanation of
-  overlap → reconcile, unclear → asked, full use → archived, partial use →
+  overlap → reconcile, unclear or split → asked with a recommendation, full use → archived, partial use →
   remainder; remove "A roadmap-linked adoption stays with Roadmap Develop".
   Link to the standard; do not restate the procedure.
 
@@ -254,3 +260,27 @@ The four existing delta files already require confirmed-plan packet effects
 and partial remainders; no accepted behavior or requirement is added by this
 correction. Their operations and scenarios remain unchanged. `skip_specs`
 remains absent because the overall change modifies accepted behavior.
+
+## 7. Recommend a route for split-ownership overlap
+
+This correction realizes the owner-approved split-ownership finding
+(`findings.md`). Decision 1 step 5 and its roadmap-fit stop now require a
+recommended route; Decisions 2 and 4 update the Capture consumer and owner
+guide accordingly. Affected targets:
+
+- `.openspec-kit/standards/improvement-proposals.md`,
+  `## Inspect relevant proposals and roadmaps`: add the split-ownership step
+  between steps 5 and 6; make step 6 and the roadmap-fit stop carry a
+  recommendation when supportable.
+- `.agents/skills/osgk-improvement-capture/SKILL.md` §4: the stop names
+  unclear or split-ownership overlap and links the standard; it does not
+  restate the routes.
+- `.openspec-kit/docs/improvement-proposals.md`, `## What the agent does
+  before writing`: one owner-level sentence on split ownership.
+
+Preserved: single-packet overlap still enhances; roadmap or change overlap is
+reported, not captured; agent judgment, no classifier; no write before
+approval; Capture makes no roadmap, change or other-packet effect. The
+`improvement-reporting` delta gains one scenario under the existing MODIFIED
+capture-inspection requirement; `skip_specs` stays absent. Proof: Manual
+Check 1 case 6, Automated Evidence 1 repeated, then the live case 5 rerun.

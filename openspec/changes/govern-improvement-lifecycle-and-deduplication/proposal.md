@@ -35,6 +35,15 @@ required cleanup.
   corrected or removed. Appending a section does not count. Unclear overlap
   stops for an owner decision. Capture records which candidates it compared
   and why it concluded what it did.
+- **Split ownership gets a recommended route.** When an observation clearly
+  overlaps more than one owner (an active packet, roadmap item or change)
+  whose routes conflict, Capture names each part and its owner and
+  recommends one route with reasons and the main alternative: split the
+  observation between the owners, consolidate it (for example, Roadmap
+  Develop folds the packet into the roadmap), or route it to one owner. The
+  choice is strategic, so Capture stops for the owner or Roadmap Develop and
+  writes nothing. Unclear-overlap stops also recommend a route when the
+  evidence supports one.
 - **No classifier or checker.** Overlap is agent judgment recorded so that it
   can be checked; the existing rule against a similarity classifier stays.
 
@@ -163,7 +172,7 @@ packet classes and metadata, shared-owner links, disposition archives intact
 and linked) and `git diff --check`. These confirm structure and links only;
 they do not prove agent behavior.
 
-### Manual Check 1: Instruction walkthrough covers the five cases
+### Manual Check 1: Instruction walkthrough covers the six cases
 
 Record in `evidence.md` a walkthrough that follows the delivered standard and
 skills, starting at each workflow's entry, for:
@@ -178,7 +187,11 @@ skills, starting at each workflow's entry, for:
 4. a capture overlaps an existing packet → no new packet; the existing
    packet is fully rewritten and reconciled, not appended to;
 5. a capture's overlap is unclear → stop for owner decision with the
-   comparison recorded.
+   comparison recorded;
+6. a capture clearly overlaps more than one owner with conflicting routes →
+   each part and owner named, one recommended route (split, consolidate or
+   one owner) with reasons, and a stop for the owner or Roadmap Develop with
+   no write.
 
 Each case cites the exact instruction lines that produce the result, and
 confirms that no consumer duplicates the shared procedure.
@@ -186,7 +199,7 @@ confirms that no consumer duplicates the shared procedure.
 ### Human Acceptance 1: Owner accepts the walkthrough
 
 Before completion, the owner reviews Manual Check 1 and decides whether the
-delivered instructions produce the five results. Observing the next real
+delivered instructions produce the six results. Observing the next real
 capture and planning run is a workflow follow-up after completion, not this
 acceptance.
 
@@ -225,3 +238,16 @@ planning base before integration. Existing integration guards must admit only
 the confirmed, enumerated packet effects; inspection, rather than a new code
 mechanism, verifies that boundary. Automated Evidence 1 is repeated after
 correction; Human Acceptance 1 stays pending until stable Change Review.
+
+## Approved split-ownership correction
+
+The owner-approved live Capture test case 5 (rerun at `ad0beb54`) showed
+that an observation clearly overlapping both an active packet and a roadmap
+item stopped only through a broad reading of "relationship uncertain", with
+no recommended route. The owner approved the correction ("Approve that.
+Please make that change and then rerun the test."): Capture recommends the
+routing and stops for the strategic decision (case 6 above). After delivery
+and Change Review, live case 5 is rerun against the same observation; it
+passes when Capture names both parts and owners, recommends one route with
+reasons and stops without writing. Human Acceptance 1 stays pending. No
+roadmap, packet or publication effect is included.
