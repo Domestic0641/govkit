@@ -69,14 +69,18 @@ duplicate session, and never change what the owner approved.
    the live inventory. Titles are helper-built, never from handoff text, and
    capped at 200 characters or the observed Paseo limit if lower.
 5. **Recovery.**
-   - **Confirmed rejection (no session created):** correct only the launch
-     expression and retry once (title only). Stop if the same failure
-     repeats. One retry with a shortened title, guarding against a future limit
-     change; any other class needs a Change Update first.
+   - **Proven rejection before creation:** retry at most once, shortening only
+     the title, after the source-proven validation signature in design D4
+     matches the submitted title and reconciliation finds no session. A word
+     such as `title` or an empty list is not proof. Unknown signatures and
+     title-bearing timeouts/transport errors stop without retry. Any other
+     correction class needs a Change Update first.
    - **Never:** a different model, reasoning level, workspace, task or approval.
    - **Unavailable or ambiguous model:** stop; never a recovery fallback.
    - **Uncertain outcome:** reconcile against the session list first. One
-     match is adopted; several or none stop as `ambiguous` with no retry.
+     match is inspected before adoption; archived, unverifiable, mismatched
+     or several candidates stop without retry. No match after an uncertain
+     result stops as `ambiguous`.
    - **Attempt record:** the result reports request, errors, corrections and
      resulting session.
 6. **Post-launch check.** Both helpers confirm the observed provider, model,
@@ -193,13 +197,25 @@ since capture narrowed or changed it:
 - Plan Review round 4, owner: "Number one, I agree, number two let's defer
   never ask. All right, please launch roadmap and also make these
   corrections." Read as accepting decisions 1–3 and the listed fixes.
+- Round 6, owner: “Approve and proceed with a final bounded in context review.”
+  This confirms exact IDs only, no tier alternatives, no `--choice-index` or
+  separate `--confirm`, at most one source-proven safe title retry, and the
+  consolidated correction → bounded in-context Plan Review sequence recorded
+  in `plan-review.md`. It does not authorize implementation.
 - Planning grants no implementation authority.
 
 ## Plan baselines
 
-- **Smallest complete version:** a 200-character title cap plus retry after a
-  confirmed rejection.
-- **Retained beyond it, each at explicit owner request:** profiles with
+- **Title-failure baseline:** a 200-character title cap and a safe stop on
+  start failure. This alone is not the complete confirmed outcome: owner
+  settings, reviewer selection and recovery adoption are also retained.
+- **Smallest complete delivery of that outcome:** the existing two profile
+  files and fixed merge, one approval table, and one shared launch path.
+  Recovery lists candidates, inspects only a unique match, and permits at
+  most one title retry after source-proven rejection before creation. A
+  blanket stop would omit the approved recovery outcomes; broad error-text
+  matching could duplicate sessions and is rejected.
+- **Why these parts remain, each at explicit owner request:** profiles with
   approval-gated escalation (removes the repeated question); the reviewer
   role; the Kit default with project overlay (one config for every project);
   uncertain-outcome reconciliation (adopts a session a failed-looking start
@@ -211,11 +227,11 @@ since capture narrowed or changed it:
 ## Evidence and Acceptance Plan
 
 - Automated Evidence 1: Model-role loading merges the Kit default and the overlay per role, per tier and for `launch-approval`, resolves role references without cycles, and reports a missing or malformed file as no usable role.
-- Automated Evidence 2: Each `launch-approval` value behaves as specified for lifecycle and review launches: `always-ask` refuses without `launch-statement-yes` even when request words exist, `ask-on-escalation` launches the default tier and refuses escalation without approval, `always-external` starts nothing unless an explicit local choice exists, unknown values (including `never-ask`) mean `always-ask`; an owner-named pair counts as approval.
+- Automated Evidence 2: Each `launch-approval` value behaves as specified for lifecycle and review launches: `always-ask` refuses a default-tier role launch without `launch-statement-yes` even when request words exist, accepts recorded escalation approval alone for a higher tier, and refuses escalation without that approval, `ask-on-escalation` launches the default tier and refuses escalation without approval, `always-external` starts nothing unless an explicit local choice exists, unknown values (including `never-ask`) mean `always-ask`; an owner-named pair counts as approval.
 - Automated Evidence 3: Pre-launch validation refuses an unknown provider, model or reasoning level against a stubbed inventory before any `paseo run`, accepts exact inventory IDs only, and lists the valid IDs; the read-only `profile` operation starts nothing.
 - Automated Evidence 4: Session titles are built from entry and change, never from `--handoff`, and never exceed the lower of 200 characters and the observed limit.
-- Automated Evidence 5: A title rejection is retried once with a shortened title, any other confirmed rejection or repeat stops, and no correction changes model, reasoning, workspace, task or approval.
-- Automated Evidence 6: An uncertain start is reconciled against the session list; one match is adopted, and none or several stop as `ambiguous` with no further start.
+- Automated Evidence 5: The source-proven pre-creation title-validation signature and submitted-title check in design D4 permit at most one shortened-title retry after reconciliation finds no session; title-bearing timeout/transport, unknown or malformed errors, delayed creation and repeated failure never cause another start. Focused fixtures exercise the classifier and conditional retry; no correction changes model, reasoning, provider, workspace, task, packet or approval.
+- Automated Evidence 6: An uncertain start is reconciled by marker and canonical workspace, then a unique candidate is inspected before adoption. A list without a model field remains usable; only verified non-archived matching provider/model/thinking/cwd permits adoption. Missing fields, inspect failure, archived state, mismatch, several candidates or no match stop without another start or packet send.
 - Automated Evidence 7: Both helpers refuse after launch when the observed provider, model, reasoning or workspace differs from the approved request, and report the attempt record.
 - Automated Evidence 8: The existing session-handoff, governed-workspace and full repository test suites pass, and strict OpenSpec validation passes.
 - Automated Evidence 9: One real Linux `osgk-plan-review` launch on this host, selected from the planner default tier with `launch-statement-yes`, no `--model` and the evidence script's test-only packet-withholding option, reports `launched` with a matching observed identity and sends no packet; the session is stopped and archived, and then repository and session-list checks show no other change.

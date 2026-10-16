@@ -40,7 +40,7 @@ The Kit default and the project overlay `.osgk/model-roles.yaml` MAY each carry 
 - **THEN** the setting is `always-ask` for every lifecycle and review launch
 
 ### Requirement: The agent states the launch before it starts
-Before every profile-selected launch the source session SHALL state the route, role, tier, model, reasoning level, workflow and reason. Under `always-ask` it SHALL wait for the owner's yes, including for a request naming no pair and the Initiate continuation; the helper SHALL refuse a profile-selected launch without `--approval-source launch-statement-yes` (`launch-confirmation-required`), even with request words. Under `ask-on-escalation` a default-tier launch SHALL proceed after the statement.
+Before a profile launch the source SHALL state route, role, tier, pair, workflow and reason. Under `always-ask` a default-tier launch SHALL need the owner's yes via `launch-statement-yes`; request words alone SHALL mean `launch-confirmation-required`. Higher-tier escalation approval SHALL also confirm that launch. Under `ask-on-escalation` the default tier SHALL proceed after the statement.
 
 #### Scenario: Always-ask waits for yes
 - **WHEN** the setting is `always-ask` and the workflow has a usable default-tier pair
@@ -49,6 +49,10 @@ Before every profile-selected launch the source session SHALL state the route, r
 #### Scenario: Initiate continuation under always-ask
 - **WHEN** the owner approves the planning meaning without naming a pair and the setting is `always-ask`
 - **THEN** the agent states the planner pair and launches the continuation only after the owner's yes
+
+#### Scenario: Escalation approval also confirms the launch
+- **WHEN** the setting is `always-ask` and the owner approves the stated higher-tier launch through recorded escalation approval alone
+- **THEN** the helper permits that launch without a separate `launch-statement-yes`, and still refuses a higher-tier launch without escalation approval
 
 #### Scenario: Ask-on-escalation launches the default tier
 - **WHEN** the setting is `ask-on-escalation` and the default tier is selected
@@ -108,11 +112,15 @@ The session title SHALL be built by the helper from the entry or review kind, th
 - **THEN** the session title is built from entry and change, is at most 200 characters, and the handoff text appears only in the packet
 
 ### Requirement: Confirmed launch rejections are corrected within a fixed limit
-A start failure the CLI reports as an argument or validation rejection, with no session found by reconciliation, SHALL be a confirmed rejection; one whose error text names the title SHALL be a title rejection. The helper MAY retry once with a shortened title after a title rejection, and SHALL stop on any other confirmed rejection or a repeated failure.
+A title rejection SHALL require a source-proven CLI validation signature establishing rejection before creation and a submitted title exceeding its verified limit. Error text mentioning title or an empty session list SHALL NOT suffice. After reconciliation finds no match, the helper MAY shorten the title and retry once; other or repeated failures SHALL stop. Unproved signatures SHALL be uncertain, never retryable.
 
 #### Scenario: Rejected title is shortened and retried
-- **WHEN** a start is rejected for its title and reconciliation finds no session
+- **WHEN** a source-proven pre-creation title validation rejection matches the submitted title and reconciliation finds no session
 - **THEN** the helper retries once with a shorter title and records the original request, the error and the correction
+
+#### Scenario: Title-bearing uncertainty is not rejection proof
+- **WHEN** a timeout, transport error, unparseable output or unproved error mentions the title and no matching session is immediately listed
+- **THEN** the helper stops as `ambiguous`, reports the marker and starts nothing further, even if the session appears later
 
 #### Scenario: Same failure repeats
 - **WHEN** a corrected retry fails with the same classified failure
@@ -126,11 +134,19 @@ Allowed corrections SHALL be limited to shortening the title, which guards again
 - **THEN** no other model is tried and the source session follows the profile's approval rules
 
 ### Requirement: Uncertain launch outcomes are reconciled before any retry
-Each start attempt's title SHALL carry a short unique launch marker. After any start failure, timeout or unparseable result, the helper SHALL check the workspace's sessions, including archived ones, for that marker first. One non-archived match with the requested provider, model and thinking SHALL be adopted; archived, mismatched or several matches SHALL stop; none after a failure that is not a confirmed rejection SHALL stop as `ambiguous` with the marker reported and no retry.
+After start failure, timeout or unparseable output, the helper SHALL list sessions, including archived ones, matching the title's unique marker and canonical workspace. It SHALL inspect the unique candidate before adoption, requiring explicit non-archived state and exact provider/model/thinking/cwd. Missing fields, inspect failure or mismatch SHALL stop without retry or send; several matches SHALL stop. No match without proven rejection SHALL mean `ambiguous`, no retry.
 
 #### Scenario: Timed-out start created a session
 - **WHEN** a start times out and the session list shows one session with the attempt's marker
-- **THEN** that session is adopted, no second session is started, and the result records the adoption
+- **THEN** the helper inspects it and adopts it only when non-archived state and provider/model/thinking/cwd are verified; no second session is started and the result records the adoption
+
+#### Scenario: Listing omits model
+- **WHEN** the list gives one marker/workspace candidate without a model field
+- **THEN** the helper obtains the model from inspection before deciding adoption, not from an assumed listing field
+
+#### Scenario: Candidate cannot be verified
+- **WHEN** inspection fails, omits a required field, reports an archived candidate or differs from the request
+- **THEN** the helper stops as `launch-outcome-unknown` without adoption, retry or packet send
 
 #### Scenario: Uncertain start with no match
 - **WHEN** a start times out and reconciliation finds no session with the attempt's marker
@@ -224,5 +240,5 @@ The helper's Paseo implementation SHALL expose only start, composing the other o
 ## REMOVED Requirements
 
 ### Requirement: OSGK never chooses the model or reasoning level
-**Reason**: Replaced by owner-configured model roles and the `launch-approval` setting. The Kit default ships `always-ask`, so every profile-selected launch still waits for the owner's yes unless a project overlay chooses otherwise. The owner can always name a pair.
+**Reason**: Replaced by owner-configured model roles and the `launch-approval` setting. The Kit default ships `always-ask`, so every default-tier profile launch waits for the owner's yes unless an overlay chooses otherwise; recorded higher-tier escalation approval also confirms that launch. The owner can always name a pair.
 **Migration**: Work launches, unmapped workflows and an unusable profile keep the owner question under "Work launches and unmapped workflows need an owner-named pair". See "Launch models come from layered owner-configured role profiles", "An unusable profile keeps the owner question" and "Escalation above the default tier needs owner approval".

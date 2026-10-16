@@ -193,19 +193,45 @@ and `startReview`:
 3. **Start:** `paseo run --background --json --workspace <id> --title <title>
    --provider <p> --model <m> --thinking <t> <HOLD>`.
 4. **On any start exception or unparseable output → reconcile:** list agents
-   including archived (flag from Task 1.2), match canonical `cwd` and the
-   marker in the field Task 1.2 shows carries the title. One non-archived
-   match whose provider, model and thinking also equal the request → adopt;
-   an archived or otherwise mismatched match → `launch-outcome-unknown`;
-   several → `launch-duplicate-observed`; list failure →
-   `launch-outcome-unknown`; none → classify.
-5. **Classify** from the CLI error text:
-   - confirmed rejection whose text mentions the title (case-insensitive
-     `title`, plus any exact text Task 1.2 records) → one retry with
-     `<change>` truncated to 40 (guard against a future limit change);
-   - model or thinking rejection → stop `model-unavailable`, no other model;
-   - anything else, including timeout → stop `ambiguous` with the marker; no
-     retry. Any further correction class needs a Change Update.
+   including archived (flag from Task 1.2); match canonical `cwd` and the
+   marker in the verified title field. Several candidates →
+   `launch-duplicate-observed`; list failure → `launch-outcome-unknown`;
+   none → classify. For exactly one candidate, `paseo inspect <id> --json`
+   must establish explicit `Archived: false` and exact `Provider`, `Model`,
+   `Thinking`, canonical `Cwd`. Only then adopt this attempt's session.
+   Missing/unparseable fields, inspect failure, archived state or mismatch →
+   `launch-outcome-unknown`, no retry or packet. Do not assume a listing model
+   field. Step 7 uses this same identity predicate, also for successful starts.
+5. **Classify only proved pre-creation rejection.** Use the source-qualified
+   signature below, not a case-insensitive `title` search. A timeout,
+   transport error, unparseable output, malformed/unknown signature, or an
+   empty list without that proof → `ambiguous` with the marker and no retry.
+   An unavailable model/thinking stops without substitution. No other
+   correction class ships without Change Update.
+   - After no candidate is found, require the JSON error envelope's code
+     `AGENT_CREATE_FAILED` and message prefix `Failed to create agent: `.
+     Parse the remaining message as a JSON array containing exactly one issue:
+     `origin: "string"`, `code: "too_big"`, `maximum: 200`, `inclusive: true`,
+     `path: ["config", "title"]`, and
+     `message: "Too big: expected string to have <=200 characters"`.
+     Object key order and JSON whitespace do not matter; no extra issues or
+     unknown issue/envelope fields are accepted (optional `details` may be
+     absent). The recorded submitted title's trimmed JS string length must
+     exceed 200. Require a normal nonzero CLI exit, not a process timeout,
+     signal, transport failure or missing output.
+   - This signature is qualified only for the installed 0.11.2 CLI/client/
+     protocol source described below. A changed source/limit or error shape
+     fails closed; Task 1.2 reports it for Stage 2, not reinterpretation in
+     Execute. Unknown host evidence cannot enable a retry.
+   - Only this signature establishes that title validation prevented the
+     creation request from being sent. Shorten only the change component to
+     at most 40 characters and keep the marker; require the result to be
+     strictly shorter, within the verified cap, and otherwise unchanged.
+     If it cannot fit, stop. Retry at most once.
+   - The current builder already caps titles at 200, so this rejection is
+     unreachable on a conforming current start. Use a synthetic over-limit
+     request fixture to check the classifier/conditional recovery branch;
+     do not provoke a real rejection or claim a live successful retry.
 6. **Limit:** at most two start attempts (the original and one title retry).
 7. **Observed identity:** `paseo inspect` cwd, `Provider`, `Model`,
    `Thinking` must equal the validated request; else `observed-pair-mismatch`
@@ -216,6 +242,42 @@ and `startReview`:
 
 No correction changes provider, model, thinking, workspace, packet, entry or
 approval. Packet send is never retried.
+
+#### Source qualification for the title-rejection signature
+
+Read-only inspection on 2026-10-16 of installed `@getpaseo/cli`, client and
+protocol 0.11.2 established the following relative to the CLI package root:
+
+- `node_modules/@getpaseo/protocol/dist/agent-title-limits.js` sets
+  `MAX_EXPLICIT_AGENT_TITLE_CHARS = 200`; `dist/messages.js` in that same
+  protocol package applies it to trimmed `config.title` for both request types.
+- `node_modules/@getpaseo/client/dist/daemon-client.js` ›
+  `sendCorrelatedSessionRequest` parses `SessionInboundMessageSchema` before
+  `sendCorrelatedRequest`; `createLegacyAgent` likewise parses before
+  `sendRequest`. `creation/index.js` routes modern and legacy creation to
+  these respective paths. Thus a title rejected by that local parse is
+  never submitted for creation.
+- `dist/commands/agent/run.js` › `runRunCommand` wraps the resulting error
+  without a `code` as `AGENT_CREATE_FAILED` with prefix
+  `Failed to create agent: `. `dist/output/render.js` preserves that code and
+  message in the JSON error envelope.
+- A pure local invocation of `SessionInboundMessageSchema.parse` with a
+  201-character title produced exactly the single issue in step 5 for both
+  `agent.create.request` and `create_agent_request`; the error had no `code`.
+  This made no daemon connection, CLI run or session. The outer envelope is
+  source-derived, not an observed failed `paseo run`.
+- Source SHA-256: run command
+  `5c5bf03f8e3348fe5087c6d0c7802413819c5376012b857a58d2c73d13cccd3f`;
+  client daemon-client
+  `d6a512d871b8ba3f8f8334404bd4eedf75ccb6de4cef5bd84d96fcb9b3b144fd`;
+  protocol messages
+  `6052ab239118618f71235728af0c1d66524a68ade36133bab7f6e9480ca3b2cf`;
+  title constant
+  `0dbfbc541eb452fa117a1cf70c66d2011b35f92cc232763fea5ee6b5d7e0fed8`.
+
+Task 1.2 must reconfirm the relevant source and cap before implementation;
+a mismatch returns to Review. Source proof justifies only this bounded
+classifier, not arbitrary remote validation errors or proof of a live retry.
 
 ### D5. Rules and documentation
 
