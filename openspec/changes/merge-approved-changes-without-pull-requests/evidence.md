@@ -709,3 +709,55 @@ Fresh pi inventory lists claude-bridge/claude-opus-5-5 with low supported.
 Only review records are changed here. No further implementation, proof, acceptance
 or model runtime identity is claimed. Checkpoint before the one helper-managed
 lifecycle handoff; the receiver independently qualifies admission and scope.
+
+## Task 8.2 — startup-checkout protection (Review Finding 10, owner-approved cycle)
+
+Authority: the owner approved one additional bounded Finding 10 correction and review cycle
+(findings.md, "Owner-approved additional cycle"). Executor: fresh Pi session,
+claude-opus-5-5 low, base 13c11237.
+
+Correction (`.openspec-kit/lib/branch-cleanup.mjs`): `cleanupBranches` now
+observes the actual process startup checkout with `git rev-parse
+--show-toplevel` from `process.cwd()` (locale pinned to C), canonicalizes it and
+binds its Git common directory. When that common directory matches the
+repository being cleaned, the checkout joins the selected target, primary and
+caller-supplied `protectedPaths`, and every `qualify` recheck uses that
+combined list. `--target` therefore no longer redefines or erases the startup
+checkout, and integrate's neutral cleanup inherits the same protection in-process.
+When startup is outside any repository, nothing is protected and nothing is
+granted (`startupCheckout: null`). Any other qualification failure stops the
+whole command before removal. The result reports `startupCheckout`. There is no
+new option, ref, registry or provider operation.
+
+Automated Evidence 1/2 (Finding 10 regressions):
+- `tests/branch-cleanup.test.mjs`: the real `./osgk branch-cleanup` runs with cwd
+  inside released worktree A and `--target` B (local-only, exact release).
+  Exit 0, A retained ("current primary"), no worktree removal; A's HEAD,
+  `ls-files -s` index, clean status, branch ref and the full worktree list are
+  unchanged. The same release run from a non-repository cwd removes A, which
+  shows that outside-repository startup grants no extra protection.
+- `tests/default-branch-integration.test.mjs`: the real `./osgk integrate` runs
+  with cwd in released source worktree A and `--target` caller B. Integration
+  succeeds and cleanup retains A ("current primary"). A's HEAD, ref, staged
+  file, dirty working file, raw index bytes, porcelain status and the worktree
+  list are unchanged.
+- Red check: when the startup term is temporarily removed from `protectedPaths`,
+  each new case fails (cleanup 2/3, integration 3/4). The source was restored
+  and verified.
+
+Affected checks: branch-cleanup 3/3; default-branch-integration 4/4;
+osgk-updater 31/31; `./osgk-test` 75/75; strict `openspec validate` valid;
+`git diff --check` clean. `./osgk-test --integration`: the first run had 159
+pass, 1 fail and 2 skips. The failure was `agent-action-runtime` (missing
+worktree-local `@earendil-works/pi-coding-agent`), the environmental gap
+recorded earlier. The rerun used the same recorded remedy, a temporary symlink
+to the primary checkout's existing `node_modules` that was removed afterwards,
+and gave 262 pass, 0 fail and 2 explicit platform skips. Runtime/distribution
+evidence is unchanged and reused.
+
+Limitations: Linux only; no Windows, live, provider or publication action.
+The two deliberate red runs may have left test-owned
+`/tmp/osgk-*-test-*` fixtures. They can't be separated reliably from residue
+that other sessions left in shared `/tmp`, so none were deleted. Startup
+identity is the process cwd at the time `cleanupBranches` runs; the commands do
+not `chdir`. Human Acceptance 1 and independent review remain pending.

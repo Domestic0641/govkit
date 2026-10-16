@@ -33,7 +33,7 @@ const endpoint=process.argv.at(-1);let value;
 if(endpoint.includes('/rules/branches/'))value=[[]];else if(endpoint.includes('/branches/'))value={name:decodeURIComponent(endpoint.split('/branches/')[1]),protected:false};else if(endpoint.includes('/pulls?'))value=[];else value={full_name:'example/fixture',allow_merge_commit:true,delete_branch_on_merge:false};console.log(JSON.stringify(value));
 `);chmodSync(join(tools,'gh'),0o700);
   const env={...process.env,PASEO_CLI:paseo,PATH:tools+':'+process.env.PATH};
-  const invoke=(args,selectedEnv=env)=>{const r=spawnSync(resolve('osgk'),['branch-cleanup','--target',neutral,'--json',...args],{encoding:'utf8',env:selectedEnv});return {code:r.status,...JSON.parse(r.stdout).result};};
+  const invoke=(args,selectedEnv=env,cwd)=>{const r=spawnSync(resolve('osgk'),['branch-cleanup','--target',neutral,'--json',...args],{encoding:'utf8',env:selectedEnv,cwd});return {code:r.status,...JSON.parse(r.stdout).result};};
   const originalBase=T;run(root,['checkout','-b','manual-topic']);writeFileSync(join(root,'manual-packet'),'real topic content');run(root,['add','manual-packet']);run(root,['commit','-m','manual topic']);const manualTip=run(root,['rev-parse','HEAD']);run(root,['checkout','main']);run(root,['merge','--no-ff','--no-edit',manualTip]);T=run(root,['rev-parse','HEAD']);assert.equal(run(root,['show','-s','--format=%P',T]),originalBase+' '+manualTip);run(root,['push','origin','main']);
   const candidates=[];
   for(const [i,branch] of ['improvement/a','roadmap/a','change/a','osgk/upgrade-a','osgk/install-a'].entries()){
@@ -124,6 +124,17 @@ const {spawnSync}=require('node:child_process');const a=process.argv.slice(2);if
   const creatorEntry={...nativeEntry,branch:creatorBranch,worktreePath:realpathSync(creatorPath),sourceKind:'same-operation',creationIdentity:'current-fixture-created-native-worktree',endOfUse:true,nativeOwnership:{kind:'creator-native',provenance:'current creator native origin and end of use'}};
   writeFileSync(file,JSON.stringify({...nativeRelease,candidates:[creatorEntry]}));const creatorArgs=['--branch',creatorBranch,'--local-only','--integration-tip',M,'--default-branch','main',...releaseArgs];
   const missingEnd={...creatorEntry,endOfUse:false};writeFileSync(file,JSON.stringify({...nativeRelease,candidates:[missingEnd]}));assert.equal(invoke(creatorArgs,nativeEnv).candidates[0].local,'retained');writeFileSync(file,JSON.stringify({...nativeRelease,candidates:[creatorEntry]}));assert.equal(invoke(creatorArgs,nativeEnv).candidates[0].local,'removed');assert.equal(existsSync(creatorPath),false);
+  // --target never erases the real startup checkout: launched from released A
+  // with --target B, A's registration, ref, HEAD, index and files stay intact.
+  const startupPath=join(dir,'startup'),startupBranch='improvement/startup';run(root,['worktree','add','-b',startupBranch,startupPath,M]);
+  writeFileSync(file,JSON.stringify({...nativeRelease,candidates:[{...nativeEntry,branch:startupBranch,worktreePath:realpathSync(startupPath),expectedLocalTip:M}]}));
+  const startupArgs=['--branch',startupBranch,'--local-only','--integration-tip',M,'--default-branch','main',...releaseArgs];
+  const before=[run(startupPath,['rev-parse','HEAD']),run(startupPath,['ls-files','-s']),run(root,['worktree','list','--porcelain'])];
+  const retained=invoke(startupArgs,nativeEnv,join(startupPath,'.'));assert.equal(retained.code,0,JSON.stringify(retained));assert.equal(retained.startupCheckout,realpathSync(startupPath));
+  assert.match(retained.candidates[0].reason,/current primary/u);assert.equal(retained.candidates[0].local,'retained');assert.equal(retained.candidates[0].worktreeRemoved,undefined);
+  assert.deepEqual([run(startupPath,['rev-parse','HEAD']),run(startupPath,['ls-files','-s']),run(root,['worktree','list','--porcelain'])],before);assert.equal(run(root,['rev-parse',startupBranch]),M);assert.equal(run(startupPath,['status','--porcelain']),'');
+  // Outside-repository startup grants nothing and protects nothing extra.
+  const outside=invoke(startupArgs,nativeEnv,dir);assert.equal(outside.startupCheckout,null);assert.equal(outside.candidates[0].local,'removed');assert.equal(existsSync(startupPath),false);
   rmSync(dir,{recursive:true});
 
 });

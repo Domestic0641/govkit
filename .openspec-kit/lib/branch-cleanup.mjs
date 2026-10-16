@@ -70,7 +70,17 @@ function readRelease(options,repository,common){
   if(!options.operationId||input.operationId!==options.operationId)return null;
   return input;
 }
-function qualify({root,common,primary,branch,defaultBranch,target,release,membership,trees,localTip,remoteOid,options}){
+function startupCheckout(cwd){
+  const top=spawnSync('git',['--no-optional-locks','-C',cwd,'rev-parse','--show-toplevel'],{encoding:'utf8',env:{...process.env,LC_ALL:'C',LANGUAGE:''}});
+  if(top.error||top.status!==0){
+    // Outside any repository there is nothing to protect and nothing granted.
+    if(/not a git repository/u.test(top.stderr??''))return null;
+    throw Error('startup checkout qualification unavailable');
+  }
+  const root=realpathSync(top.stdout.trim());
+  return {root,common:realpathSync(resolve(root,out(root,['rev-parse','--git-common-dir'])))};
+}
+function qualify({root,common,primary,protectedPaths,branch,defaultBranch,target,release,membership,trees,localTip,remoteOid,options}){
   const held=trees.filter(t=>t.branch===branch);
   const candidate={branch,localTip,remoteTip:remoteOid,worktreePaths:held.map(t=>t.path),local:localTip?'retained':'absent',remote:remoteOid?'retained':'absent',reason:null,verification:'not-attempted'};
   const retain=reason=>({...candidate,reason});
@@ -85,7 +95,7 @@ function qualify({root,common,primary,branch,defaultBranch,target,release,member
   if(tree&&(tree.locked||tree.prunable||!existsSync(tree.path)))return retain('locked missing or prunable worktree');
   if(tree){
     const canonical=realpathSync(tree.path);
-    if(canonical!==resolve(tree.path)||canonical===root||canonical===primary||(options.protectedPaths??[]).includes(canonical))return retain('current primary or ambiguous worktree');
+    if(canonical!==resolve(tree.path)||canonical===root||canonical===primary||protectedPaths.includes(canonical))return retain('current primary or ambiguous worktree');
     if(trees.some(other=>other!==tree&&(canonical.startsWith(resolve(other.path)+sep)||resolve(other.path).startsWith(canonical+sep))))return retain('nested or foreign worktree');
     if(membership.paths.includes(canonical))return retain('Paseo-held worktree');
     const gitDir=out(tree.path,['rev-parse','--absolute-git-dir']);
@@ -108,6 +118,11 @@ export async function cleanupBranches(options){
     const root=realpathSync(out(options.target,['rev-parse','--show-toplevel']));
     const common=realpathSync(resolve(root,out(root,['rev-parse','--git-common-dir'])));
     const initialTrees=worktrees(root),primary=realpathSync(initialTrees[0]?.path);
+    // --target selects the repository; it never redefines the real startup
+    // checkout, which stays protected whenever it shares this repository.
+    const startup=startupCheckout(process.cwd());
+    const protectedPaths=[...(options.protectedPaths??[]),...(startup&&startup.common===common?[startup.root]:[])];
+    result.startupCheckout=startup?.root??null;
     let topology,target,defaultBranch;
     if(options.localOnly){
       defaultBranch=options.defaultBranch;
@@ -122,7 +137,7 @@ export async function cleanupBranches(options){
     const locals=localRefs(),remotes=remoteRefs();
     const branches=options.branch?[options.branch]:[...new Set([...locals.keys(),...remotes.keys()])].filter(b=>b!==defaultBranch&&eligibleBranch(b)).sort();
     for(const branch of branches){
-      const assess=()=>qualify({root,common,primary,branch,defaultBranch,target,release,membership:paseoMembership(root,worktrees(root),release,branch),trees:worktrees(root),localTip:localRefs().get(branch)??null,remoteOid:remoteRefs().get(branch)??null,options});
+      const assess=()=>qualify({root,common,primary,protectedPaths,branch,defaultBranch,target,release,membership:paseoMembership(root,worktrees(root),release,branch),trees:worktrees(root),localTip:localRefs().get(branch)??null,remoteOid:remoteRefs().get(branch)??null,options});
       let c=assess();result.candidates.push(c);
       if(!c.eligible||options.dryRun)continue;
       if(c.remoteTip&&!options.localOnly){

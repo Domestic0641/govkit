@@ -61,6 +61,7 @@ all unchanged requirements and the original evidence labels.
 ## 8. Exact bounded review follow-up
 
 - [x] 8.1 Finish existing design §2/§5 semantics from findings.md Review Finding 9: select the unique most-descendant qualified default parent (refuse incomparable ancestry), reject approved-default drift before recognition/worktree effects in Install/Upgrade, prove both edges with existing focused fixtures, reconcile evidence and return the one correction checkpoint to originating Change Review. This adds no requirement, effect or proof class beyond tasks 7.1/7.3.
+- [x] 8.2 Finish design §§1–3 current-checkout protection from findings.md Review Finding 10 (owner-approved additional cycle): independently observe, canonicalize and common-directory-bind the actual process startup checkout and protect it alongside the selected target, original caller and primary through every cleanup recheck; missing or contradictory qualification stops removal and outside-repository startup grants nothing. Prove cleanup and integrate's neutral cleanup launched from A with --target B retain A's registration/path/ref, HEAD, index and files despite release; rerun affected groups and return to originating Change Review. Adds no requirement, effect or proof class beyond tasks 7.1/7.2.
 
 ## Workflow follow-up
 
