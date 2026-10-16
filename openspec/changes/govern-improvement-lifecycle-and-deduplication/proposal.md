@@ -1,0 +1,192 @@
+# Proposal
+
+## Why
+
+Improvement packets pile up. Capture blocks only an exact name match, so
+overlapping packets get created, and an enhancement can just append to an old
+packet that no longer matches the repository. Packets that a roadmap or change
+has used stay active unless the owner makes a separate adoption decision, so
+the active portfolio stops reflecting real candidates. Roadmap item 3 of
+[direct integration and clean branches](../../../roadmaps/direct-integration-and-clean-branches/roadmap.md#3-improvement-lifecycle-and-deduplication)
+asks for this change, now that item 1 has delivered direct integration and
+required cleanup.
+
+## What Changes
+
+- **Planning scans every active packet.** During discovery, Roadmap Develop
+  and Change Initiate scan the titles and summaries of all active improvement
+  packets, read relevant ones in full, and record which packets they used and
+  which they judged unrelated.
+- **Using a packet dispositions it in the same checkpoint.** The plan
+  confirmation covers this step; no separate adoption decision is needed.
+  - **Fully used:** the workflow archives the packet intact with
+    `disposition.md` and links the archive from the plan.
+  - **Partly used:** the packet stays active, and the workflow rewrites it to
+    state what that roadmap or change took on (with a link) and what remains,
+    with the remaining part revalidated against the current repository and
+    stale claims corrected or removed.
+  - **Related but not used, or unrelated:** unchanged.
+  - "Use it but leave it unchanged and active" stops being an option.
+- **Overlap stops new capture and requires a full rewrite.** Capture compares
+  meaning, not just name, against active packets, active roadmap items and
+  active changes. On overlap it never creates a competing packet. It rewrites
+  the existing packet so it is current: the new observation is integrated,
+  and the existing claims are rechecked against the current repository and
+  corrected or removed. Appending a section does not count. Unclear overlap
+  stops for an owner decision. Capture records which candidates it compared
+  and why it concluded what it did.
+- **No classifier or checker.** Overlap is agent judgment recorded so that it
+  can be checked; the existing rule against a similarity classifier stays.
+
+## Capabilities
+
+### New Capabilities
+
+None.
+
+### Modified Capabilities
+
+- `improvement-reporting`: overlap stops capture and requires full
+  reconciliation; packet use during planning leads to archive or a reconciled
+  remainder; planning scans all active packets.
+- `change-initiation`: Initiate scans all active packets and dispositions any
+  packet whose substance it takes into the plan.
+- `roadmap-development`: Roadmap Develop scans all active packets and
+  dispositions any packet whose substance it takes into strategy.
+
+## Impact
+
+- **Kit standard:** `.openspec-kit/standards/improvement-proposals.md`.
+- **Kit skills:** `osgk-improvement-capture`, `osgk-roadmap-develop`,
+  `osgk-change-initiate`.
+- **Owner guide:** `.openspec-kit/docs/improvement-proposals.md`.
+- **Accepted specs:** the three capabilities above.
+- **No code, command or schema changes.** Integration and cleanup stay with
+  item 1's `./osgk integrate` and `./osgk branch-cleanup`.
+- **Roadmap link:** item 3's boundary links the packet's former active path,
+  which this checkpoint archives. Repointing it is a roadmap write, so it is
+  left for a separate Roadmap Develop reconciliation; no roadmap bytes belong
+  to this checkpoint.
+- **Shared files with roadmap item 2** (`isolate-direct-side-work`): this
+  change is delivered first, so item 2 reconciles shared files later.
+
+## Origin and planning authority
+
+Origin: [roadmap item 3](../../../roadmaps/direct-integration-and-clean-branches/roadmap.md#3-improvement-lifecycle-and-deduplication),
+read on `main` at `4aa43e9e` and again at the planning base `ad73c748` (the
+intervening commits only added other improvement packets). Item status is
+informational. Its only dependency, item 1
+(`merge-approved-changes-without-pull-requests`), was archived on 2026-10-16.
+The roadmap says this change's initiation adopts the packet. The owner chose
+to deliver item 3 before item 2; the roadmap allows either order.
+
+Source packet, adopted and archived by this initiation:
+[govern-improvement-lifecycle-and-deduplication](../../../improvements/archive/2026-10-16-govern-improvement-lifecycle-and-deduplication/improvement.md).
+Its recommendations 3 (one isolated operation for every improvement write) and
+4 (delete after merge) were delivered by item 1. This change delivers 1 and 2,
+so the packet is fully used. Its "open intake PR" comparison source no longer
+exists, because item 1 removed pull-request intake.
+
+Active-packet scan at `ad73c748`: none of the other ten active packets
+(`harden-release-command`, `preserve-working-state-after-refused-confirmation`,
+`resume-completion-after-unrehearsed-archive`,
+`untrusted-worktree-correlation-diagnostics`, `add-bounded-cheap-classifier`,
+`configurable-agent-model-profiles`, `cross-platform-line-endings`,
+`documentation-family-authoring-in-planning`,
+`optimize-harness-context-compaction`,
+`windows-paseo-workspaces-and-session-handoffs`) concerns improvement
+lifecycle or deduplication, so none was used and none is changed.
+
+Source sessions: owner planning in Pi session
+`01a14540-bf42-77c7-9ae4-c80ebc35f9df`; authoring in the Paseo destination
+workspace `wks_fff034fe359bea82`. The owner said "yes" to starting this
+change, then gave this direction:
+
+> Change initiate and roadmap develop as part of their discovery and planning
+> process, they should look at all the existing improvement packets for
+> anything relevant, and then if they incorporate Anything from those. If they
+> fully incorporate it, then it should be, those should be archived. And if
+> they incorporate part of it, then they should ensure that the improvement
+> packet is updated to. Indicate what is left over versus what was implemented
+> as part of the roadmap or the change as well. And then, part of when you're
+> making an improvement packet that overlaps or enhances an existing one, the
+> existing one should be updated so that it's kept up to date. […] I don't
+> want to just add on to the existing packet, it should be fully updated and
+> reconciled and integrated.
+
+The revised plan presented for confirmation stated the outcome under **What
+Changes** above, kept the classifier/checker, unused-packet cleanup and the
+existing backlog out of scope, archived this packet as a full use, and listed
+the five-case acceptance walkthrough below. The owner answered "yes. and route
+to opus 5.5 planner", then "low reasoning".
+
+- **Scope:** First complete plan for the outcome above, plus the intact
+  archive of this change's source packet.
+- **Authority:** The owner's confirmation of the revised plan.
+- **Intended mutation surfaces:** this change's `proposal.md`, `design.md`,
+  `tasks.md` and `specs/**/spec.md`; the packet move to
+  `improvements/archive/2026-10-16-govern-improvement-lifecycle-and-deduplication/`
+  with `disposition.md`.
+- **Excluded authority:** execution, acceptance, completion, publication,
+  roadmap mutation, other packets, existing-backlog cleanup, Windows actions.
+- **Authorized sequence:** first-plan authoring → validation → `initiate:`
+  checkpoint → automatic Plan Review Preflight.
+- **Publication policy:** `balanced`, already recorded in root `AGENTS.md`.
+
+## Smallest complete outcome
+
+- **Outcome baseline:** the owner's two rules (overlap integrates rather than
+  competes; use dispositions the packet) in the shared standard, the three
+  consuming skills, the owner guide and the three specs.
+- **Removed:** packet recommendations 3 and 4 (delivered by item 1); the
+  "open intake PR" comparison (route removed); a read-only portfolio checker
+  (rejected by the owner in the packet); any similarity classifier.
+- **Retained complexity:** the partial-use rewrite and the full-reconciliation
+  rewrite are retained because the owner directed them; without them packets
+  drift out of date, which is the reported problem.
+- **Routed out:** cleanup of the existing backlog and of packets used before
+  this change needs its own approval.
+
+## Evidence and Acceptance Plan
+
+### Automated Evidence 1: Plan and repository structure stay valid
+
+Run `openspec validate govern-improvement-lifecycle-and-deduplication
+--strict`, the existing `tests/improvement-organization.test.mjs` (active
+packet classes and metadata, shared-owner links, disposition archives intact
+and linked) and `git diff --check`. These confirm structure and links only;
+they do not prove agent behavior.
+
+### Automated Evidence 2: Instruction walkthrough covers the five cases
+
+Record in `evidence.md` a walkthrough that follows the delivered standard and
+skills, starting at each workflow's entry, for:
+
+1. a plan fully uses a packet → archived intact with `disposition.md` and
+   linked from the plan, in the plan's own checkpoint;
+2. a plan partly uses a packet → the packet stays active and is rewritten
+   to show what was taken on (with link) and what remains, with remaining
+   claims revalidated;
+3. an unrelated or merely related packet → unchanged, and recorded as
+   judged unrelated;
+4. a capture overlaps an existing packet → no new packet; the existing
+   packet is fully rewritten and reconciled, not appended to;
+5. a capture's overlap is unclear → stop for owner decision with the
+   comparison recorded.
+
+Each case cites the exact instruction lines that produce the result, and
+confirms that no consumer duplicates the shared procedure.
+
+### Human Acceptance 1: Real use follows the rules
+
+After acceptance, the owner's next real capture that overlaps an existing
+packet produces a reconciled packet rather than a competitor or an appended
+section, and the next roadmap or change planning that uses a packet archives
+or reconciles it in its own checkpoint.
+
+### Proof Method Gate
+
+Not triggered. The change is instruction-only; the walkthrough and existing
+structural checks are the least elaborate faithful method. No controlled
+experiment or new automated test is planned: ordinary prose-presence tests
+would not prove agent behavior.
