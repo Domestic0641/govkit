@@ -1,0 +1,98 @@
+# Execution evidence
+
+## E1 — Bounded attestation verification (tasks 1.1 and 1.2)
+
+Claim: publication is never retried; only an unavailable-attestation verification
+step is retried, with six calls and five 5-second waits at most. Exhaustion
+returns the immutable tuple and both exact verification argv; other errors
+retain their identity and fail immediately.
+
+- `node --check scripts/release.mjs`: passed.
+- `node --test --test-name-pattern 'attestation|publication' tests/osgk-release-bundle.test.mjs`: 5 passed, 0 failed.
+- The `v1.13.0` message is represented verbatim in the stdout delay case;
+  stderr and the optional `found` wording are covered by the exhausted case.
+- Limitation: fake GitHub calls and sleep prove coordination, not live GitHub
+  timing or output stability. No real release was performed.
+- BASELINE → CHALLENGE → RECONCILE: retain one verification helper and the
+  existing publication sequence. No retry framework or persistent state is
+  needed. Making publication async is necessary for the injected delay.
+
+Writing reconciliation: rewrote this record for reviewers around claim,
+command, outcome and limit; kept exact identifiers and commands.
+
+## E2 — Canonical source and caller preservation (tasks 2.1 and 2.2)
+
+Claim: the fetched default commit supplies both source and builder. A dirty
+topic checkout remains unchanged after success, builder failure, invalid JSON
+shape, source mismatch and tag conflict. Missing approval stops before fetch.
+
+- `node --test --test-name-pattern 'canonical source|predecessor identity|attestation|publication' tests/osgk-release-bundle.test.mjs`: 7 passed, 0 failed.
+- The fixture uses a local bare remote and real Git worktrees, with different
+  canonical and topic builders. It compares branch, HEAD, porcelain status,
+  worktree list and tags after each operation; no live network is used.
+- Invalid builder output refuses before publication. Exact predecessor argv
+  and worktree cwd are checked through the injected spawn boundary.
+- Corrected the stray forced-tag `+` in design Decision 2's example. Task 2.1,
+  the spec and Plan Review F2 already require the non-forced refspec. This is
+  a faithful wording correction, not a new choice or weaker safeguard.
+- BASELINE → CHALLENGE → RECONCILE: retain the existing builder CLI, one
+  temporary detached worktree and finally cleanup. No clone, new builder,
+  persistent coordination or test framework is introduced. Only the four
+  supported builder output fields enter the candidate tuple.
+- Limits: native Windows proof remains outstanding; fake GitHub metadata does
+  not prove live GitHub availability or publication. Cleanup failure preserves
+  the original error and reports the cleanup path separately.
+
+Writing reconciliation: the design example retains its exact command except
+for the settled removal of `+`; the evidence explanation was shortened around
+its claim, result and limitations without changing the approved meaning.
+
+## E3 — Release guide (task 3.1)
+
+Updated only candidate-source and publication/verification passages in
+`docs/release-readiness.md`. Compared each claim with `scripts/release.mjs`
+and design Decisions 1–2: canonical source and builder, caller preservation,
+source binding, retry bounds, code 2, verification-only recovery and the
+superseding-release route are all present. Other guide content and navigation
+remain unchanged; `docs/testing.md` and the existing executable inventory
+retain their current purpose and trigger.
+
+Same-context rewrite target reconciliation:
+- Candidate-source paragraph, for maintainers building a candidate: simplified
+  to the execution order and defined the temporary worktree as a separate
+  checkout. Retained caller-preservation and missing/conflicting-tag limits.
+- Publication paragraphs, for maintainers approving a release: separated source
+  approval, publication and verification recovery at their action boundaries.
+  Kept exact flags, error tokens, limits and permissions.
+- Evidence sections E1–E3, for delivery reviewers: shortened around claims,
+  commands, results and limitations. No unresolved meaning remains.
+
+## E4 — Linux validation (task 4.2, Windows result pending)
+
+- `node --test tests/osgk-release-bundle.test.mjs`: 18 passed, 0 failed,
+  0 skipped. Includes the literal `v1.13.0` delayed-attestation regression.
+- `./osgk-test`: 88 passed, 0 failed, 0 skipped (default tier).
+- `openspec validate harden-release-command --strict`: valid.
+- `git diff --check`: passed.
+- A parallel tool batch did not start two commands; both were subsequently
+  run directly. No failed test result was discarded.
+- Broader check rationale: required by the reviewed plan for release-facing
+  changes; focused proof exercises actual local Git/process boundaries.
+- Native Windows task 4.1 and its addition here remain pending. These Linux
+  results do not qualify native Windows or a real immutable publication.
+
+## Execution checkpoint and transfer
+
+Run: Pi session `01a1466d-dea9-77a5-bcd2-7c67fb35135b`, Execute for
+`harden-release-command`, owner-approved Sol handoff. Reviewed immutable base:
+`c00cd7fc2bc78ca8bf0c4dab40b92bda1635792b`. All changes are execution-owned:
+`scripts/release.mjs`, `tests/osgk-release-bundle.test.mjs`,
+`docs/release-readiness.md`, and this change's `design.md`, `tasks.md`,
+`evidence.md`. No accepted specs, other changes or roadmap paths are edited.
+
+No working commit exists yet; select the first `execute:` working commit,
+message `execute: harden release source and attestation verification`. This
+checkpoint is required by task 4.1 for the Windows bundle. Its source identity
+will be relied on by that evidence, so preserve it and record final platform
+results in a linked successor rather than amending it. The final Execute
+packet will include both checkpoints. No push or release is authorized.

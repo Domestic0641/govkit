@@ -59,7 +59,7 @@ Add `prepareCanonicalSource(root, { gh, git, remoteUrl })` and use it in
 1. `gh api repos/<REPOSITORY> --jq .default_branch` gives the default branch.
 2. `git -C <root> fetch --no-tags <remoteUrl> +refs/heads/<branch>` followed by
    `git rev-parse FETCH_HEAD^{commit}` gives the source commit. A second fetch,
-   `git fetch <remoteUrl> +refs/tags/v*:refs/tags/v*`, makes the predecessor tag
+   `git fetch <remoteUrl> refs/tags/v*:refs/tags/v*`, makes the predecessor tag
    available locally. The tag refspec has no `+`, so Git adds missing tags but
    never overwrites a local tag. A conflicting local tag makes the fetch fail,
    which is reported as `release-tag-conflict` with Git's message. This keeps

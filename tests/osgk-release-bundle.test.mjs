@@ -7,7 +7,7 @@ import { dirname, join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import test, {after} from 'node:test';
 import { tarOwnershipArguments, buildReleaseBundle, compatibilityManifest, currentReleaseManifest, validateBundledPiAsset, SUPPORTED_COMPATIBILITY_TAGS, SUPPORTED_PRETAG_SOURCES, supportedCompatibilityCatalog, validatePiReleaseBinding } from '../scripts/osgk-release-bundle.mjs';
-import { buildCandidate, calculateReleaseSuggestions, ensureRemoteSource, publicationConfirmed, publishCandidate, selectSuggestedTag, suggestReleaseTags } from '../scripts/release.mjs';
+import { buildCandidate, main, prepareCanonicalSource, calculateReleaseSuggestions, ensureRemoteSource, publicationConfirmed, publishCandidate, verifyPublished, selectSuggestedTag, suggestReleaseTags } from '../scripts/release.mjs';
 import { splitManagedBlock } from '../.openspec-kit/bin/osgk-updater.mjs';
 
 // Existing release fixtures inspect a committed candidate snapshot, not dirty
@@ -70,7 +70,7 @@ test('current manifest hashes the canonical marked block inside the archived tem
   }
 });
 
-test('release publication uses one platform-neutral immutable GitHub sequence', () => {
+test('release publication uses one platform-neutral immutable GitHub sequence', async () => {
   const calls = [];
   const gh = (args) => {
     calls.push(args);
@@ -79,7 +79,7 @@ test('release publication uses one platform-neutral immutable GitHub sequence', 
     if (args[1] === 'view') return JSON.stringify({ tagName: 'v2.0.0', isDraft: false, isPrerelease: false, isImmutable: true, targetCommitish: 'a'.repeat(40) });
     return '{}';
   };
-  const result = publishCandidate({ output: 'osgk-release.tar.gz', tag: 'v2.0.0', sourceCommit: 'a'.repeat(40), bundleSha256: 'b'.repeat(64), manifestSha256: 'c'.repeat(64) }, { gh });
+  const result = await publishCandidate({ output: 'osgk-release.tar.gz', tag: 'v2.0.0', sourceCommit: 'a'.repeat(40), bundleSha256: 'b'.repeat(64), manifestSha256: 'c'.repeat(64) }, { gh });
   assert.equal(result.immutable, true);
   assert.deepEqual(calls.map((args) => args.slice(0, 2).join(' ')), ['api repos/Domestic0641/openspec-governance-kit/commits/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 'release create', 'release view', 'release edit', 'release view', 'release verify', 'release verify-asset']);
   assert.deepEqual(calls[1].slice(0, 10), ['release', 'create', 'v2.0.0', calls[1][3], '--repo', 'Domestic0641/openspec-governance-kit', '--draft', '--target', 'a'.repeat(40), '--title']);
@@ -89,11 +89,65 @@ test('release publication uses one platform-neutral immutable GitHub sequence', 
   assert.equal(publicationConfirmed('v2.0.0', 'publish v2.0.0'), false);
 });
 
-test('publication stops before creating a release when its source commit is not pushed', () => {
+test('v1.13.0-shaped delayed attestation retries only the unfinished verification', async () => {
+  const calls = [];
+  const waits = [];
+  let assetAttempts = 0;
+  const candidate = { tag: 'v1.13.0', output: 'osgk-release.tar.gz', sourceCommit: 'a'.repeat(40), bundleSha256: 'b'.repeat(64), manifestSha256: 'c'.repeat(64) };
+  const result = await verifyPublished(candidate, {
+    gh: (args) => {
+      calls.push(args[1]);
+      if (args[1] === 'verify-asset' && ++assetAttempts === 1) throw Object.assign(new Error('release-command-failed'), { stdout: 'no attestations for tag v1.13.0' });
+    },
+    sleep: async (ms) => waits.push(ms),
+  });
+  assert.equal(result.status, 'published');
+  assert.deepEqual(calls, ['verify', 'verify-asset', 'verify-asset']);
+  assert.deepEqual(waits, [5000]);
+});
+
+test('exhausted attestation verification returns commands without repeating publication', async () => {
+  const calls = [];
+  const waits = [];
+  const candidate = { tag: 'v1.13.0', output: 'osgk-release.tar.gz', sourceCommit: 'a'.repeat(40), bundleSha256: 'b'.repeat(64), manifestSha256: 'c'.repeat(64) };
+  const result = await publishCandidate(candidate, {
+    gh: (args) => {
+      calls.push(args);
+      if (args[1] === 'view') return JSON.stringify({ tagName: candidate.tag, isDraft: calls.filter((call) => call[1] === 'view').length === 1, isPrerelease: false, isImmutable: true, assets: [{ name: 'osgk-release.tar.gz' }] });
+      if (args[1] === 'verify') throw Object.assign(new Error('release-command-failed'), { stderr: 'no attestation found for tag v1.13.0' });
+      return '';
+    },
+    sleep: async (ms) => waits.push(ms),
+  });
+  assert.equal(result.status, 'published-verification-unresolved');
+  assert.equal(result.immutable, true);
+  assert.equal(result.sourceCommit, candidate.sourceCommit);
+  assert.equal(result.bundleSha256, candidate.bundleSha256);
+  assert.equal(result.manifestSha256, candidate.manifestSha256);
+  assert.deepEqual(result.verify, [
+    ['gh', 'release', 'verify', candidate.tag, '--repo', 'Domestic0641/openspec-governance-kit', '--format', 'json'],
+    ['gh', 'release', 'verify-asset', candidate.tag, join(process.cwd(), candidate.output), '--repo', 'Domestic0641/openspec-governance-kit', '--format', 'json'],
+  ]);
+  const firstVerification = calls.findIndex((args) => args[1] === 'verify');
+  assert.deepEqual(calls.slice(firstVerification).map((args) => args[1]), Array(6).fill('verify'));
+  assert.deepEqual(waits, Array(5).fill(5000));
+});
+
+test('non-attestation verification errors are rethrown on the first call', async () => {
+  const error = Object.assign(new Error('release-command-failed'), { stderr: 'HTTP 401' });
+  let calls = 0;
+  await assert.rejects(verifyPublished({ tag: 'v1.13.0', output: 'bundle' }, {
+    gh: () => { calls++; throw error; },
+    sleep: async () => assert.fail('must not wait'),
+  }), (actual) => actual === error);
+  assert.equal(calls, 1);
+});
+
+test('publication stops before creating a release when its source commit is not pushed', async () => {
   const candidate = { sourceCommit: 'd'.repeat(40) };
   assert.throws(() => ensureRemoteSource(candidate, { gh: () => { throw new Error('HTTP 422'); } }), (error) => error.code === 'release-source-not-pushed' && error.sourceCommit === candidate.sourceCommit);
   const calls = [];
-  assert.throws(() => publishCandidate({ ...candidate, output: 'osgk-release.tar.gz', tag: 'v2.0.0' }, { gh: (args) => { calls.push(args); throw new Error('not found'); } }), /release-source-not-pushed/u);
+  await assert.rejects(() => publishCandidate({ ...candidate, output: 'osgk-release.tar.gz', tag: 'v2.0.0' }, { gh: (args) => { calls.push(args); throw new Error('not found'); } }), /release-source-not-pushed/u);
   assert.equal(calls.length, 1);
   assert.equal(calls[0][0], 'api');
 });
@@ -132,14 +186,73 @@ test('prompted and explicit candidates propagate the canonical predecessor ident
     suggestions: { patch: 'v1.10.2' },
   };
   const calls = [];
-  const build = async (...args) => { calls.push(args); return {}; };
-  await buildCandidate('/repo', 'candidate.tar.gz', selectSuggestedTag(selection.suggestions, 'patch'), selection, { build });
-  await buildCandidate('/repo', 'candidate.tar.gz', 'v1.10.2', selection, { build });
-  assert.deepEqual(calls.map(([, , options]) => options), [
-    { tag: 'v1.10.2', predecessorTag: 'v1.10.1', predecessorCommit: 'a'.repeat(40) },
-    { tag: 'v1.10.2', predecessorTag: 'v1.10.1', predecessorCommit: 'a'.repeat(40) },
-  ]);
+  const output = join(process.cwd(), 'candidate.tar.gz');
+  const spawn = (command, args, options) => { calls.push({ command, args, options }); return { status: 0, stdout: JSON.stringify({ output, bundleSha256: 'b'.repeat(64), manifestSha256: 'c'.repeat(64), compatibilityCount: 1 }) }; };
+  await buildCandidate('/repo', output, selectSuggestedTag(selection.suggestions, 'patch'), selection, { spawn });
+  await buildCandidate('/repo', output, 'v1.10.2', selection, { spawn });
+  for (const call of calls) {
+    assert.equal(call.command, process.execPath);
+    assert.deepEqual(call.args.slice(1), ['v1.10.2', 'v1.10.1', 'a'.repeat(40), output]);
+    assert.equal(call.options.cwd, '/repo');
+  }
   assert.equal(SUPPORTED_COMPATIBILITY_TAGS.includes(selection.predecessor.tag), false);
+});
+
+test('canonical source uses its own builder and preserves a dirty caller on success and failure', async () => {
+  const directory = mkdtempSync(join(tmpdir(), 'osgk-source-test-'));
+  const root = join(directory, 'caller');
+  const remoteUrl = join(directory, 'remote.git');
+  mkdirSync(root);
+  const git = (args) => execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+  const local = (...args) => git(['-C', root, ...args]).trim();
+  const snapshot = () => ['branch --show-current', 'rev-parse HEAD', 'status --porcelain', 'worktree list --porcelain', 'show-ref --tags'].map((command) => local(...command.split(' ')));
+  const ghCalls = [];
+  const gh = (args) => { ghCalls.push(args); assert.equal(args[0], 'api'); return 'main\n'; };
+  try {
+    local('init', '-q', '--initial-branch=main');
+    local('config', 'user.name', 'Fixture');
+    local('config', 'user.email', 'fixture@example.invalid');
+    mkdirSync(join(root, 'scripts'));
+    writeFileSync(join(root, 'tracked'), 'canonical');
+    writeFileSync(join(root, 'scripts/osgk-release-bundle.mjs'), `import { writeFileSync } from 'node:fs';
+const output = process.argv[5];
+writeFileSync(output, 'canonical builder');
+console.log(JSON.stringify({output, bundleSha256: 'b'.repeat(64), manifestSha256: 'c'.repeat(64), compatibilityCount: 1}));
+`);
+    local('add', '.'); local('commit', '-qm', 'canonical');
+    const sourceCommit = local('rev-parse', 'HEAD');
+    local('tag', 'v1.0.0');
+    git(['clone', '--bare', root, remoteUrl]);
+    local('checkout', '-qb', 'topic');
+    writeFileSync(join(root, 'scripts/osgk-release-bundle.mjs'), 'throw new Error("wrong builder");');
+    local('add', '.'); local('commit', '-qm', 'topic');
+    writeFileSync(join(root, 'tracked'), 'dirty');
+    writeFileSync(join(root, 'untracked'), 'leave alone');
+    const before = snapshot();
+    const selectionGit = (args) => args[0] === 'ls-remote' ? git(['ls-remote', '--tags', remoteUrl]) : git(args);
+    const options = { root, gh, git: selectionGit, remoteUrl };
+    const output = join(directory, 'candidate.tar.gz');
+    const candidate = await main(['v1.0.1', '--output', output], options);
+    assert.equal(candidate.sourceCommit, sourceCommit);
+    assert.equal(readFileSync(output, 'utf8'), 'canonical builder');
+    assert.deepEqual(snapshot(), before);
+    await assert.rejects(main(['v1.0.1', '--output', output], { ...options, spawn: () => ({ status: 1, stderr: 'forced build failure' }) }), (error) => error.code === 'release-command-failed');
+    assert.deepEqual(snapshot(), before);
+    await assert.rejects(main(['v1.0.1', '--output', output], { ...options, spawn: () => ({ status: 0, stdout: '{}' }) }), (error) => error.code === 'release-candidate-output-invalid');
+    assert.deepEqual(snapshot(), before);
+    const callsBefore = ghCalls.length;
+    await assert.rejects(main(['--publish', '--yes'], options), (error) => error.code === 'release-source-required');
+    assert.equal(ghCalls.length, callsBefore, 'missing source stops before fetching or GitHub inspection');
+    await assert.rejects(main(['v1.0.1', '--publish', '--yes', '--source', 'f'.repeat(40)], { ...options, spawn: () => assert.fail('must not build') }), (error) => error.code === 'release-source-changed' && error.sourceCommit === sourceCommit && error.approvedSource === 'f'.repeat(40));
+    assert.deepEqual(snapshot(), before);
+    local('tag', '-f', 'v1.0.0');
+    const conflictBefore = snapshot();
+    assert.throws(() => prepareCanonicalSource(root, { gh, git, remoteUrl }), (error) => error.code === 'release-tag-conflict' && /would clobber existing tag/u.test(error.stderr));
+    assert.deepEqual(snapshot(), conflictBefore);
+    assert.ok(ghCalls.every((args) => args[0] === 'api'), 'no GitHub publication call');
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
 });
 
 test('release binding needs one coherent bundled source, not a package recommendation', () => {

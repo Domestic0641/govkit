@@ -1,21 +1,22 @@
 #!/usr/bin/env node
-import { resolve } from 'node:path';
+import { join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import process from 'node:process';
 import { createInterface } from 'node:readline/promises';
 import { fileURLToPath } from 'node:url';
-import { buildReleaseBundle } from './osgk-release-bundle.mjs';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { REPOSITORY } from '../.openspec-kit/bin/osgk-updater.mjs';
 
 function execute(args) {
   const result = spawnSync('gh', args, { encoding: 'utf8', windowsHide: true });
-  if (result.status !== 0) throw Object.assign(new Error('release-command-failed'), { code: 'release-command-failed', args: args.slice(0, 3), status: result.status, stderr: result.stderr?.trim() });
+  if (result.status !== 0) throw Object.assign(new Error('release-command-failed'), { code: 'release-command-failed', args: args.slice(0, 3), status: result.status, stderr: result.stderr?.trim(), stdout: result.stdout?.trim() });
   return result.stdout;
 }
 
 function executeGit(args) {
   const result = spawnSync('git', args, { encoding: 'utf8', windowsHide: true });
-  if (result.status !== 0) throw Object.assign(new Error('release-version-inspection-failed'), { code: 'release-version-inspection-failed', status: result.status });
+  if (result.status !== 0) throw Object.assign(new Error('release-version-inspection-failed'), { code: 'release-version-inspection-failed', status: result.status, stderr: result.stderr?.trim(), stdout: result.stdout?.trim() });
   return result.stdout;
 }
 
@@ -57,12 +58,54 @@ export function selectSuggestedTag(suggestions, releaseType) {
   return suggestions[releaseType];
 }
 
-export async function buildCandidate(root, output, tag, selection, { build = buildReleaseBundle } = {}) {
-  return build(root, resolve(output), {
-    tag,
-    predecessorTag: selection.predecessor.tag,
-    predecessorCommit: selection.predecessor.commit,
-  });
+export function prepareCanonicalSource(root, { gh = execute, git = executeGit, remoteUrl = `https://github.com/${REPOSITORY}.git` } = {}) {
+  const branch = gh(['api', `repos/${REPOSITORY}`, '--jq', '.default_branch']).trim();
+  git(['-C', root, 'fetch', '--no-tags', remoteUrl, `+refs/heads/${branch}`]);
+  const sourceCommit = git(['-C', root, 'rev-parse', 'FETCH_HEAD^{commit}']).trim();
+  try {
+    git(['-C', root, 'fetch', '--no-tags', remoteUrl, 'refs/tags/v*:refs/tags/v*']);
+  } catch (cause) {
+    throw Object.assign(new Error('release-tag-conflict'), { code: 'release-tag-conflict', stderr: cause.stderr, cause });
+  }
+  return { sourceCommit };
+}
+
+export async function buildCandidate(root, output, tag, selection, { spawn = spawnSync } = {}) {
+  const result = spawn(process.execPath, [join(root, 'scripts/osgk-release-bundle.mjs'), tag, selection.predecessor.tag, selection.predecessor.commit, resolve(output)], { cwd: root, encoding: 'utf8', windowsHide: true });
+  if (result.error || result.status !== 0) throw Object.assign(new Error('release-command-failed'), { code: 'release-command-failed', status: result.status, stderr: result.stderr?.trim(), stdout: result.stdout?.trim(), cause: result.error });
+  try {
+    const value = JSON.parse(result.stdout);
+    if (value.output !== resolve(output) || !/^[0-9a-f]{64}$/u.test(value.bundleSha256) || !/^[0-9a-f]{64}$/u.test(value.manifestSha256) || !Number.isInteger(value.compatibilityCount) || value.compatibilityCount < 0) throw new Error('invalid builder output');
+    return { output: value.output, bundleSha256: value.bundleSha256, manifestSha256: value.manifestSha256, compatibilityCount: value.compatibilityCount };
+  } catch (cause) {
+    throw Object.assign(new Error('release-candidate-output-invalid'), { code: 'release-candidate-output-invalid', cause });
+  }
+}
+
+async function buildCanonicalCandidate(root, output, tag, selection, sourceCommit, { git = executeGit, spawn = spawnSync } = {}) {
+  const directory = mkdtempSync(join(tmpdir(), 'osgk-release-source-'));
+  const worktree = join(directory, 'source');
+  let originalError;
+  try {
+    git(['-C', root, 'worktree', 'add', '--detach', worktree, sourceCommit]);
+    const built = await buildCandidate(worktree, output, tag, selection, { spawn });
+    return { status: 'candidate-built', repository: REPOSITORY, tag, sourceCommit, output: resolve(output), ...built, published: false };
+  } catch (error) {
+    originalError = error;
+    throw error;
+  } finally {
+    try {
+      // Even a failed add can have registered a partial worktree.
+      const registered = git(['-C', root, 'worktree', 'list', '--porcelain']);
+      if (registered.split(/\r?\n/u).includes(`worktree ${worktree.replaceAll('\\', '/')}`)) git(['-C', root, 'worktree', 'remove', '--force', worktree]);
+      git(['-C', root, 'worktree', 'prune']);
+      rmSync(directory, { recursive: true, force: true });
+    } catch (cause) {
+      const cleanup = Object.assign(new Error('release-source-cleanup-failed'), { code: 'release-source-cleanup-failed', path: worktree, cause });
+      if (originalError) originalError.cleanup = cleanup;
+      else throw cleanup;
+    }
+  }
 }
 
 export async function terminalReleaseType() {
@@ -97,7 +140,28 @@ export function ensureRemoteSource(candidate, { gh = execute } = {}) {
   }
 }
 
-export function publishCandidate(candidate, { gh = execute, sourceVerified = false } = {}) {
+export async function verifyPublished(candidate, { gh = execute, sleep = (ms) => new Promise((done) => setTimeout(done, ms)), attempts = 6, delayMs = 5000 } = {}) {
+  const commands = [
+    ['release', 'verify', candidate.tag, '--repo', REPOSITORY, '--format', 'json'],
+    ['release', 'verify-asset', candidate.tag, resolve(candidate.output), '--repo', REPOSITORY, '--format', 'json'],
+  ];
+  const result = { repository: REPOSITORY, tag: candidate.tag, sourceCommit: candidate.sourceCommit, bundleSha256: candidate.bundleSha256, manifestSha256: candidate.manifestSha256, immutable: true };
+  for (const command of commands) {
+    for (let attempt = 1; attempt <= attempts; attempt++) {
+      try {
+        gh(command);
+        break;
+      } catch (error) {
+        if (![error.stderr, error.stdout].some((value) => /no attestations? (?:found )?for/iu.test(value ?? ''))) throw error;
+        if (attempt === attempts) return { status: 'published-verification-unresolved', ...result, verify: commands.map((args) => ['gh', ...args]) };
+        await sleep(delayMs);
+      }
+    }
+  }
+  return { status: 'published', ...result };
+}
+
+export async function publishCandidate(candidate, { gh = execute, sourceVerified = false, ...verification } = {}) {
   if (!sourceVerified) ensureRemoteSource(candidate, { gh });
   const asset = resolve(candidate.output);
   gh(['release', 'create', candidate.tag, asset, '--repo', REPOSITORY, '--draft', '--target', candidate.sourceCommit, '--title', candidate.tag, '--notes', `OSGK ${candidate.tag}`]);
@@ -106,20 +170,22 @@ export function publishCandidate(candidate, { gh = execute, sourceVerified = fal
   gh(['release', 'edit', candidate.tag, '--repo', REPOSITORY, '--draft=false', '--latest']);
   const published = JSON.parse(gh(['release', 'view', candidate.tag, '--repo', REPOSITORY, '--json', 'tagName,isDraft,isPrerelease,isImmutable,targetCommitish']));
   if (published.isDraft || published.isPrerelease || published.isImmutable !== true || published.tagName !== candidate.tag) throw Object.assign(new Error('published-release-not-immutable'), { code: 'published-release-not-immutable' });
-  gh(['release', 'verify', candidate.tag, '--repo', REPOSITORY, '--format', 'json']);
-  gh(['release', 'verify-asset', candidate.tag, asset, '--repo', REPOSITORY, '--format', 'json']);
-  return { status: 'published', repository: REPOSITORY, tag: candidate.tag, sourceCommit: candidate.sourceCommit, bundleSha256: candidate.bundleSha256, manifestSha256: candidate.manifestSha256, immutable: true };
+  return verifyPublished(candidate, { gh, ...verification });
 }
 
-async function main() {
-  const args = process.argv.slice(2);
+export async function main(args = process.argv.slice(2), { root = process.cwd(), gh = execute, git = executeGit, spawn = spawnSync, remoteUrl } = {}) {
   let tag = args.find((value) => /^v\d+\.\d+\.\d+$/u.test(value));
   const tagWasSuggested = !tag;
   const releaseTypes = ['patch', 'minor', 'major'].filter((value) => args.includes(`--${value}`));
   const outputIndex = args.indexOf('--output');
   const output = outputIndex >= 0 ? args[outputIndex + 1] : 'dist/osgk-release.tar.gz';
   if (releaseTypes.length > 1 || (tag && releaseTypes.length)) throw Object.assign(new Error('ambiguous-release-selection'), { code: 'ambiguous-release-selection' });
-  const selection = suggestReleaseTags();
+  const sourceIndex = args.indexOf('--source');
+  const approvedSource = sourceIndex >= 0 ? args[sourceIndex + 1] : undefined;
+  if (args.includes('--publish') && args.includes('--yes') && !/^[0-9a-f]{40}$/iu.test(approvedSource ?? '')) throw Object.assign(new Error('release-source-required'), { code: 'release-source-required' });
+  const { sourceCommit } = prepareCanonicalSource(root, { gh, git, remoteUrl });
+  if (args.includes('--publish') && args.includes('--yes') && approvedSource.toLowerCase() !== sourceCommit) throw Object.assign(new Error('release-source-changed'), { code: 'release-source-changed', approvedSource, sourceCommit });
+  const selection = suggestReleaseTags({ git });
   if (!tag) {
     process.stdout.write(`Version choices\ncanonical ${selection.base}\npatch ${selection.suggestions.patch}\nminor ${selection.suggestions.minor}\nmajor ${selection.suggestions.major}\n`);
     const releaseType = releaseTypes[0] ?? await terminalReleaseType();
@@ -127,24 +193,27 @@ async function main() {
     tag = selectSuggestedTag(selection.suggestions, releaseType);
     process.stdout.write(`Selected ${releaseType}: ${tag}\n`);
   }
-  const { bundleSha256, manifestSha256, compatibilityCount, manifest } = await buildCandidate(process.cwd(), output, tag, selection);
-  const candidate = { status: 'candidate-built', repository: REPOSITORY, tag, sourceCommit: manifest.release.sourceCommit, output: resolve(output), bundleSha256, manifestSha256, compatibilityCount, published: false };
+  const candidate = await buildCanonicalCandidate(root, output, tag, selection, sourceCommit, { git, spawn });
   let sourceVerified = false;
   if (!args.includes('--publish')) {
     if (!tagWasSuggested || !process.stdin.isTTY || !process.stdout.isTTY) return candidate;
-    ensureRemoteSource(candidate);
+    ensureRemoteSource(candidate, { gh });
     sourceVerified = true;
     process.stdout.write(`Candidate ready\ntag ${candidate.tag}\nsource ${candidate.sourceCommit}\nbundle SHA-256 ${candidate.bundleSha256}\nmanifest SHA-256 ${candidate.manifestSha256}\n`);
     if (!publicationConfirmed(candidate.tag, await terminalPublicationConfirmation(candidate.tag))) return candidate;
   } else if (!args.includes('--yes')) {
     throw Object.assign(new Error('publication-confirmation-required'), { code: 'publication-confirmation-required' });
   }
-  return publishCandidate(candidate, { sourceVerified });
+  return publishCandidate(candidate, { gh, sourceVerified });
 }
 
 const invoked = process.argv[1] && resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url));
-if (invoked) main().then((result) => process.stdout.write(`${JSON.stringify(result, null, 2)}\n`)).catch((error) => {
+if (invoked) main().then((result) => {
+  process.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
+  if (result.status === 'published-verification-unresolved') process.exitCode = 2;
+}).catch((error) => {
   if (error.code === 'release-source-not-pushed') process.stderr.write(`release-source-not-pushed: push commit ${error.sourceCommit} to ${REPOSITORY}, then retry\n`);
-  else process.stderr.write(`${error.code ?? error.message}${error.stderr ? `: ${error.stderr}` : ''}\n`);
+  else process.stderr.write(`${error.code ?? error.message}${error.stderr ? `: ${error.stderr}` : ''}${error.code === 'release-source-changed' ? `: approved ${error.approvedSource}, fetched ${error.sourceCommit}` : ''}${error.path ? `: ${error.path}` : ''}\n`);
+  if (error.cleanup) process.stderr.write(`${error.cleanup.code}: ${error.cleanup.path}\n`);
   process.exitCode = 1;
 });
