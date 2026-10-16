@@ -1,7 +1,7 @@
 ## Why
 
 Every lifecycle handoff and every local isolated Stage 1 review makes the owner
-choose a model and reasoning level. The [launch rule](../../../.openspec-kit/standards/harness-workspaces.md#owner-approved-session-launch)
+choose a model and reasoning level. The [launch rule](../../../../.openspec-kit/standards/harness-workspaces.md#owner-approved-session-launch)
 requires the question, and the helpers refuse without a pair
 (`model-choice-required`, `local-choice-and-pair-required`). In practice the
 right choice follows from the receiving workflow and from how hard the work has
@@ -151,7 +151,7 @@ touch neither handoffs nor model choice, and `direct-integration-and-clean-branc
 only lists this proposal's old merged branch as cleanup. Disclosed effects:
 no roadmap item is created, activated or reordered; this change edits the same
 session-handoff helper the archived
-[`offer-paseo-session-handoffs`](../archive/2026-10-15-offer-paseo-session-handoffs/proposal.md)
+[`offer-paseo-session-handoffs`](../2026-10-15-offer-paseo-session-handoffs/proposal.md)
 change built; the sibling `windows-paseo-workspaces-and-session-handoffs`
 proposal stays unchanged for later. No roadmap writes belong to this change.
 
@@ -175,7 +175,7 @@ collisions. Execute re-checks `origin/main` for these paths before editing.
 ## Origin and adopted proposal
 
 This change adopts the improvement proposal
-[configurable agent model profiles](../../../improvements/archive/2026-10-16-configurable-agent-model-profiles/improvement.md)
+[configurable agent model profiles](../../../../improvements/archive/2026-10-16-configurable-agent-model-profiles/improvement.md)
 (evidence in its `evidence.md`). The proposal stays advisory. Owner decisions
 since capture narrowed or changed it:
 
