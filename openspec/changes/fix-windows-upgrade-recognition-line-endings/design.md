@@ -127,7 +127,9 @@ written in the separate release run.
   drift logic, and existing filesystem-path tests continue to exercise
   `noFollowFile`. The new case exercises the Git path.
 - **Windows-only paths not reproducible on Linux.** Mitigation: Automated
-  Evidence 3 reruns the original failing case on `rdp`.
+  Evidence 3 reruns the targeted cases on `rdp`. Failures caused by tests that
+  assume a POSIX host, and the known working-tree `core.autocrlf` limitation,
+  are listed rather than fixed (`findings.md`, W1 and W2).
 - **Cost:** one `ls-tree` call and one `cat-file` call per managed file,
   instead of a full checkout. That is not slower in practice.
 

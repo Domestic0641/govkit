@@ -134,15 +134,36 @@ must be recorded), and these four files: `tests/osgk-updater.test.mjs`,
 `tests/branch-cleanup.test.mjs`. Strict OpenSpec validation and
 `git diff --check` also pass.
 
-### Automated Evidence 3: Windows release checks pass on `rdp`
+### Automated Evidence 3: Targeted Windows cases pass on `rdp`
 
-On `rdp`, inside its staging folder, the same four focused files pass at the
-change's implementation commit, including the existing case that failed
-during release qualification. Logs are copied back to
-`~/.cache/paseo-windows/rdp/out` and summarized in `evidence.md`, and the
-remote staging folder is cleaned up.
+On `rdp`, inside its staging folder, the same four focused files run at the
+change's implementation commit. The two targeted cases must pass:
+`platform journey prepares an isolated committed upgrade without touching
+dirty project files` and `upgrade recognition survives checkout conversion and
+still rejects committed drift`. Every other failure in those files must be
+listed in `evidence.md` with its cause and evidence that it does not depend on
+this change. Logs are copied back to `~/.cache/paseo-windows/rdp/out` and
+summarized in `evidence.md`, and the remote staging folder is cleaned up.
 
-### Human Acceptance 1: Release blocker removed
+Some tests in these files assume a POSIX host. They spawn `./osgk` directly
+or need `which`, `tar` or chmod'd shell shims, so a full pass on Windows is not
+a valid requirement for this change (Plan Review Round 2, finding W1 in
+`findings.md`).
 
-The owner reviews `evidence.md` and confirms that the Windows failure no
-longer occurs and that `v2.3.0` can be rebuilt in the separate release run.
+### Known limitation: working-tree recognition under `core.autocrlf`
+
+Finding W2 in `findings.md` is not fixed by this change. When Git checks out
+managed files with CRLF line endings, `recognizeCurrentState` reads the
+working tree and reports `managed-drift`. This affects the `install` case of
+`preparation commits ignored managed entries without adopting unrelated
+ignored files` on Windows and the runtime check in
+`.openspec-kit/lib/pi-bundled-source.mjs`. Upgrade is not affected, because
+upgrade recognition reads the committed base. The finding is routed to
+`improvements/features/cross-platform-line-endings`. The `v2.3.0` release
+run decides whether it blocks the release.
+
+### Human Acceptance 1: Reported upgrade blocker removed
+
+The owner reviews `evidence.md` and confirms that the reported Windows
+upgrade-recognition failure no longer occurs, with the known limitation
+above disclosed, and that `v2.3.0` can be rebuilt in the separate release run.

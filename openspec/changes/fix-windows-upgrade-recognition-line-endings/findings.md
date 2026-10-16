@@ -77,3 +77,14 @@ survives checkout conversion …`.
 - **Plan stability:** not stable until the owner confirms the W1 correction
   and the W2 route, and Change Update returns the plan to Plan Review.
   Task 2.3 stays unchecked.
+
+### Owner decision and correction
+
+The owner replied: "Alright, please just proceed as you recommend as long as
+in the end we can still upgrade." This confirms the W1 correction and option
+(a) for W2. The condition holds: upgrade recognition reads the committed base,
+and the checkout-conversion regression (CRLF working tree, then `prepared`)
+passed on `rdp`. Change Update revised Automated Evidence 3, added the known
+limitation, reworded Human Acceptance 1, and updated the `design.md` risk and
+task 2.3. `skip_specs: true` is unchanged. Before Change Complete, the W2
+routing to the improvement packet needs its own improvement-capture approval.
