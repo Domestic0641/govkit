@@ -1,45 +1,27 @@
-# Owner-configured models roadmap: one-approval revision review
+# Owner-configured models roadmap: item 1 completion reconciliation
 
-Earlier review: [initial review](review-history/2026-10-16-initial-review.md),
-closed stable at `3602f8df2c934be46fd9693686627cc876693f5f`.
+Previous review: [one-approval revision review](review-history/2026-10-16-one-approval-revision-review.md), preserved unchanged from `review.md` after its stable result at `a1a8d5dfc435f677d7a10fed143147d0743d6b98`.
 
-## Authority and scope
+## Authority and authoring scope
 
-In Paseo agent 087fa87e (2026-10-16), the owner asked that, when protected
-meaning is proposed for approval, the agent also ask any needed model choice
-in the same request, "so I just have to say yes once", and to add that detail
-to the automated-handoffs item. The owner approved the exact bullet, this write
-set, review in the same session, and pushing the roadmap branch if stable
-("All right, I approve that."). Merging into `main` remains a separate
-decision. No change initiation or implementation is authorized.
+Change Complete archived accepted change [`configurable-recoverable-session-handoffs`](../../openspec/changes/archive/2026-10-16-configurable-recoverable-session-handoffs/) and published merge `268e46469a1e4146def5dbd6d057445e2280ecad`. Under the completion reconciliation rule, this supplied material roadmap input because item 1 still said the change was in Plan Review and later items depend on its acceptance.
 
-Base: roadmap branch at `3602f8df`, equal to its `origin` ref. `main` has moved
-on (`4aa43e9e`); that drift doesn't change this roadmap's strategy or the
-earlier review's claims.
+The owner approved the proposed narrow reconciliation: mark item 1 Done with its archive link, state that item 1 is accepted so item 2 is now the next candidate, and remove item 3's stale example claiming the Change Review-to-Change Complete handoff remained undelivered. The owner also approved merging current published `main`, this collection-only write set, review, conditional publication if stable, cleanup assessment, and the exact move of the previous `review.md` into review history.
 
-Frozen paths: this collection's `roadmap.md`, `review.md` and
-`review-history/2026-10-16-initial-review.md` (moved unchanged).
+Frozen authoring paths:
 
-## Change
+- `roadmaps/owner-configured-models-toward-automated-lifecycle-handoffs/roadmap.md`
+- `roadmaps/owner-configured-models-toward-automated-lifecycle-handoffs/review.md`
+- `roadmaps/owner-configured-models-toward-automated-lifecycle-handoffs/review-history/2026-10-16-one-approval-revision-review.md`
 
-Item 3 gains one bullet, "One approval per decision point". Sequence,
-dependencies, boundaries, proof and items 1–2 are unchanged. A separate item or
-improvement packet was considered and rejected as heavier than one detail
-inside a planned item needs.
+Excluded: initiating item 2, changing sequence or objective, adopting or disposing an improvement, editing the archived change, archiving the roadmap, or changing unrelated strategy.
 
-## Review
+## Authoring result
 
-Preflight: entry automatic from Authoring; coverage bounded to the item 3
-addition and the review-record move; rigor Verification; context-integrated.
+Published `main@268e46469a1e4146def5dbd6d057445e2280ecad` was merged into the isolated roadmap branch at `ba4f509631b98c407804f8ad0a32b1f539226f14` before authoring. The strategy change is limited to the three approved corrections. Item 2 remains Proposed and nothing starts automatically. Objective, audience, 1 → 2 → 3 sequence, escalation design, proof, Windows deferral, and owner-decision boundaries remain unchanged.
 
-Stage 1:
+A status-only edit was considered and rejected because it would leave the item 2 dependency wording and item 3 boundary example inaccurate after accepted delivery.
 
-- The bullet keeps item 3's boundary: protected decisions stay with the owner;
-  it only combines the questions.
-- It relies on item 1's configured roles, which item 3 already depends on.
-- It doesn't conflict with item 2: the proposed model is the configured role's
-  choice, and stepping up still follows item 2.
-- The moved initial review is byte-identical; links from it resolve from the
-  new location or point outside the collection unchanged.
+## Review preflight
 
-Stage 2: no correction findings. Result: stable for push of the roadmap branch.
+Pending automatic entry from the Authoring checkpoint. Review must verify the accepted archive evidence, link integrity, exact three-part strategy correction, unchanged boundaries and sequence, and absence of unrelated roadmap effects.
