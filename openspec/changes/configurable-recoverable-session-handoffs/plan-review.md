@@ -109,3 +109,11 @@ Corrections route Change Update → Plan Review after the owner decides F3, F4 a
 | F6 scale-down reading | Owner decision | Recommended minimal set (see report): drop alias, tier alternatives/`--choice-index`, separate `--confirm` (reuse `--owner-words`), `never-ask`; one title retry (two attempts) |
 | F7 roadmap origin | Accepted | Origin stays standalone; any roadmap mapping is the roadmap's record, reconciled at Complete as a roadmap-layer effect |
 | F8 gate and merge gaps | Accepted | Settle escalation under `always-ask` (escalation approval suffices), overlay new roles need a `default` tier only, duplicate-workflow malformation fallback documented |
+
+## Round 4 — owner decisions and Change Update
+
+- **Owner:** "Number one, I agree, number two let's defer never ask. All right, please launch roadmap and also make these corrections." Read as accepting decisions 1–3 and the listed fixes.
+- **Applied:** explicit owner/plan/Direction choice wins over `always-external`; `never-ask` deferred (unknown → `always-ask`); alias resolution, tier alternatives, `--choice-index` and `--confirm` dropped (owner's yes uses `--owner-words`; planner extraordinary pair named by the owner at escalation); one title retry (two attempts); `profile` specified as a read-only non-Paseo operation; `--no-send` replaced by a test-only injected option; Task 4.4 reordered; reviewer docs and flags added; origin stays standalone; gate and merge gaps settled; host fact recorded that `paseo run --cwd` is ignored inside a Paseo agent (`--workspace` works).
+- **Roadmap launch:** first attempt 214f701b started in this worktree because `--cwd` was ignored; stopped and archived with no repository change; relaunched as b80d5e1d in workspace wks_c3e2c66ed8e08174 (`/home/ubuntu/Dev/openspec-governance-kit`), observed `pi` / `claude-bridge/claude-opus-5-5` / `low`.
+- **Validation:** strict valid; archive rehearsal passed.
+- **Next:** Plan Review round 5.

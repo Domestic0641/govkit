@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: The reviewer role makes local the stated default
-When no controlling plan entry or applicable Direction answers and the reviewer role has a usable default tier, review SHALL state a local review with that pair, role, tier and reason. Under `always-ask` it SHALL offer external as the alternative and wait for a yes; under `ask-on-escalation` or `never-ask` it SHALL dispatch; under `always-external` it SHALL use the External Advisory handoff.
+When no controlling plan entry or applicable Direction answers and the reviewer role has a usable default tier, review SHALL state a local review with that pair, role, tier and reason. Under `always-ask` it SHALL offer external as the alternative and wait for a yes; under `ask-on-escalation` it SHALL dispatch; under `always-external` it SHALL use the External Advisory handoff.
 
 #### Scenario: Always-ask reviewer launch
 - **WHEN** Preflight selects isolated Stage 1, no plan or Direction answer applies, the reviewer role is usable and the setting is `always-ask`
@@ -24,7 +24,7 @@ Pre-launch validation, the 200-character helper-built title, bounded correction 
 ## MODIFIED Requirements
 
 ### Requirement: Review and launch start from one derived command
-The documented entry for a local review or a lifecycle launch SHALL be one helper command run from the change's worktree. The helper SHALL derive repository, branch, change and checkpoint (HEAD); the caller supplies only the review kind or entry, an owner-named pair or model-role confirmation, the approval for a launch, the baseline for Change Review, and owner feedback. The review identity SHALL also name the change files as `openspec/changes/<change>/` at the checkpoint.
+A local review or lifecycle launch SHALL start with one helper command from the change's worktree. The helper SHALL derive repository, branch, change and checkpoint (HEAD); the caller supplies only the review kind or entry, an owner-named pair or confirming owner words, an approved escalation, the approval for a launch, the baseline for Change Review, and owner feedback. The review identity SHALL also name the change files as `openspec/changes/<change>/` at the checkpoint.
 
 #### Scenario: Presiding agent dispatches a review
 - **WHEN** Plan Review or Change Review dispatches the local reviewer

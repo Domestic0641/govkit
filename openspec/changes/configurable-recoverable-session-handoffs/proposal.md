@@ -28,12 +28,13 @@ duplicate session, and never change what the owner approved.
      and outside the managed paths. The overlay wins per role, per tier and for
      the `launch-approval` setting; there is no other merge logic.
    - Each role names the workflows it covers and three tiers: `default`,
-     `first-line` and `extraordinary`. A tier names one model/reasoning pair,
-     several alternatives, or another role.
+     `first-line` and `extraordinary`. A tier names one model/reasoning pair or
+     another role; an absent higher tier means the owner names the pair when
+     escalating.
    - Starting roles:
      - **planner** — Change Initiate, Plan Review and Change Review: Opus 5.5
-       low, then Opus 5.5 medium, then Fable 5.1 low or Astra low as the owner
-       chooses.
+       low, then Opus 5.5 medium, then (extraordinary) the owner names Fable 5.1
+       low or Astra low at escalation.
      - **worker** — Change Execute: Sol 5.6 low, then Opus 5.5 low, then the
        planner role.
      - **reviewer** — isolated Stage 1 review: uses the planner role. The
@@ -48,12 +49,12 @@ duplicate session, and never change what the owner approved.
      local is the stated default and external is offered as the alternative.
    - `ask-on-escalation`: the default tier launches after the statement;
      any tier above default waits for approval.
-   - `never-ask`: reserved for automatic escalation criteria (roadmap item
-     2); until then it behaves as `ask-on-escalation`.
    - `always-external`: no local session; lifecycle handoffs return the manual
      packet and reviews use the External Advisory handoff.
-   - An owner request that names the pair counts as approval; it never
-     overrides `always-external`. Under `always-ask` a request without a pair,
+   - An explicit choice by the owner, the controlling plan or Direction
+     (a named pair or external) wins over the setting and counts as approval.
+     `never-ask` is deferred to roadmap item 2 and unknown now.
+   - Under `always-ask` a request without a pair,
      and the Initiate continuation, still get the statement and wait for yes.
    - The project overlay can set `launch-approval`; the Kit default is
      `always-ask`.
@@ -69,9 +70,9 @@ duplicate session, and never change what the owner approved.
    capped at 200 characters or the observed Paseo limit if lower.
 5. **Recovery.**
    - **Confirmed rejection (no session created):** correct only the launch
-     expression and retry, within three attempts. Stop if the same failure
-     repeats. Allowed correction is title shortening, guarding against a future
-     limit change; any other class needs a Change Update first.
+     expression and retry once (title only). Stop if the same failure
+     repeats. One retry with a shortened title, guarding against a future limit
+     change; any other class needs a Change Update first.
    - **Never:** a different model, reasoning level, workspace, task or approval.
    - **Unavailable or ambiguous model:** stop; never a recovery fallback.
    - **Uncertain outcome:** reconcile against the session list first. One
@@ -137,7 +138,9 @@ handoffs, developed separately through `osgk-roadmap-develop`. Item 2 there
 covers automatic escalation criteria aligned with recovery and proportional
 review rules; a later item covers automated handoffs, woven into
 `cli-agent-actions` as effects. This change does not depend on that roadmap
-existing and makes no roadmap writes.
+existing and makes no roadmap writes. Its recorded origin stays standalone;
+any roadmap mapping is the roadmap's own record, reconciled at Change
+Complete as a roadmap-layer effect.
 
 ## Sequencing and overlap
 
@@ -187,6 +190,9 @@ since capture narrowed or changed it:
   situational." and "approve scaling this change down to as item one and then
   approve developing the roadmap." Automatic escalation criteria moved to the
   roadmap's item 2.
+- Plan Review round 4, owner: "Number one, I agree, number two let's defer
+  never ask. All right, please launch roadmap and also make these
+  corrections." Read as accepting decisions 1–3 and the listed fixes.
 - Planning grants no implementation authority.
 
 ## Plan baselines
@@ -205,14 +211,14 @@ since capture narrowed or changed it:
 ## Evidence and Acceptance Plan
 
 - Automated Evidence 1: Model-role loading merges the Kit default and the overlay per role, per tier and for `launch-approval`, resolves role references without cycles, and reports a missing or malformed file as no usable role.
-- Automated Evidence 2: Each `launch-approval` value behaves as specified for lifecycle and review launches: `always-ask` refuses without confirmation words, `ask-on-escalation` launches the default tier and refuses escalation without approval, `never-ask` behaves as `ask-on-escalation`, `always-external` starts nothing; an owner-named pair counts as approval.
-- Automated Evidence 3: Pre-launch validation refuses an unknown provider, model or reasoning level against a stubbed inventory before any `paseo run`, and resolves an alias only when exactly one inventory model matches.
+- Automated Evidence 2: Each `launch-approval` value behaves as specified for lifecycle and review launches: `always-ask` refuses without the owner's words, `ask-on-escalation` launches the default tier and refuses escalation without approval, `always-external` starts nothing unless an explicit local choice exists, unknown values (including `never-ask`) mean `always-ask`; an owner-named pair counts as approval.
+- Automated Evidence 3: Pre-launch validation refuses an unknown provider, model or reasoning level against a stubbed inventory before any `paseo run`, accepts exact inventory IDs only, and lists the valid IDs; the read-only `profile` operation starts nothing.
 - Automated Evidence 4: Session titles are built from entry and change, never from `--handoff`, and never exceed the lower of 200 characters and the observed limit.
-- Automated Evidence 5: A confirmed rejection is corrected and retried within three attempts, a repeated identical failure stops, and no correction changes model, reasoning, workspace, task or approval.
+- Automated Evidence 5: A title rejection is retried once with a shortened title, any other confirmed rejection or repeat stops, and no correction changes model, reasoning, workspace, task or approval.
 - Automated Evidence 6: An uncertain start is reconciled against the session list; one match is adopted, and none or several stop as `ambiguous` with no further start.
 - Automated Evidence 7: Both helpers refuse after launch when the observed provider, model, reasoning or workspace differs from the approved request, and report the attempt record.
 - Automated Evidence 8: The existing session-handoff, governed-workspace and full repository test suites pass, and strict OpenSpec validation passes.
-- Automated Evidence 9: One real Linux `osgk-plan-review` launch on this host, selected from the planner default tier with recorded confirmation words, no `--model` and the test-only no-send switch, reports `launched` with a matching observed identity and sends no packet; the session is stopped and archived, and post-stop repository and session-list checks show no other change.
+- Automated Evidence 9: One real Linux `osgk-plan-review` launch on this host, selected from the planner default tier with the owner's words, no `--model` and the evidence script's test-only packet-withholding option, reports `launched` with a matching observed identity and sends no packet; the session is stopped and archived, and then repository and session-list checks show no other change.
 - Human Acceptance 1: The owner reads the Kit default model-roles file, the *Model roles* section and the rewritten launch rule, and confirms they express the intended roles, tiers, `launch-approval` values and approval behaviour.
 
 ## Impact

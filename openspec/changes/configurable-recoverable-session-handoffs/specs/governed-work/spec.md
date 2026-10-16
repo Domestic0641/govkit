@@ -1,18 +1,18 @@
 ## ADDED Requirements
 
 ### Requirement: Launch models come from layered owner-configured role profiles
-The session-handoff helper SHALL read role profiles from the managed Kit default `.openspec-kit/config/model-roles.yaml` and the optional project-owned overlay `.osgk/model-roles.yaml`. The overlay SHALL replace the Kit default per role and per tier, with no other merge logic.
+The session-handoff helper SHALL read role profiles from the managed Kit default `.openspec-kit/config/model-roles.yaml` and the optional project-owned overlay `.osgk/model-roles.yaml`. The overlay SHALL replace the Kit default per role and per tier, with no other merge logic. A role only in the overlay SHALL need a `default` tier.
 
 #### Scenario: Overlay replaces one tier
 - **WHEN** the Kit default gives the worker default tier one pair and the project overlay gives the worker default tier another
 - **THEN** the overlay's pair is used for that tier and every other worker tier comes from the Kit default
 
 ### Requirement: Each role names its workflows and three tiers
-Each role SHALL name the workflows it covers and the tiers `default`, `first-line` and `extraordinary`. A tier SHALL name one model/reasoning pair, a list of alternative pairs, or another role. A role reference SHALL resolve to that role's same tier.
+Each role SHALL name the workflows it covers and the tiers `default`, `first-line` and `extraordinary`. A tier SHALL name one model/reasoning pair or another role; an absent non-default tier SHALL mean the owner names the pair at escalation. A role reference SHALL resolve to that role's same tier.
 
 #### Scenario: Reviewer refers to the planner role
 - **WHEN** the reviewer role's tiers name the planner role
-- **THEN** each reviewer tier resolves to the planner's pair or alternatives for the same tier
+- **THEN** each reviewer tier resolves to the planner's pair for the same tier
 
 ### Requirement: Work launches and unmapped workflows need an owner-named pair
 Work launches, workflows no role covers, and an unusable profile SHALL need an owner-named pair. The source session SHALL recommend one pair with a short reason, list the available options, and dispatch only the owner's choice. An earlier choice SHALL NOT be reused silently.
@@ -26,21 +26,21 @@ Work launches, workflows no role covers, and an unusable profile SHALL need an o
 - **THEN** the source session asks again unless the owner names the pair or a usable role applies
 
 ### Requirement: An unusable profile keeps the owner question
-A missing, unreadable or malformed merged profile, a role-reference cycle or unknown role, or a workflow no role covers SHALL mean no usable profile. The helper SHALL then refuse a launch without an owner-named pair (`model-choice-required`) before any Paseo command, and the source session SHALL ask the owner.
+A missing, unreadable or malformed merged profile (including a workflow listed by two roles), a role-reference cycle or unknown role, or a workflow no role covers SHALL mean no usable profile. The helper SHALL then refuse a launch without an owner-named pair (`model-choice-required`) before any Paseo command, and the source session SHALL ask the owner.
 
 #### Scenario: No usable profile keeps today's behaviour
 - **WHEN** no role covers the workflow, or the merged profile file is malformed
 - **THEN** the helper refuses with `model-choice-required` before any Paseo command and the source session asks the owner for the pair
 
 ### Requirement: A launch-approval setting decides when the agent asks
-The Kit default and the project overlay `.osgk/model-roles.yaml` MAY each carry one `launch-approval` setting; the overlay value SHALL replace the default, with the values `always-ask`, `ask-on-escalation`, `never-ask` and `always-external`. It SHALL apply to lifecycle and isolated review launches alike. The Kit default SHALL be `always-ask`. A missing or unknown value SHALL mean `always-ask`.
+The Kit default and the project overlay `.osgk/model-roles.yaml` MAY each carry one `launch-approval` setting; the overlay value SHALL replace the default, with the values `always-ask`, `ask-on-escalation` and `always-external`. It SHALL apply to lifecycle and isolated review launches alike. The Kit default SHALL be `always-ask`. A missing or unknown value SHALL mean `always-ask`.
 
 #### Scenario: Kit default asks first
 - **WHEN** no overlay replaces `launch-approval`
 - **THEN** the setting is `always-ask` for every lifecycle and review launch
 
 ### Requirement: The agent states the launch before it starts
-Before every profile-selected launch the source session SHALL state the route, role, tier, model, reasoning level, workflow and reason. Under `always-ask` it SHALL wait for the owner's yes, also for an owner session request that names no pair and for the Initiate continuation; the helper SHALL refuse a profile-selected launch without recorded confirmation words (`launch-confirmation-required`). Under `ask-on-escalation` and `never-ask` a default-tier launch SHALL proceed after the statement.
+Before every profile-selected launch the source session SHALL state the route, role, tier, model, reasoning level, workflow and reason. Under `always-ask` it SHALL wait for the owner's yes, also for an owner session request that names no pair and for the Initiate continuation; the helper SHALL refuse a profile-selected launch without the owner's recorded words in `--owner-words` (`launch-confirmation-required`). Under `ask-on-escalation` a default-tier launch SHALL proceed after the statement.
 
 #### Scenario: Always-ask waits for yes
 - **WHEN** the setting is `always-ask` and the workflow has a usable default-tier pair
@@ -55,14 +55,18 @@ Before every profile-selected launch the source session SHALL state the route, r
 - **THEN** the agent states the launch and the helper starts it without a question
 
 ### Requirement: Always-external never launches locally
-Under `always-external` the helper SHALL start no local session, even when the owner names a pair. A lifecycle launch SHALL return the manual handoff packet, and an isolated review SHALL use the External Advisory handoff.
+Under `always-external` the helper SHALL start no local session unless the owner, the controlling plan or applicable Direction explicitly chose a local pair for that launch. A lifecycle launch SHALL return the manual handoff packet, and an isolated review SHALL use the External Advisory handoff.
 
 #### Scenario: External setting for a lifecycle handoff
 - **WHEN** the setting is `always-external` and a lifecycle handoff is approved
 - **THEN** no Paseo session starts and the complete manual handoff is returned with reason `always-external`
 
+#### Scenario: Explicit local choice under always-external
+- **WHEN** the setting is `always-external` and the owner names a local pair for the launch
+- **THEN** the explicit choice wins and the helper launches locally with that pair
+
 ### Requirement: Escalation above the default tier needs owner approval
-Under every setting, a `first-line` or `extraordinary` selection SHALL launch only with the owner's recorded approval words for that escalation; the helper SHALL refuse a non-default tier without them (`escalation-approval-required`). Automatic escalation criteria are out of scope; until they exist, `never-ask` behaves as `ask-on-escalation`. When a tier offers alternatives the owner SHALL choose one.
+Under every setting, a `first-line` or `extraordinary` selection SHALL launch only with the owner's recorded approval words for that escalation; the helper SHALL refuse a non-default tier without them (`escalation-approval-required`); escalation approval also confirms the launch under `always-ask`. Automatic escalation criteria and a `never-ask` value are out of scope.
 
 #### Scenario: Escalation without approval
 - **WHEN** a launch requests the `first-line` or `extraordinary` tier without escalation approval words
@@ -76,25 +80,25 @@ The agent MAY recommend a tier above default from its situational judgment, citi
 - **THEN** it states its reasons and the tier's options and launches the higher tier only after owner approval
 
 ### Requirement: An owner-named model overrides the profile
-A model and reasoning level the owner names SHALL override the profile and count as model and launch approval for that launch. It SHALL NOT override an `always-external` route.
+A model and reasoning level the owner names SHALL override the profile and the `launch-approval` route, and count as model and launch approval for that launch.
 
 #### Scenario: Owner names a model
 - **WHEN** the owner names a model and reasoning level for a launch
 - **THEN** that pair is used whatever the profile says and the selection is recorded as owner-named
 
 ### Requirement: Launch pairs are validated against the live inventory
-Before `paseo run` the helper SHALL confirm that the provider is installed, that the model is listed in the provider's live model inventory, and that the reasoning level is one of that model's thinking options. An unavailable, ambiguous or incompatible pair SHALL stop before launch and SHALL NOT be replaced by another pair.
+Before `paseo run` the helper SHALL confirm that the provider is installed, that the model is listed by exact ID in the provider's live model inventory, and that the reasoning level is one of that model's thinking options. An unavailable or incompatible pair SHALL stop before launch and SHALL NOT be replaced by another pair.
 
 #### Scenario: Unknown model stops before launch
-- **WHEN** the selected model is not in the provider's inventory and no single alias match exists
-- **THEN** the helper refuses with `model-unavailable` or `model-ambiguous`, starts nothing, and substitutes no other model
+- **WHEN** the selected model is not an exact ID in the provider's inventory
+- **THEN** the helper refuses with `model-unavailable`, lists the valid IDs, starts nothing, and substitutes no other model
 
-### Requirement: An alias is resolved only to its single inventory match
-An alias SHALL be resolved to an inventory model only when exactly one inventory model matches it, and the resolution SHALL be recorded as a correction.
+### Requirement: A read-only profile operation shows the selection
+The helper SHALL provide a read-only `profile` operation for an entry or review kind that reports the setting, the resolved role, each tier's pair and its exact inventory validation, and SHALL start, send or change nothing. The source session SHALL use it to compose the launch statement.
 
-#### Scenario: Alias names one model
-- **WHEN** the selected model is an alias that exactly one inventory model matches
-- **THEN** the helper launches with that inventory model and records the alias, the resolved model and the correction
+#### Scenario: Agent previews a launch
+- **WHEN** the agent runs `profile --entry osgk-plan-review`
+- **THEN** it receives the setting, planner role, tier pairs and validation, and no Paseo session is started
 
 ### Requirement: Session titles are helper-built and capped
 The session title SHALL be built by the helper from the entry or review kind, the change and a launch marker, never from caller handoff text, and SHALL NOT exceed 200 characters or the observed Paseo title limit, whichever is lower. The full approval details SHALL stay in the packet.
@@ -104,7 +108,7 @@ The session title SHALL be built by the helper from the entry or review kind, th
 - **THEN** the session title is built from entry and change, is at most 200 characters, and the handoff text appears only in the packet
 
 ### Requirement: Confirmed launch rejections are corrected within a fixed limit
-A start failure the CLI reports as an argument or validation rejection, with no session found by reconciliation, SHALL be a confirmed rejection; one whose error text names the title SHALL be a title rejection. The helper MAY correct only the launch expression and retry, within three start attempts in total, and SHALL stop when the same failure repeats.
+A start failure the CLI reports as an argument or validation rejection, with no session found by reconciliation, SHALL be a confirmed rejection; one whose error text names the title SHALL be a title rejection. The helper MAY retry once with a shortened title after a title rejection, and SHALL stop on any other confirmed rejection or a repeated failure.
 
 #### Scenario: Rejected title is shortened and retried
 - **WHEN** a start is rejected for its title and reconciliation finds no session
