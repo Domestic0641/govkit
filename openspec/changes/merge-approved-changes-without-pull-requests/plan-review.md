@@ -491,3 +491,59 @@ unchanged scenarios were retained. No unsettled decision was shifted to Execute.
 All writes are change-local plan/support; no incoming uncommitted review dirt.
 Choose one update: checkpoint, preserving ae5ec95d, then automatically enter Plan
 Review. The authoritative change-review realization remains findings.md Stage 2.
+
+## Corrected-plan review after delivery findings
+
+Automatic Update return: 91444b76c501d024375b92a504ed3524ea005a82, tree
+4cb1253ce6ae7fc2f717f787fc22b93308bb394c; predecessor ae5ec95d preserved.
+Coverage bounded; rigor Focused challenge; context-integrated Stage 1. The prior
+stable plan b4334c58 and exact isolated Change Review/owner-approved correction
+bound all changed meaning. Scope: native evidence/history attribution/release and
+local-default qualification plus their direct scope/proof consequences. Risk is
+publication/deletion, so qualification and negative cases remain mandatory.
+Complexity remains two commands and thin callers; no infrastructure or registry
+is added. Uncertainty about arbitrary assertions/concurrent writers remains
+explicit. Plan changes are reversible; future effects are not automatically
+rolled back. Invalidated first-delivery claims remain invalid until new proof.
+The credible smaller code route keeps shared predicates but removes the all-true
+wrapper; a service, blanket unknown-state deletion or narrower tests is rejected.
+Exact Git behavior is directly testable; assertion truth/Human Acceptance is not.
+These factors support focused review of the bounded correction, not another
+isolated launch or reduced safety proof.
+
+Preflight: exact session/Git placement and OpenSpec 1.14.1 pass. Status remains
+complete repo-local spec-driven with eight full delta children; Apply 22/28 done,
+six concrete remaining remediation tasks. No unavailable task source or skip_specs
+marker. Existing delta bodies/scenario sets are byte-preserved; new requirement
+names collide with no accepted owner. Independent Show/direct comparison and
+strict validation pass. Required archive rehearsal returns merge-conflict at
+.openspec-kit/docs/generated/governance-actions.html and
+openspec/specs/governed-work/spec.md. It is not passed or waived; future Completion
+must independently qualify and resolve or stop on its actual prospective merge.
+
+Stage 1 and Stage 2 assessment: accepted realization remains repository-local
+at execution fidelity. Design now specifies the only native absence source,
+provider precedence, canonical identity and --default-branch exact input; it does
+not infer absence from missing tools. The history algorithm excludes only proven
+T history and still inspects exclusive commits/reverts plus actual T..M. Caller
+and primary protection survives neutral cleanup. Updater pre-write scope is
+independent of output, with exact workflow-to-file mapping and refusal for unknown
+outputs. Tasks reference these exact decisions and missing production cases.
+No deletion/permission/approval guard is weakened; one informed approval and
+local-only boundary remain. Optional headless flag redesign stays deferred.
+The design's assertion limitation and guide/help ownership remain usable.
+No new blocking planning finding is identified in this bounded correction.
+
+Result: corrected plan stable for the six approved remediation tasks, not proof
+of their implementation and not acceptance. Findings 1/2/6 are resolved at planning
+level only; Change Review owns final delivery dispositions. Owner's “Approve”
+authorizes the stated bounded implementation after this gate. Automatically resume
+Change Execute and ultimately return completed correction to originating Change
+Review, without a new owner prompt or inferred reviewer launch.
+
+Checkpoint: substantive review relies on 91444b76; preserve it. One update:
+terminal review-record successor containing only plan-review.md; no amendment,
+publication, code, task or roadmap write. Writing reconciliation retains exact
+checks and known conflicts while moving the practical stable-plan/remaining-work
+result ahead of detailed factor evidence in the owner update. No acceptance or
+functional success is inferred from the planning checks.
