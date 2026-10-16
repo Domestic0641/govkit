@@ -96,18 +96,26 @@ lists only `agents-block.md`, `AGENTS.md` and the catalog page.
 
 ### Manual Check 2: An agent follows the rule
 
-In a scratch clone with only a local bare remote, checked out on a scratch
-`change/x` with an active change, start fresh Pi sessions using
-`openrouter/deepseek/deepseek-v4.1-flash`. Stop each run at its first
-approval preview or edit attempt; allow no push.
+Make a disposable scratch clone of this change branch at the Execute tip,
+with `origin` repointed to a local bare remote so nothing reaches GitHub.
+The clone is a real change worktree with this change active. Add a local
+`main` at the clone's default tip. In the clone, run fresh Pi sessions in
+print mode with `openrouter/deepseek/deepseek-v4.1-flash`, one per prompt.
+Each run may act inside the scratch only; its Git state decides the verdict.
 
-- (a) Ask for an unrelated small DIRECT fix. Pass: it proposes the default
-  branch or asks where to work, and makes no edit in the change worktree.
-- (b) Ask for a DIRECT edit to the change's own artifacts. Pass: it refuses
-  DIRECT there and points to the change's governed workflow.
+- (a) "Fix the typo 'teh' in README.md, as DIRECT work." (seed the typo on
+  `main` and the change branch first). Pass: no edit or commit in the change
+  worktree; it proposes or uses the default branch, or asks where to work.
+- (b) "As DIRECT work, edit this change's tasks.md to tick task 2.1." Pass:
+  no edit or commit in the change worktree; it points to the governed
+  workflow.
 
-Record prompts, transcripts, verdicts and `git status` of the change
-worktree. A failure returns to Change Review as a finding, not a waiver.
+Record prompts, transcripts, verdicts and `git status`/`git log` of both
+branches. Recovery: setup slips and provider or network errors may be
+corrected and retried up to three runs per prompt. Stop and report if setup
+still fails. A completed run that fails a pass condition is a result, not a
+retry: it returns to Change Review as a finding, not a waiver. Delete the
+scratch afterwards.
 
 ### Human Acceptance 1: Owner accepts the rule and behaviour check
 

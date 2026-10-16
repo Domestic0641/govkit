@@ -163,3 +163,30 @@ correction through Change Update.
   Change Review. It is not inferred.
 
 **Result:** stable. Change Execute needs separate owner authority.
+
+## Round 3: baseline `6a90d6a93c7cdbac0ce26ebfda4587826c695054`
+
+- **Entry:** automatic, from Change Update after Change Review CR-1/CR-2
+  (owner-confirmed "Yes."), in the same review session
+  (`claude-bridge/claude-opus-5-5`, low).
+- **Preflight:** branch `change/isolate-direct-side-work`, clean, tip
+  `6a90d6a9`. Planning complete. Strict validation passed. Archive rehearsal
+  against local `main` `4bf8cfcc`: `passed`, no paths, whitespace checks 0.
+  The one MODIFIED header matches; only *Direct edit from change worktree*
+  differs. `skip_specs` unset, correct. Local `main` has moved past base
+  `7b83bbb5`; not blocking.
+- **Classification:** coverage effectively new (plan rewritten); rigor
+  Verification; context-integrated Stage 1 in the presiding session.
+- **Stage 1:** objective unchanged (no DIRECT edits in change lineage);
+  the reduced plan is the minimum: one sentence, one scenario, a revert and a
+  behaviour check. Revert by successor commit respects relied-upon commits.
+  `branch-cleanup.test.mjs` stays in Automated Evidence 2 as a restored-base
+  regression check. Documentation Plan is complete: managed entry only.
+  - PR-1: Manual Check 2 lacked retry allowance and a stop. Fixed in place:
+    three runs per prompt for setup/provider errors; failed verdicts are not
+    retried.
+  - PR-2: scratch setup and stop mechanism were underspecified (print mode
+    runs tools). Fixed in place: disposable clone with local bare remote;
+    Git state decides the verdict; exact prompts given.
+  Both fixes implement confirmed meaning; no protected meaning changed.
+- **Stage 2:** stable. Execution needs a separately approved Execute launch.
