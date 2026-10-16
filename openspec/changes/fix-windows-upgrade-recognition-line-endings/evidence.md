@@ -90,3 +90,50 @@ authority from the tool's session-access refusal. Exact errors, checkpoint,
 remaining task and unverified remote state were retained. This record is a linked
 execution successor because Windows staging relied on the implementation commit;
 the implementation checkpoint is preserved. No publication is performed.
+
+## Automated Evidence 3 / Task 2.3 — retry reached Windows, suite failed
+
+The owner said “Try again.” Session access then succeeded. The exact implementation
+commit `6ad0922dbce731c66059502a4ec5e51835310a81` and its release-tag history
+were staged through Linux `~/.cache/paseo-windows/rdp/in` into the remote session
+folder. History was transferred as seven bounded bundle parts because the release
+fixtures read historical Git objects. No host software or persistent settings
+were changed. The staged checkout used command-local `core.autocrlf=false`;
+updater-created worktrees retained the updater's unchanged Windows settings.
+
+Command: `node --test tests/osgk-updater.test.mjs tests/osgk-release-bundle.test.mjs tests/default-branch-integration.test.mjs tests/branch-cleanup.test.mjs`.
+Result on `BIAPRDAPP1`: **41 passed, 11 failed, 1 skipped**, exit 1.
+Both `platform journey prepares an isolated committed upgrade without touching
+dirty project files` and `upgrade recognition survives checkout conversion and
+still rejects committed drift` passed. The targeted regression is supported on
+this Windows host, but Automated Evidence 3's full-pass obligation is not met.
+
+Failures include missing `tar` and `which`, root-command launch failures, and
+`preparation commits ignored managed entries without adopting unrelated ignored
+files / install`, which expected `recognized` but received `managed-drift`.
+The latter concerns the unchanged installation path, not the fixed upgrade
+recognition path. Its cause and baseline status have not been established;
+none of these failures is waived or reported as passed. Fixing the host or
+expanding installation behavior is outside this change's approved scope.
+
+The command was polled to a terminal result, never replayed. The complete log was
+retrieved to `~/.cache/paseo-windows/rdp/out/recognition-windows-focused.log`
+and preserved [here](evidence/windows-focused.log) byte-for-byte (UTF-16 output,
+SHA-256 `987f6caafdc60acaf36da38665fa71df4643cffed720c706daed3b159927969a`).
+`windows_cleanup` returned `clean` and verified removal of the remote session
+folder. No remote staging remains according to that result.
+
+Task 2.3 stays unchecked. No other safe execution task remains. Human Acceptance 1
+summary: the original upgrade failure and new regression now pass on Windows,
+but the required focused suite does not; the release blocker cannot yet be
+represented as fully removed. No acceptance is requested during execution.
+The unmet Windows proof requires Plan Review Stage 2 assessment before any
+scope or proof change; no Change Review admission or release rebuild is claimed.
+
+Same-context rewrite covered this retry result and the owner-facing blocker
+summary. The revision leads with the distinction between targeted regression
+success and full-suite failure, preserves exact counts and uncertain causes,
+and separates cleanup from pending proof. Error codes, commands, immutable
+checkpoint and captured log were retained for precision. The retry record is
+an execution-owned successor to `28608d1d`; relied-upon source identities remain
+reachable and no publication is performed.
