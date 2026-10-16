@@ -32,3 +32,10 @@
 | F8 no canonical owner / name collision | Accepted | One canonical "Model roles" section in `harness-workspaces.md`; other surfaces link to it; files renamed `.openspec-kit/config/model-roles.yaml` and `.osgk/model-roles.yaml` |
 
 Corrections route Change Update → Plan Review after the owner decides F3, F4 and F7.
+
+## Round 1 — owner decisions and Change Update
+
+- **Owner (F3, F4, F7):** "Local will be the new default but the agent should say what they are going to do first and seek a yes. Any escalation beyond the default model for a given profile is needed. Can we have a setting (always ask, never ask, ask on escalation, always external)? For osgk the setting can start with always ask. And this applies to reviews as well as other lifecycles. Agree w the other recommendations."
+- **Change Update applied:** `launch-approval` setting (Kit default `always-ask`) for lifecycle and review launches; reviewer role states local and offers external; F1, F2, F4–F8 corrections as assessed; files renamed `model-roles.yaml`.
+- **Validation:** strict validation valid; archive rehearsal passed.
+- **Next:** Plan Review round 2 (changed plan; isolated Stage 1 under the same rigor).

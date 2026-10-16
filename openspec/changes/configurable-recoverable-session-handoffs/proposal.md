@@ -17,17 +17,16 @@ against the session records.
 ## What Changes
 
 **Outcome.** Lifecycle handoffs and isolated Stage 1 review launches choose
-their model from owner settings, check what they are about to launch, recover
-from errors that can be safely corrected, never create a duplicate session, and
-never change what the owner approved.
+their model from owner settings, say what they will launch before launching,
+check it, recover from errors that can be safely corrected, never create a
+duplicate session, and never change what the owner approved.
 
-1. **Role profiles in two layers.**
-   - A Kit default profiles file, `.openspec-kit/config/agent-profiles.yaml`,
-     is managed payload and replaced on upgrade. It holds the owner's
-     cross-project table.
-   - An optional project overlay, `.osgk/agent-profiles.yaml`, is project-owned
-     and outside the managed paths. The overlay wins per role and per tier;
-     there is no other merge logic.
+1. **Model roles in two layers.**
+   - A Kit default, `.openspec-kit/config/model-roles.yaml`, is managed
+     payload and replaced on upgrade. It holds the owner's cross-project table.
+   - An optional project overlay, `.osgk/model-roles.yaml`, is project-owned
+     and outside the managed paths. The overlay wins per role, per tier and for
+     the `launch-approval` setting; there is no other merge logic.
    - Each role names the workflows it covers and three tiers: `default`,
      `first-line` and `extraordinary`. A tier names one model/reasoning pair,
      several alternatives, or another role.
@@ -37,59 +36,57 @@ never change what the owner approved.
        chooses.
      - **worker** — Change Execute: Sol 5.6 low, then Opus 5.5 low, then the
        planner role.
-     - Change Update, Change Complete and work-transition launches are not
-       mapped in the starting table, so they keep asking until the owner adds
-       them in settings.
      - **reviewer** — isolated Stage 1 review: uses the planner role. The
-       agent judges whether a review warrants escalation; escalation still
-       needs owner approval. The `pi-reviewer` provider stays fixed.
-   - Model names are owner-supplied examples, checked at launch, never
-     assumed valid.
-2. **Choosing a model.**
-   - **Default tier:** launch straight away and state the role, tier, model,
-     reasoning level, workflow and reason.
-   - **Any tier above default:** flag the escalation, give the trigger and the
-     options, and wait for owner approval. The helper refuses a non-default
-     tier without recorded approval words.
-   - **Owner-named model:** always overrides the profile and counts as
-     approval.
-   - **No usable profile:** ask every time, as today. This applies when the
-     merged settings have no role for the workflow or the configured pair
-     fails validation.
-   - **Written triggers:** the owner asks; a review returns the same change
-     once (first-line) or twice (extraordinary); or the plan is marked
-     high-risk or cross-cutting. For the reviewer role the agent may also
-     recommend escalation, for example for Deep or Adversarial rigor.
-3. **Pre-launch checks.** Provider, model and reasoning level must appear in
-   the provider's live model inventory and be compatible. Required arguments
-   and the workspace must be valid. Titles are short, identifying and capped at
-   200 characters; the full approval details stay in the packet.
-4. **Recovery.**
-   - **Confirmed rejection (no session created):** correct only how the launch
-     is expressed and retry, within three attempts in total. Stop if the same
-     failure repeats.
-   - **Allowed corrections:** shortening the title, an alias that
-     unambiguously names the approved model, and the one equivalent argument
-     format.
-   - **Never:** a different model, reasoning level, workspace, task or approval
-     scope.
-   - **Unavailable or ambiguous model:** follows the profile's approval rules;
-     never a recovery fallback.
-   - **Uncertain outcome:** reconcile against the session records before any
-     retry. An existing session is adopted, not duplicated.
-   - **Attempt record:** the result reports the original request, each error,
-     each correction and the resulting session.
-5. **Checking the launched session.** After launch, both helpers confirm the
-   observed provider, model, reasoning level and workspace match what was
-   approved. The review helper already checks the pair; the lifecycle helper
-   gains the check.
-6. **Rules, documentation and tests.** Replace the ask-every-time
-   launch rule, update the reviewer-selection rule,
-   ship the commented Kit default, and add focused helper tests.
+       agent judges whether a review warrants escalation. The `pi-reviewer`
+       provider stays fixed.
+     - Change Update, Change Complete and in-stage work launches are not
+       mapped, so they keep asking until the owner adds them.
+   - Model names are owner-supplied examples, checked at launch.
+2. **One `launch-approval` setting** for lifecycle and review launches:
+   - `always-ask` (the Kit default): the agent states the route, role, tier,
+     pair and reason and launches only after the owner's yes. For review,
+     local is the stated default and external is offered as the alternative.
+   - `ask-on-escalation`: the default tier launches after the statement;
+     any tier above default waits for approval.
+   - `never-ask`: launches, including escalations backed by a written
+     trigger, proceed after the statement.
+   - `always-external`: no local session; lifecycle handoffs return the manual
+     packet and reviews use the External Advisory handoff.
+   - An owner-named pair always overrides the role and counts as approval.
+   - No usable role for the workflow keeps today's question.
+3. **Escalation triggers with evidence:** the owner asks; this change's review
+   records show one (first-line) or two (extraordinary) returns by Plan Review
+   or Change Review; or the latest review recorded Deep or Adversarial rigor.
+   The agent cites the record.
+4. **Pre-launch checks.** Provider, model and reasoning level must appear in
+   the live inventory. Titles are helper-built, never from handoff text, and
+   capped at 200 characters or the observed Paseo limit if lower.
+5. **Recovery.**
+   - **Confirmed rejection (no session created):** correct only the launch
+     expression and retry, within three attempts. Stop if the same failure
+     repeats. Allowed corrections are title shortening plus any other
+     expression-only correction whose rejection is observed on the host
+     during Execute.
+   - **Never:** a different model, reasoning level, workspace, task or approval.
+   - **Unavailable or ambiguous model:** stop; never a recovery fallback.
+   - **Uncertain outcome:** reconcile against the session list first. One
+     match is adopted; several or none stop as `ambiguous` with no retry.
+   - **Attempt record:** the result reports request, errors, corrections and
+     resulting session.
+6. **Post-launch check.** Both helpers confirm the observed provider, model,
+   reasoning and workspace before sending the packet.
+7. **Rules, documentation and tests.** One canonical *Model roles* section in
+   `harness-workspaces.md`, linked from the reviewer standard; the rewritten
+   launch and reviewer-selection rules; the commented Kit default; focused
+   helper tests.
 
 **BREAKING (protected meaning):** the accepted requirement "OSGK never chooses
-the model or reasoning level" is replaced by owner-configured profile
-selection. Without a usable profile the old behaviour is unchanged.
+the model or reasoning level" is replaced by owner-configured model roles.
+Consumer effect: every project that upgrades receives this Kit owner's role
+table with `always-ask`, so launches change from "name a model" to "here is the
+planned model, yes?". A project changes models or the setting in its own
+`.osgk/model-roles.yaml`; it cannot edit the managed file. Changing the shared
+default needs a governed Kit change and a release.
 
 **Out of scope:** the Change Review → Change Complete completion handoff and
 every other new lifecycle launch path (to be developed later with other
@@ -149,6 +146,8 @@ since capture narrowed or changed it:
 - **Completion handoff removed**, to be developed with other lifecycle routing.
 - **Recovery, validation, title cap and post-launch check added** after the
   title-length launch rejection.
+- **`launch-approval` setting added** in Plan Review round 1 Stage 2, with
+  `always-ask` as the Kit default for lifecycle and review launches.
 
 ## Planning provenance
 
@@ -160,6 +159,12 @@ since capture narrowed or changed it:
 - The change name was left to the agent and accepted with the plan.
 - Planning was continued in this workspace through an owner-approved Opus 5.5
   low handoff ("Handoff to opus 5.5 low").
+- Plan Review round 1 Stage 2, owner: "Local will be the new default but the
+  agent should say what they are going to do first and seek a yes. Any
+  escalation beyond the default model for a given profile is needed." and
+  "Can we have a setting (always ask, never ask, ask on escalation, always
+  external)? For osgk the setting can start with always ask. And this applies
+  to reviews as well as other lifecycles. Agree w the other recommendations."
 - Planning grants no implementation authority.
 
 ## Plan baselines
@@ -169,31 +174,32 @@ since capture narrowed or changed it:
 - **Retained beyond it, each at explicit owner request:** profiles with
   approval-gated escalation (removes the repeated question); the reviewer
   role; the Kit default with project overlay (one config for every project);
-  uncertain-outcome reconciliation (without it any retry risks a duplicate).
+  uncertain-outcome reconciliation (adopts a session a failed-looking start
+  created); the `launch-approval` setting.
 - **Rejected:** settings inside `openspec/config.yaml` (Kit keys in OpenSpec's
   file); automatic difficulty detection (written triggers are enough); a
   persistent attempt registry (the attempt record lives in the helper result).
 
 ## Evidence and Acceptance Plan
 
-- Automated Evidence 1: Profile loading merges the Kit default and the project overlay per role and per tier, resolves role references without cycles, and reports a missing or malformed file as "no usable profile".
-- Automated Evidence 2: Selection launches the default tier without a question, refuses a non-default tier without escalation approval words, and treats an owner-named pair as approved.
+- Automated Evidence 1: Model-role loading merges the Kit default and the overlay per role, per tier and for `launch-approval`, resolves role references without cycles, and reports a missing or malformed file as no usable role.
+- Automated Evidence 2: Each `launch-approval` value behaves as specified for lifecycle and review launches: `always-ask` refuses without confirmation words, `ask-on-escalation` launches the default tier and refuses escalation without approval, `never-ask` launches a triggered escalation, `always-external` starts nothing; an owner-named pair counts as approval.
 - Automated Evidence 3: Pre-launch validation refuses an unknown provider, model or reasoning level against a stubbed inventory before any `paseo run`, and resolves an alias only when exactly one inventory model matches.
-- Automated Evidence 4: Session titles are built from entry and change, never from `--handoff`, and never exceed 200 characters.
+- Automated Evidence 4: Session titles are built from entry and change, never from `--handoff`, and never exceed the lower of 200 characters and the observed limit.
 - Automated Evidence 5: A confirmed rejection is corrected and retried within three attempts, a repeated identical failure stops, and no correction changes model, reasoning, workspace, task or approval.
-- Automated Evidence 6: An uncertain start is reconciled against the session list; one match is adopted, none permits one unchanged retry, and several matches stop without a launch.
+- Automated Evidence 6: An uncertain start is reconciled against the session list; one match is adopted, and none or several stop as `ambiguous` with no further start.
 - Automated Evidence 7: Both helpers refuse after launch when the observed provider, model, reasoning or workspace differs from the approved request, and report the attempt record.
 - Automated Evidence 8: The existing session-handoff, governed-workspace and full repository test suites pass, and strict OpenSpec validation passes.
-- Automated Evidence 9: One real Linux lifecycle launch through the profile default tier on this host reports `launched` with a matching observed identity, and the launched session is then archived.
-- Human Acceptance 1: The owner reads the Kit default profiles file and the rewritten launch rule and confirms they express the intended roles, tiers and approval behaviour.
+- Automated Evidence 9: One real Linux `osgk-plan-review` launch on this host, selected from the planner default tier with recorded confirmation words and no `--model`, reports `launched` with a matching observed identity; the session is stopped and archived immediately after the result.
+- Human Acceptance 1: The owner reads the Kit default model-roles file, the *Model roles* section and the rewritten launch rule, and confirms they express the intended roles, tiers, `launch-approval` values and approval behaviour.
 
 ## Impact
 
 - Code: `.openspec-kit/lib/session-handoff/` (new `profiles.mjs` and
   `launch.mjs`; `paseo.mjs`, `review.mjs`, `index.mjs`),
   `.openspec-kit/bin/session-handoff.mjs`.
-- Configuration: new managed `.openspec-kit/config/agent-profiles.yaml`; the
-  first project-owned settings location `.osgk/agent-profiles.yaml` (optional,
+- Configuration: new managed `.openspec-kit/config/model-roles.yaml`; the
+  first project-owned settings location `.osgk/model-roles.yaml` (optional,
   not created by this change).
 - Standards and docs: `harness-workspaces.md`, `review-and-response.md`,
   `isolated-agent-profiles.md`, `.openspec-kit/docs/install-or-upgrade.md`.

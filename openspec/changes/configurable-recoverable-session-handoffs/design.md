@@ -42,14 +42,14 @@ attempt registry or any scheduler.
 
 ### D1. Two profile files, one fixed merge
 
-- **Kit default:** `.openspec-kit/config/agent-profiles.yaml`. It is managed
+- **Kit default:** `.openspec-kit/config/model-roles.yaml`. It is managed
   payload (already inside `.openspec-kit/`), so upgrades replace it and the
   owner edits it once in the Kit source.
-- **Project overlay:** `.osgk/agent-profiles.yaml`, optional and project-owned.
+- **Project overlay:** `.osgk/model-roles.yaml`, optional and project-owned.
   `.osgk/` is outside `.openspec-kit/distribution.txt`, so the updater never
   touches it. This change creates no overlay file.
-- **Merge:** start from the Kit default; for every `roles.<role>` in the
-  overlay, replace `workflows` if given and replace each tier the overlay
+- **Merge:** start from the Kit default; an overlay `launch-approval`
+  replaces the default's; for every `roles.<role>` in the overlay, replace `workflows` if given and replace each tier the overlay
   names. Nothing deeper merges (a tier's alternatives list is replaced whole).
   An overlay role absent from the default is added.
 - **Why not one file:** the owner uses one config across projects (source
@@ -63,6 +63,7 @@ Reuse `parseReadableYaml`; no new dependency. Block maps and lists only (the rea
 # OSGK agent profiles. Model names are examples: the helper checks them
 # against `paseo provider models <provider>` at launch.
 version: 1
+launch-approval: always-ask
 roles:
   planner:
     workflows:
@@ -102,195 +103,195 @@ roles:
       role: planner
 ```
 
-- A tier value is a pair object, a list of pair objects (alternatives), or
-  `{ role: <name> }`. A role reference resolves to the named role's same tier;
+- `launch-approval` is one of `always-ask`, `ask-on-escalation`, `never-ask`,
+  `always-external`; missing or unknown means `always-ask`. It applies to
+  lifecycle and review launches alike.
+- A tier value is a pair map, a list of pair maps (alternatives), or
+  `role: <name>`. A role reference resolves to the named role's same tier;
   references are followed with a visited set, and a cycle or unknown role
   makes that tier unusable.
-- `workflows` holds lifecycle entry names, plus the reserved name
-  `stage-1-review` for isolated review. A workflow listed by two roles is a
-  malformed file.
-- Exact model IDs are used in the shipped default so validation does not
-  depend on aliases. Execute confirms each ID against the live inventory
-  (Task 1.2); an ID absent from the inventory is reported to the owner, not
-  replaced.
+- `workflows` holds lifecycle entry names plus the reserved name
+  `stage-1-review`. A workflow listed by two roles is malformed. Work
+  launches (`--work`) have no entry and are never mapped; they keep asking.
 - **Malformed** (parse error, unknown tier key, pair without both `model` and
-  `thinking`, `version` other than 1) makes the merged profile unusable as a
-  whole; the helper reports `profile-invalid:<reason>` alongside
-  `model-choice-required`.
+  `thinking`, `version` other than 1) makes the merged file unusable; the
+  helper reports `profile-invalid:<reason>` alongside `model-choice-required`.
+- Exact model IDs avoid alias dependence. Task 1.2 confirms each against the
+  live inventory; an absent ID is reported to the owner, not replaced.
+
 ### D3. Selection module and CLI surface
 
 New `.openspec-kit/lib/session-handoff/profiles.mjs`:
 
-- `loadProfiles({ root, readFile })` → `{ usable, roles, source, reason }`.
-- `selectPair({ profiles, workflow, tier = 'default', choice, ownerPair })` →
-  `{ status: 'selected' | 'needs-choice' | 'unusable', role, tier, pair,
-  alternatives, source: 'owner-named' | 'profile-default' |
-  'profile-escalation' }`.
+- `loadProfiles({ root, readFile })` → `{ usable, roles, launchApproval,
+  source, reason }`.
+- `selectPair({ profiles, workflow, tier = 'default', ownerPair, choiceIndex })`
+  → `{ status: 'selected' | 'needs-choice' | 'unusable' | 'external', role,
+  tier, pair, alternatives, source: 'owner-named' | 'model-role' }`.
+
+Gate applied by the helper before any Paseo command (owner-named pairs skip
+it, because naming the pair is the approval):
+
+| `launch-approval` | default tier | tier above default |
+| --- | --- | --- |
+| `always-ask` | needs `--confirm <owner words>` else `launch-confirmation-required` | needs `--escalation-approval` else `escalation-approval-required` |
+| `ask-on-escalation` | launches | needs `--escalation-approval` |
+| `never-ask` | launches | launches with `--trigger <cited record>` |
+| `always-external` | `fallback` / `always-external` with the manual or External Advisory packet | same |
 
 CLI changes in `session-handoff.mjs`:
 
-- `--model`/`--thinking` stay; when both are given the selection is
-  `owner-named` (the caller passes them only when the owner named them).
-- When neither is given, the helper loads profiles and selects the `default`
-  tier for the entry (or `stage-1-review` for `--kind`).
-- New `--tier first-line|extraordinary` and `--escalation-approval <owner
-  words>`. A non-default tier without approval words is refused
-  (`escalation-approval-required`) before any Paseo command. A tier with
-  alternatives needs `--choice-index <n>` (the owner's pick); without it the
-  helper returns `needs-choice` with the options.
-- New read-only operation `profile --entry <e> | --kind plan|change` prints
-  the resolved role, every tier's pairs, and inventory validation for each,
-  with no session effects. The source session uses it to state the default
-  launch or to present escalation options.
-- The `paseo` and `paseo-review` results add `selection: { role, tier, source,
-  pair, approval }`.
+- `--model`/`--thinking` stay optional; both given means `owner-named`.
+- New `--tier first-line|extraordinary`, `--confirm`, `--escalation-approval`,
+  `--trigger`, `--choice-index <n>`; alternatives without `--choice-index`
+  return `needs-choice` with the options.
+- New read-only operation `profile --entry <e> | --kind plan|change` prints the
+  setting, resolved role, every tier's pairs and their inventory validation,
+  with no session effects. The source session uses it to compose the
+  statement ("I will launch a local Plan Review with
+  `claude-bridge/claude-opus-5-5` low, planner default tier, because …; yes?").
+- Results add `selection: { role, tier, source, pair, setting, approval }`;
+  the packet header records selection source, role and tier.
 
-**Reviewer route.** For isolated review, a usable reviewer default tier counts
-as the owner's local choice with that pair (precedence: controlling plan →
-current Direction → reviewer profile → question; see the `governed-review`
-delta). An explicit plan or Direction `external` still wins. Escalation for
-the reviewer is the agent's judgment (for example Deep or Adversarial rigor)
-and always needs approval. The `pi-reviewer` provider is fixed.
+**Reviewer route.** Precedence: controlling plan → current Direction →
+reviewer role under the setting → the local-or-external question. Under
+`always-ask` the statement offers external as the alternative. Reviewer
+escalation is the agent's judgment, citing a written trigger.
+
+**Escalation triggers.** Owner request; returns counted from this change's
+`plan-review.md` and `change-review.md` rounds whose disposition returned the
+change for correction; the latest round's recorded rigor (Deep or
+Adversarial). The agent cites the round.
 
 ### D4. Shared launch module
 
-New `.openspec-kit/lib/session-handoff/launch.mjs`, used by both
-`startLifecycle` and `startReview` so one implementation owns validation,
-title, start, reconciliation, retry and observed-identity checks:
+New `.openspec-kit/lib/session-handoff/launch.mjs`, used by `startLifecycle`
+and `startReview`:
 
-1. **Validate** (`validatePair`): run `paseo provider models <provider>
-   --json` once; require the model ID in the list (exact match), else try
-   alias resolution, else `model-unavailable`; require `thinking` in that
-   model's `thinkingOptionIds`, else `thinking-unsupported`. Provider missing
-   from `paseo provider ls --json` → `provider-unavailable`.
-2. **Alias resolution:** normalise by lower-casing and treating spaces, `.`,
-   `_` and `-` as one separator; match against each inventory `id`, the `id`
-   after its last `/`, and the display `model`. Exactly one match → use it and
-   record `{ correction: 'alias', from, to }`. Two or more → `model-ambiguous`.
-   Example: `opus 5.5` → `claude-bridge/claude-opus-5-5`.
-3. **Title** (`buildTitle`): `OSGK <label> <change> [<marker>]` where `<label>`
-   is the entry without `osgk-` (or `review plan|change`) and `<marker>` is
-   eight hex characters from `crypto.randomBytes`. If longer than 200
-   characters, truncate `<change>` and keep the marker. Never use
-   `--handoff`.
-4. **Start attempt:** `paseo run --background --json --workspace <id> --title
-   <title> --provider <p> --model <m> --thinking <t> <HOLD>`.
-5. **On any start exception or unparseable output → reconcile:** run
-   `paseo ls --json` including archived agents, filter by canonical `cwd`
-   equal to the workspace and `name` containing the attempt's marker.
-   - one match → adopt its id and continue at the existing wait/inspect step;
-   - several → stop `launch-duplicate-observed` with their ids;
-   - none → classify.
-   - If the list itself fails → stop `launch-outcome-unknown` (no retry).
-6. **Classify** the error text from the CLI (stderr/stdout of the failed
-   `execFileSync`):
-   - title rejection (mentions title and length/too long) → correction
-     `title-shortened`: rebuild with `<change>` truncated to 40 characters.
-   - unknown model / invalid model → correction `alias` only if step 2 now
-     finds a single match not yet tried; otherwise `model-unavailable`, stop.
-   - argument-format rejection (unknown option or invalid provider/model
-     form) → correction `argument-format`: switch to `--provider <p>/<m>`
-     without `--model` (or back), once.
-   - anything else, including timeout (`ETIMEDOUT`/`SIGTERM`) →
-     `unclassified`: one unchanged retry with a new marker.
-   Matching patterns live in one table in `launch.mjs`; Execute fixes them
-   from the observed CLI messages (Task 2.1) and tests use those exact texts.
-7. **Limit:** at most three start attempts in total. Stop when the same
-   classification repeats, when no allowed correction remains, or at the
-   limit; return `refused` (confirmed, uncorrectable) or `ambiguous`
-   (unclassified/unknown) with `manualHandoff`.
-8. **Observed identity:** after wait, `paseo inspect` must show the workspace
-   cwd and `Provider`, `Model`, `Thinking` equal to the validated request
-   (after any alias correction). Mismatch → `observed-pair-mismatch`; no
-   packet is sent. Lifecycle sessions are then detached as today; review
-   sessions keep their existing finish/post-check path.
-9. **Attempt record:** the result carries `attempts: [{ n, title, args (no
-   packet), error, classification, correction, adoptedSessionId }]` and
-   `requested`/`observed`. Nothing is written to disk.
+1. **Validate:** `paseo provider ls --json` and `paseo provider models
+   <provider> --json` once; exact ID, else alias, else `model-unavailable`;
+   thinking in `thinkingOptionIds`, else `thinking-unsupported`.
+2. **Alias:** lower-case; spaces, `.`, `_`, `-` as one separator; match each
+   inventory `id`, its last segment and display `model`. One match → use and
+   record `{ correction: 'alias', from, to }`; several → `model-ambiguous`.
+3. **Title:** `OSGK <label> <change> [<marker>]`, marker eight hex characters
+   from `crypto.randomBytes`; truncate `<change>` to fit the lower of 200 and
+   the limit observed in Task 1.2. Never `--handoff`.
+4. **Start:** `paseo run --background --json --workspace <id> --title <title>
+   --provider <p> --model <m> --thinking <t> <HOLD>`.
+5. **On any start exception or unparseable output → reconcile:** list agents
+   including archived (flag from Task 1.2), match canonical `cwd` and the
+   marker in the field Task 1.2 shows carries the title. One → adopt; several
+   → `launch-duplicate-observed`; list failure → `launch-outcome-unknown`;
+   none → classify.
+6. **Classify** from the recorded CLI error text (one table in `launch.mjs`):
+   - observed title rejection → `title-shortened` (change truncated to 40);
+   - any other observed expression-only rejection from Task 1.2 → its one
+     recorded correction; a class with no observed rejection is not shipped;
+   - model or thinking rejection → stop `model-unavailable`, no other model;
+   - anything else, including timeout → stop `ambiguous` with the marker; no
+     retry.
+7. **Limit:** three start attempts; stop on a repeated classification or when
+   no correction remains.
+8. **Observed identity:** `paseo inspect` cwd, `Provider`, `Model`,
+   `Thinking` must equal the validated request; else `observed-pair-mismatch`
+   and no packet. Lifecycle sessions detach as today; review keeps its
+   finish/post-check path.
+9. **Attempt record** in the result: `attempts: [{ n, title, args (no packet),
+   error, classification, correction, adoptedSessionId }]`. Nothing persists.
 
-**Never changed by a correction:** provider, model (other than alias → its
-single match), thinking, workspace, packet, entry, approval. Packet send is
-never retried.
+Corrections never change provider, model (beyond alias), thinking,
+workspace, packet, entry or approval. Packet send is never retried.
 
-### D5. Rules and skill text
+### D5. Rules and documentation
 
-- `harness-workspaces.md` › *Owner-approved session launch*, step 3 is
-  replaced: profile selection, the default-tier announcement, approval for
-  escalation, owner-named override, written triggers, the no-usable-profile
-  fallback, and the `profile` operation. Steps 5–6 and the closing paragraph
-  replace "no automatic retries" with the bounded recovery in D4 and add the
-  observed-identity check. The launch command shows `--model/--thinking` as
-  optional and the new `--tier/--escalation-approval/--choice-index` flags.
-- `isolated-agent-profiles.md` › *Select an isolated lifecycle reviewer*
-  adds the reviewer profile as precedence step 3 and the agent's escalation
-  judgment; the question becomes step 4.
-- `review-and-response.md` › *Freeze a contained packet*: dispatch command
-  shows `--model/--thinking` as optional; one sentence pointing to the
-  profile standard for the reviewer default.
+- **Canonical owner:** a new *Model roles* section in
+  `.openspec-kit/standards/harness-workspaces.md`, before *Owner-approved
+  session launch*, owns files, merge, tiers, `launch-approval` values and the
+  gate table, triggers, reviewer route and the no-usable-role fallback. Other
+  surfaces link to it; the YAML comments only summarise and link.
+- *Owner-approved session launch*: step 3 links to *Model roles* and keeps
+  the question for unmapped workflows and work launches; steps 5–6 and the
+  closing paragraph replace "no automatic retries" with D4's bounded
+  recovery and add the observed-identity check; the lifecycle command block
+  shows the optional and new flags. *Work transitions inside a stage* keeps
+  `--model/--thinking` required and its asking rule.
+- `isolated-agent-profiles.md` › *Select an isolated lifecycle reviewer*:
+  replace "This standard is the sole model-selection authority … second model
+  ladder" with "Model selection for the local reviewer follows this precedence
+  and the *Model roles* section; no other workflow or file defines a ladder";
+  replace "Do not infer a choice from … defaults" with "provider defaults";
+  add the reviewer-role step 3 and the escalation judgment; the question
+  becomes step 4.
+- `review-and-response.md` › *Freeze a contained packet*: optional
+  `--model/--thinking` and a link to *Model roles*.
 - Lifecycle skills: unchanged; they already point to the launch rule.
 
 ### D6. Why the shared module is retained
 
 Both helpers need identical validation, title, reconciliation and retry
-behaviour; two copies would drift and double the tests. The module adds no
-new process, state or service.
+behaviour; two copies would drift and double the tests. It adds no process,
+state or service.
 
 ## Accepted-owner reconciliation
 
 | Accepted owner | Result |
 | --- | --- |
-| `governed-work` › Launches use the Pi provider with owner-chosen models | Modified (profile or owner-named pair) |
-| `governed-work` › OSGK never chooses the model or reasoning level | Removed; replaced by the profile, escalation and no-usable-profile requirements |
+| `governed-work` › Launches use the Pi provider with owner-chosen models | Modified |
+| `governed-work` › OSGK never chooses the model or reasoning level | Removed; replaced by model roles, `launch-approval` and the no-usable-role requirement |
 | `governed-work` › The session-handoff helper is not an orchestration framework | Modified (bounded start retry only) |
-| `governed-work` › The Paseo implementation verifies placement before delivering a packet | Modified (observed pair check) |
-| `governed-work` › Launch approval comes from a named owner source; A launched handoff ends with a short launch report; A launch packet only routes the session | Unchanged-compatible: profiles choose the pair, not the approval, report or packet |
+| `governed-work` › The Paseo implementation verifies placement before delivering a packet | Modified (observed pair) |
+| `governed-work` › Paseo launches are Linux-local only and fall back to the manual handoff | Modified (fallback after allowed recovery) |
+| `governed-work` › Launch approval comes from a named owner source | Modified (setting as a review approval source) |
+| `governed-work` › The recorded approval is owner direction for one handoff only | Modified (selection recorded) |
+| `governed-work` › A launched handoff ends with a short launch report; A launch packet only routes the session; Work transitions launch with owner-approved task text | Unchanged-compatible |
+| `governed-review` › Review and launch start from one derived command | Modified (pair optional) |
 | `governed-review` › Isolated Stage 1 asks local or external…; Only the owner selects reviewer configuration by precedence; The local reviewer runs one bounded session; An unavailable local reviewer routes to the external reviewer | Modified |
-| `governed-review` › Reviewer records distinguish selection from actual configuration; Plan reviewer choices are validated and scoped to their plan | Unchanged-compatible: profile selection is recorded as a selection source; plan choices still win |
-| `plan-review` › Isolated plan review maps rigor to requested reasoning | Modified (rigor informs escalation judgment) |
-| `agent-action-runtime` › scenario "Reviewer choice after automatic handoff" | Unchanged-compatible: still true when the owner is asked |
+| `governed-review` › Reviewer records distinguish selection from actual configuration; Plan reviewer choices are validated and scoped to their plan | Unchanged-compatible |
+| `plan-review` › Isolated plan review maps rigor to requested reasoning | Modified |
+| `agent-action-runtime` › scenario "Reviewer choice after automatic handoff" | Unchanged-compatible |
 
 ## Risks / Trade-offs
 
-- **CLI error texts change** → classification falls to `unclassified`, which
-  still reconciles first and allows only one unchanged retry; worst case is
-  today's behaviour plus one safe retry.
-- **Reconciliation misses a late-created session** (created after `ls`) →
-  bounded by the unique marker: a late session would carry the old marker and
-  never receive a packet. The result reports the marker so the owner can
-  archive it. Accepted residual risk; recorded as a limitation in the result.
-- **Kit default model IDs absent on another host** → validation fails, the
-  helper refuses, and the agent asks the owner; never substitutes.
-- **Reviewer profile answers the local-or-external question** → an owner who
-  wants external review records it in the plan or says so; the default stays
-  overridable.
-- **Readable-YAML subset limits** → the template is written within the subset
-  and tested by loading it.
+- **CLI error texts change** → classification falls to `ambiguous`; worst case
+  is today's behaviour.
+- **Late-created session after reconciliation** → it carries the marker and
+  never receives a packet; the result reports the marker for archiving. No
+  retry follows an uncertain start, so no duplicate is launched by the helper.
+- **Kit default IDs absent on another host** → validation refuses and the
+  agent asks; never substitutes.
+- **`never-ask` escalates without a question** → only by explicit project
+  choice, and only on a cited written trigger.
 
 ## Migration Plan
 
-No data migration. Projects without the overlay get the Kit default on
-upgrade. To keep the ask-every-time behaviour, an overlay can remove a role's
-workflows (`workflows: []`).
+No data migration. Upgrading projects get the Kit default with
+`always-ask`. A project changes the setting or models in
+`.osgk/model-roles.yaml`, or removes a role's workflows (`workflows: []`) to
+restore the plain question.
 
 ## Anticipated permissions and effects
 
-- **Linux host, Task 1.2 and Task 4.2:** read-only `paseo provider ls/models`,
-  `paseo ls`, `paseo inspect`, and `paseo --help` calls.
-- **Linux host, Task 4.2 (Automated Evidence 9):** one real lifecycle launch
-  through the default tier into this change's workspace with a no-op
-  work-session task, followed by `paseo stop` and `paseo archive` of that one
-  session. Needs owner approval at Execute entry; if declined, record AE9 as
-  not run.
+- **Linux host, Task 1.2:** read-only `paseo provider ls/models`, `paseo ls`,
+  `paseo inspect` and `--help`, plus deliberately invalid `paseo run`
+  invocations designed to be rejected before creation, each followed by a
+  `paseo ls` check; any session that appears is stopped and archived and the
+  task stops.
+- **Linux host, Task 4.4 (Automated Evidence 9):** one real `osgk-plan-review`
+  launch into this workspace through the planner default tier with
+  `--confirm`, then immediate `paseo stop` and `paseo archive` of that one
+  session. Approval at Execute entry; if declined, AE9 is recorded as not run.
 - No Windows host actions. No pushes beyond the repository publication policy.
 
 ## Documentation Plan
 
 | Target | Change |
 | --- | --- |
-| `.openspec-kit/standards/harness-workspaces.md` › *Owner-approved session launch* | Replace step 3 and the retry/identity wording in steps 5–6 and the closing paragraph as in D5; update the launch command block |
-| `.openspec-kit/standards/isolated-agent-profiles.md` › *Select an isolated lifecycle reviewer* | Add reviewer-profile precedence step and escalation judgment (D3 › Reviewer route) |
-| `.openspec-kit/standards/review-and-response.md` › *Freeze a contained packet* | Optional `--model/--thinking` in the dispatch command; pointer to the profile standard |
-| `.openspec-kit/config/agent-profiles.yaml` (new) | Commented Kit default from D2: what each tier means, approval rule, overlay path and merge rule, "names are examples, checked at launch" |
-| `.openspec-kit/docs/install-or-upgrade.md`, beside the managed-drift sentence (currently line 170) | One sentence: the Kit default profiles file is managed and replaced on upgrade; `.osgk/agent-profiles.yaml` is project-owned and survives upgrades |
+| `.openspec-kit/standards/harness-workspaces.md` › new *Model roles* | Canonical owner as D5 first bullet |
+| `.openspec-kit/standards/harness-workspaces.md` › *Owner-approved session launch* and *Work transitions inside a stage* | As D5 second bullet |
+| `.openspec-kit/standards/isolated-agent-profiles.md` › *Select an isolated lifecycle reviewer* | As D5 third bullet |
+| `.openspec-kit/standards/review-and-response.md` › *Freeze a contained packet* | As D5 fourth bullet |
+| `.openspec-kit/config/model-roles.yaml` (new) | D2 text with short comments linking to *Model roles* |
+| `.openspec-kit/docs/install-or-upgrade.md`, beside the managed-drift sentence | Two sentences: upgrades bring the Kit model-roles default with `always-ask`; change models or the setting in `.osgk/model-roles.yaml`, never the managed file |
 
-No lifecycle skill needs an edit: planning found no skill that asks for a launch model itself (`grep -n -i "model\|reasoning" .agents/skills/osgk-*/SKILL.md`); they point to the launch rule. `osgk-plan-review` step 8 validates a plan's reviewer pair "through the profile standard", which stays accurate.
+No lifecycle skill needs an edit (`grep -n -i "model\|reasoning" .agents/skills/osgk-*/SKILL.md` finds no ask instruction); `osgk-plan-review` step 8 stays accurate.

@@ -1,14 +1,14 @@
 ## ADDED Requirements
 
-### Requirement: A usable reviewer profile answers the local-or-external question
-When no controlling plan entry or applicable Direction answers, a usable reviewer profile default tier SHALL answer the local-or-external question as a local choice with that pair. Review SHALL state the role, tier, pair and reason.
+### Requirement: The reviewer role makes local the stated default
+When no controlling plan entry or applicable Direction answers and the reviewer role has a usable default tier, review SHALL state a local review with that pair, role, tier and reason. Under `always-ask` it SHALL offer external as the alternative and wait for a yes; under `ask-on-escalation` or `never-ask` it SHALL dispatch; under `always-external` it SHALL use the External Advisory handoff.
 
-#### Scenario: Reviewer profile answers
-- **WHEN** Preflight selects isolated Stage 1, no plan or Direction answer applies, and the reviewer role has a usable default tier
-- **THEN** review states the role, tier, pair and reason and dispatches one contained `pi-reviewer` session with that pair without asking
+#### Scenario: Always-ask reviewer launch
+- **WHEN** Preflight selects isolated Stage 1, no plan or Direction answer applies, the reviewer role is usable and the setting is `always-ask`
+- **THEN** review states the local pair, offers external, and dispatches only after the owner's yes
 
 ### Requirement: Reviewer escalation needs owner approval
-A reviewer tier above default SHALL need owner approval. The agent MAY recommend it from its judgment of the review, for example for Deep or Adversarial rigor.
+A reviewer tier above default SHALL need owner approval unless the setting is `never-ask` and a written trigger applies. The agent MAY recommend it from its judgment of the review, for example for Deep or Adversarial rigor.
 
 #### Scenario: Agent recommends reviewer escalation
 - **WHEN** the agent judges that a review warrants a reviewer tier above default
@@ -23,8 +23,15 @@ Pre-launch validation, the 200-character helper-built title, bounded correction 
 
 ## MODIFIED Requirements
 
+### Requirement: Review and launch start from one derived command
+The documented entry for a local review or a lifecycle launch SHALL be one helper command run from the change's worktree. The helper SHALL derive repository, branch, change and checkpoint (HEAD); the caller supplies only the review kind or entry, an owner-named pair or model-role confirmation, the approval for a launch, the baseline for Change Review, and owner feedback. The review identity SHALL also name the change files as `openspec/changes/<change>/` at the checkpoint.
+
+#### Scenario: Presiding agent dispatches a review
+- **WHEN** Plan Review or Change Review dispatches the local reviewer
+- **THEN** it runs the documented command without reading the helper source or writing a request file
+
 ### Requirement: Isolated Stage 1 asks local or external and the workflow chooses the local mechanism
-Review Preflight SHALL decide whether Stage 1 is isolated under the existing coverage and rigor rules, without asking the owner. When it selects isolation and no earlier precedence step answers, review SHALL ask one question offering a local or an external reviewer, with no default between them. A local choice SHALL use the contained `pi-reviewer` session; an external choice SHALL use the External Advisory handoff. The owner SHALL NOT choose the local mechanism.
+Review Preflight SHALL decide isolation under the existing coverage and rigor rules without asking the owner. When it selects isolation and no earlier precedence step answers, review SHALL ask one question offering a local or an external reviewer, stating local as the default only when the reviewer role supplies a pair. Local SHALL use the contained `pi-reviewer` session; external SHALL use the External Advisory handoff. The owner SHALL NOT choose the local mechanism.
 
 #### Scenario: The question recommends a local pair
 - **WHEN** review asks the local-or-external question

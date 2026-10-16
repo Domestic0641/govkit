@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Launch models come from layered owner-configured role profiles
-The session-handoff helper SHALL read role profiles from the managed Kit default `.openspec-kit/config/agent-profiles.yaml` and the optional project-owned overlay `.osgk/agent-profiles.yaml`. The overlay SHALL replace the Kit default per role and per tier, with no other merge logic.
+The session-handoff helper SHALL read role profiles from the managed Kit default `.openspec-kit/config/model-roles.yaml` and the optional project-owned overlay `.osgk/model-roles.yaml`. The overlay SHALL replace the Kit default per role and per tier, with no other merge logic.
 
 #### Scenario: Overlay replaces one tier
 - **WHEN** the Kit default gives the worker default tier one pair and the project overlay gives the worker default tier another
@@ -21,26 +21,44 @@ A missing, unreadable or malformed merged profile, a role-reference cycle or unk
 - **WHEN** no role covers the workflow, or the merged profile file is malformed
 - **THEN** the helper refuses with `model-choice-required` before any Paseo command and the source session asks the owner for the pair
 
-### Requirement: The default tier launches without a model question
-A default-tier selection SHALL launch without a model question. The source session SHALL state the role, tier, model, reasoning level, workflow and reason.
+### Requirement: A launch-approval setting decides when the agent asks
+The model-roles files SHALL carry one `launch-approval` setting, replaceable by the overlay, with the values `always-ask`, `ask-on-escalation`, `never-ask` and `always-external`. It SHALL apply to lifecycle and isolated review launches alike. The Kit default SHALL be `always-ask`. A missing or unknown value SHALL mean `always-ask`.
 
-#### Scenario: Default tier launches straight away
-- **WHEN** an approved handoff's workflow has a usable default-tier pair
-- **THEN** the helper launches with that pair, and the launch report names role, tier, pair and reason without a model question
+#### Scenario: Kit default asks first
+- **WHEN** no overlay replaces `launch-approval`
+- **THEN** the setting is `always-ask` for every lifecycle and review launch
+
+### Requirement: The agent states the launch before it starts
+Before every profile-selected launch the source session SHALL state the route, role, tier, model, reasoning level, workflow and reason. Under `always-ask` it SHALL wait for the owner's yes, and the helper SHALL refuse a profile-selected launch without recorded confirmation words (`launch-confirmation-required`). Under `ask-on-escalation` and `never-ask` a default-tier launch SHALL proceed after the statement.
+
+#### Scenario: Always-ask waits for yes
+- **WHEN** the setting is `always-ask` and the workflow has a usable default-tier pair
+- **THEN** the agent states the planned local launch and pair, and launches only after the owner says yes
+
+#### Scenario: Ask-on-escalation launches the default tier
+- **WHEN** the setting is `ask-on-escalation` and the default tier is selected
+- **THEN** the agent states the launch and the helper starts it without a question
+
+### Requirement: Always-external never launches locally
+Under `always-external` the helper SHALL start no local session. A lifecycle launch SHALL return the manual handoff packet, and an isolated review SHALL use the External Advisory handoff.
+
+#### Scenario: External setting for a lifecycle handoff
+- **WHEN** the setting is `always-external` and a lifecycle handoff is approved
+- **THEN** no Paseo session starts and the complete manual handoff is returned with reason `always-external`
 
 ### Requirement: Escalation above the default tier needs owner approval
-A `first-line` or `extraordinary` selection SHALL launch only with the owner's recorded approval words for that escalation; the helper SHALL refuse a non-default tier without them (`escalation-approval-required`). When a tier offers alternatives the owner SHALL choose one.
+Under `always-ask` and `ask-on-escalation`, a `first-line` or `extraordinary` selection SHALL launch only with the owner's recorded approval words for that escalation; the helper SHALL refuse a non-default tier without them (`escalation-approval-required`). Under `never-ask` an escalation backed by a written trigger SHALL proceed after the statement. When a tier offers alternatives the owner SHALL choose one.
 
 #### Scenario: Escalation without approval
 - **WHEN** a launch requests the `first-line` or `extraordinary` tier without escalation approval words
 - **THEN** the helper refuses with `escalation-approval-required`, runs no Paseo command, and the source session names the trigger and options and asks the owner
 
 ### Requirement: Escalation follows written triggers
-Escalation triggers SHALL be written: the owner asks; a review returns the same change once (first-line) or twice (extraordinary); or the plan is marked high-risk or cross-cutting. No automatic difficulty detection SHALL select a tier.
+Escalation triggers SHALL be: the owner asks; this change's review records show it returned once (first-line) or twice (extraordinary) by Plan Review or Change Review; or the latest review recorded Deep challenge or Adversarial premise review rigor. The agent SHALL cite the record. No automatic difficulty detection SHALL select a tier.
 
 #### Scenario: Review returns the same change twice
-- **WHEN** a review has returned the same change twice and the next handoff is prepared
-- **THEN** the source session names the extraordinary-tier trigger and options and waits for owner approval
+- **WHEN** this change's review records show two returns and the next handoff is prepared under `always-ask`
+- **THEN** the source session cites those records, names the extraordinary-tier trigger and options and waits for owner approval
 
 ### Requirement: An owner-named model overrides the profile
 A model and reasoning level the owner names SHALL override the profile and count as approval for that launch.
@@ -64,7 +82,7 @@ An alias SHALL be resolved to an inventory model only when exactly one inventory
 - **THEN** the helper launches with that inventory model and records the alias, the resolved model and the correction
 
 ### Requirement: Session titles are helper-built and capped
-The session title SHALL be built by the helper from the entry or review kind, the change and a launch marker, never from caller handoff text, and SHALL NOT exceed 200 characters. The full approval details SHALL stay in the packet.
+The session title SHALL be built by the helper from the entry or review kind, the change and a launch marker, never from caller handoff text, and SHALL NOT exceed 200 characters or the observed Paseo title limit, whichever is lower. The full approval details SHALL stay in the packet.
 
 #### Scenario: Long handoff text does not reach the title
 - **WHEN** the caller's handoff text exceeds 200 characters
@@ -82,18 +100,22 @@ A start failure the CLI reports as an argument or validation rejection, with no 
 - **THEN** the helper stops, returns the manual handoff and the attempt record, and starts nothing further
 
 ### Requirement: Launch corrections never change approved meaning
-Allowed corrections SHALL be shortening the title, replacing an alias with its single inventory match, and switching between `--provider <p> --model <m>` and the equivalent `--provider <p>/<m>`. No correction SHALL change the model, reasoning level, provider, workspace, task, packet or approval scope.
+Allowed corrections SHALL be limited to shortening the title and to other expression-only corrections whose rejection was observed on the host and recorded in the change evidence. No correction SHALL change the model, reasoning level, provider, workspace, task, packet or approval scope.
 
 #### Scenario: Unavailable model is not a recovery fallback
 - **WHEN** a start is rejected because the model is unavailable
 - **THEN** no other model is tried and the source session follows the profile's approval rules
 
 ### Requirement: Uncertain launch outcomes are reconciled before any retry
-Each start attempt's title SHALL carry a short unique launch marker. After any start failure, timeout or unparseable result, the helper SHALL list the workspace's sessions, including archived ones, and look for that marker before classifying or retrying. One match SHALL be adopted; several SHALL stop; none after an unclassified failure SHALL allow at most one unchanged retry within the attempt limit.
+Each start attempt's title SHALL carry a short unique launch marker. After any start failure, timeout or unparseable result, the helper SHALL list the workspace's sessions, including archived ones, and look for that marker before classifying or retrying. One match SHALL be adopted; several SHALL stop; none after a failure that is not a confirmed rejection SHALL stop as `ambiguous` with the marker reported and no retry.
 
 #### Scenario: Timed-out start created a session
 - **WHEN** a start times out and the session list shows one session with the attempt's marker
 - **THEN** that session is adopted, no second session is started, and the result records the adoption
+
+#### Scenario: Uncertain start with no match
+- **WHEN** a start times out and reconciliation finds no session with the attempt's marker
+- **THEN** the helper starts nothing further and returns `ambiguous` with the marker and the manual handoff
 
 #### Scenario: Several matching sessions
 - **WHEN** reconciliation finds more than one session with the attempt's marker
@@ -141,8 +163,33 @@ The helper's Paseo implementation SHALL use only the public Paseo CLI, SHALL del
 - **WHEN** the packet exceeds the platform single-argument limit
 - **THEN** the Paseo implementation delivers it through a prompt file and the session receives the complete packet
 
+### Requirement: Paseo launches are Linux-local only and fall back to the manual handoff
+The Paseo implementation SHALL be supported only on Linux against the local Paseo host; it SHALL pass no remote host and SHALL refuse when the configured Paseo host is remote. On any other platform, remote host, missing or incompatible Paseo CLI, workspace mismatch, start that stays refused or ambiguous after the allowed reconciliation and correction, or failed send, the helper SHALL report the exact result and return the same manual handoff.
+
+#### Scenario: Unsupported environment falls back
+- **WHEN** the platform is not Linux, the Paseo host is remote, or the Paseo CLI is missing or incompatible
+- **THEN** no launch is attempted and the manual handoff is returned with the exact reason
+
+### Requirement: Launch approval comes from a named owner source
+Launch approval SHALL come from one owner source: an explicit request to start a new session for identified change-lifecycle work; for Change Initiate, approval of the confirmed planning meaning; for isolated review, the owner's route choice or yes under `governed-review`, or the owner's `launch-approval` setting when it permits launch without a question; or a yes to one launch offer. A no, silence or no answer SHALL produce the manual handoff.
+
+#### Scenario: Owner asks for a new session
+- **WHEN** the owner asks the agent to start or open a new session for identified change-lifecycle work on a supported Linux local host
+- **THEN** the agent launches it through the helper without asking a further confirmation question, records the request as the approval source, and returns the session identity
+
+#### Scenario: Approved Initiate meaning launches the continuation
+- **WHEN** the owner approves the confirmed planning meaning in Change Initiate and provisioning verifies the canonical workspace
+- **THEN** that approval also covers provisioning, and the producing session launches the Initiate continuation into that workspace without a separate launch question and terminates
+
+### Requirement: The recorded approval is owner direction for one handoff only
+The approval source, the requested provider, model and reasoning, the selection source, role and tier, and the handoff identity SHALL be recorded in the sent packet. The recorded approval SHALL be authentic owner direction for that one handoff: its stated target, authorized entry and any quoted owner direction, exactly as a continuation pasted by the owner would be. It SHALL authorize nothing beyond that handoff and SHALL NOT be reused for another session or handoff.
+
+#### Scenario: Receiving session uses the approval
+- **WHEN** a launched session receives a packet carrying the owner's launch approval
+- **THEN** it establishes its working state from the recorded owner approval for that handoff only, without asking the owner again
+
 ## REMOVED Requirements
 
 ### Requirement: OSGK never chooses the model or reasoning level
-**Reason**: Replaced by owner-configured role profiles. The owner writes the profile, approves every escalation, and can always name a pair, so OSGK still chooses nothing the owner has not configured or approved.
+**Reason**: Replaced by owner-configured model roles and the `launch-approval` setting. The Kit default ships `always-ask`, so every profile-selected launch still waits for the owner's yes unless a project overlay chooses otherwise. The owner can always name a pair.
 **Migration**: Without a usable profile the helper still refuses with `model-choice-required` and the source session asks the owner, as before. See "Launch models come from layered owner-configured role profiles", "An unusable profile keeps the owner question" and "Escalation above the default tier needs owner approval".
