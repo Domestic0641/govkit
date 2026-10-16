@@ -170,3 +170,57 @@ Windows action, publication or external effect was performed. Scope inspection
 found only the six planned documents plus this change's tasks/evidence.
 All 11 tasks are implemented; independent Change Review and Human Acceptance
 1 remain pending. Real-use observation is a post-completion follow-up.
+
+## Change Review Preflight — automatic entry
+
+- Delivery checkpoint: `18c6afcfbbb1db17481f42c18508717fcd4f61d4`.
+- Delivery tree: `3256049b3be7f32cc25aadf493a569bf545992da`.
+- Immutable reviewed-plan baseline: `ba687c05ed08bb7a7a7e3d8de8dfad0a5c58f0ea`.
+- Execute run/session: Pi `01a145a3-fb8f-727d-8609-38f8a075b2e2` in
+  `wks_fff034fe359bea82`; delivery commit is the successor to the plan base.
+- Scope: the six Documentation Plan targets plus change tasks/evidence;
+  effects are instruction delivery and proof records only.
+- Dependencies: reviewed design Decisions 1–4, RF1–RF6 dispositions, four
+  unchanged delta files and existing structural test. No observed inseparable
+  overlap or unrelated dirt; shared files for roadmap item 2 remain sequenced
+  after this change.
+- Placement: canonical registered branch/worktree and actual Paseo session
+  verified at the delivery tip; exact runtime preflight passed, healthy Doctor;
+  Status complete and Apply reports 11/11 done.
+- Coverage: **new**. This is the first delivered implementation of the reviewed
+  plan, spanning the canonical standard and its three workflow consumers,
+  template and owner guide. There is no earlier delivery-review baseline.
+- Stage 1: isolated read-only review required by automatic new-delivery entry.
+  No controlling-plan reviewer choice exists. The Execute launch selection
+  and earlier Plan Review reviewer selection do not authorize this reviewer.
+  Await owner local/external choice and, locally, model/reasoning pair.
+- Preserved proof: Automated Evidence 1 and Manual Check 1 above. Limitations:
+  instruction trace is not real-use behavior; Human Acceptance 1 is pending.
+  Nothing published, accepted, archived or integrated.
+
+Owner-facing handoff rewrite: simplified to delivery result, passing checks
+and one reviewer-choice question; retained checkpoint, review requirement and
+pending acceptance. No unresolved ambiguity; no claim of independent review.
+
+## Change Review Stage 2 — not stable
+
+Opus 5.5 / low isolated Stage 1 completed in session
+`d3899862-0d5d-4e67-82eb-65acebae81f5`; requested and observed pair matched,
+cleanup and repository post-check completed. Findings and dispositions are in
+[findings.md](findings.md). The result was usable; it disclosed no independent
+command reruns and incomplete inspection of completion guards.
+
+Review Findings 1–5 expose plan omissions in placement/publication consumers
+and the completion-time drift check. The earlier “six surfaces are sufficient”
+claim is withdrawn: those six satisfy the planned write set, not the complete
+workflow outcome. Existing strict validation and 3/3 structural-test results
+remain valid for their limited claims. Manual Check 1 does not yet demonstrate
+the entire path through placement and integration. Human Acceptance 1 remains
+pending and must not be requested on this unstable result.
+
+Same-context rewrite of the Stage 2 assessment and owner correction request:
+replaced finding-by-finding owner jargon with the practical contradictions,
+exact expansion, preserved boundaries and one approval question. Retained
+technical identifiers in the findings record for traceability. No unresolved
+meaning is silently resolved; integration-guard behavior remains an explicit
+inspection obligation in the proposed corrected plan.
