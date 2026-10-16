@@ -49,3 +49,39 @@ hosts. F4 narrows wording.
 
 **Route.** Same-context Change Update, then back to Plan Review Preflight. The
 baseline `f456955e` is preserved, and the correction is a successor commit.
+
+## Round 2: correction `4a355a9cdab834125410d9a46e8fe2e08e4d59ee`
+
+- **Entry:** return from same-context Change Update.
+- **Preflight:** the same branch and base, clean worktree, `isPlanningComplete:
+  true`, strict validation passed, and the archive rehearsal `passed`. The
+  correction commit was amended twice before anything relied on it, to add
+  proposal edits that the first write had missed.
+- **Classification:** coverage `bounded` (the four round 1 corrections only),
+  rigor Verification, context-integrated.
+- **Verification:**
+  - F1: the source binding appears in design step 6, a new spec requirement
+    and scenario, tasks 2.1 and 2.2, the Documentation Plan and proposal
+    item 3.
+  - F2: the non-forced tag refspec and `release-tag-conflict` appear in the
+    design, the spec scenario, the tests, and the proposal's "existing tags
+    unchanged".
+  - F3: task 4.1 stages a `git bundle`.
+  - F4: the "Later verification still fails" scenario, design Decision 1 and
+    the Documentation Plan wording.
+  - The new requirement texts are each under 500 characters.
+  - No new defect was found.
+- **Result:** stable.
+
+### Acceptance preview
+
+- **Automated Evidence:** the focused cases in tasks 1.2 and 2.2, plus the
+  full `./osgk-test`, strict validation and `git diff --check` (task 4.2).
+  They include the `v1.13.0`-shaped delayed-attestation regression.
+- **Platform evidence:** one native Windows run of the focused test file
+  (task 4.1), on work-laptop or else rdp. If neither host is reachable, ask
+  the owner.
+- **Human Acceptance:** none planned. No real release is run, because a
+  release is irreversible and is outside this change's authority.
+- **Limits:** the retry pattern rests on one observed GitHub message.
+  Unmatched wording fails as it does today.
