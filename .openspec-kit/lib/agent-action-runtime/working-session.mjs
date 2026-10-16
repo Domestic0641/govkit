@@ -5,9 +5,9 @@ import { CONTEXT_LIMIT } from './session.mjs';
 
 // Context only. Pi owns ordering, branch selection, persistence and lifetime.
 export function projectHistory(entries, { sessionId, worktree, resultCallIds, deliveryIds = [], sourceIdentity, ancestorIds = null, forceFreshContext = false } = {}) {
-  const empty = reason => ({ schema: 'osgk-action-history-context/v1', available: false, reason, determination: null, instructionSourceChanged: false, priorDeterminationRef: null });
+  const empty = reason => ({ schema: 'osgk-action-history-context/v1', available: false, reason, determination: null, instructionSourceChanged: false, sourceChangeReset: null, priorDeterminationRef: null });
   if (!Array.isArray(entries) || !Array.isArray(resultCallIds)) return empty('Native branch history unavailable.');
-  let determination = null, instructionSourceChanged = false, priorDeterminationRef = null, priorAnchor = -1;
+  let determination = null, instructionSourceChanged = false, sourceChangeReset = null, priorDeterminationRef = null, priorAnchor = -1;
   const invocations = new Set(), calls = new Set(), ids = new Set();
   try {
     for (const entry of entries) {
@@ -24,22 +24,28 @@ export function projectHistory(entries, { sessionId, worktree, resultCallIds, de
       if (record.native.sessionId !== sessionId || record.worktree !== worktree) return empty('Cross-session/worktree history excluded.');
       if (record.family !== 'governance.confirm-frame') continue;
       if (record.native.origin === 'pre-model' ? !deliveryIds.includes(record.native.deliveryId) : !resultCallIds.includes(record.native.toolCallId)) return empty('Invocation has no visible native terminal result or pre-model delivery.');
+      // A later absence or uncertainty retires the explanation even if its
+      // source has since changed again; it cannot revive a determination.
+      if (record.result.kind === 'error' || record.result.kind === 'incomplete'
+        || (record.result.status === 'observed' && record.result.state === null)) sourceChangeReset = null;
       if (record.sourceIdentity !== sourceIdentity) {
         determination = null; priorDeterminationRef = null;
+        if (record.result.determination != null) sourceChangeReset = { from: record.sourceIdentity, to: sourceIdentity };
         if (record.result.kind === 'instructions-served') instructionSourceChanged = true;
         continue;
       }
       if (record.result.kind === 'instructions-served') instructionSourceChanged = false;
       if (record.result.kind === 'error' || record.result.kind === 'incomplete') return empty('Later invocation is uncertain; establish fresh.');
-      if (record.result.status === 'observed' && record.result.state === null) { determination = null; priorDeterminationRef = null; instructionSourceChanged = false; }
+      if (record.result.status === 'observed' && record.result.state === null) { determination = null; priorDeterminationRef = null; instructionSourceChanged = false; sourceChangeReset = null; }
       if (record.result.determination !== null) {
         validateWorkingState(record.result.determination);
         determination = forceFreshContext ? null : record.result.determination;
         priorDeterminationRef = forceFreshContext ? null : { entryId: entry.id, invocationId: record.invocationId };
         instructionSourceChanged = false;
+        sourceChangeReset = null;
       }
     }
-    const projection = { schema: 'osgk-action-history-context/v1', available: true, reason: forceFreshContext ? 'Fresh native session/branch determination required.' : null, determination, instructionSourceChanged, priorDeterminationRef };
+    const projection = { schema: 'osgk-action-history-context/v1', available: true, reason: forceFreshContext ? 'Fresh native session/branch determination required.' : null, determination, instructionSourceChanged, sourceChangeReset, priorDeterminationRef };
     if (Buffer.byteLength(JSON.stringify(projection)) > CONTEXT_LIMIT) return empty('Relevant projection exceeds 64 KiB; no truncated reuse.');
     return validatePublicSchemaValue(projection,historySchema);
   } catch { return empty('Malformed native history; establish fresh.'); }
