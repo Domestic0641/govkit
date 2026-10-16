@@ -454,3 +454,18 @@ unchanged evidence claims and pending acceptance. All targets reconciled without
 changing disposition, authority or scope. Select one terminal record successor,
 retaining the execute prefix/message and only findings/evidence paths; preserve
 the substantively reviewed delivery identity. No push or amendment.
+
+
+## Human Acceptance 1 — passed
+
+After the stable bounded Change Review and its evidence summary, the owner
+replied “Accept”, then “And complete”. This explicitly accepts the delivered
+interruption-reduction behavior and integrity/stopping boundaries at `8ebfe038`.
+Automated Evidence 1–3: passed within the recorded tested conditions, with the
+retry claim superseded by its corrected proof. Human Acceptance 1: passed by
+owner decision, not inferred from tests. No live consumer run is claimed.
+Completion is now requested; its independent guards still apply.
+
+Same-context rewrite: for the owner and completion operator, replaced generic
+“approval received” with the exact owner replies, accepted checkpoint and
+remaining completion guard. Preserved evidence labels and proof limitations.
