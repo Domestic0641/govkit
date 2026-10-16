@@ -615,9 +615,9 @@ test('unknown errors, model rejection, malformed start and delayed creation neve
 });
 
 import { renderReadableYaml } from '../.openspec-kit/lib/agent-action-runtime/yaml.mjs';
-import { loadProfiles, selectPair } from '../.openspec-kit/lib/session-handoff/profiles.mjs';
+import { loadProfiles, selectPair, inspectProfiles, reviewWorkflow } from '../.openspec-kit/lib/session-handoff/profiles.mjs';
 const profileBase = { version: 1, 'launch-approval': 'always-ask', roles: {
-  planner: { workflows: ['osgk-plan-review', 'osgk-change-review', 'stage-1-review'], default: { model: 'exact/model', thinking: 'low' },
+  planner: { workflows: ['osgk-plan-review', 'osgk-change-review', 'stage-1-plan-review'], default: { model: 'exact/model', thinking: 'low' },
     'first-line': { model: 'exact/model', thinking: 'high' } },
 } };
 async function profilesFrom(base = profileBase, overlay) {
@@ -636,30 +636,30 @@ test('profiles merge named tiers and workflows, add roles, and fail closed on ma
   assert.equal(selectPair({ profiles: p, workflow: 'custom' }).pair.model, 'custom/model');
   for (const overlay of ['broken: [', { version: 2, roles: {} }, { version: 1, roles: { planner: { surprising: {} } } },
     { version: 1, roles: { planner: { default: { model: 'only' } } } },
-    { version: 1, roles: { custom: { workflows: ['stage-1-review'], default: { model: 'x', thinking: 'low' } } } },
+    { version: 1, roles: { custom: { workflows: ['stage-1-plan-review'], default: { model: 'x', thinking: 'low' } } } },
     { version: 1, roles: { other: { workflows: ['osgk-plan-review'], default: { model: 'x', thinking: 'low' } } } }]) {
     const invalid = await profilesFrom(profileBase, overlay); assert.equal(invalid.usable, false);
     assert(invalid.reason.startsWith('profile-invalid:'));
   }
 });
-test('stage-1-review resolves planner at every tier; references, cycles and uncovered workflows', async () => {
+test('stage-1-plan-review resolves planner at every tier; references, cycles and uncovered workflows', async () => {
   const p = await profilesFrom(); const approval = { source: 'launch-statement-yes', ownerWords: 'yes' };
-  assert.equal(selectPair({ profiles: p, workflow: 'stage-1-review', approval }).pair.model, 'exact/model');
-  assert.equal(selectPair({ profiles: p, workflow: 'stage-1-review', tier: 'first-line', escalationApproval: 'yes' }).pair.thinking, 'high');
-  for (const workflow of ['stage-1-review', 'osgk-plan-review'])
+  assert.equal(selectPair({ profiles: p, workflow: 'stage-1-plan-review', approval }).pair.model, 'exact/model');
+  assert.equal(selectPair({ profiles: p, workflow: 'stage-1-plan-review', tier: 'first-line', escalationApproval: 'yes' }).pair.thinking, 'high');
+  for (const workflow of ['stage-1-plan-review', 'osgk-plan-review'])
     assert.equal(selectPair({ profiles: p, workflow, tier: 'extraordinary', escalationApproval: 'yes' }).reason, 'owner-pair-required');
   assert.equal(selectPair({ profiles: p, workflow: 'uncovered' }).reason, 'model-choice-required');
   const cyclic = structuredClone(p); cyclic.roles.planner.default = { role: 'planner' };
-  assert.equal(selectPair({ profiles: cyclic, workflow: 'stage-1-review', approval }).status, 'unusable');
+  assert.equal(selectPair({ profiles: cyclic, workflow: 'stage-1-plan-review', approval }).status, 'unusable');
   cyclic.roles.planner.default = { role: 'unknown' };
-  assert.equal(selectPair({ profiles: cyclic, workflow: 'stage-1-review', approval }).status, 'unusable');
+  assert.equal(selectPair({ profiles: cyclic, workflow: 'stage-1-plan-review', approval }).status, 'unusable');
 });
 test('profile approval table covers lifecycle and review, explicit choices win', async () => {
   for (const setting of ['always-ask', 'ask-on-escalation', 'always-external', 'never-ask', 'unknown', undefined]) {
     const base = structuredClone(profileBase); base['launch-approval'] = setting;
     const p = await profilesFrom(base);
     assert.equal(p.launchApproval, ['always-external', 'ask-on-escalation'].includes(setting) ? setting : 'always-ask');
-    for (const workflow of ['osgk-plan-review', 'stage-1-review']) {
+    for (const workflow of ['osgk-plan-review', 'stage-1-plan-review']) {
       const choose = extra => selectPair({ profiles: p, workflow, ...extra });
       const plain = choose({ approval: { source: 'owner-request', ownerWords: 'start review' } });
       assert.equal(plain.status, setting === 'always-external' ? 'external' : setting === 'ask-on-escalation' ? 'selected' : 'owner-pair-required');
@@ -673,20 +673,43 @@ test('profile approval table covers lifecycle and review, explicit choices win',
   }
 });
 
+test('review profile preview resolves a different role for each review kind', async () => {
+  const profiles = await profilesFrom({ version: 1, 'launch-approval': 'ask-on-escalation', roles: {
+    plan: { workflows: ['stage-1-plan-review'], default: { model: 'exact/model', thinking: 'low' } },
+    change: { workflows: ['stage-1-change-review'], default: { model: 'exact/model', thinking: 'low' } },
+  } });
+  assert.equal(reviewWorkflow('plan'), 'stage-1-plan-review');
+  for (const reviewKind of ['plan', 'change']) {
+    const result = await inspectProfiles({ repository: process.cwd(), reviewKind, profiles,
+      platform: 'linux', env: {}, run: async args => JSON.stringify(args[1] === 'ls'
+        ? [{ provider: 'pi-reviewer', status: 'available' }]
+        : [{ id: 'exact/model', thinkingOptionIds: ['low'] }]) });
+    assert.equal(result.status, 'completed'); assert.equal(result.role, reviewKind);
+    assert.equal(result.tiers.default.ok, true);
+  }
+});
+
 test('shipped model roles load through the production YAML reader', async () => {
   const p = await loadProfiles({ root: process.cwd() });
-  assert.equal(p.usable, true); assert.equal(p.launchApproval, 'always-ask');
-  assert.deepEqual(Object.keys(p.roles), ['planner', 'worker']);
-  assert.equal(p.roles.planner.default.model, 'claude-bridge/claude-opus-5-5');
-  assert.equal(p.roles.worker.default.model, 'openai-codex/gpt-5.6-sol');
-  assert.deepEqual(p.roles.worker.workflows, ['osgk-change-execute', 'osgk-change-complete']);
-  for (const tier of ['default', 'first-line', 'extraordinary']) {
-    const args = { profiles: p, tier, escalationApproval: 'yes', approval: { source: 'launch-statement-yes', ownerWords: 'yes' } };
-    assert.deepEqual(selectPair({ ...args, workflow: 'osgk-change-complete' }),
-      selectPair({ ...args, workflow: 'osgk-change-execute' }));
-    const review = selectPair({ ...args, workflow: 'stage-1-review' });
-    assert.equal(review.role, 'planner');
-    assert.deepEqual(review, selectPair({ ...args, workflow: 'osgk-plan-review' }));
+  assert.equal(p.usable, true);
+  assert(['always-ask', 'ask-on-escalation', 'always-external'].includes(p.launchApproval));
+  for (const role of Object.values(p.roles)) {
+    assert.equal(typeof role.default.model, 'string'); assert(role.default.model.length > 0);
+    assert.equal(typeof role.default.thinking, 'string'); assert(role.default.thinking.length > 0);
+  }
+  for (const workflow of ['osgk-change-initiate', 'osgk-plan-review', 'osgk-change-execute',
+    'osgk-change-review', 'osgk-change-complete', 'stage-1-plan-review', 'stage-1-change-review']) {
+    assert.equal(Object.values(p.roles).filter(role => role.workflows?.includes(workflow)).length, 1);
+    for (const tier of ['default', 'first-line', 'extraordinary']) {
+      // Resolve the pair even when the configured policy selects an external handoff.
+      const result = selectPair({ profiles: { ...p, launchApproval: 'ask-on-escalation' }, workflow, tier,
+        escalationApproval: 'shape check only' });
+      assert(['selected', 'owner-pair-required'].includes(result.status));
+      if (result.status === 'selected') {
+        assert.equal(typeof result.pair.model, 'string'); assert(result.pair.model.length > 0);
+        assert.equal(typeof result.pair.thinking, 'string'); assert(result.pair.thinking.length > 0);
+      } else assert.equal(result.reason, 'owner-pair-required');
+    }
   }
 });
 
@@ -735,6 +758,7 @@ test('review role approval, recovery and identity cleanup preserve the contained
     for (const mode of ['confirmed', 'unconfirmed', 'external', 'adopt', 'mismatch']) {
       const calls = []; const options = reviewOptions(paths, { calls });
       delete options.model; delete options.thinking;
+      options.reviewKind = 'plan';
       options.profiles = await profilesFrom();
       options.approval = { source: mode === 'unconfirmed' ? 'owner-request' : 'launch-statement-yes', ownerWords: 'yes' };
       if (mode === 'external') options.profiles.launchApproval = 'always-external';

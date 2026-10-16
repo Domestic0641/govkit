@@ -234,9 +234,11 @@ Roles choose only the model and reasoning level. The review rules decide
 whether review is isolated and require its fresh `pi-reviewer` session and
 frozen packet; model selection does not change those safeguards.
 
-Lifecycle entries map to configured roles; `stage-1-review` maps to planner.
-Its extraordinary tier is deliberately absent, so ask the owner for that pair.
-Work launches are unmapped and always require an explicit pair.
+Lifecycle entries map to configured roles. Isolated Stage 1 looks up
+`stage-1-plan-review` for plan review or `stage-1-change-review` for change
+review. The managed `.openspec-kit/config/model-roles.yaml` sets the shipped
+mappings. If a tier is absent, the owner names the pair. Work launches are
+unmapped and always require an explicit pair.
 
 ### Confirm the launch
 
@@ -253,7 +255,7 @@ Original request words alone do not confirm a default-tier `always-ask`
 launch. An explicit owner-named pair counts as approval and bypasses this
 table. Escalation is a situational recommendation with reasons, never automatic;
 every escalation needs owner approval. For isolated review, selection order is
-controlling plan → current Direction → planner role under this setting →
+controlling plan → current Direction → review role under this setting →
 local-or-external question. Under `always-ask`, state the local pair and offer
 external as the alternative. If no usable role exists, recommend an available
 pair with a task-based reason, list alternatives and ask; do not launch until
@@ -319,7 +321,7 @@ fresh Execute session resumes delivery.
 
 1. Identify approval: an explicit lifecycle-session request; Initiate's
    confirmed planning meaning (including provisioning and continuation); the
-   review's local/external choice or configured planner role; or yes to a
+   review's local/external choice or configured review role; or yes to a
    handoff offer. Apply [Model roles](#model-roles), including `always-ask`.
    No or silence means manual handoff, no launch.
 2. Resolve the one project and change workspace above. The Paseo implementation
