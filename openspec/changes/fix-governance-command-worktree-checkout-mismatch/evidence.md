@@ -79,3 +79,20 @@ Ran after the first `execute:` checkpoint `f1a5b0eb`. This record was then folde
 - Removed the worktree and confirmed with `git worktree list`: no temporary worktree remains, and at that moment this change's worktree sat at `f1a5b0eb` on `change/fix-governance-command-worktree-checkout-mismatch`.
 - Observed the served governance instructions from this session's checkout. Step 2 reads "Use `./osgk governance.confirm-frame establish` from the root at the Canonical worktree (`worktree.identity`) path, even when other work happens in a worktree ...", and the Facts section shows "Canonical worktree (`worktree.identity`)" with Path `/home/ubuntu/.paseo/worktrees/2zzjpg1o/fix-governance-command-worktree-checkout-mismatch`. This is the instruction text the Pi extension injects. The same response reports the intended source-identity re-establishment (`d9d00dae` to `48106f1f`); the frame was re-established under the same owner authority, and no other effect was made.
 - Limitation: local Pi and CLI observation only; no remote-host, Windows or Human Acceptance claim is made.
+
+## Change Review verification (presiding session, Round 4, automatic re-entry)
+
+Independent verification at the delivered tip `406110ab` (immutable reviewed-plan base `77ace254`), using the worktree-local declared dependencies installed earlier:
+
+- `node --test tests/agent-action-runtime.test.mjs`: 106 pass, 0 fail or skip. Confirms Automated Evidence 1, including the Decision 5 fact and procedure assertions.
+- `./osgk-test`: 88 pass, 0 fail or skip. `openspec validate --strict`: valid. `git diff --check`: clean. Generator `--check`: passed. Apply status: 14/14 tasks complete.
+- Automated Evidence 3 was observed live at `f1a5b0eb`; `git diff f1a5b0eb 406110ab` changes only `evidence.md` and `tasks.md`, so the verified code is the delivered code.
+- Limitations are unchanged: synthetic local runtime proof plus one local live refusal observation; no live-model beyond this session, no Windows-host and no Human Acceptance claim.
+
+### Review scope packet (frozen, Round 4)
+
+- Target: change `fix-governance-command-worktree-checkout-mismatch`, branch `change/fix-governance-command-worktree-checkout-mismatch`.
+- Immutable reviewed-plan base: `77ace254`; delivered checkpoint: `406110ab`; 13 changed paths, clean.
+- Changed surfaces: both governance action definitions, both procedures, the AGENTS template plus generated `AGENTS.md` and catalog/review pages, the runtime test, and this change's `tasks.md`/`evidence.md`.
+- Preserved: Decisions 1-4 delivery, the strict session-to-checkout binding, the other refusal reasons, and the CR-0 evidence.
+- Uncovered by this delivery: nothing known. Review is read-only; it made no repository mutation beyond these two record files.

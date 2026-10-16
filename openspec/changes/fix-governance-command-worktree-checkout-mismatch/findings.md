@@ -54,3 +54,33 @@ Launch the qualified planner only after approval through `session-handoff.mjs`, 
 - No item requires correction. CR-1 is accepted as nonblocking. No plan, roadmap or Execute route is needed. Stage 2 is stable.
 - Outcome: the 2026-10-16 failure mode now produces a diagnostic that names both checkouts and gives the re-run instruction. The binding stays strict, and agents sent into worktrees are told where governance commands run. This achieves the confirmed outcome without shifting work to the user.
 - Acceptance readiness (superseded by CR-2): HA-1 was offered, then withheld by the owner pending the live proof.
+
+## Round 4 — Execute delivery of CR-2 (automatic re-entry)
+
+### Preflight
+
+- Entry provenance: automatic from Execute's frozen result and scope packet in the same session; not human review entry.
+- Reviewed-plan base: `77ace254` (Plan Review Round 3, stable). Frozen delivery: `406110ab`, clean tree, branch `change/fix-governance-command-worktree-checkout-mismatch`.
+- Coverage: bounded to the CR-2 corrections (Decision 5, the CR-1 comma, tasks 4.1-4.5). Decisions 1-4 and their CR-0 evidence are preserved unchanged.
+- Diagnostics: kit preflight `ready`, no doctor warnings, placement matched the delivered tip; Status complete; Apply reports 14/14 CLI-tracked tasks complete.
+- Stage 1 selection: context-integrated. Automatic bounded correction stays in the presiding session, so no reviewer is dispatched and no `pi-reviewer` session was launched.
+
+### Stage 1 (context-integrated)
+
+- Conformity: Decision 5 is realized exactly. `worktree.identity` is added after the two branch facts in both action definitions; both submission steps name the Canonical worktree path while keeping the worktree exception; the CR-1 comma is fixed in the template and only regenerated into root `AGENTS.md`. No fact type, presenter, input or placeholder was added, matching the rejected-option record.
+- Reruns at the delivered tip: `node --test tests/agent-action-runtime.test.mjs` 106 pass, 0 fail or skip (Automated Evidence 1); strict validation valid, `git diff --check` clean, generator `--check` passed, `./osgk-test` 88 pass, 0 fail or skip (Automated Evidence 2).
+- Automated Evidence 3: the live check refused a command run from a temporary detached worktree, naming both checkouts and the re-run instruction, with `"effects":[]`; `git worktree remove` succeeded without `--force`, which Git permits only for an unmodified worktree, so no attempt was written; the served instructions show the Canonical worktree fact with this session's checkout and its submission step names it. Only evidence and task text changed between `f1a5b0eb` and `406110ab`, so that observation is of the delivered code.
+- Two in-scope test corrections (the visible-fact replace pattern and the assertion's host test) keep the same obligations and are recorded in `evidence.md`.
+- Delta and archive applicability: two ADDED requirements, both absent from `openspec/specs/agent-action-runtime/spec.md`; they apply cleanly. No `skip_specs` contradiction.
+- Documentation: every planned target is delivered and `docs/testing.md` is unchanged as planned; generator `--check` proves the generated copies were not hand-edited.
+
+### Stage 2
+
+- No item requires correction. Nonblocking notes: Automated Evidence 3 was observed at `f1a5b0eb` and applies to `406110ab` because only evidence and task text changed between them; and a live session re-established once, as Decision 5 intends, after the action sources changed identity.
+- Stage 2 is stable. Human Acceptance is the only remaining gate.
+
+### Human Acceptance request
+
+- HA-1 (CR-2): review the live refusal and the injected Canonical worktree line, and confirm an agent would now run governance commands from the session's checkout rather than proposing to move the session.
+- HA-2 (original outcome): review the delivered mismatch diagnostic and the revised managed instructions line, and confirm they would have led the 2026-10-16 agent straight to the fix.
+- Neither is inferred. Delivery is not acceptance-ready until the owner answers; no Change Complete launch is offered before that.
