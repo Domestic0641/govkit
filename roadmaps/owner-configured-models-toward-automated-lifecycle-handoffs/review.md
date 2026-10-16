@@ -58,4 +58,28 @@ Entry is automatic from Authoring checkpoint `c493d704`. Coverage is effectively
 1. **3a before 3d (corrected).** Routed to Authoring as a wording correction inside `roadmap.md`. The sequence now says 3a must be accepted before 3d. This states the existing dependency and changes no strategy. Bounded recheck: the dependency, order and "Why third" text now agree.
 2. **Links outside the authoring paths (owner decision).** Repairing them would edit the moved review, the intact packet or another archived disposition, which this approval doesn't cover. Recommended: repair the moved review's two relative links, as the owner approved for the previous move, and update the preserve-accepted-findings disposition to point to item 3. Leave the archived `improvement.md` intact; its sibling link records where the packet lived. None of these affects strategy.
 
-Result: strategy stable. One owner decision remains for the out-of-scope link repairs. Publication and remote branch deletion are not authorized.
+Result recorded at `4e5a6e85`: strategy stable, with one owner decision for the out-of-scope link repairs. The independent review below withdraws that result.
+
+## Independent review (owner-requested)
+
+### Provenance
+
+After the stable result, the owner asked for an independent review by GPT-6 Astra at medium thinking, and for the reviewer to read this session's transcript as a reference to the owner's feedback, intent and the evolution of the discussion. The review helper starts only Plan Review and Change Review reviewers, so the presiding session launched one fresh read-only session with the owner's approval of that request:
+
+- `paseo run --provider pi-reviewer --model openai-codex/gpt-6-astra --thinking medium`, Paseo agent `85106f37-31fa-4621-b002-66a70ebddf57`; observed model `openai-codex/gpt-6-astra`, thinking `medium`. Archived after collection.
+- Prompt: the standard's Stage 1 section, the review identity at `4e5a6e85`, no owner feedback, and the transcript snapshot (`~/.cache/osgk-roadmap-review/owner-session-2026-10-16.jsonl`, SHA-256 prefix `8dd29357607a38f2`) as reference only, not authority.
+- Paseo recorded the canonical checkout as the session's working directory; the reviewer read the roadmap worktree by absolute path and identified `4e5a6e85` from the branch ref. It had no git diff and no state-changing commands. The worktree stayed clean.
+
+This is owner-operated external Stage 1 work supplied through human entry. It is not an internally isolated OSGK reviewer run. Stage 2 stays in the presiding session.
+
+### Findings and Stage 2 disposition
+
+1. **Hybrid fallback against completion (accepted; protected-meaning correction).** Item 2 allows the hybrid fallback, which keeps Paseo creating sessions, but item 2's outcome and proof and the roadmap's completion criterion require Pi-created sessions. Proposed: state that a hybrid result delivers origin records and parent links while Paseo still creates sessions, that Paseo-as-display is then not yet realized, and that item 2 returns to Roadmap Develop for an owner decision before 2b or later items build on it.
+2. **Graph views have no owner (accepted; protected-meaning correction).** The `cli-agent-actions` session reader reports per-session metrics; it doesn't provide the packet's graph queries, lineage and review-loop views. Proposed: item 2 and `disposition.md` say the reader is reused for per-session metrics, and the graph views move to Later direction with ownership undecided.
+3. **`cli-agent-actions` boundary misstated (accepted; factual correction).** The post-review-routing exclusion belongs only to that roadmap's item 4 candidate, and bounded effects are in its follow-on pool. Its roadmap-wide boundary is "no model router or orchestration framework". Proposed: item 4 says transitions reuse the delivered runtime, and 4a qualifies any runtime extensions, effect contracts and recovery proof it needs. Transitions use plan-named agents rather than a model router.
+4. **Archiving can retire a session with work left (accepted; protected-meaning correction).** A presiding session that launched an isolated reviewer still owes Stage 2. Proposed: "no remaining work" also requires no outstanding lifecycle responsibility, including an expected return. A launched reviewer is archived when its result is collected, and the presiding session stays open.
+5. **Review mode basis (accepted).** For automatic entry, effectively new coverage and Focused rigor, the review standard selects isolated Stage 1, which for a roadmap means a manual or External Advisory packet. The in-session review chose context-integrated Stage 1 without a recorded exception. That record stays as history; its stable result is withdrawn. This independent review now supplies the independent analysis.
+
+Earlier open decision, unchanged: the four link effects outside the authoring paths.
+
+Result: not stable. Corrections 1–4 and the link repairs wait for owner confirmation; nothing has been applied to `roadmap.md` or `disposition.md`. Publication and remote branch deletion are not authorized.
