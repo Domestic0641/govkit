@@ -2003,7 +2003,7 @@ capability is supplied.
 - **THEN** it reports the limitation for presiding review handling and invents neither research results nor a future research worker
 
 ### Requirement: Only the owner selects reviewer configuration by precedence
-Only the owner SHALL select the reviewer route and a local reviewer's pair, directly or through model roles and `launch-approval`. After Preflight selects isolation, precedence SHALL be the controlling plan, then current owner Direction, then the planner role under the `launch-approval` setting, which under `always-ask` still asks, then one exact owner question. No agent recommendation, producer lookup or provider default SHALL select a reviewer.
+Only the owner SHALL select the reviewer route and a local reviewer's pair, directly or through model roles and `launch-approval`. After Preflight selects isolation, precedence SHALL be the controlling plan, then current owner Direction, then the role covering the review kind's Stage 1 key under the `launch-approval` setting, which under `always-ask` still asks, then one exact owner question. No agent recommendation, producer lookup or provider default SHALL select a reviewer.
 
 #### Scenario: A controlling plan selects one pair
 - **WHEN** automatic isolation is eligible and the controlling plan records a still-supported `local` choice with a pair, or an `external` choice
@@ -2139,11 +2139,11 @@ the authority chain; a reviewer result is advisory input to the presiding agent.
 - **THEN** that limitation alone does not weaken isolation or block an otherwise verified local reviewer dispatch
 
 ### Requirement: Isolated Stage 1 asks local or external and the workflow chooses the local mechanism
-Review Preflight SHALL decide isolation under the existing coverage and rigor rules without asking the owner. When it selects isolation and no plan, Direction or question-free setting answers, review SHALL ask one question offering a local or an external reviewer, stating local as the default only when the planner role supplies a pair. Local SHALL use the contained `pi-reviewer` session; external SHALL use the External Advisory handoff. The owner SHALL NOT choose the local mechanism.
+Review Preflight SHALL decide isolation under the existing coverage and rigor rules without asking the owner. When it selects isolation and no plan, Direction or question-free setting answers, review SHALL ask one question offering a local or an external reviewer, stating local as the default only when the review role supplies a pair. Local SHALL use the contained `pi-reviewer` session; external SHALL use the External Advisory handoff. The owner SHALL NOT choose the local mechanism.
 
 #### Scenario: The question recommends a local pair
 - **WHEN** review asks the local-or-external question
-- **THEN** it states the planner role's default-tier pair when one is usable, otherwise recommends one pair with a short reason based on the review's cognitive demand, and lists other available pairs
+- **THEN** it states the review role's default-tier pair when one is usable, otherwise recommends one pair with a short reason based on the review's cognitive demand, and lists other available pairs
 
 #### Scenario: Owner chooses a local reviewer
 - **WHEN** Preflight selects isolated Stage 1, no plan or Direction answer applies, and the owner chooses a local reviewer with a model and reasoning pair
@@ -2299,18 +2299,18 @@ For a returned result whose validation lists a problem, the presiding agent SHAL
 - **WHEN** a flagged result is empty of findings and limitations, off-target or otherwise not a Stage 1 review
 - **THEN** the presiding agent records it as unusable with the reason and returns the external-reviewer handoff the flagged result already carries, and no other local session starts
 
-### Requirement: The planner role makes local the stated default
-When no controlling plan entry or applicable Direction answers and the planner role, which covers `stage-1-review`, has a usable default tier, review SHALL state a local review with that pair, role, tier and reason. Under `always-ask` it SHALL offer external as the alternative and wait for a yes; under `ask-on-escalation` it SHALL dispatch; under `always-external` it SHALL use the External Advisory handoff.
+### Requirement: The review role makes local the stated default
+When no controlling plan entry or applicable Direction answers and the role covering the review kind's Stage 1 key (`stage-1-plan-review` or `stage-1-change-review`) has a usable default tier, review SHALL state a local review with that pair, role, tier and reason. Under `always-ask` it SHALL offer external as the alternative and wait for a yes; under `ask-on-escalation` it SHALL dispatch; under `always-external` it SHALL use the External Advisory handoff.
 
 #### Scenario: Always-ask reviewer launch
-- **WHEN** Preflight selects isolated Stage 1, no plan or Direction answer applies, the planner role is usable and the setting is `always-ask`
+- **WHEN** Preflight selects isolated Stage 1, no plan or Direction answer applies, the review role is usable and the setting is `always-ask`
 - **THEN** review states the local pair, offers external, and dispatches only after the owner's yes
 
 ### Requirement: Reviewer escalation needs owner approval
-A planner tier above default for isolated review SHALL need owner approval under every setting. The agent MAY recommend it from its situational judgment of the review.
+A review-role tier above default for isolated review SHALL need owner approval under every setting. The agent MAY recommend it from its situational judgment of the review.
 
 #### Scenario: Agent recommends reviewer escalation
-- **WHEN** the agent judges that a review warrants a planner tier above default
+- **WHEN** the agent judges that a review warrants a review-role tier above default
 - **THEN** it names the reason and the tier's options and dispatches the escalated pair only after owner approval
 
 ### Requirement: Review launches share the lifecycle launch safeguards
