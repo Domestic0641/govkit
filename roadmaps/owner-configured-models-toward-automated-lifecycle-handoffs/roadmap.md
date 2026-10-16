@@ -260,8 +260,8 @@ revision below ("I approve."):
   [action runtime](../cli-agent-actions/roadmap.md) that roadmap has
   delivered. That roadmap's own boundary is no model router or orchestration
   framework; transitions use plan-named agents rather than a model router.
-  Its post-review-routing exclusion applies only to its item 4 candidate, and
-  bounded effects sit in its follow-on pool; 4a qualifies what the action
+  Its post-review-routing exclusion applies only to its retained conditional
+  item 4, and bounded effects sit in its follow-on candidates; 4a qualifies what the action
   needs from the runtime. This roadmap doesn't edit `cli-agent-actions`, and
   each item is owned by one roadmap.
 - **Boundaries:** Authority decisions stay with the owner under every

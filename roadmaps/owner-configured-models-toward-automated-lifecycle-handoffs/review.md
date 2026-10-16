@@ -129,3 +129,15 @@ The owner approved corrections 1–4 and the recommended link repairs ("approve 
 5. **Links.** The moved review's two relative links now resolve from `review-history/`. The preserve-accepted-findings disposition's destination now points to item 3; its body text is left as the historical adoption record. The archived session-provenance-graph `improvement.md` is unchanged; its sibling link records where the packet lived.
 
 Unchanged: objective, principles, items 1 and 3, item 4 rollout order, sequence, simpler alternative, Not included, completion criterion. All links in the edited files resolve. Each correction states the accepted meaning only; no other strategy changed.
+
+### Stage 2 — bounded recheck of the corrections
+
+Coverage: bounded to the five applied corrections and their direct effects. Rigor: Focused. The independent Stage 1 of this revision already ran in isolation (finding 5); this recheck covers only Authoring's returned impact, so it runs in the presiding context as Stage 2 allows.
+
+- **1. Hybrid fallback:** Boundaries, outcome, proof and the completion criterion now agree. The fallback no longer counts as realizing item 2 without an owner decision.
+- **2. Graph views:** item 2, the Later direction entry and `disposition.md` say the same thing. No item claims the views.
+- **3. Boundary:** checked against `cli-agent-actions/roadmap.md` at this commit. "No … model router or orchestration framework" is its architecture boundary; the post-review-routing exclusion sits under item 4 in "Retained conditional opportunities"; checkpoint and bounded effects are in "Follow-on candidates". The wording "item 4 candidate" was corrected to "retained conditional item 4" and "follow-on pool" to "follow-on candidates". Wording only.
+- **4. Archiving:** item 2c and item 4's "archives the source session" agree; item 4 archives through item 2's rule.
+- **5. Links:** all resolve.
+
+No new defect. Result: **stable** at the commit that records this recheck. Publication to `main` and deletion of the remote roadmap branch are not authorized.
