@@ -280,7 +280,40 @@ test('platform journey prepares an isolated committed upgrade without touching d
   execFileSync('git', ['-C', target, 'restore', '.openspec-kit/install-state.json']);
   const prepared = await prepareUpgrade({ targetRoot: target, bundleRoot: bundle, manifest: manifest(), bundleSha256: 'e'.repeat(64), manifestSha256: 'f'.repeat(64), runIntegration: async () => {}, branchName: 'osgk/test-upgrade' });
   t.after(() => rm(prepared.worktree, {recursive:true,force:true}));
+  const worktrees = execFileSync('git', ['-C', target, 'worktree', 'list', '--porcelain'], { encoding: 'utf8' });
+  assert.equal(worktrees.match(/^worktree /gm).length, 2);
+  assert.ok(!worktrees.includes('osgk-recognition-'));
   assert.equal(prepared.status, 'prepared'); assert.equal(await readFile(join(target, 'project.txt'), 'utf8'), 'dirty project'); assert.equal(execFileSync('git', ['-C', target, 'branch', '--show-current'], { encoding: 'utf8' }).trim(), 'master');
+});
+
+test('upgrade recognition survives checkout conversion and still rejects committed drift', async (t) => {
+  const root = await mkdtemp(join(tmpdir(), 'osgk-checkout-conversion-'));
+  const target = join(root, 'target'); const bundle = join(root, 'bundle');
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const git = (args) => execFileSync('git', ['-C', target, ...args], { encoding: 'utf8' });
+  execFileSync('git', ['init', target]);
+  await put(target, '.openspec-kit/a.txt', 'old');
+  await put(target, 'AGENTS.md', `prefix\n${block}\nsuffix\n`);
+  await put(target, '.openspec-kit/install-state.json', `${JSON.stringify(state(), null, 2)}\n`);
+  git(['add', '.']);
+  git(['-c', 'user.name=T', '-c', 'user.email=t@e', 'commit', '-m', 'base']);
+  await put(target, '.git/info/attributes', '* text eol=crlf\n');
+  await put(bundle, '.openspec-kit/a.txt', 'new');
+  await put(bundle, '.openspec-kit/templates/agents-block.md', `${block}\n`);
+  const args = { targetRoot: target, bundleRoot: bundle, manifest: manifest(), bundleSha256: 'e'.repeat(64), manifestSha256: 'f'.repeat(64), runIntegration: async () => {}, branchName: 'osgk/checkout-conversion' };
+  await writeFile(join(target, '.openspec-kit/install-state.json'), '{}\n');
+  await assert.rejects(prepareUpgrade(args), error => error.code === 'active-managed-overlap');
+  git(['restore', '.openspec-kit/install-state.json']);
+  const prepared = await prepareUpgrade(args);
+  t.after(() => rm(prepared.worktree, { recursive: true, force: true }));
+  assert.equal(prepared.status, 'prepared');
+  const worktrees = git(['worktree', 'list', '--porcelain']);
+  assert.equal(worktrees.match(/^worktree /gm).length, 2);
+  assert.ok(!worktrees.includes('osgk-recognition-'));
+  await writeFile(join(target, '.openspec-kit/a.txt'), 'committed drift');
+  git(['add', '.openspec-kit/a.txt']);
+  git(['-c', 'user.name=T', '-c', 'user.email=t@e', 'commit', '-m', 'managed drift']);
+  await assert.rejects(prepareUpgrade({ ...args, branchName: 'osgk/drift' }), error => error.code === 'managed-drift');
 });
 
 test('instruction migration installs the authored sources and removes only retired managed templates', async (t) => {
