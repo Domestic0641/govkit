@@ -132,3 +132,77 @@ stopped-run evidence checkpoint, not acceptance or a delivery-complete claim.
 Writing reconciliation: simplified the blocker report to observed result,
 unknown state, prohibited replay and exact recovery prerequisite; retained
 request identity, pending cleanup and evidence limits.
+
+## E6 — Laptop recovery and partial native proof
+
+The owner authorized the separate direct plugin manifest repair on laptop and
+RDP, then directed laptop work to continue, with RDP deferred. Laptop plugin
+inventory initially showed enabled/failed: exact Paseo 0.11.2 requirement versus
+installed daemon 0.11.4. The approved manifest-only change to `>=0.11.2` was
+readback-verified and the plugin reloaded to running. The original source edit
+is in the separate `paseo-remote-exec` checkout, not this change's delivery.
+RDP's configured source directory was unavailable; it was not changed.
+
+### Transfer recovery
+
+The old MCP result remained cached as uncertain. A direct read-only query
+returned `COMMAND_RESULT_UNAVAILABLE`, not proof that the old command finished.
+After the owner said “Try again” to the bounded diagnostic proposal, request
+`89b8381f-4376-4299-9d5d-059e14a5c883` completed: no other process command line
+referenced the exact old session/upload paths, the old destination was absent,
+and the upload SHA-256 matched Linux. This is a bounded process/path observation,
+not a whole-host descendant census. Session cleanup then succeeded, but the MCP
+server continued reporting old upload/move residue. That residue was not deleted.
+
+The branch had advanced through merge `67fbc6b2cd2085f813db72e2086cd630eefe7a6e`
+from the completed model-role change. Inspection found no changes to this
+change's tasks or evidence; fresh runtime and actual-session checks passed at
+that checkpoint. A new full-history `HEAD --tags` bundle was created and staged
+under a new name without replaying the uncertain move. Its verified SHA-256 was
+`c89c1fdc2145e192b0a5847ed279beee3dd58a27df71b719238b951fb768999f`.
+
+### Native attempts and stopping decision
+
+1. Request `92d742c5-bce3-4926-831a-bee27ff931e2` failed during clone setup:
+   PowerShell's terminating-error preference treated normal Git stderr as an
+   error. The clone was removed; tests had not run.
+2. Request `bca092ef-ca98-4bdc-9b7a-655d0bb4c492` used native exit-code checks
+   and exposed Windows filename-length failures in archived evidence paths.
+   The clone was removed. [Checkout log](evidence/windows-checkout-failure.log)
+   proves that setup blocker, not an implementation failure.
+3. Parent-relative proof reset: the unresolved decision remained the required
+   full native release-file result. The cheapest faithful correction was
+   command-local `GIT_CONFIG_COUNT/KEY_0/VALUE_0` selecting `core.longpaths=true`
+   for Git and child Git processes, plus a shorter clone directory. No persisted
+   Git, user or system setting changed. This retained full history, catalog tags,
+   the exact test file and cleanup obligation; no alternate proof harness was
+   introduced. It was the final permitted recovery attempt.
+
+Request `b1bd1836-9489-4536-9c74-5b3ebab54e3b` reached the tests on laptop
+`C3LV99J4`, Node `v24.20.0`, Git `2.55.0.windows.3`, then returned uncertain /
+`DEADLINE` at approximately 122 seconds. Pending results were collected without
+restarting the command. The [partial native log](evidence/windows-partial-tests.log)
+shows 15 passing cases, including all new attestation and canonical-source
+regressions. It contains no final suite summary. The full file is not passed.
+The timeout may have interrupted a packaging case or cleanup; the log does not
+establish which, and surviving descendant processes are not ruled out.
+
+The log was collected through the approved Linux `/out` staging area.
+`windows_cleanup` was attempted and refused with `COMMAND_MAY_BE_ACTIVE` for
+session `s-8cd0aa280723`. That session/clone and original upload residue remain
+unresolved. No command was replayed after the deadline. No settings, software,
+release, publication or RDP effects were performed in these attempts.
+
+Task 4.1 remains blocked: the full native result and cleanup are incomplete.
+Task 4.2 remains open because it must include that complete Windows result.
+E4's Linux evidence is preserved; no acceptance or waiver is inferred. No safe
+independent delivery task remains. Further host recovery or a longer bounded
+run requires a new owner-approved recovery envelope; do not silently increase
+the retry budget or treat the 15 passing cases as the full required proof.
+
+Checkpoint: preserve relied-upon implementation `a96ed6ca`, stopped-run record
+`ef53dea6` and merged base `67fbc6b2`; create one linked `execute:` evidence-only
+successor. Owned paths are this record and the two linked logs. No review or
+completion authority is claimed. Writing reconciliation: simplified this
+record around observed outcomes, limits and exact recovery prerequisites;
+retained identifiers, raw log bytes and all unresolved cleanup conditions.
