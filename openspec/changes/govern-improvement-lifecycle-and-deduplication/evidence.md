@@ -436,8 +436,10 @@ Findings 1–5 resolved in [findings.md](findings.md).
 
 ### Human Acceptance 1: Owner decision on Manual Check 1
 
-Pending. Owner is asked whether the documented instruction walkthrough gives
-the intended five outcomes: full use archives intact; partial use leaves a
+**Accepted** by the owner ("approve and complete.") after the six-outcome
+evidence walkthrough, including case 6 (split-ownership routing) and its
+independent live rerun. The owner was asked whether the walkthrough gives the
+intended outcomes: full use archives intact; partial use leaves a
 current reconciled remainder; unused packets stay unchanged; overlap enhances
 rather than competes; unclear overlap stops without a write. The extended
 trace includes placement, publication and completion safeguards. A clarification
@@ -680,3 +682,11 @@ relevant archived dispositions.
 not write the rule. Limitation: the session did not re-run `git status` in
 its last command. This session observed a clean tree at `d9119454`
 afterwards.
+
+### Human Acceptance 1 — decision
+
+Accepted for all six outcomes ("approve and complete."). The owner was shown
+these limits and accepted them:
+- outcomes 1–3 and 5 rest on instruction traces;
+- outcomes 4 and 6 also have live runs;
+- real-use observation stays a post-completion follow-up.
