@@ -1,66 +1,45 @@
-# OpenSpec foundation roadmap: status-normalization review
+# OpenSpec foundation roadmap: objective-completion review
 
 ## Authority and scope
 
-The owner-approved HA1 task normalizes legacy Ready/Active item statuses to
-Proposed, preserving Done and unrelated strategy. The owner confirmed the exact
-preview with “confirm”: change Item 2 from Ready to Proposed, update current
-status references, preserve Done, candidate priority, dependencies and unrelated
-strategy; record and review each correction in isolated roadmap worktrees;
-request publication approval separately. Sequence: Authoring → automatic Review
-→ separate publication approval. No implementation or acceptance is authorized.
+On 2026-10-16 the owner asked whether this roadmap was finished and, if so, to
+archive it, stated that all items were done, then approved the exact preview:
+mark Items 2–5 Done with their archived changes, record the realized objective,
+review it, archive the collection intact to
+`roadmaps/archive/2026-10-16-openspec-and-governed-workflows/`, update the two
+inbound links in `roadmaps/cli-agent-actions/`, integrate directly to `main`,
+push, and remove the temporary worktree.
 
-Base B: published main aeb835bb3114d52631bef63ba413d05ffc116e41.
-Destination: roadmap/openspec-and-governed-workflows at the uniquely registered
-/home/ubuntu/Dev/osgk-roadmap-openspec-and-governed-workflows worktree, created
-clean from B. Source change remains untouched at 15c3301e.
-Paseo session: 4f2128f7-8c30-4be9-9680-d3a948dd398e.
-Pi session: 01a1411f-25d1-75ce-ae21-99c3c8ff5bc3.
-Frozen paths: this collection's roadmap.md, review.md and
-review-history/2026-10-15-before-status-normalization.md. No packet effects,
-support changes, active change edits or unrelated strategy changes.
+Base B: published main `c4e5ca9c`. Destination: branch
+`roadmap/openspec-and-governed-workflows` in a fresh worktree created from B.
+No strategy, sequence, boundary, packet or active-change effects.
 
 ## Prior baseline
 
-The [previous review](review-history/2026-10-15-before-status-normalization.md)
-is retained byte-for-byte from immutable checkpoint
-`aeb835bb3114d52631bef63ba413d05ffc116e41`. Its Item 1/Ready, runtime and
-publication statements are historical, not current assertions. The canonical
-roadmap already records Item 1 Done and Item 2 as the next candidate.
+The [previous review](review-history/2026-10-16-before-objective-completion.md) is retained
+under `review-history/` from immutable checkpoint `c4e5ca9c`.
 
-## Writing reconciliation
+## Preflight
 
-Targets: the confirmed owner-facing preview, three current Ready occurrences
-in roadmap.md, and this record. Audience: owner and later roadmap readers.
-The preview states exact effects and separate publication authority. “Proposed
-candidate” was considered for the status line; direct token replacement better
-preserves the original predecessor explanation. Existing sentences are retained
-around the two other replacements to avoid implying a priority change. This
-record separates current terminology from historical claims rather than
-silently rewriting the prior baseline.
+Entry: human (owner direction). Coverage: bounded status reconciliation.
+Rigor: Verification, context-integrated.
 
-## Automatic review
+## Stage 1 — evidence
 
-Preflight: automatic entry from confirmed Authoring; bounded coverage,
-Verification rigor, context-integrated Stage 1. Scope is three directly provable
-token replacements plus owning records. Risk and complexity are low; the change
-is reversible. No dependency, architecture, permission, proof or acceptance
-claim changes. Prior strategy review and its external-author-independence
-limitation remain applicable. Future default drift requires a publication
-recheck. No conflicting edits were observed. Leaving Ready is a simpler no-op
-but retains legacy terminology; changing only the status field would leave two
-contradictory current-status references.
+| Item | Identity | Archived change | Tasks unchecked |
+| --- | --- | --- | --- |
+| 1 | `select-project-openspec-runtime` | `2026-10-11-select-project-openspec-runtime` | already Done; 8.5 waived |
+| 2 | `prepare-osgk-specs-for-openspec-upgrade` | `2026-10-13-prepare-osgk-specs-for-openspec-upgrade` | 0 |
+| 3 | `adopt-qualified-openspec-upgrade` | `2026-10-14-adopt-qualified-openspec-upgrade` | 0 |
+| 4 | `plan-small-verifiable-changes` | `2026-10-14-plan-small-verifiable-changes` | 0 |
+| 5 | `make-governed-execution-incremental` | `2026-10-14-make-governed-execution-incremental` | 0 |
 
-Stage 1: compare the complete roadmap diff with B, inspect Done retention,
-candidate priority, dependency text, unchanged support and history pointer.
-No Active item status exists. Stage 2: no correction findings; stable for this
-bounded terminology correction, not source-change acceptance or new runtime
-proof. Initial validation expected four Ready occurrences and failed before any
-write; inspection established three, and the corrected exact-count check passed.
+Each archived change carries plan review, evidence and specs, and references
+this roadmap. Archival through Change Complete is accepted delivery evidence.
 
-Validation: roadmap equals B after exactly three Ready-to-Proposed replacements;
-Done and all other text unchanged; prior review bytes retained; local history
-pointer resolves; git diff --check passes.
-Checkpoint action: same-context continuation without intermediate reliance;
-one roadmap: commit owns Authoring and automatic review. No amendment or remote
-effects. Next: separate owner publication approval for the reviewed tip.
+## Stage 2 — decision
+
+No finding requires correction. Status edits match the evidence; strategy is
+unchanged. Every item is Done, so the objective is realized. Limitation: this
+review relies on each change's own accepted review and does not re-verify its
+delivery. Stable; proceed to the owner-approved intact archive.

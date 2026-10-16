@@ -12,7 +12,6 @@ The accepted runtime remains **1.8.0**. **1.14.1** is the compared candidate at 
 
 - **Identity:** `select-project-openspec-runtime`
 - **Status:** Done; reviewed and accepted change archived at `openspec/changes/archive/2026-10-11-select-project-openspec-runtime/`; task 8.5 is owner-waived, not passed.
-- **Next action:** `change-initiate prepare-osgk-specs-for-openspec-upgrade` for Proposed Item 2; no successor work started.
 - **Outcome:** Supported invocations use one qualified user-scoped installation per exact version/dependency generation outside checkouts, selected from the project's existing compatibility contract and reused across worktrees. Missing or inconsistent runtimes refuse without global fallback or invocation-time download.
 - **Why first:** Establish independent version selection while actual OSGK and older consumers retain 1.8.0. This is useful before candidate activation.
 - **Dependencies:** Current accepted host/action integration; resolve overlap and exact supported invocation routes during initiation. No new broad feasibility round.
@@ -23,8 +22,7 @@ The accepted runtime remains **1.8.0**. **1.14.1** is the compared candidate at 
 ### 2. Meaning-preserving OSGK specification migration
 
 - **Identity:** `prepare-osgk-specs-for-openspec-upgrade`
-- **Status:** Proposed; predecessor Item 1 is accepted and archived.
-- **Next action:** `change-initiate prepare-osgk-specs-for-openspec-upgrade`; requires separate owner authorization.
+- **Status:** Done; reviewed and accepted change archived at `openspec/changes/archive/2026-10-13-prepare-osgk-specs-for-openspec-upgrade/`.
 - **Outcome:** The accepted OSGK specification set satisfies the candidate's strict rules while preserving every obligation, condition, exception, responsibility and scenario; purposes accurately describe their owners.
 - **Why separate:** This necessary upgrade support has a different semantic-loss risk, review and recovery boundary from runtime selection or activation. It remains tied to this objective, not a separate general cleanup programme.
 - **Dependencies:** Strategically follows Item 1 to avoid overlapping runtime-spec edits and preserve its newly accepted meaning. Analysis does not technically require the selector; refresh the actual migration baseline later.
@@ -35,7 +33,7 @@ The accepted runtime remains **1.8.0**. **1.14.1** is the compared candidate at 
 ### 3. Adopt the qualified newer OpenSpec for OSGK
 
 - **Identity:** `adopt-qualified-openspec-upgrade`
-- **Status:** Proposed.
+- **Status:** Done; reviewed and accepted change archived at `openspec/changes/archive/2026-10-14-adopt-qualified-openspec-upgrade/`.
 - **Outcome:** Version-qualified contracts, upstream-generated workflows, preflight, installer and actual supported agent operation work together on the qualified newer version.
 - **Why here:** Activate only after selection and accepted-spec readiness; protect independently versioned older consumers.
 - **Dependencies:** Accepted and completed Items 1 and 2; exact candidate and host qualification.
@@ -46,7 +44,7 @@ The accepted runtime remains **1.8.0**. **1.14.1** is the compared candidate at 
 ### 4. Plan the smallest useful change with executable increments
 
 - **Identity:** `plan-small-verifiable-changes`
-- **Status:** Proposed.
+- **Status:** Done; reviewed and accepted change archived at `openspec/changes/archive/2026-10-14-plan-small-verifiable-changes/`.
 - **Outcome:** Planning clarifies underlying purpose, smallest useful complete outcome and observable completion. Multi-step plans use coherent numbered groups, small independently executable checkboxes, appropriate hierarchy, task-specific verification, fast feedback and anticipated effects.
 - **Why after upgrade:** Preserve V5 intent while using the qualified native OpenSpec authoring mechanics rather than duplicating them.
 - **Dependencies:** Item 3 supplies the intended authoring/integration baseline. Verbatim owner supplemental preferences apply now under current rules; this does not claim Item 4 is implemented.
@@ -57,7 +55,7 @@ The accepted runtime remains **1.8.0**. **1.14.1** is the compared candidate at 
 ### 5. Govern Apply for sustained incremental execution
 
 - **Identity:** `make-governed-execution-incremental`
-- **Status:** Proposed.
+- **Status:** Done; reviewed and accepted change archived at `openspec/changes/archive/2026-10-14-make-governed-execution-incremental/`.
 - **Outcome:** OSGK supervises native Apply, keeps ordinary authorized implementation/test/fixture/debugging recovery within adequate approved meaning, retains valid evidence, reassesses stalled methods and escalates genuine scope, safety and authority boundaries.
 - **Why last:** Improved plans and a settled upstream version give execution a concrete basis.
 - **Dependencies:** Accepted and completed Items 3 and 4.
@@ -83,4 +81,4 @@ No runtime installation, source-spec rewrite, change scaffold, implementation, l
 
 ## Review and next action
 
-[Current review](review.md) owns confirmation, source disposition and review progress. Strategy is review-stable; the current review record preserves the reviewed baseline and limitations. Item 1 is Done with its reviewed and accepted change at `openspec/changes/archive/2026-10-11-select-project-openspec-runtime/`; task 8.5 is owner-waived, not passed. Item 2 is Proposed with next action `change-initiate prepare-osgk-specs-for-openspec-upgrade`, subject to separate owner authorization; successor work has not started. The attached second handoff does not start it. OpenSpec changes will own detailed plans/tasks/evidence after initiation; this roadmap owns strategy, sequence, item identity/status and inter-item boundaries only.
+[Current review](review.md) owns confirmation, source disposition and review progress. All five items are Done; each reviewed and accepted change is archived under `openspec/changes/archive/` as recorded above, and Item 1 task 8.5 remains owner-waived, not passed. The objective is realized and there is no next action. On owner direction (2026-10-16) this collection is archived intact.
