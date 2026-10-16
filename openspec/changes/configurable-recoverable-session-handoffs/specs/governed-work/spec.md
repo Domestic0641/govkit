@@ -8,11 +8,11 @@ The session-handoff helper SHALL read role profiles from the managed Kit default
 - **THEN** the overlay's pair is used for that tier and every other worker tier comes from the Kit default
 
 ### Requirement: Each role names its workflows and three tiers
-Each role SHALL name the workflows it covers and the tiers `default`, `first-line` and `extraordinary`. A tier SHALL name one model/reasoning pair or another role; an absent non-default tier SHALL mean the owner names the pair at escalation. A role reference SHALL resolve to that role's same tier.
+Each role SHALL name the workflows it covers and the tiers `default`, `first-line` and `extraordinary`. A tier SHALL name one model/reasoning pair or another role; an absent non-default tier, or a role reference to one, SHALL mean the owner names the pair at escalation. A role reference SHALL resolve to that role's same tier.
 
 #### Scenario: Reviewer refers to the planner role
 - **WHEN** the reviewer role's tiers name the planner role
-- **THEN** each reviewer tier resolves to the planner's pair for the same tier
+- **THEN** each reviewer tier resolves to the planner's pair for the same tier, and a reference to an absent planner tier means the owner names the pair
 
 ### Requirement: Work launches and unmapped workflows need an owner-named pair
 Work launches, workflows no role covers, and an unusable profile SHALL need an owner-named pair. The source session SHALL recommend one pair with a short reason, list the available options, and dispatch only the owner's choice. An earlier choice SHALL NOT be reused silently.
@@ -40,7 +40,7 @@ The Kit default and the project overlay `.osgk/model-roles.yaml` MAY each carry 
 - **THEN** the setting is `always-ask` for every lifecycle and review launch
 
 ### Requirement: The agent states the launch before it starts
-Before every profile-selected launch the source session SHALL state the route, role, tier, model, reasoning level, workflow and reason. Under `always-ask` it SHALL wait for the owner's yes, also for an owner session request that names no pair and for the Initiate continuation; the helper SHALL refuse a profile-selected launch without the owner's recorded words in `--owner-words` (`launch-confirmation-required`). Under `ask-on-escalation` a default-tier launch SHALL proceed after the statement.
+Before every profile-selected launch the source session SHALL state the route, role, tier, model, reasoning level, workflow and reason. Under `always-ask` it SHALL wait for the owner's yes, including for a request naming no pair and the Initiate continuation; the helper SHALL refuse a profile-selected launch without `--approval-source launch-statement-yes` (`launch-confirmation-required`), even with request words. Under `ask-on-escalation` a default-tier launch SHALL proceed after the statement.
 
 #### Scenario: Always-ask waits for yes
 - **WHEN** the setting is `always-ask` and the workflow has a usable default-tier pair
@@ -94,7 +94,7 @@ Before `paseo run` the helper SHALL confirm that the provider is installed, that
 - **THEN** the helper refuses with `model-unavailable`, lists the valid IDs, starts nothing, and substitutes no other model
 
 ### Requirement: A read-only profile operation shows the selection
-The helper SHALL provide a read-only `profile` operation for an entry or review kind that reports the setting, the resolved role, each tier's pair and its exact inventory validation, and SHALL start, send or change nothing. The source session SHALL use it to compose the launch statement.
+The helper SHALL provide a read-only `profile` operation for an entry or review kind that reports the setting, the resolved role, each tier's pair and its exact inventory validation. It SHALL call only Paseo's provider-inventory commands and SHALL never address, start or send to a session. The source session SHALL use it to compose the launch statement.
 
 #### Scenario: Agent previews a launch
 - **WHEN** the agent runs `profile --entry osgk-plan-review`
@@ -206,6 +206,20 @@ The approval source, the requested provider, model and reasoning, the selection 
 #### Scenario: Receiving session uses the approval
 - **WHEN** a launched session receives a packet carrying the owner's launch approval
 - **THEN** it establishes its working state from the recorded owner approval for that handoff only, without asking the owner again
+
+### Requirement: One harness-neutral session-handoff helper performs launches
+Launches SHALL go through the single supported session-handoff helper named in `harness-workspaces.md`. It SHALL be harness-neutral, with the operations start (a new session in the resolved workspace, then delivery of a packet), wait, collect, end and detach, plus the read-only `profile` operation. Its manual implementation SHALL be the copyable handoff.
+
+#### Scenario: Manual implementation returns the handoff
+- **WHEN** the helper runs with its manual implementation
+- **THEN** it returns the complete copyable handoff and runs no Paseo command
+
+### Requirement: The Paseo implementation exposes only start
+The helper's Paseo implementation SHALL expose only start, composing the other operations for the session that call started: a review start waits, collects and ends; a lifecycle start detaches. Separate Paseo wait, collect, end and detach calls SHALL be refused, so the helper never addresses a session it did not start. The read-only `profile` operation, which reads only the provider inventory, SHALL be allowed.
+
+#### Scenario: Separate Paseo operation is requested
+- **WHEN** the helper receives a Paseo wait, collect, end or detach call
+- **THEN** it refuses with the manual handoff and runs no Paseo command
 
 ## REMOVED Requirements
 

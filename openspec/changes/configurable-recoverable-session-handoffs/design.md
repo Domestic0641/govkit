@@ -111,7 +111,9 @@ roles:
   lifecycle and review launches alike.
 - A tier value is a pair map or `role: <name>`; an absent non-default tier
   means the owner names the pair when escalating (the planner's
-  extraordinary choice between Fable and Astra stays with the owner). A role reference resolves to the named role's same tier;
+  extraordinary choice between Fable and Astra stays with the owner). A role
+  reference to an absent tier means the same, so worker and reviewer
+  `extraordinary: { role: planner }` both ask the owner for the pair. A role reference resolves to the named role's same tier;
   references are followed with a visited set, and a cycle or unknown role
   makes that tier unusable.
 - `workflows` holds lifecycle entry names plus the reserved name
@@ -139,7 +141,7 @@ the setting decide.
 
 | `launch-approval` | default tier | tier above default |
 | --- | --- | --- |
-| `always-ask` | needs `--owner-words` (the owner's yes) else `launch-confirmation-required` | needs `--escalation-approval` (which also confirms the launch) else `escalation-approval-required` |
+| `always-ask` | needs `--approval-source launch-statement-yes` with the owner's yes in `--owner-words`; original request words alone → `launch-confirmation-required` | needs `--escalation-approval` (which also confirms the launch) else `escalation-approval-required` |
 | `ask-on-escalation` | launches | needs `--escalation-approval` |
 | `always-external` | `fallback` / `always-external` with the manual or External Advisory packet | same |
 
@@ -153,9 +155,14 @@ CLI changes in `session-handoff.mjs`:
 
 - `--model`/`--thinking` stay optional; both given means `owner-named`.
 - New `--tier first-line|extraordinary` and `--escalation-approval <words>`.
-  The owner's yes for a role pair uses the existing `--owner-words`.
-- New read-only operation `profile --entry <e> | --kind plan|change`, a
-  non-Paseo implementation (`profile`) added to `OPERATIONS`: prints the
+  The owner's yes for a role pair uses the existing `--approval-source`
+  (value `launch-statement-yes`) and `--owner-words`; the review CLI gains
+  the same two fields for role-selected reviews.
+- New read-only operation `profile --entry <e> | --kind plan|change`: the
+  CLI routes the `profile` operation before implementation selection to
+  `profiles.mjs`, which reads only `paseo provider ls/models` (read-only
+  Paseo inventory access, never a session); `index.mjs` adds `profile` to
+  `OPERATIONS` and exempts it from `paseo-start-only`. It prints the
   setting, resolved role, each tier's pair with exact inventory validation
   and the valid model IDs; starts, sends and changes nothing. The source
   session uses it to compose the statement ("I will launch a local Plan
@@ -221,7 +228,9 @@ approval. Packet send is never retried.
   session launch*, owns files, merge, tiers, `launch-approval` values and the
   gate table, escalation approval, reviewer route and the no-usable-role fallback. Other
   surfaces link to it; the YAML comments only summarise and link.
-- *Owner-approved session launch*: step 3 links to *Model roles* and keeps
+- *Owner-approved session launch*: step 1 replaces "Reuse that approval
+  without another confirmation" with a link to *Model roles* for the
+  `always-ask` yes and names the setting as a review approval source; step 3 links to *Model roles* and keeps
   the question for unmapped workflows and work launches; steps 5–6 and the
   closing paragraph replace "no automatic retries" with D4's bounded
   recovery and add the observed-identity check; the lifecycle command block
@@ -258,6 +267,7 @@ state or service.
 | --- | --- |
 | `governed-work` › Launches use the Pi provider with owner-chosen models | Modified |
 | `governed-work` › OSGK never chooses the model or reasoning level | Removed; replaced by model roles, `launch-approval` and the no-usable-role requirement |
+| `governed-work` › One harness-neutral session-handoff helper performs launches; The Paseo implementation exposes only start | Modified (read-only `profile`) |
 | `governed-work` › The session-handoff helper is not an orchestration framework | Modified (one title retry only) |
 | `governed-work` › The Paseo implementation verifies placement before delivering a packet | Modified (observed pair) |
 | `governed-work` › Paseo launches are Linux-local only and fall back to the manual handoff | Modified (fallback after allowed recovery) |

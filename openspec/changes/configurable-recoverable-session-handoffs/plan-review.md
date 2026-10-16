@@ -117,3 +117,10 @@ Corrections route Change Update → Plan Review after the owner decides F3, F4 a
 - **Roadmap launch:** first attempt 214f701b started in this worktree because `--cwd` was ignored; stopped and archived with no repository change; relaunched as b80d5e1d in workspace wks_c3e2c66ed8e08174 (`/home/ubuntu/Dev/openspec-governance-kit`), observed `pi` / `claude-bridge/claude-opus-5-5` / `low`.
 - **Validation:** strict valid; archive rehearsal passed.
 - **Next:** Plan Review round 5.
+
+## Round 5 — Stage 1 and corrections
+
+- **Reviewer:** owner "Yes" to local sealed `claude-bridge/claude-opus-5-5` medium; session 11f6b71a, observed pair matched, cleaned up. Report: `evidence/plan-review-r5-stage1.md`. Five findings.
+- **Applied:** F1 `always-ask` yes marked by `--approval-source launch-statement-yes`, request words alone refused; F2 MODIFIED "One harness-neutral session-handoff helper performs launches" and "The Paseo implementation exposes only start" for read-only `profile` (inventory access only), routing defined, reconciliation rows added; F3 launch-rule step 1 added to D5 and Task 5.1; F4 a role reference to an absent tier means the owner names the pair.
+- **F5 (owner decision):** the round 4 reply named numbers one and two; confirm that "make these corrections" also accepted the minimal scope (exact IDs only, no tier alternatives, no `--choice-index` or `--confirm`, one title retry).
+- **Validation:** strict valid; archive rehearsal passed.

@@ -36,7 +36,7 @@ duplicate session, and never change what the owner approved.
        low, then Opus 5.5 medium, then (extraordinary) the owner names Fable 5.1
        low or Astra low at escalation.
      - **worker** — Change Execute: Sol 5.6 low, then Opus 5.5 low, then the
-       planner role.
+       planner role (the owner names that pair at escalation).
      - **reviewer** — isolated Stage 1 review: uses the planner role. The
        agent judges whether a review warrants escalation. The `pi-reviewer`
        provider stays fixed.
@@ -211,14 +211,14 @@ since capture narrowed or changed it:
 ## Evidence and Acceptance Plan
 
 - Automated Evidence 1: Model-role loading merges the Kit default and the overlay per role, per tier and for `launch-approval`, resolves role references without cycles, and reports a missing or malformed file as no usable role.
-- Automated Evidence 2: Each `launch-approval` value behaves as specified for lifecycle and review launches: `always-ask` refuses without the owner's words, `ask-on-escalation` launches the default tier and refuses escalation without approval, `always-external` starts nothing unless an explicit local choice exists, unknown values (including `never-ask`) mean `always-ask`; an owner-named pair counts as approval.
+- Automated Evidence 2: Each `launch-approval` value behaves as specified for lifecycle and review launches: `always-ask` refuses without `launch-statement-yes` even when request words exist, `ask-on-escalation` launches the default tier and refuses escalation without approval, `always-external` starts nothing unless an explicit local choice exists, unknown values (including `never-ask`) mean `always-ask`; an owner-named pair counts as approval.
 - Automated Evidence 3: Pre-launch validation refuses an unknown provider, model or reasoning level against a stubbed inventory before any `paseo run`, accepts exact inventory IDs only, and lists the valid IDs; the read-only `profile` operation starts nothing.
 - Automated Evidence 4: Session titles are built from entry and change, never from `--handoff`, and never exceed the lower of 200 characters and the observed limit.
 - Automated Evidence 5: A title rejection is retried once with a shortened title, any other confirmed rejection or repeat stops, and no correction changes model, reasoning, workspace, task or approval.
 - Automated Evidence 6: An uncertain start is reconciled against the session list; one match is adopted, and none or several stop as `ambiguous` with no further start.
 - Automated Evidence 7: Both helpers refuse after launch when the observed provider, model, reasoning or workspace differs from the approved request, and report the attempt record.
 - Automated Evidence 8: The existing session-handoff, governed-workspace and full repository test suites pass, and strict OpenSpec validation passes.
-- Automated Evidence 9: One real Linux `osgk-plan-review` launch on this host, selected from the planner default tier with the owner's words, no `--model` and the evidence script's test-only packet-withholding option, reports `launched` with a matching observed identity and sends no packet; the session is stopped and archived, and then repository and session-list checks show no other change.
+- Automated Evidence 9: One real Linux `osgk-plan-review` launch on this host, selected from the planner default tier with `launch-statement-yes`, no `--model` and the evidence script's test-only packet-withholding option, reports `launched` with a matching observed identity and sends no packet; the session is stopped and archived, and then repository and session-list checks show no other change.
 - Human Acceptance 1: The owner reads the Kit default model-roles file, the *Model roles* section and the rewritten launch rule, and confirms they express the intended roles, tiers, `launch-approval` values and approval behaviour.
 
 ## Impact
