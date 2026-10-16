@@ -76,7 +76,9 @@ Launch the qualified planner only after approval through `session-handoff.mjs`, 
 
 ### Stage 2
 
-- No item requires correction. Nonblocking notes: Automated Evidence 3 was observed at `f1a5b0eb` and applies to `406110ab` because only evidence and task text changed between them; and a live session re-established once, as Decision 5 intends, after the action sources changed identity.
+- No item requires correction.
+- Nonblocking notes: Automated Evidence 3 was observed at `f1a5b0eb` and applies to `406110ab` because only evidence and task text changed between them; a live session re-established once, as Decision 5 intends, after the action sources changed identity; and this review corrected its own earlier Automated Evidence 3 addendum, which had overstated the injection as "directly observed" when the injected text came from the owner and from the equivalent served rendering. The delivery and its proof labels are unaffected.
+- Owner observation, not a defect: the injected guidance is intentionally not user-visible (`display: false`), as the accepted requirement "Automatic Governance guidance remains model-only context" requires. Human Acceptance therefore rests on the served rendering and the owner's copy of the injection, not on a terminal view of it. Making it user-visible would change accepted behavior and needs its own route outside this change.
 - Stage 2 is stable. Human Acceptance is the only remaining gate.
 
 ### Human Acceptance request

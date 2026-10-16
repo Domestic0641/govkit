@@ -97,11 +97,12 @@ Independent verification at the delivered tip `406110ab` (immutable reviewed-pla
 - Preserved: Decisions 1-4 delivery, the strict session-to-checkout binding, the other refusal reasons, and the CR-0 evidence.
 - Uncovered by this delivery: nothing known. Review is read-only; it made no repository mutation beyond these two record files.
 
-### Automated Evidence 3 addendum: the next injected context, directly observed
+### Automated Evidence 3 addendum: the injected context, provenance-corrected
 
-The next pre-model injection in this Pi session (`Selected action: governance.continue-frame`, recorded in native memory) rendered the new fact directly, so task 4.5's fourth observation is now observed rather than inferred from the served text:
+Review-owned correction: an earlier version of this section said the injection had been "directly observed". It had not been, and that claim is withdrawn. What is established:
 
-- the Facts section shows `Canonical worktree (worktree.identity)` with Path `/home/ubuntu/.paseo/worktrees/2zzjpg1o/fix-governance-command-worktree-checkout-mismatch` and freshness `session-binding`;
-- step 3 reads "submit the complete, authorized modified state through `./osgk governance.confirm-frame establish` from the root at the Canonical worktree (`worktree.identity`) path, even when other work happens in a worktree, using the [canonical submission arguments](AGENTS.md#submission)".
+- The governance guidance is delivered as request-only model-bound context (`display: false`), not a conversation row. This session's history contains 8 `osgk.action` entries and 5 `osgk.cgf-delivery` receipts and no `osgk.cgf` custom-message row, and the action entries capture the rendering as digest-only (`output.capture: "digest-only"`, scope `runtime-rendered-instructions`). The injected text therefore cannot be read back from session history.
+- The rendering is visible in two reproducible places. The owner supplied the injected text from the session, and it is identical to the served text this review observed directly by running `./osgk governance.confirm-frame` in the session's checkout: step 3 names the Canonical worktree (`worktree.identity`) path while keeping the worktree exception, and the Facts section shows Canonical worktree = `/home/ubuntu/.paseo/worktrees/2zzjpg1o/fix-governance-command-worktree-checkout-mismatch`.
+- The owner reports the injection is not user-visible, which matches `display: false` and the accepted requirement "Automatic Governance guidance remains model-only context".
 
-The session remained established across the source-identity change, and the injection names this checkout as the place governance commands run.
+No delivery code or document changed with this correction.
