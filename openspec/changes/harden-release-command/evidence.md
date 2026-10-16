@@ -96,3 +96,39 @@ checkpoint is required by task 4.1 for the Windows bundle. Its source identity
 will be relied on by that evidence, so preserve it and record final platform
 results in a linked successor rather than amending it. The final Execute
 packet will include both checkpoints. No push or release is authorized.
+
+## E5 — Windows transfer blocked (task 4.1)
+
+The full-history bundle was created from implementation checkpoint
+`a96ed6ca2872f92527cc0fa438c7e9bf09fcfde8` with `git bundle create
+harden-release-command.bundle HEAD --tags` in the approved Linux
+`~/.cache/paseo-windows/work-laptop/in` staging area.
+
+The approved work-laptop binary transfer returned `uncertain` /
+`RPC_RESPONSE_UNAVAILABLE`, request
+`5ee0ee2f-a55b-463d-9170-5c9e8333c98f`. One `windows_result` collection
+returned the same uncertainty. A read-only `windows_list` found only `tmp`
+in this checkout's session directory, but still reported the upload and
+move as unfinished. Absence of the bundle does not prove the move terminated.
+
+No clone or Windows test was started. The transfer was not replayed. No
+fallback host was used while the first operation remained uncertain.
+`windows_cleanup` has not been run because commands that may use the staged
+upload have not been proved inactive. Retain the Linux bundle for recovery;
+remote upload/session residue remains unresolved. Reconcile the exact request
+before any retry, cleanup or fallback. Windows evidence is blocked, not passed
+or waived. Task 4.2 remains incomplete only because its required Windows
+result is missing; all its Linux checks passed in E4.
+
+All safe independent implementation, documentation and Linux verification
+work is finished. Remaining tasks: 4.1 (uncertain remote transfer) and 4.2
+(depends on 4.1's native result). Change Review has not been entered because
+delivery and required platform evidence are incomplete.
+
+Checkpoint decision: preserve the bundled implementation identity above;
+create one linked `execute:` successor containing only this blocker record.
+Entry remains owner-authorized Execute; source owner is Execute. This is a
+stopped-run evidence checkpoint, not acceptance or a delivery-complete claim.
+Writing reconciliation: simplified the blocker report to observed result,
+unknown state, prohibited replay and exact recovery prerequisite; retained
+request identity, pending cleanup and evidence limits.
