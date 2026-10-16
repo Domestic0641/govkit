@@ -3,14 +3,14 @@
 # OSGK agent profiles. Model names are examples: the helper checks them
 # against `paseo provider models <provider>` at launch.
 version: 1
-launch-approval: always-ask
+launch-approval: ask-on-escalation
 roles:
   planner:
     workflows:
       - osgk-change-initiate
       - osgk-plan-review
       - osgk-change-review
-      - stage-1-review
+      - stage-1-change-review
     default:
       model: claude-bridge/claude-opus-5-5
       thinking: low
@@ -19,12 +19,18 @@ roles:
       thinking: medium
     # extraordinary: owner names the pair at escalation, for example
     # claude-bridge/claude-fable-5-1 low or openai-codex/gpt-6-astra low.
+  plan-reviewer:
+    workflows:
+      - stage-1-plan-review
+    default:
+      model: claude-bridge/claude-opus-5-5
+      thinking: medium
   worker:
     workflows:
       - osgk-change-execute
       - osgk-change-complete
     default:
-      model: openai-codex/gpt-5.6-sol
+      model: openai-codex/gpt-6.1-sol
       thinking: low
     first-line:
       model: claude-bridge/claude-opus-5-5

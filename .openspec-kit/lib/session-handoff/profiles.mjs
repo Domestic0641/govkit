@@ -84,12 +84,14 @@ export function selectPair({ profiles, workflow, tier = 'default', ownerPair, ch
   return { ...selected, pair, status: 'selected' };
 }
 
+export const reviewWorkflow = kind => `stage-1-${kind}-review`;
+
 /** Read-only configuration/inventory preview. No session command is reachable. */
 export async function inspectProfiles(options) {
   const { repository, entry, reviewKind, env = process.env, platform = process.platform } = options;
   if (platform !== 'linux' || env.PASEO_HOST || options.host) return { status: 'refused', reason: 'linux-local-only' };
   const profiles = options.profiles ?? await loadProfiles({ root: repository });
-  const workflow = reviewKind ? 'stage-1-review' : entry;
+  const workflow = reviewKind ? reviewWorkflow(reviewKind) : entry;
   const role = Object.entries(profiles.roles).find(([, value]) => value.workflows?.includes(workflow))?.[0];
   const launcher = options.launcher ?? resolvePaseoLauncher({ env });
   if (!options.run && !launcher.executable) return { status: 'refused', reason: 'launcher-unavailable' };
