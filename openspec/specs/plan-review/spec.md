@@ -928,15 +928,11 @@ advisory evidence and options to Stage 1.
 - **THEN** Plan Review selects Adversarial premise review and composes read-only Explore
 
 ### Requirement: Isolated plan review maps rigor to requested reasoning
-When Stage 1 is isolated, the selected rigor SHALL inform the reasoning level
-the agent recommends in the local-or-external question and SHALL remain
-distinct from model availability and context independence. Rigor SHALL NOT
-select a pair; Deep challenge and Adversarial premise review SHOULD be
-recommended with high reasoning.
+When Stage 1 is isolated, rigor SHALL inform the agent's reviewer-escalation judgment and recommended reasoning. It SHALL remain distinct from model availability and context independence. Rigor SHALL NOT select a pair or a tier; Deep challenge and Adversarial premise review SHOULD lead the agent to recommend reviewer escalation or high reasoning, and any escalation needs owner approval.
 
 #### Scenario: Deep challenge selects a stronger reasoning setting
-- **WHEN** Plan Review selects Deep challenge and asks the local-or-external question
-- **THEN** its recommended local pair uses high reasoning, only the owner's selection is requested, and requested and actual settings are recorded when known
+- **WHEN** Plan Review selects Deep challenge and the reviewer pair is not already fixed by the plan or Direction
+- **THEN** the agent recommends escalation or a high-reasoning pair, only the owner's approval or selection is dispatched, and requested and actual settings are recorded when known
 
 ### Requirement: Bounded plan Stage 1 dispatches no profile and fallbacks are recorded
 Bounded Stage 1 SHALL NOT dispatch a profile. An unavailable local reviewer

@@ -72,11 +72,18 @@ requirements.
 
 An automatic mutation-to-review handoff is not a control-return point. After
 the mutation owner creates its working commit and frozen scope packet, its
-mutation phase ends and the presiding agent immediately enters the owning
-review's Preflight in the same turn. No additional owner invocation or prompt
-is required. The mutation workflow does not select Stage 1 mode, launch a
-reviewer, perform review, or certify the result; the owning review does that
-only after its own gate passes.
+mutation phase ends and the presiding agent enters the owning review's
+Preflight without another owner invocation. The owning review alone selects
+Stage 1 mode, dispatches a reviewer, performs review and decides stability,
+after its own gate passes.
+
+Continuing without stopping does not require staying in the same session.
+Follow the [session-routing rules](harness-workspaces.md#owner-approved-session-launch)
+when a fresh session is warranted; a helper-mediated session move is a governed
+transition, not a control return. If `launch-approval` requires yes, ask only
+for that launch approval, not renewed authority for the work. That question is
+part of the transition, not completion or a stop of the authorized work. A
+declined or unavailable launch returns the complete manual handoff.
 
 Return control only when:
 

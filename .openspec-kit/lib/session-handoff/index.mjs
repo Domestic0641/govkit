@@ -1,4 +1,4 @@
-const OPERATIONS = new Set(['start', 'wait', 'collect', 'end', 'detach']);
+const OPERATIONS = new Set(['profile', 'start', 'wait', 'collect', 'end', 'detach']);
 
 /** Every unsuccessful operation preserves the caller's complete fallback packet. */
 export function handoffResult(implementation, status, reason, packet, details = {}) {
@@ -20,6 +20,7 @@ export async function sessionHandoff(operation, options = {}) {
   if (!OPERATIONS.has(operation)) {
     return handoffResult(implementation, 'refused', 'unknown-operation', packet);
   }
+  if (operation === 'profile') return (await import('./profiles.mjs')).inspectProfiles(options);
   if (implementation === 'manual') {
     return handoffResult(implementation, 'fallback', 'manual-handoff', packet);
   }

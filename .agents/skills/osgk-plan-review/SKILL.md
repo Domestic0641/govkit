@@ -252,7 +252,7 @@ with these exact values:
    [installed `openspec-explore` skill](../openspec-explore/SKILL.md) through the
    planning standard's
    [read-only Explore composition](../../../.openspec-kit/standards/planning-and-exploration.md#compose-read-only-explore-for-deep-and-adversarial-review).
-4. For automatic isolation follow [Freeze a contained packet](../../../.openspec-kit/standards/review-and-response.md#freeze-a-contained-packet) for the owner-selected local/external route, validation, fallback and one-shot read-only return; record the usability decision for a flagged result before Stage 2.
+4. For automatic isolation follow [Freeze a contained packet](../../../.openspec-kit/standards/review-and-response.md#freeze-a-contained-packet) for the local/external route under [Model roles](../../../.openspec-kit/standards/harness-workspaces.md#model-roles), validation, fallback and one-shot read-only return; record the usability decision for a flagged result before Stage 2.
 
 ## Stage 1 — inspect and challenge
 
@@ -329,8 +329,8 @@ with these exact values:
    CLI state with flat-path or top-level-only inspection.
    When `design.md` contains an optional `Isolated Stage 1 reviewer` choice,
    validate its one model/reasoning pair against the active harness through
-   the profile standard before declaring the plan stable. Missing is valid and
-   means ask only if a later automatic Preflight selects isolation.
+   the profile standard before declaring the plan stable. Missing is valid: if a later automatic Preflight selects isolation, use the
+   planner role under [Model roles](../../../.openspec-kit/standards/harness-workspaces.md#model-roles), otherwise ask.
 9. Assess captured origin, change-owned requirements, actual prerequisites and
    authentic approval under the shared review procedure. Do not require current
    roadmap fit, status/pointer maintenance or repeated strategy reads. Route

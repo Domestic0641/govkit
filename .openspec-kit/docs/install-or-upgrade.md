@@ -168,6 +168,9 @@ The target must be a Git repository with:
 - No conflicting modification to OSGK-managed files or the managed `AGENTS.md` block.
 
 Uncommitted project-owned changes can remain, but managed drift stops the updater.
+Upgrades bring the Kit [Model roles](../standards/harness-workspaces.md#model-roles)
+defaults with `launch-approval: always-ask`.
+Change models or that setting in `.osgk/model-roles.yaml`, never the managed file.
 
 For a new project, create a Git repository, link it to its GitHub remote and
 make an initial commit before running the updater. The remote repository must

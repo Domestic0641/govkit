@@ -319,7 +319,11 @@ Paseo entry behavior only through that shared procedure.
    delivery scope packet automatically to Change Review Preflight. End the
    Execute mutation phase, but do not return control or emit a terminal
    response at this boundary: the presiding agent immediately enters Change
-   Review Preflight without another owner prompt. Execute does not classify the
+   Review Preflight in this session without another owner prompt. A fresh planner
+   session may continue only under
+   [Change Review's routing rule](../osgk-change-review/SKILL.md#preflight),
+   after its Preflight selects isolation or Stage 2 finds a planning consequence.
+   Execute does not classify the
    review scope, select Stage 1, launch a reviewer, perform review, or decide
    that delivery is stable.
 
@@ -374,7 +378,8 @@ Paseo entry behavior only through that shared procedure.
 ## Stop and return
 
 After every execution-owned task is complete, hand the frozen result to Change
-Review Preflight and continue there before responding. This boundary ends the
+Review Preflight in this session and continue there before responding. Only
+Change Review's routing rule may move the review to a planner session. This boundary ends the
 Execute mutation phase but is not a control-return point.
 
 Before returning control, state the remaining authorized tasks, whether any

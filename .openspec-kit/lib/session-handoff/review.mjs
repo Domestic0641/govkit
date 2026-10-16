@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
-import { mkdtemp, writeFile, rm, realpath } from 'node:fs/promises';
+import { mkdtemp, writeFile, rm } from 'node:fs/promises';
 import { homedir, tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { inspectGitCheckout, inspectRegisteredWorktrees, parseProjectInventory, parseWorkspaceInventory,
@@ -8,7 +8,8 @@ import { inspectGitCheckout, inspectRegisteredWorktrees, parseProjectInventory, 
 import { handoffResult } from './index.mjs';
 import { snapshotRepository, compareSnapshots } from './snapshot.mjs';
 
-const HOLD = 'OSGK session-handoff launch. Take no action and reply only ready; your task arrives in the next message.';
+import { launchSession } from './launch.mjs';
+import { loadProfiles, selectPair } from './profiles.mjs';
 export const REVIEWER_FLAGS = Object.freeze(['--no-extensions', '--extension', null, '--no-skills', '--no-prompt-templates',
   '--no-context-files', '--no-mcp', '--no-themes', '--tools', 'read,grep,find,ls']);
 export const REVIEW_LABEL = 'paseo-session: contained (pi-reviewer)';
@@ -96,8 +97,10 @@ export function validateReviewResult(log, packetTail) {
 
 /** One fresh pi-reviewer session: check, start, deliver, wait, collect, end, post-check. */
 export async function startReview(options) {
-  const { repository, change, branch, checkpoint, choice, model, thinking, needsPublication, feedback, reviewKind, baseline,
+  const { repository, change, branch, checkpoint, choice, needsPublication, feedback, reviewKind, baseline,
     platform = process.platform, env = process.env } = options;
+  let { model, thinking } = options;
+  let selection; let attempts = [];
   const readContract = options.readContract ?? readStage1Contract;
   let contract = repository ? readContract(repository) : null;
   let identity = reviewIdentity({ reviewKind, change, branch, checkpoint, baseline });
@@ -105,14 +108,20 @@ export async function startReview(options) {
   // The external fallback carries the same packet as the local route.
   let packet = composeReviewPacket(contract, identity, feedback);
   const result = (status, reason, details = {}) => handoffResult('paseo-review', status, reason, packet,
-    { ...details, ...(status === 'completed' && reason !== 'review-collected-with-warnings' ? {} : { externalReviewer: true, stage1ContractIncluded: Boolean(contract),
+    { selection, attempts, ...details, ...(status === 'completed' && reason !== 'review-collected-with-warnings' ? {} : { externalReviewer: true, stage1ContractIncluded: Boolean(contract),
       askBeforePublication: Boolean(needsPublication) }) });
   if (choice === 'external') return result('fallback', 'external-choice');
-  if (choice !== 'local' || !model || !thinking) return result('refused', 'local-choice-and-pair-required');
+  if (choice !== 'local' || (model && !thinking) || (thinking && !model)) return result('refused', 'local-choice-and-pair-required');
   if (platform !== 'linux') return result('fallback', 'linux-local-only');
   if (env.PASEO_HOST || options.host) return result('refused', 'remote-or-explicit-host-unsupported');
   if (!change || branch !== `change/${change}` || !checkpoint || !['plan', 'change'].includes(reviewKind) ||
       (reviewKind === 'change' && !baseline)) return result('refused', 'review-identity-missing');
+  selection = selectPair({ profiles: options.profiles ?? await loadProfiles({ root: repository }), workflow: 'stage-1-review',
+    ownerPair: model && thinking ? { model, thinking } : undefined, choice, tier: options.tier,
+    approval: options.approval, escalationApproval: options.escalationApproval });
+  if (selection.status !== 'selected') return result(selection.status === 'external' ? 'fallback' : 'refused', selection.reason,
+    { diagnostic: selection.diagnostic });
+  ({ model, thinking } = selection.pair);
   let config;
   try { config = options.config ?? JSON.parse(readFileSync(join(env.HOME ?? homedir(), '.paseo', 'config.json'), 'utf8')); }
   catch { return result('fallback', 'reviewer-profile-unreadable'); }
@@ -162,24 +171,20 @@ export async function startReview(options) {
     workspace = resolved.workspace;
     if (workspace.title !== branch || workspace.isolation !== 'worktree') return result('refused', 'workspace-identity-mismatch');
     before = await snapshot(workspace.cwd);
-    const args = ['run', '--background', '--json', '--workspace', workspace.workspaceId,
-      '--title', `OSGK isolated review ${change}`, '--provider', 'pi-reviewer', '--model', model, '--thinking', thinking];
     deadline = Date.now() + CEILING_SECONDS * 1000;
-    let started;
-    try { started = JSON.parse(await run([...args, HOLD])); }
-    catch { return await finish('ambiguous', 'start-unproved-no-retry'); }
-    id = started.agentId;
-    if (typeof id !== 'string' || !id) { id = null; return await finish('ambiguous', 'start-identity-unavailable'); }
-    try { await run(['wait', id, '--timeout', '30', '--json'], 35_000); }
+    const boundedRun = (args, timeout = 30_000) => {
+      if (Date.now() >= deadline) throw new Error('review-timeout');
+      return run(args, Math.min(timeout, Math.max(1, deadline - Date.now())));
+    };
+    const launched = await launchSession({ run: boundedRun, provider: 'pi-reviewer', model, thinking,
+      workspaceId: workspace.workspaceId, cwd: workspace.cwd, label: `review ${reviewKind}`, change });
+    attempts = launched.attempts; id = launched.sessionId;
+    if (launched.status !== 'launched') return await finish(launched.status, launched.reason, { observed: launched.observed, marker: launched.marker,
+      validIds: launched.validIds, thinkingOptionIds: launched.thinkingOptionIds, observedSessions: launched.observedSessions,
+      requested: { provider: 'pi-reviewer', model, thinking } });
+    try { await boundedRun(['wait', id, '--timeout', '30', '--json'], 35_000); }
     catch { return await finish('ambiguous', 'start-wait-failed-no-retry'); }
-    const observed = JSON.parse(await run(['inspect', id, '--json']));
-    if (observed.Id !== id || typeof observed.Cwd !== 'string' ||
-        await realpath(observed.Cwd) !== await realpath(workspace.cwd)) {
-      return await finish('refused', 'started-session-placement-mismatch');
-    }
-    if (observed.Provider !== 'pi-reviewer' || observed.Model !== model || observed.Thinking !== thinking) {
-      return await finish('refused', 'observed-pair-mismatch', { observed: { provider: observed.Provider, model: observed.Model, thinking: observed.Thinking } });
-    }
+    const observed = launched.observed;
     const tail = `${packet.slice(-200)}`;
     const directory = await mkdtemp(join(tmpdir(), 'osgk-review-'));
     try {
