@@ -286,19 +286,33 @@ Results report selection and attempt records; no persistent registry is used.
 
 Use `.openspec-kit/bin/session-handoff.mjs` for eligible fresh-session
 change-lifecycle handoffs into the verified workspace. Offer a fresh session
-on entry into Change Initiate, Plan Review from Initiate or Execute, Change
-Execute, Change Review from Execute, and Change Complete from Change Review.
-A request for a fresh session for the same Plan or Change Review is also
-covered; independent review alone is not a launch request and retains the
-review's fresh-session instruction. Roadmap Develop and Improvement Capture
-remain manual.
+on entry into Change Initiate, Plan Review from Execute for plan-changing
+feedback, Change Execute, and Change Complete from Change Review. An explicit
+request for a fresh session for the same Plan or Change Review is also covered;
+independent review alone is not a launch request and retains the review's
+fresh-session instruction. Roadmap Develop and Improvement Capture remain manual.
 
-Change Update never gets a fresh-session launch. It and the following Plan
-Review stay in the Plan Review or Change Review session whose Stage 2 confirmed
-the correction. If isolated-context review is warranted, use the existing
-isolated Stage 1 route. For plan-changing feedback during Execute, offer a
-fresh planner session entering Plan Review; it runs Update and follow-up Plan
-Review in that session, then a fresh Execute session resumes delivery.
+Plan Review after Initiate or Change Update continues in the producing session.
+Only Stage 1 leaves when Plan Review Preflight selects isolation. Change Update
+never gets a fresh-session launch: it and the following Plan Review stay in the
+Plan Review or Change Review session whose Stage 2 confirmed the correction.
+
+After Execute checkpoints delivery, Change Review Preflight runs in the Execute
+session. If Stage 1 stays in context, Stage 1, Stage 2 and delivery-only fixes
+stay there too. A fresh planner session continues that review only when
+Preflight selects isolated Stage 1 or Stage 2 finds a planning consequence.
+Before offering that move, checkpoint the change's review record with Preflight
+provenance, coverage, Stage 1 selection and the reason for moving. The receiving
+planner reads that record and continues the automatic review with its recorded
+provenance and coverage; the launch is not human review entry. For isolation,
+the planner dispatches the contained Stage 1 and presides over Stage 2. For a
+planning consequence, it presides over Stage 2, runs Change Update and Plan
+Review, then offers a fresh Execute session. Same-context delivery remediation
+and Change Update remain unchanged.
+
+For plan-changing feedback during Execute, offer a fresh planner session
+entering Plan Review; it runs Update and follow-up Plan Review there, then a
+fresh Execute session resumes delivery.
 
 1. Identify approval: an explicit lifecycle-session request; Initiate's
    confirmed planning meaning (including provisioning and continuation); the
