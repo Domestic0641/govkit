@@ -318,7 +318,7 @@ The qualified wrapper supports one canonical confirmation attempt per native Bas
 
 The existing canonical dispatcher establishes call/session/worktree/source-correlated attempt evidence **before semantic serving**. The writer supplies its matching completion. The wrapper associates it with the actual tool result and appends the existing native action record. Temporary transport exists only for that call and is cleaned up afterward; it is not accepted state, effect permission, native recording, provider receipt or disk-durability proof. No operator setup or extra confirmation call is needed.
 
-Multiple attempts in one call, missing/conflicting completion or an unqualified association are reported as uncertain, not one successful transition or zero effects. Surviving native failure evidence prevents later recovery of an obsolete determination. Positively qualified parser refusal remains pre-serving; a shell pipeline cannot turn that CLI failure into success merely by hiding its exit status. Ordinary unrelated Bash errors remain visible without invalidating otherwise qualified history.
+Multiple attempts in one call, missing/conflicting completion or an unqualified association are reported as uncertain, not one successful transition or zero effects. Surviving native failure evidence prevents later recovery of an obsolete determination. Positively qualified parser refusal remains pre-serving; a shell pipeline cannot turn that CLI failure into success merely by hiding its exit status. A fully correlated target refusal with `archived-target-requires-owning-route`, `frame-target-invalid`, `target-entry-incompatible`, `establishment-entry-invalid` or `foreign-target-worktree` is also non-invalidating: it appends neither an `osgk.action` record nor an `osgk.cgf-failed` marker, so the earlier qualified state remains available. Every other semantic failure and every uncertain association still invalidates reuse. Ordinary unrelated Bash errors remain visible without invalidating otherwise qualified history.
 
 The boundary is the qualified canonical ingress. Arbitrary activity outside it, detached/background execution and execution that discards the supplied context are not universally discovered or certified. Keep confirmation within the supported call lifetime. If context/source/native qualification is unavailable, stop affected work and use the existing recovery route; do not replay uncertain effects or treat a restart as repair.
 
@@ -421,6 +421,18 @@ If no verified Pi context from the extension exists, the command can still serve
 An unbound retrieval may therefore return Establish again.
 
 Manual recovery is not a substitute for a loaded, functioning extension.
+
+When native correlation is absent, the `History recorded: false` line gives the
+most specific read-only Pi trust diagnosis available. With no Pi session it
+keeps the generic trusted-wrapper message. With a Pi session it reports a saved
+decline, the absence of a saved decision (including the worktree and suggested
+parent for `/trust`), saved/global trust when the extension failed to load or
+bind, or an unreadable trust status. Ask the owner to use Pi's `/trust` only for
+a missing or declined decision, then start a new session; restart directly when
+trust already covers the worktree. Never edit `trust.json`. Saved-decision
+inspection cannot detect `--approve`, extension-provided trust or session-only
+choices, so “no saved decision” does not assert that Pi treated the session as
+untrusted.
 
 ### Correcting rejected input
 
