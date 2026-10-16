@@ -1,6 +1,6 @@
 # Execution evidence
 
-## Current result — Change Review complete; Human Acceptance 1 pending
+## Current result — Change Review complete; Human Acceptance 1 approved
 
 All five execution tasks are complete. The reported Windows upgrade-recognition
 blocker is supported as removed within tested conditions: the checkout-conversion
@@ -18,9 +18,10 @@ was **waived**, not passed. Stage 2 resolved its three findings as recorded in
 unchanged implementation/tests since Windows proof, and place this current
 summary before historical assessments. No implementation correction was needed.
 
-**Next decision — Human Acceptance 1:** confirm that the reported Windows
-upgrade-recognition blocker is removed with W2 disclosed, and that `v2.3.0`
-may be rebuilt in the separate release run. Acceptance is not inferred.
+**Human Acceptance 1 — approved:** after the stable review and W2 disclosure,
+the owner said “Ok approve and complete.” This explicitly accepts removal of
+the reported upgrade-recognition blocker and permits rebuilding `v2.3.0` in
+the separate release run; this session performs no rebuild.
 The release run still decides whether W2 blocks release. W2's improvement
 routing needs separate approval before Change Complete. No release, completion,
 publication or improvement write has occurred.
@@ -424,3 +425,34 @@ Review run; `9bc8b851` is the relied-on terminal record predecessor, and
 `608526fc` remains the immutable reviewed delivery. Preserve both and create
 one linked terminal record successor with the same `execute:` prefix/message,
 only `findings.md` and `evidence.md`. No amendment or publication occurs.
+
+## Human Acceptance 1 — explicit approval and completion admission stop
+
+After the stable Change Review at `03d0352a`, the owner said “Ok approve and
+complete.” Human Acceptance 1 is **approved** with the disclosed W2 limitation.
+This is post-review human acceptance, not inferred from automated proof or
+the earlier packet-use waiver. Automated Evidence 1–3 retain their terminal
+results and limitations.
+
+Completion admission found the still-open prerequisite recorded in Plan Review
+Round 3 and Stage 2: routing W2 into
+`improvements/features/cross-platform-line-endings` requires separate
+improvement-capture approval before Change Complete. No such approval or
+exact prerequisite waiver is established by the completion request.
+Fresh exact-version preflight passed; Apply remains 5/5 complete. Archive
+instructions were loaded but archive was not invoked. No accepted spec,
+archive, link, improvement, integration, publication or cleanup mutation occurred.
+
+The bounded next choice is to authorize separate capture of the already-known
+W2 limitation in that existing improvement, or explicitly waive that routing
+prerequisite for this change. Waiving routing would leave W2 documented here
+but absent from the improvement's durable follow-up; it would not waive W2
+itself or establish release readiness. Neither choice is presumed.
+
+Same-context rewrite covered the acceptance entry and owner-facing blocker
+request: the revision leads with approval already recorded, then names the
+sole known admission blocker and distinguishes follow-up routing from fixing
+W2. Exact owner words, paths, limitation and no-archive boundary were retained.
+Checkpoint action: preserve relied-on review checkpoint `03d0352a`; record
+acceptance and the admission stop in one linked terminal record successor with
+the existing `execute:` prefix/message, only findings/evidence.

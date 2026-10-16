@@ -244,3 +244,13 @@ The safe alternative is to withhold acceptance and identify the unmet upgrade
 condition; no release, installation, completion or publication follows from
 this review. W2 improvement routing still needs separate approval before
 Change Complete. The owner packet-use waiver is not Human Acceptance.
+
+## Post-review Human Acceptance and completion admission
+
+The owner said “Ok approve and complete” after the stable review and explicit
+Human Acceptance 1 request. Human Acceptance 1 is approved with W2 disclosed.
+The owner's request authorizes completion admission, not unrelated improvement
+mutation. The existing prerequisite for separate improvement-capture approval
+to route W2 remains unresolved. Completion stops before archive, specification,
+link, integration or publication effects. Ask for exact routing authority or
+an exact waiver of that prerequisite; no repeat acceptance is needed.
