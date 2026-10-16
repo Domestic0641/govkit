@@ -36,14 +36,14 @@ duplicate session, and never change what the owner approved.
        Stage 1 review (`stage-1-review`): Opus 5.5
        low, then Opus 5.5 medium, then (extraordinary) the owner names Fable 5.1
        low or Astra low at escalation.
-     - **worker** — Change Execute: Sol 5.6 low, then Opus 5.5 low, then the
+     - **worker** — Change Execute and Change Complete: Sol 5.6 low, then Opus 5.5 low, then the
        planner role (the owner names that pair at escalation).
      - No separate reviewer role: isolated review uses the planner role and
        the agent judges whether a review warrants escalation. An escalated
        review posture of the planner is deferred to the future escalation
        change. The `pi-reviewer` provider stays fixed.
-     - Change Update, Change Complete and in-stage work launches are not
-       mapped, so they keep asking until the owner adds them.
+     - Change Update is never launched (item 8). In-stage work launches are
+       not mapped, so they keep asking.
    - Model names are owner-supplied examples, checked at launch.
 2. **One `launch-approval` setting** for lifecycle and review launches:
    - `always-ask` (the Kit default): the agent states the route, role, tier,
@@ -92,6 +92,15 @@ duplicate session, and never change what the owner approved.
    launch and reviewer-selection rules; the commented Kit default; focused
    helper tests. `harness-workspaces.md` is also streamlined for reading
    without removing any rule (Change Review owner feedback).
+8. **Fresh sessions only at workflow entries that benefit** (Change Review
+   owner feedback). A fresh session is offered on entry into Change Initiate,
+   Plan Review (from Initiate or Execute), Change Execute, Change Review (from
+   Execute) and Change Complete (from Change Review, worker role). Change
+   Update never gets a fresh session: it runs in the Plan Review or Change
+   Review session whose Stage 2 confirmed the correction, and the helper
+   refuses it as a launch entry. Plan Review after Update continues in that
+   session unless the agent judges isolated-context review warranted, which
+   uses the existing isolated Stage 1 route.
 
 **BREAKING (protected meaning):** the accepted requirement "OSGK never chooses
 the model or reasoning level" is replaced by owner-configured model roles.
@@ -102,9 +111,7 @@ planned model, yes?". A project changes models or the setting in its own
 `.osgk/model-roles.yaml`; it cannot edit the managed file. Changing the shared
 default needs a governed Kit change and a release.
 
-**Out of scope:** the Change Review → Change Complete completion handoff and
-every other new lifecycle launch path (to be developed later with other
-lifecycle routing); Windows support; automatic difficulty detection; a
+**Out of scope:** any lifecycle launch path beyond item 8; Windows support; automatic difficulty detection; a
 per-user or per-machine config outside the repository; settings inside
 `openspec/config.yaml`.
 
@@ -248,6 +255,7 @@ since capture narrowed or changed it:
 - Automated Evidence 9: One real Linux `osgk-plan-review` launch on this host, selected from the planner default tier with `launch-statement-yes`, no `--model` and the evidence script's test-only packet-withholding option, reports `launched` with a matching observed identity and sends no packet; the session is stopped and archived, and then repository and session-list checks show no other change.
 - Automated Evidence 10: `stage-1-review` resolves to the planner's pair at every tier; the shipped file has no `reviewer` role; an overlay that maps `stage-1-review` to another role without replacing the planner's `workflows` is malformed.
 - Automated Evidence 11: The streamlined `harness-workspaces.md` keeps every rule: a rule-by-rule old-to-new map in `evidence.md` accounts for each normative sentence, every heading anchor linked from the repository still resolves, and the repository suite passes.
+- Automated Evidence 12: The helper refuses `osgk-change-update` as a lifecycle launch entry, returns the manual handoff and runs no Paseo command; `osgk-change-complete` resolves to the worker pair at every tier; the shipped file maps Change Complete to the worker.
 - Human Acceptance 1: The owner reads the Kit default model-roles file, the *Model roles* section and the rewritten launch rule, and confirms they express the intended roles, tiers, `launch-approval` values and approval behaviour.
 
 ## Impact
@@ -260,6 +268,6 @@ since capture narrowed or changed it:
   not created by this change).
 - Standards and docs: `harness-workspaces.md`, `review-and-response.md`,
   `isolated-agent-profiles.md`, `.openspec-kit/docs/install-or-upgrade.md`.
-  Lifecycle skill text: `osgk-plan-review` steps 4 and 8, `osgk-change-review` step 4, `osgk-change-initiate` continuation (links only).
+  Lifecycle skill text: `osgk-plan-review` steps 4 and 8, `osgk-change-review` step 4, `osgk-change-initiate` continuation (links only). Fresh-session correction (item 8): `osgk-change-review` acceptance handoff offers the Change Complete launch; `osgk-change-update` workspace transfer returns the manual handoff.
 - Tests: `tests/session-handoff.test.mjs`.
 - No new dependency; the existing readable-YAML reader is reused.

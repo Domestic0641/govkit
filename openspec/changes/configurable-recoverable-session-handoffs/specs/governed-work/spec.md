@@ -163,6 +163,28 @@ The helper result SHALL report the original request, each error, each correction
 - **WHEN** a launch succeeds after one correction
 - **THEN** the result lists both attempts with the first error and the correction, and names the launched session
 
+### Requirement: Fresh sessions are offered only at workflow entries that benefit
+The agent SHALL offer a fresh session on entry into Change Initiate, Plan Review from Change Initiate or Change Execute, Change Execute, Change Review from Change Execute, and Change Complete from Change Review. Change Complete SHALL map to the worker role.
+
+#### Scenario: Accepted change hands off to Change Complete
+- **WHEN** Change Review hands accepted work to Change Complete
+- **THEN** the agent offers a fresh session selected from the worker role
+
+#### Scenario: Plan-changing feedback during Change Execute
+- **WHEN** feedback during Change Execute needs a plan correction
+- **THEN** a fresh planner session is offered for Plan Review, its Stage 2 runs Change Update and the follow-up Plan Review in that session, and a fresh Change Execute session is offered to resume
+
+### Requirement: Change Update stays in the confirming session
+Change Update SHALL run in the Plan Review or Change Review session whose Stage 2 confirmed the correction, and the helper SHALL refuse it as a launch entry. Plan Review after Change Update SHALL continue in that session unless the agent judges isolated-context review warranted, which SHALL use the isolated Stage 1 route.
+
+#### Scenario: Change Review sends a correction to Change Update
+- **WHEN** Change Review Stage 2 confirms a plan correction
+- **THEN** Change Update and the following Plan Review run in the same session and no fresh-session offer is made
+
+#### Scenario: Change Update launch is requested
+- **WHEN** the helper receives `osgk-change-update` as a lifecycle entry
+- **THEN** it refuses with the manual handoff and runs no Paseo command
+
 ## MODIFIED Requirements
 
 ### Requirement: Launches use the Pi provider with owner-chosen models

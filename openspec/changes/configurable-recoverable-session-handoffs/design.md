@@ -36,7 +36,7 @@ Host facts observed on this Linux host while planning (Paseo CLI, 2026-10-16):
 
 **Goals:** the confirmed outcome in `proposal.md` › What Changes, items 1–6.
 
-**Non-goals:** the Change Complete handoff offer and any other new launch path;
+**Non-goals:** any launch path beyond proposal item 8;
 Windows support; automatic difficulty detection; per-user or per-machine config
 outside the repository; settings inside `openspec/config.yaml`; a persistent
 attempt registry or any scheduler.
@@ -87,6 +87,7 @@ roles:
   worker:
     workflows:
       - osgk-change-execute
+      - osgk-change-complete
     default:
       model: openai-codex/gpt-5.6-sol
       thinking: low
@@ -321,6 +322,20 @@ classifier, not arbitrary remote validation errors or proof of a live retry.
   the Model-roles merge and validation rules; tighten wording. Every heading
   linked from elsewhere in the repository keeps its anchor. Proof is a
   rule-by-rule old-to-new map in `evidence.md` (AE11).
+- **Fresh-session entries** (Change Review correction, proposal item 8):
+  *Owner-approved session launch* lists the entries that get a fresh-session
+  offer (Initiate; Plan Review from Initiate or Execute; Change Execute;
+  Change Review from Execute; Change Complete from Change Review) and states
+  that Change Update and the Plan Review after it stay in the session whose
+  Stage 2 confirmed the correction, unless the agent judges isolated-context
+  review warranted (existing isolated Stage 1 route). For plan-changing
+  feedback during Execute, a fresh planner session enters Plan Review and a
+  fresh Execute session resumes. `paseo.mjs` removes `osgk-change-update`
+  from its lifecycle entries, so the helper refuses it with
+  `lifecycle-entry-unknown` and the manual handoff. `osgk-change-review`'s
+  acceptance handoff offers the Change Complete launch through the helper;
+  `osgk-change-update`'s workspace-transfer text returns the manual handoff
+  instead of a launch.
 
 ### D6. Why the shared module is retained
 

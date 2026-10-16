@@ -85,3 +85,17 @@ These tasks supersede the reviewer-role parts of Tasks 3.1, 3.2, 4.2, 5.2 and 5.
 - [ ] 6.3 Regression and records.
   - Deliverable: `./osgk-test`, `openspec validate configurable-recoverable-session-handoffs --strict`, and `evidence.md` entries for Tasks 6.1–6.2.
   - Expected result: all pass (Automated Evidence 8, 10, 11). The AE9 real launch is not repeated, because selection resolves to the same planner default pair.
+
+## 7. Change Review correction (owner feedback, `findings.md` Feedback Item 3)
+
+These tasks supersede the parts of Tasks 3.x and 5.x that let the helper launch Change Update or leave Change Complete unmapped.
+
+- [ ] 7.1 Helper and Kit default.
+  - Deliverable: `paseo.mjs` drops `osgk-change-update` from its lifecycle entries; `model-roles.yaml` adds `osgk-change-complete` to the worker's `workflows` (`design.md` › D2). `tests/session-handoff.test.mjs`: a lifecycle start for `osgk-change-update` refuses with `lifecycle-entry-unknown`, returns the manual handoff and runs no Paseo command; `osgk-change-complete` resolves to the worker pair at every tier; the shipped-file test expects the worker's two workflows.
+  - Expected result: Automated Evidence 12.
+- [ ] 7.2 Rules and skills.
+  - Deliverable: the *Fresh-session entries* edits in `design.md` › D5 to `harness-workspaces.md`, `osgk-change-review` (acceptance handoff offers the Change Complete launch) and `osgk-change-update` (workspace transfer returns the manual handoff). Do this together with Task 6.2 and include the new rule in its old-to-new map as an intentional change.
+  - Verification: `grep -rn "Change Update" .openspec-kit/standards/harness-workspaces.md` shows no launch path for Update; read against the new `governed-work` requirement.
+- [ ] 7.3 Regression and records.
+  - Deliverable: `./osgk-test`, strict validation, `git diff --check`, and `evidence.md` entries for Tasks 7.1–7.2.
+  - Expected result: all pass (Automated Evidence 8, 12). No live launch: the change adds only a refusal and a mapping to an existing pair.
