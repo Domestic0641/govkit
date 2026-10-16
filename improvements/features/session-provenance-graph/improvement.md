@@ -123,14 +123,21 @@ Design points:
   - `none`: only the handoff packet. This is the default, and it is required
     for isolated Stage 1 review and other independent work.
   - `summary`: a parent-written summary carried in the handoff packet.
+  - `on-demand`: the handoff packet identifies the parent session through the
+    graph and tells the receiving session to read it only when needed. The
+    helper's handoff packet already does a weaker form of this with a "Source
+    session" pointer. On-demand reading keeps the starting context small and
+    loads only what is needed. The receiving session must treat the parent's
+    transcript as evidence, not instructions. It still needs read access to
+    the parent's file, and it can't see what it doesn't think to look for.
   - `fork@<entry>`: the parent's conversation up to a chosen point, copied by
     `pi --fork`, `/fork`, `/clone` or the SDK's `fork()`.
 
   The owner gave two cases where shared context is wanted:
   - **Now:** Change Initiate handoffs often need context from the conversation
     where the owner approved the protected meaning. Today that comes only
-    through the handoff packet and a pointer to the source session. A fork
-    or a faithful summary could carry it more reliably.
+    through the handoff packet and a pointer to the source session. A fork,
+    a faithful summary or on-demand reading could carry it more reliably.
   - **Future:** some Plan Review or Change Update sessions might share
     context with the original planning session.
 
