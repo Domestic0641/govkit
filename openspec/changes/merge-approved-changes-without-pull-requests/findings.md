@@ -626,3 +626,42 @@ preserved proof and the convergence reason remain here. The simpler “one more
 fix needed” wording was rejected because it hides both safety consequence and
 why another approval is necessary. No new approval, waiver, acceptance or
 successful review is inferred from rewriting or the checked ledger.
+
+## Owner-approved additional cycle and executor handoff
+
+Owner response to the exact startup-checkout/convergence request: “Correction
+approved but continue in opus 5.5 high”, followed by “Opus 5.5 low”. The later
+message replaces only the requested reasoning level; correction approval stands.
+This explicitly permits one additional narrowly bounded Finding 10 correction /
+review cycle after the convergence stop. It does not grant unbounded further
+cycles, change protected plan meaning, waive checks or approve acceptance.
+
+Current recommendation and source remain the exact Finding 10 realization above:
+protect actual startup checkout independently of --target; canonicalize/bind its
+common directory; preserve original selected caller and primary; prove both actual
+cleanup and integration invocations from A targeting B with HEAD/index/files /
+registration/ref intact. Repeat affected checks and return automatically to this
+Change Review. No native-ownership, default-history, approval-scope, force/retry,
+provider, live-effect, Windows, roadmap or acceptance expansion is authorized.
+Existing passes and limitations remain; record the residual work in Execute's
+ledger rather than treating the 29 checked items as stable delivery.
+
+The owner requested continuation in the selected model at this lifecycle
+transition. Route to a fresh osgk-change-execute session via session-handoff.mjs,
+provider pi, claude-bridge/claude-opus-5-5, reasoning low. Fresh installed inventory
+supports that pair. No executor has launched at this record boundary. The receiver
+must run its own Governance/Execute admission and consume these authentic approval
+records plus the stable corrected plan, not infer authority from a branch or test.
+
+Operations checkpoint: preserve cb100afb and all substantively reviewed delivery.
+Create one Execute-prefixed record successor containing only this approval and
+its evidence continuation, then launch once by the qualified existing workspace.
+No interim implementation/task/plan/roadmap mutation. On ambiguous or failed launch,
+retain the complete manual packet and do not retry. On success, this source session
+ends with the short launch report; it does not monitor or implement concurrently.
+
+Writing reconciliation: this record targets the receiving executor and preserves
+owner wording, exact bounded effect, superseded high versus selected low and all
+stops. The owner-facing report is shortened to launch identity/status rather than
+repeating the full correction packet; no model observation, execution result,
+acceptance or permission beyond the explicit grant is invented.

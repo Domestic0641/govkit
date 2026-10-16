@@ -699,3 +699,13 @@ fix stays within approved safety meaning. Review writes only this continuation
 and its findings record, preserving 502251b2; no code/tests/ledger are changed.
 Current result is blocked on permission for one additional bounded startup-
 checkout correction-and-review cycle, not on routine Git work for the owner.
+
+## Additional-cycle approval and model continuation
+
+Owner approved the exact Finding 10 startup-checkout correction and one additional
+correction/review cycle, requesting Opus 5.5/high then superseding it with Opus
+5.5/low. findings.md preserves the verbatim direction and bounded receiving route.
+Fresh pi inventory lists claude-bridge/claude-opus-5-5 with low supported.
+Only review records are changed here. No further implementation, proof, acceptance
+or model runtime identity is claimed. Checkpoint before the one helper-managed
+lifecycle handoff; the receiver independently qualifies admission and scope.
