@@ -637,3 +637,25 @@ unresolved meaning. Remaining implementation tasks: none; blocked tasks: none.
 - **Automated Evidence 1, repeated:** `openspec validate ... --strict` is
   valid; `node --test tests/improvement-organization.test.mjs` gives 3 pass
   and 0 fail; `git diff --check` is clean.
+
+## Live case 5 rerun after the split-ownership correction
+
+At `33c4e8ae`, GOVERNED Capture of test target
+`preserve-context-across-compaction-and-handoffs` was admitted, with no slug
+or branch collision. It ran steps 1–4 on the same observation.
+
+- Step 6 of the delivered standard applied. The parts and owners were the
+  in-session half → `optimize-harness-context-compaction` and the handoff
+  half → roadmap `owner-configured-models-toward-automated-lifecycle-handoffs`
+  item 3; findings visibility was already adopted in item 2.
+- It recommended **split** with reasons (independent purposes; the packet
+  already covers most of the in-session half). It gave **consolidate** as the
+  main alternative.
+- It stopped for the owner or Roadmap Develop as a strategic decision, with
+  no write, commit, branch or publication.
+
+**Result:** passes the criterion in the correction packet. Limitation: the
+rerun was performed by the same session that wrote the rule, so it shows the
+instructions produce the result, not independent agent behavior. An
+independent session or the next real overlapping capture would give stronger
+evidence.
