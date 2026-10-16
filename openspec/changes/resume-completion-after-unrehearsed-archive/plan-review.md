@@ -68,3 +68,12 @@ The presiding context checked every finding against the cited sources at `f7e82a
   - Automated Evidence 3: full tests, strict validation, links and `git diff --check`.
   - Human Acceptance 1: the owner reads steps 5–7 and 11 and the resumption section.
 - **Result:** **stable**. Plan stability grants no execution authority.
+
+## Round 4 — Stage 2 (Execute admission conflict, human-approved handoff)
+
+- **Entry provenance:** owner-approved handoff ("yes approve.") from Change Execute's admission stop recorded in `evidence.md` at `8e44d573`.
+- **Placement:** same branch; base `7b83bbb5` (= `main`); tip `8e44d573`; clean.
+- **PR-4 finding:** the scenario "Archived change on its own branch resumes completion" in `specs/agent-action-runtime/spec.md` still said qualification returns "an archived-unintegrated resumption marker". Round 2 F1, design D3 and task 1.1 removed that marker; round 3 missed the leftover phrase.
+- **Disposition:** accepted; plan defect; restores already-reviewed meaning (F1/D3). No minimum-sufficiency reapplication needed.
+- **Correction:** the THEN line now reads: qualification succeeds with required branch `change/<name>`; it carries no resumption marker, and Change Complete decides eligibility and still performs its own acceptance, archive and integration checks. No other artifact changes; a search found no other marker reference in proposal, design, tasks or deltas.
+- **Authority:** Stage 2 automatic route for an exact meaning-restoring correction. Route: Change Update (same session) → Plan Review Preflight.

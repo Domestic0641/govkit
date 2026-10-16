@@ -14,7 +14,7 @@ Archive-only and active/archive conflicts observed within qualified local checko
 
 #### Scenario: Archived change on its own branch resumes completion
 - **WHEN** a change has only archived local markers, every one observed on `change/<name>`, and the entry is `osgk-change-complete`
-- **THEN** qualification succeeds with required branch `change/<name>` and an archived-unintegrated resumption marker, and Change Complete still performs its own acceptance, archive and integration checks
+- **THEN** qualification succeeds with required branch `change/<name>`; it carries no resumption marker, and Change Complete decides eligibility and still performs its own acceptance, archive and integration checks
 
 #### Scenario: Other archived targets stay refused
 - **WHEN** an archived target is selected with any other entry, is a roadmap or improvement, has an archived source on any other branch or without an observed branch, or has an active/archive conflict
