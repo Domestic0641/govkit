@@ -229,10 +229,14 @@ function reviewOptions({ root, repository, workspace, bridge }, { failure, calls
       if (args[0] === 'archive' && failure === 'cleanup') throw new Error('archive failed');
       if (args[0] === 'send') sent = options.sent = (await import('node:fs/promises')).readFile(args[args.indexOf('--prompt-file') + 1], 'utf8');
       if (args[0] === 'logs') {
-        const body = failure?.includes('malformed') ? 'no markers'
+        const body = failure === 'empty' ? ''
+          : failure === 'oversized' ? 'z'.repeat(256 * 1024 + 1)
+          : failure === 'numbered' ? '<<<OSGK-REVIEW-RESULT\nNo findings.\n**Limitation 1: none**\nOSGK-REVIEW-RESULT>>>'
+          : failure === 'prose' ? '<<<OSGK-REVIEW-RESULT\nLimitations of this review are minor.\nOSGK-REVIEW-RESULT>>>'
+          : failure?.includes('malformed') ? 'no markers'
           : failure === 'no-limitations' ? '<<<OSGK-REVIEW-RESULT\nNo findings.\nOSGK-REVIEW-RESULT>>>'
           : '<<<OSGK-REVIEW-RESULT\nNo findings.\n## Limitations\nNone.\nOSGK-REVIEW-RESULT>>>';
-        return `[User] ${await sent}\n${body}`;
+        return failure === 'unlocated' ? body : `[User] ${await sent}\n${body}`;
       }
       return '{}';
     },
@@ -279,6 +283,9 @@ test('local review starts fresh, collects one labeled result and ends the sessio
     assert(sentText.indexOf('## Feedback to assess') > sentText.indexOf('## Review identity'));
     assert(!sentText.includes('Supplemental'));
     assert.equal(result.status, 'completed');
+    assert.equal(result.reason, 'review-collected');
+    assert.deepEqual(result.validation.problems, []);
+    assert(sentText.includes('<<<OSGK-REVIEW-RESULT') && sentText.includes('OSGK-REVIEW-RESULT>>>') && sentText.includes('Limitations'));
     assert.equal(result.intake, reviewIntake(options));
     assert(result.intake.startsWith('Stage 1 result received for Change Review of x at abc.'));
     assert.equal(result.label, REVIEW_LABEL);
@@ -292,13 +299,41 @@ test('local review starts fresh, collects one labeled result and ends the sessio
   });
 });
 
-test('timeout, malformed output and repository mutation return the external handoff without partial results', async () => {
+test('format warnings preserve text and the frozen external handoff', async () => {
+  await reviewFixture(async paths => {
+    for (const failure of ['numbered', 'no-limitations', 'malformed', 'prose']) {
+      const options = reviewOptions(paths, { failure });
+      const result = await sessionHandoff('start', options);
+      assert.equal(result.status, 'completed');
+      assert.equal(result.validation.bytes, Buffer.byteLength(result.review));
+      assert.equal(result.validation.limit, 256 * 1024);
+      if (failure === 'numbered') {
+        assert.equal(result.reason, 'review-collected');
+        assert.deepEqual(result.validation.problems, []);
+        assert.equal(result.manualHandoff, undefined);
+      } else {
+        assert.equal(result.reason, 'review-collected-with-warnings');
+        assert.deepEqual(result.validation.problems, failure === 'malformed'
+          ? ['missing-markers', 'missing-limitations'] : ['missing-limitations']);
+        assert(result.review.length > 0);
+        assert.equal(result.intake, reviewIntake({ ...options, flagged: true }));
+        assert(result.intake.startsWith('Validation flagged problems'));
+        assert.equal(result.manualHandoff, await options.sent);
+        assert.equal(result.externalReviewer, true);
+        assert.equal(result.stage1ContractIncluded, true);
+        assert.equal(result.askBeforePublication, false);
+      }
+    }
+  });
+});
+
+test('collection and safety failures return the external handoff without partial results', async () => {
   await reviewFixture(async paths => {
     const diffCalls = [];
     const diffResult = await sessionHandoff('start', reviewOptions(paths, { failure: 'diff', calls: diffCalls }));
     assert.equal(diffResult.reason, 'review-diff-unavailable');
     assert(!diffCalls.some(args => ['run', 'send'].includes(args[0])));
-    for (const failure of ['timeout', 'malformed', 'no-limitations', 'mutation', 'malformed+mutation', 'timeout+mutation', 'cleanup', 'pair', 'snapshot-error',
+    for (const failure of ['timeout', 'empty', 'oversized', 'unlocated', 'mutation', 'malformed+mutation', 'timeout+mutation', 'cleanup', 'pair', 'snapshot-error',
       'start-malformed', 'start-no-id', 'start-malformed+mutation', 'start-no-id+mutation']) {
       const calls = [];
       const result = await sessionHandoff('start', reviewOptions(paths, { failure, calls }));
@@ -309,6 +344,7 @@ test('timeout, malformed output and repository mutation return the external hand
       assert.equal(result.stage1ContractIncluded, true, failure);
       assert.equal(calls.filter(args => args[0] === 'run').length, 1, failure);
       if (!failure.startsWith('start-')) assert(calls.some(args => args[0] === 'archive'), failure);
+      if (['empty', 'oversized', 'unlocated'].includes(failure)) assert.equal(result.reason, `review-result-${failure}`);
       if (failure === 'snapshot-error') assert.equal(result.reason, 'review-post-check-unavailable');
       if (failure.startsWith('start-')) assert(!calls.some(args => ['stop', 'archive', 'send'].includes(args[0])), failure);
       if (failure.includes('mutation')) assert.equal(result.reason, 'review-post-check-failed', failure);

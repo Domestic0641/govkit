@@ -116,12 +116,21 @@ required. The reviewer gets no web, skills or project instructions and performs
 no Governance setup. Missing external evidence is a reported limitation, not
 permission to widen its tools.
 
-Local isolated review starts once, waits within ten minutes, collects one valid
-final advisory result and stops/archives. Label successful evidence
+Local isolated review starts once, waits within ten minutes, collects one final
+advisory result and stops/archives. Label successful evidence
 `paseo-session: contained (pi-reviewer)`. Compare repository snapshots again after
-collection; reject mutations, malformed/partial results, timeout or cleanup
-failure and return the frozen external-reviewer handoff. Never resume or follow
-up with the reviewer or send a packet to an existing session.
+collection; reject mutations, unlocated, empty or oversized output, timeout or
+cleanup failure and return the frozen external-reviewer handoff.
+
+For a result with validation problems, the presiding agent reads the text and
+records one decision before Stage 2:
+
+1. **Usable:** admit the result and record its format problems as limitations.
+2. **Unusable:** record the reason and use the frozen external-reviewer handoff
+   returned with the result.
+
+Neither decision permits a retry, follow-up or model substitution. Never resume
+or follow up with the reviewer or send a packet to an existing session.
 
 ## Validate and record runtime truth
 
@@ -139,11 +148,13 @@ selected and requested values do not establish actual values. Leave actual
 unavailable when no independent source exposes it. Record overrides, frozen-
 condition conflicts, unsupported choices, request mismatches, fallback,
 findings, and limitations without silently substituting another selector.
+Record the returned validation report and, for a flagged result, the usability
+decision and its reason in the review record.
 
 If local dispatch cannot honor the selected pair or any containment check,
 return the frozen external-reviewer handoff with the reason; no partial result
-is admitted. Reviewer selection
-grants no mutation authority.
+is admitted. Format-only problems follow the usability decision above instead.
+Reviewer selection grants no mutation authority.
 
 ## Keep role-specific behavior with its owner
 
