@@ -1,0 +1,182 @@
+# Direct integration and clean branches roadmap
+
+## Objective
+
+- **Audience or user:** The owner of personal OSGK projects, and the agents
+  working in them.
+- **Functional outcome:** Approved work reaches the default branch with one
+  owner approval and no GitHub step, and leaves no stray branches or
+  worktrees behind.
+
+This file owns strategy. [Review](review.md) records the current assessment.
+Item statuses are informational snapshots, not lifecycle admission or
+permission. Once a change is initiated, its artifacts own its detailed plan,
+evidence and acceptance.
+
+## Evidence and constraints
+
+- All projects are personal. Direct integration is the only integration route
+  the owner needs; pull-request routes are discontinued.
+- On 2026-10-15, `github-repository-policy.mjs` reported `direct-eligible` for
+  `main` in this repository: no active rules, no protection, merge commits
+  allowed, and `deleteBranchOnMerge: true`.
+- Change completion already merges directly (for example `83837b03`).
+  Improvement and roadmap work went through pull requests that the owner
+  merged by hand (#116–#131), because Improvement Capture requires a draft
+  pull request and roadmap publication needs a separate approval.
+- No script in `.openspec-kit/bin` or `scripts` performs a merge. Every merge
+  into the default branch follows an agent procedure, and guidance alone has
+  not kept branches clean.
+- Leftovers on this host on 2026-10-15 included merged
+  `change/automate-roadmap-workflow-transitions`,
+  `improvement/configurable-agent-model-profiles`, and
+  `roadmap/fix-review-history-links` with its worktree. Removing them is
+  backlog cleanup that needs separate owner approval; it is not part of any
+  item.
+- `osgk-updater.mjs` builds upgrades from the current branch
+  (`resolveGitHubTopology()`) and installs from `HEAD`. Run from a topic
+  branch, an upgrade carries that branch's commits and targets it.
+- Paseo workspaces are human-managed: they hold owner-created tabs alongside
+  agent tabs. Change workspaces are always human-managed.
+
+## Minimum viable sequence
+
+### 1. Direct integration and required cleanup
+
+- **Identity:** `merge-approved-changes-without-pull-requests`
+- **Status:** Proposed.
+- **Outcome:**
+  - `./osgk integrate` brings one approved branch tip into the default branch.
+    It fetches and verifies the default tip, requires a `direct-eligible`
+    policy report, merges in a temporary worktree without touching the
+    operator's checkout, checks that only the approved paths changed, pushes
+    without force against the expected remote tip, reads the result back and
+    then runs cleanup. It stops and keeps all state on drift, conflict or
+    ambiguity.
+  - `./osgk branch-cleanup` has `--branch <name>` and `--sweep` modes and a
+    versioned `--json` result (`osgk-branch-cleanup/v1`). It removes merged
+    `improvement/*`, `roadmap/*`, `change/*` and `osgk/upgrade-*` branches,
+    their plain Git worktrees and eligible remote branches, then verifies they
+    are gone. It never touches `archive/*`, the default branch or other
+    branches. It keeps unmerged, dirty, occupied, moved or uncertain state and
+    reports why. A rerun has no further effect.
+  - Paseo workspaces are reported, never removed, with one exception: an
+    agent removes a Paseo workspace it created temporarily for testing,
+    recorded as temporary at creation, once it has finished with it.
+  - Cleanup is the required final step of every OSGK integration, including
+    Change Complete. Improvement Capture and Roadmap Develop sweep at the
+    start of each run, which catches manual merges.
+  - Improvement Capture, roadmap publication, install and upgrade integrate
+    through `./osgk integrate` with one owner approval covering write,
+    checkpoint, merge, push and cleanup. Every pull-request route is removed,
+    including the GitHub-only draft-pull-request intake, which becomes a
+    manual handoff. A repository that is not `direct-eligible` stops with the
+    reason; there is no pull-request fallback.
+  - Install and upgrade always build from, and merge into, the verified
+    default tip, never the current branch.
+  - Topic branches pick up the default branch by merging it in, never by
+    rebasing, so recorded checkpoints stay valid.
+  - Stable interfaces for later items: the Operations section
+    `### Integrate approved work directly`, the two commands and their result
+    schema, and a new `default-branch-integration` capability spec.
+- **Primary real use scenario:** An automated rehearsal against a temporary
+  repository and local bare remote integrates a capture, a roadmap
+  publication, an upgrade started from a topic branch and a change
+  completion, then sweeps after a simulated manual merge. After each, no OSGK
+  branch or non-Paseo worktree remains. Negative cases (unmerged work, dirty
+  worktree, moved tip, out-of-scope path, conflict, non-eligible policy,
+  `archive/*`, Paseo-held branch) keep their state and report the reason.
+  After acceptance, the owner's next real capture integrates with one approval
+  and leaves nothing behind.
+- **Dependencies:** None.
+- **Why now:** Every later item reuses its two commands and integration rule.
+- **Boundaries:** No repository-setting change, protection bypass or force
+  push. Change Complete keeps its own merge procedure and gains only the
+  cleanup step. No DIRECT-mode rules, Issue changes or deletion of existing
+  leftovers.
+- **Source:** [adopted improvement packet](../../improvements/archive/2026-10-15-merge-approved-changes-without-pull-requests/improvement.md).
+
+### 2. DIRECT side work during governed changes
+
+- **Identity:** `isolate-direct-side-work`
+- **Status:** Proposed.
+- **Outcome:** A small unrelated fix that comes up during a governed change
+  goes on `direct/<slug>` from the default tip in its own temporary worktree,
+  never on the change branch. One owner approval covers its commit,
+  `./osgk integrate` and cleanup. The change branch picks it up when it next
+  merges the default branch. Cleanup covers `direct/*`.
+- **Primary real use scenario:** During an active change, a side fix lands on
+  the default branch from the same session; the change branch's commits and
+  records are unchanged and no side branch or worktree remains.
+- **Dependencies:** Item 1.
+- **Why now:** It removes the next most frequent friction and fixes direct
+  commits landing on change branches.
+- **Boundaries:** Changes DIRECT-mode rules only as needed for this route.
+
+### 3. Improvement lifecycle and deduplication
+
+- **Identity:** `govern-improvement-lifecycle-and-deduplication`
+- **Status:** Proposed.
+- **Outcome:** As defined by its own initiation, using item 1's integration
+  rule and cleanup command rather than its own.
+- **Primary real use scenario:** Defined at initiation.
+- **Dependencies:** Item 1 complete.
+- **Why now:** The owner planned it to follow item 1.
+- **Boundaries:** Its [active packet](../../improvements/features/govern-improvement-lifecycle-and-deduplication/improvement.md)
+  stays unchanged here; its initiation adopts it. Shares files with item 2;
+  whichever is delivered second reconciles them.
+
+### 4. Discontinue advisory Issue transport
+
+- **Identity:** `discontinue-advisory-issue-transport`
+- **Status:** Proposed.
+- **Outcome:** External advisors return work only by manual handoff. Issue
+  return, complete-Issue read and closure requirements, procedures and
+  receiving rules are removed.
+- **Primary real use scenario:** An external review returns as a pasted
+  packet and is received completely with no Issue.
+- **Dependencies:** Item 1 (which removes the advisory pull-request intake).
+- **Why now:** Smaller friction than items 2–3; independent of them.
+- **Boundaries:** Check for open return Issues before discontinuing. No change
+  to advisory packet content rules.
+
+### 5. Change Complete uses `./osgk integrate`
+
+- **Identity:** `complete-changes-through-integrate`
+- **Status:** Proposed.
+- **Outcome:** Change Complete's merge, push and read-back move onto
+  `./osgk integrate`. Its accepted/completion checkpoints, archive and
+  roadmap-protection steps stay its own.
+- **Primary real use scenario:** A real change completion integrates through
+  the command and its completion evidence still records A, C, T and M.
+- **Dependencies:** Item 1.
+- **Why now:** Last, so the most-used route moves only after the command has
+  been proved by the other routes.
+- **Boundaries:** No change to completion acceptance or archive meaning.
+
+## Decisions and rejected paths
+
+- **Direct integration only.** Owner decision: personal projects need no
+  pull-request route. Auto-merged pull-request fallback and an opt-in setting
+  were rejected as unneeded.
+- **Commands, not prose.** Guidance alone has failed to keep branches clean,
+  and writing the merge procedure in several workflows invites drift.
+- **Three items instead of five** (folding 4 and 5 into 1) was rejected:
+  Issue removal touches about 20 unrelated `governed-work` requirements, and
+  moving Change Complete inside item 1 risks the most-used route.
+- **OSGK archiving Paseo workspaces** was rejected: they hold owner tabs.
+- **Rebasing topic branches** was rejected: it invalidates recorded
+  checkpoint identities and needs force pushes.
+- Items 2–5 depend only on item 1. The order 2 → 3 → 4 → 5 follows owner
+  friction; it is not a technical constraint.
+
+## Revision triggers
+
+- A project needs a pull-request route or protected default branch.
+- The rehearsal shows the cleanup checks cannot be made deterministic.
+- Paseo changes how temporary workspaces are created or archived.
+- Item 3's initiation needs a different integration interface.
+
+## Pending strategic decisions
+
+None.

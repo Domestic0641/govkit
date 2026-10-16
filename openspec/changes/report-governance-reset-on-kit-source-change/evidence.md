@@ -448,3 +448,46 @@ branch/worktree remain retained; no workspace archive or cleanup attempted.
 Same-context rewrite reconciled the blocker record and owner handoff: lead with
 the exact conflict and recovery route, retain target/A, approval, failed guard
 and unchanged-state limits; no new authority or success claim introduced.
+
+## Execute — qualified target reconciliation
+
+Owner instruction “Reconcile” authorizes the reported Completion recovery.
+Preserve accepted A `abccc3e4` and recovery record `54adbb5f`; incorporate freshly
+fetched target `920d3ce6754577778267ec06e71b033ae7d07f07`. Target advanced from
+the earlier rehearsal and includes accepted completion-whitespace safeguards.
+Merge parents are recovery HEAD then that exact target, before a new accepted
+checkpoint is selected; this is Execute, not a merge inside Completion A..C.
+
+The ordinary merge found only the known generated HTML conflict. Regenerated
+with `node .openspec-kit/bin/generate-agent-action-catalog.mjs`; inspected the
+result against both parents: exactly four source-identity substitutions, no
+hand-authored projection or chosen stale side. Runtime, reset schemas, passive
+notice and both runtime/Pi test suites are byte-unchanged from accepted delivery.
+The existing testing-guide auto-merge retains both independent explanations.
+Roadmaps equal target T; incoming target-owned packet adoption/disposition is
+unchanged from T, while this change's already-authorized packet adoption remains.
+No strategy correction, plan change or new implementation is introduced.
+
+Exact-version preflight and strict change validation pass; CLI Apply remains
+17/17 complete. Catalog freshness and staged whitespace checks pass. The
+mid-merge session-placement diagnostic correctly reported active-git-operation;
+this is the intentional authorized merge, not a claim of completed placement.
+Repeat placement after committing. No unmerged index paths remain after staging
+the regenerated artifact.
+
+Proof packet: rerun runtime/Pi suites plus archive-rehearsal and documentation
+checks on the combined tree; preserve Automated Evidence 1–3 and the owner's
+passed acceptance unless Review identifies an affected assumption. No live model,
+reload, publication, archive or integration-to-default claim. Create one
+`execute: reconcile Governance source change with main` merge checkpoint,
+preserving both parents, then enter Change Review Preflight automatically.
+
+Same-context rewrite covers this recovery explanation and the owner handoff:
+shortened the technical account to the conflict, generated resolution and
+unchanged outcome; retained exact target, lineage, proof and permission limits.
+
+Combined-tree proof completed: `node --test tests/agent-action-runtime.test.mjs
+tests/pi-extension.test.mjs tests/openspec-archive-rehearsal.test.mjs
+tests/documentation-target-review.test.mjs` passed 142 tests, zero failures or
+skips (log `/tmp/osgk-reconcile-tests.log`). This supports unchanged runtime
+contracts and the newly inherited rehearsal checks under fixture conditions.
