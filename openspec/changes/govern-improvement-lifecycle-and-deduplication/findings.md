@@ -201,3 +201,29 @@ and pre-confirmation write stop; Roadmap retains its checkpoint, full/partial
 scope enumeration and authority boundary. Removed shared rules remain available
 through the existing canonical link. No meaning, plan or proof-strategy change;
 no new blocking finding. Comments 1–3 resolved. Human Acceptance 1 remains pending.
+
+## Owner feedback — split-ownership overlap needs a routing recommendation
+
+Source: live Capture test case 5, revised and rerun at `ad0beb54` (GOVERNED
+Capture of test target `preserve-context-across-compaction-and-handoffs`,
+steps 1–4, no writes). The observation "agents lose working context when a
+long session is compacted and when the next lifecycle session starts"
+clearly overlapped two owners: the active packet
+`optimize-harness-context-compaction` (in-session half) and item 3 of the
+`owner-configured-models-toward-automated-lifecycle-handoffs` roadmap
+(handoff half). Rule 5 then demands two incompatible routes (enhance the
+packet; report to Roadmap Develop). Capture stopped correctly, but only
+through a broad reading of "relationship uncertain", and offered a bare menu
+with no recommendation.
+
+The owner expects Capture to recommend the best routing: split the
+observation between the packet and the roadmap item, consolidate (fold the
+packet into the roadmap), or enhance one owner. It must treat the choice as
+a strategic decision for the owner or Roadmap Develop.
+
+**Accept / plan correction, blocking now. Approved by the owner ("Approve
+that. Please make that change and then rerun the test.").** This adds
+protected meaning to requirement "Capture inspects related packets and
+recommends enhancement and roadmap fit". Route: Change Update → Plan Review →
+Change Execute → this Change Review, then rerun case 5. Consumers keep linking
+the standard; no classifier, command or packet mutation.
