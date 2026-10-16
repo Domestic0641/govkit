@@ -71,7 +71,7 @@ A credible four-item alternative combines migration and upgrade, requiring compl
 
 ## Evidence, retention and boundaries
 
-The [intact adopted runtime improvement](../../improvements/archive/2026-10-10-project-local-openspec-runtime/improvement.md) owns canonical evidence. Its [disposition](../../improvements/archive/2026-10-10-project-local-openspec-runtime/disposition.md) records actual adoption. Do not copy its raw evidence into roadmap support.
+The [intact adopted runtime improvement](../../../improvements/archive/2026-10-10-project-local-openspec-runtime/improvement.md) owns canonical evidence. Its [disposition](../../../improvements/archive/2026-10-10-project-local-openspec-runtime/disposition.md) records actual adoption. Do not copy its raw evidence into roadmap support.
 
 [Cross-host reconciliation](references/initial-advisory/support/06-evidence-comparison-and-remaining-proof.md) preserves the different report numbering and source limits. Linux fresh-session selection is untested; Windows's seven-call fresh native Pi result used a prototype extension, not production OSGK/Paseo. Neither proves an actual complete installer transaction. These are Item 1 delivery obligations. Historical strict inventories (OSGK 21 specs, 249 long descriptions and two purposes; Dagster 64 specs, 115 descriptions and three purposes affecting 27 specs) are dated observations, not permanent counts or application-runtime failures. Preserve deleted-log gaps and re-inventory the actual migration baseline.
 
