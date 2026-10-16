@@ -54,3 +54,24 @@ Planner handoff profile was inspected read-only: `osgk-change-review` resolves r
 ### Checkpoint decision
 
 Entry: automatic Execute → Change Review Preflight. Mutation owner: Execute. Existing prefix/message: `execute: update default model roles and split review-kind lookup`. Delivery `923cceda` is now relied on as this exact review target and must remain reachable. The receiving planner needs durable Preflight state. Select one linked `execute:` record successor containing only this Preflight and its evidence note; do not amend the relied-upon delivery or create an automatic `review:` commit. The successor preserves the delivery baseline and tree above. No implementation correction or publication is authorized by this record.
+
+## Stage 1: isolated, read-only
+
+- Session: `paseo-session: contained (pi-reviewer)`, id `7e1db1d4-7164-4210-afa6-bbca926010e5`, dispatched by the receiving planner with the session-handoff helper (`--kind change --baseline e3b07981`, checkpoint `bc1d8454`).
+- Selection: owner-named `claude-bridge/claude-opus-5-5` / `low`. The requested and observed provider, model and thinking match. Cleanup ran and the repository post-check completed. That post-check cannot detect pushes or writes outside this worktree.
+- Result: validated (markers and Limitations present, 5089 bytes) and usable. **No material findings.** Two non-material observations:
+  - **S1-O1:** the shipped-file shape test passes a placeholder escalation approval, so it depends on `selectPair` accepting any non-empty value.
+  - **S1-O2:** some evidence prose is dense.
+- Stage 1 limitations: it ran no checks, read only the diff hunks of the library code, did not compare the spec deltas, and read the preview JSON only in part.
+
+## Stage 2: presiding assessment
+
+- **S1-O1: nonblocking, no action.** `selectPair` (`profiles.mjs:79`) gates higher tiers on non-empty approval text by design, and `inspectProfiles` uses the same `'preview only'` convention. The test checks configuration shape, not approval strictness. It neither weakens nor misstates any delivered behaviour.
+- **S1-O2: nonblocking, no action.** This is editorial only. Traceability is intact.
+- **Stage 1 limitations closed by presiding checks** (see `evidence.md`, Change Review checks):
+  - The full lib diff contains only the `reviewWorkflow` helper and its two call sites. Merge, approval, escalation and containment code is unchanged.
+  - Archive applicability passes. The RENAMED FROM header exists in canonical `governed-review`. All MODIFIED and REMOVED headers exist. Neither ADDED header exists yet.
+  - Tests, strict validation and `git diff --check` were rerun.
+- `skip_specs` does not apply: the deltas exist and match the delivery. No plan, roadmap or implementation correction is needed.
+- Outcome: the delivery meets the confirmed outcome within the tested conditions. Per-kind review lookup works, the shipped D2 defaults are in place, migration guidance has been delivered, and no work moves to the user.
+- **Stage 2 is stable. The delivery is acceptance-ready.** The plan defines no Human Acceptance labels. Change Complete still needs the owner's explicit acceptance of the delivery.

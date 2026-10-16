@@ -75,3 +75,16 @@ Execution is complete; independent Change Review and owner acceptance remain pen
 Delivery `923cceda` entered Change Review automatically. Preflight in [findings.md](findings.md) classifies first delivery as new and selects isolated read-only Stage 1; no reviewer has yet been dispatched. A fresh planner session must continue that recorded provenance and preside over review. No acceptance or stable review result is recorded.
 
 Same-context rewrite for the Preflight/handoff targets (receiving planner and owner): replaced draft “new coverage requires planner routing” with the explicit first-delivery reason, next actor and contained-review responsibility in `findings.md` and the launch statement. Materially simplified; substantially retained exact checkpoint/path/model metadata and factor-by-factor evidence because the receiver needs them to reconstruct scope. Reconciled this evidence note by separating executed proof from pending review. No unresolved meaning. Record successor preserves the now-relied-upon delivery commit; only `findings.md` and this note are added.
+
+## Change Review checks (presiding planner, at bc1d8454)
+
+| Check | Result |
+| --- | --- |
+| `node --test tests/session-handoff.test.mjs` | 37 pass, 0 fail |
+| `openspec validate update-default-model-roles --strict` | valid |
+| `git diff --check e3b07981 HEAD` | clean |
+| `git diff e3b07981 923cceda -- .openspec-kit/lib` | only the `reviewWorkflow` helper and its two call sites |
+| Delta header applicability against `openspec/specs` | RENAMED FROM present; MODIFIED/REMOVED present; ADDED absent |
+| Isolated Stage 1 (`pi-reviewer`, Opus 5.5 low) | no material findings; the producer's Automated Evidence 1–4 is consistent with this rerun |
+
+Limitations: no live model session was launched, no installed-project upgrade was tested, and no Windows check was run. These match the plan's disclosed limits.
