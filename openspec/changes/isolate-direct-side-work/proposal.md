@@ -14,7 +14,8 @@ asks for this change.
   default branch or in a non-governed checkout or worktree the owner directs.
   Work on a change's own content belongs to that change's governed workflow.
 - The first delivery's `direct/<slug>` lane, cleanup family and route
-  standard are reverted to base (Change Review CR-1).
+  standard are reverted to integrated default `4bf8cfcc`, preserving merged model-role
+  updates (Change Review CR-1 and the execution-admission correction).
 
 ## Non-goals
 
@@ -91,7 +92,7 @@ Automated Evidence 1 and Manual Check 1 were removed with the lane (CR-1).
 Run `openspec validate isolate-direct-side-work --strict`, generator
 `--check`, `node --test tests/governance-fact-catalog.test.mjs
 tests/agent-action-runtime.test.mjs tests/branch-cleanup.test.mjs`, and
-`git diff --check`. Show `git diff --stat ec6eea79 HEAD -- . ':!openspec/changes/isolate-direct-side-work'`
+`git diff --check`. Show `git diff --stat 4bf8cfcc HEAD -- . ':!openspec/changes/isolate-direct-side-work'`
 lists only `agents-block.md`, `AGENTS.md` and the catalog page.
 
 ### Manual Check 2: An agent follows the rule

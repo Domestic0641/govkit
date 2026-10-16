@@ -190,3 +190,35 @@ correction through Change Update.
     Git state decides the verdict; exact prompts given.
   Both fixes implement confirmed meaning; no protected meaning changed.
 - **Stage 2:** stable. Execution needs a separately approved Execute launch.
+
+
+## Execution-admission correction / Stage 2
+
+At `7ef45697`, Execute found that Decision 2's literal `ec6eea79`
+restoration would remove accepted model-role updates from
+`harness-workspaces.md`, merged at `f7a288c4`. The repository-wide comparison
+would also count that merged delivery as this change's work.
+
+**Review Finding PR-3:** accept, blocking now; plan correction. Use integrated
+default `4bf8cfcc` for the eight restored paths and Automated Evidence 2's
+comparison. This removes only the first delivery while preserving merged
+accepted work. The other seven restored paths match `ec6eea79` exactly.
+
+The owner approved the bounded correction and same-session re-review with
+“Please go ahead.” after the assistant explained the changed baseline and
+preservation of model-role updates. No new agent is needed for this bounded
+review. Affected paths: `proposal.md`, `design.md`, `tasks.md`, and this record.
+The rule, single spec delta, behaviour-check protocol, external-effect limits,
+acceptance, non-goals and roadmap boundary stay unchanged. `skip_specs`
+remains unset. No implementation has started.
+
+Route: Change Update → Plan Review in this session → resume authorized
+Change Execute → originating Change Review. Prior commits remain immutable;
+use an `update:` successor. Validation: strict OpenSpec validation, exact
+artifact diff and whitespace check; verify the chosen baseline includes the
+merged accepted update. No prior corrected-delivery proof exists to invalidate.
+
+Writing reconciliation: for proposal baseline, design restoration, task 1.1
+and this record, replaced the ambiguous “restore base” instruction with the
+pinned integrated default and its preservation condition. Retained commands,
+labels and other approved text; no requirement or proof obligation weakened.

@@ -33,10 +33,13 @@ owner-directed non-governed checkout is authentic destination direction.
 ### Decision 2: Restore the first delivery to base
 
 Restore every path changed by the first delivery outside this change
-directory to `ec6eea79` in a successor commit: `branch-cleanup.mjs`, its tests,
+directory to integrated default `4bf8cfcc` in a successor commit: `branch-cleanup.mjs`, its tests,
 `workflow-rules.md`, `operations-and-handoffs.md`, `harness-workspaces.md`,
 `agents-block.md`, `AGENTS.md` and `governance-actions.html`. Existing commits
-stay in history; no reset or force push.
+stay in history; no reset or force push. This baseline preserves the accepted
+model-role updates merged at `f7a288c4`; only this change’s first delivery is
+removed. The listed paths other than `harness-workspaces.md` are identical
+between `ec6eea79` and `4bf8cfcc`.
 
 ### Decision 3: Spec delta
 

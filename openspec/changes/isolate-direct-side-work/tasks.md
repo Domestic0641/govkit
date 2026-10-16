@@ -6,7 +6,7 @@ Each edit follows [design.md](design.md#decisions).
 
 ## 1. Restore and add the rule
 
-- [ ] 1.1 Restore the Decision 2 paths to `ec6eea79` (`git restore --source=ec6eea79 -- <paths>`); verify `git diff ec6eea79 -- <paths>` is empty.
+- [ ] 1.1 Restore the Decision 2 paths to `4bf8cfcc` (`git restore --source=4bf8cfcc -- <paths>`), preserving the merged model-role updates; verify `git diff 4bf8cfcc -- <paths>` is empty.
 - [ ] 1.2 Add the Decision 1 sentence to `.openspec-kit/templates/agents-block.md`, run the generator, and verify `--check`.
 - [ ] 1.3 Apply the same-context rewrite to the sentence; verify meaning is unchanged.
 
