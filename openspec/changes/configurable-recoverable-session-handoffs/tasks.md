@@ -68,3 +68,20 @@ Execution rules for every task:
 - [x] 5.4 Lifecycle skill links.
   - Deliverable: edits from the Documentation Plan to `osgk-plan-review` steps 4 and 8, `osgk-change-review` step 4 and the `osgk-change-initiate` continuation text.
   - Expected result: no skill says a missing reviewer choice always asks or that only an owner question selects the route.
+
+## 6. Change Review correction (owner feedback, `findings.md` Feedback Item 2)
+
+These tasks supersede the reviewer-role parts of Tasks 3.1, 3.2, 4.2, 5.2 and 5.4. Behaviour does not change: the removed role pointed at the planner at every tier.
+
+- [ ] 6.1 Remove the reviewer role.
+  - Deliverable: `.openspec-kit/config/model-roles.yaml` drops `reviewer` and lists `stage-1-review` under the planner's `workflows`, matching `design.md` › D2. `profiles.mjs`, `review.mjs` and any other helper code resolve isolated review through `stage-1-review` without naming a reviewer role. `tests/session-handoff.test.mjs`: the shipped-file test expects planner and worker only; the "reviewer → planner" test becomes "`stage-1-review` → planner pair at every tier"; add a test that an overlay adding a role with `stage-1-review` without replacing the planner's `workflows` is malformed; review-launch tests still dispatch with the planner default pair.
+  - Wording: "reviewer role" becomes "planner role" in `harness-workspaces.md`, `isolated-agent-profiles.md` and `osgk-plan-review/SKILL.md`. Archived evidence and earlier review records stay as written.
+  - Verification: `grep -rn "reviewer role\|role: planner" .openspec-kit .agents/skills` shows only the worker's extraordinary reference and no reviewer role; focused tests pass.
+  - Expected result: Automated Evidence 10.
+- [ ] 6.2 Streamline `harness-workspaces.md` without removing content.
+  - Deliverable: the edits in `design.md` › D5 last bullet. Before editing, list every heading anchor that other repository files link to (`grep -rn "harness-workspaces.md#"`); keep each one.
+  - Verification: a rule-by-rule map in `evidence.md` (old section/sentence → new location) covering every normative sentence; re-run the anchor grep and confirm every link resolves; `git diff --check`.
+  - Expected result: Automated Evidence 11; no rule removed or changed in meaning; the file is shorter, with the reduction recorded.
+- [ ] 6.3 Regression and records.
+  - Deliverable: `./osgk-test`, `openspec validate configurable-recoverable-session-handoffs --strict`, and `evidence.md` entries for Tasks 6.1–6.2.
+  - Expected result: all pass (Automated Evidence 8, 10, 11). The AE9 real launch is not repeated, because selection resolves to the same planner default pair.

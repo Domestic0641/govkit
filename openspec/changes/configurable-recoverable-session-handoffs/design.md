@@ -75,6 +75,7 @@ roles:
       - osgk-change-initiate
       - osgk-plan-review
       - osgk-change-review
+      - stage-1-review
     default:
       model: claude-bridge/claude-opus-5-5
       thinking: low
@@ -94,15 +95,6 @@ roles:
       thinking: low
     extraordinary:
       role: planner
-  reviewer:
-    workflows:
-      - stage-1-review
-    default:
-      role: planner
-    first-line:
-      role: planner
-    extraordinary:
-      role: planner
 ```
 
 - `launch-approval` is one of `always-ask`, `ask-on-escalation`,
@@ -112,12 +104,16 @@ roles:
 - A tier value is a pair map or `role: <name>`; an absent non-default tier
   means the owner names the pair when escalating (the planner's
   extraordinary choice between Fable and Astra stays with the owner). A role
-  reference to an absent tier means the same, so worker and reviewer
-  `extraordinary: { role: planner }` both ask the owner for the pair. A role reference resolves to the named role's same tier;
+  reference to an absent tier means the same, so the worker's
+  `extraordinary: { role: planner }` asks the owner for the pair. A role reference resolves to the named role's same tier;
   references are followed with a visited set, and a cycle or unknown role
   makes that tier unusable.
 - `workflows` holds lifecycle entry names plus the reserved name
-  `stage-1-review`. A workflow listed by two roles is malformed. Work
+  `stage-1-review`, which the planner covers. There is no separate reviewer
+  role; an escalated review posture of the planner is deferred to the future
+  escalation change. A workflow listed by two roles is malformed, so an
+  overlay that gives isolated review its own role must also replace the
+  planner's `workflows`. Work
   launches (`--work`) have no entry and are never mapped; they keep asking.
 - **Malformed** (parse error, unknown tier key, pair without both `model` and
   `thinking`, `version` other than 1) makes the merged file unusable; the
@@ -175,7 +171,7 @@ CLI changes in `session-handoff.mjs`:
   `launched` / `packet-withheld` without detaching.
 
 **Reviewer route.** Precedence: controlling plan → current Direction →
-reviewer role under the setting → the local-or-external question. Under
+planner role (`stage-1-review`) under the setting → the local-or-external question. Under
 `always-ask` the statement offers external as the alternative. Reviewer
 escalation is the agent's situational recommendation and needs approval.
 
@@ -304,18 +300,27 @@ classifier, not arbitrary remote validation errors or proof of a live retry.
   ladder" with "Model selection for the local reviewer follows this precedence
   and the *Model roles* section; no other workflow or file defines a ladder";
   replace "Do not infer a choice from … defaults" with "provider defaults";
-  add the reviewer-role step 3 and the escalation judgment; the question
+  add the planner-role step 3 and the escalation judgment; the question
   becomes step 4. Also: the opening "The owner chooses … the model and
-  reasoning pair" sentence names the reviewer role as an owner-configured
+  reasoning pair" sentence names the planner role as an owner-configured
   source; *Optional complete-plan choice* "Missing means ask later" becomes
-  "Missing means the reviewer role under the setting, else ask"; *Validate
+  "Missing means the planner role under the setting, else ask"; *Validate
   and record runtime truth* adds `model-role` with role and tier as a
   selection source.
 - `review-and-response.md` › *Freeze a contained packet*: optional
   `--model/--thinking`, `--owner-words`, `--tier` and
   `--escalation-approval` in the command example, and a link to *Model
   roles*.
-- Lifecycle skills: `osgk-plan-review` step 8 (a missing plan choice means the reviewer role under the setting) and a link-only adjustment to the "owner-selected local/external route" text in step 4 of `osgk-plan-review` and `osgk-change-review`; `osgk-change-initiate` continuation text links to the `always-ask` confirmation.
+- Lifecycle skills: `osgk-plan-review` step 8 (a missing plan choice means the planner role under the setting) and a link-only adjustment to the "owner-selected local/external route" text in step 4 of `osgk-plan-review` and `osgk-change-review`; `osgk-change-initiate` continuation text links to the `always-ask` confirmation.
+
+- **Streamlining `harness-workspaces.md`** (Change Review correction): no
+  rule is removed or changed in meaning. Add a short owner-facing summary
+  at the top; split *One project, one change workspace* under subheadings
+  and present the branch-state cases as one table; replace launch-step text
+  that restates *Model roles* or *Bounded launch recovery* with links; list
+  the Model-roles merge and validation rules; tighten wording. Every heading
+  linked from elsewhere in the repository keeps its anchor. Proof is a
+  rule-by-rule old-to-new map in `evidence.md` (AE11).
 
 ### D6. Why the shared module is retained
 
@@ -391,4 +396,6 @@ restore the plain question.
 | `.openspec-kit/standards/harness-workspaces.md` closing Paseo-operations paragraph | Adds the read-only `profile` operation |
 | `.openspec-kit/config/model-roles.yaml` (new) | D2 text with short comments linking to *Model roles* |
 | `.openspec-kit/docs/install-or-upgrade.md`, beside the managed-drift sentence | Two sentences: upgrades bring the Kit model-roles default with `always-ask`; change models or the setting in `.osgk/model-roles.yaml`, never the managed file |
+| `.openspec-kit/standards/harness-workspaces.md` (whole) | Streamlined as D5 last bullet; stale "reviewer role" wording becomes "planner role" |
+| `.openspec-kit/standards/isolated-agent-profiles.md`, `osgk-plan-review/SKILL.md` | "reviewer role" becomes "planner role" |
 | `.agents/skills/osgk-plan-review/SKILL.md` step 4 and 8, `osgk-change-review/SKILL.md` step 4, `osgk-change-initiate/SKILL.md` continuation | As D5 lifecycle-skills bullet |

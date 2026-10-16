@@ -32,14 +32,16 @@ duplicate session, and never change what the owner approved.
      another role; an absent higher tier means the owner names the pair when
      escalating.
    - Starting roles:
-     - **planner** — Change Initiate, Plan Review and Change Review: Opus 5.5
+     - **planner** — Change Initiate, Plan Review, Change Review and isolated
+       Stage 1 review (`stage-1-review`): Opus 5.5
        low, then Opus 5.5 medium, then (extraordinary) the owner names Fable 5.1
        low or Astra low at escalation.
      - **worker** — Change Execute: Sol 5.6 low, then Opus 5.5 low, then the
        planner role (the owner names that pair at escalation).
-     - **reviewer** — isolated Stage 1 review: uses the planner role. The
-       agent judges whether a review warrants escalation. The `pi-reviewer`
-       provider stays fixed.
+     - No separate reviewer role: isolated review uses the planner role and
+       the agent judges whether a review warrants escalation. An escalated
+       review posture of the planner is deferred to the future escalation
+       change. The `pi-reviewer` provider stays fixed.
      - Change Update, Change Complete and in-stage work launches are not
        mapped, so they keep asking until the owner adds them.
    - Model names are owner-supplied examples, checked at launch.
@@ -88,7 +90,8 @@ duplicate session, and never change what the owner approved.
 7. **Rules, documentation and tests.** One canonical *Model roles* section in
    `harness-workspaces.md`, linked from the reviewer standard; the rewritten
    launch and reviewer-selection rules; the commented Kit default; focused
-   helper tests.
+   helper tests. `harness-workspaces.md` is also streamlined for reading
+   without removing any rule (Change Review owner feedback).
 
 **BREAKING (protected meaning):** the accepted requirement "OSGK never chooses
 the model or reasoning level" is replaced by owner-configured model roles.
@@ -117,8 +120,8 @@ None.
   approval-gated escalation; pre-launch validation and title cap; bounded
   correction and retry after confirmed rejection; reconciliation before retry
   and duplicate prevention; post-launch identity check.
-- `governed-review`: the local reviewer pair may come from the reviewer
-  profile in the selection precedence, and the same validation, recovery and
+- `governed-review`: the local reviewer pair may come from the planner
+  role in the selection precedence, and the same validation, recovery and
   duplicate prevention apply to the review launch.
 - `plan-review`: rigor informs the agent's reviewer-escalation recommendation
   rather than the pair it recommends in a question.
@@ -162,8 +165,10 @@ since capture narrowed or changed it:
 
 - **Kit default plus project overlay** replaces the proposal's project-only
   settings file, because the owner uses one config across projects.
-- **Reviewer role added**, overriding the proposal's "Stage 1 sessions keep
-  their own routing"; the review helper has the same repeated question.
+- **Review covered by model roles**, overriding the proposal's "Stage 1
+  sessions keep their own routing"; the review helper has the same repeated
+  question. A separate reviewer role was first planned and delivered, then
+  removed at Change Review: `stage-1-review` maps to the planner role.
 - **Completion handoff removed**, to be developed with other lifecycle routing.
 - **Recovery, validation, title cap and post-launch check added** after the
   title-length launch rejection.
@@ -202,6 +207,12 @@ since capture narrowed or changed it:
   separate `--confirm`, at most one source-proven safe title retry, and the
   consolidated correction → bounded in-context Plan Review sequence recorded
   in `plan-review.md`. It does not authorize implementation.
+- Change Review, Human Acceptance 1, owner: "I think we can just remove the
+  reviewer because ... in the future ... it'll be an escalation posture from
+  the planner ... So that should just be removed for now. And just let's look
+  at shortening the ... harness workspaces a little bit. Don't remove content
+  or cause a regression". The owner then confirmed both corrections as
+  recorded in `findings.md` Feedback Item 2.
 - Planning grants no implementation authority.
 
 ## Plan baselines
@@ -216,8 +227,8 @@ since capture narrowed or changed it:
   blanket stop would omit the approved recovery outcomes; broad error-text
   matching could duplicate sessions and is rejected.
 - **Why these parts remain, each at explicit owner request:** profiles with
-  approval-gated escalation (removes the repeated question); the reviewer
-  role; the Kit default with project overlay (one config for every project);
+  approval-gated escalation (removes the repeated question); model-role
+  selection for isolated review; the Kit default with project overlay (one config for every project);
   uncertain-outcome reconciliation (adopts a session a failed-looking start
   created); the `launch-approval` setting.
 - **Rejected:** settings inside `openspec/config.yaml` (Kit keys in OpenSpec's
@@ -235,6 +246,8 @@ since capture narrowed or changed it:
 - Automated Evidence 7: Both helpers refuse after launch when the observed provider, model, reasoning or workspace differs from the approved request, and report the attempt record.
 - Automated Evidence 8: The existing session-handoff, governed-workspace and full repository test suites pass, and strict OpenSpec validation passes.
 - Automated Evidence 9: One real Linux `osgk-plan-review` launch on this host, selected from the planner default tier with `launch-statement-yes`, no `--model` and the evidence script's test-only packet-withholding option, reports `launched` with a matching observed identity and sends no packet; the session is stopped and archived, and then repository and session-list checks show no other change.
+- Automated Evidence 10: `stage-1-review` resolves to the planner's pair at every tier; the shipped file has no `reviewer` role; an overlay that maps `stage-1-review` to another role without replacing the planner's `workflows` is malformed.
+- Automated Evidence 11: The streamlined `harness-workspaces.md` keeps every rule: a rule-by-rule old-to-new map in `evidence.md` accounts for each normative sentence, every heading anchor linked from the repository still resolves, and the repository suite passes.
 - Human Acceptance 1: The owner reads the Kit default model-roles file, the *Model roles* section and the rewritten launch rule, and confirms they express the intended roles, tiers, `launch-approval` values and approval behaviour.
 
 ## Impact

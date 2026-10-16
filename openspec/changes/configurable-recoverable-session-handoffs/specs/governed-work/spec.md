@@ -10,9 +10,9 @@ The session-handoff helper SHALL read role profiles from the managed Kit default
 ### Requirement: Each role names its workflows and three tiers
 Each role SHALL name the workflows it covers and the tiers `default`, `first-line` and `extraordinary`. A tier SHALL name one model/reasoning pair or another role; an absent non-default tier, or a role reference to one, SHALL mean the owner names the pair at escalation. A role reference SHALL resolve to that role's same tier.
 
-#### Scenario: Reviewer refers to the planner role
-- **WHEN** the reviewer role's tiers name the planner role
-- **THEN** each reviewer tier resolves to the planner's pair for the same tier, and a reference to an absent planner tier means the owner names the pair
+#### Scenario: Isolated review uses the planner role
+- **WHEN** isolated Stage 1 needs a pair from model roles and the planner covers `stage-1-review`
+- **THEN** each tier resolves to the planner's pair for that tier, and an absent planner tier means the owner names the pair
 
 ### Requirement: Work launches and unmapped workflows need an owner-named pair
 Work launches, workflows no role covers, and an unusable profile SHALL need an owner-named pair. The source session SHALL recommend one pair with a short reason, list the available options, and dispatch only the owner's choice. An earlier choice SHALL NOT be reused silently.
