@@ -113,3 +113,50 @@ routing to the improvement packet needs its own improvement-capture approval.
   - Human Acceptance 1 is pending, with the limitation disclosed.
 - **Result:** the plan is stable. Resuming Change Execute (finishing task 2.3
   from the preserved log, with no Windows action) needs owner authority.
+
+## Change Review Round 1 — Preflight
+
+- **Entry:** automatic from Change Execute; confirmed entry remains
+  `osgk-change-execute`. Delivery is `f65df2857a2b5cf8ba6606f7e68411557abe7e05`
+  on the canonical branch/worktree. Fresh runtime and Git placement checks pass;
+  Apply reports 5/5 complete. No Windows action occurred during reconciliation.
+- **Baselines:** reviewed plan `b7e17ff5`; implementation `6ad0922d`;
+  pre-delivery plan checkpoint `b34ddb634536c63a80c412c5f123209599f026db`
+  supplies the delivery comparison. There is no prior independently reviewed
+  delivery checkpoint. Plan Review Rounds 2–3 assessed proof strategy, not the
+  whole implemented result.
+- **Scope packet:** full delivery changes `.openspec-kit/bin/osgk-updater.mjs`,
+  `tests/osgk-updater.test.mjs`, and this change's proposal/design/tasks,
+  findings/evidence and six captured logs. The final Execute batch changes
+  only `tasks.md` and `evidence.md` relative to `b7e17ff5`. Direct effects are
+  committed-base recognition without a recognition checkout, injected readers
+  with filesystem defaults, and regression/evidence coverage. No accepted spec,
+  roadmap, improvement, generated workflow, release or host setting changes.
+- **Claims/dependencies:** Automated Evidence 1–2 and original Windows output
+  are reused unchanged. Automated Evidence 3 now uses the corrected targeted
+  pass criterion and complete failure accounting. The old full-Windows-pass
+  criterion is superseded, not passed. `skip_specs: true` remains the reviewed
+  classification. Human Acceptance 1 remains pending.
+- **Coverage:** `new`, because this target has no delivery-review baseline.
+  Although this session only finishes a record, all implementation must receive
+  first delivery review. Automatic new Change Review requires isolated Stage 1.
+- **Factors:** scope/effects are known; implementation complexity is a small
+  Git-object reader sharing drift logic; risks are reader parity, raw-byte
+  limits and preserved refusal ordering. Reversion is local and straightforward.
+  Direct proof includes the before/after regression and Linux/Windows logs.
+  The rejected simpler checkout-setting alternative still permits attributes
+  and filters. Uncertainty is bounded by the failed Windows suite, the unrelated
+  Linux integration prerequisite and W2; no general Windows-clean claim is made.
+- **Limits:** nine Windows leaf failures are host-dependent fixture/launch
+  failures, one leaf and its parent are W2. W2's improvement routing needs
+  separate approval before completion. No new Windows baseline run is claimed.
+- **Stage 1 gate:** the controlling plan has no isolated-reviewer choice and
+  current owner authority selects only the Execute producer. Request local or
+  external review; local requires an owner-selected supported model/reasoning
+  pair. No reviewer has been dispatched, no Stage 1 finding is admitted and
+  no acceptance request is opened.
+- **Checkpoint action:** the delivery identity is now relied on as the Review
+  baseline and is preserved. Review owns only this Preflight record and its
+  evidence reconciliation. Record the pending owner-choice gate in one linked
+  terminal record successor with the predecessor's `execute:` prefix/message;
+  do not amend delivery or publish.

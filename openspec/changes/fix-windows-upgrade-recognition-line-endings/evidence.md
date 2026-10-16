@@ -222,3 +222,18 @@ reviewed and relied on by this handoff. Preserve that identity and all earlier
 implementation/log checkpoints. Create one linked `execute:` successor for the
 two execution-owned paths, then automatically enter Change Review Preflight.
 No amendment, push or publication is authorized or attempted.
+
+## Change Review Preflight — pending reviewer choice
+
+Fresh exact-version preflight passed at delivery `f65df285`; Apply reports all
+five tasks complete. Strict validation and `git diff --check` passed for the
+execution records. No implementation/test change invalidates earlier proof.
+The full scope and first-delivery classification are recorded in `findings.md`.
+Stage 1 has not run; Human Acceptance 1 remains pending.
+
+Same-context rewrite covered the Preflight explanation and owner-facing choice:
+the rewrite distinguishes the reviewed plan from unreviewed delivery, leads
+with the required reviewer decision, and retains baseline hashes, limitations
+and the no-dispatch/no-acceptance gate. No meaning remains unresolved beyond
+the owner's reviewer selection. The terminal record successor preserves the
+substantively relied-on delivery identity; only findings/evidence are staged.
