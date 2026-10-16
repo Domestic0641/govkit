@@ -602,3 +602,38 @@ unresolved meaning. Remaining implementation tasks: none; blocked tasks: none.
   publication effect.
 - **Result:** stable. Execution of task group 6 is authorized by the owner's
   "make that change". Human Acceptance 1 is still pending.
+
+## Task group 6 — split-ownership route
+
+- **6.1** `.openspec-kit/standards/improvement-proposals.md`
+  `## Inspect relevant proposals and roadmaps`:
+  - new step 6 (lines 140–150) covers split, consolidate and one-owner
+    routes, then a strategic stop with no write;
+  - step 7 (lines 151–153) makes the unclear-overlap stop recommend a route
+    when supportable;
+  - the roadmap-fit stop (lines 158–160) recommends a selection when
+    supportable;
+  - steps 1–5 and the portfolio paragraph are unchanged. No reference
+    elsewhere used the old step number.
+- **6.2** Capture §4 (`SKILL.md` lines 140–142) names unclear or split
+  overlap and links the standard's recommended route without restating it.
+  The owner guide (`docs/improvement-proposals.md` lines 22–25) adds one
+  sentence on splits and the strategic choice. The standard remains the
+  owner.
+- **6.3 Same-context rewrite:** the three revised passages were checked for
+  plain wording and preserved meaning. There is one owner and two thin
+  links, and no meaning drift from design Decision 7.
+- **Manual Check 1, case 6** (a capture clearly overlaps a packet and a
+  roadmap item):
+  1. Capture §4 applies the standard's inspection rules.
+  2. Step 5 alone would demand two routes. Step 6 applies instead: name each
+     part and its owner, recommend split, consolidate or one owner with
+     reasons and the main alternative, and stop for the owner or Roadmap
+     Develop with no write.
+  3. Capture §7 approval is never reached.
+
+  Result: as stated in the proposal. Instruction-trace limitation: the live
+  rerun, after Change Review, is the behavioral check.
+- **Automated Evidence 1, repeated:** `openspec validate ... --strict` is
+  valid; `node --test tests/improvement-organization.test.mjs` gives 3 pass
+  and 0 fail; `git diff --check` is clean.

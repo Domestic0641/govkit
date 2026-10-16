@@ -20,7 +20,9 @@ recommendation, performs deeper or external research. It compares the idea
 with all active packets' titles and summaries, active roadmap items and
 active changes. If it overlaps a packet, the agent proposes updating that
 whole packet, not creating a competitor or appending an update. If overlap
-is unclear, it asks you before writing. It records the comparisons and reasons,
+is unclear, or the idea belongs partly to a packet and partly to a roadmap
+item or change, it recommends a route (split, consolidate or one owner) and
+asks you before writing, because that choice is strategic. It records the comparisons and reasons,
 removes private or unnecessary material, and makes a separate same-context
 quality pass. Improvement Capture does not dispatch an isolated reviewer or
 claim independent assurance. The [shared standard](../standards/improvement-proposals.md#inspect-relevant-proposals-and-roadmaps)

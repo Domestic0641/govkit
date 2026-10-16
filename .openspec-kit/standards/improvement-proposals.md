@@ -137,14 +137,27 @@ composes a plan:
    under [packet reconciliation](#reconcile-an-enhanced-or-partly-used-packet),
    never a competing packet. Report overlap with an active roadmap item or
    change for Roadmap Develop or that change instead of capturing a competitor.
-6. If overlap is unclear, stop for the owner's decision with the comparison
-   and reasoning; write nothing.
+6. If the observation clearly overlaps more than one owner (an active packet,
+   roadmap item or change) and their routes conflict, name each part and its
+   owner. Recommend one route with reasons and the main alternative:
+   - **split:** each part goes to its owner, enhancing the packet and
+     reporting the rest to Roadmap Develop or that change;
+   - **consolidate:** the observation stays whole, for example Roadmap
+     Develop folds the packet into the roadmap;
+   - **one owner:** the whole observation goes to a single owner.
+
+   The routing is a strategic decision. Stop for the owner or Roadmap
+   Develop; write nothing.
+7. If overlap is unclear, stop for the owner's decision with the comparison
+   and reasoning, recommending a route when the evidence supports one; write
+   nothing.
 
 For project-owned proposals, inspect only active roadmaps that could materially
 apply. Compare objective, audience, next usable state, boundaries,
 dependencies, and overlap. Report a credible fit and recommend Roadmap Develop.
 If several objectives credibly fit or the relationship is uncertain, stop for
-owner or Roadmap Develop selection.
+owner or Roadmap Develop selection, recommending one when the evidence
+supports it.
 
 A bounded portfolio request may name packets or one outcome criterion. Scan
 concise content first; compare fit, user value, evidence, dependencies, risk,

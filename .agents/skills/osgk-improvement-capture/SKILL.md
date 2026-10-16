@@ -137,8 +137,9 @@ retain discovered state and continue unrelated safe investigation.
   [proposal and roadmap inspection rules](../../../.openspec-kit/standards/improvement-proposals.md#inspect-relevant-proposals-and-roadmaps).
 - On overlap, propose a fully reconciling enhancement under
   [packet reconciliation](../../../.openspec-kit/standards/improvement-proposals.md#reconcile-an-enhanced-or-partly-used-packet),
-  never a competing packet. If overlap is unclear, stop for the owner with
-  the compared candidates and reasons. Record the comparison in the packet's
+  never a competing packet. If overlap is unclear or splits across owners,
+  stop for the owner with the compared candidates, reasons and the
+  standard's recommended route. Record the comparison in the packet's
   `Related proposals and roadmap fit` section after approval.
 - For a credible roadmap fit, recommend Roadmap Develop. Follow that handoff
   only when the owner already authorized the exact sequence.

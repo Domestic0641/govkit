@@ -38,9 +38,9 @@ planning if an edit would change that meaning.
 
 ## 6. Recommend a route for split-ownership overlap
 
-- [ ] 6.1 Update `## Inspect relevant proposals and roadmaps` in `.openspec-kit/standards/improvement-proposals.md` per design Decision 7 (split-ownership step with recommended route and strategic stop; step 6 and roadmap-fit stop recommend when supportable); verify single-owner overlap and the portfolio paragraph are unchanged.
-- [ ] 6.2 Update `osgk-improvement-capture` §4 and the owner guide's `## What the agent does before writing` per Decision 7; verify both link the standard without restating its routes.
-- [ ] 6.3 Apply the same-context rewrite to the revised targets, add case 6 to Manual Check 1 with exact line citations, repeat Automated Evidence 1, and record results in `evidence.md`.
+- [x] 6.1 Update `## Inspect relevant proposals and roadmaps` in `.openspec-kit/standards/improvement-proposals.md` per design Decision 7 (split-ownership step with recommended route and strategic stop; step 6 and roadmap-fit stop recommend when supportable); verify single-owner overlap and the portfolio paragraph are unchanged.
+- [x] 6.2 Update `osgk-improvement-capture` §4 and the owner guide's `## What the agent does before writing` per Decision 7; verify both link the standard without restating its routes.
+- [x] 6.3 Apply the same-context rewrite to the revised targets, add case 6 to Manual Check 1 with exact line citations, repeat Automated Evidence 1, and record results in `evidence.md`.
 
 ## Workflow follow-up
 
