@@ -127,6 +127,13 @@ The owner set this direction on 2026-10-16, during Plan Review of
   Independent review stays independent. Development includes the handoffs
   item 1 left out, such as the Change Review to Change Complete handoff. No
   general scheduler or workflow engine.
+- **One approval per decision point:** When a workflow asks the owner to
+  approve protected meaning and the next step will start a new session, it
+  asks both in one request. The request includes the launch and the proposed
+  provider, model and reasoning level from item 1's configured roles, so one
+  yes covers all of it. A separate question is needed only when the owner
+  changes the model, or the launch needs a decision the combined request
+  didn't include.
 - **Primary real-use proof:** A real change moves through its lifecycle
   transitions under `never-ask`, with the owner involved only at the decisions
   that stay theirs. Each session uses the configured model and starts from the
