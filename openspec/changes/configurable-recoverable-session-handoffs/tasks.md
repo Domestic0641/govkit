@@ -99,3 +99,17 @@ These tasks supersede the parts of Tasks 3.x and 5.x that let the helper launch 
 - [x] 7.3 Regression and records.
   - Deliverable: `./osgk-test`, strict validation, `git diff --check`, and `evidence.md` entries for Tasks 7.1–7.2.
   - Expected result: all pass (Automated Evidence 8, 12). No live launch: the change adds only a refusal and a mapping to an existing pair.
+
+## 8. Change Review correction (owner feedback, `findings.md` Feedback Item 4)
+
+These tasks supersede the parts of Task 7.2 that offer a fresh session for Plan Review from Initiate and for Change Review from Execute.
+
+- [ ] 8.1 Session routing rules.
+  - Deliverable: the *Fresh-session entries* edits in `design.md` › D5 to `harness-workspaces.md` › *Owner-approved session launch* (entry list, Plan Review after Initiate or Update, Change Review after Execute, Update). In `osgk-change-review` Preflight step 1 and *Stage 2 and corrections*: after Execute, Preflight runs in the Execute session; an in-context review and delivery-only fixes stay there; isolated Stage 1 or a planning consequence checkpoints the review records and offers a fresh planner session through the helper, which continues with the recorded provenance and coverage. In `osgk-change-execute` step 11 and the stop text: the handoff enters Change Review Preflight in this session, as now, and may continue in a planner session only under that rule. Leave same-context delivery remediation and same-context Change Update unchanged.
+  - Verification: read each edited text against the `governed-work` requirements *Fresh sessions are offered only at workflow entries that benefit*, *Change Review after Execute moves to a planner session only for isolation or planning consequences* and *Change Update stays in the confirming session*.
+- [ ] 8.2 Governed transitions are not control returns.
+  - Deliverable: the *Governed transitions are not control returns* edit in `design.md` › D5 to the automatic-handoff paragraph of `workflow-rules.md` and the matching bullet of `.openspec-kit/templates/agents-block.md`. Regenerate `AGENTS.md` and the agent-action catalog with `.openspec-kit/bin/generate-agent-action-catalog.mjs`; do not hand-edit generated copies.
+  - Verification: generated outputs match the template; read against the `governed-work` requirement *A governed session transition is not a control return*.
+- [ ] 8.3 Regression and records.
+  - Deliverable: add the Task 8.1 `harness-workspaces.md` edits to the AE11 old-to-new map as intentional changes; `./osgk-test`; `openspec validate configurable-recoverable-session-handoffs --strict`; `git diff --check`; `evidence.md` entries for Tasks 8.1–8.2, including the AE13 read-through result with each file checked.
+  - Expected result: all pass (Automated Evidence 8, 11, 13). No live launch: helper code and its tests do not change.

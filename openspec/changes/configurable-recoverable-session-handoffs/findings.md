@@ -60,3 +60,20 @@ Correction 3 — the fresh-session rule:
 ## Feedback Items 2–3 — correction review resolution
 
 Reviewed correction delivery `84fdb72a` against Plan Review rounds 7–8. Reviewer indirection is removed; planner owns `stage-1-review`; the harness rule map preserves existing safeguards and linked headings. Update is refused as a helper launch, Complete maps to worker, and the rules/skills preserve the approved same-session correction loop. Focused tests 35/35, repository suite 87/87, strict validation and diff checks pass. Stage 2: corrections resolved, no new blocking finding; Human Acceptance 1 remains pending. No acceptance, completion or publication inferred.
+
+## Feedback Item 4 — route sessions by consequence, not by phase
+
+Source: owner feedback at Human Acceptance 1, baseline `3221b7d7`. The owner set out the long-term context model: the planning context owns Initiate, Plan Review, Stage 2 dispositions and Change Update; execution gets a fresh context; isolated reviewers only when Preflight requires them. Asked why the same-turn mutation-to-review rule exists, the owner then directed: "don't stop" and "must stay in context" need to be differentiated; "moving into a new session is not stopping"; a launch that needs approval "is a governed transition", not a control return. Same-context review that is not deep or adversarial need not move to a new session; corrections that only need execution stay with the executor; route to a planning agent "only where there are planning consequences". The owner confirmed (a)+(b)+(c) below with this file inventory: "approve both decisions. go ahead."
+
+Why the same-turn rule existed: agents stopped after checkpoints and the owner had to type "continue" (archived improvement *Preserve control and progress continuity through Happy*), and the mutation owner must not choose its own review depth. It predates session launches, so "same turn" stood in for "don't stop".
+
+Disposition: protected-plan correction, routed Change Update → Plan Review in this session → Change Execute → Change Review. Human Acceptance 1 stays on hold.
+
+Correction 4:
+- **(a) Plan Review after Initiate stays in the planning session.** Remove it from the fresh-session entries. Plan Review after Initiate or Update continues in the producing session; only Stage 1 leaves, when Plan Review Preflight selects isolation.
+- **(b) Change Review after Execute starts in the Execute session.** Replaces the fresh-session offer for Change Review from Execute. Preflight stays review-owned and runs in the Execute session. When it keeps Stage 1 in context, Stage 1, Stage 2 and delivery-only fixes stay there. A fresh planner session continues the review only when Preflight selects isolated Stage 1 (the planner presides over Stage 2 and dispatches the reviewer) or when Stage 2 finds a planning consequence (the planner presides over Stage 2, then Update → Plan Review, then a fresh Execute session). The review records transfer through a durable checkpoint.
+- **(c) A governed session transition is not a control return.** The automatic-handoff rule means "continue without stopping"; continuing may move to a fresh session through the helper. Asking for a launch yes that `launch-approval` requires is part of that transition. A declined or unavailable launch returns the manual handoff.
+
+Unchanged: same-context delivery remediation and same-context Change Update; accepted `change-execution`, `change-review` and `governed-review` specs; isolation thresholds; roles, `launch-approval`, recovery, helper code and tests.
+
+Deferred by owner decision: "every change should have an isolated plan review and an isolated change review for the first time", with same-context review only for later rounds. This changes review-independence rules, not session routing; it goes to roadmap `owner-configured-models-toward-automated-lifecycle-handoffs` item 2 through Roadmap Develop.

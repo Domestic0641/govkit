@@ -326,20 +326,51 @@ classifier, not arbitrary remote validation errors or proof of a live retry.
   clarification, no rule change). Every heading
   linked from elsewhere in the repository keeps its anchor. Proof is a
   rule-by-rule old-to-new map in `evidence.md` (AE11).
-- **Fresh-session entries** (Change Review correction, proposal item 8):
+- **Fresh-session entries** (Change Review corrections, proposal item 8,
+  Feedback Items 3 and 4). Sessions follow consequences, not phases: plan
+  meaning lives in a planner session, delivery in an executor session, and a
+  session changes only when the context must change.
   *Owner-approved session launch* lists the entries that get a fresh-session
-  offer (Initiate; Plan Review from Initiate or Execute; Change Execute;
-  Change Review from Execute; Change Complete from Change Review) and states
-  that Change Update and the Plan Review after it stay in the session whose
-  Stage 2 confirmed the correction, unless the agent judges isolated-context
-  review warranted (existing isolated Stage 1 route). For plan-changing
-  feedback during Execute, a fresh planner session enters Plan Review and a
-  fresh Execute session resumes. `paseo.mjs` removes `osgk-change-update`
-  from its lifecycle entries, so the helper refuses it with
-  `lifecycle-entry-unknown` and the manual handoff. `osgk-change-review`'s
-  acceptance handoff offers the Change Complete launch through the helper;
-  `osgk-change-update`'s workspace-transfer text returns the manual handoff
-  instead of a launch.
+  offer: Change Initiate; Plan Review from Execute (plan-changing feedback);
+  Change Execute; Change Complete from Change Review. It also states:
+  - Plan Review after Initiate or Change Update continues in the producing
+    session. Only Stage 1 leaves, when Plan Review Preflight selects isolation.
+  - Change Review after Execute starts in the Execute session. Preflight stays
+    review-owned and runs there. When it keeps Stage 1 in context, Stage 1,
+    Stage 2 and delivery-only fixes stay in that session, as same-context
+    remediation does today.
+  - A fresh planner session continues the Change Review only when Preflight
+    selects isolated Stage 1 (the planner presides over Stage 2 and dispatches
+    the contained reviewer) or when Stage 2 finds a planning consequence (the
+    planner presides over Stage 2, runs Update and Plan Review, then offers a
+    fresh Execute session). The Execute session checkpoints the review records
+    durably first; the planner continues the automatic review with the
+    recorded Preflight provenance and coverage, so isolation is not lost by
+    counting the launch as human entry.
+  - Change Update and the Plan Review after it stay in the session whose Stage
+    2 confirmed the correction.
+  `paseo.mjs` removes `osgk-change-update` from its lifecycle entries, so the
+  helper refuses it with `lifecycle-entry-unknown` and the manual handoff.
+  `osgk-change-review`'s acceptance handoff offers the Change Complete launch
+  through the helper; its Preflight and Stage 2 routing carry the move to a
+  planner session; `osgk-change-update`'s workspace-transfer text returns the
+  manual handoff instead of a launch.
+- **Governed transitions are not control returns** (Feedback Item 4). The
+  automatic-handoff paragraph in `workflow-rules.md` and its one-line summary
+  in the agents-block template separate "don't stop" from "stay in this
+  session". The rule was written before sessions could be launched, so "same
+  turn" stood in for "don't stop"; its purposes (no stop at a checkpoint, and
+  the mutation owner never choosing its review depth) are kept. Continuing may
+  move to a fresh session through the helper. Asking for a launch yes that
+  `launch-approval` requires is part of the transition: ask only that, and do
+  not treat it as the end of the work. A declined or unavailable launch
+  returns the manual handoff. The template is edited and `AGENTS.md` and the
+  agent-action catalog are regenerated with
+  `.openspec-kit/bin/generate-agent-action-catalog.mjs`, never hand-edited.
+- **First-review isolation is deferred** (owner decision, Feedback Item 4).
+  Isolating the first Plan Review and first Change Review of every change
+  changes review independence, not session routing. It goes to roadmap item 2;
+  this change keeps today's Preflight thresholds.
 
 ### D6. Why the shared module is retained
 

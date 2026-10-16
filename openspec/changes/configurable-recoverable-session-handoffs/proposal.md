@@ -93,14 +93,20 @@ duplicate session, and never change what the owner approved.
    helper tests. `harness-workspaces.md` is also streamlined for reading
    without removing any rule (Change Review owner feedback).
 8. **Fresh sessions only at workflow entries that benefit** (Change Review
-   owner feedback). A fresh session is offered on entry into Change Initiate,
-   Plan Review (from Initiate or Execute), Change Execute, Change Review (from
-   Execute) and Change Complete (from Change Review, worker role). Change
-   Update never gets a fresh session: it runs in the Plan Review or Change
-   Review session whose Stage 2 confirmed the correction, and the helper
-   refuses it as a launch entry. Plan Review after Update continues in that
-   session unless the agent judges isolated-context review warranted, which
-   uses the existing isolated Stage 1 route.
+   owner feedback, Feedback Items 3 and 4). Sessions follow consequences, not
+   phases. A fresh session is offered on entry into Change Initiate, Plan
+   Review from Execute (plan-changing feedback), Change Execute and Change
+   Complete (from Change Review, worker role). Plan Review after Initiate or
+   Update continues in the producing session; only Stage 1 leaves, when
+   Preflight selects isolation. Change Review after Execute starts in the
+   Execute session: Preflight runs there, and an in-context review keeps
+   Stage 1, Stage 2 and delivery-only fixes there. A fresh planner session
+   continues the review only when Preflight selects isolated Stage 1 or Stage
+   2 finds a planning consequence. Change Update never gets a fresh session:
+   it runs in the session whose Stage 2 confirmed the correction, and the
+   helper refuses it as a launch entry. Moving to a fresh session is a
+   governed transition, not a control return; a launch yes that the setting
+   requires is part of the transition.
 
 **BREAKING (protected meaning):** the accepted requirement "OSGK never chooses
 the model or reasoning level" is replaced by owner-configured model roles.
@@ -126,7 +132,10 @@ None.
 - `governed-work`: lifecycle launches select from role profiles with
   approval-gated escalation; pre-launch validation and title cap; bounded
   correction and retry after confirmed rejection; reconciliation before retry
-  and duplicate prevention; post-launch identity check.
+  and duplicate prevention; post-launch identity check; fresh sessions
+  routed by consequence (Plan Review after Initiate and Change Review after
+  Execute start in the producing session); a session move is a governed
+  transition, not a control return.
 - `governed-review`: the local reviewer pair may come from the planner
   role in the selection precedence, and the same validation, recovery and
   duplicate prevention apply to the review launch.
@@ -256,6 +265,7 @@ since capture narrowed or changed it:
 - Automated Evidence 10: `stage-1-review` resolves to the planner's pair at every tier; the shipped file has no `reviewer` role; an overlay that maps `stage-1-review` to another role without replacing the planner's `workflows` is malformed.
 - Automated Evidence 11: The streamlined `harness-workspaces.md` keeps every rule: a rule-by-rule old-to-new map in `evidence.md` accounts for each normative sentence, every heading anchor linked from the repository still resolves, and the repository suite passes.
 - Automated Evidence 12: The helper refuses `osgk-change-update` as a lifecycle launch entry, returns the manual handoff and runs no Paseo command; `osgk-change-complete` resolves to the worker pair at every tier; the shipped file maps Change Complete to the worker.
+- Automated Evidence 13: A read-through of `harness-workspaces.md`, `workflow-rules.md`, the agents-block template and its generated copies, `osgk-change-review`, `osgk-change-execute`, `osgk-plan-review` and `osgk-change-initiate` finds no text that offers a fresh session for Plan Review from Initiate or for Change Review from Execute without isolation or a planning consequence, and none that treats a governed session transition as a control return; same-context delivery remediation and Change Update remain.
 - Human Acceptance 1: The owner reads the Kit default model-roles file, the *Model roles* section and the rewritten launch rule, and confirms they express the intended roles, tiers, `launch-approval` values and approval behaviour.
 
 ## Impact
@@ -268,6 +278,6 @@ since capture narrowed or changed it:
   not created by this change).
 - Standards and docs: `harness-workspaces.md`, `review-and-response.md`,
   `isolated-agent-profiles.md`, `.openspec-kit/docs/install-or-upgrade.md`.
-  Lifecycle skill text: `osgk-plan-review` steps 4 and 8, `osgk-change-review` step 4, `osgk-change-initiate` continuation (links only). Fresh-session correction (item 8): `osgk-change-review` acceptance handoff offers the Change Complete launch; `osgk-change-update` workspace transfer returns the manual handoff.
+  Lifecycle skill text: `osgk-plan-review` steps 4 and 8, `osgk-change-review` step 4, `osgk-change-initiate` continuation (links only). Fresh-session correction (item 8): `osgk-change-review` acceptance handoff offers the Change Complete launch; `osgk-change-update` workspace transfer returns the manual handoff. Consequence routing (item 8, Feedback Item 4): `osgk-change-review` Preflight and Stage 2 routing; the automatic-handoff paragraph of `workflow-rules.md`, `.openspec-kit/templates/agents-block.md` and the generated `AGENTS.md` managed block (installed projects receive the wording on upgrade).
 - Tests: `tests/session-handoff.test.mjs`.
 - No new dependency; the existing readable-YAML reader is reused.
