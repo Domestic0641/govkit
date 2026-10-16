@@ -128,3 +128,19 @@ only these run-owned paths, then hand its exact tree and scope to automatic
 Change Review Preflight. Preserve the reviewed-plan base; no amendment.
 Writing reconciliation: shortened the delivery summary to changed/preserved
 surfaces and proof limits; exact commands, labels and authority remain intact.
+
+## Change Review re-verification
+
+At `dd5f7923` in the review session: `openspec validate
+isolate-direct-side-work --strict` passed; generator `--check` passed;
+`node --test tests/governance-fact-catalog.test.mjs
+tests/agent-action-runtime.test.mjs tests/branch-cleanup.test.mjs` passed
+113/113; `git diff --check ec6eea79 HEAD` passed. Delta headers were compared
+against `openspec/specs/{default-branch-integration,governed-work}/spec.md`
+as described in findings.md. The rehearsal JSON was inspected: it shows the
+`change/x` tip unchanged until the ordinary merge, no `direct/*` residue,
+same-operation release with creation identity and end-of-use, and that
+operation ID `direct-rehearsal-1` and Paseo membership came from fixtures.
+Claim status: Automated Evidence 1 and 2 are supported. Manual Check 1 is
+supported within the tested local conditions; it gives no live GitHub or
+Paseo proof.

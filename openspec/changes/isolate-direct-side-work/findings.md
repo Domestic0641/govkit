@@ -58,3 +58,40 @@ model/approval under current rules. No reviewer has been launched.
 Writing reconciliation: replaced a proposed generic “review next” handoff
 with the explicit automatic provenance, frozen comparison, isolation reason,
 and receiving responsibilities. Preserved exact identities and proof limits.
+
+## Stage 1 — inspect and challenge
+
+Run in the fresh planner session the owner approved: "change review stage 1
+and stage 2 can happen in a single new session. opus 5.5 low." The owner
+directed that Stage 1 and Stage 2 share this session, so no separate
+contained reviewer was dispatched. Provenance stays automatic. This session
+has no Execute context, but Stage 1 was not run by a separately isolated
+agent; that check is recorded as waived by owner direction, not as passed.
+
+Baseline: reviewed plan `ec6eea79`, delivery `0718a859`, review record
+`dd5f7923`. The workspace and branch matched; the tree was clean.
+
+- **Plan conformity:** the diff matches design Decisions 1–4 exactly: one
+  regex family and help line, extended existing fixtures, a five-point
+  canonical route in workflow rules, and linked one-sentence consumers in
+  Operations, placement and the managed entry, with generated copies in sync.
+  No other guard, command or state changed.
+- **Minimum sufficiency:** no overbuild. Rejected alternatives (new command,
+  cherry-pick, automatic merge) are absent. The retained rehearsal is
+  justified by the two-lineage claim.
+- **Spec/archive applicability:** both MODIFIED headers match accepted
+  requirements exactly. *Cleanup selects only approved branch families*
+  keeps all three accepted scenarios and adds one. *Supporting direct and
+  documentation paths…* differs only in the planned *Direct edit from change
+  worktree* scenario. ADDED requirement is new. `skip_specs` is unset.
+- **Consumers:** `agent-action-runtime` *Non-frame direct work* stays
+  compatible because the route defines the lane as qualified default
+  placement.
+- **Tasks:** all nine are complete per CLI status.
+
+Findings: none blocking, none nonblocking.
+
+## Stage 2 and acceptance readiness
+
+No item requires disposition or correction. Delivery is stable and
+acceptance ready. Human Acceptance 1 is pending owner decision.
