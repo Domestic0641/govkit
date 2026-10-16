@@ -137,3 +137,88 @@ and separates cleanup from pending proof. Error codes, commands, immutable
 checkpoint and captured log were retained for precision. The retry record is
 an execution-owned successor to `28608d1d`; relied-upon source identities remain
 reachable and no publication is performed.
+
+## Automated Evidence 3 / Task 2.3 — completed against corrected plan
+
+The stable plan at `b7e17ff5` accepts the preserved Windows run at implementation
+commit `6ad0922dbce731c66059502a4ec5e51835310a81`. No Windows action was taken
+in this session. Earlier blocked/full-pass assessments above are historical;
+this entry evaluates the same observation against the owner-approved correction
+in `findings.md`, Plan Review Round 3. No failure is waived or called a pass.
+
+Source: [Windows focused log](evidence/windows-focused.log), UTF-16, SHA-256
+`987f6caafdc60acaf36da38665fa71df4643cffed720c706daed3b159927969a`.
+The four-file command and cleanup are recorded in the retry entry above.
+The log reports 53 tests: 41 passed, 11 failed, 1 skipped, exit 1. Both required
+cases passed:
+
+- `platform journey prepares an isolated committed upgrade without touching dirty project files`
+- `upgrade recognition survives checkout conversion and still rejects committed drift`
+
+### Every reported failure
+
+Locations below refer to the staged source at `6ad0922d`. The log's ten failed
+leaf tests plus the failed parent account for all eleven failures.
+
+| Test | Cause observed in log and source | Independence from this fix |
+| --- | --- | --- |
+| `root cleanup help and refusal use the command contract` | `branch-cleanup.test.mjs:16`: direct `spawnSync('./osgk', ...)` returns status `null`, not 0, on Windows. | Unchanged test and root launcher; failure precedes updater recognition. |
+| `production cleanup inventory retains missing release and removes exactly released manual merges` | `branch-cleanup.test.mjs:27`: missing `which` leaves stdout undefined; `.trim()` throws during fixture setup. | Unchanged fixture; no updater recognition runs. |
+| `root dispatcher supplies help and versioned refusal, not updater fallback` | `default-branch-integration.test.mjs:20`: direct `./osgk` launch returns status `null`, not 0. | Unchanged test and launcher; recognition is not reached. |
+| `real root command integrates a scoped tip without disturbing caller checkout` | `default-branch-integration.test.mjs:43`: missing `which` leaves stdout undefined; `.trim()` throws. | Unchanged fixture setup before the root integration command. |
+| `legacy incoming version mismatch stops before a blank target is created` | `osgk-updater.test.mjs:86` via `createArchive`: `spawnSync tar ENOENT`. | Unchanged archive fixture fails before admission/recognition. |
+| `acquisition freezes one immutable release and requires native release and asset verification` | `osgk-updater.test.mjs:192` via `createArchive`: `spawnSync tar ENOENT`. | Unchanged archive fixture fails before acquisition/recognition. |
+| `reviewed local candidate requires the complete tuple and never falls back` | `osgk-updater.test.mjs:211` via `createArchive`: `spawnSync tar ENOENT`. | Unchanged archive fixture fails before candidate admission/recognition. |
+| `preparation commits ignored managed entries without adopting unrelated ignored files / install` | `osgk-updater.test.mjs:413`: expected `recognized`, received `managed-drift` after the fixture's merge writes CRLF `AGENTS.md`. | W2: unchanged install path and default filesystem reader. Round 2 reproduced the behavior on Linux with command-local `core.autocrlf=true`; this change only injects the committed reader for upgrade. |
+| `preparation commits ignored managed entries without adopting unrelated ignored files` (parent) | Failed because its `install` subtest failed; `upgrade` passed. | Same W2 cause, not a separate regression. |
+| `upgrade recognition and transformation use verified default rather than topic managed bytes` | `osgk-updater.test.mjs:527`: `spawnSync which ENOENT` during shell-shim setup. | Unchanged fixture fails before updater entry is invoked. |
+| `real updater entry approves once before install and integrates with cleanup` | `osgk-updater.test.mjs:560`: `spawnSync which ENOENT` during shell-shim setup. | Unchanged fixture fails before updater entry is invoked. |
+
+Baseline inspection: `git diff b34ddb6 6ad0922d --` the branch-cleanup,
+default-branch-integration and release-bundle test files is empty. The updater
+test diff only adds the checkout-conversion regression and the two-worktree
+assertions in the platform journey; none of the failing test bodies or fixture
+helpers changed. The implementation diff preserves `prepareInstall`, the default
+filesystem reads, and the drift comparison; only upgrade supplies committed
+readers. These source comparisons support independence without claiming an
+unperformed Windows baseline run. The full suite remains failed.
+
+### Result and Human Acceptance 1 summary
+
+Automated Evidence 3 is **supported within tested conditions** under the corrected
+plan: the two targeted Windows cases pass, all other failures are accounted for,
+and the earlier cleanup returned `clean`. Automated Evidence 1 and 2 remain
+usable because implementation, tests and their assumptions have not changed
+since the recorded runs. The Linux integration prerequisite failure remains
+disclosed, not passed.
+
+Human Acceptance 1 remains pending: the evidence supports removal of the reported
+upgrade-recognition blocker, not a claim that all Windows behavior is clean.
+W2 remains: filesystem recognition after CRLF checkout can report `managed-drift`,
+including the runtime check in `.openspec-kit/lib/pi-bundled-source.mjs`. The
+separate `v2.3.0` release run must decide whether that limitation blocks release.
+Routing W2 into `improvements/features/cross-platform-line-endings` still needs
+separate improvement-capture approval before Change Complete, as Round 3 records.
+No acceptance, release rebuild, improvement mutation or publication is performed.
+
+### Execution reconciliation and checkpoint scope
+
+Same-context rewrite covered this completion entry and its acceptance summary
+for the owner/reviewer. The initial grouped failure explanation was replaced
+with one row per reported failure and explicit parent/subtest accounting.
+Commands, names, hash, counts and uncertainty were retained. The result leads
+with targeted success and separates it from the failed suite and pending human
+decision; no protected plan meaning changed.
+
+This run resumes the reviewed plan at `b7e17ff5` with task 2.3 as its only
+remaining task. Its writes are only this record and `tasks.md`; the captured log
+is unchanged. No other registered worktree contributes to this batch and no
+unrelated dirt was present. The smallest sufficient delivery is this evidence
+reconciliation, without new tests, host actions or implementation changes.
+
+Checkpoint choice: owner-invoked Execute; prior mutation owner/prefix is Update
+at `b7e17ff5` (`update: record stable plan review after 980f4d31`), substantively
+reviewed and relied on by this handoff. Preserve that identity and all earlier
+implementation/log checkpoints. Create one linked `execute:` successor for the
+two execution-owned paths, then automatically enter Change Review Preflight.
+No amendment, push or publication is authorized or attempted.
