@@ -47,3 +47,11 @@ Same-context rewrite reconciliation: tightened the resumed execution and validat
 Run: Execute in Pi session `01a146a5-aca7-735d-afb3-2113b1a375af`, change `fix-governance-command-worktree-checkout-mismatch`. Immutable reviewed-plan base/predecessor: `9be466b4cb6a4dfc0a5ee433fbd7632afe6a1913`. One `execute: diagnose governance checkout mismatch` checkpoint contains the two runtime modules, existing runtime test, template/shared workflow/Harness/roadmap skill text, generated AGENTS/catalog output, tasks and this evidence record. No accepted spec, roadmap, package declaration, lockfile, installation configuration or unrelated path changed.
 
 Effects: only a distinct checkout mismatch result and transport fix, plus instructions identifying the session-start checkout. Session binding, other identity failures and transport refusal remain. No new state or abstraction. Evidence dependencies are the existing native SDK fixture and locally installed declared Pi 0.84.4 dependency. Tests are local synthetic proof; live model, Windows and Human Acceptance claims are not made. Independent review must assess the whole first delivery; no previous implementation review exists. No remaining Execute task or known blocker.
+
+## Change Review verification (planner session, 2026-10-16)
+
+Reran at checkout `374d54e7` (delivery `ef473756` plus review-record commit), using the worktree-local dependencies installed earlier:
+
+- `node --test tests/agent-action-runtime.test.mjs`: 106 pass, 0 fail or skip. Confirms Automated Evidence 1.
+- `./osgk-test`: 88 pass, 0 fail or skip. `openspec validate --strict`: valid. `git diff --check 9be466b4 HEAD`: clean. Generator `--check`: passed. Apply status: 9/9 tasks complete. Confirms Automated Evidence 2.
+- Limitations are unchanged: this is synthetic local proof only, with no live-model or Windows-host claim. Stage 1 was context-integrated by owner waiver.

@@ -15,3 +15,18 @@
 ## Continuation
 
 Launch the qualified planner only after approval through `session-handoff.mjs`, entry `osgk-change-review`, handoff `change-review-preflight-isolated`. The receiving planner preserves this automatic provenance, new coverage and isolated selection; it qualifies its own placement and admission and dispatches the contained read-only Stage 1. This record is not a finding disposition or acceptance result.
+
+## Stage 1 (context-integrated, owner override)
+
+- Isolation waived, not passed: the owner directed "just do the review stage one and stage two in this session." Stage 1 and Stage 2 ran in the presiding planner session against the frozen delivery `ef473756` from base `9be466b4`. No `pi-reviewer` session was launched, so this review is not independent of the session that presided over it.
+- Scope: the whole first delivery. Reviewed the proposal, design, delta, tasks, stable Plan Review, full 11-path diff and evidence.
+- Conformity: `session.mjs` splits the realpath comparison out after the shape check, as Decision 1 requires, so an unvalidated `cwd` cannot inject a path. It returns the exact reason text and `checkoutMismatch: {sessionCwd, root}`. `interfaces.mjs` adds `code`, and adds `fix` only for a mismatch (Decision 2). `commandFailure` and `action.mjs` already prefer `error.fix`. The four instruction sources match Decision 3. The generated `AGENTS.md` block and catalog changed only through regeneration; generator `--check` passes. No overbuild and no added state; the delivery matches the smallest complete baseline.
+- Behavioural note: the failure `code` was previously reported as `internal-error`, because the error had no `code`. It is now `osgk-confirmation-transport-unqualified`. Task 1.2 plans this change. No consumer matches on either value, so this is necessary and intended.
+- Delta and archive applicability: one ADDED requirement whose name is absent from `openspec/specs/agent-action-runtime/spec.md`. It applies cleanly. No `skip_specs` contradiction.
+- CR-1 (nonblocking, wording): the revised AGENTS template sentence lacks a comma, so it reads "...even when work happens in a worktree and follow its returned procedure". The meaning is still recoverable. Disposition: recorded only, with no correction required for acceptance. A later wording pass may add the comma.
+
+## Stage 2
+
+- No item requires correction. CR-1 is accepted as nonblocking. No plan, roadmap or Execute route is needed. Stage 2 is stable.
+- Outcome: the 2026-10-16 failure mode now produces a diagnostic that names both checkouts and gives the re-run instruction. The binding stays strict, and agents sent into worktrees are told where governance commands run. This achieves the confirmed outcome without shifting work to the user.
+- Acceptance readiness: ready for Human Acceptance HA-1. Accept the delivered checkout-mismatch diagnosis and the instruction wording, with CR-1 left as is.
