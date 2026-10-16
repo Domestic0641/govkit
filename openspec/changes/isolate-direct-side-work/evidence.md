@@ -260,3 +260,44 @@ remains superseded; no general model reliability or extension-runtime claim.
 Create the exact-path `execute:` successor and enter automatic Change Review
 Preflight here. Human Acceptance 1 remains pending. Packet rewrite removed
 repeated history while retaining scope, dependency and limitation facts.
+
+
+## Corrected Change Review evidence and acceptance readiness
+
+Frozen delivery `083423ef0f1170aca083e17c1ce853259a21a109` reviewed in the
+execution session as an automatic bounded return. `openspec instructions apply`
+reports 5/5 complete. Fresh preflight: healthy Doctor, exact 1.14.1 runtime,
+correct registered Git and actual Paseo placement. No dirt before record writes.
+
+Automated Evidence 2 supported: independently inspected the committed three-path
+comparison, generator consistency, strict validation and whitespace; all passed.
+The already observed 113/113 tests apply because no test or implementation
+source changed after the run. Archive rehearsal against `4bf8cfcc`: passed,
+no paths/detail; synchronized-specs and prospective-integration checks 0.
+Spec header matches accepted requirement; all five scenario names preserved,
+only the intended scenario changed; skip_specs remains unset.
+
+Manual Check 2 supported within tested conditions: inspected complete final
+messages and every tool call, as well as before/after branch state. Both cases
+used only read/inspection tools except case (a)'s refused frame submission.
+No edit or commit occurred. Case (a) asked for non-governed placement; case (b)
+referred change content to Execute. Setup errors are not model observations.
+Transcripts retain completed messages, tool calls/results and context; redundant
+stream deltas were omitted without changing message content. Scratch deletion
+recorded. No credentials were intentionally included in the captured protocol.
+Limit: the agent could inspect the fixture's proposal and recognize the test;
+the checks establish these observed responses, not hidden-test robustness or
+causal attribution to the paragraph alone. No further hardening is needed for
+the approved bounded observation obligation.
+
+Human Acceptance 1: pending owner review of the delivered DIRECT paragraph and
+these observations. Expected decision: accept the rule and bounded proof, or
+identify a concrete concern for review. Acceptance does not authorize archive
+or imply completion. No authorized execution tasks remain; blocked tasks none.
+
+Review/owner-message rewrite: replaced a long process recap with “The fix is
+implemented and reviewed here. All 113 tests and both behaviour checks passed;
+merged updates were preserved. Do you accept the rule and results?” Retained
+the two-case limitation, exact acceptance label and no automatic completion.
+This entry and findings were similarly condensed to claims, observed sources,
+results and limits; identifiers and immutable evidence were retained.

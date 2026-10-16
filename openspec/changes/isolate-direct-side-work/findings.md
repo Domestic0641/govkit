@@ -123,3 +123,45 @@ successor commit (no history rewrite), then adds the rule. Human Acceptance 1
 is withdrawn until the corrected delivery is reviewed. Roadmap item 2 still
 describes the larger route; recorded here for separate roadmap reconciliation,
 no roadmap write.
+
+
+## Corrected delivery review: `083423ef`
+
+Automatic return after CR-1/CR-2 remediation; reviewed plan `2f3c2be7`,
+integrated comparison `4bf8cfcc`, original reviewed delivery `0718a859`.
+Fresh runtime/Doctor and actual-session placement passed; CLI reports all
+5/5 tasks complete. No unrelated dirt or dependency overlap.
+
+Coverage **bounded**: every difference is the explicitly approved removal of
+the earlier delivery, the exact replacement DIRECT paragraph and its generated
+copies, plus task/evidence records. Although the earlier implementation was
+larger, this correction adds no mechanism or new responsibility. All proof
+assumptions affected by removal were replaced. Rigor Verification;
+context-integrated Stage 1 under the bounded-return rule; no fresh agent.
+
+Stage 1 / Verify:
+- Completeness: 5/5 tasks; one MODIFIED requirement. All five accepted scenarios
+  remain; only *Direct edit from change worktree* changes.
+- Correctness: managed DIRECT guidance matches the reviewed prohibition and
+  allowed destinations. Both completed behaviour observations meet the frozen
+  criteria; Git states and exact tool calls confirm no edit/commit. Case (a)
+  also hit transport refusal, so this does not isolate the instruction's causal
+  effect. Both runs explicitly cite the placement rule. No general reliability
+  claim or extension-runtime success is inferred.
+- Coherence/minimum sufficiency: only template, root AGENTS and generated
+  catalog differ from integrated default outside this change. Cleanup, route,
+  Operations and placement machinery are restored. Accepted model-role work is
+  preserved. No code-pattern deviation or lasting test apparatus introduced.
+- Documentation: exact reviewed text delivered at the session-loaded entry;
+  template owns the rule and generated copies are synchronized. Producer rewrite
+  covered all material passages. Existing safeguards and governed routing remain.
+- Evidence: 113/113 regression tests passed against unchanged delivery sources;
+  reused rather than rerun without changed assumptions. Strict validation,
+  generator check, committed comparison and whitespace checks passed. Archive
+  rehearsal at `083423ef` against `4bf8cfcc` passed, both whitespace checks 0.
+
+Stage 2: CR-1 and CR-2 resolved within approved scope; PR-3 baseline correction
+is stable. No blocking finding, warning or suggested expansion. Delivery stable
+and acceptance ready. Human Acceptance 1 remains pending: owner reviews the
+instruction and the two bounded behaviour results. No archive, publication or
+roadmap reconciliation authorized by this result.
