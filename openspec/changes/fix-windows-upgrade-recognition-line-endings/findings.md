@@ -169,3 +169,78 @@ reviewer result is admitted. Actual runtime model/reasoning was unavailable.
 See `evidence.md` for command, session, profile and limits. No retry, reviewer
 follow-up, acceptance or publication occurred. External Stage 1 is required;
 review remains incomplete pending a valid external result.
+
+## Change Review Round 1 — Stage 2 after owner packet-use waiver
+
+**Admission:** the owner explicitly directed use of the already-returned packet.
+The helper malformed-result gate/external fallback prerequisite is **waived**,
+not passed. The retrieved full result and original limitations are preserved in
+`evidence.md`. No reviewer retry/follow-up or new dispatch occurred. The source
+is isolated Opus 5.5 / low session `8c33abe2-2da3-4637-b038-a96f065c355c`,
+reviewing `608526fc` against `b34ddb63`. The local configured-read-only and
+post-check limits remain; the waiver does not establish a sandbox or acceptance.
+
+### Review Finding 1 — AGENTS reader shape differences
+
+- **Claim/source:** returned Stage 1, `committedTreeReader.readAgents` at
+  `608526fc`; no blob/mode/size guard, unusual symlink/tree/submodule behavior.
+- **Assessment:** the shape difference is real and already settled in Plan
+  Review Round 1 N1 as an unsupported shape, not an unreviewed requirement.
+  The claim that non-blob errors escape as thrown `git-failed` is incorrect:
+  `recognizeCurrentState` catches `readAgents` errors and returns drift.
+  A symlink's target text differs from old filesystem following; this remains
+  the recorded unsupported-shape limitation. Existing AGENTS filesystem reads
+  had no managed-file size guard; adding one would not preserve old behavior.
+- **Disposition / response:** `defer` / `no change` for optional additional
+  assurance; reject the uncaught-error assertion. Retain N1, without adding a
+  new guard or widening this committed-base upgrade fix. No plan, requirement,
+  interface, dependency, security, rollback, operation or acceptance change.
+  No separate improvement or correction scope is created.
+- **Resolution:** direct source inspection; fail-closed drift handling and
+  the approved N1 limitation are preserved. No blocking defect remains.
+
+### Review Finding 2 — Windows evidence checkpoint
+
+- **Claim/source:** Stage 1 could not compare `6ad0922d` with `608526fc`, so
+  requested proof that implementation/tests were unchanged.
+- **Disposition / response:** `accept` / `no change`; the evidence gap is
+  resolved by `git diff --exit-code 6ad0922d 608526fc -- .openspec-kit tests`
+  returning 0 with no diff. Later review records also leave these paths
+  unchanged. No rerun or implementation correction is needed.
+- **Effects:** preserved Windows proof, scope, host permissions, accepted
+  behavior and risk limitations; no baseline Windows run is invented.
+
+### Review Finding 3 — current evidence buried below history
+
+- **Claim/source:** Stage 1 documentation review found superseded blocked
+  assessments before the current task-2.3 result.
+- **Disposition / response:** `accept` / `local correction`, confined to
+  Review-owned `evidence.md`: add the current result and next decision first,
+  explicitly identify earlier entries as chronological history, and preserve
+  captured observations and the returned packet verbatim.
+- **Resolution:** the current summary now leads with targeted upgrade success,
+  failed-suite limits, waiver, W2 and pending Human Acceptance 1. This is a
+  record-readability correction, not changed protected planning, implementation,
+  documentation architecture, proof strategy or acceptance meaning. Review owns
+  this record; no Execute/Update mutation is required.
+
+### Stability and acceptance readiness
+
+The presiding assessment finds no blocking delivery defect. The implementation
+remains the smallest complete reviewed fix: committed-object reader injection
+removes checkout conversion without changing shared drift comparison,
+transformation, host settings or release machinery. `skip_specs: true` still
+fits accepted exact-base behavior. No roadmap dependency was changed.
+All five tracked tasks are complete. Automated Evidence 1–3 are supported within
+the corrected plan's conditions; nine host-dependent Windows failures, the W2
+leaf/parent and the Linux integration prerequisite remain disclosed, not passed.
+The bounded Linux two-case recheck passes. No repeated broader proof is needed
+for these record-only changes.
+
+Stage 2 is stable and **Human Acceptance 1 is pending**: the owner must confirm
+that the reported Windows upgrade-recognition blocker is removed with W2
+disclosed, and that `v2.3.0` may be rebuilt in its separate release run.
+The safe alternative is to withhold acceptance and identify the unmet upgrade
+condition; no release, installation, completion or publication follows from
+this review. W2 improvement routing still needs separate approval before
+Change Complete. The owner packet-use waiver is not Human Acceptance.

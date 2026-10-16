@@ -1,5 +1,35 @@
 # Execution evidence
 
+## Current result — Change Review complete; Human Acceptance 1 pending
+
+All five execution tasks are complete. The reported Windows upgrade-recognition
+blocker is supported as removed within tested conditions: the checkout-conversion
+regression fails before the fix and passes after it, and both targeted Windows
+cases pass. The full Windows suite did not pass; its eleven reported failures
+are individually accounted for in “Task 2.3 — completed against corrected plan”
+below. W2 (working-tree recognition after CRLF checkout) remains outside this fix
+and may separately affect release readiness. The Linux integration prerequisite
+failure is also disclosed, not passed.
+
+Change Review admitted the retrieved Opus 5.5 / low response under the owner's
+explicit waiver of the helper's malformed-result admission check. That check
+was **waived**, not passed. Stage 2 resolved its three findings as recorded in
+`findings.md`: retain the reviewed unsupported-AGENTS-shape limitation, confirm
+unchanged implementation/tests since Windows proof, and place this current
+summary before historical assessments. No implementation correction was needed.
+
+**Next decision — Human Acceptance 1:** confirm that the reported Windows
+upgrade-recognition blocker is removed with W2 disclosed, and that `v2.3.0`
+may be rebuilt in the separate release run. Acceptance is not inferred.
+The release run still decides whether W2 blocks release. W2's improvement
+routing needs separate approval before Change Complete. No release, completion,
+publication or improvement write has occurred.
+
+Earlier blocked and fallback entries below are chronological history. Their
+full-pass criterion and external-review requirement were superseded by the
+corrected plan and the owner's packet-use waiver, respectively; the original
+observations remain unchanged.
+
 ## Task 1.1 — shared recognition readers
 
 Added the committed-tree reader and optional injected readers; filesystem defaults,
@@ -266,3 +296,131 @@ no-admission consequence, cleanup result and external next step. Required
 identifiers and uncertainty were retained. Checkpoint action: preserve the
 reviewed `608526fc` identity; create one terminal `execute:` record successor
 for this evidence and its matching findings entry, with the predecessor message.
+
+## Retrieved isolated Stage 1 response — owner-admitted
+
+The owner directed: “Just use the packet that it returned. It's perfectly fine.”
+This is an exact waiver of the helper's malformed-result rejection and external
+fallback prerequisite for this response only, not a waiver of substantive
+findings, evidence or Human Acceptance. The helper admission check remains
+**waived**, not passed; the precise parser cause was not diagnosed. Read-only
+retrieval used `paseo logs` for archived session
+`8c33abe2-2da3-4637-b038-a96f065c355c`; the reviewer was not resumed or messaged.
+The response has findings and limitations. `paseo inspect` independently reports
+model `claude-bridge/claude-opus-5-5`, thinking `low`, archived status, and the
+canonical cwd. This corrects the earlier unavailable identity observation,
+without claiming stronger provider-side execution attestation.
+
+The complete returned result is preserved verbatim below; transport prompt and
+subsequent thought output are not part of the admitted result.
+
+<<<OSGK-REVIEW-RESULT
+**Isolated Change Review, Stage 1: fix-windows-upgrade-recognition-line-endings**
+Target: `change/fix-windows-upgrade-recognition-line-endings@608526fc`. Baseline: `b34ddb63`. This review was read-only and advisory. I did not disposition, route or mutate anything.
+
+**Overall result:** The delivery does what it claims. `prepareUpgrade` now recognizes the installation from committed objects at the verified base (`osgk-updater.mjs:142-171`, `:456`). It no longer creates the `osgk-recognition-` worktree, so Git's checkout line-ending conversion no longer affects the result.
+
+The fix keeps the existing outcomes:
+- missing paths still report `missing`;
+- a parent that is not a tree, and symlink, submodule or other non-blob modes, still raise `managed-file-type-drift`;
+- the size limit still applies;
+- the `win32` executable-bit exemption is unchanged.
+
+Filesystem readers remain the default for other callers. The change matches the approved approach and stays within its boundaries: `containedGitEnv` and `cross-platform-line-endings` are untouched and no spec changes were made. The evidence includes:
+- the regression test failing on the unfixed updater and passing on the fixed one;
+- Linux fast and focused results;
+- the disclosed integration prerequisite failure;
+- a Windows log in which both targeted cases pass, with every other failure listed and attributed.
+
+I found no material defect in the code or the regression test. Material findings and limitations:
+
+**Review Finding 1: committed AGENTS.md is read less strictly than managed files**
+- Source: Stage 1.
+- Target/checkpoint: `608526fc`.
+- Affected surface: `committedTreeReader` `readAgents`, `osgk-updater.mjs:167-171`.
+- Claim: `readAgents` does not check the entry's type, mode or size.
+  - If `AGENTS.md` is committed as a symlink (mode `120000`), the reader hashes the link-target text. The old checkout-based read followed the link.
+  - If `AGENTS.md` is a tree or submodule, `cat-file blob` fails with a thrown `git-failed`. The function does not return a drift result.
+- Evidence: code inspection only. No test covers these cases.
+- Confidence: high on the behavior. Practical impact is low, because these are unusual repositories, and the refusal still fails closed.
+- Suggested remedy: either apply the same blob, mode and size guard used by `readManaged`, or record that the difference is accepted. The proposal claims that missing-file and file-type checks "keep their current outcomes and platform behavior". That claim is slightly too broad for `AGENTS.md`.
+- Permission supplied or preserved: none. This finding grants no new authority.
+
+**Review Finding 2: the Windows proof is from an earlier commit**
+- Source: Stage 1.
+- Target/checkpoint: `608526fc`. The Windows log comes from `6ad0922d`.
+- Affected surface: Automated Evidence 3; Task 2.3; `evidence/windows-focused.log`.
+- Claim: Windows proof comes from `6ad0922d`, not the delivery head. `evidence.md:192` says no code changed after the recorded runs, and Task 2.3 was amended to accept the preserved log.
+- Evidence: `tasks.md` 2.3 and `evidence.md` lines 145-192. I could not independently check the code diff between `6ad0922d` and `608526fc` with the tools available to me.
+- Limitation: if any code or test file changed after `6ad0922d`, the Windows proof does not cover the delivered head.
+- Suggested remedy: before Human Acceptance, confirm that `git diff 6ad0922d 608526fc -- .openspec-kit tests` is empty.
+- Permission supplied or preserved: none.
+
+**Review Finding 3: evidence.md mixes superseded and current assessments**
+- Source: Stage 1, documentation review.
+- Target/checkpoint: `608526fc`.
+- Affected surface: `evidence.md`, which is the record the owner reads for Human Acceptance 1.
+- Claim: earlier sections are kept but superseded. One example is lines 94-116, which say "Automated Evidence 3's full-pass obligation is not met." The current conclusion appears later, from line 145 onward, and says the amended obligation is satisfied. An owner reading from the top meets contradictory conclusions before the current one. Only line 145 marks the earlier sections as historical.
+- Evidence: `evidence.md:94-116, 145-199, 226-236`.
+- Confidence: medium. This is a readability issue, not an accuracy issue.
+- Suggested remedy: put the current conclusion first, and clearly label or collapse the superseded sections.
+- Permission supplied or preserved: none.
+
+**Limitation 1: W2 is disclosed but not fixed**
+Recognition of the working tree under CRLF checkout is not fixed. It affects the Windows `install` path and `pi-bundled-source.mjs`. The limitation is correctly disclosed and routed to the improvement packet. The decision on whether it blocks the release correctly stays with the `v2.3.0` release run.
+
+**Limitation 2: Linux integration suite has one failure**
+The Linux integration suite has one unrelated prerequisite failure. It is disclosed and not reported as passed. The focused-file fallback was used as the plan allows.
+
+**Limitation 3: review method**
+I read the diff and the source. I did not run any tests or Git commands.
+
+Human Acceptance 1 is still pending, and I made no inference about it.
+OSGK-REVIEW-RESULT>>>
+
+## Presiding verification and writing reconciliation
+
+Using change: `fix-windows-upgrade-recognition-line-endings`. Upstream Verify
+was composed through fresh Status/Apply and inspection of the proposal, design,
+tasks, accepted `toolkit-upgrade` spec, implementation, test diff and captured
+proof. The review target is `608526fc`; later checkpoints change only review
+records. No new isolation or host action occurred.
+
+| Verify dimension | Result |
+| --- | --- |
+| Completeness | CLI reports 5/5 tasks complete, no unavailable tracking files. Delta Spec Coverage is not applicable (`skip_specs: true`). |
+| Correctness | Delta Requirement Implementation Mapping and Scenario Coverage are not applicable. Accepted exact-committed-base behavior is restored; Automated Evidence 1–3 are supported within their reviewed conditions and disclosed limits. |
+| Coherence | Design decisions and existing updater patterns are followed; shared drift logic and filesystem defaults remain. No material implementation overbuild or contradiction remains. |
+
+- `git diff --exit-code 6ad0922d 608526fc -- .openspec-kit tests`: exit 0, no diff.
+  This resolves Review Finding 2 and preserves the Windows proof's code basis.
+- `git diff --exit-code 608526fc 9bc8b851 -- .openspec-kit tests`: exit 0.
+  The intervening fallback records do not change delivered behavior.
+- `node --test --test-name-pattern='platform journey|upgrade recognition survives' tests/osgk-updater.test.mjs`:
+  2 passed, 0 failed on Linux during presiding review. This is a bounded
+  delivery check, not a new Windows observation or broader-suite pass.
+- Source inspection of `recognizeCurrentState` confirms `readAgents` errors
+  are caught and added as drift reasons, resolving the inaccurate throw claim
+  in Review Finding 1. Plan Review Round 1 N1 already records unsupported
+  symlink/non-blob AGENTS shapes. No new general reader-parity claim is made.
+
+Automated Evidence 1 retains its unfixed/fixed logs; Evidence 2 retains the
+Linux fast/focused passes and unrelated integration-prerequisite failure;
+Evidence 3 retains the hash-verified Windows log, targeted passes, all failure
+causes and historical cleanup result. These are reused observations, not
+rerun claims. W2 and human acceptance remain explicitly limited. No delta
+specs exist, so delta archive-applicability is not applicable.
+
+Same-context rewrite targets were the new current-result summary, Stage 2
+dispositions, verification explanation and owner acceptance request, for the
+owner and reviewer. The rewrite moved the actionable current conclusion ahead
+of superseded history, reduced process explanation, and separated targeted
+upgrade success from Windows/release readiness. Exact finding labels, commands,
+identities, waiver and limitations were retained; the returned packet stayed
+verbatim. No ambiguity or protected-meaning change required Update.
+
+Checkpoint action: owner-authorized packet admission continues the automatic
+Review run; `9bc8b851` is the relied-on terminal record predecessor, and
+`608526fc` remains the immutable reviewed delivery. Preserve both and create
+one linked terminal record successor with the same `execute:` prefix/message,
+only `findings.md` and `evidence.md`. No amendment or publication occurs.
