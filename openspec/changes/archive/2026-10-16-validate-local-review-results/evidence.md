@@ -146,3 +146,59 @@ remains valid. Current strict validation, whitespace and 76-case structural/link
 checks passed; no repeated live observation was needed. The owner-facing result
 was rewritten to show the observed decision and its source first, followed by
 its seeded-input limit, without claiming general adherence or acceptance.
+
+## Owner acceptance and completion guard
+
+- Owner explicitly accepted the stable reviewed result and requested completion:
+  “approve and complete.” Accepted checkpoint A is
+  `af0c136a844c30201ce854ffdac4af25b873c85e`; all 10 tasks and CR-L1 are complete.
+  No separate manual HA observation was required by the reviewed plan. The
+  supplemental live observation and its limits remain part of accepted proof.
+- Completion target T: published `main` at
+  `770afb005c1fab147480eb94756023f17762d6c7`. Fresh origin fetch and effective
+  GitHub policy inspection passed: direct-eligible, merge commits compatible,
+  no required PR. Root policy is balanced. Completion authorizes one verified
+  integrated-default publication; no force, release, install or deployment.
+- Target drift since the captured base concerns the Windows updater fix,
+  improvement records and roadmap archival. None overlaps this delivery's
+  production paths or governed-review delta. Preserve all target changes;
+  there are no roadmap/improvement edits in this change's lineage.
+- OpenSpec 1.14.1 preflight and strict validation passed; CLI reports 10/10.
+  Five MODIFIED and two ADDED governed-review requirements retain the reviewed
+  scenario inventory. No skip_specs or retirement classification applies.
+- Practice archive against T passed, with raw synchronized-spec and prospective-
+  integration whitespace statuses both 0, no findings and no warnings. No
+  normalization or preserved-evidence exception is needed.
+- Link inventory: all Markdown destinations within this change are local
+  evidence/findings links and remain valid after the directory move. Incoming
+  references/executable-dependency search in Kit, skills, docs, roadmaps,
+  improvements, scripts and tests found none. No link rewrite is needed.
+- Standalone origin: roadmap Status reconciliation is a no-op. Current target
+  strategy introduces no material follow-up for this accepted standalone result.
+- Paseo workspace `wks_9ed4eed72199754c`, its current branch and backing worktree
+  are retained by default. Other occupied worktrees/recovery containers are
+  unrelated and untouched. No branch/workspace release or deletion is requested.
+- Completion writes only the archive move, governed-review synchronization and
+  this evidence. Preserve reviewed A, then create C with a `complete:` checkpoint.
+  Integration must recheck T/policy and verify M's parents T then C and exact
+  prospective tree before the one publication. No post-merge evidence successor
+  or second publication is planned.
+- Rewrite reconciliation: for the owner and future maintainer, grouped authority,
+  current-target safety, archive/link proof and retention before effects. Retain
+  exact checkpoints and limits; acceptance is owner direction, not test output.
+
+## Archive result
+
+- The single OpenSpec archive transaction succeeded without warnings at
+  `openspec/changes/archive/2026-10-16-validate-local-review-results`.
+  `governed-review` synchronized two ADDED and five MODIFIED requirements;
+  no removals or renames. All seven resulting blocks match the reviewed delta.
+- Active change path is absent; archived artifacts and local links are present.
+  No accepted purpose or unrelated requirement was rewritten by this workflow.
+- Post-archive strict specs validation passed; structural/link suite passed
+  76/76; `git diff --check` passed. Evidence captures remain unchanged.
+- Immediately before preparing integration, origin/main still equals qualified
+  T and policy remains direct-eligible. Completion checkpoint C contains only
+  archive, synchronization and completion evidence, descending from accepted A.
+  The final M/default and cleanup outcome will be reported from verified refs;
+  no post-publication evidence mutation is authorized.
