@@ -40,6 +40,13 @@ not parse prose. Use the realpath values. The shape check must pass first, so
 an untrusted envelope cannot inject an arbitrary path through `cwd` before
 validation. Other failures keep their existing reasons.
 
+`native.reason` also feeds `recording.reason` in `action.mjs` (rendered as
+"History recorded: false. <reason>") and the facts collector in `facts.mjs`.
+The mismatch reason will therefore appear on any governance output produced
+from a mismatched checkout, not only on the transport refusal. This is
+intended: it is the same diagnosis at every place the session's binding is
+checked.
+
 ### 2. Carry the reason on the transport refusal
 
 In `beginConfirmationAttempt`, when `native.verified` is false, throw the same
@@ -52,8 +59,7 @@ the same, so existing callers and wrapper classification are unaffected.
 
 One short rule, linked rather than repeated:
 
-- `.openspec-kit/templates/agents-block.md` line 6 and the identical root
-  `AGENTS.md` managed line: replace "run repository-root `./osgk
+- `.openspec-kit/templates/agents-block.md` line 6: replace "run repository-root `./osgk
   governance.confirm-frame`" with wording that says to run it from the root of
   the checkout where the session started, even when work happens in a
   worktree. Keep the rest of the sentence.
@@ -66,15 +72,19 @@ One short rule, linked rather than repeated:
   session operates there by command working directory."): append the same
   exception clause.
 
-If the updater or catalog generator derives files from the template, run it
-rather than hand-editing derived output.
+The root `AGENTS.md` managed block is a generated copy of the template, and the
+catalog pages may include rule text from the standards. Do not hand-edit
+either. After all documentation edits, run
+`node .openspec-kit/bin/generate-agent-action-catalog.mjs` once and commit its
+output.
 
 ### 4. Smallest complete proof
 
 Extend the existing `nativeContext` assertion at
 `tests/agent-action-runtime.test.mjs:299` (`cwd:'/another'`): assert the
 mismatch reason and `checkoutMismatch` fields, and that a malformed envelope
-keeps its old reason. Add one `beginConfirmationAttempt` case with a private
+keeps its old reason. Assert once that a rendered result from a mismatched
+checkout shows the mismatch reason after "History recorded: false.". Add one `beginConfirmationAttempt` case with a private
 temporary transport directory and a mismatched `cwd`, asserting the code, the
 `fix` and that no attempt directory was written. No new fixture or test group;
 the `docs/testing.md` row for this group is unchanged because its purpose,
@@ -84,7 +94,8 @@ setup and trigger already cover native verifier causes.
 
 | Target | Change | Task |
 | --- | --- | --- |
-| `.openspec-kit/templates/agents-block.md` and root `AGENTS.md` managed block | Decision 3 wording | 2.1 |
+| `.openspec-kit/templates/agents-block.md` | Decision 3 wording | 2.1 |
+| Root `AGENTS.md` managed block and `.openspec-kit/docs/generated/**` | Regenerated only, never hand-edited | 2.4 |
 | `.openspec-kit/standards/workflow-rules.md` | One sentence, Decision 3 | 2.2 |
 | `.agents/skills/osgk-roadmap-develop/SKILL.md`, `.openspec-kit/standards/harness-workspaces.md` | Exception clause, Decision 3 | 2.3 |
 | `docs/testing.md` | Unchanged | none |
@@ -95,8 +106,8 @@ setup and trigger already cover native verifier causes.
   what the native wrapper retains after cleanup. These paths are the calling
   agent's own checkouts, returned to that agent, and are needed for the fix.
   Plan Review should confirm this reading.
-- **Template drift.** Updater tests compare the managed block with the
-  template; editing both identically keeps them in step.
+- **Template drift.** The generator's `--check` fails if the root block or
+  catalog pages are out of step; 3.1 runs it.
 
 ## Migration Plan
 

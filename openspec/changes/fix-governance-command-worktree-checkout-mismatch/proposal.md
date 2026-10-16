@@ -54,8 +54,8 @@ None.
 - Code: `.openspec-kit/lib/agent-action-runtime/session.mjs`,
   `.openspec-kit/lib/agent-action-runtime/interfaces.mjs`.
 - Tests: `tests/agent-action-runtime.test.mjs`.
-- Documentation: `.openspec-kit/templates/agents-block.md`, root `AGENTS.md`
-  managed block, `.openspec-kit/standards/workflow-rules.md`,
+- Documentation: `.openspec-kit/templates/agents-block.md` (root `AGENTS.md`
+  managed block and generated catalog pages are regenerated), `.openspec-kit/standards/workflow-rules.md`,
   `.agents/skills/osgk-roadmap-develop/SKILL.md`,
   `.openspec-kit/standards/harness-workspaces.md`.
 - No Windows host, remote, install or Paseo configuration action.
