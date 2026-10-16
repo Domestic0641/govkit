@@ -267,7 +267,7 @@ revision below ("I approve."):
 ## Sequence and simpler alternative
 
 Order: 1 → 2a → 2b → 2c → 4a → 3c → 3d → 4b → 4c → 4d → 4e → 4f. 3a and 3b
-may run whenever there is capacity.
+may run whenever there is capacity, but 3a must be accepted before 3d.
 
 - Provenance comes first, so nothing is built on `paseo run` and then moved.
 - 4a comes early because it works under the current settings and gives real

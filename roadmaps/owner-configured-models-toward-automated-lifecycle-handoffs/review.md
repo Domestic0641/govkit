@@ -36,3 +36,26 @@ Known link effects outside the authoring paths, carried to Review:
 - the moved review's two relative links (`review-history/2026-10-16-one-approval-revision-review.md` and `../../openspec/changes/archive/2026-10-16-configurable-recoverable-session-handoffs/`) no longer resolve from `review-history/`;
 - the intact `improvement.md` links its sibling `../windows-paseo-workspaces-and-session-handoffs/improvement.md`, which doesn't resolve from the archive;
 - the archived [preserve-accepted-findings disposition](../../improvements/archive/2026-10-16-preserve-accepted-findings-across-review-returns/disposition.md) points to the former item 2 heading anchor, which no longer exists.
+
+## Review
+
+### Preflight
+
+Entry is automatic from Authoring checkpoint `c493d704`. Coverage is effectively new: the item structure, order and principles were rebuilt, while item 1, the objective and the audience are unchanged. Rigor is Focused: the strategy was developed with the owner in this session, it starts no change, and every item still passes its own Plan Review. Stage 1 stays context-integrated; isolated review was considered and not selected, because the main risks are internal consistency and links, which direct inspection covers. The owner can still ask for a fresh-session review.
+
+### Stage 1 — inspect and challenge
+
+- **Objective and audience:** unchanged. Each item has an outcome, dependencies, boundaries, real-use proof and a next usable state.
+- **Confirmed meaning:** principles, profiles, `launch-approval` settings, the authority boundary, items 2–4 with their parts, order, simpler alternative, Later direction and Not included match the confirmed preview.
+- **Sequence:** the order matches the dependencies, except one inconsistency. The sequence allowed 3a "whenever there is capacity", while item 3 says 3d needs 3a.
+- **Boundaries:** no setting covers authority; independent review stays independent; no worker chooses its own model; `cli-agent-actions` is linked, not edited; its post-review-routing and effect exclusions are disclosed as 4a planning work.
+- **Adoption:** the packet moved intact (matching hashes), the disposition names date, authority, result and destination, the roadmap links the archived packet, and the active source is gone.
+- **History:** the moved review is byte-identical to published `review.md` at `19242653` (SHA-256 `7e77b677…`).
+- **Links:** all links written in this revision resolve. The four link effects listed under Authoring result remain, in files outside the authoring paths.
+
+### Stage 2 — assess, decide, and route
+
+1. **3a before 3d (corrected).** Routed to Authoring as a wording correction inside `roadmap.md`. The sequence now says 3a must be accepted before 3d. This states the existing dependency and changes no strategy. Bounded recheck: the dependency, order and "Why third" text now agree.
+2. **Links outside the authoring paths (owner decision).** Repairing them would edit the moved review, the intact packet or another archived disposition, which this approval doesn't cover. Recommended: repair the moved review's two relative links, as the owner approved for the previous move, and update the preserve-accepted-findings disposition to point to item 3. Leave the archived `improvement.md` intact; its sibling link records where the packet lived. None of these affects strategy.
+
+Result: strategy stable. One owner decision remains for the out-of-scope link repairs. Publication and remote branch deletion are not authorized.
