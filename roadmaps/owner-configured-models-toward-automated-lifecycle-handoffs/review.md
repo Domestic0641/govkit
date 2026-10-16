@@ -1,44 +1,38 @@
-# Owner-configured models roadmap: item 1 completion reconciliation
+# Owner-configured models roadmap: context, provenance and transitions revision
 
-Previous review: [one-approval revision review](review-history/2026-10-16-one-approval-revision-review.md), preserved from `review.md` after its stable result at `a1a8d5dfc435f677d7a10fed143147d0743d6b98`. Its text is unchanged except for the owner-approved relative-link repair required by the move.
+Previous review: [item 1 completion reconciliation](review-history/2026-10-16-item-1-completion-reconciliation-review.md), preserved from `review.md` after its stable result, published at `19242653b00ca08b489a3f0915a317245b1c5a9c`. Its text is unchanged by the move.
 
 ## Authority and authoring scope
 
-Change Complete archived accepted change [`configurable-recoverable-session-handoffs`](../../openspec/changes/archive/2026-10-16-configurable-recoverable-session-handoffs/) and published merge `268e46469a1e4146def5dbd6d057445e2280ecad`. Under the completion reconciliation rule, this supplied material roadmap input because item 1 still said the change was in Plan Review and later items depend on its acceptance.
+In a Roadmap Develop session on 2026-10-16, the owner reviewed the planning session of item 1 and the related improvement proposals, and gave direction across several messages. The owner then confirmed the protected-meaning preview ("I approve."). The confirmed meaning:
 
-The owner approved the proposed narrow reconciliation: mark item 1 Done with its archive link, state that item 1 is accepted so item 2 is now the next candidate, and remove item 3's stale example claiming the Change Review-to-Change Complete handoff remained undelivered. The owner also approved merging current published `main`, this collection-only write set, review, conditional publication if stable, cleanup assessment, and the exact move of the previous `review.md` into review history.
+- **Principles:** context comes from the repository, with session context shared only for material not yet written down, and approved protected meaning → Change Initiate as today's only reference to a source session. Agent profiles are planner, deep planner, architect and worker, with a supervisor and an orchestrator later. Plans name their planning and review agents, with no separate complexity mode. `always-ask`, `ask-on-escalation` and `never-ask` cover session routing, launching and escalation only; every authority requirement stays with the owner.
+- **Items:** 1 unchanged and Done. 2 is session provenance, split into 2a feasibility proof, 2b Pi-native creation and 2c Paseo display with automatic archiving of handed-on sessions; it adopts `session-provenance-graph` whole. 3 is agent profiles, review independence and escalation, split into 3a–3d, each its own change. 4 is one shared transition action with route definitions rolled out 4a–4f, keeping one approval per decision point.
+- **Order:** 1 → 2a → 2b → 2c → 4a → 3c → 3d → 4b … 4f; 3a and 3b whenever there is capacity. The simpler alternative (escalation before provenance) was shown and rejected because it would be reworked when session creation moves to Pi.
+- **Later direction:** orchestrator, structured protected-meaning action, explorer role, supervisor with a cheaper worker, display-only boards.
+- **Unchanged:** objective and audience, item 1, independent review, no worker choosing its own model, no general scheduler, Windows deferred, `cli-agent-actions` separate and not edited.
+
+Authorized sequence: workspace qualification, authoring, checkpoint, automatic Review. Publication to `main` and deletion of the merged remote branch `origin/roadmap/owner-configured-models-toward-automated-lifecycle-handoffs` are not authorized. No change initiation, implementation or Windows action is authorized.
+
+Base: the isolated roadmap branch was fast-forwarded to published `main@19242653b00ca08b489a3f0915a317245b1c5a9c` before authoring.
 
 Frozen authoring paths:
 
 - `roadmaps/owner-configured-models-toward-automated-lifecycle-handoffs/roadmap.md`
 - `roadmaps/owner-configured-models-toward-automated-lifecycle-handoffs/review.md`
-- `roadmaps/owner-configured-models-toward-automated-lifecycle-handoffs/review-history/2026-10-16-one-approval-revision-review.md`
-
-Excluded: initiating item 2, changing sequence or objective, adopting or disposing an improvement, editing the archived change, archiving the roadmap, or changing unrelated strategy.
+- `roadmaps/owner-configured-models-toward-automated-lifecycle-handoffs/review-history/2026-10-16-item-1-completion-reconciliation-review.md` (moved unchanged)
+- `improvements/archive/2026-10-16-session-provenance-graph/improvement.md` and `evidence.md` (moved intact from `improvements/features/session-provenance-graph/`)
+- `improvements/archive/2026-10-16-session-provenance-graph/disposition.md` (new)
+- removal of the empty `improvements/features/session-provenance-graph/`
 
 ## Authoring result
 
-Published `main@268e46469a1e4146def5dbd6d057445e2280ecad` was merged into the isolated roadmap branch at `ba4f509631b98c407804f8ad0a32b1f539226f14` before authoring. The strategy change is limited to the three approved corrections. Item 2 remains Proposed and nothing starts automatically. Objective, audience, 1 → 2 → 3 sequence, escalation design, proof, Windows deferral, and owner-decision boundaries remain unchanged.
+`roadmap.md` now carries the revised source direction, a Principles section, the four items with their parts, the new order and simpler alternative, Later direction, and an updated Not included and completion section. Item 1's text is unchanged except its note that `never-ask` was deferred now points to item 3. The packet bytes match before and after the move (SHA-256 `ec1800df…` for `improvement.md`, `75611f78…` for `evidence.md`), the slug has no collision in `improvements/bugs/`, and the active source no longer exists.
 
-A status-only edit was considered and rejected because it would leave the item 2 dependency wording and item 3 boundary example inaccurate after accepted delivery.
+Writing pass: the new and revised `roadmap.md` sections, this record and the new `disposition.md` were rewritten in the authoring conversation for the owner and the agents that plan each item. Two Source direction and Principles sentences were simplified ("deliberately decides", "Each profile's model is a setting"). The owner's quoted wording, `launch-approval` values, item identifiers and links were kept exactly because they are required tokens. The remaining text was compared and kept because no clearer faithful wording was found. No strategy changed.
 
-## Review
+Known link effects outside the authoring paths, carried to Review:
 
-### Preflight
-
-Entry is automatic from Authoring checkpoint `1f2afcb79a3a9204af4ab61226a887cdf1e65ba9`. Coverage is bounded to the three approved roadmap corrections, the current review record, and preservation of the prior review. Rigor is Verification and Stage 1 remains context-integrated. The accepted archive and published completion merge provide direct evidence; no uncertain strategic premise or new item warrants isolated review.
-
-### Stage 1
-
-- Item 1's Done status points to the accepted archived change, whose active path is absent. The roadmap remains the only owner of the item mapping; the archived change remains standalone in its own records.
-- Removing the stale Change Review-to-Change Complete example is accurate because item 1 delivered that route. The replacement keeps item 3's remaining automated-handoff outcome, owner-decision boundaries, independent review, and no-scheduler limit.
-- Item 2 remains Proposed. Its dependency on accepted item 1 is now satisfied, but no initiation, activation, reordering, or implementation is implied. Item 3 still depends on both earlier items.
-- Objective, audience, 1 → 2 → 3 sequence, escalation design, real-use proof, Windows deferral, and completion criterion are unchanged.
-- The previous review was moved into review history. Comparison with the pre-authoring bytes shows only the separately approved relative-link repair; all collection links resolve.
-- The Authoring diff contains only this collection's three approved paths beyond the published-base merge. No improvement packet, archived change, unrelated roadmap, or implementation path changed.
-
-The roadmap and review wording were rewritten around the owner's decision: completed item, resulting dependency, and unchanged boundaries. The candidate removed stale phase detail while retaining exact archive identity, sequence, permissions, and non-goals. No protected ambiguity was introduced.
-
-### Stage 2
-
-No correction finding. The reconciliation is stable. Conditional publication may proceed under the approved sequence after fresh default, policy, overlap, and exact-path checks. Publication does not initiate item 2 or authorize any implementation.
+- the moved review's two relative links (`review-history/2026-10-16-one-approval-revision-review.md` and `../../openspec/changes/archive/2026-10-16-configurable-recoverable-session-handoffs/`) no longer resolve from `review-history/`;
+- the intact `improvement.md` links its sibling `../windows-paseo-workspaces-and-session-handoffs/improvement.md`, which doesn't resolve from the archive;
+- the archived [preserve-accepted-findings disposition](../../improvements/archive/2026-10-16-preserve-accepted-findings-across-review-returns/disposition.md) points to the former item 2 heading anchor, which no longer exists.
