@@ -11,3 +11,24 @@
 - **Rigor:** Deep challenge. The plan replaces an accepted protected rule ("OSGK never chooses the model"), changes reviewer-selection precedence, and adds retry behaviour to a helper whose accepted rule forbade retries.
 - **Stage 1 mode:** isolated (automatic, new, Deep). No controlling plan reviewer choice, no Direction, and no reviewer profile exists yet, so the local-or-external question goes to the owner.
 - **Known limitation:** the archived improvement packet's link to the sibling Windows proposal no longer resolves, because the packet moved intact.
+
+## Round 1 — Stage 1 (isolated)
+
+- **Reviewer selection:** owner, current Direction ("Opus 5.5 medium"), local.
+- **Record:** `paseo-session: contained (pi-reviewer)`; session c020a7d4; requested and observed `pi-reviewer` / `claude-bridge/claude-opus-5-5` / `medium`; cleanup true; repository post-check completed (cannot detect pushes or external writes).
+- **Result:** [evidence/plan-review-r1-stage1.md](evidence/plan-review-r1-stage1.md), eight findings with Limitations.
+
+## Round 1 — Stage 2 assessment
+
+| Finding | Disposition | Correction |
+| --- | --- | --- |
+| F1 AE9/Task 4.4 cannot pass | Accepted | Prove AE9 with a mapped lifecycle entry (`osgk-plan-review`) launched without `--model`, then stop and archive the session immediately after the `launched` result; align AE9, Task 4.4 and the permissions section |
+| F2 unreconciled owners | Accepted | Add MODIFIED deltas for "Review and launch start from one derived command", "Paseo launches are Linux-local only…", "Launch approval comes from a named owner source" and "The recorded approval is owner direction for one handoff only" (selection role/tier/source in the packet header); add `isolated-agent-profiles.md` sole-authority/no-second-ladder text and the work-transition block to D5 and the Documentation Plan; Task 5.1 keeps asking for work launches |
+| F3 reviewer profile answers local-or-external | Owner decision | Recommended: profile supplies the local pair only; the local-or-external question remains, with the profile pair as the recommendation. Alternative: profile answers local without asking (current plan), disclosed as protected-meaning change |
+| F4 Kit default affects every consumer | Owner decision | Recommended: keep the owner-chosen Kit default and disclose the consumer effect and maintenance route in BREAKING, the removed-requirement reason and the upgrade note |
+| F5 unclassified retry can duplicate | Accepted (narrows within confirmed meaning) | No retry after an uncertain start with no match: stop `ambiguous` and report the marker. Retries only after confirmed rejection |
+| F6 unverified CLI facts | Accepted | Task 1.2 also records the actual title limit, `ls` name = `--title`, and whether `--provider <p>/<m>` exists, using a valid-workspace-free method; each correction class ships only if its failure is observed; cap = min(200, observed limit) |
+| F7 undefined triggers | Owner decision (narrows confirmed triggers) | Recommended: owner request; review returns counted from this change's `plan-review.md`/`change-review.md` rounds that returned the change; "high-risk or cross-cutting" read as the review's recorded Deep or Adversarial rigor |
+| F8 no canonical owner / name collision | Accepted | One canonical "Model roles" section in `harness-workspaces.md`; other surfaces link to it; files renamed `.openspec-kit/config/model-roles.yaml` and `.osgk/model-roles.yaml` |
+
+Corrections route Change Update → Plan Review after the owner decides F3, F4 and F7.
