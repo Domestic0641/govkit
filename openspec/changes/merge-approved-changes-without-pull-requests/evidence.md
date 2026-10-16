@@ -811,3 +811,45 @@ HTML with its generator. Change Review then requalifies acceptance on the new
 checkpoint A, and Change Complete restarts. Human Acceptance 1 covers 6d2f53bf
 delivery. Review decides whether the merge changes accepted behaviour enough to
 need it again.
+
+## Changed-base reconciliation — Execute delivery
+
+Owner authorized the transferred changed-base reconciliation, then review and
+completion. Preserved handoff checkpoint 0659b6c7. Verified canonical Git and
+actual Paseo session placement; OpenSpec 1.14.1 preflight passed. Remote read
+confirmed main T = 2016f042b49f87d9ee7638f848ecf7333f5c2413. The two commits
+after the prior rehearsal target 64f840cf add only improvement packets.
+
+Merged T without rebasing at 1ceaa936fd725722c1565c09c2dda9878861339b. The only
+Git conflict was generated governance-actions.html; running its canonical
+generator resolved it. Generated output equals T and generator --check passes.
+The Completion/Operations/Harness merges preserve both direct-only integration
+and newly accepted rehearsal/whitespace/session-launch safeguards. No delivery
+command implementation, delta, task, or roadmap strategy was revised. Default
+history imports remain attributable to T, not new topic scope.
+
+Automated Evidence 4 affected proof: strict change validation and both cached
+and working diff checks passed. Focused archive-rehearsal/Pi-extension tests
+passed 34/34. The combined invocation could not load agent-action-runtime tests
+because this worktree lacks node_modules; with a temporary symlink to the
+existing primary dependency directory, its 106 tests passed. Removed the link
+afterward; no dependency install or host action occurred.
+
+Practice archive against T passed at 1ceaa936: synchronized-spec and full
+prospective-integration whitespace checks both returned 0, no findings, no
+normalization or preserved-evidence exception. The previous spec conflicts are
+resolved by importing their accepted main counterparts before applying deltas.
+The helper left real specs/change/index/refs unchanged. This is rehearsal only,
+not real archive or publication.
+
+Scope packet for automatic Change Review: predecessor 0659b6c7, delivery
+1ceaa936 plus this evidence successor; imported T history and regenerated HTML,
+with this execution record. Automated Evidence 1–3 command behavior and Linux
+limitations are unchanged; Evidence 4 affected main-runtime/rehearsal proof is
+refreshed. All 30 CLI tasks remain complete. Review must assess compatibility
+and prior Human Acceptance 1, not infer a new owner acceptance.
+
+Writing reconciliation: this execution record was shortened to distinguish the
+merge, dependency-load failure, corrected test invocation and rehearsal from
+real completion. Exact identities, counts, limits and review responsibility
+are retained. Generated HTML is source-derived and was not prose-edited.
