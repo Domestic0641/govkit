@@ -7,7 +7,7 @@ overlapping packets get created, and an enhancement can just append to an old
 packet that no longer matches the repository. Packets that a roadmap or change
 has used stay active unless the owner makes a separate adoption decision, so
 the active portfolio stops reflecting real candidates. Roadmap item 3 of
-[direct integration and clean branches](../../../roadmaps/direct-integration-and-clean-branches/roadmap.md#3-improvement-lifecycle-and-deduplication)
+[direct integration and clean branches](../../../../roadmaps/direct-integration-and-clean-branches/roadmap.md#3-improvement-lifecycle-and-deduplication)
 asks for this change, now that item 1 has delivered direct integration and
 required cleanup.
 
@@ -87,7 +87,7 @@ None.
 
 ## Origin and planning authority
 
-Origin: [roadmap item 3](../../../roadmaps/direct-integration-and-clean-branches/roadmap.md#3-improvement-lifecycle-and-deduplication),
+Origin: [roadmap item 3](../../../../roadmaps/direct-integration-and-clean-branches/roadmap.md#3-improvement-lifecycle-and-deduplication),
 read on `main` at `4aa43e9e` and again at the planning base `ad73c748` (the
 intervening commits only added other improvement packets). Item status is
 informational. Its only dependency, item 1
@@ -96,7 +96,7 @@ The roadmap says this change's initiation adopts the packet. The owner chose
 to deliver item 3 before item 2; the roadmap allows either order.
 
 Source packet, adopted and archived by this initiation:
-[govern-improvement-lifecycle-and-deduplication](../../../improvements/archive/2026-10-16-govern-improvement-lifecycle-and-deduplication/improvement.md).
+[govern-improvement-lifecycle-and-deduplication](../../../../improvements/archive/2026-10-16-govern-improvement-lifecycle-and-deduplication/improvement.md).
 Its recommendations 3 (one isolated operation for every improvement write) and
 4 (delete after merge) were delivered by item 1. This change delivers 1 and 2,
 so the packet is fully used. Its "open intake PR" comparison source no longer

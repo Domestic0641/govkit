@@ -3,7 +3,7 @@
 ## Context
 
 See [proposal.md](proposal.md#why) for motivation. Today the shared
-[improvement standard](../../../.openspec-kit/standards/improvement-proposals.md)
+[improvement standard](../../../../.openspec-kit/standards/improvement-proposals.md)
 tells planning to inspect only "linked or clearly relevant" packets, tells
 Capture to *recommend* an enhancement for an overlapping packet, and archives a
 packet only on a separate owner adoption decision. An enhancement is a new
@@ -189,7 +189,7 @@ See `specs/`. Reconciled against accepted owners:
 
 Consumers state when the rule applies, where the record goes, and their
 stops; they link to the standard and do not repeat its steps. Apply the
-[documentation requirements](../../../.openspec-kit/standards/documentation.md#documentation-requirements)
+[documentation requirements](../../../../.openspec-kit/standards/documentation.md#documentation-requirements)
 and the same-context rewrite to each revised target. No root README or
 `docs/` change is needed: no command or entry point changes.
 

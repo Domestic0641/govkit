@@ -690,3 +690,29 @@ these limits and accepted them:
 - outcomes 1–3 and 5 rest on instruction traces;
 - outcomes 4 and 6 also have live runs;
 - real-use observation stays a post-completion follow-up.
+
+## Change Complete
+
+- **Guards:**
+  - 18/18 tasks complete; Automated Evidence 1 and Human Acceptance 1 are
+    terminal (accepted, "approve and complete."); strict validation passes.
+  - Accepted checkpoint A = `1a1fe8ad`; target T = `origin/main` `19242653`.
+  - Used-packet drift check: the archived source packet
+    `govern-improvement-lifecycle-and-deduplication` is unchanged on T since
+    the planning base `ad73c748`.
+  - Files changed on both sides (`osgk-change-initiate/SKILL.md`,
+    `harness-workspaces.md`) were edited in separate sections; `git
+    merge-tree` against T is clean. No change-owned drift.
+- **Roadmap:** `direct-integration-and-clean-branches` item 3 Status set to
+  Done, with a link to this archive, written onto T's file bytes. That is
+  the only roadmap edit.
+- **Practice archive** with `--roadmap-file`: `passed` against T.
+- **Archive:** `openspec archive` succeeded: 2 requirements added, 13
+  modified, 0 removed, 0 renamed.
+- **Links:** 5 outbound links in this archive were rewritten for the new
+  depth. The source packet's `disposition.md` link was repointed to the
+  archive. Every relative link resolves.
+- **Strategy reconciliation:** the Done edit is the only effect, and nothing
+  material changed. The roadmap's remaining items are unaffected, so no
+  Roadmap Develop follow-up is needed.
+- **Paseo workspace** `wks_fff034fe359bea82` is retained.
