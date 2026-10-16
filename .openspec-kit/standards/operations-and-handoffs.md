@@ -326,10 +326,13 @@ uses only shared cleanup. Commands enforce Git mechanics, not owner authority.
    ```
 
    The command fetches and compares T before worktree/merge creation, verifies
-   source/history scope, builds a detached no-ff merge, checks exact T/H parents
+   source/history scope excluding only proven default imports, builds a detached
+   no-ff merge, checks exact T/H parents
    and actual tree scope, rechecks source/default/policy, and uses one non-force
    push with a command-local advertised-old-tip verifier. It does not switch,
-   stash, reset or advance the caller checkout. A moved default returns to the
+   stash, reset or advance the caller checkout. Neutral cleanup also protects
+   the original caller and primary paths, even if a release names them. A moved
+   default returns to the
    caller for semantic/authority requalification, never silent adoption.
 4. Read `result` (`osgk-integrate/v1`) and preserve its bound tips, changed paths,
    publication and recovery state. `integrated` means independently verified
@@ -355,21 +358,40 @@ affected operation; command arguments and policy facts grant no permission.
    release and deletion into the existing upcoming workflow approval; unrelated
    retained residue does not block new work. Standalone effect mode needs its
    own exact release/deletion approval.
-2. Bind the transient assessment to repository/common directory, a current
-   operation ID and each exact candidate: branch, canonical worktree path or
+2. Bind the transient assessment to canonical primary repository/common
+   directory, a current operation ID and each exact candidate: branch, canonical worktree path or
    null, expected local/remote tips, source kind and release provenance. Historical
    entries require the owning user's current release of all use, dependency and
    recovery need. Same-operation entries additionally identify creation and
    end-of-use after all child work ends. These are workflow assertions, not
-   authentication or a persistent registry. Transport uses:
+   authentication or a persistent registry. Repository is the registered primary
+   checkout identity, not the inventory/invoking/neutral worktree; commonDirectory
+   is its canonical Git common directory. The unchanged assessment can therefore
+   cross same-repository worktrees. Identity mismatch is a specific retention/stop
+   diagnostic, never substitution of a new candidate. Transport uses:
 
    ```json
-   {"repository":"<root>","commonDirectory":"<common-dir>",
+   {"repository":"<canonical-primary-repository>","commonDirectory":"<common-dir>",
     "operationId":"<current-id>","candidates":[
       {"branch":"improvement/example","worktreePath":null,
        "expectedLocalTip":"<H>","expectedRemoteTip":null,
        "sourceKind":"owner-release","provenance":"<exact approval>",
        "operationId":"<current-id>"}]}
+   ```
+
+   Native hosts without a launcher require additional exact release evidence:
+   nativeOwnership with kind creator-native (same-operation creation/end-of-use)
+   or owner-native (owning user's historical native-ownership attestation), plus
+   nonempty provenance. Launcher-not-found, no PASEO_* session/provider signal
+   and no relevant Git-directory Paseo metadata must all agree. Absence alone
+   grants nothing. Installed/configured but unavailable inventory remains unknown
+   and retained; native assertions never override membership or contradictory
+   evidence. The system cannot authenticate the assertion or prove all external
+   filesystem users absent. For example:
+
+   ```json
+   {"nativeOwnership":{"kind":"owner-native",
+     "provenance":"<owner's exact native ownership and release>"}}
    ```
 
 3. From a safe neutral checkout invoke `./osgk branch-cleanup --branch <name>
@@ -387,13 +409,15 @@ affected operation; command arguments and policy facts grant no permission.
    deletion additionally requires published containment, exact old tip, authority
    and resolved protection/intake ownership. A successful prior removal remains
    reported even if a later step fails. Rerun reports verified absence.
-5. Completion may supply `--local-only --integration-tip <M>` only after its
-   own qualified local default integration. This performs no remote mutation
+5. Completion may supply `--local-only --integration-tip <M> --default-branch <name>` only after its
+   own qualified local default integration. The workflow supplies the qualified
+   branch; cleanup requires that local ref to equal M, never assumes origin or
+   primary occupancy and performs no remote query. This performs no remote mutation
    and claims no publication. Commands cannot prove arbitrary filesystem non-use;
    truthful exclusive release belongs to the workflow. Paseo workspaces remain
    human managed and are never archived by these commands.
 
-Integration invokes this assessment after verified publication. Pass the same
+Integration invokes this assessment after verified publication. Pass the same canonical
 release file and operation ID to `integrate` when cleanup is covered. A retained
 candidate does not undo a verified merge or authorize a more destructive retry.
 
@@ -507,7 +531,7 @@ procedure; do not move it to the generic integrate command.
 After verified integration, invoke [shared cleanup](#assess-and-clean-integrated-residue)
 for the completed branch using exact current release and disclosed authority.
 For a separately qualified manual local result use `--local-only
---integration-tip <M>`; this performs no remote mutation or publication claim.
+--integration-tip <M> --default-branch <name>`; this performs no remote mutation or publication claim.
 Retain current/Paseo-held/unsafe state and report why. Do not archive a
 human-managed workspace to satisfy cleanup.
 

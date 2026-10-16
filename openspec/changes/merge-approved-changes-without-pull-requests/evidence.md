@@ -460,3 +460,176 @@ Status/Apply and exact-session qualification for record safety. No new functiona
 reproduction is claimed. Preserve the reviewed checkpoint; checkpoint only the
 two review records in an Execute-prefixed successor. Await the one protected
 correction decision before shared-boundary implementation resumes.
+
+## Remediation 7.1 — qualified default history and protected caller
+
+`node --test tests/default-branch-integration.test.mjs`: 4/4 pass. New actual
+root-command cases merge current default into the source topic, preserve unrelated
+default content and publish only approved topic paths; reject unapproved exclusive
+history hidden by a later revert; and invoke from a released linked source
+checkout while preserving that checkout and retaining it during neutral cleanup.
+The scope checker qualifies one merge base, inspects exclusive topic commits
+against qualified default/first parents, rejects octopus ambiguity and retains
+actual T..M checks. Caller protected paths are carried into every cleanup assess.
+An old fixture checked out-of-scope input only after the tip was already in T;
+its expected refusal was corrected to already-integrated (no new effect), with
+the new exclusive-history case supplying real refusal proof. Earlier represented
+push/drift/conflict observations remain applicable. No live effect or new state
+mechanism was added. This addresses Findings 2–3 within the corrected plan.
+
+## Remediation 7.2 — release identity, native evidence and local default
+
+`node --test tests/branch-cleanup.test.mjs`: 3/3 pass. Production command tests
+now build release against the primary canonical repository while invoking from
+neutral, explicitly reject a checkout-relative mismatch, exercise missing native
+assertion and contradictory provider-session signal retention, then remove an
+exact released historical native candidate with no Paseo launcher/service. The
+local-only test uses explicit main/M after renaming origin to upstream and proves
+remote main unchanged. Existing installed-unavailable inventory retention passes.
+
+Canonical common-directory checks remain mandatory. Native absence is admitted
+only with bound creator/owner provenance, launcher-not-found, no PASEO_* signal
+and no relevant provider metadata. Local-only no longer infers primary/origin.
+The tautological all-true local-residue layer and its unnecessary roadmap producer
+extension were removed; observable safety predicates remain in the production
+path. Updater creator release now includes native provenance and canonical identity.
+No registry, authenticated-assertion claim or live provider operation was added.
+Help now lists release/operation and local-default inputs; full guide reconciliation
+is task 7.4. No other finding is marked resolved by this narrow proof.
+
+## Remediation 7.3 — independent updater approved scope
+
+`node --test tests/osgk-updater.test.mjs`: 31/31 pass. Before target writes,
+preview resolves qualified default/predecessor inventory, incoming destinations,
+managed AGENTS/state, exact selected generation-profile workflow files and install
+root config. It discloses removals/generated files and freezes that independent
+set. Preparation refuses default drift and proposed/staged paths outside scope;
+publishPrepared rechecks actual base..commit effects and passes approvedPaths,
+never actual changedPaths as approval. Unsupported workflows/discovery roots stop.
+
+The real updater entry fixture now generates an explicitly disclosed skill,
+refuses an unexpected generated file before any default publication, successfully
+installs with one approval and then upgrades while previewing/removing a predecessor
+managed file. Caller HEAD remains unchanged and prepared residue cleanup succeeds.
+Runtime observations in this orchestration fixture remain synthetic; real-runtime
+regression groups retain their separate claim. Existing acquisition, collision,
+managed-block, exact runtime and topic-base tests pass unchanged. No new flag,
+package, registry or publication mechanism was introduced. Finding 5's circular
+scope premise is replaced by an independently derived set, not a broader wildcard.
+
+## Remediation 7.4 — help and consumer reconciliation
+
+Operations now owns canonical primary/common-directory identity, explicit mismatch,
+native creator/owner assertion plus provider precedence, protected original caller
+and primary paths, and --default-branch qualification without remote access.
+Completion supplies the exact local default/M; Capture and Roadmap link the shared
+release conditions. Install/upgrade and source setup guides disclose independent
+pre-write path/removal/generated scope; lineage and test guidance retain the same
+boundaries. Integration help includes release/operation inputs; cleanup help lists
+local default. Existing headless --prepare/--publish semantics remain documented;
+no new flag or authority mechanism was introduced. Updater uses canonical release
+identity while still targeting its original caller for snapshot/protection.
+
+Link/distribution tests: 4/4 pass; diff check passes. Same-context rewrite covered
+Operations, affected skills, owner/setup/lineage guides and test guidance. It puts
+required identity/native/default conditions before invocation and replaces copied
+rules in consumer skills with the canonical link; literal options and assertion
+limits remain explicit. This is documentation/procedure proof, not a claim of
+human comprehension or provider absence. Human Acceptance stays pending.
+
+## Remediation 7.5 — replacement safety and journey evidence
+
+`node --test tests/branch-cleanup.test.mjs tests/default-branch-integration.test.mjs`:
+7/7 pass. The sweep now follows a real content-bearing topic commit and a verified
+no-ff manual merge with exact parents, then removes released contained tips across
+five prefixes; the old candidates-at-T construction is no longer its proof.
+Actual root-command retention cases cover uncontained and divergent tips,
+current/primary, nested/foreign, missing/prunable/duplicate registration, lock,
+untracked/ignored recovery, active merge, withheld/stale release, held/failed /
+malformed provider evidence, protected branches and open intake. Missing admin
+registration cannot substitute a branch-only candidate into a path-bound release.
+
+The remote-deletion race moves the advertised ref immediately before Git push:
+command-local expected-old verification refuses deletion, preserves the moved
+remote tip and reports the already-completed local removal plus observed remote
+identity. Existing local-ref movement proof remains. Native owner and creator
+release both run with no launcher/service; missing native/end-of-use and provider
+signals retain. Local-only explicit default works after origin is renamed and
+leaves remote default unchanged. A released linked source caller now has dirty
+tracked and staged content: original HEAD, file contents, index bytes and status
+survive publication and neutral cleanup retention.
+
+These are actual temporary Git/admin observations with bounded external policy /
+public-inventory process responses, not all-true safety predicates. Administrative
+fault construction is limited to the fixture; no source/provider state changes.
+Successful fixtures inspect recovery and dispose only their own state; failed
+runs retain diagnostics. Earlier exhaustive claims withdrawn by Stage 2 remain
+historical; this entry supplies the named replacement cases, not universal
+race freedom, authenticated owner assertions, live policy or Windows proof.
+Updater entry scope/removal/generated/refusal results are recorded under 7.3.
+
+## Remediation 7.6 — corrected delivery qualification and return packet
+
+`./osgk-test`: 75/75 pass. `./osgk-test --integration`: 262 pass, 0 fail, 2
+explicit platform skips (264 total). Both required tiers ran after the shared
+Git/native/approval changes and passed on the first broad attempt. Existing local
+Pi dependencies were borrowed through a temporary worktree symlink; no package
+install, network acquisition or global setting change occurred. The symlink is
+removed before checkpoint. Strict OpenSpec validation, delta Show/direct prior
+comparison, link/distribution checks (4/4), generated catalog --check and diff
+check pass. No accepted-spec, roadmap or generated OpenSpec workflow bytes changed.
+
+Final exact-diff inspection found an editorial insertion had also expanded a
+quoted section-heading reference in Capture/Roadmap's external-advisor passage.
+Only that accidental duplicate was removed; both actual procedure additions and
+read-only advisor boundaries remain. Focused link/distribution checks passed again.
+No broad code proof was invalidated by that documentation-only repair.
+
+Replacement claim reconciliation:
+- Automated Evidence 1: supported within tested real-Git conditions for qualified
+  default imports, hidden-unapproved-topic refusal, exact publication and original
+  source caller HEAD/index/staged/working preservation; no universal ancestry or
+  external-writer guarantee is claimed.
+- Automated Evidence 2: supported within named production-path fixtures for
+  native creator/owner release, unknown/provider precedence, canonical identity,
+  listed unsafe/admin/ref/remote cases, partial effects and genuine merged sweep.
+  Assertions are not authenticated; unknown state still retains.
+- Automated Evidence 3: supported within tested entry/command conditions for
+  independently disclosed updater file/deletion/generated scope, unexpected-output
+  refusal, one approved unchanged sequence, verified-default/topic exclusion and
+  explicit local-only default without remote effects. Capture/Roadmap agent
+  judgment remains a walkthrough paired with command results, not a model trial.
+- Automated Evidence 4: the actual broad/narrow check results above, with Linux /
+  fixture limits and native Windows skips. Passing checks are not acceptance.
+- Human Acceptance 1: still pending stable Change Review and explicit owner
+  judgment. The prior four-step walkthrough now additionally inspects protected
+  source invocation, native retained/success diagnostics and independent scope.
+  No production capture, merge, historical cleanup or Windows action is authorized.
+
+Minimum sufficiency: retain the two commands and bound transient evidence; remove
+the all-true wrapper, avoid service/registry/extra approval flag and reuse existing
+bounded fixtures. Same-context rewrite reconciled all actual revised help,
+Operations/consumer skills, owner/source guides, testing rationale and evidence.
+The coherent procedural additions were retained with exact options/provenance;
+repetitive quoted insertions were removed. No protected meaning changed outside
+the owner-approved corrected plan. Historical superseded claims and failures stay
+visible; no reviewed disposition is silently overwritten.
+
+Execute factual correction packet: immutable correction base 5c0b10ba, corrected
+plan 91444b76 with stable Plan Review recorded at 5c0b10ba; prior reviewed delivery
+5a2250d5 and first delivery c9f10569 remain preserved. Tasks 7.1–7.6 complete the
+approved remediation. Exact changed paths/effects are the forthcoming scoped
+execute: diff. Findings 1–6/8 have delivered corrections/proof for Review to assess;
+Finding 7's optional flag remains deferred. Evidence dependencies are the corrected
+plan, findings.md Stage 2, production-path observations and these check results.
+Invalidated old universal claims are replaced only within stated tested conditions;
+runtime/privacy/Issue/acceptance/archive/strategy and no-force/no-retry boundaries
+remain preserved. The known spec/generated-HTML archive-rehearsal conflicts remain
+a later actual-integration concern, not passed or waived. No new reviewer launch,
+publication or stability decision is made by Execute.
+
+Checkpoint decision: no working correction commit yet; create one execute:
+successor for exact implementation/docs/tests/task/evidence paths, preserving
+all substantively reviewed predecessors. Message: execute: repair reviewed
+integration and cleanup boundaries. Then automatically enter originating Change
+Review Preflight; do not stop at the checkpoint or infer Human Acceptance.

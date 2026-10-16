@@ -340,15 +340,16 @@ async function activeManagedOverlap(targetRoot, state, manifest) {
   return [...new Set(overlap)].sort();
 }
 
-function commitPreparedWorktree(worktree, manifest, message) {
+function commitPreparedWorktree(worktree, manifest, message, approvedPaths) {
   const owned = [...new Set([STATE_PATH, 'AGENTS.md', ...manifest.managedFiles.map(({ path }) => path)])].sort();
   const proposed = statusPaths(worktree);
+  const allowed=new Set(approvedPaths);
+  if(proposed.some(path=>!allowed.has(path)))throw coded('unapproved-prepared-path',{paths:proposed.filter(path=>!allowed.has(path))});
   if (proposed.length) git(worktree, ['add', '--', ...proposed]);
   // Ignore rules do not remove exact manifest destinations from the approved
   // payload. Only these owned paths may bypass them, never unrelated resources.
   git(worktree, ['add', '--force', '--', ...owned]);
   const staged = git(worktree, ['diff', '--cached', '--name-only', '-z']).stdout.split('\0').filter(Boolean).sort();
-  const allowed = new Set([...proposed, ...owned]);
   if (staged.some((path) => !allowed.has(path)) || canonicalize(statusPaths(worktree)) !== canonicalize(staged)) throw coded('staged-path-mismatch');
   git(worktree, ['-c', 'user.name=OpenSpec Governance Kit', '-c', 'user.email=osgk@users.noreply.github.com', 'commit', '-m', message]);
   const commit = git(worktree, ['rev-parse', 'HEAD']).stdout.trim();
@@ -363,7 +364,50 @@ function preparationBase(targetRoot){
   return {base:fetchDefault(topology),topology,localOnly:false};
 }
 
-export async function prepareUpgrade({ targetRoot, bundleRoot, manifest, bundleSha256, manifestSha256, runIntegration, validateRuntime, validateSpecs, branchName }) {
+const GENERATED_WORKFLOWS={propose:'propose',explore:'explore',new:'new-change',continue:'continue-change',apply:'apply-change',update:'update-change',ff:'ff-change',sync:'sync-specs',archive:'archive-change',verify:'verify-change'};
+async function generatedApprovalPaths(bundleRoot,manifest){
+  const entry=manifest.managedFiles.find(file=>file.path==='.openspec-kit/config/openspec-compatibility.json');
+  const generation=manifest.managedFiles.find(file=>file.path==='.openspec-kit/config/openspec-generation/openspec/config.json');
+  if(!entry||!generation)return []; // Direct transformation fixtures with no integration outputs.
+  const config=JSON.parse(await readFile(resolve(bundleRoot,entry.source),'utf8'));
+  const profile=JSON.parse(await readFile(resolve(bundleRoot,generation.source),'utf8'));
+  const workflows=profile.workflows??[];
+  const result=[];
+  for(const workflow of workflows)if(!Object.hasOwn(GENERATED_WORKFLOWS,workflow))throw coded('generated-scope-unknown');
+  for(const tool of config.selectedTools??[]){
+    const roots=config.toolDiscovery?.[tool]?.repositoryLocalSkillRoots;
+    if(workflows.length&&(!Array.isArray(roots)||!roots.length))throw coded('generated-scope-unknown');
+    for(const root of roots??[]){
+      if(!/^\.[A-Za-z0-9_.-]+\/skills$/u.test(root))throw coded('generated-scope-unknown');
+      for(const workflow of workflows)result.push(`${root}/openspec-${GENERATED_WORKFLOWS[workflow]}/SKILL.md`);
+    }
+  }
+  return [...new Set(result)].sort();
+}
+async function scopeForPreparation({targetRoot,bundleRoot,manifest,base,action,oldPaths=[]}){
+  const generatedPaths=await generatedApprovalPaths(bundleRoot,manifest);
+  const incoming=manifest.managedFiles.map(file=>file.path);
+  const removePaths=oldPaths.filter(path=>!incoming.includes(path)).sort();
+  return {base,removePaths,generatedPaths,approvedPaths:[...new Set([STATE_PATH,'AGENTS.md',...incoming,...oldPaths,...generatedPaths,...(action==='install'?['openspec/config.yaml']:[])])].sort()};
+}
+async function previewUpdaterScope({targetRoot,bundleRoot,manifest,action}){
+  let base=null,oldPaths=[];
+  try{await realpath(targetRoot);}catch(error){if(error.code!=='ENOENT')throw error;return scopeForPreparation({targetRoot,bundleRoot,manifest,base,action});}
+  base=preparationBase(targetRoot).base;
+  if(action==='upgrade'){
+    const raw=JSON.parse(git(targetRoot,['show',`${base}:${STATE_PATH}`],{code:'installed-state-missing-at-base'}).stdout);
+    if(raw.schema===STATE_SCHEMA)oldPaths=validateInstalledState(raw).managedFiles.map(file=>file.path);
+    else{
+      const catalog=await Promise.all(manifest.compatibility.map(async pointer=>validateCompatibilityManifest(JSON.parse(await readFile(resolve(bundleRoot,pointer.path),'utf8')))));
+      const compatible=catalog.find(item=>item.sourceCommit===raw.source?.commit);
+      if(!compatible)throw coded('legacy-source-unsupported');
+      oldPaths=projectedCompatibilityFiles(compatible,raw).map(file=>file.path);
+    }
+  }
+  return scopeForPreparation({targetRoot,bundleRoot,manifest,base,action,oldPaths});
+}
+
+export async function prepareUpgrade({ targetRoot, bundleRoot, manifest, bundleSha256, manifestSha256, runIntegration, validateRuntime, validateSpecs, branchName, approvedScope }) {
   targetRoot = await realpath(targetRoot);
   const {base,topology,localOnly}=preparationBase(targetRoot);
   const recognitionRoot=await mkdtemp(join(tmpdir(),'osgk-recognition-'));
@@ -396,6 +440,8 @@ export async function prepareUpgrade({ targetRoot, bundleRoot, manifest, bundleS
       throw coded('upgrade-managed-collision', { path: entry.path });
     }
   }
+  const scope=approvedScope??await scopeForPreparation({targetRoot,bundleRoot,manifest,base,action:'upgrade',oldPaths:[...oldPaths]});
+  if(scope.base!==null&&scope.base!==base)throw coded('approved-default-moved');
   const branch = branchName ?? `osgk/upgrade-${manifest.release.tag.replace(/^v/u, '')}-${randomBytes(3).toString('hex')}`;
   if (!/^[-A-Za-z0-9_./]+$/u.test(branch) || branch.startsWith('-') || branch.includes('..')) throw coded('unsafe-branch-name');
   if (git(targetRoot, ['show-ref', '--verify', '--quiet', `refs/heads/${branch}`], { allowFailure: true }).status === 0) throw coded('branch-collision');
@@ -409,8 +455,8 @@ export async function prepareUpgrade({ targetRoot, bundleRoot, manifest, bundleS
       await validateSpecs(worktree, installed.requiredOpenSpecVersion);
     }
     const applied = await applyTransformation({ targetRoot: worktree, bundleRoot, oldState: recognition.state, manifest, bundleSha256, manifestSha256, runIntegration, validateRuntime });
-    const { commit, changedPaths } = commitPreparedWorktree(worktree, manifest, `chore: upgrade OpenSpec Governance Kit to ${manifest.release.tag}`);
-    return { status: 'prepared', release: manifest.release.tag, base, branch, worktree, commit, changedPaths, topology, targetRoot, localOnly, operation: applied.operation };
+    const { commit, changedPaths } = commitPreparedWorktree(worktree, manifest, `chore: upgrade OpenSpec Governance Kit to ${manifest.release.tag}`,scope.approvedPaths);
+    return { status: 'prepared', release: manifest.release.tag, base, branch, worktree, commit, changedPaths, topology, targetRoot, localOnly, approvedPaths:scope.approvedPaths, operation: applied.operation };
   } catch (error) {
     error.worktree = pathToFileURL(worktree).href;
     error.branch = branch;
@@ -418,13 +464,15 @@ export async function prepareUpgrade({ targetRoot, bundleRoot, manifest, bundleS
   }
 }
 
-export async function prepareInstall({ targetRoot, bundleRoot, manifest, bundleSha256, manifestSha256, runIntegration, validateRuntime, branchName }) {
+export async function prepareInstall({ targetRoot, bundleRoot, manifest, bundleSha256, manifestSha256, runIntegration, validateRuntime, branchName, approvedScope }) {
   targetRoot = await realpath(targetRoot);
   const {base,topology,localOnly}=preparationBase(targetRoot);
   validateReleaseManifest(manifest);
   for (const entry of manifest.managedFiles) {
     if (git(targetRoot,['cat-file','-e',`${base}:${entry.path}`],{allowFailure:true}).status===0 || await noFollowFile(targetRoot,entry.path)) throw coded('install-managed-collision',{path:entry.path});
   }
+  const scope=approvedScope??await scopeForPreparation({targetRoot,bundleRoot,manifest,base,action:'install'});
+  if(scope.base!==null&&scope.base!==base)throw coded('approved-default-moved');
   const branch = branchName ?? `osgk/install-${manifest.release.tag.replace(/^v/u, '')}-${randomBytes(3).toString('hex')}`;
   if (!/^[-A-Za-z0-9_./]+$/u.test(branch) || branch.startsWith('-') || branch.includes('..')) throw coded('unsafe-branch-name');
   const worktree = await mkdtemp(join(tmpdir(), 'osgk-install-'));
@@ -432,8 +480,8 @@ export async function prepareInstall({ targetRoot, bundleRoot, manifest, bundleS
   try {
     git(targetRoot, ['worktree', 'add', '-b', branch, worktree, base], { code: 'worktree-create-failed' });
     await applyInstallation({ targetRoot: worktree, bundleRoot, manifest, bundleSha256, manifestSha256, runIntegration, validateRuntime });
-    const { commit, changedPaths } = commitPreparedWorktree(worktree, manifest, `chore: install OpenSpec Governance Kit ${manifest.release.tag}`);
-    return { status: 'prepared', action: 'install', release: manifest.release.tag, base, branch, worktree, commit, changedPaths, topology, targetRoot, localOnly };
+    const { commit, changedPaths } = commitPreparedWorktree(worktree, manifest, `chore: install OpenSpec Governance Kit ${manifest.release.tag}`,scope.approvedPaths);
+    return { status: 'prepared', action: 'install', release: manifest.release.tag, base, branch, worktree, commit, changedPaths, topology, targetRoot, localOnly, approvedPaths:scope.approvedPaths };
   } catch (error) { error.worktree = pathToFileURL(worktree).href; error.branch = branch; throw error; }
 }
 
@@ -441,12 +489,15 @@ export async function publishPrepared(prepared, {integrateWork = integrate} = {}
   if (prepared.status !== 'prepared') throw coded('prepared-upgrade-required');
   if (!prepared.topology) throw coded('github-remote-required');
   const {branch,commit,base,worktree,targetRoot}=prepared;
+  if(!Array.isArray(prepared.approvedPaths)||!prepared.approvedPaths.length)throw coded('approved-scope-required');
+  const effects=git(worktree,['diff','--no-renames','--name-only','-z',base,commit,'--']).stdout.split('\0').filter(Boolean);
+  if(effects.some(path=>!prepared.approvedPaths.includes(path)))throw coded('unapproved-prepared-path',{paths:effects.filter(path=>!prepared.approvedPaths.includes(path))});
   const operationId=`updater-${randomBytes(12).toString('hex')}`;
-  const repository=await realpath(targetRoot??worktree);
+  const repository=await realpath(git(worktree,['worktree','list','--porcelain','-z']).stdout.split('\0')[0].slice('worktree '.length));
   const commonDirectory=await realpath(resolve(worktree,git(worktree,['rev-parse','--git-common-dir']).stdout.trim()));
-  const result=await integrateWork({target:repository,branch,tip:commit,base,expectedDefault:base,paths:prepared.changedPaths,
+  const result=await integrateWork({target:targetRoot??repository,branch,tip:commit,base,expectedDefault:base,paths:prepared.approvedPaths,
     operationId,release:{repository,commonDirectory,operationId,candidates:[{branch,worktreePath:await realpath(worktree),expectedLocalTip:commit,expectedRemoteTip:null,
-      sourceKind:'same-operation',creationIdentity:`${branch}@${base}`,endOfUse:true,provenance:'updater preparation and child validations complete',operationId}]}});
+      sourceKind:'same-operation',creationIdentity:`${branch}@${base}`,endOfUse:true,provenance:'updater preparation and child validations complete',nativeOwnership:{kind:'creator-native',provenance:'updater created this plain Git worktree and ended use'},operationId}]}});
   return {...result,branch,commit,release:prepared.release};
 }
 
@@ -683,9 +734,10 @@ export async function runUpgradeCli({ targetRoot, action = 'upgrade', prepareOnl
         });
       }
     }
+    const approvedScope=await previewUpdaterScope({targetRoot,...acquired,action});
     const preview={action,release:acquired.manifest.release.tag,targetRoot:resolve(targetRoot),prepareOnly,
       sequence:prepareOnly?'isolated local preparation/checkpoint only':'isolated preparation, validation/checkpoint, conditional direct integration/publication and safe cleanup',
-      paths:[STATE_PATH,'AGENTS.md',...acquired.manifest.managedFiles.map(entry=>entry.path)],
+      paths:approvedScope.approvedPaths,removePaths:approvedScope.removePaths,generatedPaths:approvedScope.generatedPaths,
       boundaries:'Verified default base; policy/drift/conflict stops; no PR fallback; unsafe/Paseo state retained. Absent-target bootstrap is local-only.'};
     let approved=publish;
     if(!approved&&interaction?.isTTY)approved=(await interaction.confirm(preview))==='yes';
@@ -700,7 +752,7 @@ export async function runUpgradeCli({ targetRoot, action = 'upgrade', prepareOnl
         targetRoot = await realpath(targetRoot);
       }
     }
-    const prepared = action === 'install' ? await prepareInstall({ targetRoot, ...acquired, runIntegration: runOpenSpecIntegration, validateRuntime: validatePreparedRuntime }) : await prepareUpgrade({ targetRoot, ...acquired, runIntegration: runOpenSpecIntegration, validateRuntime: validatePreparedRuntime, validateSpecs: incomingRuntime ? (worktree, installedVersion) => validateUpgradeSpecs(worktree, installedVersion, incomingRuntime) : undefined });
+    const prepared = action === 'install' ? await prepareInstall({ targetRoot, ...acquired, approvedScope, runIntegration: runOpenSpecIntegration, validateRuntime: validatePreparedRuntime }) : await prepareUpgrade({ targetRoot, ...acquired, approvedScope, runIntegration: runOpenSpecIntegration, validateRuntime: validatePreparedRuntime, validateSpecs: incomingRuntime ? (worktree, installedVersion) => validateUpgradeSpecs(worktree, installedVersion, incomingRuntime) : undefined });
     if (prepared.status === 'already-current') return attachPiCompatibility(prepared, { targetRoot: piCompatibilityRoot(prepared, targetRoot), inspect: inspectPi });
     const compatibilityRoot = piCompatibilityRoot(prepared, targetRoot);
     if (prepareOnly || !prepared.topology) return attachPiCompatibility(prepared, { targetRoot: compatibilityRoot, inspect: inspectPi });
@@ -726,7 +778,7 @@ export async function main() {
   const interaction = {
     isTTY: process.stdin.isTTY === true && process.stdout.isTTY === true,
     async confirm(preview) {
-      process.stdout.write(`Release: ${preview.release}\nTarget: ${preview.targetRoot}\nSequence: ${preview.sequence}\nPaths: ${preview.paths.join(', ')}\nLimits: ${preview.boundaries}\n`);
+      process.stdout.write(`Release: ${preview.release}\nTarget: ${preview.targetRoot}\nSequence: ${preview.sequence}\nPaths: ${preview.paths.join(', ')}\nRemovals: ${preview.removePaths.join(', ')||'none'}\nGenerated: ${preview.generatedPaths.join(', ')||'none'}\nLimits: ${preview.boundaries}\n`);
       return (await reader.question('Approve this disclosed sequence? [yes/no]: ')).trim();
     },
   };

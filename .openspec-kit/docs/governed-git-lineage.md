@@ -321,7 +321,12 @@ For plain Git residue, use `./osgk branch-cleanup --sweep --dry-run --json` to
 inventory candidates. Exact current owner release of use/dependency/recovery
 need is required before historical deletion; clean merged state alone is not
 enough. The agent batches that release into the existing workflow approval.
-Only the five approved branch families qualify; unsafe/unknown state remains.
+Release identity is the canonical primary repository/common directory, so a
+neutral worktree can consume the same bound assessment. Native ownership needs
+explicit exact creator/owner evidence and no contradictory provider signal;
+missing tooling alone is not enough. Local-only Completion supplies its qualified
+default branch and M explicitly, without a remote query or origin assumption.
+Original caller and primary paths remain protected. Only the five approved branch families qualify; unsafe/unknown state remains.
 See [the canonical cleanup procedure](../standards/operations-and-handoffs.md#assess-and-clean-integrated-residue)
 for release transport, expected-tip verification and partial-effect reporting.
 No force removal, recursive deletion or automatic prune is used.

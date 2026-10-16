@@ -6,7 +6,7 @@ import {inspectGitHubRepositoryPolicy, createGhApiReader} from './github-reposit
 import {resolve, posix, join} from 'node:path';
 
 export const INTEGRATE_SCHEMA = 'osgk-integrate/v1';
-export const INTEGRATE_HELP = `Usage: ./osgk integrate --branch <name> --tip <H> --base <B> --expected-default <T> --path <file> [--path <file> ...] [--target <repository>] [--json]
+export const INTEGRATE_HELP = `Usage: ./osgk integrate --branch <name> --tip <H> --base <B> --expected-default <T> --path <file> [--path <file> ...] [--target <repository>] [--release-file <file> --operation-id <id>] [--json]
 Integrate an approved exact tip; calling workflows must qualify authority first.
 Paths are literal repository-relative files, including both sides of renames.
 Example: ./osgk integrate --branch improvement/example --tip <H> --base <B> --expected-default <T> --path improvements/example/improvement.md --json
@@ -90,15 +90,24 @@ export function guardedPush(root, remote, {localRef, localTip, remoteRef, oldTip
 }
 function ancestor(root, older, newer) { return git(root,['merge-base','--is-ancestor',older,newer],{allowFailure:true}).status === 0; }
 function changed(root, base, tip) { return git(root,['diff','--no-renames','--name-only','-z',base,tip,'--']).stdout.split('\0').filter(Boolean); }
-function verifyScope(root, base, tip, paths, history = false) {
-  const observed = changed(root,base,tip);
-  if (history) {
-    for (const commit of output(root,['rev-list',`${base}..${tip}`]).split('\n').filter(Boolean)) {
-      observed.push(...git(root,['diff-tree','--root','-m','--no-commit-id','--no-renames','--name-only','-r','-z',commit]).stdout.split('\0').filter(Boolean));
-    }
+function verifyScope(root, base, tip, paths) {
+  const observed=changed(root,base,tip);
+  if(observed.some(path=>!paths.includes(path)))throw Error('changes exceed approved paths');
+  return observed.sort();
+}
+function verifyTopicHistory(root,base,tip,target,paths){
+  const bases=output(root,['merge-base','--all',tip,target]).split('\n').filter(Boolean);
+  if(bases.length!==1)throw Error('ambiguous source/default merge base');
+  verifyScope(root,bases[0],tip,paths);
+  const commits=output(root,['rev-list',tip,`^${base}`,`^${target}`]).split('\n').filter(Boolean);
+  for(const commit of commits){
+    const parents=output(root,['show','-s','--format=%P',commit]).split(' ').filter(Boolean);
+    if(parents.length>2)throw Error('unsupported octopus topic ancestry');
+    const defaultParents=parents.filter(parent=>ancestor(root,parent,target));
+    const parent=defaultParents[0]??parents[0];
+    if(!parent)throw Error('topic ancestry lacks reviewed parent');
+    verifyScope(root,parent,commit,paths);
   }
-  if (observed.some(path => !paths.includes(path))) throw Error('changes exceed approved paths');
-  return [...new Set(observed)].sort();
 }
 async function policy(topology) {
   const match = topology.url.match(/^(?:https:\/\/github\.com\/|git@github\.com:)([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+?)(?:\.git)?$/u);
@@ -128,7 +137,7 @@ export async function integrate(options) {
     const verifySource = () => {
       if (output(root,['rev-parse',`refs/heads/${options.branch}`]) !== options.tip) throw Error('source tip moved');
       if (!ancestor(root,options.base,options.tip)) throw Error('reviewed base is not an ancestor');
-      verifyScope(root,options.base,options.tip,options.paths,true);
+      verifyTopicHistory(root,options.base,options.tip,T,options.paths);
     };
     verifySource();
     for (const marker of ['MERGE_HEAD','CHERRY_PICK_HEAD','REVERT_HEAD','rebase-merge','rebase-apply']) {
@@ -137,7 +146,7 @@ export async function integrate(options) {
     await policy(topology);
     if (ancestor(root,options.tip,T)) { result.status='already-integrated'; result.publication='verified'; result.reason='approved tip contained in verified default';
       const {cleanupBranches}=await import('./branch-cleanup.mjs');
-      result.cleanup=await cleanupBranches({target:root,branch:options.branch,release:options.release,releaseFile:options.releaseFile,operationId:options.operationId});
+      result.cleanup=await cleanupBranches({target:root,branch:options.branch,release:options.release,releaseFile:options.releaseFile,operationId:options.operationId,protectedPaths:[root]});
       if(['stopped','partial'].includes(result.cleanup.status))result.status='partial';
       if(callerSnapshot(root)!==snapshot)throw Error('caller state changed; publication retained without rollback');
       return result; }
@@ -159,7 +168,7 @@ export async function integrate(options) {
     if (output(root,['rev-parse','FETCH_HEAD']) !== M || output(root,['show','-s','--format=%P',M]) !== `${T} ${options.tip}`) throw Error('published merge verification failed');
     result.publication='verified'; result.status='integrated'; result.reason='merge independently verified';
     const {cleanupBranches}=await import('./branch-cleanup.mjs');
-    result.cleanup=await cleanupBranches({target:worktree,branch:options.branch,release:options.release,releaseFile:options.releaseFile,operationId:options.operationId,assessmentRepository:root});
+    result.cleanup=await cleanupBranches({target:worktree,branch:options.branch,release:options.release,releaseFile:options.releaseFile,operationId:options.operationId,assessmentRepository:root,protectedPaths:[root]});
     if(['stopped','partial'].includes(result.cleanup.status)){result.status='partial';result.reason='publication verified; cleanup incomplete';}
     git(root,['worktree','remove',worktree]); rmdirSync(temporary); result.recoverableWorktree=null;
     if(callerSnapshot(root)!==snapshot)throw Error('caller state changed; publication retained without rollback');

@@ -268,7 +268,9 @@ node (Join-Path $tmp '.openspec-kit/bin/osgk-updater.mjs') install `
 The updater asks for one approval covering isolated preparation, validation and
 checkpoint, conditional direct integration/publication and safe cleanup. It
 starts from freshly verified symbolic default T, not your current topic branch.
-Your checkout remains unchanged; the published default receives the verified
+The preview includes incoming files, predecessor deletions and exact generated
+workflow files before target writes. Unexpected output is refused rather than
+silently added to the approval. Your checkout remains unchanged; the published default receives the verified
 merge. Required-PR or unresolved policy stops without a PR fallback. Do not
 rely on a merely prepared installation as integrated.
 
@@ -415,7 +417,10 @@ See [Working mode confirmation](governance-confirmation.md#manual-confirmation-a
 
 After verified publication the updater supplies same-operation end-of-use
 release for its own preparation branch/worktree to [shared cleanup](../standards/operations-and-handoffs.md#assess-and-clean-integrated-residue).
-It reports verified publication separately from retained/failed cleanup. Historical
+It reports verified publication separately from retained/failed cleanup. Native
+creator evidence is bound to the canonical repository and exact operation;
+missing tooling alone never permits deletion. Unavailable installed providers
+remain unknown. Your original checkout and the primary checkout stay protected. Historical
 candidates need exact current owner release; dirty, occupied, divergent, ambiguous,
 dependency/recovery-bearing and Paseo-held state remains. Ordinary OSGK cleanup
 does not archive human-managed Paseo workspaces.

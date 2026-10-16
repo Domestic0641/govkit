@@ -58,7 +58,10 @@ the new state last.
 
 Recognition and transformation use freshly verified symbolic default T, not
 caller HEAD. Recognition reads a detached T snapshot; the active checkout remains
-an overlap input. Only disclosed paths enter the preparation commit. Caller
+an overlap input. Approved scope is frozen before target writes from default predecessor/incoming
+inventories, managed AGENTS/state and exact generated workflow outputs. The preview
+includes deletions. Preparation/staging/publication reject effects outside that
+set; actual changedPaths never defines its own approval. Caller
 branch, files and project-owned AGENTS prefix/suffix remain untouched.
 
 One pre-write approval discloses preparation, validation/checkpoint, conditional
@@ -66,7 +69,10 @@ direct integration/publication and safe cleanup. `--prepare` remains local;
 absent-target bootstrap cannot claim an integrated route. Missing or ambiguous
 default evidence stops. publishPrepared delegates B/H/T and exact paths to the
 shared integrate implementation, with creator end-of-use release for preparation
-state. It creates no PR and does not duplicate Git publication mechanics.
+state, bound to canonical primary/common-directory identity. The integration
+call still targets the original caller for checkout protection. Native absence
+requires bound creator evidence plus no contradictory provider signal, not mere
+missing tooling. It creates no PR and does not duplicate Git publication mechanics.
 
 The shared command reads back a possibly completed push instead of retrying.
 Verified publication survives later cleanup failure; retained state is reported

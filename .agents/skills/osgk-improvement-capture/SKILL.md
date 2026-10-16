@@ -68,6 +68,12 @@ and `evidence.md`; use existing `support-brief.md` when the packet would become
 overloaded. Keep attribution and inspected checkpoint. A later Roadmap Develop
 or Change Initiate must be able to reuse the work without reopening
 investigation.
+Cleanup assessments use canonical primary repository/common-directory identity
+across inventory, authoring and neutral checkouts. When native ownership is
+needed, qualify the exact creator/owner evidence under [Operations](../../../.openspec-kit/standards/operations-and-handoffs.md#assess-and-clean-integrated-residue);
+missing tooling alone never proves absence. Preserve original caller/primary
+paths and retain unknown or contradictory provider state.
+
 ## 1. Qualify the request
 
 At entry, use Operations' read-only cleanup inventory. Include exact historical

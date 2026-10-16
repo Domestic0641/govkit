@@ -299,7 +299,7 @@ with these exact values:
     publication. Every non-direct policy result stops without fallback.
 13. After verified integration/publication, invoke Operations' [shared cleanup](../../../.openspec-kit/standards/operations-and-handoffs.md#assess-and-clean-integrated-residue)
     for the completed branch with exact release and disclosed authority. For a
-    qualified manual local result use `--local-only --integration-tip <M>`.
+    qualified manual local result use `--local-only --integration-tip <M> --default-branch <qualified-name>`.
     Preserve current/Paseo-held/unsafe state and report every actual effect;
     local-only cleanup performs no remote mutation or publication claim.
     Report **A**, **C**, **T**, **M**, integration, cleanup, remote state and every

@@ -4,10 +4,9 @@ import {spawnSync} from 'node:child_process';
 import {git,resolveIntegrationTopology,fetchDefault,remoteTip,guardedPush} from './integrate.mjs';
 import {resolvePaseoLauncher,parseWorkspaceInventory} from './governed-workspace.mjs';
 import {inspectGitHubRepositoryPolicy,createGhApiReader} from './github-repository-policy.mjs';
-import {assessLocalResidue} from './local-residue.mjs';
 export const CLEANUP_SCHEMA='osgk-branch-cleanup/v1';
 export const CLEANUP_HELP=`Usage: ./osgk branch-cleanup (--branch <name> | --sweep) [--target <repository>] [--dry-run] [--release-file <file> --operation-id <id>] [--json]
-Completion only: --local-only --integration-tip <M> (no remote mutation).
+Completion only: --local-only --integration-tip <M> --default-branch <name> (no remote mutation).
 Eligible: improvement/*, roadmap/*, change/*, osgk/upgrade-*, osgk/install-*.
 Inventory first. Missing current exact release evidence retains candidates.
 Example: ./osgk branch-cleanup --sweep --dry-run --json
@@ -18,7 +17,7 @@ export function parseCleanupArgs(args,root) {
   const options={target:resolve(root)}, seen=new Set();
   for(let i=0;i<args.length;i++) {
     const key=args[i];
-    if(seen.has(key)||!['--branch','--sweep','--target','--dry-run','--release-file','--local-only','--integration-tip','--operation-id','--json'].includes(key))throw Error('invalid or duplicate cleanup option');
+    if(seen.has(key)||!['--branch','--sweep','--target','--dry-run','--release-file','--local-only','--integration-tip','--default-branch','--operation-id','--json'].includes(key))throw Error('invalid or duplicate cleanup option');
     seen.add(key);const name=key.slice(2).replace(/-([a-z])/gu,(_,c)=>c.toUpperCase());
     if(['--sweep','--dry-run','--local-only','--json'].includes(key)){options[name]=true;continue;}
     if(!args[i+1]||args[i+1].startsWith('-'))throw Error('missing cleanup value');options[name]=args[++i];
@@ -26,6 +25,8 @@ export function parseCleanupArgs(args,root) {
   if(Boolean(options.branch)===Boolean(options.sweep))throw Error('exactly one of --branch or --sweep required');
   if(options.branch && (options.branch.includes('..')||/[\x00-\x20~^:?*\[\]\\]/u.test(options.branch)||options.branch.includes('@{')||options.branch.startsWith('/')||options.branch.endsWith('/')))throw Error('unsafe cleanup branch');
   if(Boolean(options.localOnly)!==Boolean(options.integrationTip)||options.integrationTip&&!/^(?:[0-9a-f]{40}|[0-9a-f]{64})$/u.test(options.integrationTip))throw Error('local-only requires exact integration tip');
+  if(options.localOnly&&!options.defaultBranch)throw Error('local-only requires qualified --default-branch');
+  if(options.defaultBranch&&!options.localOnly)throw Error('--default-branch is local-only');
   options.target=resolve(options.target);return options;
 }
 export function cleanupResult(options={},reason=null){return {schema:CLEANUP_SCHEMA,repository:options.target??null,mode:options.localOnly?'local-only':options.dryRun?'inventory':'published',defaultBranch:null,defaultTip:null,status:'stopped',candidates:[],reason};}
@@ -37,20 +38,35 @@ function worktrees(root){
     return {path:fields.worktree,tip:fields.HEAD,branch:fields.branch?.replace(/^refs\/heads\//u,''),locked:fields.locked!==undefined,prunable:fields.prunable!==undefined};
   });
 }
-function paseoMembership(root,trees){
+function paseoMembership(root,trees,release,branch){
   const launcher=resolvePaseoLauncher();
-  if(!launcher.executable)return {known:false,paths:[],reason:'Paseo inventory unavailable'};
+  if(!launcher.executable){
+    const unknown={known:false,paths:[],reason:'Paseo inventory unavailable'};
+    if(launcher.error!=='launcher-not-found'||Object.keys(process.env).some(key=>key.startsWith('PASEO_')))return unknown;
+    for(const tree of trees){
+      if(!existsSync(tree.path))continue;
+      const directory=git(tree.path,['rev-parse','--absolute-git-dir'],{allowFailure:true});
+      if(directory.status!==0||existsSync(resolve(directory.stdout.trim(),'paseo')))return unknown;
+    }
+    const entry=release?.candidates.find(candidate=>candidate.branch===branch);
+    const native=entry?.nativeOwnership;
+    const valid=native&&typeof native.provenance==='string'&&native.provenance.trim()&&
+      ((entry.sourceKind==='same-operation'&&native.kind==='creator-native'&&entry.creationIdentity&&entry.endOfUse===true)||
+       (entry.sourceKind==='owner-release'&&native.kind==='owner-native'));
+    return valid?{known:true,paths:[],source:'qualified native release'}:{...unknown,reason:'native ownership evidence missing'};
+  }
   const args=['workspace','ls','--json'];
   const r=launcher.invocation==='cmd'?spawnSync(process.env.ComSpec??'cmd.exe',['/d','/s','/v:off','/c',`""${launcher.executable}" workspace ls --json"`],{encoding:'utf8',windowsVerbatimArguments:true}):spawnSync(launcher.executable,args,{encoding:'utf8'});
   if(r.status!==0)return {known:false,paths:[],reason:'Paseo inventory unavailable'};
   try{return {known:true,paths:parseWorkspaceInventory(r.stdout).map(x=>existsSync(x.cwd)?realpathSync(x.cwd):resolve(x.cwd))};}catch{return {known:false,paths:[],reason:'Paseo inventory malformed'};}
 }
-function readRelease(options,root,common){
+function readRelease(options,repository,common){
   const input=options.release??(options.releaseFile?JSON.parse(readFileSync(options.releaseFile,'utf8')):null);
   if(!input)return null;
   // An operation identity is previewed by inventory and returned unchanged by
   // the calling workflow. It binds transport, not the truth of owner assertions.
-  if(input.repository!==(options.assessmentRepository??root)||input.commonDirectory!==common||typeof input.operationId!=='string'||!input.operationId||!Array.isArray(input.candidates))return null;
+  if(input.repository!==repository||input.commonDirectory!==common)throw Error('release identity mismatch');
+  if(typeof input.operationId!=='string'||!input.operationId||!Array.isArray(input.candidates))return null;
   if(!options.operationId||input.operationId!==options.operationId)return null;
   return input;
 }
@@ -69,7 +85,7 @@ function qualify({root,common,primary,branch,defaultBranch,target,release,member
   if(tree&&(tree.locked||tree.prunable||!existsSync(tree.path)))return retain('locked missing or prunable worktree');
   if(tree){
     const canonical=realpathSync(tree.path);
-    if(canonical!==resolve(tree.path)||canonical===root||canonical===primary)return retain('current primary or ambiguous worktree');
+    if(canonical!==resolve(tree.path)||canonical===root||canonical===primary||(options.protectedPaths??[]).includes(canonical))return retain('current primary or ambiguous worktree');
     if(trees.some(other=>other!==tree&&(canonical.startsWith(resolve(other.path)+sep)||resolve(other.path).startsWith(canonical+sep))))return retain('nested or foreign worktree');
     if(membership.paths.includes(canonical))return retain('Paseo-held worktree');
     const gitDir=out(tree.path,['rev-parse','--absolute-git-dir']);
@@ -84,9 +100,6 @@ function qualify({root,common,primary,branch,defaultBranch,target,release,member
   const entry=release?.candidates.find(c=>c.branch===branch&&c.worktreePath===(tree?realpathSync(tree.path):null)&&c.expectedLocalTip===localTip&&c.expectedRemoteTip===remoteOid);
   if(!entry||!['owner-release','same-operation'].includes(entry.sourceKind)||typeof entry.provenance!=='string'||!entry.provenance.trim()||entry.operationId!==release.operationId)return retain('missing stale or withheld exact release');
   if(entry.sourceKind==='same-operation'&&(!entry.creationIdentity||entry.endOfUse!==true))return retain('creator end-of-use evidence missing');
-  const producer=branch.startsWith('roadmap/')?'roadmap':branch.startsWith('change/')?'completed-change':branch.startsWith('improvement/')?'improvement':branch.startsWith('osgk/install-')?'install':'upgrade';
-  const assessment=assessLocalResidue({owned:true,tipUnchanged:true,clean:true,unoccupied:true,nondivergent:true,unambiguous:true,noDependency:true,noRecoveryValue:true,expectedTip:expected,baseContainsTip:true,producer,workspaceReleased:true,branch,worktree:tree?.path??null});
-  if(assessment.action!=='remove-local')return retain(assessment.reason);
   return {...candidate,reason:'eligible with current exact release',eligible:true};
 }
 export async function cleanupBranches(options){
@@ -94,23 +107,22 @@ export async function cleanupBranches(options){
   try{
     const root=realpathSync(out(options.target,['rev-parse','--show-toplevel']));
     const common=realpathSync(resolve(root,out(root,['rev-parse','--git-common-dir'])));
-    const initialTrees=worktrees(root),primary=initialTrees[0]?.path;
+    const initialTrees=worktrees(root),primary=realpathSync(initialTrees[0]?.path);
     let topology,target,defaultBranch;
     if(options.localOnly){
-      const symbolic=git(root,['symbolic-ref','--quiet','--short','refs/remotes/origin/HEAD'],{allowFailure:true});
-      defaultBranch=symbolic.status===0?symbolic.stdout.trim().replace(/^origin\//u,''):initialTrees[0]?.branch;
-      if(!defaultBranch)throw Error('qualified local default unavailable');
+      defaultBranch=options.defaultBranch;
+      if(!defaultBranch||git(root,['check-ref-format',`refs/heads/${defaultBranch}`],{allowFailure:true}).status!==0)throw Error('qualified local default unavailable');
       target=out(root,['rev-parse',`refs/heads/${defaultBranch}`]);
       if(target!==options.integrationTip)throw Error('local integration tip mismatch');
     }else{topology=resolveIntegrationTopology(root);target=fetchDefault(topology);defaultBranch=topology.defaultBranch;}
-    Object.assign(result,{repository:root,commonDirectory:common,defaultBranch,defaultTip:target,operationId:options.operationId??null});
-    const release=readRelease(options,root,common);result.operationId=release?.operationId??options.operationId??null;
+    Object.assign(result,{repository:primary,invokingCheckout:root,commonDirectory:common,defaultBranch,defaultTip:target,operationId:options.operationId??null});
+    const release=readRelease(options,primary,common);result.operationId=release?.operationId??options.operationId??null;
     const localRefs=()=>new Map(out(root,['for-each-ref','--format=%(refname:short) %(objectname)','refs/heads']).split('\n').filter(Boolean).map(line=>line.split(' ')));
     const remoteRefs=()=>options.localOnly?new Map():new Map(out(root,['ls-remote','--heads',topology.remote]).split('\n').filter(Boolean).map(line=>{const [oid,ref]=line.split('\t');return [ref.replace(/^refs\/heads\//u,''),oid];}));
     const locals=localRefs(),remotes=remoteRefs();
     const branches=options.branch?[options.branch]:[...new Set([...locals.keys(),...remotes.keys()])].filter(b=>b!==defaultBranch&&eligibleBranch(b)).sort();
     for(const branch of branches){
-      const assess=()=>qualify({root,common,primary,branch,defaultBranch,target,release,membership:paseoMembership(root,worktrees(root)),trees:worktrees(root),localTip:localRefs().get(branch)??null,remoteOid:remoteRefs().get(branch)??null,options});
+      const assess=()=>qualify({root,common,primary,branch,defaultBranch,target,release,membership:paseoMembership(root,worktrees(root),release,branch),trees:worktrees(root),localTip:localRefs().get(branch)??null,remoteOid:remoteRefs().get(branch)??null,options});
       let c=assess();result.candidates.push(c);
       if(!c.eligible||options.dryRun)continue;
       if(c.remoteTip&&!options.localOnly){
@@ -129,19 +141,20 @@ export async function cleanupBranches(options){
       try{
         if(original.path){git(root,['worktree','remove',original.path]);if(existsSync(original.path)||worktrees(root).some(t=>t.path===original.path))throw Error('worktree absence not verified');c.worktreeRemoved=true;}
         if(original.local){
-          const nowTrees=worktrees(root),nowMembership=paseoMembership(root,nowTrees);
+          const nowTrees=worktrees(root),nowMembership=paseoMembership(root,nowTrees,release,branch);
           if(!nowMembership.known||nowTrees.some(t=>t.branch===branch))throw Error('ownership or occupancy changed before ref deletion');
           if(out(root,['rev-parse',`refs/heads/${branch}`])!==original.local||!contains(root,original.local,target))throw Error('local tip moved before deletion');
           git(root,['update-ref','-d',`refs/heads/${branch}`,original.local]);
           if(localRefs().has(branch))throw Error('local absence not verified');c.local='removed';
         }
         if(original.remote&&!options.localOnly){
-          const nowTrees=worktrees(root),nowMembership=paseoMembership(root,nowTrees);
+          const nowTrees=worktrees(root),nowMembership=paseoMembership(root,nowTrees,release,branch);
           if(!nowMembership.known||nowTrees.some(t=>t.branch===branch))throw Error('ownership or occupancy changed before remote deletion');
           if(remoteTip(root,topology.remote,`refs/heads/${branch}`)!==original.remote||remoteTip(root,topology.remote,topology.ref)!==target)throw Error('remote facts moved before deletion');
           const zero='0'.repeat(original.remote.length);
           const pushed=guardedPush(root,topology.remote,{localRef:'(delete)',localTip:zero,remoteRef:`refs/heads/${branch}`,oldTip:original.remote});
-          if(remoteTip(root,topology.remote,`refs/heads/${branch}`)!==null)throw Error(pushed.status===0?'remote absence not verified':'remote delete failed');c.remote='removed';
+          c.observedRemoteTip=remoteTip(root,topology.remote,`refs/heads/${branch}`);
+          if(c.observedRemoteTip!==null)throw Error(c.observedRemoteTip!==original.remote?'remote tip moved; retained':pushed.status===0?'remote absence not verified':'remote delete failed');c.remote='removed';
         }
         c.reason='eligible state removed';c.verification='verified';
       }catch(error){c.reason=error.message;c.verification='uncertain';result.status='partial';}

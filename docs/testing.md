@@ -35,7 +35,10 @@ every ordinary case added within an unchanged group.
 ## Direct integration and cleanup
 
 The shared command tests protect exact approved inputs, non-force publication,
-checkout preservation and conservative branch/worktree removal. Use disposable
+checkout preservation (including invocation from a linked source), merged-default
+history attribution, independent updater approval scope and conservative removal.
+Native evidence, canonical cross-worktree identity and explicit local-only default
+are production inputs, not test-only safety booleans. Use disposable
 Git repositories and a local bare remote for actual ref and worktree effects;
 replace only external policy observations at the existing process boundary.
 Run this group when CLI, Git integration, cleanup or caller contracts change.

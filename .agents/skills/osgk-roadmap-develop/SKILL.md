@@ -187,6 +187,12 @@ accepted evidence or pending input through its new frame submission. That
 continuation grants no automatic strategy write or objective archive; apply
 this skill’s destination, confirmation, review and publication requirements.
 
+Cleanup assessments use canonical primary repository/common-directory identity
+across inventory, authoring and neutral checkouts. When native ownership is
+needed, qualify the exact creator/owner evidence under [Operations](../../../.openspec-kit/standards/operations-and-handoffs.md#assess-and-clean-integrated-residue);
+missing tooling alone never proves absence. Preserve original caller/primary
+paths and retain unknown or contradictory provider state.
+
 ## Authoring procedure
 
 For a new roadmap collection identity, apply the shared
