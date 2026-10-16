@@ -398,3 +398,18 @@ confirmed; standalone origin and separately owned roadmap mapping are preserved.
 - **Changed and preserved proof:** AE2/AE5/AE6 now describe the approved corrections; AE7 retains identity-send protection. Other evidence/acceptance obligations remain unchanged and uncompleted. Strict validation and focused CLI owner/scenario/completeness checks pass; no implementation tests, live launches, probes, publication or acceptance occurred.
 - **Checkpoint action:** preserve substantively reviewed correction `8962f0fe`; create one terminal automatic-review record successor with `update:` prefix, message `update: record final bounded plan review`. Only `plan-review.md` changes. This is not the human record-only `review:` exception and does not amend a relied-upon commit. No push. Original incoming report stays unchanged/untracked.
 - **Communication reconciliation:** the record and final owner-facing result were rewritten from a finding-centric “dispositions resolved” summary to “plan stable, execution not authorized” followed by the concrete integration-conflict consequence. Both passages were materially simplified; the exact plan checkpoint, report-only rehearsal status, evidence/acceptance limits, next authority boundary and remaining dirt were retained. No meaning ambiguity remains for this authorized correction/review scope.
+
+## Round 7 — bounded in-context review of the Change Review correction
+
+- **Input:** Change Update `7f311c91` (parent `99d31b43`), from Change Review `findings.md` Feedback Item 2. Changed: proposal, design, tasks, `governed-work` and `governed-review` deltas.
+- **Scope and route:** bounded and context-integrated. The correction removes a role that only pointed at the planner and adds a documentation rewrite that preserves meaning. No new dependency, permission, external effect or Windows action. No isolated Stage 1.
+- **Checks:**
+  - No remaining plan text depends on a reviewer role.
+  - Design D2 now lists `stage-1-review` under the planner.
+  - The renamed ADDED requirement has no main-spec counterpart, so archive applicability is unaffected. MODIFIED headers are unchanged.
+  - `profiles.mjs` already resolves review through the `stage-1-review` workflow name (line 92), so Task 6.1 is a config, test and wording change.
+  - Tests that use `reviewer` as a fixture (cycle test, shipped-keys test) are covered by Task 6.1.
+  - AE10 and AE11 have executable checks. AE9 is reasonably not repeated, because the default pair is unchanged.
+  - Strict validation and `git diff --check` pass.
+- **Findings:** none blocking. The plan is stable for Change Execute Tasks 6.1–6.3. After delivery, it returns to the originating Change Review and Human Acceptance 1.
+- **Authority:** execution needs owner authorization. Planned effects: Linux-local file edits and test runs only; no Paseo launch and no publication.
