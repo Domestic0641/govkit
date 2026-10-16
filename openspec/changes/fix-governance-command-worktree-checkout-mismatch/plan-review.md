@@ -43,3 +43,34 @@ Both are `plan correction`. They restore the confirmed outcome ("the error says
 so, names both directories") and its planned documentation method; no
 protected meaning changes, so no owner briefing. Route: Change Update ->
 Plan Review.
+
+## Round 2
+
+- **Entry:** automatic return from Change Update (`4991cd40`, predecessor
+  `50fc68fe`). Changed paths: `proposal.md`, `design.md`, `tasks.md`; findings
+  F1 and F2 implemented. No delta specification changed; `skip_specs` remains
+  absent with one ADDED requirement.
+- **Placement:** same branch and worktree, clean. Practice archive `passed`
+  against `main` `4bf8cfcc`. Generator `--check` passes at the base, so 3.1 has
+  a clean baseline.
+- **Coverage / rigor:** `bounded` to the F1/F2 edits; Verification,
+  context-integrated.
+- **Result:** F1 and F2 are fully realized in design Decisions 1, 3 and 4, the
+  Documentation Plan, and tasks 1.3, 2.1, 2.4 and 3.1. No new defect.
+  Proposal, specification and unaffected decisions are unchanged.
+
+### Acceptance preview
+
+- **Automated Evidence:** task 1.3 tests (mismatch reason and
+  `checkoutMismatch` fields, unchanged malformed-envelope reason, rendered
+  "History recorded: false." reason, transport refusal with `fix` and no
+  attempt written); strict validation; `git diff --check`; generator
+  `--check`; full `./osgk-test`.
+- **Human Acceptance:** the owner reads the delivered mismatch diagnostic and
+  the revised AGENTS line and agrees they would have led the 2026-10-16 agent
+  straight to the fix.
+
+### Disposition
+
+Stable. Plan stability grants no execution authority; Change Execute needs
+separate owner authority.
