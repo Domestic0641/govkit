@@ -69,7 +69,10 @@ revision below ("I approve."):
   protected meaning will replace that reference with written output.
 - **Agent profiles.** One planner role at three levels: planner, deep planner
   and architect. "Architect" is only the strongest planner level; it has the
-  same responsibilities and no extra authority. The worker delivers reviewed
+  same responsibilities and no extra authority. The Kit already has a separate
+  `plan-reviewer` role for isolated plan review, delivered by
+  `update-default-model-roles`; 3c decides how it fits with the planner
+  levels. The worker delivers reviewed
   plans. A supervisor and an orchestrator come later. Each profile's model is a
   setting, so changing models later doesn't change plans or profile names.
 - **Plans name their agents.** Each protected-meaning proposal names the
@@ -79,7 +82,9 @@ revision below ("I approve."):
 - **`launch-approval` settings.**
   - `always-ask`: as delivered in item 1.
   - `ask-on-escalation`: the agents named in the plan are used without asking;
-    the owner is asked before any runtime escalation.
+    the owner is asked before any runtime escalation. Item 1 already delivered
+    it for role defaults, and it is now the Kit default; 3d extends it to
+    plan-named agents and runtime escalation.
   - `never-ask`: the agent routes, launches and escalates sessions on its own
     judgment.
 
@@ -99,14 +104,19 @@ revision below ("I approve."):
   two are matched up when the change completes; this roadmap makes no edit to
   the change or its branch.
 - **Outcome:** Model roles in a Kit default file with a project overlay; the
-  `launch-approval` setting, starting at `always-ask`, with a project override;
+  `launch-approval` setting (`always-ask`, `ask-on-escalation` or
+  `always-external`), with a project override;
   launch checks; safe retry without duplicate sessions; and a model check after
   launch. Every step up to a stronger model needs the owner's approval.
 - **Next usable state:** The owner configures models once per project and
   approves launches with a short yes instead of choosing a model each time.
 - **Detail:** The change's proposal, design, specifications and review
   records own the exact behavior. `never-ask` was deferred from this change to
-  item 3.
+  item 3. The standalone
+  [update-default-model-roles](../../openspec/changes/archive/2026-10-16-update-default-model-roles/proposal.md)
+  change later changed the Kit defaults, made `ask-on-escalation` the default
+  setting, and split isolated review into `stage-1-plan-review` (new
+  `plan-reviewer` role) and `stage-1-change-review`.
 
 ### 2. Pi-native session provenance
 
@@ -173,7 +183,8 @@ revision below ("I approve."):
     [The item 1 design](../../openspec/changes/archive/2026-10-16-configurable-recoverable-session-handoffs/design.md)
     deferred this to the escalation item.
   - **3c. Plan-named agent profiles.** Planner, deep planner and architect
-    build on item 1's model roles and tiers. Each protected-meaning proposal
+    build on item 1's model roles and tiers, and on the existing
+    `plan-reviewer` role. Each protected-meaning proposal
     names the planning agent and the review agent, and the Change Initiate
     launch uses them. Plan Review may revise them.
   - **3d. Runtime escalation and `launch-approval`.** Start from the owner's
@@ -195,8 +206,9 @@ revision below ("I approve."):
 
     The design decides what counts as "the same problem", how the agent shows
     its evidence, how far an escalation reaches, and when the agent must still
-    stop for the owner. It then delivers `ask-on-escalation` and `never-ask`
-    as defined in the principles.
+    stop for the owner. It then extends `ask-on-escalation` to plan-named
+    agents and runtime escalation, and delivers `never-ask`, as defined in the
+    principles.
 - **Why third:** Profiles and escalation choose which session runs the work;
   they rely on item 2 for session creation and history. 3a and 3b don't
   depend on item 2 and may run whenever there is capacity.

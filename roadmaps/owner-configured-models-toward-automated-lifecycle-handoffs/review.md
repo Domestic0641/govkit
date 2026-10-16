@@ -112,7 +112,7 @@ Active packets:
 
 Active roadmaps: `cli-agent-actions` is covered by findings 2 and 3; `direct-integration-and-clean-branches` is unrelated beyond the drift noted above.
 
-Active changes: none are published under `openspec/changes/`. Unpublished change branches: `update-default-model-roles` is paused for this roadmap and may overlap item 3 (3b–3d); its route stays an owner decision after this review. `harden-release-command`, `isolate-direct-side-work`, `preserve-confirmation-state-and-trust-diagnostics` and `resume-completion-after-unrehearsed-archive` are unrelated.
+Active changes: none are published under `openspec/changes/`. Unpublished change branches: `update-default-model-roles` is paused for this roadmap and may overlap item 3 (3b–3d); its route stays an owner decision after this review. *(Superseded below: the change was completed standalone on `main@4bf8cfcc`.)* `harden-release-command`, `isolate-direct-side-work`, `preserve-confirmation-state-and-trust-diagnostics` and `resume-completion-after-unrehearsed-archive` are unrelated.
 
 ### Result
 
@@ -141,3 +141,21 @@ Coverage: bounded to the five applied corrections and their direct effects. Rigo
 - **5. Links:** all resolve.
 
 No new defect. Result: **stable** at the commit that records this recheck. Publication to `main` and deletion of the remote roadmap branch are not authorized.
+
+## Second reconciliation with published `main` (`4bf8cfcc`)
+
+Before publication, `main` had moved to `4bf8cfcc`: `update-default-model-roles` was completed and archived as a standalone change, by the owner's choice recorded in its proposal. That settles its route; it is not part of item 3. No file changed on both sides. The merge left every file in this collection and in `improvements/` byte-identical.
+
+The change made three roadmap statements stale. The owner approved these corrections ("yes", 2026-10-16):
+
+1. **Item 1.** The outcome now lists all three delivered settings (`always-ask`, `ask-on-escalation`, `always-external`) instead of "starting at `always-ask`", and its detail links the standalone change and states what it changed.
+2. **`ask-on-escalation`.** The principle and 3d now say item 1 already delivered it for role defaults and it is the Kit default; 3d extends it to plan-named agents and runtime escalation, and delivers `never-ask`.
+3. **`plan-reviewer`.** The principles and 3c recognise the existing role for isolated plan review; 3c decides how it fits with the planner levels.
+
+The scan record above is annotated, not rewritten.
+
+### Stage 2 — bounded recheck
+
+Coverage: bounded to these three corrections. Rigor: Focused, presiding context. Checked against `main@4bf8cfcc`: `model-roles.yaml` has `launch-approval: ask-on-escalation` and a `plan-reviewer` role for `stage-1-plan-review`; `profiles.mjs` accepts `always-ask`, `ask-on-escalation` and `always-external`. Item 1, the principles, 3c, 3d, the sequence and the completion criterion agree. `never-ask` still arrives only after 3d. All links resolve. No new defect.
+
+Result: **stable** at the commit that records this recheck. Publication and remote branch deletion are not yet authorized.
