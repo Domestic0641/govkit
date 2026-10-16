@@ -83,3 +83,37 @@ This is owner-operated external Stage 1 work supplied through human entry. It is
 Earlier open decision, unchanged: the four link effects outside the authoring paths.
 
 Result: not stable. Corrections 1–4 and the link repairs wait for owner confirmation; nothing has been applied to `roadmap.md` or `disposition.md`. Publication and remote branch deletion are not authorized.
+
+## Reconciliation with published `main` (resumed Stage 2)
+
+### Provenance
+
+The original presiding session was archived before it finished Stage 2. On 2026-10-16 the owner asked a fresh session to resume Stage 2 from this record, then asked for a reconciliation plan that loses no detail of the revision, and approved it. Published `main` had moved from the branch base `19242653` to `7b83bbb5`. The 20 commits in between complete and archive `govern-improvement-lifecycle-and-deduplication`.
+
+### Merge
+
+`main@7b83bbb5` was merged into this branch (merge commit, no rebase). Commits `c493d704`, `4e5a6e85` and `8c71c579` keep their hashes. No file changed on both sides. After the merge, every file in this collection and in `improvements/archive/2026-10-16-session-provenance-graph/` is byte-identical to `8c71c579`, and the active `improvements/features/session-provenance-graph/` source remains absent. On `main` that packet was unchanged, so this branch's intact move still applies.
+
+### Rule changes and their effect
+
+- **Improvement packets.** Roadmap Develop step 4 and the roadmaps standard now require a full scan: the title and summary of every active packet, plus active roadmap items and changes, recorded with a judgment in this file. The revision recorded only `session-provenance-graph`. The scan below closes that gap.
+- **Packet disposition wording.** "Adoption" is now a full-use planning disposition carried in the roadmap checkpoint. The existing move already enumerates the source, intact destination, disposition and roadmap link, so it satisfies the new rule unchanged.
+- **Other drift.** `direct-integration-and-clean-branches` marks its item 3 Done, and the roadmap-development spec was updated to match. Neither changes this roadmap's strategy or invalidates a review claim.
+
+### Full scan (`main@7b83bbb5`)
+
+Active packets:
+
+- `features/session-provenance-graph`: fully used by item 2, archived in this revision (unchanged).
+- `features/windows-paseo-workspaces-and-session-handoffs`: related but separate. The owner deferred Windows support; the roadmap already links it under Not included. No change.
+- `features/add-bounded-cheap-classifier`: related but separate. It proposes an optional typed decision layer for tool-call risk and repository triage, not owner-configured lifecycle roles, review independence or handoffs. It could later use item 3's profiles, but neither depends on the other. No change.
+- `features/optimize-harness-context-compaction`: related but separate. It concerns context size within a session; item 2c concerns archiving sessions with no remaining work. No change.
+- `bugs/harden-release-command`, `bugs/preserve-working-state-after-refused-confirmation`, `bugs/resume-completion-after-unrehearsed-archive`, `bugs/untrusted-worktree-correlation-diagnostics`, `features/cross-platform-line-endings`, `features/documentation-family-authoring-in-planning`: unrelated to this objective.
+
+Active roadmaps: `cli-agent-actions` is covered by findings 2 and 3; `direct-integration-and-clean-branches` is unrelated beyond the drift noted above.
+
+Active changes: none are published under `openspec/changes/`. Unpublished change branches: `update-default-model-roles` is paused for this roadmap and may overlap item 3 (3b–3d); its route stays an owner decision after this review. `harden-release-command`, `isolate-direct-side-work`, `preserve-confirmation-state-and-trust-diagnostics` and `resume-completion-after-unrehearsed-archive` are unrelated.
+
+### Result
+
+The reconciliation adds no finding and changes no strategy. The independent-review result stands: not stable. Corrections 1–4 and the link repairs still wait for owner confirmation.
