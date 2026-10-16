@@ -86,3 +86,32 @@ plan/review/execution route, the owner answered “approve.” This approves the
 consolidated correction above, preserving the outcome and listed exclusions.
 Change Update realizes this packet in proposal/design/tasks; no delivery
 mutation occurs before stable Plan Review.
+
+## Bounded correction review — Findings 1–5 resolved
+
+Reviewed correction `cfdeb29257f9155c7e9e348a7c19d1a7b8fe4e73` (tree
+`952beebf41969eacbe65e5960ee01dd7eedb71a1`) against stable corrected plan
+`6fd27771`, preserving original delivery `18c6afcf` and review `647fd162`.
+Automatic bounded context-integrated Stage 1 covers the correction and its
+combined effect with the original delivery; no second isolated dispatch.
+
+- Finding 1 resolved: roadmap standard now invokes full scan and canonical
+  planning dispositions, with bounded detail and local review record.
+- Finding 2 resolved: Operations' publication and inherited-history checks
+  explicitly admit confirmed remainders and retain exact-scope/history/tree,
+  default-drift, parent-order, policy and separate publication-authority gates.
+- Finding 3 resolved: Harness admission and roadmap placement/write scope
+  enumerate confirmed full/partial packet effects, not separate adoption grants.
+- Finding 4 resolved: Change Complete step 11 and Operations name the used-path
+  and planning-base source, qualified T comparison and stop/reconciliation
+  before integration. Existing exact-path guards need no code change.
+- Finding 5 resolved: evidence withdraws original six-surface sufficiency and
+  extends each case through applicable placement/publication/completion gates,
+  retaining the instruction-trace and source-inspection limitations.
+
+Stage 2 independently inspected the corrected diff and canonical consumers;
+no new blocking defect or unapproved effect found. Cosmetic wrapping is
+nonblocking and does not alter instruction meaning. Corrected delivery is
+stable and ready for Human Acceptance 1, not accepted or ready to integrate
+without that decision and Change Complete admission. All prior commits remain
+reachable; no amendment or publication performed.

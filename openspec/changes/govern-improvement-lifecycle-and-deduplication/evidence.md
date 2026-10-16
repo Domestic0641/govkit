@@ -396,3 +396,55 @@ These remain structural evidence, not observed agent judgment. The changed
 consumer rules receive the extended manual trace and source inspection above.
 All 15 tracked tasks are delivered. Independent bounded Change Review and
 Human Acceptance 1 remain pending.
+
+## Change Review return — stable, Human Acceptance pending
+
+### Preflight and independent bounded verification
+
+Automatic return from Execute `cfdeb292`, baseline `6fd27771`, original
+Stage 1 delivery baseline `18c6afcf`. Coverage **bounded**: only the approved
+Findings 1–5 correction and directly affected consumer relationships. Generic
+Git and actual Paseo session placement passed at the corrected tip; the
+worktree was clean. Structured exact-runtime diagnostics passed; Status
+planning complete; Apply reports 15/15 complete, no remaining tasks.
+
+Verify dimensions:
+
+- **Completeness:** 15/15 tasks; all 15 added/modified requirements across four
+  delta files have instruction implementation. Improvement-reporting maps to
+  the shared standard and Capture/Initiate/Roadmap consumers; change-initiation
+  maps to Initiate discovery/use; governed-work maps to Harness scope and
+  roadmap admission; roadmap-development maps to discovery, records,
+  confirmed effects and Operations publication.
+- **Correctness:** full-use, partial-use, unrelated/deferred, overlap,
+  uncertainty and omitted-confirmation scenarios follow the recorded traces.
+  Placement/publication scope and changed-default scenarios are now traced
+  through their actual consuming steps. Structural tests do not establish
+  agent judgment; real agent behavior remains unobserved, as planned.
+- **Coherence:** Decisions 1–6 and the extended Documentation Plan are realized;
+  canonical packet procedures stay in one owner. Consumers retain local timing,
+  scope, record and stops. No code, new fixture, classifier, external effect,
+  roadmap strategy edit or existing-backlog cleanup was added.
+
+Independently reran at `cfdeb292`:
+`openspec validate govern-improvement-lifecycle-and-deduplication --strict`
+passed; `node --test tests/improvement-organization.test.mjs` passed 3/3;
+`git diff 6fd27771..cfdeb292 --check` passed. Original unaffected proof is
+preserved; corrected Manual Check 1 supersedes the earlier incomplete full-path
+claim. No new critical issue or warning found in this bounded review.
+Findings 1–5 resolved in [findings.md](findings.md).
+
+### Human Acceptance 1: Owner decision on Manual Check 1
+
+Pending. Owner is asked whether the documented instruction walkthrough gives
+the intended five outcomes: full use archives intact; partial use leaves a
+current reconciled remainder; unused packets stay unchanged; overlap enhances
+rather than competes; unclear overlap stops without a write. The extended
+trace includes placement, publication and completion safeguards. A clarification
+or rejection returns to Change Review assessment rather than inferred approval.
+Real-use observation remains a post-completion follow-up, not a claimed test.
+
+Owner-facing assessment rewrite: shortened the result to corrected rules,
+passing checks and the five concrete outcomes, with one acceptance question.
+Retained acceptance ID, evidence locator, instruction-only limitation and no
+completion/publication authority. No unresolved writing target.
