@@ -6,8 +6,8 @@ import {join,resolve} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {eligibleBranch,parseCleanupArgs} from '../.openspec-kit/lib/branch-cleanup.mjs';
 test('cleanup bounds selectors, families and local-only mode',()=>{
-  for(const b of ['improvement/a','roadmap/a','change/a','direct/a','osgk/upgrade-a','osgk/install-a'])assert.equal(eligibleBranch(b),true);
-  for(const b of ['main','archive/a','feature/a','direct','directx/a','osgk/other-a'])assert.equal(eligibleBranch(b),false);
+  for(const b of ['improvement/a','roadmap/a','change/a','osgk/upgrade-a','osgk/install-a'])assert.equal(eligibleBranch(b),true);
+  for(const b of ['main','archive/a','feature/a','osgk/other-a'])assert.equal(eligibleBranch(b),false);
   assert.throws(()=>parseCleanupArgs([],process.cwd()));assert.throws(()=>parseCleanupArgs(['--sweep','--branch','change/a'],process.cwd()));
   assert.throws(()=>parseCleanupArgs(['--sweep','--local-only'],process.cwd()));
   assert.equal(parseCleanupArgs(['--sweep','--local-only','--integration-tip','a'.repeat(40),'--default-branch','main'],process.cwd()).localOnly,true);
@@ -36,13 +36,13 @@ if(endpoint.includes('/rules/branches/'))value=[[]];else if(endpoint.includes('/
   const invoke=(args,selectedEnv=env,cwd)=>{const r=spawnSync(resolve('osgk'),['branch-cleanup','--target',neutral,'--json',...args],{encoding:'utf8',env:selectedEnv,cwd});return {code:r.status,...JSON.parse(r.stdout).result};};
   const originalBase=T;run(root,['checkout','-b','manual-topic']);writeFileSync(join(root,'manual-packet'),'real topic content');run(root,['add','manual-packet']);run(root,['commit','-m','manual topic']);const manualTip=run(root,['rev-parse','HEAD']);run(root,['checkout','main']);run(root,['merge','--no-ff','--no-edit',manualTip]);T=run(root,['rev-parse','HEAD']);assert.equal(run(root,['show','-s','--format=%P',T]),originalBase+' '+manualTip);run(root,['push','origin','main']);
   const candidates=[];
-  for(const [i,branch] of ['improvement/a','roadmap/a','change/a','direct/a','osgk/upgrade-a','osgk/install-a'].entries()){
+  for(const [i,branch] of ['improvement/a','roadmap/a','change/a','osgk/upgrade-a','osgk/install-a'].entries()){
     const path=join(dir,'candidate-'+i);run(root,['worktree','add','-b',branch,path,manualTip]);run(root,['push','origin',branch]);
     candidates.push({branch,worktreePath:realpathSync(path),expectedLocalTip:manualTip,expectedRemoteTip:manualTip,sourceKind:'owner-release',provenance:'fixture owner releases exact candidate with no dependency/recovery need',operationId:'fixture-operation'});
   }
   const common=realpathSync(join(root,'.git')),file=join(dir,'release.json');
   writeFileSync(file,JSON.stringify({repository:realpathSync(root),commonDirectory:common,operationId:'fixture-operation',candidates}));
-  const inventory=invoke(['--sweep','--dry-run']);assert.equal(inventory.code,0);assert.equal(inventory.candidates.length,6);assert.ok(inventory.candidates.every(c=>c.local==='retained'));
+  const inventory=invoke(['--sweep','--dry-run']);assert.equal(inventory.code,0);assert.equal(inventory.candidates.length,5);assert.ok(inventory.candidates.every(c=>c.local==='retained'));
   const missing=invoke(['--branch','improvement/a']);assert.match(missing.candidates[0].reason,/release/u);assert.ok(existsSync(candidates[0].worktreePath));
   const stale=invoke(['--branch','improvement/a','--release-file',file,'--operation-id','other-operation']);assert.match(stale.candidates[0].reason,/release/u);
 

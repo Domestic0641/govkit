@@ -7,12 +7,12 @@ import {inspectGitHubRepositoryPolicy,createGhApiReader} from './github-reposito
 export const CLEANUP_SCHEMA='osgk-branch-cleanup/v1';
 export const CLEANUP_HELP=`Usage: ./osgk branch-cleanup (--branch <name> | --sweep) [--target <repository>] [--dry-run] [--release-file <file> --operation-id <id>] [--json]
 Completion only: --local-only --integration-tip <M> --default-branch <name> (no remote mutation).
-Eligible: improvement/*, roadmap/*, change/*, direct/*, osgk/upgrade-*, osgk/install-*.
+Eligible: improvement/*, roadmap/*, change/*, osgk/upgrade-*, osgk/install-*.
 Inventory first. Missing current exact release evidence retains candidates.
 Example: ./osgk branch-cleanup --sweep --dry-run --json
 Paseo-held, current, primary, unsafe and unknown state is retained.
 `;
-export function eligibleBranch(branch) { return /^(?:(?:improvement|roadmap|change|direct)\/.+|osgk\/(?:upgrade|install)-.+)$/u.test(branch); }
+export function eligibleBranch(branch) { return /^(?:(?:improvement|roadmap|change)\/.+|osgk\/(?:upgrade|install)-.+)$/u.test(branch); }
 export function parseCleanupArgs(args,root) {
   const options={target:resolve(root)}, seen=new Set();
   for(let i=0;i<args.length;i++) {

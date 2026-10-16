@@ -195,8 +195,10 @@ or approval, then follow applicable operational procedures and safeguards.
 ### DIRECT working mode
 
 Use the [Frame Decision Rules](#frame-decision-rules) to establish DIRECT.
-During an active governed change, DIRECT side work follows the
-[isolated side-work route](.openspec-kit/standards/workflow-rules.md#isolate-direct-side-work-during-a-governed-change).
+Never edit or commit DIRECT work in a governed change worktree or on its
+branch. Work on the default branch, or in a non-governed checkout or
+worktree the owner directs. Work on a change's own content belongs to that
+change's governed workflow.
 
 Before making project changes, ensure the owner's intention, exact action and
 scope are clear and authorized. Explain DIRECT's implications for the project

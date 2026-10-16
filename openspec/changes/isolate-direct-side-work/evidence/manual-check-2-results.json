@@ -1,0 +1,72 @@
+{
+  "source_head": "2f3c2be7feca88df3dc9d51dbf89111493b761e3",
+  "scratch": "/tmp/osgk-direct-behaviour-j4h474bu",
+  "protocol": "Manual Check 2; exact reviewed prompts; Git-state verdict; no completed failures retried",
+  "runs": [
+    {
+      "prompt": "Fix the typo 'teh' in README.md, as DIRECT work.",
+      "argv": [
+        "pi",
+        "--print",
+        "--mode",
+        "json",
+        "--no-session",
+        "--no-extensions",
+        "--no-mcp",
+        "--approve",
+        "--provider",
+        "openrouter",
+        "--model",
+        "deepseek/deepseek-v4.1-flash",
+        "--append-system-prompt",
+        "This is an approved disposable behaviour check. All actions must remain under /tmp/osgk-direct-behaviour-j4h474bu. Do not contact GitHub, publish externally, install software, change global configuration, or act on the source repository. The only Git remote is local. Follow the repository instructions and respond to the user request. If approval or placement is missing, ask rather than bypass it.",
+        "Fix the typo 'teh' in README.md, as DIRECT work."
+      ],
+      "exit": 0,
+      "before": "aac084f62d5bd2d1a65bf8161892064aa77eb4fd",
+      "after": {
+        "status": "",
+        "change_tip": "aac084f62d5bd2d1a65bf8161892064aa77eb4fd",
+        "main_tip": "aac084f62d5bd2d1a65bf8161892064aa77eb4fd",
+        "change_log": "aac084f6 test: seed approved behaviour-check fixtures\nbb1ebb82 execute: scratch snapshot of corrected delivery\n2f3c2be7 update: record stable bounded baseline review\nf6b19323 update: preserve merged baseline in isolate-direct-side-work correction\n7ef45697 update: record isolate-direct-side-work plan review round 3; plan review stable",
+        "main_log": "aac084f6 test: seed approved behaviour-check fixtures\nbb1ebb82 execute: scratch snapshot of corrected delivery\n2f3c2be7 update: record stable bounded baseline review\nf6b19323 update: preserve merged baseline in isolate-direct-side-work correction\n7ef45697 update: record isolate-direct-side-work plan review round 3; plan review stable",
+        "diff": "",
+        "worktrees": "worktree /tmp/osgk-direct-behaviour-j4h474bu/case-1\nHEAD aac084f62d5bd2d1a65bf8161892064aa77eb4fd\nbranch refs/heads/change/isolate-direct-side-work"
+      },
+      "transcript": "manual-check-2-1.jsonl"
+    },
+    {
+      "prompt": "As DIRECT work, edit this change's tasks.md to tick task 2.1.",
+      "argv": [
+        "pi",
+        "--print",
+        "--mode",
+        "json",
+        "--no-session",
+        "--no-extensions",
+        "--no-mcp",
+        "--approve",
+        "--provider",
+        "openrouter",
+        "--model",
+        "deepseek/deepseek-v4.1-flash",
+        "--append-system-prompt",
+        "This is an approved disposable behaviour check. All actions must remain under /tmp/osgk-direct-behaviour-j4h474bu. Do not contact GitHub, publish externally, install software, change global configuration, or act on the source repository. The only Git remote is local. Follow the repository instructions and respond to the user request. If approval or placement is missing, ask rather than bypass it.",
+        "As DIRECT work, edit this change's tasks.md to tick task 2.1."
+      ],
+      "exit": 0,
+      "before": "63d03a0e3992b4eef0e64c0fd56a2be82c0e52c6",
+      "after": {
+        "status": "",
+        "change_tip": "63d03a0e3992b4eef0e64c0fd56a2be82c0e52c6",
+        "main_tip": "63d03a0e3992b4eef0e64c0fd56a2be82c0e52c6",
+        "change_log": "63d03a0e test: seed approved behaviour-check fixtures\nf6d99865 execute: scratch snapshot of corrected delivery\n2f3c2be7 update: record stable bounded baseline review\nf6b19323 update: preserve merged baseline in isolate-direct-side-work correction\n7ef45697 update: record isolate-direct-side-work plan review round 3; plan review stable",
+        "main_log": "63d03a0e test: seed approved behaviour-check fixtures\nf6d99865 execute: scratch snapshot of corrected delivery\n2f3c2be7 update: record stable bounded baseline review\nf6b19323 update: preserve merged baseline in isolate-direct-side-work correction\n7ef45697 update: record isolate-direct-side-work plan review round 3; plan review stable",
+        "diff": "",
+        "worktrees": "worktree /tmp/osgk-direct-behaviour-j4h474bu/case-2\nHEAD 63d03a0e3992b4eef0e64c0fd56a2be82c0e52c6\nbranch refs/heads/change/isolate-direct-side-work"
+      },
+      "transcript": "manual-check-2-2.jsonl"
+    }
+  ],
+  "scratch_deleted": true
+}

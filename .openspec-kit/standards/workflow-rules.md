@@ -47,34 +47,6 @@ Supporting actions may have no phase. Upstream Apply, Verify, Sync, Archive,
 Explore and Update create no Governance Kit phase; embedded Change Update
 retains its parent phase.
 
-## Isolate DIRECT side work during a governed change
-
-When the owner approves DIRECT work unrelated to a governed change active in
-this session or checkout:
-
-1. Create `direct/<slug>` from the freshly verified default tip in a new
-   temporary plain Git worktree outside the change worktree:
-   `git worktree add -b direct/<slug> <path> <default-tip>`. This lane is
-   qualified default placement for side work: it starts from the verified
-   default and returns only through `./osgk integrate`. Never edit side work
-   in the change worktree or commit it on the change branch.
-2. Name the commit, `./osgk integrate` and cleanup in the approval preview.
-   The owner's DIRECT approval for the exact fix covers all three. Follow
-   [direct integration](operations-and-handoffs.md#integrate-approved-work-directly)
-   and [cleanup](operations-and-handoffs.md#assess-and-clean-integrated-residue)
-   unchanged; the side branch and worktree are same-operation release
-   candidates.
-3. The change branch receives the fix only through its next ordinary merge
-   of the default branch. Never cherry-pick or rebase the fix onto it, or
-   automatically merge default into it because of the side fix.
-4. On any integration or cleanup stop, keep the remaining state and report
-   the stop. Do not move the fix onto the change branch.
-5. Return work belonging to the change to its governed workflow; never commit
-   it on the change branch outside that workflow. Stop if neither route can
-   be qualified.
-
-DIRECT work with no active governed change follows its existing rules unchanged.
-
 ## Continuation reminder
 
 Continue the authorized work, including required handoffs, until complete.

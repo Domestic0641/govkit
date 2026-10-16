@@ -14,10 +14,8 @@ mutation is allowed.
 After Governance acquires a target, classify its Git location before lifecycle
 mutation. Qualified supporting direct or standalone documentation work belongs
 on the qualified default/main branch. Roadmap work uses the narrowly qualified
-isolated exception below, not the active change workspace.
-DIRECT side work during an active governed change uses the isolated
-[`direct/<slug>` lane](workflow-rules.md#isolate-direct-side-work-during-a-governed-change).
-An existing change belongs on `change/<identity>` in its exact registered worktree. Change
+isolated exception below, not the active change workspace. An existing
+change belongs on `change/<identity>` in its exact registered worktree. Change
 Initiate owns the existing route for creating a new change branch and
 workspace. For change lifecycle work, if current and required placement differ, report both and use only
 an already qualified handoff or stop. The frame never stores placement.
