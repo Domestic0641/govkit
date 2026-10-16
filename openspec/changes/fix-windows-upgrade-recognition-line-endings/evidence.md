@@ -67,3 +67,26 @@ and scope explanation for the owner and reviewer. The rewrite shortened the
 results into commands and outcomes and kept precise error codes, counts and
 paths. Captured logs and the reviewed task wording were retained verbatim.
 No reusable documentation changes or testing-guide changes are needed.
+
+## Automated Evidence 3 / Task 2.3 — blocked by host access
+
+Implementation checkpoint: `6ad0922dbce731c66059502a4ec5e51835310a81`.
+A bounded source archive from that commit (implementation, tests and required
+source support, excluding historical change evidence) was prepared under
+`~/.cache/paseo-windows/rdp/in/fix-windows-upgrade-recognition-source.tar.gz`.
+The first `rdp.windows_put` attempt returned `rdp not approved for this session`.
+No successful upload or Windows test execution is established. The operation
+was not retried; no remote command or cleanup was attempted past the access
+refusal. Remote residue is unverified. The owner must enable/approve this
+session's configured `rdp` access before task 2.3 can resume.
+
+Tasks 1.1, 1.2, 2.1 and 2.2 are complete. Task 2.3 remains unchecked; no other
+safe execution task remains. Windows proof, independent Change Review and Human
+Acceptance 1 are pending. The implementation is not represented as delivery-complete
+or ready for rebuilding the release.
+
+The final blocker explanation was rewritten for the owner to distinguish plan
+authority from the tool's session-access refusal. Exact errors, checkpoint,
+remaining task and unverified remote state were retained. This record is a linked
+execution successor because Windows staging relied on the implementation commit;
+the implementation checkpoint is preserved. No publication is performed.
