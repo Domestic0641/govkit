@@ -774,3 +774,11 @@ native Windows, live provider, credential or authenticated-release claims;
 known archive-rehearsal conflicts remain a later integration concern. Human
 Acceptance 1 is pending explicit owner judgment using the Task 6.4 walkthrough
 plus the protected startup-invocation diagnostics.
+
+## Human Acceptance 1 — owner decision
+
+After a plain-language explanation of the four-step walkthrough (Task 6.4) and
+the startup-checkout fix, the owner answered "I accept" (2026-10-16). Human
+Acceptance 1 is accepted for stable reviewed delivery 6d2f53bf, recorded at
+9acd606d. Acceptance does not authorize completion, archive, integration,
+publication or cleanup; those require Change Complete under its own approval.
