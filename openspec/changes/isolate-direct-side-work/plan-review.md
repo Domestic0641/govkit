@@ -222,3 +222,30 @@ Writing reconciliation: for proposal baseline, design restoration, task 1.1
 and this record, replaced the ambiguous “restore base” instruction with the
 pinned integrated default and its preservation condition. Retained commands,
 labels and other approved text; no requirement or proof obligation weakened.
+
+
+## Round 4: bounded baseline correction at `f6b19323`
+
+Automatic return from Change Update under the existing Execute frame.
+Coverage bounded; rigor Verification; context-integrated Stage 1. The owner
+approved this same-session correction and re-review. No isolated reviewer
+is needed for the pinned-baseline correction; no delivery is reviewed here.
+
+Stage 1 checked the four-path diff, the original delivery's eight paths, and
+`ec6eea79..4bf8cfcc`: only the placement standard among those eight contains
+accepted merged updates. Restoring from `4bf8cfcc` removes the side-work
+route without undoing the model-role change. Comparison against that same
+integrated default excludes unrelated accepted work. The single rule and
+spec scenario, Manual Check 2 and Human Acceptance 1 are unchanged. No new
+finding or consequential choice remains. This is the smallest faithful fix:
+no reverse-patch machinery, new workflow or additional test apparatus.
+
+Strict validation passed. Archive rehearsal against `4bf8cfcc` passed with
+no paths or detail and both whitespace checks at 0; `git diff --check` passed.
+The spec delta is unchanged and `skip_specs` remains unset.
+
+Stage 2: PR-3 resolved; corrected plan stable. Resume the already-authorized
+Execute work in this session, as the owner requested; no fresh-agent launch.
+Acceptance remains pending. Writing reconciliation: condensed the review to
+the baseline claim, inspected evidence, unchanged obligations and result;
+retained exact checkpoint and validation identifiers.
