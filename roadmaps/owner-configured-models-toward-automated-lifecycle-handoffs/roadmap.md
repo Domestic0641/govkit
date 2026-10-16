@@ -40,9 +40,7 @@ The owner set this direction on 2026-10-16, during Plan Review of
 
 ### 1. Configurable model selection
 
-- **Status:** In progress as the active change
-  `configurable-recoverable-session-handoffs`, on branch
-  `change/configurable-recoverable-session-handoffs`, in Plan Review.
+- **Status:** Done; [configurable-recoverable-session-handoffs](../../openspec/changes/archive/2026-10-16-configurable-recoverable-session-handoffs/).
 - **Relationship:** The change stays standalone in its own records, by the
   owner's decision. Only this roadmap records that the change is item 1. The
   two are matched up when the change completes; this roadmap makes no edit to
@@ -124,9 +122,16 @@ The owner set this direction on 2026-10-16, during Plan Review of
   by one roadmap.
 - **Boundaries:** Protected-meaning decisions, human acceptance and
   publication stay with the owner unless the owner's rules say otherwise.
-  Independent review stays independent. Development includes the handoffs
-  item 1 left out, such as the Change Review to Change Complete handoff. No
-  general scheduler or workflow engine.
+  Independent review stays independent. Item 3 builds the remaining automated
+  handoff behavior on item 1's consequence-based session routes. No general
+  scheduler or workflow engine.
+- **One approval per decision point:** When a workflow asks the owner to
+  approve protected meaning and the next step will start a new session, it
+  asks both in one request. The request includes the launch and the proposed
+  provider, model and reasoning level from item 1's configured roles, so one
+  yes covers all of it. A separate question is needed only when the owner
+  changes the model, or the launch needs a decision the combined request
+  didn't include.
 - **Primary real-use proof:** A real change moves through its lifecycle
   transitions under `never-ask`, with the owner involved only at the decisions
   that stay theirs. Each session uses the configured model and starts from the
@@ -161,6 +166,6 @@ The objective is realized when real governed changes move between lifecycle
 sessions with owner involvement only at the decisions that stay theirs, using
 the configured models and escalating only under item 2's criteria.
 
-Item 1 continues in its own change. After stable roadmap review, item 2 is the
-next candidate for separately authorized Change Initiate, once item 1 is
-accepted. Nothing starts automatically.
+Item 1 is accepted and archived. After stable roadmap review, item 2 is the
+next candidate for separately authorized Change Initiate. Nothing starts
+automatically.
