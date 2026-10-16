@@ -22,12 +22,10 @@ the selected roadmap item.
 ### Requirement: Direct packet adoption archives the packet while roadmap adoption routes to Roadmap Develop
 When initiation takes any part of an active packet's substance into the
 change plan, it SHALL disposition that packet in the same planning checkpoint
-under the improvement-reporting rule for used packets: archive it intact with
-a disposition and change locator when fully used, or rewrite it as a
-reconciled remainder when partly used. It SHALL link the archived or
-reconciled packet from the change. Substance that would change roadmap
-strategy SHALL route through Roadmap Develop rather than silently altering
-strategy, and initiation SHALL leave that part of the packet unused.
+under the improvement-reporting rule for used packets and SHALL link it from
+the change. Substance that would change roadmap strategy SHALL route through
+Roadmap Develop rather than silently altering strategy, and initiation SHALL
+leave that part of the packet unused.
 
 #### Scenario: Linked project proposal supports a standalone change
 - **WHEN** the owner authorizes a standalone change from a linked active project improvement packet

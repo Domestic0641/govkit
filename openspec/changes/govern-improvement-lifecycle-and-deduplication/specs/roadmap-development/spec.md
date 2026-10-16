@@ -2,12 +2,11 @@
 
 ### Requirement: Roadmap development considers and preserves relevant improvement packets
 Roadmap Develop SHALL scan the titles and summaries of all active improvement
-packets during discovery, read those relevant to the objective in full, and
-record which it used and which it judged unrelated. An explicit owner request
-to compare a named packet set or proposals matching one bounded outcome
-criterion SHALL make that set relevant. When the roadmap takes any part of a
-packet's substance, Roadmap Develop SHALL disposition that packet in the same
-roadmap checkpoint under the improvement-reporting rule for used packets.
+packets, read those relevant to the objective in full, and record which it
+used and which it judged unrelated. An owner request to compare a named or
+criterion-bounded packet set SHALL make that set relevant. Roadmap Develop
+SHALL disposition every packet whose substance the roadmap takes in, in the
+same roadmap checkpoint, under the improvement-reporting rule for used packets.
 
 #### Scenario: Relevant proposal is adopted into a roadmap item
 - **WHEN** the confirmed roadmap takes all of a relevant active improvement packet's substance into one or more items

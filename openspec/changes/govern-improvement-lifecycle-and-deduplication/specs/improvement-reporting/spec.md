@@ -43,11 +43,10 @@ existing content SHALL NOT count as an enhancement.
 An active proposal SHALL remain under `improvements/` until it receives a
 durable disposition. The workflow that adopts, transfers, rejects, resolves,
 duplicates, or supersedes the proposal SHALL move the intact folder to
-`improvements/archive/` and add `disposition.md` containing the disposition,
-date, authority, and destination link when one exists. A merely deferred
-proposal SHALL remain active unless the owner explicitly dispositions it. A
-packet whose substance a plan takes in only partly SHALL remain active as a
-reconciled remainder rather than being archived.
+`improvements/archive/` and add `disposition.md` with the disposition, date,
+authority, and any destination link. A deferred proposal SHALL remain active
+unless the owner dispositions it. A partly used packet SHALL remain active as
+a reconciled remainder.
 
 #### Scenario: Related observation enhances an existing proposal
 - **WHEN** a new observation duplicates or overlaps an active improvement proposal
@@ -83,15 +82,12 @@ reconciled remainder rather than being archived.
 
 ### Requirement: Capture inspects related packets and recommends enhancement and roadmap fit
 Before creating a project-owned packet, Improvement Capture SHALL compare the
-observation's meaning, not only its name, with every active packet's title
-and summary, and with active roadmap items and active changes, then read
-likely related packets in full. When the observation duplicates or overlaps
-an active packet, Capture SHALL NOT create a new packet; it SHALL propose a
-fully reconciling enhancement of that packet. When overlap is unclear, it
-SHALL stop for an owner decision. Capture SHALL record the candidates it
-compared and the reason for its conclusion. Overlap SHALL be agent judgment;
-no similarity classifier is required. Capture SHALL also assess credible fit
-with the applicable active roadmap objective.
+observation's meaning with every active packet's title and summary and with
+active roadmap items and changes, reading likely related packets in full. On
+overlap it SHALL propose a fully reconciling enhancement instead of a new
+packet; unclear overlap SHALL stop for the owner. Capture SHALL record the
+compared candidates and its reasons, using agent judgment rather than a
+similarity classifier, and SHALL assess roadmap fit.
 
 #### Scenario: Related observation enhances an existing proposal
 - **WHEN** a new observation duplicates or overlaps an active improvement proposal
@@ -122,13 +118,12 @@ sufficiency before loading detailed support for credible candidates.
 - **THEN** Roadmap Develop compares the in-scope set proportionally, identifies duplicates and reinforcing ideas, and proposes dispositions before any protected roadmap write
 
 ### Requirement: Change Initiate reuses adopted packets and adoption links without copying detail
-Change Initiate SHALL scan the titles and summaries of all active packets
-during discovery, read relevant ones in full, inspect linked adopted archived
-packets, consume their evidence and support to avoid duplicate exploration,
-and revalidate current applicability. It SHALL record which packets it used
-and which it judged unrelated. Adoption SHALL NOT copy packet detail into the
-roadmap or change; those artifacts SHALL link the archived packet as
-supporting evidence while owning their normal strategy or plan meaning.
+Change Initiate SHALL scan the titles and summaries of all active packets,
+read relevant ones in full, inspect linked adopted archived packets, reuse
+their evidence and support, revalidate current applicability, and record which
+packets it used and which it judged unrelated. Adoption SHALL NOT copy packet
+detail into the roadmap or change; those artifacts SHALL link the packet as
+supporting evidence while owning their strategy or plan meaning.
 
 #### Scenario: Adopted proposal supplies planning context
 - **WHEN** Change Initiate receives a roadmap-linked archived proposal with evidence, research, or architectural recommendations
