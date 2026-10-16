@@ -33,3 +33,25 @@ Improvement scan (`main@1797c048`): no active packet concerns review routing or 
 `roadmap.md` now has a third Source direction block with the owner's review routing direction; item 3b rewritten as proportional review routing with the seven rules, the underlying principle, what it removes, and the design questions left to the change; item 3's outcome, "Why third" and real-use proof updated to match; 2c's reviewer-owes-Stage-2 condition replaced; 4b, 4c and 4d rewritten and item 4's dependencies noting 3b; the order changed to 1 → 3b → 2a → … with a reason; and the completion section naming 3b as the next candidate, then 2a.
 
 Writing pass: the new Source direction block, item 3b and the edited 2c, 4b–4d, sequence and completion text were rewritten in the authoring conversation for the owner and the agents that plan each item. The owner's quoted words, rule numbering, `launch-approval` values, role names, coverage and rigor terms and links were kept exactly as required tokens. No strategy changed.
+
+## Review
+
+### Preflight
+
+Entry is automatic from Authoring checkpoint `b658d198`. Coverage is bounded: item 3b and its direct effects on 2c, 4b–4d, item 3's outcome and proof, the sequence and the completion note. The objective, principles and all other items are unchanged. Rigor is Focused: the strategy was developed with the owner in this session, it starts no change, and 3b's change still passes its own Plan Review. Bounded coverage keeps Stage 1 context-integrated under today's review rules, as disclosed in the confirmed preview.
+
+### Stage 1 — inspect and challenge
+
+- **Confirmed meaning:** the seven rules, the underlying principle, what 3b removes, the design questions, the use of today's helper, and the 2c, 4b, 4c, 4d, sequence and completion edits match the confirmed preview. The Source direction block quotes the owner's words from the discussion.
+- **Consistency:** no remaining text says a session launches an isolated reviewer and waits, that 4b returns to its source, or that 2a is next. The principle "isolated review always starts fresh" agrees with rule 2. Item 3's outcome and proof, 2c, 4b–4d and the sequence all refer to 3b's rules.
+- **Sequence and dependencies:** 3b depends only on item 1 and today's helper. Moving it ahead of 2a does not conflict with "provenance first", because 3b changes rules, not how sessions are created; the sequence states this. 3a still precedes 3d.
+- **Boundaries:** no authority boundary or `launch-approval` meaning changed; `cli-agent-actions` is linked, not edited.
+- **Links:** every relative link in `roadmap.md`, `review.md` and the moved review resolves.
+- **Documentation:** one dependency line in item 4 exceeded the file's line wrapping.
+
+### Stage 2 — assess, decide, and route
+
+1. **Line wrapping (corrected).** Routed to Authoring as a formatting correction inside `roadmap.md`; no wording changed. Bounded recheck: the line now wraps like the rest of the file.
+2. **Roadmap Develop's own review (nonblocking, recorded).** 3b covers Plan Review and Change Review. Roadmap Develop's review keeps its own isolation rule, which returns a manual or External Advisory packet instead of dispatching a session. The confirmed meaning does not extend 3b to roadmaps, so no strategy change is made. The 3b change design may note whether that rule should later align.
+
+Result: **stable** at the commit that records this review. Publication of the roadmap-only result to `main` is authorized by the confirmed sequence.

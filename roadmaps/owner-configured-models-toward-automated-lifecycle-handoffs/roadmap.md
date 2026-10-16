@@ -345,8 +345,8 @@ revision of item 3b below ("Yes"):
 - **Why fourth, with 4a early:** Transitions are safe under `always-ask` and
   `ask-on-escalation`, so 4a can follow item 2 before item 3 and give real
   transitions to learn from. Only `never-ask` needs item 3.
-- **Dependencies:** Item 2 accepted. 4b–4d follow 3b's routing rules. 4b–4f need 3c and 3d; 4f launches the
-  plan-named agents that 3c introduces.
+- **Dependencies:** Item 2 accepted. 4b–4d follow 3b's routing rules.
+  4b–4f need 3c and 3d; 4f launches the plan-named agents that 3c introduces.
 - **Relationship to `cli-agent-actions`:** Transitions reuse the
   [action runtime](../cli-agent-actions/roadmap.md) that roadmap has
   delivered. That roadmap's own boundary is no model router or orchestration
