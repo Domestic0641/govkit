@@ -761,3 +761,16 @@ The two deliberate red runs may have left test-owned
 that other sessions left in shared `/tmp`, so none were deleted. Startup
 identity is the process cwd at the time `cleanupBranches` runs; the commands do
 not `chdir`. Human Acceptance 1 and independent review remain pending.
+
+## Change Review — Finding 10 cycle result
+
+Context-integrated bounded review of 6d2f53bf. Findings.md records the Stage 1
+edge-case observations (outside-repository, inside-`.git` and deleted cwd) and
+the Stage 2 disposition. Automated Evidence 1/2: supported within tested Linux
+disposable-Git conditions, now including target override from a released
+startup checkout. Automated Evidence 3: complete for this surface. Automated
+Evidence 4: refreshed per Task 8.2. Limitations are unchanged: no
+native Windows, live provider, credential or authenticated-release claims;
+known archive-rehearsal conflicts remain a later integration concern. Human
+Acceptance 1 is pending explicit owner judgment using the Task 6.4 walkthrough
+plus the protected startup-invocation diagnostics.

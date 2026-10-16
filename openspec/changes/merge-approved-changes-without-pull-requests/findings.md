@@ -665,3 +665,42 @@ owner wording, exact bounded effect, superseded high versus selected low and all
 stops. The owner-facing report is shortened to launch identity/status rather than
 repeating the full correction packet; no model observation, execution result,
 acceptance or permission beyond the explicit grant is invented.
+
+## Finding 10 correction review (owner-approved additional cycle)
+
+Preflight: automatic entry from Execute task 8.2. Coverage is bounded: one
+library function plus two existing test files on the same branch and worktree,
+base 13c11237, delivered tip 6d2f53bf. Stage 1 is context-integrated, with no
+reviewer launch.
+
+Stage 1 observations: `cleanupBranches` derives the startup checkout from the
+process cwd independently of `--target`. It canonicalizes the checkout, binds its
+Git common directory and adds it to `protectedPaths` only for the same
+repository. Every `qualify` recheck uses that one combined list, so the
+pre-removal reassessment keeps the protection. Integrate's neutral and
+already-integrated cleanup calls run in the same process and inherit it without
+any new option. Outside-repository startup returns null and grants nothing. A
+startup inside `.git` stops the command ("startup checkout qualification
+unavailable"). A deleted cwd cannot start Node, so it has no effect. Release,
+native, Paseo, default, ref-race and approval guards are unchanged. The
+correction adds no state, option, registry or provider operation. It is the
+smallest form of the recommended correction. Guidance already says current and
+primary checkouts are retained, and nothing implies that `--target` overrides
+this, so no documentation change is needed. No delta, task decomposition or
+`skip_specs` meaning changed, so the earlier archive-applicability result and
+its known future conflicts are reused unchanged and are not waived.
+
+Proof: the real CLI cleanup and integrate runs from A with `--target` B retain A
+as "current primary". A's HEAD, ref, index (raw bytes in the integration case),
+staged and dirty files, and the worktree list stay intact. Both cases fail when
+the startup term is removed. Affected groups, the fast and integration suites,
+strict validation and the diff check pass, as recorded in evidence.md Task 8.2.
+
+Stage 2 disposition: Finding 10 is resolved. Finding 3 is now fully resolved,
+because current-checkout protection covers target override. The universal
+current-checkout claims in Automated Evidence 1/2 are restored within the tested
+Linux disposable-Git conditions, and Evidence 3 is complete for this surface.
+Evidence 4 is refreshed. No new defect was introduced or exposed, so this
+owner-approved cycle closes without another correction. Findings 1/2/4/5/6/8
+remain resolved, 7 remains deferred and 9 remains resolved. Delivery is stable
+for acceptance readiness. Human Acceptance 1 is requested next but is not inferred.
