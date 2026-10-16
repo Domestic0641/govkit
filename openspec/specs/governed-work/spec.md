@@ -2402,15 +2402,15 @@ further clarification.
 Roadmap Develop SHALL permit a separate short-lived roadmap/<identity> lineage
 and unique isolated workspace derived from the freshly verified default
 checkpoint for the exact approved roadmap-owned files and necessary links,
-plus only explicitly owner-authorized same-workflow improvement packet
-adoption/disposition paths under the accepted improvement-reporting contract.
+plus only the packet effects enumerated by the confirmed roadmap plan under
+the accepted improvement-reporting contract.
 
 #### Scenario: Placement guidance agrees with qualified destination
 - **WHEN** a roadmap-only destination independently qualifies under the exception
 - **THEN** the confirmation display and Roadmap Develop admission together identify the permitted route without contradictory default-return instructions; an unqualified or wrong-branch destination still fails its real admission checks
 
 #### Scenario: Scoped roadmap lane qualifies
-- **WHEN** a separate unique default-based lineage contains only approved roadmap-owned files, required links and exact separately authorized same-workflow packet adoption/disposition effects
+- **WHEN** a separate unique default-based lineage contains only approved roadmap-owned files, required links and the confirmed plan's enumerated packet effects
 - **THEN** Roadmap Develop may author/review there under its existing authority and host safety checks
 
 #### Scenario: Destination cannot be safely entered
@@ -2422,8 +2422,8 @@ adoption/disposition paths under the accepted improvement-reporting contract.
 - **THEN** the roadmap effect stops without publishing mixed history
 
 #### Scenario: Unauthorized packet effects are outside the lane
-- **WHEN** the proposed roadmap history contains an unapproved packet move, unrelated improvement modification or missing adoption authority
-- **THEN** the workflow stops before effect without treating branch identity or a roadmap-publication grant as packet-adoption permission
+- **WHEN** the proposed roadmap history contains a packet move or rewrite the confirmed plan did not enumerate, an unrelated improvement modification or missing packet authority
+- **THEN** the workflow stops before effect without treating branch identity or a roadmap-publication grant as packet permission
 
 ### Requirement: Historical roadmap content cannot silently enter change integration
 Before eligible change integration or authorized PR merge, Operations SHALL
@@ -6419,16 +6419,17 @@ SHALL have no effects.
 - **THEN** the agent assesses the new work direction, explains consequences, retains restrictions and asks the missing scope/mode/entry decision before broader effects; a footer recommendation alone is insufficient
 
 ### Requirement: Roadmap-only scope enumerates authorized packet effects
-The complete qualified scope SHALL enumerate selected active source, intact
-archive destination, disposition and required roadmap reference; it SHALL
-preserve source/slug/collision/destination-absence checks, exact source
-removal and link closure. Other improvement files and historical unauthorized
-packet effects SHALL remain excluded; a roadmap branch identity SHALL grant no
-adoption permission.
+The complete qualified scope SHALL enumerate each packet effect of the
+confirmed roadmap plan: for a full use, the active source, intact archive
+destination, disposition and roadmap reference; for a partial use, the
+rewritten remainder path. It SHALL preserve source/slug/collision/
+destination-absence checks, exact source removal and link closure. Other
+improvement files and unauthorized packet effects SHALL remain excluded; a
+roadmap branch identity SHALL grant no packet permission.
 
 #### Scenario: Unauthorized packet effects are outside the lane
-- **WHEN** the proposed roadmap history contains an unapproved packet move, unrelated improvement modification or missing adoption authority
-- **THEN** the workflow stops before effect without treating branch identity or a roadmap-publication grant as packet-adoption permission
+- **WHEN** the proposed roadmap history contains a packet move or rewrite the confirmed plan did not enumerate, an unrelated improvement modification or missing packet authority
+- **THEN** the workflow stops before effect without treating branch identity or a roadmap-publication grant as packet permission
 
 ### Requirement: The roadmap lane keeps host safety and never qualifies change mutation
 The roadmap-only placement exception SHALL retain repository/common-directory,

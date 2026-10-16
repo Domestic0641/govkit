@@ -87,12 +87,14 @@ then receives its normal confirmation, Authoring checkpoint and Review.
 The initial approval may cover publication conditional on stable Review.
 Otherwise stable R remains unpublished until that missing authority is supplied. OSGK inspects full B..R scope/history, fresh default T and policy.
 An eligible merge result P has parents T then R, only reviewed strategy changes
-and necessary links, any exact separately approved roadmap-owned improvement
-packet adoption/disposition, and all unrelated T content preserved. Packet
-permission is explicit—not implied by the roadmap branch or publication grant.
-Its intact move, disposition, source absence and roadmap reference remain
-subject to the existing improvement contract and full review/tree checks. A non-direct policy result or missing permission retains R pending; pushing R is not default
-publication. OSGK verifies the actual published tree before calling it current.
+and necessary links, the confirmed plan's exact enumerated packet effects,
+and all unrelated T content preserved. Packet permission comes from the
+confirmed plan—not the roadmap branch or publication grant. Full-use archives
+and partial-use remainders follow the [improvement contract](../standards/improvement-proposals.md#disposition-packets-used-in-planning)
+and full review/tree checks. Publication still requires its own authority;
+a non-direct policy result or missing permission retains R pending. Pushing R
+is not default publication. OSGK verifies the actual published tree before
+calling it current.
 Published-but-review-pending bytes also remain explicitly attributed; a default
 ref alone does not prove approval, dependency satisfaction or acceptance.
 

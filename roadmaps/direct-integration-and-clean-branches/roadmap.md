@@ -116,7 +116,7 @@ evidence and acceptance.
 ### 3. Improvement lifecycle and deduplication
 
 - **Identity:** `govern-improvement-lifecycle-and-deduplication`
-- **Status:** Proposed.
+- **Status:** Done; [govern-improvement-lifecycle-and-deduplication](../../openspec/changes/archive/2026-10-16-govern-improvement-lifecycle-and-deduplication/proposal.md).
 - **Outcome:** As defined by its own initiation, using item 1's integration
   rule and cleanup command rather than its own.
 - **Primary real use scenario:** Defined at initiation.

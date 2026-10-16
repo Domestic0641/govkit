@@ -93,13 +93,12 @@ only through Improvement Capture's conversational durable-write confirmation
 after its proportional same-context review and owner-approved exact local
 effects. That review is not independent and the packet does not enter the
 active sequence.
-Inspect only linked or clearly relevant active packets during roadmap work.
-When the owner adopts one, archive its intact folder with a disposition and
-link that archived support from the roadmap.
-An explicit owner request to compare a named proposal set or proposals matching
-one bounded outcome criterion makes that set relevant. Use summary-first
-comparison, identify duplicate and reinforcing ideas, and load detailed briefs
-only for credible candidates before proposing owner-controlled dispositions.
+During discovery, apply Improvement Proposals' [full scan and comparison](improvement-proposals.md#inspect-relevant-proposals-and-roadmaps)
+and [planning dispositions](improvement-proposals.md#disposition-packets-used-in-planning).
+Keep the scan record in the roadmap's `review.md`; detailed reads remain
+bounded to relevant candidates. The roadmap confirmation names packet uses
+and results, and the roadmap checkpoint carries their enumerated effects.
+The improvement standard owns portfolio comparison and reconciliation.
 
 ## Read current published strategy
 

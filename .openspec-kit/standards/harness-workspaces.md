@@ -34,11 +34,14 @@ For an exact strategic request from any working context:
    branch, checkpoint, dirt and session to preserve.
 2. Qualify one `roadmap/<identity>` branch in one unique isolated registered
    worktree, derived from B, for the selected collection and necessary approved
-   links, plus only exact separately owner-authorized same-workflow improvement
-   adoption/disposition paths under [Improvement Proposals](improvement-proposals.md#adopt-or-disposition-a-packet-intact).
-   Enumerate the selected active source, intact archive destination, disposition
-   and roadmap reference in the approved scope and review packet. A branch name
-   grants no packet permission; exclude unrelated improvement/change files.
+   links, plus only the confirmed roadmap plan's enumerated packet effects
+   under [planning dispositions](improvement-proposals.md#disposition-packets-used-in-planning).
+   In approved scope and the review packet, enumerate each full-use active
+   source, intact archive destination, disposition and roadmap reference, or
+   each partial-use rewritten remainder path. Preserve unique source, slug and
+   collision checks, destination absence, intact bytes, exact source removal
+   and link closure where applicable. A branch name grants no packet permission;
+   exclude unrelated improvement/change files.
    Inspect branch/base/tip/history, ownership, occupancy and active
    operations. Reuse an exact destination only after reconciling these facts;
    ambiguous/colliding destinations stop without suffixes or metadata repair.
