@@ -86,7 +86,7 @@ gate or write target. Existing overlap is the Governance runtime and Pi extensio
 later roadmap work may need to rebase. No strategy/status/link effect is added.
 
 **Adopted packet.** The original advisory packet remains intact at
-[its archived location](../../../improvements/archive/2026-10-15-report-governance-reset-on-kit-source-change/improvement.md).
+[its archived location](../../../../improvements/archive/2026-10-15-report-governance-reset-on-kit-source-change/improvement.md).
 This corrected plan is canonical. Historical Plan/Change Review and delivery
 checkpoints remain preserved in Git and the change records.
 
