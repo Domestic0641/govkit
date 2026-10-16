@@ -24,7 +24,7 @@ Pre-launch validation, the 200-character helper-built title, bounded correction 
 ## MODIFIED Requirements
 
 ### Requirement: Isolated Stage 1 asks local or external and the workflow chooses the local mechanism
-Review Preflight SHALL decide whether Stage 1 is isolated under the existing coverage and rigor rules, without asking the owner. When it selects isolation and no controlling plan entry, applicable Direction or usable reviewer profile answers, review SHALL ask one question offering a local or an external reviewer, with no default between them. A local choice SHALL use the contained `pi-reviewer` session; an external choice SHALL use the External Advisory handoff. The owner SHALL NOT choose the local mechanism.
+Review Preflight SHALL decide whether Stage 1 is isolated under the existing coverage and rigor rules, without asking the owner. When it selects isolation and no earlier step in the reviewer selection precedence answers, review SHALL ask one question offering a local or an external reviewer, with no default between them. A local choice SHALL use the contained `pi-reviewer` session; an external choice SHALL use the External Advisory handoff. The owner SHALL NOT choose the local mechanism.
 
 #### Scenario: The question recommends a local pair
 - **WHEN** review asks the local-or-external question
@@ -43,11 +43,7 @@ Review Preflight SHALL decide whether Stage 1 is isolated under the existing cov
 - **THEN** no local-or-external question is asked and no reviewer starts
 
 ### Requirement: Only the owner selects reviewer configuration by precedence
-Only the owner SHALL select the isolated reviewer route (local or external) and, for a local reviewer, its model and reasoning, either directly or through the reviewer role profile the owner configures. After automatic Review
-Preflight selects isolation, selection precedence SHALL be controlling
-owner-approved plan, then applicable explicit current owner Direction when the
-plan supplies none, then the reviewer profile's default tier, then one exact owner question. An agent recommendation,
-producer lookup, provider default or mapping SHALL NOT select a reviewer.
+Only the owner SHALL select the isolated reviewer route (local or external) and, for a local reviewer, its model and reasoning, directly or through the reviewer profile the owner configures. After automatic Review Preflight selects isolation, precedence SHALL be the controlling owner-approved plan, then applicable explicit current owner Direction, then the reviewer profile's default tier, then one exact owner question. An agent recommendation, producer lookup, provider default or mapping SHALL NOT select a reviewer.
 
 #### Scenario: A controlling plan selects one pair
 - **WHEN** automatic isolation is eligible and the controlling plan records a still-supported `local` choice with a pair, or an `external` choice
