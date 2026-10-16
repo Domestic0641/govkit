@@ -307,7 +307,13 @@ with these exact values:
    checkpoint **A** through the checkpoint procedure. Verify **A** remains
    unchanged and **A..C** contains only the authorized completion effects.
 11. Before integration, recheck the incoming links, executable dependencies
-    and retained recovery state from step 4. Immediately re-invoke Operations'
+    and retained recovery state from step 4. Resolve the used packet paths and
+    planning base from this change's origin and confirmed-plan records; missing
+    or ambiguous evidence stops affected integration. Invoke the improvement
+    standard's [used-packet drift check](../../../.openspec-kit/standards/improvement-proposals.md#disposition-packets-used-in-planning)
+    against qualified **T** before integration. Verify that the complete
+    history and prospective tree contain only the confirmed, enumerated packet
+    effects, including any active remainder. Immediately re-invoke Operations'
     integration guards. Re-read target **T**, repository policy, effective GitHub
     integration report when applicable,
     authority, overlap, cleanliness, active workspaces, and Git-operation

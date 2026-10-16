@@ -121,7 +121,8 @@ not load it merely because it is listed.
   and [handoff](../../../.openspec-kit/standards/operations-and-handoffs.md#hand-off-exact-state-between-agents-or-environments):
   records, working commit, finalization, and return.
 - The improvement-proposal standard's [relevance and portfolio](../../../.openspec-kit/standards/improvement-proposals.md#inspect-relevant-proposals-and-roadmaps)
-  and [adoption and disposition](../../../.openspec-kit/standards/improvement-proposals.md#adopt-or-disposition-a-packet-intact)
+  [adoption and disposition](../../../.openspec-kit/standards/improvement-proposals.md#adopt-or-disposition-a-packet-intact)
+  and [reconciliation](../../../.openspec-kit/standards/improvement-proposals.md#reconcile-an-enhanced-or-partly-used-packet)
   rules: shared packet assessment, topology, records, and cleanup.
 
 ## Modes and authority
@@ -160,8 +161,9 @@ with exact values:
 A request may arrive from any context; it does not authorize writes in an active
 change. Apply [Harness' isolated roadmap workspace](../../../.openspec-kit/standards/harness-workspaces.md#isolated-roadmap-workspace)
 before Authoring: verified published default base, one qualified roadmap-only
-lineage/worktree, exact collection/link scope and separately authorized
-same-workflow packet effects under Improvement Proposals, source preservation and destination
+lineage/worktree, exact collection/link scope and the confirmed roadmap plan's
+enumerated full-use or partial-use packet effects under Improvement Proposals,
+source preservation and destination
 admission. Preliminary Governance default-placement evidence is
 superseded only by this independent narrow admission, never a branch name.
 Unsupported creation/transfer returns one exact owner-started destination and
@@ -233,20 +235,17 @@ no strategy or publication authority.
    important reasoning or orientation would otherwise be lost or overload the
    roadmap. Apply the roadmap standard's ownership boundary; link material
    owned elsewhere instead of copying or moving it into the collection.
-4. Inspect and compare only linked or clearly relevant packets under the
-   improvement standard's bounded relevance and portfolio rules. Propose
-   adoption, combination, deferral, or rejection before a protected roadmap
-   write; adoption remains an owner decision. In the same authorized roadmap
-   workflow, apply the standard's intact adoption, disposition record, roadmap
-   locator, exact-source closure, and validation rules. Leave deferred and
-   unrelated packets unchanged. The roadmap remains canonical strategy; an
-   archived packet remains advisory support. Before effect, qualify explicit
-   owner adoption/disposition authority and enumerate selected active source,
-   intact archive destination, disposition and roadmap reference in the approved
-   write scope and frozen review packet. Retain the standard's unique-source,
-   collision/destination-absence, intact bytes, source-removal and link checks.
-   Branch identity or publication authority never supplies adoption authority;
-   do not adopt unrelated packets to evade roadmap-only scope.
+4. During discovery, apply the improvement standard's
+   [full scan and comparison](../../../.openspec-kit/standards/improvement-proposals.md#inspect-relevant-proposals-and-roadmaps)
+   and record candidates, use and unrelated judgments in `review.md`. Propose
+   dispositions before a protected roadmap write under the standard's
+   [planning dispositions](../../../.openspec-kit/standards/improvement-proposals.md#disposition-packets-used-in-planning).
+   Carry the archive or reconciled remainder in the roadmap's own checkpoint. Before effect, enumerate each fully used
+   packet's selected active source, intact archive destination, disposition
+   and roadmap reference, or each partly used packet's rewritten remainder
+   path, in the approved write scope and frozen review packet.
+   Branch identity or publication authority never supplies packet authority; do not change unrelated packets to evade
+   roadmap-only scope.
 5. Before the first roadmap/support write, apply the planning standard's
    [protected-planning extension](../../../.openspec-kit/standards/planning-and-exploration.md#add-requirements-for-protected-planning-meaning).
    For roadmap strategy, emphasize the
@@ -332,8 +331,8 @@ the protected strategy and develop specific correction realization for Stage 2.
 ## Writes, validation, and checkpoint
 
 - Authoring writes only qualified paths inside the selected roadmap collection
-  and the exact affected links, except exact separately authorized same-workflow
-  improvement adoption/disposition paths under the existing improvement standard.
+  and the exact affected links, plus only the confirmed plan's enumerated
+  packet effects under the improvement standard's planning-disposition rules.
   Include those precise effects in the complete review/publication scope; other
   improvement edits and active change files remain excluded.
   Review writes only `review.md` and qualified

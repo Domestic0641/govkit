@@ -432,26 +432,31 @@ or push of R is not publication to default or change acceptance.
 1. Verify R's exact stable review result, owner publication authority, repository,
    branch/worktree ownership, full B..R history and changed paths. Admit only the
    selected roadmap-owned collection and necessary approved links, plus only
-   exact separately owner-approved roadmap-owned packet adoption/disposition
-   under [Improvement Proposals](improvement-proposals.md#adopt-or-disposition-a-packet-intact).
-   For each packet verify selected active source, unique slug/collision checks,
+   the confirmed roadmap plan's enumerated packet effects under
+   [planning dispositions](improvement-proposals.md#disposition-packets-used-in-planning).
+   For full use, verify selected active source, unique slug/collision checks,
    absent archive destination before adoption, intact archived bytes, disposition,
    exact source removal and required roadmap reference against its approved
-   predecessor and review evidence. Reject unrelated improvement edits,
+   predecessor and review evidence. For partial use, verify the exact remainder
+   paths against the confirmed preview and the standard's reconciliation and
+   validation rules. Packet-use confirmation does not grant publication authority. Reject unrelated improvement edits,
    unauthorized/historical unreviewed packet effects, unfinished change files,
    sensitive/unintended history or ambiguous scope.
 2. Refresh T, effective direct-only policy, expected remote tips, occupancy,
    operations, overlap and cleanliness. If T advances, reconcile only changed
    strategy/directly invalidated review claims under existing Roadmap Develop
    Authoring/Review; harmless unrelated default changes do not require re-review.
-   Recheck every approved packet source/archive/disposition/reference path for
-   changed-default overlap; a stale T comparison authorizes no effect.
+   Recheck every enumerated packet path, including active remainders, for
+   changed-default overlap. Apply the canonical used-packet comparison against
+   planning base B and stop for reconciliation if changed; a stale T comparison
+   authorizes no effect.
 3. Invoke [shared direct integration](#integrate-approved-work-directly) with
    source base B, stable tip R, exact approved strategy/link/packet paths and
    caller-qualified `--expected-default T`. That command owns merge/push/read-back
    and cleanup mechanics. Preserve B/R/T/P: P must have parents T then R and only
-   approved reviewed changes. Inspect the resulting packet tree, intact bytes,
-   source absence and reference closure. A conflict or unexpected content stops
+   approved reviewed changes. Inspect the resulting packet tree and, as
+   applicable, intact bytes, source absence, reconciled remainder and reference
+   closure. A conflict or unexpected content stops
    with recoverable state, not automatic overwrite.
 4. Required-PR, incompatible or unresolved policy stops publication; retain R
    pending with no PR fallback, bypass, squash, rebase or force substitution.
@@ -479,17 +484,16 @@ roadmap difference still requires preservation of T or a stop, unless distinct
 confirmed/reviewed roadmap publication explicitly authorizes it. Change
 acceptance alone never authorizes other strategy edits.
 
-Inspect attributable accompanying roadmap-owned packet adoption/disposition
-history too: use disposition destination/authority, roadmap references and
-source/archive changes across the complete inherited history, not just links
-remaining after roadmap preservation. Match any prospective packet effect to
+Inspect attributable accompanying roadmap-owned packet-effect history too: use confirmed-plan scope/authority, disposition destinations,
+roadmap references and source/archive/remainder changes across the complete
+inherited history, not just links remaining after roadmap preservation. Match any prospective packet effect to
 exact current authorization and accepted result. Preserving roadmap paths alone
-must not promote unauthorized active-source removals, archived packets or
-dispositions. Reuse existing scope guards only when evidence demonstrates this
-exact distinction; otherwise stop recoverably before archive/integration with
+must not promote unauthorized active-source removals, archived packets,
+dispositions or remainder rewrites. Reuse existing scope guards only when
+evidence demonstrates this exact distinction; otherwise stop recoverably before archive/integration with
 packet identities, paths and the missing authority. Preserve legitimate
-change-owned adoption and accepted non-roadmap meaning. Do not restore whole
-improvement trees, silently repair packets or introduce a generalized file
+change-owned confirmed packet effects and accepted non-roadmap meaning. Do not
+restore whole improvement trees, silently repair packets or introduce a generalized file
 filter. A genuine accepted-result conflict retains its owning correction route.
 
 When policy and exact authority permit a source-bounded preservation resolution,
@@ -517,7 +521,14 @@ recovery checkpoint from this completion journey. Necessary recovery ancestry
 must be in **C**; intentionally excluded recovery content remains an explicit
 retained recovery container rather than a closure claim. Immediately before
 integration, re-read every target, policy, authority, overlap, and safety
-guard, including the historical-roadmap prospective-tree check above. Default
+guard, including the historical-roadmap prospective-tree check above. Resolve
+used packet paths and planning base from the change's origin and confirmed-plan
+records; missing or ambiguous evidence stops affected integration. Apply the
+[used-packet drift check](improvement-proposals.md#disposition-packets-used-in-planning)
+against qualified T before integration. A changed packet stops for reconciliation
+and affected review, not overwrite. Verify each confirmed, enumerated archive
+or active-remainder effect against the complete inherited history and actual
+prospective tree; unrelated packet effects remain excluded. Default
 drift reopens genuine change-owned prerequisites, accepted requirements,
 compatibility, approved effects, evidence premises or accepted results; a later
 roadmap-only status/pointer/item-link/strategy revision is not itself a veto. On a permitted direct route, create and verify **M** locally. Every non-direct

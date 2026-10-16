@@ -26,7 +26,14 @@ implementation, or other lifecycle authority.
 
 ## Related proposals and roadmap fit
 
-`<Duplicates, complementary proposals, and any credible active-roadmap relationship. Record none or unresolved when appropriate; do not promote scope.>`
+`<Duplicates, complementary proposals, and any credible active-roadmap relationship. Name the candidates compared and explain the conclusions. Record none or unresolved when appropriate; do not promote scope.>`
+
+## Taken on elsewhere
+
+`<Include only for a partly used packet. State what each roadmap item (linked
+by its roadmap anchor) or change (named by change identity, not a moving
+active-change path) took on. The rest of this packet describes only what
+remains. Omit this section otherwise.>`
 
 ## Optional supporting material
 
