@@ -143,8 +143,39 @@ All at `7479aa28`.
 one owner. Eight skills link to it, and `AGENTS.md:48` carries a short
 summary.
 
+## Harness Workspaces maintainability
+
+Source: owner review at Human Acceptance 1 of change
+`configurable-recoverable-session-handoffs` (checkpoint `74df50fb`).
+Measured at that change's branch tip `57216984`, where the file has 3,638
+words; `main` at `ad73c748` had 2,851.
+
+| Section of `.openspec-kit/standards/harness-workspaces.md` | Words |
+|---|---|
+| Select the provisioning route | 212 |
+| Run and verify the transition | 421 |
+| Bounded launch recovery | 150 |
+| Owner-approved session launch (includes the launch command and packet template) | 781 |
+
+The owner estimates that about 1,100 of these words restate behavior that
+`paseo-workspace.mjs` and `session-handoff.mjs` already enforce. This capture
+did not check the helper code.
+
+- "Offered direct launch" (branch lines 395-404) repeats the managed AGENTS
+  bullet about offering a direct `paseo run`: the same conditions, disclosure
+  fields, approval and fallback.
+- Live inbound links by anchor: `#paseo-workspace-provisioning` 184,
+  `#owner-approved-session-launch` 15, `#model-roles` 9,
+  `#isolated-roadmap-workspace` 5, `#bounded-launch-recovery` 2,
+  `#completion-and-retained-workspaces` 1. "Workspace naming and duplicate
+  primary records" and "Supported observations and limits" have none. Three
+  links to the retired `#completion-and-later-archive` remain only in
+  archived and roadmap history.
+- No section names the spec requirement it puts into practice.
+
 ## Limitations
 
 Line counts show growth and structure, not quality. The quality judgment comes
 from owner experience and section inspection. The thin-consumer failure was
-reproduced once; its frequency elsewhere is unknown.
+reproduced once; its frequency elsewhere is unknown. The Harness Workspaces
+word counts measure size, not maintainability; that judgment is the owner's.
