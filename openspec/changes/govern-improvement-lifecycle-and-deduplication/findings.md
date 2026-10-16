@@ -270,3 +270,19 @@ the standard; no classifier, command or packet mutation.
 - **Route:** Change Update → Plan Review → Change Execute → this Change
   Review, then the case 5 rerun. Human Acceptance 1 stays pending. No
   roadmap, packet or publication effect.
+
+## Split-ownership correction — bounded review resolved
+
+Correction `070d3c50` against stable plan `fc3ff085`. Automatic bounded
+context-integrated Stage 1 compared the three changed instruction passages
+with the correction packet and design Decision 7:
+
+- the standard's new step 6 realizes the split, consolidate and one-owner
+  routes, the strategic stop and no write;
+- step 7 and the roadmap-fit stop add conditional recommendations;
+- Capture and the guide link the standard without restating it;
+- single-owner overlap, the portfolio rules and non-promotion are unchanged.
+
+18/18 tasks are complete, strict validation passes, and the practice archive
+reports `passed`. No new blocking finding. Stable; the live case 5 rerun
+follows. Human Acceptance 1 is still pending.
