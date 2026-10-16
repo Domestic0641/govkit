@@ -448,3 +448,42 @@ Owner-facing assessment rewrite: shortened the result to corrected rules,
 passing checks and the five concrete outcomes, with one acceptance question.
 Retained acceptance ID, evidence locator, instruction-only limitation and no
 completion/publication authority. No unresolved writing target.
+
+### Human Acceptance 1 support: owner-approved live Capture tests
+
+The owner approved two live Improvement Capture runs with no write allowed
+("approve. use 6.1 sol low."). Both were started with a direct `paseo run` in
+this workspace (`wks_fff034fe359bea82`), using provider `pi`, model
+`openai-codex/gpt-6.1-sol` and thinking `low`, with no `--cwd` and no
+`--new-workspace`. Both ran from change checkpoint `c562a510`. Afterwards the
+working tree was clean, HEAD was unchanged, and the worktree count (6) and
+branch count (22) were unchanged.
+
+- **Test A, clear overlap (agent `f879d361`).** Observation: the release
+  command reports failure after a successful publish because of the
+  attestation race. **Result: passed for case 4.** The agent identified
+  `improvements/bugs/harden-release-command` defect 1 as an exact duplicate
+  and created no competing packet. It recorded which other active packets and
+  roadmaps it compared and why each was unrelated, and confirmed the claim
+  against `scripts/release.mjs:100–111`. It proposed no rewrite because the
+  observation added nothing new. That reading is reasonable: the existing
+  packet is already current, so a full rewrite would change nothing. The
+  owner may still want to confirm that "no new substance, no rewrite" matches
+  their intent.
+- **Test B, intended unclear overlap (agent `5e2746ab`).** Observation:
+  routine Execute work should automatically use a cheaper model. **Result:
+  inconclusive for case 5.** The agent found
+  `configurable-agent-model-profiles` and declined to create a competing
+  packet. Governance qualification then refused the target with
+  `archived-target-requires-owning-route`. The packet is still active on this
+  change branch, but `main` (`268e4646`) has archived it as
+  `improvements/archive/2026-10-16-configurable-agent-model-profiles/`. The
+  agent stopped with no write. The stop was correct, but the cause was
+  archive drift between this branch and `main`, not the unclear-overlap
+  rule, so case 5 was not exercised. This also shows that Capture started on
+  an outdated change branch sees stale packets. The normal Capture
+  placement, an isolated worktree from the default branch's tip, avoids this.
+
+Limits: two runs, one model, started from a change branch rather than
+Capture's normal default-branch placement. Case 5 still rests on the
+instruction trace in Manual Check 1.
