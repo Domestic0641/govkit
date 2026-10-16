@@ -95,3 +95,31 @@ Findings: none blocking, none nonblocking.
 
 No item requires disposition or correction. Delivery is stable and
 acceptance ready. Human Acceptance 1 is pending owner decision.
+
+## Stage 2 reopened — owner feedback after acceptance request
+
+The owner asked whether live proof was needed, then concluded the delivery
+was overbuilt: "All we need is an instruction that says in direct mode, you
+are not allowed to touch a governed work tree. You work in main or in a
+checkout, a non-governed work tree of the user's direction", and "revert back
+to the base and then make the edits from there." Confirmed with "Yes." to the
+presented correction below.
+
+- **CR-1 (plan defect, supersedes the Stage 1 "no overbuild" result):** the
+  outcome needs one prohibition, not a side-work lane. Everything in a change
+  worktree that differs from default is governed change content, so DIRECT has
+  no reason to edit there. Worktree choice beyond that is ordinary owner
+  direction and needs no instruction, lane, cleanup family or rehearsal.
+  Stage 1 compared delivery with the plan but did not challenge the plan's own
+  minimum sufficiency; recorded as a review miss.
+- **CR-2 (evidence gap):** nothing showed an agent following the
+  instruction. Add an agent-behaviour check using
+  `openrouter/deepseek/deepseek-v4.1-flash` as the agent under test; the owner
+  approved sending instruction text to OpenRouter for it.
+
+Route: Change Update (this session) → Plan Review → Change Execute → this
+Change Review. Execute restores every delivered path to `ec6eea79` in a
+successor commit (no history rewrite), then adds the rule. Human Acceptance 1
+is withdrawn until the corrected delivery is reviewed. Roadmap item 2 still
+describes the larger route; recorded here for separate roadmap reconciliation,
+no roadmap write.

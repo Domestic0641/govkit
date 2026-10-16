@@ -1,29 +1,3 @@
-## ADDED Requirements
-
-### Requirement: DIRECT side work during a governed change is isolated
-DIRECT work unrelated to an active governed change SHALL go on
-`direct/<slug>` from the verified default tip in its own temporary plain Git
-worktree, never on the change branch or in the change worktree; this lane is
-its qualified default placement. One owner
-approval SHALL cover its commit, `./osgk integrate` and cleanup. The change
-branch SHALL receive it only through its next ordinary default merge.
-
-#### Scenario: Side fix during an active change
-- **WHEN** the owner approves an unrelated DIRECT fix while a governed change is active
-- **THEN** the fix is committed on `direct/<slug>` in a separate worktree from the default tip, integrated and cleaned up under that one approval, and the change branch's commits are unchanged
-
-#### Scenario: Change branch picks up the fix
-- **WHEN** the change workflow next merges the default branch into the change branch
-- **THEN** the fix arrives through that merge and no other route; no cherry-pick, rebase or automatic merge onto the change branch occurs
-
-#### Scenario: No active governed change
-- **WHEN** the owner approves DIRECT work and no governed change is active
-- **THEN** the existing DIRECT rules apply unchanged
-
-#### Scenario: Integration or cleanup stops
-- **WHEN** `./osgk integrate` or `./osgk branch-cleanup` stops or retains state
-- **THEN** the side branch and worktree are kept and the stop is reported; nothing moves to the change branch
-
 ## MODIFIED Requirements
 
 ### Requirement: Supporting direct and documentation paths remain outside governed frame authority
@@ -41,7 +15,7 @@ scope approval before effects.
 
 #### Scenario: Direct edit from change worktree
 - **WHEN** a direct mutation is requested in a change worktree
-- **THEN** unrelated work uses the isolated `direct/<slug>` route, work belonging to the change returns to the change's workflow, nothing is committed on the change branch outside that workflow, and the agent stops if neither route can be qualified
+- **THEN** DIRECT never edits or commits in a governed change worktree or on its branch; it works on the default branch or in a non-governed checkout or worktree the owner directs, and work on the change's own content goes to the change's governed workflow
 
 #### Scenario: Governed behavior disguised as direct work
 - **WHEN** an edit has protected implications without informed bounded approval

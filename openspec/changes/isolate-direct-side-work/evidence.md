@@ -144,3 +144,10 @@ operation ID `direct-rehearsal-1` and Paseo membership came from fixtures.
 Claim status: Automated Evidence 1 and 2 are supported. Manual Check 1 is
 supported within the tested local conditions; it gives no live GitHub or
 Paseo proof.
+
+## Superseded by Change Review CR-1
+
+All evidence above (Automated Evidence 1, Manual Check 1 rehearsal and its
+`evidence/` files, and the review re-verification) belongs to the superseded
+`direct/<slug>` delivery. It is kept as history and supports nothing in the
+corrected plan.
