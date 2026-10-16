@@ -537,3 +537,45 @@ Run: Pi session `01a145eb-bc75-7471-a098-299fb80e525e`, workspace
 `wks_fff034fe359bea82`; immutable base is the predecessor above. No unrelated
 dirt or inseparable overlap observed. Delivery then enters Change Review
 Preflight automatically; review and acceptance remain pending here.
+
+
+## Change Review — bounded return on owner comments 1–3
+
+Automatic Preflight receives Execute `cad84048b5657cb6491fa1a3418cd56448323506`
+(tree `69fbbce4f08ad92b8f8febf1b19667705d19c87b`) against `7352097d`.
+Coverage is bounded: three named consumer passages and correction evidence,
+with unchanged canonical standard, plan, deltas and integration mechanisms.
+Exact-runtime preflight/Doctor passed; Status complete and Apply 15/15 done.
+Registered non-primary worktree, canonical branch and actual Paseo session
+match the approved launch; no unrelated dirt or inseparable overlap observed.
+Stage 1 is context-integrated under automatic bounded-correction rules.
+
+Verification: completeness remains 15/15 tasks, with the prior requirement
+mapping preserved because no delta or canonical behavior changed. Correctness:
+compared all removed clauses with the linked standard's planning-disposition
+section; confirmation, partial preview, archive safeguards and drift stop remain
+owned there. All required local invocation/record/scope/stop clauses remain.
+Coherence: the three consumers are thinner, consistent with design Decisions
+1–2 and 6 and the exact approved comments. No code-pattern check applies to
+this instruction-only correction. Unchanged delta applicability and unaffected
+prior evidence are reused; live-agent behavior is not newly verified.
+
+Independently repeated Automated Evidence 1 on the committed correction:
+strict validation passed, structural tests passed 3/3, and
+`git diff 7352097d..cad84048 --check` passed. Manual Check 1's named-step and
+canonical-anchor citations remain usable after line moves as reconciled above.
+Stage 2: comments 1–3 resolved, no new critical issue or warning; corrected
+delivery stable. Human Acceptance 1 remains pending, with prior live Capture
+case 4 support and inconclusive case 5 unchanged. No acceptance is inferred.
+
+Review-record checkpoint selection: substantive review now relies on
+`cad84048`, which is preserved. Record this terminal review result in one
+linked successor retaining `execute: trim repeated packet rules in workflow consumers`;
+only findings/evidence change. No amendment, publication or implementation
+change is authorized or performed by Review.
+
+Same-context rewrite of findings, this review return and owner-facing request:
+shortened to the three concrete retained boundaries, check results and one
+Human Acceptance 1 question. Retained provenance, exact checkpoint, instruction-
+trace limitation and pending acceptance. All writing targets reconciled; no
+unresolved meaning. Remaining implementation tasks: none; blocked tasks: none.

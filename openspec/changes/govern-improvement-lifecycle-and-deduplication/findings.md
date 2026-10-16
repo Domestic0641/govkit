@@ -188,3 +188,16 @@ still resolve after the line moves. **Done when:** each consumer keeps only
 its local timing, record location, scope enumeration and stops, and links
 the shared rule for everything else. **Route:** Change Execute, then a
 bounded Change Review.
+
+
+## Owner review comments 1–3 — bounded review resolved
+
+Correction `cad84048b5657cb6491fa1a3418cd56448323506` against `7352097d`
+implements all three approved trims. Context-integrated Stage 1 compared each
+changed passage with the exact owner correction and canonical planning-use
+section; Stage 2 accepts the result. Complete retains its invocation and
+missing-evidence/tree checks; Initiate retains discovery timing, origin record
+and pre-confirmation write stop; Roadmap retains its checkpoint, full/partial
+scope enumeration and authority boundary. Removed shared rules remain available
+through the existing canonical link. No meaning, plan or proof-strategy change;
+no new blocking finding. Comments 1–3 resolved. Human Acceptance 1 remains pending.
