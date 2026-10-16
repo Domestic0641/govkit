@@ -6,65 +6,65 @@ Execution rules for every task:
 
 ## 1. Plan base and host facts are current
 
-- [ ] 1.1 Confirm the plan base is current.
+- [x] 1.1 Confirm the plan base is current.
   - Deliverable: `git log --oneline db520a3c..origin/main -- .openspec-kit/lib/session-handoff .openspec-kit/bin/session-handoff.mjs .openspec-kit/standards/harness-workspaces.md .openspec-kit/standards/isolated-agent-profiles.md .openspec-kit/standards/review-and-response.md openspec/specs/governed-work openspec/specs/governed-review openspec/specs/plan-review tests/session-handoff.test.mjs` recorded; integrate `origin/main` if it moved.
   - Expected result: no overlapping change; if one exists that alters a requirement this change modifies, stop for Change Update.
-- [ ] 1.2 Record the Paseo CLI facts the design relies on.
+- [x] 1.2 Record the Paseo CLI facts the design relies on.
   - Deliverable: in `evidence.md`, the outputs (trimmed) of `paseo provider ls --json`, `paseo provider models pi --json`, `paseo provider models pi-reviewer --json`, `paseo ls --help` (the include-archived flag), which `paseo ls --json` field carries the `--title` text (from existing sessions), and the `paseo inspect` fields `Archived`, `Provider`, `Model`, `Thinking`, `Cwd` from an existing session (no listing model field is assumed), the actual Paseo title limit and whether `--provider <p>/<m>` is accepted (from `--help` and the installed Paseo CLI source), and the error text of deliberately invalid `paseo run` invocations rejected before creation: an over-limit `--title`, an unknown `--model`, an unknown `--thinking`. Order each invalid invocation so the targeted check is reached before workspace resolution where the source shows that is possible; confirm with `paseo ls --json` afterwards that no session was created. If the CLI rejects the workspace before the targeted check, record that and take the message patterns from the installed Paseo CLI source instead; do not launch a real session for this.
   - Expected result: every model ID in `design.md` › D2 is present in the inventory with its thinking level, or the gap is recorded for the owner; the title limit, title field and each error text are captured for D4 steps 3, 5 and 6, and the D4 step-5 source qualification is rechecked against the installed CLI/client/protocol before implementing that fixed classifier. Distinguish source-derived signatures from observed CLI errors. A changed source/limit/signature returns to Stage 2; do not broaden the classifier or infer safety from an empty list. No correction class beyond that title signature ships. If any invalid invocation does create a session, stop and report it.
 
 ## 2. Shared launch module
 
-- [ ] 2.1 `launch.mjs`: validation and title.
+- [x] 2.1 `launch.mjs`: validation and title.
   - Deliverable: `.openspec-kit/lib/session-handoff/launch.mjs` exporting `validatePair` and `buildTitle` exactly as `design.md` › D4 steps 1–2.
   - Verification: unit tests in `tests/session-handoff.test.mjs` with a stubbed `run`: exact ID passes; unknown or alias-like model (`opus 5.5`) → `model-unavailable` listing valid IDs; unsupported thinking → `thinking-unsupported`; titles never exceed the lower of 200 and the Task 1.2 limit for a 500-character change name, keep the marker, and never contain the `--handoff` text. Each failure runs no `paseo run`.
   - Expected result: tests pass (Automated Evidence 3, 4).
-- [ ] 2.2 `launch.mjs`: start, reconcile, classify and retry.
+- [x] 2.2 `launch.mjs`: start, reconcile, classify and retry.
   - Deliverable: one exported `launchSession` implementing D4 steps 3–8 and the exact source-qualified rejection predicate in D4; no generic title-word matching. Shortening must preserve the marker, fit the verified cap and be strictly shorter, otherwise stop. The current builder cannot produce a >200 title; the over-limit fixture is conditional-path proof, not a live retry claim.
   - Verification: stubbed-`run` tests for: the exact D4 step-5 pre-creation title signature with an over-limit submitted-title fixture → one shortened retry → success, attempt record lists both; same failure twice → stop `refused`; only the title class exists in the table; unknown-model rejection → stop, no other model tried; timeout + one marker match in `ls` → adopted, no second `run`; timeout + no match → stop `ambiguous` with the marker and no second `run`; timeout + two matches → `launch-duplicate-observed`; unique marker/workspace candidate from a list without model → inspect before adoption, then require explicit non-archived state and matching provider/model/thinking/cwd; archived, mismatched or missing inspected field, or inspect failure → `launch-outcome-unknown`, not adopted, no retry/send; title-bearing timeout/transport failure with no immediate match → `ambiguous`, no retry, including later creation; unknown/malformed signature or a submitted title not exceeding the proven limit → no retry; `ls` failure → `launch-outcome-unknown`; at most two `run` calls. Assert every `run` call keeps provider, model, thinking and workspace unchanged.
   - Expected result: tests pass (Automated Evidence 5, 6).
 
 ## 3. Profiles and selection
 
-- [ ] 3.1 Kit default profiles file.
+- [x] 3.1 Kit default profiles file.
   - Deliverable: `.openspec-kit/config/model-roles.yaml` with the exact roles and tiers from `design.md` › D2 (block format), with `launch-approval: always-ask`, plus short comments linking to the *Model roles* section, the overlay path `.osgk/model-roles.yaml` and its per-role, per-tier replacement, and that model names are checked at launch. Correct any ID Task 1.2 found absent only by recording the gap for the owner, not by choosing another model.
   - Verification: a test loads the shipped file through `parseReadableYaml` and `loadProfiles` and gets `usable: true` with the planner, worker and reviewer roles.
   - Expected result: test passes.
-- [ ] 3.2 `profiles.mjs`: load, merge and select.
+- [x] 3.2 `profiles.mjs`: load, merge and select.
   - Deliverable: `.openspec-kit/lib/session-handoff/profiles.mjs` with `loadProfiles` and `selectPair` as `design.md` › D1–D3.
   - Verification: tests for overlay replacing one tier and adding a role; malformed overlay → unusable with `profile-invalid:<reason>`; workflow in two roles → malformed; role cycle → that tier unusable; overlay-only role with only `default` usable; absent higher tier or a role reference to one → `owner-pair-required` on escalation; reviewer → planner resolution for all tiers; uncovered workflow → `model-choice-required`; owner pair → `owner-named`; each `launch-approval` value against the D3 gate table for lifecycle and review workflows (`launch-confirmation-required`, `escalation-approval-required`, escalation approval alone confirms under `always-ask`, default-tier original request words without `launch-statement-yes` refused under `always-ask`, `always-external` → no start); missing or unknown setting, including `never-ask` → `always-ask`; overlay setting replaces default; owner, plan or Direction pair wins over `always-external` (combined test).
   - Expected result: tests pass (Automated Evidence 1, 2).
 
 ## 4. Helpers use the shared path
 
-- [ ] 4.1 Lifecycle helper and CLI.
+- [x] 4.1 Lifecycle helper and CLI.
   - Deliverable: `startLifecycle` uses `selectPair` when no owner pair is given and `launchSession` for start; it adds the observed provider/model/thinking check (D4 step 7) and returns `selection` and `attempts`. `session-handoff.mjs` accepts optional `--model/--thinking`, new `--tier` and `--escalation-approval` (the owner's yes uses `--owner-words`), and the read-only `profile` operation routed before implementation selection and exempt from `paseo-start-only` (D3). Existing refusals for unknown entry, non-Linux, remote host, `pi-reviewer` provider and missing authority stay unchanged.
   - Verification: the existing `tests/session-handoff.test.mjs` cases still pass with expectations updated only where the title or the model-choice rule changed; new tests: default-tier launch without `--model` with `--approval-source launch-statement-yes`; the same launch with only original request words → `launch-confirmation-required`; `--work` launch without a pair still → `model-choice-required`; `always-external` → manual packet; packet header records selection source, role and tier; observed-model mismatch → `observed-pair-mismatch` with no `send`; `profile` operation lists the valid IDs and runs no `paseo run`, `send` or write.
   - Expected result: tests pass (Automated Evidence 2, 7).
-- [ ] 4.2 Review helper.
+- [x] 4.2 Review helper.
   - Deliverable: `startReview` takes its pair from the reviewer role under the `launch-approval` gate when `--model/--thinking` are absent, uses `launchSession` for start (title `OSGK review <kind> <change> [<marker>]`), keeps its existing contract, diff, ceiling, finish and post-check behaviour, and returns `selection` and `attempts`.
   - Verification: existing review tests pass; new tests: confirmed local review dispatches with the planner default pair; `always-ask` without `launch-statement-yes` refuses before any start; `always-external` starts nothing; uncertain start adopted within the ceiling; mismatch still finishes with cleanup and post-check.
   - Expected result: tests pass (Automated Evidence 7).
-- [ ] 4.3 Full regression.
+- [x] 4.3 Full regression.
   - Deliverable: `./osgk-test` (the repository suite) and `openspec validate configurable-recoverable-session-handoffs --strict`.
   - Expected result: all pass (Automated Evidence 8).
-- [ ] 4.4 One real launch on this host.
+- [x] 4.4 One real launch on this host.
   - Deliverable: with the Execute-entry approval from `design.md` › *Anticipated permissions and effects*, run the evidence script, which calls `startLifecycle` for `osgk-plan-review` with `--approval-source launch-statement-yes`, no `--model` and the test-only `withholdPacket` option (no shipped flag); save the helper result and `paseo inspect` output under `evidence/`; then `paseo stop` and `paseo archive` that session; then record `git status`, `git log -1` and `paseo ls`.
   - Expected result: `launched` / `packet-withheld`, no packet sent, `selection.source` `model-role`, tier `default`, observed pair equals requested, title within the cap (Automated Evidence 9). If not approved, record AE9 as not run.
 
 ## 5. Rules and documentation
 
-- [ ] 5.1 Launch rule.
+- [x] 5.1 Launch rule.
   - Deliverable: `harness-workspaces.md` new *Model roles* section (including the safe malformed-merge fallback and the `.osgk/` note), the closing Paseo-operations paragraph, *Owner-approved session launch* and *Work transitions inside a stage* edited exactly as `design.md` › D5 first and second bullets.
   - Verification: read against the `governed-work` delta requirements; no remaining "no automatic retries" text; the question is kept for unmapped workflows and work launches; step 1 no longer says "Reuse that approval without another confirmation" for `always-ask` role pairs and names the setting as a review approval source.
   - Expected result: every added or modified `governed-work` requirement is reflected once.
-- [ ] 5.2 Reviewer selection and dispatch text.
+- [x] 5.2 Reviewer selection and dispatch text.
   - Deliverable: `isolated-agent-profiles.md` and `review-and-response.md` edited as `design.md` › D5 third and fourth bullets.
   - Verification: read against the `governed-review` and `plan-review` deltas.
   - Expected result: precedence reads plan → Direction → reviewer role under the setting → question; the sole-authority and second-ladder text, the opening owner-chooses sentence, *Optional complete-plan choice* and *Validate and record runtime truth* are updated; the command example shows the new flags; under `always-ask` local is stated and external offered.
-- [ ] 5.3 Upgrade note.
+- [x] 5.3 Upgrade note.
   - Deliverable: the two sentences in `.openspec-kit/docs/install-or-upgrade.md` from the Documentation Plan.
   - Expected result: present; links and `git diff --check` clean.
-- [ ] 5.4 Lifecycle skill links.
+- [x] 5.4 Lifecycle skill links.
   - Deliverable: edits from the Documentation Plan to `osgk-plan-review` steps 4 and 8, `osgk-change-review` step 4 and the `osgk-change-initiate` continuation text.
   - Expected result: no skill says a missing reviewer choice always asks or that only an owner question selects the route.

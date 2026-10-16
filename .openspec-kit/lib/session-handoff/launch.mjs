@@ -1,0 +1,127 @@
+import { randomBytes } from 'node:crypto';
+import { realpath } from 'node:fs/promises';
+import { homedir } from 'node:os';
+import { join } from 'node:path';
+
+export const TITLE_LIMIT = 200;
+export const HOLD = 'OSGK session-handoff launch. Take no action and reply only ready; your task arrives in the next message.';
+
+/** Validate exact inventory IDs; never resolve aliases or substitute a pair. */
+export async function validatePair({ run, provider, model, thinking }) {
+  const providers = JSON.parse(await run(['provider', 'ls', '--json']));
+  if (!Array.isArray(providers) || !providers.some(p => p.provider === provider && p.status === 'available')) {
+    return { ok: false, reason: 'provider-unavailable' };
+  }
+  const models = JSON.parse(await run(['provider', 'models', provider, '--json']));
+  if (!Array.isArray(models)) throw new Error('invalid-model-inventory');
+  const validIds = models.map(m => m.id);
+  const found = models.find(m => m.id === model);
+  if (!found) return { ok: false, reason: 'model-unavailable', validIds };
+  if (!Array.isArray(found.thinkingOptionIds) || !found.thinkingOptionIds.includes(thinking)) {
+    return { ok: false, reason: 'thinking-unsupported', validIds, thinkingOptionIds: found.thinkingOptionIds ?? [] };
+  }
+  return { ok: true, validIds };
+}
+
+/** Keep the attempt marker intact and handoff prose out of the display title. */
+export function buildTitle({ label, change, marker = randomBytes(4).toString('hex'), limit = TITLE_LIMIT }) {
+  if (!/^[a-f0-9]{8}$/.test(marker)) throw new Error('invalid-launch-marker');
+  const cap = Math.min(TITLE_LIMIT, limit);
+  const prefix = `OSGK ${label} `; const suffix = ` [${marker}]`;
+  const room = cap - prefix.length - suffix.length;
+  if (room < 1) throw new Error('title-cannot-fit');
+  return { title: `${prefix}${change.slice(0, room)}${suffix}`, marker };
+}
+
+const expandHome = path => typeof path === 'string' && path.startsWith('~/') ? join(homedir(), path.slice(2)) : path;
+
+/** The listing narrows candidates; only inspection establishes an adoptable identity. */
+export async function identityMatches(observed, { id, cwd, provider, model, thinking }) {
+  try {
+    return observed.Id === id && observed.Archived === false && observed.Provider === provider &&
+      observed.Model === model && observed.Thinking === thinking && typeof observed.Cwd === 'string' &&
+      await realpath(observed.Cwd) === await realpath(cwd);
+  } catch { return false; }
+}
+
+/** Only the reviewed local 0.11.2 validation signature proves a pre-send title rejection. */
+export function isTitleRejection(error, title) {
+  if (!Number.isInteger(error?.status) || error.status <= 0 || error.signal || error.killed ||
+      error.code === 'ETIMEDOUT' || typeof title !== 'string' || title.trim().length <= TITLE_LIMIT) return false;
+  try {
+    const envelope = JSON.parse(String(error.stderr || error.stdout));
+    if (Object.keys(envelope).some(k => k !== 'error')) return false;
+    const body = envelope.error;
+    if (!body || Object.keys(body).some(k => !['code', 'message', 'details'].includes(k)) ||
+        body.code !== 'AGENT_CREATE_FAILED' || !body.message.startsWith('Failed to create agent: ')) return false;
+    const issues = JSON.parse(body.message.slice('Failed to create agent: '.length));
+    if (!Array.isArray(issues) || issues.length !== 1) return false;
+    const issue = issues[0];
+    return Object.keys(issue).length === 6 && Object.keys(issue).every(k =>
+      ['origin', 'code', 'maximum', 'inclusive', 'path', 'message'].includes(k)) &&
+      issue.origin === 'string' && issue.code === 'too_big' && issue.maximum === 200 && issue.inclusive === true &&
+      JSON.stringify(issue.path) === '[\"config\",\"title\"]' &&
+      issue.message === 'Too big: expected string to have <=200 characters';
+  } catch { return false; }
+}
+
+/** Start at most twice, reconciling every uncertain result before any correction. */
+export async function launchSession({ run, provider, model, thinking, workspaceId, cwd, label, change,
+  marker, title: submittedTitle, limit = TITLE_LIMIT }) {
+  const validation = await validatePair({ run, provider, model, thinking });
+  if (!validation.ok) return { status: 'refused', ...validation, attempts: [] };
+  const built = buildTitle({ label, change, marker, limit });
+  let title = submittedTitle ?? built.title;
+  const attempts = [];
+  const result = (status, reason, extra = {}) => ({ status, reason, marker: built.marker, attempts, ...extra });
+  for (let n = 1; n <= 2; n++) {
+    const args = ['run', '--background', '--json', '--workspace', workspaceId, '--title', title,
+      '--provider', provider, '--model', model, '--thinking', thinking];
+    const attempt = { n, title, args, error: null, classification: null, correction: null, adoptedSessionId: null };
+    attempts.push(attempt);
+    let error; let id;
+    try {
+      const started = JSON.parse(await run([...args, HOLD]));
+      if (typeof started.agentId !== 'string' || !started.agentId) throw new Error('start-identity-unavailable');
+      id = started.agentId;
+    } catch (caught) { error = caught; attempt.error = String(caught.message ?? caught); }
+    if (error) {
+      let candidates;
+      try {
+        const entries = JSON.parse(await run(['ls', '--all', '--json']));
+        if (!Array.isArray(entries)) throw new Error('invalid-session-inventory');
+        candidates = [];
+        for (const entry of entries) {
+          if (typeof entry.name !== 'string' || !entry.name.includes(`[${built.marker}]`)) continue;
+          if (typeof entry.cwd !== 'string') throw new Error('candidate-cwd-missing');
+          if (await realpath(expandHome(entry.cwd)) === await realpath(cwd)) candidates.push(entry);
+        }
+      } catch { return result('ambiguous', 'launch-outcome-unknown'); }
+      if (candidates.length > 1) return result('refused', 'launch-duplicate-observed', { observedSessions: candidates });
+      if (candidates.length === 1) {
+        id = candidates[0].id;
+        try {
+          const observed = JSON.parse(await run(['inspect', id, '--json']));
+          if (!await identityMatches(observed, { id, cwd, provider, model, thinking })) return result('ambiguous', 'launch-outcome-unknown');
+          attempt.adoptedSessionId = id; attempt.classification = 'adopted';
+          return result('launched', 'session-adopted', { sessionId: id, observed });
+        } catch { return result('ambiguous', 'launch-outcome-unknown'); }
+      }
+      if (n === 2) { attempt.classification = 'retry-failed'; return result('refused', 'title-retry-exhausted'); }
+      if (!isTitleRejection(error, title)) { attempt.classification = 'ambiguous'; return result('ambiguous', 'start-unproved-no-retry'); }
+      attempt.classification = 'pre-creation-title-rejection';
+      const shortened = buildTitle({ label, change: change.slice(0, 40), marker: built.marker, limit }).title;
+      if (shortened.length >= title.length || shortened.length > Math.min(TITLE_LIMIT, limit)) return result('refused', 'title-cannot-shorten');
+      attempt.correction = 'shorten-change-component'; title = shortened;
+      continue;
+    }
+    try {
+      const observed = JSON.parse(await run(['inspect', id, '--json']));
+      if (!await identityMatches(observed, { id, cwd, provider, model, thinking })) {
+        return result('refused', 'observed-pair-mismatch', { sessionId: id, observed });
+      }
+      attempt.classification = 'started';
+      return result('launched', 'session-started', { sessionId: id, observed });
+    } catch { return result('ambiguous', 'launch-outcome-unknown', { sessionId: id }); }
+  }
+}

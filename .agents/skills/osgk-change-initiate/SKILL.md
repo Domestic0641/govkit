@@ -321,6 +321,8 @@ with these exact values:
    automatic, reused, manual-eligible, unresolved, or conflicting result
    terminates the source session with its exact owner action.
 
+   Before launching the continuation, apply [Model roles](../../../.openspec-kit/standards/harness-workspaces.md#model-roles),
+   including its `always-ask` launch-statement yes when no explicit pair applies.
    When the owner-approved launch then reports `launched`, end with only the
    short launch report from [Owner-approved session launch](../../../.openspec-kit/standards/harness-workspaces.md#owner-approved-session-launch);
    the referenced session carries the meaning. Otherwise, a successful

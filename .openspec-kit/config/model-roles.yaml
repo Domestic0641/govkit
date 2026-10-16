@@ -1,0 +1,40 @@
+# Model roles: ../standards/harness-workspaces.md#model-roles
+# Project overrides: .osgk/model-roles.yaml; replace each named role tier, not its fields.
+# OSGK agent profiles. Model names are examples: the helper checks them
+# against `paseo provider models <provider>` at launch.
+version: 1
+launch-approval: always-ask
+roles:
+  planner:
+    workflows:
+      - osgk-change-initiate
+      - osgk-plan-review
+      - osgk-change-review
+    default:
+      model: claude-bridge/claude-opus-5-5
+      thinking: low
+    first-line:
+      model: claude-bridge/claude-opus-5-5
+      thinking: medium
+    # extraordinary: owner names the pair at escalation, for example
+    # claude-bridge/claude-fable-5-1 low or openai-codex/gpt-6-astra low.
+  worker:
+    workflows:
+      - osgk-change-execute
+    default:
+      model: openai-codex/gpt-5.6-sol
+      thinking: low
+    first-line:
+      model: claude-bridge/claude-opus-5-5
+      thinking: low
+    extraordinary:
+      role: planner
+  reviewer:
+    workflows:
+      - stage-1-review
+    default:
+      role: planner
+    first-line:
+      role: planner
+    extraordinary:
+      role: planner

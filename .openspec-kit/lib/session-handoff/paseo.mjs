@@ -1,13 +1,14 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
-import { mkdtemp, writeFile, rm, realpath } from 'node:fs/promises';
+import { mkdtemp, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { inspectGitCheckout, inspectRegisteredWorktrees, parseProjectInventory, parseWorkspaceInventory,
   resolveProjectWorkspace, resolvePaseoLauncher } from '../governed-workspace.mjs';
 import { handoffResult } from './index.mjs';
 
-const HOLD = 'OSGK session-handoff launch. Take no action and reply only ready; your task arrives in the next message.';
+import { launchSession } from './launch.mjs';
+import { loadProfiles, selectPair } from './profiles.mjs';
 
 const ENTRIES = new Set(['osgk-change-initiate', 'osgk-plan-review', 'osgk-change-execute', 'osgk-change-review',
   'osgk-change-update', 'osgk-change-complete']);
@@ -23,9 +24,10 @@ export function readSourceSession(env = process.env) {
 
 /** The whole lifecycle packet: approval header, one routing line, Initiate's source-session reference, and owner feedback verbatim. */
 export function composeLifecyclePacket({ approval, change, entry, branch, checkpoint, workspaceId, provider = 'pi', model, thinking,
-  sourceSession, feedback }) {
+  sourceSession, feedback, selection }) {
   const parts = [`Launch approval: ${approval?.source} (${JSON.stringify(approval?.ownerWords)}) at ${approval?.handoff}, for change ${change} (submit --target ${change}) / ${entry} at ${branch}@${checkpoint} in workspace ${workspaceId ?? 'the change workspace'}.\nProvider/model/reasoning requested: ${provider}, ${model ?? 'unspecified'} / ${thinking ?? 'unspecified'}.\nThis approval covers this handoff only. Verify your placement matches, then run your own Governance and admission checks; if anything disagrees, ask the owner.`,
     `Invoke the ${entry} skill (.agents/skills/${entry}/SKILL.md) for target ${change}.`];
+  if (selection) parts[0] += `\nSelection: ${selection.source}; role ${selection.role ?? 'none'}; tier ${selection.tier ?? 'default'}.`;
   if (sourceSession) {
     parts.push(`## Source session\n\nPaseo agent ${sourceSession.paseoAgentId ?? 'unknown'}; Pi session ${sourceSession.piSessionId ?? 'unknown'}, file ${sourceSession.sessionFile}. The owner's confirmed planning meaning, the discovery behind it and any External Governed Work Packet are in that session.`);
   }
@@ -44,19 +46,22 @@ export function composeWorkPacket({ approval, change, branch, checkpoint, worksp
 /** Lifecycle or work launch. Review dispatch must add its own admission before using start. */
 export async function startLifecycle(options) {
   const { repository, change, branch, checkpoint, entry, approval,
-    provider = 'pi', model, thinking, platform = process.platform, env = process.env } = options;
+    provider = 'pi', platform = process.platform, env = process.env } = options;
+  let { model, thinking } = options;
+  let selection; let attempts = [];
   const work = options.work === true;
   const sourceSession = work || entry === 'osgk-change-initiate' ? (options.readSource ?? readSourceSession)(env) : null;
-  const compose = extra => (work ? composeWorkPacket : composeLifecyclePacket)({ ...options, provider, sourceSession, ...extra });
+  const compose = extra => (work ? composeWorkPacket : composeLifecyclePacket)({ ...options, provider, model, thinking, sourceSession, selection, ...extra });
   let packet = compose({});
-  const result = (status, reason, details = {}) => handoffResult('paseo', status, reason, packet, details);
+  const result = (status, reason, details = {}) => handoffResult('paseo', status, reason, packet, { selection, attempts, ...details });
   if (work && (entry || typeof options.task !== 'string' || !options.task.trim())) return result('refused', 'work-task-required-without-entry');
   if (!work && !ENTRIES.has(entry)) return result('refused', 'lifecycle-entry-unknown');
   if (entry === 'osgk-change-initiate' && !sourceSession) return result('fallback', 'source-session-unavailable');
   if (platform !== 'linux') return result('fallback', 'linux-local-only');
   if (env.PASEO_HOST || options.host) return result('refused', 'remote-or-explicit-host-unsupported');
   if (provider === 'pi-reviewer') return result('refused', 'reviewer-profile-not-for-lifecycle');
-  if (!model || !thinking) return result('refused', 'model-choice-required');
+  if (work && (!model || !thinking)) return result('refused', 'model-choice-required');
+  if ((model && !thinking) || (thinking && !model)) return result('refused', 'model-choice-required');
   if (!approval?.source || !approval?.ownerWords || !approval?.handoff || (!work && !entry) || !change || branch !== `change/${change}` || !checkpoint) {
     return result('refused', 'handoff-authority-or-identity-missing');
   }
@@ -64,6 +69,14 @@ export async function startLifecycle(options) {
   if (!launcher.executable) return result('fallback', launcher.error ?? 'launcher-unavailable');
   const run = options.run ?? ((args, timeout = 30_000) => execFileSync(launcher.executable, args,
     { encoding: 'utf8', env, timeout, maxBuffer: 2 * 1024 * 1024 }));
+  if (!work) {
+    selection = selectPair({ profiles: options.profiles ?? await loadProfiles({ root: repository }), workflow: entry,
+      ownerPair: model && thinking ? { model, thinking } : undefined, tier: options.tier,
+      choice: options.choice, approval, escalationApproval: options.escalationApproval });
+    if (selection.status !== 'selected') return result(selection.status === 'external' ? 'fallback' : 'refused', selection.reason,
+      { diagnostic: selection.diagnostic });
+    ({ model, thinking } = selection.pair); packet = compose({});
+  } else selection = { source: 'owner-named', pair: { model, thinking }, tier: 'default' };
   let id;
   try {
     const checkout = (options.inspectCheckout ?? inspectGitCheckout)(repository);
@@ -78,23 +91,16 @@ export async function startLifecycle(options) {
     if (resolved.status !== 'ready') return result('refused', resolved.reason, { placement: resolved });
     const workspace = resolved.workspace;
     if (workspace.title !== branch || workspace.isolation !== 'worktree') return result('refused', 'workspace-identity-mismatch');
-    const args = ['run', '--background', '--json', '--workspace', workspace.workspaceId,
-      '--title', options.title ?? approval.handoff, '--provider', provider];
-    if (model !== undefined) args.push('--model', model);
-    if (thinking !== undefined) args.push('--thinking', thinking);
-    let started;
-    try { started = JSON.parse(await run([...args, HOLD])); }
-    catch { return result('ambiguous', 'start-unproved-no-retry'); }
-    id = started.agentId;
-    if (typeof id !== 'string' || !id) return result('ambiguous', 'start-identity-unavailable');
+    const launched = await launchSession({ run, provider, model, thinking, workspaceId: workspace.workspaceId,
+      cwd: workspace.cwd, label: entry ?? 'work', change });
+    attempts = launched.attempts; id = launched.sessionId;
+    if (launched.status !== 'launched') return result(launched.status, launched.reason, { sessionId: id, observed: launched.observed, marker: launched.marker, validIds: launched.validIds,
+      thinkingOptionIds: launched.thinkingOptionIds, observedSessions: launched.observedSessions, requested: { provider, model, thinking } });
     try { await run(['wait', id, '--timeout', '30', '--json'], 35_000); }
     catch { return result('ambiguous', 'start-wait-failed-no-retry', { sessionId: id }); }
-    const observed = JSON.parse(await run(['inspect', id, '--json']));
-    if (observed.Id !== id || typeof observed.Cwd !== 'string' ||
-        await realpath(observed.Cwd) !== await realpath(workspace.cwd)) {
-      return result('refused', 'started-session-placement-mismatch', { sessionId: id, observed });
-    }
+    const observed = launched.observed;
     packet = compose({ workspaceId: workspace.workspaceId });
+    if (options.deps?.withholdPacket) return result('launched', 'packet-withheld', { sessionId: id, workspaceId: workspace.workspaceId, requested: { provider, model, thinking }, observed });
     const directory = await mkdtemp(join(tmpdir(), 'osgk-handoff-'));
     try {
       const path = join(directory, 'packet.txt');

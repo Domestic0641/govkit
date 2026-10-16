@@ -110,10 +110,11 @@ test('Paseo lifecycle sequence sends a large packet by private file and detaches
         inspectWorktrees: () => [{ cwd: workspace, branch: 'change/x', checkpoint: 'abc' }],
         run: async args => {
           calls.push(args);
+          if (args[0] === 'provider') return JSON.stringify(args[1] === 'ls' ? [{ provider: 'pi', status: 'available' }, { provider: 'pi-reviewer', status: 'available' }] : [{ id: 'provider/model', thinkingOptionIds: ['low', 'high'] }, { id: 'm', thinkingOptionIds: ['low'] }]);
           if (args[0] === 'project') return JSON.stringify([{ projectId: 'p1', name: 'repository', path: repository }]);
           if (args[0] === 'workspace') return JSON.stringify([{ workspaceId: 'w1', cwd: workspace, project: 'repository', name: 'change/x', isolation: 'worktree' }]);
           if (args[0] === 'run') return JSON.stringify({ agentId: 'new-session' });
-          if (args[0] === 'inspect') return JSON.stringify({ Id: 'new-session', Cwd: workspace, ParentAgentId: 'parent' });
+          if (args[0] === 'inspect') return JSON.stringify({ Id: 'new-session', Archived: false, Provider: 'pi', Model: 'provider/model', Thinking: 'high', Cwd: workspace, ParentAgentId: 'parent' });
           if (args[0] === 'send') { sentPath = args[args.indexOf('--prompt-file') + 1]; sentText = await (await import('node:fs/promises')).readFile(sentPath, 'utf8'); }
           return '{}';
         },
@@ -121,13 +122,13 @@ test('Paseo lifecycle sequence sends a large packet by private file and detaches
       const result = await sessionHandoff('start', options);
       if (!named) { assert.equal(result.status, 'refused'); assert.equal(result.reason, 'model-choice-required'); assert.equal(calls.length, 0); continue; }
       assert.equal(result.status, 'launched');
-      assert.deepEqual(calls.map(args => args[0]), ['project', 'workspace', 'run', 'wait', 'inspect', 'send', 'agent']);
-      assert.equal(calls[2][calls[2].indexOf('--provider') + 1], 'pi');
-      assert.equal(calls[2].includes('--model'), named);
-      assert.equal(calls[2].includes('--thinking'), named);
+      assert.deepEqual(calls.map(args => args[0]), ['project', 'workspace', 'provider', 'provider', 'run', 'inspect', 'wait', 'send', 'agent']);
+      assert.equal(calls.find(a => a[0] === 'run')[calls.find(a => a[0] === 'run').indexOf('--provider') + 1], 'pi');
+      assert.equal(calls.find(a => a[0] === 'run').includes('--model'), named);
+      assert.equal(calls.find(a => a[0] === 'run').includes('--thinking'), named);
       assert(!calls.flat().includes('--cwd')); assert(!calls.flat().includes('--new-workspace'));
       assert(!calls.flat().some(value => value.includes(packet)));
-      assert.equal(sentText, composeLifecyclePacket({ ...options, workspaceId: 'w1' }));
+      assert.equal(sentText, composeLifecyclePacket({ ...options, workspaceId: 'w1', selection: result.selection }));
       assert(sentText.startsWith('Launch approval:') && sentText.endsWith(packet));
       assert(sentText.includes('\n\nInvoke the osgk-change-execute skill (.agents/skills/osgk-change-execute/SKILL.md) for target x.\n\n## Owner feedback\n\n'));
       await assert.rejects((await import('node:fs/promises')).access(sentPath));
@@ -162,11 +163,12 @@ test('Paseo mismatch, timeout and failed send never retry a start', async () => 
         inspectWorktrees: () => [{ cwd: workspace, branch: 'change/x', checkpoint: failure === 'checkpoint' ? 'other' : 'abc' }],
         run: async args => {
           calls.push(args);
+          if (args[0] === 'provider') return JSON.stringify(args[1] === 'ls' ? [{ provider: 'pi', status: 'available' }, { provider: 'pi-reviewer', status: 'available' }] : [{ id: 'provider/model', thinkingOptionIds: ['low', 'high'] }, { id: 'm', thinkingOptionIds: ['low'] }]);
           if (args[0] === 'project') return JSON.stringify([{ projectId: 'p1', name: 'repository', path: repository }]);
           if (args[0] === 'workspace') return JSON.stringify([{ workspaceId: 'w1', cwd: workspace, project: 'repository', name: 'change/x', isolation: 'worktree' }]);
           if (args[0] === 'run') { if (failure === 'start') throw new Error('timeout'); return '{"agentId":"new-session"}'; }
           if (args[0] === 'wait' && failure === 'timeout') throw new Error('timeout');
-          if (args[0] === 'inspect') return JSON.stringify({ Id: 'new-session', Cwd: failure === 'cwd' ? repository : workspace });
+          if (args[0] === 'inspect') return JSON.stringify({ Id: 'new-session', Archived: false, Provider: 'pi', Model: 'm', Thinking: 'low', Cwd: failure === 'cwd' ? repository : workspace });
           if (args[0] === 'send') throw new Error('failed send');
           return '{}';
         },
@@ -217,14 +219,15 @@ function reviewOptions({ root, repository, workspace, bridge }, { failure, calls
     }; })(),
     run: async args => {
       calls?.push(args);
-      if (args[0] === 'project') return JSON.stringify([{ projectId: 'p1', name: 'repository', path: repository }]);
+      if (args[0] === 'provider') return JSON.stringify(args[1] === 'ls' ? [{ provider: 'pi', status: 'available' }, { provider: 'pi-reviewer', status: 'available' }] : [{ id: 'provider/model', thinkingOptionIds: ['low', 'high'] }, { id: 'm', thinkingOptionIds: ['low'] }]);
+          if (args[0] === 'project') return JSON.stringify([{ projectId: 'p1', name: 'repository', path: repository }]);
       if (args[0] === 'workspace') return JSON.stringify([{ workspaceId: 'w1', cwd: workspace, project: 'repository', name: 'change/x', isolation: 'worktree' }]);
       if (args[0] === 'run') {
         if (failure?.includes('start-malformed')) return 'not json';
         return JSON.stringify(failure?.includes('start-no-id') ? {} : { agentId: 'new-review' });
       }
       if (args[0] === 'wait' && failure?.includes('timeout') && args[2] !== '30') throw new Error('timeout');
-      if (args[0] === 'inspect') return JSON.stringify({ Id: 'new-review', Cwd: workspace, Provider: 'pi-reviewer',
+      if (args[0] === 'inspect') return JSON.stringify({ Id: 'new-review', Archived: false, Cwd: workspace, Provider: 'pi-reviewer',
         Model: failure === 'pair' ? 'provider/default' : 'provider/model', Thinking: 'low' });
       if (args[0] === 'archive' && failure === 'cleanup') throw new Error('archive failed');
       if (args[0] === 'send') sent = options.sent = (await import('node:fs/promises')).readFile(args[args.indexOf('--prompt-file') + 1], 'utf8');
@@ -284,7 +287,7 @@ test('local review starts fresh, collects one labeled result and ends the sessio
     assert.equal(result.label, REVIEW_LABEL);
     assert.equal(result.review, 'No findings.\n## Limitations\nNone.');
     assert.equal(result.manualHandoff, undefined);
-    assert.deepEqual(calls.map(args => args[0]), ['project', 'workspace', 'run', 'wait', 'inspect', 'send', 'wait', 'logs', 'stop', 'archive']);
+    assert.deepEqual(calls.map(args => args[0]), ['project', 'workspace', 'provider', 'provider', 'run', 'inspect', 'wait', 'send', 'wait', 'logs', 'stop', 'archive']);
     const run = calls.find(args => args[0] === 'run');
     assert.equal(run[run.indexOf('--provider') + 1], 'pi-reviewer');
     assert(calls.filter(args => ['send', 'wait', 'logs', 'stop', 'archive', 'inspect'].includes(args[0])).every(args => args[1] === 'new-review'));
@@ -472,4 +475,247 @@ test('the helper writes the delivery diff, and a bad baseline refuses before Pas
     const text = await readFile(await writeReviewDiff({ cwd: directory, baseline: base, checkpoint: tip, directory: out }), 'utf8');
     assert(text.includes('a.txt | 2 +-') && text.includes('-one') && text.includes('+two'));
   } finally { await rm(directory, { recursive: true, force: true }); await rm(out, { recursive: true, force: true }); }
+});
+
+import { validatePair, buildTitle } from '../.openspec-kit/lib/session-handoff/launch.mjs';
+
+const inventoryRun = async args => JSON.stringify(args[1] === 'ls'
+  ? [{ provider: 'pi', status: 'available' }]
+  : [{ id: 'exact/model', thinkingOptionIds: ['low'] }]);
+
+test('launch validates exact IDs and thinking without starting', async () => {
+  const calls = []; const run = args => { calls.push(args); return inventoryRun(args); };
+  assert.equal((await validatePair({ run, provider: 'pi', model: 'exact/model', thinking: 'low' })).ok, true);
+  for (const model of ['unknown', 'opus 5.5']) {
+    const result = await validatePair({ run, provider: 'pi', model, thinking: 'low' });
+    assert.equal(result.reason, 'model-unavailable'); assert.deepEqual(result.validIds, ['exact/model']);
+  }
+  assert.equal((await validatePair({ run, provider: 'pi', model: 'exact/model', thinking: 'high' })).reason, 'thinking-unsupported');
+  assert.equal((await validatePair({ run, provider: 'missing', model: 'exact/model', thinking: 'low' })).reason, 'provider-unavailable');
+  assert(!calls.some(a => a[0] === 'run'));
+});
+
+test('launch titles cap long changes and preserve their marker, not handoff text', () => {
+  for (const limit of [200, 100]) {
+    const built = buildTitle({ label: 'Plan Review', change: 'x'.repeat(500), marker: '1234abcd', limit, handoff: 'secret packet' });
+    assert(built.title.length <= limit); assert(built.title.endsWith('[1234abcd]'));
+    assert(!built.title.includes('secret packet'));
+  }
+});
+
+import { launchSession, isTitleRejection } from '../.openspec-kit/lib/session-handoff/launch.mjs';
+
+function titleFailure() {
+  return Object.assign(new Error('validation failed'), { status: 1, stderr: JSON.stringify({ error: {
+    code: 'AGENT_CREATE_FAILED', message: 'Failed to create agent: ' + JSON.stringify([{
+      origin: 'string', code: 'too_big', maximum: 200, inclusive: true, path: ['config', 'title'],
+      message: 'Too big: expected string to have <=200 characters',
+    }]),
+  } }) });
+}
+
+async function launchCase({ failure = new Error('title transport timeout'), entries = [], inspect = {}, secondFailure, listFailure, title } = {}) {
+  const calls = []; let starts = 0;
+  const observed = { Id: 'new', Archived: false, Cwd: process.cwd(), Provider: 'pi', Model: 'exact/model', Thinking: 'low', ...inspect };
+  const result = await launchSession({ provider: 'pi', model: 'exact/model', thinking: 'low', workspaceId: 'w',
+    cwd: process.cwd(), label: 'Plan Review', change: 'x'.repeat(500), marker: '1234abcd', title,
+    run: async args => {
+      calls.push(args);
+      if (args[0] === 'provider') return inventoryRun(args);
+      if (args[0] === 'run') { starts++; if (starts === 1 && failure) throw failure; if (secondFailure) throw secondFailure; return '{"agentId":"new"}'; }
+      if (args[0] === 'ls') { if (listFailure) throw Error('list failed'); return JSON.stringify(entries); }
+      if (args[0] === 'inspect') { if (inspect === 'failure') throw Error('inspect failed'); return JSON.stringify(observed); }
+      throw Error('unexpected call');
+    } });
+  for (const args of calls.filter(a => a[0] === 'run')) {
+    for (const [flag, value] of [['--provider', 'pi'], ['--model', 'exact/model'], ['--thinking', 'low'], ['--workspace', 'w']])
+      assert.equal(args[args.indexOf(flag) + 1], value);
+  }
+  assert(starts <= 2); assert(!calls.some(a => a[0] === 'send'));
+  return { result, calls, starts };
+}
+const candidate = { id: 'new', name: 'OSGK launch [1234abcd]', cwd: process.cwd() };
+
+test('source-qualified title recovery retries once with unchanged identity', async () => {
+  const title = 'OSGK Plan Review ' + 'x'.repeat(250) + ' [1234abcd]';
+  const { result, starts } = await launchCase({ failure: titleFailure(), title });
+  assert.equal(result.status, 'launched'); assert.equal(starts, 2); assert.equal(result.attempts.length, 2);
+  assert(result.attempts[1].title.length < title.length); assert(result.attempts[1].title.endsWith('[1234abcd]'));
+  assert.equal((await launchCase({ failure: titleFailure(), secondFailure: titleFailure(), title })).result.status, 'refused');
+  assert.equal(isTitleRejection(titleFailure(), 'short'), false);
+  for (const error of [Object.assign(titleFailure(), { signal: 'SIGTERM' }), Object.assign(titleFailure(), { code: 'ETIMEDOUT' }),
+    Object.assign(titleFailure(), { stderr: '{"error":{"code":"AGENT_CREATE_FAILED","message":"title too long"}}' }),
+    Object.assign(titleFailure(), { stderr: titleFailure().stderr.replace('200 characters', '201 characters') }),
+    Object.assign(titleFailure(), { stderr: (() => { const e = JSON.parse(titleFailure().stderr); const a = JSON.parse(e.error.message.slice('Failed to create agent: '.length)); a[0].unknown = 1; e.error.message = 'Failed to create agent: ' + JSON.stringify(a); return JSON.stringify(e); })() })]) {
+    assert.equal(isTitleRejection(error, title), false);
+    assert.equal((await launchCase({ failure: error, title })).starts, 1);
+  }
+});
+
+test('uncertain launch reconciles and inspects before adoption without relying on listing model', async () => {
+  const { result, calls, starts } = await launchCase({ entries: [candidate] });
+  assert.equal(result.reason, 'session-adopted'); assert.equal(starts, 1);
+  assert(calls.findIndex(a => a[0] === 'inspect') > calls.findIndex(a => a[0] === 'ls'));
+  assert.equal(result.attempts[0].adoptedSessionId, 'new');
+  for (const field of ['Id', 'Archived', 'Provider', 'Model', 'Thinking', 'Cwd']) {
+    for (const value of [undefined, field === 'Archived' ? true : 'wrong']) {
+      const r = await launchCase({ entries: [candidate], inspect: { [field]: value } });
+      assert.equal(r.result.reason, 'launch-outcome-unknown', field); assert.equal(r.starts, 1);
+    }
+  }
+  assert.equal((await launchCase({ entries: [candidate], inspect: 'failure' })).result.reason, 'launch-outcome-unknown');
+  assert.equal((await launchCase({ entries: [candidate, { ...candidate, id: 'other' }] })).result.reason, 'launch-duplicate-observed');
+  assert.equal((await launchCase({ listFailure: true })).result.reason, 'launch-outcome-unknown');
+});
+
+test('unknown errors, model rejection, malformed start and delayed creation never retry', async () => {
+  for (const failure of [new Error('title timeout'), new Error('transport title too long'), new Error('unknown model'), new Error('bad JSON')]) {
+    const { result, starts } = await launchCase({ failure });
+    assert.equal(result.status, 'ambiguous'); assert.equal(result.marker, '1234abcd'); assert.equal(starts, 1);
+  }
+  // A later session cannot change the already returned decision or trigger a second start.
+  const late = []; const returned = await launchCase({ entries: late }); late.push(candidate);
+  assert.equal(returned.starts, 1); assert.equal(returned.result.status, 'ambiguous');
+});
+
+import { renderReadableYaml } from '../.openspec-kit/lib/agent-action-runtime/yaml.mjs';
+import { loadProfiles, selectPair } from '../.openspec-kit/lib/session-handoff/profiles.mjs';
+const profileBase = { version: 1, 'launch-approval': 'always-ask', roles: {
+  planner: { workflows: ['osgk-plan-review', 'osgk-change-review'], default: { model: 'exact/model', thinking: 'low' },
+    'first-line': { model: 'exact/model', thinking: 'high' } },
+  reviewer: { workflows: ['stage-1-review'], default: { role: 'planner' }, 'first-line': { role: 'planner' }, extraordinary: { role: 'planner' } },
+} };
+async function profilesFrom(base = profileBase, overlay) {
+  return loadProfiles({ root: '/test', readFile: async path => {
+    if (path.includes('/.osgk/')) { if (overlay === undefined) throw Object.assign(Error('missing'), { code: 'ENOENT' }); return typeof overlay === 'string' ? overlay : renderReadableYaml(overlay); }
+    return renderReadableYaml(base);
+  } });
+}
+test('profiles merge named tiers and workflows, add roles, and fail closed on malformed input', async () => {
+  const p = await profilesFrom(profileBase, { version: 1, 'launch-approval': 'ask-on-escalation', roles: {
+    planner: { 'first-line': { model: 'other/model', thinking: 'low' } },
+    custom: { workflows: ['custom'], default: { model: 'custom/model', thinking: 'low' } },
+  } });
+  assert.equal(p.usable, true); assert.equal(p.roles.planner.default.model, 'exact/model');
+  assert.equal(p.roles.planner['first-line'].model, 'other/model');
+  assert.equal(selectPair({ profiles: p, workflow: 'custom' }).pair.model, 'custom/model');
+  for (const overlay of ['broken: [', { version: 2, roles: {} }, { version: 1, roles: { planner: { surprising: {} } } },
+    { version: 1, roles: { planner: { default: { model: 'only' } } } },
+    { version: 1, roles: { other: { workflows: ['osgk-plan-review'], default: { model: 'x', thinking: 'low' } } } }]) {
+    const invalid = await profilesFrom(profileBase, overlay); assert.equal(invalid.usable, false);
+    assert(invalid.reason.startsWith('profile-invalid:'));
+  }
+});
+test('profiles resolve references, absent tiers, cycles and uncovered workflows', async () => {
+  const p = await profilesFrom(); const approval = { source: 'launch-statement-yes', ownerWords: 'yes' };
+  assert.equal(selectPair({ profiles: p, workflow: 'stage-1-review', approval }).pair.model, 'exact/model');
+  assert.equal(selectPair({ profiles: p, workflow: 'stage-1-review', tier: 'first-line', escalationApproval: 'yes' }).pair.thinking, 'high');
+  for (const workflow of ['stage-1-review', 'osgk-plan-review'])
+    assert.equal(selectPair({ profiles: p, workflow, tier: 'extraordinary', escalationApproval: 'yes' }).reason, 'owner-pair-required');
+  assert.equal(selectPair({ profiles: p, workflow: 'uncovered' }).reason, 'model-choice-required');
+  const cyclic = structuredClone(p); cyclic.roles.planner.default = { role: 'reviewer' };
+  assert.equal(selectPair({ profiles: cyclic, workflow: 'stage-1-review', approval }).status, 'unusable');
+  cyclic.roles.planner.default = { role: 'unknown' };
+  assert.equal(selectPair({ profiles: cyclic, workflow: 'stage-1-review', approval }).status, 'unusable');
+});
+test('profile approval table covers lifecycle and review, explicit choices win', async () => {
+  for (const setting of ['always-ask', 'ask-on-escalation', 'always-external', 'never-ask', 'unknown', undefined]) {
+    const base = structuredClone(profileBase); base['launch-approval'] = setting;
+    const p = await profilesFrom(base);
+    assert.equal(p.launchApproval, ['always-external', 'ask-on-escalation'].includes(setting) ? setting : 'always-ask');
+    for (const workflow of ['osgk-plan-review', 'stage-1-review']) {
+      const choose = extra => selectPair({ profiles: p, workflow, ...extra });
+      const plain = choose({ approval: { source: 'owner-request', ownerWords: 'start review' } });
+      assert.equal(plain.status, setting === 'always-external' ? 'external' : setting === 'ask-on-escalation' ? 'selected' : 'owner-pair-required');
+      assert.equal(choose({ approval: { source: 'launch-statement-yes', ownerWords: 'yes' } }).status,
+        setting === 'always-external' ? 'external' : 'selected');
+      assert.equal(choose({ tier: 'first-line' }).reason, setting === 'always-external' ? 'always-external' : 'escalation-approval-required');
+      assert.equal(choose({ tier: 'first-line', escalationApproval: 'yes' }).status, setting === 'always-external' ? 'external' : 'selected');
+      assert.equal(choose({ ownerPair: { model: 'owner/model', thinking: 'low' } }).source, 'owner-named');
+      assert.equal(choose({ choice: 'external' }).reason, 'external-choice');
+    }
+  }
+});
+
+test('shipped model roles load through the production YAML reader', async () => {
+  const p = await loadProfiles({ root: process.cwd() });
+  assert.equal(p.usable, true); assert.equal(p.launchApproval, 'always-ask');
+  assert.deepEqual(Object.keys(p.roles), ['planner', 'worker', 'reviewer']);
+  assert.equal(p.roles.planner.default.model, 'claude-bridge/claude-opus-5-5');
+  assert.equal(p.roles.worker.default.model, 'openai-codex/gpt-5.6-sol');
+});
+
+async function lifecycleRoleCase(extra = {}) {
+  const calls = []; let sent;
+  const profiles = await profilesFrom({ ...profileBase, roles: { worker: {
+    workflows: ['osgk-change-execute'], default: { model: 'exact/model', thinking: 'low' } } } });
+  const result = await sessionHandoff('start', {
+    implementation: 'paseo', repository: process.cwd(), platform: 'linux', env: {}, change: 'x', branch: 'change/x', checkpoint: 'abc',
+    entry: 'osgk-change-execute', approval: { source: 'launch-statement-yes', ownerWords: 'yes', handoff: 'Execute' }, profiles,
+    launcher: { executable: '/stub' }, inspectCheckout: () => ({ repositoryRoot: process.cwd() }),
+    inspectWorktrees: () => [{ cwd: process.cwd(), branch: 'change/x', checkpoint: 'abc' }],
+    run: async args => {
+      calls.push(args);
+      if (args[0] === 'project') return JSON.stringify([{ projectId: 'p', name: process.cwd().split('/').at(-1), path: process.cwd() }]);
+      if (args[0] === 'workspace') return JSON.stringify([{ workspaceId: 'w', cwd: process.cwd(), project: process.cwd().split('/').at(-1), name: 'change/x', isolation: 'worktree' }]);
+      if (args[0] === 'provider') return inventoryRun(args);
+      if (args[0] === 'run') return '{"agentId":"new"}';
+      if (args[0] === 'inspect') return JSON.stringify({ Id: 'new', Archived: false, Cwd: process.cwd(), Provider: 'pi', Model: extra.badModel ? 'wrong' : 'exact/model', Thinking: 'low' });
+      if (args[0] === 'send') sent = await readFile(args[args.indexOf('--prompt-file') + 1], 'utf8');
+      return '{}';
+    }, ...extra,
+  });
+  return { result, calls, sent };
+}
+test('lifecycle role launches need the configured approval and withhold packets on identity mismatch', async () => {
+  const good = await lifecycleRoleCase(); assert.equal(good.result.status, 'launched', JSON.stringify(good.result));
+  assert.equal(good.result.selection.source, 'model-role'); assert(good.sent.includes('role worker; tier default'));
+  assert.equal(good.result.attempts.length, 1);
+  const missing = await lifecycleRoleCase({ approval: { source: 'owner-request', ownerWords: 'start', handoff: 'Execute' } });
+  assert.equal(missing.result.reason, 'launch-confirmation-required'); assert.equal(missing.calls.length, 0);
+  const mismatch = await lifecycleRoleCase({ badModel: true }); assert.equal(mismatch.result.reason, 'observed-pair-mismatch');
+  assert(!mismatch.calls.some(a => a[0] === 'send'));
+  const external = await lifecycleRoleCase({ profiles: { ...(await profilesFrom()), launchApproval: 'always-external' }, entry: 'osgk-plan-review' });
+  assert.equal(external.result.reason, 'always-external'); assert.equal(external.calls.length, 0);
+  const work = await lifecycleRoleCase({ work: true, entry: undefined, task: 'Approved task' });
+  assert.equal(work.result.reason, 'model-choice-required'); assert.equal(work.calls.length, 0);
+  const preview = await sessionHandoff('profile', { implementation: 'paseo', repository: process.cwd(),
+    profiles: await profilesFrom(), entry: 'osgk-plan-review', platform: 'linux', env: {}, run: inventoryRun });
+  assert.equal(preview.status, 'completed'); assert.equal(preview.tiers.default.ok, true);
+  assert.deepEqual(preview.tiers.default.validIds, ['exact/model']);
+});
+
+test('review role approval, recovery and identity cleanup preserve the contained contract', async () => {
+  await reviewFixture(async paths => {
+    for (const mode of ['confirmed', 'unconfirmed', 'external', 'adopt', 'mismatch']) {
+      const calls = []; const options = reviewOptions(paths, { calls });
+      delete options.model; delete options.thinking;
+      options.profiles = await profilesFrom();
+      options.approval = { source: mode === 'unconfirmed' ? 'owner-request' : 'launch-statement-yes', ownerWords: 'yes' };
+      if (mode === 'external') options.profiles.launchApproval = 'always-external';
+      const originalRun = options.run; let title;
+      options.run = async (args, timeout) => {
+        if (args[0] === 'provider') { calls.push(args); return JSON.stringify(args[1] === 'ls'
+          ? [{ provider: 'pi-reviewer', status: 'available' }] : [{ id: 'exact/model', thinkingOptionIds: ['low'] }]); }
+        if (args[0] === 'run') {
+          title = args[args.indexOf('--title') + 1];
+          if (mode === 'adopt') { calls.push(args); throw Error('timeout'); }
+        }
+        if (args[0] === 'ls') { calls.push(args); return JSON.stringify([{ id: 'new-review', name: title, cwd: paths.workspace }]); }
+        if (args[0] === 'inspect') { calls.push(args); return JSON.stringify({ Id: 'new-review', Archived: false,
+          Cwd: paths.workspace, Provider: 'pi-reviewer', Model: mode === 'mismatch' ? 'wrong' : 'exact/model', Thinking: 'low' }); }
+        return originalRun(args, timeout);
+      };
+      const result = await sessionHandoff('start', options);
+      if (mode === 'unconfirmed' || mode === 'external') {
+        assert.equal(result.reason, mode === 'unconfirmed' ? 'launch-confirmation-required' : 'always-external'); assert.equal(calls.length, 0);
+      } else {
+        assert.equal(result.status, mode === 'mismatch' ? 'refused' : 'completed', mode);
+        assert.equal(result.cleanup, true); assert.equal(result.postCheck, 'completed');
+        assert.equal(calls.filter(a => a[0] === 'run').length, 1);
+        if (mode === 'adopt') assert.equal(result.attempts[0].adoptedSessionId, 'new-review');
+        if (mode === 'mismatch') assert(!calls.some(a => a[0] === 'send'));
+      }
+    }
+  });
 });

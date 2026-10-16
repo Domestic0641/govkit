@@ -290,20 +290,23 @@ checkpoint:
 
 ```sh
 node .openspec-kit/bin/session-handoff.mjs start --kind plan|change \
-  --model <model> --thinking <level> [--baseline <sha>] [--feedback-file <f>]
+  [--model <model> --thinking <level>] [--baseline <sha>] [--feedback-file <f>] \
+  [--approval-source launch-statement-yes --owner-words <yes>] \
+  [--tier first-line|extraordinary] [--escalation-approval <words>]
 ```
 
-`--baseline` is required for Change Review. Do not read the helper source or
+`--baseline` is required for Change Review. Resolve an omitted pair and its
+confirmation through [Model roles](harness-workspaces.md#model-roles). Do not read the helper source or
 write a request file. A completed result carries the helper's `intake` line:
 record the result and enter Stage 2 before any correction. The reviewer returns material findings and
 a Limitations section; a result without limitations is malformed. The profile
 standard's configuration record goes in the review record, not the packet.
 
-Validate the packet. For change Plan/Change Review, use the owner's local-or-
-external choice under the profile standard. Local always starts exactly one fresh
+Validate the packet. For change Plan/Change Review, use the profile standard's explicit-choice or configured-role precedence.
+Local starts a fresh
 contained Paseo `pi-reviewer` session through the session-handoff helper; external
-returns the External Advisory packet. The owner chooses the route and, locally,
-the pair, not a mechanism. Native Codex has no local reviewer route. Missing or
+returns the External Advisory packet. The owner choice or configured role selects the route and pair, not a mechanism.
+Only [bounded launch recovery](harness-workspaces.md#bounded-launch-recovery) may retry a start. Native Codex has no local reviewer route. Missing or
 mismatched profile/bridge, unavailable pair, dispatch/wait/collection failure,
 invalid output, cleanup failure or repository post-check failure admits no partial
 result and returns the external-reviewer handoff. Ask before any required push.

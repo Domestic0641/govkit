@@ -189,6 +189,88 @@ requalify generic and actual-session placement before mutation. Do not defer the
 never launches a provider, chooses a model or waits for an agent; only the
 separate approved launch below may do so.
 
+## Model roles
+
+Use a configured role when no explicit owner, controlling-plan or Direction
+choice applies. An explicit model/reasoning pair or external choice wins over
+the setting below. Never use a provider default or substitute another pair.
+
+### Configure and resolve a role
+
+The managed `.openspec-kit/config/model-roles.yaml` supplies Kit defaults.
+Put project overrides in committed `.osgk/model-roles.yaml`; upgrades leave it
+alone. This is the only `.osgk/` file read for selection. It carries no frame
+or session authority; retired `governed-frame.yaml` is not an input.
+
+Both files use `version: 1`, block maps/lists and a `roles` map. Each role names
+its `workflows` and a `default` tier. Optional `first-line` and `extraordinary`
+tiers hold a complete `model`/`thinking` pair or `role: <name>` reference.
+References resolve the same tier in the named role; cycles or unknown roles
+make that tier unusable. An absent higher tier, including through a reference,
+requires an owner-named pair. Model IDs must match the live inventory exactly.
+
+Merge only these fields: the overlay replaces `launch-approval` when present,
+replaces a role's `workflows` when present, and replaces each named tier in
+full. It may add a role with only its default tier. Nothing deeper merges.
+Use `workflows: []` to remove a mapping and restore the ordinary question.
+A workflow mapped by two roles makes the merged file malformed, including
+when a Kit upgrade creates the duplicate. A missing or malformed default,
+malformed overlay, incomplete pair, unknown tier or wrong version leaves no
+usable profile: report `profile-invalid:<reason>` and ask for a pair. Do not
+silently ignore a malformed overlay.
+
+Lifecycle entry names map to their configured roles; `stage-1-review` maps to
+the reviewer role. Work launches have no mapping and always need an explicit
+pair. The shipped reviewer references the planner at each tier; the planner's
+extraordinary tier is deliberately absent, so escalation there asks the owner.
+
+### Confirm the launch
+
+`launch-approval` applies to lifecycle and isolated-review launches alike.
+Missing or unknown values, including deferred `never-ask`, mean `always-ask`.
+
+| Setting | Default tier | Higher tier |
+| --- | --- | --- |
+| `always-ask` | State the local launch and pair, then obtain yes; record `--approval-source launch-statement-yes` and `--owner-words` | Record `--escalation-approval`; that approval also confirms this launch |
+| `ask-on-escalation` | Launch the configured pair | Record `--escalation-approval` |
+| `always-external` | Return the manual or External Advisory packet; do not start | Same |
+
+Original request words alone do not confirm a default-tier `always-ask`
+launch. An explicit owner-named pair counts as approval and bypasses this
+table. Escalation is a situational recommendation with reasons, never automatic;
+every escalation needs owner approval. For isolated review, selection order is
+controlling plan → current Direction → reviewer role under this setting →
+local-or-external question. Under `always-ask`, state the local pair and offer
+external as the alternative. If no usable role exists, recommend an available
+pair with a task-based reason, list alternatives and ask; do not launch until
+selected.
+
+Before composing the launch statement, inspect the configuration and live IDs
+without starting or changing a session:
+
+```sh
+node .openspec-kit/bin/session-handoff.mjs profile --entry <osgk-skill>
+node .openspec-kit/bin/session-handoff.mjs profile --kind plan
+```
+
+### Bounded launch recovery
+
+The shared helper validates exact provider/model/thinking inventory, then uses
+a short title with an eight-hex attempt marker, capped at 200 characters.
+Handoff prose stays in the packet, never the title. After a start failure or
+unreadable result, it lists all sessions and matches marker plus canonical cwd.
+It adopts one candidate only after inspection proves its ID, explicit
+non-archived state, provider, model, thinking and canonical cwd match. Missing
+fields, inspection/list failure or multiple candidates stop recovery.
+
+No candidate alone proves that creation failed. Only the source-qualified
+local pre-send title-validation signature permits one retry with a strictly
+shorter change component and the same marker. The normal capped title cannot
+reach that rejection; unknown signatures, source drift, timeouts, transport
+errors and delayed creation never permit retry. No recovery changes provider,
+model, thinking, workspace, task, packet or approval. Packet sends never retry.
+Results report selection and attempt records; no persistent registry is used.
+
 ## Owner-approved session launch
 
 Use `.openspec-kit/bin/session-handoff.mjs` for a fresh-session change-lifecycle
@@ -202,29 +284,28 @@ keeps the review's fresh-session instruction.
 1. Identify the owner's approval source: an explicit request to start/open a
    session for identified change-lifecycle work; approval of Initiate's confirmed
    planning meaning (also covering provisioning and its continuation); the review
-   rules' local-or-external choice; or a yes to one offer at the handoff. Reuse
-   that approval without another confirmation. No, silence or no answer keeps the
+   rules' local-or-external choice or configured reviewer role under
+   [Model roles](#model-roles); or a yes to one offer at the handoff. Apply
+   Model roles' launch confirmation, including its `always-ask` yes. No, silence or no answer keeps the
    existing manual handoff and runs no launch command.
 2. Resolve the one project and change workspace above. The Paseo implementation
    is Linux/local-host only. On Windows, a remote configured host, missing or
    incompatible CLI, or an unresolved workspace, return the same complete manual
    packet with the exact reason. Never select or create a workspace at launch.
 3. Use provider `pi` for lifecycle work unless the owner names another installed
-   provider; never use `pi-reviewer` for lifecycle work. Use only the owner's
-   named model/reasoning, and ask for it before every lifecycle or work launch;
-   reuse an earlier choice only when the owner says so. The helper refuses a
-   launch without both `--model` and `--thinking` (`model-choice-required`) and
-   never falls back to the provider's configured default. When asking,
-   recommend one available pair with a short task-based reason and list other
-   options; a recommendation applies only if selected. Isolated Stage 1 instead
-   follows [Review and response](review-and-response.md#freeze-a-contained-packet).
+   provider; never use `pi-reviewer` for lifecycle work. Resolve the pair and
+   approval through [Model roles](#model-roles). For an unmapped workflow or
+   work launch, ask for an available pair with a short task-based recommendation
+   and alternatives. Never use the provider's configured default. Isolated
+   Stage 1 follows [Review and response](review-and-response.md#freeze-a-contained-packet).
 4. Launch with one command from the change's worktree; the helper derives
    repository, branch, change and checkpoint:
 
    ```sh
    node .openspec-kit/bin/session-handoff.mjs start --entry <osgk-skill> \
-     --model <model> --thinking <level> --approval-source <source> \
-     --owner-words <words> --handoff <handoff> [--feedback-file <f>]
+     [--model <model> --thinking <level>] --approval-source <source> \
+     --owner-words <words> --handoff <handoff> [--feedback-file <f>] \
+     [--tier first-line|extraordinary] [--escalation-approval <words>]
    ```
 
    The helper composes the packet from these fields; it refuses free caller
@@ -242,24 +323,24 @@ keeps the review's fresh-session instruction.
    ```text
    Launch approval: <approval source> ("<owner words>") at <handoff>, for change <name> (submit `--target <name>`) / <authorized entry> at <branch>@<checkpoint> in workspace <id>.
    Provider/model/reasoning requested: pi | <provider>, <pair | unspecified>.
+   Selection: <source>; role <role | none>; tier <tier>.
    This approval covers this handoff only. Verify your placement matches, then run your own Governance and admission checks; if anything disagrees, ask the owner.
    ```
 
-5. The helper starts once by workspace ID with a holding prompt, waits briefly,
-   inspects canonical cwd, then sends the packet through a private temporary
-   file outside the repository and removes it. It passes no `--cwd`,
-   `--new-workspace` or remote host. Detach a lifecycle session when inspection
-   shows a parent, so it can outlive its launcher. After success the source
-   session ends with a short launch report (session, workspace, status) and
-   returns no copyable continuation; the continuation is only for no launch.
-   Never rename a workspace to pass the identity check; provisioning always
-   titles it with the branch.
-6. On timeout, ambiguous start, cwd or packet-identity mismatch, or failed send,
-   return the complete manual packet and observed identity/reason. Do not retry
-   the launch or send after a mismatch/timeout. The receiver independently
-   establishes Governance and qualifies placement/admission; mismatched identity
-   means the approval does not apply and it asks the owner. Recorded approval
-   is authentic direction for this handoff only, not reusable session authority.
+5. The helper uses [bounded launch recovery](#bounded-launch-recovery), then
+   inspects the complete requested identity before sending the packet through a
+   private temporary file outside the repository and removing it. It passes no
+   `--cwd`, `--new-workspace` or remote host. Detach a lifecycle session when
+   inspection shows a parent, so it can outlive its launcher. After success,
+   end the source session with a short launch report (session, workspace,
+   status), not a copyable continuation. Never rename a workspace to pass the
+   identity check; provisioning titles it with the branch.
+6. On unresolved start, identity mismatch or failed send, return the complete
+   manual packet, observed identity/reason and attempt record. Do not start
+   again outside bounded recovery or retry a packet send. The receiver
+   independently establishes Governance and admission; mismatched identity
+   means approval does not apply and it asks the owner. Recorded approval and
+   selection cover this handoff only, not reusable session authority.
 
 ### Work transitions inside a stage
 
@@ -275,7 +356,9 @@ node .openspec-kit/bin/session-handoff.mjs start --work --task-file <f> \
 
 The packet is a work-session header (not a lifecycle handoff; the receiver
 establishes its own frame), the task under *Owner-approved task*, and the
-source-session reference. All launch safeguards above apply.
+source-session reference. Ask for the model/reasoning pair before every work
+launch; reuse an earlier pair only when the owner says so. Both `--model` and
+`--thinking` remain required. All launch safeguards above apply.
 
 Always use the helper for governed work and handoffs when a lifecycle or work
 launch fits, and never use direct Paseo commands to get around it.
@@ -292,13 +375,14 @@ If the owner declines or does not answer, return the prompt for the owner to
 start. The launched session establishes its own Governance and admission and
 inherits no authority. `paseo send` to an existing session remains prohibited.
 
-The helper exposes `start`, `wait`, `collect`, `end` and `detach`, with `manual`
-and `paseo` implementations. `manual` returns the complete packet without
-Paseo effects. On Paseo only `start` exists: a review start waits, collects and
-ends, and a lifecycle start detaches, always for the session that call started.
-Separate Paseo calls are refused, so the helper never addresses another session. Every non-success result includes `manualHandoff`. It is not a
-scheduler, delegated executor or monitoring service: no automatic retries,
-persistent session registry, orchestration loop or Paseo MCP agent tools.
+The helper exposes `start`, `wait`, `collect`, `end`, `detach` and read-only
+`profile`. `manual` returns the complete packet without Paseo effects. Paseo
+supports `start` and `profile` only: review start waits, collects and ends;
+lifecycle start detaches. Recovery adopts only a session created by this attempt.
+Other separate session operations are refused. Every unsuccessful start includes
+`manualHandoff`. The helper is not a scheduler, delegated executor or monitoring
+service: only one qualified title retry, no persistent session registry,
+orchestration loop or Paseo MCP agent tools.
 
 ## Workspace naming and duplicate primary records
 

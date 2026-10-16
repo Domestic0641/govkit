@@ -1,0 +1,121 @@
+# Execution evidence
+
+## Authority and placement
+
+Owner directed Change Execute with sol 6.1 low, then approved both bounded Linux effect envelopes with “Approve all”. No Windows work or additional launch authority is inferred. Generic Git and actual Paseo session placement passed at reviewed checkpoint `7d00b206`; the original untracked round-6 report remains excluded and unchanged.
+
+## Task 1.1 — current base
+
+`git log --oneline db520a3c..origin/main -- .openspec-kit/lib/session-handoff .openspec-kit/bin/session-handoff.mjs .openspec-kit/standards/harness-workspaces.md .openspec-kit/standards/isolated-agent-profiles.md .openspec-kit/standards/review-and-response.md openspec/specs/governed-work openspec/specs/governed-review openspec/specs/plan-review tests/session-handoff.test.mjs` returned `33230ae2`, `1ceaa936`, `befdec88`, `c9f10569`.
+
+Inspected changed owners: default updates concern direct integration, retained workspaces, external Capture and archive-rehearsal whitespace. They do not change this plan’s model-selection, launch, recovery or reviewer-reasoning owners. Session-handoff implementation and tests are unchanged. The plan-review delta modifies isolated reasoning, not the updated rehearsal requirement. The harness completion section remains outside D5’s launch sections.
+
+Merged qualified `origin/main` `4aa43e9e2790789c3fad3844e89b1f9d0eb297bd` with ordinary no-fast-forward merge `899d602b13e0ff06510b66d50f8bdd49d316cca7`; no conflict, no rewritten checkpoint, no push. The earlier archive-rehearsal conflict was not an active Git conflict and is not represented as a passed archive. Fresh exact-version preflight and structured Doctor are healthy. This inspection resolves the base prerequisite, not implementation or acceptance.
+
+## Task 1.2 — host facts
+
+Paseo 0.11.2; `paseo run --help` supports provider or provider/model syntax; `paseo ls --help` names `--all` / `-a`. Existing session listing uses `name` for title and abbreviates cwd with `~`; listing has no separate model field. `paseo inspect` returns `Id`, `Archived: false`, `Provider: pi`, `Model: openai-codex/gpt-6.1-sol`, `Thinking: low`, and this exact worktree `Cwd`. Recovery must expand `~` and inspect rather than infer identity from the list.
+
+Read-only inventories are retained as [providers](evidence/host-providers.json), [pi models](evidence/host-models-pi.json), and [reviewer models](evidence/host-models-reviewer.json). All D2 exact IDs (including the owner-pair examples) exist with the named reasoning levels on both Pi inventories. No substitution is needed.
+
+Three deliberately invalid requests used nonexistent workspace `osgk-invalid-precreation-probe`: 201-character title, unknown model, unknown thinking. Each exited 1 with `WORKSPACE_NOT_FOUND`, `Workspace not found: osgk-invalid-precreation-probe`; each was immediately followed by `paseo ls --all --json`, whose complete inventory equalled the pre-probe inventory. No session was created. Source shows workspace resolution precedes those target checks; no real workspace probe was attempted.
+
+Installed CLI root: `/home/ubuntu/.local/share/node-runtime/lib/node_modules/@getpaseo/cli`. The four D4 source SHA-256 values match exactly (run command, client daemon-client, protocol messages, title constant). The cap remains 200, applied to trimmed title. CLI run source wraps uncoded failures as `AGENT_CREATE_FAILED` / `Failed to create agent: `; local protocol parse precedes the creation send. The reviewed pure-schema observation remains applicable because its exact sources are unchanged. This is source-derived proof, not a live CLI title rejection or successful retry.
+
+Unknown model/thinking errors were not reached by these CLI requests. Source `dist/utils/provider-model.js` checks empty model (`INVALID_MODEL`, `--model cannot be empty`), not inventory availability; run checks empty thinking (`INVALID_THINKING_OPTION`, `--thinking cannot be empty`). Pi provider source parses model references and normalizes thinking downstream. No unknown-model/thinking rejection is claimed as pre-creation proof or added as a retry class. The new helper uses exact inventory validation instead.
+
+Limits: host inventory is an observation, not a universal availability promise; conditional retry fixtures remain distinct from production reachability. No signature drift or missing approved model was found.
+
+## Task 2.1 — Automated Evidence 3 and 4
+
+`node --test --test-name-pattern 'launch validates|launch titles' tests/session-handoff.test.mjs`: 2 passed. Exact inventory IDs and supported thinking pass; alias-like/unknown model and unsupported thinking refuse with valid IDs and no start. Long titles obey 200 or a smaller supplied cap and preserve the eight-hex marker without handoff text.
+
+Minimality: two direct functions use existing injected command execution, no cache, registry or dependency. Shared inventory validation and title ownership are required by both reviewed helper integrations; separate helper copies would drift. These are deterministic stubs, not a live launch.
+
+## Task 2.2 — Automated Evidence 5 and 6
+
+`node --test --test-name-pattern 'source-qualified|uncertain launch|unknown errors' tests/session-handoff.test.mjs`: 3 passed. Conditional over-limit signature retries once with invariant pair/workspace/marker; repeated failure refuses. Inspection establishes every identity field and explicit non-archived state before adoption, even without a listing model. Missing/wrong fields, inspect/list failure, duplicates, timeout/transport/unknown errors and delayed creation never start again or send.
+
+The first run exposed second-attempt status returning ambiguous rather than refused: terminate the already-authorized retry as refused after reconciliation. The next run exposed a fixture replacement that failed to alter escaped JSON; replacing it with parsed object mutation proves the same unknown-field rejection without changing production behavior. Final focused run passed. No live rejection/retry is claimed.
+
+Minimality: one two-iteration loop and one exact predicate, shared by the two planned consumers. No generic classifier, polling, persistence or coordination. The optional submitted title supports the reviewed conditional-path fixture; normal titles remain capped and cannot reach that branch.
+
+## Task 3.2 — Automated Evidence 1 and 2
+
+`node --test --test-name-pattern 'profiles merge|profiles resolve|profile approval' tests/session-handoff.test.mjs`: 3 passed. Fixed overlay replacement/addition, malformed merge refusal, duplicate workflows, same-tier references/cycles/missing tiers, uncovered workflows and all approval settings are exercised for lifecycle and reviewer roles. Explicit pair/external choice takes precedence. Default always-ask needs launch-statement yes; escalation approval alone confirms higher tiers. Unknown/missing settings fall back to always-ask.
+
+Initial fixtures passed whole JSON documents to the block-YAML reader; inspection showed only inline values accept JSON. Replaced fixture serialization with the existing readable-YAML renderer, preserving production parsing and all proof obligations. Minimality: fixed shallow merge plus visited-set reference resolution; no generalized configuration framework or dependency.
+
+## Task 3.1 — shipped defaults
+
+`node --test --test-name-pattern 'shipped model roles' tests/session-handoff.test.mjs`: 1 passed. The production loader parses the exact D2 planner/worker/reviewer block YAML with always-ask; no overlay is created. All IDs were verified by Task 1.2. Comments point to the canonical Model roles owner and per-tier project override.
+
+Rewrite reconciliation: YAML values and role/tier identifiers remain exact reviewed machine inputs. Comments were shortened to the model-validation rule, canonical link and override action; no config meaning changed. One managed file is necessary for the reviewed cross-project default; no additional file layer is introduced.
+
+## Task 4.1 — Automated Evidence 2 and 7
+
+Focused lifecycle sequence, refusal and role-integration tests pass. Role-selected default launch requires the recorded yes; original request alone refuses before commands; always-external returns the manual packet; work launch still requires a pair; wrong observed identity sends nothing. Packet records selection source/role/tier and results include attempts. Read-only profile preview validates IDs without any session command.
+
+Existing stubs now provide inventory and explicit observed identity required by the approved behavior. The role fixture initially supplied a project name inconsistent with its path; correcting that fixture let the unchanged placement safeguard pass. No production placement relaxation. Minimality: existing helper admission and packet delivery remain; only selection and shared start replace duplicated launch code. No new launch path or shipped withhold flag.
+
+## Task 4.2 — Automated Evidence 7
+
+`node --test tests/session-handoff.test.mjs`: 34 passed. Both helper integrations and existing regressions pass. Reviewer-role tests cover confirmed default selection, absent yes, external setting, uncertain-start adoption without a second start, and mismatch cleanup/post-check with no send. Review command execution during shared launch is bounded by the existing ten-minute deadline. Contract, private diff, result parsing and post-check remain unchanged.
+
+Minimality: shared launch replaces the old start/identity block; existing finish remains the sole cleanup/post-check owner. No second review state machine. Selection and attempts are result metadata only.
+
+## Task 5.1 — canonical launch rule
+
+Inspected the Model roles and launch sections against D1–D5 and the governed-work delta. One canonical owner now explains config, fixed merge/fallback, approval settings, reviewer precedence and bounded recovery. Launch and work procedures link to it; unmapped/work pairs still require the owner. `git diff --check` passed; obsolete blanket no-retry wording is removed.
+
+Same-context rewrite: target was the new Model roles section plus launch steps and closing operations paragraph, for the launching agent and configuring owner. Reorganized the reviewed design into configure → confirm → recover; moved approval conditions beside the gate table and replaced repeated recovery instructions with one link. The exact always-ask yes, escalation, malformed-merge, missing-field, uncertainty, no-send-retry and work-launch safeguards were retained. No unresolved meaning; the completion/retained-workspace section from default remains untouched. This is document inspection, not proof of agent compliance.
+
+## Task 5.2 — reviewer selection consumers
+
+Inspected isolated-agent profiles and contained dispatch against governed-review and plan-review deltas. Precedence is plan → Direction → reviewer role under its setting → question. Model roles owns the ladder and confirmation; explicit choices still win. Dispatch example includes optional pair, yes and escalation fields. Runtime records distinguish model-role source/role/tier from requested and observed identity. `git diff --check` passed.
+
+Same-context rewrite: for presiding agents, replaced the repeated sole-authority/default explanation with a direct precedence sequence and canonical links. Kept human/context-integrated exclusions, read-only profile/bridge, deadline, cleanup, no follow-up and external fallback limits. The actual dispatch prose now names bounded recovery instead of claiming one start. No unresolved meaning or duplicated gate table.
+
+## Task 5.3 — upgrade note
+
+Added the two reviewed upgrade/overlay sentences beside managed drift; the relative Model roles link resolves. `git diff --check` passes. Same-context rewrite: for upgrading owners, led with what upgrade installs, then the exact customization action. Retained always-ask and the project-owned versus managed boundary; no updater behavior changed.
+
+## Task 5.4 — lifecycle skill links
+
+Plan Review and Change Review route selection now links to Model roles; Plan Review’s optional reviewer configuration says omission uses the role under its setting, otherwise asks. Initiate continuation links to the always-ask yes. Inspected the changed passages and canonical anchors; `git diff --check` passed. No generated upstream skills changed.
+
+Same-context rewrite: targets are the three skills’ named consumer passages for lifecycle agents. Kept these thin: canonical links plus the local trigger, rather than copied model tables or approval procedures. The Initiate sentence explicitly places confirmation before launching. No lifecycle authority, review-mode choice or continuation payload changed.
+
+## Task 4.3 — Automated Evidence 8
+
+`./osgk-test`: 86 passed, no failures. `openspec validate configurable-recoverable-session-handoffs --strict`: valid. `git diff --check`: clean.
+
+`./osgk-test --integration`: 171 passed, 2 platform skips; one file failed before tests because this worktree lacked declared `@earendil-works/pi-coding-agent`. Applied the documented source-worktree setup with `npm install --offline --ignore-scripts --package-lock=false --no-audit --no-fund`: 128 local packages from cache, no download/scripts/lockfile or tracked dependency changes. Reran only the failed file, `node --test tests/agent-action-runtime.test.mjs`: 106 passed. Other integration evidence remains applicable; no need to repeat its 75-second unaffected checks. Raw transient logs are `/tmp/osgk-full-regression.log`, `/tmp/osgk-integration.log`, `/tmp/osgk-runtime-regression.log` in this execution environment; counts/results above are the durable claims.
+
+Updated the existing testing-guide group to explain the new approval/duplicate-prevention risks, inline apparatus and conditional/live limits; executable membership is unchanged. Same-context rewrite shortened that group to risk → apparatus → trigger/limits, retaining separation of fixture proof and authentic owner/host evidence. No new harness or testing guide was introduced.
+
+## Task 4.4 — Automated Evidence 9
+
+One approved real Linux launch succeeded: session `78e359ef-cb81-43a5-bfec-513a8d49566d`, workspace `wks_f2194cc4cb93955b`, planner/default `pi` / `claude-bridge/claude-opus-5-5` / low. Result is `launched` / `packet-withheld`, source `model-role`, one attempt, bounded marker title. Inspected ID, non-archived state, canonical cwd and requested/observed pair match. No task packet was sent and no detach occurred on the test-only return path.
+
+The [evidence script](evidence/withheld-launch.mjs), [helper result](evidence/withheld-launch-result.json), [inspection](evidence/withheld-launch-inspect.json) and [after state](evidence/withheld-launch-after.json) retain the observation. The script stopped then archived exactly this session. Final inspection reports `closed`, `Archived: true`; the scoped session list returned no active row for it. Git remained at `899d602b` with the authorized delivery dirt and original excluded report; no session-produced repository change was observed. Unrelated session inventory was not persisted.
+
+Supported within these host conditions: real role selection, inventory, launch and identity path, and packet withholding/cleanup. This is not a real rejection/retry, isolated-review run, agent compliance benchmark, value claim or Human Acceptance. The one-launch grant is consumed; no repeat was run.
+
+## Final execution reconciliation
+
+Compared implementation and documentation with all three reviewed deltas and task sources. Final inspection found helper adapters omitted valid-ID and duplicate-candidate details from shared failure results; forwarded those existing result fields and requested identity without changing behavior or expanding recovery. Focused/full fast checks are repeated below. No accepted spec or plan meaning was edited; skip_specs remains absent with the three required deltas.
+
+Durable evidence prose was rewritten in this context for the next reviewer: claim and result lead each entry, setup failures remain distinct from passed proof, raw logs are not copied into the narrative, and conditional/live/acceptance limits remain explicit. Historical report bytes and captured JSON observations are retained verbatim. No unresolved writing meaning remains. Human Acceptance 1 and independent Change Review remain pending.
+
+## Execute scope packet and checkpoint
+
+- Entry: owner-authorized Change Execute, continued after “Approve all” for the exact two Linux envelopes. Automatic handoff to Change Review follows delivery completion, not a new execution approval.
+- Reviewed predecessor: `7d00b206b92683206e8cfd72ce855e07e30cf561`; initial common base `db520a3c89e2bb533895103492ef8ef64fd61723`; qualified integrated execution base `899d602b13e0ff06510b66d50f8bdd49d316cca7` contains default `4aa43e9e`. No prior independently reviewed implementation exists.
+- Completed labels: all 14 CLI-tracked tasks, 1.1–1.2, 2.1–2.2, 3.1–3.2, 4.1–4.4, 5.1–5.4. Remaining and blocked execution tasks: none.
+- Delivery paths: session-handoff `launch.mjs`, `profiles.mjs`, `paseo.mjs`, `review.mjs`, `index.mjs`; bin/session-handoff.mjs; config/model-roles.yaml; three D5 standards, install-or-upgrade guide, three D5 lifecycle skills; tests/session-handoff.test.mjs and docs/testing.md; this change’s tasks.md, evidence.md and named host/withheld-launch evidence files. No other authored path is included.
+- Direct effects: role configuration/approval and preview, exact preflight validation, capped title, bounded reconciliation/retry, observed identity before packet; reviewer containment/deadline retained. No new launch path, persistent state, Windows action, accepted-spec edit, publication or roadmap write.
+- Claims: AE1–AE9 are supported only within their recorded conditions. Existing placement, private packet, manual fallback and review post-check proof is preserved. Old no-selection/no-reconciliation behavior is deliberately replaced. Signature fixtures do not establish production retry reachability; the one live smoke does not prove agent judgment, isolated-review quality or Human Acceptance.
+- Dependencies: exact reviewed plan/deltas, fixed readable-YAML parser, installed Paseo 0.11.2 source qualification, live inventory at each launch, configured pi-reviewer for isolated review. Original incoming round-6 report remains untracked and excluded, SHA-256 `33f7b1ea971c2ae1a9f28ecc82dc2e5963219df84908f6279c38d82e9474748b`.
+- Checkpoint action: first delivery working commit after the required default-history merge; preserve all reviewed predecessors. Prefix/message `execute: deliver configurable recoverable session handoffs`. Exact authored paths only, local under balanced policy; no remote consumer or push. Change Review owns scope classification and reviewer selection. No amendment of reviewed planning history.
+- Final checks: repeated fast suite 86 passed; strict validation valid; diff whitespace clean. Removed unused imports and aligned usage text with optional pairs before final checkpoint. Evidence prose and handoff were rewritten from task chronology to result, scope, proof and limits; exact labels/commands/observations retained.
