@@ -88,3 +88,28 @@ passed on `rdp`. Change Update revised Automated Evidence 3, added the known
 limitation, reworded Human Acceptance 1, and updated the `design.md` risk and
 task 2.3. `skip_specs: true` is unchanged. Before Change Complete, the W2
 routing to the improvement packet needs its own improvement-capture approval.
+
+## Plan Review Round 3 — corrected plan
+
+- **Entry:** automatic, from Change Update at `980f4d31`. Baseline
+  `01a6347d`. Coverage `bounded` (Automated Evidence 3, the known limitation,
+  Human Acceptance 1, the design risk and task 2.3). Rigor: Verification,
+  context-integrated.
+- **Preflight:** `isPlanningComplete: true`. Strict validation passed.
+  `git diff --check` passed. Archive rehearsal `passed` with the six captured
+  logs preserved, the same as Round 2.
+- **Stage 1:** W1 and W2 are fully realized in the repository. The targeted
+  case names, the requirement to list failures with evidence, the known
+  limitation and its affected paths, and the reworded acceptance all appear
+  in the plan. Task 2.3 can be finished from the preserved log alone, with no
+  new Windows action. Unchanged: the outcome, code scope, Automated Evidence 1
+  and 2, and `skip_specs`. Proof is reduced, not expanded, and the reduction
+  is justified by W1. The owner's upgrade condition is protected by the
+  targeted cases and Automated Evidence 1.
+- **Stage 2:** no new findings.
+- **Acceptance preview:**
+  - Automated Evidence 1 and 2 are already met.
+  - Automated Evidence 3 is met after the evidence record is updated.
+  - Human Acceptance 1 is pending, with the limitation disclosed.
+- **Result:** the plan is stable. Resuming Change Execute (finishing task 2.3
+  from the preserved log, with no Windows action) needs owner authority.
