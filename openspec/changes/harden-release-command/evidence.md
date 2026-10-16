@@ -346,3 +346,7 @@ unclaimed.
   `windows_put` refused before any upload: `work-laptop not approved for this
   session`. Nothing ran on Windows and nothing was staged there. The run waits
   for the owner to enable session-level work-laptop approval.
+- **Windows rerun, second attempt:** at the owner's "Try again", `windows_put`
+  refused with `SERVER_ALREADY_RUNNING`: another server instance already
+  serves this checkout. Nothing was uploaded or run. Per host policy the
+  attempt stopped; the owner must close the other instance or run from it.
