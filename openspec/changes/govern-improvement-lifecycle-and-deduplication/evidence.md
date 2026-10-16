@@ -224,3 +224,18 @@ exact expansion, preserved boundaries and one approval question. Retained
 technical identifiers in the findings record for traceability. No unresolved
 meaning is silently resolved; integration-guard behavior remains an explicit
 inspection obligation in the proposed corrected plan.
+
+## Change Update — approved delivery-review correction
+
+Updated proposal, design Decision 6 and tasks 5.1–5.4 from the approved
+findings packet. Reused the established contradiction evidence; added no new
+research, runtime mechanism or spec operation. Four delta files remain
+unchanged, so their reviewed applicability is preserved. Existing structural
+results remain historical scoped proof; full-path sufficiency remains pending.
+
+Writing reconciliation: proposal explains the missed execution path before
+internal details; Decision 6 supplies exact sections, preserved gates and the
+code-change stop; tasks point to that settled realization rather than asking
+an executor to redesign it. Replaced generic “fix findings” wording with
+concrete deliverables and proof. All three planning targets are reconciled;
+no unresolved protected meaning, roadmap change or acceptance change.

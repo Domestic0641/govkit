@@ -29,6 +29,13 @@ planning if an edit would change that meaning.
 - [x] 4.1 Record Manual Check 1's five-case walkthrough in `evidence.md`, citing the exact delivered instruction lines for each case; verify each case reaches the result stated in the proposal.
 - [x] 4.2 Run `openspec validate govern-improvement-lifecycle-and-deduplication --strict`, `node --test tests/improvement-organization.test.mjs` and `git diff --check` (Automated Evidence 1); record the results in `evidence.md`.
 
+## 5. Reconcile the omitted execution-path consumers
+
+- [ ] 5.1 Update the roadmap standard's packet paragraph and isolated-roadmap placement rules in `harness-workspaces.md` and `osgk-roadmap-develop/SKILL.md` per design Decision 6; verify full scans and exactly enumerated full/partial effects agree with the canonical standard, preserving admission safeguards.
+- [ ] 5.2 Update Operations' roadmap publication and accompanying-history paragraphs and the governed-lineage guide summary per Decision 6; inspect that confirmed remainders traverse the exact-scope gate without weakening unrelated-content, history or publication checks.
+- [ ] 5.3 Add the used-packet drift-check invocation at Change Complete step 11 and Operations' accepted-change integration paragraph per Decision 6; inspect existing scope/history/tree guards for enumerated archive/remainder support and record the result, stopping for Review if code changes would be needed.
+- [ ] 5.4 Rewrite and reconcile every revised consumer, extend Manual Check 1 through placement and integration with exact delivered references, correct the earlier six-surface sufficiency claim, and repeat Automated Evidence 1; record proof and limitations in `evidence.md`.
+
 ## Workflow follow-up
 
 - Human Acceptance 1 (owner decision on Manual Check 1) is presented after Change Review.

@@ -64,6 +64,9 @@ None.
   `osgk-change-initiate`.
 - **Owner guide:** `.openspec-kit/docs/improvement-proposals.md`.
 - **Accepted specs:** the three capabilities above.
+- **Additional consumers:** roadmap and workspace standards, publication and
+  completion instructions, and the governed-lineage guide must agree with
+  the canonical packet rules.
 - **No code, command or schema changes.** Integration and cleanup stay with
   item 1's `./osgk integrate` and `./osgk branch-cleanup`.
 - **Roadmap link:** item 3's boundary links the packet's former active path,
@@ -205,3 +208,20 @@ identity rather than a moving path in `Taken on elsewhere`; Human Acceptance 1
 as the owner's decision on the walkthrough before completion, with the
 walkthrough relabeled Manual Check 1; and the change-initiation scenario
 limited to full use.
+
+## Approved delivery-review correction
+
+Change Review Findings 1–5 at `18c6afcf` showed that the six-file delivery
+missed placement/publication consumers and an explicit completion-time drift
+check. The owner approved the explained correction (“approve.”): expand the
+plan, review it, execute the correction and return to Change Review. The
+full/partial-use and overlap outcomes remain unchanged. No new mechanism,
+external effect, Windows action or backlog cleanup is included.
+
+Manual Check 1 now follows all five cases through applicable placement and
+publication gates, not just the canonical rule. For change plans, Change
+Complete compares used packets on the qualified default target against the
+planning base before integration. Existing integration guards must admit only
+the confirmed, enumerated packet effects; inspection, rather than a new code
+mechanism, verifies that boundary. Automated Evidence 1 is repeated after
+correction; Human Acceptance 1 stays pending until stable Change Review.

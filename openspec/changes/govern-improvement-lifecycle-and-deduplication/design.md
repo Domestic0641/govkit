@@ -205,3 +205,52 @@ and the same-context rewrite to each revised target. No root README or
 No data migration. Existing active packets stay as they are until a capture,
 roadmap or change next touches them. Rollback is a revert of the delivery
 commit.
+
+## 6. Carry the approved rules through placement and integration
+
+This correction realizes Change Review Findings 1–5; it does not change the
+outcome in Decisions 1–4. The missed consumers are thin invocations of the
+improvement standard, not additional owners of packet rules.
+
+- `.openspec-kit/standards/roadmaps.md`, packet inspection paragraph: replace
+  narrow inspection/archive-only wording with canonical scan and planning-use
+  references. Keep bounded detailed reads and portfolio requests.
+- `.openspec-kit/standards/harness-workspaces.md`, isolated roadmap workspace
+  steps 2–3, and `osgk-roadmap-develop/SKILL.md`, Placement and conditional
+  publication: admit exactly confirmed-plan packet effects. Enumerate full-use
+  source/archive/disposition/reference or partial-use remainder paths. Retain
+  unique source, collision, absent destination, source-removal and link checks
+  where applicable; a branch grants no authority.
+- `.openspec-kit/standards/operations-and-handoffs.md`, roadmap publication
+  and accompanying-history checks: admit only the confirmed plan's enumerated
+  packet effects, including remainders, and invoke canonical reconciliation,
+  validation and changed-default stop rules. Preserve B/R/T/P parents,
+  unrelated content, explicit publication authority and all existing guards.
+- `.openspec-kit/docs/governed-git-lineage.md`, roadmap publication summary:
+  align the description with those enumerated effects, linking the owner.
+- `.agents/skills/osgk-change-complete/SKILL.md`, before-integration step 11,
+  and Operations' accepted-change integration paragraph: invoke the used-packet
+  comparison against the planning base on qualified T before integration.
+  A changed packet stops for reconciliation and affected review, not overwrite.
+  Resolve base and used paths from the change's origin/confirmation records;
+  missing or ambiguous evidence stops the affected integration. Reuse existing
+  exact-scope/history/tree checks for confirmed archive or remainder paths;
+  add no script or integration mechanism. Inspect these checks and record why
+  they admit the enumerated effects; an actual need for code returns to Review.
+
+### Documentation Plan extension
+
+The additional standards and two skill sections above are agent-facing thin
+consumers: their readers need admission, exact scope and stop conditions at
+placement/publication/integration. The lineage guide is an owner-facing
+summary. Canonical scan/reconciliation/disposition rules remain in the
+improvement standard. Link rather than duplicate their steps. Proof is the
+extended Manual Check 1 and direct scope-guard inspection, plus Automated
+Evidence 1. Apply the same-context rewrite to each revised target.
+
+### Preserved specification classification
+
+The four existing delta files already require confirmed-plan packet effects
+and partial remainders; no accepted behavior or requirement is added by this
+correction. Their operations and scenarios remain unchanged. `skip_specs`
+remains absent because the overall change modifies accepted behavior.

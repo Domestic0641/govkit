@@ -78,3 +78,11 @@ where needed to realize the already confirmed outcome. No new classifier,
 command, integration mechanism, backlog cleanup, packet mutation, roadmap
 strategy write, Windows action, publication or acceptance is authorized.
 Owner approval pending; no correction applied.
+
+## Owner correction approval
+
+After the explanation of conflicting old rules and the proposed expanded
+plan/review/execution route, the owner answered “approve.” This approves the
+consolidated correction above, preserving the outcome and listed exclusions.
+Change Update realizes this packet in proposal/design/tasks; no delivery
+mutation occurs before stable Plan Review.
