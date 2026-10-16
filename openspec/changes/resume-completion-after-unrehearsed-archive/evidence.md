@@ -106,3 +106,27 @@ Dependency preparation needs owner approval for the repository-documented comman
 ### Execution-owned writing reconciliation
 
 Targets: step 5; step 7; step 11; resumption section and entry/recovery links; testing row; both runtime/archive guides; acceptance material and execution evidence. Each received a bounded rewrite for completion operators or the receiving reviewer/owner: sequence and practical actions lead, exact commands/identifiers, authority, stops and limitations remain. Metadata and historical admission records stay unchanged. Generated HTML contains only regenerated hashes and no authored prose. This pause report was shortened to the actual prerequisite and remaining tasks; it does not imply successful validation or acceptance.
+
+## Resumed execution after dependency approval
+
+Owner explicitly approved the proposed local dependency preparation. `npm install --ignore-scripts --package-lock=false --no-audit --no-fund` succeeded (128 packages); no tracked changes, lockfile, scripts, global install or reload. Fresh placement/actual-session checks and exact-version preflight passed at `9d91c0b4`. Earlier pause remains historical, not the current blocker.
+
+### Automated Evidence 1: Governance exception — task 1.2
+
+`node --test --test-name-pattern='archived completion qualification|native establish admits archived completion' tests/agent-action-runtime.test.mjs` passed both tests. Qualification admits only the reviewed archive-only owning-branch case and preserves the other-entry, other/missing branch, conflict, roadmap and improvement refusals. Existing refusal assertions remain unchanged. Fixture proof is bounded to synthetic local inputs, not authentic owner acceptance.
+
+### Automated Evidence 1: Governance exception — task 1.3
+
+The same focused command passed the existing native harness establish fixture. Archived completion on `change/resume-canary` succeeds with placement `matched`; observation on another branch fails with `archived-target-requires-owning-route`. The fixture restores its original branch and removes its temporary archive/branch. No live model, daemon or remote effect is involved.
+
+### Automated Evidence 3: Validation — completed
+
+`node --test tests/*.test.mjs` passed: 373 tests, 371 passed, 0 failed, 2 platform skips (124.8 seconds). The initial 120-second tool timeout terminated an earlier run; no remaining test process was observed before the one longer-limit rerun. The expanded invocation is the faithful Node 22 replacement for the plan's unsupported directory argv. Selected-change strict validation and all 24 accepted-spec strict validations passed again; generated catalog check and `git diff --check` passed. The earlier focused 65-link check remains valid: no link targets changed since it ran. Scope inspection confirms the only generated addition is four source-identity hashes. All proof obligations are supported within local Linux/fixture conditions; platform skips and Human Acceptance remain explicit limitations.
+
+### Frozen Execute delivery scope
+
+Completed task labels: 1.1–1.3, 2.1–2.4, 3.1–3.5, 4.1–4.4. No remaining or blocked execution tasks. Outcome delivered: pinned real-archive entry, pre-normalization digest comparison, committed-input regeneration, narrow archive-only qualification and the recovery procedure. Independent review and Human Acceptance remain pending.
+
+Exact delivery paths are the eleven paths in `git diff f02aefeb..HEAD`, plus this run's task/evidence continuation: target qualification; rehearsal helper; their two test files; Change Complete skill; runtime/archive guides; generated identity-only HTML; test-group guide; tasks and evidence. Accepted specs, command/schema/entry table, generated upstream skills, roadmaps, version pins and global runtime remain unchanged. Evidence dependencies: reviewed plan at f02aefeb, local supported runtime 1.14.1, disposable fixtures and declared Pi test dependencies. No earlier passing claim was invalidated except the historical missing-dependency pause, now resolved; no external publication or real archive occurred.
+
+Checkpoint choice: the owner has relied on `9d91c0b4` by approving its exact prerequisite continuation. Preserve it; create one linked `execute:` successor containing only completion of pending task/evidence records, message `execute: finish archived completion resumption validation`. Automatic Change Review Preflight receives the resulting complete delivery, not acceptance authority. Same-context rewrite of this scope packet led with delivered behavior and remaining review/acceptance boundaries, retained exact paths, proof and limitations, and removed historical repetition.

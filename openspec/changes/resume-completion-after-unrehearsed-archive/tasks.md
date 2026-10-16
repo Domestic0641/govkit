@@ -3,11 +3,11 @@
 ## 1. Governance exception (design D3)
 
 - [x] 1.1 In `.openspec-kit/lib/agent-action-runtime/targets.mjs`, add `resumableArchivedChange` exactly as specified in design D3. Call it in `qualifySelectedTarget` before the archived throw, returning `{existing: true, requiredBranch: 'change/<identity>'}`. Leave `qualifyTarget`, `ENTRIES`, `command.mjs`, the result schema and every other throw unchanged.
-- [ ] 1.2 In `tests/agent-action-runtime.test.mjs`, add:
+- [x] 1.2 In `tests/agent-action-runtime.test.mjs`, add:
   - the admitted case for `qualifySelectedTarget`;
   - still-refused cases: each other change entry; an archive on the default branch, on another branch, and with no observed branch; an active/archive conflict; an archived improvement.
   - Do not edit the existing refusal assertions (lines ~605 and ~960).
-- [ ] 1.3 In the same file, add one end-to-end `governance.confirm-frame establish` case in a fixture repository, reusing the file's existing establish fixture helpers. It covers: an archived change on `change/<name>` with entry `osgk-change-complete` → success with placement `matched`; the same archive observed on another branch → `archived-target-requires-owning-route`. Proof: Automated Evidence 1.
+- [x] 1.3 In the same file, add one end-to-end `governance.confirm-frame establish` case in a fixture repository, reusing the file's existing establish fixture helpers. It covers: an archived change on `change/<name>` with entry `osgk-change-complete` → success with placement `matched`; the same archive observed on another branch → `archived-target-requires-owning-route`. Proof: Automated Evidence 1.
 
 ## 2. Rehearsal digests, compare and from-ref modes (design D2)
 
@@ -47,7 +47,7 @@
 
 ## 4. Documentation and validation
 
-- [ ] 4.1 Run `node --test tests/`, `openspec validate resume-completion-after-unrehearsed-archive --strict`, `openspec validate --specs --strict`, the focused link check for every changed Markdown file, and `git diff --check`. Record the results in `evidence.md`. Proof: Automated Evidence 3.
+- [x] 4.1 Run `node --test tests/`, `openspec validate resume-completion-after-unrehearsed-archive --strict`, `openspec validate --specs --strict`, the focused link check for every changed Markdown file, and `git diff --check`. Record the results in `evidence.md`. Proof: Automated Evidence 3.
 - [x] 4.2 Update the `openspec-archive-rehearsal` row in `docs/testing.md` to cover the divergence comparison and rehearsal from a ref.
 - [x] 4.3 Update `.openspec-kit/docs/openspec-integration.md` ("Let upstream Archive own the transaction") and `.openspec-kit/docs/agent-action-runtime.md` (line ~196) exactly as the proposal's Documentation Plan states.
 - [x] 4.4 Prepare Human Acceptance 1 material: the revised steps 5–7 and 11, and the resumption section.
