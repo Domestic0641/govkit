@@ -202,7 +202,7 @@ with these exact values:
    `effectively new` delivery uses isolated read-only Stage 1; automatic
    `bounded` correction or revision stays context-integrated. Unreliable
    provenance or `unbounded` coverage stops without dispatch.
-2. For automatic isolation follow [Freeze a contained packet](../../../.openspec-kit/standards/review-and-response.md#freeze-a-contained-packet) for the owner-selected local/external route, validation, fallback and one-shot read-only return.
+2. For automatic isolation follow [Freeze a contained packet](../../../.openspec-kit/standards/review-and-response.md#freeze-a-contained-packet) for the owner-selected local/external route, validation, fallback and one-shot read-only return; record the usability decision for a flagged result before Stage 2.
 
 ## Stage 1 — inspect and challenge
 

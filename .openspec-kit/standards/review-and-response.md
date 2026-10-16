@@ -296,8 +296,10 @@ node .openspec-kit/bin/session-handoff.mjs start --kind plan|change \
 `--baseline` is required for Change Review. Do not read the helper source or
 write a request file. A completed result carries the helper's `intake` line:
 record the result and enter Stage 2 before any correction. The reviewer returns material findings and
-a Limitations section; a result without limitations is malformed. The profile
-standard's configuration record goes in the review record, not the packet.
+a Limitations section. Format problems return with a validation report. Before
+Stage 2, record a flagged result's usability decision under
+[the profile standard](isolated-agent-profiles.md#local-reviewer-profile).
+The profile standard's configuration record goes in the review record, not the packet.
 
 Validate the packet. For change Plan/Change Review, use the owner's local-or-
 external choice under the profile standard. Local always starts exactly one fresh
@@ -305,8 +307,9 @@ contained Paseo `pi-reviewer` session through the session-handoff helper; extern
 returns the External Advisory packet. The owner chooses the route and, locally,
 the pair, not a mechanism. Native Codex has no local reviewer route. Missing or
 mismatched profile/bridge, unavailable pair, dispatch/wait/collection failure,
-invalid output, cleanup failure or repository post-check failure admits no partial
-result and returns the external-reviewer handoff. Ask before any required push.
+unlocated, empty or oversized output, timeout, cleanup failure or repository
+post-check failure admits no partial result and returns the external-reviewer
+handoff. Ask before any required push.
 
 The local reviewer writes nothing and returns one labeled advisory result within
 the ten-minute ceiling, then stops/archives; never resume it or send follow-up work.

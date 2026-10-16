@@ -1,0 +1,26 @@
+{
+  "Id": "4af81aaf-20b9-4867-9c8b-a5b43d37af4f",
+  "Cwd": "/home/ubuntu/.paseo/worktrees/2zzjpg1o/validate-local-review-results",
+  "Provider": "pi",
+  "Model": "openai-codex/gpt-6.1-sol",
+  "Thinking": "low",
+  "Status": "idle",
+  "ParentAgentId": null,
+  "launch": {
+    "sessionId": "4af81aaf-20b9-4867-9c8b-a5b43d37af4f",
+    "workspaceId": "wks_9ed4eed72199754c",
+    "requested": {
+      "provider": "pi",
+      "model": "openai-codex/gpt-6.1-sol",
+      "thinking": "low"
+    },
+    "implementation": "paseo",
+    "status": "launched",
+    "reason": "packet-delivered"
+  },
+  "cleanup": "stop and archive completed",
+  "beforeHead": "272a77f3cf75f17fcfc77f151c88e38c31d49b40",
+  "afterHead": "272a77f3cf75f17fcfc77f151c88e38c31d49b40",
+  "gitChangesDuringObservation": "none; pre-existing evidence preparation unchanged",
+  "limitation": "Configured read-only task, not OS containment; no full-worktree byte snapshot. Seeded validator/intake input, not live malformed reviewer generation."
+}
