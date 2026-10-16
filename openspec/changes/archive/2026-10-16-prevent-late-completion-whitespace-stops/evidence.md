@@ -469,3 +469,49 @@ Completion is now requested; its independent guards still apply.
 Same-context rewrite: for the owner and completion operator, replaced generic
 “approval received” with the exact owner replies, accepted checkpoint and
 remaining completion guard. Preserved evidence labels and proof limitations.
+
+
+## Completion — archive and integration preparation
+
+Accepted checkpoint A: `9b5b5f027177d4e920a0bc60f49a95633347e1cb`.
+Qualified local and published main T: `db520a3c89e2bb533895103492ef8ef64fd61723`.
+Owner accepted and requested completion. Repository policy is balanced; fresh
+GitHub report is direct-eligible, unprotected, merge-commit compatible. One
+matching origin fetch/push repository and full heads mapping were verified;
+the remote topic ref is absent. The primary main checkout is clean at T.
+
+Practice archive passed against T with both raw whitespace checks zero and no
+findings. No normalization or evidence exception was needed. The selected
+change has no captured-output files requiring qualification. Standalone origin:
+roadmap status preparation is not applicable. Complete inherited delivery adds
+no roadmap or improvement-packet effects; T is the reviewed base, so prospective
+roadmap preservation is exact. Other workspaces remain on separate refs; no
+other worktree dirt or unpublished delivery is incorporated. No dependency on
+their outcomes is introduced. Published strategy at T yields no material
+reconciliation or automatic Roadmap Develop work for this standalone outcome.
+
+Incoming retiring-path search found no external references or executable
+dependencies. All four Markdown destinations in the active packet are sibling
+links and remain valid after archive; no rewrite is needed. Historical hashes
+and textual change identities are retained. No recovery checkpoint is excluded.
+
+One pinned `archive ... --json --yes` succeeded: archived as
+`2026-10-16-prevent-late-completion-whitespace-stops`, specs updated with three
+additions and two modifications, zero removals/renames, no warning. Active path
+is absent and all archived sibling links resolve. `validate --specs --strict`:
+23/23 passed. Ordinary owned `git diff --check` passed. Accepted checkpoint is
+unchanged; only selected archive, two accepted specs and this record enter C.
+Final complete-tree check and exact T/C merge-parent verification precede the
+single authorized main publication. Actual merge/ref results are reported from
+Git at control return; no post-merge evidence successor is planned.
+
+Workspace `wks_3a54515b0d45f8ce` and its backing change branch/worktree are retained
+by completion default. No Paseo archival, teardown, Windows, release, deployment
+or other project installation occurs. Remote topic deletion is not applicable
+when absence is verified. Pending integration failure would retain C and refs,
+without force, automatic retry or rollback.
+
+Same-context rewrite: completion operator/owner need archive facts and remaining
+publication boundary. Replaced “closure operations” with exact archive, spec,
+link, validation and retained-workspace results. Retained immutable A/T, limits,
+publication count and recovery stops. No scope or evidence meaning changed.
