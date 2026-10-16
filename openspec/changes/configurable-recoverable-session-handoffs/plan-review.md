@@ -90,3 +90,22 @@ Corrections route Change Update → Plan Review after the owner decides F3, F4 a
 - **Applied:** automatic escalation triggers and the `never-ask` escalation delegation removed; escalation is a situational recommendation needing owner approval under every setting; `never-ask` behaves as `ask-on-escalation` until automatic criteria exist; F3 resolved by removal; planned roadmap relationship recorded.
 - **Validation:** strict valid; archive rehearsal passed.
 - **Next:** Plan Review round 4; roadmap development in a separate session.
+
+## Round 4 — Stage 1 (isolated)
+
+- **Reviewer selection:** owner, "route to plan review Opus 5.5 medium", local.
+- **Record:** `paseo-session: contained (pi-reviewer)`; session 7386c124; requested and observed `pi-reviewer` / `claude-bridge/claude-opus-5-5` / `medium`; cleanup true; post-check completed. Coverage and rigor unchanged (Deep challenge).
+- **Result:** [evidence/plan-review-r4-stage1.md](evidence/plan-review-r4-stage1.md), eight findings.
+
+## Round 4 — Stage 2 assessment
+
+| Finding | Disposition | Correction |
+| --- | --- | --- |
+| F1 `always-external` vs plan/Direction choice | Owner decision | Recommended: an explicit owner, plan or Direction choice wins; `always-external` governs only when no one chose |
+| F2 alias resolution | Owner decision (part of minimal set) | Recommended: drop; exact inventory IDs; `profile` lists valid IDs |
+| F3 `profile` / `--no-send` undefined | Accepted | Specify `profile` as a read-only non-Paseo operation with a requirement and doc update; replace `--no-send` with a test-only injected option (no shipped flag); reorder Task 4.4 (stop, archive, then checks) |
+| F4 stale reviewer docs and flags | Accepted | Add the cited `isolated-agent-profiles.md` passages, `review-and-response.md` example and widened "caller supplies only" list |
+| F5 `never-ask` meaning changes later | Owner decision | Recommended: defer `never-ask` to item 2 (unknown now → `always-ask`) |
+| F6 scale-down reading | Owner decision | Recommended minimal set (see report): drop alias, tier alternatives/`--choice-index`, separate `--confirm` (reuse `--owner-words`), `never-ask`; one title retry (two attempts) |
+| F7 roadmap origin | Accepted | Origin stays standalone; any roadmap mapping is the roadmap's record, reconciled at Complete as a roadmap-layer effect |
+| F8 gate and merge gaps | Accepted | Settle escalation under `always-ask` (escalation approval suffices), overlay new roles need a `default` tier only, duplicate-workflow malformation fallback documented |
