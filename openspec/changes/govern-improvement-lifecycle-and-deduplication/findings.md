@@ -144,3 +144,47 @@ which is different. Roadmap item 2 (`isolate-direct-side-work`) covers DIRECT
 side fixes, not Capture handoffs. Recommended route: a separate Improvement
 Capture under its own approval. Human Acceptance 1 and the stable review
 result are unchanged.
+
+## Owner review comments 1–3: consumers repeat the shared rule
+
+The owner's review comments on the diff against `main` asked why Change
+Complete repeats the drift rule and whether the Initiate and Roadmap Develop
+consumers repeat the shared rule without need. **Accept as an
+implementation-only correction. Approved by the owner ("approve.").**
+Meaning, requirements, tasks and evidence strategy are unchanged, so no plan
+update is needed.
+
+- **Change Complete (`osgk-change-complete/SKILL.md` step 11, about lines
+  311–315).** Keep the step: a change's packet effects reach the default
+  branch only at completion, so the drift check must run there (Finding 4).
+  Reduce the wording to where the used paths and planning base come from,
+  the call to the standard's used-packet drift check, and the stop when
+  evidence is missing or ambiguous. Remove the restated consequence ("a
+  changed packet stops for reconciliation and affected review, not
+  overwrite"). Keep the prospective-tree check that only enumerated packet
+  effects are present.
+- **Change Initiate (`osgk-change-initiate/SKILL.md` Develop step 1, about
+  lines 183–196).** Keep: when the scan runs, the proposal-origin scan record,
+  no packet or plan writes before confirmation, routing of strategy-level
+  substance to Roadmap Develop, and unrelated or deferred packets left
+  unchanged. Replace "packets remain advisory" and the confirmation-preview
+  sentence (each used packet named with its disposition, and what a partial
+  use takes on, removes and corrects) with the existing link to planning
+  dispositions.
+- **Roadmap Develop (`osgk-roadmap-develop/SKILL.md` step 4, about lines
+  237–255).** Keep: the `review.md` scan record, effects carried in the
+  roadmap's own checkpoint, the exact enumeration of packet paths in the
+  approved write scope and frozen review packet (Finding 3), and "branch
+  identity or publication authority never supplies packet authority; do not
+  change unrelated packets to evade roadmap-only scope". Replace with the
+  canonical link: the confirmation preview, "confirmation decides adoption /
+  unconfirmed uses return", the list of retained archive checks, the drift
+  stop and "packets remain advisory".
+
+**Preserve:** the standard `improvement-proposals.md`, Capture, Operations,
+Harness, the roadmap standard and the guides are unchanged. **Evidence:**
+repeat Automated Evidence 1 and re-check that the Manual Check 1 citations
+still resolve after the line moves. **Done when:** each consumer keeps only
+its local timing, record location, scope enumeration and stops, and links
+the shared rule for everything else. **Route:** Change Execute, then a
+bounded Change Review.
