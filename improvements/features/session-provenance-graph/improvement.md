@@ -116,36 +116,31 @@ Design points:
   trusted belongs to the existing
   [`untrusted-worktree-correlation-diagnostics`](../../bugs/untrusted-worktree-correlation-diagnostics/improvement.md)
   packet.
-- **Context sharing is a launch choice.** Pi's `parentSession` is header
+- **Context sharing: unresolved ideas only.** Pi's `parentSession` is header
   metadata only. A child created with it starts with empty context, and the
   hidden origin entry never enters model context. The origin record should
-  state the context level the session was given:
-  - `none`: only the handoff packet. This is the default, and it is required
-    for isolated Stage 1 review and other independent work.
-  - `summary`: a parent-written summary carried in the handoff packet.
-  - `on-demand`: the handoff packet identifies the parent session through the
-    graph and tells the receiving session to read it only when needed. The
-    helper's handoff packet already does a weaker form of this with a "Source
-    session" pointer. On-demand reading keeps the starting context small and
-    loads only what is needed. The receiving session must treat the parent's
-    transcript as evidence, not instructions. It still needs read access to
-    the parent's file, and it can't see what it doesn't think to look for.
-  - `fork@<entry>`: the parent's conversation up to a chosen point, copied by
+  state, as a fact, what context the session was actually given. Any choice
+  of context-sharing modes or settings is deferred until the workflows'
+  requirements are understood. The owner has made no commitment.
+
+  Ideas raised during capture, not evaluated or recommended:
+  - only the handoff packet, as today;
+  - a summary written by the parent session, carried in the handoff packet;
+  - on-demand: the handoff tells the receiving session which session is its
+    parent, through the graph, and to read it only if needed. This builds on
+    the helper's existing "Source session" pointer.
+  - a fork: the parent's conversation, copied up to a chosen point by
     `pi --fork`, `/fork`, `/clone` or the SDK's `fork()`.
 
-  The owner gave two cases where shared context is wanted:
-  - **Now:** Change Initiate handoffs often need context from the conversation
-    where the owner approved the protected meaning. Today that comes only
-    through the handoff packet and a pointer to the source session. A fork,
-    a faithful summary or on-demand reading could carry it more reliably.
-  - **Future:** some Plan Review or Change Update sessions might share
-    context with the original planning session.
+  Cases the owner mentioned:
+  - Change Initiate handoffs often need context from the conversation where
+    the owner approved the protected meaning.
+  - In future, some Plan Review or Change Update sessions might share context
+    with the original planning session.
 
-  Sharing context with the author conflicts with review independence. Any
-  shared-context review route must keep isolated Stage 1 at `none`, and must
-  say in its own governed design which review stages, if any, may receive
-  planning context. This packet only records the option; it designs neither
-  route.
+  Constraints already in force still apply. For example, isolated Stage 1
+  review starts from a fresh context. Finding the requirements is a later
+  governed task, and this packet designs no context route.
 - **Privacy.** Session paths contain home folders. Records and projections
   should prefer session IDs, and paths relative to Pi's session folder, over
   absolute paths.
