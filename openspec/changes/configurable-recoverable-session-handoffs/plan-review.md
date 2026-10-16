@@ -443,3 +443,11 @@ confirmed; standalone origin and separately owned roadmap mapping are preserved.
 - **Finding PR9-1 (low):** helper packets refuse free caller text, so a fresh planner session could not learn the Preflight provenance and coverage. Disposition: in-scope clarification; Task 8.1 now requires the Execute session to record them, with the reason for the move, in the change's review record before checkpointing. No meaning change.
 - **Result:** stable for Change Execute Tasks 8.1–8.3. Delivery returns to Change Review, which starts in the Execute session; Human Acceptance 1 follows.
 - **Authority:** execution needs owner authorization. Planned effects: Linux-local file edits, catalog regeneration and test runs; no Paseo launch from Execute, no publication.
+
+## Round 10 — integration correction for `main`
+
+- **Input:** owner-approved correction after round 9's `merge-conflict` report. `main` gained `validate-local-review-results` (merge `ad73c748`), standalone by owner decision with this overlap disclosed and the rebase anticipated.
+- **Correction:** the MODIFIED `governed-review` requirement *An unavailable local reviewer routes to the external reviewer* now starts from `main`'s accepted text (format defects go to the usability decision; scenario *Format defect with a clean post-check*), with this change's "(after any allowed correction)" reapplied. *Review and launch start from one derived command* differs from `main` only by a blank line and is unchanged. New Task 8.4 merges `origin/main` first and resolves four one-block conflicts by keeping both sides.
+- **Preflight:** automatic, bounded, context-integrated; no isolated Stage 1.
+- **Checks:** strict validation and `git diff --check` pass; the practice archive is expected to pass only after Task 8.4's merge, which Execute records.
+- **Result:** stable for Change Execute Tasks 8.4, then 8.1–8.3. Execute launch approved by the owner on Sol 6.1 `low`.

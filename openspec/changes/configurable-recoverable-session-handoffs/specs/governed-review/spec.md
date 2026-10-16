@@ -72,7 +72,7 @@ The single supported session-handoff helper SHALL start exactly one new `pi-revi
 - **THEN** it creates a new session and never reuses one it did not start for this review
 
 ### Requirement: An unavailable local reviewer routes to the external reviewer
-When the active harness is not Pi on a Linux local Paseo host, the Paseo host is remote, the Paseo CLI is missing or incompatible, the `pi-reviewer` profile fails verification, the chosen pair is unavailable, or start (after any allowed correction), wait or collection fails, review SHALL admit no partial result, SHALL NOT substitute a model or an uncontained session, and SHALL prepare the External Advisory handoff.
+When the local reviewer is unavailable, fails a profile, pair, start (after any allowed correction), wait or collection step, returns no or oversized text, or fails the post-check or cleanup, review SHALL admit no partial result, SHALL NOT substitute a model or an uncontained session, and SHALL prepare the External Advisory handoff. A result with only format defects SHALL go to the usability decision instead.
 
 #### Scenario: External fallback needs publication
 - **WHEN** the local reviewer is unavailable and the review checkpoint is not already remotely reachable
@@ -83,5 +83,9 @@ When the active harness is not Pi on a Linux local Paseo host, the Paseo host is
 - **THEN** the local reviewer is unavailable and the external-reviewer route applies
 
 #### Scenario: Local reviewer is unavailable
-- **WHEN** any local reviewer precondition or step fails
+- **WHEN** any local reviewer precondition or safety step fails
 - **THEN** no partial result is admitted and the external-reviewer handoff is returned with the exact reason
+
+#### Scenario: Format defect with a clean post-check
+- **WHEN** the collected text has only format problems and the post-check and cleanup succeed
+- **THEN** the helper returns the text and validation report, and the presiding agent's usability decision governs fallback

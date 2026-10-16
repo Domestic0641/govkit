@@ -102,7 +102,7 @@ These tasks supersede the parts of Tasks 3.x and 5.x that let the helper launch 
 
 ## 8. Change Review correction (owner feedback, `findings.md` Feedback Item 4)
 
-These tasks supersede the parts of Task 7.2 that offer a fresh session for Plan Review from Initiate and for Change Review from Execute.
+Do Task 8.4 first. These tasks supersede the parts of Task 7.2 that offer a fresh session for Plan Review from Initiate and for Change Review from Execute.
 
 - [ ] 8.1 Session routing rules.
   - Deliverable: the *Fresh-session entries* edits in `design.md` › D5 to `harness-workspaces.md` › *Owner-approved session launch* (entry list, Plan Review after Initiate or Update, Change Review after Execute, Update). In `osgk-change-review` Preflight step 1 and *Stage 2 and corrections*: after Execute, Preflight runs in the Execute session; an in-context review and delivery-only fixes stay there; isolated Stage 1 or a planning consequence first records, in the change's review record, the Preflight provenance, coverage, Stage 1 selection and the reason for the move (helper packets carry no free text), checkpoints it, and offers a fresh planner session through the helper, which reads that record and continues with the recorded provenance and coverage. In `osgk-change-execute` step 11 and the stop text: the handoff enters Change Review Preflight in this session, as now, and may continue in a planner session only under that rule. Leave same-context delivery remediation and same-context Change Update unchanged.
@@ -113,3 +113,6 @@ These tasks supersede the parts of Task 7.2 that offer a fresh session for Plan 
 - [ ] 8.3 Regression and records.
   - Deliverable: add the Task 8.1 `harness-workspaces.md` edits to the AE11 old-to-new map as intentional changes; `./osgk-test`; `openspec validate configurable-recoverable-session-handoffs --strict`; `git diff --check`; `evidence.md` entries for Tasks 8.1–8.2, including the AE13 read-through result with each file checked.
   - Expected result: all pass (Automated Evidence 8, 11, 13). No live launch: helper code and its tests do not change.
+- [ ] 8.4 Integrate `main` (owner-approved integration correction, `plan-review.md` round 10).
+  - Deliverable: before Tasks 8.1–8.3, merge `origin/main` (at least `ad73c748`, which contains archived `validate-local-review-results`) into the change branch. Resolve the four conflicts by keeping both sides: in `osgk-change-review` step 2 and `osgk-plan-review` step 4, keep the *Model roles* link and add "record the usability decision for a flagged result before Stage 2"; in `review.mjs`, keep `selection, attempts` and `main`'s `review-collected-with-warnings` condition; in `isolated-agent-profiles.md`, keep bounded launch recovery and `main`'s "collects one final advisory result" wording. Do not change `openspec/specs` by hand.
+  - Verification: `./osgk-test`; strict validation; the practice archive `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change configurable-recoverable-session-handoffs --target-ref origin/main --json` reports `passed`; record the result in `evidence.md`.
