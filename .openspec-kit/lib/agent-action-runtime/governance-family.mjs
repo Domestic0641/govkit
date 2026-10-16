@@ -42,7 +42,7 @@ export async function familyCatalog(root, definition, selected=null, factCatalog
 }
 
 export const withinTurnReminderSource = '.openspec-kit/config/agent-actions/governance/procedures/within-turn-reminder.md';
-export async function renderWithinTurnReminder(root, {state, selectedAction}) {
+export async function renderWithinTurnReminder(root, {state, selectedAction, includeCandidateNotice = false}) {
   if (!state && selectedAction !== 'governance.establish-frame') return null;
   const source = await readInstructionSource(root, withinTurnReminderSource);
   const common = instructionSection(source, 'Common');
@@ -50,5 +50,6 @@ export async function renderWithinTurnReminder(root, {state, selectedAction}) {
   // Preserve the reminder's existing field scope, not optional roadmap metadata.
   const header = state ? renderConfirmationHeader({result:{state}}).split('\n').filter(line => !line.startsWith('- **Roadmap:')).join('\n') : null;
   const body = resolveInstructionTemplate({text:common+'\n\n'+variant, anchors:state?['state-header']:[]}, state?{'state-header':header}:{}).trim();
-  return repositoryEntryLinks(body, withinTurnReminderSource).replaceAll('](establish-frame.md)', '](.openspec-kit/config/agent-actions/governance/procedures/establish-frame.md)');
+  const text = body + (includeCandidateNotice ? '\n\n' + instructionSection(source, 'Candidate source edits').trim() : '');
+  return repositoryEntryLinks(text, withinTurnReminderSource).replaceAll('](establish-frame.md)', '](.openspec-kit/config/agent-actions/governance/procedures/establish-frame.md)');
 }

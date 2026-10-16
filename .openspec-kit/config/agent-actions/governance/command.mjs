@@ -56,8 +56,9 @@ export function commandFailure(error) {
   const rejected = error.inputRejectedBeforeServing === true && !error.invocation && !error.effects;
   return {status:'error',code,diagnostic:error.message??code,knownOutcome:rejected ? 'This CLI input was rejected before semantic serving: no determination validated, action served, invocation record created or native append requested by this attempt. Prior turn delivery or question effects are not covered.' : 'No new semantic determination was validated or successfully served; this alone does not establish that no effects occurred.',fix:error.fix??command.failures[code]??'Report the failure and stop dependent work. Narrow diagnostic inspection is permitted. Do not retry blindly, replay effects or loosen file protections.',effects:error.effects??[]};
 }
-export function confirmationPresentation({state,body,visible,presentations,recording,action,validated=false,placement}) {
-  const summary=state?renderConfirmationHeader({result:{state}}):'- **Working mode:** not established';
+export function confirmationPresentation({state,sourceChangeReset,body,visible,presentations,recording,action,validated=false,placement}) {
+  const reset=sourceChangeReset&&!state?`\nWorking state was cleared because the kit source changed (\`${sourceChangeReset.from.slice(0,8)}\` → \`${sourceChangeReset.to.slice(0,8)}\`). Re-establish from the owner's still-applicable authority; the change grants no permission.`:'';
+  const summary=state?renderConfirmationHeader({result:{state}}):'- **Working mode:** not established'+reset;
   const checks=validated?'\nDetermination semantically validated; session recording is separate.':'';
   const location=placement?`\nPlacement check: ${placement.status}; current branch ${placement.currentBranch??'detached'}, expected ${placement.requiredBranch??'workflow-qualified'}. Checkout admission belongs to the receiving workflow.`:'';
   return {commandResult:summary+checks+location,action,instructions:body+(visible.length?'\n'+nestInstructionHeadings('## Facts\n\n'+renderFacts(visible,[],presentations)):''),recording:{historyRecorded:recording.historyRecorded,reason:recording.reason}};
@@ -122,11 +123,11 @@ export async function runConfirmFrame(args, root, input, options={}) {
     const selected=selectRoute({status,state});
     const action=loaded.action.actions[selected.action];
     await observations.ensure(action.facts);
-    const result=validateWorkingResult({schema:'osgk-working-confirmation-result/v2',status,kind:determination?'determination-validated':'instructions-served',state,determination,candidateMode:state?.workingMode??null,semanticApplicability:determination?'agent-determination':'not-recorded',effects,historyRecorded:recording.historyRecorded,historyReason:recording.reason,historyDurability:recording.durability,...(placement?{placement}:{})});
+    const result=validateWorkingResult({schema:'osgk-working-confirmation-result/v2',status,kind:determination?'determination-validated':'instructions-served',state,determination,candidateMode:state?.workingMode??null,semanticApplicability:determination?'agent-determination':'not-recorded',effects,historyRecorded:recording.historyRecorded,historyReason:recording.reason,historyDurability:recording.durability,...(prior.sourceChangeReset?{sourceChangeReset:prior.sourceChangeReset}:{}),...(placement?{placement}:{})});
     const body=await renderAction(root,action);
     const visible=observations.values().filter(f=>action.facts.includes(f.definition));
     const presentations=Object.fromEntries(loaded.catalog.facts.map(f=>[f.id,f]));
-    const presentation=confirmationPresentation({state,body,visible,presentations,recording,action:selected.action,validated:!!determination,placement});
+    const presentation=confirmationPresentation({state,sourceChangeReset:prior.sourceChangeReset,body,visible,presentations,recording,action:selected.action,validated:!!determination,placement});
     const renderedAgent=renderActionDelivery(presentation);
     return {result,renderedAgent,presentation,action:selected.action,route:{id:selected.id,action:selected.action,observations:observations.values().map(f=>f.definition)},rechecks:observations.rechecks,facts:observations.values(),inputs:determination?{determination}:{},priorDeterminationRef:prior.priorDeterminationRef};
   },renderFailure:error=>JSON.stringify(commandFailure(error),null,2)+'\n'});

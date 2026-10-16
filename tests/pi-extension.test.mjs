@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
-import { access, mkdir, mkdtemp as makeTemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { cp, access, mkdir, mkdtemp as makeTemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { homedir, tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -235,3 +235,84 @@ test('bounded inventory reports configured-only trust and unverified clone prese
  for(const version of ['0.84.3','0.84.4-rc.1','malformed']) assert.equal((await inspectPiCompatibility({...fixture,run:()=>({status:0,stdout:version})})).reason,'pi-version-ineligible');
 
  });
+
+// Native-session fixture: synthetic scope, actual edit/tool results, no model.
+test('authorized source edits retain Governance context through continued work and both adoption paths', async () => {
+  const { SessionManager } = await import(pathToFileURL(join(localPi, 'dist/index.js')).href);
+  const { registerActionBash } = await jiti.import(join(process.cwd(), '.openspec-kit/pi/package/extensions/index.ts'));
+  for (const adoption of ['ordinary', 'steering']) {
+    const root = await mkdtemp(join(tmpdir(), 'osgk-source-edit-'));
+    try {
+      for (const path of ['.openspec-kit', '.agents', 'AGENTS.md', 'osgk']) await cp(path, join(root, path), { recursive: true });
+      await mkdir(join(root, 'openspec/changes/self-edit'), { recursive: true });
+      await writeFile(join(root, 'openspec/changes/self-edit/.openspec.yaml'), 'schema: spec-driven\n');
+      execFileSync('git', ['init', '-b', 'change/self-edit'], { cwd: root, stdio: 'ignore' });
+      const manager = SessionManager.inMemory(root), events = new Map(), tools = new Map();
+      registerActionBash({ on: (name, fn) => events.set(name, fn), registerTool: tool => tools.set(tool.name, tool), appendEntry: (type, data) => manager.appendCustomEntry(type, data) });
+      const prompt = await readFile(join(root, 'AGENTS.md'), 'utf8');
+      const ctx = { cwd: root, sessionManager: manager, getSystemPrompt: () => prompt, isProjectTrusted: () => true };
+      const context = () => events.get('context')({ messages: manager.buildSessionContext().messages }, ctx);
+      let serial = 0;
+      const native = async command => {
+        const id = 'native-self-edit-' + (++serial);
+        const result = await tools.get('bash').execute(id, { command, timeout: 10 }, undefined, undefined, ctx);
+        manager.appendMessage({ role: 'toolResult', toolCallId: id, toolName: 'bash', content: result.content, isError: false, timestamp: Date.now() });
+        return result;
+      };
+      const node = script => native("node -e '" + script.replaceAll("'", "'\"'\"'") + "'");
+      events.get('session_start')({ reason: 'startup' }, ctx);
+      await events.get('before_agent_start')({ prompt: 'Edit source within the approved fixture scope' }, ctx);
+      manager.appendMessage({ role: 'user', content: 'Edit source within the approved fixture scope', timestamp: Date.now() });
+      await context();
+      const established = await native("./osgk governance.confirm-frame establish --mode GOVERNED --target self-edit --entry osgk-change-execute --provenance 'Synthetic fixture scope, not authentic approval'");
+      assert.equal(established.details.osgk.state.workingMode, 'governed');
+      const entries = type => manager.getBranch().filter(e => e.customType === type);
+      const baseline = ['osgk.action', 'osgk.cgf-delivery', 'osgk.cgf-failed'].map(type => entries(type).length);
+      const originalRecord = entries('osgk.action').at(-1).data;
+      const reminderPath = '.openspec-kit/config/agent-actions/governance/procedures/within-turn-reminder.md';
+      const reminder = await readFile(join(root, reminderPath), 'utf8');
+      await node('const fs=require("node:fs");const p=' + JSON.stringify(reminderPath) + ';fs.writeFileSync(p,fs.readFileSync(p,"utf8").replace("Governance context for this response","CANDIDATE_REMINDER").replace("continue that work under","CANDIDATE_NOTICE"));');
+      const assertContinues = async () => {
+        const outgoing = await context();
+        assert.equal(outgoing.messages.filter(m => m.customType === 'osgk.cgf').length, 0);
+        const text = outgoing.messages.at(-1).content[0].text;
+        assert.match(text, /Governance context for this response/);
+        assert.match(text, /Working mode:\*\* GOVERNED/);
+        assert.match(text, /self-edit/);
+        assert.match(text, /Candidate rules have not been adopted/);
+        assert.match(text, /If native edit results, actual diffs and the approved scope/);
+        assert.match(text, /continue that work under the retained instructions/);
+        assert.match(text, /unexpected, outside scope, unattributed or uncertain, stop dependent work/);
+        assert.match(text, /timing alone does not establish authorship or authorization/);
+        assert.match(text, /Source changes grant no permission/);
+        assert.doesNotMatch(text, /CANDIDATE_REMINDER|CANDIDATE_NOTICE|Do not re-establish Governance now|return control/);
+        assert.deepEqual(['osgk.action', 'osgk.cgf-delivery', 'osgk.cgf-failed'].map(type => entries(type).length), baseline);
+        assert.equal(entries('osgk.action').at(-1).data.sourceIdentity, originalRecord.sourceIdentity);
+      };
+      await assertContinues();
+      const work = await node('process.stdout.write("continued authorized work");');
+      assert.match(work.content[0].text, /continued authorized work/);
+      await assertContinues();
+      const declaration = '.openspec-kit/config/agent-actions/governance/continue-frame.yaml';
+      const saved = await readFile(join(root, declaration), 'utf8');
+      await node('require("node:fs").writeFileSync(' + JSON.stringify(declaration) + ',"not: [valid");');
+      await assertContinues(); // Candidate parse failure cannot replace the original snapshot.
+      await node('require("node:fs").unlinkSync(' + JSON.stringify(reminderPath) + ');');
+      await assertContinues(); // Missing candidate identity is disclosed without unsafe reads or fabricated hash.
+      await node('const fs=require("node:fs");fs.writeFileSync(' + JSON.stringify(declaration) + ',' + JSON.stringify(saved) + ');fs.writeFileSync(' + JSON.stringify(reminderPath) + ',' + JSON.stringify(reminder) + ');');
+      if (adoption === 'ordinary') await events.get('before_agent_start')({ prompt: 'Next occurrence' }, ctx);
+      const procedure = '.openspec-kit/config/agent-actions/governance/procedures/continue-or-modify-frame.md';
+      await writeFile(join(root, procedure), await readFile(join(root, procedure), 'utf8') + '\nCandidate source C before adoption.\n');
+      manager.appendMessage({ role: 'user', content: 'Next occurrence', timestamp: Date.now() });
+      const adopted = await context();
+      const fresh = adopted.messages.filter(m => m.customType === 'osgk.cgf');
+      assert.equal(fresh.length, 1, adoption);
+      assert.match(fresh[0].content, /Automatic pre-model Governance context/);
+      const { loadAction, actionSourceIdentity } = await import('../.openspec-kit/lib/agent-action-runtime/action.mjs');
+      const record = entries('osgk.action').at(-1).data;
+      assert.equal(record.sourceIdentity, await actionSourceIdentity(root, await loadAction(root)));
+      assert.equal(record.result.state, null, 'earlier state is not silently rebound at adoption');
+      assert.equal(entries('osgk.cgf-failed').length, 0);
+    } finally { await rm(root, { recursive: true, force: true }); }
+  }
+});
