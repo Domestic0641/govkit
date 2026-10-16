@@ -160,3 +160,12 @@ routing to the improvement packet needs its own improvement-capture approval.
   evidence reconciliation. Record the pending owner-choice gate in one linked
   terminal record successor with the predecessor's `execute:` prefix/message;
   do not amend delivery or publish.
+
+### Stage 1 attempt and fallback
+
+Owner choice: local Opus 5.5 / low. The single helper attempt at `608526fc`
+returned `review-result-malformed`; cleanup and post-check completed. No
+reviewer result is admitted. Actual runtime model/reasoning was unavailable.
+See `evidence.md` for command, session, profile and limits. No retry, reviewer
+follow-up, acceptance or publication occurred. External Stage 1 is required;
+review remains incomplete pending a valid external result.

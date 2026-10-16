@@ -237,3 +237,32 @@ with the required reviewer decision, and retains baseline hashes, limitations
 and the no-dispatch/no-acceptance gate. No meaning remains unresolved beyond
 the owner's reviewer selection. The terminal record successor preserves the
 substantively relied-on delivery identity; only findings/evidence are staged.
+
+## Isolated Change Review attempt — malformed result
+
+The owner selected “Opus 5.5 low.” Selected and requested pair:
+`claude-bridge/claude-opus-5-5`, reasoning `low`, local `pi-reviewer`.
+The configured read-only profile matched the required flags, Pi binary and
+bridge path; the bridge existed. Actual model/reasoning is unavailable from
+the returned result and is not inferred from the request.
+
+Command: `node .openspec-kit/bin/session-handoff.mjs start --kind change --model claude-bridge/claude-opus-5-5 --thinking low --baseline b34ddb634536c63a80c412c5f123209599f026db`.
+Reviewed checkpoint: `608526fc3b4c2f0b223d29bfa7f9fc6f2ebb3e40`.
+Session: `8c33abe2-2da3-4637-b038-a96f065c355c`.
+Result: `refused`, `review-result-malformed`; `cleanup: true`,
+`postCheck: completed`. Git status remained clean at the reviewed checkpoint.
+No partial result is admitted, no substantive finding is dispositioned, and
+Stage 2 stability and Human Acceptance remain pending. The configured access
+and post-check cannot detect pushes or writes outside the reviewed worktree.
+
+The required fallback is external Stage 1; no retry or follow-up is permitted.
+A copyable packet and delivery diff are retained outside the repository at
+`/tmp/osgk-external-review-fix-windows-upgrade-recognition/`; the packet names
+the frozen reviewed checkpoint, not this later operational record. External
+access/publication has not occurred. No publication authority is inferred.
+
+Same-context rewrite shortened the failure handoff to the exact failure,
+no-admission consequence, cleanup result and external next step. Required
+identifiers and uncertainty were retained. Checkpoint action: preserve the
+reviewed `608526fc` identity; create one terminal `execute:` record successor
+for this evidence and its matching findings entry, with the predecessor message.
