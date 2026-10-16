@@ -297,6 +297,36 @@ test('compact limits and optional telemetry exclude private payload without netw
  const envelope={schema:'osgk-pi-action-context/v1',piVersion:'0.84.4',sessionId:h.manager.getSessionId(),sessionFile:h.manager.getSessionFile(),headerId:h.manager.getHeader().id,toolCallId:'fixture-valid-call',cwd:fixture,leafId:null,ancestors:[],eventReason:'fixture',forceFreshContext:false,history:null,paseoAgent:null};
  assert.equal((await nativeContext(fixture,{OSGK_PI_ACTION_CONTEXT:JSON.stringify(envelope)})).verified,true);
  assert.equal((await nativeContext(fixture,{OSGK_PI_ACTION_CONTEXT:JSON.stringify({...envelope,cwd:'/another'})})).verified,false);
+ const mismatchEnvelope=JSON.stringify({...envelope,cwd:isolatedAgentDir});
+ const mismatch=await nativeContext(fixture,{OSGK_PI_ACTION_CONTEXT:mismatchEnvelope});
+ assert.equal(mismatch.verified,false);
+ assert.deepEqual(mismatch.checkoutMismatch,{sessionCwd:await realpath(isolatedAgentDir),root:fixture});
+ assert.equal(mismatch.reason,`Checkout mismatch: this session is bound to ${await realpath(isolatedAgentDir)}, but this command ran in ${fixture}. Re-run governance commands from ${await realpath(isolatedAgentDir)}; keep worktree work in the worktree by command working directory.`);
+ const malformed=await nativeContext(fixture,{OSGK_PI_ACTION_CONTEXT:JSON.stringify({...envelope,cwd:isolatedAgentDir,headerId:'wrong'})});
+ assert.equal(malformed.reason,'Unverified native identity or worktree; establish fresh.');
+ assert.equal(malformed.checkoutMismatch,undefined);
+ const {runConfirmFrame}=await import('../.openspec-kit/config/agent-actions/governance/command.mjs');
+ const rendered=await runConfirmFrame(['retrieve'],fixture,()=>assert.fail('retrieve reads no state'),{native:mismatch});
+ assert.ok(rendered.renderedAgent.includes('History recorded: false. '+mismatch.reason));
+ const transport=await mkdtemp(join(tmpdir(),'cgf-mismatch-'));
+ const previousContext=process.env.OSGK_PI_ACTION_CONTEXT,previousTransport=process.env.OSGK_PI_CONFIRMATION_TRANSPORT;
+ try {
+  process.env.OSGK_PI_ACTION_CONTEXT=mismatchEnvelope;
+  process.env.OSGK_PI_CONFIRMATION_TRANSPORT=transport;
+  const {beginConfirmationAttempt}=await import('../.openspec-kit/lib/agent-action-runtime/interfaces.mjs');
+  await assert.rejects(beginConfirmationAttempt(fixture),error=>{
+   assert.equal(error.message,'osgk-confirmation-transport-unqualified');
+   assert.equal(error.code,'osgk-confirmation-transport-unqualified');
+   assert.equal(error.fix,mismatch.reason);
+   return true;
+  });
+  assert.deepEqual(fs.readdirSync(transport),[]);
+ } finally {
+  if(previousContext===undefined)delete process.env.OSGK_PI_ACTION_CONTEXT;else process.env.OSGK_PI_ACTION_CONTEXT=previousContext;
+  if(previousTransport===undefined)delete process.env.OSGK_PI_CONFIRMATION_TRANSPORT;else process.env.OSGK_PI_CONFIRMATION_TRANSPORT=previousTransport;
+  await rm(transport,{recursive:true,force:true});
+ }
+
  if(process.platform==='win32'){t.skip('60 KB CLI argument exceeds Windows process command-line limit; object bounds above remain checked, oversized native-shell cases require a supporting host');return;}
  const large=await h.call('establish',{workingMode:'governed',frame:{...semantic('governed').frame,authority:{...semantic('governed').frame.authority,provenance:['x'.repeat(60000)]}}});
  assert.ifError(large.error);

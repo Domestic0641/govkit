@@ -66,7 +66,7 @@ For an exact strategic request from any working context:
 
 Only an owner-started fresh session under step 5 must have its actual startup
 cwd and `PASEO_AGENT_CWD` identify the separately qualified roadmap workspace.
-Otherwise the current session operates there by command working directory.
+Otherwise the current session operates there by command working directory, except that governance commands run from the root of the checkout where the session started.
 Existing change provisioning remains unchanged. Once the destination qualifies,
 Roadmap Develop confirms strategy, authors, checkpoints and reviews normally;
 default publication is a separate authorized effect.

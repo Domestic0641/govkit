@@ -18,7 +18,7 @@ Provision or reuse the exact workspace and return an owner-started handoff when
 that check fails. Native operation remains independent of Paseo. In the qualified isolated roadmap
 lane, the current session operates by command working directory under
 [Harness Workspaces](harness-workspaces.md#isolated-roadmap-workspace); these
-change-session equality checks do not apply.
+change-session equality checks do not apply. Governance commands still run from the root of the checkout where the session started.
 
 After the receiving workflow qualifies the action, declare the state before
 mutation. For DIRECT or OPERATE, first establish the action's scope, permission
