@@ -58,3 +58,14 @@ If the reviewer writes the opening marker but no closing marker, `text` becomes 
 ## Checkpoint action
 
 Automatic review of Execute-owned delivery; predecessor prefix/message is `execute: validate and preserve local review results`. The isolated review substantively relied on `e2488dd9`, so preserve it. Required durability is a local terminal review record. Select one linked terminal record successor, retaining the Execute prefix/message and changing only `findings.md` and `evidence.md`. No amendment, push, publication or completion effect is authorized here.
+
+## Supplemental evidence request (CR-L1)
+
+After the stable initial review, the owner requested a live malformed-output test
+and approved the bounded receiving-agent addition with GPT-6.1 Sol / low.
+Disposition: accepted evidence-plan extension, not an implementation defect.
+The initial deterministic and isolated-review claims remain valid; acceptance
+readiness now awaits the supplemental observation. Change Update revises only
+the live-proof non-goal, local impact, Decision 6 and task 4.1, then returns to
+Plan Review before Execute performs the check and returns here. No requirement,
+safety refusal, implementation, roadmap, host or publication change is approved.

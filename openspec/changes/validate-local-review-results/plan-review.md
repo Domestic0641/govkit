@@ -210,3 +210,24 @@ commands, identifiers and limitations were retained.
 
 **Result:** stable, subject to the post-commit archive rehearsal. The owner has
 authorized Change Execute with GPT 6.1 Sol / low.
+
+## Round 5: CR-L1 supplemental live proof
+
+Owner approval adds one GPT-6.1 Sol / low receiving-agent observation after
+Change Review. The correction preserves all requirements and Decisions 1–5;
+Decision 6 freezes the claim, seeded malformed input method, result criteria,
+limits and one-observation stop. Task 4.1 owns the exact proof and evidence.
+This does not introduce a live reviewer-generation claim or implementation work.
+
+Update scope packet: immutable base `b5a713393efc016d6f3ca0ff6bc2ef697e7cef52`;
+proposal, design, tasks and qualified incoming Change Review CR-L1 record only,
+plus this Plan Review record. Existing deterministic proof is preserved; the
+former no-live-proof limit is superseded only for this bounded observation.
+No delta specification, accepted behavior, roadmap, security or host change.
+The correction returns through Plan Review → Execute → originating Change Review.
+
+Rewrite reconciliation: for the executor, grouped Decision 6 as claim → input →
+method → criteria → limits → outcome. Preserved one launch, model/reasoning,
+no-retry boundary and injected-input limitation. For the owner and reviewers,
+the record distinguishes added proof from a production defect. The task points
+to the complete frozen method rather than leaving its design to execution.

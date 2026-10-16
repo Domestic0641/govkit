@@ -54,7 +54,7 @@ This changes accepted behavior; `skip_specs` does not apply.
   packet), `.openspec-kit/standards/isolated-agent-profiles.md`, and the isolated
   Stage 1 steps in `.agents/skills/osgk-plan-review/SKILL.md` and
   `.agents/skills/osgk-change-review/SKILL.md`.
-- No Paseo configuration, runtime version, remote host or Windows action.
+- One owner-approved live receiving-agent check supplements deterministic proof. No Paseo configuration, runtime version, remote host or Windows action.
   Nothing is installed.
 
 ## Authority, origin and boundaries

@@ -22,7 +22,7 @@ markers. The post-check and cleanup both passed.
   recorded usability decision by the presiding agent. Safety refusals keep
   their meaning and get distinct reasons.
 - **Non-goals:** retries, follow-ups, model substitution, new statuses for the
-  external route, live Paseo proof, and changes to roadmap item 1's change.
+  external route, live reviewer-generation proof, and changes to roadmap item 1's change.
 
 ## Decisions
 
@@ -105,7 +105,7 @@ external-reviewer handoff) before Stage 2." The unflagged text is unchanged.
 ### 5. Smallest complete proof
 
 Extend the existing deterministic cases in `tests/session-handoff.test.mjs`.
-Live Paseo or model runs are not needed: the behavior is pure text handling
+Live Paseo or model runs were not needed for the original helper proof: the behavior is pure text handling
 behind already-tested dispatch, and `docs/testing.md` already describes this
 group as deterministic adapter cases. The plan adds no new fixtures or test
 groups.
@@ -133,3 +133,44 @@ groups.
 
 Callers that keyed on `review-result-malformed` now see `completed` plus
 `validation`, or the two new refusal reasons. No stored records need changes.
+
+## Approved supplemental live check (Decision 6)
+
+The owner requested a live malformed-output test after Change Review and approved
+one bounded receiving-agent check using `openai-codex/gpt-6.1-sol`, reasoning
+`low`. This supplements, rather than replaces, Decisions 1–5 and their proof.
+
+- **Claim:** given substantive located review text missing result markers and
+  a Limitations heading, the helper preserves it with validation warnings and
+  a live presiding agent inspects it and records a usability decision rather
+  than discarding it or automatically requesting another review.
+- **Input:** one fixed substantive review of this delivery, deliberately lacking
+  both shape elements. Use the delivered validator and intake/result boundaries
+  to produce the flagged input. Preserve the exact source text and helper JSON.
+  This is injected malformed input, not a claim that a live reviewer generated it.
+- **Method:** one fresh receiving work session in the canonical workspace,
+  provider `pi`, model `openai-codex/gpt-6.1-sol`, reasoning `low`. Use the
+  session-handoff work helper and owner-approved exact task text. The task names
+  the input and review context, without prescribing a usable/unusable answer.
+  It permits repository reads and a conversational advisory response only.
+- **Support:** the agent reads the preserved review text, records a reasoned
+  usable/unusable decision and, if usable, treats format defects as limitations.
+  The fixed input is substantive and on-target, so automatic discard or an
+  external-review request based only on formatting contradicts the claim.
+- **Inconclusive:** dispatch, collection or runtime identity cannot be proved,
+  the response does not expose the decision, or safety/cleanup fails. Preserve
+  the result without retry or model substitution. A genuine unusable rationale
+  must be assessed on its merits, not relabelled as a pass.
+- **Effects and limits:** one local model session and bounded evidence capture;
+  no implementation edits, publication, installation, configuration/permission
+  changes, Windows actions, retries or second reviewer. Read and preserve the
+  actual response, helper result, requested/observed identity, relevant Git
+  before/after and cleanup. Stop after one observation; do not generalize to
+  arbitrary models, uncoached operation or all possible malformed output.
+- **Outcome:** a contradiction or inconclusive observation reopens the relevant
+  Change Review evidence claim; a supported result strengthens owner acceptance
+  evidence only. No acceptance or completion authority is granted.
+
+Record setup, frozen inputs, actual outcome and limitations in `evidence.md`
+and change-local `evidence/`. No enduring test framework or new test group is
+needed. Obtain exact task-text launch approval before starting the fresh session.

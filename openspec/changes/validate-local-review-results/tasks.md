@@ -17,3 +17,7 @@
 ## 3. Validation and evidence
 
 - [x] 3.1 Run `openspec validate validate-local-review-results --strict`, `git diff --check`, and the kit's link and structure checks run by `./osgk-test`. Record the results in `evidence.md`, including the incident-shaped case from 1.4(a) as the regression for the source report.
+
+## 4. Supplemental live receiving-agent proof
+
+- [ ] 4.1 Run the one owner-approved malformed-output receiving-agent check exactly under design Decision 6. Preserve the fixed input and delivered helper validation/intake result, obtain exact task-text approval for the GPT-6.1 Sol / low work-session launch, capture and inspect its actual decision, runtime identity, Git before/after and cleanup, and record supported/contradicted/inconclusive with limitations in `evidence.md`. No retry, implementation edit or automatic model substitution.
