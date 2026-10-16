@@ -37,7 +37,8 @@ governed sessions to run. Three problems sit behind that:
   new test checks that each review kind looks up its own key.
 - **BREAKING (overlays only):** a project overlay that maps `stage-1-review`
   no longer matches any lookup. That fails closed: the owner is asked for a
-  pair. The install guide tells owners to rename the key.
+  pair. The install guide tells owners to delete the old key, and to clear the
+  shipped role before remapping a per-kind key, so they don't create a duplicate.
 
 ## Capabilities
 
@@ -47,8 +48,9 @@ None.
 
 ### Modified Capabilities
 
-- `governed-work`: the model-roles requirements name where the Kit default
-  lives and define the two isolated review keys.
+- `governed-work`: two model-roles requirements are replaced by renamed
+  versions. They name where the Kit default lives and define the two isolated
+  review keys.
 - `governed-review`: isolated Stage 1 resolves the role that covers its review
   kind's key, not "the planner role".
 

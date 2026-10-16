@@ -27,9 +27,9 @@ name as the key. Isolated Stage 1 always uses `stage-1-review`, in
 ### D1. Derive the key from the review kind
 
 Both lookup sites use `` `stage-1-${reviewKind}-review` ``, which gives
-`stage-1-plan-review` or `stage-1-change-review`. Both already validate
-`reviewKind ∈ {plan, change}` (`review.mjs` refuses otherwise; `profile` only
-reaches the lookup with a kind). A small exported helper in `profiles.mjs`,
+`stage-1-plan-review` or `stage-1-change-review`. `review.mjs` already refuses
+any other `reviewKind`. `profile --kind <other>` finds no role, so the preview
+reports `owner-pair-required`. That is safe, so no extra guard is added. A small exported helper in `profiles.mjs`,
 `reviewWorkflow(kind)`, keeps the two sites identical.
 
 *Alternative rejected:* keeping `stage-1-review` as a fallback when no
@@ -89,8 +89,10 @@ plus `isolated-agent-profiles.md`, `harness-workspaces.md` and
 - Fixtures in `tests/session-handoff.test.mjs` switch from `stage-1-review` to
   the per-kind keys.
 - The shipped-file test asserts only shape: `usable`; the setting is one of the
-  three valid values; every role has a default pair; each of the seven
-  lifecycle entries and both review keys maps to exactly one role; each tier
+  three valid values; every role has a default pair; each of the five
+  lifecycle entries accepted by `paseo.mjs` (`osgk-change-initiate`,
+  `osgk-plan-review`, `osgk-change-execute`, `osgk-change-review`,
+  `osgk-change-complete`) and both review keys maps to exactly one role; each tier
   resolves or returns `owner-pair-required` for each of them. It asserts no
   model names, role names or setting value.
 - One new test runs `inspectProfiles` with injected `profiles` and `run` for
@@ -103,16 +105,21 @@ same purpose and setup.
 
 ## Risks / Trade-offs
 
-- **Two scenario titles keep their old names.** OpenSpec's strict validator
-  rejects a MODIFIED block that renames an existing scenario, so "Kit default
-  asks first" and "Isolated review uses the planner role" keep their titles.
-  Their WHEN/THEN bodies carry the new meaning. Renaming them would need a
-  REMOVED plus ADDED pair, which is churn with no behavioural value.
-
+- **Two `governed-work` requirements are replaced, not modified.** OpenSpec's
+  strict validator rejects a MODIFIED block that renames an existing scenario.
+  The old titles "Kit default asks first" and "Isolated review uses the planner
+  role" would be false after this change, so the delta removes both
+  requirements and adds renamed replacements with accurate scenario titles
+  (Plan Review finding 4).
 - **Existing overlays that map `stage-1-review`** stop matching. That fails
   closed: no role covers the key, so the owner is asked for a pair
   (`model-choice-required`). It is not a silent wrong model. Mitigation: the
-  install guide's upgrade note tells owners to rename the key.
+  install guide's upgrade note tells owners to *delete* the old key and rely on
+  the Kit's per-kind mappings. Adding a per-kind key to an overlay role
+  without clearing the shipped role that covers it (for example
+  `plan-reviewer: { workflows: [] }`) duplicates the mapping. That makes the
+  whole merged profile invalid (`duplicate-workflow`), and every launch then
+  asks for a pair (Plan Review finding 1).
 - **`ask-on-escalation` relaxes the shipped approval default.** Installed
   projects start default-tier sessions after the launch statement without a
   yes. The owner chose this, and a project can restore `always-ask` in its
@@ -126,8 +133,10 @@ same purpose and setup.
   entry and for `--kind plan` and `--kind change` reports the D2 pair and
   setting, with inventory validation `available`. Record the output in the
   delivery evidence.
-- `grep -rn "stage-1-review" .openspec-kit openspec/specs tests .agents/skills/osgk-*`
-  returns no live hits.
+- `grep -rnw "stage-1-review" .openspec-kit tests .agents/skills/osgk-*`
+  returns only the migration note in `.openspec-kit/docs/install-or-upgrade.md`.
+  The word match excludes the separate `stage-1-reviewer` profile name.
+  Canonical `openspec/specs` lines change at archive through the deltas.
 - `openspec validate update-default-model-roles --strict` and
   `git diff --check` pass.
 
@@ -135,7 +144,7 @@ same purpose and setup.
 
 | Target | Change |
 | --- | --- |
-| `.openspec-kit/docs/install-or-upgrade.md` (Step 6) | Defaults live in the managed file; overlay `stage-1-review` key → per-kind keys |
+| `.openspec-kit/docs/install-or-upgrade.md` (Step 6) | Defaults live in the managed file; delete an overlay `stage-1-review` key, and clear the shipped role before remapping a per-kind key |
 | `.openspec-kit/standards/harness-workspaces.md` (Model roles) | Mapping sentence names the per-kind keys; "planner role" → review role |
 | `.openspec-kit/standards/isolated-agent-profiles.md` | "planner role" → review role (3 places) |
 | `.agents/skills/osgk-plan-review/SKILL.md:333` | "planner role" → review role |
