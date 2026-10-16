@@ -340,3 +340,9 @@ unclaimed.
   authored files only. `git diff --check` over the delivery range flags the
   verbatim Windows captures under `evidence/*.log`. Those captures are kept
   byte-faithful on purpose and are excluded from that claim.
+- **Windows rerun (owner-approved, blocked):** the owner approved one
+  focused native run of `tests/osgk-release-bundle.test.mjs` at `98d79cc0` on
+  the work laptop. A Git bundle was created in the Linux `in` staging folder.
+  `windows_put` refused before any upload: `work-laptop not approved for this
+  session`. Nothing ran on Windows and nothing was staged there. The run waits
+  for the owner to enable session-level work-laptop approval.
