@@ -579,3 +579,26 @@ shortened to the three concrete retained boundaries, check results and one
 Human Acceptance 1 question. Retained provenance, exact checkpoint, instruction-
 trace limitation and pending acceptance. All writing targets reconciled; no
 unresolved meaning. Remaining implementation tasks: none; blocked tasks: none.
+
+## Plan Review — split-ownership correction
+
+- **Entry:** automatic, after Change Update `9a771425`, `b893ae93`, `4ae4fc7d`
+  realizing the owner-approved correction packet in `findings.md`
+  (`b00a4f5a`).
+- **Coverage / rigor:** bounded / Verification, context-integrated. Scope:
+  proposal "Split ownership" bullet, case 6 and the correction section;
+  design Decision 1 step 5, Decisions 2 and 4 wording, Decision 7; the
+  `improvement-reporting` capture-inspection requirement and its new
+  scenario; task group 6 and the case 5 rerun follow-up.
+- **Practice archive:** `specs-invalid` at `9a771425` (requirement over 500
+  characters, `openspec/specs/improvement-reporting/spec.md`). Stage 2
+  accepted it as a plan defect and Change Update shortened the text
+  (`b893ae93`, `4ae4fc7d`). At `4ae4fc7d` it reports `passed` against
+  `origin/main` `19242653`. Strict validation passes.
+- **Recheck:** the changed meaning, the preserved meaning, the affected paths
+  and the proof in the packet each appear in the plan. The unclear-overlap
+  recommendation stays conditional ("when supportable"). The roadmap-fit stop
+  is carried by design Decision 1 without a new delta. No roadmap, packet or
+  publication effect.
+- **Result:** stable. Execution of task group 6 is authorized by the owner's
+  "make that change". Human Acceptance 1 is still pending.
