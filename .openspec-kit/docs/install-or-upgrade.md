@@ -265,13 +265,14 @@ node (Join-Path $tmp '.openspec-kit/bin/osgk-updater.mjs') install `
   --target 'C:\absolute\path\to\project'
 ```
 
-The updater prepares the installation in an isolated branch and worktree.
-
-It presents the exact branch, commit, remote and proposed pull request before publication.
-
-A successful preparation is not the same as applying the installation to the target's active branch.
-
-Complete the eligible pull-request and integration process before relying on the installed Kit in the target project.
+The updater asks for one approval covering isolated preparation, validation and
+checkpoint, conditional direct integration/publication and safe cleanup. It
+starts from freshly verified symbolic default T, not your current topic branch.
+The preview includes incoming files, predecessor deletions and exact generated
+workflow files before target writes. Unexpected output is refused rather than
+silently added to the approval. Your checkout remains unchanged; the published default receives the verified
+merge. Required-PR or unresolved policy stops without a PR fallback. Do not
+rely on a merely prepared installation as integrated.
 
 ## Upgrade an existing OSGK installation
 
@@ -289,11 +290,13 @@ In Windows PowerShell:
 
 `.\osgk.cmd upgrade`
 
-The updater checks the current installation.
+The updater checks installed managed state at freshly fetched default T.
 
 If it matches the current release, it reports `already-current`. Otherwise, it prepares an isolated upgrade branch and worktree and presents the proposed publication effects.
 
-An upgrade is not automatically merged into the active project.
+After the disclosed approval, a valid upgrade is directly integrated and read
+back on default without changing your active checkout. Topic-only commits or
+managed bytes are not the transformation base.
 
 ### Upgrade when the launcher is unavailable
 
@@ -332,17 +335,19 @@ extension can take effect. The governing agent handles integration problems.
 
 ## Preview installation or upgrade
 
-Add `--prepare` to an installation or upgrade command to prepare the operation without publishing a pull request.
+Add `--prepare` for isolated local preparation/checkpoint only. It never pushes
+or claims integration. The operation still needs approval before target writes;
+headless callers use `--publish` only with exact prior approval of the disclosed
+sequence (with `--prepare`, publication remains withheld). Without interactive
+approval or that explicit grant, the command returns declined without target
+mutation. Package/store/runtime preparation retains its separate authority gate.
 
-This creates the isolated preparation branch, worktree and commit, and reports the changed files.
-
-It does not push or create a pull request.
-
-Without `--prepare`, an interactive operation asks before its eligible publication effect. A headless operation remains preparation-only unless exact publication options and credentials have been supplied.
-
-If an effect's outcome is uncertain, retain the reported branch and worktree and inspect the actual remote state before retrying.
-
-Do not force-update branches or automatically delete recovery evidence.
+A target with no remote/default can receive only explicitly disclosed local-only
+bootstrap/preparation, never an integrated result. Ambiguous or conflicting
+remote/default evidence stops rather than guessing caller HEAD. On uncertain
+publication, inspect the reported bound refs and recovery worktree; do not
+force, retry blindly or delete recovery evidence. See [Operations](../standards/operations-and-handoffs.md#integrate-approved-work-directly)
+for the shared command and cleanup contracts.
 
 ## Understand refusals and recovery
 
@@ -384,7 +389,7 @@ Inspect actual loading, dependencies, project trust and selected extension ident
 
 **Ambiguous publication**
 
-Inspect the branch, remote and pull-request state before any further effect. An uncertain command outcome is not permission to retry blindly.
+Inspect the source/default refs, publication verification and recovery state before any further effect. An uncertain command outcome is not permission to retry blindly.
 
 **Retained worktree**
 
@@ -410,11 +415,15 @@ See [Working mode confirmation](governance-confirmation.md#manual-confirmation-a
 
 ## Retained installation and upgrade workspaces
 
-After terminal installation/upgrade integration, exact local residue may be eligible
-for Operations' [producer-aware hygiene](../standards/operations-and-handoffs.md#maintain-historical-containers-explicitly).
-A merely closed PR is not integration proof. Dirty, occupied, divergent, ambiguous,
-dependency-bearing or recovery-bearing state stays retained; remote deletion and
-Paseo-owned workspace archival require their own authority.
+After verified publication the updater supplies same-operation end-of-use
+release for its own preparation branch/worktree to [shared cleanup](../standards/operations-and-handoffs.md#assess-and-clean-integrated-residue).
+It reports verified publication separately from retained/failed cleanup. Native
+creator evidence is bound to the canonical repository and exact operation;
+missing tooling alone never permits deletion. Unavailable installed providers
+remain unknown. Your original checkout and the primary checkout stay protected. Historical
+candidates need exact current owner release; dirty, occupied, divergent, ambiguous,
+dependency/recovery-bearing and Paseo-held state remains. Ordinary OSGK cleanup
+does not archive human-managed Paseo workspaces.
 
 ## Important boundaries
 

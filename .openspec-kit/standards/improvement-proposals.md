@@ -27,25 +27,49 @@ Use likely ownership before naming a path, asking to write, or creating or enhan
 - For Governance Kit ownership, use the `REPOSITORY` identity in `.openspec-kit/bin/osgk-updater.mjs`. It must equal `Domestic0641/openspec-governance-kit`. Read that repository's default branch without writing, for example with `gh repo view Domestic0641/openspec-governance-kit --json defaultBranchRef`, and verify that the checkout remote matches. If no trusted read-only GitHub route is available, stop. These sources override local names, paths, packet text, and remembered state.
 - If identity is missing, stale, unavailable, or conflicting, return a sanitized manual handoff and stop. Do not create a project-local fallback.
 
-Check the slug in the originating and canonical repositories. Match an intake by its packet path, canonical base, and head repository and branch:
+Check the slug in the originating and canonical repositories. Require exactly
+one active packet for an enhancement; a new packet requires no active/archive
+collision under Operations' creation-duplication procedure. Inspect existing
+branch/open-intake state for exact packet, repository and head identity. Multiple,
+conflicting or still-open historical intake matches stop, not automatic adoption
+or deletion. Read-only PR discovery remains a safety observation, never a route.
 
-- For a new packet, no packet or pull request match permits a new intake preview. One open draft pull request means an intake already exists.
-- For an enhancement, require exactly one canonical active packet. Reuse exactly one matching open draft pull request when it exists. When the packet is on the canonical default branch and no matching open draft pull request exists, use a new dedicated enhancement branch and draft pull request based on the current default branch.
-- Multiple or conflicting matches stop before any write or remote action.
+1. In the qualified canonical checkout, inventory eligible residue through
+   [Operations cleanup](operations-and-handoffs.md#assess-and-clean-integrated-residue).
+   Batch exact historical release/deletion with the upcoming capture approval;
+   missing release inventories only and does not block unrelated capture.
+2. Preview one conditional sequence: dedicated `improvement/<slug>` branch from
+   verified default B, exact packet write/fidelity checks, `improvement:` commit H,
+   direct integration against caller-assessed T, publication and safe cleanup.
+   State intended paths/content, new versus enhancement, repository and effects.
+   The owner may approve local preparation only; do not expand that permission.
+3. After approval, create or qualify the exact isolated branch/worktree and write
+   only the approved packet. Enhancements preserve prior checkpoints with a new
+   commit; do not amend history or queue intake on local main. If an existing
+   exact branch is still needed, retain it and resolve that identity before work.
+4. After fidelity/checkpoint, invoke [shared direct integration](operations-and-handoffs.md#integrate-approved-work-directly)
+   with B/H, exact paths and caller-qualified `--expected-default T`. The original
+   approval covers only its unchanged disclosed sequence. Policy, drift, ambiguity
+   or changed meaning stops; no PR fallback or hidden second routine approval.
+5. Read back the integrated packet and report publication separately from cleanup.
+   Preserve privacy, fidelity, unique identity, successor history and advisory
+   status. Integration does not adopt the packet or start roadmap/change work.
 
-Every Kit packet uses a dedicated branch and draft pull request, including packets found in the Kit repository. An enhancement gets a new `improvement:` commit and either updates its matching open intake or starts the new intake described above. Do not amend its earlier commit, create a duplicate packet, or use local `main` as an intake queue.
+### Manual external capture handoff
 
-Capture approval alone never authorizes a remote action. Preview the exact packet paths and content, branch, proposed commit message, push target, pull-request create-or-update effect, title, body, and order. For a governed agent with a qualified checkout, the later remote action pushes the approved checkpoint branch non-force, then creates or updates the draft pull request. For a GitHub-only external advisor, the later remote action also creates the approved Git tree and commit and dedicated branch ref before the draft pull request. One separate exact owner Direction covers the disclosed sequence if the preview does not change. If any detail changes, stop before the remote effect and request Direction for a revised preview. For a fork, also name its owner, head repository and branch, canonical base, and maintainer-edit setting. Maintainer edits, cleanup, merge, and lifecycle effects need separate approval.
+GitHub-only or fork-only advisors return the complete sanitized candidate packet,
+evidence, alternatives, recommendation, boundaries, likely owner, classification,
+proposed canonical path and inspected checkpoint to a qualified local actor.
+They create no repository object, ref, commit or PR. The local receiver performs
+repository/identity qualification, privacy/fidelity review and the approved
+sequence above. A candidate or handoff supplies no capture/effect authority.
+Existing separately authorized advisory Issue transport is unchanged.
 
-The same route may be performed by the governed Improvement Capture agent or, only under [External Advisory's bounded exception](external-advisory.md#authority-boundary), an external Improvement Capture advisor. The external advisor begins with read-only development. Before any packet write it must complete Capture's same-context review, privacy and fidelity work, current repository and duplicate qualification, exact proposed packet and effect preview, and owner capture approval. Its handoff, role, repository access, or candidate packet grants no write authority. A qualified local actor writes and checkpoints the approved packet before the separate remote preview. A GitHub-only advisor shows the complete proposed content but creates no GitHub object, ref, packet, commit, or PR after capture approval; only the separate remote Direction authorizes the sequence below. No other external workflow may use this actor exception. Use this existing intake identity and draft-PR route; do not open an Issue or create a second publication method for Improvement Capture.
-
-### GitHub-only external intake
-
-Before the second Direction, verify that the available API or connector can create the required Git tree and commit, create or safely advance the exact branch ref, and create or update a draft PR. Missing capability stops before any effect. Immediately before effects, recheck canonical repository identity and default base, exact packet path and new-or-enhancement identity, and the expected head of the dedicated branch. For a new intake, build an approved-path tree and `improvement:` commit from the verified default tree, then create the dedicated `improvement/<slug>` ref at that commit. For an exact-one enhancement, build from the verified matching intake head, then advance only that ref to the new commit. Require a safe non-force fast-forward from the verified parent; stale head, uncertain writer ownership, or a connector unable to establish safe ref movement stops without overwrite. Never write the default branch.
-
-The separate exact remote Direction authorizes these preparatory Git objects as well as the branch ref, approved packet commit, non-force publication, and one draft-PR create or update. A changed packet or remote preview needs renewed Direction. Independently read back the full packet, commit, ref, and draft-PR state. On a partial or ambiguous result, inspect and report the exact residual Git objects, ref, packet, and PR state without a blind retry. The receipt remains advisory only.
-
-To correct a misrouted packet, first commit it in the canonical checkout, then separately approve its push and open draft pull request. Only afterward may separate cleanup approval remove the wrong active copy in a history-preserving commit. Approve any cleanup push separately. If any step is withheld or fails, preserve the last completed state and report every remaining copy and completed action.
+To correct a misroute, integrate the canonical packet first under its exact
+approval. Only then may separately approved history-preserving cleanup remove
+the wrong active copy. Cleanup publication needs its own disclosed authority.
+If interrupted or declined, preserve completed state and report remaining copies;
+never silently broaden repair or discard the only captured substance.
 
 ## Gather evidence and research proportionally
 
@@ -131,25 +155,22 @@ must identify, in order:
 2. requested capture authority;
 3. exact date-free path, classification, and complete intended file set;
 4. authority not granted, including roadmap, change, implementation, and
-   external effects; and
+   effects outside the disclosed sequence; and
 5. the applicable write/checkpoint sequence and proposed
    `improvement: <short description>` commit.
 
-Interest, deferral, or agreement to revisit is not capture approval. For a
-GitHub-only external advisor, the preview may display the complete proposed
-packet to the owner but must state that no canonical packet or checkpoint has
-been written. Capture approval causes no GitHub effect. The separate remote
-Direction and sequence above own every GitHub write.
+Interest, deferral or agreement to revisit is not capture approval. The preview
+includes the conditional local-write/checkpoint/integration/publication/cleanup
+sequence above, or explicitly local-only preparation. No separate routine remote
+approval is needed when that exact sequence was already approved. Changed scope,
+meaning or relevant facts require requalification. External candidates remain
+manual returns, not canonical writes.
 
-For a qualified local actor, after exact approval, write only the agreed
-packet and stage only its paths. A later approved enhancement is a new write
-and commit, not an amendment of the prior packet checkpoint. Missing Git or
-identity, a failed check or commit, inseparable overlap, or unresolved
-mismatch stops with exact local state. For a Governance Kit packet, continue
-from the local checkpoint to the exact remote preview and request publication
-approval. A GitHub-only advisor uses the separate remote preview before
-creating any GitHub object. Until the owner decides, make no remote change and
-return `Approval required`, not `Complete`.
+After approval, the qualified local actor writes only agreed packet paths and
+stages only those paths. Every enhancement uses a new commit. Missing Git or
+identity, failed validation/commit, inseparable overlap or fidelity mismatch stops
+with exact residual state. Continue into approved integration; otherwise report
+the withheld publication decision without claiming an integrated result.
 
 ## Verify fidelity and contain external effects
 
@@ -158,9 +179,13 @@ reviewed approved result. A material mismatch stops every later or remote
 effect. Repair only when existing approval covers the exact safe correction;
 otherwise obtain a new exact decision, then repeat fidelity validation.
 
-After canonical local capture, or after a GitHub-only capture confirmation with no write, follow the [remote authorization rules](#choose-the-repository-before-capture). Never infer permission to enable fork maintainer edits, create a GitHub Issue, push the default branch, merge, or publish.
-
-After an authorized push and draft-PR create or update, independently read back the canonical repository, head repository and branch, exact pushed commit, base branch, PR identity and draft state, and approved packet paths and content. Report any failed or ambiguous effect with its actual residual local and remote state, including any preparatory Git objects; do not claim a successful intake from a write receipt or blindly retry. Return an advisory-only receipt naming the completed effects, verified locator, and remaining governed adoption decision. This verification applies to either eligible Capture actor and grants no merge, cleanup, roadmap, change, implementation, acceptance, release, or deployment authority.
+After the approved checkpoint, use the shared direct integration procedure only
+inside its disclosed grant. Independently read back the default ref, exact merge
+and approved packet contents. Record performed effects, publication verification,
+retained cleanup and unresolved conditions. A partial result is not successful
+intake and never justifies blind retry. Return the verified canonical locator
+and the remaining governed adoption decision. Capture creates no GitHub Issue;
+separately authorized advisory transport Issues remain return channels only.
 
 ## Adopt or disposition a packet intact
 
@@ -202,8 +227,7 @@ validation does not grant a later lifecycle or external effect.
 
 - **Improvement Capture** owns proportional investigation, recommendation,
   same-context quality review, exact capture confirmation, local packet
-  authoring, fidelity validation, and the separately authorized Kit draft-PR
-  route.
+  authoring, fidelity validation, and the approved conditional direct-integration sequence.
 - **Roadmap Develop** owns bounded portfolio assessment and owner-authorized
   adoption into canonical roadmap strategy.
 - **Change Initiate** owns inspection of relevant support and owner-authorized

@@ -102,14 +102,12 @@ approval or trusted evidence by itself. Never treat a saved timestamp as a lease
 
 ### GitHub-only Improvement Capture route
 
-An explicitly authorized GitHub-only Capture actor uses its supported read-only
-API/connector to obtain the same evidence and dependency checks in steps 1–5.
-It need not run a VPS command. Follow GitHub's repository, paginated branch/PR,
-Git commit and tree APIs with the same immutable revisions, complete coverage,
-finite limits and privacy-safe outcomes. If its connector cannot establish the
-necessary scope, stop before preparatory Git objects or ref creation. The
-separate capture and remote Direction gates remain mandatory. This route grants
-no general remote actor or publication authority.
+GitHub-only and fork-only Capture advisors return complete sanitized candidate
+substance manually. They create no repository object, ref, commit or PR. The
+qualified local receiver runs the applicable creation observation and [canonical
+capture procedure](improvement-proposals.md#choose-the-repository-before-capture).
+Read-only historical PR discovery remains part of collision/ownership safety;
+Issue return transport is unchanged and is not an intake alternative.
 
 ## Keep one governed Git lineage
 
@@ -166,6 +164,11 @@ stops mutation. Ordinary authorized dirt is neutral to placement; each
 lifecycle phase applies its separate cleanliness and checkpoint rules. The
 [Paseo provisioning adapter](harness-workspaces.md#paseo-workspace-provisioning)
 may create or open the exact workspace but never decides placement authority.
+
+When an active topic must incorporate a qualified default update, merge default
+history; do not rebase or rewrite relied-upon checkpoints. Requalify only affected
+meaning, scope, proof and authority. This does not authorize conflict resolution
+or publication beyond the calling workflow's grant.
 
 ## Preserve relied-upon checkpoints and correct with successors
 
@@ -235,11 +238,9 @@ default. `manual` needs exact authority for every OSGK-issued remote action; `ba
 keeps speculative work local and publishes only for remote reliance; `always`
 publishes each durable checkpoint. Both `balanced` and `always` close a
 successful completion by publishing the integrated default tip and may delete
-an eligible integrated remote topic branch after verification. Pull-request
-collaboration is a separate repository rule or owner choice, not a publication
-policy. Repository-configured
-automatic head deletion may occur during an authorized pull-request merge under
-any cadence and must be disclosed before that merge.
+an eligible integrated remote topic branch after verification. Required pull requests are an observed policy restriction, not a publication
+cadence or executable alternative. They stop direct integration without fallback;
+policy facts never grant effect authority.
 
 The legacy values `local-only`, `publish-on-reliance`, and `pull-request` are
 migration inputs only. They do not authorize the new completion publication or
@@ -299,6 +300,127 @@ immediately before integration; settings constrain the route but grant no
 credentials, acceptance, push, pull-request, merge, bypass, deletion, or
 setting-change authority.
 
+### Integrate approved work directly
+
+Use this procedure for Capture, stable Roadmap publication, installation and
+upgrade. Change Complete retains its own A/C/T/M integration procedure and
+uses only shared cleanup. Commands enforce Git mechanics, not owner authority.
+
+1. The calling workflow previews one conditional sequence: exact local writes,
+   checks/checkpoint, review where required, default integration, publication and
+   safe cleanup. Obtain approval for that sequence before effects. Local-only
+   approval remains local. Include historical cleanup release/deletion only for
+   exact inventoried candidates the owner no longer needs; missing release
+   retains them. New meaning, scope or relevant facts require requalification.
+2. Resolve the approved source base B, branch and exact tip H, the literal file
+   paths from the reviewed committed diff, and freshly qualified symbolic
+   default T. Include both sides of renames/deletions. Reconcile meaningful
+   default drift in the calling workflow before passing T. Require a uniquely
+   compatible repository/remote and direct-eligible current policy. Required-PR,
+   incompatible or unresolved policy stops; there is no PR fallback or bypass.
+3. Invoke the root command from the qualified repository, using exact facts:
+
+   ```sh
+   ./osgk integrate --branch <branch> --tip <H> --base <B> \
+     --expected-default <T> --path <file> [--path <file> ...] --json
+   ```
+
+   The command fetches and compares T before worktree/merge creation, verifies
+   source/history scope excluding only proven default imports, builds a detached
+   no-ff merge, checks exact T/H parents
+   and actual tree scope, rechecks source/default/policy, and uses one non-force
+   push with a command-local advertised-old-tip verifier. It does not switch,
+   stash, reset or advance the caller checkout. Neutral cleanup also protects
+   the original caller and primary paths, even if a release names them. A moved
+   default returns to the
+   caller for semantic/authority requalification, never silent adoption.
+4. Read `result` (`osgk-integrate/v1`) and preserve its bound tips, changed paths,
+   publication and recovery state. `integrated` means independently verified
+   publication; `already-integrated` means exact H was contained without a new
+   merge/push. `stopped` or `partial` is not success. A possible completed push
+   is read back, never blindly repeated. Retain a conflicted/unverified worktree
+   and report its exact path; do not force, auto-resolve or roll back publication.
+5. Complete the shared cleanup assessment below after verified integration.
+   Report verified publication separately from retained or failed cleanup.
+   Paseo-held state remains human managed. Calling workflows preserve their
+   own acceptance, review, privacy, identity and evidence duties.
+
+Use `./osgk integrate --help` for the bounded interface. Its result records
+expected/observed default, source/base/merge tips, publication, cleanup and a
+recoverable worktree. Missing prerequisites or uncertain verification stop the
+affected operation; command arguments and policy facts grant no permission.
+
+### Assess and clean integrated residue
+
+1. At Capture/Roadmap entry, run `./osgk branch-cleanup --sweep --dry-run
+   --json`. Inventory is read-only except fetching current default objects.
+   It grants no release or deletion authority. Batch exact historical candidate
+   release and deletion into the existing upcoming workflow approval; unrelated
+   retained residue does not block new work. Standalone effect mode needs its
+   own exact release/deletion approval.
+2. Bind the transient assessment to canonical primary repository/common
+   directory, a current operation ID and each exact candidate: branch, canonical worktree path or
+   null, expected local/remote tips, source kind and release provenance. Historical
+   entries require the owning user's current release of all use, dependency and
+   recovery need. Same-operation entries additionally identify creation and
+   end-of-use after all child work ends. These are workflow assertions, not
+   authentication or a persistent registry. Repository is the registered primary
+   checkout identity, not the inventory/invoking/neutral worktree; commonDirectory
+   is its canonical Git common directory. The unchanged assessment can therefore
+   cross same-repository worktrees. Identity mismatch is a specific retention/stop
+   diagnostic, never substitution of a new candidate. Transport uses:
+
+   ```json
+   {"repository":"<canonical-primary-repository>","commonDirectory":"<common-dir>",
+    "operationId":"<current-id>","candidates":[
+      {"branch":"improvement/example","worktreePath":null,
+       "expectedLocalTip":"<H>","expectedRemoteTip":null,
+       "sourceKind":"owner-release","provenance":"<exact approval>",
+       "operationId":"<current-id>"}]}
+   ```
+
+   Native hosts without a launcher require additional exact release evidence:
+   nativeOwnership with kind creator-native (same-operation creation/end-of-use)
+   or owner-native (owning user's historical native-ownership attestation), plus
+   nonempty provenance. Launcher-not-found, no PASEO_* session/provider signal
+   and no relevant Git-directory Paseo metadata must all agree. Absence alone
+   grants nothing. Installed/configured but unavailable inventory remains unknown
+   and retained; native assertions never override membership or contradictory
+   evidence. The system cannot authenticate the assertion or prove all external
+   filesystem users absent. For example:
+
+   ```json
+   {"nativeOwnership":{"kind":"owner-native",
+     "provenance":"<owner's exact native ownership and release>"}}
+   ```
+
+3. From a safe neutral checkout invoke `./osgk branch-cleanup --branch <name>
+   --release-file <assessment.json> --operation-id <current-id> --json`, or
+   `--sweep` in place of `--branch`. Delete the transport file when its operation
+   ends. The command binds current facts, containment and release, retaining
+   current/primary/nested/foreign, dirty/recovery, locked, ambiguous, moved,
+   still-needed and Paseo-held state. Missing/unknown provider evidence retains.
+   Only improvement/*, roadmap/*, change/*, osgk/upgrade-* and osgk/install-*
+   qualify; default/archive/other branches never do. Prefixes alone prove nothing.
+4. Inspect every candidate in `osgk-branch-cleanup/v1`: local/remote disposition,
+   observed tips, worktree removal and verification. Ordinary retained state is
+   not an operation error; partial/uncertain effects are. Never force, prune,
+   recursively remove or substitute a new candidate under old approval. Remote
+   deletion additionally requires published containment, exact old tip, authority
+   and resolved protection/intake ownership. A successful prior removal remains
+   reported even if a later step fails. Rerun reports verified absence.
+5. Completion may supply `--local-only --integration-tip <M> --default-branch <name>` only after its
+   own qualified local default integration. The workflow supplies the qualified
+   branch; cleanup requires that local ref to equal M, never assumes origin or
+   primary occupancy and performs no remote query. This performs no remote mutation
+   and claims no publication. Commands cannot prove arbitrary filesystem non-use;
+   truthful exclusive release belongs to the workflow. Paseo workspaces remain
+   human managed and are never archived by these commands.
+
+Integration invokes this assessment after verified publication. Pass the same canonical
+release file and operation ID to `integrate` when cleanup is covered. A retained
+candidate does not undo a verified merge or authorize a more destructive retry.
+
 ### Publish reviewed roadmap-only work
 
 This is Roadmap Develop's separately authorized Git effect, not Change Complete.
@@ -318,29 +440,24 @@ or push of R is not publication to default or change acceptance.
    predecessor and review evidence. Reject unrelated improvement edits,
    unauthorized/historical unreviewed packet effects, unfinished change files,
    sensitive/unintended history or ambiguous scope.
-2. Refresh T, effective direct/PR policy, expected remote tips, occupancy,
+2. Refresh T, effective direct-only policy, expected remote tips, occupancy,
    operations, overlap and cleanliness. If T advances, reconcile only changed
    strategy/directly invalidated review claims under existing Roadmap Develop
    Authoring/Review; harmless unrelated default changes do not require re-review.
    Recheck every approved packet source/archive/disposition/reference path for
    changed-default overlap; a stale T comparison authorizes no effect.
-3. Inspect the complete prospective result. A permitted direct route constructs
-   one merge P with first parent T and second parent R. Preserve unrelated T
-   content and introduce only approved reviewed strategy/links and the exact
-   authorized reviewed packet effects from step 1. Verify the complete scoped
-   packet tree, original bytes, source absence and reference closure. Conflicts need
-   exact authorized source-bounded resolution or a recoverable stop, not automatic
-   overwrite. Verify tree, scoped diff and parents before publication.
-4. A required-PR route needs separate PR/merge authority and an allowed merge
-   commit realizing the same parents/tree/scope. Verify host-created P and exact
-   published default identity. If the host/policy cannot realize or verify this
-   contract, retain reviewed R pending and stop. No squash/rebase/FF substitution,
-   bypass, settings change or assumed custom-tree capability.
-5. Use only eligible ordinary non-force effects with fresh expected tips. Read
-   back exact default object and complete strategy tree before reporting current.
-   On drift, failure or ambiguous result retain B/R/T/P and recovery facts;
-   no force, automatic retry, source deletion or rollback. Cleanup needs its own
-   authority and safety; retain a still-needed roadmap branch.
+3. Invoke [shared direct integration](#integrate-approved-work-directly) with
+   source base B, stable tip R, exact approved strategy/link/packet paths and
+   caller-qualified `--expected-default T`. That command owns merge/push/read-back
+   and cleanup mechanics. Preserve B/R/T/P: P must have parents T then R and only
+   approved reviewed changes. Inspect the resulting packet tree, intact bytes,
+   source absence and reference closure. A conflict or unexpected content stops
+   with recoverable state, not automatic overwrite.
+4. Required-PR, incompatible or unresolved policy stops publication; retain R
+   pending with no PR fallback, bypass, squash, rebase or force substitution.
+   Reuse the initial approval only if it disclosed this conditional sequence
+   and remains sufficient. Report verified publication separately from retained
+   cleanup; a still-needed or Paseo-held roadmap branch remains untouched.
 
 Do not invent change A/C, run OpenSpec archive, cherry-pick mixed history, edit the
 active change or synchronize branch-local strategy. Review/pending publication
@@ -349,7 +466,7 @@ and an unrelated initiated change retain independent authority and truth.
 ### Protect historical roadmap content in change integration
 
 Before archive when the unsafe condition is knowable, and again immediately
-before direct integration or PR merge, compare the actual three-way prospective
+before direct integration, compare the actual three-way prospective
 T/C merge tree against freshly qualified T across all roadmap-owned paths and
 necessary strategy links. Inspect historical additions, edits and deletions,
 not only the latest commit's changed paths; conflict-free is not safety proof.
@@ -384,13 +501,9 @@ rewrite history or put strategic repair in C or a second post-merge publication.
 A genuine accepted-result conflict routes to its owner; unavailable resolution
 retains exact refs/tree differences and stops recoverably.
 
-For a required-PR route, inspect its actual allowed merge result capability. A
-normal host merge is not proof that T strategy survives. If the permitted route
-cannot realize and verify the required preserved tree with exact T/C parents,
-stop before archive/integration and retain pending recovery state. Do not merge
-default into the topic, manufacture replacement history, bypass protection or
-assume a custom host tree. Changed T invalidates the comparison: repeat only
-its affected safety/meaning/authority checks before effect.
+Required-PR, incompatible or unresolved policy stops before archive/integration.
+Retain exact refs and prospective-tree differences without bypass or settings
+changes. Changed T invalidates only affected safety/meaning/authority checks.
 
 ### Integrate accepted change checkpoints
 
@@ -407,47 +520,26 @@ integration, re-read every target, policy, authority, overlap, and safety
 guard, including the historical-roadmap prospective-tree check above. Default
 drift reopens genuine change-owned prerequisites, accepted requirements,
 compatibility, approved effects, evidence premises or accepted results; a later
-roadmap-only status/pointer/item-link/strategy revision is not itself a veto. On a permitted direct route, create and verify **M** locally. On a
-required-pull-request route, publish **C** according to its cadence and
-separate authority, use an authorized merge-commit pull request, then verify
-the host-created **M**, its exact parents **T** then **C**, and the published
-default tip. Squash, rebase, linear history, a disabled merge-commit strategy,
-or an unverifiable result does not satisfy this governed-change integration
-boundary. Do not change settings or bypass a rule.
+roadmap-only status/pointer/item-link/strategy revision is not itself a veto. On a permitted direct route, create and verify **M** locally. Every non-direct
+policy result stops without a PR fallback. Squash, rebase, linear history,
+disabled merge commits or an unverifiable result do not satisfy this boundary.
+Do not change settings or bypass rules. Completion retains this A/C/T/M merge
+procedure; do not move it to the generic integrate command.
 
 ### Clean integrated local state
 
-Local cleanup is eligible only when the actual local or remote integration
-identities above pass, the worktree is contained in the intended repository
-and clean including untracked files, no operation or ambiguity remains, and no
-active workspace needs the branch. For a Paseo-owned worktree, eligibility
-does not authorize removal: Change Complete retains the workspace by default
-and OpenSpec archival proceeds independently. Only later exact owner Direction
-for the named workspace, after worktree/session/teardown consequence disclosure
-and fresh safety qualification, permits Paseo archival. Verify inactive state,
-worktree release, and retained history before any remaining eligible branch
-cleanup. For other eligible state, update the qualified local target to a
-verified remote merge when needed and safe, then use ordinary
-`git worktree remove <exact-path>` followed by ordinary merged local-branch
-deletion; never force cleanup.
+After verified integration, invoke [shared cleanup](#assess-and-clean-integrated-residue)
+for the completed branch using exact current release and disclosed authority.
+For a separately qualified manual local result use `--local-only
+--integration-tip <M> --default-branch <name>`; this performs no remote mutation or publication claim.
+Retain current/Paseo-held/unsafe state and report why. Do not archive a
+human-managed workspace to satisfy cleanup.
 
-Before an authorized GitHub pull-request merge, inspect
-`delete_branch_on_merge`. If it is enabled and recovery still depends on the
-topic ref, stop until another qualified recovery container preserves that
-state. After merge, inspect the actual remote ref. Record verified absence
-without sending a duplicate deletion. If it remains, `balanced`, `always`, or
-separate exact `manual` authority may delete it only after expected-tip,
-containment, protection, and recovery checks pass. Configuration alone never
-proves deletion; an unknown or unsafe result retains the ref.
-
-On a permitted direct route, `balanced` and `always` push and verify the exact
-integrated default tip once, then reconcile the remote topic ref. The verified
-merge/default ref and independently verified topic-ref presence or absence are
-the completion result; do not create another evidence commit or publication.
-A required-pull-request route sends no bypassing default push and opens no
-second change-specific pull request; the durable GitHub pull-request and merge
-record plus independently verified refs carry the result. Never force, retry
-automatically, or roll back a safe integration publication.
+For direct published completion, `balanced` and `always` publish and verify
+integrated default once, then invoke cleanup for independently eligible residue.
+Under `manual`, require exact remote authority. Verified merge/default and topic
+presence/absence carry the result; do not create another evidence commit or
+second default publication. Never force, retry blindly or roll back publication.
 
 ### Retain and report recovery state
 
@@ -466,27 +558,14 @@ with an exact read-only inventory of producer, worktree paths, branches,
 expected tips, occupancy, dirt, divergence, remote refs, integration evidence,
 and dependency or recovery value. Store no cleanup registry.
 
-Standing local hygiene applies only to exact terminal OSGK-owned improvement,
-`osgk/upgrade-*`, `osgk/install-*`, or released completed-change residue. The
-producer, expected tip, clean and unoccupied worktree, nondivergent branch,
-unambiguous identity, and absence of dependency or recovery value must all be
-proved and rechecked immediately before mutation. Integration requires either
-exact commit containment or an exact verified merged-pull-request record that
-binds repository, head ref, recorded head SHA, qualified base, merged state,
-and an integration result present in qualified base history. A merely closed
-pull request never qualifies. `.openspec-kit/lib/local-residue.mjs` provides
-the shared pure assessment and race recheck.
-
-Remove only the exact qualified local worktree and branch, never force, and
-make cleanup failure nonblocking unless that residue conflicts with the
-current operation. A Paseo-owned change remains ineligible until Paseo archive
-has released its worktree. Open, unique, dirty, occupied, divergent,
-ambiguous, dependency-bearing, or recovery-bearing state is retained with its
-reason. Remote deletion, misroute correction, packet or lifecycle mutation,
-and active or unique work always require their own authority. `git worktree
-prune` is reserved for inspected administrative records whose directories are
-already missing: run `git worktree prune --dry-run` first. Pruning never
-replaces worktree removal or branch deletion.
+Use [shared cleanup assessment](#assess-and-clean-integrated-residue) for the
+five approved families. Historical state requires exact current owner release;
+cleanliness or merged history alone never proves non-use. Missing release or
+unknown ownership retains the candidate. Preserve producer, expected tips,
+containment, dependency/recovery and partial-effect evidence without a registry.
+Remote deletion and misroute repair require their exact disclosed authority.
+No force, recursive removal or automatic prune is allowed. Paseo-held state
+remains human managed; ordinary cleanup does not archive or release it.
 
 ## External advisory work
 

@@ -656,7 +656,7 @@ whether the selection should be remembered for the repository.
 
 #### Scenario: Repository policy is absent
 - **WHEN** a qualified repository has no durable publication policy
-- **THEN** Initiate explains the three practical outcomes including OSGK-issued eligible remote-topic deletion under `balanced` and `always`, discloses that repository-configured automatic deletion may instead occur during an authorized PR merge under any cadence, recommends `balanced`, asks which applies to the change, and separately asks whether to remember that selection
+- **THEN** Initiate explains the three practical outcomes including OSGK-issued eligible remote-topic deletion under `balanced` and `always`, explains that non-direct-eligible repositories stop without a PR fallback, recommends `balanced`, asks which applies to the change, and separately asks whether to remember that selection
 
 #### Scenario: Standing policy already exists
 - **WHEN** the project-owned root instructions contain a valid `manual`, `balanced`, or `always` repository publication policy
@@ -1812,7 +1812,7 @@ uses the same safe completion cleanup.
 
 #### Scenario: Repository policy is absent
 - **WHEN** a qualified repository has no durable publication policy
-- **THEN** Initiate explains the three practical outcomes including OSGK-issued eligible remote-topic deletion under `balanced` and `always`, discloses that repository-configured automatic deletion may instead occur during an authorized PR merge under any cadence, recommends `balanced`, asks which applies to the change, and separately asks whether to remember that selection
+- **THEN** Initiate explains the three practical outcomes including OSGK-issued eligible remote-topic deletion under `balanced` and `always`, explains that non-direct-eligible repositories stop without a PR fallback, recommends `balanced`, asks which applies to the change, and separately asks whether to remember that selection
 
 ### Requirement: Automatic PR-head deletion and Git mechanics are explained separately
 Change Initiate SHALL explain separately that repository-configured GitHub
@@ -1830,8 +1830,7 @@ The legacy values `local-only`, `publish-on-reliance`, and `pull-request`
 SHALL require explicit migration and SHALL NOT authorize the new completion
 push or remote deletion effects. Once a valid standing policy exists, Initiate
 SHALL reuse it without asking again, leave routine destination resolution to
-Operations, and treat a separately required pull request as collaboration
-behavior rather than a publication-policy value.
+Operations, and treat a required pull request as a direct-integration stop, not a publication-policy value or supported fallback.
 
 #### Scenario: Standing policy already exists
 - **WHEN** the project-owned root instructions contain a valid `manual`, `balanced`, or `always` repository publication policy

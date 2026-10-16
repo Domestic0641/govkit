@@ -3,9 +3,11 @@
 ## Purpose
 Define a safe, approval-bound upgrade from one valid recognized current
 Governance Kit installation to one exact incoming source release.
+
 ## Requirements
+
 ### Requirement: Routine upgrade recognizes current managed state without history reconstruction
-Upgrade SHALL bind the target's exact committed base and compare only the
+Upgrade SHALL bind the target's exact verified default-branch base and compare only the
 complete OSGK-owned file inventory and marked `AGENTS.md` block against the
 installed or selected compatibility manifest. Unchanged managed bytes SHALL
 remain recognized after rebase, squash, cherry-pick, or unrelated history
@@ -21,7 +23,7 @@ rewrite.
 
 #### Scenario: Only unrelated active work exists
 - **WHEN** the active checkout contains uncommitted project-owned changes outside managed paths
-- **THEN** recognition uses the exact committed base and continues without reading, copying, or changing that work
+- **THEN** recognition uses the exact verified default-branch base and continues without reading, copying, or changing that work
 
 ### Requirement: Upgrade is one deterministic managed-state transformation
 For a recognized installed manifest and exact verified incoming release,
@@ -38,30 +40,6 @@ declared integration inputs changed, and write the new state manifest.
 #### Scenario: Exact release is already installed
 - **WHEN** current state is recognized and its exact release identity and manifest equal the selected incoming release
 - **THEN** upgrade returns `already-current` without creating a branch, worktree, commit, approval prompt, or remote effect
-
-### Requirement: Normal upgrade produces an isolated pull request
-Normal upgrade SHALL bind one unambiguous credential-free canonical
-repository/remote and PR base, reject conflicting fetch/push topology and
-local or remote head collisions, then create a collision-free branch and
-isolated worktree from the exact committed base. It SHALL apply and validate
-the deterministic transformation, stage only disclosed paths, and create one
-verified commit without disturbing the active checkout.
-
-#### Scenario: Owner confirms remote effects
-- **WHEN** preparation and validation pass and the owner confirms the exact remote, branch, commit, and pull request
-- **THEN** upgrade pushes only that branch, opens the pull request, and returns its reference
-
-#### Scenario: Owner declines remote effects
-- **WHEN** the owner declines or provides any response other than the exact confirmation
-- **THEN** upgrade performs no push or pull-request creation and reports the prepared local branch and worktree disposition
-
-#### Scenario: Preparation fails
-- **WHEN** transformation, OpenSpec integration, validation, staging, or commit verification fails
-- **THEN** upgrade performs no remote effect and reports the exact isolated residual or safely cleaned state without changing the active checkout
-
-#### Scenario: Remote command result is ambiguous
-- **WHEN** push or pull-request creation returns nonzero or is interrupted after a possible effect
-- **THEN** upgrade queries the exact disclosed remote ref or pull request, reports the observed or still-ambiguous state, and performs no force update or automatic deletion
 
 ### Requirement: Supported v1 and v2 migration is finite and current-state based
 Upgrade SHALL support valid v1/v2 state whose recorded source commit is the
@@ -90,31 +68,6 @@ commit.
 #### Scenario: Owner requests local preparation
 - **WHEN** the owner invokes the supported prepare-only mode
 - **THEN** upgrade returns a validated local branch and commit without pushing or opening a pull request
-
-### Requirement: Terminal upgrade preparation reconciles eligible local residue
-The updater or one bounded shared maintenance operation SHALL derive current
-state on demand for OSGK-created `osgk/upgrade-*` worktrees and branches.
-Terminal integration SHALL be proved either by containment of the exact
-prepared commit in qualified integration or by an exact verified
-merged-pull-request record whose repository, head ref, recorded head SHA,
-qualified base, and merged state agree with the expected preparation and whose
-integration result is present in qualified base history.
-
-#### Scenario: Merged upgrade residue converges
-- **WHEN** exact commit containment or an exact verified merged-pull-request record proves qualified integration and every local cleanup predicate holds at removal time
-- **THEN** the temporary local worktree and branch are removed idempotently
-
-#### Scenario: Closed upgrade pull request is not treated as merged
-- **WHEN** an upgrade pull request is closed without an exact verified merged state and qualified integration result
-- **THEN** reconciliation retains its local state and does not infer integration from closure
-
-#### Scenario: Upgrade recovery state is retained
-- **WHEN** the preparation is unpublished, open, unique, dirty, divergent, occupied, ambiguous, dependency-bearing, or recovery-bearing
-- **THEN** reconciliation preserves it and reports the reason
-
-#### Scenario: Upgrade cleanup failure is nonblocking
-- **WHEN** eligible cleanup cannot complete
-- **THEN** the result reports the local residue without preventing unrelated upgrade or development work
 
 ### Requirement: Incoming runtime selection is independent from installed recognition
 The updater SHALL recognize installed state before applying the verified
@@ -191,40 +144,6 @@ framework.
 - **WHEN** the old and incoming inventories differ and current state is recognized
 - **THEN** the proposed transformation contains exactly the corresponding managed additions, replacements, removals, block update, narrow integration result, and new state
 
-### Requirement: Upgrade remote effects need one explicit confirmation
-Normal upgrade SHALL then ask once before the exact branch push and `gh pr
-create` effects. Only explicit confirmation SHALL authorize a contained
-callback-neutral, explicit non-force refspec push and PR creation with exact
-repository/base/head arguments.
-
-#### Scenario: Owner confirms remote effects
-- **WHEN** preparation and validation pass and the owner confirms the exact remote, branch, commit, and pull request
-- **THEN** upgrade pushes only that branch, opens the pull request, and returns its reference
-
-#### Scenario: Owner declines remote effects
-- **WHEN** the owner declines or provides any response other than the exact confirmation
-- **THEN** upgrade performs no push or pull-request creation and reports the prepared local branch and worktree disposition
-
-### Requirement: Upgrade reports remote outcomes and reconciles ambiguity without force
-Success SHALL return the pull-request reference; rejection or blank input
-SHALL retain or safely clean the local prepared branch as disclosed and
-perform no remote effect. After a nonzero or interrupted remote command,
-upgrade SHALL reconcile the exact remote ref or PR identity and report
-success, absence, or unresolved ambiguity without force or compensating
-deletion.
-
-#### Scenario: Owner confirms remote effects
-- **WHEN** preparation and validation pass and the owner confirms the exact remote, branch, commit, and pull request
-- **THEN** upgrade pushes only that branch, opens the pull request, and returns its reference
-
-#### Scenario: Owner declines remote effects
-- **WHEN** the owner declines or provides any response other than the exact confirmation
-- **THEN** upgrade performs no push or pull-request creation and reports the prepared local branch and worktree disposition
-
-#### Scenario: Remote command result is ambiguous
-- **WHEN** push or pull-request creation returns nonzero or is interrupted after a possible effect
-- **THEN** upgrade queries the exact disclosed remote ref or pull request, reports the observed or still-ambiguous state, and performs no force update or automatic deletion
-
 ### Requirement: Supported predecessors migrate through bundled compatibility manifests
 Upgrade SHALL select the corresponding release-bundled compatibility manifest,
 map the projection class recorded by valid old state, compare current
@@ -253,33 +172,6 @@ Neither platform SHALL require another platform's shell or an undocumented Node 
 - **WHEN** the owner runs local preparation on Bash or Windows
 - **THEN** it uses that platform's installed command without another platform's shell or an undocumented Node command, and no active-branch mutation or bespoke rollback route is offered
 
-### Requirement: Upgrade residue is removed only after destructive predicates pass and recovery state is retained
-After every destructive predicate is rechecked, the clean, unoccupied,
-nondivergent, unchanged-tip local worktree and branch MAY be removed. Prepared
-but unpublished recovery state, open pull requests, closed-unmerged unique
-work, dirty or divergent state, occupancy, ambiguity, dependencies, and
-recovery-bearing objects SHALL be retained.
-
-#### Scenario: Merged upgrade residue converges
-- **WHEN** exact commit containment or an exact verified merged-pull-request record proves qualified integration and every local cleanup predicate holds at removal time
-- **THEN** the temporary local worktree and branch are removed idempotently
-
-#### Scenario: Closed upgrade pull request is not treated as merged
-- **WHEN** an upgrade pull request is closed without an exact verified merged state and qualified integration result
-- **THEN** reconciliation retains its local state and does not infer integration from closure
-
-#### Scenario: Upgrade recovery state is retained
-- **WHEN** the preparation is unpublished, open, unique, dirty, divergent, occupied, ambiguous, dependency-bearing, or recovery-bearing
-- **THEN** reconciliation preserves it and reports the reason
-
-### Requirement: Upgrade cleanup failure is nonblocking and remote deletion is separately qualified
-Failure SHALL be reported but SHALL NOT block unrelated work, and remote
-deletion SHALL remain separately qualified.
-
-#### Scenario: Upgrade cleanup failure is nonblocking
-- **WHEN** eligible cleanup cannot complete
-- **THEN** the result reports the local residue without preventing unrelated upgrade or development work
-
 ### Requirement: Missing incoming runtime generations stop with a verified preparation entry
 Missing generations SHALL stop with an executable verified-bundle preparation
 entry usable by older targets before new commands exist; approved preparation
@@ -305,3 +197,69 @@ alter the verified checkpoint.
 - **WHEN** the Kit operation succeeds but loading or compatibility cannot be safely established
 - **THEN** the Kit result remains successful, reports the exact limitation and performs no global change
 
+### Requirement: Upgrade preparation uses the verified default tip
+Upgrade SHALL resolve one canonical repository/remote and its current symbolic default, fetch and verify its exact tip, and prepare from that tip in a collision-free isolated worktree. The caller branch SHALL NOT supply the base or integration target. Missing or ambiguous default evidence SHALL stop the integrated route without guessing or changing the caller checkout.
+
+#### Scenario: Caller is on a topic
+- **WHEN** the owner starts upgrade from a topic branch with unrelated committed or uncommitted work
+- **THEN** preparation uses verified default history and leaves caller HEAD, branch, index and files unchanged
+
+#### Scenario: Managed recognition uses default
+- **WHEN** default and caller topic differ in managed state
+- **THEN** recognition, already-current decision and transformation use the default tree while caller overlap remains a separate safety check
+
+#### Scenario: Default cannot be qualified
+- **WHEN** no unambiguous remote/default tip is available
+- **THEN** the integrated route stops with the prerequisite; an explicitly requested absent-target local bootstrap or local preparation does not claim integration
+
+#### Scenario: Preparation fails
+- **WHEN** transformation, runtime admission, generated integration, validation, staging or commit verification fails
+- **THEN** no integration or remote publication occurs and exact isolated residual state is reported
+
+### Requirement: Upgrade integrates with one disclosed approval
+Normal upgrade SHALL disclose the exact release, target, paths and conditional write/checkpoint/integration/push/cleanup sequence before mutation. One explicit approval SHALL cover that unchanged sequence. After validated preparation it SHALL use osgk integrate, not create or merge a PR. Prepare-only SHALL retain its local-only boundary.
+
+#### Scenario: Owner approves sequence
+- **WHEN** the owner explicitly approves the unchanged disclosed upgrade sequence and all guards pass
+- **THEN** the prepared checkpoint is directly integrated, read back and followed by shared cleanup with no separate PR approval
+
+#### Scenario: Owner declines
+- **WHEN** the owner declines, supplies blank input or lacks required effect authority
+- **THEN** no unapproved preparation or remote effect occurs and any already-authorized local preparation is reported accurately
+
+#### Scenario: Policy refuses direct integration
+- **WHEN** policy is not direct-eligible
+- **THEN** the result stops with retained state and no PR fallback, settings change or bypass
+
+#### Scenario: Remote outcome is ambiguous
+- **WHEN** publication may have occurred but its result is uncertain
+- **THEN** the exact remote ref is read back without force, compensating deletion or blind retry
+
+### Requirement: Upgrade cleanup reports the verified terminal result
+After verified integration, upgrade SHALL invoke the shared branch-cleanup command for its exact branch. Cleanup SHALL preserve unsafe, uncertain, occupied, Paseo-held, dependency-bearing or recovery-bearing state. It SHALL distinguish verified integration from cleanup completion; a cleanup failure SHALL not undo publication or block unrelated work.
+
+#### Scenario: Integrated residue is eligible
+- **WHEN** the exact preparation tip is contained in qualified integration and every cleanup guard passes
+- **THEN** its eligible plain worktree and local/authorized remote branch are removed and absence verified idempotently
+
+#### Scenario: Unsafe or uncertain residue remains
+- **WHEN** integration is unproved or state is unique, dirty, moved, divergent, occupied or otherwise unsafe
+- **THEN** the result retains affected state with a reason and does not infer integration from a closed PR
+
+#### Scenario: Cleanup partly fails
+- **WHEN** verified integration is followed by a cleanup error
+- **THEN** the result identifies removed and retained state without rollback or claiming residue-free success
+
+### Requirement: Caller binds assessed default and cleanup release evidence
+Upgrade SHALL pass the verified preparation/default tip as expected-default to integration and supply current creator end-of-use evidence for its temporary cleanup candidates. Drift SHALL stop for caller requalification; absent release or contradictory observations SHALL retain state.
+
+#### Scenario: Caller supplies exact integration and cleanup inputs
+- **WHEN** validated upgrade preparation is ready for integration
+- **THEN** the caller supplies its assessed default and current exact release evidence, and does not turn changed or unknown facts into approval
+
+### Requirement: Consumers preserve corrected release and approval inputs
+Consumers SHALL use canonical repository/common-directory release identity across worktrees, qualify native creator/owner evidence under the shared absence rule, and preserve caller/primary protection. Unknown provider facts SHALL retain state. Updater publication SHALL use an independently frozen disclosed set including predecessor deletions and exact generated outputs, not actual output as its own approval.
+
+#### Scenario: Caller supplies corrected shared inputs
+- **WHEN** the approved consumer reaches integration or cleanup
+- **THEN** it supplies the bound independent scope and release inputs, or retains/stops on unmet qualification without a broader effect

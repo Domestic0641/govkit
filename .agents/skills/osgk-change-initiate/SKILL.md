@@ -359,7 +359,7 @@ with these exact values:
    eligible integrated remote topic branch after verification; `always` also
    publishes durable checkpoints routinely and uses the same safe completion
    cleanup. Explain separately that a
-   required pull request changes the integration route without changing cadence
+   required pull request stops direct integration without a PR fallback or cadence change
    and that GitHub automatic head deletion may occur during an authorized merge
    under any cadence. Recommend
    `balanced`, ask which outcome applies to this change, and separately ask

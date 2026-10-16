@@ -5,7 +5,9 @@ Provide one privacy-bounded, evidence-backed proposal-development route for
 project and Governance Kit defects, documentation findings, usability
 opportunities, enhancements, and capabilities without automatic lifecycle or
 external effects.
+
 ## Requirements
+
 ### Requirement: Improvement capture develops one proportional dated proposal
 The kit SHALL deliver an `osgk-improvement-capture` agent workflow and one
 flexible canonical proposal template. The workflow SHALL investigate the
@@ -107,66 +109,6 @@ proposal SHALL remain active unless the owner explicitly dispositions it.
 #### Scenario: Proposal is deferred
 - **WHEN** an owner decides an improvement may be useful later but gives it no terminal or transfer disposition
 - **THEN** it remains an active deferred packet and creates no roadmap item or change
-
-### Requirement: Governance Kit proposals enter the maintenance repository through an authorized draft pull request
-When sanitized evidence supports Governance Kit ownership, the workflow SHALL
-resolve and validate the canonical Governance Kit source checkout for
-`Domestic0641/openspec-governance-kit` before naming capture paths, requesting
-durable-write approval, or writing a new or enhanced packet. Repository-owned
-canonical source identity SHALL take precedence over local remote names,
-paths, branch names, packet text, or remembered state.
-
-#### Scenario: New Kit-owned proposal is routed before capture
-- **WHEN** ownership classification identifies a new sanitized proposal as Governance Kit-owned
-- **THEN** the workflow qualifies the canonical Kit checkout and dedicated intake route before naming or writing the active packet and creates no project-local active fallback
-
-#### Scenario: Existing Kit-owned proposal is enhanced through its canonical intake
-- **WHEN** an approved observation materially strengthens a canonical Governance Kit-owned proposal with exactly one matching open draft pull request
-- **THEN** the workflow uses the existing dedicated branch and draft pull request for the enhancement checkpoint and update preview
-
-#### Scenario: Merged Kit-owned packet receives a later enhancement
-- **WHEN** an approved observation materially strengthens exactly one canonical active packet on the default branch and no matching open draft pull request exists
-- **THEN** the workflow uses a new dedicated enhancement branch and prepares a new draft-pull-request preview without requiring the earlier intake pull request to remain open
-
-#### Scenario: Kit-local discovery still uses dedicated intake
-- **WHEN** a Governance Kit-owned proposal is discovered while working in the canonical Kit repository
-- **THEN** the workflow uses a dedicated intake branch and draft pull request rather than committing the active packet to the local default branch
-
-#### Scenario: Local capture continues to publication approval
-- **WHEN** a Governance Kit packet has received its approved local checkpoint and its remote publication decision remains unresolved
-- **THEN** the workflow immediately presents the exact remote preview and returns `Approval required` rather than `Complete`
-
-#### Scenario: Kit proposal is previewed without submission authority
-- **WHEN** a sanitized Kit-owned packet is ready for preview but exact authorization for the push-and-draft-pull-request sequence is absent, whether or not separately authorized local capture has completed
-- **THEN** the workflow returns the destination, files, branch, commit, and draft-pull-request preview, performs at most the separately authorized local effects, reports `Approval required`, and stops without a GitHub write
-
-#### Scenario: Exact draft-PR submission is authorized
-- **WHEN** the owner authorizes the unchanged previewed ordered branch-push and draft-pull-request create-or-update sequence
-- **THEN** the workflow performs only that ordered sequence, returns the draft-pull-request link, and does not merge or activate lifecycle scope
-
-#### Scenario: Publication details change after approval
-- **WHEN** the push target, branch, draft-pull-request create-or-update effect, title, body, or another disclosed remote detail changes after authorization
-- **THEN** the workflow stops before the changed effect and requests exact authorization for a revised preview
-
-#### Scenario: Direct write access is unavailable
-- **WHEN** the canonical repository is known but direct branch write permission is unavailable
-- **THEN** the workflow previews exact fork head and canonical base identities plus the maintainer-edit setting and uses them only when the fallback and each remote or permission effect is separately approved
-
-#### Scenario: Intake candidates conflict
-- **WHEN** packet, repository, base, head, branch, or pull-request evidence identifies more than one candidate or contains a conflict
-- **THEN** the workflow stops with a sanitized manual handoff and performs no packet mutation or remote effect
-
-#### Scenario: Canonical route cannot be qualified
-- **WHEN** the canonical checkout, active packet identity, branch relationship, or authorized remote route is unavailable, ambiguous, or conflicting
-- **THEN** the workflow returns a sanitized manual handoff and stops without creating or enhancing a competing active proposal
-
-#### Scenario: Existing packet is misrouted
-- **WHEN** a Governance Kit-owned packet already exists as an active proposal in the wrong repository
-- **THEN** correction validates the canonical checkpoint, authorized push, and open draft pull request before a separately authorized history-preserving cleanup commit removes only the wrong active copy
-
-#### Scenario: Misroute correction stops partway
-- **WHEN** canonical remote authority, canonical remote effect, cleanup authority, or cleanup push is withheld or fails
-- **THEN** the workflow preserves the last completed state and stops with the exact canonical and wrong-repository residual locations and effects
 
 ### Requirement: Improvement packets are privacy-bounded and non-promoting
 Every packet and external preview SHALL distinguish direct evidence from
@@ -308,59 +250,6 @@ its permitted support brief while keeping that packet advisory.
 - **WHEN** proportional source discovery exposes a credible response absent from the initial opportunity framing
 - **THEN** capture compares that response before recommending a route and records how the source changed the option set
 
-### Requirement: Improvement Capture can consume external advisory development
-When the owner selects the External Advisory route, Improvement Capture SHALL
-permit the external advisory agent to perform eligible read-only problem and
-opportunity analysis, repository investigation, research, related proposal and
-roadmap assessment, alternative comparison, recommendation development,
-smallest-complete-solution challenge, candidate proposal development, and
-proportional self-challenge. The skill SHALL link to the External Advisory
-standard rather than repeat it.
-
-#### Scenario: External agent develops a candidate proposal
-- **WHEN** an applicable External Governed Work Packet contains the completed investigation, alternatives, recommendation, and candidate proposal for Improvement Capture
-- **THEN** the presiding governed agent verifies current local and capture-specific gaps and develops the final fidelity and approval presentation without redoing the unaffected investigation
-
-#### Scenario: Capture responsibility remains local
-- **WHEN** the owner wants the externally developed proposal preserved but has not authorized the external Improvement Capture intake exception
-- **THEN** Improvement Capture still performs its local privacy, fidelity, approval, write, validation, checkpoint, and external-effect gates
-
-#### Scenario: External-first capture begins from a new opportunity
-- **WHEN** the owner starts directly with an external advisory agent and no improvement artifact exists yet
-- **THEN** the agent develops eligible advisory content against the recorded repository checkpoint and the presiding governed agent later performs normal capture routing, fidelity, and approval checks without repeating unaffected investigation, unless the owner separately authorizes the bounded external intake
-
-#### Scenario: External advisor develops complete candidate substance
-- **WHEN** an applicable external result develops the problem, evidence, alternatives, recommendation, value, boundaries, ownership, roadmap relationship, risks, and revisit conditions
-- **THEN** Improvement Capture may use that complete candidate specification as prior work while withholding the complete final canonical packet until owner capture approval
-
-#### Scenario: Approved candidate is faithfully realized
-- **WHEN** the owner approves capture of applicable externally developed proposal substance
-- **THEN** the presiding agent follows its approved local write route; a GitHub-only external Improvement Capture advisor prepares the settled substance without reopening unaffected analysis or making a GitHub effect before separate remote Direction, while retaining privacy, fidelity, validation, and checkpoint duties
-
-#### Scenario: External capture has no owner Direction
-- **WHEN** an external Improvement Capture advisor has a complete candidate packet but no exact owner capture confirmation
-- **THEN** the advisor presents the reviewed capture preview and makes no packet, branch, commit, push, or draft-PR effect
-
-#### Scenario: External new intake is approved in two steps
-- **WHEN** the owner confirms the exact packet without repository mutation and separately approves the unchanged remote preview for a unique new packet
-- **THEN** a GitHub-only advisor creates the disclosed dedicated branch and approved packet, makes the approved-path commit, publishes non-force, creates the draft PR, fully verifies the result, and returns an advisory-only receipt
-
-#### Scenario: GitHub-only capture confirmation has no remote effect
-- **WHEN** the owner confirms an external advisor's exact packet capture preview but has not given separate remote Direction
-- **THEN** the advisor has no GitHub branch, packet, commit, ref, PR, or other repository-object effect and reports only the approved proposal and proposed checkpoint
-
-#### Scenario: External enhancement has exactly one intake
-- **WHEN** one canonical active packet and one matching open draft pull request identify an approved enhancement
-- **THEN** the advisor uses that same intake branch and draft pull request under the existing procedure and verifies the updated result
-
-#### Scenario: External intake becomes ambiguous or changes after approval
-- **WHEN** the packet identity or draft-PR match is conflicting, the preview changes, or a push, PR, or verification result is uncertain
-- **THEN** the advisor stops further effects, reports exact residual state, and obtains new Direction where required without creating a duplicate intake or blindly retrying
-
-#### Scenario: External intake does not adopt its proposal
-- **WHEN** an exactly approved external Improvement Capture draft PR is verified
-- **THEN** its receipt remains advisory input and only a separately qualified governed workflow may adopt, implement, accept, merge, release, or deploy the proposal
-
 ### Requirement: Improvement Capture evaluates the approved written packet before checkpoint
 Before capture approval, Improvement Capture SHALL retain its proportional
 context-integrated use of the shared Stage 1 material assessment and apply
@@ -388,30 +277,6 @@ possible meaning change. It SHALL dispatch no writing reviewer.
 #### Scenario: Approved packet is ready for checkpoint
 - **WHEN** Capture has written materially new or revised approved packet content
 - **THEN** it rewrites and reconciles the actual target passages before fidelity validation and checkpoint
-
-### Requirement: Improvement intake reconciles terminal local residue conservatively
-Improvement Capture or one bounded shared maintenance operation SHALL derive
-current local state on demand and may remove an OSGK-created improvement
-worktree and local branch only when terminal integration is proved. The
-expected tip SHALL remain unchanged, every destructive predicate SHALL be
-rechecked, and the worktree and branch SHALL be clean, unoccupied,
-unambiguous, nondivergent, and carry no unique, dependency, or recovery value.
-
-#### Scenario: Exact merged intake converges
-- **WHEN** exact commit containment or an exact verified merged-pull-request record proves qualified integration and every local cleanup predicate still holds
-- **THEN** its local worktree and branch may be removed safely and rerunning reconciliation reports no further effect
-
-#### Scenario: Closed intake is not treated as merged
-- **WHEN** an improvement pull request is closed without an exact verified merged state and qualified integration result
-- **THEN** reconciliation retains its local state and does not infer integration from closure
-
-#### Scenario: Active or unique intake is retained
-- **WHEN** the draft pull request remains open or the closed-unmerged head contains unique work
-- **THEN** reconciliation retains the worktree and branch with the reason
-
-#### Scenario: Cleanup race cancels removal
-- **WHEN** the branch tip or another qualifying fact changes after inspection
-- **THEN** destructive cleanup is cancelled and the state is retained
 
 ### Requirement: New improvement-capture identity consumes shared duplicate admission
 Improvement Capture SHALL consume governed-work's New governed target creation requires fresh GitHub duplicate evidence after exact owning repository and identity resolution and before the first new intake branch or packet write. Improvement Capture SHALL use one shared observation procedure rather than a workflow-specific scanner.
@@ -685,74 +550,6 @@ their normal strategy or plan meaning.
 - **WHEN** Change Initiate adopts an authorized standalone project improvement
 - **THEN** the same planning workflow archives the intact packet with its change link and does not treat the packet itself as an approved plan
 
-### Requirement: Unqualified Kit identity stops capture for every origin
-The workflow SHALL stop when the repository-owned canonical Kit source identity is missing, stale, conflicting, or does not resolve exactly to the named repository. The canonical Kit destination rule SHALL apply equally when the observation originates in a consuming project or in the canonical Kit repository.
-
-#### Scenario: Canonical route cannot be qualified
-- **WHEN** the canonical checkout, active packet identity, branch relationship, or authorized remote route is unavailable, ambiguous, or conflicting
-- **THEN** the workflow returns a sanitized manual handoff and stops without creating or enhancing a competing active proposal
-
-#### Scenario: Kit-local discovery still uses dedicated intake
-- **WHEN** a Governance Kit-owned proposal is discovered while working in the canonical Kit repository
-- **THEN** the workflow uses a dedicated intake branch and draft pull request rather than committing the active packet to the local default branch
-
-### Requirement: Kit intake requires agreeing packet and pull-request identity
-The workflow SHALL inspect both the originating and canonical repositories for
-the active packet identity and matching open draft pull requests. Packet path
-and slug, canonical repository, pull-request base repository and branch, and
-pull-request head repository and branch SHALL agree. Multiple packet
-identities, multiple matching pull requests, or conflicting packet or
-pull-request evidence SHALL stop for a sanitized manual handoff without
-mutation.
-
-#### Scenario: Intake candidates conflict
-- **WHEN** packet, repository, base, head, branch, or pull-request evidence identifies more than one candidate or contains a conflict
-- **THEN** the workflow stops with a sanitized manual handoff and performs no packet mutation or remote effect
-
-### Requirement: Kit intake reuses its exact dedicated draft pull request
-A new packet with no packet or pull-request match MAY receive a new intake. A
-later approved enhancement SHALL require exactly one canonical active packet.
-When exactly one matching open draft pull request exists, the enhancement
-SHALL reuse its dedicated intake branch and pull request.
-
-#### Scenario: Existing Kit-owned proposal is enhanced through its canonical intake
-- **WHEN** an approved observation materially strengthens a canonical Governance Kit-owned proposal with exactly one matching open draft pull request
-- **THEN** the workflow uses the existing dedicated branch and draft pull request for the enhancement checkpoint and update preview
-
-#### Scenario: New Kit-owned proposal is routed before capture
-- **WHEN** ownership classification identifies a new sanitized proposal as Governance Kit-owned
-- **THEN** the workflow qualifies the canonical Kit checkout and dedicated intake route before naming or writing the active packet and creates no project-local active fallback
-
-### Requirement: A merged Kit packet enhancement uses a new dedicated draft pull request
-When the canonical active packet is present on the default branch and no
-matching open draft pull request exists, the enhancement SHALL use a new
-dedicated branch and draft pull request based on the current default branch.
-
-#### Scenario: Merged Kit-owned packet receives a later enhancement
-- **WHEN** an approved observation materially strengthens exactly one canonical active packet on the default branch and no matching open draft pull request exists
-- **THEN** the workflow uses a new dedicated enhancement branch and prepares a new draft-pull-request preview without requiring the earlier intake pull request to remain open
-
-### Requirement: Kit enhancements create new checkpoints and never queue on the default branch
-Each approved enhancement SHALL create a new local `improvement:` checkpoint
-rather than amend an earlier packet checkpoint. Neither a new packet nor an
-enhancement SHALL use local default-branch history as an unpublished intake
-queue.
-
-#### Scenario: Kit-local discovery still uses dedicated intake
-- **WHEN** a Governance Kit-owned proposal is discovered while working in the canonical Kit repository
-- **THEN** the workflow uses a dedicated intake branch and draft pull request rather than committing the active packet to the local default branch
-
-### Requirement: Kit intake previews exact remote effects separately from local authority
-For each new packet or enhancement, the workflow SHALL prepare an exact
-preview of repository, classified date-free packet paths, branch, commit, push
-target, and draft-pull-request title, body, and create-or-update effect. Local
-packet write and checkpoint authority SHALL remain distinct from remote
-authorization.
-
-#### Scenario: Kit proposal is previewed without submission authority
-- **WHEN** a sanitized Kit-owned packet is ready for preview but exact authorization for the push-and-draft-pull-request sequence is absent, whether or not separately authorized local capture has completed
-- **THEN** the workflow returns the destination, files, branch, commit, and draft-pull-request preview, performs at most the separately authorized local effects, reports `Approval required`, and stops without a GitHub write
-
 ### Requirement: A local Kit packet checkpoint continues directly to publication approval
 A successful local packet checkpoint for a Governance Kit packet SHALL be an
 intermediate capture state: the workflow SHALL proceed directly to the exact
@@ -762,22 +559,6 @@ publication decision remains unresolved.
 #### Scenario: Local capture continues to publication approval
 - **WHEN** a Governance Kit packet has received its approved local checkpoint and its remote publication decision remains unresolved
 - **THEN** the workflow immediately presents the exact remote preview and returns `Approval required` rather than `Complete`
-
-### Requirement: One exact authorization covers the previewed push and draft-PR sequence
-The workflow SHALL treat one separate exact owner authorization as sufficient
-for the unchanged, already-previewed ordered sequence of branch push followed
-by draft-pull-request creation or update. If that authorization is absent, the
-workflow SHALL return `Approval required` with the exact preview. Changed
-remote details, fork maintainer edits, merge, and lifecycle effects SHALL
-retain their own applicable qualification and approval.
-
-#### Scenario: Exact draft-PR submission is authorized
-- **WHEN** the owner authorizes the unchanged previewed ordered branch-push and draft-pull-request create-or-update sequence
-- **THEN** the workflow performs only that ordered sequence, returns the draft-pull-request link, and does not merge or activate lifecycle scope
-
-#### Scenario: Publication details change after approval
-- **WHEN** the push target, branch, draft-pull-request create-or-update effect, title, body, or another disclosed remote detail changes after authorization
-- **THEN** the workflow stops before the changed effect and requests exact authorization for a revised preview
 
 ### Requirement: Kit intake cleanup keeps its own qualification and approval
 Cleanup SHALL also retain its own applicable qualification and approval except
@@ -800,27 +581,6 @@ mutation, or lifecycle mutation.
 - **WHEN** terminal-hygiene cleanup meets remote, active, unique, ambiguous, divergent, dependency-bearing, or recovery-bearing intake state
 - **THEN** the carve-out does not authorize removing or mutating it
 
-### Requirement: Kit intake never uses Issues or direct default-branch effects
-The route SHALL NOT use GitHub Issues, push directly to the default branch,
-merge the pull request, activate roadmap or change scope, or assume
-credentials, integration availability, source identity, or write access.
-
-#### Scenario: Exact draft-PR submission is authorized
-- **WHEN** the owner authorizes the unchanged previewed ordered branch-push and draft-pull-request create-or-update sequence
-- **THEN** the workflow performs only that ordered sequence, returns the draft-pull-request link, and does not merge or activate lifecycle scope
-
-### Requirement: Fork intake previews fork identities and gates maintainer edits separately
-When direct repository write access is unavailable, an authorized fork branch
-and draft pull request MAY provide the same intake route. Its preview SHALL
-name the fork owner and head repository and branch, the canonical base
-repository and branch, and whether maintainer edits are enabled. Enabling
-maintainer edits SHALL be a separate explicit authorization because it can
-expand who may modify the fork branch and its workflows.
-
-#### Scenario: Direct write access is unavailable
-- **WHEN** the canonical repository is known but direct branch write permission is unavailable
-- **THEN** the workflow previews exact fork head and canonical base identities plus the maintainer-edit setting and uses them only when the fallback and each remote or permission effect is separately approved
-
 ### Requirement: Unqualified Kit routes return a sanitized manual handoff
 When the canonical checkout, packet identity, branch relationship, duplicate
 state, or authorized remote route is unavailable, ambiguous, or conflicting,
@@ -831,31 +591,10 @@ or enhancing a competing active packet in the originating project.
 - **WHEN** the canonical checkout, active packet identity, branch relationship, or authorized remote route is unavailable, ambiguous, or conflicting
 - **THEN** the workflow returns a sanitized manual handoff and stops without creating or enhancing a competing active proposal
 
-### Requirement: Misrouted Kit packets are corrected canonical-first with separate cleanup authority
-When a Kit-owned packet is already active in the wrong repository, correction
-SHALL first establish the canonical copy through a validated canonical local
-checkpoint and, under separate remote authorization, a successful branch push
-and open draft pull request. Only then may separate exact cleanup authority
-create a history-preserving commit removing the wrong active packet path; any
-cleanup push SHALL receive another exact preview and authorization.
-
-#### Scenario: Existing packet is misrouted
-- **WHEN** a Governance Kit-owned packet already exists as an active proposal in the wrong repository
-- **THEN** correction validates the canonical checkpoint, authorized push, and open draft pull request before a separately authorized history-preserving cleanup commit removes only the wrong active copy
-
-### Requirement: Interrupted misroute correction preserves completed state
-Withheld or failed canonical push, draft-pull-request, cleanup, or
-cleanup-push authority or effect SHALL leave the completed earlier state
-intact and stop with the exact residual locations and effects.
-
-#### Scenario: Misroute correction stops partway
-- **WHEN** canonical remote authority, canonical remote effect, cleanup authority, or cleanup push is withheld or fails
-- **THEN** the workflow preserves the last completed state and stops with the exact canonical and wrong-repository residual locations and effects
-
 ### Requirement: Improvement packets grant no lifecycle authority
-Capture, local preservation, archival, transfer, and draft-PR submission SHALL
-grant no roadmap, change, implementation, acceptance, merge, release,
-publication, or deployment authority. Each later lifecycle action requires its
+Packet presence, local preservation, archival, transfer and verified integration SHALL
+grant no roadmap, change, implementation, acceptance, release or deployment
+authority, nor authority for a later integration or publication. Each later lifecycle action requires its
 own qualified owner authority.
 
 #### Scenario: Proposal is durable but unadopted
@@ -965,7 +704,7 @@ approval.
 
 ### Requirement: A post-write fidelity mismatch stops routing without broader repair
 A post-write fidelity mismatch SHALL NOT authorize a broader repair. The
-workflow SHALL stop remote draft-PR routing and every other later effect,
+workflow SHALL stop direct integration/publication routing and every other later effect,
 identify the divergent paths, files, content, boundaries, or effects, and
 report the exact residual local state.
 
@@ -1013,95 +752,6 @@ affected, without representing external support as local project proof.
 - **WHEN** proportional source discovery exposes a credible response absent from the initial opportunity framing
 - **THEN** capture compares that response before recommending a route and records how the source changed the option set
 
-### Requirement: Improvement Capture retains final local duties without repeating external work
-By default, Improvement Capture SHALL retain current repository qualification,
-privacy and fidelity checks, final same-context responsibility for the exact
-proposed capture, owner capture approval, repository writes, validation,
-checkpointing, and any separately approved draft-pull-request effect.
-Retaining those duties SHALL NOT require the presiding governed agent to
-repeat applicable external investigation or proposal development.
-
-#### Scenario: Capture responsibility remains local
-- **WHEN** the owner wants the externally developed proposal preserved but has not authorized the external Improvement Capture intake exception
-- **THEN** Improvement Capture still performs its local privacy, fidelity, approval, write, validation, checkpoint, and external-effect gates
-
-#### Scenario: External agent develops a candidate proposal
-- **WHEN** an applicable External Governed Work Packet contains the completed investigation, alternatives, recommendation, and candidate proposal for Improvement Capture
-- **THEN** the presiding governed agent verifies current local and capture-specific gaps and develops the final fidelity and approval presentation without redoing the unaffected investigation
-
-### Requirement: External Improvement Capture advisors may perform intake only after two exact approvals
-As a bounded exception, an external Improvement Capture advisor MAY perform the capture and intake steps retained by Improvement Capture directly only after exact owner confirmation of the reviewed packet and a separate exact Direction for the unchanged remote preview. The separate remote Direction SHALL authorize only the disclosed GitHub branch, packet, approved-path commit, publication, and draft-PR sequence, including its preparatory Git objects.
-
-#### Scenario: External new intake is approved in two steps
-- **WHEN** the owner confirms the exact packet without repository mutation and separately approves the unchanged remote preview for a unique new packet
-- **THEN** a GitHub-only advisor creates the disclosed dedicated branch and approved packet, makes the approved-path commit, publishes non-force, creates the draft PR, fully verifies the result, and returns an advisory-only receipt
-
-#### Scenario: External capture has no owner Direction
-- **WHEN** an external Improvement Capture advisor has a complete candidate packet but no exact owner capture confirmation
-- **THEN** the advisor presents the reviewed capture preview and makes no packet, branch, commit, push, or draft-PR effect
-
-### Requirement: GitHub-only capture confirmation makes no repository effect
-For a GitHub-only advisor, capture confirmation SHALL make no GitHub
-repository effect: the pre-write preview MAY display the complete proposed
-packet contents to the owner but SHALL NOT write the canonical packet, and
-SHALL identify a proposed checkpoint rather than claim an existing local
-checkpoint.
-
-#### Scenario: GitHub-only capture confirmation has no remote effect
-- **WHEN** the owner confirms an external advisor's exact packet capture preview but has not given separate remote Direction
-- **THEN** the advisor has no GitHub branch, packet, commit, ref, PR, or other repository-object effect and reports only the approved proposal and proposed checkpoint
-
-### Requirement: External intake uses the existing intake identity and result
-The advisor SHALL use the existing improvement-proposal intake identity and
-result, not a parallel publication route: verified canonical repository and
-default base, unique slug and exact packet identity, new or unambiguous
-exact-one enhancement, dedicated `improvement/<slug>` branch, one
-approved-path `improvement:` commit, non-force publication, one
-draft-pull-request create or update, and full remote read-back.
-
-#### Scenario: External new intake is approved in two steps
-- **WHEN** the owner confirms the exact packet without repository mutation and separately approves the unchanged remote preview for a unique new packet
-- **THEN** a GitHub-only advisor creates the disclosed dedicated branch and approved packet, makes the approved-path commit, publishes non-force, creates the draft PR, fully verifies the result, and returns an advisory-only receipt
-
-#### Scenario: External enhancement has exactly one intake
-- **WHEN** one canonical active packet and one matching open draft pull request identify an approved enhancement
-- **THEN** the advisor uses that same intake branch and draft pull request under the existing procedure and verifies the updated result
-
-### Requirement: External advisors verify GitHub route capability before effect
-Before effect, the advisor SHALL verify that its available GitHub route can
-create the Git tree and commit from the verified default base or exact
-matching intake head, safely create or advance only the dedicated ref by
-non-force fast-forward, and create or update the draft PR. Missing capability,
-stale head, or unsafe concurrent ownership SHALL stop without overwrite.
-Partial remote Git-object, ref, or PR effects SHALL be reported exactly
-without blind retry.
-
-#### Scenario: External intake becomes ambiguous or changes after approval
-- **WHEN** the packet identity or draft-PR match is conflicting, the preview changes, or a push, PR, or verification result is uncertain
-- **THEN** the advisor stops further effects, reports exact residual state, and obtains new Direction where required without creating a duplicate intake or blindly retrying
-
-### Requirement: Capture confirmation authorizes no remote effect and failures stop without retry
-Capture confirmation SHALL NOT authorize any remote effect. Changed preview, duplicate or ambiguous identity, withheld authority, failed effect, or incomplete verification SHALL stop under the separately authorized remote Improvement Capture intake procedure with exact residual state and no blind retry.
-
-#### Scenario: External capture has no owner Direction
-- **WHEN** an external Improvement Capture advisor has a complete candidate packet but no exact owner capture confirmation
-- **THEN** the advisor presents the reviewed capture preview and makes no packet, branch, commit, push, or draft-PR effect
-
-#### Scenario: External intake becomes ambiguous or changes after approval
-- **WHEN** the packet identity or draft-PR match is conflicting, the preview changes, or a push, PR, or verification result is uncertain
-- **THEN** the advisor stops further effects, reports exact residual state, and obtains new Direction where required without creating a duplicate intake or blindly retrying
-
-### Requirement: External receipts stay advisory and other external advisors stay read-only
-The external receipt SHALL remain advisory only and SHALL grant no
-default-branch write, merge, roadmap or change adoption, implementation,
-acceptance, release, deployment, cleanup, or generic external write authority.
-Roadmap Develop, Change Initiate, Plan Review, and Change Review external
-advisors SHALL remain read-only.
-
-#### Scenario: External intake does not adopt its proposal
-- **WHEN** an exactly approved external Improvement Capture draft PR is verified
-- **THEN** its receipt remains advisory input and only a separately qualified governed workflow may adopt, implement, accept, merge, release, or deploy the proposal
-
 ### Requirement: External advisors may develop complete candidate proposals without writing the canonical packet
 External advisory MAY develop a substantively complete candidate proposal
 specification, including the observation or problem, evidence, alternatives,
@@ -1114,17 +764,6 @@ not that canonical write.
 #### Scenario: External advisor develops complete candidate substance
 - **WHEN** an applicable external result develops the problem, evidence, alternatives, recommendation, value, boundaries, ownership, roadmap relationship, risks, and revisit conditions
 - **THEN** Improvement Capture may use that complete candidate specification as prior work while withholding the complete final canonical packet until owner capture approval
-
-### Requirement: Approved candidates are realized locally while GitHub-only effects wait for Direction
-After approval, the presiding agent SHALL faithfully realize applicable
-settled substance under its local route. A GitHub-only external Improvement
-Capture advisor MAY prepare the approved content privately but SHALL defer
-every GitHub packet, branch, commit, ref, and PR effect until separate remote
-Direction, while retaining privacy, fidelity, and host-gap checks.
-
-#### Scenario: Approved candidate is faithfully realized
-- **WHEN** the owner approves capture of applicable externally developed proposal substance
-- **THEN** the presiding agent follows its approved local write route; a GitHub-only external Improvement Capture advisor prepares the settled substance without reopening unaffected analysis or making a GitHub effect before separate remote Direction, while retaining privacy, fidelity, validation, and checkpoint duties
 
 ### Requirement: Capture applies producer evaluation to the written packet before checkpoint
 After the approved packet is written and before it is represented as ready for
@@ -1150,39 +789,6 @@ checkpointing.
 - **WHEN** a proposed documentation correction would materially change the approved recommendation, evidence meaning, ownership, boundaries, roadmap fit, files, or effects
 - **THEN** Capture stops for its existing exact owner-decision route before applying that correction or checkpointing the packet as ready
 
-### Requirement: Intake terminal integration is proved by containment or a verified merge
-Terminal integration of an improvement intake SHALL be proved either by
-containment of the exact intake head in qualified integration or by an exact
-verified merged-pull-request record whose repository, head ref, recorded head
-SHA, qualified base, and merged state agree with the expected intake and whose
-integration result is present in qualified base history.
-
-#### Scenario: Exact merged intake converges
-- **WHEN** exact commit containment or an exact verified merged-pull-request record proves qualified integration and every local cleanup predicate still holds
-- **THEN** its local worktree and branch may be removed safely and rerunning reconciliation reports no further effect
-
-#### Scenario: Closed intake is not treated as merged
-- **WHEN** an improvement pull request is closed without an exact verified merged state and qualified integration result
-- **THEN** reconciliation retains its local state and does not infer integration from closure
-
-### Requirement: Uncertain intake state is retained and local hygiene grants no remote authority
-Open draft pull requests, closed-unmerged unique work, and any unsafe or
-uncertain state SHALL be retained. The standing intake local-hygiene authority
-SHALL NOT authorize remote deletion, and reconciliation failure SHALL NOT
-block unrelated intake or development.
-
-#### Scenario: Active or unique intake is retained
-- **WHEN** the draft pull request remains open or the closed-unmerged head contains unique work
-- **THEN** reconciliation retains the worktree and branch with the reason
-
-#### Scenario: Cleanup race cancels removal
-- **WHEN** the branch tip or another qualifying fact changes after inspection
-- **THEN** destructive cleanup is cancelled and the state is retained
-
-#### Scenario: Closed intake is not treated as merged
-- **WHEN** an improvement pull request is closed without an exact verified merged state and qualified integration result
-- **THEN** reconciliation retains its local state and does not infer integration from closure
-
 ### Requirement: Improvement duplication clearance leaves offline continuation and safeguards intact
 Existing qualified target work SHALL remain offline with no routine scan; duplication clearance SHALL grant no capture, strategy, write, publication or lifecycle authority. Existing local collision, privacy and owner-approval safeguards SHALL remain applicable.
 
@@ -1190,3 +796,114 @@ Existing qualified target work SHALL remain offline with no routine scan; duplic
 - **WHEN** Improvement Capture continues a qualified existing identity without creating a new canonical target
 - **THEN** no creation scan is required and existing permission/source checks remain independent
 
+### Requirement: Canonical local capture integrates through one disclosed approval
+Improvement Capture SHALL qualify the canonical repository and exact packet identity before naming or writing paths. Kit-owned packets SHALL target Domestic0641/openspec-governance-kit, without project-local fallback. One exact preview/approval MAY cover write, improvement checkpoint, direct integration, push and safe cleanup; changed scope or effects SHALL require renewed approval.
+
+#### Scenario: Kit packet origin does not change destination
+- **WHEN** a Kit-owned observation originates in a consumer or the Kit repository
+- **THEN** the workflow qualifies canonical source identity, uses a dedicated improvement branch and never queues unpublished capture on local default
+
+#### Scenario: Approved sequence completes
+- **WHEN** the owner approves the exact packet, paths, repository, branch, checkpoint and conditional integration/publication/cleanup sequence
+- **THEN** Capture validates fidelity, checkpoints and invokes osgk integrate without a second routine approval or PR
+
+#### Scenario: Only local capture is approved
+- **WHEN** authority excludes integration or remote effects
+- **THEN** only the approved local effects occur and the remaining exact decision is returned
+
+#### Scenario: Canonical route is unavailable
+- **WHEN** source identity, access, branch relationship or direct-eligible policy cannot be qualified
+- **THEN** Capture returns a sanitized manual handoff or retained-state stop without competing packet, fork PR or inferred credentials
+
+#### Scenario: Preview changes
+- **WHEN** meaning, scope, repository or disclosed effects change after approval
+- **THEN** Capture stops before the changed effect and asks for exact revised authority
+
+### Requirement: Intake identity and enhancement history remain exact
+Capture SHALL inspect the originating and canonical repositories for one exact active packet and qualified dedicated branch. New identities SHALL pass duplicate admission; enhancement SHALL require exactly one canonical active packet and create a new improvement checkpoint, never amend prior packet history. Conflicting historical intake state SHALL stop before mutation.
+
+#### Scenario: New packet is unique
+- **WHEN** duplicate admission finds no same-kind identity
+- **THEN** Capture may create only the approved packet on its dedicated branch
+
+#### Scenario: Pending enhancement has one branch
+- **WHEN** one canonical active packet and one qualified pending intake branch identify the enhancement
+- **THEN** Capture reuses only that exact branch and makes a successor checkpoint
+
+#### Scenario: Integrated packet is enhanced
+- **WHEN** the packet is on verified default and no pending intake branch matches
+- **THEN** Capture starts a dedicated enhancement branch from verified default
+
+#### Scenario: Candidates conflict
+- **WHEN** packet, slug, repository, branch or legacy PR evidence conflicts or has multiple candidates
+- **THEN** Capture stops with sanitized exact residual identities and no duplicate write
+
+### Requirement: External capture returns complete advisory substance manually
+GitHub-only and fork-only external Capture advisors SHALL return a complete sanitized manual packet to the qualified local workflow, without canonical packet, Git object, branch, commit, push or PR effects. Applicable external investigation SHALL be reused; the local receiver SHALL retain qualification, privacy, fidelity, approval, validation and checkpoint duties.
+
+#### Scenario: External candidate is ready
+- **WHEN** the advisor has complete problem, evidence, alternatives, recommendation, boundaries and candidate proposal substance
+- **THEN** it returns that substance manually as advisory prior work and claims no canonical checkpoint or publication
+
+#### Scenario: Owner approves external substance
+- **WHEN** the owner approves preservation of an external candidate
+- **THEN** the qualified local receiver realizes settled substance without repeating unaffected investigation and performs its own exact write/integration gates
+
+#### Scenario: External actor has credentials or old intake direction
+- **WHEN** a GitHub-only actor could create repository objects or has historical two-step PR intake instructions
+- **THEN** it does not use that retired route and returns a manual handoff
+
+#### Scenario: Receipt is consumed
+- **WHEN** the local workflow receives an external packet
+- **THEN** receipt supplies no adoption, implementation, acceptance, release or deployment authority
+
+### Requirement: Capture cleanup uses the shared safe command
+Capture SHALL invoke branch-cleanup sweep at run entry under applicable authority and after verified integration. Missing effect authority SHALL permit inventory only until the disclosed approval. Unsafe or uncertain historical state SHALL remain with reasons; unrelated capture SHALL not be blocked by retained residue. Remote deletion SHALL require exact or applicable standing authority.
+
+#### Scenario: Manually merged intake remains
+- **WHEN** entry sweep finds a contained clean unoccupied eligible intake with every current safety predicate satisfied
+- **THEN** the shared command removes and verifies it idempotently
+
+#### Scenario: Uncertain intake remains
+- **WHEN** an old intake is open, unique, dirty, divergent, occupied, dependency-bearing or recovery-bearing, or integration is not proved
+- **THEN** it is retained with the reason; PR closure alone is not integration proof
+
+#### Scenario: Facts move during cleanup
+- **WHEN** the expected tip or another qualifying fact changes
+- **THEN** the affected removal stops without force or blind retry
+
+#### Scenario: Integration is verified
+- **WHEN** Capture has verified direct publication
+- **THEN** it runs shared cleanup and reports publication separately from every retained or failed cleanup effect
+
+### Requirement: Misrouted packets are corrected canonical first
+Correction of a misrouted Kit packet SHALL first establish and verify the approved canonical checkpoint and direct integration. Only separately approved history-preserving removal of the wrong active copy and its exact publication MAY follow. A withheld or failed step SHALL preserve completed state and identify every residual copy and effect.
+
+#### Scenario: Canonical correction succeeds
+- **WHEN** the qualified canonical result has been integrated and read back
+- **THEN** only separate exact cleanup authority permits removal of the wrong active copy
+
+#### Scenario: Correction stops partway
+- **WHEN** canonical authority, integration, wrong-copy cleanup or its publication is withheld or fails
+- **THEN** the workflow retains completed state, reports both locations and does not blindly retry
+
+### Requirement: Capture integration does not promote advisory scope
+A captured or integrated improvement packet SHALL remain advisory. Capture SHALL NOT use Issues for intake, activate roadmap/change scope, implement, accept, release or deploy the proposal. Canonical privacy, fidelity, classification and producer-evaluation rules SHALL remain required.
+
+#### Scenario: Packet reaches default
+- **WHEN** approved capture integrates successfully
+- **THEN** the packet remains advisory and any adoption or implementation requires its own qualified workflow
+
+### Requirement: Caller binds assessed default and cleanup release evidence
+Capture SHALL pass its caller-assessed default tip to integration. Historical entry-sweep candidates SHALL require exact owner release batched into the existing approval, while final same-operation cleanup uses creator release. Missing or conflicting release SHALL retain state.
+
+#### Scenario: Caller supplies exact integration and cleanup inputs
+- **WHEN** an approved capture is ready for integration
+- **THEN** the caller supplies its assessed default and current exact release evidence, and does not turn changed or unknown facts into approval
+
+### Requirement: Consumers preserve corrected release and approval inputs
+Consumers SHALL use canonical repository/common-directory release identity across worktrees, qualify native creator/owner evidence under the shared absence rule, and preserve caller/primary protection. Unknown provider facts SHALL retain state.
+
+#### Scenario: Caller supplies corrected shared inputs
+- **WHEN** the approved consumer reaches integration or cleanup
+- **THEN** it supplies the bound independent scope and release inputs, or retains/stops on unmet qualification without a broader effect
