@@ -32,20 +32,31 @@ Replace `extractReviewResult(log, packetTail)` with
 `validateReviewResult(log, packetTail)`, which returns
 `{ text, validation }` or a refusal reason:
 
-- `after` is the log after the last packet tail, as today.
+- `after` is the log after the last packet tail. If the tail is not found in the log, refuse with `review-result-unlocated`; never fall back to the whole log.
 - When both markers exist in order, `text` is the trimmed marked block and
   `markersFound: true`. Otherwise `text` is `after.trim()` and
   `markersFound: false`.
 - Empty `text` → reason `review-result-empty`. `Buffer.byteLength(text)` over
   `MAX_RESULT` → reason `review-result-oversized`. Both are refusals.
-- `limitationsFound` uses `/^(#+\s*)?\**\s*Limitations?\b/im`. This accepts
-  `## Limitations`, `**Limitations**`, `Limitation 1:` and `**Limitation 1: …**`.
-- `validation = { markersFound, limitationsFound, withinLimit: true, problems }`.
+- `limitationsFound` requires a section-shaped line: a Markdown heading
+  (`/^#+\s*Limitations?\b/im`), a bold label (`/^\*\*\s*Limitations?\b/im`) or a
+  label ending in a number or colon (`/^Limitations?(\s+\d+)?\s*:/im`). This
+  accepts `## Limitations`, `**Limitations**`, `Limitation 1:` and
+  `**Limitation 1: …**`, but not a prose sentence that starts "Limitations of…".
+- `validation = { markersFound, limitationsFound, bytes, limit: MAX_RESULT, problems }`.
+  Oversized text has already refused, so `bytes <= limit` always holds for a
+  returned result. The size is reported, not a constant flag.
   `problems` lists fixed codes: `missing-markers` and `missing-limitations`.
 
 `startReview` keeps status `completed`. Its reason is `review-collected` when
 `problems` is empty and `review-collected-with-warnings` otherwise. Both
-reasons carry `review` and `validation`. Each refusal reason passes through
+reasons carry `review` and `validation`. A `review-collected-with-warnings`
+result also carries `manualHandoff` (the same frozen packet) plus
+`externalReviewer`, `stage1ContractIncluded` and `askBeforePublication`. The
+unusable decision then uses that handoff directly, with no second helper call
+and no reconstruction. `handoffResult` in `session-handoff/index.mjs` and the
+`result` helper in `review.mjs` change only as needed to include these fields
+for that reason. Each refusal reason passes through
 `finish`, so the post-check and cleanup still override the result as today.
 `review-result-malformed` is removed.
 

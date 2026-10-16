@@ -56,7 +56,7 @@ A returned local review result SHALL carry a fixed helper-written intake line na
 ## ADDED Requirements
 
 ### Requirement: A collected local review result is validated, not rejected for its format
-When reviewer text follows the packet, the helper SHALL return it with a validation report of markers found, limitations section found (accepting singular, numbered, heading or bold variants such as `Limitation 1:`), size within limit, and specific problems. Without markers the returned text SHALL be the output after the packet. Format problems SHALL be warnings. No text or oversized text SHALL refuse with a distinct reason.
+When reviewer text follows the located packet, the helper SHALL return it with a validation report of markers found, a section-shaped limitations heading or label found (singular, numbered or bold variants such as `Limitation 1:`), size and limit, and specific problems. Without markers the text SHALL be the output after the packet. Format problems SHALL be warnings. An unlocated packet, no text or oversized text SHALL refuse with distinct reasons.
 
 #### Scenario: A numbered limitations heading passes
 - **WHEN** the marked result contains findings and headings such as `**Limitation 1: …**`
@@ -71,7 +71,7 @@ When reviewer text follows the packet, the helper SHALL return it with a validat
 - **THEN** the helper returns that text with a validation report naming the missing markers
 
 #### Scenario: No reviewer text or oversized text
-- **WHEN** no reviewer text follows the packet, or the text exceeds the size limit
+- **WHEN** the packet cannot be located in the log, no reviewer text follows it, or the text exceeds the size limit
 - **THEN** no result is returned, the reason names the exact condition, and the external-reviewer handoff applies
 
 ### Requirement: The presiding agent decides whether a flagged result is usable
@@ -83,4 +83,4 @@ For a returned result whose validation lists a problem, the presiding agent SHAL
 
 #### Scenario: Flagged result is not a review
 - **WHEN** a flagged result is empty of findings and limitations, off-target or otherwise not a Stage 1 review
-- **THEN** the presiding agent records it as unusable with the reason and returns the external-reviewer handoff, and no other local session starts
+- **THEN** the presiding agent records it as unusable with the reason and returns the external-reviewer handoff the flagged result already carries, and no other local session starts
