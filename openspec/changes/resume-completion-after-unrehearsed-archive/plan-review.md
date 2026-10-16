@@ -77,3 +77,12 @@ The presiding context checked every finding against the cited sources at `f7e82a
 - **Disposition:** accepted; plan defect; restores already-reviewed meaning (F1/D3). No minimum-sufficiency reapplication needed.
 - **Correction:** the THEN line now reads: qualification succeeds with required branch `change/<name>`; it carries no resumption marker, and Change Complete decides eligibility and still performs its own acceptance, archive and integration checks. No other artifact changes; a search found no other marker reference in proposal, design, tasks or deltas.
 - **Authority:** Stage 2 automatic route for an exact meaning-restoring correction. Route: Change Update (same session) → Plan Review Preflight.
+
+## Round 4 — Preflight and Verification (after PR-4)
+
+- **Placement:** same branch and base; tip `fdb255c7`; clean. Strict validation passes; `isPlanningComplete: true`.
+- **Practice archive:** `--target-ref main` → `passed`, no paths, no whitespace findings.
+- **Coverage:** `bounded` (one THEN line). **Rigor:** Verification, context-integrated (human entry).
+- **Verification:** the scenario now matches D3, D4 and task 1.1; the spec delta remains behavior-changing; no new defects.
+- **Acceptance preview:** unchanged from round 3.
+- **Result:** **stable**. Plan stability grants no execution authority.
