@@ -126,3 +126,40 @@ Preflight (expected coverage `bounded`, Verification).
 
 **Result round 1:** not stable. Waiting for owner approval of the F1/F2/N1
 correction through Change Update.
+
+## Round 2: correction successor of `ade879fa`
+
+- **Authority:** the owner replied "ok approve." to the Round 1 request to
+  apply F1, F2 and N1 through Change Update and then re-review.
+- **Change Update:** applied in this same session on the same branch and
+  worktree. The changed paths are `proposal.md` (Impact; Manual Check 1),
+  `design.md` (Decision 1 points 2 and 5; Decision 2 placement bullet;
+  Decision 4; Documentation Plan), `tasks.md` (new 2.2a; 3.1) and
+  `specs/governed-work/spec.md` (ADDED requirement text; *Direct edit from
+  change worktree* scenario). `default-branch-integration` delta, code plan,
+  tests, non-goals and Human Acceptance are unchanged. `skip_specs` stays
+  unset.
+- **Coverage:** `bounded`; rigor Verification; context-integrated Stage 1.
+- **Verification:**
+  - F1: Decision 1 defines the `direct/<slug>` lane as qualified default
+    placement; Decision 2 and task 2.2a add the `harness-workspaces.md`
+    sentence. The ADDED requirement states it, so the accepted
+    `agent-action-runtime` *Non-frame direct work* scenario stays compatible.
+  - F2: the scenario now covers all direct mutation in a change worktree:
+    unrelated work takes the side route, change work returns to its workflow,
+    and the agent stops otherwise. Decision 1 point 5 matches.
+  - N1: Manual Check 1 and task 3.1 name the release transport, operation ID
+    and membership source.
+  - Strict validation passed. Practice archive against `main` passed with no
+    paths. `git diff --check` passed.
+- **New defects:** none found.
+
+### Acceptance preview
+
+- **Automated Evidence 1 and 2:** unchanged from Round 1.
+- **Manual Check 1:** scratch rehearsal, now also recording the cleanup
+  release inputs.
+- **Human Acceptance 1:** the owner reviews the rehearsal and the route after
+  Change Review. It is not inferred.
+
+**Result:** stable. Change Execute needs separate owner authority.

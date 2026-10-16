@@ -3,7 +3,8 @@
 ### Requirement: DIRECT side work during a governed change is isolated
 DIRECT work unrelated to an active governed change SHALL go on
 `direct/<slug>` from the verified default tip in its own temporary plain Git
-worktree, never on the change branch or in the change worktree. One owner
+worktree, never on the change branch or in the change worktree; this lane is
+its qualified default placement. One owner
 approval SHALL cover its commit, `./osgk integrate` and cleanup. The change
 branch SHALL receive it only through its next ordinary default merge.
 
@@ -39,8 +40,8 @@ scope approval before effects.
 - **THEN** each has exact fresh scope; reassess departure as needed and never persist file target or reusable grant
 
 #### Scenario: Direct edit from change worktree
-- **WHEN** a direct mutation unrelated to the active change is requested in a change worktree
-- **THEN** use the isolated `direct/<slug>` route; never commit it on the change branch, and stop if that route cannot be qualified
+- **WHEN** a direct mutation is requested in a change worktree
+- **THEN** unrelated work uses the isolated `direct/<slug>` route, work belonging to the change returns to the change's workflow, nothing is committed on the change branch outside that workflow, and the agent stops if neither route can be qualified
 
 #### Scenario: Governed behavior disguised as direct work
 - **WHEN** an edit has protected implications without informed bounded approval

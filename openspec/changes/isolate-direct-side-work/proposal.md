@@ -55,7 +55,10 @@ None.
   help text) with focused tests in `tests/branch-cleanup.test.mjs`.
 - **Kit standards:** `.openspec-kit/standards/workflow-rules.md` (route rule),
   `.openspec-kit/standards/operations-and-handoffs.md` (cleanup family list
-  and a short side-work route section).
+  and a short side-work route section),
+  `.openspec-kit/standards/harness-workspaces.md` (one placement sentence).
+  The accepted `agent-action-runtime` *Non-frame direct work* scenario stays
+  unchanged: the side lane is defined as qualified default placement.
 - **Managed entry:** `.openspec-kit/templates/agents-block.md` DIRECT working
   mode guidance, regenerated into root `AGENTS.md` and the action catalog.
 - **Accepted specs:** the two capabilities above.
@@ -138,7 +141,9 @@ worktree, commit, run `./osgk integrate` and `./osgk branch-cleanup`. Record
 in `evidence.md`: the fix is on the default branch, `change/x`'s commit list
 and tip are unchanged, and no `direct/*` branch or side worktree remains.
 Then merge the default branch into `change/x` and show it now contains the
-fix. If the policy check cannot be satisfied locally, record the exact
+fix. Also record the cleanup release transport (same-operation entries with
+creation identity and end-of-use), the operation ID and the Paseo-membership
+source. If the policy check cannot be satisfied locally, record the exact
 limitation and the steps that were proven.
 
 ### Human Acceptance 1: Owner accepts the rehearsal and route
