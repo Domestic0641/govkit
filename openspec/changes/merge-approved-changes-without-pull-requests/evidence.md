@@ -853,3 +853,46 @@ Writing reconciliation: this execution record was shortened to distinguish the
 merge, dependency-load failure, corrected test invocation and rehearsal from
 real completion. Exact identities, counts, limits and review responsibility
 are retained. Generated HTML is source-derived and was not prose-edited.
+
+## Change Review — changed-base return
+
+Automatic Preflight: bounded return from 0659b6c7 to 8fb12e3f; trustworthy
+Execute packet, unchanged plan and complete 30/30 CLI ledger. Context-integrated
+Stage 1 selected because the change imports qualified default history and
+resolves generated output, not a new delivery. Fresh runtime, root and exact
+Git/Paseo placement checks passed (the helper requires the full commit ID).
+
+Stage 1: compared imported Completion/Operations/Harness guidance with the
+existing direct-only/retained-Paseo contract. Both sets of conditions survive.
+Generated output matches its sources; imported runtime/rehearsal modules match
+T exactly. No new integration/cleanup/updater implementation or lasting
+coordination mechanism was added. The smallest faithful reconciliation is the
+merge plus source-derived generation already delivered.
+
+Compared current accepted change-completion/governed-work changes with this
+change's delta operation boundaries: newly accepted rehearsal/whitespace and
+helper-first launch requirements are outside replaced requirement blocks and
+remain present. The pinned archive rehearsal applies all eight deltas and
+strictly validates the projected specs successfully. Existing reconciliation
+accounts for unchanged removed/modified requirements; no scenario is silently
+removed by this return. No skip_specs contradiction exists.
+
+Stage 2: no new blocking finding. Completeness is 30/30; correctness and coherence
+for the changed surfaces are supported by direct comparison and refreshed
+proof. Automated Evidence 1–3 remain supported within their previously tested
+Linux conditions; Automated Evidence 4 affected runtime, extension, rehearsal,
+generation and strict-validation checks passed as recorded above. No native
+Windows, live-provider or credential/release claim is added. Confirmed outcome
+remains achieved without shifting Git bookkeeping to the owner.
+
+Human Acceptance 1: preserve the explicit prior owner acceptance. The merge
+changes no accepted integration/cleanup/updater interaction or its usability
+observation, and adds only existing main safeguards to completion. No repeat
+observation or inferred new acceptance is recorded. Delivery is stable; this
+record's successor is the new accepted A for the owner-authorized Completion
+restart. Earlier relied-upon commits remain reachable.
+
+Writing reconciliation: the review assessment was rewritten to separate reused
+proof, direct compatibility judgment, and the preserved owner decision. Exact
+acceptance scope and platform limitations were retained rather than shortened
+into an unconditional all-tests or all-platforms claim.
