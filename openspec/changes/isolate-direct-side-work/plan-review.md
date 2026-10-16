@@ -1,0 +1,128 @@
+# Plan Review
+
+## Round 1: baseline `319b49e16971a7eaf3282e881cfff3f477c3beb2`
+
+- **Entry:** automatic handoff from Change Initiate. The owner approved the
+  launch in Pi session `01a1464d-9938-75b1-9479-ba1ec4bfccc5` ("once completed
+  planning route to opus 5.5 medium reviewer"). This presiding session runs
+  `claude-bridge/claude-opus-5-5`, thinking medium.
+- **Preflight:** branch `change/isolate-direct-side-work` in its registered
+  worktree. Tip `319b49e1`, one commit over trusted base `main` / `7b83bbb5`
+  (equal to `origin/main`). Clean worktree. `isPlanningComplete: true`; all
+  four schema artifacts are present at their reported paths. Repo-local action
+  context. Strict validation passed. Generator `--check` passed.
+- **Archive rehearsal** (`--target-ref main`): `passed`, no paths or detail.
+  The synchronized-specs and prospective-integration whitespace checks both
+  returned 0, with no findings.
+- **Archive applicability:** both MODIFIED headers match their accepted
+  requirements exactly. The MODIFIED blocks keep every accepted scenario,
+  except the intended rewrite of *Direct edit from change worktree* (see F2).
+- **`skip_specs`:** not set; two schema-reported deltas carry the behavior
+  change. The classification holds.
+- **Isolated reviewer choice in design:** none. None is needed.
+- **Classification:** coverage `new`; rigor Verification; context-integrated
+  Stage 1. Factors: narrow scope (one regex family plus linked prose rules);
+  low risk, because cleanup reuses its existing guards unchanged; low
+  complexity; easy to reverse; few invalidated claims; credible alternatives
+  (new command, cherry-pick, automatic merge) were already compared. Every
+  claim can be checked directly against `branch-cleanup.mjs`, `integrate.mjs`,
+  Operations and the accepted specs. No isolated reviewer was dispatched.
+
+### Stage 1 checks
+
+- **Outcome fit:** the plan matches roadmap item 2's outcome, primary real use
+  scenario and boundary. Item 1's dependency is archived.
+- **Code claims verified:** `eligibleBranch` (`branch-cleanup.mjs:15`) rejects
+  `direct/*` today. `integrate.mjs` has no branch-family filter; only the
+  `direct-eligible` policy gate applies (`integrate.mjs:120`). Containment,
+  worktree, Paseo-membership and release guards work the same for any eligible
+  family. Decision 3 is sufficient.
+- **Other family lists:** the cleanup family list appears only in
+  `branch-cleanup.mjs` (help and regex), Operations step 3, the accepted spec
+  and the tests. The plan covers all four.
+- **Minimum sufficiency:** the rejected alternatives are complete options and
+  the rejections hold. The retained rehearsal is justified, because unit tests
+  of `eligibleBranch` cannot show that two lineages stay separate.
+- **Tests:** they extend the existing fixtures with no new apparatus, and the
+  testing-guidance decision is stated.
+
+### Findings
+
+**F1 (blocking): the placement owner still sends DIRECT work to the default branch.**
+`.openspec-kit/standards/harness-workspaces.md:15-16` (*Classify target
+placement*) says "Qualified supporting direct or standalone documentation work
+belongs on the qualified default/main branch". Its only named exception is
+roadmap work. The accepted `agent-action-runtime` scenario *Non-frame direct
+work* (spec line 251) also says "qualified default placement govern[s] the
+edit". The plan puts side work on `direct/<slug>` in a temporary worktree, but
+updates neither owner. Its impact list and its claim that other owners are
+"unchanged-compatible" omit them. After delivery, an agent following the
+placement standard would get the opposite answer from the new workflow-rules
+section. The proposal's own risk is that an agent "could still commit on the
+change branch by habit". Consequence: the delivered route contradicts the
+canonical placement owner, so the outcome is not reliably reachable.
+
+**F2 (blocking, same correction): the rewritten scenario drops the stop for change-related DIRECT edits.**
+The accepted *Direct edit from change worktree* scenario stopped every direct
+mutation in a change worktree that lacked qualified default placement. The
+delta narrows its WHEN clause to work "unrelated to the active change". Design
+Decision 1.5 still says work that belongs to the change goes back to the
+change's workflow, but that case now has no accepted scenario. This is the same
+lineage-mixing problem the proposal sets out to remove.
+
+**N1 (nonblocking, fold into the same correction): rehearsal evidence omits the cleanup release inputs.**
+`./osgk branch-cleanup` keeps every candidate unless it has a current exact
+release file and operation ID (`branch-cleanup.mjs:110-112`). Membership is
+read from Paseo when the launcher is present. Manual Check 1 and task 3.1 do
+not say to record the same-operation release transport, the operation ID or
+the membership source. Recording them lets Change Review reproduce the
+removal result.
+
+### Stage 2 dispositions
+
+| Item | Disposition | Class | Correction |
+| --- | --- | --- | --- |
+| F1 | accept, blocking now | plan correction | Add a Decision 2 consumer edit and a task: one sentence in `harness-workspaces.md` *Classify target placement* naming DIRECT side work during an active governed change as a second narrow exception. It uses the isolated `direct/<slug>` lane from the verified default tip and links to the workflow-rules section. In the governed-work ADDED requirement and in Decision 1, state that this lane is the qualified default placement for such side work, because it starts from the verified default and returns only through `./osgk integrate`. The `agent-action-runtime` scenario then stays unchanged and compatible; record that in the proposal impact and the design. Add `harness-workspaces.md` to the Documentation Plan and Impact. |
+| F2 | accept, blocking now | plan correction | Rewrite the scenario: WHEN a direct mutation is requested in a change worktree; THEN unrelated work uses the isolated `direct/<slug>` route, work that belongs to the change returns to the change's workflow, nothing is committed on the change branch outside that workflow, and the agent stops if neither route can be qualified. |
+| N1 | accept, fold in | plan correction (wording) | Task 3.1 and Manual Check 1: record the release transport (same-operation entries with creation identity and end-of-use), the operation ID and the Paseo-membership source used for cleanup. |
+
+**Minimum sufficiency after correction:** the baseline is unchanged: one
+route rule, one cleanup family, two deltas and one rehearsal. The material
+difference is one more consumer sentence in the canonical placement owner and
+tighter wording in one spec requirement and one scenario. No work is removed or
+routed elsewhere. The added complexity is retained because, without it, two
+kit standards would give opposite placement answers. A credible simpler
+option, MODIFYing the `agent-action-runtime` scenario instead of defining the
+lane as qualified default placement, would touch a third capability and is
+not preferred.
+
+**Roadmap impact:** none. The correction stays inside item 2's boundary
+("DIRECT-mode rules only as needed for this route").
+
+**Authority and route:** the correction changes protected plan meaning (a
+standard edit, spec wording and a task). No exact prior authority covers it, so
+it waits for the owner's approval. Route: Change Update → Plan Review
+Preflight (expected coverage `bounded`, Verification).
+
+### Acceptance preview (after correction)
+
+- **Automated Evidence 1:** `node --test tests/branch-cleanup.test.mjs` with
+  `direct/a` accepted, `direct` and `directx/a` rejected, and `direct/a` in the
+  removal fixture.
+- **Automated Evidence 2:** strict validation, generator `--check`, the
+  catalog and runtime tests, and `git diff --check`.
+- **Manual Check 1:** scratch rehearsal with the release inputs recorded (N1).
+- **Human Acceptance 1:** the owner reviews the rehearsal and the route after
+  Change Review. It is not inferred.
+
+### Checkpoint action
+
+- Entry: automatic. Source mutation owner: Change Initiate (`initiate:`).
+- `319b49e1` has now been substantively reviewed, so it is relied on and is
+  preserved.
+- Selected action: one terminal record successor with this file only,
+  `initiate: record isolate-direct-side-work plan review round 1`.
+- Durability: required, because the owner decision is pending across turns.
+
+**Result round 1:** not stable. Waiting for owner approval of the F1/F2/N1
+correction through Change Update.
