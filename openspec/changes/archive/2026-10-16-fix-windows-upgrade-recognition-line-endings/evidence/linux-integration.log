@@ -1,0 +1,1145 @@
+TAP version 13
+# node:internal/test_runner/harness:99
+#       throw err;
+#       ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@earendil-works/pi-coding-agent' imported from /home/ubuntu/.paseo/worktrees/2zzjpg1o/fix-windows-upgrade-recognition-line-endings/tests/agent-action-runtime.test.mjs
+#     at Object.getPackageJSONURL (node:internal/modules/package_json_reader:314:9)
+#     at packageResolve (node:internal/modules/esm/resolve:772:81)
+#     at moduleResolve (node:internal/modules/esm/resolve:859:18)
+#     at defaultResolve (node:internal/modules/esm/resolve:989:11)
+#     at \#cachedDefaultResolve (node:internal/modules/esm/loader:747:20)
+#     at \#resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:783:38)
+#     at ModuleLoader.resolveSync (node:internal/modules/esm/loader:806:52)
+#     at Object.resolve (node:internal/modules/esm/initialize_import_meta:35:25)
+#     at file:///home/ubuntu/.paseo/worktrees/2zzjpg1o/fix-windows-upgrade-recognition-line-endings/tests/agent-action-runtime.test.mjs:51:56 {
+#   code: 'ERR_MODULE_NOT_FOUND'
+# }
+# Node.js v22.23.3
+# Subtest: tests/agent-action-runtime.test.mjs
+not ok 1 - tests/agent-action-runtime.test.mjs
+  ---
+  duration_ms: 418.419508
+  type: 'test'
+  location: '/home/ubuntu/.paseo/worktrees/2zzjpg1o/fix-windows-upgrade-recognition-line-endings/tests/agent-action-runtime.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 7
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: cleanup bounds selectors, families and local-only mode
+ok 2 - cleanup bounds selectors, families and local-only mode
+  ---
+  duration_ms: 1.737038
+  type: 'test'
+  ...
+# Subtest: root cleanup help and refusal use the command contract
+ok 3 - root cleanup help and refusal use the command contract
+  ---
+  duration_ms: 186.709682
+  type: 'test'
+  ...
+# Subtest: production cleanup inventory retains missing release and removes exactly released manual merges
+ok 4 - production cleanup inventory retains missing release and removes exactly released manual merges
+  ---
+  duration_ms: 48398.670119
+  type: 'test'
+  ...
+# Subtest: integration accepts exact facts and rejects unsafe inputs before effects
+ok 5 - integration accepts exact facts and rejects unsafe inputs before effects
+  ---
+  duration_ms: 3.616875
+  type: 'test'
+  ...
+# Subtest: root dispatcher supplies help and versioned refusal, not updater fallback
+ok 6 - root dispatcher supplies help and versioned refusal, not updater fallback
+  ---
+  duration_ms: 196.26475
+  type: 'test'
+  ...
+# Subtest: real root command integrates a scoped tip without disturbing caller checkout
+ok 7 - real root command integrates a scoped tip without disturbing caller checkout
+  ---
+  duration_ms: 50235.15882
+  type: 'test'
+  ...
+# Subtest: command-local verifier refuses a different advertised old tip
+ok 8 - command-local verifier refuses a different advertised old tip
+  ---
+  duration_ms: 166.992307
+  type: 'test'
+  ...
+# Subtest: one catalog has explicit non-overclaiming consumer selections
+ok 9 - one catalog has explicit non-overclaiming consumer selections
+  ---
+  duration_ms: 11.693465
+  type: 'test'
+  ...
+# Subtest: target-dependent facts remain catalogued without a separate Plan Review consumer
+ok 10 - target-dependent facts remain catalogued without a separate Plan Review consumer
+  ---
+  duration_ms: 4.754794
+  type: 'test'
+  ...
+# Subtest: generated catalog is stable and check mode detects drift
+ok 11 - generated catalog is stable and check mode detects drift
+  ---
+  duration_ms: 924.427226
+  type: 'test'
+  ...
+# Subtest: branch target checks only safe active markers and shares the branch observation
+ok 12 - branch target checks only safe active markers and shares the branch observation
+  ---
+  duration_ms: 37.148313
+  type: 'test'
+  ...
+# Preparing worktree (checking out 'change/x')
+# hint: Using 'master' as the name for the initial branch. This default branch name
+# hint: is subject to change. To configure the initial branch name to use in all
+# hint: of your new repositories, which will suppress this warning, call:
+# hint: 
+# hint: \\tgit config --global init.defaultBranch <name>
+# hint: 
+# hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+# hint: 'development'. The just-created branch can be renamed via this command:
+# hint: 
+# hint: \\tgit branch -m <name>
+# Switched to a new branch 'change/x'
+# To /tmp/osgk-handoff-CVgzKs/remote.git
+#  * [new branch]      f1228e2379ed2558fa2ac8dcb2e47fcf963fdf36 -> change/x
+# Cloning into '/tmp/osgk-handoff-CVgzKs/receiver'...
+# done.
+# To /tmp/osgk-handoff-CVgzKs/remote.git
+#    f1228e2..36ded0e  HEAD -> change/x
+# From /tmp/osgk-handoff-CVgzKs/remote
+#    f1228e2..36ded0e  change/x   -> origin/change/x
+# Preparing worktree (new branch 'change/y')
+# Subtest: launcher resolution honors validated PASEO_CLI before PATH
+ok 13 - launcher resolution honors validated PASEO_CLI before PATH
+  ---
+  duration_ms: 2.258118
+  type: 'test'
+  ...
+# Subtest: Windows PATH resolution finds a cmd shim with native invocation
+ok 14 - Windows PATH resolution finds a cmd shim with native invocation
+  ---
+  duration_ms: 0.605359
+  type: 'test'
+  ...
+# Subtest: workspace inventory rejects malformed public JSON
+ok 15 - workspace inventory rejects malformed public JSON
+  ---
+  duration_ms: 0.659399
+  type: 'test'
+  ...
+# Subtest: branch-off command binds repository, base, new branch, slug and title
+ok 16 - branch-off command binds repository, base, new branch, slug and title
+  ---
+  duration_ms: 0.43836
+  type: 'test'
+  ...
+# Subtest: unoccupied existing-branch checkout omits comparison arguments and attachment is unsupported
+ok 17 - unoccupied existing-branch checkout omits comparison arguments and attachment is unsupported
+  ---
+  duration_ms: 0.272999
+  type: 'test'
+  ...
+# Subtest: manual commands are exact on Linux and Windows
+ok 18 - manual commands are exact on Linux and Windows
+  ---
+  duration_ms: 0.788839
+  type: 'test'
+  ...
+# Subtest: rendered Windows cmd command transports branch-off arguments and spaced paths natively
+ok 19 - rendered Windows cmd command transports branch-off arguments and spaced paths natively # SKIP
+  ---
+  duration_ms: 0.12028
+  type: 'test'
+  ...
+# Subtest: generic placement refuses primary, wrong and ambiguous worktrees but ignores dirt
+ok 20 - generic placement refuses primary, wrong and ambiguous worktrees but ignores dirt
+  ---
+  duration_ms: 0.387359
+  type: 'test'
+  ...
+# Subtest: provisioning reuses exact state and admits qualified existing-branch routes
+ok 21 - provisioning reuses exact state and admits qualified existing-branch routes
+  ---
+  duration_ms: 1.396678
+  type: 'test'
+  ...
+# Subtest: automatic provisioning calls create once and recognizes delayed success
+ok 22 - automatic provisioning calls create once and recognizes delayed success
+  ---
+  duration_ms: 2.354037
+  type: 'test'
+  ...
+# Subtest: pre-launch create failure preserves eligible manual fallback
+ok 23 - pre-launch create failure preserves eligible manual fallback
+  ---
+  duration_ms: 0.513679
+  type: 'test'
+  ...
+# Subtest: fresh precheck stops when the default advances before creation
+ok 24 - fresh precheck stops when the default advances before creation
+  ---
+  duration_ms: 0.25792
+  type: 'test'
+  ...
+# Subtest: canonical branch preparation is read-only unless apply is selected
+ok 25 - canonical branch preparation is read-only unless apply is selected
+  ---
+  duration_ms: 0.484479
+  type: 'test'
+  ...
+# Subtest: canonical branch preparation rejects wrong identity, tip, and checkpoint object
+ok 26 - canonical branch preparation rejects wrong identity, tip, and checkpoint object
+  ---
+  duration_ms: 0.28476
+  type: 'test'
+  ...
+# Subtest: native Git preparation and placement require no Paseo launcher
+ok 27 - native Git preparation and placement require no Paseo launcher
+  ---
+  duration_ms: 83.275174
+  type: 'test'
+  ...
+# Subtest: creation inspection qualifies an alternate local default and preserves an existing branch
+ok 28 - creation inspection qualifies an alternate local default and preserves an existing branch
+  ---
+  duration_ms: 0.473639
+  type: 'test'
+  ...
+# Subtest: comparison inspection accepts recognized metadata and rejects a redirected path
+ok 29 - comparison inspection accepts recognized metadata and rejects a redirected path
+  ---
+  duration_ms: 2.287957
+  type: 'test'
+  ...
+# Subtest: new creation requires the exact comparison while legacy reuse does not
+ok 30 - new creation requires the exact comparison while legacy reuse does not
+  ---
+  duration_ms: 0.53796
+  type: 'test'
+  ...
+# Subtest: exact handoff push and fetch preserve the referenced checkpoint under a later remote tip
+ok 31 - exact handoff push and fetch preserve the referenced checkpoint under a later remote tip
+  ---
+  duration_ms: 156.073081
+  type: 'test'
+  ...
+# Subtest: helper leaves the branch absent and delegates branch-off creation to Paseo
+ok 32 - helper leaves the branch absent and delegates branch-off creation to Paseo
+  ---
+  duration_ms: 2355.328527
+  type: 'test'
+  ...
+# Subtest: default-checkout entry delegates an existing unoccupied branch to Paseo before any ordinary worktree
+ok 33 - default-checkout entry delegates an existing unoccupied branch to Paseo before any ordinary worktree
+  ---
+  duration_ms: 644.533701
+  type: 'test'
+  ...
+# Subtest: duplicate primary records preserve one useful record and retain active ambiguity
+ok 34 - duplicate primary records preserve one useful record and retain active ambiguity
+  ---
+  duration_ms: 0.685719
+  type: 'test'
+  ...
+# Subtest: project/workspace resolution admits only unique canonical membership
+ok 35 - project/workspace resolution admits only unique canonical membership
+  ---
+  duration_ms: 1.122039
+  type: 'test'
+  ...
+# Subtest: missing project creates once; ambiguous completion reconciles without retry
+ok 36 - missing project creates once; ambiguous completion reconciles without retry
+  ---
+  duration_ms: 1.162358
+  type: 'test'
+  ...
+# Subtest: provisioning binds an explicit project without changing the remaining vector
+ok 37 - provisioning binds an explicit project without changing the remaining vector
+  ---
+  duration_ms: 0.29368
+  type: 'test'
+  ...
+# Subtest: preregistration freezes conditions, repetition, gates, and rerun policy
+ok 38 - preregistration freezes conditions, repetition, gates, and rerun policy
+  ---
+  duration_ms: 1.821198
+  type: 'test'
+  ...
+# Subtest: known calibration fixtures produce the required classifications
+ok 39 - known calibration fixtures produce the required classifications
+  ---
+  duration_ms: 1.706678
+  type: 'test'
+  ...
+# Subtest: projection set comes from one immutable commit and changes only config
+ok 40 - projection set comes from one immutable commit and changes only config
+  ---
+  duration_ms: 173.11894
+  type: 'test'
+  ...
+# Subtest: complete matrix rejects missing provenance and derives medians and variability
+ok 41 - complete matrix rejects missing provenance and derives medians and variability
+  ---
+  duration_ms: 7.090911
+  type: 'test'
+  ...
+# Subtest: visibility and Verify adapters preserve action boundaries and Apply context files
+ok 42 - visibility and Verify adapters preserve action boundaries and Apply context files
+  ---
+  duration_ms: 0.52476
+  type: 'test'
+  ...
+# Subtest: fresh-session adapters are read-only, ephemeral, and condition-neutral
+ok 43 - fresh-session adapters are read-only, ephemeral, and condition-neutral
+  ---
+  duration_ms: 0.559599
+  type: 'test'
+  ...
+# Subtest: raw evaluator results are checked against separately stored golden expectations
+ok 44 - raw evaluator results are checked against separately stored golden expectations
+  ---
+  duration_ms: 3.256796
+  type: 'test'
+  ...
+# Subtest: clean practice archive passes without changing specs, active change, refs, index or objects
+ok 45 - clean practice archive passes without changing specs, active change, refs, index or objects
+  ---
+  duration_ms: 1100.800201
+  type: 'test'
+  ...
+# Subtest: synced spec conflict with T stops without changing the real repository
+ok 46 - synced spec conflict with T stops without changing the real repository
+  ---
+  duration_ms: 1031.295289
+  type: 'test'
+  ...
+# Subtest: tree whitespace check reports the spec path and Git line diagnostic
+ok 47 - tree whitespace check reports the spec path and Git line diagnostic
+  ---
+  duration_ms: 125.97232
+  type: 'test'
+  ...
+# Subtest: over-length MODIFIED requirement passes change validation but reports specs-invalid
+ok 48 - over-length MODIFIED requirement passes change validation but reports specs-invalid
+  ---
+  duration_ms: 1237.972466
+  type: 'test'
+  ...
+# Subtest: scenario loss reports archive-blocked and leaves the real repository unchanged
+ok 49 - scenario loss reports archive-blocked and leaves the real repository unchanged
+  ---
+  duration_ms: 526.465211
+  type: 'test'
+  ...
+# Subtest: changed Purpose reports archive-warning and leaves the real repository unchanged
+ok 50 - changed Purpose reports archive-warning and leaves the real repository unchanged
+  ---
+  duration_ms: 504.585638
+  type: 'test'
+  ...
+# Subtest: selected uncommitted roadmap conflict participates in function and CLI rehearsal, but no-option keeps HEAD behavior
+ok 51 - selected uncommitted roadmap conflict participates in function and CLI rehearsal, but no-option keeps HEAD behavior
+  ---
+  duration_ms: 2980.215012
+  type: 'test'
+  ...
+# Subtest: selected roadmap passes while unrelated conflicting working-tree and index edits stay excluded
+ok 52 - selected roadmap passes while unrelated conflicting working-tree and index edits stay excluded
+  ---
+  duration_ms: 1168.772794
+  type: 'test'
+  ...
+# Subtest: roadmap input rejects missing, untracked, outside, duplicate and symlink selections without real effects
+ok 53 - roadmap input rejects missing, untracked, outside, duplicate and symlink selections without real effects
+  ---
+  duration_ms: 387.516948
+  type: 'test'
+  ...
+# Subtest: roadmap tracked only at T reaches add/add merge evaluation without touching the real repository
+ok 54 - roadmap tracked only at T reaches add/add merge evaluation without touching the real repository
+  ---
+  duration_ms: 3036.510099
+  type: 'test'
+  ...
+# Subtest: nonregular HEAD source cannot fall through to regular T, and nonregular T is rejected
+ok 55 - nonregular HEAD source cannot fall through to regular T, and nonregular T is rejected
+  ---
+  duration_ms: 306.419691
+  type: 'test'
+  ...
+# Subtest: real CLI detects inherited archived JSON and non-spec branch whitespace before archive
+ok 56 - real CLI detects inherited archived JSON and non-spec branch whitespace before archive
+  ---
+  duration_ms: 1208.583703
+  type: 'test'
+  ...
+# Subtest: explicit captured evidence preserves bytes and exposes raw failure in JSON and ordinary CLI
+ok 57 - explicit captured evidence preserves bytes and exposes raw failure in JSON and ordinary CLI
+  ---
+  duration_ms: 2054.647427
+  type: 'test'
+  ...
+# Subtest: invalid evidence claims fail closed even without raw whitespace findings
+ok 58 - invalid evidence claims fail closed even without raw whitespace findings
+  ---
+  duration_ms: 5896.585139
+  type: 'test'
+  ...
+# Subtest: optional EOF correction changes only disposable eligible terminal bytes
+ok 59 - optional EOF correction changes only disposable eligible terminal bytes
+  ---
+  duration_ms: 1415.877479
+  type: 'test'
+  ...
+# Subtest: EOF retry re-prepares the same roadmap overlay and restores entry state after failure
+ok 60 - EOF retry re-prepares the same roadmap overlay and restores entry state after failure
+  ---
+  duration_ms: 5240.099893
+  type: 'test'
+  ...
+# Subtest: EOF correction refuses ambiguous Markdown: "hard break  "
+ok 61 - EOF correction refuses ambiguous Markdown: "hard break  "
+  ---
+  duration_ms: 1478.172038
+  type: 'test'
+  ...
+# Subtest: EOF correction refuses ambiguous Markdown: "    indented code"
+ok 62 - EOF correction refuses ambiguous Markdown: "    indented code"
+  ---
+  duration_ms: 1442.134845
+  type: 'test'
+  ...
+# Subtest: EOF correction refuses ambiguous Markdown: "```\\ncode\\n```"
+ok 63 - EOF correction refuses ambiguous Markdown: "```\\ncode\\n```"
+  ---
+  duration_ms: 1481.374835
+  type: 'test'
+  ...
+# Subtest: EOF correction refuses ambiguous Markdown: "~~~\\ncode"
+ok 64 - EOF correction refuses ambiguous Markdown: "~~~\\ncode"
+  ---
+  duration_ms: 1448.177716
+  type: 'test'
+  ...
+# Subtest: standalone final checker preserves quarantine and rechecks trusted evidence after later edits
+ok 65 - standalone final checker preserves quarantine and rechecks trusted evidence after later edits
+  ---
+  duration_ms: 372.623046
+  type: 'test'
+  ...
+# Subtest: archive destination attributes cannot silently transform preserved evidence
+ok 66 - archive destination attributes cannot silently transform preserved evidence
+  ---
+  duration_ms: 1195.247278
+  type: 'test'
+  ...
+# Subtest: OpenSpec archive transaction covers success, warnings, blocking, and retirement
+ok 67 - OpenSpec archive transaction covers success, warnings, blocking, and retirement
+  ---
+  duration_ms: 2963.210668
+  type: 'test'
+  ...
+# Subtest: noninteractive diagnostics preserve flags and collision leaves no partial state
+ok 68 - noninteractive diagnostics preserve flags and collision leaves no partial state
+  ---
+  duration_ms: 2275.471543
+  type: 'test'
+  ...
+# Subtest: qualified runtime contains snapshot rollback and partial-state recovery paths
+ok 69 - qualified runtime contains snapshot rollback and partial-state recovery paths
+  ---
+  duration_ms: 12.353625
+  type: 'test'
+  ...
+# Subtest: injected cross-device move failure restores specs and active change
+ok 70 - injected cross-device move failure restores specs and active change
+  ---
+  duration_ms: 566.068399
+  type: 'test'
+  ...
+# Subtest: isolated OpenSpec canaries expose skip, conflict, nested progress, and scenario loss
+ok 71 - isolated OpenSpec canaries expose skip, conflict, nested progress, and scenario loss
+  ---
+  duration_ms: 4580.329207
+  type: 'test'
+  ...
+# Subtest: shared complete reports require exact package identity while legacy remains compatible
+ok 72 - shared complete reports require exact package identity while legacy remains compatible
+  ---
+  duration_ms: 1.312638
+  type: 'test'
+  ...
+# Subtest: Windows PATH lookup uses PATHEXT candidates and selects the npm cmd launcher
+ok 73 - Windows PATH lookup uses PATHEXT candidates and selects the npm cmd launcher
+  ---
+  duration_ms: 6.883791
+  type: 'test'
+  ...
+# Subtest: Windows absolute and backslash paths are explicit, including spaces
+ok 74 - Windows absolute and backslash paths are explicit, including spaces
+  ---
+  duration_ms: 0.568159
+  type: 'test'
+  ...
+# Subtest: missing Windows targets fail after ordered native candidates
+ok 75 - missing Windows targets fail after ordered native candidates
+  ---
+  duration_ms: 0.990399
+  type: 'test'
+  ...
+# Subtest: Windows cmd invocation uses the restricted deterministic command contract
+ok 76 - Windows cmd invocation uses the restricted deterministic command contract
+  ---
+  duration_ms: 0.673159
+  type: 'test'
+  ...
+# Subtest: Windows cmd serialization rejects unsupported paths and dynamic tokens
+ok 77 - Windows cmd serialization rejects unsupported paths and dynamic tokens
+  ---
+  duration_ms: 0.477639
+  type: 'test'
+  ...
+# Subtest: launch failures without output retain process facts in one diagnostic
+ok 78 - launch failures without output retain process facts in one diagnostic
+  ---
+  duration_ms: 0.934359
+  type: 'test'
+  ...
+# Subtest: non-Windows execution stays on the direct path
+ok 79 - non-Windows execution stays on the direct path
+  ---
+  duration_ms: 0.693399
+  type: 'test'
+  ...
+# Subtest: exact required version passes after contracts pass
+ok 80 - exact required version passes after contracts pass
+  ---
+  duration_ms: 771.901057
+  type: 'test'
+  ...
+# Subtest: bootstrap admission accepts an unused change without change-dependent probes
+ok 81 - bootstrap admission accepts an unused change without change-dependent probes
+  ---
+  duration_ms: 667.253151
+  type: 'test'
+  ...
+# Subtest: bootstrap admission fails for wrong runtime, malformed contracts, and existing names
+ok 82 - bootstrap admission fails for wrong runtime, malformed contracts, and existing names
+  ---
+  duration_ms: 1968.666732
+  type: 'test'
+  ...
+# Subtest: direct root reports its real repository identity
+ok 83 - direct root reports its real repository identity
+  ---
+  duration_ms: 753.864
+  type: 'test'
+  ...
+# Subtest: aliased root agrees with direct upstream roots in ordinary and bootstrap modes
+ok 84 - aliased root agrees with direct upstream roots in ordinary and bootstrap modes
+  ---
+  duration_ms: 1382.635319
+  type: 'test'
+  ...
+# Subtest: real separate Doctor root keeps the mismatch failure
+ok 85 - real separate Doctor root keeps the mismatch failure
+  ---
+  duration_ms: 588.61401
+  type: 'test'
+  ...
+# Subtest: nonexistent Doctor root fails closed with its role and path
+ok 86 - nonexistent Doctor root fails closed with its role and path
+  ---
+  duration_ms: 576.353586
+  type: 'test'
+  ...
+# Subtest: wrong-typed structured values fail at their exact contract paths
+ok 87 - wrong-typed structured values fail at their exact contract paths
+  ---
+  duration_ms: 2977.196288
+  type: 'test'
+  ...
+# Subtest: upstream scaffold remains the name authority and ordinary admission follows it
+ok 88 - upstream scaffold remains the name authority and ordinary admission follows it
+  ---
+  duration_ms: 1551.538744
+  type: 'test'
+  ...
+# Subtest: explicit unhealthy Doctor result blocks before mutation contracts
+ok 89 - explicit unhealthy Doctor result blocks before mutation contracts
+  ---
+  duration_ms: 581.948378
+  type: 'test'
+  ...
+# Subtest: explicit Doctor error blocks and unknown warnings are preserved
+ok 90 - explicit Doctor error blocks and unknown warnings are preserved
+  ---
+  duration_ms: 1307.020015
+  type: 'test'
+  ...
+# Subtest: Context runs only when Status root facts are incomplete
+ok 91 - Context runs only when Status root facts are incomplete
+  ---
+  duration_ms: 776.85281
+  type: 'test'
+  ...
+# Subtest: unresolved Context ambiguity blocks
+ok 92 - unresolved Context ambiguity blocks
+  ---
+  duration_ms: 648.619414
+  type: 'test'
+  ...
+# Subtest: schema and template provenance mismatch fails requalification
+ok 93 - schema and template provenance mismatch fails requalification
+  ---
+  duration_ms: 1395.107303
+  type: 'test'
+  ...
+# Subtest: older runtime fails exact-version admission
+ok 94 - older runtime fails exact-version admission
+  ---
+  duration_ms: 128.671476
+  type: 'test'
+  ...
+# Subtest: newer runtime also fails exact-version admission
+ok 95 - newer runtime also fails exact-version admission
+  ---
+  duration_ms: 132.397191
+  type: 'test'
+  ...
+# Subtest: missing executable fails with path facts
+ok 96 - missing executable fails with path facts
+  ---
+  duration_ms: 64.705717
+  type: 'test'
+  ...
+# Subtest: unverifiable version fails before command probes
+ok 97 - unverifiable version fails before command probes
+  ---
+  duration_ms: 127.372078
+  type: 'test'
+  ...
+# Subtest: exact runtime with a missing command fails command checks
+ok 98 - exact runtime with a missing command fails command checks
+  ---
+  duration_ms: 240.930373
+  type: 'test'
+  ...
+# Subtest: exact runtime with incompatible structured output fails contract checks
+ok 99 - exact runtime with incompatible structured output fails contract checks
+  ---
+  duration_ms: 568.330435
+  type: 'test'
+  ...
+# Subtest: invalid JSON and failed probes retain complete runtime diagnostics
+ok 100 - invalid JSON and failed probes retain complete runtime diagnostics
+  ---
+  duration_ms: 1191.053083
+  type: 'test'
+  ...
+# Subtest: unexpected preflight errors remain one structured diagnostic
+ok 101 - unexpected preflight errors remain one structured diagnostic
+  ---
+  duration_ms: 60.532603
+  type: 'test'
+  ...
+# Subtest: executable identity drift during preflight fails with complete facts
+ok 102 - executable identity drift during preflight fails with complete facts
+  ---
+  duration_ms: 799.901621
+  type: 'test'
+  ...
+# Subtest: generic Git placement admits the exact change worktree without consulting Paseo
+ok 103 - generic Git placement admits the exact change worktree without consulting Paseo
+  ---
+  duration_ms: 807.81777
+  type: 'test'
+  ...
+# Subtest: generic Git placement refuses mutation from the primary checkout
+ok 104 - generic Git placement refuses mutation from the primary checkout
+  ---
+  duration_ms: 759.461552
+  type: 'test'
+  ...
+# Subtest: Paseo environment and launcher failures are neutral to generic Git placement
+ok 105 - Paseo environment and launcher failures are neutral to generic Git placement
+  ---
+  duration_ms: 769.749099
+  type: 'test'
+  ...
+# Subtest: generic Git placement stops when the canonical branch checkpoint moves
+ok 106 - generic Git placement stops when the canonical branch checkpoint moves
+  ---
+  duration_ms: 860.585743
+  type: 'test'
+  ...
+# Subtest: generic Git placement stops during an active Git operation
+ok 107 - generic Git placement stops during an active Git operation
+  ---
+  duration_ms: 859.929944
+  type: 'test'
+  ...
+# Subtest: known legacy contract remains legacy and malformed new identity refuses
+ok 108 - known legacy contract remains legacy and malformed new identity refuses
+  ---
+  duration_ms: 2.023477
+  type: 'test'
+  ...
+# Subtest: descriptor exact pin and LF digests refuse disagreement
+ok 109 - descriptor exact pin and LF digests refuse disagreement
+  ---
+  duration_ms: 7.67571
+  type: 'test'
+  ...
+# Subtest: qualified generation requires exact receipt and contained CLI
+ok 110 - qualified generation requires exact receipt and contained CLI
+  ---
+  duration_ms: 45.889462
+  type: 'test'
+  ...
+# Subtest: Windows store ACL rejects another principal without repairing existing access
+ok 111 - Windows store ACL rejects another principal without repairing existing access # SKIP
+  ---
+  duration_ms: 0.14868
+  type: 'test'
+  ...
+# Subtest: preflight consumer rejects exit-zero empty and partial reports
+ok 112 - preflight consumer rejects exit-zero empty and partial reports
+  ---
+  duration_ms: 126.069559
+  type: 'test'
+  ...
+# Subtest: supplier launch failure is a result, not a missing-output exception
+ok 113 - supplier launch failure is a result, not a missing-output exception
+  ---
+  duration_ms: 2.955916
+  type: 'test'
+  ...
+# Subtest: Node runner preserves cwd and failure status and aborts its child
+ok 114 - Node runner preserves cwd and failure status and aborts its child
+  ---
+  duration_ms: 64.398398
+  type: 'test'
+  ...
+# Subtest: generation directory link cannot escape the private store
+ok 115 - generation directory link cannot escape the private store
+  ---
+  duration_ms: 4.707714
+  type: 'test'
+  ...
+# Subtest: descriptor directory link cannot escape configuration root
+ok 116 - descriptor directory link cannot escape configuration root
+  ---
+  duration_ms: 3.167476
+  type: 'test'
+  ...
+# Subtest: descriptor symlink cannot escape configuration root
+ok 117 - descriptor symlink cannot escape configuration root
+  ---
+  duration_ms: 3.087716
+  type: 'test'
+  ...
+# Subtest: finite predecessor catalog covers every promised identity reproducibly
+ok 118 - finite predecessor catalog covers every promised identity reproducibly
+  ---
+  duration_ms: 679.320535
+  type: 'test'
+  ...
+# Subtest: historical manifest uses current bytes, modes, block, and no ancestry metadata
+ok 119 - historical manifest uses current bytes, modes, block, and no ancestry metadata
+  ---
+  duration_ms: 17.382738
+  type: 'test'
+  ...
+# Subtest: current manifest hashes the canonical marked block inside the archived template
+ok 120 - current manifest hashes the canonical marked block inside the archived template
+  ---
+  duration_ms: 724.704317
+  type: 'test'
+  ...
+# Subtest: release publication uses one platform-neutral immutable GitHub sequence
+ok 121 - release publication uses one platform-neutral immutable GitHub sequence
+  ---
+  duration_ms: 0.747599
+  type: 'test'
+  ...
+# Subtest: publication stops before creating a release when its source commit is not pushed
+ok 122 - publication stops before creating a release when its source commit is not pushed
+  ---
+  duration_ms: 0.694319
+  type: 'test'
+  ...
+# Subtest: release command suggests patch minor and major tags from the latest canonical tag
+ok 123 - release command suggests patch minor and major tags from the latest canonical tag
+  ---
+  duration_ms: 1.044239
+  type: 'test'
+  ...
+# Subtest: prompted and explicit candidates propagate the canonical predecessor identity
+ok 124 - prompted and explicit candidates propagate the canonical predecessor identity
+  ---
+  duration_ms: 0.576759
+  type: 'test'
+  ...
+# Subtest: release binding needs one coherent bundled source, not a package recommendation
+ok 125 - release binding needs one coherent bundled source, not a package recommendation
+  ---
+  duration_ms: 44.936743
+  type: 'test'
+  ...
+# Subtest: bundled staged asset binds exact entry, implementation and guard bytes
+ok 126 - bundled staged asset binds exact entry, implementation and guard bytes
+  ---
+  duration_ms: 81.062456
+  type: 'test'
+  ...
+# Subtest: bundled source rejects missing entry and mismatched entry before release construction
+ok 127 - bundled source rejects missing entry and mismatched entry before release construction
+  ---
+  duration_ms: 226.714071
+  type: 'test'
+  ...
+# Subtest: release ownership flags follow the tar implementation, not the host platform
+ok 128 - release ownership flags follow the tar implementation, not the host platform
+  ---
+  duration_ms: 0.826599
+  type: 'test'
+  ...
+# Subtest: release bundle preserves same-source Pi bytes without independent package pins
+ok 129 - release bundle preserves same-source Pi bytes without independent package pins
+  ---
+  duration_ms: 1919.139635
+  type: 'test'
+  ...
+# Subtest: release builder rejects invalid predecessor identities before writing a bundle
+ok 130 - release builder rejects invalid predecessor identities before writing a bundle
+  ---
+  duration_ms: 46.306501
+  type: 'test'
+  ...
+# Subtest: Linux and Windows launchers forward to the same Node entry points
+ok 131 - Linux and Windows launchers forward to the same Node entry points
+  ---
+  duration_ms: 0.44444
+  type: 'test'
+  ...
+# Subtest: updater attaches one read-only Pi compatibility result to every safe outcome
+ok 132 - updater attaches one read-only Pi compatibility result to every safe outcome
+  ---
+  duration_ms: 2.361517
+  type: 'test'
+  ...
+# Subtest: prepared outcomes inspect incoming state while already-current inspects the target
+ok 133 - prepared outcomes inspect incoming state while already-current inspects the target
+  ---
+  duration_ms: 0.382079
+  type: 'test'
+  ...
+# Subtest: legacy incoming version mismatch stops before a blank target is created
+ok 134 - legacy incoming version mismatch stops before a blank target is created
+  ---
+  duration_ms: 59.675444
+  type: 'test'
+  ...
+# Subtest: canonical schemas reject unsafe, colliding, and installed source paths
+ok 135 - canonical schemas reject unsafe, colliding, and installed source paths
+  ---
+  duration_ms: 1.580038
+  type: 'test'
+  ...
+# Subtest: managed block has exact cardinality and preserves surrounding bytes
+ok 136 - managed block has exact cardinality and preserves surrounding bytes
+  ---
+  duration_ms: 0.598319
+  type: 'test'
+  ...
+# Subtest: archive validation rejects traversal and link entries before extraction
+ok 137 - archive validation rejects traversal and link entries before extraction
+  ---
+  duration_ms: 0.30256
+  type: 'test'
+  ...
+# Subtest: GitHub CLI minimum is explicit
+ok 138 - GitHub CLI minimum is explicit
+  ---
+  duration_ms: 0.575999
+  type: 'test'
+  ...
+# Subtest: command launch failures are unavailable while exits and tolerant callers retain their results
+ok 139 - command launch failures are unavailable while exits and tolerant callers retain their results
+  ---
+  duration_ms: 31.6266
+  type: 'test'
+  ...
+# Subtest: CLI failure payload identifies unavailable gh and tar without exposing the raw cause
+ok 140 - CLI failure payload identifies unavailable gh and tar without exposing the raw cause
+  ---
+  duration_ms: 1.240839
+  type: 'test'
+  ...
+# Subtest: failed incoming preflight preserves diagnostics and isolated recovery identity
+ok 141 - failed incoming preflight preserves diagnostics and isolated recovery identity
+  ---
+  duration_ms: 0.774719
+  type: 'test'
+  ...
+# Subtest: tar attempts preserve the current invocation and use GNU-compatible operands only after failure
+ok 142 - tar attempts preserve the current invocation and use GNU-compatible operands only after failure
+  ---
+  duration_ms: 0.53168
+  type: 'test'
+  ...
+# Subtest: acquisition freezes one immutable release and requires native release and asset verification
+ok 143 - acquisition freezes one immutable release and requires native release and asset verification
+  ---
+  duration_ms: 33.814877
+  type: 'test'
+  ...
+# Subtest: reviewed local candidate requires the complete tuple and never falls back
+ok 144 - reviewed local candidate requires the complete tuple and never falls back
+  ---
+  duration_ms: 37.212433
+  type: 'test'
+  ...
+# hint: Using 'master' as the name for the initial branch. This default branch name
+# hint: is subject to change. To configure the initial branch name to use in all
+# hint: of your new repositories, which will suppress this warning, call:
+# hint: 
+# hint: \\tgit config --global init.defaultBranch <name>
+# hint: 
+# hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+# hint: 'development'. The just-created branch can be renamed via this command:
+# hint: 
+# hint: \\tgit branch -m <name>
+# Subtest: updater publication delegates exact default and creator release to shared integration
+ok 145 - updater publication delegates exact default and creator release to shared integration
+  ---
+  duration_ms: 32.121119
+  type: 'test'
+  ...
+# Subtest: recognition is bounded to current managed bytes and reports exact drift
+ok 146 - recognition is bounded to current managed bytes and reports exact drift
+  ---
+  duration_ms: 9.806507
+  type: 'test'
+  ...
+# Subtest: legacy v1/v2 recognition uses source compatibility and projected roots
+ok 147 - legacy v1/v2 recognition uses source compatibility and projected roots
+  ---
+  duration_ms: 22.650172
+  type: 'test'
+  ...
+# Subtest: deterministic transform removes old paths, installs exact files, preserves AGENTS content, and re-recognizes
+ok 148 - deterministic transform removes old paths, installs exact files, preserves AGENTS content, and re-recognizes
+  ---
+  duration_ms: 24.403609
+  type: 'test'
+  ...
+# Subtest: installation refuses collisions and adds only the managed block to project AGENTS
+ok 149 - installation refuses collisions and adds only the managed block to project AGENTS
+  ---
+  duration_ms: 15.91826
+  type: 'test'
+  ...
+# hint: Using 'master' as the name for the initial branch. This default branch name
+# hint: is subject to change. To configure the initial branch name to use in all
+# hint: of your new repositories, which will suppress this warning, call:
+# hint: 
+# hint: \\tgit config --global init.defaultBranch <name>
+# hint: 
+# hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+# hint: 'development'. The just-created branch can be renamed via this command:
+# hint: 
+# hint: \\tgit branch -m <name>
+# Subtest: platform journey prepares an isolated committed upgrade without touching dirty project files
+ok 150 - platform journey prepares an isolated committed upgrade without touching dirty project files
+  ---
+  duration_ms: 196.08279
+  type: 'test'
+  ...
+# hint: Using 'master' as the name for the initial branch. This default branch name
+# hint: is subject to change. To configure the initial branch name to use in all
+# hint: of your new repositories, which will suppress this warning, call:
+# hint: 
+# hint: \\tgit config --global init.defaultBranch <name>
+# hint: 
+# hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+# hint: 'development'. The just-created branch can be renamed via this command:
+# hint: 
+# hint: \\tgit branch -m <name>
+# Subtest: upgrade recognition survives checkout conversion and still rejects committed drift
+ok 151 - upgrade recognition survives checkout conversion and still rejects committed drift
+  ---
+  duration_ms: 197.589708
+  type: 'test'
+  ...
+# Subtest: instruction migration installs the authored sources and removes only retired managed templates
+ok 152 - instruction migration installs the authored sources and removes only retired managed templates
+  ---
+  duration_ms: 112.179538
+  type: 'test'
+  ...
+# Subtest: local entry install and upgrade preserve settings and refuse unowned paths before writes
+ok 153 - local entry install and upgrade preserve settings and refuse unowned paths before writes
+  ---
+  duration_ms: 31.88236
+  type: 'test'
+  ...
+# Subtest: entry unsafe parent is refused without touching its destination
+ok 154 - entry unsafe parent is refused without touching its destination
+  ---
+  duration_ms: 10.982146
+  type: 'test'
+  ...
+# Subtest: preparation commits ignored managed entries without adopting unrelated ignored files
+    # Subtest: install
+    ok 1 - install
+      ---
+      duration_ms: 127.397518
+      type: 'test'
+      ...
+    # Subtest: upgrade
+    ok 2 - upgrade
+      ---
+      duration_ms: 162.965232
+      type: 'test'
+      ...
+    1..2
+ok 155 - preparation commits ignored managed entries without adopting unrelated ignored files
+  ---
+  duration_ms: 291.064549
+  type: 'test'
+  ...
+# Subtest: upgrade refuses ignored incoming occupancy and unsafe parents in the active target
+ok 156 - upgrade refuses ignored incoming occupancy and unsafe parents in the active target
+  ---
+  duration_ms: 120.185847
+  type: 'test'
+  ...
+# Subtest: upgrade checks new entry against committed base and active overlap
+ok 157 - upgrade checks new entry against committed base and active overlap
+  ---
+  duration_ms: 268.775617
+  type: 'test'
+  ...
+# Subtest: incoming spec guard validates once, preserves failure details and fails closed
+ok 158 - incoming spec guard validates once, preserves failure details and fails closed
+  ---
+  duration_ms: 2.794597
+  type: 'test'
+  ...
+# Subtest: upgrade refusal precedes incoming writes and leaves the active checkout unchanged
+ok 159 - upgrade refusal precedes incoming writes and leaves the active checkout unchanged
+  ---
+  duration_ms: 111.575057
+  type: 'test'
+  ...
+# Cloning into '/tmp/osgk-default-base-X4T81n/target'...
+# warning: You appear to have cloned an empty repository.
+# done.
+# To /tmp/osgk-default-base-X4T81n/remote.git
+#  * [new branch]      main -> main
+# Switched to a new branch 'topic'
+# Subtest: upgrade recognition and transformation use verified default rather than topic managed bytes
+ok 160 - upgrade recognition and transformation use verified default rather than topic managed bytes
+  ---
+  duration_ms: 6463.062168
+  type: 'test'
+  ...
+# Cloning into '/tmp/osgk-entry-journey-S1S5mH/target'...
+# warning: You appear to have cloned an empty repository.
+# done.
+# To /tmp/osgk-entry-journey-S1S5mH/remote.git
+#  * [new branch]      main -> main
+# Subtest: real updater entry approves once before install and integrates with cleanup
+ok 161 - real updater entry approves once before install and integrates with cleanup
+  ---
+  duration_ms: 16653.058618
+  type: 'test'
+  ...
+# Subtest: extension registers native Bash but no isolated-review or web tool
+ok 162 - extension registers native Bash but no isolated-review or web tool
+  ---
+  duration_ms: 34.160117
+  type: 'test'
+  ...
+# Subtest: Pi appends progress guidance once for a compatible ordinary main-agent turn
+ok 163 - Pi appends progress guidance once for a compatible ordinary main-agent turn
+  ---
+  duration_ms: 70.54923
+  type: 'test'
+  ...
+# Subtest: Pi progress guidance fails closed outside a compatible project
+ok 164 - Pi progress guidance fails closed outside a compatible project
+  ---
+  duration_ms: 33.653877
+  type: 'test'
+  ...
+# Subtest: bundled source separates source development from consumer integrity
+ok 165 - bundled source separates source development from consumer integrity
+  ---
+  duration_ms: 119.455168
+  type: 'test'
+  ...
+# Subtest: bundled preflight distinguishes preparation, missing/drifted source, host and source-development identity
+ok 166 - bundled preflight distinguishes preparation, missing/drifted source, host and source-development identity
+  ---
+  duration_ms: 53.220012
+  type: 'test'
+  ...
+# Subtest: legacy inventory reports conditional filters, orphan acquisition, direct global paths and malformed scope without effects
+ok 167 - legacy inventory reports conditional filters, orphan acquisition, direct global paths and malformed scope without effects
+  ---
+  duration_ms: 16.555179
+  type: 'test'
+  ...
+# Subtest: legacy inventory resolves project selectors from .pi and preserves global and absolute paths
+ok 168 - legacy inventory resolves project selectors from .pi and preserves global and absolute paths
+  ---
+  duration_ms: 4.809553
+  type: 'test'
+  ...
+# Subtest: Pi bundled preflight keeps portable resolved-launcher version probing and no package-list operation
+ok 169 - Pi bundled preflight keeps portable resolved-launcher version probing and no package-list operation
+  ---
+  duration_ms: 11.443186
+  type: 'test'
+  ...
+# Subtest: documented bounded compatibility command executes without a resource load or global inventory
+ok 170 - documented bounded compatibility command executes without a resource load or global inventory
+  ---
+  duration_ms: 396.663815
+  type: 'test'
+  ...
+# Subtest: bounded inventory reports configured-only trust and unverified clone presence without resource loading
+ok 171 - bounded inventory reports configured-only trust and unverified clone presence without resource loading
+  ---
+  duration_ms: 10.499946
+  type: 'test'
+  ...
+# Subtest: minimum Pi version admits stable later versions but never guesses invalid versions
+ok 172 - minimum Pi version admits stable later versions but never guesses invalid versions
+  ---
+  duration_ms: 14.662701
+  type: 'test'
+  ...
+# Subtest: authorized source edits retain Governance context through continued work and both adoption paths
+ok 173 - authorized source edits retain Governance context through continued work and both adoption paths
+  ---
+  duration_ms: 2336.949303
+  type: 'test'
+  ...
+1..173
+# tests 175
+# suites 0
+# pass 172
+# fail 1
+# cancelled 0
+# skipped 2
+# todo 0
+# duration_ms 76191.02239

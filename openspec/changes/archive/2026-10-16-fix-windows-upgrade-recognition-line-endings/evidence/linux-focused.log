@@ -1,0 +1,370 @@
+TAP version 13
+# Subtest: cleanup bounds selectors, families and local-only mode
+ok 1 - cleanup bounds selectors, families and local-only mode
+  ---
+  duration_ms: 1.812958
+  type: 'test'
+  ...
+# Subtest: root cleanup help and refusal use the command contract
+ok 2 - root cleanup help and refusal use the command contract
+  ---
+  duration_ms: 184.638365
+  type: 'test'
+  ...
+# Subtest: production cleanup inventory retains missing release and removes exactly released manual merges
+ok 3 - production cleanup inventory retains missing release and removes exactly released manual merges
+  ---
+  duration_ms: 50022.619466
+  type: 'test'
+  ...
+# Subtest: integration accepts exact facts and rejects unsafe inputs before effects
+ok 4 - integration accepts exact facts and rejects unsafe inputs before effects
+  ---
+  duration_ms: 5.698312
+  type: 'test'
+  ...
+# Subtest: root dispatcher supplies help and versioned refusal, not updater fallback
+ok 5 - root dispatcher supplies help and versioned refusal, not updater fallback
+  ---
+  duration_ms: 168.928024
+  type: 'test'
+  ...
+# Subtest: real root command integrates a scoped tip without disturbing caller checkout
+ok 6 - real root command integrates a scoped tip without disturbing caller checkout
+  ---
+  duration_ms: 51577.785597
+  type: 'test'
+  ...
+# Subtest: command-local verifier refuses a different advertised old tip
+ok 7 - command-local verifier refuses a different advertised old tip
+  ---
+  duration_ms: 132.092351
+  type: 'test'
+  ...
+# Subtest: finite predecessor catalog covers every promised identity reproducibly
+ok 8 - finite predecessor catalog covers every promised identity reproducibly
+  ---
+  duration_ms: 664.774431
+  type: 'test'
+  ...
+# Subtest: historical manifest uses current bytes, modes, block, and no ancestry metadata
+ok 9 - historical manifest uses current bytes, modes, block, and no ancestry metadata
+  ---
+  duration_ms: 16.953498
+  type: 'test'
+  ...
+# Subtest: current manifest hashes the canonical marked block inside the archived template
+ok 10 - current manifest hashes the canonical marked block inside the archived template
+  ---
+  duration_ms: 741.679333
+  type: 'test'
+  ...
+# Subtest: release publication uses one platform-neutral immutable GitHub sequence
+ok 11 - release publication uses one platform-neutral immutable GitHub sequence
+  ---
+  duration_ms: 0.782959
+  type: 'test'
+  ...
+# Subtest: publication stops before creating a release when its source commit is not pushed
+ok 12 - publication stops before creating a release when its source commit is not pushed
+  ---
+  duration_ms: 1.961598
+  type: 'test'
+  ...
+# Subtest: release command suggests patch minor and major tags from the latest canonical tag
+ok 13 - release command suggests patch minor and major tags from the latest canonical tag
+  ---
+  duration_ms: 2.664117
+  type: 'test'
+  ...
+# Subtest: prompted and explicit candidates propagate the canonical predecessor identity
+ok 14 - prompted and explicit candidates propagate the canonical predecessor identity
+  ---
+  duration_ms: 0.627439
+  type: 'test'
+  ...
+# Subtest: release binding needs one coherent bundled source, not a package recommendation
+ok 15 - release binding needs one coherent bundled source, not a package recommendation
+  ---
+  duration_ms: 44.790783
+  type: 'test'
+  ...
+# Subtest: bundled staged asset binds exact entry, implementation and guard bytes
+ok 16 - bundled staged asset binds exact entry, implementation and guard bytes
+  ---
+  duration_ms: 81.754895
+  type: 'test'
+  ...
+# Subtest: bundled source rejects missing entry and mismatched entry before release construction
+ok 17 - bundled source rejects missing entry and mismatched entry before release construction
+  ---
+  duration_ms: 239.561534
+  type: 'test'
+  ...
+# Subtest: release ownership flags follow the tar implementation, not the host platform
+ok 18 - release ownership flags follow the tar implementation, not the host platform
+  ---
+  duration_ms: 0.814119
+  type: 'test'
+  ...
+# Subtest: release bundle preserves same-source Pi bytes without independent package pins
+ok 19 - release bundle preserves same-source Pi bytes without independent package pins
+  ---
+  duration_ms: 1968.544327
+  type: 'test'
+  ...
+# Subtest: release builder rejects invalid predecessor identities before writing a bundle
+ok 20 - release builder rejects invalid predecessor identities before writing a bundle
+  ---
+  duration_ms: 46.036342
+  type: 'test'
+  ...
+# Subtest: Linux and Windows launchers forward to the same Node entry points
+ok 21 - Linux and Windows launchers forward to the same Node entry points
+  ---
+  duration_ms: 0.51304
+  type: 'test'
+  ...
+# Subtest: updater attaches one read-only Pi compatibility result to every safe outcome
+ok 22 - updater attaches one read-only Pi compatibility result to every safe outcome
+  ---
+  duration_ms: 2.294437
+  type: 'test'
+  ...
+# Subtest: prepared outcomes inspect incoming state while already-current inspects the target
+ok 23 - prepared outcomes inspect incoming state while already-current inspects the target
+  ---
+  duration_ms: 0.294799
+  type: 'test'
+  ...
+# Subtest: legacy incoming version mismatch stops before a blank target is created
+ok 24 - legacy incoming version mismatch stops before a blank target is created
+  ---
+  duration_ms: 57.134687
+  type: 'test'
+  ...
+# Subtest: canonical schemas reject unsafe, colliding, and installed source paths
+ok 25 - canonical schemas reject unsafe, colliding, and installed source paths
+  ---
+  duration_ms: 1.599878
+  type: 'test'
+  ...
+# Subtest: managed block has exact cardinality and preserves surrounding bytes
+ok 26 - managed block has exact cardinality and preserves surrounding bytes
+  ---
+  duration_ms: 0.631999
+  type: 'test'
+  ...
+# Subtest: archive validation rejects traversal and link entries before extraction
+ok 27 - archive validation rejects traversal and link entries before extraction
+  ---
+  duration_ms: 0.29056
+  type: 'test'
+  ...
+# Subtest: GitHub CLI minimum is explicit
+ok 28 - GitHub CLI minimum is explicit
+  ---
+  duration_ms: 0.543119
+  type: 'test'
+  ...
+# Subtest: command launch failures are unavailable while exits and tolerant callers retain their results
+ok 29 - command launch failures are unavailable while exits and tolerant callers retain their results
+  ---
+  duration_ms: 35.283635
+  type: 'test'
+  ...
+# Subtest: CLI failure payload identifies unavailable gh and tar without exposing the raw cause
+ok 30 - CLI failure payload identifies unavailable gh and tar without exposing the raw cause
+  ---
+  duration_ms: 1.328638
+  type: 'test'
+  ...
+# Subtest: failed incoming preflight preserves diagnostics and isolated recovery identity
+ok 31 - failed incoming preflight preserves diagnostics and isolated recovery identity
+  ---
+  duration_ms: 0.735719
+  type: 'test'
+  ...
+# Subtest: tar attempts preserve the current invocation and use GNU-compatible operands only after failure
+ok 32 - tar attempts preserve the current invocation and use GNU-compatible operands only after failure
+  ---
+  duration_ms: 0.470039
+  type: 'test'
+  ...
+# Subtest: acquisition freezes one immutable release and requires native release and asset verification
+ok 33 - acquisition freezes one immutable release and requires native release and asset verification
+  ---
+  duration_ms: 32.939438
+  type: 'test'
+  ...
+# Subtest: reviewed local candidate requires the complete tuple and never falls back
+ok 34 - reviewed local candidate requires the complete tuple and never falls back
+  ---
+  duration_ms: 33.307238
+  type: 'test'
+  ...
+# hint: Using 'master' as the name for the initial branch. This default branch name
+# hint: is subject to change. To configure the initial branch name to use in all
+# hint: of your new repositories, which will suppress this warning, call:
+# hint: 
+# hint: \\tgit config --global init.defaultBranch <name>
+# hint: 
+# hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+# hint: 'development'. The just-created branch can be renamed via this command:
+# hint: 
+# hint: \\tgit branch -m <name>
+# Subtest: updater publication delegates exact default and creator release to shared integration
+ok 35 - updater publication delegates exact default and creator release to shared integration
+  ---
+  duration_ms: 31.28112
+  type: 'test'
+  ...
+# Subtest: recognition is bounded to current managed bytes and reports exact drift
+ok 36 - recognition is bounded to current managed bytes and reports exact drift
+  ---
+  duration_ms: 12.222785
+  type: 'test'
+  ...
+# Subtest: legacy v1/v2 recognition uses source compatibility and projected roots
+ok 37 - legacy v1/v2 recognition uses source compatibility and projected roots
+  ---
+  duration_ms: 18.850216
+  type: 'test'
+  ...
+# Subtest: deterministic transform removes old paths, installs exact files, preserves AGENTS content, and re-recognizes
+ok 38 - deterministic transform removes old paths, installs exact files, preserves AGENTS content, and re-recognizes
+  ---
+  duration_ms: 12.923983
+  type: 'test'
+  ...
+# Subtest: installation refuses collisions and adds only the managed block to project AGENTS
+ok 39 - installation refuses collisions and adds only the managed block to project AGENTS
+  ---
+  duration_ms: 13.311463
+  type: 'test'
+  ...
+# hint: Using 'master' as the name for the initial branch. This default branch name
+# hint: is subject to change. To configure the initial branch name to use in all
+# hint: of your new repositories, which will suppress this warning, call:
+# hint: 
+# hint: \\tgit config --global init.defaultBranch <name>
+# hint: 
+# hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+# hint: 'development'. The just-created branch can be renamed via this command:
+# hint: 
+# hint: \\tgit branch -m <name>
+# Subtest: platform journey prepares an isolated committed upgrade without touching dirty project files
+ok 40 - platform journey prepares an isolated committed upgrade without touching dirty project files
+  ---
+  duration_ms: 211.03565
+  type: 'test'
+  ...
+# hint: Using 'master' as the name for the initial branch. This default branch name
+# hint: is subject to change. To configure the initial branch name to use in all
+# hint: of your new repositories, which will suppress this warning, call:
+# hint: 
+# hint: \\tgit config --global init.defaultBranch <name>
+# hint: 
+# hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+# hint: 'development'. The just-created branch can be renamed via this command:
+# hint: 
+# hint: \\tgit branch -m <name>
+# Subtest: upgrade recognition survives checkout conversion and still rejects committed drift
+ok 41 - upgrade recognition survives checkout conversion and still rejects committed drift
+  ---
+  duration_ms: 234.384301
+  type: 'test'
+  ...
+# Subtest: instruction migration installs the authored sources and removes only retired managed templates
+ok 42 - instruction migration installs the authored sources and removes only retired managed templates
+  ---
+  duration_ms: 126.367119
+  type: 'test'
+  ...
+# Subtest: local entry install and upgrade preserve settings and refuse unowned paths before writes
+ok 43 - local entry install and upgrade preserve settings and refuse unowned paths before writes
+  ---
+  duration_ms: 39.794509
+  type: 'test'
+  ...
+# Subtest: entry unsafe parent is refused without touching its destination
+ok 44 - entry unsafe parent is refused without touching its destination
+  ---
+  duration_ms: 5.339113
+  type: 'test'
+  ...
+# Subtest: preparation commits ignored managed entries without adopting unrelated ignored files
+    # Subtest: install
+    ok 1 - install
+      ---
+      duration_ms: 141.875899
+      type: 'test'
+      ...
+    # Subtest: upgrade
+    ok 2 - upgrade
+      ---
+      duration_ms: 150.295808
+      type: 'test'
+      ...
+    1..2
+ok 45 - preparation commits ignored managed entries without adopting unrelated ignored files
+  ---
+  duration_ms: 292.953746
+  type: 'test'
+  ...
+# Subtest: upgrade refuses ignored incoming occupancy and unsafe parents in the active target
+ok 46 - upgrade refuses ignored incoming occupancy and unsafe parents in the active target
+  ---
+  duration_ms: 131.463072
+  type: 'test'
+  ...
+# Subtest: upgrade checks new entry against committed base and active overlap
+ok 47 - upgrade checks new entry against committed base and active overlap
+  ---
+  duration_ms: 270.528934
+  type: 'test'
+  ...
+# Subtest: incoming spec guard validates once, preserves failure details and fails closed
+ok 48 - incoming spec guard validates once, preserves failure details and fails closed
+  ---
+  duration_ms: 2.690797
+  type: 'test'
+  ...
+# Subtest: upgrade refusal precedes incoming writes and leaves the active checkout unchanged
+ok 49 - upgrade refusal precedes incoming writes and leaves the active checkout unchanged
+  ---
+  duration_ms: 105.114706
+  type: 'test'
+  ...
+# Cloning into '/tmp/osgk-default-base-CN0yr2/target'...
+# warning: You appear to have cloned an empty repository.
+# done.
+# To /tmp/osgk-default-base-CN0yr2/remote.git
+#  * [new branch]      main -> main
+# Switched to a new branch 'topic'
+# Subtest: upgrade recognition and transformation use verified default rather than topic managed bytes
+ok 50 - upgrade recognition and transformation use verified default rather than topic managed bytes
+  ---
+  duration_ms: 7304.115595
+  type: 'test'
+  ...
+# Cloning into '/tmp/osgk-entry-journey-bDegYI/target'...
+# warning: You appear to have cloned an empty repository.
+# done.
+# To /tmp/osgk-entry-journey-bDegYI/remote.git
+#  * [new branch]      main -> main
+# Subtest: real updater entry approves once before install and integrates with cleanup
+ok 51 - real updater entry approves once before install and integrates with cleanup
+  ---
+  duration_ms: 18448.618956
+  type: 'test'
+  ...
+1..51
+# tests 53
+# suites 0
+# pass 53
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 51973.091252

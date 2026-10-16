@@ -139,17 +139,53 @@ async function noFollowFile(root, path) {
   return { info, bytes: await readFile(full) };
 }
 
-export async function recognizeCurrentState(targetRoot, stateInput) {
+function committedTreeReader(targetRoot, base) {
+  function entryAt(path) {
+    const record = git(targetRoot, ['ls-tree', '-z', base, '--', path]).stdout.split('\0')[0];
+    if (!record) return null;
+    const [mode, type, oid] = record.slice(0, record.indexOf('\t')).split(' ');
+    return { mode, type, oid };
+  }
+  function readManaged(path) {
+    normalizeRepoPath(path);
+    const parts = path.split('/');
+    for (let index = 1; index < parts.length; index += 1) {
+      const parent = entryAt(parts.slice(0, index).join('/'));
+      if (!parent) return null;
+      if (parent.type !== 'tree') throw coded('managed-file-type-drift', { path });
+    }
+    const entry = entryAt(path);
+    if (!entry) return null;
+    if (entry.type !== 'blob' || !['100644', '100755'].includes(entry.mode)) throw coded('managed-file-type-drift', { path });
+    const size = Number(git(targetRoot, ['cat-file', '-s', entry.oid]).stdout.trim());
+    if (size > MAX_MANAGED_BYTES) throw coded('managed-file-type-drift', { path });
+    const bytes = git(targetRoot, ['cat-file', 'blob', entry.oid], { encoding: null }).stdout;
+    return { info: { mode: entry.mode === '100755' ? 0o755 : 0o644 }, bytes };
+  }
+  return {
+    readManaged,
+    readAgents() {
+      const entry = entryAt('AGENTS.md');
+      if (!entry) throw coded('ENOENT');
+      return git(targetRoot, ['cat-file', 'blob', entry.oid]).stdout;
+    },
+  };
+}
+
+export async function recognizeCurrentState(targetRoot, stateInput, readers = {
+  readManaged: (path) => noFollowFile(targetRoot, path),
+  readAgents: () => readFile(resolve(targetRoot, 'AGENTS.md'), 'utf8'),
+}) {
   const state = validateInstalledState(stateInput ?? JSON.parse(await readFile(resolve(targetRoot, STATE_PATH), 'utf8')));
   const drift = [];
   for (const entry of state.managedFiles) {
-    const actual = await noFollowFile(targetRoot, entry.path);
+    const actual = await readers.readManaged(entry.path);
     if (!actual) drift.push({ path: entry.path, reason: 'missing' });
     else if (sha256(actual.bytes) !== entry.sha256) drift.push({ path: entry.path, reason: 'content' });
     else if (process.platform !== 'win32' && entry.executable !== undefined && Boolean(actual.info.mode & 0o111) !== entry.executable) drift.push({ path: entry.path, reason: 'mode' });
   }
   let agents;
-  try { agents = splitManagedBlock(await readFile(resolve(targetRoot, 'AGENTS.md'), 'utf8')); }
+  try { agents = splitManagedBlock(await readers.readAgents()); }
   catch (error) { drift.push({ path: 'AGENTS.md', reason: error.code ?? 'block' }); }
   if (agents && sha256(Buffer.from(agents.block, 'utf8')) !== state.agentsBlock.sha256) drift.push({ path: 'AGENTS.md', reason: 'managed-block-content' });
   if (drift.length) return { status: 'managed-drift', state, drift };
@@ -168,9 +204,9 @@ function projectedCompatibilityFiles(manifest, legacyState) {
   return projected;
 }
 
-export async function recognizeInstallation(targetRoot, compatibilityCatalog = [], stateInput) {
+export async function recognizeInstallation(targetRoot, compatibilityCatalog = [], stateInput, readers) {
   const raw = stateInput ?? JSON.parse(await readFile(resolve(targetRoot, STATE_PATH), 'utf8'));
-  if (raw.schema === STATE_SCHEMA) return recognizeCurrentState(targetRoot, raw);
+  if (raw.schema === STATE_SCHEMA) return recognizeCurrentState(targetRoot, raw, readers);
   if (!['toolkit-installation-state/v1', 'toolkit-installation-state/v2'].includes(raw.schema) || !/^[0-9a-f]{40}$/u.test(raw.source?.commit ?? '')) throw coded('installed-state-unsupported');
   const compatibility = compatibilityCatalog.map(validateCompatibilityManifest).find(({ sourceCommit }) => sourceCommit === raw.source.commit);
   if (!compatibility) throw coded('legacy-source-unsupported', { sourceCommit: raw.source.commit });
@@ -182,7 +218,7 @@ export async function recognizeInstallation(targetRoot, compatibilityCatalog = [
     managedFiles,
     agentsBlock: { revision: compatibility.agentsBlock.revision, sha256: compatibility.agentsBlock.sha256 },
   };
-  const recognized = await recognizeCurrentState(targetRoot, state);
+  const recognized = await recognizeCurrentState(targetRoot, state, readers);
   return { ...recognized, compatibility: true, sourceCommit: raw.source.commit };
 }
 
@@ -288,10 +324,10 @@ export function containedGitEnv(extra = {}) {
   return env;
 }
 
-export function runUpdaterCommand(command, args, { cwd, code = 'command-failed', env = {}, allowFailure = false } = {}) {
-  const result = spawnSync(command, args, { cwd, encoding: 'utf8', env: containedGitEnv(env), windowsHide: true });
+export function runUpdaterCommand(command, args, { cwd, code = 'command-failed', env = {}, allowFailure = false, encoding = 'utf8' } = {}) {
+  const result = spawnSync(command, args, { cwd, encoding, maxBuffer: MAX_MANAGED_BYTES, env: containedGitEnv(env), windowsHide: true });
   if (!allowFailure && result.error) throw coded('tool-unavailable', { operation: command, errorCode: result.error.code, cause: result.error });
-  if (!allowFailure && result.status !== 0) throw coded(code, { operation: command, status: result.status, stderr: result.stderr?.trim() });
+  if (!allowFailure && result.status !== 0) throw coded(code, { operation: command, status: result.status, stderr: result.stderr?.toString().trim() });
   return result;
 }
 
@@ -411,19 +447,13 @@ export async function prepareUpgrade({ targetRoot, bundleRoot, manifest, bundleS
   targetRoot = await realpath(targetRoot);
   const {base,topology,localOnly}=preparationBase(targetRoot);
   if(approvedScope?.base!==undefined&&approvedScope.base!==null&&approvedScope.base!==base)throw coded('approved-default-moved');
-  const recognitionRoot=await mkdtemp(join(tmpdir(),'osgk-recognition-'));
-  await rm(recognitionRoot,{recursive:true});
-  git(targetRoot,['worktree','add','--detach',recognitionRoot,base]);
-  let recognition;
   const compatibilityCatalog = [];
   for (const pointer of manifest.compatibility) {
     normalizeRepoPath(pointer.path);
     compatibilityCatalog.push(JSON.parse(await readFile(resolve(bundleRoot, pointer.path), 'utf8')));
   }
-  try {
-    const committedState=JSON.parse(git(targetRoot,['show',`${base}:${STATE_PATH}`],{code:'installed-state-missing-at-base'}).stdout);
-    recognition=await recognizeInstallation(recognitionRoot,compatibilityCatalog,committedState);
-  } finally {git(targetRoot,['worktree','remove',recognitionRoot]);}
+  const committedState = JSON.parse(git(targetRoot, ['show', `${base}:${STATE_PATH}`], { code: 'installed-state-missing-at-base' }).stdout);
+  const recognition = await recognizeInstallation(targetRoot, compatibilityCatalog, committedState, committedTreeReader(targetRoot, base));
   if (recognition.status !== 'recognized') throw coded('managed-drift', { drift: recognition.drift });
   if (recognition.state.release.tag === manifest.release.tag && recognition.state.release.manifestSha256 === manifestSha256) return { status: 'already-current', release: manifest.release.tag, base };
   const oldPaths = new Set(recognition.state.managedFiles.map(({ path }) => path));
