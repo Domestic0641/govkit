@@ -1,7 +1,30 @@
+## ADDED Requirements
+
+### Requirement: A usable reviewer profile answers the local-or-external question
+When no controlling plan entry or applicable Direction answers, a usable reviewer profile default tier SHALL answer the local-or-external question as a local choice with that pair. Review SHALL state the role, tier, pair and reason.
+
+#### Scenario: Reviewer profile answers
+- **WHEN** Preflight selects isolated Stage 1, no plan or Direction answer applies, and the reviewer role has a usable default tier
+- **THEN** review states the role, tier, pair and reason and dispatches one contained `pi-reviewer` session with that pair without asking
+
+### Requirement: Reviewer escalation needs owner approval
+A reviewer tier above default SHALL need owner approval. The agent MAY recommend it from its judgment of the review, for example for Deep or Adversarial rigor.
+
+#### Scenario: Agent recommends reviewer escalation
+- **WHEN** the agent judges that a review warrants a reviewer tier above default
+- **THEN** it names the reason and the tier's options and dispatches the escalated pair only after owner approval
+
+### Requirement: Review launches share the lifecycle launch safeguards
+Pre-launch validation, the 200-character helper-built title, bounded correction after a confirmed rejection, reconciliation before retry and the observed-pair check SHALL apply to the review start as they do to lifecycle launches.
+
+#### Scenario: Uncertain review start is reconciled
+- **WHEN** the review start times out and reconciliation finds the one session carrying this attempt's marker
+- **THEN** the helper adopts that session, starts no second reviewer, and continues within the same ten-minute ceiling
+
 ## MODIFIED Requirements
 
 ### Requirement: Isolated Stage 1 asks local or external and the workflow chooses the local mechanism
-Review Preflight SHALL decide whether Stage 1 is isolated under the existing coverage and rigor rules, without asking the owner. When it selects isolation and no controlling plan entry, applicable Direction or usable reviewer profile answers, review SHALL ask one question offering a local or an external reviewer, with no default between them. A usable reviewer profile default tier SHALL answer the question as a local choice with that pair. A local choice SHALL use the contained `pi-reviewer` session; an external choice SHALL use the External Advisory handoff. The owner SHALL NOT choose the local mechanism.
+Review Preflight SHALL decide whether Stage 1 is isolated under the existing coverage and rigor rules, without asking the owner. When it selects isolation and no controlling plan entry, applicable Direction or usable reviewer profile answers, review SHALL ask one question offering a local or an external reviewer, with no default between them. A local choice SHALL use the contained `pi-reviewer` session; an external choice SHALL use the External Advisory handoff. The owner SHALL NOT choose the local mechanism.
 
 #### Scenario: The question recommends a local pair
 - **WHEN** review asks the local-or-external question
@@ -10,10 +33,6 @@ Review Preflight SHALL decide whether Stage 1 is isolated under the existing cov
 #### Scenario: Owner chooses a local reviewer
 - **WHEN** Preflight selects isolated Stage 1, no plan or Direction answer applies, and the owner chooses a local reviewer with a model and reasoning pair
 - **THEN** one contained `pi-reviewer` session in the change workspace receives only the frozen packet with that pair, and its single labeled result returns to the presiding agent
-
-#### Scenario: Reviewer profile answers
-- **WHEN** Preflight selects isolated Stage 1, no plan or Direction answer applies, and the reviewer role has a usable default tier
-- **THEN** review states the role, tier, pair and reason and dispatches one contained `pi-reviewer` session with that pair without asking
 
 #### Scenario: Owner chooses an external reviewer
 - **WHEN** the owner chooses an external reviewer
@@ -27,16 +46,12 @@ Review Preflight SHALL decide whether Stage 1 is isolated under the existing cov
 Only the owner SHALL select the isolated reviewer route (local or external) and, for a local reviewer, its model and reasoning, either directly or through the reviewer role profile the owner configures. After automatic Review
 Preflight selects isolation, selection precedence SHALL be controlling
 owner-approved plan, then applicable explicit current owner Direction when the
-plan supplies none, then the reviewer profile's default tier, then one exact owner question. A reviewer tier above default SHALL need owner approval; the agent MAY recommend it, for example for Deep or Adversarial rigor. An agent recommendation,
+plan supplies none, then the reviewer profile's default tier, then one exact owner question. An agent recommendation,
 producer lookup, provider default or mapping SHALL NOT select a reviewer.
 
 #### Scenario: A controlling plan selects one pair
 - **WHEN** automatic isolation is eligible and the controlling plan records a still-supported `local` choice with a pair, or an `external` choice
 - **THEN** review uses that choice without reconfirmation and records its plan/checkpoint provenance
-
-#### Scenario: Agent recommends reviewer escalation
-- **WHEN** the agent judges that a review warrants a reviewer tier above default
-- **THEN** it names the reason and the tier's options and dispatches the escalated pair only after owner approval
 
 #### Scenario: No applicable pair exists
 - **WHEN** neither controlling plan, applicable Direction nor a usable reviewer profile supplies the local-or-external choice and, for local, an exact pair
@@ -47,15 +62,11 @@ producer lookup, provider default or mapping SHALL NOT select a reviewer.
 - **THEN** none selects or raises/caps reviewer settings; unknown producer state does not block an otherwise qualified owner choice
 
 ### Requirement: The local reviewer runs one bounded session
-The single supported session-handoff helper SHALL start exactly one new `pi-reviewer` session in the change workspace, deliver only the frozen packet, wait within the ten-minute ceiling, collect one labeled advisory result for the presiding agent, and end the session. It SHALL never send the packet to, resume or import a session it did not start for this review. Pre-launch validation, the 200-character title cap, bounded correction after a confirmed rejection, reconciliation before retry and the observed-pair check SHALL apply to the review start as they do to lifecycle launches.
+The single supported session-handoff helper SHALL start exactly one new `pi-reviewer` session in the change workspace, deliver only the frozen packet, wait within the ten-minute ceiling, collect one labeled advisory result for the presiding agent, and end the session. It SHALL never send the packet to, resume or import a session it did not start for this review.
 
 #### Scenario: Local reviewer always starts fresh
 - **WHEN** the local reviewer route dispatches
 - **THEN** it creates a new session and never reuses one it did not start for this review
-
-#### Scenario: Uncertain review start is reconciled
-- **WHEN** the review start times out and reconciliation finds the one session carrying this attempt's marker
-- **THEN** the helper adopts that session, starts no second reviewer, and continues within the same ten-minute ceiling
 
 ### Requirement: An unavailable local reviewer routes to the external reviewer
 When the active harness is not Pi on a Linux local Paseo host, the Paseo host is remote, the Paseo CLI is missing or incompatible, the `pi-reviewer` profile fails verification, the chosen pair is unavailable, or start (after any allowed correction), wait or collection fails, review SHALL admit no partial result, SHALL NOT substitute a model or an uncontained session, and SHALL prepare the External Advisory handoff.
