@@ -93,7 +93,7 @@ Before creating a packet, Improvement Capture SHALL compare the observation's
 meaning with every active packet's title and summary and with active roadmap
 items and changes. On overlap it SHALL propose a fully reconciling
 enhancement, never a new packet. Unclear or conflicting multi-owner overlap
-SHALL stop for the owner with a recommended route. Capture SHALL record the
+SHALL stop for the owner, recommending a route when supportable. Capture SHALL record the
 compared candidates and reasons by agent judgment, not a classifier, and
 SHALL assess roadmap fit.
 
