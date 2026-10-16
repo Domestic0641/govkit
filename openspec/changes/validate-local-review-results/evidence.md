@@ -132,3 +132,17 @@ delivery approval and acceptance.
 - Rewrite reconciliation: for the owner and reviewing agent, lead with the
   observed action, then source links and limits. Retain the response verbatim;
   do not transform usability into acceptance or broad reliability.
+
+## Supplemental Change Review return
+
+The presiding bounded review compared the frozen Decision 6 criteria with the
+exact approved prompt, source input, helper result, actual response and runtime
+capture. The agent admitted the substantive text, recorded both format problems
+as limitations and withheld acceptance. CR-L1 is resolved as supported within
+these seeded, instructed conditions; see [findings.md](findings.md).
+
+No production source, tests or delta changed. Prior helper/integration proof
+remains valid. Current strict validation, whitespace and 76-case structural/link
+checks passed; no repeated live observation was needed. The owner-facing result
+was rewritten to show the observed decision and its source first, followed by
+its seeded-input limit, without claiming general adherence or acceptance.

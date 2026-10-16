@@ -69,3 +69,39 @@ readiness now awaits the supplemental observation. Change Update revises only
 the live-proof non-goal, local impact, Decision 6 and task 4.1, then returns to
 Plan Review before Execute performs the check and returns here. No requirement,
 safety refusal, implementation, roadmap, host or publication change is approved.
+
+## CR-L1 bounded return and disposition
+
+- Automatic return from supplemental Execute checkpoint
+  `91b8c0edc75a3d984503c5c034a0aa0e7fb610d9`, reviewed against Round 5's
+  stable plan and the initial delivery review. Coverage **bounded**;
+  context-integrated Stage 1. Only task/evidence records and fixed captures
+  changed. Risk is overstating one seeded observation; no production code,
+  requirements, dispatch logic or guide changed. Direct inspection of prompt,
+  input, helper JSON, response and observed runtime resolves this claim without
+  another reviewer or live run. Reversal is local, and prior implementation
+  proof remains applicable.
+- Confirmed the helper JSON retains the source text and flags both missing
+  shape elements. The actual receiving response records **usable**, names both
+  format defects as limitations, and does not reject or request another review
+  for formatting. Its checkpoint caveat and withheld acceptance are appropriate,
+  not a test failure. The frozen Decision 6 claim is supported within tested
+  conditions. CR-L1 is resolved; no corrective work is required.
+- Observed provider/model/reasoning and canonical cwd match the approved
+  configuration. Git status/HEAD remained unchanged; cleanup completed. The
+  prompt explicitly requested advisory handling and was owner-approved. This
+  proves one instructed, seeded-input receiving behavior, not uncoached
+  reliability, live malformed reviewer generation, full collection containment
+  or the unusable branch. Captures and counts in evidence.md preserve those
+  distinctions.
+- CLI progress is 10/10 complete. Strict OpenSpec validation, whitespace and
+  structural/link checks passed. Existing 24-case helper and 277-pass/2-skip
+  integration proof is reused because implementation, tests, dependency basis
+  and accepted-spec delta are unchanged. No archive-applicability claim changed.
+- Review result: stable, ready for owner acceptance. No remaining execution
+  task, finding or blocker. Human Acceptance and Change Complete remain owner
+  decisions; no acceptance, publication or archive effect is inferred.
+- Checkpoint action: preserve substantively reviewed `91b8c0ed`; source owner
+  Execute, prefix/message `execute: prove live malformed advisory intake`.
+  Create one local terminal record successor with that prefix/message, changing
+  only findings.md and evidence.md. No amendment or publication.
