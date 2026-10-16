@@ -24,4 +24,9 @@
 - [ ] 4.2 Add the missing comma in `.openspec-kit/templates/agents-block.md` ("...even when work happens in a worktree, and follow its returned procedure"). Do not hand-edit root `AGENTS.md`.
 - [ ] 4.3 Run `node .openspec-kit/bin/generate-agent-action-catalog.mjs` once and commit its output unedited.
 - [ ] 4.4 In `tests/agent-action-runtime.test.mjs`, assert per Decision 5 that the served establish and continue text includes the Canonical worktree fact with the fixture path and that the submission step names it. Run `node --test tests/agent-action-runtime.test.mjs`, strict validation, `git diff --check`, generator `--check` and `./osgk-test`, and record the results in `evidence.md`.
-- [ ] 4.5 Live check (Decision 5) in this change's Pi session: run `./osgk governance.confirm-frame` from another existing checkout of this repository, observe the checkout-mismatch refusal and that no attempt was written, then observe the next injected context showing this worktree's path. Record it as Automated Evidence 3. Make no other effect in the other checkout.
+- [ ] 4.5 Live check (Decision 5) in this change's Pi session, after the 4.1–4.4 checkpoint:
+  - Create a temporary detached linked worktree of that commit outside the repository.
+  - Run its `osgk governance.confirm-frame`, and observe the checkout-mismatch refusal naming both paths and that no attempt was written.
+  - Remove the worktree and confirm with `git worktree list`.
+  - Observe the next injected context showing this worktree's Canonical worktree path.
+  - Record it as Automated Evidence 3. Make no other effect.

@@ -74,3 +74,18 @@ Plan Review.
 
 Stable. Plan stability grants no execution authority; Change Execute needs
 separate owner authority.
+
+## Round 3 (CR-2 correction from Change Review)
+
+- **Entry:** automatic, from the Change Review Stage 2 correction CR-2 (owner-confirmed) through Change Update `ee1c480f`. Coverage is `bounded` to Decision 5, the new requirement, tasks 4.1–4.5 and the proposal and findings additions. Context-integrated, in the presiding review session.
+- **PR3-1 (corrected in this round):** task 4.5 originally ran `./osgk` from "another existing checkout". `osgk.mjs` resolves its root from its own location, and `main` lacks the fix, so that run would show the old generic refusal and prove nothing. The plan now uses a temporary detached linked worktree of the delivered commit outside the repository, removed afterwards (design Decision 5 and task 4.5).
+- **Checked:**
+  - The injected context uses `ctx.cwd` (extension `index.ts`), so `worktree.identity` is the session checkout.
+  - The fact exists with presenter `path` and failure class `blocker`.
+  - No other fact, template or placeholder is needed.
+  - The new requirement name is absent from the accepted spec, so archive applies as two ADDED requirements.
+  - Strict validation passes.
+  - Earlier delivery proof for Decisions 1–4 is unaffected and preserved.
+- **Acceptance preview:** Automated Evidence 1–2 (rerun), the new render assertion (4.4) and live Automated Evidence 3 (4.5). HA-1: the owner reviews the live refusal and the injected Canonical worktree line and agrees the agent would now run governance commands from the right checkout.
+- **Effect note:** task 4.5 creates and removes one temporary Git worktree, a local repository metadata effect. Execute authority must cover it.
+- **Disposition:** Stable after PR3-1. Grants no execution authority.

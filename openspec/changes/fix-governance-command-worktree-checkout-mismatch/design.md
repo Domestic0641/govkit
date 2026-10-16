@@ -122,9 +122,15 @@ Proof:
   with the fixture's real path, and step 2/3 text names it.
 - Live check in a real Pi session from this worktree (recorded as Automated
   Evidence 3 and repeated for HA-1):
-  - Run `./osgk governance.confirm-frame` from another existing checkout of
-    this repository and observe the checkout-mismatch refusal with no attempt
-    written.
+  - `./osgk` always runs the code and root of its own checkout, and other
+    checkouts such as `main` lack this fix. So, after the Execute checkpoint,
+    create a temporary detached linked worktree of that commit outside the
+    repository (`git worktree add --detach <tmp> <commit>`).
+  - Run `<tmp>/osgk governance.confirm-frame` from this session and observe
+    the checkout-mismatch refusal naming both paths, with no attempt written.
+  - Remove the worktree (`git worktree remove <tmp>`) and confirm with
+    `git worktree list`. This reproduces the 2026-10-16 situation with the
+    delivered code.
   - Observe the next injected context showing this worktree's path.
 
 ## Documentation Plan
