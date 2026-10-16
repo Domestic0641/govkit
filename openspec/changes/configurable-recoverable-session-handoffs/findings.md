@@ -56,3 +56,7 @@ Correction 3 — the fresh-session rule:
 - Plan Review after Change Update runs in the same session. The one exception is when the agent judges that isolated-context review is warranted; that review uses the existing isolated Stage 1 route.
 - For plan-changing feedback during Change Execute, a fresh planner session enters Plan Review; its Stage 2 runs Update and the follow-up Plan Review in that session; a fresh Execute session then resumes.
 - This brings the Change Review → Change Complete handoff, previously out of scope, into this change.
+
+## Feedback Items 2–3 — correction review resolution
+
+Reviewed correction delivery `84fdb72a` against Plan Review rounds 7–8. Reviewer indirection is removed; planner owns `stage-1-review`; the harness rule map preserves existing safeguards and linked headings. Update is refused as a helper launch, Complete maps to worker, and the rules/skills preserve the approved same-session correction loop. Focused tests 35/35, repository suite 87/87, strict validation and diff checks pass. Stage 2: corrections resolved, no new blocking finding; Human Acceptance 1 remains pending. No acceptance, completion or publication inferred.
