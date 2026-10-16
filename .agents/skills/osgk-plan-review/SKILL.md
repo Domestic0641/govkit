@@ -330,7 +330,7 @@ with these exact values:
    When `design.md` contains an optional `Isolated Stage 1 reviewer` choice,
    validate its one model/reasoning pair against the active harness through
    the profile standard before declaring the plan stable. Missing is valid: if a later automatic Preflight selects isolation, use the
-   planner role under [Model roles](../../../.openspec-kit/standards/harness-workspaces.md#model-roles), otherwise ask.
+   review role (`stage-1-plan-review`) under [Model roles](../../../.openspec-kit/standards/harness-workspaces.md#model-roles), otherwise ask.
 9. Assess captured origin, change-owned requirements, actual prerequisites and
    authentic approval under the shared review procedure. Do not require current
    roadmap fit, status/pointer maintenance or repeated strategy reads. Route

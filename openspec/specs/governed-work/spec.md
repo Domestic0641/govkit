@@ -6921,13 +6921,6 @@ The session-handoff helper SHALL read role profiles from the managed Kit default
 - **WHEN** the Kit default gives the worker default tier one pair and the project overlay gives the worker default tier another
 - **THEN** the overlay's pair is used for that tier and every other worker tier comes from the Kit default
 
-### Requirement: Each role names its workflows and three tiers
-Each role SHALL name the workflows it covers and the tiers `default`, `first-line` and `extraordinary`. A tier SHALL name one model/reasoning pair or another role; an absent non-default tier, or a role reference to one, SHALL mean the owner names the pair at escalation. A role reference SHALL resolve to that role's same tier.
-
-#### Scenario: Isolated review uses the planner role
-- **WHEN** isolated Stage 1 needs a pair from model roles and the planner covers `stage-1-review`
-- **THEN** each tier resolves to the planner's pair for that tier, and an absent planner tier means the owner names the pair
-
 ### Requirement: Work launches and unmapped workflows need an owner-named pair
 Work launches, workflows no role covers, and an unusable profile SHALL need an owner-named pair. The source session SHALL recommend one pair with a short reason, list the available options, and dispatch only the owner's choice. An earlier choice SHALL NOT be reused silently.
 
@@ -6945,13 +6938,6 @@ A missing, unreadable or malformed merged profile (including a workflow listed b
 #### Scenario: No usable profile keeps today's behaviour
 - **WHEN** no role covers the workflow, or the merged profile file is malformed
 - **THEN** the helper refuses with `model-choice-required` before any Paseo command and the source session asks the owner for the pair
-
-### Requirement: A launch-approval setting decides when the agent asks
-The Kit default and the project overlay `.osgk/model-roles.yaml` MAY each carry one `launch-approval` setting; the overlay value SHALL replace the default, with the values `always-ask`, `ask-on-escalation` and `always-external`. It SHALL apply to lifecycle and isolated review launches alike. The Kit default SHALL be `always-ask`. A missing or unknown value SHALL mean `always-ask`.
-
-#### Scenario: Kit default asks first
-- **WHEN** no overlay replaces `launch-approval`
-- **THEN** the setting is `always-ask` for every lifecycle and review launch
 
 ### Requirement: The agent states the launch before it starts
 Before a profile launch the source SHALL state route, role, tier, pair, workflow and reason. Under `always-ask` a default-tier launch SHALL need the owner's yes via `launch-statement-yes`; request words alone SHALL mean `launch-confirmation-required`. Higher-tier escalation approval SHALL also confirm that launch. Under `ask-on-escalation` the default tier SHALL proceed after the statement.
@@ -7131,3 +7117,21 @@ Change Update SHALL run in the Plan Review or Change Review session whose Stage 
 #### Scenario: Change Update launch is requested
 - **WHEN** the helper receives `osgk-change-update` as a lifecycle entry
 - **THEN** it refuses with the manual handoff and runs no Paseo command
+
+### Requirement: Each role names its workflows, three tiers and one isolated-review key per review kind
+Each role SHALL name the workflows it covers and the tiers `default`, `first-line` and `extraordinary`. A tier SHALL name one model/reasoning pair or another role; an absent non-default tier, or a role reference to one, SHALL mean the owner names the pair at escalation. A role reference SHALL resolve to that role's same tier. Isolated Stage 1 SHALL look up `stage-1-plan-review` for a plan review and `stage-1-change-review` for a change review, so each review kind can map to its own role.
+
+#### Scenario: Isolated review uses the role for its review kind
+- **WHEN** isolated Stage 1 needs a pair from model roles and one role covers that review kind's key
+- **THEN** each tier resolves to that role's pair for that tier, and an absent tier means the owner names the pair
+
+#### Scenario: Plan and change review resolve separately
+- **WHEN** one role covers `stage-1-plan-review` and a different role covers `stage-1-change-review`
+- **THEN** an isolated plan review resolves the first role and an isolated change review resolves the second
+
+### Requirement: A launch-approval setting from the managed Kit default decides when the agent asks
+The Kit default and the project overlay `.osgk/model-roles.yaml` MAY each carry one `launch-approval` setting; the overlay value SHALL replace the default, with the values `always-ask`, `ask-on-escalation` and `always-external`. It SHALL apply to lifecycle and isolated review launches alike. The Kit default SHALL be set in the managed `.openspec-kit/config/model-roles.yaml`. A missing or unknown value SHALL mean `always-ask`.
+
+#### Scenario: Kit default applies without an overlay
+- **WHEN** no overlay replaces `launch-approval`
+- **THEN** the setting is the managed Kit default file's `launch-approval` value for every lifecycle and review launch
