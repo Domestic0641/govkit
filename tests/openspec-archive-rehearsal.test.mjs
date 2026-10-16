@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { cp, mkdtemp, mkdir, readdir, readFile, rm, writeFile, symlink } from 'node:fs/promises';
@@ -5,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
-import { checkTree, rehearse } from '../.openspec-kit/bin/openspec-archive-rehearsal.mjs';
+import { checkTree, rehearse, compareSynced, rehearseFromRef } from '../.openspec-kit/bin/openspec-archive-rehearsal.mjs';
 import { resolveRuntime, runRuntime } from '../.openspec-kit/lib/openspec-runtime/index.mjs';
 
 const specPath = 'openspec/specs/canary/spec.md';
@@ -435,4 +436,67 @@ test('archive destination attributes cannot silently transform preserved evidenc
   assert.equal(output.output.status, 'setup-failed', JSON.stringify(output));
   assert.match(output.output.detail, /bytes differ/);
   assert.deepEqual(await snapshot(root), before);
+});
+
+
+test('forced archive divergence is detected and restored from the accepted commit without repository effects', async t => {
+  const root = await fixture(t);
+  const source = git(root, ['rev-parse', 'HEAD']);
+  const rehearsal = await rehearse(root, 'canary-change', 'HEAD');
+  assert.equal(rehearsal.status, 'passed', JSON.stringify(rehearsal));
+  const external = await mkdtemp(join(tmpdir(), 'osgk-divergence-'));
+  t.after(() => rm(external, { recursive: true, force: true }));
+  const saved = join(external, 'rehearsal.json');
+  await writeFile(saved, JSON.stringify(rehearsal));
+  const archive = runRuntime(resolveRuntime({ root }), ['archive', 'canary-change', '--json', '--yes'], { cwd: root });
+  assert.equal(archive.status, 0, archive.stdout + archive.stderr);
+  const compare = () => spawnSync(process.execPath, [rehearsalCli, '--change', 'canary-change', '--compare-synced', saved, '--json'], { cwd: root, encoding: 'utf8' });
+  const original = await readFile(join(root, specPath));
+  assert.equal(rehearsal.syncedSpecs[specPath], createHash('sha256').update(original).digest('hex'));
+  let before = await snapshot(root);
+  assert.equal(JSON.parse(compare().stdout).status, 'passed');
+  assert.deepEqual(await snapshot(root), before);
+  await writeFile(join(root, specPath), Buffer.concat([original, Buffer.from('x')]));
+  before = await snapshot(root);
+  const divergent = compare();
+  assert.equal(divergent.status, 1);
+  const report = JSON.parse(divergent.stdout);
+  assert.equal(report.status, 'archive-divergence');
+  assert.deepEqual(report.paths, [specPath]);
+  assert.equal(report.detail[0].expected, rehearsal.syncedSpecs[specPath]);
+  assert.equal(report.detail[0].actual, createHash('sha256').update(await readFile(join(root, specPath))).digest('hex'));
+  assert.deepEqual(await snapshot(root), before);
+  const out = join(external, 'specs');
+  const restored = spawnSync(process.execPath, [rehearsalCli, '--change', 'canary-change', '--source-ref', source, '--write-specs', out, '--json'], { cwd: root, encoding: 'utf8' });
+  assert.equal(restored.status, 0, restored.stdout + restored.stderr);
+  const regenerated = JSON.parse(restored.stdout);
+  assert.deepEqual(regenerated.syncedSpecs, rehearsal.syncedSpecs);
+  assert.deepEqual(await readFile(join(out, specPath)), original);
+  assert.deepEqual(await snapshot(root), before);
+  await cp(join(out, specPath), join(root, specPath));
+  assert.equal((await compareSynced(root, regenerated)).status, 'passed');
+  before = await snapshot(root);
+  assert.equal((await rehearseFromRef(root, 'canary-change', source, root)).status, 'setup-failed');
+  assert.equal((await rehearseFromRef(root, 'canary-change', source, out)).status, 'setup-failed');
+  assert.equal((await compareSynced(root, {})).status, 'setup-failed');
+  await rm(join(root, specPath));
+  const missing = await compareSynced(root, regenerated);
+  assert.equal(missing.detail[0].actual, null);
+  await cp(join(out, specPath), join(root, specPath));
+  assert.deepEqual(await snapshot(root), before);
+});
+
+test('syncedSpecs digests retain bytes before optional EOF normalization', async t => {
+  const root = await fixture(t);
+  const path = 'openspec/specs/untouched/spec.md';
+  await mkdir(join(root, 'openspec/specs/untouched'), { recursive: true });
+  await writeFile(join(root, path), accepted + '\n');
+  git(root, ['add', '.']);
+  git(root, ['commit', '-qm', 'Surplus EOF']);
+  const output = await rehearse(root, 'canary-change', 'HEAD', null, { normalizeSpecEof: true });
+  assert.equal(output.status, 'passed', JSON.stringify(output));
+  const correction = output.corrections.find(item => item.path === path);
+  assert.ok(correction);
+  assert.equal(output.syncedSpecs[path], createHash('sha256').update(Buffer.from(correction.original, 'base64')).digest('hex'));
+  assert.notEqual(output.syncedSpecs[path], createHash('sha256').update(Buffer.from(correction.corrected, 'base64')).digest('hex'));
 });

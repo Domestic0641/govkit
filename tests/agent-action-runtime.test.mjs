@@ -10,7 +10,7 @@ import {execFileSync,spawnSync} from 'node:child_process';
 import {loadAction,serveAction,telemetryProjection,actionSourceIdentity} from '../.openspec-kit/lib/agent-action-runtime/action.mjs';
 import {validateWorkingStateInput,validateActionInvocation,validatePublicSchemaValue} from '../.openspec-kit/lib/agent-action-runtime/contracts.mjs';
 import {instructionSection,instructionPresent,factPresenters} from '../.openspec-kit/lib/agent-action-runtime/template.mjs';
-import {targetCatalog,qualifyTarget,selectedTargetEvidence,classifyPlacement} from '../.openspec-kit/lib/agent-action-runtime/targets.mjs';
+import {targetCatalog,qualifyTarget,qualifySelectedTarget,selectedTargetEvidence,classifyPlacement} from '../.openspec-kit/lib/agent-action-runtime/targets.mjs';
 import {familyCatalog,renderAction,renderWithinTurnReminder,withinTurnReminderSource} from '../.openspec-kit/lib/agent-action-runtime/governance-family.mjs';
 import {projectHistory} from '../.openspec-kit/lib/agent-action-runtime/working-session.mjs';
 import {nativeContext} from '../.openspec-kit/lib/agent-action-runtime/session.mjs';
@@ -1836,4 +1836,41 @@ test('roadmap-isolated-workspace placement passes the strict confirmation result
  const placement = classifyPlacement({kind:'roadmap',identity:'strategy'},catalog,'change/delivery');
  assert.doesNotThrow(() => validatePublicSchemaValue(placement, placementSchema));
  assert.throws(() => validatePublicSchemaValue({...placement,status:'arbitrary'}, placementSchema), /judgment-schema-invalid/);
+});
+
+
+test('archived completion qualification admits only archive-only owning-branch changes',()=>{
+ const target={kind:'change',identity:'resume-canary'};
+ const evidence={...target,localOnly:true,existing:false,archived:true,active:[],archives:[{observedBranch:'change/resume-canary'}]};
+ assert.deepEqual(qualifySelectedTarget(target,evidence,'osgk-change-complete'),{existing:true,requiredBranch:'change/resume-canary'});
+ const refused=(t,e,entry='osgk-change-complete')=>assert.throws(()=>qualifySelectedTarget(t,e,entry),{code:'archived-target-requires-owning-route'});
+ for(const entry of ['osgk-change-initiate','osgk-plan-review','osgk-change-execute','osgk-change-review','osgk-change-update',null])refused(target,evidence,entry);
+ for(const observedBranch of ['main','change/other',undefined])refused(target,{...evidence,archives:[{observedBranch}]});
+ refused(target,{...evidence,existing:true,active:[{observedBranch:'change/resume-canary'}]});
+ refused(target,{...evidence,archives:[...evidence.archives,{observedBranch:'main'}]});
+ for(const kind of ['roadmap','improvement'])refused({...target,kind},{...evidence,kind});
+});
+
+
+test('native establish admits archived completion only on the owning branch',async()=>{
+ const run=args=>execFileSync('git',args,{cwd:fixture,encoding:'utf8'}).trim();
+ const branch=run(['branch','--show-current']);
+ const archived='openspec/changes/archive/2026-01-01-resume-canary';
+ const value={workingMode:'governed',frame:{target:{kind:'change',identity:'resume-canary'},authority:{authorizedEntry:'osgk-change-complete',provenance:['Synthetic fixture owner direction; not authentic approval.']}}};
+ try {
+  run(['checkout','-b','change/resume-canary']);
+  await mkdir(join(fixture,archived),{recursive:true});
+  await writeFile(join(fixture,archived,'.openspec.yaml'),'schema: spec-driven\n');
+  const admitted=await harness().call('establish',value);
+  assert.ifError(admitted.error);
+  assert.equal(admitted.record.result.placement.status,'matched');
+  run(['checkout',branch]);
+  const refused=await harness().call('establish',value);
+  assert.ok(refused.error);
+  assert.match(refused.error.message,/archived-target-requires-owning-route/);
+ } finally {
+  run(['checkout',branch]);
+  await rm(join(fixture,archived),{recursive:true,force:true});
+  run(['branch','-D','change/resume-canary']);
+ }
 });

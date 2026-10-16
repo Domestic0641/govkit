@@ -221,13 +221,13 @@ applicability, task state, and destination safety. It then delegates the
 mutation to:
 
 ```sh
-openspec archive <change-name> --json --yes
+node .openspec-kit/bin/openspec-native.mjs archive <change-name> --json --yes
 ```
 
 OpenSpec owns spec synchronization, archive movement, warnings, and rollback.
 The governance workflow verifies the structured result and final repository
 state; it does not recreate the transaction with local copy or move logic.
-Use `--skip-specs` only when the reviewed feature policy permits it.
+Use `--skip-specs` only when the reviewed feature policy permits it. Immediately after the real archive, [Change Complete](../../.agents/skills/osgk-change-complete/SKILL.md#procedure) compares synchronized spec bytes with the saved rehearsal digests before any correction, link or evidence effect.
 
 ## Troubleshoot safely
 

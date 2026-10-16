@@ -227,9 +227,15 @@ function targetEvidence(target, active, archives) {
   const sorted = rows => [...new Map(rows.map(row => [`${row.source}:${row.path}`, row])).values()].sort((a,b) => `${a.source}:${a.path}`.localeCompare(`${b.source}:${b.path}`));
   return { kind: target.kind, identity: target.identity, existing: active.length > 0, archived: archives.length > 0, active: sorted(active), archives: sorted(archives) };
 }
+function resumableArchivedChange(target, evidence, entry) {
+  return target.kind === 'change' && entry === 'osgk-change-complete'
+    && evidence.existing === false && evidence.archives?.length > 0
+    && evidence.archives.every(row => row.observedBranch === `change/${target.identity}`);
+}
 export function qualifySelectedTarget(target, evidence, entry) {
   if (!target || !['roadmap', 'improvement', 'change'].includes(target.kind) || !SLUG.test(target.identity)) throw coded('frame-target-invalid');
   if (!evidence || evidence.kind !== target.kind || evidence.identity !== target.identity || evidence.localOnly !== true) throw coded('selected-target-source-unavailable');
+  if (resumableArchivedChange(target, evidence, entry)) return {existing: true, requiredBranch: `change/${target.identity}`};
   if (evidence.archived) throw coded('archived-target-requires-owning-route');
   const key = target.kind === 'change' ? `${evidence.existing ? 'existing' : 'new'}-change` : target.kind;
   if (entry !== null && !ENTRIES[key].includes(entry)) throw coded('target-entry-incompatible');

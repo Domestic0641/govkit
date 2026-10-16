@@ -42,7 +42,8 @@ external-advisory standard; it does not use this local runtime.
   skill's exact inputs expose a consequential contradiction. An automatic
   same-turn handoff reuses applicable meaning and still passes this skill's
   own gate.
-- Run Operations' structured OpenSpec diagnostics, `openspec status --change
+- For archive-only local markers, use [Resume after the real archive](#resume-after-the-real-archive) instead of active-change diagnostics and steps 1–7.
+- For an active change, run Operations' structured OpenSpec diagnostics, `openspec status --change
   <name> --json`,
   `openspec instructions apply --change <name> --json`, and strict validation;
   read every reported context file.
@@ -92,7 +93,7 @@ Ordinary completion retains the Paseo workspace and worktree. Only later exact
 owner Direction may enter
 the [Paseo archive boundary](../../../.openspec-kit/standards/harness-workspaces.md#completion-and-retained-workspaces).
 
-- **Entry:** One active change is requested for completion.
+- **Entry:** One active change is requested for completion, or archive-only local markers qualify for [Resume after the real archive](#resume-after-the-real-archive).
 - **Pass:** Delivery and proof tasks are complete; every stable evidence and
   acceptance label has a valid terminal result; the applicable isolated or
   bounded review passes; blocking
@@ -244,14 +245,17 @@ with these exact values:
    requalifies acceptance and supplies a new **A** before Change Complete
    restarts. Do not add a merge to **A..C**. A setup failure requires its exact
    prerequisite to be resolved; do not waive or bypass the rehearsal.
-   After real synchronization, apply only the prequalified exact spec-output
-   correction after comparing original bytes; output drift stops. Rerun strict
+   Save the passing rehearsal JSON outside the repository for the step 7
+   comparison. After that comparison passes, apply only the prequalified exact
+   spec-output correction, checking its original bytes first. Report output
+   drift as `archive-divergence` and follow step 7, not as a whitespace failure.
+   Rerun strict
    specs validation and the shared final-tree policy after actual archive/link/
    evidence effects, using accepted **A** and the actual archive destination.
    Repeat if **T** or the prepared tree changes; never reuse the projection as
    proof of later writes or rewrite preserved evidence.
 6. Keep OpenSpec archival independent from Paseo workspace retention. Invoke
-   `openspec archive <change> --json --yes` exactly once after all OpenSpec
+   `node .openspec-kit/bin/openspec-native.mjs archive <change> --json --yes` exactly once after all OpenSpec
    completion guards pass; do not archive a Paseo workspace as part of ordinary
    completion. Record its exact identity as retained by default even when
    workspace safety guards pass. Human-managed Paseo workspaces, backing
@@ -263,7 +267,22 @@ with these exact values:
    `skip_specs: true` metadata needs no invented delta or extra flag;
    `retire_capabilities: true` is consumed only after the feature-policy guard
    passes. Do not separately sync, move, prepare, or implement rollback.
-7. On structured success, verify every accepted-spec addition, modification,
+7. Immediately after structured archive success, before any correction, link
+   rewrite or evidence write, run:
+   `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change <name> --compare-synced <saved-rehearsal-json> --json`.
+   Compare against the passing JSON saved outside the repository in step 5.
+   On `archive-divergence`, record the returned paths and expected/actual
+   digests in the archived `evidence.md`. Commit the actual archive result and
+   that evidence on `change/<name>` as
+   `complete: recovery checkpoint after archive divergence for <name>`.
+   Verify that this recovery checkpoint descends from unchanged **A**, and
+   retain it for inclusion in **C** under Operations' recovery rules. Stop and
+   report the repository, worktree, branch and recovery checkpoint; name
+   [Resume after the real archive](#resume-after-the-real-archive) as the
+   governed next route. Do not call this a whitespace failure. On
+   `setup-failed`, preserve the exact state and stop under the recovery rules;
+   do not treat an unavailable comparison as a pass.
+   Only after a passing comparison, verify every accepted-spec addition, modification,
    removal, rename, migration, or retirement and verify the active change now
    has no working copy and is present only at the reported archive path. A
    successful result that carries warnings requires this state verification
@@ -326,7 +345,10 @@ with these exact values:
     Stop on drift or ambiguity; do not squash, rebase, bypass, force, change settings, or
     auto-resolve. If **T** moves after rehearsal and a conflict appears after
     the real archive, record this residual race and stop under the existing
-    integration rules. Do not admit the archived target or add a recovery route.
+    integration rules. Commit a recovery checkpoint containing the actual
+    archive result and stop evidence as in step 7, preserving **A** and the
+    recovery lineage for **C**. Report the exact recovery state and name
+    [Resume after the real archive](#resume-after-the-real-archive).
 12. On a direct route, publish and verify the integrated default tip once when
     authorized by cadence/exact grant. Use the verified merge/default and topic
     refs as the result; create no post-merge evidence successor or second
@@ -338,6 +360,60 @@ with these exact values:
     local-only cleanup performs no remote mutation or publication claim.
     Report **A**, **C**, **T**, **M**, integration, cleanup, remote state and every
     actual success, failure and limitation in `evidence.md`.
+
+## Resume after the real archive
+
+Use this route only when Change Complete is entered for a change whose only
+local markers are archived. Governance admission permits entry, not recovery
+effects. Keep the placement, authority, overlap and exact-path safeguards above;
+do not rerun active-change diagnostics, archive guards or steps 1–7 against an
+absent active change. Before any effect, verify all four conditions:
+
+1. The archived record contains Change Review's acceptance outcome for **A**.
+   The current tip is a committed recovery checkpoint descending from unchanged
+   **A**. A dirty worktree containing uncommitted archive results is ineligible:
+   stop, report the exact repository, worktree, branch and dirt under
+   [Retain and report recovery state](../../../.openspec-kit/standards/operations-and-handoffs.md#retain-and-report-recovery-state),
+   and leave the recovery decision to the owner.
+2. Exactly one `openspec/changes/archive/<date>-<name>/` destination exists and
+   no active `openspec/changes/<name>/` exists.
+3. The recovery checkpoint is not an ancestor of freshly qualified **T**. If
+   already integrated, refuse resumption without changing anything.
+4. Archived `evidence.md` identifies the stop: archive divergence, post-archive
+   whitespace or validation failure, or an integration stop after real archive.
+
+If any condition is missing, ambiguous or false, stop with the exact state and
+the decision or evidence needed. Do not infer acceptance or silently qualify a
+dirty archived state. Resolve **A**, **C**, **T**, **M**, integration and cleanup
+authority through Operations, then emit the canonical declaration before effects.
+
+Permitted corrections preserve meaning. For archive divergence:
+
+1. Choose an empty or absent directory outside the repository and save the JSON
+   outside it, also outside the repository. Regenerate the specs from **A**:
+   `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change <name> --source-ref <A> --write-specs <tmp> --json > <regenerated-json>`.
+   Require `passed`. This materializes committed `openspec/` inputs and runs
+   the pinned archive in a disposable copy; it does not archive the real change.
+2. Replace only each divergent `openspec/specs/**` path with its matching bytes
+   under `<tmp>/openspec/specs/**`. Restore a missing expected file; remove an
+   unexpected divergent file only when absent from the regenerated path set.
+   Do not edit requirement meaning or other paths.
+3. Verify the restored tree:
+   `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change <name> --compare-synced <regenerated-json> --json`.
+   Require `passed` before any prequalified exact spec-output correction, whose
+   original bytes must still match. An unavailable or divergent result stops.
+
+The other permitted effects are the prequalified exact spec-output correction,
+precomputed link rewrites and evidence appends, then steps 8–13: separate strategy
+handoff, final strict validation and whitespace checks, **C**, integration,
+qualified publication and cleanup. Preserve the recovery checkpoint in **C**.
+Recheck current **T** and the actual final tree; do not reuse a projection as
+proof of later writes.
+
+Never archive again, unarchive, change requirement meaning, edit acceptance or
+review records, reopen acceptance, or re-enter Change Execute or Change Review.
+A defect requiring any forbidden effect stops with exact archived state and the
+owner's required decision; it does not broaden this route.
 
 ## Permitted writes
 
@@ -359,8 +435,9 @@ with these exact values:
 - **Return:** Use the lifecycle owner named by the authority gate for a missing
   prerequisite. Route strategic roadmap ambiguity to Roadmap Develop.
 - **Mutations while unresolved:** None before mutation. After a partial
-  failure, record only the exact recovery evidence required by the completion
-  contract.
+  failure, record only the exact recovery evidence and qualified recovery
+  checkpoint required by the completion contract; later continuation must pass
+  [Resume after the real archive](#resume-after-the-real-archive).
 - **Stop:** Preserve the exact partial state and stop. Do not destructively
   move an archived change back, fabricate success, or continue into
   unqualified effects.
