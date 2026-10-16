@@ -27,6 +27,30 @@ Launch the qualified planner only after approval through `session-handoff.mjs`, 
 
 ## Stage 2
 
+- Superseded: the earlier acceptance-ready result below no longer stands, because of this owner feedback.
+
+### CR-2: plan correction (owner-directed, confirmed)
+
+- Source: owner feedback after Stage 2. The owner asked whether the governance instructions could carry the exact path for running the command, then chose to fold "the fact version" into this change. Human Acceptance is withheld "until we know that this is working". The owner confirmed the correction below after checking that the injected facts come from the session's starting checkout (`ctx.cwd` in `.openspec-kit/pi/package/extensions/index.ts`), not from the agent's current shell directory.
+- Classification: protected plan correction within this change, which keeps the same outcome (agents run governance commands from the right checkout). Route: Change Update, then Plan Review (this session), then Change Execute, then this Change Review.
+- Changed meaning:
+  - `governance.establish-frame` and `governance.continue-frame` also declare the existing `worktree.identity` fact ("Canonical worktree").
+  - Step 2 of each procedure tells the agent to run `./osgk governance.confirm-frame` from that path.
+  - A new spec scenario covers this behaviour.
+  - Proof gains a focused render test and a live Pi check: a command run from another checkout shows the mismatch refusal, and the injected context shows the session checkout path. The live check gates HA-1.
+  - CR-1's missing comma is fixed in the same Execute pass.
+- Preserved:
+  - the strict session-to-checkout binding, with no redirect;
+  - the delivered mismatch diagnosis and fix (the CR-0 review stands for those surfaces);
+  - the prose rules;
+  - no new fact type and no procedure templating;
+  - standalone, with no roadmap involvement.
+- Rejected simpler or alternative options:
+  - a new `session.checkout` fact, which duplicates `worktree.identity`;
+  - path placeholders in the procedures, which would change rendering and source identity for every action.
+
+### Earlier Stage 2 result (superseded for acceptance)
+
 - No item requires correction. CR-1 is accepted as nonblocking. No plan, roadmap or Execute route is needed. Stage 2 is stable.
 - Outcome: the 2026-10-16 failure mode now produces a diagnostic that names both checkouts and gives the re-run instruction. The binding stays strict, and agents sent into worktrees are told where governance commands run. This achieves the confirmed outcome without shifting work to the user.
-- Acceptance readiness: ready for Human Acceptance HA-1. Accept the delivered checkout-mismatch diagnosis and the instruction wording, with CR-1 left as is.
+- Acceptance readiness (superseded by CR-2): HA-1 was offered, then withheld by the owner pending the live proof.

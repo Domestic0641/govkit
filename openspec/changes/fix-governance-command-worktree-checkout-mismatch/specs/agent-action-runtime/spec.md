@@ -17,3 +17,12 @@ SHALL NOT be loosened.
 #### Scenario: Other identity failures keep their reasons
 - **WHEN** the native context is malformed, oversized or fails a non-directory identity check
 - **THEN** the refusal reports that existing reason, not a checkout mismatch
+
+### Requirement: Governance instructions name the session checkout
+The establish and continue governance instructions SHALL show the checkout the
+session started in and SHALL direct governance commands to run from it.
+
+#### Scenario: Governance instructions name the session checkout
+- **WHEN** the establish or continue governance instructions are served to a session
+- **THEN** they include the Canonical worktree (`worktree.identity`) fact for the checkout the session started in
+- **AND** the submission step tells the agent to run `./osgk governance.confirm-frame` from that path, even when other work happens in a worktree

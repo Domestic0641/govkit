@@ -90,6 +90,43 @@ temporary transport directory and a mismatched `cwd`, asserting the code, the
 the `docs/testing.md` row for this group is unchanged because its purpose,
 setup and trigger already cover native verifier causes.
 
+### 5. Show the session checkout in the governance instructions (CR-2)
+
+The Pi extension renders the injected governance context with `ctx.cwd`, the
+session's starting directory. The agent's shell `cd` does not change it. The
+existing `worktree.identity` fact (`realpath` of the repository root, presenter
+`path`, label "Canonical worktree") therefore shows exactly the checkout that
+governance commands must run from.
+
+- Add `worktree.identity` to the `facts` list of
+  `governance/establish-frame.yaml` and `governance/continue-frame.yaml`, after
+  the existing two branch facts.
+- In step 2 of `procedures/establish-frame.md` and step 3 of
+  `procedures/continue-or-modify-frame.md`, say to run
+  `./osgk governance.confirm-frame establish` from the root at the Canonical
+  worktree (`worktree.identity`) path, even when other work happens in a
+  worktree. Keep each sentence otherwise unchanged.
+- Do not add a fact, presenter or procedure placeholder. Changing the action
+  sources changes their source identity, so live sessions re-establish once.
+  This is the existing, intended behaviour.
+- `worktree.identity` has failure class `blocker`. Inside a Git checkout it
+  always resolves, the same as the `git.branch` fact already declared there.
+  Execute records any rendering refusal rather than working around it.
+- A hand-run command from a worktree reports that worktree in its own output.
+  It is refused with the Decision 1 mismatch diagnosis, which names the
+  correct checkout.
+
+Proof:
+- Extend an existing render assertion: the served `governance.establish-frame`
+  and `governance.continue-frame` text includes the "Canonical worktree" fact
+  with the fixture's real path, and step 2/3 text names it.
+- Live check in a real Pi session from this worktree (recorded as Automated
+  Evidence 3 and repeated for HA-1):
+  - Run `./osgk governance.confirm-frame` from another existing checkout of
+    this repository and observe the checkout-mismatch refusal with no attempt
+    written.
+  - Observe the next injected context showing this worktree's path.
+
 ## Documentation Plan
 
 | Target | Change | Task |
@@ -98,6 +135,9 @@ setup and trigger already cover native verifier causes.
 | Root `AGENTS.md` managed block and `.openspec-kit/docs/generated/**` | Regenerated only, never hand-edited | 2.4 |
 | `.openspec-kit/standards/workflow-rules.md` | One sentence, Decision 3 | 2.2 |
 | `.agents/skills/osgk-roadmap-develop/SKILL.md`, `.openspec-kit/standards/harness-workspaces.md` | Exception clause, Decision 3 | 2.3 |
+| Governance action YAML and procedures (`establish-frame`, `continue-or-modify-frame`) | Decision 5 fact and step wording | 4.1 |
+| `.openspec-kit/templates/agents-block.md` | CR-1 comma only | 4.2 |
+| Generated `AGENTS.md` block and catalog | Regenerated only | 4.3 |
 | `docs/testing.md` | Unchanged | none |
 
 ## Risks / Trade-offs

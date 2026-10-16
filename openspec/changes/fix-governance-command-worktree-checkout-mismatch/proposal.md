@@ -37,6 +37,12 @@ evidence the session never checks.
   checkout; other work in a worktree still runs there by command working
   directory.
 - One focused test proves the new reason and fix.
+- The establish and continue governance instructions also show the existing
+  `worktree.identity` fact ("Canonical worktree"). It is computed in the
+  checkout where the session started. Step 2 of each instruction tells the
+  agent to run `./osgk governance.confirm-frame` from that path. A live check
+  in a real Pi session proves both the refusal and the injected path before
+  Human Acceptance. (Added at Change Review by owner direction, CR-2.)
 
 ## Capabilities
 
@@ -54,6 +60,9 @@ None.
 - Code: `.openspec-kit/lib/agent-action-runtime/session.mjs`,
   `.openspec-kit/lib/agent-action-runtime/interfaces.mjs`.
 - Tests: `tests/agent-action-runtime.test.mjs`.
+- Action configuration: `.openspec-kit/config/agent-actions/governance/establish-frame.yaml`,
+  `continue-frame.yaml`, `procedures/establish-frame.md`,
+  `procedures/continue-or-modify-frame.md`.
 - Documentation: `.openspec-kit/templates/agents-block.md` (root `AGENTS.md`
   managed block and generated catalog pages are regenerated), `.openspec-kit/standards/workflow-rules.md`,
   `.agents/skills/osgk-roadmap-develop/SKILL.md`,
@@ -72,6 +81,11 @@ None.
   `01a14686-6370-70d8-a11f-69bf137a2698` (Paseo agent
   `d84b94a7-e95b-4618-bd39-1cde22cb42ec`). Planning confirmation grants no
   implementation authority.
+- **Review correction (CR-2):** at Change Review the owner directed folding the
+  "fact version" into this change. After it was confirmed that facts are
+  produced from the session's starting checkout, the owner answered "If so, I
+  agree" to reusing `worktree.identity`, adding a live check and fixing the
+  CR-1 comma. Human Acceptance waits for that live proof.
 - **Roadmap relationship:** standalone, by informed owner decision. None of the
   four active roadmaps plans this. `cli-agent-actions` owns the delivered
   runtime, but this is a narrow defect in it, not strategy. No sequencing,
