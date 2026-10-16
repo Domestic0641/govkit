@@ -124,3 +124,182 @@ Corrections route Change Update → Plan Review after the owner decides F3, F4 a
 - **Applied:** F1 `always-ask` yes marked by `--approval-source launch-statement-yes`, request words alone refused; F2 MODIFIED "One harness-neutral session-handoff helper performs launches" and "The Paseo implementation exposes only start" for read-only `profile` (inventory access only), routing defined, reconciliation rows added; F3 launch-rule step 1 added to D5 and Task 5.1; F4 a role reference to an absent tier means the owner names the pair.
 - **F5 (owner decision):** the round 4 reply named numbers one and two; confirm that "make these corrections" also accepted the minimal scope (exact IDs only, no tier alternatives, no `--choice-index` or `--confirm`, one title retry).
 - **Validation:** strict valid; archive rehearsal passed.
+
+
+## Round 6 — Stage 2 receipt and qualification
+
+The plan is not stable. Three plan defects and one unresolved scope approval
+need a single owner decision before another correction cycle. No planning or
+implementation changes are authorized by this assessment.
+
+- **Entry and authority:** human, owner-approved handoff: “Open a sol 6.1 medium session to route this to stage 2 disposition”; explicit invocation of `osgk-plan-review`. This authorizes disposition, not corrections or execution.
+- **Baseline:** `b5925001f5f4862eb61ba0abb0668b0a7bb10e0e`, tree `c9a624efb281f026227b81e90f53e0bdc7009057`; originating base `db520a3c89e2bb533895103492ef8ef64fd61723` remains an ancestor. Preserve the reviewed baseline.
+- **Placement:** exact registered non-primary worktree `/home/ubuntu/.paseo/worktrees/2zzjpg1o/configurable-recoverable-session-handoffs`, branch `change/configurable-recoverable-session-handoffs`; actual startup cwd and `PASEO_AGENT_CWD` match. Read-only session verification passed. Public workspace inventory matches `wks_f2194cc4cb93955b`, project `openspec-governance-kit`, canonical name and cwd.
+- **Incoming advice:** [round 6 report](evidence/plan-review-r6-stage1.md), SHA-256 `33f7b1ea971c2ae1a9f28ecc82dc2e5963219df84908f6279c38d82e9474748b`. It was already untracked at admission and is preserved unchanged, not added to this checkpoint. Its four decision-bearing claims and their dispositions are recorded below so this record does not depend on committing that file. Reviewer model, isolation and cleanup were not independently established; do not describe it as a verified sealed dispatch.
+- **Runtime and schema:** fresh exact-version preflight passed, OpenSpec 1.14.1, healthy root. Structured Status reports `isPlanningComplete: true`, proposal, design, tasks and three nested spec files (`governed-work`, `governed-review`, `plan-review`). Apply Instructions reports 14 tasks, all unchecked; implementation has not begun.
+- **Complete-plan readiness:** artifact/ledger structure is complete: one Documentation Plan in design, one Evidence and Acceptance Plan in proposal, sequential AE1–9 and HA1, result-named task groups with deliverables and checks. Substantive readiness fails on the contradictions and recovery gaps below; this is a correction to an existing complete plan, not an incomplete first plan. No stability, new rigor selection or reviewer dispatch follows.
+- **Current validation:** strict validation passed. Practice archive against qualified default ref `origin/main` (`2016f042b49f87d9ee7638f848ecf7333f5c2413`, also local `main`) returned `passed`, paths `[]`, detail `null`. This exercises merged delta applicability but does not prove behavioral consistency or owner authority.
+- **Scope and overlap:** bounded assessment of returned findings, context-integrated Stage 2; no new Stage 1 launch. Of the named task-1.1 overlap paths, default has changed only accepted `plan-review/spec.md`, adding preserved-evidence whitespace treatment. The planned rigor delta does not modify that requirement; rehearsal passed. Recheck before later mutation; no merge or roadmap edits here.
+
+## Round 6 — Stage 2 assessment
+
+### Review Finding 1 — conflicting launch-confirmation rules
+
+**Source:** additional Stage 1 inspection at the round 6 baseline. The
+`governed-work` requirement “The agent states the launch before it starts”
+requires `launch-statement-yes` for every profile-selected `always-ask` launch.
+The escalation requirement, D3 table and Task 3.2 instead say escalation
+approval alone confirms a higher-tier launch. AE2 repeats the unconditional
+refusal. Direct comparison confirms that one request is required both to
+launch and to refuse.
+
+**Disposition:** accept; **response class:** plan correction; blocking now
+because approval enforcement and its tests contradict each other. Restore the
+already-recorded D3 distinction: default tier needs `launch-statement-yes`;
+a higher tier needs recorded escalation approval, which also confirms that
+launch. Original request words alone are still insufficient. Amend the general
+requirement and add an escalation-only confirmation scenario; align AE2,
+Task 3.2 and any explanatory migration/removal text that says every launch
+needs a separate yes. Test default-tier refusal, default-tier yes,
+escalation-only approval and missing escalation approval separately for both
+helpers. Do not introduce a second confirmation for the approved escalation.
+
+**Route/status:** include in the consolidated Change Update packet after the
+owner decision below; unresolved, not applied. The report grants no correction
+authority. The repair restores settled intent, but does not remove the
+independent convergence and scope-approval stops.
+
+### Review Finding 2 — title text does not prove safe rejection
+
+**Source:** additional Stage 1 inspection at the round 6 baseline. D4 uses
+case-insensitive `title` plus later observed text; Task 2.2 explicitly tests
+recognition without observed text. The requirement calls for an argument or
+validation rejection, but no settled predicate proves that creation was
+impossible. A timeout or transport error can mention a title, and an empty
+list cannot rule out delayed creation. This is a supported design/proof gap,
+not evidence that the current helper already creates duplicates: current
+helpers stop on start exceptions.
+
+**Disposition:** accept; **response class:** plan correction; blocking now
+because broad classification could defeat the promised no-duplicate behavior.
+Recommend permitting the existing single title retry only for a narrowly
+matched CLI validation rejection whose installed source establishes that it
+occurs before session creation. Title text alone, timeout, transport failure,
+unparseable output and no immediate session match are never that proof.
+Reconcile first as planned; otherwise stop without retry and report the marker.
+Before freezing the corrected plan, inspect the installed CLI source read-only
+and preserve the actual supported signature and pre-creation path in D4 or
+change-local support. If no reliable discriminator exists, return that specific
+limitation to Stage 2 rather than inventing one or leaving the choice to Execute.
+No deliberately invalid run or real launch is authorized here.
+
+Update the confirmed-rejection requirement/scenarios, D4, Task 1.2, Task 2.2,
+AE5 and their recovery summaries. Replace the generic-title positive test with
+the proven signature; add negative cases for title-bearing timeout/transport
+errors with no immediate match, unknown errors and delayed creation. Keep at
+most two starts, no retry after uncertainty, no packet-send retry and unchanged
+provider/model/thinking/workspace/task/packet/approval.
+
+**Route/status:** proposed protected-plan clarification/narrowing through
+Change Update then Plan Review; pending owner approval and source qualification.
+This inspection found no host signature and makes no runtime-verification claim.
+
+### Review Finding 3 — inspect the unique candidate before adoption
+
+**Source:** additional Stage 1 inspection at the round 6 baseline. Context
+lists `ls` fields `id`, `name`, `provider`, `thinking`, `cwd`, not model. D4
+requires a model match before adoption and puts `inspect` later. The plan does
+not establish the required listing field. Actual inventory availability remains
+unverified; absence from this evidence is not proof the field cannot exist.
+
+**Disposition:** accept; **response class:** plan correction; blocking now
+because the promised adoption path rests on unverified data. Recommend matching
+marker and canonical workspace in the list, rejecting multiple candidates,
+then inspecting the unique candidate before adoption. Require explicit
+non-archived state and exact provider/model/thinking/cwd from inspection;
+missing fields, inspect failure, archived state or mismatch stop as
+`launch-outcome-unknown`, without retry or packet send. Reuse the same identity
+check on successful starts; do not add an inventory service or persistent state.
+
+Amend D4 step 4 and its relationship to step 7, Task 1.2, Task 2.2, the uncertain
+outcome requirement/scenarios and AE6. Tests must model a list with no model
+field, a matching inspected candidate, each mismatch/missing field, inspect
+failure, archived candidate and multiple matches. Adopt only this attempt's
+session; review still stays within the original ten-minute ceiling.
+
+**Route/status:** proposed protected-plan realization through Change Update
+then Plan Review; pending the consolidated owner approval. Inspection adds one
+read-only identity check to recovery, not authority to reuse another session.
+
+### Review Finding 4 — earlier scope cuts still lack exact confirmation
+
+**Source:** round 5 Review Finding 5, carried forward by round 6 Review Finding
+4; original baseline `b67d467e`. Round 4 records “Number one, I agree, number
+two let's defer never ask. All right, please launch roadmap and also make these
+corrections.” Round 5 expressly leaves confirmation of the minimal cuts open.
+The proposal nevertheless presents exact IDs only, removal of tier alternatives
+and flags, and one title retry as settled. Those durable quotations do not
+resolve the mapping to the missing numbered explanation. This session's launch
+approval covers disposition only and does not fill that gap.
+
+**Disposition:** pending owner decision; **response class:** plan correction
+if confirmed. Recommend confirming exact model IDs only, one pair per tier
+with owner choice when absent, no tier alternatives, no `--choice-index` or
+separate `--confirm`, and one title retry subject to Finding 2's safety proof.
+Keep `never-ask` deferred as already explicitly directed. Do not claim these
+remaining cuts were previously approved merely because they were implemented
+in planning files. After confirmation, reconcile proposal provenance/baselines
+and the review record; check D2–D4, deltas and tasks against that exact decision.
+
+**Route/status:** owner decision before Change Update. No private source
+conversation was reconstructed, and no authority beyond the preserved words
+is inferred. There is no independent roadmap correction: origin remains
+standalone, mapping remains the separately owned roadmap's responsibility.
+
+## Round 6 — consolidated recommendation and requested decision
+
+Confirm the scope cuts above and authorize one consolidated Change Update →
+Plan Review cycle for Findings 1–3 and the provenance repair. Several correction
+rounds have already occurred; this is a convergence stop, not permission for
+another automatic cycle. A subsequent blocking result must return to the owner
+rather than silently beginning further corrections.
+
+The practical result would be one consistent approval rule, title retry only
+when non-creation is established, and identity inspection before recovery
+adoption. Default-tier confirmation, owner-approved escalation, named-pair
+precedence, profiles/overlay and the three settings remain. No new launch
+paths, automatic escalation, `never-ask`, Windows actions, persistent registry,
+changed model fallback or packet-send retry are introduced. The Kit default
+and upgrade effects already disclosed in the proposal remain unchanged.
+
+**Minimum-sufficiency comparison:** the objective remains fewer repeated model
+questions with safe, faithful handoffs. A title cap and stopping on every
+failed start is simpler and safe, but omits the retained recoverable-session
+adoption and bounded title recovery. The recommendation retains those outcomes
+without broader recovery machinery: one proven rejection signature, one unique
+candidate inspection, and focused positive/negative tests in the existing
+suite. No alias layer, alternative-choice UI, new service or new test apparatus
+is needed. If the signature cannot be proved, stopping is preferable to an
+unsafe retry; do not weaken the duplicate-prevention promise to retain a feature.
+
+**Affected proof and acceptance:** AE2, AE5 and AE6 need the changes above;
+AE7 must still prevent sending on mismatch. Preserve the aims and methods of
+AE1, AE3, AE4 and AE9 and the full-suite obligation AE8; this review does not
+claim any implementation tests have passed. Repeat strict validation, archive
+rehearsal, affected requirement/scenario comparison and focused structure/link
+checks after correction. HA1 stays the owner's later review of delivered roles
+and approval behavior; it is not accepted here. The real launch and invalid-run
+permissions remain for separately approved Execute entry, not this review.
+Stability and acceptance preview are withheld while these blockers remain.
+
+- **Scope:** one bounded correction of this existing plan and its authority record; no implementation.
+- **Authority:** request explicit confirmation of the scope cuts and this consolidated correction cycle; the current handoff authorizes only assessment and its record.
+- **Intended mutation surfaces:** this change's `proposal.md`, `design.md`, `tasks.md`, `specs/governed-work/spec.md`, and Review-owned `plan-review.md`; only if directly required for consistency, its `specs/governed-review/spec.md`. No accepted specs, implementation or roadmap writes.
+- **Excluded authority:** execution, invalid launch probes, real sessions, Windows operations, acceptance, completion, push/publication and further unapproved correction cycles.
+- **Requested sequence:** owner confirmation → qualified Change Update (including read-only installed-CLI source inspection before settling the classifier) → checkpoint → Plan Review Preflight and disposition; no Change Execute.
+
+### Record checkpoint and communication reconciliation
+
+- **Run:** round 6 human record-only Plan Review, session `64c81115-7ebc-4822-8a8a-1141802656ed`; baseline and immutable base as above. Existing source mutation is `plan: apply Plan Review round 5 corrections`; its identity is substantively reviewed and must not be amended.
+- **Checkpoint decision:** terminal manual record-only `review:` successor, message `review: disposition Plan Review round 6 findings`, parent the exact baseline. Only `plan-review.md` is staged. Required durability is the stopped Stage 2 assessment and owner decision request. The incoming report remains unchanged/untracked; no unrelated contribution is included. No publication is authorized or attempted.
+- **Rewrite targets:** this round's assessment/recommendation and the owner-facing decision request; reader is the owner deciding scope and the next agent consuming an authorized correction packet. Actual rewrite changed “classification/adoption deficiencies prevent stability” into the concrete rejection-proof and inspect-before-adoption explanations above, and replaced an identifier-only approval request with the stated changes and requested sequence. Reconciliation: both targets materially simplified; identifiers, quoted authority, evidence limits, safeguards, affected paths and stops retained. No protected ambiguity was guessed: classifier proof and scope confirmation remain explicit unresolved gates. This editorial operation is not review evidence or acceptance.
