@@ -58,3 +58,10 @@ Corrections route Change Update → Plan Review after the owner decides F3, F4 a
 | F5 AE9 sends a live packet into this worktree | Accepted | Test-only no-send switch: AE9 proves launch up to observed identity, then stop/archive; record post-stop `git status`, `git log -1`, `paseo ls` |
 | F6 skill text becomes inaccurate | Accepted | Add `osgk-plan-review` step 8 and link-only step 4 adjustments in both review skills to the Documentation Plan; correct the grep claim |
 | F7 correction classes decided in Execute | Accepted | Any class beyond title shortening goes through Change Update before shipping; title retry described as defence against a future limit change |
+
+## Round 2 — owner decisions and Change Update
+
+- **Owner:** "Decision 1 - if I ask for a session and give the model then that counts as approval. 2 yes".
+- **Applied:** a session request naming the pair is approval; under `always-ask` a request without a pair and the Initiate continuation still state the pair and wait for yes; named pairs never override `always-external`; trigger tiers mapped and `never-ask` recorded as standing delegation; precedence keeps the `always-ask` question; AE9 uses a no-send switch with post-stop checks; skill links added (Task 5.4); extra correction classes need a Change Update; overlay `launch-approval` explicit.
+- **Validation:** strict valid; archive rehearsal passed.
+- **Next:** Plan Review round 3, isolated Stage 1, same rigor.

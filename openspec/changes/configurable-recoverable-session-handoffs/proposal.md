@@ -52,21 +52,25 @@ duplicate session, and never change what the owner approved.
      trigger, proceed after the statement.
    - `always-external`: no local session; lifecycle handoffs return the manual
      packet and reviews use the External Advisory handoff.
-   - An owner-named pair always overrides the role and counts as approval.
+   - An owner request that names the pair counts as approval; it never
+     overrides `always-external`. Under `always-ask` a request without a pair,
+     and the Initiate continuation, still get the statement and wait for yes.
+   - The project overlay can set `launch-approval`; the Kit default is
+     `always-ask`.
    - No usable role for the workflow keeps today's question.
 3. **Escalation triggers with evidence:** the owner asks; this change's review
    records show one (first-line) or two (extraordinary) returns by Plan Review
-   or Change Review; or the latest review recorded Deep or Adversarial rigor.
-   The agent cites the record.
+   or Change Review; or the latest review recorded Deep or Adversarial rigor
+   (first-line). The owner's request names its tier. `never-ask` is the
+   owner's standing delegation for these. The agent cites the record.
 4. **Pre-launch checks.** Provider, model and reasoning level must appear in
    the live inventory. Titles are helper-built, never from handoff text, and
    capped at 200 characters or the observed Paseo limit if lower.
 5. **Recovery.**
    - **Confirmed rejection (no session created):** correct only the launch
      expression and retry, within three attempts. Stop if the same failure
-     repeats. Allowed corrections are title shortening plus any other
-     expression-only correction whose rejection is observed on the host
-     during Execute.
+     repeats. Allowed correction is title shortening, guarding against a future
+     limit change; any other class needs a Change Update first.
    - **Never:** a different model, reasoning level, workspace, task or approval.
    - **Unavailable or ambiguous model:** stop; never a recovery fallback.
    - **Uncertain outcome:** reconcile against the session list first. One
@@ -83,7 +87,8 @@ duplicate session, and never change what the owner approved.
 **BREAKING (protected meaning):** the accepted requirement "OSGK never chooses
 the model or reasoning level" is replaced by owner-configured model roles.
 Consumer effect: every project that upgrades receives this Kit owner's role
-table with `always-ask`, so launches change from "name a model" to "here is the
+table with `always-ask`; the Initiate continuation also asks for a yes on its
+pair unless the owner named one, so launches change from "name a model" to "here is the
 planned model, yes?". A project changes models or the setting in its own
 `.osgk/model-roles.yaml`; it cannot edit the managed file. Changing the shared
 default needs a governed Kit change and a release.
@@ -165,6 +170,9 @@ since capture narrowed or changed it:
   "Can we have a setting (always ask, never ask, ask on escalation, always
   external)? For osgk the setting can start with always ask. And this applies
   to reviews as well as other lifecycles. Agree w the other recommendations."
+- Plan Review round 2, owner: "There should a project overlay for this setting
+  as well but default can be always ask."; "Decision 1 - if I ask for a session
+  and give the model then that counts as approval. 2 yes".
 - Planning grants no implementation authority.
 
 ## Plan baselines
@@ -190,7 +198,7 @@ since capture narrowed or changed it:
 - Automated Evidence 6: An uncertain start is reconciled against the session list; one match is adopted, and none or several stop as `ambiguous` with no further start.
 - Automated Evidence 7: Both helpers refuse after launch when the observed provider, model, reasoning or workspace differs from the approved request, and report the attempt record.
 - Automated Evidence 8: The existing session-handoff, governed-workspace and full repository test suites pass, and strict OpenSpec validation passes.
-- Automated Evidence 9: One real Linux `osgk-plan-review` launch on this host, selected from the planner default tier with recorded confirmation words and no `--model`, reports `launched` with a matching observed identity; the session is stopped and archived immediately after the result.
+- Automated Evidence 9: One real Linux `osgk-plan-review` launch on this host, selected from the planner default tier with recorded confirmation words, no `--model` and the test-only no-send switch, reports `launched` with a matching observed identity and sends no packet; the session is stopped and archived, and post-stop repository and session-list checks show no other change.
 - Human Acceptance 1: The owner reads the Kit default model-roles file, the *Model roles* section and the rewritten launch rule, and confirms they express the intended roles, tiers, `launch-approval` values and approval behaviour.
 
 ## Impact
@@ -203,6 +211,6 @@ since capture narrowed or changed it:
   not created by this change).
 - Standards and docs: `harness-workspaces.md`, `review-and-response.md`,
   `isolated-agent-profiles.md`, `.openspec-kit/docs/install-or-upgrade.md`.
-  No lifecycle skill changes.
+  Lifecycle skill text: `osgk-plan-review` steps 4 and 8, `osgk-change-review` step 4, `osgk-change-initiate` continuation (links only).
 - Tests: `tests/session-handoff.test.mjs`.
 - No new dependency; the existing readable-YAML reader is reused.

@@ -8,7 +8,7 @@ When no controlling plan entry or applicable Direction answers and the reviewer 
 - **THEN** review states the local pair, offers external, and dispatches only after the owner's yes
 
 ### Requirement: Reviewer escalation needs owner approval
-A reviewer tier above default SHALL need owner approval unless the setting is `never-ask` and a written trigger applies. The agent MAY recommend it from its judgment of the review, for example for Deep or Adversarial rigor.
+A reviewer tier above default SHALL need owner approval unless the setting is `never-ask`, the owner's standing delegation, and a written trigger applies. The agent MAY recommend it from its judgment of the review, for example for Deep or Adversarial rigor.
 
 #### Scenario: Agent recommends reviewer escalation
 - **WHEN** the agent judges that a review warrants a reviewer tier above default
@@ -31,7 +31,7 @@ The documented entry for a local review or a lifecycle launch SHALL be one helpe
 - **THEN** it runs the documented command without reading the helper source or writing a request file
 
 ### Requirement: Isolated Stage 1 asks local or external and the workflow chooses the local mechanism
-Review Preflight SHALL decide isolation under the existing coverage and rigor rules without asking the owner. When it selects isolation and no earlier precedence step answers, review SHALL ask one question offering a local or an external reviewer, stating local as the default only when the reviewer role supplies a pair. Local SHALL use the contained `pi-reviewer` session; external SHALL use the External Advisory handoff. The owner SHALL NOT choose the local mechanism.
+Review Preflight SHALL decide isolation under the existing coverage and rigor rules without asking the owner. When it selects isolation and no plan, Direction or question-free setting answers, review SHALL ask one question offering a local or an external reviewer, stating local as the default only when the reviewer role supplies a pair. Local SHALL use the contained `pi-reviewer` session; external SHALL use the External Advisory handoff. The owner SHALL NOT choose the local mechanism.
 
 #### Scenario: The question recommends a local pair
 - **WHEN** review asks the local-or-external question
@@ -50,14 +50,14 @@ Review Preflight SHALL decide isolation under the existing coverage and rigor ru
 - **THEN** no local-or-external question is asked and no reviewer starts
 
 ### Requirement: Only the owner selects reviewer configuration by precedence
-Only the owner SHALL select the isolated reviewer route (local or external) and a local reviewer's model and reasoning, directly or through their reviewer profile. After automatic Review Preflight selects isolation, precedence SHALL be the controlling owner-approved plan, then applicable current owner Direction, then the reviewer profile's default tier, then one exact owner question. No agent recommendation, producer lookup, provider default or mapping SHALL select a reviewer.
+Only the owner SHALL select the reviewer route and a local reviewer's pair, directly or through model roles and `launch-approval`. After Preflight selects isolation, precedence SHALL be the controlling plan, then current owner Direction, then the reviewer role under the `launch-approval` setting, which under `always-ask` still asks, then one exact owner question. No agent recommendation outside `never-ask` triggers, producer lookup or provider default SHALL select a reviewer.
 
 #### Scenario: A controlling plan selects one pair
 - **WHEN** automatic isolation is eligible and the controlling plan records a still-supported `local` choice with a pair, or an `external` choice
 - **THEN** review uses that choice without reconfirmation and records its plan/checkpoint provenance
 
 #### Scenario: No applicable pair exists
-- **WHEN** neither controlling plan, applicable Direction nor a usable reviewer profile supplies the local-or-external choice and, for local, an exact pair
+- **WHEN** neither controlling plan, applicable Direction nor a setting that permits launch without a question supplies the route and, for local, an exact pair
 - **THEN** review asks the owner and dispatches nothing until the decision exists
 
 #### Scenario: A previous plan or producer suggests a pair

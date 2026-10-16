@@ -139,6 +139,8 @@ it, because naming the pair is the approval):
 | `never-ask` | launches | launches with `--trigger <cited record>` |
 | `always-external` | `fallback` / `always-external` with the manual or External Advisory packet | same |
 
+Owner-named pairs skip only the model and approval questions; `always-external` still routes externally. Under `always-ask` an owner session request or Initiate approval without a pair still needs `--confirm`. Trigger tiers: owner request names its tier; one return or Deep/Adversarial rigor → `first-line`; two returns → `extraordinary`; `never-ask` is the owner's standing delegation for those.
+
 CLI changes in `session-handoff.mjs`:
 
 - `--model`/`--thinking` stay optional; both given means `owner-named`.
@@ -186,7 +188,8 @@ and `startReview`:
    none → classify.
 6. **Classify** from the recorded CLI error text (one table in `launch.mjs`):
    - observed title rejection → `title-shortened` (change truncated to 40);
-   - any other observed expression-only rejection from Task 1.2 → its one
+   - (title retry guards against a future limit change; any other class
+     ships only after a Change Update names it)
      recorded correction; a class with no observed rejection is not shipped;
    - model or thinking rejection → stop `model-unavailable`, no other model;
    - anything else, including timeout → stop `ambiguous` with the marker; no
@@ -225,7 +228,7 @@ workspace, packet, entry or approval. Packet send is never retried.
   becomes step 4.
 - `review-and-response.md` › *Freeze a contained packet*: optional
   `--model/--thinking` and a link to *Model roles*.
-- Lifecycle skills: unchanged; they already point to the launch rule.
+- Lifecycle skills: `osgk-plan-review` step 8 (a missing plan choice means the reviewer role under the setting) and a link-only adjustment to the "owner-selected local/external route" text in step 4 of `osgk-plan-review` and `osgk-change-review`; `osgk-change-initiate` continuation text links to the `always-ask` confirmation.
 
 ### D6. Why the shared module is retained
 
@@ -279,8 +282,10 @@ restore the plain question.
   task stops.
 - **Linux host, Task 4.4 (Automated Evidence 9):** one real `osgk-plan-review`
   launch into this workspace through the planner default tier with
-  `--confirm`, then immediate `paseo stop` and `paseo archive` of that one
-  session. Approval at Execute entry; if declined, AE9 is recorded as not run.
+  `--confirm` and the test-only `--no-send` switch, so no packet is sent;
+  then immediate `paseo stop` and `paseo archive` of that one session, with
+  post-stop `git status`, `git log -1` and `paseo ls` recorded. Approval at
+  Execute entry; if declined, AE9 is recorded as not run.
 - No Windows host actions. No pushes beyond the repository publication policy.
 
 ## Documentation Plan
@@ -294,4 +299,4 @@ restore the plain question.
 | `.openspec-kit/config/model-roles.yaml` (new) | D2 text with short comments linking to *Model roles* |
 | `.openspec-kit/docs/install-or-upgrade.md`, beside the managed-drift sentence | Two sentences: upgrades bring the Kit model-roles default with `always-ask`; change models or the setting in `.osgk/model-roles.yaml`, never the managed file |
 
-No lifecycle skill needs an edit (`grep -n -i "model\|reasoning" .agents/skills/osgk-*/SKILL.md` finds no ask instruction); `osgk-plan-review` step 8 stays accurate.
+| `.agents/skills/osgk-plan-review/SKILL.md` step 4 and 8, `osgk-change-review/SKILL.md` step 4, `osgk-change-initiate/SKILL.md` continuation | As D5 lifecycle-skills bullet |
