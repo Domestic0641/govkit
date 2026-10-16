@@ -92,12 +92,10 @@ a reconciled remainder.
 Before creating a packet, Improvement Capture SHALL compare the observation's
 meaning with every active packet's title and summary and with active roadmap
 items and changes. On overlap it SHALL propose a fully reconciling
-enhancement, never a new packet; unclear overlap SHALL stop for the owner.
-When an observation clearly overlaps more than one owner and their routes
-conflict, Capture SHALL recommend one route (split, consolidate or one owner)
-with reasons and stop for the owner or Roadmap Develop without writing.
-Capture SHALL record the compared candidates and its reasons, using agent
-judgment rather than a classifier, and SHALL assess roadmap fit.
+enhancement, never a new packet. Unclear or conflicting multi-owner overlap
+SHALL stop for the owner with a recommended route. Capture SHALL record the
+compared candidates and reasons by agent judgment, not a classifier, and
+SHALL assess roadmap fit.
 
 #### Scenario: Related observation enhances an existing proposal
 - **WHEN** a new observation duplicates or overlaps an active improvement proposal
