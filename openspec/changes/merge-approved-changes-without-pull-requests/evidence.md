@@ -633,3 +633,45 @@ successor for exact implementation/docs/tests/task/evidence paths, preserving
 all substantively reviewed predecessors. Message: execute: repair reviewed
 integration and cleanup boundaries. Then automatically enter originating Change
 Review Preflight; do not stop at the checkpoint or infer Human Acceptance.
+
+## Exact follow-up 8.1 — Review Finding 9
+
+`node --test tests/default-branch-integration.test.mjs tests/osgk-updater.test.mjs`:
+35/35 pass. The final strengthened history-only rerun passes 4/4: an earlier
+source parent is already published, a newer default adds an unrelated file, the
+source merges that default with exact earlier-source/new-default parents and
+then adds only its approved enhancement. The fixture asserts that comparison
+against the older parent would include the default-only file; integration now
+chooses the unique most-descendant qualified parent and preserves that file.
+Incomparable qualified parents still stop. Existing hidden-history, caller/index,
+policy/drift/ambiguous-push tests remain in the same production command fixture.
+
+The updater fixture supplies a mismatched frozen approved base and records actual
+Git worktree-add calls through the existing process boundary. It asserts the
+approved-default-moved refusal and absence of any add call before the ordinary
+successful topic upgrade. Both prepare helpers now compare approved default
+immediately after qualification, before recognition or branch/worktree effects;
+staging/publication retain their independent scope checks.
+
+Strict validation and diff check pass. Unaffected 75-fast/262-integration-pass
+results (2 platform skips) remain applicable to the same cleanup/runtime /
+distribution boundaries; the changed history/updater surfaces received their full
+focused groups. No unrelated broad rerun, new apparatus, live effect, permission
+or plan meaning was added. This is the one bounded follow-up to the correction,
+not a new correction cycle. Source assertions, native Windows and live-provider
+limitations remain. Human Acceptance is still pending Review stability.
+
+Writing reconciliation: this evidence targets the reviewer and owner interpreting
+the exact edge proof. The counterexample conditions are stated before the result;
+commands, counts, old-parent distinction and no-add observation are retained.
+A shorter “edge tests pass” formulation was rejected because it hides whether the
+fixture distinguishes the defective method. Incoming findings.md is preserved as
+exact Review-owned provenance and its dispositions are not edited by Execute.
+
+Checkpoint/handoff: preserve substantively reviewed efb24acd; create one execute:
+successor with only integrate/updater, their focused tests, task/evidence and the
+qualified incoming findings record. No other dirt or publication. Immutable base
+for this follow-up is efb24acd, corrected plan remains 91444b76/5c0b10ba. Completed
+ledger item 8.1 implements Finding 9's two exact realization steps; all prior
+finding/evidence limits remain for originating Change Review to assess. Enter
+Review Preflight immediately after checkpoint without returning control.

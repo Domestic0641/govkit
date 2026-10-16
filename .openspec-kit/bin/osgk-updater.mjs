@@ -410,6 +410,7 @@ async function previewUpdaterScope({targetRoot,bundleRoot,manifest,action}){
 export async function prepareUpgrade({ targetRoot, bundleRoot, manifest, bundleSha256, manifestSha256, runIntegration, validateRuntime, validateSpecs, branchName, approvedScope }) {
   targetRoot = await realpath(targetRoot);
   const {base,topology,localOnly}=preparationBase(targetRoot);
+  if(approvedScope?.base!==undefined&&approvedScope.base!==null&&approvedScope.base!==base)throw coded('approved-default-moved');
   const recognitionRoot=await mkdtemp(join(tmpdir(),'osgk-recognition-'));
   await rm(recognitionRoot,{recursive:true});
   git(targetRoot,['worktree','add','--detach',recognitionRoot,base]);
@@ -467,6 +468,7 @@ export async function prepareUpgrade({ targetRoot, bundleRoot, manifest, bundleS
 export async function prepareInstall({ targetRoot, bundleRoot, manifest, bundleSha256, manifestSha256, runIntegration, validateRuntime, branchName, approvedScope }) {
   targetRoot = await realpath(targetRoot);
   const {base,topology,localOnly}=preparationBase(targetRoot);
+  if(approvedScope?.base!==undefined&&approvedScope.base!==null&&approvedScope.base!==base)throw coded('approved-default-moved');
   validateReleaseManifest(manifest);
   for (const entry of manifest.managedFiles) {
     if (git(targetRoot,['cat-file','-e',`${base}:${entry.path}`],{allowFailure:true}).status===0 || await noFollowFile(targetRoot,entry.path)) throw coded('install-managed-collision',{path:entry.path});

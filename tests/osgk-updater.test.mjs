@@ -498,7 +498,13 @@ const {spawnSync}=require('node:child_process');const args=process.argv.slice(2)
  git(target,['checkout','-b','topic']);await put(target,'.openspec-kit/a.txt','topic managed bytes');await put(target,'topic-only','unrelated');git(target,['add','.']);git(target,['-c','user.name=T','-c','user.email=t@e','commit','-m','topic']);const H=git(target,['rev-parse','HEAD']);
  await put(bundle,'.openspec-kit/a.txt','new');await put(bundle,'.openspec-kit/templates/agents-block.md',`${block}\n`);
  const oldPath=process.env.PATH;process.env.PATH=tools+':'+oldPath;
- let prepared;try{prepared=await prepareUpgrade({targetRoot:target,bundleRoot:bundle,manifest:manifest(),bundleSha256:'e'.repeat(64),manifestSha256:'f'.repeat(64),runIntegration:async()=>{},branchName:'osgk/upgrade-default-proof'});}finally{process.env.PATH=oldPath;}
+ const worktreeCalls=join(root,'worktree-calls');const ordinaryShim=await readFile(shim,'utf8');
+ await writeFile(shim,ordinaryShim.replace("else{const r=spawnSync",`else{if(args.includes('worktree')&&args.includes('add'))require('node:fs').appendFileSync(${JSON.stringify(worktreeCalls)},'add\\n');const r=spawnSync`));
+ let prepared;try{
+   await assert.rejects(prepareUpgrade({targetRoot:target,bundleRoot:bundle,manifest:manifest(),approvedScope:{base:'0'.repeat(40),approvedPaths:[]},bundleSha256:'e'.repeat(64),manifestSha256:'f'.repeat(64),runIntegration:async()=>{},branchName:'osgk/upgrade-drift-proof'}),error=>error.code==='approved-default-moved');
+   await assert.rejects(readFile(worktreeCalls),/ENOENT/);
+   prepared=await prepareUpgrade({targetRoot:target,bundleRoot:bundle,manifest:manifest(),bundleSha256:'e'.repeat(64),manifestSha256:'f'.repeat(64),runIntegration:async()=>{},branchName:'osgk/upgrade-default-proof'});
+ }finally{process.env.PATH=oldPath;await writeFile(shim,ordinaryShim);}
  t.after(()=>rm(prepared.worktree,{recursive:true,force:true}));assert.equal(prepared.base,T);assert.equal(git(target,['rev-parse','HEAD']),H);
  assert.equal(git(prepared.worktree,['show','HEAD:.openspec-kit/a.txt']),'new');assert.equal(git(prepared.worktree,['ls-tree','--name-only','HEAD','topic-only']),'');
  await writeFile(join(tools,'gh'),`#!/usr/bin/env node

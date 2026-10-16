@@ -449,3 +449,77 @@ return is immutable attributed evidence and was retained verbatim, including its
 limits and the partial-status subclaim rejected above. Detailed native evidence
 and local-default criteria remain explicit rather than replaced by “clean up
 safely”. No rewriting supplied missing approval or fabricated a successful review.
+
+## Automatic correction return and bounded recheck
+
+Execute returned efb24acd2bddb6794b07099dbe6d74eed1e50640, tree
+ca1960eb8f3581d7d6af11645d70349cca3721dd. Corrected plan 91444b76 was stably
+reviewed at 5c0b10ba; originating isolated review target 5a2250d5 remains preserved.
+Owner's correction approval covers this exact local remediation and return.
+Fresh OpenSpec 1.14.1 Status/Apply/preflight and exact-session placement pass;
+CLI reports 28/28 done, complete repo-local artifacts, eight delta children.
+No skip_specs marker or unavailable task source. Worktree is clean.
+
+Preflight classifies automatic coverage bounded; context-integrated Stage 1,
+Focused challenge. All 17 correction paths and direct effects are known. Risks
+remain destructive publication/removal, with no new external effect or authority.
+Complexity is in the same shared history/qualification/scope boundaries; uncertainty
+about native assertions, live providers and Windows remains disclosed. Code is
+reversible, effects are not automatically rolled back. Prior universal claims
+were invalidated and have only named-case replacement proof; preserved runtime /
+privacy / Issue / lifecycle duties require no unrelated broad re-review. The
+credible smaller route keeps two commands, no registry/service and no new flag.
+Real Git effects are directly provable; owner judgment is not. These factors
+support bounded review, not a fresh isolated reviewer or another model choice.
+
+The recheck inspects the exact correction diff plus inherited code/documentation
+and the named primary tests. Findings 1/3/4/5/6/8 have corresponding implementation,
+procedure and production-path proof; Finding 7 remains deferred. Generated skill
+scope is explicit before approval, canonical release identity crosses neutral
+worktrees, native creator/owner evidence cannot override provider uncertainty,
+original caller/primary remain protected, real manual-merge and unsafe/admin /
+remote cases are exercised. Existing broad results (75 fast; 262 integration pass,
+2 platform skips) and narrow results are evidence of their conditions only.
+The following two residual edges block final stability and need one local follow-up.
+
+### Review Finding 9 — qualified-parent choice and pre-effect default binding
+
+Source: presiding context-integrated correction inspection, not another isolated
+reviewer. High confidence from exact control flow; reproduction is to be supplied
+by Execute, not claimed as already run.
+
+1. integrate verifyTopicHistory currently takes the first parent reachable from
+   T. If both parents are reachable and one contains the other (for example an
+   already-published source parent plus a newer default), that can choose the
+   older source parent and charge qualified default imports to topic scope.
+   Select the unique most-descendant qualified default parent. If qualified
+   parents are incomparable, refuse ambiguity rather than infer provenance.
+   Preserve exclusive-history/reverted-effect and final T..M checks. Add a source
+   enhancement fixture whose earlier topic parent is already contained by T.
+2. prepareUpgrade qualifies fresh base, then creates a recognition worktree before
+   comparing approvedScope.base later. Move the approved-default comparison to
+   immediately after preparationBase and before recognition/worktree effects;
+   apply the same ordering to Install. Keep defensive scope checks before staging /
+   publication. Prove a mismatched approved base produces no worktree-add call.
+
+Disposition accept, blocking now, local correction. These implement existing
+Findings 2/5 and stable design semantics, not new scope or a plan correction.
+Exact paths: integrate.mjs, osgk-updater.mjs, their existing focused tests,
+tasks/evidence and incoming Review-owned findings.md content. Existing owner
+approval plus Execute's within-plan correction rule covers the follow-up; no new
+owner decision, live effect, reviewer dispatch or permission is required.
+
+Route automatically to Change Execute, then this originating Change Review.
+Reopen only an explicit residual ledger item; retain all original task/evidence
+history. Repeat the affected integration/updater checks; reuse unaffected broad
+runtime/distribution results. This is the one newly introduced-defect follow-up,
+not permission for repeated unbounded correction cycles. Any new consequential
+choice or repeated no-progress failure returns through the existing stop route.
+
+Same-context Operations qualification: incoming findings.md consists only of this
+preflight, Finding 9/disposition and handoff; evidence.md will preserve its proof
+consequence. No unrelated dirt. Destination writes are the exact code/tests /
+ledger/evidence listed above. Preserve efb24acd because substantive review relies
+on it; carry this exact Review-owned record into one Execute-prefixed correction
+successor without an interim record commit. Execute cannot rewrite dispositions.
+No acceptance readiness, stability or Human Acceptance is claimed here.

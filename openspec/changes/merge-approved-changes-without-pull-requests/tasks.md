@@ -58,6 +58,10 @@ all unchanged requirements and the original evidence labels.
 - [x] 7.5 Complete missing bounded production-path safety and genuine manual-merge sweep cases from findings.md Finding 4, preserving actual Git/harness observations and exact release; correct evidence claims and inspect/dispose only test-owned state (Automated Evidence 1–3).
 - [x] 7.6 Run narrow then affected broader checks, strict validation, links/distribution and diff check within recovery limits; reconcile every durable writing target and Automated Evidence 1–4/Human Acceptance 1, checkpoint one coherent correction and return automatically to originating Change Review without claiming acceptance.
 
+## 8. Exact bounded review follow-up
+
+- [x] 8.1 Finish existing design §2/§5 semantics from findings.md Review Finding 9: select the unique most-descendant qualified default parent (refuse incomparable ancestry), reject approved-default drift before recognition/worktree effects in Install/Upgrade, prove both edges with existing focused fixtures, reconcile evidence and return the one correction checkpoint to originating Change Review. This adds no requirement, effect or proof class beyond tasks 7.1/7.3.
+
 ## Workflow follow-up
 
 - Plan Review independently assesses this first plan. Change Execute needs its own authority.

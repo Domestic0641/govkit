@@ -104,7 +104,11 @@ function verifyTopicHistory(root,base,tip,target,paths){
     const parents=output(root,['show','-s','--format=%P',commit]).split(' ').filter(Boolean);
     if(parents.length>2)throw Error('unsupported octopus topic ancestry');
     const defaultParents=parents.filter(parent=>ancestor(root,parent,target));
-    const parent=defaultParents[0]??parents[0];
+    let parent=defaultParents[0]??parents[0];
+    if(defaultParents.length===2){
+      if(ancestor(root,defaultParents[0],defaultParents[1]))parent=defaultParents[1];
+      else if(!ancestor(root,defaultParents[1],defaultParents[0]))throw Error('ambiguous qualified default parents');
+    }
     if(!parent)throw Error('topic ancestry lacks reviewed parent');
     verifyScope(root,parent,commit,paths);
   }
