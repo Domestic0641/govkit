@@ -14,6 +14,17 @@ Each role SHALL name the workflows it covers and the tiers `default`, `first-lin
 - **WHEN** the reviewer role's tiers name the planner role
 - **THEN** each reviewer tier resolves to the planner's pair or alternatives for the same tier
 
+### Requirement: Work launches and unmapped workflows need an owner-named pair
+Work launches, workflows no role covers, and an unusable profile SHALL need an owner-named pair. The source session SHALL recommend one pair with a short reason, list the available options, and dispatch only the owner's choice. An earlier choice SHALL NOT be reused silently.
+
+#### Scenario: Work launch asks for a pair
+- **WHEN** a work transition is prepared without an owner-named pair
+- **THEN** the helper refuses with `model-choice-required` and the source session recommends one pair and waits for the owner's choice
+
+#### Scenario: Earlier choice is not reused silently
+- **WHEN** a later launch follows one the owner chose a pair for
+- **THEN** the source session asks again unless the owner names the pair or a usable role applies
+
 ### Requirement: An unusable profile keeps the owner question
 A missing, unreadable or malformed merged profile, a role-reference cycle or unknown role, or a workflow no role covers SHALL mean no usable profile. The helper SHALL then refuse a launch without an owner-named pair (`model-choice-required`) before any Paseo command, and the source session SHALL ask the owner.
 
@@ -93,7 +104,7 @@ The session title SHALL be built by the helper from the entry or review kind, th
 - **THEN** the session title is built from entry and change, is at most 200 characters, and the handoff text appears only in the packet
 
 ### Requirement: Confirmed launch rejections are corrected within a fixed limit
-A start failure the CLI reports as an argument or validation rejection, with no session found by reconciliation, SHALL be a confirmed rejection. The helper MAY correct only the launch expression and retry, within three start attempts in total, and SHALL stop when the same failure repeats.
+A start failure the CLI reports as an argument or validation rejection, with no session found by reconciliation, SHALL be a confirmed rejection; one whose error text names the title SHALL be a title rejection. The helper MAY correct only the launch expression and retry, within three start attempts in total, and SHALL stop when the same failure repeats.
 
 #### Scenario: Rejected title is shortened and retried
 - **WHEN** a start is rejected for its title and reconciliation finds no session
@@ -111,7 +122,7 @@ Allowed corrections SHALL be limited to shortening the title, which guards again
 - **THEN** no other model is tried and the source session follows the profile's approval rules
 
 ### Requirement: Uncertain launch outcomes are reconciled before any retry
-Each start attempt's title SHALL carry a short unique launch marker. After any start failure, timeout or unparseable result, the helper SHALL list the workspace's sessions, including archived ones, and look for that marker before classifying or retrying. One match SHALL be adopted; several SHALL stop; none after a failure that is not a confirmed rejection SHALL stop as `ambiguous` with the marker reported and no retry.
+Each start attempt's title SHALL carry a short unique launch marker. After any start failure, timeout or unparseable result, the helper SHALL check the workspace's sessions, including archived ones, for that marker first. One non-archived match with the requested provider, model and thinking SHALL be adopted; archived, mismatched or several matches SHALL stop; none after a failure that is not a confirmed rejection SHALL stop as `ambiguous` with the marker reported and no retry.
 
 #### Scenario: Timed-out start created a session
 - **WHEN** a start times out and the session list shows one session with the attempt's marker
@@ -196,4 +207,4 @@ The approval source, the requested provider, model and reasoning, the selection 
 
 ### Requirement: OSGK never chooses the model or reasoning level
 **Reason**: Replaced by owner-configured model roles and the `launch-approval` setting. The Kit default ships `always-ask`, so every profile-selected launch still waits for the owner's yes unless a project overlay chooses otherwise. The owner can always name a pair.
-**Migration**: Without a usable profile the helper still refuses with `model-choice-required` and the source session asks the owner, as before. See "Launch models come from layered owner-configured role profiles", "An unusable profile keeps the owner question" and "Escalation above the default tier needs owner approval".
+**Migration**: Work launches, unmapped workflows and an unusable profile keep the owner question under "Work launches and unmapped workflows need an owner-named pair". See "Launch models come from layered owner-configured role profiles", "An unusable profile keeps the owner question" and "Escalation above the default tier needs owner approval".

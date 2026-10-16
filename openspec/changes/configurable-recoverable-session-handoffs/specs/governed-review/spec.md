@@ -35,7 +35,7 @@ Review Preflight SHALL decide isolation under the existing coverage and rigor ru
 
 #### Scenario: The question recommends a local pair
 - **WHEN** review asks the local-or-external question
-- **THEN** it recommends one local model and reasoning pair with a short reason based on the review's cognitive demand and lists other available pairs
+- **THEN** it states the reviewer role's default-tier pair when one is usable, otherwise recommends one pair with a short reason based on the review's cognitive demand, and lists other available pairs
 
 #### Scenario: Owner chooses a local reviewer
 - **WHEN** Preflight selects isolated Stage 1, no plan or Direction answer applies, and the owner chooses a local reviewer with a model and reasoning pair

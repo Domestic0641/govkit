@@ -65,3 +65,21 @@ Corrections route Change Update → Plan Review after the owner decides F3, F4 a
 - **Applied:** a session request naming the pair is approval; under `always-ask` a request without a pair and the Initiate continuation still state the pair and wait for yes; named pairs never override `always-external`; trigger tiers mapped and `never-ask` recorded as standing delegation; precedence keeps the `always-ask` question; AE9 uses a no-send switch with post-stop checks; skill links added (Task 5.4); extra correction classes need a Change Update; overlay `launch-approval` explicit.
 - **Validation:** strict valid; archive rehearsal passed.
 - **Next:** Plan Review round 3, isolated Stage 1, same rigor.
+
+## Round 3 — Stage 1 (isolated)
+
+- **Reviewer selection:** agent statement "local, sealed, Opus 5.5 medium"; owner "Yes".
+- **Record:** `paseo-session: contained (pi-reviewer)`; session 5285c83d; requested and observed `pi-reviewer` / `claude-bridge/claude-opus-5-5` / `medium`; cleanup true; post-check completed. Coverage and rigor unchanged from Preflight (Deep challenge).
+- **Result:** [evidence/plan-review-r3-stage1.md](evidence/plan-review-r3-stage1.md), seven findings.
+
+## Round 3 — Stage 2 assessment
+
+| Finding | Disposition | Correction |
+| --- | --- | --- |
+| F1 garbled title rule | Accepted | One rule: title class always ships (owner-approved bounded retry), recognised from error text naming the title; tested without observed text |
+| F2 work launches lose spec basis | Accepted | ADDED "Work launches and unmapped workflows need an owner-named pair" carrying recommend-one-pair and no-silent-reuse scenarios; Migration corrected |
+| F3 trigger scope | Owner decision | Recommended: a trigger permits, not requires; applies only to the next launch of the role whose stage returned the change (Plan Review returns → planner/reviewer; Change Review returns → worker); counts reset after that stage passes |
+| F4 adopting archived/foreign sessions | Accepted | Adopt only non-archived match with equal pair; otherwise `launch-outcome-unknown`; source session offers to stop/archive orphans |
+| F5 `.osgk/` history | Accepted | Only `.osgk/model-roles.yaml` is read; committed config with no frame authority; reconciliation row added |
+| F6 stale names | Partly accepted | Scenario now states the role pair when usable; requirement and scenario names kept (archive rejects renamed scenarios in MODIFIED; meaning carried by text) |
+| F7 broken table | Accepted | Blank line removed |

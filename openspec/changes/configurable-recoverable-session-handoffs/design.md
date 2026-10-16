@@ -183,14 +183,17 @@ and `startReview`:
    --provider <p> --model <m> --thinking <t> <HOLD>`.
 5. **On any start exception or unparseable output → reconcile:** list agents
    including archived (flag from Task 1.2), match canonical `cwd` and the
-   marker in the field Task 1.2 shows carries the title. One → adopt; several
+   marker in the field Task 1.2 shows carries the title. One non-archived
+   match whose provider, model and thinking also equal the request → adopt;
+   an archived or otherwise mismatched match → `launch-outcome-unknown`; several
    → `launch-duplicate-observed`; list failure → `launch-outcome-unknown`;
    none → classify.
 6. **Classify** from the recorded CLI error text (one table in `launch.mjs`):
-   - observed title rejection → `title-shortened` (change truncated to 40);
-   - (title retry guards against a future limit change; any other class
-     ships only after a Change Update names it)
-     recorded correction; a class with no observed rejection is not shipped;
+   - confirmed rejection whose error text mentions the title (case-insensitive
+     `title`, plus any exact text Task 1.2 records) → `title-shortened`
+     (change truncated to 40). This class always ships, as a guard against a
+     future limit change; no other correction class ships without a Change
+     Update;
    - model or thinking rejection → stop `model-unavailable`, no other model;
    - anything else, including timeout → stop `ambiguous` with the marker; no
      retry.
@@ -208,6 +211,10 @@ workspace, packet, entry or approval. Packet send is never retried.
 
 ### D5. Rules and documentation
 
+- **`.osgk/` note:** *Model roles* states that only `.osgk/model-roles.yaml`
+  is read from `.osgk/`; it is committed project configuration and carries
+  no frame or session authority (the retired `governed-frame.yaml` stays
+  historical, not input).
 - **Canonical owner:** a new *Model roles* section in
   `.openspec-kit/standards/harness-workspaces.md`, before *Owner-approved
   session launch*, owns files, merge, tiers, `launch-approval` values and the
@@ -252,6 +259,7 @@ state or service.
 | `governed-review` › Isolated Stage 1 asks local or external…; Only the owner selects reviewer configuration by precedence; The local reviewer runs one bounded session; An unavailable local reviewer routes to the external reviewer | Modified |
 | `governed-review` › Reviewer records distinguish selection from actual configuration; Plan reviewer choices are validated and scoped to their plan | Unchanged-compatible |
 | `plan-review` › Isolated plan review maps rigor to requested reasoning | Modified |
+| `agent-action-runtime` › `.osgk/governed-frame.yaml` is not session input | Unchanged-compatible: only `.osgk/model-roles.yaml` is read; it carries no frame authority |
 | `agent-action-runtime` › scenario "Reviewer choice after automatic handoff" | Unchanged-compatible |
 
 ## Risks / Trade-offs
@@ -259,8 +267,9 @@ state or service.
 - **CLI error texts change** → classification falls to `ambiguous`; worst case
   is today's behaviour.
 - **Late-created session after reconciliation** → it carries the marker and
-  never receives a packet; the result reports the marker for archiving. No
-  retry follows an uncertain start, so no duplicate is launched by the helper.
+  never receives a packet; the result reports the marker, and the source
+  session offers the owner to stop and archive it. No retry follows an
+  uncertain start, so the helper never launches a duplicate.
 - **Kit default IDs absent on another host** → validation refuses and the
   agent asks; never substitutes.
 - **`never-ask` escalates without a question** → only by explicit project
@@ -298,5 +307,4 @@ restore the plain question.
 | `.openspec-kit/standards/review-and-response.md` › *Freeze a contained packet* | As D5 fourth bullet |
 | `.openspec-kit/config/model-roles.yaml` (new) | D2 text with short comments linking to *Model roles* |
 | `.openspec-kit/docs/install-or-upgrade.md`, beside the managed-drift sentence | Two sentences: upgrades bring the Kit model-roles default with `always-ask`; change models or the setting in `.osgk/model-roles.yaml`, never the managed file |
-
 | `.agents/skills/osgk-plan-review/SKILL.md` step 4 and 8, `osgk-change-review/SKILL.md` step 4, `osgk-change-initiate/SKILL.md` continuation | As D5 lifecycle-skills bullet |

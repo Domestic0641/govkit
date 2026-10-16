@@ -207,7 +207,7 @@ since capture narrowed or changed it:
   `launch.mjs`; `paseo.mjs`, `review.mjs`, `index.mjs`),
   `.openspec-kit/bin/session-handoff.mjs`.
 - Configuration: new managed `.openspec-kit/config/model-roles.yaml`; the
-  first project-owned settings location `.osgk/model-roles.yaml` (optional,
+  project-owned settings file `.osgk/model-roles.yaml` (optional,
   not created by this change).
 - Standards and docs: `harness-workspaces.md`, `review-and-response.md`,
   `isolated-agent-profiles.md`, `.openspec-kit/docs/install-or-upgrade.md`.
