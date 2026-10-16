@@ -17,3 +17,26 @@ Sources inspected: installed CLI 0.11.2 `dist/commands/agent/run.js`; nested pro
 Source: isolated Stage 1 at `27800dbc`. The programmatic withholdPacket option and conditional over-limit title fixture are planned and disclosed by D3/D4 and Tasks 2.2/4.4. Disposition: no required correction. They satisfy the approved host-proof and conditional-branch obligations; the normal title builder remains capped and no shipped withhold CLI flag was added. Do not turn either into a supported orchestration mode. The optional maintainer comment is not required for acceptance and is not implemented during review.
 
 No blocking finding or newly introduced-defect correction batch is required. This is review stability, not Human Acceptance or completion.
+
+## Feedback Item 2 — reviewer role and harness-workspaces length
+
+Source: owner feedback at Human Acceptance 1, baseline `d04f4ab4`. The owner said the reviewer role “should just be removed for now”, because escalated review will later be an escalation posture of the planner. The owner also asked to streamline `harness-workspaces.md` (“Don't remove content or cause a regression”). The owner confirmed both corrections.
+
+Disposition: protected-plan correction, routed Change Update → Plan Review → Change Execute → this Change Review. Human Acceptance 1 is on hold. Delivery is not otherwise defective.
+
+Correction 1 — remove the reviewer role:
+- `model-roles.yaml`: delete `reviewer`; add `stage-1-review` to the planner's `workflows`.
+- `lib/session-handoff/profiles.mjs`, `review.mjs` and their tests: isolated Stage 1 resolves through the planner role.
+- `harness-workspaces.md`, `isolated-agent-profiles.md`, `osgk-plan-review/SKILL.md`: say “the planner role” instead of “the reviewer role”.
+- Change `design.md`, `tasks.md`, `specs/governed-work`, `specs/governed-review`: remove reviewer-role requirements and scenarios. Add a design note that escalated review is a future planner escalation posture, deferred to the escalation change.
+- Behaviour is unchanged, because the reviewer referenced the planner at every tier. Earlier evidence files stay as they are. Main `openspec/specs` change only through archive sync.
+
+Correction 2 — streamline `harness-workspaces.md` without removing content:
+- Add a short owner-facing summary first.
+- Split “One project, one change workspace” under subheadings, and make the branch-state cases one table.
+- In the launch steps, link to Model roles and Bounded launch recovery instead of restating them.
+- Make the Model roles merge and validation rules a short list.
+- Tighten wording. Keep every heading that other documents link to.
+- Proof: a rule-by-rule equivalence check (old → new) recorded in `evidence.md`, link and anchor checks, and the existing helper test suite.
+
+Also committed with the other evidence files at the owner's direction: `evidence/plan-review-r6-stage1.md` (SHA-256 `33f7b1ea…`, unchanged).
