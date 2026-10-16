@@ -169,8 +169,15 @@ The target must be a Git repository with:
 
 Uncommitted project-owned changes can remain, but managed drift stops the updater.
 Upgrades bring the Kit [Model roles](../standards/harness-workspaces.md#model-roles)
-defaults with `launch-approval: always-ask`.
+defaults, including `launch-approval`, from the managed
+`.openspec-kit/config/model-roles.yaml`.
 Change models or that setting in `.osgk/model-roles.yaml`, never the managed file.
+
+For an overlay that maps `stage-1-review`, delete the old key and use the Kit's
+per-kind mappings. To assign `stage-1-plan-review` or `stage-1-change-review` to a
+different role, first clear the shipped role that covers that key (for example,
+`plan-reviewer: { workflows: [] }`). Duplicate workflow mappings make the whole
+merged profile invalid.
 
 For a new project, create a Git repository, link it to its GitHub remote and
 make an initial commit before running the updater. The remote repository must
