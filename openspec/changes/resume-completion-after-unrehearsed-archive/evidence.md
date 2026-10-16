@@ -130,3 +130,14 @@ Completed task labels: 1.1–1.3, 2.1–2.4, 3.1–3.5, 4.1–4.4. No remaining 
 Exact delivery paths are the eleven paths in `git diff f02aefeb..HEAD`, plus this run's task/evidence continuation: target qualification; rehearsal helper; their two test files; Change Complete skill; runtime/archive guides; generated identity-only HTML; test-group guide; tasks and evidence. Accepted specs, command/schema/entry table, generated upstream skills, roadmaps, version pins and global runtime remain unchanged. Evidence dependencies: reviewed plan at f02aefeb, local supported runtime 1.14.1, disposable fixtures and declared Pi test dependencies. No earlier passing claim was invalidated except the historical missing-dependency pause, now resolved; no external publication or real archive occurred.
 
 Checkpoint choice: the owner has relied on `9d91c0b4` by approving its exact prerequisite continuation. Preserve it; create one linked `execute:` successor containing only completion of pending task/evidence records, message `execute: finish archived completion resumption validation`. Automatic Change Review Preflight receives the resulting complete delivery, not acceptance authority. Same-context rewrite of this scope packet led with delivered behavior and remaining review/acceptance boundaries, retained exact paths, proof and limitations, and removed historical repetition.
+
+## Change Review — presiding checks (Stage 2)
+
+Run at `6ae3ef9a` against baseline `f02aefeb`:
+
+- `openspec status` / `instructions apply`: 16/16 tasks complete, `all_done`.
+- `openspec validate resume-completion-after-unrehearsed-archive --strict`: valid.
+- `node --test tests/*.test.mjs`: 371 pass, 0 fail, 2 skipped. This independently confirms Automated Evidence 3 under the substituted command.
+- `git diff --check f02aefeb 6ae3ef9a`: clean.
+- Direct reading of the Change Complete skill steps 5–7, 11 and the resumption section, against design D2/D4 and the change-completion delta, confirms RF1 and RF2 as plan-level inconsistencies (see `findings.md`).
+- Limitations: no real archive, Windows/CRLF, publication or end-to-end resumption was exercised. Automated Evidence 1–2 are reused from Execute; their code basis is unchanged.
