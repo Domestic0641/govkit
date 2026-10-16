@@ -67,8 +67,9 @@ next owner message) in the fixture and record which check throws
 the prior-determination check (~175) and the retained-binding check (~259).
 Fix at the cause. The fix must keep `failedDelivery` scoped to markers after
 the last determination (already true) and must clear `historyUncertain` and
-`forceFresh` for a recorded determination (already done at the append path;
-verify the `invocation === null` path). If the root cause requires changing
+`forceFresh` for a recorded determination (already done at the append path).
+An unrecorded determination, including the `invocation === null` path, must
+keep disabling reuse (D1). If the root cause requires changing
 confirmation behaviour beyond these two bugs, stop and return to planning.
 
 ### D3. Read-only Pi trust lookup

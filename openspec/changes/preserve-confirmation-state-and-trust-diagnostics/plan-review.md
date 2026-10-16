@@ -57,3 +57,47 @@ read instead of guessing; nothing is added beyond the confirmed scope.
 **Route.** Change Update in this session → Plan Review Round 2.
 **Affected paths:** `proposal.md`, `design.md`, `tasks.md`,
 `specs/agent-action-runtime/spec.md`, `specs/change-initiation/spec.md`.
+
+## Round 2
+
+### Preflight
+
+- **Entry:** automatic return from Change Update (`fbb0a400`).
+- **Placement:** same branch, clean at `fbb0a400`, base `main@7b83bbb5`.
+- **Readiness:** `isPlanningComplete: true`; strict validation passed.
+- **Practice archive:** `passed`; no paths or whitespace findings.
+- **Coverage / rigor:** `bounded` to the Round 1 corrections / Verification.
+  Stage 1 stays in context; no reviewer dispatched.
+
+### Stage 1 (context-integrated)
+
+Checked each Round 1 disposition against the corrected proposal, design D1,
+D3–D5, both deltas and tasks 2.1, 2.3, 3.1, 3.2, 4.1 and 4.2:
+
+- Findings 1–5 are realized with exact codes, paths, statuses, message text,
+  owner-prompt steps and proof. Each task names its file, boundary and check.
+- Newly exposed defect (the one allowed batch): D2 still said to "verify the
+  `invocation === null` path" clears uncertainty, contradicting corrected D1.
+  Corrected in this round to say unrecorded determinations keep disabling
+  reuse. Wording repair restoring already-reviewed meaning; no protected
+  meaning change.
+
+No other material findings. Simplicity holds: the corrections add one exported
+code set, one settings read and documentation steps, all inside confirmed scope.
+
+### Stage 2
+
+The D2 repair is accepted and applied. No item remains open. **The plan is
+stable.**
+
+### Acceptance preview
+
+| Label | Preview |
+| --- | --- |
+| Automated Evidence 1 | Native fixtures: refusal keeps state; establish after refusal survives; controls for other codes, uncertainty and too-large records. Reproduction first. |
+| Automated Evidence 2 | `pi-trust` unit matrix and the `nativeContext` message cases. |
+| Automated Evidence 3 | `piTrust` in `--apply`/`--verify-session`; no trust/settings writes; followability walkthrough. |
+| Automated Evidence 4 | Full affected suites, strict validation, links, `git diff --check`. |
+| Human Acceptance 1 | Pending; owner judges after Change Review. Not inferred. |
+
+Plan stability grants no execution authority.
