@@ -115,3 +115,32 @@ nonblocking and does not alter instruction meaning. Corrected delivery is
 stable and ready for Human Acceptance 1, not accepted or ready to integrate
 without that decision and Change Complete admission. All prior commits remain
 reachable; no amendment or publication performed.
+
+## Owner feedback — non-change session handoff (dagster-etl)
+
+Human feedback, routed at Human Acceptance 1 from the dagster-etl session
+(change `repair-native-test-baseline`, task 5.2), assessed at `c4f29dfe`. An
+Execute session needed Improvement Capture on an existing packet; the helper
+supports change targets only, raw `paseo agent run --cwd` opened in the
+caller's workspace, and `--new-workspace local` then created an unintended
+Paseo workspace. Reported gaps: no supported change-to-Capture handoff; no
+rule to stop with the manual packet instead of improvising Paseo placement
+flags; no statement that Capture's isolated intake worktree makes a separate
+Paseo workspace unnecessary.
+
+**Disposition: outside this change; capture separately. Nonblocking.** This
+change governs packet content: overlap reconciliation, planning scans and
+dispositions of used packets. It does not change session launch, Paseo
+placement or Capture's intake placement, and its delivery introduced none of
+these gaps. Their owner is `harness-workspaces.md` "Owner-approved session
+launch" and the session-handoff helper. That section already says Improvement
+Capture "remain[s] manual" and that agents must "never use direct Paseo
+commands to get around" the helper. It does not define a fitting non-change
+route, the `--cwd` and workspace precedence, or a ban on `--new-workspace` in
+offered direct launches. Adding them here would expand protected scope with
+no outcome link. The nearest active packet,
+`windows-paseo-workspaces-and-session-handoffs`, covers Windows support,
+which is different. Roadmap item 2 (`isolate-direct-side-work`) covers DIRECT
+side fixes, not Capture handoffs. Recommended route: a separate Improvement
+Capture under its own approval. Human Acceptance 1 and the stable review
+result are unchanged.
