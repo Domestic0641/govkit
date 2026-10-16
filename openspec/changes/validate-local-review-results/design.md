@@ -1,0 +1,124 @@
+# Design
+
+## Context
+
+`extractReviewResult` in `.openspec-kit/lib/session-handoff/review.mjs` returns
+`null` unless the text after the packet contains a complete marked block, is at
+most 256 KiB, and has a line matching `^(#+\s*)?\**Limitations\b`. On `null`,
+`startReview` returns `refused` / `review-result-malformed`, which carries the
+external-reviewer packet and drops the text. The identity block tells the
+reviewer only about the markers. The accepted rules are
+`governed-review` ("A result without a limitations section is malformed"),
+`review-and-response.md#freeze-a-contained-packet` and
+`isolated-agent-profiles.md`. Each currently requires that refusal.
+
+The source incident output used `**Limitation 1: …**` headings inside correct
+markers. The post-check and cleanup both passed.
+
+## Goals / Non-Goals
+
+- **Goals:** the reviewer is told every shape rule the helper validates. Format
+  defects never discard collected text. Flagged results get an explicit,
+  recorded usability decision by the presiding agent. Safety refusals keep
+  their meaning and get distinct reasons.
+- **Non-goals:** retries, follow-ups, model substitution, new statuses for the
+  external route, live Paseo proof, and changes to roadmap item 1's change.
+
+## Decisions
+
+### 1. Split extraction into collection and validation
+
+Replace `extractReviewResult(log, packetTail)` with
+`validateReviewResult(log, packetTail)`, which returns
+`{ text, validation }` or a refusal reason:
+
+- `after` is the log after the last packet tail, as today.
+- When both markers exist in order, `text` is the trimmed marked block and
+  `markersFound: true`. Otherwise `text` is `after.trim()` and
+  `markersFound: false`.
+- Empty `text` → reason `review-result-empty`. `Buffer.byteLength(text)` over
+  `MAX_RESULT` → reason `review-result-oversized`. Both are refusals.
+- `limitationsFound` uses `/^(#+\s*)?\**\s*Limitations?\b/im`. This accepts
+  `## Limitations`, `**Limitations**`, `Limitation 1:` and `**Limitation 1: …**`.
+- `validation = { markersFound, limitationsFound, withinLimit: true, problems }`.
+  `problems` lists fixed codes: `missing-markers` and `missing-limitations`.
+
+`startReview` keeps status `completed`. Its reason is `review-collected` when
+`problems` is empty and `review-collected-with-warnings` otherwise. Both
+reasons carry `review` and `validation`. Each refusal reason passes through
+`finish`, so the post-check and cleanup still override the result as today.
+`review-result-malformed` is removed.
+
+*Rejected:* only loosening the regex. A result that still fails would be
+discarded, which contradicts the owner outcome. *Rejected:* a new top-level
+status. Callers already treat `completed` as "text returned", and the
+validation report carries the distinction with less contract churn.
+
+### 2. State the shape in the identity block
+
+`reviewIdentity` appends one fixed sentence to the marker sentence. The sentence
+says the result must include a section headed `Limitations` that lists what the
+review could not check. This is part of the helper's fixed identity, so it is
+not caller free text and appears on the external packet too. A test asserts
+that every validated rule (markers and Limitations) appears in the composed
+packet.
+
+### 3. Intake directs the usability decision
+
+`reviewIntake` gains a `flagged` input. When it is true, the intake line is
+prefixed with: "Validation flagged problems (see validation). Read the text and
+record it as usable (problems become limitations) or unusable (reason, then the
+external-reviewer handoff) before Stage 2." The unflagged text is unchanged.
+
+### 4. Guidance
+
+- `review-and-response.md#freeze-a-contained-packet`: replace "a result without
+  limitations is malformed" and "invalid output" in the refusal list. The new
+  text has three parts:
+  - format problems return with a validation report;
+  - a flagged result requires the usable or unusable decision, with
+    `isolated-agent-profiles.md` as the decision owner;
+  - empty or oversized output, timeout, cleanup failure and post-check failure
+    still refuse.
+- `isolated-agent-profiles.md`: in the local-review paragraph, reject
+  mutations, empty or oversized output, timeout and cleanup failure. Add the
+  usability-decision rule: record the decision, admit a usable result's
+  problems as limitations, and route an unusable result to the external
+  handoff with no retry or follow-up. Record the validation report and
+  decision in the runtime record list.
+- The isolated Stage 1 steps in Plan Review (`SKILL.md` step 4 near line 255)
+  and Change Review (step 2 near line 205) each add one clause: "record the
+  usability decision for a flagged result before Stage 2." The procedure stays
+  in the standards.
+
+### 5. Smallest complete proof
+
+Extend the existing deterministic cases in `tests/session-handoff.test.mjs`.
+Live Paseo or model runs are not needed: the behavior is pure text handling
+behind already-tested dispatch, and `docs/testing.md` already describes this
+group as deterministic adapter cases. The plan adds no new fixtures or test
+groups.
+
+## Documentation Plan
+
+| Target | Change | Task |
+| --- | --- | --- |
+| `.openspec-kit/standards/review-and-response.md` (Freeze a contained packet) | Revise the result-shape and refusal sentences as in Decision 4 | 2.1 |
+| `.openspec-kit/standards/isolated-agent-profiles.md` (local review and refusal paragraphs) | Same split, plus the usability-decision rule and its record | 2.2 |
+| `.agents/skills/osgk-plan-review/SKILL.md`, `.agents/skills/osgk-change-review/SKILL.md` | One clause each, linking to the standard | 2.3 |
+| `docs/testing.md` `session-handoff` row | Unchanged: its purpose, setup and trigger stay the same | none |
+
+## Risks / Trade-offs
+
+- **An agent admits weak text.** The decision is recorded, and the problems
+  become disclosed limitations. Stage 2 still verifies each finding.
+- **Conflict with roadmap item 1's change.** It touches the same function and
+  paragraphs. The owner accepted a rebase there. Keep the edits local to the
+  named functions and sentences.
+- **Unmarked text can include tool chatter.** The `--filter text` log is
+  assistant text only, and the decision step judges usability.
+
+## Migration Plan
+
+Callers that keyed on `review-result-malformed` now see `completed` plus
+`validation`, or the two new refusal reasons. No stored records need changes.
