@@ -303,8 +303,9 @@ setting-change authority.
 ### Integrate approved work directly
 
 Use this procedure for Capture, stable Roadmap publication, installation and
-upgrade. Change Complete retains its own A/C/T/M integration procedure and
-uses only shared cleanup. Commands enforce Git mechanics, not owner authority.
+upgrade. [DIRECT side work during a governed change](workflow-rules.md#isolate-direct-side-work-during-a-governed-change)
+also uses this procedure. Change Complete retains its own A/C/T/M integration
+procedure and uses only shared cleanup. Commands enforce Git mechanics, not owner authority.
 
 1. The calling workflow previews one conditional sequence: exact local writes,
    checks/checkpoint, review where required, default integration, publication and
@@ -400,8 +401,9 @@ affected operation; command arguments and policy facts grant no permission.
    ends. The command binds current facts, containment and release, retaining
    current/primary/nested/foreign, dirty/recovery, locked, ambiguous, moved,
    still-needed and Paseo-held state. Missing/unknown provider evidence retains.
-   Only improvement/*, roadmap/*, change/*, osgk/upgrade-* and osgk/install-*
+   Only improvement/*, roadmap/*, change/*, direct/*, osgk/upgrade-* and osgk/install-*
    qualify; default/archive/other branches never do. Prefixes alone prove nothing.
+   DIRECT side work follows the [isolated side-work route](workflow-rules.md#isolate-direct-side-work-during-a-governed-change).
 4. Inspect every candidate in `osgk-branch-cleanup/v1`: local/remote disposition,
    observed tips, worktree removal and verification. Ordinary retained state is
    not an operation error; partial/uncertain effects are. Never force, prune,
