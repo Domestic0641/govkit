@@ -93,12 +93,12 @@ and report any mismatch as `archive-divergence`, not as a whitespace failure.
 
 #### Scenario: Real archive diverges from the rehearsal
 - **WHEN** a synchronized spec after the real archive differs from, is missing from, or is absent in the rehearsal digests
-- **THEN** Completion reports `archive-divergence` with each path and its expected and actual digests, records it in the archived evidence, stops with the archived state preserved, and names the narrow resumption route as the governed next step
+- **THEN** Completion reports `archive-divergence` with each path and its expected and actual digests, records it in the archived evidence, commits a recovery checkpoint descending from **A**, stops, and names the narrow resumption route as the governed next step
 
 ### Requirement: Completion resumes an archived unintegrated change narrowly
 For a Governance-qualified archived-unintegrated resumption, Change Complete
-SHALL verify recorded acceptance of **A**, one archive destination, and a tip
-not yet in **T**. It SHALL permit only meaning-preserving corrections and the
+SHALL verify recorded acceptance of **A**, a committed recovery checkpoint
+descending from **A**, one archive destination, and a tip not yet in **T**. It SHALL permit only meaning-preserving corrections and the
 existing link, evidence, integration, cleanup and strategy steps.
 
 #### Scenario: Resumption never repeats lifecycle transitions
@@ -106,12 +106,16 @@ existing link, evidence, integration, cleanup and strategy steps.
 - **THEN** Change Complete does not re-archive, unarchive, reopen acceptance, change requirement meaning, or re-enter Change Execute or Change Review
 
 #### Scenario: Divergent archive is corrected and integrated
-- **WHEN** an accepted archived change stopped on `archive-divergence`, its archive commit descends from **A**, and a pinned rehearsal of **A** reproduces the expected spec bytes
-- **THEN** Change Complete restores those bytes, records the correction, reruns the final validation and whitespace checks, and integrates under the existing rules
+- **WHEN** an accepted archived change stopped on `archive-divergence` with a recovery checkpoint descending from **A**, and a pinned rehearsal of **A**'s commit regenerates the expected spec bytes
+- **THEN** Change Complete restores those bytes, verifies them against that rehearsal's digests, records the correction, reruns the final validation and whitespace checks, and integrates under the existing rules
 
 #### Scenario: Resumption needs more than a meaning-preserving correction
 - **WHEN** the remaining defect would require a new archive, a requirement meaning change, or new review or acceptance
 - **THEN** Change Complete stops with the exact archived state and the decision the owner must make, and performs no effect
+
+#### Scenario: Archived state is uncommitted
+- **WHEN** the change branch holds uncommitted archive results without a recovery checkpoint
+- **THEN** Change Complete refuses resumption, reports the exact repository, worktree, branch and dirty state, and the owner decides the recovery
 
 #### Scenario: Change is already integrated or acceptance is missing
 - **WHEN** the branch tip is already in **T**, or no recorded acceptance of **A** exists

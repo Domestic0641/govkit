@@ -22,3 +22,31 @@
 - **Coverage:** `new`. This is the first substantive review of the complete plan.
 - **Rigor:** Focused. The plan changes Governance archived-target admission and the Change Complete archive procedure, both of which have repeatedly stranded completions. Deep is not warranted because the design adds one predicate and one compare mode over existing machinery, with no new architecture.
 - **Stage 1 mode:** isolated, read-only (automatic entry, `new`, Focused). The reviewer is the planner role default `claude-bridge/claude-opus-5-5` / `low` under `launch-approval: always-ask`. Launch awaits the owner's yes.
+
+## Round 2 — Stage 1 (isolated)
+
+- **Reviewer:** Paseo agent `9d9a372`, `pi-reviewer` / `claude-bridge/claude-opus-5-5` / `medium`. The owner named this pair ("launch plan review with opus 5.5 med"), which counts as launch approval. It reviewed checkpoint `f7e82a29`, read-only.
+- **Launch note:** the helper call exceeded the 120-second tool timeout. Session listing confirmed a single launched session (marker `f9239658`), so the launch was not repeated.
+- **Result:** five material findings (F1–F5), two minor (F6, F7), and stated limitations: the reviewer ran no commands and did not read the test files in full.
+
+## Round 2 — Stage 2
+
+The presiding context checked every finding against the cited sources at `f7e82a29`.
+
+| Finding | Disposition | Correction |
+| --- | --- | --- |
+| F1 The resumption marker never reaches Change Complete | Accepted | D3/D4: Governance only permits entry; Change Complete decides eligibility from its own checks. `command.mjs` and the schema are unchanged. Task 1.3 adds an end-to-end establish test. |
+| F2 The byte restoration has no mechanism | Accepted | D2: new `--source-ref <rev> --write-specs <dir>` mode built from `git archive`; D4 restoration uses it with **A**. Tasks 2.3 and 2.4 add the fixture proof. |
+| F3 The post-archive stop state is undefined | Accepted | D2: a divergence stop commits a recovery checkpoint descending from **A**, under Operations' existing recovery-checkpoint rules. D4 checks 1 and 3 and the spec scenarios are restated; an uncommitted archived state is refused. |
+| F4 Step 11 and step 5 contradict the change | Accepted | Tasks 3.1 and 3.4; Human Acceptance 1 covers step 11. |
+| F5 The Documentation Plan misses two guides | Accepted | The Documentation Plan and task 4.3 add `openspec-integration.md` and `agent-action-runtime.md`. |
+| F6 `qualifyTarget` has no consumer | Accepted | `qualifyTarget` is unchanged. |
+| F7 The proposal's scenario wording | Accepted | The proposal and D5 now say the scenario outcomes are revised; the names stay, because a rename would fail MODIFIED validation. |
+
+- **Authority:** the Stage 2 automatic route. Each correction is exact and stays within the confirmed outcome: the pinned entry, a named divergence, and narrow resumption with meaning-preserving corrections and integration only. Each also stays within the approved scope and paths, leaves no consequential owner choice, and returns to review.
+- F2 and F3 add realization detail, a helper mode and a recovery commit, that the confirmed outcome already needs. They add no new lifecycle effect: the recovery checkpoint uses Operations' existing rule.
+- **Minimum sufficiency:**
+  - Outcome baseline: unchanged.
+  - Plan baseline: grew by one helper mode, one end-to-end test and two documentation edits. Each is needed to make resumption real and to keep the documentation true.
+  - Removed: the `qualifyTarget` change and the cross-workflow resumption marker.
+- **Route:** Change Update (this batch) → Plan Review Preflight round 3. This is the one allowed newly-introduced-defect batch.
