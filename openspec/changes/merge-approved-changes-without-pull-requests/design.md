@@ -36,7 +36,7 @@ existing CLI JSON transport where applicable; its `result` contains the
 versioned command object. Human output leads with integrated/retained/stopped.
 
 Integration inputs: `--branch`, `--tip`, `--base`, required `--expected-default <T>`, repeatable `--path`, and
-`--json`; use `--target` for a qualified repository if needed by the updater.
+`--json`, optional `--release-file` and matching `--operation-id`; use `--target` for a qualified repository if needed by the updater.
 `--base` is the reviewed source base B, not a guessed current default.
 `--tip` must name the exact approved commit H held by the named branch.
 `--expected-default` binds the exact default commit assessed by the caller;
@@ -59,8 +59,8 @@ facts, not a claim of residue-free success.
 
 Cleanup inputs: exactly one of `--branch <name>` or `--sweep`, optional
 `--json`, `--dry-run` for observation only and optional `--release-file <path>`
-for the transient assessment defined below, with the same target selection.
-Absent release evidence retains candidates even in effect mode. Completion may supply `--integration-tip <M> --local-only`
+with matching `--operation-id` for the transient assessment defined below, with the same target selection.
+Absent release evidence retains candidates even in effect mode. Completion may supply `--integration-tip <M> --default-branch <name> --local-only`
 for its separately qualified local-only result; that mode performs no remote
 mutation and does not claim published containment. Result `osgk-branch-cleanup/v1`: repository,
 mode, defaultBranch/defaultTip, status and per-candidate branch, observed tips,
@@ -78,8 +78,15 @@ interface for later roadmap items; avoid exporting a general orchestration API.
    `--expected-default` before any worktree/merge effect; mismatch returns both
    tips without silently adopting the new default. The caller reassesses affected
    meaning and authority before another invocation. Verify B is an ancestor of H and branch still
-   equals H. Inspect complete B..H history and changed paths; reject unrelated
-   inherited effects and active Git operations that affect this action.
+   equals H. Qualify exactly one merge base S of H and T. Check S..H scope,
+   then every commit reachable from H but neither B nor T. For a non-merge,
+   compare its tree with its parent; for a two-parent merge with a parent
+   reachable from T, compare against that qualified default parent, otherwise
+   compare against its first parent while also inspecting all topic-exclusive
+   ancestors. Refuse ambiguous merge bases or octopus ancestry rather than
+   guess. This excludes only proven default history, not unapproved topic work
+   hidden by later reverts. Preserve the final T..M tree check. Reject unrelated
+   inherited topic effects and active Git operations that affect this action.
 2. Obtain a fresh bound `direct-eligible` report through the existing policy
    supplier. Retain `pull-request` as an observed restriction token if useful,
    but every non-direct result stops; it is not an executable fallback. Never
@@ -107,7 +114,9 @@ interface for later roadmap items; avoid exporting a general orchestration API.
    verified published result even if later cleanup fails; no rollback push.
 7. Run shared cleanup after verified publication, remove only the command-owned
    clean temporary integration worktree, and return exact residual state.
-   Do not advance a checked-out local default branch or overwrite caller dirt.
+   Carry the original canonical caller checkout and primary checkout as protected
+   paths into every cleanup assessment/recheck; a release never authorizes their
+   deletion. Do not advance a checked-out local default or overwrite caller dirt.
 
 A standalone operation starts only after the owner has approved its disclosed effects.
 The command enforces mechanics, not provenance. A changed source tip, scope,
@@ -117,7 +126,9 @@ meaning or default premise returns to its workflow; no hidden rebase/retry.
 
 Qualify current remote default and local Git/worktree facts on demand. For
 Completion’s explicit local-only mode, verify its supplied M against the
-qualified local default integration and withhold all remote effects instead. Select
+caller-qualified local default named by required --default-branch and withhold
+all remote effects instead. Require refs/heads/<name> to equal M; reject missing,
+invalid or mismatched input without assuming origin or primary's current branch. Select
 only the five approved prefixes. An explicitly named default, archive or other
 branch is retained/refused; sweep ignores it. Prefix membership is not proof
 of safety. Require exact tip containment, clean state (including untracked or
@@ -130,8 +141,17 @@ Use NUL-delimited Git inventories and canonical paths. Reuse the existing
 public Paseo evidence adapter to identify held worktrees/branches. If provider
 ownership cannot be established, retain affected state; do not infer plain
 Git ownership from an unavailable daemon or a path name. Paseo-held branches
-and worktrees are reported, not removed. Ordinary native repositories need
-no live Paseo service when reliable evidence establishes no Paseo ownership.
+and worktrees are reported, not removed. Ordinary native repositories need no live Paseo service only under this exact
+absence rule: launcher discovery returns launcher-not-found (not a configured
+invalid launcher), no PASEO_* session/provider signal exists, and no relevant
+registered candidate Git directory carries Paseo metadata. In addition, the
+current bound release entry must assert native ownership with nativeOwnership
+kind creator-native (same-operation creationIdentity and endOfUse required) or
+owner-native (historical owning-user attestation), and nonempty provenance.
+Launcher absence alone never qualifies. Configured/installed-but-unavailable,
+malformed or contradictory provider evidence remains unknown and retains state;
+positive native release never overrides observable provider membership. Inventory
+without native evidence remains diagnostic retention, not a grant.
 The temporary-test exception remains with the harness test's creation record
 and qualified public teardown, not a general cleanup-command bypass. No live
 Paseo test is planned here.
@@ -152,8 +172,12 @@ that another actor no longer needs the checkout. Use this evidence contract:
    need. Branches without a worktree also need that release. Missing or withheld
    release retains the candidate; do not infer non-use from age or process names.
 3. **Transport:** pass an ephemeral assessment through `--release-file` (or the
-   same in-memory object for a library caller), with repository/common-directory
-   identity and a candidate array. Each entry carries canonical worktree path or
+   same in-memory object for a library caller), with canonical repository/common-directory
+   identity and a candidate array. Canonical repository is the registered primary
+   checkout identity, not the invoking or neutral worktree; the common directory
+   must also match. Identity mismatch is reported explicitly, not as missing
+   release. This allows an unchanged assessment to travel across same-repository
+   worktrees without substituting a candidate. Each entry carries canonical worktree path or
    null, branch, expected local/remote tips, source kind `same-operation` or
    `owner-release`, release source/provenance and the current operation identity.
    Same-operation entries reference the creator's current-run creation/end-of-use
@@ -252,8 +276,19 @@ operator checkout remains an overlap input, never the transformation base.
 Keep release acquisition, manifest verification, managed-byte drift, block
 preservation, incoming exact runtime admission and narrow generated integration.
 
-Prepare `osgk/install-*` or `osgk/upgrade-*` from T, validate and checkpoint only
-disclosed paths, then invoke the shared integration implementation using those
+Before target writes, freeze approved paths independently of resulting status:
+union incoming manifest destinations, predecessor inventory deletions, managed
+AGENTS/state, and exact generated OpenSpec files enumerated from the selected
+contract's discovery roots and the custom generation profile's workflow list.
+Map propose/explore/new/continue/apply/update/ff/sync/archive/verify to the ten
+openspec-{propose,explore,new-change,continue-change,apply-change,update-change,ff-change,sync-specs,archive-change,verify-change}/SKILL.md files.
+For bootstrap also disclose openspec/config.yaml; an unsupported workflow or
+unknown discovery root stops instead of approving a directory wildcard. Disclose
+these categories and exact files/removals in the one approval. Unknown output
+inventory stops rather than wildcard approval. Reject staged/committed effects
+outside that frozen set and pass the independent set to integrate; never turn
+actual changedPaths into its own approval. Prepare `osgk/install-*` or
+`osgk/upgrade-*` from T, validate and checkpoint only disclosed paths, then invoke the shared integration implementation using those
 facts, including caller-qualified `--expected-default T`. Replace
 `publishPrepared()` PR creation with this call. Normal approval
 covers preparation through integration/cleanup; exact release, target, intended
@@ -373,3 +408,21 @@ the cheapest faithful check first. Stop earlier if the same failure returns afte
 aimed correction, two corrections leave the same failure point, containment fails
 or the fix needs new scope. A possible completed remote operation is read back,
 never retried blindly. These are proposed Execute limits, not run authority.
+
+## Owner-approved Change Review correction
+
+Owner answered “Approve” to the consolidated Stage 2 request recorded in
+findings.md after ae5ec95d. The sequence is Update → stable Plan Review → bounded
+Execute remediation → originating Change Review. The native absence criterion,
+default-history attribution, canonical release identity and explicit local-only
+default above replace the incomplete first realization. Current/primary protection,
+independently approved updater paths, help and missing production-path proofs are
+required corrections, not new outcomes. No headless approval flag is added.
+
+Native assertions are workflow-qualified, not authentication or proof of arbitrary
+filesystem non-use. Existing provider uncertainty still wins. No new service,
+registry, force/retry route, live cleanup, Windows action, accepted-spec write or
+roadmap effect is included. Automated Evidence 1–4 and Human Acceptance 1 retain
+identity and obligations; findings.md records withdrawn/limited first-delivery
+claims. Documentation Plan additionally requires native evidence fields, canonical
+identity/mismatch, protected caller paths and --default-branch help/consumer wiring.

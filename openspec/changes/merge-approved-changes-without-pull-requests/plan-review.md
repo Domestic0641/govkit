@@ -455,3 +455,39 @@ corrected safeguards, remaining merge-conflict limitation and one eligible next
 action. The record retains full readiness, finding disposition, evidence preview
 and authority boundaries. It does not turn planned proof into a test pass or
 stable planning into permission to implement.
+
+## Approved Change Review correction intake
+
+Source: findings.md Stage 2 at ae5ec95d; owner answered “Approve” to the
+consolidated safety correction and Update → Plan Review → bounded implementation
+→ originating Change Review sequence. Earlier reviewer selections are not reused
+as a new launch grant. Update edits only change-local planning/support artifacts;
+reviewed delivery and all prior checkpoints are preserved. Exact before/after
+meaning is in design's owner-approved correction and findings.md dispositions.
+No implementation, accepted-spec, roadmap, live remote or Windows mutation.
+
+Correction covers Findings 1–6 and 8; Finding 7 remains deferred/no new flag.
+Evidence labels and acceptance boundary are unchanged. Prior full-delivery claims
+remain qualified as recorded, not silently restored by planning. Proposed
+checkpoint: one update: successor to ae5ec95d for the exact planning write set,
+then automatic Plan Review Preflight. This intake records authority/provenance,
+not a review verdict or execution proof.
+
+### Update validation and frozen handoff
+
+OpenSpec 1.14.1 fresh preflight/Status pass in the exact workspace. Show
+--json --deltas-only inventories the corrected operations. Direct comparison
+confirms existing delta bytes (therefore all MODIFIED scenario sets) are retained
+and newly ADDED names collide with no accepted requirement. Eight capabilities
+remain present; change-initiation is unaffected and was not gratuitously changed.
+Strict validation, focused documentation links (2/2) and diff check pass.
+skip_specs remains absent because behavior changes. No live/archive effect ran.
+
+Same-context rewrite covered proposal/design/tasks, seven affected delta children,
+contract reconciliation and this correction handoff. It replaced vague approval
+scope with the exact workflow-to-file mapping and put refusal/identity/native
+conditions before effects. Commands, prior review evidence, stable labels and
+unchanged scenarios were retained. No unsettled decision was shifted to Execute.
+All writes are change-local plan/support; no incoming uncommitted review dirt.
+Choose one update: checkpoint, preserving ae5ec95d, then automatically enter Plan
+Review. The authoritative change-review realization remains findings.md Stage 2.

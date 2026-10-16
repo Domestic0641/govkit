@@ -224,3 +224,10 @@ Capture SHALL pass its caller-assessed default tip to integration. Historical en
 #### Scenario: Caller supplies exact integration and cleanup inputs
 - **WHEN** an approved capture is ready for integration
 - **THEN** the caller supplies its assessed default and current exact release evidence, and does not turn changed or unknown facts into approval
+
+### Requirement: Consumers preserve corrected release and approval inputs
+Consumers SHALL use canonical repository/common-directory release identity across worktrees, qualify native creator/owner evidence under the shared absence rule, and preserve caller/primary protection. Unknown provider facts SHALL retain state.
+
+#### Scenario: Caller supplies corrected shared inputs
+- **WHEN** the approved consumer reaches integration or cleanup
+- **THEN** it supplies the bound independent scope and release inputs, or retains/stops on unmet qualification without a broader effect

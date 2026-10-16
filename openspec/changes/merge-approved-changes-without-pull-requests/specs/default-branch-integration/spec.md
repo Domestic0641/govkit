@@ -189,3 +189,32 @@ approval or establish a persistent ownership registry.
 #### Scenario: Sweep has no release evidence
 - **WHEN** a sweep discovers historical candidates without qualified current release
 - **THEN** it reports them for release in the existing approval and makes no deletion; read-only inventory grants no effect authority
+
+### Requirement: Qualified native cleanup and canonical release identity
+Release SHALL bind canonical primary repository/common-directory identity across worktrees. Native ownership SHALL require exact current creator-native or owner-native evidence, launcher-not-found and no contradictory provider/session/metadata signal. Installed but unavailable providers SHALL remain unknown. Caller/primary paths SHALL remain protected regardless of release.
+
+#### Scenario: Native creator state ends use
+- **WHEN** bound native creator release and reliable absence conditions all pass
+- **THEN** eligible state may be removed without a live provider service
+
+#### Scenario: Identity or provider facts disagree
+- **WHEN** release identity mismatches or provider facts are unknown or contradictory
+- **THEN** report the specific condition and retain affected state
+
+### Requirement: Qualified default imports do not become topic approval
+Integration SHALL exclude only history proven reachable from caller-qualified T when checking source effects, inspect topic-exclusive history and scoped changes relative to qualified default parents, and retain final T..M tree/parent checks. Ambiguous ancestry and unrelated topic effects hidden by reverts SHALL stop publication.
+
+#### Scenario: Topic merges qualified default
+- **WHEN** a topic imports default history while preserving only approved topic effects
+- **THEN** scope checking permits those proven default imports without weakening topic scope
+
+#### Scenario: Unapproved topic effect was reverted
+- **WHEN** exclusive topic history contains an unapproved effect despite a later revert
+- **THEN** integration refuses publication
+
+### Requirement: Local cleanup takes an explicit qualified default
+Local-only cleanup SHALL require caller-qualified default-branch and integration-tip inputs, verify that local branch equals M and perform no remote operation. It SHALL NOT infer default from origin or primary occupancy. Release help and mismatch diagnostics SHALL state canonical identity and required operation inputs.
+
+#### Scenario: Explicit local default is missing or wrong
+- **WHEN** local-only default is absent, invalid or does not hold M
+- **THEN** cleanup refuses without remote access or deletion

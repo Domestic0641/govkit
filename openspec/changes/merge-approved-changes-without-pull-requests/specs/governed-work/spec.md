@@ -721,3 +721,10 @@ External Capture SHALL return complete candidate substance by manual handoff wit
 #### Scenario: Published advisory response differs
 - **WHEN** an independently authorized Issue response fails whole-response read-back
 - **THEN** the existing transport failure rule preserves observed state and the complete manual return
+
+### Requirement: Shared cleanup protects canonical identity and active callers
+Workflows SHALL bind release to canonical repository/common-directory and exact current operation/candidate facts. Original caller and primary paths SHALL remain protected through neutral cleanup. Native release SHALL use the reliable absence rule; provider uncertainty or contradictions SHALL retain state.
+
+#### Scenario: Neutral cleanup receives caller release
+- **WHEN** release includes the original active caller checkout
+- **THEN** cleanup retains that checkout despite running from a different neutral worktree

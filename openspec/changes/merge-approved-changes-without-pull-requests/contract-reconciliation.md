@@ -420,3 +420,17 @@ Issue boundaries and the distinction between release assertions and observable
 Git facts. Shorter “safe ownership” wording was rejected because it would
 reintroduce the ambiguity identified by review. No substantial external draft
 exists beyond the correction realization preserved in plan-review.md.
+
+## Owner-approved delivery-review correction reconciliation
+
+After Change Review at 5a2250d5, the owner approved the consolidated proposal
+recorded in findings.md at ae5ec95d. Existing requirement/scenario bodies remain;
+new contracts clarify native evidence/canonical release, default-history scope,
+caller protection and explicit local-only default. Consumer inputs propagate
+those shared conditions; updater independently freezes approval scope. No
+unrelated accepted requirement is retired and no skip_specs marker is introduced.
+The plan still changes accepted behavior and keeps eight delta capabilities.
+Correction tasks 7.1–7.6 identify exact local realization and missing proof.
+Writing reconciliation: revised proposal/design/tasks, this account and affected
+deltas put conditions before effects, retain literal interfaces and simplify
+owner consequences without reducing unknown-provider retention or proof duties.

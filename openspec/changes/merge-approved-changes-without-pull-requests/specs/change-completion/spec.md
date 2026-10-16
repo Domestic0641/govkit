@@ -161,3 +161,10 @@ After its independently qualified integration, Completion SHALL invoke osgk bran
 #### Scenario: Cleanup fails
 - **WHEN** verified publication is followed by removal failure or uncertainty
 - **THEN** Completion preserves publication and reports exact residue without force, rollback or another default publication
+
+### Requirement: Local completion supplies its qualified default explicitly
+Completion SHALL supply its already-qualified local default branch and M to local-only cleanup, which SHALL verify that ref equals M without remote access. It SHALL NOT infer default from origin or primary's current branch, and SHALL preserve canonical release and caller/primary protection.
+
+#### Scenario: Local result uses a non-origin topology
+- **WHEN** Completion has a qualified local default/M independent of remote naming
+- **THEN** it supplies that exact branch and cleanup performs no remote operation

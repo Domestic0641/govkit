@@ -93,3 +93,10 @@ Installation SHALL pass the verified preparation/default tip as expected-default
 #### Scenario: Caller supplies exact integration and cleanup inputs
 - **WHEN** validated installation preparation is ready for integration
 - **THEN** the caller supplies its assessed default and current exact release evidence, and does not turn changed or unknown facts into approval
+
+### Requirement: Consumers preserve corrected release and approval inputs
+Consumers SHALL use canonical repository/common-directory release identity across worktrees, qualify native creator/owner evidence under the shared absence rule, and preserve caller/primary protection. Unknown provider facts SHALL retain state. Updater publication SHALL use an independently frozen disclosed set including predecessor deletions and exact generated outputs, not actual output as its own approval.
+
+#### Scenario: Caller supplies corrected shared inputs
+- **WHEN** the approved consumer reaches integration or cleanup
+- **THEN** it supplies the bound independent scope and release inputs, or retains/stops on unmet qualification without a broader effect

@@ -191,3 +191,26 @@ historical cleanup candidates, batched into the existing approval; and remove
 stale external-PR and ordinary Paseo archive-decision instructions. No registry,
 implementation, live cleanup, Issue transport change or roadmap mutation is
 authorized. Unknown or contradictory release evidence retains state.
+
+## Approved delivery-review correction
+
+Owner approved Stage 2's consolidated correction after ae5ec95d: define native
+ownership evidence (not launcher absence alone), preserve qualified default
+imports without accepting unrelated topic effects, bind release identity to the
+canonical repository/common directory, and require an explicit qualified local
+default. Preserve original caller/primary worktrees, independently freeze updater
+approval scope and complete the missing safety/manual-merge evidence. Design's
+Owner-approved Change Review correction and findings.md contain exact realization.
+No outcome, roadmap dependency, live/Windows effect or acceptance change is added.
+The new task section tracks remaining remediation rather than treating the first
+22 checked tasks as a successful independent review.
+
+Automated Evidence 1 must cover merged-default topics plus hidden unapproved
+history and protected source callers. Evidence 2 must exercise native absence
+with exact release, unknown-provider retention, current/primary/nested/foreign /
+missing/prunable/duplicate state, divergent/uncontained tips, remote movement,
+protection/open intake and a genuinely manually merged sweep. Evidence 3 must
+prove independent updater approval scope (including deletions/generated outputs),
+cross-worktree release and explicit local-only default. Reuse valid earlier
+observations but do not claim complete coverage until replacement proof exists.
+Evidence 4 repeats only invalidated shared checks; Human Acceptance 1 stays pending.
