@@ -50,3 +50,21 @@ The presiding context checked every finding against the cited sources at `f7e82a
   - Plan baseline: grew by one helper mode, one end-to-end test and two documentation edits. Each is needed to make resumption real and to keep the documentation true.
   - Removed: the `qualifyTarget` change and the cross-workflow resumption marker.
 - **Route:** Change Update (this batch) → Plan Review Preflight round 3. This is the one allowed newly-introduced-defect batch.
+
+## Round 3 — Preflight and Verification
+
+- **Placement:** same branch and base; tip `f80d0ab7`; clean. Strict change validation passes. `isPlanningComplete: true`.
+- **Practice archive:** `--target-ref main` → `passed`.
+- **Coverage:** `bounded`. Only the PR-2 corrections changed. **Rigor:** Verification, context-integrated.
+- **Verification:**
+  - Each of F1–F7 is realized in the design, spec delta, tasks or Documentation Plan, with exact paths and commands. No step leaves a decision to execution.
+  - The task 1.3 fixture helpers exist (`tests/agent-action-runtime.test.mjs:154`, `h.call('establish', ...)`).
+  - Delta archive applicability is shown by the passing practice archive.
+  - The `skip_specs` classification stays behavior-changing, with deltas present.
+  - No new defects found.
+- **Acceptance preview:**
+  - Automated Evidence 1: the Governance exception, unit and end-to-end.
+  - Automated Evidence 2: the forced divergence, compare and from-ref restoration fixture.
+  - Automated Evidence 3: full tests, strict validation, links and `git diff --check`.
+  - Human Acceptance 1: the owner reads steps 5–7 and 11 and the resumption section.
+- **Result:** **stable**. Plan stability grants no execution authority.
