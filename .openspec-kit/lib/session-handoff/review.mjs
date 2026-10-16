@@ -9,7 +9,7 @@ import { handoffResult } from './index.mjs';
 import { snapshotRepository, compareSnapshots } from './snapshot.mjs';
 
 import { launchSession } from './launch.mjs';
-import { loadProfiles, selectPair } from './profiles.mjs';
+import { loadProfiles, selectPair, reviewWorkflow } from './profiles.mjs';
 export const REVIEWER_FLAGS = Object.freeze(['--no-extensions', '--extension', null, '--no-skills', '--no-prompt-templates',
   '--no-context-files', '--no-mcp', '--no-themes', '--tools', 'read,grep,find,ls']);
 export const REVIEW_LABEL = 'paseo-session: contained (pi-reviewer)';
@@ -116,7 +116,7 @@ export async function startReview(options) {
   if (env.PASEO_HOST || options.host) return result('refused', 'remote-or-explicit-host-unsupported');
   if (!change || branch !== `change/${change}` || !checkpoint || !['plan', 'change'].includes(reviewKind) ||
       (reviewKind === 'change' && !baseline)) return result('refused', 'review-identity-missing');
-  selection = selectPair({ profiles: options.profiles ?? await loadProfiles({ root: repository }), workflow: 'stage-1-review',
+  selection = selectPair({ profiles: options.profiles ?? await loadProfiles({ root: repository }), workflow: reviewWorkflow(reviewKind),
     ownerPair: model && thinking ? { model, thinking } : undefined, choice, tier: options.tier,
     approval: options.approval, escalationApproval: options.escalationApproval });
   if (selection.status !== 'selected') return result(selection.status === 'external' ? 'fallback' : 'refused', selection.reason,

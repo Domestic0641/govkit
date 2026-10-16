@@ -15,8 +15,8 @@ implementation, review records, dispositions, routes, staging, or checkpoints.
 ## Select an isolated lifecycle reviewer
 
 The owner may choose local or external review and a local model/reasoning pair
-in the controlling plan or current Direction. Otherwise the owner-configured
-planner role can supply the pair under [Model roles](harness-workspaces.md#model-roles).
+in the controlling plan or current Direction. Otherwise the role covering the review kind's Stage 1 key
+can supply the owner-configured pair under [Model roles](harness-workspaces.md#model-roles).
 Model selection follows that section and this precedence; no other workflow or
 file defines a ladder. Only after automatic Review Preflight selects isolated
 Stage 1, resolve the choice in order:
@@ -27,7 +27,7 @@ Stage 1, resolve the choice in order:
 2. Only when the plan supplies no choice, use an explicit supported choice in
    the current owner Direction when it applies to this review. Record current
    Direction as its source and do not ask again.
-3. With no explicit choice, resolve the planner role under [Model roles](harness-workspaces.md#model-roles)
+3. With no explicit choice, resolve the review role under [Model roles](harness-workspaces.md#model-roles)
    and its launch-approval setting. Recommend escalation only when the task
    warrants it, with reasons, and obtain approval before escalating. Under
    `always-ask`, state the local pair and ask for yes, offering external as the
@@ -53,7 +53,7 @@ A complete plan may add this owner-readable section to `design.md`:
 
 The section is optional and scoped only to isolated lifecycle Stage 1. Plan
 Review validates that the label is unambiguous and that its model/reasoning
-pair is available under Local reviewer profile below; `external` needs no local pair. Missing means use the planner role under its setting if isolation is
+pair is available under Local reviewer profile below; `external` needs no local pair. Missing means use the review role under its setting if isolation is
 selected, otherwise ask; it does not select a provider default. The field neither
 predicts whether isolation will occur nor configures a producer.
 
