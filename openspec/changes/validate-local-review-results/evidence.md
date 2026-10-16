@@ -70,3 +70,12 @@ Rewrite reconciliation: for Plan/Change Review agents, tried a separate repeated
 - Evidence dependencies: current helper/test bytes, existing deterministic adapter boundaries, OpenSpec 1.14.1 and the approved local Pi SDK setup. No live Paseo/model, Windows, publication or installation qualification is claimed.
 - Prior plan review remains preserved. Integration prerequisite is resolved. No remaining execution task, known implementation blocker or unrelated dirt; no accepted-spec, roadmap, generated integration or configuration changes.
 - Rewrite reconciliation: simplified this supplement into prerequisite, proof and scope sections for the receiving reviewer; retained exact commands, counts, base and limitations. The scope packet reports facts only and leaves review classification and acceptance to Review.
+
+## Change Review verification
+
+- Delivery checkpoint: `e2488dd93747703d60fb8aa0169aea5cae68cc0c`. The isolated Opus 5.5 / low advisory and runtime truth are preserved in [findings.md](findings.md).
+- Presiding checks: focused session-handoff suite 24/24 passed; `./osgk-test` 76/76 passed; OpenSpec 1.14.1 strict validation passed; `git diff --check` passed. Archive rehearsal against `main` at `4aa43e9e2790789c3fad3844e89b1f9d0eb297bd` passed, including synchronized-spec and prospective-integration whitespace checks.
+- Reused integration result: 277 passed, 2 skipped, 0 failed on the same delivery source and dependency basis. No implementation or test change followed it; review-only writing does not invalidate that proof. No broad rerun was needed.
+- Verified profile anchor and its consumers directly; structural checks additionally validate links. The previous format search and direct accepted/delta inspection account for the accepted-spec text awaiting archive synchronization.
+- All frozen claims are supported within deterministic tested conditions. The review does not establish arbitrary model-output quality, live model containment, untested native platforms, Human Acceptance or deployment.
+- Rewrite reconciliation: targets were the preflight, Stage 2 assessment, checkpoint explanation and owner-facing result. Readers are the owner and receiving Completion agent. Reorganized the durable assessment as scope → advisory → disposition → checkpoint, retaining exact hashes, model identities, result fields and limitations. Simplified the owner result to review outcome, proof and the next approval. The verbatim advisory is retained as quoted source, not rewritten. No unresolved meaning or added authority.
