@@ -427,3 +427,19 @@ confirmed; standalone origin and separately owned roadmap mapping are preserved.
   - Strict validation and `git diff --check` pass.
 - **Findings:** none blocking. The plan is stable for Change Execute Tasks 6.1–6.3 and 7.1–7.3, then returns to the originating Change Review and Human Acceptance 1.
 - **Authority:** execution needs owner authorization. Planned effects: Linux-local file edits and test runs only; no Paseo launch and no publication.
+
+## Round 9 — bounded in-context review of the consequence-routing correction
+
+- **Input:** Change Update `7a7dc436` (parent `3221b7d7`), from Change Review `findings.md` Feedback Item 4. Changed: proposal (item 8, Capabilities, AE13, Impact), design D5 (fresh-session entries, governed transitions, deferred first-review isolation), the `governed-work` delta (one rewritten and three new ADDED requirements, Update wording), tasks group 8.
+- **Preflight:** automatic entry; bounded coverage (a correction to a stable plan with no new dependency, permission, external effect or Windows action); Focused rigor because the rule wording installs into projects. Bounded coverage stays context-integrated, so no isolated Stage 1.
+- **Practice archive** against `origin/main` `ad73c748`: `merge-conflict`, report-only. Paths: `.agents/skills/osgk-change-review/SKILL.md`, `.agents/skills/osgk-plan-review/SKILL.md`, `.openspec-kit/lib/session-handoff/review.mjs`, `.openspec-kit/standards/isolated-agent-profiles.md`, `openspec/specs/governed-review/spec.md`. Cause: `validate-local-review-results` (archived `4a1272c8`) changed accepted `governed-review` requirements and review code after this change's delivery. This predates Feedback Item 4; this round does not resolve it, and Change Complete stops on it.
+- **Checks:**
+  - The five ADDED headers have no counterpart in the accepted `governed-work` spec; MODIFIED and REMOVED headers are unchanged.
+  - The helper already accepts `osgk-change-review` and maps it to the planner, so the planner-session move needs no code change; AE12 stays valid.
+  - No skill offers fresh sessions itself; they rely on `harness-workspaces.md` and the agents block, which Tasks 8.1–8.2 edit. Same-context remediation and same-context Update text stays.
+  - The agents block is generated from the template; Task 8.2 regenerates `AGENTS.md` and the catalog instead of hand-editing.
+  - Accepted `governed-review` scenario *Delivery mutation completes* stays true: Preflight still runs automatically after Execute.
+  - Strict validation and `git diff --check` pass.
+- **Finding PR9-1 (low):** helper packets refuse free caller text, so a fresh planner session could not learn the Preflight provenance and coverage. Disposition: in-scope clarification; Task 8.1 now requires the Execute session to record them, with the reason for the move, in the change's review record before checkpointing. No meaning change.
+- **Result:** stable for Change Execute Tasks 8.1–8.3. Delivery returns to Change Review, which starts in the Execute session; Human Acceptance 1 follows.
+- **Authority:** execution needs owner authorization. Planned effects: Linux-local file edits, catalog regeneration and test runs; no Paseo launch from Execute, no publication.
