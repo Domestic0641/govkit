@@ -96,3 +96,12 @@ Independent verification at the delivered tip `406110ab` (immutable reviewed-pla
 - Changed surfaces: both governance action definitions, both procedures, the AGENTS template plus generated `AGENTS.md` and catalog/review pages, the runtime test, and this change's `tasks.md`/`evidence.md`.
 - Preserved: Decisions 1-4 delivery, the strict session-to-checkout binding, the other refusal reasons, and the CR-0 evidence.
 - Uncovered by this delivery: nothing known. Review is read-only; it made no repository mutation beyond these two record files.
+
+### Automated Evidence 3 addendum: the next injected context, directly observed
+
+The next pre-model injection in this Pi session (`Selected action: governance.continue-frame`, recorded in native memory) rendered the new fact directly, so task 4.5's fourth observation is now observed rather than inferred from the served text:
+
+- the Facts section shows `Canonical worktree (worktree.identity)` with Path `/home/ubuntu/.paseo/worktrees/2zzjpg1o/fix-governance-command-worktree-checkout-mismatch` and freshness `session-binding`;
+- step 3 reads "submit the complete, authorized modified state through `./osgk governance.confirm-frame establish` from the root at the Canonical worktree (`worktree.identity`) path, even when other work happens in a worktree, using the [canonical submission arguments](AGENTS.md#submission)".
+
+The session remained established across the source-identity change, and the injection names this checkout as the place governance commands run.
