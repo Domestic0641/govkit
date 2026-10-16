@@ -562,3 +562,16 @@ Same-context rewrite reconciled the transaction result and owner handoff to
 distinguish successful reconciliation/archive from blocked final integration;
 retained the exact diagnostic, clean rehearsal counterevidence, actual paths,
 acceptance and recovery limits. No success or authority was inferred.
+
+## Completion recovery — DIRECT spec correction (owner-approved)
+
+Root cause of the final whitespace-guard stop: the real archive ran in a Codex
+session without the Pi runtime guard, so bare `openspec` resolved to global
+1.8.0 while rehearsal used pinned 1.14.1. Disposable reproductions from A
+`5990f6bd` matched 1.8.0 byte-for-byte to the committed spec and 1.14.1 to the
+clean rehearsal. Governance refused to reframe the archived change
+(`archived-target-requires-owning-route`), so the owner approved DIRECT:
+replace `openspec/specs/agent-action-runtime/spec.md` with the pinned 1.14.1
+archive output (three blank-line differences only), then integrate and push.
+`git diff --check` from A and strict spec validation (23/23) pass. These are
+DIRECT effects, not lifecycle passes; accepted behavior is unchanged.

@@ -2,7 +2,9 @@
 
 ## Purpose
 Provide bounded per-turn confirmation using private session action results and fresh agent judgment, with one shared serving path, truthful effects and qualified Pi-through-Paseo identity, while canonical workflows own authority and lifecycle evidence.
+
 ## Requirements
+
 ### Requirement: One automatic model-context projection per eligible delivered human input
 The qualified Pi integration SHALL prepare the applicable Governance action
 once for each eligible delivered human input and SHALL make one complete
@@ -2339,4 +2341,3 @@ Unattributed or unexpected edits SHALL require qualification.
 - **THEN** obsolete delivery/binding is retired and current source is qualified without relabelling old state
 - **AND** stale ordinary preparation is replaced if source changes again before delivery
 - **AND** initial delivery, semantic submission, session/worktree, ordered occurrences, receipts, loaded kernel and current-state-result safeguards remain
-
