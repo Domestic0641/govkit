@@ -167,8 +167,8 @@ or adopt a generic Git worktree as a substitute; it provisions or reuses the
 exact workspace, returns the complete owner-started handoff, and stops. The
 destination requires Operations' exact generic Git placement plus Harness
 Workspaces' actual-session check. Native operation uses Operations directly.
-Internal isolated Stage 1 remains checkout-free, and Change Review never
-launches or monitors a replacement.
+Internal isolated Stage 1 remains checkout-free. A planner-session continuation
+uses the qualified routing below, not a replacement reviewer workspace.
 
 Pass only for one complete delivered result with trustworthy target, scope
 packet, evidence dependencies, records, overlap, and checkpoint. Review has no
@@ -190,7 +190,16 @@ with these exact values:
 
 ## Preflight
 
-1. Run Preflight in the presiding context. Invoke Operations to verify and use
+1. After Execute, run Preflight in the Execute session. An in-context Stage 1,
+   Stage 2 and delivery-only fixes stay there. If Preflight selects isolated
+   Stage 1, first record Preflight provenance, coverage, Stage 1 selection and
+   the reason for moving in `findings.md`; checkpoint the review records and
+   offer a fresh planner session through
+   [Owner-approved session launch](../../../.openspec-kit/standards/harness-workspaces.md#owner-approved-session-launch).
+   Helper packets carry no free text: the receiving planner reads this record,
+   continues the recorded automatic provenance and coverage, presides over
+   Stage 2 and dispatches the contained Stage 1. Do not reclassify the launch as
+   human entry. Otherwise run Preflight in the presiding context. Invoke Operations to verify and use
    the same bound branch, worktree, trusted base, and delivered tip before
    fixing the review baseline; repeat those facts before final handoff and stop
    rather than create or move a reviewer workspace when they conflict. Verify the target-specific baseline
@@ -202,7 +211,7 @@ with these exact values:
    `effectively new` delivery uses isolated read-only Stage 1; automatic
    `bounded` correction or revision stays context-integrated. Unreliable
    provenance or `unbounded` coverage stops without dispatch.
-2. For automatic isolation follow [Freeze a contained packet](../../../.openspec-kit/standards/review-and-response.md#freeze-a-contained-packet) for the owner-selected local/external route, validation, fallback and one-shot read-only return.
+2. For automatic isolation follow [Freeze a contained packet](../../../.openspec-kit/standards/review-and-response.md#freeze-a-contained-packet) for the local/external route under [Model roles](../../../.openspec-kit/standards/harness-workspaces.md#model-roles), validation, fallback and one-shot read-only return; record the usability decision for a flagged result before Stage 2.
 
 ## Stage 1 — inspect and challenge
 
@@ -294,7 +303,15 @@ with these exact values:
 - When the completed assessment selects a protected-plan correction, load and
   apply the planning standard's
   [protected-planning extension](../../../.openspec-kit/standards/planning-and-exploration.md#add-requirements-for-protected-planning-meaning)
-  through the shared Stage 2 confirmation route before Change Update. Change Review's
+  through the shared Stage 2 confirmation route before Change Update. If this
+  planning consequence is found in the Execute session, first record Preflight
+  provenance, coverage, Stage 1 selection and the reason for moving in
+  `findings.md`, checkpoint the review records, and offer the fresh planner
+  continuation through the canonical launch rule. The planner reads that record
+  and continues Stage 2 with the recorded provenance and coverage, then runs
+  Change Update and Plan Review and offers a fresh Execute session. This move
+  changes neither correction authority nor same-context Change Update.
+  Change Review's
   lifecycle-specific return route is Change Update -> Plan Review -> Change
   Execute -> the originating Change Review, subject to execution authority.
 - Scope Stage 1 and acceptance to the whole target for first/effectively-new
@@ -343,6 +360,10 @@ with these exact values:
   with evidence, requested observation/decision, expected result, and safe
   alternatives. Preserve unaffected results, repeat only invalidated
   observations, and never infer acceptance.
+- After Human Acceptance, offer the Change Complete launch through
+  [Owner-approved session launch](../../../.openspec-kit/standards/harness-workspaces.md#owner-approved-session-launch),
+  using the worker role under its approval rules. Acceptance alone does not
+  approve a launch.
 
 ## Writes, validation, and checkpoint
 

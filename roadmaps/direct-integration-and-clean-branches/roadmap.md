@@ -44,7 +44,7 @@ evidence and acceptance.
 ### 1. Direct integration and required cleanup
 
 - **Identity:** `merge-approved-changes-without-pull-requests`
-- **Status:** Proposed.
+- **Status:** Done; [merge-approved-changes-without-pull-requests](../../openspec/changes/archive/2026-10-16-merge-approved-changes-without-pull-requests).
 - **Outcome:**
   - `./osgk integrate` brings one approved branch tip into the default branch.
     It fetches and verifies the default tip, requires a `direct-eligible`

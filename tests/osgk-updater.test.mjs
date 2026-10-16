@@ -218,19 +218,11 @@ test('reviewed local candidate requires the complete tuple and never falls back'
   await assert.rejects(readFile(absent), /ENOENT/);
 });
 
-test('publication uses one exact non-force refspec and reconciles the PR result', async () => {
-  const commit = '1'.repeat(40); const calls = [];
-  const execute = (command, args) => {
-    calls.push([command, ...args]);
-    if (command === 'git' && args.includes('ls-remote')) return { status: 0, stdout: `${commit}\trefs/heads/osgk/test\n` };
-    if (command === 'gh' && args[1] === 'view') return { status: 0, stdout: JSON.stringify({ url: 'https://github.com/example/project/pull/1', headRefOid: commit, baseRefName: 'main' }) };
-    return { status: 0, stdout: '' };
-  };
-  const result = await publishPrepared({ status: 'prepared', topology: { remote: 'origin', repository: 'example/project', base: 'main' }, branch: 'osgk/test', commit, release: 'v2.0.0', base: '2'.repeat(40), worktree: '/tmp/work' }, { execute });
-  assert.equal(result.url, 'https://github.com/example/project/pull/1');
-  assert.deepEqual(calls[0], ['git', '-c', 'credential.helper=', '-c', 'credential.helper=!gh auth git-credential', '-c', 'credential.useHttpPath=true', 'push', '--porcelain', 'origin', `${commit}:refs/heads/osgk/test`]);
-  assert.deepEqual(calls[1], ['git', '-c', 'credential.helper=', '-c', 'credential.helper=!gh auth git-credential', '-c', 'credential.useHttpPath=true', 'ls-remote', '--heads', 'origin', 'refs/heads/osgk/test']);
-  assert.ok(calls.some((call) => call[0] === 'gh' && call.includes('--base') && call.includes('--head')));
+test('updater publication delegates exact default and creator release to shared integration', async(t)=>{
+  const root=await mkdtemp(join(tmpdir(),'osgk-publish-'));t.after(()=>rm(root,{recursive:true,force:true}));execFileSync('git',['init',root]);execFileSync('git',['-C',root,'-c','user.name=T','-c','user.email=t@e','commit','--allow-empty','-m','base']);
+  const commit=execFileSync('git',['-C',root,'rev-parse','HEAD'],{encoding:'utf8'}).trim();let received;
+  const result=await publishPrepared({status:'prepared',topology:{remote:'origin'},branch:'osgk/upgrade-test',commit,release:'v2.0.0',base:commit,worktree:root,targetRoot:root,changedPaths:['approved'],approvedPaths:['approved']},{integrateWork:async options=>{received=options;return {status:'integrated',publication:'verified'};}});
+  assert.equal(result.status,'integrated');assert.equal(received.expectedDefault,commit);assert.deepEqual(received.paths,['approved']);assert.equal(received.release.candidates[0].endOfUse,true);assert.equal(received.release.candidates[0].sourceKind,'same-operation');assert.equal(received.release.operationId,received.operationId);
 });
 
 test('recognition is bounded to current managed bytes and reports exact drift', async (t) => {
@@ -288,7 +280,40 @@ test('platform journey prepares an isolated committed upgrade without touching d
   execFileSync('git', ['-C', target, 'restore', '.openspec-kit/install-state.json']);
   const prepared = await prepareUpgrade({ targetRoot: target, bundleRoot: bundle, manifest: manifest(), bundleSha256: 'e'.repeat(64), manifestSha256: 'f'.repeat(64), runIntegration: async () => {}, branchName: 'osgk/test-upgrade' });
   t.after(() => rm(prepared.worktree, {recursive:true,force:true}));
+  const worktrees = execFileSync('git', ['-C', target, 'worktree', 'list', '--porcelain'], { encoding: 'utf8' });
+  assert.equal(worktrees.match(/^worktree /gm).length, 2);
+  assert.ok(!worktrees.includes('osgk-recognition-'));
   assert.equal(prepared.status, 'prepared'); assert.equal(await readFile(join(target, 'project.txt'), 'utf8'), 'dirty project'); assert.equal(execFileSync('git', ['-C', target, 'branch', '--show-current'], { encoding: 'utf8' }).trim(), 'master');
+});
+
+test('upgrade recognition survives checkout conversion and still rejects committed drift', async (t) => {
+  const root = await mkdtemp(join(tmpdir(), 'osgk-checkout-conversion-'));
+  const target = join(root, 'target'); const bundle = join(root, 'bundle');
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const git = (args) => execFileSync('git', ['-C', target, ...args], { encoding: 'utf8' });
+  execFileSync('git', ['init', target]);
+  await put(target, '.openspec-kit/a.txt', 'old');
+  await put(target, 'AGENTS.md', `prefix\n${block}\nsuffix\n`);
+  await put(target, '.openspec-kit/install-state.json', `${JSON.stringify(state(), null, 2)}\n`);
+  git(['add', '.']);
+  git(['-c', 'user.name=T', '-c', 'user.email=t@e', 'commit', '-m', 'base']);
+  await put(target, '.git/info/attributes', '* text eol=crlf\n');
+  await put(bundle, '.openspec-kit/a.txt', 'new');
+  await put(bundle, '.openspec-kit/templates/agents-block.md', `${block}\n`);
+  const args = { targetRoot: target, bundleRoot: bundle, manifest: manifest(), bundleSha256: 'e'.repeat(64), manifestSha256: 'f'.repeat(64), runIntegration: async () => {}, branchName: 'osgk/checkout-conversion' };
+  await writeFile(join(target, '.openspec-kit/install-state.json'), '{}\n');
+  await assert.rejects(prepareUpgrade(args), error => error.code === 'active-managed-overlap');
+  git(['restore', '.openspec-kit/install-state.json']);
+  const prepared = await prepareUpgrade(args);
+  t.after(() => rm(prepared.worktree, { recursive: true, force: true }));
+  assert.equal(prepared.status, 'prepared');
+  const worktrees = git(['worktree', 'list', '--porcelain']);
+  assert.equal(worktrees.match(/^worktree /gm).length, 2);
+  assert.ok(!worktrees.includes('osgk-recognition-'));
+  await writeFile(join(target, '.openspec-kit/a.txt'), 'committed drift');
+  git(['add', '.openspec-kit/a.txt']);
+  git(['-c', 'user.name=T', '-c', 'user.email=t@e', 'commit', '-m', 'managed drift']);
+  await assert.rejects(prepareUpgrade({ ...args, branchName: 'osgk/drift' }), error => error.code === 'managed-drift');
 });
 
 test('instruction migration installs the authored sources and removes only retired managed templates', async (t) => {
@@ -486,4 +511,85 @@ test('upgrade refusal precedes incoming writes and leaves the active checkout un
   assert.equal(execFileSync('git', ['-C', target, 'rev-parse', 'HEAD'], { encoding: 'utf8' }), head);
   assert.equal(execFileSync('git', ['-C', target, 'branch', '--show-current'], { encoding: 'utf8' }).trim(), 'main');
   assert.equal(execFileSync('git', ['-C', target, 'status', '--porcelain'], { encoding: 'utf8' }), '');
+});
+
+test('upgrade recognition and transformation use verified default rather than topic managed bytes', async(t)=>{
+ const root=await mkdtemp(join(tmpdir(),'osgk-default-base-'));t.after(()=>rm(root,{recursive:true,force:true}));
+ const target=join(root,'target'),remote=join(root,'remote.git'),bundle=join(root,'bundle');
+ const git=(cwd,args)=>execFileSync('git',['-C',cwd,...args],{encoding:'utf8'}).trim();
+ execFileSync('git',['init','--bare','--initial-branch=main',remote]);execFileSync('git',['clone',remote,target]);
+ await put(target,'.openspec-kit/a.txt','old');await put(target,'AGENTS.md',`prefix\n${block}\nsuffix\n`);await put(target,'.openspec-kit/install-state.json',JSON.stringify(state()));
+ git(target,['add','.']);git(target,['-c','user.name=T','-c','user.email=t@e','commit','-m','default']);const T=git(target,['rev-parse','HEAD']);git(target,['push','origin','main']);
+ git(target,['remote','set-url','origin','https://github.com/example/fixture.git']);git(target,['config','url.'+remote+'.insteadOf','https://github.com/example/fixture.git']);
+ // Existing topology intentionally requires a real GitHub-shaped endpoint. The
+ // external URL observation is supplied by a small process shim, as in the CLI
+ // integration fixture; all objects and worktrees remain real local Git.
+ const tools=join(root,'tools');await mkdir(tools);const binary=execFileSync('which',['git'],{encoding:'utf8'}).trim();const shim=join(tools,'git');
+ await writeFile(shim,`#!/usr/bin/env node
+const {spawnSync}=require('node:child_process');const args=process.argv.slice(2);if(args.includes('get-url'))console.log('https://github.com/example/fixture.git');else{const r=spawnSync(${JSON.stringify(binary)},args,{stdio:'inherit'});process.exit(r.status??1);}
+`);await chmod(shim,0o700);
+ git(target,['checkout','-b','topic']);await put(target,'.openspec-kit/a.txt','topic managed bytes');await put(target,'topic-only','unrelated');git(target,['add','.']);git(target,['-c','user.name=T','-c','user.email=t@e','commit','-m','topic']);const H=git(target,['rev-parse','HEAD']);
+ await put(bundle,'.openspec-kit/a.txt','new');await put(bundle,'.openspec-kit/templates/agents-block.md',`${block}\n`);
+ const oldPath=process.env.PATH;process.env.PATH=tools+':'+oldPath;
+ const worktreeCalls=join(root,'worktree-calls');const ordinaryShim=await readFile(shim,'utf8');
+ await writeFile(shim,ordinaryShim.replace("else{const r=spawnSync",`else{if(args.includes('worktree')&&args.includes('add'))require('node:fs').appendFileSync(${JSON.stringify(worktreeCalls)},'add\\n');const r=spawnSync`));
+ let prepared;try{
+   await assert.rejects(prepareUpgrade({targetRoot:target,bundleRoot:bundle,manifest:manifest(),approvedScope:{base:'0'.repeat(40),approvedPaths:[]},bundleSha256:'e'.repeat(64),manifestSha256:'f'.repeat(64),runIntegration:async()=>{},branchName:'osgk/upgrade-drift-proof'}),error=>error.code==='approved-default-moved');
+   await assert.rejects(readFile(worktreeCalls),/ENOENT/);
+   prepared=await prepareUpgrade({targetRoot:target,bundleRoot:bundle,manifest:manifest(),bundleSha256:'e'.repeat(64),manifestSha256:'f'.repeat(64),runIntegration:async()=>{},branchName:'osgk/upgrade-default-proof'});
+ }finally{process.env.PATH=oldPath;await writeFile(shim,ordinaryShim);}
+ t.after(()=>rm(prepared.worktree,{recursive:true,force:true}));assert.equal(prepared.base,T);assert.equal(git(target,['rev-parse','HEAD']),H);
+ assert.equal(git(prepared.worktree,['show','HEAD:.openspec-kit/a.txt']),'new');assert.equal(git(prepared.worktree,['ls-tree','--name-only','HEAD','topic-only']),'');
+ await writeFile(join(tools,'gh'),`#!/usr/bin/env node
+const e=process.argv.at(-1);console.log(JSON.stringify(e.includes('/rules/branches/')?[[]]:e.includes('/branches/')?{name:decodeURIComponent(e.split('/branches/')[1]),protected:false}:e.includes('/pulls?')?[]:{full_name:'example/fixture',allow_merge_commit:true,delete_branch_on_merge:false}));
+`);await chmod(join(tools,'gh'),0o700);
+ await writeFile(join(tools,'paseo'),'#!/usr/bin/env node\nconsole.log("[]");\n');await chmod(join(tools,'paseo'),0o700);
+ const previousPaseo=process.env.PASEO_CLI;process.env.PATH=tools+':'+oldPath;process.env.PASEO_CLI=join(tools,'paseo');let published;
+ try{published=await publishPrepared(prepared);}finally{process.env.PATH=oldPath;if(previousPaseo===undefined)delete process.env.PASEO_CLI;else process.env.PASEO_CLI=previousPaseo;}
+ assert.equal(published.status,'integrated',JSON.stringify(published));assert.equal(published.publication,'verified');assert.equal(published.cleanup.candidates[0].local,'removed');assert.equal(git(target,['rev-parse','HEAD']),H);
+ const M=git(remote,['rev-parse','main']);assert.equal(git(remote,['show','-s','--format=%P',M]),T+' '+prepared.commit);assert.equal(git(remote,['ls-tree','--name-only',M,'topic-only']),'');
+
+});
+
+test('real updater entry approves once before install and integrates with cleanup',async(t)=>{
+ const root=await mkdtemp(join(tmpdir(),'osgk-entry-journey-'));t.after(()=>rm(root,{recursive:true,force:true}));
+ const target=join(root,'target'),remote=join(root,'remote.git'),bundle=join(root,'bundle'),tools=join(root,'tools');await mkdir(tools);
+ const git=(cwd,args)=>execFileSync('git',['-C',cwd,...args],{encoding:'utf8'}).trim();
+ execFileSync('git',['init','--bare','--initial-branch=main',remote]);execFileSync('git',['clone',remote,target]);await put(target,'project.txt','preserve');await put(target,'openspec/config.yaml','schema: spec-driven\n');git(target,['add','.']);git(target,['-c','user.name=T','-c','user.email=t@e','commit','-m','base']);const T=git(target,['rev-parse','HEAD']);git(target,['push','origin','main']);
+ git(target,['remote','set-url','origin','https://github.com/example/fixture.git']);git(target,['config','url.'+remote+'.insteadOf','https://github.com/example/fixture.git']);
+ const binary=execFileSync('which',['git'],{encoding:'utf8'}).trim();
+ await put(tools,'git',`#!/usr/bin/env node
+const {spawnSync}=require('node:child_process');const a=process.argv.slice(2);if(a.includes('get-url'))console.log('https://github.com/example/fixture.git');else{const r=spawnSync(${JSON.stringify(binary)},a,{stdio:'inherit'});process.exit(r.status??1);}
+`,true);
+ await put(tools,'gh',`#!/usr/bin/env node
+const e=process.argv.at(-1);console.log(JSON.stringify(e.includes('/rules/branches/')?[[]]:e.includes('/branches/')?{name:decodeURIComponent(e.split('/branches/')[1]),protected:false}:e.includes('/pulls?')?[]:{full_name:'example/fixture',allow_merge_commit:true,delete_branch_on_merge:false}));
+`,true);await put(tools,'paseo','#!/usr/bin/env node\nconsole.log("[]");\n',true);await put(tools,'openspec','#!/bin/sh\nif [ "$1" = "--version" ]; then echo 1.8.0; fi\n',true);
+ // Upstream runtime output is a bounded fixture here. Separate real-runtime
+ // suites retain the package/preflight contract; this case proves orchestration.
+ const config=JSON.stringify({contractRevision:'openspec-1.8-v1',requiredOpenSpecVersion:'1.8.0',selectedTools:['codex'],toolDiscovery:{codex:{repositoryLocalSkillRoots:['.agents/skills']}}});
+ const report={ok:true,status:'ready',executable:'/fixture/openspec',version:'1.8.0',requiredVersion:'1.8.0',repositoryIdentity:'fixture',doctor:{healthy:true},schema:{name:'spec-driven',source:'package',artifacts:['tasks']},templates:{tasks:{path:'/fixture/tasks',source:'package'}},admissionMode:'bootstrap',changeDependentChecks:{status:'skipped: bootstrap',instructionsApply:'skipped: bootstrap',instructionsArchive:'skipped: bootstrap'}};
+ const files={'.openspec-kit/config/openspec-compatibility.json':config,'.openspec-kit/config/openspec-generation/openspec/config.json':JSON.stringify({profile:'custom',delivery:'skills',workflows:['apply']}),'.openspec-kit/bin/openspec-preflight.mjs':`console.log(${JSON.stringify(JSON.stringify(report))});`,'.openspec-kit/a.txt':'new'};
+ for(const [path,bytes]of Object.entries(files))await put(bundle,path,bytes);
+ await put(bundle,'.openspec-kit/templates/agents-block.md',block);
+ const incoming=manifest(Object.entries(files).map(([path,bytes])=>({path,source:path,type:'regular-file',sha256:digest(bytes),executable:false})));const manifestBytes=JSON.stringify(incoming);await put(bundle,'release-manifest.json',manifestBytes);
+ const archive=join(root,'candidate.tar.gz');createArchive(archive,bundle);const candidate={archive,repository:REPOSITORY,tag:incoming.release.tag,sourceCommit:incoming.release.sourceCommit,bundleSha256:sha256(await readFile(archive)),manifestSha256:digest(manifestBytes)};
+ await put(tools,'openspec',`#!/usr/bin/env node
+const fs=require('node:fs');if(process.argv.includes('--version'))console.log('1.8.0');else{fs.mkdirSync('.agents/skills/openspec-apply-change',{recursive:true});fs.writeFileSync('.agents/skills/openspec-apply-change/SKILL.md','generated fixture');if(process.env.OSGK_TEST_UNEXPECTED)fs.writeFileSync('unapproved-output','not approved');}
+`,true);
+ const oldPath=process.env.PATH,oldPaseo=process.env.PASEO_CLI;process.env.PATH=tools+':'+oldPath;process.env.PASEO_CLI=join(tools,'paseo');
+ let confirmations=0,result;
+ try{
+   const declined=await runUpgradeCli({targetRoot:target,action:'install',candidate,interaction:{isTTY:true,confirm:async preview=>{assert.match(preview.sequence,/conditional direct/u);return 'no';}}});assert.equal(declined.status,'declined');assert.equal(git(target,['rev-parse','HEAD']),T);
+   process.env.OSGK_TEST_UNEXPECTED='1';let refused;
+   try{await runUpgradeCli({targetRoot:target,action:'install',candidate,interaction:{isTTY:true,confirm:async preview=>{assert.ok(preview.generatedPaths.includes('.agents/skills/openspec-apply-change/SKILL.md'));return 'yes';}}});assert.fail('unexpected output must refuse');}catch(error){refused=error;}finally{delete process.env.OSGK_TEST_UNEXPECTED;}
+   assert.equal(refused.code,'unapproved-prepared-path');assert.ok(refused.paths.includes('unapproved-output'));assert.equal(git(remote,['rev-parse','main']),T);t.after(()=>rm(new URL(refused.worktree),{recursive:true,force:true}));
+   result=await runUpgradeCli({targetRoot:target,action:'install',candidate,interaction:{isTTY:true,confirm:async preview=>{confirmations++;assert.ok(preview.paths.includes('.openspec-kit/a.txt'));assert.ok(preview.generatedPaths.includes('.agents/skills/openspec-apply-change/SKILL.md'));return 'yes';}}});
+   assert.equal(result.status,'integrated',JSON.stringify(result));assert.equal(confirmations,1);assert.equal(git(remote,['show','main:.agents/skills/openspec-apply-change/SKILL.md']),'generated fixture');
+   const upgradedManifest={...incoming,release:{...incoming.release,tag:'v2.1.0'},managedFiles:incoming.managedFiles.filter(file=>file.path!=='.openspec-kit/a.txt')};
+   const upgradeBytes=JSON.stringify(upgradedManifest);await put(bundle,'release-manifest.json',upgradeBytes);const upgradeArchive=join(root,'upgrade.tar.gz');createArchive(upgradeArchive,bundle);
+   const upgraded=await runUpgradeCli({targetRoot:target,action:'upgrade',candidate:{...candidate,archive:upgradeArchive,tag:'v2.1.0',manifestSha256:digest(upgradeBytes),bundleSha256:sha256(await readFile(upgradeArchive))},interaction:{isTTY:true,confirm:async preview=>{assert.ok(preview.removePaths.includes('.openspec-kit/a.txt'));assert.ok(preview.paths.includes('.openspec-kit/a.txt'));return 'yes';}}});
+   assert.equal(upgraded.status,'integrated',JSON.stringify(upgraded));assert.equal(git(remote,['ls-tree','--name-only','main','.openspec-kit/a.txt']),'');
+
+ }finally{process.env.PATH=oldPath;if(oldPaseo===undefined)delete process.env.PASEO_CLI;else process.env.PASEO_CLI=oldPaseo;}
+ assert.equal(result.status,'integrated',JSON.stringify(result));assert.equal(confirmations,1);assert.equal(result.cleanup.candidates[0].local,'removed');assert.equal(git(target,['rev-parse','HEAD']),T);assert.equal(git(remote,['show','main:project.txt']),'preserve');
 });

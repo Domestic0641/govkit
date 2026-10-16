@@ -125,6 +125,21 @@ best-practice research are in [support-brief.md](support-brief.md).
   mostly read-only assessment outside the lifecycle, so it is not on the path
   where documents actually change. No recent Kit commit names it, but that is
   a weak usage signal, not proof that it has no value.
+- **Harness Workspaces is hard to maintain.** At owner Human Acceptance 1 of
+  change `configurable-recoverable-session-handoffs`, the owner found
+  `.openspec-kit/standards/harness-workspaces.md` (about 3,600 words) hard to
+  maintain:
+  - about 1,100 words restate internals that `paseo-workspace.mjs` and
+    `session-handoff.mjs` already enforce, such as the provisioning route
+    table, launch verification, bounded launch recovery and the launch
+    command and packet template;
+  - its "Offered direct launch" paragraph repeats the managed AGENTS block
+    almost word for word;
+  - two sections have no inbound links; and
+  - no section says which spec requirement it puts into practice.
+
+  This is one example of the general problem, not the whole scope. Details
+  are in [evidence.md](evidence.md#harness-workspaces-maintainability).
 
 Limitations: the growth figures are line counts, not quality measurements.
 The judgment that the content is poorly organized comes from owner experience
@@ -239,7 +254,12 @@ findings:
      - how agent instructions are written, rendered and organized, including
        stating facts, rules and stops at the step that uses them, and making
        precedence explicit; and
-     - not scripting judgment the agent should make.
+     - not scripting judgment the agent should make; and
+     - not restating what a helper already enforces. Helper internals belong
+       in a maintainer reference, not in the agent-facing rules.
+   - A candidate for the overlay, for the change to decide: each section of a
+     Kit standard leads with its "when X, the agent shall Y" rules and cites
+     the spec requirements it puts into practice.
    - The overlay adds to the principles and never contradicts them. The
      change decides where the overlay lives and whether it is distributed.
 2. **Planning looks at the affected family first.** Most of this already
@@ -306,7 +326,15 @@ findings:
    - keep the ordinary footer in one place, with `workflow-rules.md` keeping
      only the whole-response exceptions and question handling; and
    - replace placement detail in "Declare the complete state before mutation"
-     with links to the Operations and Harness Workspaces rules that own it.
+     with links to the Operations and Harness Workspaces rules that own it;
+     and
+   - reorganize `harness-workspaces.md` by purpose in lifecycle order: where
+     work belongs, getting a workspace, choosing a model, moving to a new
+     session, after completion, and a maintainer reference. Each section
+     leads with its rules and cites its source requirements. Helper
+     internals move to the reference section or a maintainer document, and
+     "Offered direct launch" keeps one maintained source shared with the
+     managed AGENTS block.
 
    Keep every unique condition, update every inbound anchor, and keep the
    managed AGENTS block and its template identical.
@@ -381,9 +409,12 @@ Suggested proof for a later change:
   linked source, and check that it finds and applies the exception;
 - after part 6, confirm the shortened shared instructions still produce
   correct permission stops and control-return behavior on the supported
-  harnesses; and
+  harnesses;
 - show `workflow-rules.md` and its referring documents after part 6, with
-  every removed anchor's references updated.
+  every removed anchor's references updated; and
+- for `harness-workspaces.md`, compare before and after: every requirement it
+  puts into practice still has a home, and every live inbound anchor
+  (`rg 'harness-workspaces.md#'`) still resolves.
 
 Judge the results by outcomes, missed conditions and effort, not by fewer
 lines or more passing assertions.

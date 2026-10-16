@@ -570,7 +570,7 @@ packet.
 | Durable agent-session provenance | Superseded by cross-agent observability, which is now itself archived and adopted; both predecessor bodies remain in the linked CGF evidence section above. The advisor's retrieval gap is historical, not a current recovery blocker. Durable lookup remains deferred. |
 | Telemetry V1 | Abandoned change, preserved on branch `archive/change/collect-agent-session-telemetry`. Not a dependency of this roadmap; its sessions remain usable evidence of a difficult delivery. |
 
-The [OpenSpec roadmap](../openspec-and-governed-workflows/roadmap.md) independently
+The [OpenSpec roadmap](../archive/2026-10-16-openspec-and-governed-workflows/roadmap.md) independently
 owns migration, upgrade, task-authoring and sustained Apply improvements.
 Refresh the particular overlapping source when planning Item 2; do not copy its
 scope or assume undelivered semantics. A roadmap status snapshot does not

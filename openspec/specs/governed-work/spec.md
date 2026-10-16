@@ -1052,7 +1052,7 @@ this requirement.
 
 #### Scenario: Every eligible outbound assignment identifies both jobs
 - **WHEN** the presiding governed agent prepares an external outbound assignment for Improvement Capture, Roadmap Develop, Change Initiate, Plan Review Stage 1, or Change Review Stage 1
-- **THEN** the concise handoff names the exact lifecycle work and its canonical skill and applicable shared procedure, names External Advisory as an additional read-only cognitive extension, directs the advisor to complete both before return without copying those procedures, and grants no write authority; an Improvement Capture packet or draft-PR effect still requires its separate exact owner gates
+- **THEN** the concise handoff names the exact lifecycle work and its canonical skill and applicable shared procedure, names External Advisory as an additional read-only cognitive extension, directs the advisor to complete both before return without copying those procedures, and grants no write authority; external Improvement Capture returns its candidate manually and grants no repository-write exception
 
 #### Scenario: External advisor has remote access only
 - **WHEN** ChatGPT or another chatbot or agent serves as external advisor through either entry source
@@ -1479,12 +1479,12 @@ supply authority before the owner selects it.
 - **THEN** it treats the value as migration input rather than new remote authority and obtains an explicit `manual`, `balanced`, or `always` selection before relying on the policy
 
 #### Scenario: Pull request is independent
-- **WHEN** a repository rule or owner decision requires a pull request
-- **THEN** the workflow applies that collaboration requirement alongside the selected publication cadence without changing the cadence's other effects
+- **WHEN** repository rules or owner intent require a pull request
+- **THEN** the workflow reports that the direct-only route cannot proceed, without changing cadence or creating a PR
 
 #### Scenario: Effective GitHub rule requires a pull request
-- **WHEN** active rules for the qualified default branch or applicable classic branch protection require pull-request integration
-- **THEN** the workflow publishes the governed topic checkpoint according to its cadence and uses the authorized pull-request route without a direct default-branch push or bypass
+- **WHEN** active rules or classic protection require pull-request integration
+- **THEN** the workflow stops integration with the policy reason and performs no PR fallback, direct default push or bypass
 
 #### Scenario: GitHub integration rule is unresolved
 - **WHEN** effective rules cannot be tied reliably to the qualified repository and default branch or protected-branch evidence is incomplete or contradictory
@@ -1526,11 +1526,11 @@ SHALL create and verify that boundary locally before publication.
 
 #### Scenario: Clean local integration completes
 - **WHEN** a direct route is permitted and accepted checkpoint **A**, completion tip **C**, authorized **A..C** effects, exact no-fast-forward merge parents **T** and **C**, clean worktree, absence of recovery artifacts, inactive workspace status, and resolved Git state are all verified
-- **THEN** the workflow retains a completed Paseo workspace and its backing worktree absent exact archive Direction; otherwise it removes the temporary worktree through ordinary Git and deletes the merged local governed branch
+- **THEN** the workflow retains every Paseo workspace, backing worktree and held branch; it invokes shared cleanup only for independently eligible plain Git state
 
 #### Scenario: Pull-request integration preserves governed checkpoints
-- **WHEN** a pull request is required, merge commits are allowed, every OSGK and repository gate passes, and the host reports an integrated result with exact parents **T** and **C**
-- **THEN** the workflow verifies preserved checkpoint **A**, merge identity and parents, updates the qualified local target safely, retains any completed Paseo workspace absent exact archive Direction, and only then performs other eligible local cleanup
+- **WHEN** the repository requires a pull-request route even if merge commits could preserve checkpoints
+- **THEN** the workflow retains the governed lineage and stops because PR integration is unsupported
 
 #### Scenario: Repository merge method is incompatible
 - **WHEN** the effective repository rules permit only squash, rebase, linear history, or another result that cannot preserve and verify the governed checkpoints and merge parents
@@ -1561,16 +1561,16 @@ SHALL create and verify that boundary locally before publication.
 - **THEN** the workflow deletes that remote ref, independently verifies its absence, and records its cleaned disposition
 
 #### Scenario: GitHub automatically deletes the merged head branch
-- **WHEN** an authorized pull-request merge occurs after recovery eligibility is verified and the expected remote topic ref is absent afterward
-- **THEN** the workflow verifies and records the absent ref from the GitHub merge result and sends no duplicate deletion
+- **WHEN** a historical or owner-performed merge has already removed the expected remote topic ref
+- **THEN** cleanup verifies actual absence without issuing duplicate deletion or granting authority for an OSGK PR merge
 
 #### Scenario: GitHub automatic deletion is configured but prevented
-- **WHEN** `delete_branch_on_merge` is enabled but a repository rule or another observable condition leaves the topic ref present
-- **THEN** the workflow treats the ref as present and applies normal cleanup authority and safety checks without claiming that configuration proves deletion
+- **WHEN** a topic ref remains after an independently performed historical merge
+- **THEN** cleanup applies actual expected-tip, containment, ownership and authority checks rather than relying on the setting
 
 #### Scenario: Recovery needs the topic ref before merge
-- **WHEN** GitHub may automatically delete the PR head branch and retained recovery state still depends on that ref
-- **THEN** the workflow blocks merge until the dependency is preserved in another qualified recovery container
+- **WHEN** retained recovery state still depends on a topic ref proposed for removal
+- **THEN** cleanup stops until the dependency is preserved in a separately qualified recovery container
 
 #### Scenario: Dirty worktree blocks cleanup
 - **WHEN** the worktree contains modified, deleted, staged, or untracked recovery state
@@ -1615,34 +1615,6 @@ failure route.
 #### Scenario: Materially affected accepted owner is absent from the delta set
 - **WHEN** every listed delta is coherent but material planned behavior affects an accepted owner absent from the delta set and no reasoned unchanged-compatible result exists
 - **THEN** readiness fails and identifies that owner before first-plan checkpoint or substantive Plan Review
-
-### Requirement: Completed Paseo workspaces are retained until explicitly archived
-OpenSpec change archival SHALL remain an ordinary Change Complete
-responsibility and SHALL be independent of Paseo workspace archival. After
-successful integration, a Paseo workspace SHALL be retained by default even
-when every existing archive-safety predicate passes. Passing those predicates
-SHALL establish only that archival would be safe; it SHALL NOT authorize or
-select archival.
-
-#### Scenario: Completed workspace is retained by default
-- **WHEN** integration succeeds and every workspace archive-safety predicate passes but no exact owner archive Direction exists
-- **THEN** Change Complete archives the OpenSpec change, retains the Paseo workspace and its backing worktree, and produces no Paseo archive operation
-
-#### Scenario: Archive eligibility does not grant authority
-- **WHEN** the retained workspace is safe to archive
-- **THEN** the workflow returns an owner decision for that exact workspace instead of treating passing guards as archive authority
-
-#### Scenario: Owner sees the archive consequence
-- **WHEN** archival of a retained workspace is proposed
-- **THEN** the owner is told that archival releases or removes the backing worktree and may terminate the hosted agent session before Direction is requested
-
-#### Scenario: Explicit archive direction still requires fresh safety qualification
-- **WHEN** the owner directs archival of the exact retained workspace
-- **THEN** every existing archive-safety predicate is freshly qualified and any failed predicate retains the workspace without archival
-
-#### Scenario: Retained workspace can be archived later
-- **WHEN** a completed retained workspace is later requalified and exact archive Direction is present
-- **THEN** only that workspace is archived, inactive state and worktree release are verified, history remains retained, and any remaining eligible merged-branch cleanup follows without reopening or changing OpenSpec archive state
 
 ### Requirement: Governed mutation uses generic Git placement
 Governed change mutation SHALL qualify the exact repository, canonical `change/<change-name>` branch, registered worktree in the repository's common Git directory, process cwd, same-branch worktree ambiguity, relevant active Git operation, lifecycle checkpoint, and any independently required cleanliness. Native non-Paseo placement SHALL NOT depend on Paseo installation, launcher, daemon, provider, model, version, inventory, agent identifier, or startup-cwd environment variables.
@@ -2490,7 +2462,7 @@ Done `Status` entry computed from T.
 - **THEN** the affected tree/meaning/authority checks are repeated before the effect
 
 ### Requirement: New governed target creation requires fresh GitHub duplicate evidence
-Before a permitted actor performs first creation effects for a new canonical change, improvement or roadmap identity, the owning workflow SHALL resolve exact kind/slug and owning GitHub repository and obtain a fresh read-only duplicate observation. First effects include branch/worktree provisioning, scaffold, packet or collection writes; for existing explicitly authorized GitHub-only Improvement Capture, preparatory Git-object or branch-ref creation is included.
+Before a permitted actor performs first creation effects for a new canonical change, improvement or roadmap identity, the owning workflow SHALL resolve exact kind/slug and owning GitHub repository and obtain a fresh read-only duplicate observation. First effects include branch/worktree provisioning, scaffold, packet or collection writes; GitHub-only Improvement Capture SHALL return a manual packet and perform no preparatory Git-object or branch-ref creation.
 
 #### Scenario: Remote-only exact identity in draft PR or branch
 - **WHEN** a proposed new identity collides with an accessible live GitHub branch or open draft PR source
@@ -2513,8 +2485,8 @@ Before a permitted actor performs first creation effects for a new canonical cha
 - **THEN** no creation-scan network request or automatic fetch occurs
 
 #### Scenario: Equivalent GitHub-only intake observation
-- **WHEN** an existing explicitly authorized external Improvement Capture actor creates a new identity through supported GitHub API operations
-- **THEN** equivalent complete evidence satisfying the shared contract is qualified before preparatory Git objects or refs, without requiring a VPS CLI or granting effect permission
+- **WHEN** a GitHub-only external Capture actor develops a new candidate
+- **THEN** it returns a complete manual packet without preparatory Git objects or refs; the local receiver applies its own duplicate admission
 
 #### Scenario: Equivalent observation unavailable
 - **WHEN** the creating actor cannot obtain necessary qualified API evidence
@@ -3877,7 +3849,7 @@ owners.
 
 #### Scenario: Every eligible outbound assignment identifies both jobs
 - **WHEN** the presiding governed agent prepares an external outbound assignment for Improvement Capture, Roadmap Develop, Change Initiate, Plan Review Stage 1, or Change Review Stage 1
-- **THEN** the concise handoff names the exact lifecycle work and its canonical skill and applicable shared procedure, names External Advisory as an additional read-only cognitive extension, directs the advisor to complete both before return without copying those procedures, and grants no write authority; an Improvement Capture packet or draft-PR effect still requires its separate exact owner gates
+- **THEN** the concise handoff names the exact lifecycle work and its canonical skill and applicable shared procedure, names External Advisory as an additional read-only cognitive extension, directs the advisor to complete both before return without copying those procedures, and grants no write authority; external Improvement Capture returns its candidate manually and grants no repository-write exception
 
 ### Requirement: The presiding agent determines advisory direction before any packet work
 Before preparing an external handoff or consuming returned external work, the
@@ -3957,12 +3929,12 @@ The brief handoff SHALL identify the workflow, repository, applicable
 inspectable ref, exact repository checkpoint, target, root `AGENTS.md`, the
 read-only cognitive assignment and lack of write authority from the handoff
 itself, and the required External Governed Work Packet. For Improvement
-Capture only, it SHALL point to the separate exact owner-authorization gates
-before any later packet or draft-PR effect.
+Capture, it SHALL require complete manual candidate return and qualified local
+receipt, without an external repository-write exception.
 
 #### Scenario: Every eligible outbound assignment identifies both jobs
 - **WHEN** the presiding governed agent prepares an external outbound assignment for Improvement Capture, Roadmap Develop, Change Initiate, Plan Review Stage 1, or Change Review Stage 1
-- **THEN** the concise handoff names the exact lifecycle work and its canonical skill and applicable shared procedure, names External Advisory as an additional read-only cognitive extension, directs the advisor to complete both before return without copying those procedures, and grants no write authority; an Improvement Capture packet or draft-PR effect still requires its separate exact owner gates
+- **THEN** the concise handoff names the exact lifecycle work and its canonical skill and applicable shared procedure, names External Advisory as an additional read-only cognitive extension, directs the advisor to complete both before return without copying those procedures, and grants no write authority; external Improvement Capture returns its candidate manually and grants no repository-write exception
 
 ### Requirement: Every outbound assignment names the lifecycle work its skill and External Advisory
 For every outbound assignment to an external advisor—Improvement Capture,
@@ -3973,7 +3945,7 @@ External Advisory standard.
 
 #### Scenario: Every eligible outbound assignment identifies both jobs
 - **WHEN** the presiding governed agent prepares an external outbound assignment for Improvement Capture, Roadmap Develop, Change Initiate, Plan Review Stage 1, or Change Review Stage 1
-- **THEN** the concise handoff names the exact lifecycle work and its canonical skill and applicable shared procedure, names External Advisory as an additional read-only cognitive extension, directs the advisor to complete both before return without copying those procedures, and grants no write authority; an Improvement Capture packet or draft-PR effect still requires its separate exact owner gates
+- **THEN** the concise handoff names the exact lifecycle work and its canonical skill and applicable shared procedure, names External Advisory as an additional read-only cognitive extension, directs the advisor to complete both before return without copying those procedures, and grants no write authority; external Improvement Capture returns its candidate manually and grants no repository-write exception
 
 ### Requirement: The handoff directs both jobs and points to canonical procedures
 The brief handoff SHALL direct the advisor to complete the eligible read-only
@@ -3985,7 +3957,7 @@ their rules or the workflow skill.
 
 #### Scenario: Every eligible outbound assignment identifies both jobs
 - **WHEN** the presiding governed agent prepares an external outbound assignment for Improvement Capture, Roadmap Develop, Change Initiate, Plan Review Stage 1, or Change Review Stage 1
-- **THEN** the concise handoff names the exact lifecycle work and its canonical skill and applicable shared procedure, names External Advisory as an additional read-only cognitive extension, directs the advisor to complete both before return without copying those procedures, and grants no write authority; an Improvement Capture packet or draft-PR effect still requires its separate exact owner gates
+- **THEN** the concise handoff names the exact lifecycle work and its canonical skill and applicable shared procedure, names External Advisory as an additional read-only cognitive extension, directs the advisor to complete both before return without copying those procedures, and grants no write authority; external Improvement Capture returns its candidate manually and grants no repository-write exception
 
 ### Requirement: Owners may start with an external advisor without a prior governed session
 For external-advisory-agent-first entry, the owner MAY start directly with an
@@ -4063,7 +4035,7 @@ source manifest, or generic field model for workflow judgments.
 Before return, the external advisory agent SHALL re-read the shared
 requirements and the named skill's applicable work and correct observable
 defects: omitted assigned work; work outside the eligible read-only cognitive
-role or the exact owner-authorized Improvement Capture intake exception.
+role with no external Improvement Capture repository-write exception.
 
 #### Scenario: Owner starts with the external agent
 - **WHEN** the owner directly asks an external advisory agent to perform one eligible OSGK external-advisory workflow
@@ -4478,23 +4450,6 @@ Stage 2, acceptance, merge, or release authority.
 - **WHEN** an advisor can technically update a GitHub advisory return surface
 - **THEN** that credential grants no authority to edit governed files, branches, lifecycle records, or release state
 
-### Requirement: Only an authorized Improvement Capture intake uses the packet route and published returns match the preview
-Only an exact owner-authorized Improvement Capture intake MAY use the existing
-improvement packet and draft-PR route under `improvement-reporting`; for a
-GitHub-only advisor, packet capture confirmation makes no repository effect
-and only separate remote Direction permits the disclosed branch, packet,
-commit, and draft-PR effects. The other four external workflows remain
-read-only. The published substantive return SHALL match the displayed
-authorized return in full.
-
-#### Scenario: Published response differs from preview
-- **WHEN** post-write read-back is truncated, altered, or fails whole-response comparison with the authorized preview
-- **THEN** the advisor reports the exact observed state, does not claim successful delivery, and retains the complete manual return
-
-#### Scenario: Advisory assignment is not an authorized intake
-- **WHEN** an external advisory assignment is not an exact owner-authorized Improvement Capture intake
-- **THEN** the advisor remains read-only and does not use the improvement packet and draft-PR route
-
 ### Requirement: Advisors keep manual return when publication cannot be established
 The advisor SHALL retain manual return when content, destination, capability,
 authority, single-writer ownership, or verification cannot be established.
@@ -4681,7 +4636,7 @@ first-class `## External Advisory` section.
 
 #### Scenario: Every eligible outbound assignment identifies both jobs
 - **WHEN** the presiding governed agent prepares an external outbound assignment for Improvement Capture, Roadmap Develop, Change Initiate, Plan Review Stage 1, or Change Review Stage 1
-- **THEN** the concise handoff names the exact lifecycle work and its canonical skill and applicable shared procedure, names External Advisory as an additional read-only cognitive extension, directs the advisor to complete both before return without copying those procedures, and grants no write authority; an Improvement Capture packet or draft-PR effect still requires its separate exact owner gates
+- **THEN** the concise handoff names the exact lifecycle work and its canonical skill and applicable shared procedure, names External Advisory as an additional read-only cognitive extension, directs the advisor to complete both before return without copying those procedures, and grants no write authority; external Improvement Capture returns its candidate manually and grants no repository-write exception
 
 ### Requirement: Operations owns transport and realization is preserved in local records
 Operations alone SHALL own Git and Issue transport mechanics. The packet SHALL
@@ -5004,19 +4959,6 @@ checkpoint and SHALL perform the same completion publication and cleanup as
 - **WHEN** an exact checkpoint will be used by a qualified remote-aware consumer, cross-machine review or handoff, remote-cited evidence, downstream work, a pull request, or remote integration
 - **THEN** `balanced` or `always` publishes and verifies the bound ref according to its cadence, while `manual` requires separate exact authority
 
-### Requirement: Pull-request collaboration is independent of the publication cadence
-Pull-request collaboration SHALL be an independent repository requirement or
-owner choice rather than a publication-policy value, while an effective
-repository rule SHALL constrain the permitted integration route.
-
-#### Scenario: Pull request is independent
-- **WHEN** a repository rule or owner decision requires a pull request
-- **THEN** the workflow applies that collaboration requirement alongside the selected publication cadence without changing the cadence's other effects
-
-#### Scenario: Effective GitHub rule requires a pull request
-- **WHEN** active rules for the qualified default branch or applicable classic branch protection require pull-request integration
-- **THEN** the workflow publishes the governed topic checkpoint according to its cadence and uses the authorized pull-request route without a direct default-branch push or bypass
-
 ### Requirement: GitHub route qualification returns one bounded result
 For a qualified GitHub repository, Operations SHALL return only
 `direct-eligible`, `pull-request`, `incompatible`, or `unresolved` after
@@ -5031,17 +4973,11 @@ when it may apply.
 - **THEN** the workflow stops direct integration and reports the unresolved rule without treating an empty repository-ruleset list as permission
 
 ### Requirement: Required pull-request rules and unresolved protection evidence constrain the route
-A ruleset `pull_request` rule or classic required-pull-request protection
-SHALL require the pull-request route. An empty ruleset listing or HTTP 404
-from classic-protection inspection SHALL NOT establish that classic protection
-is absent when the branch is protected. Unavailable, contradictory,
-incomplete, or identity-ambiguous evidence SHALL remain unresolved;
-unavailable classic constraints that could affect merge-commit compatibility
-SHALL stop integration rather than infer permission.
+A ruleset `pull_request` rule or classic required-PR protection SHALL stop integration without a PR fallback. Empty rulesets or HTTP 404 SHALL NOT prove classic protection absent for a protected branch. Unavailable, contradictory, incomplete or identity-ambiguous evidence SHALL remain unresolved. Missing classic constraints affecting merge-commit compatibility SHALL stop integration, not imply permission.
 
 #### Scenario: Effective GitHub rule requires a pull request
-- **WHEN** active rules for the qualified default branch or applicable classic branch protection require pull-request integration
-- **THEN** the workflow publishes the governed topic checkpoint according to its cadence and uses the authorized pull-request route without a direct default-branch push or bypass
+- **WHEN** active rules or classic protection require pull-request integration
+- **THEN** the workflow stops integration with the policy reason and performs no PR fallback, direct default push or bypass
 
 #### Scenario: Classic protection cannot be distinguished from missing access
 - **WHEN** branch metadata reports the qualified branch protected, active rules are visible, and classic-protection inspection returns HTTP 404 without an authoritative absence discriminator
@@ -5063,27 +4999,6 @@ for another external effect.
 #### Scenario: GitHub required PR disallows merge commits
 - **WHEN** a pull request is required and repository metadata or an effective rule disables or disallows the merge-commit method needed to preserve governed checkpoints
 - **THEN** the workflow reports the incompatible setting and performs no merge, bypass, setting change, or cleanup
-
-### Requirement: GitHub automatic head deletion is inspected before merge and never relied on as authority
-Operations SHALL treat GitHub's `delete_branch_on_merge` as optional
-observable automation. Before an authorized pull-request merge, it SHALL
-inspect the setting and verify that no retained recovery dependency requires
-the topic ref. The setting alone SHALL NOT prove that deletion occurred or
-authorize OSGK deletion.
-
-#### Scenario: Pull-request merge may delete the head
-- **WHEN** an authorized pull-request merge is prepared on a repository that may delete the merged head branch automatically
-- **THEN** Operations inspects the setting, verifies that no retained recovery dependency needs the topic ref, and does not treat the setting as proof or authority for deletion
-
-### Requirement: The topic ref is inspected after merge
-After merge it SHALL inspect the actual ref: verified absence attributable to
-the merge SHALL be recorded without a duplicate deletion; a remaining ref
-SHALL receive the ordinary expected-tip, containment, protection, recovery,
-and authority checks; and an unknown or unsafe result SHALL retain the ref.
-
-#### Scenario: Topic ref is inspected after merge
-- **WHEN** an authorized pull-request merge completes
-- **THEN** Operations records verified absence without a duplicate deletion, applies ordinary checks to a remaining ref, and retains an unknown or unsafe ref
 
 ### Requirement: Legacy publication values need explicit migration
 The legacy values `local-only`, `publish-on-reliance`, and `pull-request`
@@ -5178,23 +5093,8 @@ repository and refs.
 - **WHEN** `manual` is selected and the owner supplies exact authority for one safe publication
 - **THEN** the workflow performs and verifies only that publication without treating the policy as standing authority for another remote effect
 
-### Requirement: Required pull-request integration verifies a merge-commit boundary
-A required-PR route SHALL require an allowed merge-commit method and SHALL
-verify the resulting remote merge identity, exact parents, and preserved
-checkpoints before cleanup. Squash, rebase, an incompatible linear-history
-rule, or a merge result whose parents cannot be verified SHALL NOT satisfy
-this checkpoint-preserving integration contract.
-
-#### Scenario: Pull-request integration preserves governed checkpoints
-- **WHEN** a pull request is required, merge commits are allowed, every OSGK and repository gate passes, and the host reports an integrated result with exact parents **T** and **C**
-- **THEN** the workflow verifies preserved checkpoint **A**, merge identity and parents, updates the qualified local target safely, retains any completed Paseo workspace absent exact archive Direction, and only then performs other eligible local cleanup
-
-#### Scenario: Repository merge method is incompatible
-- **WHEN** the effective repository rules permit only squash, rebase, linear history, or another result that cannot preserve and verify the governed checkpoints and merge parents
-- **THEN** the workflow reports the incompatibility and performs no merge, bypass, setting change, or cleanup
-
 ### Requirement: The integration rule stays scoped to governed change integration
-The workflow SHALL scope the rule to governed change integration and SHALL NOT
+The workflow SHALL scope the shared direct integration rule to approved capture, roadmap publication, installation and upgrade, while Completion retains its own merge procedure and uses shared cleanup and SHALL NOT
 change repository settings, mandate a pull request, bypass a rule, or impose
 the method on unrelated branches.
 
@@ -5212,31 +5112,21 @@ remains.
 
 #### Scenario: Clean local integration completes
 - **WHEN** a direct route is permitted and accepted checkpoint **A**, completion tip **C**, authorized **A..C** effects, exact no-fast-forward merge parents **T** and **C**, clean worktree, absence of recovery artifacts, inactive workspace status, and resolved Git state are all verified
-- **THEN** the workflow retains a completed Paseo workspace and its backing worktree absent exact archive Direction; otherwise it removes the temporary worktree through ordinary Git and deletes the merged local governed branch
+- **THEN** the workflow retains every Paseo workspace, backing worktree and held branch; it invokes shared cleanup only for independently eligible plain Git state
 
 #### Scenario: Dirty worktree blocks cleanup
 - **WHEN** the worktree contains modified, deleted, staged, or untracked recovery state
 - **THEN** cleanup retains the branch and worktree and reports their exact recovery facts without force deletion
 
 ### Requirement: Non-retained worktrees are removed after verified integration
-When the worktree is not an intentionally retained completed Paseo workspace,
+When the worktree is qualified as plain Git state, not a Paseo workspace,
 it SHALL then update the qualified local target to the verified integration
 result when necessary and safe, and use ordinary Git worktree removal and
 merged local-branch deletion without force.
 
 #### Scenario: Clean local integration completes
 - **WHEN** a direct route is permitted and accepted checkpoint **A**, completion tip **C**, authorized **A..C** effects, exact no-fast-forward merge parents **T** and **C**, clean worktree, absence of recovery artifacts, inactive workspace status, and resolved Git state are all verified
-- **THEN** the workflow retains a completed Paseo workspace and its backing worktree absent exact archive Direction; otherwise it removes the temporary worktree through ordinary Git and deletes the merged local governed branch
-
-### Requirement: Retained Paseo workspaces keep their worktree until archive
-When the worktree belongs to a completed Paseo workspace retained by default,
-ordinary completion SHALL preserve that worktree and local branch until exact
-later owner archive Direction, successful Paseo archive, and verified worktree
-release make the remaining merged-branch cleanup eligible.
-
-#### Scenario: Clean local integration completes
-- **WHEN** a direct route is permitted and accepted checkpoint **A**, completion tip **C**, authorized **A..C** effects, exact no-fast-forward merge parents **T** and **C**, clean worktree, absence of recovery artifacts, inactive workspace status, and resolved Git state are all verified
-- **THEN** the workflow retains a completed Paseo workspace and its backing worktree absent exact archive Direction; otherwise it removes the temporary worktree through ordinary Git and deletes the merged local governed branch
+- **THEN** the workflow retains every Paseo workspace, backing worktree and held branch; otherwise shared cleanup removes only qualified plain Git residue
 
 ### Requirement: Cleanup failure retains the branch and worktree
 Failure or uncertainty SHALL retain the branch and worktree and report exact
@@ -5259,8 +5149,8 @@ through an explicitly qualified continuing branch.
 - **THEN** Completion blocks integration or cleanup until the result uses an authorized descendant that preserves it or records an exact continuing recovery branch
 
 #### Scenario: Recovery needs the topic ref before merge
-- **WHEN** GitHub may automatically delete the PR head branch and retained recovery state still depends on that ref
-- **THEN** the workflow blocks merge until the dependency is preserved in another qualified recovery container
+- **WHEN** retained recovery state still depends on a topic ref proposed for removal
+- **THEN** cleanup stops until the dependency is preserved in a separately qualified recovery container
 
 ### Requirement: The merge commit is the boundary and may be finalized on direct routes
 The final no-fast-forward merge commit SHALL be the integration boundary for
@@ -5273,19 +5163,10 @@ name the actual local integration and cleanup result.
 - **WHEN** local integration and cleanup succeed and the provisional merge commit remains unpublished, dependency-free `HEAD`
 - **THEN** Completion finalizes that merge commit's message with the actual integration and cleanup result, re-verifies its unchanged tree and exact parents, and creates no follow-up lifecycle commit on the integration branch
 
-### Requirement: Pull-request merges are verified rather than amended
-On a PR route, the host creates the merge identity, so OSGK SHALL verify
-rather than amend it. Completion SHALL NOT bypass the qualified route merely
-to record facts learned after the merge.
-
-#### Scenario: Pull-request integration preserves governed checkpoints
-- **WHEN** a pull request is required, merge commits are allowed, every OSGK and repository gate passes, and the host reports an integrated result with exact parents **T** and **C**
-- **THEN** the workflow verifies preserved checkpoint **A**, merge identity and parents, updates the qualified local target safely, retains any completed Paseo workspace absent exact archive Direction, and only then performs other eligible local cleanup
-
 ### Requirement: Balanced and always publish the integrated result and reconcile the remote branch
 After successful integration and eligible local cleanup, `balanced` and
 `always` SHALL publish and verify the exact integrated default-branch result
-through the permitted direct or pull-request route and SHALL reconcile the
+through the permitted direct route and SHALL reconcile the
 exact remote governed branch when it exists, is fully contained in the
 published integration result, matches the expected tip, and no retained
 recovery state depends on it.
@@ -5315,38 +5196,19 @@ exact recovery condition; no policy SHALL authorize force deletion.
 - **WHEN** the integrated default branch is published but eligible remote topic deletion fails or cannot be verified
 - **THEN** Completion preserves the safe default publication, retains and reports the exact remote ref and recovery condition, and performs no force deletion, automatic retry, or another publication
 
-### Requirement: Automatic GitHub head deletion is disclosed before merge
-A configured GitHub merge may itself remove the head branch after an
-authorized merge, so that possible effect SHALL be disclosed and
-recovery-qualified before merge under every cadence.
-
-#### Scenario: GitHub automatically deletes the merged head branch
-- **WHEN** an authorized pull-request merge occurs after recovery eligibility is verified and the expected remote topic ref is absent afterward
-- **THEN** the workflow verifies and records the absent ref from the GitHub merge result and sends no duplicate deletion
-
-#### Scenario: GitHub automatic deletion is configured but prevented
-- **WHEN** `delete_branch_on_merge` is enabled but a repository rule or another observable condition leaves the topic ref present
-- **THEN** the workflow treats the ref as present and applies normal cleanup authority and safety checks without claiming that configuration proves deletion
-
-#### Scenario: Recovery needs the topic ref before merge
-- **WHEN** GitHub may automatically delete the PR head branch and retained recovery state still depends on that ref
-- **THEN** the workflow blocks merge until the dependency is preserved in another qualified recovery container
-
 ### Requirement: Verified refs establish the remote result without extra records
 The verified merge/default ref and independently verified topic-ref presence
 or absence SHALL establish the successful remote completion result. Completion
 SHALL create no post-merge evidence successor, second default publication,
-tag, note, side branch, registry, or hidden state for those observations. When
-an effective rule requires a pull request, the durable GitHub pull-request and
-merge record plus independently verified refs SHALL carry the result.
+tag, note, side branch, registry, or hidden state for those observations. When an effective rule requires a pull request, integration SHALL stop without a PR fallback.
 
 #### Scenario: Qualified automatic remote deletion applies
 - **WHEN** verified integration and cleanup predicates pass and `balanced` or `always` authorizes deletion of the exact expected remote governed branch contained in the published default branch
 - **THEN** the workflow deletes that remote ref, independently verifies its absence, and records its cleaned disposition
 
 #### Scenario: GitHub automatically deletes the merged head branch
-- **WHEN** an authorized pull-request merge occurs after recovery eligibility is verified and the expected remote topic ref is absent afterward
-- **THEN** the workflow verifies and records the absent ref from the GitHub merge result and sends no duplicate deletion
+- **WHEN** a historical or owner-performed merge has already removed the expected remote topic ref
+- **THEN** cleanup verifies actual absence without issuing duplicate deletion or granting authority for an OSGK PR merge
 
 ### Requirement: Partial remote failure preserves safe publication
 A partial remote failure SHALL preserve the safe publication, retain and
@@ -5369,8 +5231,7 @@ parallel disposition state machine in prose.
 - **THEN** Completion finalizes that merge commit's message with the actual integration and cleanup result, re-verifies its unchanged tree and exact parents, and creates no follow-up lifecycle commit on the integration branch
 
 ### Requirement: Historical cleanup is an explicit maintenance procedure
-Historical cleanup SHALL be an explicitly invoked Operations maintenance
-procedure and SHALL NOT be a prerequisite, stage, proof obligation, or
+Historical cleanup SHALL use explicitly authorized branch-cleanup invocation or the qualified Capture/Roadmap entry sweep and SHALL NOT be a prerequisite, stage, proof obligation, or
 acceptance condition of ordinary Change Complete. It SHALL begin with an exact
 read-only inventory and remove only a clean worktree contained in the intended
 repository and a local branch already merged into the selected local target,
@@ -5379,18 +5240,6 @@ using ordinary worktree removal followed by merged branch deletion.
 #### Scenario: Historical clean merged container is eligible
 - **WHEN** an authorized historical-cleanup run verifies a contained clean worktree and its branch is already merged into the selected local target
 - **THEN** it removes that exact worktree and deletes that exact local branch through ordinary non-force operations
-
-### Requirement: Retained Paseo worktrees and remote branches need exact cleanup authority
-A worktree backing an intentionally retained completed Paseo workspace SHALL
-remain ineligible until exact owner Direction authorizes archive of that
-workspace and the Paseo archive route verifies worktree release. Remote
-deletion SHALL additionally require exact or standing authority, current
-remote inspection, and proof that the remote branch tip is contained in the
-published default branch.
-
-#### Scenario: Historical remote branch is eligible
-- **WHEN** an authorized historical-cleanup run verifies the expected remote branch tip is contained in the published default branch
-- **THEN** it deletes and verifies only that exact remote ref under applicable standing or explicit authority
 
 ### Requirement: Unsafe historical state is retained and prune is limited
 Dirty, occupied, unmerged, divergent, missing, or ambiguous state SHALL be
@@ -5447,34 +5296,6 @@ completeness.
 #### Scenario: Materially affected accepted owner is absent from the delta set
 - **WHEN** every listed delta is coherent but material planned behavior affects an accepted owner absent from the delta set and no reasoned unchanged-compatible result exists
 - **THEN** readiness fails and identifies that owner before first-plan checkpoint or substantive Plan Review
-
-### Requirement: Workspace archive needs exact Direction after its consequences are disclosed
-Archival SHALL require later exact owner Direction for the named retained
-workspace after the owner is told that the operation releases/removes the
-backing worktree and may terminate the hosted agent session.
-
-#### Scenario: Owner sees the archive consequence
-- **WHEN** archival of a retained workspace is proposed
-- **THEN** the owner is told that archival releases or removes the backing worktree and may terminate the hosted agent session before Direction is requested
-
-#### Scenario: Archive eligibility does not grant authority
-- **WHEN** the retained workspace is safe to archive
-- **THEN** the workflow returns an owner decision for that exact workspace instead of treating passing guards as archive authority
-
-### Requirement: Workspace archive is freshly requalified and ordinary cleanup never removes it
-The later route SHALL freshly requalify every existing archive guard, archive
-only that exact workspace, verify inactive state, worktree release, and
-retained history, and then perform any remaining eligible merged-branch
-cleanup. Ordinary Git cleanup SHALL NOT independently remove the backing
-worktree of an intentionally retained Paseo workspace.
-
-#### Scenario: Explicit archive direction still requires fresh safety qualification
-- **WHEN** the owner directs archival of the exact retained workspace
-- **THEN** every existing archive-safety predicate is freshly qualified and any failed predicate retains the workspace without archival
-
-#### Scenario: Retained workspace can be archived later
-- **WHEN** a completed retained workspace is later requalified and exact archive Direction is present
-- **THEN** only that workspace is archived, inactive state and worktree release are verified, history remains retained, and any remaining eligible merged-branch cleanup follows without reopening or changing OpenSpec archive state
 
 ### Requirement: Paseo-bound lifecycles transfer before placement without adopting a worktree
 For a Paseo-bound change lifecycle entered outside the canonical workspace,
@@ -6730,8 +6551,8 @@ integration SHALL remain pending.
 The transport-independent fresh duplicate-observation contract SHALL be satisfied through the shared local CLI adapter or an equivalent supported direct GitHub API observation by the remote-only creating actor. Missing equivalent capability SHALL stop the actor’s creation, not silently retire the supported route or bypass admission.
 
 #### Scenario: Equivalent GitHub-only intake observation
-- **WHEN** an existing explicitly authorized external Improvement Capture actor creates a new identity through supported GitHub API operations
-- **THEN** equivalent complete evidence satisfying the shared contract is qualified before preparatory Git objects or refs, without requiring a VPS CLI or granting effect permission
+- **WHEN** a GitHub-only external Capture actor develops a new candidate
+- **THEN** it returns a complete manual packet without preparatory Git objects or refs; the local receiver applies its own duplicate admission
 
 #### Scenario: Equivalent observation unavailable
 - **WHEN** the creating actor cannot obtain necessary qualified API evidence
@@ -6841,15 +6662,15 @@ At a covered handoff the operating agent SHALL launch a new Paseo session when t
 - **THEN** the owner receives the unchanged manual copyable handoff and no Paseo command runs
 
 ### Requirement: Launch approval comes from a named owner source
-Launch approval SHALL come from one owner source: an explicit request to start a new session for identified change-lifecycle work; for Change Initiate, approval of the confirmed planning meaning; for isolated review, the local-or-external choice under `governed-review`; or a yes to one launch offer. A no, silence or no answer SHALL produce the manual handoff.
+Launch approval SHALL come from one owner source: an explicit request for a new session for identified lifecycle work, which under `always-ask` suffices only when it names the pair; for Change Initiate, approval of the confirmed planning meaning; for isolated review, the owner's route choice or yes, or a `launch-approval` setting that permits launch without a question; or a yes to one launch offer. A no, silence or no answer SHALL produce the manual handoff.
 
 #### Scenario: Owner asks for a new session
 - **WHEN** the owner asks the agent to start or open a new session for identified change-lifecycle work on a supported Linux local host
-- **THEN** the agent launches it through the helper without asking a further confirmation question, records the request as the approval source, and returns the session identity
+- **THEN** the agent launches it through the helper without asking a further confirmation question when the request names a pair or the setting permits the role pair without a question, records the request as the approval source, and returns the session identity
 
 #### Scenario: Approved Initiate meaning launches the continuation
 - **WHEN** the owner approves the confirmed planning meaning in Change Initiate and provisioning verifies the canonical workspace
-- **THEN** that approval also covers provisioning, and the producing session launches the Initiate continuation into that workspace without a separate launch question and terminates
+- **THEN** that approval also covers provisioning, and the producing session launches the Initiate continuation into that workspace, asking only the `always-ask` pair confirmation when it applies, and terminates
 
 ### Requirement: A review request alone is not a launch request
 An owner request for independent review that does not ask for a session to be started SHALL NOT count as a launch request. Plan Review's and Change Review's direct-entry fresh-session instruction SHALL still apply to it.
@@ -6859,29 +6680,18 @@ An owner request for independent review that does not ask for a session to be st
 - **THEN** the review returns its existing direct-entry fresh-session instruction and launches nothing
 
 ### Requirement: Launches use the Pi provider with owner-chosen models
-Lifecycle launches SHALL use the Paseo `pi` provider unless the owner names another installed Paseo provider, and SHALL never use the `pi-reviewer` profile. The owner MAY name a model and reasoning level from those the selected provider reports; for Pi these are the owner's configured Pi providers, such as an OpenAI subscription, Claude through the Pi Claude bridge, or OpenRouter.
+Lifecycle launches SHALL use the Paseo `pi` provider unless the owner names another installed Paseo provider, and SHALL never use the `pi-reviewer` profile. The model and reasoning level SHALL come from the owner-named pair or, when the owner names none, from the role profile under the escalation rules; for Pi these are the owner's configured Pi providers, such as an OpenAI subscription, Claude through the Pi Claude bridge, or OpenRouter.
 
 #### Scenario: Owner approves with a named model
 - **WHEN** the owner approves a launch and names a Pi model and reasoning level on a supported Linux local host
 - **THEN** the helper starts one detached session in the exact workspace on the `pi` provider with that pair, sends the packet from a file, records the approval and requested pair in the packet, and returns the session identity
 
-### Requirement: OSGK never chooses the model or reasoning level
-OSGK SHALL NOT choose, default, inherit or substitute a model or reasoning level. Before every lifecycle or work launch the source session SHALL ask the owner for the pair. The helper SHALL refuse a lifecycle or work launch without both a model and a reasoning level before any Paseo command runs. A local isolated reviewer's pair SHALL come from the `governed-review` rules, never the provider default. Automatic model selection is deferred to a later phase.
-
-#### Scenario: Agent recommends a pair
-- **WHEN** the agent asks the owner for a model and reasoning level
-- **THEN** it recommends one pair with a short reason and lists other options, and dispatches only the pair the owner selects; the recommendation applies only if the owner selects it
-
-#### Scenario: Earlier choice is not reused silently
-- **WHEN** the owner chose a pair for an earlier launch
-- **THEN** the agent asks again and reuses that pair only when the owner says to
-
-#### Scenario: Launch without a named pair
-- **WHEN** a lifecycle or work launch is requested without both a model and a reasoning level
-- **THEN** the helper returns `refused` with `model-choice-required`, runs no Paseo command, and the source session asks the owner
+#### Scenario: Owner approves without naming a model
+- **WHEN** the owner approves a launch without naming a pair and the workflow's role has a usable default tier
+- **THEN** the helper starts one detached session with the default-tier pair and returns the session identity with the role, tier and selection source
 
 ### Requirement: The recorded approval is owner direction for one handoff only
-The approval source, the requested provider, model and reasoning, and the handoff identity SHALL be recorded in the sent packet. The recorded approval SHALL be authentic owner direction for that one handoff: its stated target, authorized entry and any quoted owner direction, exactly as a continuation pasted by the owner would be. It SHALL authorize nothing beyond that handoff and SHALL NOT be reused for another session or handoff.
+The approval source, the requested provider, model and reasoning, the selection source, role and tier, and the handoff identity SHALL be recorded in the sent packet. The recorded approval SHALL be authentic owner direction for that one handoff: its stated target, authorized entry and any quoted owner direction, exactly as a continuation pasted by the owner would be. It SHALL authorize nothing beyond that handoff and SHALL NOT be reused for another session or handoff.
 
 #### Scenario: Receiving session uses the approval
 - **WHEN** a launched session receives a packet carrying the owner's launch approval
@@ -6913,39 +6723,43 @@ A launched session SHALL still run its own placement verification, Governance es
 - **THEN** the session does not use the approval and asks the owner
 
 ### Requirement: One harness-neutral session-handoff helper performs launches
-Launches SHALL go through the single supported session-handoff helper named in `harness-workspaces.md`. It SHALL be harness-neutral, with the operations start (a new session in the resolved workspace, then delivery of a packet), wait, collect, end and detach. Its manual implementation SHALL be the copyable handoff.
+Launches SHALL go through the single supported session-handoff helper named in `harness-workspaces.md`. It SHALL be harness-neutral, with the operations start (a new session in the resolved workspace, then delivery of a packet), wait, collect, end and detach, plus the read-only `profile` operation. Its manual implementation SHALL be the copyable handoff.
 
 #### Scenario: Manual implementation returns the handoff
 - **WHEN** the helper runs with its manual implementation
 - **THEN** it returns the complete copyable handoff and runs no Paseo command
 
 ### Requirement: The Paseo implementation exposes only start
-The helper's Paseo implementation SHALL expose only start, composing the other operations for the session that call started: a review start waits, collects and ends; a lifecycle start detaches. Separate Paseo wait, collect, end and detach calls SHALL be refused, so the helper never addresses a session it did not start.
+The helper's Paseo implementation SHALL expose only start, composing the other operations for the session that call started: a review start waits, collects and ends; a lifecycle start detaches. Separate Paseo wait, collect, end and detach calls SHALL be refused, so the helper never addresses a session it did not start. The read-only `profile` operation, which reads only the provider inventory, SHALL be allowed.
 
 #### Scenario: Separate Paseo operation is requested
 - **WHEN** the helper receives a Paseo wait, collect, end or detach call
 - **THEN** it refuses with the manual handoff and runs no Paseo command
 
 ### Requirement: The Paseo implementation verifies placement before delivering a packet
-The helper's Paseo implementation SHALL use only the public Paseo CLI, SHALL deliver packet text from a file rather than a single command argument, SHALL target the workspace by its resolved identifier, SHALL verify that the started session's working directory equals the target workspace before sending the packet, and SHALL detach lifecycle sessions so they outlive the launching session.
+The helper's Paseo implementation SHALL use only the public Paseo CLI, SHALL deliver packet text from a file rather than a single command argument, SHALL target the workspace by its resolved identifier, SHALL verify that the started session's working directory equals the target workspace and that its observed provider, model and reasoning level equal the approved request before sending the packet, and SHALL detach lifecycle sessions so they outlive the launching session.
 
 #### Scenario: Started session is in the wrong directory
 - **WHEN** the started session's working directory does not equal the target workspace
 - **THEN** the packet is not sent, the observed session is reported for the owner, and the manual handoff is returned
+
+#### Scenario: Started session runs a different model
+- **WHEN** the started session's observed provider, model or reasoning level differs from the approved request
+- **THEN** the packet is not sent, the helper refuses with `observed-pair-mismatch` and reports requested and observed values with the manual handoff
 
 #### Scenario: Large packet is delivered intact
 - **WHEN** the packet exceeds the platform single-argument limit
 - **THEN** the Paseo implementation delivers it through a prompt file and the session receives the complete packet
 
 ### Requirement: The session-handoff helper is not an orchestration framework
-The helper SHALL NOT use Paseo MCP agent tools, launch without approval, retry a launch automatically, schedule, poll in a monitoring loop, persist session registries or state, or act as a delegated executor.
+The helper SHALL NOT use Paseo MCP agent tools, launch without approval, schedule, poll in a monitoring loop, persist session registries or state, or act as a delegated executor. Its only retries SHALL be the bounded start retries allowed after reconciliation and classification; it SHALL never retry a packet send.
 
 #### Scenario: Ambiguous start is not retried
 - **WHEN** the start call times out or returns an ambiguous result
-- **THEN** no second start is attempted and the result reports any observed session identity with the manual handoff
+- **THEN** no second start is attempted before reconciliation against the session list; a found session is adopted, a retry follows only the bounded reconciliation rules, and any observed session identity is reported with the manual handoff when the helper stops
 
 ### Requirement: Paseo launches are Linux-local only and fall back to the manual handoff
-The Paseo implementation SHALL be supported only on Linux against the local Paseo host; it SHALL pass no remote host and SHALL refuse when the configured Paseo host is remote. On any other platform, remote host, missing or incompatible Paseo CLI, workspace mismatch, refused or ambiguous start, or failed send, the helper SHALL report the exact result and return the same manual handoff.
+The Paseo implementation SHALL be supported only on Linux against the local Paseo host; it SHALL pass no remote host and SHALL refuse when the configured Paseo host is remote. On any other platform, remote host, missing or incompatible Paseo CLI, workspace mismatch, start that stays refused or ambiguous after the allowed reconciliation and correction, or failed send, the helper SHALL report the exact result and return the same manual handoff.
 
 #### Scenario: Unsupported environment falls back
 - **WHEN** the platform is not Linux, the Paseo host is remote, or the Paseo CLI is missing or incompatible
@@ -7028,3 +6842,291 @@ An agent SHALL use the helper whenever a lifecycle or work launch fits and SHALL
 #### Scenario: Existing session
 - **WHEN** work would require messaging an existing session
 - **THEN** the agent does not use `paseo send`
+
+### Requirement: OSGK integration is direct only and retains cadence boundaries
+OSGK SHALL use only direct integration when the bound repository policy is direct-eligible. Every other policy result SHALL stop with a reason, not select a PR route. Manual, balanced and always SHALL retain their publication cadences; one exact disclosed conditional approval MAY cover a sequence of effects without granting unrelated standing authority.
+
+#### Scenario: Protected repository refuses route
+- **WHEN** policy requires PRs or is incompatible or unresolved
+- **THEN** no PR is created or merged and no protection is bypassed or changed
+
+#### Scenario: One approved sequence includes publication
+- **WHEN** the owner approves exact write/checkpoint/integration/push/cleanup effects
+- **THEN** the caller reuses that authority while meaning and effect scope remain unchanged, including under manual cadence
+
+#### Scenario: Speculative work is local
+- **WHEN** balanced applies and no remote reliance or authorized integration requires publication
+- **THEN** the speculative checkpoint remains local
+
+### Requirement: Shared integration and cleanup have one procedural owner
+Operations SHALL own Integrate approved work directly and compose osgk integrate plus branch-cleanup for approved Capture, roadmap publication, installation and upgrade. Completion SHALL retain its own merge procedure and invoke shared cleanup. Consumers SHALL retain their review, acceptance, authority and scope gates rather than duplicate Git procedures.
+
+#### Scenario: Consumer integrates approved work
+- **WHEN** its exact workflow gates and approval pass
+- **THEN** it invokes the shared route with bound base, tip and approved paths and reports verified integration and cleanup separately
+
+#### Scenario: Completion integrates a change
+- **WHEN** Completion has qualified A, C, T and its own merge procedure
+- **THEN** it preserves that procedure and uses branch-cleanup at its eligible final cleanup boundary, without migrating onto integrate
+
+### Requirement: Topic branches preserve checkpoints when taking default updates
+An authorized update of a topic branch from default SHALL merge qualified default history rather than rebase, squash or force-rewrite relied-upon checkpoints. Drift affecting meaning or evidence SHALL return to its owning workflow; conflicts SHALL remain recoverable rather than automatically resolved.
+
+#### Scenario: Topic needs newer default
+- **WHEN** the default advances and an authorized update is needed
+- **THEN** the topic merges the qualified default while preserving prior checkpoint identities
+
+#### Scenario: Conflict needs a choice
+- **WHEN** the update cannot preserve the approved result without a decision
+- **THEN** the workflow stops with exact retained state and the required decision
+
+### Requirement: Human-managed Paseo workspaces are not ordinary cleanup targets
+OSGK SHALL report and preserve human-managed Paseo workspaces and their backing worktrees/held branches. The owner SHALL manage their later lifecycle through Paseo; ordinary agent cleanup SHALL not archive them even when safe. The creation-recorded temporary test exception SHALL remain narrowly governed by default-branch-integration.
+
+#### Scenario: Completed workspace is safe
+- **WHEN** all safety predicates pass for an ordinary completed workspace
+- **THEN** OSGK reports retention and does not request or perform automatic archival
+
+#### Scenario: Owner later releases workspace
+- **WHEN** the owner independently releases the workspace through Paseo
+- **THEN** OSGK may reconcile remaining Git residue only after fresh release, containment and exact cleanup authority checks
+
+#### Scenario: Temporary test workspace finishes
+- **WHEN** its creator recorded it as temporary at creation and exact safety/teardown authority passes
+- **THEN** the creator performs only that test teardown through the public harness route
+
+### Requirement: External Capture has no repository-write exception
+External Capture SHALL return complete candidate substance by manual handoff without packet, Git-object, branch, commit or PR effects. The local receiver SHALL qualify its own admission and approval. Existing separately authorized advisory Issue transport, whole-return verification and manual fallback SHALL remain unchanged.
+
+#### Scenario: External capture approval arrives
+- **WHEN** a GitHub-only advisor receives approval of candidate substance
+- **THEN** it returns the complete manual packet without creating canonical repository state
+
+#### Scenario: Published advisory response differs
+- **WHEN** an independently authorized Issue response fails whole-response read-back
+- **THEN** the existing transport failure rule preserves observed state and the complete manual return
+
+### Requirement: Shared cleanup protects canonical identity and active callers
+Workflows SHALL bind release to canonical repository/common-directory and exact current operation/candidate facts. Original caller and primary paths SHALL remain protected through neutral cleanup. Native release SHALL use the reliable absence rule; provider uncertainty or contradictions SHALL retain state.
+
+#### Scenario: Neutral cleanup receives caller release
+- **WHEN** release includes the original active caller checkout
+- **THEN** cleanup retains that checkout despite running from a different neutral worktree
+
+### Requirement: Launch models come from layered owner-configured role profiles
+The session-handoff helper SHALL read role profiles from the managed Kit default `.openspec-kit/config/model-roles.yaml` and the optional project-owned overlay `.osgk/model-roles.yaml`. The overlay SHALL replace the Kit default per role and per tier, with no other merge logic. A role only in the overlay SHALL need a `default` tier.
+
+#### Scenario: Overlay replaces one tier
+- **WHEN** the Kit default gives the worker default tier one pair and the project overlay gives the worker default tier another
+- **THEN** the overlay's pair is used for that tier and every other worker tier comes from the Kit default
+
+### Requirement: Each role names its workflows and three tiers
+Each role SHALL name the workflows it covers and the tiers `default`, `first-line` and `extraordinary`. A tier SHALL name one model/reasoning pair or another role; an absent non-default tier, or a role reference to one, SHALL mean the owner names the pair at escalation. A role reference SHALL resolve to that role's same tier.
+
+#### Scenario: Isolated review uses the planner role
+- **WHEN** isolated Stage 1 needs a pair from model roles and the planner covers `stage-1-review`
+- **THEN** each tier resolves to the planner's pair for that tier, and an absent planner tier means the owner names the pair
+
+### Requirement: Work launches and unmapped workflows need an owner-named pair
+Work launches, workflows no role covers, and an unusable profile SHALL need an owner-named pair. The source session SHALL recommend one pair with a short reason, list the available options, and dispatch only the owner's choice. An earlier choice SHALL NOT be reused silently.
+
+#### Scenario: Work launch asks for a pair
+- **WHEN** a work transition is prepared without an owner-named pair
+- **THEN** the helper refuses with `model-choice-required` and the source session recommends one pair and waits for the owner's choice
+
+#### Scenario: Earlier choice is not reused silently
+- **WHEN** a later launch follows one the owner chose a pair for
+- **THEN** the source session asks again unless the owner names the pair or a usable role applies
+
+### Requirement: An unusable profile keeps the owner question
+A missing, unreadable or malformed merged profile (including a workflow listed by two roles), a role-reference cycle or unknown role, or a workflow no role covers SHALL mean no usable profile. The helper SHALL then refuse a launch without an owner-named pair (`model-choice-required`) before any Paseo command, and the source session SHALL ask the owner.
+
+#### Scenario: No usable profile keeps today's behaviour
+- **WHEN** no role covers the workflow, or the merged profile file is malformed
+- **THEN** the helper refuses with `model-choice-required` before any Paseo command and the source session asks the owner for the pair
+
+### Requirement: A launch-approval setting decides when the agent asks
+The Kit default and the project overlay `.osgk/model-roles.yaml` MAY each carry one `launch-approval` setting; the overlay value SHALL replace the default, with the values `always-ask`, `ask-on-escalation` and `always-external`. It SHALL apply to lifecycle and isolated review launches alike. The Kit default SHALL be `always-ask`. A missing or unknown value SHALL mean `always-ask`.
+
+#### Scenario: Kit default asks first
+- **WHEN** no overlay replaces `launch-approval`
+- **THEN** the setting is `always-ask` for every lifecycle and review launch
+
+### Requirement: The agent states the launch before it starts
+Before a profile launch the source SHALL state route, role, tier, pair, workflow and reason. Under `always-ask` a default-tier launch SHALL need the owner's yes via `launch-statement-yes`; request words alone SHALL mean `launch-confirmation-required`. Higher-tier escalation approval SHALL also confirm that launch. Under `ask-on-escalation` the default tier SHALL proceed after the statement.
+
+#### Scenario: Always-ask waits for yes
+- **WHEN** the setting is `always-ask` and the workflow has a usable default-tier pair
+- **THEN** the agent states the planned local launch and pair, and launches only after the owner says yes
+
+#### Scenario: Initiate continuation under always-ask
+- **WHEN** the owner approves the planning meaning without naming a pair and the setting is `always-ask`
+- **THEN** the agent states the planner pair and launches the continuation only after the owner's yes
+
+#### Scenario: Escalation approval also confirms the launch
+- **WHEN** the setting is `always-ask` and the owner approves the stated higher-tier launch through recorded escalation approval alone
+- **THEN** the helper permits that launch without a separate `launch-statement-yes`, and still refuses a higher-tier launch without escalation approval
+
+#### Scenario: Ask-on-escalation launches the default tier
+- **WHEN** the setting is `ask-on-escalation` and the default tier is selected
+- **THEN** the agent states the launch and the helper starts it without a question
+
+### Requirement: Always-external never launches locally
+Under `always-external` the helper SHALL start no local session unless the owner, the controlling plan or applicable Direction explicitly chose a local pair for that launch. A lifecycle launch SHALL return the manual handoff packet, and an isolated review SHALL use the External Advisory handoff.
+
+#### Scenario: External setting for a lifecycle handoff
+- **WHEN** the setting is `always-external` and a lifecycle handoff is approved
+- **THEN** no Paseo session starts and the complete manual handoff is returned with reason `always-external`
+
+#### Scenario: Explicit local choice under always-external
+- **WHEN** the setting is `always-external` and the owner names a local pair for the launch
+- **THEN** the explicit choice wins and the helper launches locally with that pair
+
+### Requirement: Escalation above the default tier needs owner approval
+Under every setting, a `first-line` or `extraordinary` selection SHALL launch only with the owner's recorded approval words for that escalation; the helper SHALL refuse a non-default tier without them (`escalation-approval-required`); escalation approval also confirms the launch under `always-ask`. Automatic escalation criteria and a `never-ask` value are out of scope.
+
+#### Scenario: Escalation without approval
+- **WHEN** a launch requests the `first-line` or `extraordinary` tier without escalation approval words
+- **THEN** the helper refuses with `escalation-approval-required`, runs no Paseo command, and the source session names its reason and the options and asks the owner
+
+### Requirement: Escalation is recommended situationally
+The agent MAY recommend a tier above default from its situational judgment, citing the evidence. No automatic criterion or difficulty detection SHALL select a tier.
+
+#### Scenario: Agent recommends escalation
+- **WHEN** the agent judges that a launch warrants a higher tier
+- **THEN** it states its reasons and the tier's options and launches the higher tier only after owner approval
+
+### Requirement: An owner-named model overrides the profile
+A model and reasoning level the owner names SHALL override the profile and the `launch-approval` route, and count as model and launch approval for that launch.
+
+#### Scenario: Owner names a model
+- **WHEN** the owner names a model and reasoning level for a launch
+- **THEN** that pair is used whatever the profile says and the selection is recorded as owner-named
+
+### Requirement: Launch pairs are validated against the live inventory
+Before `paseo run` the helper SHALL confirm that the provider is installed, that the model is listed by exact ID in the provider's live model inventory, and that the reasoning level is one of that model's thinking options. An unavailable or incompatible pair SHALL stop before launch and SHALL NOT be replaced by another pair.
+
+#### Scenario: Unknown model stops before launch
+- **WHEN** the selected model is not an exact ID in the provider's inventory
+- **THEN** the helper refuses with `model-unavailable`, lists the valid IDs, starts nothing, and substitutes no other model
+
+### Requirement: A read-only profile operation shows the selection
+The helper SHALL provide a read-only `profile` operation for an entry or review kind that reports the setting, the resolved role, each tier's pair and its exact inventory validation. It SHALL call only Paseo's provider-inventory commands and SHALL never address, start or send to a session. The source session SHALL use it to compose the launch statement.
+
+#### Scenario: Agent previews a launch
+- **WHEN** the agent runs `profile --entry osgk-plan-review`
+- **THEN** it receives the setting, planner role, tier pairs and validation, and no Paseo session is started
+
+### Requirement: Session titles are helper-built and capped
+The session title SHALL be built by the helper from the entry or review kind, the change and a launch marker, never from caller handoff text, and SHALL NOT exceed 200 characters or the observed Paseo title limit, whichever is lower. The full approval details SHALL stay in the packet.
+
+#### Scenario: Long handoff text does not reach the title
+- **WHEN** the caller's handoff text exceeds 200 characters
+- **THEN** the session title is built from entry and change, is at most 200 characters, and the handoff text appears only in the packet
+
+### Requirement: Confirmed launch rejections are corrected within a fixed limit
+A title rejection SHALL require a source-proven CLI validation signature establishing rejection before creation and a submitted title exceeding its verified limit. Error text mentioning title or an empty session list SHALL NOT suffice. After reconciliation finds no match, the helper MAY shorten the title and retry once; other or repeated failures SHALL stop. Unproved signatures SHALL be uncertain, never retryable.
+
+#### Scenario: Rejected title is shortened and retried
+- **WHEN** a source-proven pre-creation title validation rejection matches the submitted title and reconciliation finds no session
+- **THEN** the helper retries once with a shorter title and records the original request, the error and the correction
+
+#### Scenario: Title-bearing uncertainty is not rejection proof
+- **WHEN** a timeout, transport error, unparseable output or unproved error mentions the title and no matching session is immediately listed
+- **THEN** the helper stops as `ambiguous`, reports the marker and starts nothing further, even if the session appears later
+
+#### Scenario: Same failure repeats
+- **WHEN** a corrected retry fails with the same classified failure
+- **THEN** the helper stops, returns the manual handoff and the attempt record, and starts nothing further
+
+### Requirement: Launch corrections never change approved meaning
+Allowed corrections SHALL be limited to shortening the title, which guards against a future Paseo limit change. Any other correction class SHALL ship only after a Change Update names it. No correction SHALL change the model, reasoning level, provider, workspace, task, packet or approval scope.
+
+#### Scenario: Unavailable model is not a recovery fallback
+- **WHEN** a start is rejected because the model is unavailable
+- **THEN** no other model is tried and the source session follows the profile's approval rules
+
+### Requirement: Uncertain launch outcomes are reconciled before any retry
+After start failure, timeout or unparseable output, the helper SHALL list sessions, including archived ones, matching the title's unique marker and canonical workspace. It SHALL inspect the unique candidate before adoption, requiring explicit non-archived state and exact provider/model/thinking/cwd. Missing fields, inspect failure or mismatch SHALL stop without retry or send; several matches SHALL stop. No match without proven rejection SHALL mean `ambiguous`, no retry.
+
+#### Scenario: Timed-out start created a session
+- **WHEN** a start times out and the session list shows one session with the attempt's marker
+- **THEN** the helper inspects it and adopts it only when non-archived state and provider/model/thinking/cwd are verified; no second session is started and the result records the adoption
+
+#### Scenario: Listing omits model
+- **WHEN** the list gives one marker/workspace candidate without a model field
+- **THEN** the helper obtains the model from inspection before deciding adoption, not from an assumed listing field
+
+#### Scenario: Candidate cannot be verified
+- **WHEN** inspection fails, omits a required field, reports an archived candidate or differs from the request
+- **THEN** the helper stops as `launch-outcome-unknown` without adoption, retry or packet send
+
+#### Scenario: Uncertain start with no match
+- **WHEN** a start times out and reconciliation finds no session with the attempt's marker
+- **THEN** the helper starts nothing further and returns `ambiguous` with the marker and the manual handoff
+
+#### Scenario: Several matching sessions
+- **WHEN** reconciliation finds more than one session with the attempt's marker
+- **THEN** the helper stops with `launch-duplicate-observed`, sends no packet, and reports the observed sessions
+
+### Requirement: The launch result records every attempt
+The helper result SHALL report the original request, each error, each correction, any adoption and the resulting session, without persisting them.
+
+#### Scenario: Corrected launch succeeds
+- **WHEN** a launch succeeds after one correction
+- **THEN** the result lists both attempts with the first error and the correction, and names the launched session
+
+### Requirement: Fresh sessions are offered only at workflow entries that benefit
+The agent SHALL offer a fresh session on entry into Change Initiate, Plan Review from Change Execute, Change Execute, and Change Complete from Change Review. Change Complete SHALL map to the worker role. Plan Review after Change Initiate SHALL continue in the planning session; only Stage 1 SHALL leave it, when Plan Review Preflight selects isolation.
+
+#### Scenario: Initiate hands the plan to Plan Review
+- **WHEN** Change Initiate checkpoints the first complete plan
+- **THEN** Plan Review runs in the same session without a fresh-session offer, and only an isolated Stage 1 that Preflight selects leaves it
+
+#### Scenario: Accepted change hands off to Change Complete
+- **WHEN** Change Review hands accepted work to Change Complete
+- **THEN** the agent offers a fresh session selected from the worker role
+
+#### Scenario: Plan-changing feedback during Change Execute
+- **WHEN** feedback during Change Execute needs a plan correction
+- **THEN** a fresh planner session is offered for Plan Review, its Stage 2 runs Change Update and the follow-up Plan Review in that session, and a fresh Change Execute session is offered to resume
+
+### Requirement: Change Review after Execute moves to a planner session only for isolation or planning consequences
+Change Review Preflight SHALL run in the Execute session after its checkpoint. When Preflight keeps Stage 1 in context, Stage 1, Stage 2 and delivery-only corrections SHALL stay in that session. A fresh planner session SHALL continue the review only when Preflight selects isolated Stage 1 or Stage 2 finds a planning consequence.
+
+#### Scenario: Bounded review stays with the executor
+- **WHEN** Change Review Preflight after Execute keeps Stage 1 in context and Stage 2 finds only delivery defects
+- **THEN** review and the delivery corrections stay in the Execute session and no fresh-session offer is made
+
+#### Scenario: Preflight selects isolated Stage 1 after Execute
+- **WHEN** Change Review Preflight in the Execute session selects isolated Stage 1
+- **THEN** the review records are checkpointed, a fresh planner session is offered to preside over Stage 2 with the recorded provenance and coverage, and that session dispatches the contained Stage 1
+
+#### Scenario: Finding has a planning consequence
+- **WHEN** Stage 2 in the Execute session finds a material plan correction
+- **THEN** the review records are checkpointed and a fresh planner session is offered to preside over Stage 2, run Change Update and Plan Review, and then offer a fresh Change Execute session
+
+### Requirement: A planner session continues the recorded review
+Before a fresh planner session continues a Change Review from the Execute session, the Execute session SHALL checkpoint the review records durably. The planner session SHALL continue the automatic review with the recorded Preflight provenance and coverage and SHALL NOT treat the launch as human entry.
+
+#### Scenario: Planner session receives an isolated review
+- **WHEN** a fresh planner session continues a Change Review whose recorded Preflight selected isolated Stage 1
+- **THEN** it dispatches the contained Stage 1 rather than reclassifying the launch as human entry and staying in context
+
+### Requirement: A governed session transition is not a control return
+Continuing an automatic handoff without stopping SHALL NOT require staying in the same session. Moving to a fresh session through the session-handoff helper SHALL count as a governed transition, not a control return. When `launch-approval` requires a yes, the agent SHALL ask only for that launch and SHALL NOT treat the question as completion or a stop of the authorized work; a declined or unavailable launch SHALL return the manual handoff.
+
+#### Scenario: Launch yes is required at a transition
+- **WHEN** an automatic handoff moves to a fresh session under `always-ask`
+- **THEN** the agent asks only for the launch yes, does not report the work as complete or stopped, and on no or silence returns the manual handoff
+
+### Requirement: Change Update stays in the confirming session
+Change Update SHALL run in the Plan Review or Change Review session whose Stage 2 confirmed the correction, and the helper SHALL refuse it as a launch entry. Plan Review after Change Update SHALL continue in that session unless Plan Review Preflight selects isolated Stage 1, which SHALL use the isolated Stage 1 route.
+
+#### Scenario: Change Review sends a correction to Change Update
+- **WHEN** Change Review Stage 2 confirms a plan correction
+- **THEN** Change Update and the following Plan Review run in the same session and no fresh-session offer is made
+
+#### Scenario: Change Update launch is requested
+- **WHEN** the helper receives `osgk-change-update` as a lifecycle entry
+- **THEN** it refuses with the manual handoff and runs no Paseo command

@@ -112,10 +112,10 @@ For a Paseo-bound agent outside the canonical workspace, apply Harness
 Workspaces' transfer-before-placement rule before Operations' generic mutation
 placement. Do not create or adopt a generic Git worktree as a substitute. Use
 canonical [workspace provisioning](../../../.openspec-kit/standards/harness-workspaces.md#paseo-workspace-provisioning)
-once, return its complete owner-started fresh-session handoff, and stop. The
+once, return its complete manual handoff, and stop. The
 destination then requires Operations' generic Git placement plus actual startup
 cwd and `PASEO_AGENT_CWD` in the canonical workspace. Native operation uses
-Operations directly. A replacement launch follows [Owner-approved session launch](../../../.openspec-kit/standards/harness-workspaces.md#owner-approved-session-launch).
+Operations directly. Change Update has no helper launch route: return the manual handoff for a required workspace transfer. Otherwise keep the correction and follow-up Plan Review in the session whose Stage 2 confirmed it; isolated Stage 1 remains available under the review rules.
 
 Pass only when Stage 2 or Governance has supplied the exact
 target, protected-meaning effect, classification, authority, affected

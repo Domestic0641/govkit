@@ -62,6 +62,48 @@ Current state on `main` (2026-10-15, at `73a756d9`):
   user's Git settings. This is a likely source of mixed endings, not a
   proven one.
 
+### Confirmed working-tree recognition limitation (W2)
+
+The reviewed `fix-windows-upgrade-recognition-line-endings` change fixes upgrade
+recognition by reading the exact committed base, without checking out files.
+It deliberately leaves working-tree recognition unchanged. Its Windows focused
+run at `6ad0922dbce731c66059502a4ec5e51835310a81` passed both targeted upgrade
+cases but failed the `install` subtest of `preparation commits ignored managed
+entries without adopting unrelated ignored files`: expected `recognized`,
+received `managed-drift`. The fixture's merge writes `AGENTS.md` with CRLF
+under `core.autocrlf=true`, while the filesystem reader compares exact bytes.
+
+Plan Review reproduced this on Linux at `6051aa21` with command-local settings:
+
+```sh
+GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.autocrlf GIT_CONFIG_VALUE_0=true \
+  node --test --test-name-pattern='preparation commits ignored managed entries' \
+  tests/osgk-updater.test.mjs
+```
+
+The same default filesystem reader is used by
+`.openspec-kit/lib/pi-bundled-source.mjs`, so a converted checkout can also
+report `bundled-managed-drift`. That runtime consequence is supported by source
+inspection; it is not a separate observed runtime failure. Installation and
+filesystem recognition were not changed by the upgrade fix.
+
+Evidence and scope decisions at the accepted checkpoint `cc531d12`:
+[`findings.md`](https://github.com/Domestic0641/openspec-governance-kit/blob/cc531d12ab32f41471441416ed5277754e87f5ed/openspec/changes/fix-windows-upgrade-recognition-line-endings/findings.md)
+(W2, Plan Review Rounds 2–3) and
+[`evidence.md`](https://github.com/Domestic0641/openspec-governance-kit/blob/cc531d12ab32f41471441416ed5277754e87f5ed/openspec/changes/fix-windows-upgrade-recognition-line-endings/evidence.md)
+(Automated Evidence 3, including the preserved Windows log and each unrelated
+failure). These immutable references survive archive. They become remotely
+readable when the accepted change history is published; until then they are
+available in the local repository at that checkpoint.
+
+This strengthens the existing line-ending proposal; it does not expand the
+accepted upgrade fix or select a new normalization/hashing contract. Future
+work must distinguish text equivalence from exact managed-byte integrity and
+preserve genuine-drift detection. The `v2.3.0` release run separately decides
+whether W2 blocks release. Recording W2 here grants no implementation, host,
+release or roadmap authority. No new observation or Windows action was needed
+for this enhancement.
+
 ## Exploration, ideas, and options
 
 - **A. Give projects a line-ending policy.** With the owner's approval at

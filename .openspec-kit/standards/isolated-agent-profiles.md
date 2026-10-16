@@ -14,14 +14,12 @@ implementation, review records, dispositions, routes, staging, or checkpoints.
 
 ## Select an isolated lifecycle reviewer
 
-The owner chooses local or external review and, for local review, the model and reasoning pair. They can choose
-it in the approved plan so review runs automatically later, or choose it when
-the review is about to run.
-
-This standard is the sole model-selection authority. Workflow prose and
-structured profile data must not implement another procedure or a second
-model ladder. Only after automatic Review Preflight selects isolated Stage 1,
-resolve the local-or-external choice in this order:
+The owner may choose local or external review and a local model/reasoning pair
+in the controlling plan or current Direction. Otherwise the owner-configured
+planner role can supply the pair under [Model roles](harness-workspaces.md#model-roles).
+Model selection follows that section and this precedence; no other workflow or
+file defines a ladder. Only after automatic Review Preflight selects isolated
+Stage 1, resolve the choice in order:
 
 1. Inspect the currently controlling approved plan. Use an explicit
    supported `Isolated Stage 1 reviewer` choice when it applies to this review.
@@ -29,12 +27,17 @@ resolve the local-or-external choice in this order:
 2. Only when the plan supplies no choice, use an explicit supported choice in
    the current owner Direction when it applies to this review. Record current
    Direction as its source and do not ask again.
-3. Otherwise ask: `This review needs an isolated reviewer. Do you want a local reviewer (I recommend <pair>, because <short reason>; other options: <options>), or an external reviewer?` Use the installed Pi inventory for options. Do not dispatch locally until the owner selects one supported pair.
+3. With no explicit choice, resolve the planner role under [Model roles](harness-workspaces.md#model-roles)
+   and its launch-approval setting. Recommend escalation only when the task
+   warrants it, with reasons, and obtain approval before escalating. Under
+   `always-ask`, state the local pair and ask for yes, offering external as the
+   alternative; original request words alone do not confirm it.
+4. If no usable role applies, ask: `This review needs an isolated reviewer. Do you want a local reviewer (I recommend <pair>, because <short reason>; other options: <options>), or an external reviewer?` Use the installed Pi inventory for options. Do not dispatch locally until the owner selects one supported pair.
 
 Human entry and context-integrated Stage 1 perform none of these steps and ask
 no reviewer-model question. Producer model or reasoning may be recorded when
 independently useful, but never selects the lifecycle reviewer. Do not infer a
-choice from the producer, defaults, prior reviews, or another model
+choice from the producer, provider defaults, prior reviews, or another model
 relationship.
 
 ### Optional complete-plan choice
@@ -50,8 +53,8 @@ A complete plan may add this owner-readable section to `design.md`:
 
 The section is optional and scoped only to isolated lifecycle Stage 1. Plan
 Review validates that the label is unambiguous and that its model/reasoning
-pair is available under Local reviewer profile below; `external` needs no local pair. Missing means ask
-later if isolation is selected, not choose a default. The field neither
+pair is available under Local reviewer profile below; `external` needs no local pair. Missing means use the planner role under its setting if isolation is
+selected, otherwise ask; it does not select a provider default. The field neither
 predicts whether isolation will occur nor configures a producer.
 
 The choice applies only while that plan and checkpoint control the reviewed
@@ -116,19 +119,29 @@ required. The reviewer gets no web, skills or project instructions and performs
 no Governance setup. Missing external evidence is a reported limitation, not
 permission to widen its tools.
 
-Local isolated review starts once, waits within ten minutes, collects one valid
-final advisory result and stops/archives. Label successful evidence
+Local isolated review uses [bounded launch recovery](harness-workspaces.md#bounded-launch-recovery),
+waits within ten minutes, collects one final
+advisory result and stops/archives. Label successful evidence
 `paseo-session: contained (pi-reviewer)`. Compare repository snapshots again after
-collection; reject mutations, malformed/partial results, timeout or cleanup
-failure and return the frozen external-reviewer handoff. Never resume or follow
-up with the reviewer or send a packet to an existing session.
+collection; reject mutations, unlocated, empty or oversized output, timeout or
+cleanup failure and return the frozen external-reviewer handoff.
+
+For a result with validation problems, the presiding agent reads the text and
+records one decision before Stage 2:
+
+1. **Usable:** admit the result and record its format problems as limitations.
+2. **Unusable:** record the reason and use the frozen external-reviewer handoff
+   returned with the result.
+
+Neither decision permits a retry, follow-up or model substitution. Never resume
+or follow up with the reviewer or send a packet to an existing session.
 
 ## Validate and record runtime truth
 
 For every isolated lifecycle reviewer record separately:
 
 - owner selection source: current explicit Direction or controlling approved
-  plan and checkpoint;
+  plan and checkpoint, or `model-role` with role and tier;
 - selected model and reasoning after validation;
 - requested model and reasoning sent to the harness; and
 - actual model and reasoning independently reported or observed by the harness
@@ -139,11 +152,13 @@ selected and requested values do not establish actual values. Leave actual
 unavailable when no independent source exposes it. Record overrides, frozen-
 condition conflicts, unsupported choices, request mismatches, fallback,
 findings, and limitations without silently substituting another selector.
+Record the returned validation report and, for a flagged result, the usability
+decision and its reason in the review record.
 
 If local dispatch cannot honor the selected pair or any containment check,
 return the frozen external-reviewer handoff with the reason; no partial result
-is admitted. Reviewer selection
-grants no mutation authority.
+is admitted. Format-only problems follow the usability decision above instead.
+Reviewer selection grants no mutation authority.
 
 ## Keep role-specific behavior with its owner
 

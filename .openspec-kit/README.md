@@ -8,6 +8,16 @@ You normally describe what you want to accomplish in ordinary language. The agen
 
 OSGK supports roadmap planning, individual project changes, improvement capture and independent external advice.
 
+## Approved publication and cleanup
+
+Capture, reviewed roadmap work, installation and upgrade can use one disclosed
+approval for local preparation, checks, conditional direct publication and safe
+cleanup. Required-PR or unresolved policy stops without a PR fallback. Local-only
+approval remains local. The agent handles routine Git bookkeeping and reports
+verified publication separately from retained state. Paseo-held, still-needed or
+uncertain work is not deleted. External Capture returns a complete manual
+candidate to a local receiver. See the [canonical integration procedure](standards/operations-and-handoffs.md#integrate-approved-work-directly).
+
 ## What you need
 
 The Kit uses Git and OpenSpec to maintain project records and governed changes.

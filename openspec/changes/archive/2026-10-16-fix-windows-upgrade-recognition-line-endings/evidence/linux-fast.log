@@ -1,0 +1,467 @@
+TAP version 13
+# Subtest: repository checkout policy overrides autocrlf and preserves binary bytes
+ok 1 - repository checkout policy overrides autocrlf and preserves binary bytes
+  ---
+  duration_ms: 56.757887
+  type: 'test'
+  ...
+# Subtest: instruction sections accept CRLF without weakening anchor checks
+ok 2 - instruction sections accept CRLF without weakening anchor checks
+  ---
+  duration_ms: 2.188797
+  type: 'test'
+  ...
+# Subtest: loaded kernel comparison tolerates only CRLF differences
+ok 3 - loaded kernel comparison tolerates only CRLF differences
+  ---
+  duration_ms: 0.485399
+  type: 'test'
+  ...
+# Subtest: runtime and schema agree on portable absolute filesystem identities
+ok 4 - runtime and schema agree on portable absolute filesystem identities
+  ---
+  duration_ms: 4.042195
+  type: 'test'
+  ...
+# Subtest: route resolution accepts the native checkout and refuses unknown entries
+ok 5 - route resolution accepts the native checkout and refuses unknown entries
+  ---
+  duration_ms: 17.648817
+  type: 'test'
+  ...
+# Subtest: only fully correlated pre-serving refusals preserve native history
+ok 6 - only fully correlated pre-serving refusals preserve native history
+  ---
+  duration_ms: 0.843039
+  type: 'test'
+  ...
+# Subtest: unbound parser refusal stays ordinary diagnostic, not proof of native continuity
+ok 7 - unbound parser refusal stays ordinary diagnostic, not proof of native continuity
+  ---
+  duration_ms: 0.531439
+  type: 'test'
+  ...
+# Subtest: native context accepts absolute session paths but still verifies worktree
+ok 8 - native context accepts absolute session paths but still verifies worktree
+  ---
+  duration_ms: 4.299075
+  type: 'test'
+  ...
+# Subtest: both source-loader predicates reject native parent and cross-drive escapes
+ok 9 - both source-loader predicates reject native parent and cross-drive escapes
+  ---
+  duration_ms: 5.966592
+  type: 'test'
+  ...
+# Subtest: both source loaders refuse directory-link escapes and preserve contained reads
+ok 10 - both source loaders refuse directory-link escapes and preserve contained reads
+  ---
+  duration_ms: 6.677791
+  type: 'test'
+  ...
+# fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.
+# Use '--' to separate paths from revisions, like this:
+# 'git <command> [<revision>...] -- [<file>...]'
+# fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.
+# Use '--' to separate paths from revisions, like this:
+# 'git <command> [<revision>...] -- [<file>...]'
+# Subtest: Git fact extraction preserves meaningful trailing spaces in checkout paths
+ok 11 - Git fact extraction preserves meaningful trailing spaces in checkout paths
+  ---
+  duration_ms: 73.015827
+  type: 'test'
+  ...
+# Subtest: known turns pair calls and outputs, count usage once, and exclude owner wait
+ok 12 - known turns pair calls and outputs, count usage once, and exclude owner wait
+  ---
+  duration_ms: 4.210714
+  type: 'test'
+  ...
+# Subtest: missing output, malformed stream, changed prompt, and truncated output are visible
+ok 13 - missing output, malformed stream, changed prompt, and truncated output are visible
+  ---
+  duration_ms: 2.245637
+  type: 'test'
+  ...
+# Subtest: summary admission precedes cost and frozen result classes
+ok 14 - summary admission precedes cost and frozen result classes
+  ---
+  duration_ms: 0.556719
+  type: 'test'
+  ...
+# Subtest: redaction removes declared paths and refuses common secret forms
+ok 15 - redaction removes declared paths and refuses common secret forms
+  ---
+  duration_ms: 1.439238
+  type: 'test'
+  ...
+# Subtest: nested process intervals are not double counted and changed session identity fails
+ok 16 - nested process intervals are not double counted and changed session identity fails
+  ---
+  duration_ms: 0.721919
+  type: 'test'
+  ...
+# Subtest: distribution declares the kit root custom skills and managed launchers
+ok 17 - distribution declares the kit root custom skills and managed launchers
+  ---
+  duration_ms: 8.444029
+  type: 'test'
+  ...
+# Subtest: custom namespace contains every kit skill once and no aliases
+ok 18 - custom namespace contains every kit skill once and no aliases
+  ---
+  duration_ms: 13.187623
+  type: 'test'
+  ...
+# Subtest: Documentation links and generated locators resolve to the canonical owner
+ok 19 - Documentation links and generated locators resolve to the canonical owner
+  ---
+  duration_ms: 94.354839
+  type: 'test'
+  ...
+# Subtest: instruction authoring aid is linked from its canonical documentation owner
+ok 20 - instruction authoring aid is linked from its canonical documentation owner
+  ---
+  duration_ms: 3.438035
+  type: 'test'
+  ...
+# Subtest: qualified outbound review request publishes once and verifies before handoff
+ok 21 - qualified outbound review request publishes once and verifies before handoff
+  ---
+  duration_ms: 117.63401
+  type: 'test'
+  ...
+# Subtest: generic transfer cannot infer authority and unsafe or unverifiable transfer has no handoff
+ok 22 - generic transfer cannot infer authority and unsafe or unverifiable transfer has no handoff
+  ---
+  duration_ms: 650.596768
+  type: 'test'
+  ...
+# Subtest: CLI accepts displayed mode labels and keeps canonical lowercase state
+ok 23 - CLI accepts displayed mode labels and keeps canonical lowercase state
+  ---
+  duration_ms: 2.275518
+  type: 'test'
+  ...
+# Subtest: mode normalization retains strict argument checks
+ok 24 - mode normalization retains strict argument checks
+  ---
+  duration_ms: 0.899439
+  type: 'test'
+  ...
+# Subtest: instruction section nesting preserves hierarchy and literal fenced examples
+ok 25 - instruction section nesting preserves hierarchy and literal fenced examples
+  ---
+  duration_ms: 0.914279
+  type: 'test'
+  ...
+# Subtest: assembled procedure rules and facts remain children of Agent instructions
+ok 26 - assembled procedure rules and facts remain children of Agent instructions
+  ---
+  duration_ms: 0.34656
+  type: 'test'
+  ...
+# Subtest: impossible Markdown heading depth refuses instead of flattening hierarchy
+ok 27 - impossible Markdown heading depth refuses instead of flattening hierarchy
+  ---
+  duration_ms: 0.212039
+  type: 'test'
+  ...
+# Subtest: empty and whitespace target values retain the typed parser refusal
+ok 28 - empty and whitespace target values retain the typed parser refusal
+  ---
+  duration_ms: 0.21796
+  type: 'test'
+  ...
+# Subtest: publication policy distinguishes direct, PR, incompatible and unresolved routes
+ok 29 - publication policy distinguishes direct, PR, incompatible and unresolved routes
+  ---
+  duration_ms: 1.966677
+  type: 'test'
+  ...
+# Subtest: automatic remote deletion never substitutes for recovery and local safety
+ok 30 - automatic remote deletion never substitutes for recovery and local safety
+  ---
+  duration_ms: 1.301479
+  type: 'test'
+  ...
+# Subtest: publication documentation retains cadence and separates workspace provisioning
+ok 31 - publication documentation retains cadence and separates workspace provisioning
+  ---
+  duration_ms: 14.005062
+  type: 'test'
+  ...
+# Subtest: checkpoint guidance preserves reliance and permits only qualified coherent successors
+ok 32 - checkpoint guidance preserves reliance and permits only qualified coherent successors
+  ---
+  duration_ms: 2.186837
+  type: 'test'
+  ...
+# Subtest: lifecycle consumers use generic placement and keep provisioning bounded
+ok 33 - lifecycle consumers use generic placement and keep provisioning bounded
+  ---
+  duration_ms: 3.963395
+  type: 'test'
+  ...
+# Subtest: active improvement packets use the supported classes and metadata field
+ok 34 - active improvement packets use the supported classes and metadata field
+  ---
+  duration_ms: 18.690776
+  type: 'test'
+  ...
+# Subtest: shared improvement owner, consumers, and links resolve
+ok 35 - shared improvement owner, consumers, and links resolve
+  ---
+  duration_ms: 94.654919
+  type: 'test'
+  ...
+# Subtest: known disposition archive remains intact and linked
+ok 36 - known disposition archive remains intact and linked
+  ---
+  duration_ms: 2.481116
+  type: 'test'
+  ...
+# Subtest: exact containment qualifies terminal local residue
+ok 37 - exact containment qualifies terminal local residue
+  ---
+  duration_ms: 1.274238
+  type: 'test'
+  ...
+# Subtest: exact merged PR evidence supports squash or rebase integration
+ok 38 - exact merged PR evidence supports squash or rebase integration
+  ---
+  duration_ms: 0.24356
+  type: 'test'
+  ...
+# Subtest: dirty, occupied, divergent and recovery-bearing state is retained
+ok 39 - dirty, occupied, divergent and recovery-bearing state is retained
+  ---
+  duration_ms: 0.442959
+  type: 'test'
+  ...
+# Subtest: completed change residue waits for Paseo workspace release
+ok 40 - completed change residue waits for Paseo workspace release
+  ---
+  duration_ms: 0.1856
+  type: 'test'
+  ...
+# Subtest: expected-tip races cancel mutation
+ok 41 - expected-tip races cancel mutation
+  ---
+  duration_ms: 1.731078
+  type: 'test'
+  ...
+# Subtest: active roadmaps are self-contained collections
+ok 42 - active roadmaps are self-contained collections
+  ---
+  duration_ms: 8.822829
+  type: 'test'
+  ...
+# Subtest: roadmap-owned review and reference history remains with its collection
+ok 43 - roadmap-owned review and reference history remains with its collection
+  ---
+  duration_ms: 8.902789
+  type: 'test'
+  ...
+# Subtest: migrated roadmap links resolve from their final locations
+ok 44 - migrated roadmap links resolve from their final locations
+  ---
+  duration_ms: 71.123909
+  type: 'test'
+  ...
+# Subtest: manual start preserves the complete packet
+ok 45 - manual start preserves the complete packet
+  ---
+  duration_ms: 2.031037
+  type: 'test'
+  ...
+# Subtest: manual wait preserves the complete packet
+ok 46 - manual wait preserves the complete packet
+  ---
+  duration_ms: 0.381359
+  type: 'test'
+  ...
+# Subtest: manual collect preserves the complete packet
+ok 47 - manual collect preserves the complete packet
+  ---
+  duration_ms: 0.10964
+  type: 'test'
+  ...
+# Subtest: manual end preserves the complete packet
+ok 48 - manual end preserves the complete packet
+  ---
+  duration_ms: 0.13832
+  type: 'test'
+  ...
+# Subtest: manual detach preserves the complete packet
+ok 49 - manual detach preserves the complete packet
+  ---
+  duration_ms: 0.328399
+  type: 'test'
+  ...
+# Subtest: every non-success result carries the original packet
+ok 50 - every non-success result carries the original packet
+  ---
+  duration_ms: 0.313079
+  type: 'test'
+  ...
+# Subtest: manual CLI reads a large UTF-8 packet from a file and returns it intact
+ok 51 - manual CLI reads a large UTF-8 packet from a file and returns it intact
+  ---
+  duration_ms: 60.809043
+  type: 'test'
+  ...
+# Preparing worktree (checking out 'parallel')
+# Subtest: repository post-check rejects each protected mutation and admits only residue
+ok 52 - repository post-check rejects each protected mutation and admits only residue
+  ---
+  duration_ms: 951.030904
+  type: 'test'
+  ...
+# Subtest: Paseo lifecycle sequence sends a large packet by private file and detaches once
+ok 53 - Paseo lifecycle sequence sends a large packet by private file and detaches once
+  ---
+  duration_ms: 7.597551
+  type: 'test'
+  ...
+# Subtest: Paseo launch refuses unsupported environments before invoking the CLI
+ok 54 - Paseo launch refuses unsupported environments before invoking the CLI
+  ---
+  duration_ms: 3.580956
+  type: 'test'
+  ...
+# Subtest: Paseo mismatch, timeout and failed send never retry a start
+ok 55 - Paseo mismatch, timeout and failed send never retry a start
+  ---
+  duration_ms: 8.554789
+  type: 'test'
+  ...
+# Subtest: pi-reviewer profile check enforces configured read-only access
+ok 56 - pi-reviewer profile check enforces configured read-only access
+  ---
+  duration_ms: 4.117114
+  type: 'test'
+  ...
+# Subtest: local review starts fresh, collects one labeled result and ends the session
+ok 57 - local review starts fresh, collects one labeled result and ends the session
+  ---
+  duration_ms: 10.012227
+  type: 'test'
+  ...
+# Subtest: timeout, malformed output and repository mutation return the external handoff without partial results
+ok 58 - timeout, malformed output and repository mutation return the external handoff without partial results
+  ---
+  duration_ms: 53.907451
+  type: 'test'
+  ...
+# Subtest: external choice, bad profiles and publication needs start no session
+ok 59 - external choice, bad profiles and publication needs start no session
+  ---
+  duration_ms: 7.64491
+  type: 'test'
+  ...
+# Subtest: Paseo packets are composed from fields; free text and misplaced meaning start nothing
+ok 60 - Paseo packets are composed from fields; free text and misplaced meaning start nothing
+  ---
+  duration_ms: 0.55588
+  type: 'test'
+  ...
+# Subtest: the Initiate packet is the header, the routing line and the source-session reference only
+ok 61 - the Initiate packet is the header, the routing line and the source-session reference only
+  ---
+  duration_ms: 1.723197
+  type: 'test'
+  ...
+# Subtest: the Paseo CLI takes request fields without a packet file
+ok 62 - the Paseo CLI takes request fields without a packet file
+  ---
+  duration_ms: 59.610924
+  type: 'test'
+  ...
+# Subtest: the shared Stage 1 contract is read whole from the standard
+ok 63 - the shared Stage 1 contract is read whole from the standard
+  ---
+  duration_ms: 0.760399
+  type: 'test'
+  ...
+# Subtest: Paseo exposes only start and refuses other operations without running a command
+ok 64 - Paseo exposes only start and refuses other operations without running a command
+  ---
+  duration_ms: 0.23056
+  type: 'test'
+  ...
+# Subtest: one command derives the target from the worktree
+ok 65 - one command derives the target from the worktree
+  ---
+  duration_ms: 39.593669
+  type: 'test'
+  ...
+# Subtest: a work session carries the owner-approved task verbatim and starts nothing without it
+ok 66 - a work session carries the owner-approved task verbatim and starts nothing without it
+  ---
+  duration_ms: 13.309223
+  type: 'test'
+  ...
+# Subtest: the helper writes the delivery diff, and a bad baseline refuses before Paseo
+ok 67 - the helper writes the delivery diff, and a bad baseline refuses before Paseo
+  ---
+  duration_ms: 48.328138
+  type: 'test'
+  ...
+# Subtest: creation observes complete membership and reuses equal immutable objects without a write route
+ok 68 - creation observes complete membership and reuses equal immutable objects without a write route
+  ---
+  duration_ms: 18.076337
+  type: 'test'
+  ...
+# Subtest: creation paginates all branch and draft PR heads to immutable content
+ok 69 - creation paginates all branch and draft PR heads to immutable content
+  ---
+  duration_ms: 3.541155
+  type: 'test'
+  ...
+# Subtest: exact active/archive/canonical-branch collisions stop creation and preserve attribution
+ok 70 - exact active/archive/canonical-branch collisions stop creation and preserve attribution
+  ---
+  duration_ms: 2.764437
+  type: 'test'
+  ...
+# Subtest: truncation, inaccessible fork heads, malformed coverage and page limits never clear absence
+ok 71 - truncation, inaccessible fork heads, malformed coverage and page limits never clear absence
+  ---
+  duration_ms: 4.157754
+  type: 'test'
+  ...
+# Subtest: a changed branch or PR membership/head invalidates retained creation evidence
+ok 72 - a changed branch or PR membership/head invalidates retained creation evidence
+  ---
+  duration_ms: 1.883798
+  type: 'test'
+  ...
+# Subtest: normal gh authentication is used only for bounded GET calls and safe errors
+ok 73 - normal gh authentication is used only for bounded GET calls and safe errors
+  ---
+  duration_ms: 1.699198
+  type: 'test'
+  ...
+# Subtest: cached equal-head classification still obeys time and retained-evidence bounds
+ok 74 - cached equal-head classification still obeys time and retained-evidence bounds
+  ---
+  duration_ms: 78.00918
+  type: 'test'
+  ...
+# Subtest: root creation front door returns clear/collision/incomplete without credential or Git effects
+ok 75 - root creation front door returns clear/collision/incomplete without credential or Git effects
+  ---
+  duration_ms: 914.361871
+  type: 'test'
+  ...
+1..75
+# tests 75
+# suites 0
+# pass 75
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1887.426107

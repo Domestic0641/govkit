@@ -155,7 +155,7 @@ with exact values:
 - **Branch:** `<actual qualified branch>`
 - **Checkpoint / commit:** `<trusted base and current status>`
 
-## Placement and separate publication
+## Placement and conditional publication
 
 A request may arrive from any context; it does not authorize writes in an active
 change. Apply [Harness' isolated roadmap workspace](../../../.openspec-kit/standards/harness-workspaces.md#isolated-roadmap-workspace)
@@ -169,7 +169,11 @@ return handoff, without provider launch. Otherwise the current session operates
 in the qualified roadmap worktree by command working directory; change-session
 startup-cwd and `PASEO_AGENT_CWD` equality do not apply.
 
-After stable Review, publication is separately authorized under
+The initial protected-meaning approval may cover authoring, checkpoint, review,
+conditional publication and safe cleanup as one disclosed sequence. Inventory
+eligible residue at entry and batch exact historical release/deletion into that
+approval; missing release retains candidates. Local-only approval stays local.
+After stable Review, use sufficient unchanged publication authority under
 [Operations' roadmap-only contract](../../../.openspec-kit/standards/operations-and-handoffs.md#publish-reviewed-roadmap-only-work):
 verified B, reviewed R, fresh T and result P with parents T then R, scoped tree,
 policy and read-back, or reviewed R pending. No change A/C/archive analogue or
@@ -182,6 +186,12 @@ continues here in the same session for material consequences, supplying
 accepted evidence or pending input through its new frame submission. That
 continuation grants no automatic strategy write or objective archive; apply
 this skill’s destination, confirmation, review and publication requirements.
+
+Cleanup assessments use canonical primary repository/common-directory identity
+across inventory, authoring and neutral checkouts. When native ownership is
+needed, qualify the exact creator/owner evidence under [Operations](../../../.openspec-kit/standards/operations-and-handoffs.md#assess-and-clean-integrated-residue);
+missing tooling alone never proves absence. Preserve original caller/primary
+paths and retain unknown or contradictory provider state.
 
 ## Authoring procedure
 
@@ -244,7 +254,8 @@ no strategy or publication authority.
    states. Preserve the exact explanation,
    confirmation source, and authorized sequence in the existing roadmap review
    record and frozen scope packet. Reuse prior approval only when it covers the
-   exact explanation and sequence; confirmation grants no implementation authority.
+   exact explanation and sequence; include conditional stable-review publication
+   and cleanup when requested, without granting implementation authority.
 6. Apply only authorized mutations. Immediately before the existing owner
    confirmation, invoke the [same-context rewrite](../osgk-same-context-rewrite/SKILL.md)
    over the protected-meaning explanation. Before sending a new or materially

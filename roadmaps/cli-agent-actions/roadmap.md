@@ -230,7 +230,7 @@ shared preparation does not make its result a portable permission certificate.
 No speculative state store, generic cache, model router or orchestration
 framework is part of this strategy.
 
-The separate [OpenSpec and governed-workflows roadmap](../openspec-and-governed-workflows/roadmap.md)
+The separate [OpenSpec and governed-workflows roadmap](../archive/2026-10-16-openspec-and-governed-workflows/roadmap.md)
 owns runtime selection/upgrading, specification migration, task-authoring
 improvements and sustained Apply behavior. Coordinate actual overlapping
 sources and consume accepted results without duplicating or resequencing that

@@ -668,8 +668,12 @@ Every isolated lifecycle Stage 1 SHALL use the canonical `stage-1-reviewer` sema
 - **THEN** the record keeps selected/requested/actual distinct and applies mismatch refusal or truthful unavailable reporting
 
 #### Scenario: Child output deadline cancellation or cleanup fails
-- **WHEN** setup or review times out, output is malformed, identity mismatches or the session cannot be ended
+- **WHEN** setup or review times out, the result is unlocated, empty or oversized, identity mismatches or the session cannot be ended
 - **THEN** no partial review is admitted, cleanup is reported and the external-reviewer route applies
+
+#### Scenario: A collected result has only format problems
+- **WHEN** reviewer text is collected but lacks markers or a limitations section
+- **THEN** it is returned with its validation problems and the presiding agent records a usable or unusable decision; only an unusable decision applies the external-reviewer route
 
 #### Scenario: Overall deadline expires
 - **WHEN** the reviewer does not finish before the provisional ten-minute ceiling
@@ -1999,18 +2003,14 @@ capability is supplied.
 - **THEN** it reports the limitation for presiding review handling and invents neither research results nor a future research worker
 
 ### Requirement: Only the owner selects reviewer configuration by precedence
-Only the owner SHALL select the isolated reviewer route (local or external) and, for a local reviewer, its model and reasoning. After automatic Review
-Preflight selects isolation, selection precedence SHALL remain controlling
-owner-approved plan, then applicable explicit current owner Direction when the
-plan supplies none, then one exact owner question. An agent recommendation,
-producer lookup, default or mapping SHALL NOT select a reviewer.
+Only the owner SHALL select the reviewer route and a local reviewer's pair, directly or through model roles and `launch-approval`. After Preflight selects isolation, precedence SHALL be the controlling plan, then current owner Direction, then the planner role under the `launch-approval` setting, which under `always-ask` still asks, then one exact owner question. No agent recommendation, producer lookup or provider default SHALL select a reviewer.
 
 #### Scenario: A controlling plan selects one pair
 - **WHEN** automatic isolation is eligible and the controlling plan records a still-supported `local` choice with a pair, or an `external` choice
 - **THEN** review uses that choice without reconfirmation and records its plan/checkpoint provenance
 
 #### Scenario: No applicable pair exists
-- **WHEN** neither controlling plan nor applicable Direction supplies the local-or-external choice and, for local, an exact pair
+- **WHEN** neither controlling plan, applicable Direction nor a setting that permits launch without a question supplies the route and, for local, an exact pair
 - **THEN** review asks the owner and dispatches nothing until the decision exists
 
 #### Scenario: A previous plan or producer suggests a pair
@@ -2074,13 +2074,19 @@ Automatic isolation SHALL use exactly one sanctioned validated mechanism, the co
 - **THEN** it creates exactly one fresh contained read-only reviewer and returns one labeled advisory before the session ends
 
 ### Requirement: Isolation failures admit no partial result and selection grants no authority
-Failure of required permission, packet, runtime truth, output, session end or
-cleanup SHALL admit no partial result and route to the external reviewer.
+Failure of required permission, packet, runtime truth, output collection, session
+end or cleanup SHALL admit no partial result and route to the external reviewer.
+A collected result with only format problems is not an output failure; it
+follows the presiding usability decision.
 Selection SHALL grant no mutation authority.
 
 #### Scenario: Child output deadline cancellation or cleanup fails
-- **WHEN** setup or review times out, output is malformed, identity mismatches or the session cannot be ended
+- **WHEN** setup or review times out, the result is unlocated, empty or oversized, identity mismatches or the session cannot be ended
 - **THEN** no partial review is admitted, cleanup is reported and the external-reviewer route applies
+
+#### Scenario: A collected result has only format problems
+- **WHEN** reviewer text is collected but lacks markers or a limitations section
+- **THEN** it is returned with its validation problems and the presiding agent records a usable or unusable decision; only an unusable decision applies the external-reviewer route
 
 #### Scenario: Overall deadline expires
 - **WHEN** the reviewer does not finish before the provisional ten-minute ceiling
@@ -2133,11 +2139,11 @@ the authority chain; a reviewer result is advisory input to the presiding agent.
 - **THEN** that limitation alone does not weaken isolation or block an otherwise verified local reviewer dispatch
 
 ### Requirement: Isolated Stage 1 asks local or external and the workflow chooses the local mechanism
-Review Preflight SHALL decide whether Stage 1 is isolated under the existing coverage and rigor rules, without asking the owner. When it selects isolation and no controlling plan entry or applicable Direction answers, review SHALL ask one question offering a local or an external reviewer, with no default between them. A local choice SHALL use the contained `pi-reviewer` session; an external choice SHALL use the External Advisory handoff. The owner SHALL NOT choose the local mechanism.
+Review Preflight SHALL decide isolation under the existing coverage and rigor rules without asking the owner. When it selects isolation and no plan, Direction or question-free setting answers, review SHALL ask one question offering a local or an external reviewer, stating local as the default only when the planner role supplies a pair. Local SHALL use the contained `pi-reviewer` session; external SHALL use the External Advisory handoff. The owner SHALL NOT choose the local mechanism.
 
 #### Scenario: The question recommends a local pair
 - **WHEN** review asks the local-or-external question
-- **THEN** it recommends one local model and reasoning pair with a short reason based on the review's cognitive demand and lists other available pairs
+- **THEN** it states the planner role's default-tier pair when one is usable, otherwise recommends one pair with a short reason based on the review's cognitive demand, and lists other available pairs
 
 #### Scenario: Owner chooses a local reviewer
 - **WHEN** Preflight selects isolated Stage 1, no plan or Direction answer applies, and the owner chooses a local reviewer with a model and reasoning pair
@@ -2179,11 +2185,11 @@ The local isolated reviewer SHALL use the per-host `pi-reviewer` profile with th
 - **THEN** it has no write, edit or shell tool and the repository is unchanged
 
 ### Requirement: The local reviewer runs one bounded session
-The single supported session-handoff helper SHALL start exactly one new `pi-reviewer` session in the change workspace, deliver only the frozen packet, wait within the ten-minute ceiling, collect one labeled advisory result for the presiding agent, and end the session. It SHALL never send the packet to, resume or import an existing session.
+The single supported session-handoff helper SHALL start exactly one new `pi-reviewer` session in the change workspace, deliver only the frozen packet, wait within the ten-minute ceiling, collect one labeled advisory result for the presiding agent, and end the session. It SHALL never send the packet to, resume or import a session it did not start for this review.
 
 #### Scenario: Local reviewer always starts fresh
 - **WHEN** the local reviewer route dispatches
-- **THEN** it creates a new session and never reuses an existing one
+- **THEN** it creates a new session and never reuses one it did not start for this review
 
 ### Requirement: Every isolated reviewer follows the Stage 1 contract
 Every isolated Stage 1 packet, local or external, SHALL begin with the complete shared Stage 1 contract from `review-and-response.md` (*Stage 1 — inspect and challenge*, including the documentation questions for its target). For the local route the helper SHALL insert it, so the presiding agent cannot omit or replace it.
@@ -2193,7 +2199,7 @@ Every isolated Stage 1 packet, local or external, SHALL begin with the complete 
 - **THEN** no session starts and the external-reviewer handoff applies
 
 ### Requirement: The isolated review packet is the contract and the review identity
-The helper SHALL compose the isolated Stage 1 packet as the full contract, then a review identity block built from structured fields (review kind, change, branch, checkpoint and, for Change Review, baseline), then any owner feedback to assess, verbatim. It SHALL add no presiding-agent instructions, focus lists, claim maps, summaries or return formats. A result without a limitations section is malformed.
+The helper SHALL compose the isolated Stage 1 packet as the full contract, then a review identity block built from structured fields (review kind, change, branch, checkpoint and, for Change Review, baseline), then any owner feedback to assess, verbatim. The identity block SHALL state the validated result shape. The packet SHALL add no other instructions or return formats.
 
 #### Scenario: Read-only reviewer receives the delivery diff
 - **WHEN** an isolated review with a baseline is started
@@ -2207,9 +2213,13 @@ The helper SHALL compose the isolated Stage 1 packet as the full contract, then 
 - **WHEN** a review request carries free text other than owner feedback to assess
 - **THEN** the helper refuses before any Paseo command and starts nothing
 
+#### Scenario: Reviewer is told the validated shape
+- **WHEN** the helper composes a local or external isolated packet
+- **THEN** the identity block names the result markers and the expected Limitations section, so every shape rule the helper validates appears in the packet
+
 #### Scenario: Reviewer omits limitations
 - **WHEN** the collected result has findings but no limitations section
-- **THEN** the result is malformed, no partial result is admitted, and the external-reviewer handoff applies
+- **THEN** the result is returned with a validation report naming the missing section, and the presiding agent's usability decision governs whether it is admitted or the external-reviewer handoff applies
 
 ### Requirement: A repository post-check guards the local reviewer
 After collection the presiding agent SHALL verify that the reviewed worktree's HEAD, its own branch ref, index, working tree including untracked and ignored files, its own worktree entry and shared Git configuration are unchanged from the frozen baseline, apart from paths on a fixed versioned harness-residue allowlist. Any compared change SHALL make the result inadmissible.
@@ -2223,7 +2233,7 @@ After collection the presiding agent SHALL verify that the reviewed worktree's H
 - **THEN** the result is not admitted, the change is reported to the owner, and the external-reviewer route applies
 
 ### Requirement: An unavailable local reviewer routes to the external reviewer
-When the active harness is not Pi on a Linux local Paseo host, the Paseo host is remote, the Paseo CLI is missing or incompatible, the `pi-reviewer` profile fails verification, the chosen pair is unavailable, or start, wait or collection fails, review SHALL admit no partial result, SHALL NOT substitute a model or an uncontained session, and SHALL prepare the External Advisory handoff.
+When the local reviewer is unavailable, fails a profile, pair, start (after any allowed correction), wait or collection step, returns no or oversized text, or fails the post-check or cleanup, review SHALL admit no partial result, SHALL NOT substitute a model or an uncontained session, and SHALL prepare the External Advisory handoff. A result with only format defects SHALL go to the usability decision instead.
 
 #### Scenario: External fallback needs publication
 - **WHEN** the local reviewer is unavailable and the review checkpoint is not already remotely reachable
@@ -2234,19 +2244,78 @@ When the active harness is not Pi on a Linux local Paseo host, the Paseo host is
 - **THEN** the local reviewer is unavailable and the external-reviewer route applies
 
 #### Scenario: Local reviewer is unavailable
-- **WHEN** any local reviewer precondition or step fails
+- **WHEN** any local reviewer precondition or safety step fails
 - **THEN** no partial result is admitted and the external-reviewer handoff is returned with the exact reason
 
+#### Scenario: Format defect with a clean post-check
+- **WHEN** the collected text has only format problems and the post-check and cleanup succeed
+- **THEN** the helper returns the text and validation report, and the presiding agent's usability decision governs fallback
+
 ### Requirement: A returned review result names its intake
-A completed local review result SHALL carry a fixed helper-written intake line stating that it is advisory Stage 1 input for the named review, change and checkpoint, and that the presiding agent enters that review's Stage 2 and assesses and records each finding before any edit. Unsuccessful results SHALL NOT carry it. After collection the presiding agent SHALL record the result and enter Stage 2 before any correction.
+A returned local review result SHALL carry a fixed helper-written intake line naming it advisory Stage 1 input for the review, change and checkpoint, and directing Stage 2 assessment of each finding before any edit. For a flagged result the line SHALL first direct the usability decision. Refused results SHALL NOT carry it.
 
 #### Scenario: Result returns with a finding
 - **WHEN** the local reviewer returns a completed result with findings
 - **THEN** the presiding agent assesses and records each finding in Stage 2 before editing anything
 
+#### Scenario: Flagged result names the usability step
+- **WHEN** the returned result's validation report lists a problem
+- **THEN** its intake line directs the presiding agent to record the usable or unusable decision before Stage 2
+
 ### Requirement: Review and launch start from one derived command
-The documented entry for a local review or a lifecycle launch SHALL be one helper command run from the change's worktree. The helper SHALL derive the repository, branch, change and checkpoint (HEAD) itself; the caller supplies only the review kind or entry, the model and reasoning, the approval for a launch, the baseline for Change Review, and owner feedback. The review identity SHALL also name the change files as `openspec/changes/<change>/` at the checkpoint.
+A local review or lifecycle launch SHALL start with one helper command from the change's worktree. The helper SHALL derive repository, branch, change and checkpoint (HEAD); the caller supplies only the review kind or entry, an owner-named pair or confirming owner words, an approved escalation, the approval for a launch, the baseline for Change Review, and owner feedback. The review identity SHALL also name the change files as `openspec/changes/<change>/` at the checkpoint.
 
 #### Scenario: Presiding agent dispatches a review
 - **WHEN** Plan Review or Change Review dispatches the local reviewer
 - **THEN** it runs the documented command without reading the helper source or writing a request file
+
+### Requirement: A collected local review result is validated, not rejected for its format
+When reviewer text follows the located packet, the helper SHALL return it with a validation report of markers found, a section-shaped limitations heading or label found (singular, numbered or bold variants such as `Limitation 1:`), size and limit, and specific problems. Without markers the text SHALL be the output after the packet. Format problems SHALL be warnings. An unlocated packet, no text or oversized text SHALL refuse with distinct reasons.
+
+#### Scenario: A numbered limitations heading passes
+- **WHEN** the marked result contains findings and headings such as `**Limitation 1: …**`
+- **THEN** the validation report finds the limitations section and lists no problem
+
+#### Scenario: A result lacks a limitations section
+- **WHEN** the marked result has findings but no limitations section
+- **THEN** the helper returns the text with a validation report naming the missing limitations section, and carries the frozen external-reviewer handoff for use if the presiding agent records the result as unusable
+
+#### Scenario: A result lacks markers
+- **WHEN** the reviewer produced text after the packet but no complete marked block
+- **THEN** the helper returns that text with a validation report naming the missing markers
+
+#### Scenario: No reviewer text or oversized text
+- **WHEN** the packet cannot be located in the log, no reviewer text follows it, or the text exceeds the size limit
+- **THEN** no result is returned, the reason names the exact condition, and the external-reviewer handoff applies
+
+### Requirement: The presiding agent decides whether a flagged result is usable
+For a returned result whose validation lists a problem, the presiding agent SHALL read the text and record one decision before Stage 2 relies on it: *usable*, admitting it with the problems recorded as limitations, or *unusable*, with the reason, followed by the external-reviewer fallback. The decision SHALL NOT trigger a retry, follow-up or model substitution.
+
+#### Scenario: Flagged result is substantive
+- **WHEN** a flagged result contains a substantive review of the named checkpoint
+- **THEN** the presiding agent records it as usable, records the validation problems as limitations, and enters Stage 2 with it
+
+#### Scenario: Flagged result is not a review
+- **WHEN** a flagged result is empty of findings and limitations, off-target or otherwise not a Stage 1 review
+- **THEN** the presiding agent records it as unusable with the reason and returns the external-reviewer handoff the flagged result already carries, and no other local session starts
+
+### Requirement: The planner role makes local the stated default
+When no controlling plan entry or applicable Direction answers and the planner role, which covers `stage-1-review`, has a usable default tier, review SHALL state a local review with that pair, role, tier and reason. Under `always-ask` it SHALL offer external as the alternative and wait for a yes; under `ask-on-escalation` it SHALL dispatch; under `always-external` it SHALL use the External Advisory handoff.
+
+#### Scenario: Always-ask reviewer launch
+- **WHEN** Preflight selects isolated Stage 1, no plan or Direction answer applies, the planner role is usable and the setting is `always-ask`
+- **THEN** review states the local pair, offers external, and dispatches only after the owner's yes
+
+### Requirement: Reviewer escalation needs owner approval
+A planner tier above default for isolated review SHALL need owner approval under every setting. The agent MAY recommend it from its situational judgment of the review.
+
+#### Scenario: Agent recommends reviewer escalation
+- **WHEN** the agent judges that a review warrants a planner tier above default
+- **THEN** it names the reason and the tier's options and dispatches the escalated pair only after owner approval
+
+### Requirement: Review launches share the lifecycle launch safeguards
+Pre-launch validation, the 200-character helper-built title, bounded correction after a confirmed rejection, reconciliation before retry and the observed-pair check SHALL apply to the review start as they do to lifecycle launches.
+
+#### Scenario: Uncertain review start is reconciled
+- **WHEN** the review start times out and reconciliation finds the one session carrying this attempt's marker
+- **THEN** the helper adopts that session, starts no second reviewer, and continues within the same ten-minute ceiling

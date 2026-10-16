@@ -4,14 +4,15 @@ import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { sessionHandoff, handoffResult } from '../lib/session-handoff/index.mjs';
 
-const USAGE = 'Usage: session-handoff.mjs start --kind plan|change --model <m> --thinking <t> [--baseline <sha>] [--feedback-file <f>] [--choice local|external]'
-  + ' | start --entry <osgk-skill> --model <m> --thinking <t> --approval-source <s> --owner-words <w> --handoff <h> [--feedback-file <f>]'
+const USAGE = 'Usage: session-handoff.mjs profile (--entry <e> | --kind plan|change)'
+  + ' | start --kind plan|change [--model <m> --thinking <t>] [--baseline <sha>] [--feedback-file <f>] [--choice local|external]'
+  + ' | start --entry <osgk-skill> [--model <m> --thinking <t>] --approval-source <s> --owner-words <w> --handoff <h> [--feedback-file <f>]'
   + ' | start --work --task-file <f> --model <m> --thinking <t> --approval-source <s> --owner-words <w> --handoff <h>'
-  + ' | <operation> --implementation manual --packet-file <f>';
+  + ' | <operation> --implementation manual --packet-file <f>; start also accepts --tier <tier> --escalation-approval <words>';
 const FLAGS = { '--implementation': 'implementation', '--packet-file': 'packetFile', '--request-file': 'requestFile',
   '--kind': 'reviewKind', '--entry': 'entry', '--model': 'model', '--thinking': 'thinking', '--provider': 'provider',
   '--baseline': 'baseline', '--feedback-file': 'feedbackFile', '--choice': 'choice', '--approval-source': 'approvalSource',
-  '--owner-words': 'ownerWords', '--handoff': 'handoff', '--task-file': 'taskFile' };
+  '--owner-words': 'ownerWords', '--handoff': 'handoff', '--task-file': 'taskFile', '--tier': 'tier', '--escalation-approval': 'escalationApproval' };
 
 /** Repository, branch, change and checkpoint come from the current worktree, never from the caller. */
 export function deriveTarget(cwd = process.cwd()) {
@@ -35,13 +36,16 @@ export async function main(args = process.argv.slice(2), cwd = process.cwd()) {
       if (Object.hasOwn(flags, key)) throw new Error(`duplicate-option: ${rest[i]}`);
       flags[key] = rest[i + 1];
     }
+    if (operation === 'profile') {
+      return await sessionHandoff('profile', { ...deriveTarget(cwd), entry: flags.entry, reviewKind: flags.reviewKind });
+    }
     implementation = flags.implementation ?? (flags.reviewKind ? 'paseo-review' : flags.entry || work ? 'paseo' : 'manual');
     // Paseo packets are composed from fields; only manual takes a free packet.
     if (implementation === 'manual' && !flags.packetFile) throw new Error('packet-file-required');
     if (flags.packetFile) packet = await readFile(flags.packetFile, 'utf8');
     const request = flags.requestFile ? JSON.parse(await readFile(flags.requestFile, 'utf8')) : {};
     const derived = implementation === 'manual' ? {} : deriveTarget(cwd);
-    const fields = Object.fromEntries(['reviewKind', 'entry', 'model', 'thinking', 'provider', 'baseline', 'choice']
+    const fields = Object.fromEntries(['reviewKind', 'entry', 'model', 'thinking', 'provider', 'baseline', 'choice', 'tier', 'escalationApproval']
       .filter(key => flags[key]).map(key => [key, flags[key]]));
     if (work) { fields.work = true; fields.task = flags.taskFile ? await readFile(flags.taskFile, 'utf8') : ''; }
     if (flags.feedbackFile) fields.feedback = await readFile(flags.feedbackFile, 'utf8');
