@@ -81,13 +81,12 @@ a reconciled remainder.
 - **THEN** it remains an active deferred packet and creates no roadmap item or change
 
 ### Requirement: Capture inspects related packets and recommends enhancement and roadmap fit
-Before creating a project-owned packet, Improvement Capture SHALL compare the
-observation's meaning with every active packet's title and summary and with
-active roadmap items and changes, reading likely related packets in full. On
-overlap it SHALL propose a fully reconciling enhancement instead of a new
-packet; unclear overlap SHALL stop for the owner. Capture SHALL record the
-compared candidates and its reasons, using agent judgment rather than a
-similarity classifier, and SHALL assess roadmap fit.
+Before creating a packet, Improvement Capture SHALL compare the observation's
+meaning with every active packet's title and summary and with active roadmap
+items and changes. On overlap it SHALL propose a fully reconciling
+enhancement, never a new packet; unclear overlap SHALL stop for the owner.
+Capture SHALL record the compared candidates and its reasons, using agent
+judgment rather than a classifier, and SHALL assess roadmap fit.
 
 #### Scenario: Related observation enhances an existing proposal
 - **WHEN** a new observation duplicates or overlaps an active improvement proposal
