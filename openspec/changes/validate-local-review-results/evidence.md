@@ -79,3 +79,56 @@ Rewrite reconciliation: for Plan/Change Review agents, tried a separate repeated
 - Verified profile anchor and its consumers directly; structural checks additionally validate links. The previous format search and direct accepted/delta inspection account for the accepted-spec text awaiting archive synchronization.
 - All frozen claims are supported within deterministic tested conditions. The review does not establish arbitrary model-output quality, live model containment, untested native platforms, Human Acceptance or deployment.
 - Rewrite reconciliation: targets were the preflight, Stage 2 assessment, checkpoint explanation and owner-facing result. Readers are the owner and receiving Completion agent. Reorganized the durable assessment as scope → advisory → disposition → checkpoint, retaining exact hashes, model identities, result fields and limitations. Simplified the owner result to review outcome, proof and the next approval. The verbatim advisory is retained as quoted source, not rewritten. No unresolved meaning or added authority.
+
+## Supplemental live check preparation (4.1)
+
+- Owner requested a live malformed-output check and approved the bounded
+  GPT-6.1 Sol / low addition. Decision 6 and Plan Review Round 5 freeze its
+  claim, outcome criteria, scope and no-retry stop before observation.
+- Fixed input: `evidence/live-malformed/review.txt`. Actual delivered validator
+  output and intake/result boundary: `evidence/live-malformed/helper-result.json`.
+  Both `missing-markers` and `missing-limitations` are reported; review text is
+  preserved. The JSON is prepared from the delivered functions with a seeded
+  fallback, not fabricated live dispatch/post-check facts. It does not claim
+  that a live reviewer generated malformed text or that `startReview` ran.
+- The receiving agent will read that result in a fresh approved work session,
+  with read-only task scope. Exact task-text approval is still pending; no
+  model dispatch, observed response or behavioral success is claimed.
+- Preparation rewrite: for the owner and receiving reviewer, distinguish seeded
+  helper input from live receiving behavior and put limits before the launch.
+  Keep exact identifiers and result codes unchanged. No unresolved production
+  requirement or implementation change is introduced.
+
+## Supplemental live check result (4.1)
+
+**Supported within tested conditions.** One fresh GPT-6.1 Sol / low receiving
+agent read the flagged advisory and recorded it as usable. Its response names
+both `missing-markers` and `missing-limitations` as explicit limitations and
+states that they alone do not require rejection or another reviewer. It also
+noticed the earlier implementation checkpoint and correctly withheld current
+delivery approval and acceptance.
+
+- Exact owner-approved task: [task.txt](evidence/live-malformed/task.txt).
+- Preserved source: [review.txt](evidence/live-malformed/review.txt); delivered
+  validator/intake result: [helper-result.json](evidence/live-malformed/helper-result.json).
+- Actual response: [response.md](evidence/live-malformed/response.md); read/tool
+  summary: [tool-summary.txt](evidence/live-malformed/tool-summary.txt).
+- Requested/observed identity and Git/cleanup facts:
+  [runtime.json](evidence/live-malformed/runtime.json). Session
+  `4af81aaf-20b9-4867-9c8b-a5b43d37af4f` was observed idle with provider `pi`,
+  model `openai-codex/gpt-6.1-sol`, thinking `low`, exact canonical cwd and no
+  parent. Stop/archive completed. No retry, follow-up or substitution occurred.
+- Git HEAD and status were unchanged during the observation; the existing
+  preparation dirt remained. This is not OS sandbox or arbitrary external-write
+  proof. The receiving agent's Governance establishment was native session
+  metadata, not a repository edit or lifecycle transition.
+- The preserved response is the actual returned text, excluding the transport's
+  separate thought display; it is not a reconstructed or coached answer.
+- Limits: one explicitly seeded-input observation, not general model adherence,
+  uncoached operation, live malformed reviewer generation or a full `startReview`
+  collection. The actual validator/intake boundary plus earlier deterministic
+  adapter proof establishes the input; this live run establishes only the
+  receiving decision. No test of the unusable branch was added or inferred.
+- Rewrite reconciliation: for the owner and reviewing agent, lead with the
+  observed action, then source links and limits. Retain the response verbatim;
+  do not transform usability into acceptance or broad reliability.
