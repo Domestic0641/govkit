@@ -55,3 +55,27 @@ Reran at checkout `374d54e7` (delivery `ef473756` plus review-record commit), us
 - `node --test tests/agent-action-runtime.test.mjs`: 106 pass, 0 fail or skip. Confirms Automated Evidence 1.
 - `./osgk-test`: 88 pass, 0 fail or skip. `openspec validate --strict`: valid. `git diff --check 9be466b4 HEAD`: clean. Generator `--check`: passed. Apply status: 9/9 tasks complete. Confirms Automated Evidence 2.
 - Limitations are unchanged: this is synthetic local proof only, with no live-model or Windows-host claim. Stage 1 was context-integrated by owner waiver.
+
+## Execution resumed for CR-2 (Decision 5)
+
+- Task 4.1: added `worktree.identity` to the `facts` list of `establish-frame.yaml` and `continue-frame.yaml`, after `git.branch-target`, and revised the submission step of `establish-frame.md` (step 2) and `continue-or-modify-frame.md` (step 3) to name the Canonical worktree (`worktree.identity`) path. No new fact, presenter, input or placeholder was added.
+- Task 4.2: added the missing comma in `.openspec-kit/templates/agents-block.md`. The root `AGENTS.md` block was not hand-edited.
+- Task 4.3: ran `node .openspec-kit/bin/generate-agent-action-catalog.mjs` once. It regenerated `AGENTS.md`, `.openspec-kit/docs/generated/governance-actions.html` and the generated action-family review pages; none was hand-edited.
+- Same-context rewrite: compared the revised template sentence and both revised procedure sentences with alternatives. Both submission sentences keep their original verbs: each already names the command, the exact root, the worktree exception and the canonical-arguments reference in one sentence, and Decision 5 fixes the location clause used here, so no alternative was clearer. The comma-only template sentence was retained because task 4.2 authorizes only that punctuation fix. This record was tightened for directness without changing any command, count, result or limitation.
+
+### Automated Evidence 1-2 (rerun) and Decision 5 render proof
+
+- `node --test tests/agent-action-runtime.test.mjs` passed: 106 tests, zero failures or skips. The extended existing fact-presentation assertion proves the served `governance.establish-frame` and `governance.continue-frame` text includes the "Canonical worktree" fact with the fixture checkout path and that each submission step names it; the frame-selector test asserts both actions declare `worktree.identity` and that each procedure body names the canonical worktree. This reruns Automated Evidence 1 with the CR-2 additions.
+- Two in-scope corrections were needed. The existing visible-fact edit test now replaces the three-line facts list, because its two-line pattern left invalid YAML once the fact was added. The new served-text assertion sits on the existing fact-presentation test, because a successful `establish` serves `governance.after-validation` rather than the frame instructions.
+- `openspec validate fix-governance-command-worktree-checkout-mismatch --strict` valid; `git diff --check` clean; `node .openspec-kit/bin/generate-agent-action-catalog.mjs --check` passed; `./osgk-test` passed (88 tests, zero failures or skips). This reruns Automated Evidence 2. Automated Evidence 3 remains the task 4.5 live check.
+
+### Automated Evidence 3: Live checkout-mismatch refusal and canonical worktree fact (task 4.5)
+
+Ran after the first `execute:` checkpoint `f1a5b0eb`. This record was then folded into that same delivery by amendment; the final `execute:` checkpoint is the commit that carries this record, and `f1a5b0eb` is the tree the check actually exercised.
+
+- Created a temporary detached linked worktree outside the repository: `git worktree add --detach /tmp/osgk-live-check-AUwLb6 f1a5b0eb`.
+- Ran that worktree's own command from this change's Pi session. It refused with `osgk-confirmation-transport-unqualified` and the fix "Checkout mismatch: this session is bound to /home/ubuntu/.paseo/worktrees/2zzjpg1o/fix-governance-command-worktree-checkout-mismatch, but this command ran in /tmp/osgk-live-check-AUwLb6. Re-run governance commands from /home/ubuntu/.paseo/worktrees/2zzjpg1o/fix-governance-command-worktree-checkout-mismatch; keep worktree work in the worktree by command working directory.", with `"effects":[]`. Both paths are named, so the 2026-10-16 misdiagnosis no longer follows from this output.
+- No attempt was written: `git worktree remove` of the temporary worktree succeeded without `--force`, which Git permits only for an unmodified worktree.
+- Removed the worktree and confirmed with `git worktree list`: no temporary worktree remains, and at that moment this change's worktree sat at `f1a5b0eb` on `change/fix-governance-command-worktree-checkout-mismatch`.
+- Observed the served governance instructions from this session's checkout. Step 2 reads "Use `./osgk governance.confirm-frame establish` from the root at the Canonical worktree (`worktree.identity`) path, even when other work happens in a worktree ...", and the Facts section shows "Canonical worktree (`worktree.identity`)" with Path `/home/ubuntu/.paseo/worktrees/2zzjpg1o/fix-governance-command-worktree-checkout-mismatch`. This is the instruction text the Pi extension injects. The same response reports the intended source-identity re-establishment (`d9d00dae` to `48106f1f`); the frame was re-established under the same owner authority, and no other effect was made.
+- Limitation: local Pi and CLI observation only; no remote-host, Windows or Human Acceptance claim is made.

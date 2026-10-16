@@ -9,7 +9,7 @@
 
 ## What this action requests
 
-- **Facts shown to the agent:** `git.branch`, `git.branch-target`
+- **Facts shown to the agent:** `git.branch`, `git.branch-target`, `worktree.identity`
 - **Command observations:** separate; see [command observations](command.review.md#command-observations--before-action-selection).
 
 
@@ -48,7 +48,7 @@ Complete this procedure before responding or starting dependent work. While the 
    - If the intended work mode, GOVERNED target or authorized entry/workflow is unclear or only implied, ask a direct question identifying the missing decision and return control without beginning dependent work.
 
 2. **Submit the complete, authorized state.**
-   Use `./osgk governance.confirm-frame establish` with the [canonical submission arguments](../../../../AGENTS.md#submission). Supply the mode and, for GOVERNED, the target, compatible authorized entry and faithful provenance.
+   Use `./osgk governance.confirm-frame establish` from the root at the Canonical worktree (`worktree.identity`) path, even when other work happens in a worktree, with the [canonical submission arguments](../../../../AGENTS.md#submission). Supply the mode and, for GOVERNED, the target, compatible authorized entry and faithful provenance.
    Follow the returned instructions.
 
 ### Facts
@@ -72,6 +72,18 @@ No branch target
 Source: named openspec/changes/<name>/.openspec.yaml path checks for the current change branch · freshness: `every-confirmation`
 
 Use: Evidence only; it does not select the target.
+
+#### Canonical worktree (`worktree.identity`)
+
+Path:
+
+```
+/SAMPLE/worktree
+```
+
+Source: realpath(repository root) · freshness: `session-binding`
+
+Use: Identifies the canonical worktree only.
 
 ## Editable sources
 

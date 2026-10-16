@@ -491,7 +491,7 @@ test('owner visible-fact edit preserves continuation route without command edits
  const original=await readFile(path,'utf8'),commandPath=join(fixture,'.openspec-kit/config/agent-actions/governance/command.mjs'),commandSource=await readFile(commandPath,'utf8');
  const before=harness();await before.call('establish',semantic('governed'));const baseline=await before.call();
  try {
-  await writeFile(path,original.replaceAll('\r\n','\n').replace('facts:\n  - "git.branch"\n  - "git.branch-target"','facts: []'));
+  await writeFile(path,original.replaceAll('\r\n','\n').replace('facts:\n  - "git.branch"\n  - "git.branch-target"\n  - "worktree.identity"','facts: []'));
   const edited=harness();assert.ifError((await edited.call('establish',semantic('governed'),{sourceDrift:true})).error);
   const changed=await edited.call('',undefined,{sourceDrift:true});assert.ifError(changed.error);
   assert.equal(changed.record.route.id,baseline.record.route.id);assert.equal(changed.record.action,baseline.record.action);
@@ -1045,7 +1045,7 @@ test('single frame selectors share canonical rules and native qualification stay
  const kernel=nestInstructionHeadings(instructionSection(rules,'frame-decision-rules',true));
  for(const id of ['governance.establish-frame','governance.continue-frame']) {
   const action=loaded.action.actions[id],body=await renderAction(fixture,action);
-  assert.deepEqual(action.facts,['git.branch','git.branch-target']);assert.equal(body.split(kernel).length-1,0);assert.ok(body.includes('AGENTS.md#frame-decision-rules'));
+  assert.deepEqual(action.facts,['git.branch','git.branch-target','worktree.identity']);assert.equal(body.split(kernel).length-1,0);assert.ok(body.includes('AGENTS.md#frame-decision-rules'));assert.ok(body.includes('Canonical worktree (`worktree.identity`) path'),id+' submission step names the canonical worktree');
   assert.deepEqual(action.rules.filter(r=>r.delivery==='reference').map(r=>r.anchor),id==='governance.establish-frame'?['frame-decision-rules']:['frame-decision-rules','working-mode-guidance']);
   if(id.startsWith('governance.continue-')) {
    assert.equal(action.procedure,'.openspec-kit/config/agent-actions/governance/procedures/continue-or-modify-frame.md');
@@ -1826,6 +1826,13 @@ test('Establish and Continue deliver branch target evidence through fact present
  const h=harness();await h.call('establish',semantic('operate'));
  const continued=await h.call();assert.ifError(continued.error);
  assert.match(continued.result.content[0].text,/Current branch target: change confirm-governed-frame \(use --target confirm-governed-frame\)/);
+ // CR-2 Decision 5: both selectors serve the session checkout fact and name it in the submission step.
+ const checkout=await realpath(fixture);
+ for(const [id,served] of [['governance.establish-frame',fresh.renderedAgent],['governance.continue-frame',continued.result.content[0].text]]) {
+  assert.ok(served.includes('Canonical worktree (`worktree.identity`)'),id+' serves the canonical worktree fact');
+  assert.ok(served.includes(checkout),id+' serves the fixture checkout path');
+  assert.ok(served.includes('Canonical worktree (`worktree.identity`) path'),id+' names the canonical worktree in its submission step');
+ }
 });
 
 test('provenance content guidance appears once in template, effective root and Continue render',async()=>{
