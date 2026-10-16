@@ -487,3 +487,53 @@ branch count (22) were unchanged.
 Limits: two runs, one model, started from a change branch rather than
 Capture's normal default-branch placement. Case 5 still rests on the
 instruction trace in Manual Check 1.
+
+
+## Owner review comments 1–3 — implementation-only trim
+
+Implemented the exact approved correction from `findings.md` at predecessor
+`7352097dc80fdaef7a1c215b38f672401b01f589`. Only Change Complete step 11,
+Initiate's discovery step 1 and Roadmap Develop step 4 changed. The shared
+standard, Capture, Operations, Harness, guides, plan and deltas are unchanged.
+All 15 tracked tasks remain complete; this is correction of their delivery.
+
+Same-context rewrite: agent readers need the local invocation, records and
+scope at each point of action, with shared rules owned by the standard.
+Compared actual replacement passages with the approved comments and source:
+Complete removes only the repeated changed-packet consequence, retaining
+origin/base resolution, missing-evidence stop, qualified T and exact tree scope;
+Initiate replaces advisory/preview repetition with the planning-disposition
+link, retaining scan timing, origin record, pre-confirmation write prohibition
+and strategy routing; Roadmap replaces preview, confirmation, archive-check,
+drift and advisory repetition with that link, retaining its own checkpoint,
+full/partial scope enumeration and authority boundary. All three materially
+simplified; none unresolved. This entry is shortened to scope, proof and limits.
+BASELINE → CHALLENGE → RECONCILE: three thin invocations suffice; no new rule,
+state, command or test apparatus is needed.
+
+Manual Check 1 citations rechecked against the changed passages and canonical
+headings: discovery remains at Initiate `Develop the intended planning meaning`
+step 1 and Roadmap Develop step 4; completion remains step 11. Historical line
+ranges above identify the earlier payload, not current line positions. The
+canonical planning-disposition anchor still supplies named confirmation,
+partial-use preview, intact-archive safeguards and the default-drift stop.
+The five case traces and placement/integration extension remain supported;
+use their named steps/headings after these line moves. This is source inspection,
+not a new live workflow run. Prior live Capture limitations remain unchanged.
+
+Automated Evidence 1 repeated: strict OpenSpec validation passed;
+`node --test tests/improvement-organization.test.mjs` passed 3/3;
+`git diff --check` passed. Exact-version preflight passed with healthy Doctor.
+Preserved proof: unchanged standard, placement/publication guards, delta
+applicability and earlier bounded review. Invalidated proof: only old consumer
+line positions; no behavioral claim is strengthened. No external or Windows
+operation, publication, acceptance or integration occurred.
+
+Checkpoint selection: owner-approved Review → Execute correction; source
+mutation owner Execute; predecessor is relied upon and remains reachable.
+Create one `execute: trim repeated packet rules in workflow consumers`
+correction successor, with only the three skill paths and this evidence path.
+Run: Pi session `01a145eb-bc75-7471-a098-299fb80e525e`, workspace
+`wks_fff034fe359bea82`; immutable base is the predecessor above. No unrelated
+dirt or inseparable overlap observed. Delivery then enters Change Review
+Preflight automatically; review and acceptance remain pending here.

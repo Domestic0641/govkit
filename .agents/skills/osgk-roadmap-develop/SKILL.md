@@ -238,21 +238,13 @@ no strategy or publication authority.
 4. During discovery, apply the improvement standard's
    [full scan and comparison](../../../.openspec-kit/standards/improvement-proposals.md#inspect-relevant-proposals-and-roadmaps)
    and record candidates, use and unrelated judgments in `review.md`. Propose
-   dispositions before a protected roadmap write. The protected roadmap
-   confirmation names each used packet and its intended result, and previews
-   what each partly used rewrite takes on, removes and corrects under
+   dispositions before a protected roadmap write under the standard's
    [planning dispositions](../../../.openspec-kit/standards/improvement-proposals.md#disposition-packets-used-in-planning).
-   That confirmation decides adoption for the packets it names; unconfirmed
-   uses return to confirmation. Carry the archive or reconciled remainder in
-   the roadmap's own checkpoint. Before effect, enumerate each fully used
+   Carry the archive or reconciled remainder in the roadmap's own checkpoint. Before effect, enumerate each fully used
    packet's selected active source, intact archive destination, disposition
    and roadmap reference, or each partly used packet's rewritten remainder
-   path, in the approved write scope and frozen review packet. Retain the
-   standard's unique-source, collision/destination-absence, intact bytes,
-   source-removal and link checks where applicable. Apply its default-packet
-   drift stop before integration. The roadmap remains canonical strategy;
-   packets remain advisory. Branch identity or publication authority never
-   supplies packet authority; do not change unrelated packets to evade
+   path, in the approved write scope and frozen review packet.
+   Branch identity or publication authority never supplies packet authority; do not change unrelated packets to evade
    roadmap-only scope.
 5. Before the first roadmap/support write, apply the planning standard's
    [protected-planning extension](../../../.openspec-kit/standards/planning-and-exploration.md#add-requirements-for-protected-planning-meaning).

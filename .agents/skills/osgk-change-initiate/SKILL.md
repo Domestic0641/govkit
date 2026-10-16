@@ -183,11 +183,8 @@ authority declaration, scaffold, or artifact mutation.
 1. After read-only roadmap/outcome qualification, apply the standard's
    [full packet scan and comparison](../../../.openspec-kit/standards/improvement-proposals.md#inspect-relevant-proposals-and-roadmaps).
    Revalidate current claims, reuse useful support and inspect linked adopted
-   archives; packets remain advisory, not approved requirements or authority.
-   Prepare the scan record for the proposal's origin section, naming packets
-   used and those judged unrelated. The protected-meaning preview names each
-   used packet and its intended disposition; for partial use, summarize what
-   is taken on, removed and corrected under
+   archives. Prepare the scan record for the proposal's origin section, naming packets
+   used and those judged unrelated. Apply the standard's
    [planning dispositions](../../../.openspec-kit/standards/improvement-proposals.md#disposition-packets-used-in-planning).
    Identify exact packet paths and effects for confirmation, but do not write
    packets or planning records yet. Strategy-level substance routes through
