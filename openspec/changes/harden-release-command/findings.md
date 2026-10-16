@@ -121,3 +121,109 @@ successor and uses the frozen delivery checkpoint/baseline above.
 Writing reconciliation: rewrote this handoff for the receiving planner around
 entry authority, exact delivery, upstream composition, selection and stops;
 kept required immutable identifiers and explicit proof/cleanup limitations.
+
+## Stage 1 — isolated (planner continuation)
+
+- **Selection source:** `model-role`, role `planner`, tier `default`,
+  setting `ask-on-escalation`; the controlling plan has no `Review
+  configuration` choice and no current Direction choice applies.
+- **Selected / requested / observed:** `pi-reviewer`
+  `claude-bridge/claude-opus-5-5`, thinking `low` (all three match; observed
+  is helper-reported).
+- **Session:** `paseo-session: contained (pi-reviewer)`, session
+  `eef578ff-bbfb-4016-9566-2066eebb9d4a`, attempt marker `e1ed6fc9`, one
+  attempt, cleanup and repository post-check completed. Limit: the post-check
+  cannot detect pushes or writes outside the reviewed worktree.
+- **Packet:** checkpoint `8c5cb918`, baseline `c00cd7fc`, no owner feedback.
+- **Validation:** markers and Limitations present, 5972 bytes, no problems.
+- **Result:** one material finding (CR-1); four non-material observations
+  (upstream merge content out of scope, faithful design `+` removal, Windows
+  upload residue disclosed, one long guide line).
+
+## Stage 2 — assessment and disposition
+
+### CR-1: worktree cleanup misses symlinked temp paths — accepted, blocking
+
+- **Source:** Stage 1 Review Finding 1.
+- **Defect:** `scripts/release.mjs:99-102` removes the candidate worktree only
+  when `git worktree list --porcelain` prints exactly `join(tmpdir(), …)`.
+  Git records the resolved real path. If any part of the temp path is a
+  symlink (macOS `/var` → `/private/var`, or a symlinked `TMPDIR` on any
+  host), `remove` is skipped and `prune` runs while the directory still
+  exists. `rmSync` then deletes the directory and leaves a `prunable`
+  registration in the caller's repository, and no
+  `release-source-cleanup-failed` is raised.
+- **Independent reproduction (Linux, Git, scratch repo):** with `TMPDIR`
+  reached through a symlink, porcelain listed `…/real/wt` while the expected
+  string was `…/link/wt`. After prune-then-delete, `git worktree list` showed
+  the entry as `prunable`. Confirmed, not hypothetical.
+- **Impact:** contradicts the release-readiness delta requirement that
+  candidate construction leaves the caller's checkout unchanged, both on
+  success and in the "Candidate construction fails" scenario. Production
+  publication is not affected: the bytes built are correct, and the residue
+  is local registration state only.
+- **Class:** implementation defect. The plan and spec are correct; no plan,
+  roadmap, or protected-meaning change is required.
+- **Route:** Change Execute correction (implementation only). This planner
+  session holds no Execute authority, so the owner must invoke it.
+
+**Correction packet for Execute:**
+
+- **Exact remediation:** make cleanup independent of path spelling. Either
+  compare the registered path against `realpathSync(worktree)` (resolved
+  while the directory exists, with slash normalization kept for Windows), or
+  attempt `worktree remove --force` unconditionally and tolerate only Git's
+  "not a working tree" error. In both cases, run `worktree prune` after
+  `rmSync`, not before, so a leftover registration is pruned once its
+  directory is gone. Failure of these steps must still raise
+  `release-source-cleanup-failed`.
+- **Affected surfaces:** `scripts/release.mjs` `buildCanonicalCandidate`
+  cleanup block; `tests/osgk-release-bundle.test.mjs` real-Git source
+  selection cases.
+- **Preserved surfaces:** detached-worktree selection, selected-commit
+  builder CLI, `--no-tags` and non-forced `v*` fetch, source binding and
+  refusal codes, verification-only retry, publication sequence,
+  `scripts/osgk-release-bundle.mjs` (untouched), guide text.
+- **Test impact:** add one bounded real-Git case that sets `TMPDIR` (or
+  injects the temp root) through a symlink, then asserts that
+  `git worktree list --porcelain` in the caller is unchanged after both
+  success and forced failure. Skip it only where symlink creation is
+  unavailable (record that skip on Windows if it occurs).
+- **Documentation impact:** none expected; the guide already promises an
+  unchanged caller checkout.
+- **Evidence to repeat:** focused release suite and `./osgk-test` default
+  tier on Linux. Native Windows E7 remains reusable only if the change is
+  confined to the cleanup block and the new test is skipped or passes on
+  Windows; otherwise rerun the focused suite natively under a separately
+  approved Windows action.
+- **Completion condition:** the symlinked-temp case shows no residual or
+  prunable registration; all prior release cases still pass; the evidence
+  ledger records the new results.
+
+### CR-2: delivery-range whitespace check overstated — accepted, nonblocking
+
+- **Source:** Stage 2 independent check.
+- **Observation:** `git diff --check c00cd7fc..8c5cb918` exits 1 on verbatim
+  Windows captures (`windows-checkout-failure.log:7,263`,
+  `windows-complete-tests.log:7`, `windows-partial-tests.log:7`). The logs
+  are byte-faithful captures and should not be edited. Evidence states that
+  the whitespace checks passed without naming their scope.
+- **Disposition:** during the CR-1 Execute correction, scope the
+  whitespace-check claim in `evidence.md` to authored files, and record that
+  the captured logs are intentionally excluded. A path-scoped
+  `.gitattributes` `-whitespace` rule for the change's `evidence/*.log` is
+  acceptable only if Execute judges it the smaller fix. No delivery behavior
+  is affected.
+
+### Non-material observations
+
+Upstream `update-default-model-roles` content is out of scope. The design
+`+` removal faithfully applies Plan Review F2. The Windows upload residue is
+already disclosed. The long guide line is cosmetic. None needs action.
+
+### Stability and acceptance
+
+Stage 2 is not stable: CR-1 blocks acceptance readiness. No Human Acceptance
+is opened. After the Execute correction returns a scope packet, the
+originating Change Review classifies it as a **bounded** return (cleanup
+block, its test, evidence ledger) and reviews it in context.

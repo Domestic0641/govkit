@@ -297,3 +297,19 @@ review coverage/mode; Execute makes no review-stability or acceptance claim.
 Writing reconciliation: condensed the packet to changed effects, required
 proof, unchanged boundaries and limitations; all durable writing targets are
 accounted for in E1–E3 and E6–E8, with no unresolved protected-meaning change.
+
+## Change Review evidence (planner session, 2026-10-16)
+
+| Check | Command / source | Result |
+| --- | --- | --- |
+| Strict validation | `openspec validate harden-release-command --strict` | valid |
+| Focused suite | `node --test tests/osgk-release-bundle.test.mjs` at `8c5cb918` | 18 tests, 18 pass, 0 fail, 0 skipped |
+| Range whitespace | `git diff --check c00cd7fc..8c5cb918` | exit 1; only verbatim Windows logs flagged (CR-2) |
+| CR-1 reproduction | scratch repo, `git worktree add` via symlinked temp path, then `prune` before delete | porcelain lists real path; residual `prunable` entry observed |
+| Isolated Stage 1 | `session-handoff.mjs start --kind change --baseline c00cd7fc…` | contained `pi-reviewer`, Opus 5.5 / low, one finding |
+
+Claim status: verification-only retry and source binding are **supported
+within tested conditions** (Linux and one Windows host). The
+caller-unchanged guarantee is **contradicted** for symlinked temp paths
+(CR-1). Live GitHub attestation timing remains **inconclusive** and
+unclaimed.
