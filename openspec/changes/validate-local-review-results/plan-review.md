@@ -65,3 +65,33 @@ Update to Plan Review, in the same context, as an `update:` successor.
   scope; the dispatch path is unchanged and already covered.
 
 **Result:** stable. Change Execute needs separate owner authority.
+
+
+## Round 3: Execute admission correction
+
+### F6: missing-limitations scenario contradicts the frozen fallback
+
+- **Source:** Execute admission at `ca82ca747492f2fdf74c5d69e7cc2092be04a49c`,
+  Pi session `01a14503-836a-7398-a6a0-1689d866400a`.
+- **Verified concern:** the ADDED requirement's missing-limitations scenario
+  forbids the handoff that design Decision 1, task 1.4(b), and accepted F1
+  require. This blocks faithful implementation of those interfaces.
+- **Disposition:** accept / plan correction. Replace only the scenario's
+  no-handoff clause with the frozen handoff for an unusable decision.
+- **Authority:** the owner answered “Okay, I approve that” to the request to
+  correct this scenario to match the design and tests, then validate and review
+  the correction before execution.
+- **Scope:** `specs/governed-review/spec.md` and this record in the selected
+  change. Preserve all other requirements, design decisions, tasks, safety
+  refusals, proof obligations, acceptance, dependencies and non-goals. No
+  roadmap, host, publication, security or permission effects.
+- **Route:** Change Update → Plan Review → resume the already-authorized
+  Change Execute only after stable review.
+- **Rewrite reconciliation:** replaced the contradictory clause with a direct
+  statement of when the handoff is used; retained exact scenario and interface
+  meaning from Decision 1. This record was rewritten to separate evidence,
+  disposition, authority and consequences without adding scope.
+- **Checkpoint action:** source mutation owner Change Update; preserve the
+  substantively reviewed `ca82ca74` predecessor. Create one local `update:`
+  successor containing the corrected scenario and this qualified Review-owned
+  record. No intermediate record commit or amendment of reviewed history.

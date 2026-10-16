@@ -64,7 +64,7 @@ When reviewer text follows the located packet, the helper SHALL return it with a
 
 #### Scenario: A result lacks a limitations section
 - **WHEN** the marked result has findings but no limitations section
-- **THEN** the helper returns the text with a validation report naming the missing limitations section, and no external-reviewer handoff is returned
+- **THEN** the helper returns the text with a validation report naming the missing limitations section, and carries the frozen external-reviewer handoff for use if the presiding agent records the result as unusable
 
 #### Scenario: A result lacks markers
 - **WHEN** the reviewer produced text after the packet but no complete marked block
