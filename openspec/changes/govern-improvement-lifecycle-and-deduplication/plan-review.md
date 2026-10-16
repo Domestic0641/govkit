@@ -27,3 +27,19 @@ Not a finding: the roadmap item 3 link to the packet's former active path remain
 **Minimum sufficiency after these corrections:** the baseline is unchanged. The added work consists of the deltas needed to stop accepted rules from contradicting the confirmed outcome, plus two small stop or preview rules. No new tooling or scope is added.
 
 **Plan stable:** no. RF2, RF3 and RF5 change protected meaning (the confirmation preview content, a new stop, and the acceptance approach), so they need owner confirmation before Change Update.
+
+## Round 2
+
+- **Entry:** automatic, after Change Update `973816dc`, which applied the owner-approved round 1 corrections ("approve").
+- **Coverage / rigor:** bounded / Verification, context-integrated: the review covers only the six corrected surfaces and their accepted owners.
+- **Practice archive:** `passed` at `973816dc` against `origin/main` `ad73c748`.
+- **Recheck:** RF1–RF6 are each realized in the specs, design, proposal and tasks.
+- **Newly exposed, same class as RF1:** two more accepted requirements still allowed only separately authorized adoption: `governed-work` "Roadmap-only placement is a narrow default-based exception" and `roadmap-development` "Direct roadmap publication verifies merge parents and scope". Disposition: accepted, and corrected under the RF1 approval, because it is the same approved meaning applied to the remaining sibling requirements. `roadmap-development` "Isolated roadmap authoring and reviewed publication" keeps compatible requirement text and is unchanged-compatible.
+- **Result:** stable after this correction (one exposed-defect batch used).
+
+## Acceptance preview
+
+- **Automated Evidence 1:** strict validation, `tests/improvement-organization.test.mjs` and `git diff --check` at delivery.
+- **Manual Check 1:** the five-case instruction walkthrough in `evidence.md`.
+- **Human Acceptance 1:** the owner's decision on Manual Check 1 before completion; not inferred.
+- **Follow-up after completion:** observe the next real overlapping capture and the next planning run that uses a packet; the roadmap item 3 link repair goes through Roadmap Develop.

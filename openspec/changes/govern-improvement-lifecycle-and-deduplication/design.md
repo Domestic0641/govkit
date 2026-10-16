@@ -156,15 +156,17 @@ See `specs/`. Reconciled against accepted owners:
   or clearly relevant improvement support"; "Direct packet adoption archives
   the packet…"). "Initiation consumes packet support as advisory input" is
   unchanged-compatible.
-- `roadmap-development`: four MODIFIED requirements ("Roadmap development
+- `roadmap-development`: five MODIFIED requirements ("Direct roadmap
+  publication verifies merge parents and scope"; "Roadmap development
   considers and preserves relevant improvement packets"; "Irrelevant packets
   stay unchanged and packet review stays bounded"; "Roadmap Develop may
   perform authorized packet adoption with exact enumeration"; "Only stable
   reviewed strategy and authorized packet effects are eligible for
   integration"), so that the scan record, plan-confirmation authority and the
   rewritten remainder are allowed.
-- `governed-work`: one MODIFIED requirement ("Roadmap-only scope enumerates
-  authorized packet effects") for the same reason.
+- `governed-work`: two MODIFIED requirements ("Roadmap-only scope enumerates
+  authorized packet effects"; "Roadmap-only placement is a narrow
+  default-based exception") for the same reason.
 - `default-branch-integration` is unaffected: no integration or cleanup
   behavior changes.
 

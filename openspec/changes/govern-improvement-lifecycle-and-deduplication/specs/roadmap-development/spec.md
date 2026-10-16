@@ -57,3 +57,19 @@ Only stable reviewed strategy, scoped files, necessary links and the exact enume
 #### Scenario: Packet scope or default no longer qualifies
 - **WHEN** packet authority is missing, unenumerated packet effects appear, affected packet paths conflict with T or the verified T advances before publication
 - **THEN** publication stops before effect for missing authority/scope/conflict, or requalifies changed T and affected review before proceeding; it never silently expands permission or overwrites default packet content
+
+### Requirement: Direct roadmap publication verifies merge parents and scope
+A permitted direct route SHALL produce a verifiable merge P with parents T
+then R, preserving unrelated T content and introducing only approved
+roadmap-owned changes, necessary links and the confirmed plan's enumerated
+packet effects. Complete B..R history and P tree verification SHALL cover
+these exact packet paths and repeat changed-default/overlap checks before
+publication.
+
+#### Scenario: Roadmap publication preserves exact scope and lineage
+- **WHEN** reviewed R from B and fresh T qualify under explicit publication authority and compatible policy
+- **THEN** publication verifies P with parents T then R, only approved roadmap changes/links and the enumerated reviewed packet effects, unchanged unrelated T content and exact published default identity; harmless default drift does not alone trigger re-review
+
+#### Scenario: Authorized improvement adoption traverses the roadmap lane
+- **WHEN** the confirmed roadmap plan names a used packet and the owner authorizes stable reviewed roadmap publication
+- **THEN** the lane verifies the enumerated archive move and disposition or rewritten remainder, source absence when archived, and the roadmap reference under improvement-reporting; P preserves unrelated T content with exact parents T then R and no unrelated improvement or change files
