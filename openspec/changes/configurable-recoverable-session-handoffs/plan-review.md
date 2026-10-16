@@ -39,3 +39,22 @@ Corrections route Change Update → Plan Review after the owner decides F3, F4 a
 - **Change Update applied:** `launch-approval` setting (Kit default `always-ask`) for lifecycle and review launches; reviewer role states local and offers external; F1, F2, F4–F8 corrections as assessed; files renamed `model-roles.yaml`.
 - **Validation:** strict validation valid; archive rehearsal passed.
 - **Next:** Plan Review round 2 (changed plan; isolated Stage 1 under the same rigor).
+
+## Round 2 — Stage 1 (isolated)
+
+- **Reviewer selection:** owner, current Direction ("Route to opus 5.5 medium for review"), local.
+- **Record:** `paseo-session: contained (pi-reviewer)`; session 8fed2f2f; requested and observed `pi-reviewer` / `claude-bridge/claude-opus-5-5` / `medium`; cleanup true; post-check completed.
+- **Owner note:** a project overlay for `launch-approval` is required with Kit default `always-ask`; already planned (overlay replaces the setting), wording to be made explicit.
+- **Result:** [evidence/plan-review-r2-stage1.md](evidence/plan-review-r2-stage1.md), seven findings.
+
+## Round 2 — Stage 2 assessment
+
+| Finding | Disposition | Correction |
+| --- | --- | --- |
+| F1 `always-ask` vs no-question approval scenarios | Owner decision | Recommended: under `always-ask` the agent states the pair and asks yes even for an owner launch request without a pair and for the Initiate continuation; an owner-named or already-accepted pair is the yes; disclose the Initiate change as protected meaning |
+| F2 named pair bypasses `always-external` | Accepted | Named pair overrides model and approval questions, never the route; add combined test |
+| F3 `never-ask` escalation vs kept rules; triggers lack tiers | Owner decision | Recommended: owner request names its tier; rigor or one return → first-line; two returns → extraordinary; `never-ask` recorded as the owner's standing delegation in the "only the owner selects" and "rigor SHALL NOT select" text |
+| F4 precedence lets profile skip the question | Accepted | Step 3 = reviewer role under `launch-approval`; both MODIFIED requirements keep the question under `always-ask` |
+| F5 AE9 sends a live packet into this worktree | Accepted | Test-only no-send switch: AE9 proves launch up to observed identity, then stop/archive; record post-stop `git status`, `git log -1`, `paseo ls` |
+| F6 skill text becomes inaccurate | Accepted | Add `osgk-plan-review` step 8 and link-only step 4 adjustments in both review skills to the Documentation Plan; correct the grep claim |
+| F7 correction classes decided in Execute | Accepted | Any class beyond title shortening goes through Change Update before shipping; title retry described as defence against a future limit change |
