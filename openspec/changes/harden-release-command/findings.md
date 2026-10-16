@@ -1,0 +1,123 @@
+# Change Review
+
+## Preflight — automatic Execute handoff
+
+### Authority and admission
+
+Automatic entry follows completed Execute delivery, not a new human review
+invocation. Owner authority remains `harden-release-command` /
+`osgk-change-execute` from the approved Sol execution handoff. The owner later
+approved bounded laptop diagnostics and an extended native test run; these
+were execution permissions, not Human Acceptance or publication authority.
+
+Delivery checkpoint: `b311272f278538f3948717df85cd55be1c60d1b9`.
+Delivery tree: `358a1ea3ab1d0c2ecfc2f53288bae2f9963f4726`.
+Reviewed-plan checkpoint: `c00cd7fc2bc78ca8bf0c4dab40b92bda1635792b`.
+No prior substantive Change Review exists for this delivery. The complete
+Plan Review in `plan-review.md` is stable but is not a delivery review.
+
+Fresh exact-runtime preflight passed with OpenSpec 1.14.1, healthy Doctor,
+repo-local Status/Apply context and complete planning. Apply reports 7/7 tasks
+complete. Generic Git and actual-session placement are qualified in the unique
+registered workspace at `change/harden-release-command`; clean at the delivery
+checkpoint. No unrelated dirt or active Git operation was observed.
+
+### Exact scope and baseline composition
+
+Use the reviewed-plan checkpoint above as the target-specific review baseline.
+Execute's frozen scope packet is evidence E8. Review every delivery-owned
+surface and its dependencies:
+- `scripts/release.mjs`: verification-only retry, unresolved result/code 2,
+  canonical source fetch and detached worktree, selected-commit builder CLI,
+  safe tag refusal, source binding and failure cleanup.
+- `tests/osgk-release-bundle.test.mjs`: new deterministic verification cases,
+  real local bare-remote/worktree preservation and binding/conflict cases,
+  predecessor spawn-interface adaptation and existing publication sequence.
+- `docs/release-readiness.md`: candidate-source and publication/verification
+  passages only, including safe operator recovery.
+- Change-local `design.md`: removal of a stray forced-tag marker already
+  settled by Plan Review F2; `tasks.md`, `evidence.md` and captured logs:
+  delivery ledger and actual proof/recovery/limits.
+
+The exact diff from the reviewed-plan baseline also contains upstream
+`update-default-model-roles` changes brought by merge
+`67fbc6b2cd2085f813db72e2086cd630eefe7a6e`, whose parents are stopped-run
+`ef53dea6` and upstream `4bf8cfcc9f68b08335f5f38e643e4922079eeb60`.
+Those upstream model-role/standard/spec/test changes are not authored release
+delivery. Preserve that composition and distinguish it from this target;
+`git diff 4bf8cfcc..b311272f` independently exposes the whole change including
+its prior planning. Do not omit any release-owned surface because the delivery
+spans checkpoints. Do not reopen unrelated upstream protected meaning.
+
+### Coverage and Stage 1 selection
+
+Coverage: **new** — this is the first review of completed delivery. Automatic
+new Change Review requires **isolated read-only Stage 1**. The following
+factor evidence supports a focused whole-delivery challenge:
+- Scope: two release-coordinator behaviors with explicit interfaces, caller
+  preservation and documentation/proof consequences; all paths are known.
+- Risk: production publication is irreversible, even though this delivery uses
+  only local fixtures and fake GitHub calls. Preserve no-republication and
+  approved-source binding, exact predecessor and immutable-publication gates.
+- Complexity: bounded async retry plus Git worktree/process boundaries; no new
+  framework or persisted coordination. The coordinator must use selected
+  commit code rather than the caller's in-process builder.
+- Uncertainty: one observed GitHub delay message, future wording/timing and
+  live publication remain unproved. Windows proof is complete for one host.
+- Reversibility: local implementation can be reverted before integration;
+  no real release or remote source publication was performed.
+- Invalidated/preserved claims: prior immediate-verification and caller-source
+  behavior are intentionally replaced. Prior publication sequence, explicit
+  tags, Pi/predecessor binding and immutable asset boundaries remain required.
+- Alternatives: compare implementation with the stable plan's smallest complete
+  worktree/helper solution; do not reopen the reviewed clone-vs-worktree choice
+  absent a concrete contradiction.
+- Direct provability: E1/E2 deterministic and real Git cases; E4/E8 Linux
+  focused/default tier results; E7 complete native Windows 18/18 result.
+  All checks have explicit limits and failed setup attempts remain preserved.
+
+No delivery-stability or acceptance decision is made in Preflight. Review must
+independently assess plan/spec/test/document fidelity, applicable delta scenario
+preservation, smallest sufficient implementation and evidence claims.
+
+### Proof and operational limitations
+
+Final Linux results: 18 focused, 89 default-tier, all passed without skips;
+strict validation and whitespace checks passed. Native Windows: E7 all 18
+passed without skips at bundled `67fbc6b2`; production/test/guide bytes are
+unchanged through delivery `b311272f`. Native command duration 127 seconds
+shows why the earlier 120-second wrapper expired. Pending requests were
+collected rather than replayed. The clone was removed and session cleanup
+succeeded after the final run.
+
+The original failed upload remains reported as unfinished residue; it is not
+the tested clone. No whole-host cleanup or live GitHub result is claimed.
+The separately owner-approved DIRECT plugin manifest repair is in
+`paseo-remote-exec`, not this delivery. Laptop is running; RDP repair is
+owner-requested but deferred and blocked on its configured source directory.
+Do not bundle that work into release review or silently perform new host work.
+
+### Planner-session continuation
+
+Move to a fresh planner session because Preflight selected isolated Stage 1,
+as required by Change Review's Execute-to-planner routing rule. The receiver
+continues this recorded **automatic** review, not human entry; it dispatches
+the contained Stage 1 and presides over Stage 2. Stage 1 has not been launched.
+
+Current configured lifecycle planner profile is Opus 5.5 / low with
+`ask-on-escalation`; default selection needs no further launch yes. The owner’s
+Sol pair covered the prior Execute handoff only. The receiver resolves the
+separate current isolated-review profile and any controlling review choice;
+this Preflight does not grant arbitrary model substitution or escalation.
+
+Checkpoint decision: delivery `b311272f` is relied upon and must remain.
+Create one linked `execute:` record successor for this `findings.md` only,
+message `execute: record automatic Change Review Preflight`. Mutation owner
+was Execute; current review owner may checkpoint its exact record under the
+retained lifecycle prefix. No amendment, implementation correction, acceptance,
+archive or push is included. The receiver requalifies placement at that
+successor and uses the frozen delivery checkpoint/baseline above.
+
+Writing reconciliation: rewrote this handoff for the receiving planner around
+entry authority, exact delivery, upstream composition, selection and stops;
+kept required immutable identifiers and explicit proof/cleanup limitations.
