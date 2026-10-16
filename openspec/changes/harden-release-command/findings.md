@@ -227,3 +227,23 @@ Stage 2 is not stable: CR-1 blocks acceptance readiness. No Human Acceptance
 is opened. After the Execute correction returns a scope packet, the
 originating Change Review classifies it as a **bounded** return (cleanup
 block, its test, evidence ledger) and reviews it in context.
+
+## Bounded return — CR-1 / CR-2 correction at `98d79cc0`
+
+- **Preflight:** automatic return from the owner-approved Execute correction.
+  Coverage is **bounded** (the cleanup block, one test extension and the
+  evidence ledger), so Stage 1 stays context-integrated.
+- **CR-1:** resolved on Linux. The delete-then-prune sequence no longer
+  depends on path spelling. The new symlinked-temp case failed before the fix
+  and passes after it, and every other release case still passes (18/18 and
+  89/89). Preserved surfaces are unchanged.
+- **CR-2:** resolved. The scope of the whitespace claim is stated in
+  `evidence.md`.
+- **Open proof gap (Windows):** native evidence E7 predates the cleanup
+  change. Windows behavior of deleting a registered worktree directory and
+  then pruning is not proven. Release runs on Windows, and the plan required
+  native proof, so acceptance should wait for one focused native rerun of
+  `tests/osgk-release-bundle.test.mjs` at `98d79cc0` on the work laptop. That
+  rerun needs owner approval. The owner may instead waive it, and the waiver
+  will be recorded as waived, not passed.
+- **Stage 2:** stable apart from the Windows decision. No other findings.
