@@ -206,3 +206,94 @@ successor. Owned paths are this record and the two linked logs. No review or
 completion authority is claimed. Writing reconciliation: simplified this
 record around observed outcomes, limits and exact recovery prerequisites;
 retained identifiers, raw log bytes and all unresolved cleanup conditions.
+
+## E7 — Complete native Windows result (task 4.1)
+
+The owner explicitly authorized the proposed extended recovery: read-only
+process reconciliation followed, only after inactivity, by one unchanged test
+run with a 10-minute timeout, log collection and staging cleanup. No process
+termination or persistent setting change was authorized or performed.
+
+Diagnostic `403961e3-f039-4e81-81d9-255749f29ba2` found no process referencing
+the test, candidate/source fixture names or staging path; the clone remained.
+The first continuation `226c2931-1a2a-4534-889b-ba1f6589e884` failed before any
+test ran because Windows PowerShell could not remove long paths in that clone.
+The correction used the existing Node runtime's `fs.rmSync` for the same exact
+staging clone. It changed only setup/cleanup, not source, test or pass criteria.
+This setup-only failure is retained here; no additional full test was run.
+
+Request `35900a55-d173-49b2-a47c-bc1d4d88fed4` completed with exit 0 on
+`C3LV99J4`, Node `v24.20.0`, Git `2.55.0.windows.3`. The unchanged command
+`node --test tests/osgk-release-bundle.test.mjs` passed all 18 tests, with
+0 failures, cancellations or skips. Suite duration was 112478 ms; the whole
+clone/test/cleanup command took 127378 ms, within its 600000 ms deadline.
+This confirms that the earlier 120-second wrapper was insufficient; E6 is
+partial evidence, not a test failure or a weakened success criterion.
+
+The [complete native log](evidence/windows-complete-tests.log) was retrieved
+through the approved Linux `/out` directory; retrieved SHA-256:
+`68b01fef0a48ef4c2b53936cd69de7a5b868b81cb83491c4e31ca16db670b53b`.
+The log captures Git's existing CRLF warnings; these were not hidden and no
+host/user configuration was changed. Command-local `core.longpaths=true`
+remained limited to the fixture command and its child Git processes.
+
+The command removed its clone through Node in `finally`; `windows_cleanup`
+then reported `clean` and removed session `s-8cd0aa280723`. It still reports
+historical unfinished work for the original failed upload and old destination
+`s-41bad676356d` (already removed during E6). No full cleanup of that original
+upload is claimed. This residue is separate from the tested clone and does not
+invalidate the complete run. No destructive recovery outside staging was done.
+
+The tested checkpoint was `67fbc6b2`; production code, test file and guide are
+unchanged through `ba9e7781` (only evidence was added). The new attestation,
+source/caller-preservation, source-binding and tag-conflict obligations are
+supported within these native conditions. Live GitHub timing, arbitrary future
+hosts and real immutable publication remain outside this proof. No real release
+was run. The earlier task 4.1 block is resolved; the original-upload residue
+remains a disclosed operational limitation, not a pass or waiver.
+
+Writing reconciliation: simplified E7 for reviewers around permission, known
+setup cause, complete result and separate cleanup limitation; preserved the
+failed-attempt history and exact commands/identities. Copied log content is
+retained as captured evidence (Git applies its existing text line-ending policy).
+
+## E8 — Final validation and frozen Execute packet (task 4.2)
+
+At merged checkpoint `ba9e7781` plus E7's evidence/task updates:
+- `node --test tests/osgk-release-bundle.test.mjs`: 18 passed, 0 failed/skipped.
+- `./osgk-test`: 89 passed, 0 failed/skipped. This refresh covers the intervening
+  model-role merge; the earlier 88-test result is preserved in E4.
+- `openspec validate harden-release-command --strict`: valid.
+- `git diff --check`: passed.
+- Windows: E7, all 18 passed without skips. The source report's literal
+  `v1.13.0` delayed-attestation regression passes on both platforms.
+
+Delivery scope from reviewed-plan base `c00cd7fc2bc78ca8bf0c4dab40b92bda1635792b`:
+`scripts/release.mjs` implements bounded verification, canonical source worktree
+and builder execution, non-forced tags and approved-source binding;
+`tests/osgk-release-bundle.test.mjs` provides focused coordination and real Git
+regressions; `docs/release-readiness.md` updates only candidate/publication
+passages; this change's `design.md` fixes the settled stray forced-tag marker,
+`tasks.md` records completion, and `evidence.md` plus `evidence/*.log` preserve
+proof and recovery. No builder changes, accepted-spec edits, other changes or
+roadmap mutations were authored by Execute. The intervening model-role merge
+is upstream composition, not this delivery's review scope.
+
+All 7 tracked tasks are complete after this record. Independent review and any
+acceptance decision remain pending. The frozen result retains the exact planned
+behavior, safeguards and proof obligations; `skip_specs` remains unset with a
+release-readiness delta. No live release was run. No production/test/guide
+change after bundled `67fbc6b2` invalidates native E7 proof. Remaining uncertainty
+is live GitHub output/timing and the original upload residue described in E7,
+not the native regression result. Deferred RDP plugin work remains separate.
+
+Checkpoint decision: create one linked `execute:` successor of relied-upon
+`ba9e7781`, preserving original implementation `a96ed6ca` and later evidence
+checkpoints. Owned paths in this batch: `tasks.md`, `evidence.md` and
+`evidence/windows-complete-tests.log`. Message:
+`execute: complete native Windows proof and release delivery`.
+Automatic Change Review Preflight receives the committed scope and selects
+review coverage/mode; Execute makes no review-stability or acceptance claim.
+Writing reconciliation: condensed the packet to changed effects, required
+proof, unchanged boundaries and limitations; all durable writing targets are
+accounted for in E1–E3 and E6–E8, with no unresolved protected-meaning change.
