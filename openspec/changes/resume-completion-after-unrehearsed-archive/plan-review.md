@@ -14,3 +14,11 @@
 - **Correction:** shorten both bodies. Move the resumption-exception detail to the existing scenario "Archived change on its own branch resumes completion". Move the `PATH`-executable prohibition to the scenario "Ambient OpenSpec differs from the pinned runtime". No requirement, scenario or behavior is added or removed.
 - **Authority:** Stage 2 automatic route for an exact meaning-preserving correction within qualified scope (review-and-response, "Decide authority and route corrections").
 - **Route:** Change Update → Plan Review Preflight (round 2).
+
+## Round 2 — Preflight (after PR-1)
+
+- **Placement:** same branch and base; tip `fc8c7e38`; clean.
+- **Practice archive:** `--target-ref main` → `passed`, with no paths and no detail.
+- **Coverage:** `new`. This is the first substantive review of the complete plan.
+- **Rigor:** Focused. The plan changes Governance archived-target admission and the Change Complete archive procedure, both of which have repeatedly stranded completions. Deep is not warranted because the design adds one predicate and one compare mode over existing machinery, with no new architecture.
+- **Stage 1 mode:** isolated, read-only (automatic entry, `new`, Focused). The reviewer is the planner role default `claude-bridge/claude-opus-5-5` / `low` under `launch-approval: always-ask`. Launch awaits the owner's yes.
