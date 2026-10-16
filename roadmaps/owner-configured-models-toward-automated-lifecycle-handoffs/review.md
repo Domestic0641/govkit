@@ -117,3 +117,15 @@ Active changes: none are published under `openspec/changes/`. Unpublished change
 ### Result
 
 The reconciliation adds no finding and changes no strategy. The independent-review result stands: not stable. Corrections 1–4 and the link repairs still wait for owner confirmation.
+
+## Correction Authoring (owner-confirmed)
+
+The owner approved corrections 1–4 and the recommended link repairs ("approve all", 2026-10-16). Applied:
+
+1. **Hybrid fallback.** Item 2 Boundaries: under the fallback Paseo still creates sessions, which get origin records and parent links; Paseo as display only is not yet realized; item 2 returns to Roadmap Develop for an owner decision before 2b or any later item builds on it.
+2. **Graph views.** Item 2's adopted-proposal line and `disposition.md`: per-session metrics reuse the `cli-agent-actions` session reader; graph queries, lineage views and review-loop views move to a new Later direction entry, with ownership undecided.
+3. **`cli-agent-actions` boundary.** Item 4 relationship: transitions reuse the delivered runtime; that roadmap's boundary is no model router or orchestration framework; the post-review-routing exclusion applies only to its item 4 candidate and bounded effects sit in its follow-on pool. 4a now qualifies runtime extensions, effect contracts and recovery proof.
+4. **Archiving.** Item 2c: "no remaining work" also requires no owed lifecycle work such as an expected return; a session that launched an isolated reviewer stays open for Stage 2, and the reviewer is archived once its result is collected.
+5. **Links.** The moved review's two relative links now resolve from `review-history/`. The preserve-accepted-findings disposition's destination now points to item 3; its body text is left as the historical adoption record. The archived session-provenance-graph `improvement.md` is unchanged; its sibling link records where the packet lived.
+
+Unchanged: objective, principles, items 1 and 3, item 4 rollout order, sequence, simpler alternative, Not included, completion criterion. All links in the edited files resolve. Each correction states the accepted meaning only; no other strategy changed.

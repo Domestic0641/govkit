@@ -115,9 +115,10 @@ revision below ("I approve."):
   (why it exists, which workflow and target it serves) and a link to the
   session that created it. Paseo only imports and displays these sessions.
 - **Adopted proposal:** [session provenance graph](../../improvements/archive/2026-10-16-session-provenance-graph/improvement.md),
-  whole. Its read-only views go to the
-  [`cli-agent-actions` session reader](../cli-agent-actions/roadmap.md#evaluation-capability--native-session-reader-and-behaviour-evidence)
-  rather than to this roadmap.
+  whole. Per-session metrics reuse the
+  [`cli-agent-actions` session reader](../cli-agent-actions/roadmap.md#evaluation-capability--native-session-reader-and-behaviour-evidence).
+  That reader doesn't provide the packet's graph queries, lineage views or
+  review-loop views; they move to Later direction, with ownership undecided.
 - **Parts, each its own change:**
   - **2a. Feasibility proof.** Evidence only: create a Pi session with a
     parent link, an origin record and a first message, then import it into
@@ -131,15 +132,21 @@ revision below ("I approve."):
     session graph. Once a transition has verified that the next session
     started, and the source session has no remaining work, the source session
     is archived in Paseo. "No remaining work" means its checkpoint is
-    recorded, no question to the owner is pending, and nothing it started is
-    still running. Archiving is a soft delete; the Pi session file stays.
+    recorded, no question to the owner is pending, nothing it started is
+    still running, and it owes no further lifecycle work, such as an expected
+    return. A session that launched an isolated reviewer still owes Stage 2,
+    so it stays open; the reviewer is archived once its result is collected.
+    Archiving is a soft delete; the Pi session file stays.
 - **Why second:** Escalation and transitions launch sessions. Building them on
   `paseo run` would mean moving them later. Session history also gives the
   evidence for "the same problem came back".
 - **Dependencies:** Item 1 accepted.
 - **Boundaries:** Paseo is only a display; it never becomes the record. No
   hard deletion of sessions. If 2a shows Pi-native creation won't work, the
-  item uses the hybrid fallback instead of being dropped.
+  item uses the hybrid fallback instead of being dropped. Under the fallback,
+  Paseo still creates sessions; they get origin records and parent links, but
+  Paseo as display only is not yet realized. Item 2 then returns to Roadmap
+  Develop for an owner decision before 2b or any later item builds on it.
 - **Primary real-use proof:** Sessions of a real change are created by Pi,
   their origin and parent can be read from Pi session files alone, Paseo shows
   them with numbered titles, and handed-on sessions are archived.
@@ -227,7 +234,8 @@ revision below ("I approve."):
   next:**
   - **4a. Plan Review stable → Change Execute** (fresh worker). Frequent, a
     clear boundary and low authority risk. This change also builds the shared
-    action.
+    action, and qualifies any runtime extensions, effect contracts and
+    recovery proof the action needs.
   - **4b. Isolated review launch and return.** Moves today's review launch
     onto the action.
   - **4c. Execute or Change Review → planner session**, when isolation is
@@ -248,11 +256,14 @@ revision below ("I approve."):
   transitions to learn from. Only `never-ask` needs item 3.
 - **Dependencies:** Item 2 accepted. 4b–4f need 3c and 3d; 4f launches the
   plan-named agents that 3c introduces.
-- **Relationship to `cli-agent-actions`:** Transitions are built on the
+- **Relationship to `cli-agent-actions`:** Transitions reuse the
   [action runtime](../cli-agent-actions/roadmap.md) that roadmap has
-  delivered. That roadmap still excludes post-review routing and actions with
-  real effects; 4a's planning handles that overlap. This roadmap doesn't edit
-  `cli-agent-actions`, and each item is owned by one roadmap.
+  delivered. That roadmap's own boundary is no model router or orchestration
+  framework; transitions use plan-named agents rather than a model router.
+  Its post-review-routing exclusion applies only to its item 4 candidate, and
+  bounded effects sit in its follow-on pool; 4a qualifies what the action
+  needs from the runtime. This roadmap doesn't edit `cli-agent-actions`, and
+  each item is owned by one roadmap.
 - **Boundaries:** Authority decisions stay with the owner under every
   setting. Independent review stays independent. Transitions outside changes,
   such as to Improvement Capture or Roadmap Develop, are not part of this
@@ -292,6 +303,10 @@ These are recorded direction, not items:
   measured evaluation in
   [`cli-agent-actions` item 5](../cli-agent-actions/roadmap.md#5-deliver-reviewed-work-through-a-bounded-lower-cost-worker).
 - Boards that only display state.
+- Session graph views: graph queries, lineage views and review-loop views
+  from the [session provenance graph](../../improvements/archive/2026-10-16-session-provenance-graph/improvement.md)
+  packet. The `cli-agent-actions` session reader covers only per-session
+  metrics. Ownership is undecided.
 
 ## Not included
 
