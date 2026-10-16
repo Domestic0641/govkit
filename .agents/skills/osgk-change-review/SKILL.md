@@ -343,6 +343,10 @@ with these exact values:
   with evidence, requested observation/decision, expected result, and safe
   alternatives. Preserve unaffected results, repeat only invalidated
   observations, and never infer acceptance.
+- After Human Acceptance, offer the Change Complete launch through
+  [Owner-approved session launch](../../../.openspec-kit/standards/harness-workspaces.md#owner-approved-session-launch),
+  using the worker role under its approval rules. Acceptance alone does not
+  approve a launch.
 
 ## Writes, validation, and checkpoint
 

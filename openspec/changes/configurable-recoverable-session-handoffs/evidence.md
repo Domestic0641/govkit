@@ -149,3 +149,71 @@ Result: delivery stable for Human Acceptance 1, with no blocking findings and no
 Checkpoint action: Stage 1 substantively relied on `27800dbc`; preserve it. Create one terminal automatic-review record successor, retaining `execute: deliver configurable recoverable session handoffs`, with only evidence.md, findings.md and the complete Stage 1 JSON. This includes the pending Preflight entry from the same run. No amendment or publication. Historical untracked round-6 report remains excluded and unchanged.
 
 Same-context rewrite: targets are findings.md dispositions, this review result and the owner-facing feature answer/HA1 request. Replaced blanket “Paseo profiles cannot support thinking” with the verified schema fact; separated current delivery recommendation from possible future adapter work. Rewrote “tools contradict OSGK” as a scope-specific permission/containment choice, not a universal ban. Preserved source/version limits, global-prompt caution, no activation authority, exact reviewer result and explicit pending acceptance. No unresolved protected meaning or missing disposition remains.
+
+## Correction delivery — Task 6.1 / Automated Evidence 10
+
+Mapped `stage-1-review` directly to planner and removed the redundant reviewer role. Existing helpers already select by workflow, so no helper change was needed. Updated shipped-file, tier, cycle and duplicate-overlay tests and current consumer wording; historical records are unchanged. `node --test tests/session-handoff.test.mjs`: 34 passed. `grep -rn "reviewer role\|role: planner" .openspec-kit .agents/skills`: only worker extraordinary reference remains. Scope: local deterministic tests, no live launch. Existing AE9 remains valid because the selected default pair is unchanged.
+
+## Correction delivery — Task 6.2 / Automated Evidence 11
+
+Claim: preserve every existing workspace rule while making the execution path easier to follow. Compared the complete `236a61cc` document with the revision, not just keyword presence. Word count: 3506 → 3495 (11 fewer), despite the new approved fresh-session rule and isolation clarification. Pre-edit incoming links were inventoried with `rg -n 'harness-workspaces.md#' --glob '*.md' --hidden -g '!.git'`; all 14 original heading anchors remain. A set comparison of normalized old/new headings confirms retention. `git diff --check` passes. This establishes structural compatibility, not owner comprehension or Human Acceptance.
+
+### Rule-by-rule old-to-new map
+
+Unchanged sections retain every sentence in place: Classify target placement; Isolated roadmap workspace (steps 1–5); Paseo workspace provisioning introduction; Bounded launch recovery (inventory, marker/cap, candidate inspection, stop cases, source-qualified retry, immutable request, no send retry and attempt records); Work transitions inside a stage (task approval, explicit pair, source reference, helper requirement and offered direct-launch procedure); Workspace naming and duplicate primary records; Completion and retained workspaces; Supported observations and limits. Commands and packet schemas remain unchanged.
+
+| Old section / normative sentence or clause | New location / treatment |
+| --- | --- |
+| One project: single project, primary path/name, public inventory, membership/cwd, project ID, reuse-only launches | Resolve project membership, first paragraph; all clauses retained. |
+| Missing project: approved one create, path/name check, failure/ambiguity read-only/no retry | Resolve project membership, second paragraph. |
+| Duplicate project/workspace: stop, report/manual handoff, no merge/delete/archive; separate title/archive rules; Linux enforcement | Same paragraph, final sentences. |
+| Operations repository/branch/checkpoint/worktrees/occupancy prerequisite | Select the provisioning route introduction. |
+| Exact workspace reuse without comparison-base gate | Table row 1. |
+| Absent branch/path and local-default checkpoint prerequisites | Table row 2 and unchanged branch-off command. |
+| Existing unoccupied branch at checkpoint; checkout-branch/no base | Table row 3 and unchanged command explanation. |
+| Registered foreign checkout: no attach/second checkout, preserve ownership/history, native route or limitation | Table row 4. |
+| No deletion/recreation, suffix or comparison repair | Sentence immediately below table. |
+| Existing checkout identity/checkpoint and inaccurate comparison metadata; use Git | Unchanged paragraph following create command. |
+| Launcher resolution, native platform invocation, helper precheck | Run and verify the transition, first paragraph unchanged. |
+| Initiate verify-session/ready-for-scaffold, absent branch/default proof, apply/no-apply, no substitute worktree/scaffold/launch, native route and terminal continuation | Same subsection, unchanged second paragraph. |
+| Transfer-before-placement, eligible provision/reuse, stop after handoff, foreign/native/roadmap exceptions | Same subsection, unchanged third paragraph. |
+| Destination startup/PASEO_AGENT_CWD equality, no command-cwd substitute, read-only verification | Same subsection, unchanged fourth paragraph. |
+| One-create reconciliation ≤120 seconds, unique canonical branch/checkpoint, route-specific base metadata, no repair/retry after uncertainty | Same subsection, unchanged fifth paragraph. |
+| No-create fresh eligibility; one copyable bounded owner command; unresolved result ineligible; no invented syntax | Return a manual continuation, first paragraph unchanged. |
+| Manual syntax/postconditions, no base for existing branch, no attachment | Return a manual continuation, second paragraph opening. |
+| End provisioning; no launch/model/wait; exact workspace startup and complete same-response continuation with authority/evidence/fresh placement | Same paragraph; all continuation fields retained, no deferral. |
+| Model roles: managed default/project overlay, only file read, no authority; version/maps/default/tiers/references/inventory | Configure and resolve a role, opening paragraphs unchanged. |
+| Overlay replaces setting/workflows/whole tiers only; added role default; empty workflows; duplicate mappings; malformed cases/report/ask/no silent ignore | Merge and validate list, bullets 1–4 respectively. |
+| Lifecycle mapping/work explicit pair/planner absent extraordinary tier | Closing mapping paragraph; reviewer indirection intentionally removed under 6.1. |
+| Approval table, explicit choice precedence, escalation approval, reviewer precedence/external alternative/unusable fallback and read-only profile commands | Confirm the launch, retained; planner replaces reviewer under 6.1. |
+| Launch approval sources, always-ask, no/silence/manual | Owner-approved session launch step 1, shortened and linked to canonical Model roles. |
+| Project/workspace, Linux-local limitation/manual fallback, no create at launch | Step 2 unchanged. |
+| Pi unless explicitly selected provider, never pi-reviewer; pair/approval/unmapped question; no provider default | Step 3; question detail and isolated-review route remain canonical in Model roles and review rules rather than duplicated. |
+| One helper command, derived identity, strict routing packet/source-session requirements/feedback | Step 4 unchanged. |
+| Bounded recovery, observed identity before private packet, no cwd/new-workspace/remote, detach, short report, no rename | Step 5 unchanged. |
+| Failed start/identity/send manual packet and attempts; no extra retry; receiver admission; one-handoff authority | Step 6 unchanged. |
+| Helper operations, manual no effects, start/profile-only Paseo, review finish/lifecycle detach, adoption/no registry/orchestration | Closing operations paragraph unchanged. |
+
+Intentional approved additions, not equivalence claims: owner-facing summary; roles select only model/reasoning while review rules own isolation/frozen packet; fresh-session entries and same-session Update/follow-up Plan Review rule from Task 7.2. No other normative removal or meaning change was found.
+
+### Execution-owned writing reconciliation
+
+Invoked same-context rewrite for the actual revised harness document, isolated-review wording, model-role comments, Plan Review wording, Change Review acceptance-launch paragraph, Change Update transfer paragraph and this evidence entry. Audience: owners and executing agents following workspace and correction handoffs. Reorganized the provisioning path into resolve/select/run/return, rewrote branch prose into a table, replaced repeated selection instructions with canonical links, and shortened the continuation and approval paragraphs. Compared the candidate against the source clause by clause using the map above. Consumer substitutions and machine identifiers were substantially retained because their precise role/provider distinction matters. Evidence prose was shortened to claims, checks and limits. No unresolved meaning remains; Human Acceptance is still pending.
+
+## Correction delivery — Task 6.3 / Automated Evidence 8, 10, 11
+
+`./osgk-test`: 87/87 passed on the integrated correction. `openspec validate configurable-recoverable-session-handoffs --strict`: valid. `git diff --check`: clean. Focused helper tests: 35/35 passed. No real launch repeated: AE9's requested and observed planner default pair is unaffected. Existing AE1–7 claims remain supported by the regression; earlier source-qualified retry limitations are unchanged.
+
+## Correction delivery — Task 7.1 / Automated Evidence 12
+
+Removed Change Update from lifecycle entries and mapped Change Complete to worker. Focused tests prove `lifecycle-entry-unknown`, a manual handoff and zero Paseo calls for Update; the shipped worker workflows are Execute and Complete, with identical resolution at every tier (including absent extraordinary pair). `node --test tests/session-handoff.test.mjs`: 35/35 passed. No live launch is needed or performed.
+
+## Correction delivery — Task 7.2
+
+Delivered D5 fresh-session entries in the canonical launch section, with Update and following Plan Review retained in the Stage 2 session and isolated Stage 1 preserved. Change Update transfer now returns a manual handoff; Change Review offers Complete through the approval-gated worker route after acceptance. `grep -n "Change Update" .openspec-kit/standards/harness-workspaces.md` identifies only the prohibition/same-session rule, not a launch route. Compared against the fresh-session `governed-work` requirement and Feedback Item 3; the AE11 map explicitly treats these as approved additions.
+
+## Correction delivery — Task 7.3 / Automated Evidence 8, 12
+
+Final integrated `./osgk-test`: 87/87 passed; strict validation: valid; `git diff --check`: clean. No live launch, remote host action, publication, acceptance or accepted-spec edit. Plan-relative baseline/challenge/reconcile: direct workflow mapping and one entry-set removal fully satisfy the correction; existing selection code already handles both, so no new module, state, abstraction or coordination was added. Focused tests protect overlay collisions, tier identity and refusal-before-effects. The document table and canonical links replace duplicated explanation without dropping safeguards.
+
+Execution scope packet: Tasks 6.1–6.3 and 7.1–7.3 complete. Changed paths are the model-role default, lifecycle entry set, helper tests, harness/isolated-review standards, Plan Review/Change Review/Change Update skills, and this change's tasks/evidence. AE10–12 are newly established; AE8 rerun; AE1–7 regression retained and AE9 reused because default pair and launch mechanics did not change. Human Acceptance 1 remains pending. No plan, delta, roadmap or historical review record changed. Return automatically to bounded Change Review Preflight against reviewed base `236a61cc`.

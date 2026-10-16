@@ -11,7 +11,7 @@ import { launchSession } from './launch.mjs';
 import { loadProfiles, selectPair } from './profiles.mjs';
 
 const ENTRIES = new Set(['osgk-change-initiate', 'osgk-plan-review', 'osgk-change-execute', 'osgk-change-review',
-  'osgk-change-update', 'osgk-change-complete']);
+  'osgk-change-complete']);
 
 /** The calling session's own identity, from its environment; null when no readable session file is known. */
 export function readSourceSession(env = process.env) {

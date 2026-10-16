@@ -1,5 +1,9 @@
 # Harness workspaces
 
+Keep each change in its canonical workspace. Verify placement before editing,
+resolve the configured model and approval before launching, and stop rather
+than retry an uncertain operation. The procedures below define each check.
+
 This standard owns the optional workspace adapter between governed Git lineage
 and Paseo. Git placement remains authoritative. Paseo supplies a visible
 workspace and owns its managed worktree; it does not decide whether governed
@@ -73,33 +77,34 @@ identity. Each governed change uses the canonical branch
 
 ### One project, one change workspace
 
-On each host, use the single project whose path is the repository's primary
-checkout (the parent of the Git common directory), named after the repository.
-Resolve it and the change workspace from public inventory before provisioning
-or launching. The workspace must belong to that project and its canonical cwd
-must equal the registered change worktree. Pass the resolved project ID as
-`--project <project-id>` when provisioning; launches reuse the workspace ID and
-never create a workspace.
+#### Resolve project membership
 
-If the project is missing, create it once with `paseo project create
-<primary-checkout> --json` under the applicable approval. Verify its path and
-name before proceeding. If the call fails or its result is ambiguous, reconcile
-read-only; never retry the create. Duplicate projects or target workspaces stop
-creation and launch: report the records and return the manual handoff, without
-merging, deleting or archiving them. Existing primary-title reconciliation and
-archive rules remain separate. Enforcement added here is local Linux only;
-other hosts retain these rules as guidance.
+On each host, resolve public inventory to one project named after the
+repository, at its primary checkout (parent of the Git common directory).
+Before provisioning or launching, verify workspace membership and canonical
+cwd equal to the registered change worktree. Provision with
+`--project <project-id>`; launches reuse the workspace ID, never create one.
 
-Before provisioning, Operations must establish the repository, exact canonical
-branch/checkpoint facts, registered worktrees, and absence of conflicting
-occupancy. Reuse an exact existing workspace without a comparison-base gate.
-When the branch is absent, also require the target path to be absent and the
-qualified local default ref to equal the checkpoint. When the branch exists at
-the checkpoint and is unoccupied, create a checkout-branch workspace without a
-base argument. When it occupies one exact registered non-Paseo checkout without
-a reusable workspace, do not attach or create a second checkout. Preserve its
-history and ownership; continue native Git work or report the exact Paseo-bound
-session limitation. Never delete or recreate it, accept a suffix, or repair
+If missing, create the project once with approved `paseo project create
+<primary-checkout> --json`; verify path and name. Failure or ambiguity permits
+read-only reconciliation, never another create. Duplicate projects/workspaces
+stop creation and launch: report records and return the manual handoff; do not
+merge, delete or archive them. Primary-title/archive rules remain separate.
+Enforcement is local Linux only; elsewhere these rules remain guidance.
+
+#### Select the provisioning route
+
+Before provisioning, Operations establishes the repository, canonical branch
+and checkpoint, registered worktrees, and absence of conflicting occupancy.
+
+| Observed state | Permitted route |
+| --- | --- |
+| Exact existing workspace | Reuse it; no comparison-base gate. |
+| Branch absent | Require absent target path and qualified local default ref equal to checkpoint; create once with branch-off below. |
+| Branch at checkpoint, unoccupied | Create with checkout-branch and no base argument. |
+| Branch in one registered non-Paseo checkout, no reusable workspace | No attachment or second checkout; preserve history and ownership, continue natively or report the Paseo-bound limitation. |
+
+Never delete or recreate an existing checkout, accept a suffix, or repair
 comparison metadata.
 
 For an absent branch, invoke Paseo's public interface once:
@@ -120,6 +125,8 @@ An already-checked-out foreign branch has no automatic Paseo creation route.
 Existing-branch checkout success requires exact identity and checkpoint, but
 comparison metadata may be inaccurate or unavailable; report that limitation
 and use Git for exact history and diffs.
+
+#### Run and verify the transition
 
 Resolve a non-empty absolute `PASEO_CLI` first; otherwise resolve `paseo` on
 `PATH`. Invoke Windows `.cmd` launchers through the native command processor
@@ -167,6 +174,8 @@ exact local ref in Paseo metadata; existing-branch checkout does not. Malformed,
 new-branch creation unsuccessful without repair or cleanup. A failure or timeout may have succeeded
 remotely, so it is `unresolved`, never an instruction to retry.
 
+#### Return a manual continuation
+
 If automation made no create call and a fresh precheck proves absence and
 route-specific eligibility—absent branch/path/workspace with default ref at
 the checkpoint, or existing unoccupied branch at the checkpoint without a
@@ -177,17 +186,14 @@ attempt, return the command only as recovery context and keep it ineligible
 until later facts clear the ambiguity and still prove absence. Never fabricate
 a command when the launcher or supported syntax cannot be established.
 
-The manual command uses the eligible route's exact public syntax and receives
-the same route-specific postcondition verification. Existing-branch checkout
-commands omit base selection; no automatic attachment command is offered.
-Provisioning ends after postcondition verification. With no approved supported
-launch, tell the owner to open the exact workspace and start an agent there. In that same successful
-response, include the complete copyable receiving-agent continuation: lifecycle
-action, repository, change, canonical branch, exact checkpoint, workspace/path
-identity, applicable authority, unresolved evidence, and the requirement to
-requalify generic and actual-session placement before mutation. Do not defer the continuation until another owner request. Provisioning itself
-never launches a provider, chooses a model or waits for an agent; only the
-separate approved launch below may do so.
+Verify manual creation with the same route-specific syntax and postconditions;
+existing-branch checkout omits base selection, and attachment is unavailable.
+Provisioning then ends: it never launches, selects a model or waits for an
+agent. Without an approved supported launch, tell the owner to open the exact
+workspace and start there. In that response, supply the complete copyable
+continuation: lifecycle action, repository, change, canonical branch, exact
+checkpoint, workspace/path, authority, unresolved evidence, and fresh generic
+and actual-session placement checks before mutation. Never defer it.
 
 ## Model roles
 
@@ -209,20 +215,25 @@ References resolve the same tier in the named role; cycles or unknown roles
 make that tier unusable. An absent higher tier, including through a reference,
 requires an owner-named pair. Model IDs must match the live inventory exactly.
 
-Merge only these fields: the overlay replaces `launch-approval` when present,
-replaces a role's `workflows` when present, and replaces each named tier in
-full. It may add a role with only its default tier. Nothing deeper merges.
-Use `workflows: []` to remove a mapping and restore the ordinary question.
-A workflow mapped by two roles makes the merged file malformed, including
-when a Kit upgrade creates the duplicate. A missing or malformed default,
-malformed overlay, incomplete pair, unknown tier or wrong version leaves no
-usable profile: report `profile-invalid:<reason>` and ask for a pair. Do not
-silently ignore a malformed overlay.
+Merge and validate as follows:
 
-Lifecycle entry names map to their configured roles; `stage-1-review` maps to
-the reviewer role. Work launches have no mapping and always need an explicit
-pair. The shipped reviewer references the planner at each tier; the planner's
-extraordinary tier is deliberately absent, so escalation there asks the owner.
+- Replace only supplied `launch-approval`, each supplied role's `workflows`,
+  and each named tier in full. Nothing deeper merges.
+- An added role needs only its default tier. `workflows: []` removes a
+  mapping and restores the ordinary question.
+- Duplicate workflow mappings are malformed, including duplicates introduced
+  by a Kit upgrade.
+- A missing or malformed default, malformed overlay, incomplete pair, unknown
+  tier or wrong version leaves no usable profile. Report
+  `profile-invalid:<reason>` and ask for a pair; never ignore a malformed overlay.
+
+Roles choose only the model and reasoning level. The review rules decide
+whether review is isolated and require its fresh `pi-reviewer` session and
+frozen packet; model selection does not change those safeguards.
+
+Lifecycle entries map to configured roles; `stage-1-review` maps to planner.
+Its extraordinary tier is deliberately absent, so ask the owner for that pair.
+Work launches are unmapped and always require an explicit pair.
 
 ### Confirm the launch
 
@@ -239,7 +250,7 @@ Original request words alone do not confirm a default-tier `always-ask`
 launch. An explicit owner-named pair counts as approval and bypasses this
 table. Escalation is a situational recommendation with reasons, never automatic;
 every escalation needs owner approval. For isolated review, selection order is
-controlling plan → current Direction → reviewer role under this setting →
+controlling plan → current Direction → planner role under this setting →
 local-or-external question. Under `always-ask`, state the local pair and offer
 external as the alternative. If no usable role exists, recommend an available
 pair with a task-based reason, list alternatives and ask; do not launch until
@@ -273,31 +284,35 @@ Results report selection and attempt records; no persistent registry is used.
 
 ## Owner-approved session launch
 
-Use `.openspec-kit/bin/session-handoff.mjs` for a fresh-session change-lifecycle
-handoff into the verified change workspace: an Initiate continuation or a
-handoff between Plan Review, Change Execute, Change Review, Change Update and
-Change Complete. Roadmap Develop and Improvement Capture remain manual.
-A request to start a fresh session for the same Plan or Change Review is
-covered; a request for independent review alone is not a launch request and
-keeps the review's fresh-session instruction.
+Use `.openspec-kit/bin/session-handoff.mjs` for eligible fresh-session
+change-lifecycle handoffs into the verified workspace. Offer a fresh session
+on entry into Change Initiate, Plan Review from Initiate or Execute, Change
+Execute, Change Review from Execute, and Change Complete from Change Review.
+A request for a fresh session for the same Plan or Change Review is also
+covered; independent review alone is not a launch request and retains the
+review's fresh-session instruction. Roadmap Develop and Improvement Capture
+remain manual.
 
-1. Identify the owner's approval source: an explicit request to start/open a
-   session for identified change-lifecycle work; approval of Initiate's confirmed
-   planning meaning (also covering provisioning and its continuation); the review
-   rules' local-or-external choice or configured reviewer role under
-   [Model roles](#model-roles); or a yes to one offer at the handoff. Apply
-   Model roles' launch confirmation, including its `always-ask` yes. No, silence or no answer keeps the
-   existing manual handoff and runs no launch command.
+Change Update never gets a fresh-session launch. It and the following Plan
+Review stay in the Plan Review or Change Review session whose Stage 2 confirmed
+the correction. If isolated-context review is warranted, use the existing
+isolated Stage 1 route. For plan-changing feedback during Execute, offer a
+fresh planner session entering Plan Review; it runs Update and follow-up Plan
+Review in that session, then a fresh Execute session resumes delivery.
+
+1. Identify approval: an explicit lifecycle-session request; Initiate's
+   confirmed planning meaning (including provisioning and continuation); the
+   review's local/external choice or configured planner role; or yes to a
+   handoff offer. Apply [Model roles](#model-roles), including `always-ask`.
+   No or silence means manual handoff, no launch.
 2. Resolve the one project and change workspace above. The Paseo implementation
    is Linux/local-host only. On Windows, a remote configured host, missing or
    incompatible CLI, or an unresolved workspace, return the same complete manual
    packet with the exact reason. Never select or create a workspace at launch.
-3. Use provider `pi` for lifecycle work unless the owner names another installed
-   provider; never use `pi-reviewer` for lifecycle work. Resolve the pair and
-   approval through [Model roles](#model-roles). For an unmapped workflow or
-   work launch, ask for an available pair with a short task-based recommendation
-   and alternatives. Never use the provider's configured default. Isolated
-   Stage 1 follows [Review and response](review-and-response.md#freeze-a-contained-packet).
+3. Use `pi` for lifecycle work unless the owner names another installed
+   provider; never use `pi-reviewer`. Resolve the pair, approval, and any
+   unmapped-workflow or work-launch question through [Model roles](#model-roles).
+   Never use the provider default.
 4. Launch with one command from the change's worktree; the helper derives
    repository, branch, change and checkpoint:
 

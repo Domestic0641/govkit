@@ -73,16 +73,16 @@ Execution rules for every task:
 
 These tasks supersede the reviewer-role parts of Tasks 3.1, 3.2, 4.2, 5.2 and 5.4. Behaviour does not change: the removed role pointed at the planner at every tier.
 
-- [ ] 6.1 Remove the reviewer role.
+- [x] 6.1 Remove the reviewer role.
   - Deliverable: `.openspec-kit/config/model-roles.yaml` drops `reviewer` and lists `stage-1-review` under the planner's `workflows`, matching `design.md` › D2. `profiles.mjs`, `review.mjs` and any other helper code resolve isolated review through `stage-1-review` without naming a reviewer role. `tests/session-handoff.test.mjs`: the shipped-file test expects planner and worker only; the "reviewer → planner" test becomes "`stage-1-review` → planner pair at every tier"; add a test that an overlay adding a role with `stage-1-review` without replacing the planner's `workflows` is malformed; review-launch tests still dispatch with the planner default pair.
   - Wording: "reviewer role" becomes "planner role" in `harness-workspaces.md`, `isolated-agent-profiles.md` and `osgk-plan-review/SKILL.md`. Archived evidence and earlier review records stay as written.
   - Verification: `grep -rn "reviewer role\|role: planner" .openspec-kit .agents/skills` shows only the worker's extraordinary reference and no reviewer role; focused tests pass.
   - Expected result: Automated Evidence 10.
-- [ ] 6.2 Streamline `harness-workspaces.md` without removing content.
+- [x] 6.2 Streamline `harness-workspaces.md` without removing content.
   - Deliverable: the edits in `design.md` › D5 streamlining bullet, including the sentence separating model selection from review isolation. Before editing, list every heading anchor that other repository files link to (`grep -rn "harness-workspaces.md#"`); keep each one.
   - Verification: a rule-by-rule map in `evidence.md` (old section/sentence → new location) covering every normative sentence; re-run the anchor grep and confirm every link resolves; `git diff --check`.
   - Expected result: Automated Evidence 11; no rule removed or changed in meaning; the file is shorter, with the reduction recorded.
-- [ ] 6.3 Regression and records.
+- [x] 6.3 Regression and records.
   - Deliverable: `./osgk-test`, `openspec validate configurable-recoverable-session-handoffs --strict`, and `evidence.md` entries for Tasks 6.1–6.2.
   - Expected result: all pass (Automated Evidence 8, 10, 11). The AE9 real launch is not repeated, because selection resolves to the same planner default pair.
 
@@ -90,12 +90,12 @@ These tasks supersede the reviewer-role parts of Tasks 3.1, 3.2, 4.2, 5.2 and 5.
 
 These tasks supersede the parts of Tasks 3.x and 5.x that let the helper launch Change Update or leave Change Complete unmapped.
 
-- [ ] 7.1 Helper and Kit default.
+- [x] 7.1 Helper and Kit default.
   - Deliverable: `paseo.mjs` drops `osgk-change-update` from its lifecycle entries; `model-roles.yaml` adds `osgk-change-complete` to the worker's `workflows` (`design.md` › D2). `tests/session-handoff.test.mjs`: a lifecycle start for `osgk-change-update` refuses with `lifecycle-entry-unknown`, returns the manual handoff and runs no Paseo command; `osgk-change-complete` resolves to the worker pair at every tier; the shipped-file test expects the worker's two workflows.
   - Expected result: Automated Evidence 12.
-- [ ] 7.2 Rules and skills.
+- [x] 7.2 Rules and skills.
   - Deliverable: the *Fresh-session entries* edits in `design.md` › D5 to `harness-workspaces.md`, `osgk-change-review` (acceptance handoff offers the Change Complete launch) and `osgk-change-update` (workspace transfer returns the manual handoff). Do this together with Task 6.2 and include the new rule in its old-to-new map as an intentional change.
   - Verification: `grep -rn "Change Update" .openspec-kit/standards/harness-workspaces.md` shows no launch path for Update; read against the new `governed-work` requirement.
-- [ ] 7.3 Regression and records.
+- [x] 7.3 Regression and records.
   - Deliverable: `./osgk-test`, strict validation, `git diff --check`, and `evidence.md` entries for Tasks 7.1–7.2.
   - Expected result: all pass (Automated Evidence 8, 12). No live launch: the change adds only a refusal and a mapping to an existing pair.

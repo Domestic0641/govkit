@@ -581,9 +581,8 @@ test('unknown errors, model rejection, malformed start and delayed creation neve
 import { renderReadableYaml } from '../.openspec-kit/lib/agent-action-runtime/yaml.mjs';
 import { loadProfiles, selectPair } from '../.openspec-kit/lib/session-handoff/profiles.mjs';
 const profileBase = { version: 1, 'launch-approval': 'always-ask', roles: {
-  planner: { workflows: ['osgk-plan-review', 'osgk-change-review'], default: { model: 'exact/model', thinking: 'low' },
+  planner: { workflows: ['osgk-plan-review', 'osgk-change-review', 'stage-1-review'], default: { model: 'exact/model', thinking: 'low' },
     'first-line': { model: 'exact/model', thinking: 'high' } },
-  reviewer: { workflows: ['stage-1-review'], default: { role: 'planner' }, 'first-line': { role: 'planner' }, extraordinary: { role: 'planner' } },
 } };
 async function profilesFrom(base = profileBase, overlay) {
   return loadProfiles({ root: '/test', readFile: async path => {
@@ -601,19 +600,20 @@ test('profiles merge named tiers and workflows, add roles, and fail closed on ma
   assert.equal(selectPair({ profiles: p, workflow: 'custom' }).pair.model, 'custom/model');
   for (const overlay of ['broken: [', { version: 2, roles: {} }, { version: 1, roles: { planner: { surprising: {} } } },
     { version: 1, roles: { planner: { default: { model: 'only' } } } },
+    { version: 1, roles: { custom: { workflows: ['stage-1-review'], default: { model: 'x', thinking: 'low' } } } },
     { version: 1, roles: { other: { workflows: ['osgk-plan-review'], default: { model: 'x', thinking: 'low' } } } }]) {
     const invalid = await profilesFrom(profileBase, overlay); assert.equal(invalid.usable, false);
     assert(invalid.reason.startsWith('profile-invalid:'));
   }
 });
-test('profiles resolve references, absent tiers, cycles and uncovered workflows', async () => {
+test('stage-1-review resolves planner at every tier; references, cycles and uncovered workflows', async () => {
   const p = await profilesFrom(); const approval = { source: 'launch-statement-yes', ownerWords: 'yes' };
   assert.equal(selectPair({ profiles: p, workflow: 'stage-1-review', approval }).pair.model, 'exact/model');
   assert.equal(selectPair({ profiles: p, workflow: 'stage-1-review', tier: 'first-line', escalationApproval: 'yes' }).pair.thinking, 'high');
   for (const workflow of ['stage-1-review', 'osgk-plan-review'])
     assert.equal(selectPair({ profiles: p, workflow, tier: 'extraordinary', escalationApproval: 'yes' }).reason, 'owner-pair-required');
   assert.equal(selectPair({ profiles: p, workflow: 'uncovered' }).reason, 'model-choice-required');
-  const cyclic = structuredClone(p); cyclic.roles.planner.default = { role: 'reviewer' };
+  const cyclic = structuredClone(p); cyclic.roles.planner.default = { role: 'planner' };
   assert.equal(selectPair({ profiles: cyclic, workflow: 'stage-1-review', approval }).status, 'unusable');
   cyclic.roles.planner.default = { role: 'unknown' };
   assert.equal(selectPair({ profiles: cyclic, workflow: 'stage-1-review', approval }).status, 'unusable');
@@ -640,9 +640,18 @@ test('profile approval table covers lifecycle and review, explicit choices win',
 test('shipped model roles load through the production YAML reader', async () => {
   const p = await loadProfiles({ root: process.cwd() });
   assert.equal(p.usable, true); assert.equal(p.launchApproval, 'always-ask');
-  assert.deepEqual(Object.keys(p.roles), ['planner', 'worker', 'reviewer']);
+  assert.deepEqual(Object.keys(p.roles), ['planner', 'worker']);
   assert.equal(p.roles.planner.default.model, 'claude-bridge/claude-opus-5-5');
   assert.equal(p.roles.worker.default.model, 'openai-codex/gpt-5.6-sol');
+  assert.deepEqual(p.roles.worker.workflows, ['osgk-change-execute', 'osgk-change-complete']);
+  for (const tier of ['default', 'first-line', 'extraordinary']) {
+    const args = { profiles: p, tier, escalationApproval: 'yes', approval: { source: 'launch-statement-yes', ownerWords: 'yes' } };
+    assert.deepEqual(selectPair({ ...args, workflow: 'osgk-change-complete' }),
+      selectPair({ ...args, workflow: 'osgk-change-execute' }));
+    const review = selectPair({ ...args, workflow: 'stage-1-review' });
+    assert.equal(review.role, 'planner');
+    assert.deepEqual(review, selectPair({ ...args, workflow: 'osgk-plan-review' }));
+  }
 });
 
 async function lifecycleRoleCase(extra = {}) {
@@ -718,4 +727,16 @@ test('review role approval, recovery and identity cleanup preserve the contained
       }
     }
   });
+});
+
+
+test('Change Update is refused with a manual handoff before any Paseo command', async () => {
+  const calls = [];
+  const result = await sessionHandoff('start', { implementation: 'paseo',
+    repository: process.cwd(), platform: 'linux', env: {}, change: 'x',
+    branch: 'change/x', checkpoint: 'abc', entry: 'osgk-change-update',
+    approval: { source: 'owner-request', ownerWords: 'start', handoff: 'Update' },
+    run: args => { calls.push(args); throw Error('must not run'); } });
+  assert.equal(result.reason, 'lifecycle-entry-unknown');
+  assert(result.manualHandoff); assert.deepEqual(calls, []);
 });
