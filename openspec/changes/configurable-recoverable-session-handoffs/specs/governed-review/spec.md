@@ -8,7 +8,7 @@ When no controlling plan entry or applicable Direction answers and the reviewer 
 - **THEN** review states the local pair, offers external, and dispatches only after the owner's yes
 
 ### Requirement: Reviewer escalation needs owner approval
-A reviewer tier above default SHALL need owner approval unless the setting is `never-ask`, the owner's standing delegation, and a written trigger applies. The agent MAY recommend it from its judgment of the review, for example for Deep or Adversarial rigor.
+A reviewer tier above default SHALL need owner approval under every setting. The agent MAY recommend it from its situational judgment of the review.
 
 #### Scenario: Agent recommends reviewer escalation
 - **WHEN** the agent judges that a review warrants a reviewer tier above default
@@ -50,7 +50,7 @@ Review Preflight SHALL decide isolation under the existing coverage and rigor ru
 - **THEN** no local-or-external question is asked and no reviewer starts
 
 ### Requirement: Only the owner selects reviewer configuration by precedence
-Only the owner SHALL select the reviewer route and a local reviewer's pair, directly or through model roles and `launch-approval`. After Preflight selects isolation, precedence SHALL be the controlling plan, then current owner Direction, then the reviewer role under the `launch-approval` setting, which under `always-ask` still asks, then one exact owner question. No agent recommendation outside `never-ask` triggers, producer lookup or provider default SHALL select a reviewer.
+Only the owner SHALL select the reviewer route and a local reviewer's pair, directly or through model roles and `launch-approval`. After Preflight selects isolation, precedence SHALL be the controlling plan, then current owner Direction, then the reviewer role under the `launch-approval` setting, which under `always-ask` still asks, then one exact owner question. No agent recommendation, producer lookup or provider default SHALL select a reviewer.
 
 #### Scenario: A controlling plan selects one pair
 - **WHEN** automatic isolation is eligible and the controlling plan records a still-supported `local` choice with a pair, or an `external` choice

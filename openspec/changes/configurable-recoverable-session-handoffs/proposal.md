@@ -48,8 +48,8 @@ duplicate session, and never change what the owner approved.
      local is the stated default and external is offered as the alternative.
    - `ask-on-escalation`: the default tier launches after the statement;
      any tier above default waits for approval.
-   - `never-ask`: launches, including escalations backed by a written
-     trigger, proceed after the statement.
+   - `never-ask`: reserved for automatic escalation criteria (roadmap item
+     2); until then it behaves as `ask-on-escalation`.
    - `always-external`: no local session; lifecycle handoffs return the manual
      packet and reviews use the External Advisory handoff.
    - An owner request that names the pair counts as approval; it never
@@ -58,11 +58,12 @@ duplicate session, and never change what the owner approved.
    - The project overlay can set `launch-approval`; the Kit default is
      `always-ask`.
    - No usable role for the workflow keeps today's question.
-3. **Escalation triggers with evidence:** the owner asks; this change's review
-   records show one (first-line) or two (extraordinary) returns by Plan Review
-   or Change Review; or the latest review recorded Deep or Adversarial rigor
-   (first-line). The owner's request names its tier. `never-ask` is the
-   owner's standing delegation for these. The agent cites the record.
+3. **Escalation is situational and owner-approved.** The agent may recommend a
+   higher tier with its reasons; every escalation needs the owner's approval
+   under every setting. Automatic escalation criteria — escalating only when
+   the same issue recurs unresolved, aligned with the recovery and
+   proportional review rules — are a later roadmap item.
+
 4. **Pre-launch checks.** Provider, model and reasoning level must appear in
    the live inventory. Titles are helper-built, never from handoff text, and
    capped at 200 characters or the observed Paseo limit if lower.
@@ -130,6 +131,14 @@ session-handoff helper the archived
 change built; the sibling `windows-paseo-workspaces-and-session-handoffs`
 proposal stays unchanged for later. No roadmap writes belong to this change.
 
+Planned relationship (Plan Review round 3, owner-approved): this change is
+intended to become item 1 of a new roadmap toward automated lifecycle
+handoffs, developed separately through `osgk-roadmap-develop`. Item 2 there
+covers automatic escalation criteria aligned with recovery and proportional
+review rules; a later item covers automated handoffs, woven into
+`cli-agent-actions` as effects. This change does not depend on that roadmap
+existing and makes no roadmap writes.
+
 ## Sequencing and overlap
 
 At planning time no active change branch touches
@@ -173,6 +182,11 @@ since capture narrowed or changed it:
 - Plan Review round 2, owner: "There should a project overlay for this setting
   as well but default can be always ask."; "Decision 1 - if I ask for a session
   and give the model then that counts as approval. 2 yes".
+- Plan Review round 3, owner: "Escalation should only occur when the same issue
+  comes up and is not resolved multiple times... The assessment should be
+  situational." and "approve scaling this change down to as item one and then
+  approve developing the roadmap." Automatic escalation criteria moved to the
+  roadmap's item 2.
 - Planning grants no implementation authority.
 
 ## Plan baselines
@@ -185,13 +199,13 @@ since capture narrowed or changed it:
   uncertain-outcome reconciliation (adopts a session a failed-looking start
   created); the `launch-approval` setting.
 - **Rejected:** settings inside `openspec/config.yaml` (Kit keys in OpenSpec's
-  file); automatic difficulty detection (written triggers are enough); a
+  file); automatic difficulty detection and automatic escalation criteria (roadmap item 2); a
   persistent attempt registry (the attempt record lives in the helper result).
 
 ## Evidence and Acceptance Plan
 
 - Automated Evidence 1: Model-role loading merges the Kit default and the overlay per role, per tier and for `launch-approval`, resolves role references without cycles, and reports a missing or malformed file as no usable role.
-- Automated Evidence 2: Each `launch-approval` value behaves as specified for lifecycle and review launches: `always-ask` refuses without confirmation words, `ask-on-escalation` launches the default tier and refuses escalation without approval, `never-ask` launches a triggered escalation, `always-external` starts nothing; an owner-named pair counts as approval.
+- Automated Evidence 2: Each `launch-approval` value behaves as specified for lifecycle and review launches: `always-ask` refuses without confirmation words, `ask-on-escalation` launches the default tier and refuses escalation without approval, `never-ask` behaves as `ask-on-escalation`, `always-external` starts nothing; an owner-named pair counts as approval.
 - Automated Evidence 3: Pre-launch validation refuses an unknown provider, model or reasoning level against a stubbed inventory before any `paseo run`, and resolves an alias only when exactly one inventory model matches.
 - Automated Evidence 4: Session titles are built from entry and change, never from `--handoff`, and never exceed the lower of 200 characters and the observed limit.
 - Automated Evidence 5: A confirmed rejection is corrected and retried within three attempts, a repeated identical failure stops, and no correction changes model, reasoning, workspace, task or approval.

@@ -83,3 +83,10 @@ Corrections route Change Update → Plan Review after the owner decides F3, F4 a
 | F5 `.osgk/` history | Accepted | Only `.osgk/model-roles.yaml` is read; committed config with no frame authority; reconciliation row added |
 | F6 stale names | Partly accepted | Scenario now states the role pair when usable; requirement and scenario names kept (archive rejects renamed scenarios in MODIFIED; meaning carried by text) |
 | F7 broken table | Accepted | Blank line removed |
+
+## Round 3 — owner decisions and Change Update
+
+- **Owner:** escalation only when the same issue recurs unresolved, situational; align with recovery and proportional review rules in a roadmap; "approve scaling this change down to as item one and then approve developing the roadmap."
+- **Applied:** automatic escalation triggers and the `never-ask` escalation delegation removed; escalation is a situational recommendation needing owner approval under every setting; `never-ask` behaves as `ask-on-escalation` until automatic criteria exist; F3 resolved by removal; planned roadmap relationship recorded.
+- **Validation:** strict valid; archive rehearsal passed.
+- **Next:** Plan Review round 4; roadmap development in a separate session.

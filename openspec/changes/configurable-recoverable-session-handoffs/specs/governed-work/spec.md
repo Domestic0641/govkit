@@ -62,18 +62,18 @@ Under `always-external` the helper SHALL start no local session, even when the o
 - **THEN** no Paseo session starts and the complete manual handoff is returned with reason `always-external`
 
 ### Requirement: Escalation above the default tier needs owner approval
-Under `always-ask` and `ask-on-escalation`, a `first-line` or `extraordinary` selection SHALL launch only with the owner's recorded approval words for that escalation; the helper SHALL refuse a non-default tier without them (`escalation-approval-required`). Under `never-ask`, which is the owner's standing delegation, an escalation backed by a written trigger SHALL proceed to that trigger's tier after the statement. When a tier offers alternatives the owner SHALL choose one.
+Under every setting, a `first-line` or `extraordinary` selection SHALL launch only with the owner's recorded approval words for that escalation; the helper SHALL refuse a non-default tier without them (`escalation-approval-required`). Automatic escalation criteria are out of scope; until they exist, `never-ask` behaves as `ask-on-escalation`. When a tier offers alternatives the owner SHALL choose one.
 
 #### Scenario: Escalation without approval
 - **WHEN** a launch requests the `first-line` or `extraordinary` tier without escalation approval words
-- **THEN** the helper refuses with `escalation-approval-required`, runs no Paseo command, and the source session names the trigger and options and asks the owner
+- **THEN** the helper refuses with `escalation-approval-required`, runs no Paseo command, and the source session names its reason and the options and asks the owner
 
-### Requirement: Escalation follows written triggers
-Escalation triggers SHALL be: the owner asks, naming the tier; this change's review records show one return by Plan Review or Change Review (first-line) or two (extraordinary); or the latest review recorded Deep challenge or Adversarial premise review rigor (first-line). The agent SHALL cite the record. No automatic difficulty detection SHALL select a tier.
+### Requirement: Escalation is recommended situationally
+The agent MAY recommend a tier above default from its situational judgment, citing the evidence. No automatic criterion or difficulty detection SHALL select a tier.
 
-#### Scenario: Review returns the same change twice
-- **WHEN** this change's review records show two returns and the next handoff is prepared under `always-ask`
-- **THEN** the source session cites those records, names the extraordinary-tier trigger and options and waits for owner approval
+#### Scenario: Agent recommends escalation
+- **WHEN** the agent judges that a launch warrants a higher tier
+- **THEN** it states its reasons and the tier's options and launches the higher tier only after owner approval
 
 ### Requirement: An owner-named model overrides the profile
 A model and reasoning level the owner names SHALL override the profile and count as model and launch approval for that launch. It SHALL NOT override an `always-external` route.

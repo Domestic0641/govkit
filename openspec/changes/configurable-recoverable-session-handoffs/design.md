@@ -136,16 +136,16 @@ it, because naming the pair is the approval):
 | --- | --- | --- |
 | `always-ask` | needs `--confirm <owner words>` else `launch-confirmation-required` | needs `--escalation-approval` else `escalation-approval-required` |
 | `ask-on-escalation` | launches | needs `--escalation-approval` |
-| `never-ask` | launches | launches with `--trigger <cited record>` |
+| `never-ask` | launches | needs `--escalation-approval` (same as `ask-on-escalation` until automatic criteria exist) |
 | `always-external` | `fallback` / `always-external` with the manual or External Advisory packet | same |
 
-Owner-named pairs skip only the model and approval questions; `always-external` still routes externally. Under `always-ask` an owner session request or Initiate approval without a pair still needs `--confirm`. Trigger tiers: owner request names its tier; one return or Deep/Adversarial rigor → `first-line`; two returns → `extraordinary`; `never-ask` is the owner's standing delegation for those.
+Owner-named pairs skip only the model and approval questions; `always-external` still routes externally. Under `always-ask` an owner session request or Initiate approval without a pair still needs `--confirm`. Escalation is the agent's situational recommendation and always needs owner approval; automatic criteria belong to roadmap item 2.
 
 CLI changes in `session-handoff.mjs`:
 
 - `--model`/`--thinking` stay optional; both given means `owner-named`.
 - New `--tier first-line|extraordinary`, `--confirm`, `--escalation-approval`,
-  `--trigger`, `--choice-index <n>`; alternatives without `--choice-index`
+  `--choice-index <n>`; alternatives without `--choice-index`
   return `needs-choice` with the options.
 - New read-only operation `profile --entry <e> | --kind plan|change` prints the
   setting, resolved role, every tier's pairs and their inventory validation,
@@ -158,12 +158,11 @@ CLI changes in `session-handoff.mjs`:
 **Reviewer route.** Precedence: controlling plan → current Direction →
 reviewer role under the setting → the local-or-external question. Under
 `always-ask` the statement offers external as the alternative. Reviewer
-escalation is the agent's judgment, citing a written trigger.
+escalation is the agent's situational recommendation and needs approval.
 
-**Escalation triggers.** Owner request; returns counted from this change's
-`plan-review.md` and `change-review.md` rounds whose disposition returned the
-change for correction; the latest round's recorded rigor (Deep or
-Adversarial). The agent cites the round.
+**Escalation.** Situational recommendation with cited reasons; owner
+approval under every setting. Automatic escalation criteria, aligned with
+recovery and proportional review rules, are roadmap item 2 (out of scope).
 
 ### D4. Shared launch module
 
@@ -218,7 +217,7 @@ workspace, packet, entry or approval. Packet send is never retried.
 - **Canonical owner:** a new *Model roles* section in
   `.openspec-kit/standards/harness-workspaces.md`, before *Owner-approved
   session launch*, owns files, merge, tiers, `launch-approval` values and the
-  gate table, triggers, reviewer route and the no-usable-role fallback. Other
+  gate table, escalation approval, reviewer route and the no-usable-role fallback. Other
   surfaces link to it; the YAML comments only summarise and link.
 - *Owner-approved session launch*: step 3 links to *Model roles* and keeps
   the question for unmapped workflows and work launches; steps 5–6 and the
@@ -272,8 +271,8 @@ state or service.
   uncertain start, so the helper never launches a duplicate.
 - **Kit default IDs absent on another host** → validation refuses and the
   agent asks; never substitutes.
-- **`never-ask` escalates without a question** → only by explicit project
-  choice, and only on a cited written trigger.
+- **`never-ask` and `ask-on-escalation` behave the same for now** → disclosed;
+  they diverge only when roadmap item 2 defines automatic criteria.
 
 ## Migration Plan
 
