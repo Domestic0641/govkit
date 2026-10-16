@@ -52,7 +52,10 @@ None.
 - `change-initiation`: Initiate scans all active packets and dispositions any
   packet whose substance it takes into the plan.
 - `roadmap-development`: Roadmap Develop scans all active packets and
-  dispositions any packet whose substance it takes into strategy.
+  dispositions any packet whose substance it takes into strategy; its
+  publication lane admits the rewritten remainder.
+- `governed-work`: roadmap-only scope enumerates the rewritten remainder as
+  an authorized packet effect.
 
 ## Impact
 
@@ -157,7 +160,7 @@ packet classes and metadata, shared-owner links, disposition archives intact
 and linked) and `git diff --check`. These confirm structure and links only;
 they do not prove agent behavior.
 
-### Automated Evidence 2: Instruction walkthrough covers the five cases
+### Manual Check 1: Instruction walkthrough covers the five cases
 
 Record in `evidence.md` a walkthrough that follows the delivered standard and
 skills, starting at each workflow's entry, for:
@@ -177,12 +180,12 @@ skills, starting at each workflow's entry, for:
 Each case cites the exact instruction lines that produce the result, and
 confirms that no consumer duplicates the shared procedure.
 
-### Human Acceptance 1: Real use follows the rules
+### Human Acceptance 1: Owner accepts the walkthrough
 
-After acceptance, the owner's next real capture that overlaps an existing
-packet produces a reconciled packet rather than a competitor or an appended
-section, and the next roadmap or change planning that uses a packet archives
-or reconciles it in its own checkpoint.
+Before completion, the owner reviews Manual Check 1 and decides whether the
+delivered instructions produce the five results. Observing the next real
+capture and planning run is a workflow follow-up after completion, not this
+acceptance.
 
 ### Proof Method Gate
 
@@ -190,3 +193,15 @@ Not triggered. The change is instruction-only; the walkthrough and existing
 structural checks are the least elaborate faithful method. No controlled
 experiment or new automated test is planned: ordinary prose-presence tests
 would not prove agent behavior.
+
+## Approved review corrections
+
+Plan Review round 1 (`plan-review.md`) found six defects. The owner answered
+"approve" to all six: added deltas for the conflicting roadmap-development and
+governed-work requirements; a preview of what a partly used rewrite takes on,
+removes and corrects, with the existing packet-write checks; a stop when a
+used packet changed on the default branch after planning began; change
+identity rather than a moving path in `Taken on elsewhere`; Human Acceptance 1
+as the owner's decision on the walkthrough before completion, with the
+walkthrough relabeled Manual Check 1; and the change-initiation scenario
+limited to full use.

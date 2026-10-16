@@ -10,12 +10,12 @@ planning if an edit would change that meaning.
 
 - [ ] 1.1 Rewrite `## Inspect relevant proposals and roadmaps` in `.openspec-kit/standards/improvement-proposals.md` per design Decision 1 (full title/summary scan, meaning-based overlap, recorded comparison, overlap → enhance, unclear → stop); verify each of the six listed points is present once and the portfolio and roadmap-fit paragraphs are unchanged.
 - [ ] 1.2 Add `## Reconcile an enhanced or partly used packet` per Decision 1 (five steps, `Taken on elsewhere`, no appended update section); verify its anchor resolves from the skills in group 2.
-- [ ] 1.3 Add `### Disposition packets used in planning` and update `## Preserve advisory state and non-promotion`, `## Consumer responsibilities` and `## Validate the result` per Decision 1; verify the fully used path still points at the existing archive and exact-source closure rules without restating them.
+- [ ] 1.3 Add `### Disposition packets used in planning` (including the partly-used preview and the default-branch drift stop) and update `## Preserve advisory state and non-promotion`, `## Consumer responsibilities` and `## Validate the result` per Decision 1; verify the fully used path still points at the existing archive and exact-source closure rules without restating them.
 
 ## 2. Consuming skills apply the standard without copying it
 
 - [ ] 2.1 Update `osgk-improvement-capture` §4, §7 and §8 per Decision 2; verify §4 no longer offers a competing packet and links the new reconciliation section.
-- [ ] 2.2 Update `osgk-roadmap-develop` step 4 and its consult links per Decision 2; verify the scan record goes in `review.md`, the roadmap confirmation names used packets, and the existing source/destination checks remain.
+- [ ] 2.2 Update `osgk-roadmap-develop` step 4 and its consult links per Decision 2; verify the scan record goes in `review.md`, the roadmap confirmation names used packets and previews partly used rewrites, the enumerated packet effects include the rewritten remainder, and the existing source/destination checks remain.
 - [ ] 2.3 Update `osgk-change-initiate` planning-meaning step 1, plan step 3 packet paragraph and consult links per Decision 2; verify the scan record goes in the proposal origin section and "Roadmap adoption routes through Roadmap Develop" remains only for strategy-level substance.
 
 ## 3. Owner-facing template and guide describe the new journey
@@ -26,10 +26,11 @@ planning if an edit would change that meaning.
 
 ## 4. Evidence shows the five cases and structure hold
 
-- [ ] 4.1 Record Automated Evidence 2's five-case walkthrough in `evidence.md`, citing the exact delivered instruction lines for each case; verify each case reaches the result stated in the proposal.
+- [ ] 4.1 Record Manual Check 1's five-case walkthrough in `evidence.md`, citing the exact delivered instruction lines for each case; verify each case reaches the result stated in the proposal.
 - [ ] 4.2 Run `openspec validate govern-improvement-lifecycle-and-deduplication --strict`, `node --test tests/improvement-organization.test.mjs` and `git diff --check` (Automated Evidence 1); record the results in `evidence.md`.
 
 ## Workflow follow-up
 
-- Human Acceptance 1 is observed in real use after acceptance.
+- Human Acceptance 1 (owner decision on Manual Check 1) is presented after Change Review.
+- After completion, observe the next real overlapping capture and the next planning run that uses a packet.
 - Roadmap item 2 (`isolate-direct-side-work`) reconciles files shared with this change when it is initiated.

@@ -59,8 +59,12 @@ Settled edits to `.openspec-kit/standards/improvement-proposals.md`:
   3. Integrate new substance into the existing sections where it belongs;
      never append it as a separate dated or "update" section.
   4. For a partly used packet, add or update the template's `Taken on
-     elsewhere` section listing each roadmap or change, its link and what it
+     elsewhere` section listing each roadmap item (linked by its roadmap
+     anchor) or change (named by its change identity, not a bare
+     `openspec/changes/<name>/` path, which moves at archive) and what it
      took on; the rest of the packet describes only what remains.
+  6. Apply the standard's existing privacy, written-versus-approved fidelity
+     and meaning-change stop rules to the rewrite by linking to them.
   5. Keep the active slug and path. The result must read as one current
      proposal.
 - **`## Adopt or disposition a packet intact`** gains a lead subsection
@@ -72,7 +76,12 @@ Settled edits to `.openspec-kit/standards/improvement-proposals.md`:
   - The confirmed protected plan names each used packet and its intended
     result; that confirmation is the authority. A packet whose use was not in
     the confirmation returns to confirmation first.
+  - For each partly used packet the confirmation preview summarizes what is
+    taken on, removed and corrected.
   - The effect rides on the planning workflow's own checkpoint.
+  - Before the planning work integrates, compare each used packet on the
+    default branch with the planning base; if it changed, stop and reconcile
+    again. No tooling is added.
 - **`## Preserve advisory state and non-promotion`**: change "Adoption
   requires the owning roadmap or change workflow and its exact authority" to
   say the owning workflow's confirmed plan supplies that authority for packets
@@ -100,7 +109,9 @@ Settled edits to `.openspec-kit/standards/improvement-proposals.md`:
   roadmap checkpoint carries the archive or the reconciled remainder; the
   scan record goes in `review.md`. "adoption remains an owner decision"
   becomes "the roadmap confirmation decides adoption for the packets it
-  names". Existing unique-source, destination and source-removal checks stay.
+  names". The step's enumerated packet effects add the rewritten remainder
+  path of a partly used packet. Existing unique-source, destination and
+  source-removal checks stay.
 - **`osgk-change-initiate`**, `Develop the intended planning meaning` step 1
   and `Create the OpenSpec plan` step 3 packet paragraph: full scan; the
   protected-meaning preview names each used packet and its result; the
@@ -145,11 +156,17 @@ See `specs/`. Reconciled against accepted owners:
   or clearly relevant improvement support"; "Direct packet adoption archives
   the packet…"). "Initiation consumes packet support as advisory input" is
   unchanged-compatible.
-- `roadmap-development`: one MODIFIED requirement ("Roadmap development
-  considers and preserves relevant improvement packets"). Authorized-adoption
-  publication scenarios are unchanged-compatible.
-- `governed-work` and `default-branch-integration` are unaffected: no
-  integration, cleanup or frame behavior changes.
+- `roadmap-development`: four MODIFIED requirements ("Roadmap development
+  considers and preserves relevant improvement packets"; "Irrelevant packets
+  stay unchanged and packet review stays bounded"; "Roadmap Develop may
+  perform authorized packet adoption with exact enumeration"; "Only stable
+  reviewed strategy and authorized packet effects are eligible for
+  integration"), so that the scan record, plan-confirmation authority and the
+  rewritten remainder are allowed.
+- `governed-work`: one MODIFIED requirement ("Roadmap-only scope enumerates
+  authorized packet effects") for the same reason.
+- `default-branch-integration` is unaffected: no integration or cleanup
+  behavior changes.
 
 ## Documentation Plan
 

@@ -17,6 +17,14 @@ it unchanged and active SHALL NOT be permitted.
 - **WHEN** a confirmed roadmap or change plan takes in only part of an active packet's substance
 - **THEN** the packet stays active and the same workflow rewrites it to record what was taken on, with a link, and what remains, revalidated against the current repository, in its own planning checkpoint
 
+#### Scenario: Partly used packet rewrite is previewed
+- **WHEN** planning proposes to rewrite a partly used packet
+- **THEN** the confirmation preview summarizes what is taken on, removed and corrected, and the rewrite passes the existing privacy, fidelity and meaning-change checks
+
+#### Scenario: Packet changed on the default branch after planning began
+- **WHEN** a used packet on the default branch differs from the planning base before the planning work integrates
+- **THEN** the workflow stops before integration and reconciles the packet again
+
 #### Scenario: Packet is related but not used
 - **WHEN** planning judges an active packet related or unrelated but takes none of its substance
 - **THEN** the packet remains unchanged and the plan records that judgment

@@ -8,7 +8,7 @@ judged unrelated. It SHALL also inspect a linked archived packet adopted by
 the selected roadmap item.
 
 #### Scenario: Linked project proposal supports a standalone change
-- **WHEN** the owner authorizes a standalone change from a linked active project improvement packet
+- **WHEN** the owner authorizes a standalone change whose plan takes all of a linked active project improvement packet
 - **THEN** initiation archives the intact packet with its disposition and links it from the new change plan
 
 #### Scenario: Packet is neither linked nor clearly relevant
@@ -28,7 +28,7 @@ Roadmap Develop rather than silently altering strategy, and initiation SHALL
 leave that part of the packet unused.
 
 #### Scenario: Linked project proposal supports a standalone change
-- **WHEN** the owner authorizes a standalone change from a linked active project improvement packet
+- **WHEN** the owner authorizes a standalone change whose plan takes all of a linked active project improvement packet
 - **THEN** initiation archives the intact packet with its disposition and links it from the new change plan
 
 #### Scenario: Change partly uses a packet
