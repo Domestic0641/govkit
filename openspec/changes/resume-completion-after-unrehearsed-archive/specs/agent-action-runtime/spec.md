@@ -1,7 +1,7 @@
 ## MODIFIED Requirements
 
 ### Requirement: Local archive restrictions preserve independent receiving admission
-Archive-only and active/archive conflicts observed within qualified local checkout scope SHALL retain existing owning-route restrictions, except for one case. Qualification SHALL admit an archive-only change for entry `osgk-change-complete` when every observed archived source is on the change's own `change/<name>` branch. It SHALL require that branch and mark the result as an archived-unintegrated resumption. Qualification SHALL not claim an unobserved archived identity is absent elsewhere. Local-only acquisition or successful qualification SHALL not substitute for the receiving workflow’s independent current placement, source, archive, permission or lifecycle checks.
+Archive-only and active/archive conflicts observed within qualified local checkout scope SHALL retain existing owning-route restrictions, except for one Change Complete resumption case. Qualification SHALL not claim an unobserved archived identity is absent elsewhere. Local-only acquisition or successful qualification SHALL not substitute for the receiving workflow’s independent current placement, source, archive, permission or lifecycle checks.
 
 #### Scenario: Local active and archived sources conflict
 - **WHEN** qualified inspected local sources contain both active and archived markers for one identity

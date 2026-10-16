@@ -2,12 +2,11 @@
 
 ### Requirement: Ordered specification and change archive
 After guards pass, completion SHALL invoke the transactional archive through
-the project's pinned runtime entry, `node .openspec-kit/bin/openspec-native.mjs
-archive`, with an explicit change name, `--json`, and `--yes`. It SHALL NOT
-invoke an `openspec` executable resolved from `PATH` for the real archive. A valid `skip_specs: true` change SHALL archive without delta files;
-an explicit archive-without-spec-update decision SHALL additionally use
-`--skip-specs`. Completion SHALL never use `--no-validate` without an exact
-owner override that names that prerequisite and risk.
+the pinned runtime entry `node .openspec-kit/bin/openspec-native.mjs archive`
+with an explicit change name, `--json`, and `--yes`. A valid `skip_specs: true`
+change SHALL archive without delta files; an explicit archive-without-spec-update
+decision SHALL add `--skip-specs`. `--no-validate` SHALL require an exact owner
+override that names that prerequisite and risk.
 
 #### Scenario: Ordinary transactional archive succeeds
 - **WHEN** all completion guards pass and the exact-version-preflighted archive command reports success
@@ -47,7 +46,7 @@ owner override that names that prerequisite and risk.
 
 #### Scenario: Ambient OpenSpec differs from the pinned runtime
 - **WHEN** the `openspec` found on `PATH` is a different version from the project-selected runtime
-- **THEN** the real archive still runs through the pinned entry and uses the same runtime as the rehearsal
+- **THEN** the real archive still runs through the pinned entry, never through an `openspec` executable resolved from `PATH`, and uses the same runtime as the rehearsal
 
 ### Requirement: Completion rehearses the archive before the real archive
 Before real archive, Completion SHALL rehearse the pinned transaction and strictly validate projected specs. It SHALL check the full prospective integration tree against T under the bounded whitespace policy and retain raw diagnostics. An unresolved rehearsal failure SHALL stop before archive, leaving the change active with its evidence result.
