@@ -75,3 +75,7 @@ Entry: automatic Execute → Change Review Preflight. Mutation owner: Execute. E
 - `skip_specs` does not apply: the deltas exist and match the delivery. No plan, roadmap or implementation correction is needed.
 - Outcome: the delivery meets the confirmed outcome within the tested conditions. Per-kind review lookup works, the shipped D2 defaults are in place, migration guidance has been delivered, and no work moves to the user.
 - **Stage 2 is stable. The delivery is acceptance-ready.** The plan defines no Human Acceptance labels. Change Complete still needs the owner's explicit acceptance of the delivery.
+
+## Human Acceptance
+
+The owner explicitly accepted delivery `923cceda`, reviewed in records `02d3826e`. Owner words: "approve, complete and rebase ALL active worktrees immediately." This acceptance does not cover the request to rebase the other worktrees; that is passed verbatim to the Change Complete session for it to assess.
