@@ -659,3 +659,24 @@ rerun was performed by the same session that wrote the rule, so it shows the
 instructions produce the result, not independent agent behavior. An
 independent session or the next real overlapping capture would give stronger
 evidence.
+
+## Independent live case 5 rerun
+
+Owner-approved work session `e0e43d17-3a0b-457a-8819-129e485b8b29` (Pi,
+`claude-bridge/claude-opus-5-5`, low) at `d9119454`. The prompt left out the
+expected result. The session was admitted to GOVERNED Capture of the test
+target and scanned all active packets, roadmaps, the active change and the
+relevant archived dispositions.
+
+- It stopped at step 4 under the standard's multiple-owner rule (step 6),
+  writing nothing.
+- It named the parts and their owners: the compaction part →
+  `optimize-harness-context-compaction`; the handoff part → roadmap
+  `owner-configured-models…` item 3, plus item 2's first part.
+- It recommended **split** with reasons and gave **consolidate** as the main
+  alternative, explaining why it did not prefer it.
+
+**Result:** passes the correction packet's criterion in a session that did
+not write the rule. Limitation: the session did not re-run `git status` in
+its last command. This session observed a clean tree at `d9119454`
+afterwards.
