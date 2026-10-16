@@ -116,6 +116,29 @@ Design points:
   trusted belongs to the existing
   [`untrusted-worktree-correlation-diagnostics`](../../bugs/untrusted-worktree-correlation-diagnostics/improvement.md)
   packet.
+- **Context sharing is a launch choice.** Pi's `parentSession` is header
+  metadata only. A child created with it starts with empty context, and the
+  hidden origin entry never enters model context. The origin record should
+  state the context level the session was given:
+  - `none`: only the handoff packet. This is the default, and it is required
+    for isolated Stage 1 review and other independent work.
+  - `summary`: a parent-written summary carried in the handoff packet.
+  - `fork@<entry>`: the parent's conversation up to a chosen point, copied by
+    `pi --fork`, `/fork`, `/clone` or the SDK's `fork()`.
+
+  The owner gave two cases where shared context is wanted:
+  - **Now:** Change Initiate handoffs often need context from the conversation
+    where the owner approved the protected meaning. Today that comes only
+    through the handoff packet and a pointer to the source session. A fork
+    or a faithful summary could carry it more reliably.
+  - **Future:** some Plan Review or Change Update sessions might share
+    context with the original planning session.
+
+  Sharing context with the author conflicts with review independence. Any
+  shared-context review route must keep isolated Stage 1 at `none`, and must
+  say in its own governed design which review stages, if any, may receive
+  planning context. This packet only records the option; it designs neither
+  route.
 - **Privacy.** Session paths contain home folders. Records and projections
   should prefer session IDs, and paths relative to Pi's session folder, over
   absolute paths.
@@ -157,7 +180,9 @@ Likely value:
 - **Later uses.** These are mentioned only, not designed here, and belong to
   that roadmap:
   - forking a planning session (`pi --fork`) to keep planning context in
-    separate sessions;
+    separate sessions, including Change Initiate handoffs that carry the
+    protected-meaning conversation, and possible shared-context Plan Review
+    or Change Update sessions;
   - a governed resume route;
   - a lifecycle board view;
   - a future orchestrator;
