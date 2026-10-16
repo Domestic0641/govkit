@@ -523,3 +523,106 @@ ledger/evidence listed above. Preserve efb24acd because substantive review relie
 on it; carry this exact Review-owned record into one Execute-prefixed correction
 successor without an interim record commit. Execute cannot rewrite dispositions.
 No acceptance readiness, stability or Human Acceptance is claimed here.
+
+## Follow-up review return — 502251b2
+
+Automatic return from exact follow-up Execute: 502251b2d0a96f5352b11729b96abbaaa080daa0,
+tree 775807c7311a5e26974c46c3a29891494562940e. efb24acd remains the reviewed
+consolidated-correction predecessor. Fresh runtime/Apply/session qualification
+passes, CLI 29/29 done, clean canonical worktree. Coverage remains bounded,
+context-integrated Stage 1; no reviewer was redispatched and no model choice was
+inferred. Review Finding 9 is resolved within tested conditions: most-descendant
+qualified-parent selection preserves a genuinely newer default-only file; frozen
+default mismatch is rejected before any recognition/worktree-add effect. Focused
+35/35 and final strengthened history 4/4 results are preserved.
+
+Review re-read the shared implementation and corrected updater/consumer/procedure
+set, comparing expected-default/history/parent/scope, canonical/native/release,
+local-only, caller and approval boundaries with actual fixture inputs. The first
+isolated reviewer did not inspect every inherited document line; this recheck
+preserves that limitation rather than claiming another independent review. Existing
+fast/integration results remain evidence of their represented conditions. The
+actual startup-cwd boundary below is not covered by the fixture that supplied a
+source checkout as --target while the test process itself ran elsewhere.
+
+### Review Finding 10 — --target can bypass actual startup-checkout protection
+
+Source: presiding context inspection plus one disposable production-CLI reproduction
+at 502251b2. Classification accept, blocking now, local correction; continuation
+is pending owner decision because the convergence limit is reached.
+
+Observed reproduction: a native temporary Git repository had primary main at
+qualified M, neutral operator worktree B and contained improvement/current-cwd
+worktree A. A bound owner release named A and its exact tips; a public-interface
+Paseo fixture returned []. The actual branch-cleanup process started with cwd A,
+while --target named B, using explicit --local-only/--integration-tip M /
+--default-branch main. Exit 0, status assessed, candidate local removed,
+worktreeRemoved true, verification verified; actualStartupCwdRetained was false.
+No user repository, remote or provider state was touched. The private fixture
+was inspected after the result and disposed by its creating observation.
+
+The command protects the selected target root and primary path, not the actual
+process startup checkout. Integration passes its selected target as protectedPaths,
+so the same target-override gap remains through neutral integration cleanup.
+An owner release cannot waive the approved current-checkout protection. This
+qualifies and reopens Finding 3 rather than treating its --target-source fixture
+as proof for every invocation location. No claim is made that all previous runs
+failed; the new invocation form concretely disproves the universal protection.
+
+Exact recommended correction: independently observe the real process startup
+checkout, canonicalize it and bind its Git common-directory identity. Protect it
+as well as selected target, original integration caller and primary through every
+cleanup recheck when it belongs to the affected repository. --target selects a
+repository/worktree to operate on; it must not redefine or erase the real startup
+checkout. Missing or contradictory current-checkout qualification stops affected
+removal, never authorizes it. Outside-repository startup must not create a false
+foreign ownership grant. No new owner-supplied ref, persistent registry or provider
+operation is needed; derive the observable identity with existing Git helpers.
+
+Regression proof: launch the actual cleanup CLI from source A with --target B
+and exact release, then repeat through integrate's neutral cleanup. Require A's
+registration/path/ref, HEAD, staged/index/working files to remain intact and report
+retention despite release. Preserve existing canonical/native/unknown/default /
+ref-race/approval safeguards and one informed approval. Repeat affected cleanup,
+integration and updater groups plus strict/link/diff checks; reuse unchanged
+runtime/distribution evidence. No live or Windows action, publication, existing
+historical cleanup or additional reviewer session is proposed. The implementation
+and tests remain unchanged during this Review stop.
+
+## Convergence decision and current result
+
+The initial isolated review was followed by one consolidated mutation/review
+(efb24acd) and one newly exposed-defect follow-up mutation/review (502251b2).
+Review and Response's Limit repeated correction and review prohibits a third
+correction cycle without an owner decision/requalification. The existing approval
+does not silently waive that safeguard. Request exact owner permission for one
+additional narrowly bounded Finding 10 correction-and-review cycle under the
+unchanged reviewed plan; no protected meaning, architecture, cleanup family,
+permission boundary or acceptance criterion needs to change.
+
+Disposition status: Findings 1/2/4/5/6/8 have delivered scoped corrections and named
+replacement proof; 7 remains deferred/no new flag; 9 is resolved. Finding 3 remains
+partially unresolved through blocking Finding 10. Do not present delivery as stable
+or acceptance-ready. Automated Evidence 1/2's universal current-checkout guarantee
+is contradicted for target override, and Evidence 3 is incomplete to that extent.
+Evidence 4 retains genuine check results but cannot certify missing behavior.
+Other passed cases remain usable. The ledger is 29/29 checked, not a functional
+review verdict. Remaining ledger tasks none; blocked review work is Finding 10.
+No safe implementation is permitted past the convergence gate; review records
+and the consolidated owner decision packet complete the currently authorized work.
+Human Acceptance 1 and Completion remain pending. Known future archive rehearsal
+conflicts and all platform/provider/assertion limitations remain, with no waiver.
+
+Checkpoint: preserve substantively reviewed 502251b2 and efb24acd. Create one
+terminal Execute-prefixed record successor with only findings.md/evidence.md;
+no implementation, tasks, plan, roadmap, acceptance or publication effect. The
+owner-facing request should name the concrete deletion failure and one bounded
+follow-up, not ask approval of an internal finding identifier alone.
+
+Writing reconciliation: this review record, evidence continuation and final owner
+request target the owner deciding whether to permit another bounded cycle. The
+request leads with the actual failure and exact fix; detailed reproduction,
+preserved proof and the convergence reason remain here. The simpler “one more
+fix needed” wording was rejected because it hides both safety consequence and
+why another approval is necessary. No new approval, waiver, acceptance or
+successful review is inferred from rewriting or the checked ledger.

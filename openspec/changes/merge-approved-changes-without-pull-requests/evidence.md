@@ -675,3 +675,27 @@ for this follow-up is efb24acd, corrected plan remains 91444b76/5c0b10ba. Comple
 ledger item 8.1 implements Finding 9's two exact realization steps; all prior
 finding/evidence limits remain for originating Change Review to assess. Enter
 Review Preflight immediately after checkpoint without returning control.
+
+## Final bounded review observation — actual startup cwd
+
+At reviewed follow-up 502251b2, Review ran one temporary production cleanup
+observation from worktree A with --target neutral B, exact release and explicit
+local-only default/M. The observed result was exit 0 / assessed / local removed /
+worktreeRemoved true / verified, while A (the actual process cwd) no longer existed.
+The reproduction used real local Git and bounded public-inventory output only;
+no live host/provider/remote or user work changed. Its exact private fixture was
+inspected and disposed by the observation. findings.md Review Finding 10 preserves
+conditions, result, diagnosis, exact proposed correction and required proof.
+
+This disproves the universal current-checkout claim beyond the earlier --target-
+source cases. Automated Evidence 1/2 is contradicted for target override; Evidence
+3 remains incomplete for that invocation boundary. Other represented test results
+and Evidence 4 remain genuine, with their limits. Finding 9's two narrow edge
+proofs remain valid. No Human Acceptance or stable delivery is recorded.
+
+One consolidated and one follow-up correction cycle have run. The convergence
+gate now requires an owner decision before a third, even though the exact proposed
+fix stays within approved safety meaning. Review writes only this continuation
+and its findings record, preserving 502251b2; no code/tests/ledger are changed.
+Current result is blocked on permission for one additional bounded startup-
+checkout correction-and-review cycle, not on routine Git work for the owner.
