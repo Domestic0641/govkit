@@ -491,3 +491,33 @@ tests/pi-extension.test.mjs tests/openspec-archive-rehearsal.test.mjs
 tests/documentation-target-review.test.mjs` passed 142 tests, zero failures or
 skips (log `/tmp/osgk-reconcile-tests.log`). This supports unchanged runtime
 contracts and the newly inherited rehearsal checks under fixture conditions.
+
+## Reconciliation Review and renewed Completion admission
+
+Bounded context-integrated Review of `5643fd30` is stable; see findings. The
+exact-SHA session check passes. An attempted literal `--checkpoint HEAD` was
+refused as checkpoint-mismatch; supplying the actual SHA resolved that input
+error without changing placement. No check was waived.
+
+Rehearsal against T `920d3ce6754577778267ec06e71b033ae7d07f07` passed:
+source `5643fd30ab0a78c6341485c52b623d409374f8cd`, prospective tree
+`ba0033a1fe1844537013a0a25532407cf8b424f6`; synchronized-specs and
+prospective-integration raw status 0, empty stdout/stderr, no findings/proofs.
+No preserved-evidence exceptions or EOF correction are needed.
+
+Completion link inventory: one outbound proposal link to the adopted archived
+improvement needs one extra `../` after the move; one incoming disposition link
+needs the actual dated archive destination. No other Markdown links/images or
+executable dependencies target the active change. Precomputed archive location
+is `openspec/changes/archive/2026-10-16-report-governance-reset-on-kit-source-change`.
+No roadmap origin Status edit applies to this standalone change. Published
+strategy at T is unchanged by this delivery; no material strategic consequence
+or separate roadmap follow-up identified. Recovery ancestry is retained in A.
+
+Create one local Execute review-record successor preserving `5643fd30`; its
+identity is the renewed accepted A. Existing owner completion approval remains
+applicable. Proposed C will contain only this archive/spec merge, two exact link
+rewrites and completion evidence. Intended M has parents T then C. Balanced
+policy and direct-eligible GitHub route permit the approved integration/default
+publication after fresh guards; retain workspace and its local branch. No topic
+remote ref currently exists, so no remote topic deletion is necessary.
