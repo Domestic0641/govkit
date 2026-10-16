@@ -40,3 +40,19 @@ Correction 2 — streamline `harness-workspaces.md` without removing content:
 - Proof: a rule-by-rule equivalence check (old → new) recorded in `evidence.md`, link and anchor checks, and the existing helper test suite.
 
 Also committed with the other evidence files at the owner's direction: `evidence/plan-review-r6-stage1.md` (SHA-256 `33f7b1ea…`, unchanged).
+
+## Feedback Item 3 — which workflow entries get a fresh session
+
+Source: owner feedback after Change Update `7f311c91` and Plan Review round 7 (`320b63e5`). Going from Change Review to Change Update, the agent offered a fresh session. The owner said this is not wanted: "Moving into change update really isn't ever needed fresh context because that's just implementing the review findings." The owner then set the rule and directed "update the current plan to reflect that", reconciled with the round 7 update.
+
+Cause: `harness-workspaces.md` › *Owner-approved session launch* lists Change Update as a helper handoff, the helper accepts `osgk-change-update` as a lifecycle entry, and no rule keeps the correction loop in one session.
+
+Disposition: protected-plan correction, routed Change Update → Plan Review → Change Execute → this Change Review. Human Acceptance 1 stays on hold.
+
+Correction 3 — the fresh-session rule:
+- Encourage (offer) a fresh session on entry into Change Initiate, Plan Review (from Initiate or Execute), Change Execute, Change Review (from Execute) and Change Complete (from Change Review).
+- Change Complete maps to the worker role.
+- Change Update never gets a fresh session. It runs in the Plan Review or Change Review session whose Stage 2 confirmed the correction. The helper refuses `osgk-change-update` as a launch entry and returns the manual handoff.
+- Plan Review after Change Update runs in the same session. The one exception is when the agent judges that isolated-context review is warranted; that review uses the existing isolated Stage 1 route.
+- For plan-changing feedback during Change Execute, a fresh planner session enters Plan Review; its Stage 2 runs Update and the follow-up Plan Review in that session; a fresh Execute session then resumes.
+- This brings the Change Review → Change Complete handoff, previously out of scope, into this change.
