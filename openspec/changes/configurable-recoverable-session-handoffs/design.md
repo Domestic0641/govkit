@@ -319,7 +319,11 @@ classifier, not arbitrary remote validation errors or proof of a live retry.
   at the top; split *One project, one change workspace* under subheadings
   and present the branch-state cases as one table; replace launch-step text
   that restates *Model roles* or *Bounded launch recovery* with links; list
-  the Model-roles merge and validation rules; tighten wording. Every heading
+  the Model-roles merge and validation rules; tighten wording.
+  *Model roles* also states that roles choose only the model and reasoning;
+  whether a review is isolated, and its fresh `pi-reviewer` session with a
+  frozen packet, are set by the review rules (owner-requested
+  clarification, no rule change). Every heading
   linked from elsewhere in the repository keeps its anchor. Proof is a
   rule-by-rule old-to-new map in `evidence.md` (AE11).
 - **Fresh-session entries** (Change Review correction, proposal item 8):

@@ -79,7 +79,7 @@ These tasks supersede the reviewer-role parts of Tasks 3.1, 3.2, 4.2, 5.2 and 5.
   - Verification: `grep -rn "reviewer role\|role: planner" .openspec-kit .agents/skills` shows only the worker's extraordinary reference and no reviewer role; focused tests pass.
   - Expected result: Automated Evidence 10.
 - [ ] 6.2 Streamline `harness-workspaces.md` without removing content.
-  - Deliverable: the edits in `design.md` › D5 last bullet. Before editing, list every heading anchor that other repository files link to (`grep -rn "harness-workspaces.md#"`); keep each one.
+  - Deliverable: the edits in `design.md` › D5 streamlining bullet, including the sentence separating model selection from review isolation. Before editing, list every heading anchor that other repository files link to (`grep -rn "harness-workspaces.md#"`); keep each one.
   - Verification: a rule-by-rule map in `evidence.md` (old section/sentence → new location) covering every normative sentence; re-run the anchor grep and confirm every link resolves; `git diff --check`.
   - Expected result: Automated Evidence 11; no rule removed or changed in meaning; the file is shorter, with the reduction recorded.
 - [ ] 6.3 Regression and records.
