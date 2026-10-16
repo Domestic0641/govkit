@@ -53,6 +53,105 @@ A returned local review result SHALL carry a fixed helper-written intake line na
 - **WHEN** the returned result's validation report lists a problem
 - **THEN** its intake line directs the presiding agent to record the usable or unusable decision before Stage 2
 
+### Requirement: Isolated Stage 1 retains one bounded owner-selected profile without web
+Every isolated lifecycle Stage 1 SHALL use the canonical `stage-1-reviewer` semantic profile defining purpose, minimum capability, isolation, context, read-only permission, frozen packet boundary, the local-or-external route, fallback and truthful configuration records. A local reviewer SHALL expose only permitted repository-read tools, SHALL require no web access, and SHALL NOT inherit arbitrary project extensions.
+
+#### Scenario: The bridge and Paseo integration exceptions stay bounded
+- **WHEN** a local reviewer explicitly loads the verified Claude bridge
+- **THEN** extension discovery SHALL remain disabled; only the documented Claude bridge MAY be named in the profile, and Paseo's own session-integration extension MAY be appended by Paseo. The read-only tool set SHALL be enforced by configuration and the repository post-check. These trusted-code exceptions SHALL NOT be represented as an operating-system sandbox.
+
+#### Scenario: Context-integrated review asks no configuration question
+- **WHEN** Preflight selects context-integrated Stage 1
+- **THEN** no producer lookup, reviewer question or isolated dispatch occurs
+
+#### Scenario: A runtime-available reviewer is outside a historical model list
+- **WHEN** the owner selects an exact local reviewer model reported by the `pi-reviewer` provider, including a model absent from an older OSGK model-name list
+- **THEN** OSGK validates runtime availability and the existing reasoning/isolation contract without imposing a separate model-name allowlist
+- **AND** unavailable or unhonorable exact choices stop without substitution, while selection, requested and actual runtime facts remain distinct
+
+#### Scenario: A controlling plan selects one pair
+- **WHEN** automatic isolation is eligible and the controlling plan records a still-supported `local` choice with a pair, or an `external` choice
+- **THEN** review uses that choice without reconfirmation and records its plan/checkpoint provenance
+
+#### Scenario: No applicable pair exists
+- **WHEN** neither controlling plan nor applicable Direction supplies the local-or-external choice and, for local, an exact pair
+- **THEN** review asks the owner and dispatches nothing until the decision exists
+
+#### Scenario: Current Direction supplies or conflicts with a choice
+- **WHEN** current Direction supplies a choice
+- **THEN** it applies only when the plan has none; a conflict with the controlling plan or a frozen evidence condition routes correction before dispatch
+
+#### Scenario: A choice is ambiguous unsupported or unhonorable
+- **WHEN** the selected pair is no longer supported or cannot be requested faithfully
+- **THEN** dispatch stops with the exact gap and no guessed or silently substituted configuration
+
+#### Scenario: A previous plan or producer suggests a pair
+- **WHEN** superseded plan choices, producer values including xhigh, or earlier thread transitions are available
+- **THEN** none selects or raises/caps reviewer settings; unknown producer state does not block an otherwise qualified owner choice
+
+#### Scenario: The same plan governs repeated reviews
+- **WHEN** the plan's explicit choice remains controlling and no invalidating condition applies
+- **THEN** an eligible later review may reuse it without another confirmation
+
+#### Scenario: A qualified sanctioned mechanism exists
+- **WHEN** the owner chooses a local reviewer and the `pi-reviewer` profile verifies
+- **THEN** it creates exactly one fresh contained read-only reviewer and returns one labeled advisory before the session ends
+
+#### Scenario: A different agent executable is available
+- **WHEN** the operating agent could launch another CLI or unregistered adapter
+- **THEN** it does not use that route as automatic isolation
+
+#### Scenario: Requested and actual runtime differ or actual is unavailable
+- **WHEN** independent runtime evidence differs from the request or is absent
+- **THEN** the record keeps selected/requested/actual distinct and applies mismatch refusal or truthful unavailable reporting
+
+#### Scenario: Child output deadline cancellation or cleanup fails
+- **WHEN** setup or review times out, the result is unlocated, empty or oversized, identity mismatches or the session cannot be ended
+- **THEN** no partial review is admitted, cleanup is reported and the external-reviewer route applies
+
+#### Scenario: A collected result has only format problems
+- **WHEN** reviewer text is collected but lacks markers or a limitations section
+- **THEN** it is returned with its validation problems and the presiding agent records a usable or unusable decision; only an unusable decision applies the external-reviewer route
+
+#### Scenario: Overall deadline expires
+- **WHEN** the reviewer does not finish before the provisional ten-minute ceiling
+- **THEN** the helper ends the session and reports the timeout and elapsed time without new polling or deeper instrumentation
+
+#### Scenario: A project has a web extension
+- **WHEN** Stage 1 begins in a host with independently selected web tools
+- **THEN** the `pi-reviewer` profile disables extension discovery and MCP, loads only its verified Claude bridge exception, and exposes only permitted repository-read tools
+
+#### Scenario: Material external evidence is missing
+- **WHEN** the reviewer cannot establish a decision-relevant external fact from its frozen packet and permitted evidence
+- **THEN** it reports the limitation for presiding review handling and invents neither research results nor a future research worker
+
+#### Scenario: Fresh Reader was historically used
+- **WHEN** a writing workflow or historical record mentions Fresh Reader
+- **THEN** historical evidence remains intact but active writing uses same-context rewrite and launches no Fresh Reader child
+
+#### Scenario: Another harness gains support
+- **WHEN** a new contained local reviewer profile is qualified on another platform
+- **THEN** it adds one authoritative profile definition and reuses the local-or-external choice, packet, evidence and fallback contracts; absent complete mapping blocks dispatch
+
+### Requirement: Isolation failures admit no partial result and selection grants no authority
+Failure of required permission, packet, runtime truth, output collection, session
+end or cleanup SHALL admit no partial result and route to the external reviewer.
+A collected result with only format problems is not an output failure; it
+follows the presiding usability decision.
+Selection SHALL grant no mutation authority.
+
+#### Scenario: Child output deadline cancellation or cleanup fails
+- **WHEN** setup or review times out, the result is unlocated, empty or oversized, identity mismatches or the session cannot be ended
+- **THEN** no partial review is admitted, cleanup is reported and the external-reviewer route applies
+
+#### Scenario: A collected result has only format problems
+- **WHEN** reviewer text is collected but lacks markers or a limitations section
+- **THEN** it is returned with its validation problems and the presiding agent records a usable or unusable decision; only an unusable decision applies the external-reviewer route
+
+#### Scenario: Overall deadline expires
+- **WHEN** the reviewer does not finish before the provisional ten-minute ceiling
+- **THEN** the helper ends the session and reports the timeout and elapsed time without new polling or deeper instrumentation
+
 ## ADDED Requirements
 
 ### Requirement: A collected local review result is validated, not rejected for its format

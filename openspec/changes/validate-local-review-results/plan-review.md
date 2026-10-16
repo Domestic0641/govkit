@@ -178,3 +178,35 @@ successor records only the review result and pending decisions, authorizing no
 further correction. Rewrite reconciliation: the review account was rewritten
 into result, evidence, proposed remedy and authority boundaries; exact paths,
 commands, identifiers and limitations were retained.
+
+## Round 4: F7/F8 correction
+
+- **Authority:** the owner answered "Okay, approve" to the bounded F7/F8
+  Change Update proposal and asked for Change Execute to continue with
+  GPT 6.1 Sol / low after stable review.
+- **Correction (Change Update):**
+  - F7: the delta now MODIFIES `Isolated Stage 1 retains one bounded
+    owner-selected profile without web` and `Isolation failures admit no partial
+    result and selection grants no authority`. The fallback scenario names
+    unlocated, empty or oversized results instead of malformed output, and a new
+    scenario sends format-only problems to the presiding usability decision. The
+    second requirement's text states that a collected result with only format
+    problems is not an output failure. All other scenarios are copied unchanged.
+  - F8: tasks 1.4 and 3.1 use `./osgk-test` and `./osgk-test --integration`
+    instead of `npm test`. `design.md` had no such reference. The acceptance
+    preview below supersedes Round 2's.
+- **Preflight:** coverage `bounded`, rigor Verification, context-integrated
+  Stage 1. Strict validation passed; `git diff --check` passed. The archive
+  rehearsal is run against `main` on the committed successor.
+- **Stage 1 result:** the only remaining accepted "malformed" texts sit in the
+  packet-contract requirement this change already modifies. No new defects.
+
+### Acceptance preview
+
+- **Automated evidence:** focused `node --test tests/session-handoff.test.mjs`
+  cases 1.4(a)–(h); `./osgk-test`; `./osgk-test --integration`; strict
+  OpenSpec validation; `git diff --check`.
+- **Human acceptance:** none required.
+
+**Result:** stable, subject to the post-commit archive rehearsal. The owner has
+authorized Change Execute with GPT 6.1 Sol / low.
