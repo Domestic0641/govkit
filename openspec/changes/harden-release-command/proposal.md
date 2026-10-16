@@ -27,15 +27,25 @@ The release command (`scripts/release.mjs`, run through `./osgk-release` or
    small attempt limit (design Decision 1). If the limit runs out, the command
    returns a distinct result, `published-verification-unresolved`, with the tag,
    source commit, bundle digest and the exact verification commands to run later.
-   It never recreates the release, replaces the asset or moves the tag. Any other
-   verification error still fails immediately.
+   It never recreates the release, replaces the asset or moves the tag. This
+   result means "published, verification pending". If the later commands
+   still fail, the case is a failed publication needing a superseding release.
+   Any other verification error still fails immediately.
 2. **The command picks and isolates its own source.** It asks GitHub for the
    canonical repository's default branch, fetches that branch and the release
    tags, and creates a temporary detached worktree at that commit. It runs the
    candidate build inside that worktree, so the build code, constants and
    clean-tree check all come from the selected commit. The candidate summary
    shows the source commit, and the worktree is removed afterwards. The
-   maintainer's branch, `HEAD`, index and working tree stay unchanged.
+   maintainer's branch, `HEAD`, index, working tree and existing tags stay
+   unchanged. Missing release tags may be added, but a conflicting local tag
+   stops the command instead of being overwritten.
+3. **Publishing still binds the approved source.** Today the maintainer pins
+   the source by checking out the reviewed commit. Once the command selects
+   its own source, `--publish --yes` must name the approved source commit with
+   `--source <sha>`. The command refuses if that commit is missing or no longer
+   matches the default branch. This keeps the existing approval binding. The
+   interactive path is unchanged.
 
 ## Capabilities
 
@@ -46,9 +56,10 @@ None.
 ### Modified Capabilities
 
 - `release-readiness`: the failed-publication requirement now excludes a
-  published immutable release whose attestation is only delayed. A new
-  requirement gives that case its own outcome, and another makes the release
-  command select and isolate the canonical default-branch source.
+  published immutable release whose attestation is only delayed. New
+  requirements give that case its own outcome, make the release command select
+  and isolate the canonical default-branch source, and bind non-interactive
+  publication to the approved source commit.
 
 This changes accepted behaviour; `skip_specs` does not apply.
 
