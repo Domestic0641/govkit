@@ -239,3 +239,160 @@ code-change stop; tasks point to that settled realization rather than asking
 an executor to redesign it. Replaced generic “fix findings” wording with
 concrete deliverables and proof. All three planning targets are reconciled;
 no unresolved protected meaning, roadmap change or acceptance change.
+
+## Corrected Plan Review — stable
+
+Automatic entry from Update `6fd27771`, predecessor `647fd162`; corrected
+plan tree `452e5bdbc76306368fd4f14b14a5fbd859ea1517`. Complete-plan readiness:
+schema artifacts complete, proposal/design canonical sections present, full
+Apply ledger 11/15 complete and four remaining tasks map to Decision 6.
+The four unchanged delta files retain their prior reviewed operations and
+scenario applicability; no new accepted behavior is introduced. Captured
+origin, roadmap trace, acceptance and authority exclusions are preserved.
+
+Practice archive at `6fd27771` against qualified `origin/main`
+`b2f604cb459260e886bf4b8a5c34ce7f81b8394a`: passed, synchronized-spec and
+prospective-integration whitespace checks passed, no findings. Strict change
+validation passed. Scope is bounded to Findings 1–5 and their concrete
+consumers; automatic bounded Stage 1 is context-integrated, Verification rigor.
+
+Stage 1 checked proposal/design/tasks against the approved correction:
+all missed consumers, explicit Change Complete timing, origin/base evidence,
+exact packet scope and unchanged integration safeguards are represented.
+Tasks carry local realization and proof, including a stop for any code need.
+No new proof apparatus, external effect or independent strategic scope is
+introduced. Stage 2: no new finding; corrected plan stable, execution may
+resume under the owner's correction-and-execution approval. Human Acceptance
+1 remains pending and the ultimate return is originating Change Review.
+This is context-integrated correction review, not another isolated review.
+
+This Review-owned entry is qualified for the same-context Execute checkpoint:
+only this evidence path/content, with provenance above, joins the four-task
+correction delivery. No unrelated dirt or overlapping owner exists.
+
+## Task 5.1 — discovery and placement correction
+
+Reconciled the roadmap standard's stale packet paragraph, Harness' isolated
+roadmap admission and the roadmap skill's placement paragraph with Decision 6.
+The standard invokes the canonical full scan/disposition rules; placement
+explicitly enumerates full-use archive effects or partial-use remainder paths.
+Inspected the diff: unique source, slug/collision, destination absence,
+intact bytes, source-removal and link closure remain where applicable;
+repository/default-base/occupancy checks are unchanged. No workspace action.
+
+## Task 5.2 — publication and inherited history
+
+Operations now admits full-use archive effects or exact confirmed remainders,
+checks every enumerated path against the planning base, and verifies the
+resulting packet tree. Accompanying-history inspection includes remainders and
+preserves only legitimate confirmed change-owned effects. The lineage guide
+summarizes this boundary and links the canonical contract. Diff inspection
+confirms B/R/T/P parent order, non-force route, separate publication authority,
+policy stops, full inherited history and unrelated-content protection remain.
+No integration or publication was performed.
+
+## Task 5.3 — completion invocation and scope inspection
+
+Change Complete step 11 and Operations' accepted-change integration paragraph
+now resolve used paths/planning base from origin/confirmation records, stop on
+missing evidence, invoke the canonical comparison against qualified T, and
+require reconciliation/affected review on changed packets before integration.
+The same entry checks enumerated packet effects in full history/prospective tree.
+
+Inspected Operations' historical-roadmap protection and A/C/T/M procedure:
+these are agent-owned scope/history/tree checks, not an archive-only executable
+allowlist. They preserve legitimate change-owned confirmed effects and exclude
+unauthorized inherited effects, now explicitly including remainders. The generic
+roadmap integrate implementation (`.openspec-kit/lib/integrate.mjs`,
+`verifyScope`/`verifyTopicHistory`) checks exact caller-supplied file paths across
+history and resulting tree; it does not classify packets or reject active
+remainder paths. Change Complete explicitly retains its own A/C/T/M route.
+Thus no code change or new mechanism is needed. This is source inspection of
+the guards, not a performed integration or runtime demonstration.
+
+## Task 5.4 — extended walkthrough and writing reconciliation
+
+### Manual Check 1 extension: placement through integration
+
+This extends, rather than substitutes for, the five case traces above.
+All paths below are repository-relative. Line references apply to this corrected
+payload; the named headings remain the durable navigation points.
+
+1. **Full planning use:** canonical scan/confirmation/archive trace is unchanged.
+   Roadmap discovery also enters `.openspec-kit/standards/roadmaps.md:96–101`;
+   isolated placement enumerates full-use paths in `harness-workspaces.md:31–43`;
+   `osgk-roadmap-develop/SKILL.md:164–166,341–345` admits only those confirmed
+   effects. Operations' roadmap publication steps 1–3 (`:432–460`) verify the
+   archive, source closure, reference and full history, then unchanged B/R/T/P
+   merge safeguards. For a change, Change Complete step 11 (`:309–326`) resolves
+   origin/base/packet scope and invokes the drift check before its own A/C/T/M
+   integration, backed by Operations' accepted-change integration paragraph.
+2. **Partial planning use:** same entry and confirmation path; canonical
+   reconciliation keeps the active identity and records taken-on versus remaining
+   substance. Harness `:33–41`, roadmap placement/write scope, and Operations
+   `:435–442,449–459` expressly admit only the enumerated remainder, validate it
+   against the preview and stop if used default content changed against B.
+   For a change, Change Complete `:310–317` and Operations `:524–531` require
+   the same comparison against qualified T and exact history/prospective-tree
+   validation. Missing base/path evidence stops affected integration. No script
+   or archive-only allowlist blocks the authorized remainder (task 5.3 inspection).
+3. **Unused packet:** canonical unchanged/recorded judgment remains. Placement
+   and publication admit only enumerated used-packet effects; unrelated edits
+   are excluded by Harness, roadmap write scope and Operations. Inherited
+   packet history is inspected at Operations `:487–499`; preserving roadmap
+   content cannot accidentally promote an unauthorized packet rewrite.
+4. **Capture overlap:** the original Capture trace still reaches only a
+   confirmed full reconciliation on the exact packet identity. No roadmap
+   placement or planning-use authority is inferred. Existing Capture dedicated
+   branch, fidelity, checkpoint and conditional direct-integration route stays
+   unchanged; the generic integration check uses exact file paths, not packet
+   adoption classification. The added roadmap/completion invocations do not
+   widen Capture permission or create a competitor.
+5. **Unclear Capture overlap:** the original stop remains before approval and
+   packet writes, so no placement/publication path is entered. Compared
+   candidates and reasons stay in the conversation until the owner decides.
+
+The corrected trace reaches all five specified results through the applicable
+later gates. It does not claim a live workflow run, publish anything or infer
+acceptance. The original six-file sufficiency claim remains withdrawn; the
+corrected consumer set is justified by the concrete missed execution path.
+
+### Same-context rewrite reconciliation
+
+Invoked the rewrite over all actual revised consumer passages. Agent readers
+need exact admission and stop rules at their point of action; guide readers
+need a truthful summary. Attempted simpler wording and compared it with each
+source and Decision 6:
+
+- Roadmap standard: replaced the old inspection/archive mini-procedure with
+  two canonical references and local record/timing; materially simplified.
+- Harness: retained explicit full/partial path enumeration and safety checks;
+  shorter “packet effects” alone would hide what admission must inspect.
+- Roadmap skill: simplified placement authority wording and reconciled its
+  later Writes paragraph, which repeated the same obsolete separate-authority
+  restriction. This is the same approved scope rule, not a new effect.
+- Operations: separated full-use and partial-use validation, simplified the
+  inherited-history wording, and placed the drift invocation before integration.
+  Retained exact history/tree, authority and parent-order safeguards.
+- Lineage guide: simplified archive-only technical detail to owner-level
+  full/partial outcomes plus the canonical reference.
+- Change Complete: retained origin/base evidence, exact path check and stop
+  before integration; shortening to “check drift” would leave the timing gap.
+- This evidence extension: shortened to five case traces and separate
+  source-inspection limitations; retained identifiers and references.
+
+No unresolved meaning or new rule owner. BASELINE → CHALLENGE → RECONCILE:
+only the omitted instruction consumers were added; existing generic exact-path
+checks suffice, so no code, classifier, new fixture or coordination state.
+
+### Automated Evidence 1 repeated after correction
+
+- `openspec validate govern-improvement-lifecycle-and-deduplication --strict`:
+  passed.
+- `node --test tests/improvement-organization.test.mjs`: passed, 3/3.
+- `git diff --check`: passed.
+
+These remain structural evidence, not observed agent judgment. The changed
+consumer rules receive the extended manual trace and source inspection above.
+All 15 tracked tasks are delivered. Independent bounded Change Review and
+Human Acceptance 1 remain pending.

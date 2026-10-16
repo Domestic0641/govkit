@@ -161,8 +161,9 @@ with exact values:
 A request may arrive from any context; it does not authorize writes in an active
 change. Apply [Harness' isolated roadmap workspace](../../../.openspec-kit/standards/harness-workspaces.md#isolated-roadmap-workspace)
 before Authoring: verified published default base, one qualified roadmap-only
-lineage/worktree, exact collection/link scope and separately authorized
-same-workflow packet effects under Improvement Proposals, source preservation and destination
+lineage/worktree, exact collection/link scope and the confirmed roadmap plan's
+enumerated full-use or partial-use packet effects under Improvement Proposals,
+source preservation and destination
 admission. Preliminary Governance default-placement evidence is
 superseded only by this independent narrow admission, never a branch name.
 Unsupported creation/transfer returns one exact owner-started destination and
@@ -338,8 +339,8 @@ the protected strategy and develop specific correction realization for Stage 2.
 ## Writes, validation, and checkpoint
 
 - Authoring writes only qualified paths inside the selected roadmap collection
-  and the exact affected links, except exact separately authorized same-workflow
-  improvement adoption/disposition paths under the existing improvement standard.
+  and the exact affected links, plus only the confirmed plan's enumerated
+  packet effects under the improvement standard's planning-disposition rules.
   Include those precise effects in the complete review/publication scope; other
   improvement edits and active change files remain excluded.
   Review writes only `review.md` and qualified
