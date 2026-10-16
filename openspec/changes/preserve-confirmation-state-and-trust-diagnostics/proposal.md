@@ -16,25 +16,29 @@ Two Governance confirmation failures cost owners time and lead to wrong fixes.
 
 ## What Changes
 
-- A served, validated refusal no longer records a failure marker or
-  invalidates the earlier qualified state and its reminder. Rejected argv
-  already behaves this way.
+- A target refusal (archived, invalid or incompatible target or entry, or a
+  foreign worktree) no longer records a failure marker or history entry, and
+  no longer invalidates the earlier qualified state and its reminder. Rejected
+  argv already behaves this way. Every other failure still invalidates.
 - A successful establish supersedes earlier failure markers and is retained
   for the next owner message. The cause of the follow-on
   `osgk-context-binding-changed` failure is reproduced and fixed.
 - When native correlation is missing, the failure names its cause:
-  - Pi session present, path not trusted: name the path, say to trust it or a
-    parent folder with Pi's `/trust`, then start a new session;
-  - Pi session present, path trusted: say the extension did not load or bind,
-    and to restart the session;
-  - no Pi session: keep the current message.
+  - Pi session present, no saved trust decision covers the path: name the path
+    and its parent folder, say to ask the owner to run Pi's `/trust`, then
+    start a new session;
+  - a saved decision declines the path: name it and ask the owner;
+  - Pi trust covers the path (saved or global default): say the extension did
+    not load or bind, and to restart the session;
+  - no Pi session, or trust unreadable: keep the current message.
 - `paseo-workspace.mjs --verify-session` runs the same read-only trust check
   at handoff. Change Execute admission receives the cause through the same
   confirmation output.
 - After Paseo workspace creation, `paseo-workspace.mjs --apply` reports
-  whether a saved Pi trust decision covers the new worktree. When none does,
-  the initiating agent asks the owner once to trust the parent workspace
-  folder. The kit never writes `trust.json`.
+  whether a saved Pi trust decision covers the new worktree, with the suggested
+  parent folder. When none does, the initiating agent tells the owner once to
+  choose "Trust parent folder" when the destination session starts. The kit
+  never writes `trust.json`.
 
 ## Capabilities
 
@@ -52,7 +56,8 @@ None.
 ## Impact
 
 - Runtime: `.openspec-kit/pi/package/extensions/index.ts`,
-  `.openspec-kit/lib/agent-action-runtime/session.mjs`, a new small read-only
+  `.openspec-kit/lib/agent-action-runtime/session.mjs`,
+  `.openspec-kit/lib/agent-action-runtime/interfaces.mjs` (refusal code set), a new small read-only
   module `.openspec-kit/lib/pi-trust.mjs`, `.openspec-kit/bin/paseo-workspace.mjs`.
 - Guidance: `.openspec-kit/standards/harness-workspaces.md` (Paseo workspace
   provisioning), `.openspec-kit/docs/governance-confirmation.md`.
@@ -119,14 +124,15 @@ example an archived target); next owner message retains the prior state and
 reminder with no `osgk.cgf-failed` entry. Then refuse, establish validly, and
 show the new state survives the next owner message. First reproduce both
 failures against unchanged code and record the observed cause of
-`osgk-context-binding-changed` in `evidence.md`. Controls: unresolved,
-interrupted, mismatched or unrecorded attempts still mark failure.
+`osgk-context-binding-changed` in `evidence.md`. Controls: other failure codes
+and interrupted, mismatched, unrecorded or too-large attempts still disable reuse.
 
 ### Automated Evidence 2: Correlation failure names its cause
 
 New `tests/pi-trust.test.mjs` covers trust lookup over a temporary
 `trust.json`: exact path, parent folder, closest decision wins, explicit
-`false`, no entry, missing or malformed file, and canonical path resolution.
+`false`, skipped `null`, no entry, missing file as empty, global
+`defaultProjectTrust`, malformed files and canonical path resolution.
 `tests/agent-action-runtime.test.mjs` covers the three `nativeContext`
 messages with injected environment and trust file.
 
@@ -134,7 +140,8 @@ messages with injected environment and trust file.
 
 `tests/governed-workspace.test.mjs` covers the `piTrust` field in
 `--verify-session` and `--apply` results for covered, uncovered and unknown
-cases, and shows no write to the trust file.
+cases, and shows no write to the trust or settings file. A documentation
+walkthrough checks that the owner instruction can be followed.
 
 ### Automated Evidence 4: Suites, documentation and validation
 
@@ -145,8 +152,9 @@ behavior.
 ### Limitations
 
 Fixtures prove records and messages, not model compliance or Pi's live trust
-prompt. Trust detection covers saved decisions in `trust.json`; extension or
-`defaultProjectTrust` decisions are reported as unknown rather than guessed.
+prompt. Trust detection covers saved decisions and the global default; trust
+from `--approve`, extensions or session-only choices leaves no record and is
+reported as "no saved decision", never as untrusted.
 
 ### Human Acceptance 1
 
@@ -161,3 +169,8 @@ sufficiently show retained state and correct cause naming.
   the `piTrust` result and the single owner prompt; never write `trust.json`.
 - `docs/testing.md`: add `tests/pi-trust.test.mjs` only if the testing guide
   lists suites by purpose.
+
+## Plan Review corrections
+
+Plan Review Round 1 accepted five Stage 1 findings without changing the
+confirmed outcome; see [plan-review.md](plan-review.md).
