@@ -1,0 +1,79 @@
+# Findings
+
+## Plan Review Round 2 — Windows verification failures
+
+### Preflight
+
+- **Entry:** automatic, from Change Execute (task 2.3 blocked) through an
+  owner-approved fresh session handoff. Context-integrated Stage 1.
+- **Baseline:** `6051aa21` on `change/fix-windows-upgrade-recognition-line-endings`,
+  based on `main` at `4aa43e9e`. The worktree was clean.
+- **Plan readiness:** `isPlanningComplete: true`. Strict validation passes.
+  `skip_specs: true` still applies.
+- **Archive rehearsal:** `passed` against `main` with `--preserved-evidence`
+  for the six captured logs in `evidence/`. The raw prospective-integration
+  whitespace check returned status 2. Every finding was trailing whitespace
+  inside those captured logs (Git `hint:` lines). That is preserved output,
+  not a clean raw check and not a waiver.
+- **Coverage:** `bounded`, limited to Automated Evidence 3 and task 2.3.
+  **Rigor:** Focused.
+
+### Stage 1 — inspection of `evidence/windows-focused.log`
+
+The run had 41 passes, 11 failures and 1 skip. Both cases targeted by this
+change passed on Windows: `platform journey …` and `upgrade recognition
+survives checkout conversion …`.
+
+- **W1. Ten failures come from tests that assume a POSIX host.** The tests
+  spawn `./osgk` directly, which returns status `null` on Windows (4 tests).
+  They call `which` or build shell shims made executable with chmod (3 tests),
+  or call `tar` (3 tests). These failures happen before any recognition code
+  runs. Change Execute modified none of these test files, and the changed test
+  file adds only the regression case. So these failures are independent of
+  this change and would occur at the reviewed base. The plan was wrong to
+  require all four files to pass on `rdp`. Round 1 missed this.
+- **W2. One failure is real line-ending behavior outside this change's
+  scope.** In `preparation commits ignored managed entries … / install`, the
+  test's own `git merge --ff-only` runs under the host's `core.autocrlf=true`
+  (the Git for Windows default, confirmed by the `LF will be replaced by CRLF`
+  warnings). Git therefore writes `AGENTS.md` with CRLF line endings, and
+  `recognizeCurrentState` reads the working tree and reports
+  `managed-drift`. This was reproduced on Linux at `6051aa21` with
+  `GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.autocrlf GIT_CONFIG_VALUE_0=true node --test --test-name-pattern='preparation commits ignored managed entries' tests/osgk-updater.test.mjs`:
+  the result was `managed-drift` where `recognized` was expected.
+  `prepareInstall` and the working-tree reader were not changed by `6ad0922d`.
+  The same reader backs the runtime check in
+  `.openspec-kit/lib/pi-bundled-source.mjs:42`. That check can therefore
+  report `bundled-managed-drift` on Windows checkouts that Git converted to
+  CRLF. This is the wider working-tree line-ending problem that the proposal
+  excludes and assigns to `improvements/features/cross-platform-line-endings`.
+  This change did not introduce it.
+
+### Stage 2 — assessment and disposition
+
+- **W1:** accepted as a plan defect in Automated Evidence 3 and task 2.3, which
+  require a full pass on Windows. Proposed correction through Change Update:
+  - Automated Evidence 3 requires the two targeted cases to pass on `rdp`.
+    It also requires that every other failure in the four focused files is
+    listed with its cause, along with evidence that the failure does not
+    depend on this change.
+  - Task 2.3 is satisfied by the existing preserved `windows-focused.log`.
+    No new Windows action is needed.
+  - The baseline run and the simpler alternative were weighed. A second
+    Windows run at the reviewed base would only confirm what the error modes
+    and the unchanged test files already show, so it is not proposed.
+- **W2:** not a defect in this change, and not to be fixed under the current
+  scope. It needs an owner decision:
+  - **(a) Recommended:** keep this change's scope and record W2 as a known
+    limitation in Automated Evidence 3. Route the finding to the
+    `cross-platform-line-endings` improvement. Reword Human Acceptance 1 to
+    "the reported upgrade-recognition blocker is removed", not "Windows is
+    clean". The `v2.3.0` release run separately decides whether W2 blocks
+    the release.
+  - **(b)** Expand this change to cover working-tree recognition under
+    autocrlf. This changes protected scope and the proposal boundary, and
+    needs a fuller design and new proof.
+- **Roadmap impact:** none.
+- **Plan stability:** not stable until the owner confirms the W1 correction
+  and the W2 route, and Change Update returns the plan to Plan Review.
+  Task 2.3 stays unchecked.
