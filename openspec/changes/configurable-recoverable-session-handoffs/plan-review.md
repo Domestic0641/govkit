@@ -413,3 +413,17 @@ confirmed; standalone origin and separately owned roadmap mapping are preserved.
   - Strict validation and `git diff --check` pass.
 - **Findings:** none blocking. The plan is stable for Change Execute Tasks 6.1–6.3. After delivery, it returns to the originating Change Review and Human Acceptance 1.
 - **Authority:** execution needs owner authorization. Planned effects: Linux-local file edits and test runs only; no Paseo launch and no publication.
+
+## Round 8 — bounded in-context review of the fresh-session correction
+
+- **Input:** Change Update `d9ece9b2` (parent `9e0ececc`), from Change Review `findings.md` Feedback Item 3. It builds on round 7 (`7f311c91`/`320b63e5`). Changed: proposal (worker mapping, item 8, out of scope, AE12, Impact), design (non-goals, D2 worker workflows, D5 fresh-session entries), the `governed-work` delta (two ADDED requirements), and tasks group 7.
+- **Scope and route:** bounded and context-integrated, in the session that confirmed the correction, as the new rule requires. No new dependency, permission, external effect or Windows action. No isolated Stage 1 was judged warranted.
+- **Checks:**
+  - Corrections 1–3 are consistent: the worker gains Change Complete; the planner keeps `stage-1-review`; no remaining text maps or launches Change Update.
+  - The out-of-scope Change Complete handoff was removed from proposal and design non-goals together.
+  - No test, script or evidence file passes `osgk-change-update` as a launch entry, so Task 7.1's refusal does not break existing fixtures.
+  - Task 7.2 shares the `harness-workspaces.md` edit with Task 6.2. The new rule is listed in the AE11 map as an intentional change, not as preserved text.
+  - `osgk-change-update`'s workspace-transfer text keeps the manual handoff, which the helper refusal returns.
+  - Strict validation and `git diff --check` pass.
+- **Findings:** none blocking. The plan is stable for Change Execute Tasks 6.1–6.3 and 7.1–7.3, then returns to the originating Change Review and Human Acceptance 1.
+- **Authority:** execution needs owner authorization. Planned effects: Linux-local file edits and test runs only; no Paseo launch and no publication.
