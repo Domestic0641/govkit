@@ -23,24 +23,24 @@ further, or defer. It then makes a separate same-context quality pass.
 Improvement Capture does not
 dispatch an isolated reviewer or claim independent assurance.
 
-Ownership selects the repository before capture. Project proposals stay in the project. New and enhanced Kit proposals use `Domestic0641/openspec-governance-kit`, a dedicated branch, and one draft pull request—even when found in the Kit repository. A new packet needs no existing match. An enhancement needs exactly one canonical active packet: it reuses one matching open draft pull request, or starts a new dedicated enhancement intake when no matching open draft pull request exists. Missing or conflicting facts produce a sanitized manual handoff, not a local fallback.
+Ownership selects the repository before capture. Project proposals stay in the
+project. Kit proposals use `Domestic0641/openspec-governance-kit` and a dedicated
+branch. Missing or conflicting identity stops with a sanitized manual handoff,
+not a project-local fallback. Enhancements require one exact active packet and
+preserve earlier checkpoints.
 
-Before any write, the agent explains the reviewed recommendation and asks for
-exact capture approval. The summary names the scope, owner, classification,
-date-free path, complete proposed files, proposed checkpoint, and what is not authorized.
-Interest, deferral, or agreement to revisit is not capture approval.
+Before writing, the agent asks for one informed approval covering the exact
+packet, local checkpoint, conditional direct integration/publication and safe
+cleanup. Review and safety checks still apply. You may authorize local
+preparation only. Historical leftovers are deleted only if you release the
+exact inventoried candidates; missing release keeps them. Interest or agreement
+to revisit is not approval, and changed scope requires a new decision.
 
-You may also ask an external Improvement Capture advisor to carry out this same
-intake. It first develops the proposal without writing. If you want it to
-capture the packet, it shows the complete proposed files, path, branch, and
-`improvement:` checkpoint, says explicitly that it has written nothing, and
-waits for your capture approval. If it has GitHub access only, that first
-approval creates no GitHub object, branch, packet, commit, or PR. It then shows
-a separate exact preview of those remote effects and asks for your publication
-Direction. Only that second decision permits the approved GitHub sequence.
-The advisor reads back the full result and returns an advisory-only receipt. This option
-does not let the advisor write to the default branch, merge, adopt the proposal
-into a roadmap or change, or skip the ordinary duplicate and privacy checks.
+An external GitHub-only or fork-only advisor returns the complete sanitized
+candidate manually to a qualified local agent. It creates no repository object,
+branch, commit or PR. The receiver checks privacy, fidelity and canonical
+identity before requesting capture approval. Separately authorized advisory
+Issue transport remains available as a return channel, not canonical intake.
 
 ## What capture creates
 
@@ -56,11 +56,17 @@ Documentation and usability follow that intent test. The packet always uses
 `support-brief.md` for extended thinking. Active packet names are date-free and
 unique across both classes.
 
-With a qualified local checkout, the agent writes and checks the packet and creates the approved local `improvement:` commit after the first decision. A GitHub-only external advisor creates that commit through GitHub only after the second decision. Until then it reports `Approval required` and has made no GitHub change.
+The local agent writes and checks the packet, creates a new `improvement:`
+checkpoint, then uses the approved direct integration sequence. You do not need
+to merge on GitHub or calculate routine refs. Required-PR protection, unresolved
+policy, drift or conflict stops the route without a PR fallback. Verified
+publication and retained cleanup are reported separately; Paseo-held and unsafe
+state remains untouched. See [Operations](../standards/operations-and-handoffs.md#integrate-approved-work-directly)
+for the canonical agent procedure.
 
-The local agent pushes the branch, then creates or updates the draft PR. The GitHub-only advisor creates the approved Git tree and commit, safely creates or advances the dedicated branch, then creates or updates the draft PR. One exact second Direction covers the disclosed sequence if the preview does not change. If it changes, the agent stops and asks again. Fork maintainer edits, cleanup, merge, and lifecycle effects need separate approval.
-
-For a misrouted packet, establish the canonical commit, push, and open draft PR before separately approving removal of the wrong copy. Approve a cleanup push separately. If a step fails or is declined, keep the last completed state and report every remaining copy.
+A misrouted packet is established canonically first. Separately approved cleanup
+may then remove the wrong copy in history. If interrupted or declined, the agent
+reports all remaining copies and preserves completed work.
 
 ## What capture does not authorize
 
@@ -70,7 +76,8 @@ does not create a GitHub Issue, start Roadmap Develop, or select a roadmap.
 
 ## What can happen later
 
-- **Enhance:** commit the approved update to the canonical packet on a dedicated branch, then separately approve its branch push and either update the one matching open draft pull request or create a new one when no match exists.
+- **Enhance:** approve the exact successor packet and conditional integration/
+  cleanup sequence; the agent preserves prior commits and uses the same checks.
 - **Defer:** leave the packet active and unchanged.
 - **Adopt into a roadmap:** Roadmap Develop decides fit and, with exact owner
   authority, moves the intact packet to the archive, records the disposition,

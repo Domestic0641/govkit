@@ -6,6 +6,16 @@ Describe the outcome you want. You normally do not need to select internal comma
 
 This guide assumes the Kit is installed in your project. For initial setup, the Pi extension and compatibility checks, see [Install or upgrade](install-or-upgrade.md).
 
+## Approved publication and cleanup
+
+Capture, reviewed roadmap work, installation and upgrade can use one disclosed
+approval for local preparation, checks, conditional direct publication and safe
+cleanup. Required-PR or unresolved policy stops without a PR fallback. Local-only
+approval remains local. The agent handles routine Git bookkeeping and reports
+verified publication separately from retained state. Paseo-held, still-needed or
+uncertain work is not deleted. External Capture returns a complete manual
+candidate to a local receiver. See the [canonical integration procedure](../standards/operations-and-handoffs.md#integrate-approved-work-directly).
+
 ## Ask for the outcome you want
 
 You can begin with an ordinary request, such as:

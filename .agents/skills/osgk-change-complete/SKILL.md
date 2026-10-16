@@ -90,7 +90,7 @@ Operations' exact generic Git placement plus Harness Workspaces' actual-session
 check. Native operation uses Operations directly.
 Ordinary completion retains the Paseo workspace and worktree. Only later exact
 owner Direction may enter
-the [Paseo archive boundary](../../../.openspec-kit/standards/harness-workspaces.md#completion-and-later-archive).
+the [Paseo archive boundary](../../../.openspec-kit/standards/harness-workspaces.md#completion-and-retained-workspaces).
 
 - **Entry:** One active change is requested for completion.
 - **Pass:** Delivery and proof tasks are complete; every stable evidence and
@@ -197,23 +197,45 @@ with these exact values:
    quarantined merge tree. Omit it for standalone, no-write or already-Done
    cases. Use the qualified integration target **T**. The helper copies only the
    selected change with the other OpenSpec inputs, runs the same pinned archive,
-   validates the rehearsed specs with `validate --specs --strict`, checks them
-   with `git diff --check` against `HEAD`, and checks the rehearsed tree with
-   `git merge-tree` against **T**. Its temporary copy,
+   validates the rehearsed specs with `validate --specs --strict`, retains the
+   HEAD-to-spec whitespace safeguard, and checks the full prospective merge
+   against **T**, including the archived payload. Its temporary copy,
    index and Git objects stay outside the repository and are removed afterward.
-   Record the exact result in the active `evidence.md`. Proceed only on `passed`.
-   On every non-passing rehearsal result, first restore the prepared roadmap
-   file's exact entry-state bytes; if it was absent, remove only the file this
-   preparation created. Leave unrelated dirt unchanged. Record the failure and
-   restoration result. If restoration fails or its outcome is uncertain, stop
-   with the actual residual state; do not claim evidence-only state or retry.
+   Apply [bounded completion whitespace checks](../../../.openspec-kit/standards/operations-and-handoffs.md#apply-bounded-completion-whitespace-checks).
+   Append repeatable `--preserved-evidence <source-path>` only for reviewed
+   immutable captured outputs. Record raw diagnostics, exact byte proofs and
+   policy dispositions in active `evidence.md`; `passed` is not a clean raw check.
+   Handle a non-passing result before deciding whether to retry or stop:
+   - Preserve the original result and diagnostics. Restore the prepared roadmap
+     file's exact preparation-entry bytes; if it was absent, remove only the
+     file this preparation created. Leave unrelated dirt unchanged and retain
+     the original entry-state snapshot for any later restoration.
+   - Record and verify restoration. If it fails or its outcome is uncertain,
+     stop with the actual residual state; do not claim evidence-only state or retry.
+   - For a qualified spec-EOF defect, re-prepare and verify the identical
+     authorized Done-status edit from the same qualified **T** before retrying.
+     If **T**, its source bytes or the authorized edit changed, requalify instead
+     of claiming identical inputs. Keep the original entry-state snapshot,
+     including absence; do not replace it with the prepared Done bytes.
+   - For that qualified spec-EOF retry only, rerun with `--normalize-spec-eof`,
+     the same qualified evidence arguments
+     and the same `--roadmap-file` option when a status edit was prepared.
+     Record the exact intended post-sync correction. A policy `passed` result
+     handles the first whitespace failure and permits continuation; it does not
+     erase that failure or its diagnostics. Do not omit the roadmap to obtain
+     a normalization pass.
+   - On any non-passing retry, restore and verify the original preparation-entry
+     state again before following the failure routes below. Uncertain restoration
+     stops immediately. Apply those routes to the unresolved retry result, not
+     the first whitespace failure already handled by a passing retry.
    If `merge-conflict` names only the roadmap file carrying the prepared status
    edit and restoration succeeded, rerun the practice archive without
    `--roadmap-file`.
    Record the conflict as material Roadmap Develop input for step 8. This
    fallback does not restart Execute or Review; only a passing rerun permits
    archive. All other results follow the rules below.
-   On `archive-blocked`, `archive-warning`, `specs-invalid`, `whitespace-failed`,
+   For an unresolved result after the applicable retry or fallback, on
+   `archive-blocked`, `archive-warning`, `specs-invalid`, `whitespace-failed`,
    `merge-conflict` or `setup-failed`, stop before the real archive; leave the change active and
    write only its evidence result. Report the returned paths and detail.
    Route a plan or spec defect to Change Update. For a conflict with **T**, use
@@ -222,17 +244,19 @@ with these exact values:
    requalifies acceptance and supplies a new **A** before Change Complete
    restarts. Do not add a merge to **A..C**. A setup failure requires its exact
    prerequisite to be resolved; do not waive or bypass the rehearsal.
+   After real synchronization, apply only the prequalified exact spec-output
+   correction after comparing original bytes; output drift stops. Rerun strict
+   specs validation and the shared final-tree policy after actual archive/link/
+   evidence effects, using accepted **A** and the actual archive destination.
+   Repeat if **T** or the prepared tree changes; never reuse the projection as
+   proof of later writes or rewrite preserved evidence.
 6. Keep OpenSpec archival independent from Paseo workspace retention. Invoke
    `openspec archive <change> --json --yes` exactly once after all OpenSpec
    completion guards pass; do not archive a Paseo workspace as part of ordinary
    completion. Record its exact identity as retained by default even when
-   workspace archive-safety guards pass. Paseo archival requires later exact
-   owner Direction naming that workspace after disclosure that archival ends
-   workspace activity, releases the backing worktree, and may run configured
-   teardown while retaining agent history. The later route reruns generic Git
-   placement and every archive-safety guard, invokes Paseo archive only after
-   they pass, verifies inactive state, worktree release, and retained history,
-   and then performs only remaining eligible merged-branch cleanup. Add `--skip-specs`
+   workspace safety guards pass. Human-managed Paseo workspaces, backing
+   worktrees and branches remain retained. Only the creation-time temporary-test
+   exception in Harness may use its qualified creator teardown route. Add `--skip-specs`
    only for an exact authorized
    archive-without-spec-update decision. Never add `--no-validate` without an
    exact owner override naming that prerequisite and risk. Valid
@@ -292,38 +316,29 @@ with these exact values:
     effect, evidence or accepted-result drift requalifies only affected truth
     while preserving A and unfinished lineage. Apply the explicit preservation
     route or required-PR stop before effect. On a permitted direct route, create no-fast-forward merge **M** with
-    first parent **T** and second parent **C**. On a required-PR route, require
-    separate PR and merge authority, publish **C**, use an allowed merge commit,
-    and verify the host-created **M** has those exact parents. Stop on an
-    unresolved route, incompatible merge method, conflict, drift, failure, or
-    ambiguity; do not squash, rebase, bypass, force, change settings, or
+    first parent **T** and second parent **C**. Every non-direct policy result stops without a PR fallback.
+    Stop on drift or ambiguity; do not squash, rebase, bypass, force, change settings, or
     auto-resolve. If **T** moves after rehearsal and a conflict appears after
     the real archive, record this residual race and stop under the existing
     integration rules. Do not admit the archived target or add a recovery route.
-12. Before an authorized GitHub PR merge, inspect automatic head-branch
-    deletion and stop while recovery depends on that ref. Invoke Operations'
-    cleanup procedure only after successful integration. Verify the actual
-    remote ref, record an already absent ref without duplicate deletion, and
-    apply normal authority and safety checks to a remaining ref. Update the
-    qualified local target when needed, then remove only the exact clean
-    temporary worktree and merged local branch through ordinary operations.
-13. On a direct route, publish and verify the integrated default tip once, then
-    reconcile the qualified topic ref. Use the verified merge/default and topic
+12. On a direct route, publish and verify the integrated default tip once when
+    authorized by cadence/exact grant. Use the verified merge/default and topic
     refs as the result; create no post-merge evidence successor or second
-    publication. On a required-PR route, create no bypassing direct push or
-    second change-specific PR; use the durable GitHub PR/merge record and
-    independently verified refs. Preserve partial failure without force,
-    automatic retry, or rollback. Record
-    **A**, **C**, **T**, **M**, integration, cleanup, remote state, and every
-    actual success, failure, and limitation in `evidence.md`.
+    publication. Every non-direct policy result stops without fallback.
+13. After verified integration/publication, invoke Operations' [shared cleanup](../../../.openspec-kit/standards/operations-and-handoffs.md#assess-and-clean-integrated-residue)
+    for the completed branch with exact release and disclosed authority. For a
+    qualified manual local result use `--local-only --integration-tip <M> --default-branch <qualified-name>`.
+    Preserve current/Paseo-held/unsafe state and report every actual effect;
+    local-only cleanup performs no remote mutation or publication claim.
+    Report **A**, **C**, **T**, **M**, integration, cleanup, remote state and every
+    actual success, failure and limitation in `evidence.md`.
 
 ## Permitted writes
 
 - Write only the exact accepted-spec sync, selected change archive, precomputed
   archive-link, qualified origin-item Done Status entry, evidence, validation-support, checkpoint,
   integration, and cleanup paths or effects. Retaining a Paseo workspace is the
-  completion default; its later archival is a separately directed operation,
-  not implied cleanup.
+  completion result; human-managed archival is not an OSGK cleanup effect.
 - Do not edit delivered implementation or documentation, revise the plan,
   perform a fallback documentation sweep, infer strategy, abandon or supersede
   an objective, start a successor, install, upgrade, or deploy. Completion may
@@ -353,7 +368,9 @@ authority needed.
 - Verify every proposal evidence and acceptance label, delta, accepted
   capability, archived artifact, link, separate reconciliation input and limitation.
 - Run strict OpenSpec validation, focused documentation and roadmap checks,
-  inspect the complete completion-owned diff, and run `git diff --check`.
+  inspect the complete completion-owned diff, and run `git diff --check` on
+  ordinary owned edits. Apply the linked bounded whitespace policy separately
+  to the full final integration tree; retain raw preserved-evidence findings.
 - Record `not applicable` with a reason and `waived` with the exact owner
   instruction and known limitation.
 

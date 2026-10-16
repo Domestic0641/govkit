@@ -3,6 +3,19 @@
 Use this standard when deciding whether work needs a roadmap or when creating,
 revising, sequencing, supporting, or archiving one.
 
+## Approve the complete conditional journey
+
+At entry, inventory eligible residue using [Operations cleanup](operations-and-handoffs.md#assess-and-clean-integrated-residue).
+Batch exact historical release/deletion into the existing approval when needed;
+unknown or still-needed candidates remain retained without blocking unrelated
+strategy. Preview authoring, checkpoint, review, conditional stable publication
+and safe cleanup together. Reuse sufficient unchanged approval; local-only scope
+never becomes publication permission. After stable review, invoke [shared direct
+integration](operations-and-handoffs.md#integrate-approved-work-directly) with
+B/R, exact reviewed paths and caller-qualified T, preserving published P and all
+roadmap-owned packet checks. Required-PR/unresolved policy stops without fallback.
+No change A/C/archive machinery enters this lane.
+
 ## Choose a roadmap
 
 Use a roadmap for one functional outcome with an identified audience when
@@ -218,7 +231,7 @@ qualified [roadmap-only workspace](harness-workspaces.md#isolated-roadmap-worksp
 Preserve source branch, files, dirt, checkpoint and session. Reuse existing
 protected-strategy confirmation, Authoring, validation, roadmap: checkpoint and
 two-stage Roadmap Review. Only stable reviewed strategy is eligible for
-separately authorized [roadmap publication](operations-and-handoffs.md#publish-reviewed-roadmap-only-work).
+conditionally approved [roadmap publication](operations-and-handoffs.md#publish-reviewed-roadmap-only-work).
 Unsupported movement returns an exact owner-started destination/return handoff;
 a pending review/publication is not current strategy or a failed accepted change.
 No branch synchronization, daemon or generic placement platform is needed.

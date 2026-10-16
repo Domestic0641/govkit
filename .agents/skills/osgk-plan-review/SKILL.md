@@ -227,6 +227,13 @@ with these exact values:
    review, with the project's default-branch ref qualified through
    Operations alongside step 1's trusted base:
    `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change <name> --target-ref <default-branch ref> --json`
+   Use the [full-tree whitespace policy](../../../.openspec-kit/standards/operations-and-handoffs.md#apply-bounded-completion-whitespace-checks).
+   Append repeatable `--preserved-evidence <source-path>` only after qualifying
+   reviewed immutable captured-output roles. Record raw diagnostics and exact
+   source/destination byte proofs; policy `passed` with preserved findings is
+   neither a clean raw check nor a waiver. Missing proof remains blocking.
+   Plan Review makes no completion edits or real-tree normalization; keep the
+   defect, conflict-report-only and setup-failure routes below.
    Record its status, paths and detail in `plan-review.md`. On `passed`,
    continue. Treat `specs-invalid`, `archive-blocked`, `archive-warning` and
    `whitespace-failed` as Stage 2 plan defects carrying the returned paths and

@@ -312,23 +312,20 @@ release without touching the primary checkout. If multiple records remain
 active or useful, preserve them and request one owner selection. Rename or
 archive failure is presentation debt and does not block unrelated work.
 
-## Completion and later archive
+## Completion and retained workspaces
 
-Change Complete leaves the Paseo workspace and managed worktree visible.
-Later archival requires exact owner Direction naming the workspace after
-disclosure that Paseo ends workspace activity, releases its worktree, may run
-configured teardown, and retains agent history. Recheck integration,
-publication, cleanliness, recovery, occupancy, shared-reference, service,
-lock, terminal, and Git-operation guards immediately before:
+Change Complete and ordinary cleanup leave human-managed Paseo workspaces,
+backing worktrees and held branches visible. Report retained state; do not
+archive a workspace to finish integration or satisfy cleanup. Unknown membership
+also retains state. Follow [Operations' cleanup assessment](operations-and-handoffs.md#assess-and-clean-integrated-residue)
+for independently eligible plain Git residue.
 
-```sh
-paseo workspace archive --json <workspace-id>
-```
-
-Verify inactive state, worktree release, and retained history. Never delete a
-Paseo-owned directory directly. Only after release may Operations consider
-remaining local branch residue under its producer-aware cleanup rules. Remote
-branch deletion always requires separate authority.
+Only the actor that created a workspace for a test, recorded it as temporary at
+creation and holds exact teardown authority may use the qualified public harness
+teardown after the test. Recheck ownership, integration, cleanliness, recovery,
+occupancy, services, locks and Git operations; verify release and retained history.
+This exception is not an ordinary cleanup-command bypass. Never delete a
+Paseo-owned directory directly. Existing Issue transport is unchanged.
 
 ## Supported observations and limits
 

@@ -259,24 +259,24 @@ completion checkpoint **C** as a descendant of **A** on the governed branch.
 - **THEN** Change Complete does not integrate, complete, or clean up the earlier change and preserves its governed branch and recovery state
 
 #### Scenario: Pull-request collaboration remains independent
-- **WHEN** repository rules require pull-request integration under any selected publication policy
-- **THEN** Change Complete follows the separately authorized pull-request and merge contract without changing the policy's checkpoint cadence, sends no bypassing direct default-branch push, and verifies the resulting merge and refs
+- **WHEN** repository rules require pull-request integration under any cadence
+- **THEN** Completion stops with the restriction and no PR fallback or bypassing default push
 
 #### Scenario: Required pull request preserves the governed merge boundary
-- **WHEN** a required PR is authorized, merge commits are allowed, and the host reports merge **M** with exact parents **T** and **C**
-- **THEN** Change Complete verifies **A**, **C**, **M**, and the published default tip before eligible local or remote cleanup
+- **WHEN** a required PR could preserve A/C but policy is not direct-eligible
+- **THEN** Completion retains A and the unfinished lineage and performs no PR merge or cleanup dependent on it
 
 #### Scenario: Required route cannot preserve the merge boundary
 - **WHEN** effective rules allow only squash, rebase, linear history, or an unverifiable merge result
 - **THEN** Change Complete stops without merging, bypassing the rule, changing settings, or cleaning the governed lineage
 
 #### Scenario: GitHub automatically deletes the PR head
-- **WHEN** the pre-merge recovery check passes, an authorized PR merge completes, and the expected head ref is absent afterward
-- **THEN** Change Complete records the verified GitHub deletion and sends no duplicate deletion request
+- **WHEN** a historical independently performed merge has already removed the expected topic ref
+- **THEN** cleanup verifies absence without duplicate deletion and without granting a PR route
 
 #### Scenario: GitHub setting or result is uncertain
-- **WHEN** `delete_branch_on_merge`, effective protection, or the actual post-merge ref state cannot be resolved reliably
-- **THEN** Change Complete retains the affected ref or stops before merge as applicable and reports the exact uncertainty without force or bypass
+- **WHEN** effective protection or the actual ref state cannot be resolved reliably
+- **THEN** Completion stops the affected integration or cleanup and reports uncertainty without force or bypass
 
 #### Scenario: Remote branch cleanup is governed
 - **WHEN** local cleanup is eligible and a published governed branch remains
@@ -743,17 +743,15 @@ cleanliness, recovery artifacts, active workspaces, and Git operation state.
 
 ### Requirement: Completion verifies merge parents on direct and required-PR routes
 A permitted direct route SHALL create and verify no-fast-forward merge **M**
-whose first parent is **T** and second parent is **C**. A required-PR route
-SHALL require an allowed merge-commit method and verify that the host-created
-**M** has those exact parents and preserves **A**.
+whose first parent is **T** and second parent is **C**. A required-PR policy result SHALL stop without a fallback; Completion retains its own direct merge procedure.
 
 #### Scenario: Accepted lineage integrates locally
 - **WHEN** direct local integration is permitted and authorized and every base, semantic, evidence, parent, policy, and cleanup predicate passes
 - **THEN** Change Complete preserves **A**, verifies authorized descendant **C**, creates and verifies **M** with parents **T** and **C**, removes the clean temporary worktree, and deletes the merged local governed branch without force
 
 #### Scenario: Required pull request preserves the governed merge boundary
-- **WHEN** a required PR is authorized, merge commits are allowed, and the host reports merge **M** with exact parents **T** and **C**
-- **THEN** Change Complete verifies **A**, **C**, **M**, and the published default tip before eligible local or remote cleanup
+- **WHEN** a required PR could preserve A/C but policy is not direct-eligible
+- **THEN** Completion retains A and the unfinished lineage and performs no PR merge or cleanup dependent on it
 
 ### Requirement: Local target update and cleanup follow only a passing integration
 Only after the actual integration result passes SHALL Completion update the
@@ -778,8 +776,8 @@ rulesets and allowed merge methods, and classic branch protection when it may
 apply.
 
 #### Scenario: Required pull request preserves the governed merge boundary
-- **WHEN** a required PR is authorized, merge commits are allowed, and the host reports merge **M** with exact parents **T** and **C**
-- **THEN** Change Complete verifies **A**, **C**, **M**, and the published default tip before eligible local or remote cleanup
+- **WHEN** a required PR could preserve A/C but policy is not direct-eligible
+- **THEN** Completion retains A and the unfinished lineage and performs no PR merge or cleanup dependent on it
 
 #### Scenario: Required route cannot preserve the merge boundary
 - **WHEN** effective rules allow only squash, rebase, linear history, or an unverifiable merge result
@@ -788,8 +786,7 @@ apply.
 ### Requirement: Unresolved protection evidence stops integration and rules grant no authority
 Missing classic-protection evidence for a protected branch, including an HTTP
 404 without an authoritative absence discriminator, SHALL remain unresolved. A
-required-pull-request result SHALL select the pull-request route; incompatible
-or unresolved evidence SHALL stop integration. Repository rules SHALL
+required-pull-request, incompatible or unresolved result SHALL stop integration without a PR fallback. Repository rules SHALL
 constrain the route without granting Human Acceptance, publication,
 pull-request, merge, bypass, deletion, or setting-change authority.
 
@@ -798,8 +795,8 @@ pull-request, merge, bypass, deletion, or setting-change authority.
 - **THEN** Change Complete stops without merging, bypassing the rule, changing settings, or cleaning the governed lineage
 
 #### Scenario: GitHub setting or result is uncertain
-- **WHEN** `delete_branch_on_merge`, effective protection, or the actual post-merge ref state cannot be resolved reliably
-- **THEN** Change Complete retains the affected ref or stops before merge as applicable and reports the exact uncertainty without force or bypass
+- **WHEN** effective protection or the actual ref state cannot be resolved reliably
+- **THEN** Completion stops the affected integration or cleanup and reports uncertainty without force or bypass
 
 ### Requirement: Balanced and always policies publish and reconcile the integrated result
 After successful integration and eligible local cleanup, `balanced` and
@@ -818,49 +815,30 @@ protection, and recovery predicates pass.
 
 ### Requirement: Manual policy and required-PR routes limit remote effects
 `Manual` SHALL leave OSGK-issued publication and deletion dependent on
-separate exact authority. A required-PR route SHALL use the authorized PR and
-SHALL NOT issue a direct default-branch or bypass push.
+separate exact authority. A required-PR policy result SHALL stop without a PR, direct default-branch or bypass push.
 
 #### Scenario: Manual completion has no standing remote effect
 - **WHEN** `manual` is selected and no exact completion push or remote-deletion authority exists
 - **THEN** Change Complete performs no remote mutation and records the retained remote state and its comparison-base consequence
 
 #### Scenario: Required pull request preserves the governed merge boundary
-- **WHEN** a required PR is authorized, merge commits are allowed, and the host reports merge **M** with exact parents **T** and **C**
-- **THEN** Change Complete verifies **A**, **C**, **M**, and the published default tip before eligible local or remote cleanup
-
-### Requirement: GitHub automatic head deletion is verified without duplicate deletion
-Before an authorized GitHub PR merge, Change Complete SHALL inspect
-`delete_branch_on_merge` and ensure that no recovery state still depends on
-the topic ref. After merge it SHALL verify the actual remote ref. It SHALL
-record a verified already-absent ref without a duplicate deletion, apply
-ordinary cleanup authority and safety checks to a remaining ref, and retain an
-unsafe or unverifiable ref. The setting SHALL neither prove deletion nor grant
-OSGK cleanup authority.
-
-#### Scenario: GitHub automatically deletes the PR head
-- **WHEN** the pre-merge recovery check passes, an authorized PR merge completes, and the expected head ref is absent afterward
-- **THEN** Change Complete records the verified GitHub deletion and sends no duplicate deletion request
-
-#### Scenario: GitHub setting or result is uncertain
-- **WHEN** `delete_branch_on_merge`, effective protection, or the actual post-merge ref state cannot be resolved reliably
-- **THEN** Change Complete retains the affected ref or stops before merge as applicable and reports the exact uncertainty without force or bypass
+- **WHEN** a required PR could preserve A/C but policy is not direct-eligible
+- **THEN** Completion retains A and the unfinished lineage and performs no PR merge or cleanup dependent on it
 
 ### Requirement: Verified refs establish remote completion without extra evidence commits
 The verified merge/default ref and independently verified topic-ref presence
 or absence SHALL establish the successful remote completion result. Change
 Complete SHALL create no post-merge evidence successor, second default
 publication, tag, note, side branch, registry, or hidden state for those
-observations. On a required-PR route, the durable GitHub pull-request and
-merge record plus independently verified refs SHALL carry the result.
+observations. A required-PR policy result SHALL stop rather than produce an integration result.
 
 #### Scenario: Remote branch cleanup is governed
 - **WHEN** local cleanup is eligible and a published governed branch remains
 - **THEN** Change Complete deletes and verifies the exact remote ref under `balanced`, `always`, or separate explicit authority only after the integrated default branch is published and every expected-tip, containment, and recovery predicate passes; otherwise it records the ref as retained
 
 #### Scenario: Required pull request preserves the governed merge boundary
-- **WHEN** a required PR is authorized, merge commits are allowed, and the host reports merge **M** with exact parents **T** and **C**
-- **THEN** Change Complete verifies **A**, **C**, **M**, and the published default tip before eligible local or remote cleanup
+- **WHEN** a required PR could preserve A/C but policy is not direct-eligible
+- **THEN** Completion retains A and the unfinished lineage and performs no PR merge or cleanup dependent on it
 
 ### Requirement: Failure after publication preserves it without force or rollback
 Failure after safe integration publication SHALL preserve that publication,
@@ -996,7 +974,7 @@ retain their independent stops.
 - **THEN** completion stops that effect under its existing guards
 
 ### Requirement: Completion rehearses the archive before the real archive
-Before the real OpenSpec archive, Change Complete SHALL rehearse the same pinned archive in a temporary copy of `openspec/` holding only the selected change, validate the rehearsed specifications strictly, check them with `git diff --check` against `HEAD`, and merge the rehearsed tree with the integration target **T**. Any rehearsal failure SHALL stop completion before the real archive, leaving the change active and writing only the result to its `evidence.md`.
+Before real archive, Completion SHALL rehearse the pinned transaction and strictly validate projected specs. It SHALL check the full prospective integration tree against T under the bounded whitespace policy and retain raw diagnostics. An unresolved rehearsal failure SHALL stop before archive, leaving the change active with its evidence result.
 
 #### Scenario: Rehearsal passes
 - **WHEN** the rehearsed archive succeeds without warnings and the strict validation, whitespace and merge checks pass
@@ -1012,7 +990,7 @@ Before the real OpenSpec archive, Change Complete SHALL rehearse the same pinned
 
 #### Scenario: Rehearsed specs fail whitespace
 - **WHEN** `git diff --check` between `HEAD` and the rehearsed tree reports an error in an accepted specification
-- **THEN** Change Complete reports Git's path, line and message and stops before archive
+- **THEN** Change Complete retains Git's path, line and message, applies only a qualified bounded correction and reruns the check, or stops before archive if the finding remains blocking
 
 #### Scenario: Rehearsal is blocked, warns or cannot run
 - **WHEN** the rehearsed archive is blocked or reports warnings, or the temporary copy cannot be created
@@ -1025,3 +1003,70 @@ Before the real OpenSpec archive, Change Complete SHALL rehearse the same pinned
 #### Scenario: Archived targets stay refused
 - **WHEN** any workflow entry selects an archived change after this rehearsal requirement applies
 - **THEN** Governance still refuses the archived target and no admission or recovery route is added
+
+### Requirement: Completion whitespace checks cover the full prospective integration
+Completion SHALL include synchronized specs, the full archived change payload, qualified roadmap status preparation and all tracked branch content in the rehearsal projection. It SHALL check the projected merge against T without a path restriction, and repeat the same whitespace policy on the final integration tree. Unknown projections or changed inputs SHALL not inherit a previous pass.
+
+#### Scenario: Evidence introduced by the branch moves during archive
+- **WHEN** a branch adds evidence containing whitespace flagged by Git and archival relocates that evidence
+- **THEN** the pre-archive full integration check includes its archived bytes and reports the finding even when HEAD-to-spec checks are clean
+
+#### Scenario: An unrelated source file carries branch whitespace
+- **WHEN** whitespace errors occur outside synchronized specs and archived evidence
+- **THEN** the full integration check reports them rather than hiding them with a specs-only path restriction
+
+#### Scenario: Later completion edits change the projection
+- **WHEN** final completion edits or a moved T change the previously checked prospective integration
+- **THEN** Completion checks the actual resulting tree and does not reuse the stale whitespace result
+
+### Requirement: Verified preserved evidence has an explicit non-blocking whitespace result
+Completion SHALL preserve historical evidence bytes. A whitespace finding MAY be non-blocking only for explicitly qualified evidence whose exact source and destination regular-file bytes match a trusted pre-completion checkpoint. It SHALL record the raw diagnostic, paths, checkpoint, byte-identity proof and policy disposition; it SHALL NOT call the raw check clean, rewrite evidence, or record a waiver without owner Direction.
+
+#### Scenario: Unchanged raw JSON evidence contains a terminal blank line
+- **WHEN** qualified raw evidence has the same bytes before and after archive and its only finding is whitespace
+- **THEN** Completion records the finding as preserved-evidence non-blocking and continues without requesting the same formatting approval again
+
+#### Scenario: Evidence identity or role is uncertain
+- **WHEN** evidence bytes differ, the source is missing, the entry is nonregular, or the artifact is not qualified as preserved evidence
+- **THEN** the finding remains blocking, no integrity exemption is inferred from its filename, and Completion stops before archive
+
+#### Scenario: Final broad check repeats a preserved finding
+- **WHEN** the final full integration check repeats a previously qualified preserved-evidence finding and byte identity still holds
+- **THEN** Completion records the raw failure and same non-blocking disposition without treating it as a new owner decision or pretending Git passed
+
+### Requirement: Completion corrects only proven meaning-preserving formatting
+Within authorized completion paths, Completion MAY correct routine whitespace only when a bounded format-aware rule proves non-formatting content and meaning unchanged. It SHALL record the exact edit and proof, rerun affected validation and the full whitespace policy, and preserve accepted checkpoint A. Unknown semantics, evidence edits and substantive changes SHALL retain ordinary stops and correction owners.
+
+#### Scenario: Eligible editable formatting can be corrected
+- **WHEN** a qualified editable output has a supported whitespace-only defect and its exact correction is proven meaning-preserving
+- **THEN** Completion corrects it within completion effects, records the original finding and proof, and reruns checks without asking for another formatting decision
+
+#### Scenario: Whitespace may carry meaning
+- **WHEN** a proposed trim could change source indentation, a Markdown hard break or captured evidence
+- **THEN** Completion does not apply a generic trim or infer correction authority
+
+### Requirement: Completion invokes shared cleanup without replacing its merge procedure
+After its independently qualified integration, Completion SHALL invoke osgk branch-cleanup for the exact change branch at the final eligible cleanup boundary. It SHALL retain A/C/T/M, archive and historical-roadmap safeguards and its existing merge procedure. It SHALL report retained Paseo or unsafe state and preserve verified publication on cleanup failure.
+
+#### Scenario: Direct completion succeeds
+- **WHEN** Completion verifies its own integration and applicable publication result
+- **THEN** it invokes shared cleanup, verifies eligible removals and records all retained state without using osgk integrate
+
+#### Scenario: Manual completion lacks remote authority
+- **WHEN** local completion is qualified but remote mutation is not authorized
+- **THEN** the command performs no remote deletion and the result reports that limitation
+
+#### Scenario: Paseo holds the branch
+- **WHEN** the completed change workspace remains human-managed
+- **THEN** cleanup retains the workspace, backing worktree and held branch
+
+#### Scenario: Cleanup fails
+- **WHEN** verified publication is followed by removal failure or uncertainty
+- **THEN** Completion preserves publication and reports exact residue without force, rollback or another default publication
+
+### Requirement: Local completion supplies its qualified default explicitly
+Completion SHALL supply its already-qualified local default branch and M to local-only cleanup, which SHALL verify that ref equals M without remote access. It SHALL NOT infer default from origin or primary's current branch, and SHALL preserve canonical release and caller/primary protection.
+
+#### Scenario: Local result uses a non-origin topology
+- **WHEN** Completion has a qualified local default/M independent of remote naming
+- **THEN** it supplies that exact branch and cleanup performs no remote operation

@@ -597,7 +597,7 @@ informational item statuses.
 - **THEN** publication verifies P with parents T then R, only approved roadmap changes/links and exact authorized reviewed packet effects, unchanged unrelated T content and exact published default identity; harmless default drift does not alone trigger re-review
 
 #### Scenario: Authorized improvement adoption traverses the roadmap lane
-- **WHEN** the owner explicitly authorizes same-workflow adoption of one uniquely selected active packet and separately authorizes stable reviewed roadmap publication
+- **WHEN** the owner explicitly authorizes same-workflow adoption of one uniquely selected active packet and authorizes stable reviewed roadmap publication in the initial conditional sequence or a later exact decision
 - **THEN** the lane verifies the intact archive move, disposition, source absence and roadmap reference under improvement-reporting; P preserves unrelated T content with exact parents T then R and no unrelated improvement or change files
 
 #### Scenario: Packet scope or default no longer qualifies
@@ -1360,11 +1360,11 @@ collision/destination-absence, intact bytes, exact source removal and link
 closure.
 
 #### Scenario: Authorized improvement adoption traverses the roadmap lane
-- **WHEN** the owner explicitly authorizes same-workflow adoption of one uniquely selected active packet and separately authorizes stable reviewed roadmap publication
+- **WHEN** the owner explicitly authorizes same-workflow adoption of one uniquely selected active packet and authorizes stable reviewed roadmap publication in the initial conditional sequence or a later exact decision
 - **THEN** the lane verifies the intact archive move, disposition, source absence and roadmap reference under improvement-reporting; P preserves unrelated T content with exact parents T then R and no unrelated improvement or change files
 
 ### Requirement: Only stable reviewed strategy and authorized packet effects are eligible for integration
-Only stable reviewed strategy, scoped files, necessary links and the exact authorized reviewed improvement packet adoption/disposition effects SHALL be eligible for separately authorized policy-qualified non-force default integration. Other improvement files, unauthorized packet history and unfinished change files SHALL remain excluded.
+Only stable reviewed strategy, scoped files, necessary links and the exact authorized reviewed improvement packet adoption/disposition effects SHALL be eligible for explicitly authorized policy-qualified non-force default integration, including authority from the initial unchanged conditional sequence. Other improvement files, unauthorized packet history and unfinished change files SHALL remain excluded.
 
 #### Scenario: Packet scope or default no longer qualifies
 - **WHEN** packet adoption authority is missing, unauthorized packet effects appear, affected packet paths conflict with T or the verified T advances before publication
@@ -1393,18 +1393,8 @@ before publication.
 - **THEN** publication verifies P with parents T then R, only approved roadmap changes/links and exact authorized reviewed packet effects, unchanged unrelated T content and exact published default identity; harmless default drift does not alone trigger re-review
 
 #### Scenario: Authorized improvement adoption traverses the roadmap lane
-- **WHEN** the owner explicitly authorizes same-workflow adoption of one uniquely selected active packet and separately authorizes stable reviewed roadmap publication
+- **WHEN** the owner explicitly authorizes same-workflow adoption of one uniquely selected active packet and authorizes stable reviewed roadmap publication in the initial conditional sequence or a later exact decision
 - **THEN** the lane verifies the intact archive move, disposition, source absence and roadmap reference under improvement-reporting; P preserves unrelated T content with exact parents T then R and no unrelated improvement or change files
-
-### Requirement: Required-PR roadmap publication verifies the same result or retains R pending
-A required-PR route SHALL use a separately authorized policy-compatible merge
-and verify the same parent order, tree/scope and published default identity;
-otherwise it SHALL retain R pending and stop. Publishing R alone SHALL NOT
-make its strategy current.
-
-#### Scenario: Policy cannot realize roadmap publication
-- **WHEN** the permitted host route cannot produce and verify the required parents, tree or exact scope
-- **THEN** reviewed R remains pending without force, bypass, change-completion machinery or a false current-strategy claim
 
 ### Requirement: The roadmap publisher uses no completion machinery and rechecks before calling strategy current
 The publisher SHALL NOT invoke change-specific A/C completion or archive,
@@ -1452,3 +1442,43 @@ Existing qualified target work SHALL remain offline with no routine scan; duplic
 #### Scenario: Existing identity continues
 - **WHEN** Roadmap Develop continues a qualified existing identity without creating a new canonical target
 - **THEN** no creation scan is required and existing permission/source checks remain independent
+
+### Requirement: Roadmap publication composes the shared direct integration command
+Roadmap Develop SHALL disclose authoring, checkpoint, existing review, conditional direct integration, push and cleanup as one sequence. Exact initial owner approval SHALL suffice for unchanged effects after stable review. Publication SHALL use osgk integrate with B, R, fresh T and approved paths, preserving the existing P parent/tree and packet-adoption constraints.
+
+#### Scenario: Stable reviewed result is authorized
+- **WHEN** the result is stable and the initial approval covers unchanged publication and cleanup
+- **THEN** Roadmap Develop integrates directly, verifies P with parents T then R, runs cleanup and asks no second routine publication approval
+
+#### Scenario: Review changes protected meaning
+- **WHEN** review requires meaning or effects outside the original approval
+- **THEN** the normal correction/confirmation route applies before publication
+
+#### Scenario: Policy is not direct eligible
+- **WHEN** repository policy requires PRs or is incompatible or unresolved
+- **THEN** R remains pending with the reason and no PR fallback, bypass or completion machinery
+
+### Requirement: Roadmap entry and integration invoke safe cleanup
+Roadmap Develop SHALL invoke branch-cleanup sweep at entry under applicable authority and cleanup after verified publication. Without effect authority it SHALL inventory only until the disclosed approval. Unsafe or Paseo-held state SHALL remain with reasons and unrelated retained residue SHALL not block strategy work.
+
+#### Scenario: Prior roadmap was merged manually
+- **WHEN** entry finds an eligible contained clean unoccupied plain worktree/branch
+- **THEN** the authorized shared sweep removes and verifies only safe residue
+
+#### Scenario: Workspace is held or uncertain
+- **WHEN** a candidate belongs to Paseo or lacks reliable ownership/cleanup facts
+- **THEN** the workflow reports retention and does not tear down the workspace
+
+### Requirement: Caller binds assessed default and cleanup release evidence
+Roadmap publication SHALL pass its caller-assessed T to integration. Entry cleanup SHALL inventory unknown historical candidates and include exact owner release in the existing approval; final same-operation cleanup SHALL use creator release. Missing or conflicting evidence SHALL retain state.
+
+#### Scenario: Caller supplies exact integration and cleanup inputs
+- **WHEN** a reviewed roadmap is ready for publication
+- **THEN** the caller supplies its assessed default and current exact release evidence, and does not turn changed or unknown facts into approval
+
+### Requirement: Consumers preserve corrected release and approval inputs
+Consumers SHALL use canonical repository/common-directory release identity across worktrees, qualify native creator/owner evidence under the shared absence rule, and preserve caller/primary protection. Unknown provider facts SHALL retain state.
+
+#### Scenario: Caller supplies corrected shared inputs
+- **WHEN** the approved consumer reaches integration or cleanup
+- **THEN** it supplies the bound independent scope and release inputs, or retains/stops on unmet qualification without a broader effect
