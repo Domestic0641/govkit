@@ -227,3 +227,46 @@ protected meaning to requirement "Capture inspects related packets and
 recommends enhancement and roadmap fit". Route: Change Update → Plan Review →
 Change Execute → this Change Review, then rerun case 5. Consumers keep linking
 the standard; no classifier, command or packet mutation.
+
+### Correction packet
+
+- **Changed meaning.** When an observation clearly overlaps more than one
+  owner (an active packet, roadmap item or change) and their routes conflict,
+  Capture names each part and its owner. It recommends one route with reasons
+  and the main alternative:
+  - **split:** enhance the packet with its part and report the rest to
+    Roadmap Develop or that change;
+  - **consolidate:** keep it whole, which may mean Roadmap Develop folding
+    the packet into the roadmap;
+  - **one owner:** enhance or report to a single owner.
+
+  The routing is a strategic decision. Capture stops for the owner or
+  Roadmap Develop and writes nothing. An unclear-overlap stop also
+  recommends a route when the evidence supports one.
+- **Preserved meaning:**
+  - overlap with one packet → full enhancement, never a competing packet;
+  - roadmap or change overlap is reported, not captured;
+  - agent judgment, not a classifier;
+  - nothing is written before approval;
+  - Capture makes no roadmap, change or packet effect for the parts it
+    routes elsewhere;
+  - the portfolio paragraph is unchanged;
+  - the roadmap-fit paragraph is unchanged, except that its stop also
+    carries a recommendation.
+- **Affected paths:**
+  - `.openspec-kit/standards/improvement-proposals.md` (inspection steps 5–6
+    and the roadmap-fit stop);
+  - `.agents/skills/osgk-improvement-capture/SKILL.md` §4;
+  - `.openspec-kit/docs/improvement-proposals.md` "What the agent does before
+    writing";
+  - the change's proposal, design (Decisions 1, 2 and 4), the
+    `improvement-reporting` delta, tasks and evidence.
+- **Evidence:**
+  - add a split-ownership case to Manual Check 1 with exact line citations;
+  - repeat Automated Evidence 1;
+  - after delivery, rerun live case 5 against the same observation (READ-ONLY
+    afterwards, no writes). It passes when Capture names both parts and
+    owners, recommends one route with reasons and stops without writing.
+- **Route:** Change Update → Plan Review → Change Execute → this Change
+  Review, then the case 5 rerun. Human Acceptance 1 stays pending. No
+  roadmap, packet or publication effect.
