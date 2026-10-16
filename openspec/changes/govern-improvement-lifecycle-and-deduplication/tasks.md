@@ -8,26 +8,26 @@ planning if an edit would change that meaning.
 
 ## 1. The shared standard owns the scan, overlap, reconciliation and disposition rules
 
-- [ ] 1.1 Rewrite `## Inspect relevant proposals and roadmaps` in `.openspec-kit/standards/improvement-proposals.md` per design Decision 1 (full title/summary scan, meaning-based overlap, recorded comparison, overlap → enhance, unclear → stop); verify each of the six listed points is present once and the portfolio and roadmap-fit paragraphs are unchanged.
-- [ ] 1.2 Add `## Reconcile an enhanced or partly used packet` per Decision 1 (five steps, `Taken on elsewhere`, no appended update section); verify its anchor resolves from the skills in group 2.
-- [ ] 1.3 Add `### Disposition packets used in planning` (including the partly-used preview and the default-branch drift stop) and update `## Preserve advisory state and non-promotion`, `## Consumer responsibilities` and `## Validate the result` per Decision 1; verify the fully used path still points at the existing archive and exact-source closure rules without restating them.
+- [x] 1.1 Rewrite `## Inspect relevant proposals and roadmaps` in `.openspec-kit/standards/improvement-proposals.md` per design Decision 1 (full title/summary scan, meaning-based overlap, recorded comparison, overlap → enhance, unclear → stop); verify each of the six listed points is present once and the portfolio and roadmap-fit paragraphs are unchanged.
+- [x] 1.2 Add `## Reconcile an enhanced or partly used packet` per Decision 1 (five steps, `Taken on elsewhere`, no appended update section); verify its anchor resolves from the skills in group 2.
+- [x] 1.3 Add `### Disposition packets used in planning` (including the partly-used preview and the default-branch drift stop) and update `## Preserve advisory state and non-promotion`, `## Consumer responsibilities` and `## Validate the result` per Decision 1; verify the fully used path still points at the existing archive and exact-source closure rules without restating them.
 
 ## 2. Consuming skills apply the standard without copying it
 
-- [ ] 2.1 Update `osgk-improvement-capture` §4, §7 and §8 per Decision 2; verify §4 no longer offers a competing packet and links the new reconciliation section.
-- [ ] 2.2 Update `osgk-roadmap-develop` step 4 and its consult links per Decision 2; verify the scan record goes in `review.md`, the roadmap confirmation names used packets and previews partly used rewrites, the enumerated packet effects include the rewritten remainder, and the existing source/destination checks remain.
-- [ ] 2.3 Update `osgk-change-initiate` planning-meaning step 1, plan step 3 packet paragraph and consult links per Decision 2; verify the scan record goes in the proposal origin section and "Roadmap adoption routes through Roadmap Develop" remains only for strategy-level substance.
+- [x] 2.1 Update `osgk-improvement-capture` §4, §7 and §8 per Decision 2; verify §4 no longer offers a competing packet and links the new reconciliation section.
+- [x] 2.2 Update `osgk-roadmap-develop` step 4 and its consult links per Decision 2; verify the scan record goes in `review.md`, the roadmap confirmation names used packets and previews partly used rewrites, the enumerated packet effects include the rewritten remainder, and the existing source/destination checks remain.
+- [x] 2.3 Update `osgk-change-initiate` planning-meaning step 1, plan step 3 packet paragraph and consult links per Decision 2; verify the scan record goes in the proposal origin section and "Roadmap adoption routes through Roadmap Develop" remains only for strategy-level substance.
 
 ## 3. Owner-facing template and guide describe the new journey
 
-- [ ] 3.1 Add the optional `## Taken on elsewhere` section and the compared-candidates note to `.openspec-kit/docs/templates/improvement-proposal.md` per Decision 4; verify `tests/improvement-organization.test.mjs` still passes.
-- [ ] 3.2 Update `## What the agent does before writing` and `## What can happen later` in `.openspec-kit/docs/improvement-proposals.md` per Decision 4; verify the guide links to the standard and no longer says roadmap-linked adoption stays with Roadmap Develop.
-- [ ] 3.3 Apply the same-context rewrite to every target in groups 1–3; verify meaning is unchanged and no consumer repeats the standard's procedure.
+- [x] 3.1 Add the optional `## Taken on elsewhere` section and the compared-candidates note to `.openspec-kit/docs/templates/improvement-proposal.md` per Decision 4; verify `tests/improvement-organization.test.mjs` still passes.
+- [x] 3.2 Update `## What the agent does before writing` and `## What can happen later` in `.openspec-kit/docs/improvement-proposals.md` per Decision 4; verify the guide links to the standard and no longer says roadmap-linked adoption stays with Roadmap Develop.
+- [x] 3.3 Apply the same-context rewrite to every target in groups 1–3; verify meaning is unchanged and no consumer repeats the standard's procedure.
 
 ## 4. Evidence shows the five cases and structure hold
 
-- [ ] 4.1 Record Manual Check 1's five-case walkthrough in `evidence.md`, citing the exact delivered instruction lines for each case; verify each case reaches the result stated in the proposal.
-- [ ] 4.2 Run `openspec validate govern-improvement-lifecycle-and-deduplication --strict`, `node --test tests/improvement-organization.test.mjs` and `git diff --check` (Automated Evidence 1); record the results in `evidence.md`.
+- [x] 4.1 Record Manual Check 1's five-case walkthrough in `evidence.md`, citing the exact delivered instruction lines for each case; verify each case reaches the result stated in the proposal.
+- [x] 4.2 Run `openspec validate govern-improvement-lifecycle-and-deduplication --strict`, `node --test tests/improvement-organization.test.mjs` and `git diff --check` (Automated Evidence 1); record the results in `evidence.md`.
 
 ## Workflow follow-up
 

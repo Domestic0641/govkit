@@ -112,8 +112,9 @@ not load it merely because it is listed.
   coherent outcome, roadmap trace, dependencies, and design boundary.
 - The improvement-proposal standard's [relevance](../../../.openspec-kit/standards/improvement-proposals.md#inspect-relevant-proposals-and-roadmaps),
   [advisory-state](../../../.openspec-kit/standards/improvement-proposals.md#preserve-advisory-state-and-non-promotion),
-  and [adoption](../../../.openspec-kit/standards/improvement-proposals.md#adopt-or-disposition-a-packet-intact)
-  rules: shared support inspection and standalone packet disposition.
+  [adoption](../../../.openspec-kit/standards/improvement-proposals.md#adopt-or-disposition-a-packet-intact)
+  and [reconciliation](../../../.openspec-kit/standards/improvement-proposals.md#reconcile-an-enhanced-or-partly-used-packet)
+  rules: shared support inspection and planning packet disposition.
 - The documentation standard's [planning requirements](../../../.openspec-kit/standards/documentation.md#record-the-documentation-plan)
   and [documentation requirements](../../../.openspec-kit/standards/documentation.md#documentation-requirements),
   the map's [project locations](../../../.openspec-kit/standards/documentation-map.md#project-owned-documentation),
@@ -179,15 +180,19 @@ authority declaration, scaffold, or artifact mutation.
 
 ## Develop the intended planning meaning
 
-1. After read-only roadmap/outcome qualification, inspect only linked or
-   clearly relevant improvement support under the shared standard. Revalidate
-   current claims and reuse useful work, but keep every packet advisory rather
-   than treating it as approved requirements, design, or authority. Roadmap
-   adoption routes through Roadmap Develop. For a proposed standalone adoption,
-   identify the exact source packet, intended disposition and archive path,
-   change link, and closure effects for the confirmation; do not mutate the
-   packet or planning records yet. Leave unrelated and deferred packets
-   unchanged.
+1. After read-only roadmap/outcome qualification, apply the standard's
+   [full packet scan and comparison](../../../.openspec-kit/standards/improvement-proposals.md#inspect-relevant-proposals-and-roadmaps).
+   Revalidate current claims, reuse useful support and inspect linked adopted
+   archives; packets remain advisory, not approved requirements or authority.
+   Prepare the scan record for the proposal's origin section, naming packets
+   used and those judged unrelated. The protected-meaning preview names each
+   used packet and its intended disposition; for partial use, summarize what
+   is taken on, removed and corrected under
+   [planning dispositions](../../../.openspec-kit/standards/improvement-proposals.md#disposition-packets-used-in-planning).
+   Identify exact packet paths and effects for confirmation, but do not write
+   packets or planning records yet. Strategy-level substance routes through
+   Roadmap Develop and remains unused by this change; unrelated and deferred
+   packets stay unchanged.
 2. Establish the owner-visible outcome, affected audience, boundaries,
    non-goals, constraints, assumptions, and unresolved consequential choices.
 3. When conversational investigation would materially improve that meaning,
@@ -401,13 +406,15 @@ with these exact values:
    user workflow or burden is material, also record the necessary division of
    system and user work and plan a proportional early check starting where the
    real user or operator starts.
-   For an owner-authorized standalone packet adoption, after the admitted plan
-   artifact exists, apply the improvement standard's intact archive,
-   disposition record, change locator, plan link, exact-source closure, and
-   validation rules. Write the archived packet link into that same plan before
-   validation, keep the packet advisory, and leave unrelated and deferred
-   packets unchanged. Protected meaning, mutation admission, and the state
-   declaration must already be complete.
+   Record the packet scan in the proposal's origin section. After the admitted
+   plan artifact exists, disposition each packet used by the confirmed plan
+   under the standard's [planning-use rules](../../../.openspec-kit/standards/improvement-proposals.md#disposition-packets-used-in-planning).
+   Carry its intact archive or reconciled active remainder in this planning
+   checkpoint and link the support from the plan before validation. Unnamed
+   uses return to confirmation; apply the shared default-packet drift stop
+   before integration. Keep packets advisory and unrelated or deferred packets
+   unchanged. Protected meaning, mutation admission and the state declaration
+   must already be complete.
    Use Status's `artifactPaths`, `actionContext`, and `isPlanningComplete`
    instead of familiar filenames or a local completion parser. Preserve every
    full nested capability path reported by the schema. Before the first plan

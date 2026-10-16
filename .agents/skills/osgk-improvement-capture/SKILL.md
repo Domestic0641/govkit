@@ -135,8 +135,11 @@ retain discovered state and continue unrelated safe investigation.
 
 - Apply the shared
   [proposal and roadmap inspection rules](../../../.openspec-kit/standards/improvement-proposals.md#inspect-relevant-proposals-and-roadmaps).
-- Recommend enhancing a duplicate or materially reinforced packet instead of
-  creating a competitor.
+- On overlap, propose a fully reconciling enhancement under
+  [packet reconciliation](../../../.openspec-kit/standards/improvement-proposals.md#reconcile-an-enhanced-or-partly-used-packet),
+  never a competing packet. If overlap is unclear, stop for the owner with
+  the compared candidates and reasons. Record the comparison in the packet's
+  `Related proposals and roadmap fit` section after approval.
 - For a credible roadmap fit, recommend Roadmap Develop. Follow that handoff
   only when the owner already authorized the exact sequence.
 - Apply the shared
@@ -203,7 +206,8 @@ The review creates no phase, separate artifact, lifecycle scope, or authority.
   [common durable-write confirmation](../../../.openspec-kit/standards/planning-and-exploration.md#confirm-meaning-before-a-durable-write).
 - Lead with evidence, limitations, recommendation, value, ownership, roadmap
   fit, and advisory status.
-- State whether capture creates or enhances a packet.
+- State whether capture creates or enhances a packet. For an enhancement,
+  preview the content to be corrected or removed.
 - Name the exact owner, classification, date-free path, intended files, local
   effects, and proposed `improvement: <short description>` commit.
 - Preview the full conditional write/checkpoint/integration/publication/cleanup
@@ -238,6 +242,9 @@ The review creates no phase, separate artifact, lifecycle scope, or authority.
   roadmap fit, intended files or effects, or another approved proposal
   decision, stop through Capture's existing exact owner-decision route before
   applying it.
+- For an enhancement, verify the whole result against the standard's
+  [reconciliation rules](../../../.openspec-kit/standards/improvement-proposals.md#reconcile-an-enhanced-or-partly-used-packet)
+  and the approved preview before checkpointing.
 - Report whether the packet was created or enhanced, its written paths, result,
   and limitations.
 - Apply the shared

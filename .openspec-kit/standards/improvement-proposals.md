@@ -119,11 +119,26 @@ than claiming reproducibility.
 
 ## Inspect relevant proposals and roadmaps
 
-Inspect active titles, metadata, summaries, and the candidate slug before
-proposing a new packet. Load detailed content only for likely related packets.
-When an observation duplicates or materially strengthens one, recommend an
-enhancement instead of a competing packet. Otherwise explain why a separate
-proposal is useful.
+Before Capture proposes a packet, or Roadmap Develop or Change Initiate
+composes a plan:
+
+1. Scan the title and summary (opening paragraph) of every active packet in
+   both class directories, plus active roadmap items and active changes.
+2. Read packets in full when their meaning plausibly overlaps the observation
+   or planning objective. Do not load unrelated packet detail.
+3. Compare meaning, not names. Classify candidates as overlapping (the same
+   problem or outcome, or one would materially strengthen the other), related
+   but separate, or unrelated. Use agent judgment, not a similarity classifier.
+4. Record the compared candidates and the reason for each conclusion. Capture
+   uses the packet's `Related proposals and roadmap fit` section; planning
+   uses its consumer's record location. Before any approved write, keep this
+   comparison in the conversation, including when overlap is unclear.
+5. In Capture, overlap with an active packet requires proposing an enhancement
+   under [packet reconciliation](#reconcile-an-enhanced-or-partly-used-packet),
+   never a competing packet. Report overlap with an active roadmap item or
+   change for Roadmap Develop or that change instead of capturing a competitor.
+6. If overlap is unclear, stop for the owner's decision with the comparison
+   and reasoning; write nothing.
 
 For project-owned proposals, inspect only active roadmaps that could materially
 apply. Compare objective, audience, next usable state, boundaries,
@@ -137,13 +152,36 @@ overlap, and minimum sufficiency; load detailed support only for credible
 candidates. Propose adoption, combination, deferral, or rejection before any
 protected write.
 
+## Reconcile an enhanced or partly used packet
+
+After the owning workflow has confirmed the exact rewrite, reconcile the
+whole packet rather than adding an update:
+
+1. Re-read `improvement.md` and any `evidence.md` or `support-brief.md` against
+   the current repository.
+2. Recheck each claim, evidence item, option and recommendation. Keep what is
+   still true, correct what has changed, and remove what is obsolete or
+   delivered elsewhere.
+3. Integrate new substance into the existing sections where it belongs. Do
+   not append a separate dated or "update" section.
+4. For a partly used packet, add or update `Taken on elsewhere`: identify
+   each roadmap item by a link to its roadmap anchor, or each change by its
+   change identity rather than a bare active-change path that moves at
+   archive. State what each took on; the rest of the packet describes only
+   what remains.
+5. Keep the active slug and path, and make the result read as one current
+   proposal. Apply the existing [privacy rules](#protect-sensitive-information-and-keep-packets-proportional)
+   and [approved-to-written fidelity and meaning-change stops](#verify-fidelity-and-contain-external-effects)
+   to the whole rewrite.
+
 ## Preserve advisory state and non-promotion
 
 A packet is advisory input. Capture does not make it approved strategy,
 requirements, design, plan, implementation, acceptance, release, publication,
 or deployment scope. A fit recommendation does not start Roadmap Develop, and
-the packet never promotes itself. Adoption requires the owning roadmap or
-change workflow and its exact authority. Deferral leaves the packet active.
+the packet never promotes itself. For packets named with their intended result, the owning roadmap or change
+workflow's confirmed protected plan authorizes those dispositions. Deferral
+leaves the packet active.
 
 ## Confirm and checkpoint a capture
 
@@ -189,8 +227,31 @@ separately authorized advisory transport Issues remain return channels only.
 
 ## Adopt or disposition a packet intact
 
-Only an authorized owning workflow may adopt or otherwise disposition a
-packet. Before disposition:
+### Disposition packets used in planning
+
+Roadmap Develop and Change Initiate disposition every active packet whose
+substance they use, in their own planning checkpoint. The confirmed protected
+plan must name each used packet and its intended result. If a proposed use was
+not named, return to confirmation before writing the plan or changing the
+packet. For each partly used packet, the confirmation preview summarizes what
+is taken on, removed and corrected.
+
+- **Fully used:** follow the intact archive and exact-source closure rules
+  below, including `disposition.md` and the plan's archive link.
+- **Partly used:** keep it active and apply
+  [packet reconciliation](#reconcile-an-enhanced-or-partly-used-packet).
+- **Related but not used, deferred, or unrelated:** leave it unchanged and
+  record the judgment in the planning workflow's scan record.
+
+Using a packet's substance while leaving it unchanged and active is not an
+option. Before the planning work integrates, compare each used packet on the
+default branch with the planning base. If it changed, stop before integration
+and reconcile the packet again.
+
+### Archive an intact packet
+
+Only an authorized owning workflow may adopt or otherwise disposition an
+entire packet. Before disposition:
 
 - require the selected source packet;
 - permit that one selected source but fail closed if its slug also exists in
@@ -218,7 +279,10 @@ For capture, verify classification, unique slug, intended file set, privacy,
 links, reviewed-to-written fidelity, and exact staged paths. For adoption or
 disposition, verify intact archived content, the disposition record and
 locator, related link updates, the absence of the exact active source, and no
-change to deferred or unrelated packets. Use focused repository checks and the
+change to deferred or unrelated packets. For a reconciled packet, verify one
+current proposal with no appended update section; for partial use, also verify
+`Taken on elsewhere`, working roadmap links and stable change identities.
+Use focused repository checks and the
 shared Operations
 [checkpoint procedure](operations-and-handoffs.md#checkpoint-one-governed-workflow-run);
 validation does not grant a later lifecycle or external effect.
@@ -228,11 +292,11 @@ validation does not grant a later lifecycle or external effect.
 - **Improvement Capture** owns proportional investigation, recommendation,
   same-context quality review, exact capture confirmation, local packet
   authoring, fidelity validation, and the approved conditional direct-integration sequence.
-- **Roadmap Develop** owns bounded portfolio assessment and owner-authorized
-  adoption into canonical roadmap strategy.
-- **Change Initiate** owns inspection of relevant support and owner-authorized
-  standalone adoption into a complete change plan. Roadmap-linked adoption
-  remains with Roadmap Develop.
+- **Roadmap Develop** owns the discovery scan, its record in `review.md`, and
+  dispositions for packets its confirmed roadmap uses.
+- **Change Initiate** owns the discovery scan, its record in the proposal's
+  origin section, and dispositions for packets its confirmed change plan
+  uses. Strategy-level substance routes to Roadmap Develop.
 
 Each consumer keeps its own authority gate, declarations, local safety stops,
 checkpoint, and handoff. Referencing this standard never grants that authority.

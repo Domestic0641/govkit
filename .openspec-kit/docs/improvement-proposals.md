@@ -16,12 +16,15 @@ Governance Kit, or unresolved.
 ## What the agent does before writing
 
 The agent gathers relevant project evidence and, when it could change the
-recommendation, performs deeper or external research. It checks likely
-duplicates and relevant roadmaps, removes private or unnecessary material, and
-recommends whether to create a packet, enhance an existing one, investigate
-further, or defer. It then makes a separate same-context quality pass.
-Improvement Capture does not
-dispatch an isolated reviewer or claim independent assurance.
+recommendation, performs deeper or external research. It compares the idea
+with all active packets' titles and summaries, active roadmap items and
+active changes. If it overlaps a packet, the agent proposes updating that
+whole packet, not creating a competitor or appending an update. If overlap
+is unclear, it asks you before writing. It records the comparisons and reasons,
+removes private or unnecessary material, and makes a separate same-context
+quality pass. Improvement Capture does not dispatch an isolated reviewer or
+claim independent assurance. The [shared standard](../standards/improvement-proposals.md#inspect-relevant-proposals-and-roadmaps)
+owns the comparison and reconciliation rules.
 
 Ownership selects the repository before capture. Project proposals stay in the
 project. Kit proposals use `Domestic0641/openspec-governance-kit` and a dedicated
@@ -76,17 +79,25 @@ does not create a GitHub Issue, start Roadmap Develop, or select a roadmap.
 
 ## What can happen later
 
-- **Enhance:** approve the exact successor packet and conditional integration/
-  cleanup sequence; the agent preserves prior commits and uses the same checks.
-- **Defer:** leave the packet active and unchanged.
-- **Adopt into a roadmap:** Roadmap Develop decides fit and, with exact owner
-  authority, moves the intact packet to the archive, records the disposition,
-  and links it from canonical strategy.
-- **Adopt into a standalone change:** Change Initiate may do the same for an
-  owner-authorized standalone plan. A roadmap-linked adoption stays with
-  Roadmap Develop.
+- **Enhance:** approve a rewrite that integrates the new observation and
+  corrects or removes stale content throughout the packet. Prior commits stay
+  available; the same approval and integration checks apply.
+- **Defer, or leave related support unused:** the packet stays active and
+  unchanged.
+- **Use in a roadmap or change plan:** Roadmap Develop and Change Initiate
+  scan all active packet titles and summaries during discovery. Your plan
+  confirmation names the packets used and their intended result. Fully used
+  packets are archived intact with a disposition record and linked from the
+  plan. Partly used packets stay active, rewritten to show what was taken on
+  and what remains, checked against the current repository. Before you confirm,
+  the preview states what the partial rewrite takes on, removes and corrects. These effects
+  belong to that planning checkpoint, not a separate adoption decision.
 - **Reject or otherwise disposition:** the authorized owner workflow archives
   the intact packet with its disposition record.
+
+See [planning dispositions](../standards/improvement-proposals.md#disposition-packets-used-in-planning)
+for the agent rules, including the stop when a used packet changes on the
+default branch before integration.
 
 Archive folders use the disposition date:
 `improvements/archive/YYYY-MM-DD-<short-description>/`. A completed
