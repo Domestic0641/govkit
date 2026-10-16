@@ -782,3 +782,32 @@ the startup-checkout fix, the owner answered "I accept" (2026-10-16). Human
 Acceptance 1 is accepted for stable reviewed delivery 6d2f53bf, recorded at
 9acd606d. Acceptance does not authorize completion, archive, integration,
 publication or cleanup; those require Change Complete under its own approval.
+
+## Change Complete — practice archive stopped (merge conflict with main)
+
+Owner direction "Complete" after Human Acceptance 1. Accepted checkpoint A =
+3b7d703f. Fetched target T = origin/main 64f840cf, which is not contained in A.
+Its newer commits include completed changes
+report-governance-reset-on-kit-source-change and
+prevent-late-completion-whitespace-stops, plus roadmap
+owner-configured-models-toward-automated-lifecycle-handoffs.
+
+Rehearsal: `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change
+merge-approved-changes-without-pull-requests --target-ref 64f840cf… --json`
+(it used the same temporary link to the primary checkout's `node_modules`, which
+was removed afterwards). Result `merge-conflict` on
+`.openspec-kit/docs/generated/governance-actions.html`,
+`openspec/specs/change-completion/spec.md` and
+`openspec/specs/governed-work/spec.md`. This confirms the archive conflicts that
+earlier reviews recorded. No roadmap Status edit was prepared, so the rehearsal
+ran without `--roadmap-file`. This is a conflict with T itself, not a
+roadmap-only conflict.
+
+Effect: stopped before the real archive. The change remains active. There was
+no spec sync, archive, link rewrite, roadmap write, integration, publication or
+cleanup. Required route (changed-base scenario): Change Execute incorporates T by
+merging main (not rebasing) and resolves the three conflicts, regenerating the
+HTML with its generator. Change Review then requalifies acceptance on the new
+checkpoint A, and Change Complete restarts. Human Acceptance 1 covers 6d2f53bf
+delivery. Review decides whether the merge changes accepted behaviour enough to
+need it again.
