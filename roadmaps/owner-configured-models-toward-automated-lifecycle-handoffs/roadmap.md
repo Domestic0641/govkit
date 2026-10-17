@@ -77,6 +77,13 @@ revision of item 3b below ("Yes"):
 - "If I ask for a review, it should always start in a fresh session. But if I
   give feedback, that gets routed to stage two review, then it stays in the
   same session."
+- The owner later refined this by coverage: "If the request is general and
+  the coverage is total, then that's isolated. If it's a question on a
+  particular area, then there can be an assessment." Deep and Adversarial
+  rigor "should probably always be fresh context", and a bounded Focused
+  review may stay in the same context.
+- Model profiles are not tied to lifecycle phases: "the roles themselves
+  could be used for any life cycle phase."
 - These rules go in place now, before transition mechanics are built on them.
 
 ## Principles
@@ -211,15 +218,16 @@ revision of item 3b below ("Yes"):
     1. **No returning to old sessions.** Each session works from the
        repository and its handoff input. A reference to an earlier session
        log is the exception, not the default.
-    2. **Reviews are proportional.** A small or bounded change is reviewed in
-       the same context. A new or large change is reviewed in one fresh
+    2. **Reviews are proportional.** A bounded change is reviewed in the
+       same context at Verification or Focused rigor; Deep or Adversarial
+       rigor moves it to a fresh session (placement chart below). A new or
+       large change is reviewed in one fresh
        session that runs both Stage 1 and Stage 2. No session dispatches a
        separate reviewer and waits for its result.
     3. **Plan Review fixes are written where the review ran.** In a
        same-context Plan Review the planner writes the fix. In an isolated
        Plan Review the fresh review session runs Change Update. The fix is
-       then re-reviewed in proportion: in the same context when small, in a
-       fresh Plan Review when large.
+       then re-reviewed according to the placement chart below.
     4. **Code fixes go to execution, never to the review session.** After a
        same-context Change Review they continue in the same Execute context.
        After an isolated Change Review they go to a new Execute context. A
@@ -231,7 +239,10 @@ revision of item 3b below ("Yes"):
        problem to a fresh planning session, which dispositions it, writes the
        fix and re-reviews it. The implementer never edits the plan its
        delivery is judged against.
-    6. **Owner-requested reviews always start in a fresh session.**
+    6. **Owner-requested reviews follow coverage.** A general review of the
+       whole plan or the whole implementation has total coverage and starts in
+       a fresh session. A question about one area is bounded and is assessed
+       in the current context according to the placement chart below.
     7. **Owner feedback goes straight to Stage 2 in the current session.**
        During planning the planner handles it as a bounded change. During
        execution it enters Change Review Stage 2 in the Execute context; a
@@ -239,27 +250,83 @@ revision of item 3b below ("Yes"):
 
     The underlying principle: an implementer never judges its own new or
     large delivery and never edits the plan. Everything else stays in the
-    current context when small and moves to a fresh one when large.
+    current context only when the placement chart permits it.
 
-    3b removes in-session reviewer dispatch, the move from Execute to a
-    planner session, and Stage 2 returning to the author's context. Each
+    3b removes in-session reviewer dispatch, the extra move from Execute to a
+    planner session solely to dispatch that reviewer, and Stage 2 returning
+    to the author's context. The planning-problem route in rule 5 remains. Each
     review becomes at most one session launch, so one launch approval covers
     the whole review.
 
-    Left to the change design: which configured role each fresh review session
-    uses (today's `plan-reviewer` role for `stage-1-plan-review` and the
-    `stage-1-change-review` role); how "small" and "large" map onto the
-    existing coverage (`new`, `bounded`, `effectively new`) and rigor
-    (Verification, Focused, Deep, Adversarial) terms; and the full inventory of
-    specifications, standards and skills that restate the current routing,
-    with one owning standard section for the rule and links from the rest.
-    3b launches sessions through today's session-handoff helper; 4b later
-    moves those launches onto the transition action.
+    **Placement chart.** Coverage and rigor are separate dimensions; together
+    they decide where a review runs. Rigor still sets how hard the review
+    challenges the work.
+
+    | Coverage ↓ / Rigor → | Verification | Focused | Deep | Adversarial |
+    | --- | --- | --- | --- | --- |
+    | New or effectively new | Fresh | Fresh | Fresh | Fresh |
+    | Bounded | Same context | Same context | Fresh | Fresh |
+    | Unbounded | Stop and rescope | Stop | Stop | Stop |
+
+    Any new plan and any first delivery therefore gets a fresh review session.
+
+    **Scenarios.** Every case the rules must handle. Re-review placement
+    follows the chart, including after a plan or code fix; a correction is not
+    automatically bounded or low-rigor.
+
+    | # | Situation | Where it runs | What happens next |
+    | --- | --- | --- | --- |
+    | 1 | New plan from Change Initiate | Plan Review in a fresh session, both stages | Plan fixes: that review session runs Change Update |
+    | 2 | Bounded plan change at Verification or Focused rigor | Plan Review in the same planner context | The planner writes the fix |
+    | 3 | Re-review of a plan fix | Same or fresh Plan Review according to the placement chart | — |
+    | 4 | New or first delivery from Execute | Change Review in a fresh session, both stages | — |
+    | 5 | Code fixes from an isolated Change Review | A new Execute context | Row 6 |
+    | 6 | Re-review of those code fixes | Assess coverage and rigor in the new Execute context; same-context Change Review only when the placement chart permits | — |
+    | 7 | Planning problem from an isolated Change Review | The same review session | It runs Change Update, re-reviews in proportion, then row 8 |
+    | 8 | Implementing a corrected plan (after row 7 or 10) | A new Execute context | — |
+    | 9 | Code fixes from a same-context Change Review | The same Execute context | — |
+    | 10 | Planning problem from a same-context Change Review | A fresh planning session | It dispositions the problem, writes the fix, re-reviews it, then row 8 |
+    | 11 | Owner feedback during planning | Plan Review Stage 2 in the same session, as a bounded change | — |
+    | 12 | Owner feedback during execution | Change Review Stage 2 in the Execute context | A planning issue follows row 10 |
+    | 13 | Owner asks for a general review of the whole plan or implementation | A fresh session (total coverage) | — |
+    | 14 | Owner asks a targeted review question | The current context, by the placement chart | — |
+    | 15 | Any session handoff | No return to an old session | Context from the repository and the handoff; a session-log reference only by exception |
+    | 16 | Deep or Adversarial rigor on a bounded change | A fresh session, by the placement chart | — |
+
+    **Policy standard.** The change creates
+    `.openspec-kit/standards/context-and-handoffs.md` as the single owner of
+    this policy: when a fresh context is required (the chart), the seven
+    rules and scenarios, who writes fixes, and what each handoff carries.
+    `harness-workspaces.md` and `operations-and-handoffs.md` keep only the
+    mechanics of launching and coordinating sessions and link to the policy;
+    the review standards and lifecycle skills link to it instead of restating
+    it.
+
+    Left to the change design: the full inventory of specifications,
+    standards, skills, helper code and tests that restate or implement the
+    current routing, and how the contained read-only Stage 1 reviewer is
+    retired from Plan Review and Change Review. 3b does not change model roles
+    or `model-roles.yaml`; fresh review sessions use the existing workflow
+    mappings until 3c. 3b launches sessions through today's session-handoff
+    helper; 4b later moves those launches onto the transition action.
   - **3c. Plan-named agent profiles.** Planner, deep planner and architect
     build on item 1's model roles and tiers, and on the existing
     `plan-reviewer` role. Each protected-meaning proposal
     names the planning agent and the review agent, and the Change Initiate
-    launch uses them. Plan Review may revise them.
+    launch uses them. Plan Review may revise them. The owner set the
+    configuration model on 2026-10-16:
+    - Profiles describe capability, not lifecycle phase: planner, deep
+      planner, architect and worker. Any profile may serve any workflow, for
+      example a reviewer that executes or an architect that plans.
+    - The configuration has two sections: each profile mapped to a model
+      slug, and each lifecycle workflow mapped to a profile.
+    - A repository overlay mirrors the exact structure of the Kit default.
+    - A plan overlay, in the plan artifacts, contains only workflow-to-profile
+      assignments and overrides.
+    - Plans reference profile names, never lifecycle-specific role names.
+      3c decides how today's lifecycle-named entries, such as
+      `stage-1-plan-review` and the `plan-reviewer` role, migrate to this
+      model.
   - **3d. Runtime escalation and `launch-approval`.** Start from the owner's
     rule: escalate only when the same problem comes back unresolved more than
     once, never for each new problem, and judge each case on its facts.
@@ -294,8 +361,8 @@ revision of item 3b below ("Yes"):
   standards stay the owners of their rules; this item aligns them rather than
   copying them.
 - **Primary real-use proof:** In real governed work, a plan names its agents
-  and they are used; a new or large review runs in one fresh session that
-  does both stages, while a small one stays in place; a problem that comes back
+  and they are used; review placement follows 3b's chart, with each fresh
+  review session doing both stages; a problem that comes back
   unresolved leads to a justified escalation with the evidence shown, a new
   problem does not; and an accepted finding outside the latest task group
   stays visible until resolved.
