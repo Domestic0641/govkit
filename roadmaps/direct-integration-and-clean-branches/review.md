@@ -1,84 +1,71 @@
-# Direct integration and clean branches roadmap: completion reconciliation review
+# Direct integration and clean branches: item 2 completion reconciliation
 
-Earlier review: [2026-10-15 initial review](review-history/2026-10-15-initial-review.md),
-closed at `fa6eb03588d691cc1c88bf3b5c7cc7e59ad59b85`.
+Previous review: [completion reconciliation revision](review-history/2026-10-17-completion-reconciliation-review.md),
+closed at `bd39e94308f120f200f57f801f0e1f12ad713caa`.
+The previous review was preserved byte-for-byte.
 
-## Authority and scope
+## Authority and approved meaning
 
-On 2026-10-17 Change Complete for `fix-governance-command-worktree-checkout-mismatch`
-stopped twice on conflicts with a newer `main` and routed the work back to
-Change Execute. The owner asked that completion merge the latest default
-branch itself, resolve obvious low-risk conflicts and escalate only complex
-ones. They approved revising this roadmap ("Ok please do that now"), then
-approved the previewed strategy: widen item 5, run it next (5 → 2 → 4), and
-the sequence Authoring → Review → publication to `main` → worktree cleanup.
-They asked that the roadmap include evidence of the failure ("Yes. Sure, to
-include any evidence for the failure mode that led to this change").
+Change Complete continued here because item 2 still described the rejected
+side-work lane. The owner approved: “Approve . And mark it complete”, in
+response to: “May I update item 2 to match the accepted result—DIRECT work
+stays outside governed change worktrees, with no new lane or cleanup mechanism?
+I’ll use a separate roadmap worktree, preserve the previous review, update and
+review this item, then publish if checks pass. Other roadmap items, packets
+and the completed change remain untouched.”
 
-No change initiation or implementation is authorized.
+- **Scope:** Reconcile item 2 outcome, real-use proof and boundary with the
+  accepted delivery; preserve its Done status and archive link.
+- **Authority:** Owner approval above, following completion continuation.
+- **Intended mutation surfaces:** This collection's roadmap.md, review.md and
+  review-history/2026-10-17-completion-reconciliation-review.md.
+- **Excluded authority:** Other roadmap items, packet changes, implementation,
+  change-history edits, objective archival and deletion of historical residue.
+- **Authorized sequence:** Isolated authoring, checkpoint, review, conditional
+  publication to main and safe cleanup of this operation's temporary worktree.
 
-Base B: published `main` `fa6eb03588d691cc1c88bf3b5c7cc7e59ad59b85`, verified
-by fetch. Destination: new branch `roadmap/direct-integration-and-clean-branches`
-in the registered worktree `/home/ubuntu/Dev/osgk-roadmap-direct-integration`,
-created clean from B. The session's originating change worktree is unchanged.
+The accepted change is [archived](../../openspec/changes/archive/2026-10-17-isolate-direct-side-work)
+and published at `95b0d6ef`. Its instruction and two bounded agent observations
+replace the rejected lane. The overall objective, item identities, dependency
+and sequencing decisions remain unchanged. Marking the whole roadmap complete
+would be false: items 4 and 5 remain Proposed. No successor is started.
 
-Frozen paths: this collection's `roadmap.md`, `review.md` and
-`review-history/2026-10-15-initial-review.md` (the previous `review.md`,
-moved intact).
+## Placement and discovery
 
-Packets: full scan of `improvements/bugs` and `improvements/features`. None
-covers completion reconciliation; none is used or changed.
-`resume-completion-after-unrehearsed-archive` concerns the real archive
-diverging from its rehearsal and stays separate.
-`cross-platform-line-endings` is unrelated.
+B: published main `bd39e94308f120f200f57f801f0e1f12ad713caa`.
+Unique branch `roadmap/direct-integration-and-clean-branches`, plain worktree
+`/home/ubuntu/Dev/osgk-roadmap-direct-integration`, created from B for this
+operation only, with no Paseo workspace. Original source remains clean at
+`change/isolate-direct-side-work` / `3011e0af`; its session is unchanged.
+Entry cleanup inventory was read-only; historical residue has no release and
+remains retained. Only this operation's clean, integrated temporary worktree
+and branch may be released at end of use.
 
-## Authoring
+Scanned all six active packets in bugs/features: resume-completion-after-unrehearsed-archive
+concerns archive recovery; cross-platform-line-endings concerns platform bytes;
+documentation-family-authoring-in-planning concerns planning documentation;
+windows-paseo-workspaces-and-session-handoffs concerns host support;
+optimize-harness-context-compaction concerns context cost; add-bounded-cheap-classifier
+concerns a judgment capability. None supplies substance for this exact correction;
+all remain unchanged. No packet is adopted or dispositioned. Other active
+roadmap collections and published strategy stay outside the write set.
 
-Item 5 now has completion merge the default branch, auto-resolve low-risk
-conflicts, prove the result and escalate only complex conflicts, while still
-moving merge and push onto `./osgk integrate`. Its boundary changed from "no
-change to completion acceptance or archive meaning" to "acceptance keeps its
-meaning: automatic resolution may only combine accepted work with the default
-branch". The sequence note records 5 → 2 → 4. A new evidence bullet records the
-2026-10-17 failure and links the archived change evidence.
+## Authoring and writing reconciliation
 
-Evidence found while authoring: before this roadmap was written, the blocked
-change was completed through the old route (Execute merge `c55f66dc`, bounded
-review, archive `a349aa7d`, merge `fa6eb035`). That run showed the only textual
-conflict was the generated HTML and the spec merge was additive. This
-supports the strategy and changes none of it.
+Only item 2's outcome, real-use scenario, rationale and boundary change; status
+was already Done and stays so. The simpler status-only alternative leaves the
+rejected lane falsely described as delivered. The correction adds no mechanism.
+Source evidence is the accepted archived proposal, design, findings and evidence;
+no external or new model observation is needed.
 
-Writing reconciliation: the confirmed preview and `roadmap.md` agree. The
-roadmap adds a concrete real-use scenario and drops item 5's old "last" rationale.
+Writing targets: item 2 for the owner and initiating agents; this review record
+for reviewers and recovery. Candidate “DIRECT uses another checkout” was
+rejected because it loses the default-branch option and governed routing for
+change-owned content. Retained the precise three-part accepted rule; shortened
+the scenario to the two observed responses and their limits. Condensed the
+review record to authority, placement, changed meaning and proof. Prior review
+history is immutable and not rewritten. No unresolved meaning.
 
 ## Review
 
-Preflight: automatic entry from Authoring checkpoint `6148f5c7`; bounded
-coverage (item 5, sequence note, one evidence bullet); Focused rigor;
-context-integrated Stage 1.
-
-Stage 1 checks:
-
-- Item 5 carries every confirmed point: completion merges the default branch
-  itself, low-risk classes resolve automatically, proof gates the
-  resolution, only complex conflicts escalate with options, evidence is
-  recorded, and merge and push still move onto `./osgk integrate`.
-- The real-use scenario reproduces the 2026-10-17 failure and includes one
-  negative case.
-- The boundary keeps acceptance meaning. It is consistent with item 1, whose
-  `./osgk integrate` still stops on conflict, and with the no-rebase decision.
-- The sequence (5 → 2 → 4) is recorded with its friction rationale. Item 5
-  depends only on item 1, which is done.
-- The evidence link resolves to the archived change's
-  `## Completion rehearsal blocked by current default` section.
-- Link check over the collection found one stale link from before this
-  revision: item 3 still pointed at its packet's former active path. It now
-  points to the archived packet. This is a locator fix; meaning is unchanged.
-- The moved initial review is byte-identical to the former `review.md`.
-
-Stage 2: no correction findings. Nonblocking: generated
-`governance-actions.html` on `main` may be stale after the 2026-10-17 keep-main
-resolution; regenerating it is outside this roadmap's scope.
-
-Result: stable. Publication to `main` and worktree cleanup are covered by
-the owner's approved sequence.
+Pending automatic review of the frozen Authoring checkpoint.
