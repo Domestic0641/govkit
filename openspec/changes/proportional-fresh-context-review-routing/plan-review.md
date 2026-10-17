@@ -111,3 +111,20 @@ The reviewer returned 8 findings (Review Findings 1–8, recorded here as R2-1 t
 | R2-8 Approval source for owner-requested fresh review | Accepted, plan defect | An owner request is an owner source (`owner-request`). `launch-approval-setting` is only for launches the chart or a route requires without owner words. State this in D4, D5 and the spec, and test it |
 
 Corrections wait for the owner's R2-1 decision so that they can be made in one batch.
+
+### Owner decision on R2-1
+
+The owner chose neither A nor B, and gave this principle instead:
+
+> I think the solution is to ensure the plan only expresses the most general verifiable outcome leaving it up to change execute how to jmpemment that outcome. Any chnage to the plan should represent a real chnage in meaningful outcome. If execute decides that it can acccomllish the intent of the plan in a different way then it should document that in its evidence ledger an changenreview can decide.
+
+How Stage 2 reads it:
+
+- Execute never edits the plan, so the embedded Update during Execute goes away.
+- When Execute meets the plan's intent by a different method, it records the difference and its reason in `evidence.md`. Change Review decides whether the delivery still meets the outcome.
+- The plan changes only when the meaningful outcome changes. That kind of change goes to a fresh planning session.
+- Plans state the most general verifiable outcome and leave the method to Execute.
+
+Inventory: 5 change-execution, 7 change-update, 3 change-review and 4 change-initiation requirements rely on embedded Update or on plan edits during Execute. The plan-writing part of the principle would also change the planning standard and Initiation's readiness gate.
+
+Pending: the owner's choice of scope for the plan-writing part.
