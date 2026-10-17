@@ -167,3 +167,17 @@ Assessment: state retention and the trust diagnosis are now **supported** by
 live-agent observation within these conditions: one model, single runs, headless
 Pi, synthetic prompts. Provisioning is supported only for the agent's handling of
 a given result. The D2 historical cause remains **inconclusive**.
+
+## Completion guard and archive
+
+The owner accepted the reviewed delivery ("Okay, I accept. Please approve HA and then complete."). Human Acceptance 1 is recorded at accepted checkpoint **A** `c862b9849ff57c1fba6e42f6397961a84d4de150`. Automated Evidence 1–4: passed. Owner-requested live checks are recorded above. Isolated Stage 1 was **waived** by the owner and is recorded in `findings.md`. CR-1 is accepted as a known limitation. Apply reports 11/11 tasks; planning is complete; strict change validation passed.
+
+Qualified target **T** `a359baeae13812cbf2e8f25c024f491a47a8541d` is the advertised `origin/main`. It contains the branch's earlier `main` merge (`4bf8cfcc`). T's later commits touch only roadmap and improvement-archive files, so this is strategy-only drift and not a completion veto. Repository policy is `balanced`. The change is standalone: no origin roadmap item and no Status write. Both used packets (`improvements/bugs/*` at T) are unchanged since the planning base. Their archive moves and dispositions are the confirmed packet effects already in A.
+
+Practice archive: `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change preserve-confirmation-state-and-trust-diagnostics --target-ref a359baea… --json` returned `passed`. Synchronized-specs and prospective-integration checks returned status 0 with no findings, projected tree `abdd97de`. No normalization, retry or waiver.
+
+Real archive, run once: `openspec archive preserve-confirmation-state-and-trust-diagnostics --json --yes` succeeded. It archived as `2026-10-17-preserve-confirmation-state-and-trust-diagnostics` with 3 requirements added and no warnings. The new accepted requirements are in `openspec/specs/agent-action-runtime/spec.md` (2) and `openspec/specs/change-initiation/spec.md` (1). The active path is absent. `openspec validate --specs --strict`: 24/24 passed.
+
+Links: the two proposal links to the archived improvements were rewritten for the deeper archived location. The two incoming disposition links now point to the archived change. All resolve. No other incoming references or executable dependencies exist.
+
+Integration M (parents T, C), one default publication and cleanup are carried by the verified refs and the session report, not by a further evidence commit. The Paseo workspace, worktree and branch are retained.

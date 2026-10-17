@@ -96,9 +96,9 @@ stay local.
 
 Adopted intact (both fully used):
 
-- [preserve-working-state-after-refused-confirmation](../../../improvements/archive/2026-10-16-preserve-working-state-after-refused-confirmation/improvement.md)
+- [preserve-working-state-after-refused-confirmation](../../../../improvements/archive/2026-10-16-preserve-working-state-after-refused-confirmation/improvement.md)
   — all three recommendations.
-- [untrusted-worktree-correlation-diagnostics](../../../improvements/archive/2026-10-16-untrusted-worktree-correlation-diagnostics/improvement.md)
+- [untrusted-worktree-correlation-diagnostics](../../../../improvements/archive/2026-10-16-untrusted-worktree-correlation-diagnostics/improvement.md)
   — both recommendations. Its named `paseo-workspace-admission.mjs` does not
   exist; the creation check lives in `bin/paseo-workspace.mjs --apply` and
   `lib/governed-workspace.mjs` callers instead.
