@@ -334,7 +334,9 @@ uses only shared cleanup. Commands enforce Git mechanics, not owner authority.
    and actual tree scope, rechecks source/default/policy, and uses one non-force
    push with a command-local advertised-old-tip verifier. It does not switch,
    stash, reset or advance the caller checkout. Neutral cleanup also protects
-   the original caller and primary paths, even if a release names them. A moved
+   the original caller and primary paths from removal, even if a release names
+   them. Embedded published cleanup may fast-forward a clean, idle primary
+   checkout that is not the caller, as described below. A moved
    default returns to the
    caller for semantic/authority requalification, never silent adoption.
 4. Read `result` (`osgk-integrate/v1`) and preserve its bound tips, changed paths,
@@ -356,7 +358,8 @@ affected operation; command arguments and policy facts grant no permission.
 ### Assess and clean integrated residue
 
 1. At Capture/Roadmap entry, run `./osgk branch-cleanup --sweep --dry-run
-   --json`. Inventory is read-only except fetching current default objects.
+   --json`. Inventory is read-only except fetching current default objects; unlike
+   published cleanup, it never changes the local default.
    It grants no release or deletion authority. Batch exact historical candidate
    release and deletion into the existing upcoming workflow approval; unrelated
    retained residue does not block new work. Standalone effect mode needs its
@@ -412,6 +415,16 @@ affected operation; command arguments and policy facts grant no permission.
    deletion additionally requires published containment, exact old tip, authority
    and resolved protection/intake ownership. A successful prior removal remains
    reported even if a later step fails. Rerun reports verified absence.
+   - Published cleanup then fast-forwards the local default to the verified
+     published tip when it has no local commits. An unoccupied branch uses an
+     atomic ref update. A primary checkout must not be the invoking/startup
+     checkout, must have no tracked changes or Git operation in progress, and
+     must have no untracked or ignored files in the way. Its fast-forward runs
+     post-merge hooks. Other holders and unsafe state are retained. Inspect
+     `localDefault`: a `retained` outcome is a note to pass on to the owner in
+     the workflow handoff, never a stop; even update failures do not change
+     cleanup or integration status or exit codes. Inventory and local-only
+     cleanup make no local-default change.
 5. Completion may supply `--local-only --integration-tip <M> --default-branch <name>` only after its
    own qualified local default integration. The workflow supplies the qualified
    branch; cleanup requires that local ref to equal M, never assumes origin or
@@ -547,7 +560,8 @@ for the completed branch using exact current release and disclosed authority.
 For a separately qualified manual local result use `--local-only
 --integration-tip <M> --default-branch <name>`; this performs no remote mutation or publication claim.
 Retain current/Paseo-held/unsafe state and report why. Do not archive a
-human-managed workspace to satisfy cleanup.
+human-managed workspace to satisfy cleanup. Successful published completion
+leaves the local default current, or reports why it was retained without blocking.
 
 For direct published completion, `balanced` and `always` publish and verify
 integrated default once, then invoke cleanup for independently eligible residue.
