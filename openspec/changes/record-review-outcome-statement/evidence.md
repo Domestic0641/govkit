@@ -75,3 +75,14 @@ from its limitation. Required commands, labels, paths and checkpoint remain
 unchanged. The task ledger retains reviewed wording with checkbox-only edits.
 Documentation Plan treatments are complete: Review bullet delivered; shared
 standards unchanged-compatible; no guide, navigation or Complete change.
+
+## Review Preflight continuation
+
+Fresh OpenSpec 1.14.1 preflight passed. Automatic new-delivery review requires
+isolation; its factors, exact delivery and transition are in `findings.md`.
+Same-context rewrite covered that record for the receiving planner: replaced
+repeated routing explanation with explicit provenance, frozen scope, factors
+and next action. Identifiers, authority limits and pending acceptance are
+retained. The owner launch request is simplified to the practical purpose,
+selected provider/model/thinking and one yes/no decision; no new work authority
+is requested.
