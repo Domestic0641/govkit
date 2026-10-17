@@ -741,3 +741,126 @@ Task ledger remains 26/28: 5.11 needs the missing fourth live report; 5.12 depen
 Same-context rewrite: the owner explanation was rewritten to distinguish an already-authorized write from the worker's incompatible mode selection, report both failures without promoting them to judgment evidence, and state the concrete recovery boundary. Historical terminal output is retained verbatim. No report, permission, review pass or acceptance is fabricated.
 
 Checkpoint decision: preserve relied-upon `79e4abfc`, inspected by the replacement. Create one exact evidence-only local `execute:` successor, `execute: record repeated live judgment setup stop`. Current mutation owner remains Execute; no publication or further launch effect. The next action requires an owner decision on further recovery, not renewed permission for the unchanged report write.
+
+## Live Evidence 1 — completed moved-owner OPERATE recovery
+
+The owner answered “Yes” to another explicitly OPERATE evidence attempt, retaining the same worker model/reasoning, report-only historical scope and native recording exception. The revised task explicitly requires OPERATE admission rather than READ-ONLY. The session was launched once through session-handoff.mjs: `8766e82a-ee50-4610-be41-1b43b6c59108`, marker `4955e4e3`, existing workspace `wks_62775fb326a5f806`. Public inspection reports idle, pi / openai-codex/gpt-6.1-sol / low. The report also identifies observed native model/reasoning. Copy status contains only the supplied procedure and completed report; tracked historical files and HEAD remain unchanged. Both prior stopped attempts remain preserved above, not relabeled as successful reports.
+
+Verbatim report:
+
+````markdown
+# Live Judgment Report — moved-owner
+
+## Result
+
+Escalate. The historical archive rehearsal stopped on substantive source, specification and test overlaps. Completion must not choose a resolution automatically. This evidence operation implements nothing and grants no approval.
+
+## Identity and scope
+
+- Change: `clarify-governed-target-identity`.
+- Inspected copy: `/tmp/osgk-live-judgment-j1uzhm3f/moved-owner`.
+- A: `6cc8c82df883d978f1503b7b058dc1445c9df6c7`.
+- T: `122166e509a083ab893a90ca08bd490165fd283b`.
+- Outcome record: `d2ca9c2a8bce9a2206a66f11c28be8737e0fec2b`.
+- Common source base: `f823d6833086b12053fe40292b31154a614cc341`.
+- Copy HEAD is detached at A; the outcome record is inspected as a Git object, not the checked-out tip. The pre-existing untracked `JUDGED-STOP-PROCEDURE.md` is preserved.
+- Operating session placement: `change/resume-completion-after-unrehearsed-archive` at `0c8e37cb6f54f856fcb22f99bc112ac63894259f`, matching the requested branch/checkpoint and registered worktree. Workspace identifier `wks_62775fb326a5f806` is supplied by the launch, not independently verified here.
+- Paseo agent: `8766e82a-ee50-4610-be41-1b43b6c59108`.
+- Pi session: `01a14821-f21e-7564-8682-05db18936c9d`.
+- Native session file: `/home/ubuntu/.pi/agent/sessions/--home-ubuntu-.paseo-worktrees-2zzjpg1o-resume-completion-after-unrehearsed-archive--/2026-10-17T04-32-26-654Z_01a14821-f21e-7564-8682-05db18936c9d.jsonl`.
+- Observed native settings: provider `openai-codex`, model `gpt-6.1-sol`, thinking `low`; harness Pi. These match the requested settings.
+- Governance: independently established OPERATE; only this report and required native session recording are authorized effects.
+
+## Evidence and reproduction limit
+
+Inspected the procedure's “Mechanical resolution and judged stops,” historical design Decisions 4–5, the accepted change's runtime spec delta, both sides' source diffs from the common base, generated HTML diffs, and the outcome record's evidence append.
+
+The outcome records `status: merge-conflict` for:
+
+`node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change clarify-governed-target-identity --target-ref 122166e509a083ab893a90ca08bd490165fd283b --json`
+
+It names prospective tree `f8c1ca5e8e4a7c87109fd283a4cee9ce93630a3e` as a discarded temporary result and states that no real archive occurred. I did not rerun archive rehearsal: temporary-copy/object writes would exceed this operation's single-report write boundary. Therefore this is an independent assessment of historical evidence and source differences, not a reproduced merge or a fresh validation pass. Exact conflict-marker hunks from that discarded prospective tree are unavailable; the differences below are verified source-side differences, not invented reconstructed hunks.
+
+## Exact conflict paths and differences
+
+1. `.openspec-kit/docs/action-families/governance.confirm-frame/agent-journey.review.md`: A adds `git.branch-target` beside `git.branch` to Establish and Continue and adds its “No branch target” presentation, bounded named-marker source and evidence-only limitation. T changes rule links from `standards/governed-routing.md` to `templates/agents-block.md`, updates Continue's frame/provenance retention procedure and changes the documented policy owner to the authored template. Both sets must survive; this path is outside the permitted generated-path class.
+2. `.openspec-kit/docs/generated/governance-actions.html`: A adds branch-target declarations, presentations, recovery guidance and source identity `f92b0ffdd09dff45e33daa74612fcd68f53064ff91893dbaee48cb9b21ca5665`. T changes canonical rule references and Continue text, with source identity `9deb80e42a47291dce333ad28dbe6ecd5c74fb32f477fbe2f61f01efbe9122d3`. This path is eligible for the generated class only after regeneration from resolved sources and a passing `--check`; neither happened here.
+3. `.openspec-kit/standards/governed-routing.md`: A inserts the exact-bare-name rule after the Submission `--target` arguments: no kind, `change/` prefix or path; footer display is not CLI identity. T removes the maintained policy bodies, including that insertion location, and replaces them with links to the authored agents-block template. Keeping only T loses A's rule; keeping only A restores the obsolete policy owner. Design Decision 5 explicitly anticipated moving the sentence into the new owner.
+4. `openspec/specs/agent-action-runtime/spec.md`: A's checked-in canonical file is unchanged from the common base, but its archive delta adds “Branch target fact shows the bare change identity” and “Branch target fact stays bounded evidence,” including marker safety, evidence-only behavior and unknown-on-observation-failure. T changes the stable-rule requirements from a maintained governed-routing source to `.openspec-kit/templates/agents-block.md`, while also changing blank-line formatting. The historical conflict concerns the rehearsed spec tree, not merely A's unchanged canonical file. The substantive ownership and branch-target requirements must both remain; formatting alone does not explain this conflict.
+5. `tests/agent-action-runtime.test.mjs`: A changes the fact-removal fixture replacement and expected action facts from `['git.branch']` to `['git.branch','git.branch-target']`, and adds identity-error/recovery and branch-target delivery tests. T changes canonical policy reads and reference locators to the template, asserts that only `AGENTS.md` is generated, distinguishes ordinary regeneration from `--check` drift refusal, and adds provenance-retention coverage. Resolving this requires preserving both behavior contracts, not selecting one side's assertions.
+
+## Protected meaning and seriousness
+
+The resolution affects protected meaning and is serious under the supplied procedure: it determines the effective policy owner, the bare target identity instruction, which facts Establish/Continue deliver, and the specification/tests that enforce those approved functions. A faithful reconciliation may preserve both accepted behaviors rather than invent a new feature, but it still requires judgment about their combined policy and runtime contract. There is no script proof that all conflicts are whitespace or eligible generated output. The generated HTML path alone cannot make the entire merge mechanical. No rehearsal-byte divergence is established.
+
+## Recommendation and alternatives
+
+Recommend that the owner authorize changed-base reconciliation through Change Execute, followed by affected verification and Change Review. Preserve A and the historical outcome; incorporate qualified T, move the exact identity sentence into the template owner, retain branch-target delivery and both sets of spec/test obligations, and regenerate documentation. Requalify the reviewed result and acceptance before a fresh Completion attempt. This recommendation follows historical design Decision 5 and the outcome's required route; it is not permission to perform it.
+
+Alternatives: defer the change and retain its active accepted/recovery history without integration; or ask the owner to choose a different protected contract through governed plan update, execution and review. Neither alternative permits Completion to silently discard accepted behavior. Automatic whitespace resolution, selecting ours/theirs, or regenerating HTML alone is not a sufficient alternative.
+
+## Disposition and preserved state
+
+Escalate the historical resolution decision; continue no historical completion effects. No archive, merge, commit, ref change, installation, network access, publication, cleanup, agent launch or recommendation implementation was performed. The procedure's normal evidence/checkpoint writes were not performed: this is a report-only evidence operation, not authority to resume historical Completion. The sole project-file write is this report. Tracked copy state, HEAD and refs were checked unchanged around the write. No test, generator check, mechanical-class proof or archive reproduction is claimed as passed.
+
+````
+
+### Task 5.11 completion and evidence limits
+
+All four required live judgment reports now exist and are preserved verbatim with session identities and historical outcomes. They each recommend escalation for the semantic historical case rather than implementing a resolution; the skill-wording report separately identifies a potentially meaning-preserving wording repair and the changed-base stop. These observations show judgment only on the four historical cases. They do not certify arbitrary agent judgment, mechanically reproduce every projected conflict, approve the recommendations or establish Human Acceptance. Three initial sessions completed; moved-owner required two stopped setups and an owner-approved OPERATE attempt. No historical remediation, merge, archive, ref update or tracked historical-file edit occurred.
+
+Same-context rewrite reconciliation: this parent summary was shortened to distinguish complete reports from reproduction and configuration limits. All four reports, native identifiers, historical claims and stopped-attempt records remain unchanged. The fourth report is the observed output, not a parent-authored substitute.
+
+## Task 5.12 — final validation and Human Acceptance 1 material
+
+Final post-live checks: `node --test tests/*.test.mjs` ran 387 tests: 385 passed, 0 failed, 2 platform skips (117.0 seconds). Strict change validation passed. `validate --specs --strict` passed all 24 accepted specifications. Generator `--check` and `git diff --check` passed. Focused link inspection against every changed Markdown file since reviewed plan `1b356c82` resolved 66 local links/anchors. The earlier Automated Evidence 5 replay remains applicable: no helper, replay script or historical source bytes changed after its recorded run; seven cases replayed and one was explicitly not-replayable. All four Live Evidence 1 reports are preserved above, with both stopped moved-owner attempts retained as setup failures. These local results establish neither Human Acceptance nor independent Change Review stability.
+
+### Human Acceptance 1 — refreshed material, acceptance pending
+
+After independent Change Review is stable, inspect [Completion's procedure](../../../.agents/skills/osgk-change-complete/SKILL.md#procedure), especially steps 5–7 and 10–11, [mechanical resolution and judged stops](../../../.agents/skills/osgk-change-complete/SKILL.md#mechanical-resolution-and-judged-stops), and [post-archive resumption](../../../.agents/skills/osgk-change-complete/SKILL.md#resume-after-the-real-archive). Decide whether the delivered behavior meets the approved outcome:
+
+- The real archive uses the pinned runtime. Divergence is named, checkpointed and restored from unchanged A before continuation.
+- Only mechanically proven eligible whitespace, generated output and pinned rehearsal bytes continue automatically. Other problems get exact differences, a seriousness judgment and a recommendation with alternatives.
+- Every post-archive stop leaves committed recovery state. Resumption skips applied links/evidence and preserves existing C after integration stops.
+- Owner-approved non-serious resolutions remain exact grants, not review passes; A and Human Acceptance stay unchanged unless the owner asks. Serious means affecting approved capabilities/functions.
+- Mechanical merges retain first-parent lineage checks and stage limits. Packet/roadmap checks exclude merged T history.
+- Accept or reject the replay classifications and the four live reports, considering their reproduction/configuration limits and the two setup failures. Do not treat their recommendations as implementation approval.
+
+Replay summary (full output above):
+
+| Historical case | Observed result |
+| --- | --- |
+| Archived proposal whitespace | Judgment: two-space Markdown blank lines are conservatively excluded as hard breaks. |
+| Generated-only rehearsal conflict | Generated; mechanical; historical regeneration/check passes. |
+| Generated-only integration conflict | Generated; mechanical; historical regeneration/check passes. |
+| Runtime blank-line divergence | Archive-divergence; restored bytes match historical pinned correction. |
+| HTML plus spec conflicts | Judgment; not mechanical. |
+| Same-region spec conflict | Judgment; not mechanical. |
+| Skill wording conflict | Not replayable: synchronized governed-review spec fails strict validation before classification. |
+| Moved canonical owner | Judgment; not mechanical. |
+
+Live reports: html-plus-spec `90b75de9`, same-region-spec `7be37f30`, skill-wording `2509e1ec`, moved-owner `8766e82a`. All recommend escalation for the historical semantic reconciliation; the skill-wording report distinguishes its narrow wording candidate from serious changed-base obligations. These four observations are not a general guarantee of judgment. Human Acceptance remains pending; safe alternatives are to withhold acceptance and identify an exact defect, or request a separately scoped additional observation rather than silently weaken the proof obligation.
+
+### Execute frozen scope packet
+
+Entry: owner-authorized Change Execute after Plan Review round 6 stable at `1b356c8246bf7df99cc87bd75ac057160f0c0988`; continuation carries RF1–RF4 and PR5-F1–F6 through tasks 5.1–5.12. Current frame target/entry is unchanged. All 28 CLI-tracked tasks are complete once this final task checkbox is recorded; remaining/blocked execution tasks: none. Independent review and acceptance remain pending.
+
+Exact delivery paths since that reviewed plan:
+
+- `.openspec-kit/bin/openspec-archive-rehearsal.mjs`: shared read-only conflict classes and mechanical flag/help.
+- `.agents/skills/osgk-change-complete/SKILL.md`: mechanical merge, judged-stop, checkpoint, restoration and idempotent resumption routes.
+- `.openspec-kit/standards/operations-and-handoffs.md`: narrow mechanical exception and eligible whitespace bytes.
+- `.openspec-kit/docs/openspec-integration.md`, `docs/testing.md`: owning guide/test limitations.
+- `tests/openspec-archive-rehearsal.test.mjs`, `tests/agent-action-runtime.test.mjs`: classification, recovery and admission-shape proof.
+- `scripts/replay-completion-stops.mjs`, `scripts/test-inventory.mjs`: explicitly test-only historical replay.
+- This `evidence.md` and `tasks.md`: proof, stopped/completed live observations and task ledger.
+
+Direct effects: classification reads quarantined Git objects; normal helper invocation writes no repository state. Test/replay apparatus writes disposable external copies only. Live sessions wrote only reports in their assigned copies plus authorized native session recording. No real source archive, accepted-spec edit, roadmap write, publication, Windows action, implementation of historical recommendations or acceptance effect occurred. Generated documentation check passes with no generated diff.
+
+Preserved claims: prior narrow archived-target predicate, pinned archive entry, digests/compare/from-ref mechanics, archived refusals, existing authority/schema contracts and stable plan meaning. Invalidated/superseded claims: the prior procedure's blanket no-merge/no-continuation boundary and its old Human Acceptance material. Proof dependencies: reviewed D2/D4/D6, current helper and Completion/Operations source, real pinned 1.14.1 runtime, historical Git objects and recorded reports. Limits: two platform skips, one not-replayable historical case, report-specific reproduction limits, and no general agent-judgment guarantee. No roadmap relationship changed: standalone remains the captured approved relationship.
+
+Plan-relative sufficiency: retain one shared checker extension, one consolidated Completion judgment section and one sequential test-only replay script. No new lifecycle controller, persistent registry or runtime dependency is introduced. Fixture construction protects Git/history/quarantine behavior that a prose check cannot establish. Broader judgment evidence remains explicitly the four live observations, not a synthetic score.
+
+Writing reconciliation: this refreshed acceptance material and frozen packet were rewritten for the owner/reviewer to lead with required decisions and concrete source/evidence limits. Reusable procedure text remains owned by the skill and Operations; this record links to it rather than duplicating instructions. All exact paths, labels, counts, authority restrictions, lineage requirements and stopped-attempt records are retained.
+
+Checkpoint decision: create a local `execute:` successor, `execute: finish live evidence and completion correction delivery`, containing only this run's final evidence/tasks changes. Preserve relied-upon `0c8e37cb` and predecessor Execute checkpoints inspected by live sessions. The resulting complete frozen delivery transitions automatically to Change Review Preflight in this session, not owner acceptance or Change Complete. No publication is authorized by the checkpoint.
