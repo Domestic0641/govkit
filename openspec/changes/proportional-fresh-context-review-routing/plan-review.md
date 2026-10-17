@@ -85,4 +85,29 @@ All ten findings were corrected in one batch, in a successor commit linked to `2
   - Session `09299e12-75b3-4a84-bf3f-6a2ae0ec68bd`.
   - **Result:** status `ambiguous`, reason `review-timeout`. Cleanup and post-check `completed`.
   - No partial result is admitted. Under *Isolation failures admit no partial result* the external-reviewer route applies, and the local reviewer is not run again.
+- **Owner override:** the owner then directed the reviewer to be rerun as Opus 5.5 medium with no timeout: "This is to Opus 5.5 medium as a reviewer and just don't allow a timeout, just let it let it finish." The rule requiring the external-reviewer route after an isolation failure is **waived** for this round.
+  - The helper's 600-second ceiling is hard-coded. The rerun used a temporary copy of `.openspec-kit` outside the repository with `CEILING_SECONDS = 86400`; no repository file was changed.
+  - Session `94f2215d-e7ad-4b79-84f5-60a1c86e14fb`. Requested and observed pair: `pi-reviewer` / `claude-bridge/claude-opus-5-5` / `medium`. Finished in about 18 minutes.
+  - Status `completed`. Cleanup and post-check `completed`.
+  - Validation: markers and limitations found, 16,506 bytes, no problems. The result is usable.
+  - The packet named HEAD `a8094dc2`. It differs from the plan commit `b43c7e5d` only in `plan-review.md` and `plan-review-r2-external-packet.md`, which Stage 2 checked with `git diff --name-only`.
 - **External packet:** the helper's frozen packet for `b43c7e5d` is preserved as [plan-review-r2-external-packet.md](plan-review-r2-external-packet.md).
+
+### Stage 1 — findings
+
+The reviewer returned 8 findings (Review Findings 1–8, recorded here as R2-1 to R2-8). The full text is in [plan-review-r2-stage1.md](plan-review-r2-stage1.md).
+
+### Stage 2 — dispositions
+
+| Finding | Disposition | Correction |
+| --- | --- | --- |
+| R2-1 Execute and Update requirements still embed Update in Execute | Accepted, plan defect. **Needs an owner decision** on the boundary of rule 5 | After the decision: MODIFY or REMOVE the cited change-execution and change-update requirements and scenarios, including the restated *Active execution needs a plan correction*. Update the impact table and tasks 4.3 and 4.5 |
+| R2-2 Same-context planning-problem route has no Stage 2 owner or entry | Accepted, plan defect, decided in Stage 2 | Execute's Stage 2 records the problem and does not disposition it. The receiving Plan Review is the only Stage 2 owner and runs Change Update. Its entry is an automatic route entry admitted by `--finding-ref`, with coverage bounded to the finding. Rename the Execute route `planning-fix-execute` for both cases. Update D3, D4, D6, the requirements, L8 and task 1.2 |
+| R2-3 Titles and repeated scenario names | Accepted, plan defect | Retitle through REMOVED plus ADDED where meaning changed; make repeated names consistent; qualify the always-external sentence |
+| R2-4 Proposal out of date | Accepted, plan defect | Reconcile *Capabilities* and *Impact* |
+| R2-5 AE3 cannot pass; no archive rehearsal in evidence | Accepted, plan defect | Limit AE3 to edited surfaces with named exclusions; add the rehearsal to AE1 and task 6.1 |
+| R2-6 Re-review assumes same context | Accepted, plan defect | "Placed by the chart"; set L6's fixture rigor to bounded Focused |
+| R2-7 D2 misstates the packet builder; External route loses its builder | Accepted, plan defect | Correct D2. The agent builds Plan and Change External Advisory packets under `review-and-response.md`. Cover this in task 3.2 |
+| R2-8 Approval source for owner-requested fresh review | Accepted, plan defect | An owner request is an owner source (`owner-request`). `launch-approval-setting` is only for launches the chart or a route requires without owner words. State this in D4, D5 and the spec, and test it |
+
+Corrections wait for the owner's R2-1 decision so that they can be made in one batch.
