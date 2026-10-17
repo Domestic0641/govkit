@@ -155,3 +155,21 @@ The spec-impact table was regenerated from the deltas.
 - **Rigor:** Deep, as in Rounds 1 and 2.
 - **Stage 1 mode:** isolated (automatic, effectively new, above Verification).
 - **Reviewer:** contained `pi-reviewer` through `session-handoff.mjs start --kind plan`, requested pair `claude-bridge/claude-opus-5-5` / `medium`. Under the owner's Round 2 direction ("just let it finish"), it runs from the temporary helper copy with no timeout; no repository file changes.
+- **Result:** session `cb02b641-5871-4433-9d4c-ae96f6ecb384`, observed pair `pi-reviewer` / `claude-bridge/claude-opus-5-5` / `medium`, about 9 minutes. Status `completed`, reason `review-collected`; cleanup and post-check `completed`; validation found markers and limitations, 12,953 bytes, no problems. The result is usable. The packet named HEAD `db64b73c`, which differs from `551a92d8` only in this record.
+
+### Stage 1 — findings
+
+The reviewer returned 6 findings (R3-1 to R3-6). The full text is in [plan-review-r3-stage1.md](plan-review-r3-stage1.md).
+
+### Stage 2 — dispositions
+
+| Finding | Disposition | Correction if authorized |
+| --- | --- | --- |
+| R3-1 Round 3 exceeds the two-cycle limit unrecorded | Accepted, record defect. Round 1 was the first batch. Round 2 was the one further batch, but R2-1 concerned requirements that predate Round 1, so it was not strictly "introduced or exposed by the first batch"; the owner's R2-1 decision was recorded as a decision, not a requalification. Under plan-review *Plan corrections are limited to two cycles without recursive review*, any further blocking batch stops for owner judgment | This record; owner packet below |
+| R3-2 Re-review of a session's own fix contradicts the chart | Accepted, plan defect (verified: accepted governed-review *Bounded corrections converge in at most two batches* still says "without a reviewer") | State once that re-review of a fix follows the chart, so Deep, Adversarial or effectively new means one fresh Plan Review launch; reword D3, the plan-review scenario and L3; MODIFY the convergence requirement |
+| R3-3 Route launches skip chart and owner words with nothing verifiable | Accepted, plan defect | Require a committed review-record reference for every route, checked like `--finding-ref`, naming the confirmed disposition; the receiver checks it before mutating; helper tests |
+| R3-4 Record and checkpoint for a planning problem found in Execute unspecified | Accepted, plan defect | Name the record (a section of `evidence.md` owned by Execute); Execute checkpoints in-scope partial delivery with it before launching; restrict `--finding-ref` to it; extend L8 |
+| R3-5 Accepted requirements still describing the removed mechanism | Accepted, plan defect (verified for the cited items) | MODIFY the five cited requirements, retitling through REMOVED plus ADDED where meaning changes; update the impact table |
+| R3-6 Smaller documentation and evidence errors | Accepted, plan defect (verified: `review.mjs` imports `snapshot.mjs`; `#local-reviewer-profile` is linked from three files) | Row 17 in the policy outline and task 3.1; name the replacement link target in all three files; correct task 2.1; restate the run count and name the Change Review live-check model |
+
+R3-2 to R3-6 are blocking. A third correction batch needs the owner's judgment or requalification, so no Change Update has been routed.
