@@ -3,6 +3,7 @@ procedure: ".openspec-kit/config/agent-actions/governance/procedures/continue-or
 facts:
   - "git.branch"
   - "git.branch-target"
+  - "worktree.identity"
 rules:
   - path: ".openspec-kit/templates/agents-block.md"
     anchor: "frame-decision-rules"

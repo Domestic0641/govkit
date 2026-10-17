@@ -349,7 +349,10 @@ export function registerActionBash(pi: ExtensionAPI) {
         } catch { historyRecorded = "unknown"; reason = "Pre-model append failed or listener threw; no automatic retry."; }
       }
       if (historyRecorded !== true) historyUncertain = true;
-      else forceFresh = false;
+      else {
+        forceFresh = false;
+        if (record?.result?.determination) historyUncertain = false;
+      }
       const {renderActionDelivery} = await import(pathToFileURL(resolve(base, "render.mjs")).href);
       const kernel = await qualifiedKernel(ctx);
       currentDelivery = {record, loaded, preparationId, historyRecorded, kernel, projected: false, message: {role:"custom", customType: "osgk.cgf", display: false,
@@ -513,6 +516,13 @@ export function registerActionBash(pi: ExtensionAPI) {
           if (record.native.toolCallId !== toolCallId) throw unresolved("tool-call-mismatch");
           if (record.worktree !== ctx.cwd) throw unresolved("worktree-mismatch");
           if (qualifiedSourceIdentity !== null && record.sourceIdentity !== qualifiedSourceIdentity) throw unresolved("source-mismatch");
+          const {TARGET_REFUSALS} = await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/interfaces.mjs")).href);
+          if (record.result.kind === 'error' && TARGET_REFUSALS.has(record.result.code)) {
+            // A fully correlated target refusal is a served non-effect. Like a
+            // rejected argv, it neither enters native history nor invalidates
+            // the earlier qualified state and retained reminder.
+            throw Object.assign(new Error(JSON.stringify(transport.failure)), {osgk: transport.failure, targetRefusal: true});
+          }
           // Validated state supersedes current confirmation context.
           // Retire it before append: recording uncertainty does not undo validity.
           if (record.result.determination) {
@@ -571,7 +581,7 @@ export function registerActionBash(pi: ExtensionAPI) {
         }
         return toolResult;
         } catch (error) {
-          if (knownAttempts && !verifiedNonServing) {
+          if (knownAttempts && !verifiedNonServing && !(error as any)?.targetRefusal) {
             currentDelivery = null;
             markProjectionFailure(ctx, "osgk-confirmation-attempt-unresolved");
             if (!(error as any)?.osgk) throw unresolved(diagnostic.phase === "result" ? "result-invalid" : "verification-unavailable");

@@ -400,8 +400,13 @@ part of the work does not prove that the change achieved that result.
 Before acceptance or completion, explain what each important partial,
 negative, stopped, inconclusive, or `not applicable` result means for the
 confirmed outcome. If it does not achieve that outcome, leave the change
-unfinished. Keep this check proportional: a small change may need one clear
-sentence, not a new artifact or fixed set of fields.
+unfinished unless the owner grants an exact completion override through
+[Change Complete's blocker-decision procedure](../../.agents/skills/osgk-change-complete/SKILL.md#qualify-the-review-record-and-decide-on-blockers).
+Completion conveys Review's recorded finding rather than reassessing it;
+the waiver leaves the finding and any unresolved outcome unchanged and clears
+no independent guard. Review's ordinary acceptance-readiness duties remain.
+Keep this check proportional: a small change may need one clear sentence,
+not a new artifact or fixed set of fields.
 
 For example, if one arm of a diagnostic stops before the change identifies a
 supported solution, record the arm's honest result but leave the diagnostic

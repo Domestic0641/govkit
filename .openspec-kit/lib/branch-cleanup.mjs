@@ -9,6 +9,7 @@ export const CLEANUP_HELP=`Usage: ./osgk branch-cleanup (--branch <name> | --swe
 Completion only: --local-only --integration-tip <M> --default-branch <name> (no remote mutation).
 Eligible: improvement/*, roadmap/*, change/*, osgk/upgrade-*, osgk/install-*.
 Inventory first. Missing current exact release evidence retains candidates.
+Published mode also fast-forwards the local default when safe (see localDefault; never blocks).
 Example: ./osgk branch-cleanup --sweep --dry-run --json
 Paseo-held, current, primary, unsafe and unknown state is retained.
 `;
@@ -29,7 +30,7 @@ export function parseCleanupArgs(args,root) {
   if(options.defaultBranch&&!options.localOnly)throw Error('--default-branch is local-only');
   options.target=resolve(options.target);return options;
 }
-export function cleanupResult(options={},reason=null){return {schema:CLEANUP_SCHEMA,repository:options.target??null,mode:options.localOnly?'local-only':options.dryRun?'inventory':'published',defaultBranch:null,defaultTip:null,status:'stopped',candidates:[],reason};}
+export function cleanupResult(options={},reason=null){return {schema:CLEANUP_SCHEMA,repository:options.target??null,mode:options.localOnly?'local-only':options.dryRun?'inventory':'published',defaultBranch:null,defaultTip:null,status:'stopped',candidates:[],localDefault:options.dryRun||options.localOnly?{status:'not-applicable',before:null,after:null,reason:options.dryRun?'inventory mode':'local-only mode'}:null,reason};}
 const out=(root,args)=>git(root,args).stdout.trim();
 const contains=(root,tip,target)=>git(root,['merge-base','--is-ancestor',tip,target],{allowFailure:true}).status===0;
 function worktrees(root){
@@ -112,6 +113,44 @@ function qualify({root,common,primary,protectedPaths,branch,defaultBranch,target
   if(entry.sourceKind==='same-operation'&&(!entry.creationIdentity||entry.endOfUse!==true))return retain('creator end-of-use evidence missing');
   return {...candidate,reason:'eligible with current exact release',eligible:true};
 }
+function advanceLocalDefault({root,primary,protectedPaths,defaultBranch,target,topology}){
+  const ref=`refs/heads/${defaultBranch}`;
+  const observe=()=>{const r=git(root,['rev-parse','--verify','--quiet',ref],{allowFailure:true});return r.status===0?r.stdout.trim():null;};
+  let before=null;
+  const retained=reason=>({status:'retained',before,after:observe(),reason});
+  try{
+    before=observe();
+    if(!before)return retained('local default branch absent');
+    if(before===target)return {status:'current',before,after:before,reason:'local default already current'};
+    if(!contains(root,before,target))return retained('local default has commits not in published default');
+    if(remoteTip(root,topology.remote,topology.ref)!==target)return retained('default moved before local update');
+    const holder=worktrees(root).find(tree=>tree.branch===defaultBranch);
+    let primaryHolder=false;
+    if(!holder)git(root,['update-ref',ref,target,before]);
+    else{
+      const path=existsSync(holder.path)?realpathSync(holder.path):resolve(holder.path);
+      if(path!==primary)return retained('default held by a non-primary worktree');
+      if(protectedPaths.includes(path))return retained('default held by the invoking checkout');
+      primaryHolder=true;
+      const status=()=>out(primary,['status','--porcelain','--untracked-files=no']);
+      const tracked=status();
+      if(tracked)return retained('main checkout has uncommitted tracked changes');
+      const directory=resolve(primary,out(primary,['rev-parse','--git-dir']));
+      for(const marker of ['MERGE_HEAD','CHERRY_PICK_HEAD','REVERT_HEAD','rebase-merge','rebase-apply','BISECT_LOG'])if(existsSync(resolve(directory,marker)))return retained('operation in progress in main checkout');
+      const head=out(primary,['rev-parse','HEAD']);
+      const merged=git(primary,['merge','--ff-only','--no-overwrite-ignore','--no-edit',target],{allowFailure:true});
+      if(merged.status!==0){
+        if(observe()===before&&out(primary,['rev-parse','HEAD'])===head&&status()===tracked)return retained('untracked or ignored files in the way in main checkout');
+        throw Error('fast-forward failed');
+      }
+    }
+    if(observe()!==target||(primaryHolder&&out(primary,['rev-parse','HEAD'])!==target))throw Error('updated state did not match published default');
+    return {status:'advanced',before,after:target,reason:'fast-forwarded to published default'};
+  }catch(error){
+    let after=null;try{after=observe();}catch{}
+    return {status:'retained',before,after,reason:`local default update failed or unverified: ${error.message}; run git merge --ff-only ${topology.remote}/${defaultBranch} when ready`};
+  }
+}
 export async function cleanupBranches(options){
   const result=cleanupResult(options);result.limitations='Release assertions are workflow-qualified, not authenticated; arbitrary external filesystem users cannot be excluded by Git.';
   try{
@@ -174,6 +213,7 @@ export async function cleanupBranches(options){
         c.reason='eligible state removed';c.verification='verified';
       }catch(error){c.reason=error.message;c.verification='uncertain';result.status='partial';}
     }
+    if(!options.dryRun&&!options.localOnly)result.localDefault=advanceLocalDefault({root,primary,protectedPaths,defaultBranch,target,topology});
     if(result.status!=='partial')result.status='assessed';result.reason=options.dryRun?'inventory only; no deletion':'cleanup assessed; retained state is not permission to remove';
     return result;
   }catch(error){result.reason=error.message;return result;}

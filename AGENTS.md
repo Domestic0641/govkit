@@ -40,7 +40,7 @@ Policy: balanced
 
 Use the Governance instructions supplied for each new owner message. Assess whether the message changes the current qualified working state; do not retrieve or resubmit confirmation solely because another message arrived.
 
-During tool follow-ups for the same message, continue under the qualified current mode/frame reminder without restarting confirmation. If neither applicable Governance instructions nor that reminder is available, run repository-root `./osgk governance.confirm-frame` (`osgk.cmd` on Windows) once and follow its returned procedure; unresolved qualification stops dependent work.
+During tool follow-ups for the same message, continue under the qualified current mode/frame reminder without restarting confirmation. If neither applicable Governance instructions nor that reminder is available, run `./osgk governance.confirm-frame` (`osgk.cmd` on Windows) once from the root of the checkout where this session started, even when work happens in a worktree, and follow its returned procedure; unresolved qualification stops dependent work.
 
 Always apply the [shared workflow rules](.openspec-kit/standards/workflow-rules.md):
 
@@ -195,6 +195,10 @@ or approval, then follow applicable operational procedures and safeguards.
 ### DIRECT working mode
 
 Use the [Frame Decision Rules](#frame-decision-rules) to establish DIRECT.
+Never edit or commit DIRECT work in a governed change worktree or on its
+branch. Work on the default branch, or in a non-governed checkout or
+worktree the owner directs. Work on a change's own content belongs to that
+change's governed workflow.
 
 Before making project changes, ensure the owner's intention, exact action and
 scope are clear and authorized. Explain DIRECT's implications for the project

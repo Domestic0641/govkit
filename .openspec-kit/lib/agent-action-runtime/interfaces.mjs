@@ -16,7 +16,10 @@ export async function beginConfirmationAttempt(root) {
   const native = await nativeContext(root);
   if (!isAbsolute(directory) || !native.verified || native.origin === 'pre-model'
     || !lstatSync(directory).isDirectory() || lstatSync(directory).isSymbolicLink()) {
-    throw Error('osgk-confirmation-transport-unqualified');
+    throw Object.assign(new Error('osgk-confirmation-transport-unqualified'), {
+      code: 'osgk-confirmation-transport-unqualified',
+      ...(native.checkoutMismatch ? {fix: native.reason} : {})
+    });
   }
   const {loadAction,actionSourceIdentity} = await import('./action.mjs');
   const sourceIdentity = await actionSourceIdentity(root,await loadAction(root));
@@ -39,6 +42,13 @@ export function finiteRegistry(entries,label) {
 }
 export const frameActionContract=Object.freeze({id:'governance.confirm-frame',inputSchema:'osgk-working-state-input/v1',resultSchema:'osgk-working-confirmation-result/v2'});
 export const actionRegistry=finiteRegistry([frameActionContract],'action');
+export const TARGET_REFUSALS = new Set([
+  'archived-target-requires-owning-route',
+  'frame-target-invalid',
+  'target-entry-incompatible',
+  'establishment-entry-invalid',
+  'foreign-target-worktree',
+]);
 // Finite parser refusal only. Never use this marker for semantic/serving failures.
 export function establishmentInputError(code, option = null, value = null) {
   const modes = 'governed, operate, direct, read-only';

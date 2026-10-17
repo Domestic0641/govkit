@@ -24,10 +24,12 @@ external-advisory standard; it does not use this local runtime.
 
 ## Eligibility
 
-- Use this skill for exactly one executed change after fresh independent
-  review, resolved blocking findings, and explicit post-review acceptance.
+- Use this skill for exactly one executed change with a current independent
+  Review record and explicit post-review acceptance. Recorded review blockers
+  require the informed owner decision below, not automatic completion.
 - Every proposal Automated Evidence and Human Acceptance label must have an
-  honest terminal result in `evidence.md`.
+  honest terminal result in `evidence.md` or an authoritative change-local
+  entry it identifies; do not require duplicate acceptance records.
 - An exact Governance owner override may mark a named repository prerequisite
   `waived`; it never makes a failed operation or false claim successful.
 - Completion performs no implementation, remediation, planning revision,
@@ -96,8 +98,9 @@ the [Paseo archive boundary](../../../.openspec-kit/standards/harness-workspaces
 - **Entry:** One active change is requested for completion, or archive-only local markers qualify for [Resume after the real archive](#resume-after-the-real-archive).
 - **Pass:** Delivery and proof tasks are complete; every stable evidence and
   acceptance label has a valid terminal result; the applicable isolated or
-  bounded review passes; blocking
-  items are resolved and re-reviewed; owner acceptance is current; dependencies
+  bounded Review record covers the current delivery; review blockers are
+  resolved and re-reviewed or exactly waived through the decision below;
+  owner acceptance is current; dependencies
   are closed; Git state is safe; sync, archive, link, and checkpoint
   paths and authority are exact; only the qualified origin-item Status edit
   is included among roadmap effects. Operations also resolves accepted checkpoint
@@ -112,23 +115,46 @@ the [Paseo archive boundary](../../../.openspec-kit/standards/harness-workspaces
   conflicting delta files. `retire_capabilities: true` is consumed only for an
   explicitly planned and accepted retirement with migration or deletion
   intent, recovery evidence, and exact owner authority.
-- **Return:** Route missing work to Change Execute, review or acceptance to
-  Change Review, planning defects to Change Update, strategy to Roadmap
-  Develop, and missing permission to the owner.
+- **Return:** For recorded review blockers, first follow the owner-decision
+  procedure below. Otherwise route missing work to Change Execute, missing or
+  stale review or acceptance to Change Review, planning defects to Change
+  Update, strategy to Roadmap Develop, and missing permission to the owner.
 - **Mutations while unresolved:** None. An exact override may only record the
   named prerequisite as waived after its risk is stated.
 - **Stop:** Make no specification, archive, roadmap, or link mutation until
-  every guard passes. Stop on unsafe, unauthorized, overlapping, or
-  untruthful operation.
+  every guard passes or is exactly waived where allowed. Stop on unsafe,
+  unauthorized, overlapping, or untruthful operation.
 
-For every governed change, apply the
-[outcome-preservation rule](../../../.openspec-kit/standards/planning-and-exploration.md#preserve-the-confirmed-outcome-through-delivery).
-Stop unless Change Review recorded whether the confirmed outcome was achieved
-and resolved or explicitly dispositioned every blocking finding about missing
-work, work shifted to the user, or evidence that the plan may be wrong. Do not
-repeat Change Review's substantive assessment. An exact owner waiver may record
-an unresolved result, authority, risk, and limitation, but it never converts
-missing outcome proof into a pass.
+### Qualify the Review record and decide on blockers
+
+1. Identify the authoritative change-local Review entry and verify that it
+   records review execution, the delivery checkpoint and the finding for this
+   change. It must cover the current substantive delivery. A successor that
+   changes only records does not by itself invalidate that coverage. Missing,
+   stale or mismatched coverage stops for Change Review unless an already
+   sufficient exact owner override applies. Do not demand a separate
+   outcome-success statement, supply a missing judgment or reassess Review.
+2. Convey Review's actual finding, unresolved work, known risks and outcome
+   limitations. Apply the
+   [outcome-preservation rule](../../../.openspec-kit/standards/planning-and-exploration.md#preserve-the-confirmed-outcome-through-delivery)
+   without changing Review's judgment. For recorded blockers, recommend the
+   appropriate Change Execute, Change Update or Change Review resolution.
+3. Ask whether the owner wants completion despite those blockers. Under
+   [Apply exact owner overrides](../../../.openspec-kit/standards/workflow-rules.md#apply-exact-owner-overrides),
+   name this change, the completion result, the exact review prerequisite and
+   findings to waive, and their known risks. General completion direction is
+   not a waiver. Reuse an already sufficient exact override without asking
+   again. Decline or no explicit decision means no completion effects.
+4. An explicit informed approval records the exact prerequisite and finding as
+   `waived`, with owner authority, risk and limitation; never `passed`. Leave
+   Review's finding and any unresolved outcome unchanged. A waiver is not
+   proof that the confirmed outcome was achieved.
+5. Qualify every other completion guard independently. A review-result waiver
+   does not clear unfinished tracked tasks, missing acceptance, validation,
+   archive transaction failures, Git safety or publication guards. If the
+   finding also exposes another failing prerequisite, name it separately.
+   Any separate override must meet the shared exact-override rule; platform
+   and safety controls cannot be bypassed.
 
 When it passes, emit the shared
 [canonical declaration](../../../.openspec-kit/standards/workflow-rules.md#declare-the-complete-state-before-mutation)
@@ -518,8 +544,10 @@ owner's required decision; it does not broaden this route.
   failed check, or partial failure.
 - **Pass:** Every prerequisite and operation is honestly satisfied or exactly
   waived where allowed, and all resulting state is coherent.
-- **Return:** Use the lifecycle owner named by the authority gate for a missing
-  prerequisite. Route strategic roadmap ambiguity to Roadmap Develop.
+- **Return:** For a recorded review blocker, use “Qualify the Review record
+  and decide on blockers” before any automatic referral. Use the lifecycle
+  owner named by the authority gate for other missing prerequisites. Route
+  strategic roadmap ambiguity to Roadmap Develop.
 - **Mutations while unresolved:** None before mutation. After a partial
   failure, record only the exact recovery evidence and qualified recovery
   checkpoint required by the completion contract; later continuation must pass
@@ -556,6 +584,8 @@ A separately authorized change-lifecycle handoff follows [Owner-approved session
 
 - Stop after the exact integration and cleanup or retained-recovery result, or
   at the first unresolved completion guard or partial-failure boundary.
+  Recorded review blockers use the informed owner-decision procedure above;
+  they do not authorize automatic completion or require automatic referral.
 - Recommend one next governed action only when separately authorized work
   remains.
 - Do not start a successor, documentation management, installation, upgrade,

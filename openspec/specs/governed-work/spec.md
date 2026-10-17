@@ -2165,8 +2165,8 @@ scope approval before effects.
 - **THEN** each has exact fresh scope; reassess departure as needed and never persist file target or reusable grant
 
 #### Scenario: Direct edit from change worktree
-- **WHEN** a direct mutation is requested in a change worktree without qualified default placement
-- **THEN** stop or use only already-qualified handoff; do not repair generalized placement here
+- **WHEN** a direct mutation is requested in a change worktree
+- **THEN** DIRECT never edits or commits in a governed change worktree or on its branch; it works on the default branch or in a non-governed checkout or worktree the owner directs, and work on the change's own content goes to the change's governed workflow
 
 #### Scenario: Governed behavior disguised as direct work
 - **WHEN** an edit has protected implications without informed bounded approval

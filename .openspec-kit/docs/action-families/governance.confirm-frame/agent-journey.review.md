@@ -37,7 +37,7 @@ Command-owned observations: `repository.identity`, `worktree.identity`, `git.bra
 | --- | --- |
 | Mode/frame summary | No usable prior determination; the command reports this rather than inventing a frame. |
 | Procedure | [establish-frame.md](../../../config/agent-actions/governance/procedures/establish-frame.md) |
-| Facts shown | `git.branch`, `git.branch-target` Collected through the shared catalog only if missing. |
+| Facts shown | `git.branch`, `git.branch-target`, `worktree.identity` Collected through the shared catalog only if missing. |
 | Rule: frame decision rules | [Canonical section](../../../templates/agents-block.md#frame-decision-rules); link delivered, body not inserted. |
 
 ### What the agent receives
@@ -72,7 +72,7 @@ Complete this procedure before responding or starting dependent work. While the 
    - If the intended work mode, GOVERNED target or authorized entry/workflow is unclear or only implied, ask a direct question identifying the missing decision and return control without beginning dependent work.
 
 2. **Submit the complete, authorized state.**
-   Use `./osgk governance.confirm-frame establish` with the [canonical submission arguments](../../../../AGENTS.md#submission). Supply the mode and, for GOVERNED, the target, compatible authorized entry and faithful provenance.
+   Use `./osgk governance.confirm-frame establish` from the root at the Canonical worktree (`worktree.identity`) path, even when other work happens in a worktree, with the [canonical submission arguments](../../../../AGENTS.md#submission). Supply the mode and, for GOVERNED, the target, compatible authorized entry and faithful provenance.
    Follow the returned instructions.
 
 ### Facts
@@ -96,6 +96,18 @@ No branch target
 Source: named openspec/changes/<name>/.openspec.yaml path checks for the current change branch · freshness: `every-confirmation`
 
 Use: Evidence only; it does not select the target.
+
+#### Canonical worktree (`worktree.identity`)
+
+Path:
+
+```
+/SAMPLE/worktree
+```
+
+Source: realpath(repository root) · freshness: `session-binding`
+
+Use: Identifies the canonical worktree only.
 
 </details>
 
@@ -191,7 +203,7 @@ Command-owned observations: `repository.identity`, `worktree.identity`, `git.bra
 | --- | --- |
 | Mode/frame summary | Current validated or reused state; the command supplies this before action text. |
 | Procedure | [continue-or-modify-frame.md](../../../config/agent-actions/governance/procedures/continue-or-modify-frame.md) |
-| Facts shown | `git.branch`, `git.branch-target` Collected through the shared catalog only if missing. |
+| Facts shown | `git.branch`, `git.branch-target`, `worktree.identity` Collected through the shared catalog only if missing. |
 | Rule: frame decision rules | [Canonical section](../../../templates/agents-block.md#frame-decision-rules); link delivered, body not inserted. |
 | Rule: working mode guidance | [Canonical section](../../../templates/agents-block.md#working-mode-guidance); link delivered, body not inserted. |
 
@@ -234,7 +246,7 @@ Complete this procedure before responding or starting dependent work. While the 
    - If the intended mode, GOVERNED target, authorized entry/workflow or materially expanded DIRECT scope is unclear or only implied, ask a direct question identifying the missing decision before beginning dependent work.
 
 3. **Retain or submit the working state.**
-   If this procedure determines that the qualified current working mode and any governed frame should remain unchanged, continue the authorized work without invoking the confirmation CLI to retrieve confirmation or resubmit that state. Proceed to step 4 under that unchanged state. For a genuine establishment or change, submit the complete, authorized modified state through `./osgk governance.confirm-frame establish` using the [canonical submission arguments](../../../../AGENTS.md#submission). Supply the mode and, for GOVERNED, the target, compatible authorized entry and faithful provenance. The command checks the state against current evidence. Do not submit a guessed state while a necessary decision remains unresolved. An approval, restriction or reaffirmation within the same target and entry is not a reason to resubmit or rewrite provenance.
+   If this procedure determines that the qualified current working mode and any governed frame should remain unchanged, continue the authorized work without invoking the confirmation CLI to retrieve confirmation or resubmit that state. Proceed to step 4 under that unchanged state. For a genuine establishment or change, submit the complete, authorized modified state through `./osgk governance.confirm-frame establish` from the root at the Canonical worktree (`worktree.identity`) path, even when other work happens in a worktree, using the [canonical submission arguments](../../../../AGENTS.md#submission). Supply the mode and, for GOVERNED, the target, compatible authorized entry and faithful provenance. The command checks the state against current evidence. Do not submit a guessed state while a necessary decision remains unresolved. An approval, restriction or reaffirmation within the same target and entry is not a reason to resubmit or rewrite provenance.
 
    When recovery requires a new determination, use the owner’s still-applicable authority, not a later question or formatting request, to establish provenance. If the same recovery command fails again without new evidence, use the existing diagnostic procedure or report the blocker rather than repeating the command.
 
@@ -262,6 +274,18 @@ No branch target
 Source: named openspec/changes/<name>/.openspec.yaml path checks for the current change branch · freshness: `every-confirmation`
 
 Use: Evidence only; it does not select the target.
+
+#### Canonical worktree (`worktree.identity`)
+
+Path:
+
+```
+/SAMPLE/worktree
+```
+
+Source: realpath(repository root) · freshness: `session-binding`
+
+Use: Identifies the canonical worktree only.
 
 </details>
 

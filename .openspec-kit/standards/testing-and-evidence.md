@@ -402,8 +402,11 @@ that could change the cited claim.
 - Planning artifacts define the obligations. Once execution begins,
   `evidence.md` preserves every stable ID and records actual commands,
   observations, results, actors or sources, relevant paths or commits, and
-  limitations. It also records later review, acceptance, completion, archive,
-  and roadmap-transition results. Planned proof is not an observed result.
+  limitations. It also records later completion, archive and roadmap-transition
+  results. Review and acceptance each have one authoritative existing
+  change-local entry; `evidence.md` may identify that entry rather than
+  duplicate it. References preserve stable labels, source attribution and
+  honest results. Planned proof is not an observed result.
 - Every nontrivial user-facing or workflow outcome states one primary real-use
   scenario as an anchor and plans the minimum risk-justified set of real-world
   observations needed to cover its distinct claims, roles, environments,

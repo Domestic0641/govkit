@@ -138,3 +138,47 @@ const {spawnSync}=require('node:child_process');const a=process.argv.slice(2);if
   rmSync(dir,{recursive:true});
 
 });
+
+
+test('published cleanup advances only a safe local default and never blocks on retention',()=>{
+  const dir=mkdtempSync(join(tmpdir(),'osgk-local-default-')),remote=join(dir,'remote.git'),root=join(dir,'root'),neutral=join(dir,'neutral'),writer=join(dir,'writer'),tools=join(dir,'tools');mkdirSync(tools);
+  const run=(cwd,args)=>{const r=spawnSync('git',args,{cwd,encoding:'utf8'});assert.equal(r.status,0,r.stderr);return r.stdout.trim();};
+  run(dir,['init','--bare','--initial-branch=main',remote]);run(dir,['clone',remote,root]);
+  run(root,['config','user.name','Test']);run(root,['config','user.email','test@example.invalid']);
+  writeFileSync(join(root,'tracked'),'base');run(root,['add','.']);run(root,['commit','-m','base']);const B=run(root,['rev-parse','HEAD']);run(root,['push','origin','main']);
+  run(root,['worktree','add','-b','operator',neutral]);run(dir,['clone',remote,writer]);run(writer,['config','user.name','Test']);run(writer,['config','user.email','test@example.invalid']);
+  run(root,['remote','set-url','origin','https://github.com/example/fixture.git']);run(root,['config','url.'+remote+'.insteadOf','https://github.com/example/fixture.git']);
+  const realGit=spawnSync('which',['git'],{encoding:'utf8'}).stdout.trim();
+  const adapter=(extra='')=>{writeFileSync(join(tools,'git'),`#!/usr/bin/env node
+const {spawnSync}=require('node:child_process');const args=process.argv.slice(2);
+if(args.includes('get-url'))console.log('https://github.com/example/fixture.git');else{${extra}const r=spawnSync(${JSON.stringify(realGit)},args,{stdio:'inherit'});process.exit(r.status??1);}
+`);chmodSync(join(tools,'git'),0o700);};adapter();
+  const env={...process.env,PATH:tools+':'+process.env.PATH};
+  const invoke=(extra=[],cwd=neutral,json=true)=>{const r=spawnSync(resolve('osgk'),['branch-cleanup','--target',neutral,'--sweep',...(json?['--json']:[]),...extra],{cwd,env,encoding:'utf8'});return json?{code:r.status,...JSON.parse(r.stdout).result}:r;};
+  const check=(r,status,before,after,reason)=>{assert.equal(r.localDefault.status,status,JSON.stringify(r));assert.equal(r.localDefault.before,before);assert.equal(r.localDefault.after,after);assert.match(r.localDefault.reason,reason);return r;};
+  const publish=(path)=>{if(path)writeFileSync(join(writer,path),'remote');run(writer,['add','.']);run(writer,['commit','--allow-empty','-m','advance']);const t=run(writer,['rev-parse','HEAD']);run(writer,['push','origin','main']);return t;};
+  let T=publish();
+  run(root,['checkout','-b','operator-primary']);
+  check(invoke(),'advanced',B,T,/fast-forwarded/);assert.equal(run(root,['rev-parse','main']),T);
+  run(root,['checkout','main']);writeFileSync(join(root,'untracked'),'preserve');const old=T;T=publish();
+  check(invoke(),'advanced',old,T,/fast-forwarded/);assert.equal(readFileSync(join(root,'untracked'),'utf8'),'preserve');assert.equal(run(root,['rev-parse','HEAD']),T);
+  check(invoke(),'current',T,T,/current/);
+  run(root,['commit','--allow-empty','-m','local']);const local=run(root,['rev-parse','HEAD']);check(invoke(),'retained',local,local,/commits not in/);run(root,['reset','--hard',T]);
+  const before=T;T=publish();writeFileSync(join(root,'tracked'),'dirty');check(invoke(),'retained',before,before,/uncommitted tracked/);assert.equal(readFileSync(join(root,'tracked'),'utf8'),'dirty');run(root,['restore','tracked']);
+  writeFileSync(join(root,'.git','MERGE_HEAD'),T+'\n');check(invoke(),'retained',before,before,/operation in progress/);rmSync(join(root,'.git','MERGE_HEAD'));
+  T=publish('collision');writeFileSync(join(root,'collision'),'private');check(invoke(),'retained',before,before,/files in the way/);assert.equal(run(root,['rev-parse','HEAD']),before);assert.equal(readFileSync(join(root,'collision'),'utf8'),'private');rmSync(join(root,'collision'));
+  writeFileSync(join(root,'.git','info','exclude'),'collision\n');writeFileSync(join(root,'collision'),'ignored private');check(invoke(),'retained',before,before,/files in the way/);assert.equal(readFileSync(join(root,'collision'),'utf8'),'ignored private');rmSync(join(root,'collision'));
+  check(invoke([],root),'retained',before,before,/invoking checkout/);
+  const next=publish();run(writer,['commit','--allow-empty','-m','race']);const raced=run(writer,['rev-parse','HEAD']);
+  adapter(`const fs=require('node:fs');if(args.includes('ls-remote')&&fs.existsSync(${JSON.stringify(join(dir,'fetched'))})){const n=Number(fs.readFileSync(${JSON.stringify(join(dir,'fetched'))},'utf8'));fs.writeFileSync(${JSON.stringify(join(dir,'fetched'))},String(n+1));if(n===1)spawnSync(${JSON.stringify(realGit)},['-C',${JSON.stringify(writer)},'push','origin','main'],{stdio:'ignore'});}if(args.includes('fetch'))fs.writeFileSync(${JSON.stringify(join(dir,'fetched'))},'0');`);
+  check(invoke(),'retained',before,before,/default moved/);adapter();
+  run(root,['checkout','operator-primary']);adapter(`if(args.includes('update-ref')){console.error('injected update failure');process.exit(1);}`);
+  const failed=check(invoke(),'retained',before,before,/update failed or unverified.*run git merge --ff-only origin\/main/);adapter();
+  const succeeded=check(invoke(),'advanced',before,raced,/fast-forwarded/);assert.equal(failed.status,succeeded.status);assert.equal(failed.code,succeeded.code);
+  T=publish();check(invoke(['--dry-run']),'not-applicable',null,null,/inventory mode/);assert.equal(run(root,['rev-parse','main']),raced);
+  const stopped=check(invoke(['--local-only','--integration-tip',B,'--default-branch','main']),'not-applicable',null,null,/local-only mode/);assert.equal(stopped.status,'stopped');
+  assert.match(invoke([],neutral,false).stdout,/local default: advanced — fast-forwarded/);
+  run(root,['branch','-D','main']);check(invoke(),'retained',null,null,/branch absent/);
+  run(neutral,['checkout','-b','main',T]);check(invoke(),'current',T,T,/current/);const previous=T;T=publish();check(invoke(),'retained',previous,previous,/non-primary worktree/);
+  rmSync(dir,{recursive:true,force:true});
+});

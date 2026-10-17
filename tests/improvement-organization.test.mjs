@@ -15,8 +15,10 @@ test('active improvement packets use the supported classes and metadata field', 
     .filter((entry) => entry.isDirectory() && entry.name !== 'archive')
     .map((entry) => entry.name)
     .sort();
-  assert.deepEqual(activeEntries, ['bugs', 'features']);
+  assert.ok(activeEntries.every((entry) => ['bugs', 'features'].includes(entry)),
+    `Unsupported active improvement classes: ${activeEntries.join(', ')}`);
   for (const [directory, classification] of [['bugs', 'bug'], ['features', 'feature']]) {
+    if (!activeEntries.includes(directory)) continue; // Git does not retain empty directories.
     const entries = await readdir(path.join(improvements, directory), { withFileTypes: true });
     for (const entry of entries.filter((candidate) => candidate.isDirectory())) {
       const proposal = await readFile(path.join(improvements, directory, entry.name, 'improvement.md'), 'utf8');
