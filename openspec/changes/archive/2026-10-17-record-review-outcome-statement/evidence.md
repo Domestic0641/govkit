@@ -614,3 +614,75 @@ resolved to 1.8.0, not 1.14.1. These are three sample runs on a synthetic
 change, so they show the rules work in practice, not that agents will always
 follow them. The fixture was deleted after the runs; the three Paseo
 workspaces created for it remain.
+
+
+## Completion — qualified archive and integration binding
+
+Owner accepted revised HA-1 and requested “Accept and complete”; the explicit
+handoff approved this Complete session. Accepted checkpoint A is
+`01a6d97e420cf55ad14c2a9860a83f0b4804871f`, covering reviewed substantive
+delivery `b5ab60bf`. Findings' revised Stage 2 and Human Acceptance entries are
+authoritative. Review is stable with no blockers; RF1 remains its nonblocking
+pre-existing observation. Documentation Plan coverage and unchanged-compatible
+consumers are recorded in Review RF2 and evidence tasks 4.3–4.4. No judgment
+is supplied or repeated here. AE-1/AE-3 are terminal source checks; AE-2 is the
+qualified historical 89/89 reuse; renewed HA-1 passed. No waiver is used.
+
+Fresh OpenSpec 1.14.1 preflight passed; generic and actual Paseo session
+placement matched the registered clean change workspace
+`wks_c8c72515cc7e2d85`. Status planning complete; Apply all_done, 9/9.
+Strict change validation passed. Supported Archive instructions were loaded.
+Direct delta comparison preserved all 45 accepted scenario occurrences in
+12 modified requirements; one added requirement has four scenarios. No
+removed/renamed requirement, retirement or note-bearing removal. Both accepted
+capabilities are the same sources used by revised Review; no delivery repair.
+
+Qualified T: published main `6758fb33d9073532b22d463b1b53449d53ff4a86`,
+unique matching origin fetch/push repository Domestic0641/openspec-governance-kit.
+Balanced publication policy authorizes the final integrated default publication;
+GitHub effective policy is direct-eligible, merge-commit compatible, no active
+rules, unprotected. Current default was observed through ls-remote. Default's
+changes since merge-base are unrelated Governance/runtime/roadmap work; the
+practice merge preserves them. No used improvement packet or packet effect;
+standalone origin, no exact roadmap item, so Status preparation is a no-op.
+Latest published nearby roadmap was read at T: no changed priority, sequence,
+dependency, boundary or objective follows from this accepted correction. No
+strategic follow-up and no roadmap write. Prospective roadmap tree is unchanged
+from T; no packet history is promoted. No other completion recovery tip exists.
+
+Archive/link inventory: all nine tracked change files are selected; no Markdown
+link/image/reference-definition destinations occur in them. Repository incoming
+reference search found none outside the selected change. No executable dependency
+on the retiring active path was found. Thus no link rewrite is needed; historical
+inline code paths remain historical text, not executable references.
+
+Practice archive command: `node .openspec-kit/bin/openspec-archive-rehearsal.mjs
+--change record-review-outcome-statement --target-ref
+6758fb33d9073532b22d463b1b53449d53ff4a86 --json`.
+Raw result: status passed, paths [], detail null; source A, target T, tree
+`d67716576b308d5c934b94d153b3caaaf18f58a2`. Synchronized-specs and prospective-
+integration checks each returned status 0, stdout/stderr empty. Findings/proofs
+empty. No normalization, captured-evidence exception or retry.
+
+Real archive invoked once with `archive record-review-outcome-statement --json
+--yes`: structured success, specsUpdated true; added 1, modified 12, removed 0,
+renamed 0. Exact archive: `openspec/changes/archive/2026-10-17-record-review-outcome-statement`.
+Active source absent. Accepted specs: `openspec/specs/change-review/spec.md` and
+`openspec/specs/change-completion/spec.md`. Strict specs validation: 24 passed,
+0 failed; ordinary diff whitespace check clean. No archive warnings or link
+changes. Completion C will be the single `complete:` descendant containing only
+this archive, these two synchronized specs and this evidence. A remains intact.
+
+Integration is pending at this record's preparation: M must have parents T,C;
+final-tree policy and fresh remote/policy checks precede the one non-force main
+publication. Verified merge/default refs carry the eventual publication result;
+no post-merge evidence successor or second publication is permitted. The current
+Paseo-held workspace and branch are retained; no owner release for historical
+residue is inferred. Cleanup assessment follows verified publication.
+
+Writing reconciliation: completion evidence and owner-facing declaration/result
+are the targets, for maintainers and the owner checking actual effects. Rewrite
+replaced chronological narration with binding, guard results, archive result and
+remaining integration boundary; exact IDs/commands/labels retained. No unresolved
+writing target or changed authority. Final result will distinguish publication
+from retained cleanup and will not claim future agent compliance.
