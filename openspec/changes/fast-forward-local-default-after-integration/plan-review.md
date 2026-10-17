@@ -50,3 +50,47 @@ the same Change Update.
 
 Not stable in round 1. One Change Update covers Findings 1–4, the observations
 and the non-blocking direction, then the plan re-enters Plan Review Preflight.
+
+## Round 2
+
+### Preflight
+
+- **Entry:** automatic, after Change Update `d8a1c51e` (prior reviewed
+  checkpoints `6d6963d9` and `b0ee17a2` preserved).
+- **Readiness:** strict validation passed and `isPlanningComplete: true`.
+- **Archive rehearsal:** `passed` (no paths, no whitespace findings).
+- **Coverage / rigor:** `bounded` to the round 1 corrections / Verification,
+  context-integrated.
+
+### Stage 1 and Stage 2
+
+- Findings 1–4, the observations and the non-blocking direction were each
+  checked against `spec.md`, design Decisions 1 and 4, the Documentation Plan,
+  Risks, tasks 1.1/1.2/2.1 and the proposal reconciliation. All are realised
+  with decision-bearing detail available to Execute.
+- **Newly exposed defect R2-1:** design Decision 1's opening paragraph said
+  early stops report `null`, which contradicted "Not-applicable modes"
+  (local-only early stop → `not-applicable`). Accepted as an immaterial wording
+  repair that restores already-confirmed meaning. It was corrected in the
+  opening paragraph and task 1.1 within this round's one allowed batch.
+- **Minimum sufficiency:** the corrections add safeguards (ignored-file
+  protection, path canonicalisation), owner-directed non-blocking reporting and
+  documentation accuracy. They add no new component, flag or mode. The
+  baseline, a single cleanup step, is unchanged.
+- **Proof:** one fixture test extending the existing harness, plus the existing
+  `default-branch-integration` suite. This is proportional, and no guide update
+  is needed.
+- **`skip_specs`:** absent, correctly, because the deltas add two requirements.
+
+### Acceptance preview
+
+- **Automated evidence:** task 1.2's test steps map one-to-one to the spec
+  scenarios. Task 3.1 runs the focused suites, `./osgk-test`, strict validation
+  and `git diff --check`, recorded in `evidence.md`.
+- **Human acceptance:** none planned. After delivery, the owner can confirm it
+  on the next real OSGK publication: the local `main` either matches
+  `origin/main` or a `local default: retained — …` note appears.
+
+### Result
+
+**Stable.** Plan stability grants no execution authority.

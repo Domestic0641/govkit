@@ -33,9 +33,8 @@ Add `advanceLocalDefault({root, primary, protectedPaths, defaultBranch, target, 
 called once after the candidate loop and before the final status assignment.
 Running after the loop keeps candidate containment checks bound to the same
 `target` and makes it the last effect. It is skipped for `options.dryRun` and
-`options.localOnly`, and `result.localDefault` is then
-`{status:'not-applicable', before:null, after:null, reason:'inventory mode'|'local-only mode'}`.
-`cleanupResult()` initialises `localDefault:null`, so early stops report null.
+`options.localOnly`; see "Not-applicable modes" below for the value reported
+then and on early stops.
 
 Procedure (each step either continues or returns `retained` with the quoted reason):
 
