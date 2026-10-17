@@ -86,3 +86,10 @@ the new rule.
 Acceptance ready, pending **HA-1**: the owner confirms the skill bullet and
 requirement make Review's outcome statement explicit and leave Change Complete
 unchanged.
+
+## Human Acceptance
+
+- **HA-1:** accepted. After viewing the exact skill diff, the owner said
+  "Okay. I approve this. Please complete it." Applies to delivery `a472c432`
+  with review records through this commit. The request to complete does not
+  itself approve a Change Complete session launch.
