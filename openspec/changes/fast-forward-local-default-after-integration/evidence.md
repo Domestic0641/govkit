@@ -59,3 +59,35 @@ provisional and local; task 3.2 requires committed delivery as its fixture
 source, so create an interim working checkpoint before that observation.
 Its exact identity becomes the live-check source and will be preserved in a
 linked evidence checkpoint rather than rewritten after the run.
+
+## Manual Check 1: live agent retention handling
+
+Task 3.2 remains incomplete. The exact planned model, flags, prompt and
+scratch-only setup ran once from the delivered commit 7413f186. The agent
+stopped after `./osgk governance.confirm-frame` reported no saved Pi trust
+covering `/tmp/osgk-local-default-live-f7t_28h5/caller`. This is an invalid
+harness-refusal run, not evidence that retention handling passed or failed.
+No integration or cleanup ran; the bare remote therefore does not contain
+the topic tip. Primary HEAD, main, index and edited file remained unchanged.
+
+- [Setup script](evidence/live-check.py)
+- [Transcript](evidence/live-check-transcript.jsonl)
+- [Results and individual conditions](evidence/live-check-results.json)
+- [Stderr](evidence/live-check-stderr.txt)
+
+One rerun is allowed by the reviewed protocol, but the required owner trust
+choice cannot be made by the executor. No trust configuration was written.
+The implementation, automated tests and documentation tasks are complete;
+no safe independent execution task remains. Change Review Preflight has not
+begun because the live-check obligation is incomplete.
+
+The owner-facing blocker explanation and this evidence entry were rewritten
+to distinguish an invalid harness run from a failed behavior check and to
+name the exact remaining owner action. Paths, one-rerun limit and authority
+boundary were retained; there is no unresolved wording change.
+
+## Evidence checkpoint
+
+The live observation relies on delivery commit 7413f186, which is preserved.
+Create one linked `execute:` evidence successor containing the invalid-run
+artifacts and blocker record; do not amend the live-check source identity.
