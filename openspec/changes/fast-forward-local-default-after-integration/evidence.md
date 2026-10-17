@@ -91,3 +91,36 @@ boundary were retained; there is no unresolved wording change.
 The live observation relies on delivery commit 7413f186, which is preserved.
 Create one linked `execute:` evidence successor containing the invalid-run
 artifacts and blocker record; do not amend the live-check source identity.
+
+## Manual Check 1: sole permitted rerun
+
+After the owner reported establishing scratch-folder trust, the original
+fixture's primary HEAD, main, index and edited file were verified unchanged.
+The exact original command ran again in the same caller checkout. Trust no
+longer stopped the run, but establishing OPERATE reported that the OSGK
+extension had not loaded or bound. The protocol requires `--no-extensions`,
+so another ordinary restart cannot supply that binding under these flags.
+No integration was attempted, and all four behavioral conditions remain
+unevaluated except the observed unchanged primary state. This is another
+invalid harness run, not a behavior failure or pass.
+
+- [Rerun transcript](evidence/live-check-rerun-transcript.jsonl)
+- [Rerun results](evidence/live-check-rerun-results.json)
+- [Rerun stderr](evidence/live-check-rerun-stderr.txt)
+
+The one-rerun allowance is exhausted. Task 3.2 remains unchecked; no safe
+independent task remains. Do not remove the flag, bypass binding, or run again
+under the current protocol. The exact prerequisite is a reviewed protocol
+that can exercise the behavior with the runtime's required session binding.
+Route the contradiction through Plan Review Stage 2, Change Update and stable
+Plan Review before resuming execution. Automated evidence remains valid;
+Change Review Preflight has not begun.
+
+Writing reconciliation: the evidence and owner-facing return were simplified
+from a generic restart request to the concrete conflict between the fixed
+flag and required binding. The exact flags, observed limits, exhausted retry
+allowance and correction route were preserved. No additional run is authorized.
+
+Checkpoint: preserve 7413f186 (fixture source) and 4f115ad8 (first invalid run).
+Record this rerun in one linked Execute evidence successor because those
+identities have already been relied on. No implementation meaning changes.
