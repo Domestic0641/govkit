@@ -20,12 +20,12 @@ clean only conclusively safe local state.
 - **THEN** it reports the remaining acceptance work and makes no completion change
 
 #### Scenario: A planned evidence ID is missing
-- **WHEN** a full label in the proposal's Evidence and Acceptance Plan has no corresponding terminal result in `evidence.md`
+- **WHEN** a full label in the proposal's Evidence and Acceptance Plan has no corresponding terminal result in `evidence.md` or its identified authoritative change-local entry
 - **THEN** completion reports that exact missing label and makes no completion change
 
 #### Scenario: Default review has a blocking finding
 - **WHEN** an unresolved blocking Feedback Item or Review Finding exists and no exact owner waiver applies
-- **THEN** completion redirects to the applicable correction route without editing implementation
+- **THEN** completion explains Review's recorded blocker and risk, recommends the applicable correction route, and asks whether the owner wants completion regardless; it makes no completion mutation without that explicit decision
 
 #### Scenario: One exact check is waived
 - **WHEN** the owner names one change, requests completion, and explicitly waives its missing independent review
@@ -53,7 +53,7 @@ clean only conclusively safe local state.
 
 #### Scenario: Finding or work remains
 - **WHEN** incomplete work or an unresolved blocking Feedback Item or Review Finding exists
-- **THEN** completion redirects to execution or review correction without editing the result
+- **THEN** completion explains Review's finding, recommends execution or review correction, and asks whether the owner wants completion despite the named review blockers; independently incomplete delivery tasks retain their own guard
 
 #### Scenario: Every guard passes
 - **WHEN** implementation, validation, review, findings, acceptance, dependency, Git, authority, and available integration guards pass
@@ -61,11 +61,11 @@ clean only conclusively safe local state.
 
 #### Scenario: Review leaves the outcome unresolved
 - **WHEN** Change Review records a technical stop but does not establish what it means for the confirmed outcome
-- **THEN** completion reports the unresolved review result and performs no lifecycle mutation
+- **THEN** completion conveys the unresolved result without reassessing it, recommends resolution, and asks whether the owner wants completion regardless; it preserves the unresolved outcome and awaits an explicit decision
 
 #### Scenario: Review records unfinished necessary work
 - **WHEN** Change Review records necessary delivery work as unfinished
-- **THEN** completion stops and returns control to the lifecycle owner recorded by Change Review rather than archiving the change
+- **THEN** completion recommends the lifecycle owner recorded by Review, explains the unfinished work and asks whether to proceed despite the review blocker; independently incomplete tracked tasks still require their own disposition
 
 #### Scenario: Owner exactly waives an unresolved repository requirement
 - **WHEN** the owner exactly waives an unresolved repository requirement while requesting completion
@@ -131,11 +131,12 @@ needed, and stop without destructive rollback or fabricated success.
 - **THEN** completion reports the exact partial state and requests bounded recovery authority without erasing successful mutations
 
 ### Requirement: Documentation completion guard
-Completion SHALL require the current result's fresh passing independent review
-to include the documentation audit. After that review passes, `evidence.md`
-SHALL record an honest final result for the current result for every
-documentation-related human-acceptance ID named in the proposal: `passed`,
-`delegated`, `not applicable`, or `waived`.
+Completion SHALL verify that the current delivery's Review record covers the
+documentation audit. Planned documentation acceptance results SHALL have one
+honest authoritative entry, referenced when needed. Recorded documentation
+blockers SHALL trigger advice, recommended resolution and an explicit owner
+choice about proceeding. Completion SHALL NOT perform the audit itself or
+infer acceptance; independent guards SHALL remain applicable.
 
 #### Scenario: Documentation review is current and accepted
 - **WHEN** implementation and documentation tasks are complete, fresh review passes the documentation audit, blocking findings are resolved, and every planned documentation-related human-acceptance ID has a final result recorded after that review
@@ -143,7 +144,7 @@ documentation-related human-acceptance ID named in the proposal: `passed`,
 
 #### Scenario: Documentation finding remains
 - **WHEN** fresh review records an unresolved blocking documentation finding
-- **THEN** completion performs no lifecycle mutation and routes the result to the applicable correction workflow
+- **THEN** completion explains the recorded documentation finding and risk, recommends the applicable correction workflow and asks whether the owner wants completion despite that finding; no decision means no mutation
 
 #### Scenario: Documentation audit is missing
 - **WHEN** general review evidence exists but it does not assess the approved documentation plan and delivered documentation result
@@ -369,14 +370,15 @@ pointers or objective archives.
 - **THEN** the pending effect is explicit and does not reverse accepted change truth
 
 #### Scenario: True completion prerequisite fails
-- **WHEN** acceptance, reviewed outcome, actual dependency or Git safety fails
+- **WHEN** acceptance, an unqualified review record, actual dependency or Git safety fails independently of a review finding with an exact owner override
 - **THEN** completion stops that effect under its existing guards
 
 ### Requirement: Completion requires honest recorded eligibility results
-The completion eligibility results SHALL be present in the change's reviewed
-`evidence.md`. By default, completion SHALL require an honest recorded result
-for every applicable check and SHALL require blocking delivery defects to be
-resolved.
+Completion SHALL qualify applicable eligibility results from `evidence.md`
+or the authoritative change-local entries it identifies, without requiring
+duplicate results. A recorded review blocker SHALL trigger advice, a
+recommendation to resolve it and an explicit owner decision, not substantive
+reassessment. Independent completion guards SHALL remain applicable.
 
 #### Scenario: Every default check passes
 - **WHEN** delivery, validation, review, findings, acceptance, dependency, Git, permission, and available integration guards pass
@@ -388,7 +390,7 @@ resolved.
 
 #### Scenario: Default review has a blocking finding
 - **WHEN** an unresolved blocking Feedback Item or Review Finding exists and no exact owner waiver applies
-- **THEN** completion redirects to the applicable correction route without editing implementation
+- **THEN** completion explains Review's recorded blocker and risk, recommends the applicable correction route, and asks whether the owner wants completion regardless; it makes no completion mutation without that explicit decision
 
 ### Requirement: Completion applies the shared waiver policy without treating waivers as passes
 A review or acceptance obligation MAY be `passed`, `delegated`, `not
@@ -406,29 +408,54 @@ as passing evidence.
 - **THEN** completion records the unresolved outcome, exact waiver, risk, and limitation, continues only the other authorized guards and operations, and does not claim the parent outcome passed
 
 ### Requirement: Completion requires Change Review's recorded outcome for the current checkpoint
-For every governed change, completion SHALL verify that Change Review recorded
-whether the confirmed outcome was achieved and resolved or explicitly
-dispositioned every blocking finding about missing work, work shifted to the
-user, or evidence that the plan may be wrong. Completion SHALL stop when that
-review result is missing, unresolved, stale, or applies to a different
-delivery checkpoint.
+Completion SHALL verify an authoritative record that Change Review ran for
+the current delivery and recorded its finding. It SHALL NOT require a separate
+outcome-success statement or duplicate record. A missing or stale review
+record SHALL stop admission. Recorded blockers SHALL trigger advice,
+recommended resolution and an explicit owner decision about proceeding.
 
 #### Scenario: Review leaves the outcome unresolved
 - **WHEN** Change Review records a technical stop but does not establish what it means for the confirmed outcome
-- **THEN** completion reports the unresolved review result and performs no lifecycle mutation
+- **THEN** completion conveys the unresolved result without reassessing it, recommends resolution, and asks whether the owner wants completion regardless; it preserves the unresolved outcome and awaits an explicit decision
 
 #### Scenario: Review records unfinished necessary work
 - **WHEN** Change Review records necessary delivery work as unfinished
-- **THEN** completion stops and returns control to the lifecycle owner recorded by Change Review rather than archiving the change
+- **THEN** completion recommends the lifecycle owner recorded by Review, explains the unfinished work and asks whether to proceed despite the review blocker; independently incomplete tracked tasks still require their own disposition
+
+#### Scenario: Current record without a separate outcome statement
+- **WHEN** the current delivery has one authoritative record that Review ran and what it found but no separate outcome-success statement
+- **THEN** completion admits the review record without demanding another judgment or duplicate entry
+
+#### Scenario: Missing or stale review execution record
+- **WHEN** no trustworthy record establishes Review ran for the current delivery
+- **THEN** completion stops for the appropriate Review rather than inventing or waiving a review result without exact authority
+
+#### Scenario: Owner chooses to proceed despite recorded blockers
+- **WHEN** the owner explicitly approves completion despite the named findings after receiving Review's finding, risks and recommended resolution
+- **THEN** completion records the exact override as waived, preserves the finding and unresolved outcome, and continues only if all independent guards permit
+
+#### Scenario: Owner declines or has not decided
+- **WHEN** the owner declines proceeding despite the findings or has not given an explicit decision
+- **THEN** completion makes no completion mutation and retains the recommended resolution
+
+#### Scenario: An exact override already covers the blocker
+- **WHEN** an existing informed owner override covers the same target, finding and prerequisite
+- **THEN** completion honors it without asking the same question again and preserves the known limitation
+
+#### Scenario: A blocker also exposes an independent failure
+- **WHEN** the owner waives a review blocker but validation, tracked tasks, Git safety, archive, acceptance or publication independently fails its own guard
+- **THEN** completion reports the remaining guard and does not treat the review waiver as permission to bypass it
 
 ### Requirement: Completion does not repeat review or infer the outcome
-Completion SHALL NOT repeat Change Review's substantive assessment or infer
-the outcome from task progress, tests of individual parts, a subordinate stop,
-a waiver, or acceptance alone.
+Completion SHALL NOT repeat Change Review's substantive assessment,
+reinterpret its finding or infer success from tasks, tests, a subordinate
+stop, a waiver or acceptance. It SHALL convey recorded blockers and risks,
+recommend resolution and ask whether to proceed regardless. An explicit
+override SHALL preserve the finding and unresolved outcome, never a pass.
 
 #### Scenario: Review leaves the outcome unresolved
 - **WHEN** Change Review records a technical stop but does not establish what it means for the confirmed outcome
-- **THEN** completion reports the unresolved review result and performs no lifecycle mutation
+- **THEN** completion conveys the unresolved result without reassessing it, recommends resolution, and asks whether the owner wants completion regardless; it preserves the unresolved outcome and awaits an explicit decision
 
 ### Requirement: Completion discloses exact overrides once and honors them
 Before honoring an exact override, completion SHALL state which
@@ -445,14 +472,15 @@ again.
 - **THEN** completion records the unresolved outcome, exact waiver, risk, and limitation, continues only the other authorized guards and operations, and does not claim the parent outcome passed
 
 ### Requirement: Every planned evidence label has an explained terminal result
-Completion SHALL compare the proposal's Evidence and Acceptance Plan with
-`evidence.md`. Every full stable `Automated Evidence` and `Human Acceptance`
-label SHALL have an actual terminal result. `not applicable` SHALL include a
-reason; `waived` SHALL include the exact owner waiver and known limitation. A
-missing label or unexplained disposition SHALL block completion.
+Completion SHALL compare the Evidence and Acceptance Plan with `evidence.md`
+and its identified authoritative change-local entries. Every stable
+Automated Evidence and Human Acceptance label SHALL have an actual terminal
+result recorded once. `not applicable` SHALL state why; `waived` SHALL name
+the exact owner waiver and known limitation. Missing results SHALL block
+completion, but absence of a duplicate entry SHALL NOT.
 
 #### Scenario: A planned evidence ID is missing
-- **WHEN** a full label in the proposal's Evidence and Acceptance Plan has no corresponding terminal result in `evidence.md`
+- **WHEN** a full label in the proposal's Evidence and Acceptance Plan has no corresponding terminal result in `evidence.md` or its identified authoritative change-local entry
 - **THEN** completion reports that exact missing label and makes no completion change
 
 #### Scenario: Acceptance is missing
@@ -460,19 +488,20 @@ missing label or unexplained disposition SHALL block completion.
 - **THEN** it reports the exact remaining Human Acceptance labels and performs no lifecycle mutation
 
 ### Requirement: Blocking findings have final dispositions without label renaming
-Completion SHALL also inspect the linked `findings.md` when one exists. Every
-blocking `Feedback Item` or `Review Finding` SHALL have a final status and
-resolution evidence or an exact accepted disposition. Completion SHALL not
-depend on coded identifiers or require historical archived labels to be
-renamed.
+Completion SHALL inspect Review's authoritative finding and any linked
+details. For unresolved review blockers it SHALL explain the recorded finding
+and risk, recommend resolution and ask whether to complete regardless. Only
+an explicit exact owner override SHALL permit proceeding past that review
+gate; record the waiver without changing Review's finding. Historical labels
+SHALL NOT require renaming.
 
 #### Scenario: Finding or work remains
 - **WHEN** incomplete work or an unresolved blocking Feedback Item or Review Finding exists
-- **THEN** completion redirects to execution or review correction without editing the result
+- **THEN** completion explains Review's finding, recommends execution or review correction, and asks whether the owner wants completion despite the named review blockers; independently incomplete delivery tasks retain their own guard
 
 #### Scenario: Default review has a blocking finding
 - **WHEN** an unresolved blocking Feedback Item or Review Finding exists and no exact owner waiver applies
-- **THEN** completion redirects to the applicable correction route without editing implementation
+- **THEN** completion explains Review's recorded blocker and risk, recommends the applicable correction route, and asks whether the owner wants completion regardless; it makes no completion mutation without that explicit decision
 
 ### Requirement: Completion qualifies integration guards and preserves accepted checkpoint A
 Before any completion mutation, completion SHALL qualify every available
@@ -505,7 +534,7 @@ recoverable state.
 
 #### Scenario: Finding or work remains
 - **WHEN** incomplete work or an unresolved blocking Feedback Item or Review Finding exists
-- **THEN** completion redirects to execution or review correction without editing the result
+- **THEN** completion explains Review's finding, recommends execution or review correction, and asks whether the owner wants completion despite the named review blockers; independently incomplete delivery tasks retain their own guard
 
 ### Requirement: Completion appends actual operation results to evidence.md
 After each successful or failed completion operation, completion SHALL append
@@ -602,16 +631,16 @@ completion guard.
 - **THEN** completion may proceed with its existing ordered lifecycle work without changing delivered documentation
 
 ### Requirement: Unresolved documentation work blocks completion without a fallback sweep
-Unresolved blocking documentation findings, incomplete documentation tasks,
-invalidated evidence, or missing planned acceptance SHALL cause completion to
-make no lifecycle changes. Completion SHALL NOT perform a fallback
-documentation sweep, edit documentation, revise the documentation plan, infer
-acceptance, or treat specification synchronization and archive as substitutes
-for the documentation audit.
+Incomplete documentation tasks, invalidated evidence or missing planned
+acceptance SHALL retain their independent completion guards. Recorded review
+findings SHALL instead trigger advice, recommended resolution and an explicit
+owner decision to resolve or proceed regardless. Completion SHALL NOT perform
+a fallback documentation sweep, edit delivery, revise the plan, infer
+acceptance or substitute archive for the audit.
 
 #### Scenario: Documentation finding remains
 - **WHEN** fresh review records an unresolved blocking documentation finding
-- **THEN** completion performs no lifecycle mutation and routes the result to the applicable correction workflow
+- **THEN** completion explains the recorded documentation finding and risk, recommends the applicable correction workflow and asks whether the owner wants completion despite that finding; no decision means no mutation
 
 #### Scenario: Documentation audit is missing
 - **WHEN** general review evidence exists but it does not assess the approved documentation plan and delivered documentation result
@@ -970,7 +999,7 @@ retain their independent stops.
 - **THEN** the pending effect is explicit and does not reverse accepted change truth
 
 #### Scenario: True completion prerequisite fails
-- **WHEN** acceptance, reviewed outcome, actual dependency or Git safety fails
+- **WHEN** acceptance, an unqualified review record, actual dependency or Git safety fails independently of a review finding with an exact owner override
 - **THEN** completion stops that effect under its existing guards
 
 ### Requirement: Completion rehearses the archive before the real archive
