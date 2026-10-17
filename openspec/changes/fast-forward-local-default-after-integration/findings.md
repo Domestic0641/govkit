@@ -138,3 +138,55 @@ Both are bounded Execute record corrections; no plan, spec, roadmap or
 production change. Acceptance readiness waits for them. Change Review has no
 Execute authority; the owner may invoke Change Execute for CR-1 and CR-2, then
 return to this Change Review with bounded coverage.
+
+
+## Change Review: bounded correction at be92a630
+
+Automatic entry from the frozen CR-1/CR-2 Execute packet; baseline
+98d14a8e33f36b725359f817bd66c6a48b17a2dc, delivery
+be92a6307633f8daeea51bd840b085318a00c485. Fresh exact-version preflight
+(OpenSpec 1.14.1), Status, Apply and actual-session placement passed; clean
+canonical worktree, all 6/6 tasks complete.
+
+Preflight coverage: bounded. Scope is evidence.md plus explanatory Python
+comments; no executable statements changed. Risk is inaccurate provenance or
+coverage claims, not new Git behavior. Complexity and uncertainty are low;
+all changes are reversible and directly comparable with retained results,
+spec scenarios and test steps. The withdrawn replay claim is the only
+invalidated claim. Production, test assumptions, successful transcript and
+prior independent delivery review remain unchanged. Marking the script as a
+non-replay snapshot is the smallest accepted alternative to rebuilding it.
+No overlapping mutation affects these paths or dependent proof. Select
+context-integrated Stage 1, Verification rigor; no session move or dispatch.
+
+Stage 1 inspected both changed surfaces against CR-1/CR-2, the six spec
+scenarios and existing test bodies. The snapshot warning accurately discloses
+fresh-fixture creation, original output names and superseded claim limit;
+the evidence identifies actual in-place reuse and corrected adapters. All six
+scenario rows identify existing steps without claiming new observations.
+No production, plan, documentation architecture or evidence strategy changed.
+The combined corrections add no apparatus or burden. No new material finding.
+
+Stage 2: CR-1 and CR-2 resolved. The successful observation remains supported
+within its tested conditions, not evidence of reliability. Prior automated
+9/9 focused and 89/89 repository results and production review are preserved;
+no source or assumption changed to warrant rerunning them. Strict validation
+and whitespace checks passed. Completion remains a separate workflow.
+
+Archive applicability: OpenSpec 1.14.1 Show reports two ADDED requirements
+and six scenarios, matching the unchanged delta. Neither addition replaces an
+accepted requirement or omits an accepted scenario; accepted caller-preservation
+and primary-removal protections remain compatible as reconciled in proposal.
+No MODIFIED/REMOVED/RENAMED operation exists. Strict validation agrees.
+
+Human Acceptance: not applicable, per the reviewed plan's updated Acceptance
+preview (plan-review.md); none was planned. The earlier Execute packet's
+"pending" wording does not introduce an acceptance obligation. Manual Check 1
+is completed evidence, not inferred Human Acceptance. Review is stable and
+ready for the separately authorized Change Complete workflow.
+
+Writing reconciliation: the review result and owner launch request were
+rewritten around resolved records, preserved proof and the next permission.
+Exact checkpoints, claim limits, acceptance source and launch boundary remain;
+no unresolved writing target. Preserve reviewed delivery be92a630 and put
+these review records in one linked Execute successor.
