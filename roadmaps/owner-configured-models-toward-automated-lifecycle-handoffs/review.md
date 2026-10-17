@@ -174,5 +174,26 @@ would exceed the owner's frozen paths. Do not overwrite the older historical
 review to satisfy rollover. Preserve this episode intact for a later expressly
 scoped rollover.
 
-Result pending committed bounded recheck, then authorized roadmap-only
-publication. No Change Initiate or change-file edit follows in this session.
+Bounded recheck of correction checkpoint `f3d7f3b5`: both accepted findings
+are resolved. Rule 3 and scenarios 3/6 now defer to the unchanged chart; the
+scenario preamble preserves coverage reassessment, including unbounded stops.
+Rule 5's planning route remains intact, and item 3's proof follows the chart.
+No new defect or strategic choice was exposed. The committed diff contains only
+the two authorized files and passes `git diff --check`.
+
+Result: **stable**. Preserve the reviewed correction checkpoint and add this
+terminal result in one record-only `roadmap:` successor; do not amend a reviewed
+identity. Publication authority remains the owner's confirmed sequence.
+
+Publication inputs: B and freshly observed T are both
+`a359baeae13812cbf2e8f25c024f491a47a8541d`; R is the terminal-result successor
+containing this record. The unique destination is origin's `refs/heads/main`
+at `Domestic0641/openspec-governance-kit`, verified through its symbolic HEAD
+and matching fetch/push URL. GitHub policy reports direct-eligible, merge-commit
+compatible, no active rules and an unprotected default. Local `main` is behind
+published B; it is not used as the publication baseline or advanced here.
+The full B-to-R history is restricted to the three frozen roadmap files.
+No packet effect, cleanup release or change-file edit is included. Keep this
+roadmap workspace and all other worktrees. The integration command must verify
+P's parents T then R and read back publication; report its result to the owner.
+No Change Initiate follows in this session.
