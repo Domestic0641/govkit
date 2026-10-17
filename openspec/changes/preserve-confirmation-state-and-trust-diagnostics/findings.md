@@ -37,3 +37,7 @@ Both items are nonblocking and accepted without correction. No implementation, p
 ### Owner-requested live checks
 
 The owner required live tests wherever agent judgement is involved; see `evidence.md` "Live checks". Live runs reproduced the refusal state loss on pre-fix code, and the fix removes it. A live agent diagnosed missing and declined trust correctly and handled provisioning guidance as specified. No new defects. CR-1 is unchanged: `osgk-context-binding-changed` did not reproduce live, even on pre-fix code. Minor note CR-3 (nonblocking): in the decline case the agent recommended allowing trust instead of asking whether to; no correction. During the review the branch tip moved to `2a5e78ad` by an unrelated `main` merge (`update-default-model-roles`) that touches no reviewed surface.
+
+## Human Acceptance
+
+- **Human Acceptance 1: accepted** by the owner ("Okay, I accept. Please approve HA and then complete."), after the live checks and the explanation of risk. CR-1 is accepted as a known limitation: if `osgk-context-binding-changed` recurs, capture that session's history as a new improvement. CR-2 and CR-3 are nonblocking, with no correction.
