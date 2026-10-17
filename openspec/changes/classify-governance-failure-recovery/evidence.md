@@ -309,5 +309,5 @@ Review. They aren't treated as passed.
   is preserved.
 - **5.2, restated:** every test file passes except the pre-existing
   catalog-drift test in `tests/governance-fact-catalog.test.mjs`. This
-  change didn't cause that failure, and it is disclosed as a waived-scope
+  change didn't cause that failure, and it is disclosed as an open
   exception, not reported as passed.
