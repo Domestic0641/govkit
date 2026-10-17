@@ -143,3 +143,15 @@ All eight findings corrected in one batch:
 - **R2-8:** owner requests are the owner source; placement launches only without an owner request; D4, D5, governed-work scenario, tasks 1.2 and 1.3.
 
 The spec-impact table was regenerated from the deltas.
+
+## Round 3
+
+### Preflight — scope the review
+
+- **Target:** `change/proportional-fresh-context-review-routing@551a92d8`, the Round 2 Change Update successor of `7a0a1d2f`. The branch is clean, its base is `03251620`, and it is in its canonical worktree.
+- **Readiness:** `openspec validate --strict` passes; the practice archive against `main` returns `passed`; the link check finds 0 bad links outside the frozen Round 2 packet; `git show --check` is clean.
+- **Entry provenance:** automatic, Change Update return.
+- **Coverage:** `effectively new`. Beyond repairing the eight findings, the batch adds new protected meaning from the owner's R2-1 decision (design D9, a new change-review requirement, scenario 17, live check L12) and changes about 25 requirements across 7 specs.
+- **Rigor:** Deep, as in Rounds 1 and 2.
+- **Stage 1 mode:** isolated (automatic, effectively new, above Verification).
+- **Reviewer:** contained `pi-reviewer` through `session-handoff.mjs start --kind plan`, requested pair `claude-bridge/claude-opus-5-5` / `medium`. Under the owner's Round 2 direction ("just let it finish"), it runs from the temporary helper copy with no timeout; no repository file changes.
