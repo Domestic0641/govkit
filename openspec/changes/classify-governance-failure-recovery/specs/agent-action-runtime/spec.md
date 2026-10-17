@@ -12,8 +12,8 @@ Stable Frame Decision Rules and Working Mode Guidance SHALL be maintained togeth
 - **THEN** existing qualified self-contained initial/manual instructions may be used, but absent essential later context blocks affected work rather than normal repeated injection
 
 #### Scenario: Loaded rules A differ from current source B
-- **WHEN** the session's loaded context contains a complete, unambiguous earlier version A of both kernel sections and current source has B
-- **THEN** the session continues under loaded rules A, each delivery carries a notice that the rules on disk changed and a new session adopts them, and B is never adopted as governing rules in that session
+- **WHEN** the session loaded the OSGK managed block but its kernel sections differ from current template source B
+- **THEN** the session continues, and each delivery carries a warning that the loaded rules diverge and that the template holds the latest instructions; permission and source-identity gates are unchanged
 
 #### Scenario: New delivered input with matching kernel
 - **WHEN** a new ordinary input, clarification answer or supported steering arrives
@@ -34,16 +34,16 @@ set. One finite table SHALL own the mapping, and an unmapped failure SHALL
 default to `stop`.
 
 #### Scenario: Governance rules absent from the session
-- **WHEN** the kernel sections cannot be found exactly once in the loaded system prompt
-- **THEN** the delivered failure names `osgk-context-binding-changed`, cause `system-prompt-missing`, class `new-session` and a fix that first checks `AGENTS.md` against the template, and reuse stays suppressed
+- **WHEN** the loaded system prompt doesn't contain the OSGK managed block
+- **THEN** the delivered failure names `osgk-context-binding-changed`, cause `system-prompt-missing`, class `new-session` and a fix that checks `AGENTS.md`, and reuse stays suppressed
 
 #### Scenario: Failure recoverable in-session
-- **WHEN** a binding failure is caused by rewritten history, a missing retained entry, a changed state result or a changed session or worktree
-- **THEN** it names that cause and class `re-establish`, its fix says to re-establish once and to treat a recurrence as `stop`, and one re-establishment is proven to restore delivery
+- **WHEN** a binding failure is caused by rewritten history, a missing retained entry or a changed state result
+- **THEN** it names that cause and class `re-establish` (or `new-session` where the restoration proof failed), and its fix says to re-establish once and to treat a recurrence as `stop`
 
 #### Scenario: Tool-level failure
-- **WHEN** overlapping native Bash calls or unreadable Bash settings stop a command
-- **THEN** the error states class `retry-safe` or `owner-action` respectively, with its fix
+- **WHEN** overlapping native Bash calls, unreadable Bash settings or an input-rejection context mismatch stop a command
+- **THEN** the error states class `retry-safe`, `owner-action` or `re-establish` respectively, with its fix
 
 #### Scenario: Unmapped or bounded failure
 - **WHEN** a failure has no mapping, history exceeds its bound, or delivery exceeds its size bound
@@ -59,14 +59,14 @@ existing safeguard unchanged.
 - **THEN** reuse suppression and `osgk.cgf-failed` recording behave as before and no command runs automatically
 
 ### Requirement: Follow-on failures name their origin
-A failure that follows an earlier recorded failure SHALL name that earlier code
-and cause, until a successful determination or session reset clears the
-uncertainty.
+A receipt-uncertainty or repeated failure that follows an earlier recorded
+failure SHALL name that earlier code and cause, until a recorded determination
+or session reset clears the uncertainty.
 
 #### Scenario: Follow-on failure
-- **WHEN** a later failure follows an earlier recorded failure with no successful recovery between them
+- **WHEN** a receipt-uncertainty or repeated failure follows an earlier recorded failure with no recorded determination between them
 - **THEN** the delivered text names the earlier code and cause
 
 #### Scenario: Failure after recovery
-- **WHEN** a failure follows a successful re-establishment
+- **WHEN** a failure follows a re-establishment that recorded a determination
 - **THEN** it names no stale origin

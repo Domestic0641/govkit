@@ -82,3 +82,24 @@ All ten findings are accepted.
 
 The defect-batch limit has been reached, so review stops here. The plan is not
 stable. It re-enters Change Update after the owner decides RF2-2.
+
+### Round 2 owner decision and correction
+
+The owner rejected the exact-match option as overbuilding: warn on
+divergence, point to the template, and continue unless there's a real
+problem. Change Update applied:
+
+- D0 rewritten: match, diverge with a warning, or absent and fail. This
+  resolves RF2-2, and the warning covers the manual-recovery path (RF2-10).
+- RF2-1: a `governance-action-qualification` MODIFIED delta.
+- RF2-3: the D2 rule now edits the spec and docs.
+- RF2-4 and RF2-5: D4 lists the real clearing sites, captures the previous
+  failure before marking, and narrows the spec scope.
+- RF2-6: D5 covers three tool errors.
+- RF2-7: `session-or-worktree-changed` becomes `new-session`.
+- RF2-8: the Documentation Plan corrects or checks three surfaces.
+- RF2-9: test files, explicit-row verification and the stale-kernel test's
+  meaning change.
+
+Minimum sufficiency: the owner's direction removed the exact-match memory.
+The retained D0 is three branches plus a warning line.

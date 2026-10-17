@@ -3,7 +3,7 @@
 Automatic Governance failures in the Pi extension mostly reach the agent as
 the same generic paragraph under `osgk-context-projection-unavailable`
 (`.openspec-kit/pi/package/extensions/index.ts`, `failureDelivery` and the
-`context` catch). Only `osgk-context-source-changed` keeps its own name. Six
+`context` catch). Only `osgk-context-source-changed` keeps its own name. Seven
 different checks throw the same `osgk-context-binding-changed`. Each failure
 also sets `historyUncertain`, so an unrecoverable failure usually triggers a
 follow-on `osgk-context-receipt-uncertain` that hides the original cause.
@@ -16,9 +16,9 @@ error. The only remedy, a new session, was found only by reading the code.
 
 ## What Changes
 
-- When a session loaded an older, complete version of the Governance rules,
-  continue under those loaded rules with a notice instead of failing (design
-  D0). Fail only when the rules are absent from the session.
+- When the rules a session loaded have diverged from the template, warn and
+  continue, pointing the agent to the template for the latest instructions
+  (design D0). Fail only when OSGK rules were never loaded.
 - Give each `osgk-context-binding-changed` throw site a finite, private
   `cause` value, such as `system-prompt-missing` or `history-rewritten`. The
   code stays the same. The cause also survives the `prepareDelivery` catch.
@@ -38,8 +38,7 @@ error. The only remedy, a new session, was found only by reading the code.
 - Document the classes in `.openspec-kit/docs/governance-confirmation.md`.
 
 **Unchanged:** every other safeguard. No failure gains permission. The only
-refusal that becomes allowed is D0's: an older, complete set of loaded rules,
-which continues under those rules. Reuse suppression, `historyUncertain` and
+refusal that becomes allowed is D0's: diverged rules warn and continue. Reuse suppression, `historyUncertain` and
 source-change handling keep their current behavior. The class is advice to
 the agent, not an automatic recovery controller.
 
@@ -51,8 +50,10 @@ None.
 
 ### Modified Capabilities
 
+- `governance-action-qualification`: diverged loaded rules warn and continue
+  (modifies "Dynamic rule omission requires matching actual loaded context").
 - `agent-action-runtime`:
-  - older loaded rules continue with a notice (modifies "Generated stable
+  - diverged loaded rules warn and continue (modifies "Generated stable
     rules preserve complete effective instructions");
   - automatic failure guidance names the cause, class and fix;
   - follow-on failures name their origin.
@@ -60,8 +61,11 @@ None.
 ## Impact
 
 - `.openspec-kit/pi/package/extensions/index.ts` (the only runtime file).
-- `tests/pi-extension.test.mjs`.
-- `.openspec-kit/docs/governance-confirmation.md`.
+- `tests/pi-extension.test.mjs` and `tests/agent-action-runtime.test.mjs`
+  (which holds every current `osgk-context-projection-unavailable`
+  assertion).
+- `.openspec-kit/docs/governance-confirmation.md` and possibly
+  `.openspec-kit/docs/install-or-upgrade.md`.
 - No CLI, schema, persistent store or public interface change. The
   `osgk.cgf-failed` entry gains an optional bounded `cause` field.
 
@@ -87,6 +91,14 @@ under the loaded rules with a notice in the second case, keeping the failure
 for the first, classing the 4096-message bound and native interruption as
 `stop`, and requiring proof for every `re-establish` class, with any failing
 row becoming `new-session`. The owner replied "Agree".
+
+**Plan Review round 2 owner decision.** The agent asked whether "older
+complete rules" should be checked by heading or by exact match with rules
+verified earlier. The owner called this overbuilding: "Couldn't that just be
+a message saying warning? They're diverged. Please read the template for the
+latest instructions … Continue unless there's a real problem." The plan now
+warns and continues on divergence. The only failure left is the real
+problem: OSGK rules not loaded at all.
 
 **Roadmap relationship: standalone.** None of the three active roadmaps covers
 failure diagnostics. `cli-agent-actions` item 1 (confirmation runtime) is
@@ -134,21 +146,19 @@ adopted and archived by its change.
 
 ## Evidence and Acceptance Plan
 
-### Automated Evidence 1: Older loaded rules continue; missing rules fail
+### Automated Evidence 1: Diverged rules warn and continue; absent rules fail
 
 Before any production edit, a `tests/pi-extension.test.mjs` fixture
 establishes a qualified delivery, edits the fixture template's
 working-mode-guidance section and sends the next owner message. Against the
-unchanged code, record the delivered failure (expected:
-`osgk-context-receipt-uncertain` or `-projection-unavailable`). After the
-change:
+unchanged code, record the delivered failure. After the change:
 
-- the same sequence delivers normal instructions with the older-rules notice,
-  and reuse continues;
-- a prompt with the kernel headings removed delivers
+- the same sequence delivers normal instructions that start with the
+  divergence warning, and reuse continues;
+- the manual-recovery path in the diverged state also carries the warning;
+- a system prompt without the managed-block marker delivers
   `osgk-context-binding-changed` / `system-prompt-missing` / `new-session`,
-  and reuse stays suppressed;
-- a prompt with a duplicated kernel heading also fails closed.
+  and reuse stays suppressed.
 
 ### Automated Evidence 2: Classes are correct and recoveries work
 
@@ -163,6 +173,8 @@ change:
 - **One case per remaining class:**
   - `retry-safe`: Bash overlap;
   - `owner-action`: unreadable settings;
+  - `re-establish`: input-rejection context mismatch (tool error);
+  - `new-session`: session or worktree changed;
   - `stop`: body over 64 KiB, history over 4096 entries, native interruption.
 
 ### Automated Evidence 3: Follow-on attribution is bounded
@@ -174,9 +186,13 @@ change:
 
 ### Automated Evidence 4: Safeguards and privacy preserved
 
-- The existing suites pass. The only assertion edits allowed are
-  code-string changes from `osgk-context-projection-unavailable` to the real
-  code. Each edited assertion keeps its fail-closed meaning (reuse
+- The existing suites pass. The only assertion edits allowed are:
+  - code-string changes from `osgk-context-projection-unavailable` to the
+    real code;
+  - the meaning change in "missing or stale loaded kernel blocks continuing
+    context and fresh projection" (`tests/agent-action-runtime.test.mjs`):
+    a stale kernel now warns and continues, and a missing kernel still
+    blocks. Each edited assertion keeps its fail-closed meaning (reuse
   suppressed, `osgk.cgf-failed` recorded), and `evidence.md` lists every
   edited test.
 - One assertion shows no raw exception text or path in delivered text or
@@ -198,15 +214,26 @@ accepts or rejects them.
 ## Documentation Plan
 
 - **Reader:** an agent that has just received an automatic Governance
-  failure, and the owner reviewing why it stopped.
-- **Change:** in `.openspec-kit/docs/governance-confirmation.md`
-  `## Manual confirmation and recovery`, add a "Recovery classes" subsection.
-  It states what each class means and what the agent does next; that a
-  session on older rules continues with a notice and a new session adopts
-  the changed rules; and that follow-on failures name their origin.
+  failure or divergence warning, and the owner reviewing why it stopped.
+- **Add:** in `.openspec-kit/docs/governance-confirmation.md`
+  `## Manual confirmation and recovery`, a "Recovery classes" subsection. It
+  states:
+  - what each class means and what the agent does next;
+  - that diverged rules warn and continue, with the template holding the
+    latest instructions;
+  - that follow-on failures name their origin.
+- **Correct** in `governance-confirmation.md`:
+  - `:136-138` ("do not mix stale loaded policy with new source"): say that a
+    diverged session is warned and pointed to the template, and keep the
+    proof caution for self-development;
+  - `## Self-development limitation` (`:576`, "mismatch with policy loaded at
+    session initialization"): say it now produces the divergence warning,
+    not a refusal.
+- **Check** `.openspec-kit/docs/install-or-upgrade.md`
+  `## Manual confirmation and recovery`. Correct any local text that implies
+  a refusal on divergence; otherwise record "no change needed" in
+  `evidence.md`.
 - **Durable owners:** the `FAILURE_RECOVERY` table in `index.ts` and the
-  accepted `agent-action-runtime` spec. The documentation summarizes them and
-  doesn't copy the table row by row.
-- **Unchanged:** `.openspec-kit/docs/install-or-upgrade.md` only links to that
-  section and needs no change.
+  accepted specs. The documentation summarizes them and doesn't copy the
+  table row by row.
 - Apply the documentation writing rules.

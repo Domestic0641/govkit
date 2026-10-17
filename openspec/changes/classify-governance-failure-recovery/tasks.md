@@ -7,11 +7,13 @@
   code and record the delivered code in `evidence.md`. If no failure
   reproduces, stop and return to planning. Verify: output recorded.
 
-## 2. Older loaded rules
+## 2. Diverged rules
 
-- [ ] 2.1 Do design D0 in `qualifiedKernel` and the delivery notice. Keep the
-  missing/ambiguous path fail-closed with cause `system-prompt-missing`.
-  Verify: all three Automated Evidence 1 cases pass.
+- [ ] 2.1 Do design D0: match, diverge or absent in `qualifiedKernel`;
+  `rulesDiverged` on the binding; the marker-only retained check; and the
+  warning on every delivery and reminder for that binding, including manual
+  recovery. Keep the absent path fail-closed with cause
+  `system-prompt-missing`. Verify: all Automated Evidence 1 cases pass.
 
 ## 3. Classify and render
 
@@ -25,21 +27,24 @@
   and the `stop` fallback, and add `recovery` to `confirmationFailureDetails`.
   Fix wording may be edited for clarity; class and meaning may not, except by
   the D2 restoration rule. Verify: every code in the
-  `markProjectionFailure` allowlist resolves to a class.
+  `markProjectionFailure` allowlist, and every code the design table names,
+  has an explicit row (not the fallback).
 - [ ] 3.3 Do design D3 and D4: render the real failure, re-deliver the
-  original preparation failure instead of a new follow-on, keep `lastFailure`
-  attribution, clear it at every `historyUncertain = false` site, and add the
+  original preparation failure instead of a new follow-on, and do D4: capture the
+  previous `lastFailure` before marking, clear it at the four listed sites,
+  and confirm the re-establish result reaches `:554` (if not, return to
+  planning); and add the
   optional bounded `cause` field on `osgk.cgf-failed`. Replace
   `osgk-context-projection-unavailable` assertions under the Automated
   Evidence 4 rule. Verify: Automated Evidence 3 passes.
-- [ ] 3.4 Do design D5 for the two Bash tool errors. Verify: existing prefix
+- [ ] 3.4 Do design D5 for the three Bash tool errors. Verify: existing prefix
   assertions pass.
 
 ## 4. Evidence tests
 
 - [ ] 4.1 Add the Automated Evidence 2 restoration fixtures and class cases.
-  Apply the D2 rule to any failing `re-establish` row and record the outcome
-  in `evidence.md`. Assert only code, cause, class and that a fix is present.
+  Apply the D2 rule to any failing `re-establish` row: update the table, the
+  spec scenario and the docs, and record the outcome in `evidence.md`. Assert only code, cause, class and that a fix is present.
   Verify: the focused tests pass.
 
 ## 5. Documentation and verification
