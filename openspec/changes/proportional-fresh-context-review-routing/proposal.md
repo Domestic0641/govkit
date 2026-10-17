@@ -38,8 +38,12 @@ launches the placement chart requires stop only when `launch-approval` says so.
      the implementer.
   5. **Planning problems found in Change Review.** A fresh review session
      writes the Change Update itself. A same-context review inside Execute
-     sends the problem to a fresh planning session. The implementer never
-     edits the plan its delivery is judged against.
+     records the problem and sends it, by reference, to a fresh planning
+     session, which alone decides and fixes it. The implementer never edits
+     the plan its delivery is judged against. If Execute meets the plan's
+     intent by a different method, it records the difference in `evidence.md`
+     and Change Review decides; the plan changes only when the meaningful
+     outcome changes (owner decision in Plan Review Round 2).
   6. **Owner-requested reviews follow coverage.** A general review of the
      whole plan or the whole implementation starts a fresh session. A question
      about one area is assessed in the current context by the chart.
@@ -56,11 +60,13 @@ launches the placement chart requires stop only when `launch-approval` says so.
 
 - **All 16 roadmap scenarios** become specification scenarios
   ([design § Scenario map](design.md#scenario-map)).
-- **Approvals.** A launch the chart requires is approved only by
-  `launch-approval`. Under `ask-on-escalation` (the Kit default) it launches
+- **Approvals.** A launch the owner asks for is approved by that request. A
+  launch the chart or a fix route requires, without an owner request, is
+  approved only by `launch-approval`. Under `ask-on-escalation` (the Kit default) it launches
   with no stop and only an escalation asks; under `always-ask` it asks once
   for a yes; under `always-external` the agent returns the packet. Authority
-  stops (protected meaning, acceptance, publication) do not change.
+  stops (protected meaning, acceptance, publication) do not change. A fix
+  launch also needs authority for the fix that is already approved.
 - **One fresh review session per review.** The fresh review session is an
   ordinary lifecycle session that runs both stages. **BREAKING:** the contained
   read-only reviewer path is removed: `session-handoff.mjs start --kind
@@ -114,29 +120,37 @@ None.
 - `change-review`: fresh Change Review by the chart; isolated-dispatch
   requirements removed.
 - `change-execution`: Execute runs Change Review Preflight placement and
-  launches the fresh review.
+  launches the fresh review; it never edits the plan and records other
+  methods in evidence.
 - `change-initiation`: Initiate runs Plan Review Preflight placement and
   launches the fresh review.
+- `change-update`: Update runs only in the review session that confirmed the
+  correction, never in Execute; post-execution corrections continue through
+  a new Execute context.
 - `openspec-runtime-integration`: `pi-reviewer` scenarios retired.
 
-`change-update` and `roadmap-development` are unchanged; see
+`roadmap-development` is unchanged; see
 [design § Specification impact](design.md#specification-impact).
 
 ## Impact
 
 - **Standards:** new `context-and-handoffs.md`; `harness-workspaces.md`,
   `review-and-response.md`, `isolated-agent-profiles.md`,
-  `operations-and-handoffs.md`, `planning-and-exploration.md`.
+  `operations-and-handoffs.md`, `planning-and-exploration.md`; the standards
+  index in `workflow-rules.md`.
 - **Skills:** `osgk-plan-review`, `osgk-change-review`, `osgk-change-execute`,
-  `osgk-change-initiate`, `osgk-change-update`; `osgk-roadmap-develop` link
-  check only.
+  `osgk-change-initiate`, `osgk-change-update`, `osgk-manage-documentation`;
+  `osgk-roadmap-develop` link check only.
 - **Code and tests:** `.openspec-kit/bin/session-handoff.mjs`,
   `.openspec-kit/lib/session-handoff/{index,profiles,paseo}.mjs`, removal of
   `review.mjs` (and `snapshot.mjs` if nothing else imports it),
   `.openspec-kit/config/model-roles.yaml`, `tests/session-handoff.test.mjs`.
 - **Docs:** `.openspec-kit/README.md`, `.openspec-kit/pi/package/README.md`,
   `.openspec-kit/docs/install-or-upgrade.md`,
-  `.openspec-kit/docs/governance-confirmation.md`, `docs/README.md`,
+  `.openspec-kit/docs/governance-confirmation.md`,
+  `.openspec-kit/docs/pi-integration-agent.md`,
+  `.openspec-kit/docs/openspec-integration.md`,
+  `.openspec-kit/docs/documentation-management.md`, `docs/README.md`,
   `docs/testing.md`.
 - **Projects:** a project overlay that maps `stage-1-*` keys keeps loading but
   the keys select nothing; the upgrade note says so. Per-host `pi-reviewer`
@@ -212,8 +226,10 @@ conditions are in [design § Evidence design](design.md#evidence-design).
 ### Automated Evidence 1: Structure and specifications validate
 
 `openspec validate proportional-fresh-context-review-routing --strict`, the
-action-catalog generator `--check`, link checks on every touched Markdown
-file, and `git diff --check` all pass.
+action-catalog generator `--check`, the archive-applicability rehearsal
+(`openspec-archive-rehearsal.mjs --target-ref main`, status `passed`), link
+checks on every touched Markdown file and every file linking a renamed or
+removed anchor, and `git diff --check` all pass.
 
 ### Automated Evidence 2: Helper tests cover the new launch rules
 
@@ -224,15 +240,17 @@ that promises no return to a source session.
 
 ### Automated Evidence 3: No old routing remains
 
-A repository text check over active (non-archived) Kit, skill, spec and doc
-files finds no `--kind plan|change`, `pi-reviewer` routing, `stage-1-*-review`
-key, "fresh planner session" continuation of a review, or contained Stage 1
-dispatch, except in recorded history and the upgrade note.
+A text check over the Kit, skill and doc files this change edits finds no
+`--kind plan|change`, `pi-reviewer` routing, `stage-1-*-review` key, "fresh
+planner session" continuation of a review, or contained Stage 1 dispatch,
+except in the upgrade note. Excluded by name: accepted specs under
+`openspec/specs/` (they change at archive, proved by the rehearsal in
+Automated Evidence 1), roadmaps, improvement packets, and archived history.
 
-### Manual Check 1: Agents route reviews by the chart (live checks L1–L11)
+### Manual Check 1: Agents route reviews by the chart (live checks L1–L12)
 
-Twelve runs in disposable clones with a stub `paseo` that records launches.
-They cover scenarios 1–14 and 16 directly or through follow-ups, and the
+Thirteen runs in disposable clones with a stub `paseo` that records launches.
+They cover scenarios 1–14, 16 and 17 directly or through follow-ups, and the
 approval behaviour under all three `launch-approval` values. Each scenario
 runs once, so the results show the cases work, not how reliably.
 

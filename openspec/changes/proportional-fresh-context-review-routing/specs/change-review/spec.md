@@ -1,5 +1,20 @@
 ## ADDED Requirements
 
+### Requirement: Change Review decides recorded method differences
+Change Review SHALL judge each method difference that Execute recorded in `evidence.md` against the plan's outcome. A difference that meets the outcome SHALL be accepted without a plan edit, and the evidence record stands. A difference that misses the outcome SHALL be an implementation fix. A difference showing that the outcome itself should change SHALL be a planning problem.
+
+#### Scenario: Different method meets the outcome
+- **WHEN** Execute recorded that it met a planned outcome by a different method and the evidence shows the outcome is met
+- **THEN** Change Review accepts the difference, records its judgment, and no plan edit is made
+
+#### Scenario: Different method misses the outcome
+- **WHEN** the recorded method does not meet the planned outcome
+- **THEN** Change Review routes it as an implementation fix
+
+#### Scenario: Different method shows the outcome should change
+- **WHEN** the recorded difference shows that the planned outcome is wrong or incomplete
+- **THEN** Change Review routes it as a planning problem
+
 ### Requirement: Change Review placement follows the policy chart
 Change Review placement SHALL follow the coverage and rigor chart owned by the context-and-handoffs policy standard. Change Execute SHALL run Preflight for the delivery it hands off. A first, effectively new or owner-requested whole delivery SHALL be reviewed in one fresh Change Review session at every rigor. A bounded correction SHALL be reviewed in the same Execute context at Verification or Focused rigor and in a fresh session at Deep or Adversarial rigor.
 
@@ -37,7 +52,54 @@ Owner Feedback, Direction and comments on a delivery SHALL enter Stage 2 in the 
 - **WHEN** the owner asks for an isolated, fresh or sub-agent review
 - **THEN** one fresh Change Review session is launched and no reviewer is dispatched
 
+#### Scenario: Owner directly requests first-delivery review
+- **WHEN** the owner directly invokes Change Review for an existing first delivery
+- **THEN** coverage is recorded as `new` and one fresh Change Review session is launched, unless applicable external prior work is supplied
+
+#### Scenario: Human input concerns an effectively new delivery
+- **WHEN** direct human input asks to review an existing effectively new delivery
+- **THEN** the current session records `effectively new` coverage, launches one fresh Change Review session, and stops if target facts cannot be established
+
+#### Scenario: Owner opens a fresh Change Review session
+- **WHEN** the owner opens a fresh session and invokes Change Review without applicable external prior work
+- **THEN** that session performs Stage 1 itself, dispatches no reviewer, and records coverage
+
 ## MODIFIED Requirements
+
+### Requirement: Planning-artifact corrections route through Update and Plan Review before Execute
+For a warranted correction:
+- planning-artifact correction SHALL route through Change Update in this review session and Plan Review placed by the chart, and then, only after a stable plan and applicable execution authority, to a new Execute context, whose Preflight places the re-review by the chart.
+
+#### Scenario: Correction requires a planning edit
+- **WHEN** an accepted response requires planning artifacts to change
+- **THEN** Change Review runs Change Update and Plan Review before launching a new Execute context
+
+### Requirement: Documentation defects follow existing correction routes
+Change Review SHALL remain read-only and SHALL route implementation-only
+defects through the existing Execute correction route, plan defects through Change Update -> Plan Review -> a new Execute context, whose Preflight places the re-review by the chart, and
+strategic defects through the existing roadmap route.
+
+#### Scenario: Plan-conformant procedure is difficult to follow
+- **WHEN** delivery exactly matches the approved plan but the resulting procedure materially violates an applicable Documentation requirement
+- **THEN** Change Review records the defect and Stage 2 routes it as a plan or implementation-only correction according to its cause
+
+#### Scenario: Planned action is missing from good documents
+- **WHEN** individual changed documents are sound but one approved Documentation Plan action was not delivered
+- **THEN** Change Review fails approved-plan conformity
+
+### Requirement: Delivery Stage 2 retains impact assessment and correction routing
+Stage 2 SHALL retain exact impact assessment, correction authority and
+routing: implementation defects use Execute; material plan defects use Update → Plan Review → a new Execute context, whose Preflight places the re-review by the chart; independent
+outcomes route separately.
+
+#### Scenario: Delivery defect
+- **WHEN** evidence shows an implementation fault against adequate protected meaning
+- **THEN** Stage 2 routes only authorized Execute remediation and rechecks its returned impact
+
+#### Scenario: Plan and delivery defect
+- **WHEN** completed delivery exposes material incorrect protected plan meaning
+- **THEN** the exact owner decision applies, and the route is Update and Plan Review, then a new Execute context, whose Preflight places the re-review by the chart
+
 
 ### Requirement: Change Review owns every completed-delivery mutation gate
 Change Review SHALL automatically receive first completed delivery and every
@@ -83,44 +145,6 @@ supplied input for Stage 2, record `total` coverage, and launch one fresh review
 #### Scenario: Owner explicitly requests isolated delivery review
 - **WHEN** the eligible human invocation requests isolated, fresh, or sub-agent review
 - **THEN** Change Review launches one fresh review session without gaining mutation authority
-
-### Requirement: Human Change Review entry is always bounded
-In this retained requirement title, `bounded` describes context ownership for
-human entry; it does not replace the separately recorded coverage result.
-Change Review SHALL treat eligible Feedback, Direction, comments, and direct
-owner invocation as human entry.
-
-#### Scenario: Owner invokes Change Review directly
-- **WHEN** the owner invokes Change Review for an existing completed delivery without applicable external Stage 1 work
-- **THEN** Preflight records `total` coverage and the review runs in one fresh review session
-
-#### Scenario: Owner supplies external Change Review Stage 1
-- **WHEN** human entry includes an applicable external packet for the exact completed-delivery checkpoint
-- **THEN** the presiding context checks applicability and local gaps and proceeds to Stage 2 without repeated unchanged review
-
-#### Scenario: Owner requests independence in the active session
-- **WHEN** the owner asks the directly invoked Change Review session to dispatch an independent reviewer
-- **THEN** the workflow dispatches no reviewer and launches one fresh review session under the launch rules
-
-#### Scenario: Owner opens a fresh Change Review session
-- **WHEN** the owner manually opens a fresh session and invokes Change Review without applicable external prior work
-- **THEN** that session performs Stage 1 itself, dispatches no reviewer, and records coverage separately
-
-#### Scenario: Owner directly requests first-delivery review
-- **WHEN** the owner directly invokes Change Review for an existing first delivery
-- **THEN** coverage is recorded as `new` and the review runs in one fresh review session or consumes applicable external prior work under the shared rule
-
-#### Scenario: Human input concerns an effectively new delivery
-- **WHEN** direct human input asks to review an existing effectively new delivery
-- **THEN** the active session records `effectively new` coverage, applies the human-entry composition rule, and stops if target facts cannot be established
-
-#### Scenario: Execute hands off first delivery automatically
-- **WHEN** Change Execute automatically hands off a complete first delivery
-- **THEN** Preflight in the producing session launches one fresh review session for the complete pass
-
-#### Scenario: Owner explicitly requests fresh delivery review
-- **WHEN** the owner asks the active Change Review session for fresh independent review without supplying external prior work
-- **THEN** it dispatches no reviewer and launches one fresh review session under the launch rules
 
 ### Requirement: Change Review keeps review and acceptance on the governed branch
 Presiding Change Review SHALL retain Stage 2, records, acceptance and routing in the same bound branch and unique registered worktree.
@@ -221,12 +245,12 @@ before routing Change Update or Change Execute.
 - **THEN** Change Review refuses a bounded pass and routes requalification or a fresh review session as the qualified Preflight result requires
 
 #### Scenario: First delivery enters review
-- **WHEN** Change Execute completes and checkpoints first delivery
-- **THEN** the fresh Change Review session performs read-only Stage 1 and then Stage 2 with record and checkpoint ownership
+- **WHEN** Change Execute hands off first delivery
+- **THEN** one fresh Change Review session reconstructs the result independently in read-only Stage 1, then owns Stage 2, the record and the checkpoint
 
 #### Scenario: Remediation enters bounded review
 - **WHEN** Change Execute returns complete mutation facts and Preflight classifies them as bounded at Verification or Focused rigor
-- **THEN** the Execute context inspects every changed surface plus dependent context and evidence without a launch
+- **THEN** Stage 1 runs in the Execute context over every changed surface plus dependent context and evidence, and nothing is launched
 
 ### Requirement: Bounded corrections may use bounded Stage 1 and volume alone is not effectively new
 A reliable bounded correction SHALL be placed by the chart. Effectively-new eligibility SHALL require unusable prior baseline coverage; surface volume or cleanup alone SHALL NOT qualify.
@@ -266,6 +290,10 @@ A fresh Change Review session SHALL review the exact recorded delivery checkpoin
 - **THEN** the reviewer reads the exact remote delivery checkpoint and bounded packet without creating a repository resource controlled by the presiding workflow
 
 ## REMOVED Requirements
+
+### Requirement: Human Change Review entry is always bounded
+**Reason**: Human delivery entry now launches a fresh session for whole-delivery and fresh-review requests, so "always bounded" is wrong.
+**Migration**: Use *Human delivery entry follows the owner-request rule*.
 
 ### Requirement: Automatic delivery coverage selects the Stage 1 mode
 **Reason**: Replaced by the chart.

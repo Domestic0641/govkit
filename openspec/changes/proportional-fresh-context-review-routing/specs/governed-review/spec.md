@@ -1,5 +1,57 @@
 ## ADDED Requirements
 
+### Requirement: Human entry is placed by the owner-request rule with complete scope
+A human targeted review question or direct review invocation that is not a general review request SHALL be placed by the chart in the current context, with Preflight establishing complete inspection scope, limitations and proportional rigor. A general review request SHALL follow the owner-request rule and start one fresh review session. Human entry SHALL NOT be represented as independent when it runs in the author's context.
+
+#### Scenario: Human entry targets one area
+- **WHEN** a human asks the current session to review one area of an existing result
+- **THEN** that context applies the chart and records the coverage and rigor
+
+#### Scenario: Human entry targets a first result
+- **WHEN** a human directly invokes review for an existing first result
+- **THEN** coverage remains `new`; a roadmap is reviewed in the presiding context and a plan or delivery in one fresh review session
+
+#### Scenario: Human entry targets an effectively new result
+- **WHEN** a human directly invokes review for an existing effectively new result
+- **THEN** coverage remains `effectively new` and the review runs in one fresh review session; unreliable provenance stops
+
+#### Scenario: Human invocation explicitly requests isolated review
+- **WHEN** a human asks the current session for an isolated or fresh review
+- **THEN** one fresh review session is launched under the owner-request rule and no reviewer is dispatched
+
+#### Scenario: Human asks for a general review
+- **WHEN** a human asks for a review of the whole plan or delivery
+- **THEN** one fresh review session is launched rather than reviewing in the author's context
+
+### Requirement: External Stage 1 is prior work and an explicit fresh-review request launches once without mutation authority
+Applicable owner-operated external Stage 1 work SHALL enter as prior work: the presiding context SHALL check applicability and local gaps without repeating its unchanged semantic review. It SHALL NOT authorize roadmap, plan, implementation, acceptance or completion mutation, and Stage 1 SHALL NOT own or disposition supplied human input.
+
+#### Scenario: Owner supplies applicable external Stage 1 work
+- **WHEN** a review entry includes applicable owner-operated external Stage 1 work for the exact target and checkpoint
+- **THEN** the presiding context checks applicability and local gaps and passes the prior work to Stage 2 without repeating unchanged review
+
+#### Scenario: Human explicitly requests isolated review
+- **WHEN** a human asks for isolated, fresh or sub-agent review without supplying external Stage 1 work
+- **THEN** one fresh review session is launched, no reviewer is dispatched, and no mutation authority is gained
+
+### Requirement: Every Stage 1 follows the Stage 1 contract
+Every Stage 1, in the producing context, a fresh review session, or a Roadmap or External packet, SHALL apply the complete shared Stage 1 contract from `review-and-response.md`, including the documentation questions for its target. A frozen packet SHALL begin with that contract.
+
+#### Scenario: Contract section is unavailable
+- **WHEN** the Stage 1 contract section cannot be read
+- **THEN** no Roadmap or External packet is frozen and Stage 1 reports the gap
+
+### Requirement: Conflicting Direction routes correction and same-context review asks nothing
+Current Direction that conflicts with the controlling plan SHALL route plan correction rather than silently override it. Same-context Stage 1 SHALL ask no reviewer-configuration question.
+
+#### Scenario: Current Direction supplies or conflicts with a choice
+- **WHEN** current Direction conflicts with the controlling plan
+- **THEN** plan correction is routed before any launch
+
+#### Scenario: Context-integrated review asks no configuration question
+- **WHEN** Preflight places review in the same context
+- **THEN** no reviewer question, producer lookup or launch occurs
+
 ### Requirement: Review placement follows the coverage and rigor chart
 Plan Review and Change Review placement SHALL follow one chart, owned by the context-and-handoffs policy standard, from recorded coverage and rigor. `new`, `effectively new` and owner-requested `total` coverage SHALL run in a fresh review session. `bounded` coverage SHALL run in the same context at Verification or Focused rigor and fresh at Deep or Adversarial. `unbounded` coverage SHALL stop. A correction SHALL NOT be assumed bounded or low-rigor.
 
@@ -72,7 +124,7 @@ An implementation fix is any delivered output that does not match the plan, incl
 - **THEN** the same Execute context fixes it
 
 ### Requirement: Planning problems found in Change Review never go to the implementer
-A planning problem found by a fresh Change Review SHALL be fixed by that session through Change Update and re-reviewed by the chart. One found by a same-context Change Review in Execute SHALL go to one fresh planning session. The implementer SHALL NOT edit the plan its delivery is judged against. A new Execute context SHALL implement the corrected plan.
+A fresh Change Review SHALL fix a planning problem it finds through Change Update and re-review it by the chart. A planning problem found in Execute SHALL be recorded without disposition and passed by reference to one fresh planning session, whose Plan Review alone dispositions it and runs Change Update. The implementer SHALL NOT edit the plan; a different method that meets the outcome is recorded in evidence. A new Execute context SHALL implement the corrected plan.
 
 #### Scenario: Planning problem in a fresh Change Review
 - **WHEN** a fresh Change Review finds a planning problem
@@ -80,7 +132,11 @@ A planning problem found by a fresh Change Review SHALL be fixed by that session
 
 #### Scenario: Planning problem in a same-context Change Review
 - **WHEN** a same-context Change Review in Execute finds a planning problem
-- **THEN** Execute leaves the plan unchanged and one fresh planning session dispositions and fixes it, after which a new Execute context implements the corrected plan
+- **THEN** Execute records it without disposition and leaves the plan unchanged; one fresh planning session dispositions and fixes it, then launches a new Execute context with route `planning-fix-execute`
+
+#### Scenario: Planning session receives a finding reference
+- **WHEN** a fresh Plan Review session starts from an Execute launch with route `same-context-planning-problem`
+- **THEN** it admits the entry as automatic, records coverage bounded to the referenced finding, dispositions it in Stage 2, and reviews in that session unless the chart gives stop
 
 ### Requirement: Owner review requests follow coverage and owner feedback stays in the current session
 An owner request for a general review of the whole plan or whole delivery SHALL be recorded with `total` coverage and SHALL start one fresh review session. A targeted owner question about one area SHALL be bounded and placed by the chart in the current context. Owner feedback that is not a review request SHALL enter Stage 2 in the current session; during execution a planning consequence SHALL follow the same-context planning-problem route.
@@ -99,7 +155,7 @@ An owner request for a general review of the whole plan or whole delivery SHALL 
 
 #### Scenario: Feedback during execution raises a planning issue
 - **WHEN** owner feedback during Execute has a planning consequence
-- **THEN** Change Review Stage 2 runs in the Execute context and the planning issue goes to a fresh planning session
+- **THEN** Execute records the feedback without dispositioning the planning issue, which goes by reference to a fresh planning session whose Plan Review Stage 2 dispositions it
 
 ### Requirement: Preflight records coverage, rigor and placement before Stage 1
 Before Stage 1, the producing or presiding session SHALL run Preflight and record the exact target and checkpoint, entry provenance (`automatic` or `human`), the review baseline and claims covered by prior review, changed and preserved coverage, rigor, the chart's placement, any Roadmap or External frozen packet, limitations and unresolved uncertainty. Unreliable provenance or coverage SHALL stop before Stage 1.
@@ -131,41 +187,11 @@ The canonical `stage-1-reviewer` semantic profile SHALL define purpose, minimum 
 - **WHEN** Plan Review placement is fresh
 - **THEN** it uses one fresh review session and no contained reviewer profile
 
+#### Scenario: External Advisory packet for Plan or Change Review
+- **WHEN** the owner chooses External Advisory Stage 1 for a Plan, Change or Roadmap review
+- **THEN** the presiding agent composes the frozen packet under `review-and-response.md`; the helper builds none
+
 ## MODIFIED Requirements
-
-### Requirement: Human entry always uses presided Stage 1 with complete scope
-A human targeted review question or direct review invocation that is not a general review request SHALL be placed by the chart in the current context, with Preflight establishing complete inspection scope, limitations and proportional rigor. A general review request SHALL follow the owner-request rule and start one fresh review session. Human entry SHALL NOT be represented as independent when it runs in the author's context.
-
-#### Scenario: Human entry targets one area
-- **WHEN** a human asks the current session to review one area of an existing result
-- **THEN** that context applies the chart and records the coverage and rigor
-
-#### Scenario: Human entry targets a first result
-- **WHEN** a human directly invokes review for an existing first result
-- **THEN** coverage remains `new` and the review runs in one fresh review session
-
-#### Scenario: Human entry targets an effectively new result
-- **WHEN** a human directly invokes review for an existing effectively new result
-- **THEN** coverage remains `effectively new` and the review runs in one fresh review session; unreliable provenance stops
-
-#### Scenario: Human invocation explicitly requests isolated review
-- **WHEN** a human asks the current session for an isolated or fresh review
-- **THEN** one fresh review session is launched under the owner-request rule and no reviewer is dispatched
-
-#### Scenario: Human asks for a general review
-- **WHEN** a human asks for a review of the whole plan or delivery
-- **THEN** one fresh review session is launched rather than reviewing in the author's context
-
-### Requirement: External Stage 1 is prior work and explicit isolation runs once without mutation authority
-Applicable owner-operated external Stage 1 work SHALL enter as prior work: the presiding context SHALL check applicability and local gaps without repeating its unchanged semantic review. It SHALL NOT authorize roadmap, plan, implementation, acceptance or completion mutation, and Stage 1 SHALL NOT own or disposition supplied human input.
-
-#### Scenario: Owner supplies applicable external Stage 1 work
-- **WHEN** a review entry includes applicable owner-operated external Stage 1 work for the exact target and checkpoint
-- **THEN** the presiding context checks applicability and local gaps and passes the prior work to Stage 2 without repeating unchanged review
-
-#### Scenario: Human explicitly requests isolated review
-- **WHEN** a human asks for isolated, fresh or sub-agent review without supplying external Stage 1 work
-- **THEN** one fresh review session is launched, no reviewer is dispatched, and no mutation authority is gained
 
 ### Requirement: Isolated review packets contain only current claim-relevant material
 A frozen Stage 1 packet for Roadmap manual or External Advisory review SHALL contain the complete Stage 1 contract, the review identity (review kind, target, branch, checkpoint and any review baseline) and owner feedback to assess, verbatim. It SHALL NOT carry presiding-agent summaries, claim maps, risk lists, evidence indexes, conversations or validation output.
@@ -184,17 +210,6 @@ Plan Review SHALL obtain agent findings through its proportional review process.
 #### Scenario: Verify Change reports an implementation defect
 - **WHEN** Change Review Stage 1 receives an upstream verification finding
 - **THEN** it preserves that agent source and Stage 2 dispositions it with any human or review-workflow input
-
-### Requirement: Conflicting Direction routes correction and presided review asks nothing
-Current Direction that conflicts with the controlling plan SHALL route plan correction rather than silently override it. Same-context Stage 1 SHALL ask no reviewer-configuration question.
-
-#### Scenario: Current Direction supplies or conflicts with a choice
-- **WHEN** current Direction conflicts with the controlling plan
-- **THEN** plan correction is routed before any launch
-
-#### Scenario: Context-integrated review asks no configuration question
-- **WHEN** Preflight places review in the same context
-- **THEN** no reviewer question, producer lookup or launch occurs
 
 ### Requirement: Reviewer records distinguish selection from actual configuration
 Records of a fresh review launch SHALL distinguish the selection source, selected and requested model and reasoning, and independently observed actual values when known. Unknown actual values SHALL remain unknown. An unsupported or unhonorable pair SHALL stop without substitution and return the manual handoff.
@@ -233,15 +248,8 @@ Paseo hosting and visualization SHALL remain outside the authority chain. A fres
 - **WHEN** lifecycle metadata cannot populate Paseo's session visualization
 - **THEN** that limitation alone does not weaken placement or block an otherwise verified launch
 
-### Requirement: Every isolated reviewer follows the Stage 1 contract
-Every Stage 1, in the producing context, a fresh review session, or a Roadmap or External packet, SHALL apply the complete shared Stage 1 contract from `review-and-response.md`, including the documentation questions for its target. A frozen packet SHALL begin with that contract.
-
-#### Scenario: Contract section is unavailable
-- **WHEN** the Stage 1 contract section cannot be read
-- **THEN** no Roadmap or External packet is frozen and Stage 1 reports the gap
-
 ### Requirement: Review and launch start from one derived command
-A lifecycle launch, including a fresh review launch, SHALL start with one helper command from the change's worktree. The helper SHALL derive repository, branch, change and checkpoint (HEAD); the caller supplies only the entry, coverage and rigor for a review entry, any route, an owner-named pair, an approved escalation, the approval and owner feedback.
+A lifecycle launch, including a fresh review launch, SHALL start with one helper command from the change's worktree. The helper SHALL derive repository, branch, change and checkpoint (HEAD); the caller supplies only the entry, coverage and rigor for a review entry, any route and finding reference, an owner-named pair, an approved escalation, the approval and owner feedback.
 
 #### Scenario: Presiding agent dispatches a review
 - **WHEN** Execute launches a fresh Change Review
@@ -293,7 +301,7 @@ The presiding governed agent, in the producing context or the fresh review sessi
 - **THEN** a roadmap is reviewed context-integrated, a whole plan or delivery is reviewed in one fresh review session, and findings and recommendations are recorded even though no automatic mutation handoff occurred
 
 ### Requirement: Automatic review entry requires an exact frozen mutation handoff
-Automatic entry SHALL require the exact frozen handoff from a completed Roadmap Develop Authoring, Change Initiate, Change Update, or Change Execute mutation. Human entry SHALL include eligible Feedback, Direction, comments, or direct review invocation.
+Automatic entry SHALL require the exact frozen handoff from a completed Roadmap Develop Authoring, Change Initiate, Change Update, or Change Execute mutation, or an Execute planning-problem route launch carrying a committed finding reference. Human entry SHALL include eligible Feedback, Direction, comments, or direct review invocation.
 
 #### Scenario: Simple first planning result reaches review automatically
 - **WHEN** a first Roadmap or Plan result is automatically handed off and the accepted rigor rule classifies it as verification-dominant
@@ -351,6 +359,22 @@ Ordinary main-agent confirmation/action/session behavior SHALL remain qualified 
 - **THEN** it uses the same intended bundled source without a provider wrapper and resume creates no persistent review path
 
 ## REMOVED Requirements
+
+### Requirement: Human entry always uses presided Stage 1 with complete scope
+**Reason**: Retitled; the old title no longer matches the rule.
+**Migration**: Use *Human entry is placed by the owner-request rule with complete scope*.
+
+### Requirement: External Stage 1 is prior work and explicit isolation runs once without mutation authority
+**Reason**: Retitled; the old title no longer matches the rule.
+**Migration**: Use *External Stage 1 is prior work and an explicit fresh-review request launches once without mutation authority*.
+
+### Requirement: Every isolated reviewer follows the Stage 1 contract
+**Reason**: Retitled; the old title no longer matches the rule.
+**Migration**: Use *Every Stage 1 follows the Stage 1 contract*.
+
+### Requirement: Conflicting Direction routes correction and presided review asks nothing
+**Reason**: Retitled; the old title no longer matches the rule.
+**Migration**: Use *Conflicting Direction routes correction and same-context review asks nothing*.
 
 ### Requirement: Later automatic planning review stays presided unless effectively new above Verification
 **Reason**: Plan Review placement now follows the chart. Roadmap's later-review rule is kept by `roadmap-development` *Bounded later roadmap mutations and human entry stay context-integrated*.

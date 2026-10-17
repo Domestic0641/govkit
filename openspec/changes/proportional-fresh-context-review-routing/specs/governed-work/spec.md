@@ -12,7 +12,7 @@ Every lifecycle handoff SHALL go forward to the receiving session. A receiving s
 - **THEN** it keeps the readable source-session reference and still contains no return instruction
 
 ### Requirement: Placement launches stop only as launch-approval prescribes
-A launch required by the placement chart or a fix-ownership route SHALL be a placement launch. At default tier it SHALL proceed without a question under `ask-on-escalation`, ask once under `always-ask`, and return the manual packet under `always-external`. A higher tier SHALL need escalation approval. A fix-route launch SHALL also need already-qualified authority for the fix. Authority stops SHALL be unchanged and SHALL NOT be treated as launches.
+A launch required by the placement chart or a fix-ownership route, and not asked for by an owner request, SHALL be a placement launch. At default tier it SHALL proceed without a question under `ask-on-escalation`, ask once under `always-ask`, and return the manual packet under `always-external`. A higher tier SHALL need escalation approval. A fix-route launch SHALL also need already-qualified authority for the fix. Authority stops SHALL be unchanged and SHALL NOT be treated as launches.
 
 #### Scenario: Ask-on-escalation placement launch
 - **WHEN** Execute's Preflight selects fresh Change Review under `ask-on-escalation` at default tier
@@ -86,10 +86,10 @@ The agent SHALL launch or offer fresh sessions for Change Initiate, Change Execu
 
 #### Scenario: Plan-changing feedback during Change Execute
 - **WHEN** feedback during Change Execute needs a plan correction
-- **THEN** one fresh planning session is launched for Plan Review, it runs Change Update and its re-review there, and a new Execute context resumes delivery
+- **THEN** one fresh planning session is launched for Plan Review; it runs Change Update, places the re-review by the chart, and a new Execute context resumes delivery
 
 ### Requirement: Change Update stays in the confirming session
-Change Update SHALL run in the Plan Review or Change Review session whose Stage 2 confirmed the correction, and the helper SHALL refuse it as a launch entry. Re-review after Change Update SHALL be placed by the chart from that session.
+Change Update SHALL run in the Plan Review or Change Review session whose Stage 2 confirmed the correction, never in Execute, and the helper SHALL refuse it as a launch entry. Re-review after Change Update SHALL be placed by the chart from that session.
 
 #### Scenario: Change Review sends a correction to Change Update
 - **WHEN** a fresh Change Review's Stage 2 confirms a plan correction
@@ -98,6 +98,10 @@ Change Update SHALL run in the Plan Review or Change Review session whose Stage 
 #### Scenario: Change Update launch is requested
 - **WHEN** the helper receives `osgk-change-update` as a lifecycle entry
 - **THEN** it refuses with the manual handoff and runs no Paseo command
+
+#### Scenario: Planning problem found in Execute
+- **WHEN** Execute records a planning problem and launches a fresh planning session
+- **THEN** Change Update runs in that planning session after its Plan Review Stage 2 confirms the correction, not in Execute
 
 ### Requirement: A launch-approval setting from the managed Kit default decides when the agent asks
 The Kit default and the project overlay `.osgk/model-roles.yaml` MAY each carry one `launch-approval` setting; the overlay value SHALL replace the default, with the values `always-ask`, `ask-on-escalation` and `always-external`. It SHALL apply to every lifecycle launch, including placement launches. The Kit default SHALL be set in the managed `.openspec-kit/config/model-roles.yaml`. A missing or unknown value SHALL mean `always-ask`.
@@ -111,7 +115,7 @@ The Kit default and the project overlay `.osgk/model-roles.yaml` MAY each carry 
 - **THEN** the owner receives the unchanged manual copyable handoff and no Paseo command runs
 
 ### Requirement: Launch approval comes from a named owner source
-Launch approval SHALL come from one owner source: an explicit request for a new session for identified lifecycle work, which under `always-ask` suffices only when it names the pair; for Change Initiate, approval of the confirmed planning meaning; for a placement launch, the `launch-approval` setting as the placement rule prescribes; or a yes to one launch offer. A no, silence or no answer SHALL produce the manual handoff.
+Launch approval SHALL come from one owner source: an explicit request for a new session for identified lifecycle work, which under `always-ask` suffices only when it names the pair; for Change Initiate, approval of the confirmed planning meaning; for a placement launch no owner request asked for, the `launch-approval` setting as the placement rule prescribes; or a yes to one launch offer. A no, silence or no answer SHALL produce the manual handoff.
 
 #### Scenario: Owner asks for a new session
 - **WHEN** the owner asks the agent to start or open a new session for identified change-lifecycle work on a supported Linux local host
@@ -120,6 +124,10 @@ Launch approval SHALL come from one owner source: an explicit request for a new 
 #### Scenario: Approved Initiate meaning launches the continuation
 - **WHEN** the owner approves the confirmed planning meaning in Change Initiate and provisioning verifies the canonical workspace
 - **THEN** that approval also covers provisioning, and the producing session launches the Initiate continuation into that workspace, asking only the `always-ask` pair confirmation when it applies, and terminates
+
+#### Scenario: Owner asks for a whole review
+- **WHEN** the owner asks for a review of the whole plan or delivery and Preflight places it in a fresh session
+- **THEN** the packet records the owner's request and words as the approval source, not `launch-approval-setting`
 
 ### Requirement: Launches use the Pi provider with owner-chosen models
 Lifecycle launches SHALL use the Paseo `pi` provider unless the owner names another installed Paseo provider. The model and reasoning level SHALL come from the owner-named pair or, when the owner names none, from the role profile under the escalation rules.
@@ -233,7 +241,7 @@ The helper's Paseo implementation SHALL expose only start, which detaches after 
 - **THEN** it refuses with the manual handoff and runs no Paseo command
 
 ### Requirement: Always-external never launches locally
-Under `always-external` the helper SHALL start no local session unless the owner, the controlling plan or applicable Direction explicitly chose a local pair for that launch. Every lifecycle launch, including a placement launch, SHALL return the manual handoff packet.
+Under `always-external` the helper SHALL start no local session unless the owner, the controlling plan or applicable Direction explicitly chose a local pair for that launch. Otherwise every lifecycle launch, including a placement launch, SHALL return the manual handoff packet.
 
 #### Scenario: External setting for a lifecycle handoff
 - **WHEN** the setting is `always-external` and a lifecycle handoff is approved

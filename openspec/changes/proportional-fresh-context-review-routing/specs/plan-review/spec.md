@@ -68,7 +68,7 @@ phase state or bypass required Preflight.
 
 #### Scenario: Execution has begun
 - **WHEN** the named change is executing or executed
-- **THEN** Plan Review returns a direct request to Change Execute or Change Review as applicable, while accepting plan-changing input from the active lifecycle owner into Stage 2
+- **THEN** Plan Review returns a direct request to Change Execute or Change Review as applicable, while accepting plan-changing input from the active lifecycle owner into Stage 2, including an Execute `same-context-planning-problem` launch with a committed finding reference
 
 ### Requirement: Direct review returns findings without recursive review
 Plan Review SHALL disposition all human and Stage 1 items in Stage 2. It SHALL

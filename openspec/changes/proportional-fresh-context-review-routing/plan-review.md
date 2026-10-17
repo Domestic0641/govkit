@@ -127,4 +127,19 @@ How Stage 2 reads it:
 
 Inventory: 5 change-execution, 7 change-update, 3 change-review and 4 change-initiation requirements rely on embedded Update or on plan edits during Execute. The plan-writing part of the principle would also change the planning standard and Initiation's readiness gate.
 
-Pending: the owner's choice of scope for the plan-writing part.
+Scope of the plan-writing part: the owner said the planning standard should already reflect it. The standard already ties delivery to the confirmed outcome and leaves incidental test, fixture and debugging choices to the executor (`planning-and-exploration.md`, *Preserve the confirmed outcome through delivery* and the task-writing guidance). It does not state the general method rule. This change therefore leaves the standard and this plan's writing style unchanged, and records the remaining gap in [design D9](design.md#d9-execute-never-edits-the-plan).
+
+### Change Update — Round 2 corrections
+
+All eight findings corrected in one batch:
+
+- **R2-1:** change-execution (5 more MODIFIED) — Execute never edits the plan or runs Change Update; a different method that meets the intent goes in `evidence.md`; a change in meaningful outcome goes to a fresh planning session. change-update (5 more MODIFIED, 1 ADDED, 1 REMOVED) — Update runs only in the confirming review session; *Post-execution plan corrections return through Execute to the originating Change Review* replaced by *…continue through a new Execute context*. change-review (3 MODIFIED, 1 ADDED) — no return to the originating review; new *Change Review decides recorded method differences*. New design D9, scenario row 17, live check L12. change-initiation needed no change (no Execute plan edit in it).
+- **R2-2:** governed-review *Planning problems found in Change Review never go to the implementer* and its scenarios, a new planning-session admission scenario, automatic entry by finding reference, `--finding-ref` in the derived command, plan-review admission scenario, governed-work Update scenario; D3 row and text; `planning-fix-execute` for both cases; L8; tasks 1.2, 4.2–4.4.
+- **R2-3:** four governed-review retitles via REMOVED plus ADDED; change-review *Human Change Review entry is always bounded* removed with its scenarios moved to *Human delivery entry follows the owner-request rule*; repeated scenario *Human entry targets a first result* made identical; always-external sentence qualified.
+- **R2-4:** proposal *What Changes*, *Capabilities* and *Impact* reconciled.
+- **R2-5:** AE3 limited to edited surfaces with named exclusions; archive rehearsal added to AE1 and task 6.1.
+- **R2-6:** re-review "placed by the chart"; L6 fixture is bounded Focused.
+- **R2-7:** D2 corrected; External Advisory packet scenario; task 3.2.
+- **R2-8:** owner requests are the owner source; placement launches only without an owner request; D4, D5, governed-work scenario, tasks 1.2 and 1.3.
+
+The spec-impact table was regenerated from the deltas.
