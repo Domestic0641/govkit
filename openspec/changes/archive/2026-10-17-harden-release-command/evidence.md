@@ -368,3 +368,286 @@ unclaimed.
   `windows_cleanup` reported `clean` for session `s-80fbb51b241f`. CR-1
   cleanup on Windows is **supported within tested conditions**. The symlinked
   `TMPDIR` case is skipped by design on `win32`, so it was not run there.
+
+## Change Complete — 2026-10-17
+
+Owner requested completion after explicit Human Acceptance recorded in
+`findings.md`. The stable bounded review resolved CR-1 and CR-2 and restored
+native Windows proof; those dispositions establish the confirmed outcome
+within the recorded tested conditions. Completion reuses that judgment, not
+a new substantive review. The earlier completion stop wrongly treated the
+absence of a particular sentence as missing judgment; it was retracted.
+
+Accepted checkpoint A: `2d161b5082c3d206ad8a5c6cc0099467977aaaf1`.
+Qualified published target T: `abc04f0d7a502f91899b2efee0b0c30605e475a8`.
+Runtime preflight: OpenSpec 1.14.1, healthy root and exact canonical worktree.
+Actual-session check passed; retained workspace `wks_6d9f5cfce1d46f67`.
+Status/Apply: complete planning and all 7 tasks complete. Strict validation
+passed. GitHub policy: direct-eligible, merge commits compatible. Balanced
+repository policy authorizes one integrated-default publication.
+
+This is standalone: origin-item Status preparation is a no-op. Current
+published strategy retains separate CLI actions, direct integration and model
+handoff objectives; release source selection and delayed verification do not
+change their priority, sequence, dependencies, boundaries or objectives. No
+strategic follow-up or roadmap write is warranted. Prospective merging preserves
+T's roadmap tree. No historical roadmap effects occur in this change's lineage.
+
+Used packet drift check: T's active harden-release-command packet is byte-equal
+to its confirmed-plan source at `7b83bbb5`. The complete inherited history
+contains only its confirmed whole adoption, archive and disposition among
+improvement effects. No unrelated packet removal or rewrite enters the merge.
+No unfinished completion recovery tip exists. Historical Windows upload residue
+remains disclosed in E7 and is not cleanup permission.
+
+Link inventory: five evidence links stay relative within the archived folder.
+The proposal's improvement link gains one parent segment to resolve from the
+archive. The adopting packet's disposition points to the archived proposal.
+No other incoming active-change link or executable dependency was found.
+No external or fragment-only affected destination was found. These are the
+only link rewrites; link text and historical claims remain unchanged.
+
+Accepted-spec comparison: one existing requirement changes only its delayed
+attestation exception, preserving its scenario; three requirements and their
+eight scenarios are added. No retirement, rename, migration, note removal or
+skip_specs applies. Rehearsal validates the complete prospective merge and
+strict specs. Raw whitespace is not clean: captured Windows output is retained
+byte-identically under the bounded preserved-evidence policy. No normalization
+or waiver is required. Full rehearsal diagnostics and byte proofs follow.
+
+```json
+{
+  "status": "passed",
+  "paths": [],
+  "detail": null,
+  "whitespace": {
+    "source": "2d161b5082c3d206ad8a5c6cc0099467977aaaf1",
+    "target": "abc04f0d7a502f91899b2efee0b0c30605e475a8",
+    "tree": "374b35c62e612b6b72ed5198121c6b7d16065c5a",
+    "checks": [
+      {
+        "name": "synchronized-specs",
+        "status": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "name": "prospective-integration",
+        "status": 2,
+        "stdout": "openspec/changes/archive/2026-10-17-harden-release-command/evidence/windows-checkout-failure.log:7: trailing whitespace.\n+ \nopenspec/changes/archive/2026-10-17-harden-release-command/evidence/windows-checkout-failure.log:263: new blank line at EOF.\nopenspec/changes/archive/2026-10-17-harden-release-command/evidence/windows-complete-tests.log:7: trailing whitespace.\n+ \nopenspec/changes/archive/2026-10-17-harden-release-command/evidence/windows-cr1-complete-tests.log:7: trailing whitespace.\n+ \nopenspec/changes/archive/2026-10-17-harden-release-command/evidence/windows-cr1-untagged-tests.log:7: trailing whitespace.\n+ \nopenspec/changes/archive/2026-10-17-harden-release-command/evidence/windows-cr1-untagged-tests.log:117: trailing whitespace.\n+  \nopenspec/changes/archive/2026-10-17-harden-release-command/evidence/windows-cr1-untagged-tests.log:160: trailing whitespace.\n+  \nopenspec/changes/archive/2026-10-17-harden-release-command/evidence/windows-cr1-untagged-tests.log:185: trailing whitespace.\n+  \nopenspec/changes/archive/2026-10-17-harden-release-command/evidence/windows-partial-tests.log:7: trailing whitespace.\n+ \n",
+        "stderr": ""
+      }
+    ],
+    "findings": [
+      {
+        "check": "prospective-integration",
+        "path": "openspec/changes/archive/2026-10-17-harden-release-command/evidence/windows-checkout-failure.log",
+        "line": 7,
+        "message": "trailing whitespace.",
+        "disposition": "preserved-evidence",
+        "proof": {
+          "sourceCheckpoint": "2d161b5082c3d206ad8a5c6cc0099467977aaaf1",
+          "source": "openspec/changes/harden-release-command/evidence/windows-checkout-failure.log",
+          "destination": "openspec/changes/archive/2026-10-17-harden-release-command/evidence/windows-checkout-failure.log",
+          "sourceBlob": "dd11a73417477e3d2d38a3d76bd93eda09ea82f4",
+          "destinationBlob": "dd11a73417477e3d2d38a3d76bd93eda09ea82f4"
+        }
+      },
+      {
+        "check": "prospective-integration",
+        "path": "openspec/changes/archive/2026-10-17-harden-release-command/evidence/windows-checkout-failure.log",
+        "line": 263,
+        "message": "new blank line at EOF.",
+        "disposition": "preserved-evidence",
+        "proof": {
+          "sourceCheckpoint": "2d161b5082c3d206ad8a5c6cc0099467977aaaf1",
+          "source": "openspec/changes/harden-release-command/evidence/windows-checkout-failure.log",
+          "destination": "openspec/changes/archive/2026-10-17-harden-release-command/evidence/windows-checkout-failure.log",
+          "sourceBlob": "dd11a73417477e3d2d38a3d76bd93eda09ea82f4",
+          "destinationBlob": "dd11a73417477e3d2d38a3d76bd93eda09ea82f4"
+        }
+      },
+      {
+        "check": "prospective-integration",
+        "path": "openspec/changes/archive/2026-10-17-harden-release-command/evidence/windows-complete-tests.log",
+        "line": 7,
+        "message": "trailing whitespace.",
+        "disposition": "preserved-evidence",
+        "proof": {
+          "sourceCheckpoint": "2d161b5082c3d206ad8a5c6cc0099467977aaaf1",
+          "source": "openspec/changes/harden-release-command/evidence/windows-complete-tests.log",
+          "destination": "openspec/changes/archive/2026-10-17-harden-release-command/evidence/windows-complete-tests.log",
+          "sourceBlob": "11035f1966fff2511aabe4d1c3c59cce7d7c937c",
+          "destinationBlob": "11035f1966fff2511aabe4d1c3c59cce7d7c937c"
+        }
+      },
+      {
+        "check": "prospective-integration",
+        "path": "openspec/changes/archive/2026-10-17-harden-release-command/evidence/windows-cr1-complete-tests.log",
+        "line": 7,
+        "message": "trailing whitespace.",
+        "disposition": "preserved-evidence",
+        "proof": {
+          "sourceCheckpoint": "2d161b5082c3d206ad8a5c6cc0099467977aaaf1",
+          "source": "openspec/changes/harden-release-command/evidence/windows-cr1-complete-tests.log",
+          "destination": "openspec/changes/archive/2026-10-17-harden-release-command/evidence/windows-cr1-complete-tests.log",
+          "sourceBlob": "67282713f40b80438424f5ef3a35823fad9843dd",
+          "destinationBlob": "67282713f40b80438424f5ef3a35823fad9843dd"
+        }
+      },
+      {
+        "check": "prospective-integration",
+        "path": "openspec/changes/archive/2026-10-17-harden-release-command/evidence/windows-cr1-untagged-tests.log",
+        "line": 7,
+        "message": "trailing whitespace.",
+        "disposition": "preserved-evidence",
+        "proof": {
+          "sourceCheckpoint": "2d161b5082c3d206ad8a5c6cc0099467977aaaf1",
+          "source": "openspec/changes/harden-release-command/evidence/windows-cr1-untagged-tests.log",
+          "destination": "openspec/changes/archive/2026-10-17-harden-release-command/evidence/windows-cr1-untagged-tests.log",
+          "sourceBlob": "eea144cf9e61ed8395cc157fde4fd6a734909f0a",
+          "destinationBlob": "eea144cf9e61ed8395cc157fde4fd6a734909f0a"
+        }
+      },
+      {
+        "check": "prospective-integration",
+        "path": "openspec/changes/archive/2026-10-17-harden-release-command/evidence/windows-cr1-untagged-tests.log",
+        "line": 117,
+        "message": "trailing whitespace.",
+        "disposition": "preserved-evidence",
+        "proof": {
+          "sourceCheckpoint": "2d161b5082c3d206ad8a5c6cc0099467977aaaf1",
+          "source": "openspec/changes/harden-release-command/evidence/windows-cr1-untagged-tests.log",
+          "destination": "openspec/changes/archive/2026-10-17-harden-release-command/evidence/windows-cr1-untagged-tests.log",
+          "sourceBlob": "eea144cf9e61ed8395cc157fde4fd6a734909f0a",
+          "destinationBlob": "eea144cf9e61ed8395cc157fde4fd6a734909f0a"
+        }
+      },
+      {
+        "check": "prospective-integration",
+        "path": "openspec/changes/archive/2026-10-17-harden-release-command/evidence/windows-cr1-untagged-tests.log",
+        "line": 160,
+        "message": "trailing whitespace.",
+        "disposition": "preserved-evidence",
+        "proof": {
+          "sourceCheckpoint": "2d161b5082c3d206ad8a5c6cc0099467977aaaf1",
+          "source": "openspec/changes/harden-release-command/evidence/windows-cr1-untagged-tests.log",
+          "destination": "openspec/changes/archive/2026-10-17-harden-release-command/evidence/windows-cr1-untagged-tests.log",
+          "sourceBlob": "eea144cf9e61ed8395cc157fde4fd6a734909f0a",
+          "destinationBlob": "eea144cf9e61ed8395cc157fde4fd6a734909f0a"
+        }
+      },
+      {
+        "check": "prospective-integration",
+        "path": "openspec/changes/archive/2026-10-17-harden-release-command/evidence/windows-cr1-untagged-tests.log",
+        "line": 185,
+        "message": "trailing whitespace.",
+        "disposition": "preserved-evidence",
+        "proof": {
+          "sourceCheckpoint": "2d161b5082c3d206ad8a5c6cc0099467977aaaf1",
+          "source": "openspec/changes/harden-release-command/evidence/windows-cr1-untagged-tests.log",
+          "destination": "openspec/changes/archive/2026-10-17-harden-release-command/evidence/windows-cr1-untagged-tests.log",
+          "sourceBlob": "eea144cf9e61ed8395cc157fde4fd6a734909f0a",
+          "destinationBlob": "eea144cf9e61ed8395cc157fde4fd6a734909f0a"
+        }
+      },
+      {
+        "check": "prospective-integration",
+        "path": "openspec/changes/archive/2026-10-17-harden-release-command/evidence/windows-partial-tests.log",
+        "line": 7,
+        "message": "trailing whitespace.",
+        "disposition": "preserved-evidence",
+        "proof": {
+          "sourceCheckpoint": "2d161b5082c3d206ad8a5c6cc0099467977aaaf1",
+          "source": "openspec/changes/harden-release-command/evidence/windows-partial-tests.log",
+          "destination": "openspec/changes/archive/2026-10-17-harden-release-command/evidence/windows-partial-tests.log",
+          "sourceBlob": "e4922672d011faf2cff66c73f6b1f7395a28a49f",
+          "destinationBlob": "e4922672d011faf2cff66c73f6b1f7395a28a49f"
+        }
+      }
+    ],
+    "proofs": [
+      {
+        "sourceCheckpoint": "2d161b5082c3d206ad8a5c6cc0099467977aaaf1",
+        "source": "openspec/changes/harden-release-command/evidence/windows-checkout-failure.log",
+        "destination": "openspec/changes/archive/2026-10-17-harden-release-command/evidence/windows-checkout-failure.log",
+        "sourceBlob": "dd11a73417477e3d2d38a3d76bd93eda09ea82f4",
+        "destinationBlob": "dd11a73417477e3d2d38a3d76bd93eda09ea82f4"
+      },
+      {
+        "sourceCheckpoint": "2d161b5082c3d206ad8a5c6cc0099467977aaaf1",
+        "source": "openspec/changes/harden-release-command/evidence/windows-complete-tests.log",
+        "destination": "openspec/changes/archive/2026-10-17-harden-release-command/evidence/windows-complete-tests.log",
+        "sourceBlob": "11035f1966fff2511aabe4d1c3c59cce7d7c937c",
+        "destinationBlob": "11035f1966fff2511aabe4d1c3c59cce7d7c937c"
+      },
+      {
+        "sourceCheckpoint": "2d161b5082c3d206ad8a5c6cc0099467977aaaf1",
+        "source": "openspec/changes/harden-release-command/evidence/windows-cr1-complete-tests.log",
+        "destination": "openspec/changes/archive/2026-10-17-harden-release-command/evidence/windows-cr1-complete-tests.log",
+        "sourceBlob": "67282713f40b80438424f5ef3a35823fad9843dd",
+        "destinationBlob": "67282713f40b80438424f5ef3a35823fad9843dd"
+      },
+      {
+        "sourceCheckpoint": "2d161b5082c3d206ad8a5c6cc0099467977aaaf1",
+        "source": "openspec/changes/harden-release-command/evidence/windows-cr1-untagged-tests.log",
+        "destination": "openspec/changes/archive/2026-10-17-harden-release-command/evidence/windows-cr1-untagged-tests.log",
+        "sourceBlob": "eea144cf9e61ed8395cc157fde4fd6a734909f0a",
+        "destinationBlob": "eea144cf9e61ed8395cc157fde4fd6a734909f0a"
+      },
+      {
+        "sourceCheckpoint": "2d161b5082c3d206ad8a5c6cc0099467977aaaf1",
+        "source": "openspec/changes/harden-release-command/evidence/windows-partial-tests.log",
+        "destination": "openspec/changes/archive/2026-10-17-harden-release-command/evidence/windows-partial-tests.log",
+        "sourceBlob": "e4922672d011faf2cff66c73f6b1f7395a28a49f",
+        "destinationBlob": "e4922672d011faf2cff66c73f6b1f7395a28a49f"
+      }
+    ]
+  }
+}
+```
+
+### Actual archive and checkpoint preparation
+
+`openspec archive harden-release-command --json --yes` succeeded once, without
+warnings: 3 requirements added, 1 modified, none removed or renamed;
+`specsUpdated: true`. Destination is this archived change; the active directory
+is absent. The two precomputed link rewrites were applied and every local
+Markdown destination in the archived records and adopting disposition resolves.
+Unchanged scenario and all delta additions were verified in the accepted spec.
+
+Completion owns this archive, `openspec/specs/release-readiness/spec.md`, and
+`improvements/archive/2026-10-16-harden-release-command/disposition.md` only.
+No implementation, strategy, captured output or other packet is edited.
+Run: Pi session `01a14734-3292-7014-a128-064708486df1`, completion lifecycle,
+accepted baseline A above. Preserve A and all reviewed execution identities.
+Selected checkpoint action: first `complete:` successor for this run, message
+`complete: archive and integrate harden-release-command`. It is a completion-only
+descendant; no amendment or extra merge enters A..C. Final-tree validation uses
+A for immutable capture proofs and the actual archive destination.
+
+The intended merge M has first parent qualified T and second parent C.
+Publication will be read back exactly once under balanced policy, with no
+post-merge evidence successor. Workspace and its occupied branch are retained;
+shared cleanup will assess them without forced removal or workspace archival.
+Primary checkout's unrelated untracked `.osgk/` and `dist/` are preserved.
+Other live worktrees own unrelated changes; their files and refs stay untouched.
+
+Writing reconciliation: simplified completion results around authority, actual
+archive, exact links, preserved evidence and limits for future maintainers.
+Structured raw diagnostics and immutable identifiers were retained for recovery.
+No new review or acceptance is inferred.
+
+Actual strict accepted-spec validation: 24 passed, 0 failed. Ordinary owned
+edit whitespace check passed; captured-output findings retain the exact
+rehearsal policy dispositions above. Accepted-spec diff matches all four delta
+requirements and preserves every pre-existing unrelated requirement/scenario.
+
+Final prepared-tree check: an initial invocation incorrectly supplied a tree
+where the checker requires a commit; it returned `merge-conflict`, empty paths
+and empty detail. That invocation did not establish an actual merge conflict.
+A temporary commit with parent A in quarantined Git objects corrected the input
+and returned `passed`. Strict-spec whitespace status 0; prospective
+integration raw status 2, with only the same byte-proven captured-output
+findings preserved above. No source or acceptance change was needed. The
+quarantine was removed after inspection. Final durable C will be checked again.

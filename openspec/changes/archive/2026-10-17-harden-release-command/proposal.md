@@ -101,7 +101,7 @@ This changes accepted behaviour; `skip_specs` does not apply.
 
 ### Improvement packets
 
-- **Used:** [`harden-release-command`](../../../improvements/archive/2026-10-16-harden-release-command/improvement.md),
+- **Used:** [`harden-release-command`](../../../../improvements/archive/2026-10-16-harden-release-command/improvement.md),
   adopted whole and archived in this planning checkpoint. Its claims were
   rechecked at `7b83bbb5`: the line references still hold, and only its roadmap
   name is out of date.
