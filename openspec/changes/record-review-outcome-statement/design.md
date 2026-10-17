@@ -15,7 +15,8 @@ adding the original producer bullet cannot deliver the revised contract.
    may remain in their owning record. Other records may link to an entry but
    must not require its duplication. Acceptance labels keep their honest
    results and source attribution; `evidence.md` may point to an authoritative
-   acceptance entry. No `acceptance.md`, receipt or universal template.
+   acceptance entry. An evidence index need not duplicate that entry. Keep
+   the no-empty-`findings.md` rule. No `acceptance.md`, receipt or universal template.
 2. **Record qualification is not substantive reassessment.** Completion
    verifies review execution, identity and current delivery coverage. A
    missing or stale record still stops for Review. A successor that changes only records
@@ -28,7 +29,11 @@ adding the original producer bullet cannot deliver the revised contract.
    no decision means no completion effects. Explicit informed approval records
    the exact finding/prerequisite as waived with its risk and limitation;
    Review's finding and any unresolved outcome remain unchanged. Reuse an
-   already sufficient exact override rather than asking again.
+   already sufficient exact override rather than asking again. The question
+   must name this change, the completion result, exact review prerequisite
+   and findings to waive, and their known risks, so an explicit yes answers
+   that precise override request under `workflow-rules.md`, "Apply exact
+   owner overrides". General completion direction is not a waiver.
 4. **Keep independent guards.** This decision concerns the review-result
    gate, not permission to skip validation, unfinished tracked tasks, failed
    archive transactions, missing acceptance, Git safety or publication guards.
@@ -76,6 +81,10 @@ owner decision, then ordinary completion safeguards.
 - `.openspec-kit/standards/documentation.md`: reconcile documentation review
   completion text with this same blocker-decision rule, preserving audit and
   evidence duties. Do not create extra documentation acceptance labels.
+- `.openspec-kit/standards/workflow-rules.md`, "Apply exact owner overrides":
+  unchanged-compatible; owns target/result/prerequisite exactness and waiver
+  honesty. Decision 3 invokes it at the proceed question rather than copying
+  or broadening the shared rule. No standards implementation edit is needed.
 - Accepted Review and Completion specs: synchronize the planned deltas only
   during eventual archive. Other accepted capabilities remain unchanged:
   outcome preservation and waiver honesty are retained, not bypassed.

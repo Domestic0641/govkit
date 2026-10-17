@@ -35,4 +35,4 @@ Each Human Acceptance obligation SHALL have one recorded result: `passed`, `dele
 
 #### Scenario: Review passes without findings
 - **WHEN** independent review passes and identifies no actionable finding
-- **THEN** review records the reviewed commit and passing result once in an existing change-local review or evidence record; another record may reference it without duplication
+- **THEN** review records the reviewed commit and passing result once in an existing change-local review or evidence record; another record may reference it without duplication, and Review does not create an empty `findings.md`

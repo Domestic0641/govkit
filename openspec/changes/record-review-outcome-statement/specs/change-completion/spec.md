@@ -219,3 +219,63 @@ retain their independent stops.
 #### Scenario: True completion prerequisite fails
 - **WHEN** acceptance, an unqualified review record, actual dependency or Git safety fails independently of a review finding with an exact owner override
 - **THEN** completion stops that effect under its existing guards
+
+### Requirement: Completion performs only authorized operations and reports recoverable failure
+Completion SHALL NOT implement or silently fix delivery work. It MAY perform
+only the authorized specification updates, archive, link, validation,
+checkpoint, integration, and cleanup work. A waiver changes a check's recorded
+result, not whether an operation succeeded. A failed check that was not
+waived, or a failed completion operation, SHALL leave or report the exact
+recoverable state.
+
+#### Scenario: A completion operation fails after a waiver
+- **WHEN** applicable checks are waived but specification update, archive, validation, checkpoint, integration, or cleanup work fails
+- **THEN** completion reports the exact partial state and recovery need rather than claiming the change completed
+
+#### Scenario: Finding or work remains
+- **WHEN** incomplete work or an unresolved blocking Feedback Item or Review Finding exists
+- **THEN** completion explains Review's finding, recommends execution or review correction, and asks whether the owner wants completion despite the named review blockers; independently incomplete delivery tasks retain their own guard
+
+### Requirement: Completion performs one separate strategic reconciliation
+Change Complete SHALL retain accepted change truth, explicit Human Acceptance,
+independent review, actual prerequisite, archive/spec synchronization and safe
+Git guards. For an exactly identified roadmap origin item, Change Complete
+SHALL replace only that item's Status entry with a `Done` line linking the
+archived change in C, computed from T and present in the practice archive, and SHALL NOT write other roadmap content, successor status, command
+pointers or objective archives.
+
+#### Scenario: No strategic difference
+- **WHEN** accepted completed outcome introduces no material difference from current published strategy
+- **THEN** completion records no strategic follow-up and makes no roadmap write other than the origin item's Done status line
+
+#### Scenario: Ordinary completed item
+- **WHEN** a roadmap-origin change completes, its item is exactly identified at T, and the accepted outcome adds no changed priority, sequence or dependency decision
+- **THEN** C sets that item's Status to Done with the archive link, and no other roadmap byte changes
+
+#### Scenario: Standalone change
+- **WHEN** the completed change records no roadmap origin item
+- **THEN** completion records no-op and makes no roadmap write
+
+#### Scenario: Origin item missing or ambiguous
+- **WHEN** the recorded item is absent at T, ambiguous, or lacks exactly one Status entry
+- **THEN** completion writes no roadmap bytes and routes the mismatch to Roadmap Develop as a material consequence
+
+#### Scenario: Wrapped Status entry
+- **WHEN** the origin item's Status entry spans a marker line and continuation lines
+- **THEN** the whole entry is replaced by one Done line and no old continuation text remains
+
+#### Scenario: Status edit conflicts with T
+- **WHEN** the practice archive reports a merge conflict only on the roadmap file carrying the status edit
+- **THEN** completion restores the branch's version of that file, reruns the practice archive, records the conflict as material Roadmap Develop input, and continues without restarting Execute or Review
+
+#### Scenario: Material strategic consequence
+- **WHEN** accepted outcome warrants changed strategy or final-objective reconciliation
+- **THEN** completion supplies exact accepted-result evidence and continues automatically into Roadmap Develop without transporting strategy edits beyond the status line in C
+
+#### Scenario: Publication pending
+- **WHEN** separate strategy work lacks authority, eligible placement or safe integration
+- **THEN** the pending effect is explicit and does not reverse accepted change truth
+
+#### Scenario: True completion prerequisite fails
+- **WHEN** acceptance, an unqualified review record, actual dependency or Git safety fails independently of a review finding with an exact owner override
+- **THEN** completion stops that effect under its existing guards

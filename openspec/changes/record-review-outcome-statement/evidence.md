@@ -194,3 +194,67 @@ record and completion admission plan` successor, preserving all earlier tips.
 Plan Review follows automatically in this session and records its results in
 findings/evidence because execution has already begun. A new commit's identity
 is preserved once substantive review relies upon it. No publication or cleanup.
+
+
+## Revised Plan Review clean-checkpoint rehearsal
+
+Command: `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change
+record-review-outcome-statement --target-ref
+6758fb33d9073532b22d463b1b53449d53ff4a86 --json`.
+Raw result: `status: passed`, `paths: []`, `detail: null`.
+Whitespace source `efd8bdc6381e9ab3c9cbd59d3e66c4abde60502c`, target
+`6758fb33d9073532b22d463b1b53449d53ff4a86`, prospective tree
+`37a6b75acf89e12055567d3d5fe68474ccdafe3b`.
+Both `synchronized-specs` and `prospective-integration` checks had status 0,
+empty stdout/stderr; findings and proofs were empty. No preservation
+exception, waiver or spec normalization. This resolves only the earlier
+untracked-child setup prerequisite. PR1–PR3 require another clean-checkpoint
+rehearsal for the corrected tree.
+
+Review helper result: completed/review-collected; validation markers true,
+Limitations true, bytes 8112/262144, problems []; cleanup true, postCheck
+completed. Requested and observed `pi-reviewer`,
+`claude-bridge/claude-opus-5-5`, medium; configured role plan-reviewer/default.
+All four Stage 1 items and their governing dispositions are recorded once in
+`findings.md`, Revised Plan Review. The helper's profile and repository
+post-check do not establish an OS sandbox or effects outside their coverage.
+
+
+## PR1–PR3 restoration batch
+
+Added full MODIFIED blocks for both repeated-scenario owners named in PR1.
+Their unrelated scenarios and strategic behavior stay intact; only blocker
+choice and independent-guard consequences change. PR2 adds workflow-rules
+as the sixth named Documentation Plan standard, unchanged-compatible, and
+makes the proceed question name target, result, prerequisite/findings and
+risks. PR3 retains the no-empty-findings-file rule and explains evidence's
+reference role without renaming the accepted requirement.
+
+Same-context rewrite targets: two added full delta blocks, modified Review
+scenario, Decision 3, new Documentation Plan entry and tasks 4.3–4.4. Readers
+remain executor/reviewer and the owner deciding on findings. The rewrite
+replaces the abstract "exactness" instruction with the concrete information
+the question must name. Existing requirement headings and unrelated scenarios
+are substantially retained for archive and behavior fidelity. "No empty
+findings" is restored verbatim in meaning. No changed protected choice or
+unresolved writing target; Stage 2's correction explanation remains canonical
+in findings. This batch is restoration under CR-2, not a scope expansion.
+
+
+PR1–PR3 checks: fresh OpenSpec 1.14.1 strict validation passed; owned-edit
+`git diff --check` passed. Structured Show reports eleven Completion MODIFIED
+blocks plus one Review ADDED and one Review MODIFIED block. Direct comparison
+preserves all 45 accepted scenario occurrences in twelve modified blocks.
+A whole-accepted-Completion-spec scan of the seven affected scenario names
+found eleven owning requirements, all present in the revised delta. This
+specifically closes the two unmodified-copy gaps in PR1; no scenario is silently
+removed. Other scenarios and notes in the two newly included full blocks are
+unchanged. No new test apparatus or implementation edits.
+
+Correction checkpoint: preserve substantively reviewed `efd8bdc6`; create one
+linked `update:` correction successor containing only design, tasks, both
+deltas and the qualified incoming findings/evidence. The base of this batch
+is `efd8bdc6381e9ab3c9cbd59d3e66c4abde60502c`. Re-enter bounded Plan Review
+for these exact corrections, run the clean-checkpoint rehearsal, and preserve
+old review/HA results as historical. No second isolated reviewer or new owner
+meaning decision is needed for this restoration.

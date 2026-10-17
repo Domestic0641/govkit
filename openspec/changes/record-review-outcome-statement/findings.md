@@ -131,3 +131,89 @@ own `plan-review.md`. All incoming content comes from this owner-approved
 correction and presiding Stage 2; no unrelated dirt was present. Preserve
 `0a9ea291` (accepted and relied upon), create one linked `update:` successor,
 and consolidate same-run review records while that new identity is provisional.
+
+
+## Revised Plan Review — automatic CR-2 return
+
+Target `efd8bdc6381e9ab3c9cbd59d3e66c4abde60502c`; prior reviewed plan
+`3fbfed45`, immutable correction run base `0a9ea291`. Origin is automatic
+from Change Update, not a new human review invocation. Coverage is effectively
+new: the revision replaces the original producer-only result with a consumer
+admission and owner-decision contract. Rigor is Focused: bounded, reversible
+prose with directly checkable sources, but interaction between duplicated
+accepted scenarios, record ownership and exact overrides needs challenge.
+No new runtime, experiment, platform or external research premise.
+
+Readiness: planning complete, all schema-reported paths consistent, nine
+tracked tasks (five historical done, four revision tasks open), complete
+Documentation and Evidence/Acceptance Plans. No new roadmap-fit gate; origin
+is standalone and no packet is used. Clean-checkpoint rehearsal against
+published `6758fb33` passed before Stage 1; full raw result is in evidence.
+
+Isolated Stage 1: `paseo-session: contained (pi-reviewer)`, session
+`b294b7ea-1579-40ba-9fe6-788721855b38`. Selection source model-role,
+`plan-reviewer`, default tier, ask-on-escalation; selected and requested
+`claude-bridge/claude-opus-5-5`, medium reasoning. Independently observed
+provider/model/reasoning match. No plan/current Direction selects a different
+reviewer. Helper validated the configured profile and exact inventory before
+launch. One result collected; markers and Limitations present, 8,112 bytes,
+no validation problems; cleanup true, post-check completed. Configured
+read-only containment is not an OS sandbox and cannot detect pushes or writes
+outside this worktree, other refs/worktrees or stash changes. No follow-up
+or second isolated review is authorized for this target/baseline.
+
+### Stage 1 findings and Stage 2 dispositions
+
+- **CR-2-PR1 (blocking, accepted):** two accepted copies of affected scenarios
+  remain outside the original delta: "Finding or work remains" under
+  "Completion performs only authorized operations and reports recoverable
+  failure", and "True completion prerequisite fails" under "Completion
+  performs one separate strategic reconciliation". Add full MODIFIED blocks
+  with only the already-approved consequence changes, preserving other
+  scenarios. Compare all affected scenario-name occurrences in the full
+  accepted Completion spec, not only delta blocks. This restores confirmed
+  meaning and adds no strategy, permission or outcome change.
+- **CR-2-PR2 (material, accepted with bounded realization):** design names five
+  standards but task/evidence say six. Add the directly used sixth owner,
+  `workflow-rules.md`, as unchanged-compatible for exact owner overrides.
+  Decision 3 must say that the proceed question names this change, completion
+  result, exact review prerequisite/findings and risks, so an explicit yes is
+  an exact waiver rather than a general "finish this". This makes the already
+  approved explicit override executable; it does not broaden waiver authority.
+- **CR-2-PR3 (material, accepted in part):** preserve the no-empty-findings-file
+  rule in the modified no-findings scenario. Retain the accepted requirement
+  heading for archive identity; explain that evidence can be an index to the
+  authoritative entry. No new filename or format. The heading concern does
+  not justify a rename beyond this confirmed correction.
+- **CR-2-PR4 (record gap, resolved by presiding facts):** Stage 2 ran the
+  clean-checkpoint rehearsal and records it below. `plan-review.md` Rounds
+  1–2 remain original-plan history; current Plan Review lives in these
+  findings/evidence because execution already began, as the current skill's
+  Writes section expressly requires. No second authoritative review record
+  or rewrite of historical rounds. Revised proposal and CR-2 already mark
+  the original plan/result as superseded. Reviewer's inability to see a
+  post-checkpoint result at its frozen target is a limitation, not proof the
+  later operation failed.
+
+Stage 1 limitations: no Git, validation, suite or rehearsal commands; no source
+conversation verification; partial shared-standard and affected-spec reads;
+no future compliance/HA judgment. Presiding source inspection, actual owner
+conversation, Git/checkpoint checks and validation close the operational
+limitations within this planning scope. Standards reconciliation itself is
+still planned delivery, not claimed completed.
+
+### Exact correction packet and scope
+
+Route the accepted PR1–PR3 restoration to Change Update in this same session,
+then automatically return to bounded Plan Review. Paths: existing Completion
+and Review delta children, `design.md` and `tasks.md`; incoming Review-owned
+content is exactly this section plus its evidence, sourced from the isolated
+return and these Stage 2 dispositions. Preserve proposal meaning, origin,
+Decisions 1–5, labels, independent safeguards and revised acceptance pending.
+No implementation, archive, accepted-spec, roadmap or remote effect.
+
+Checkpoint: `efd8bdc6` has now received substantive review; preserve it rather
+than amend. Include the exact same-context record content with Update's plan
+corrections in one `update:` successor. No unrelated dirt or overlapping
+plan writes were observed. This is the first authorized correction batch for
+this revised Plan Review run, not an additional independent outcome.
