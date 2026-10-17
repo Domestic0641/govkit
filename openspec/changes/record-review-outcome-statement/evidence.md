@@ -575,7 +575,7 @@ validate record-review-outcome-statement --strict` (valid, 1.14.1); `git diff
 openspec/specs <change>/specs` (unchanged, so the archive rehearsal still
 applies). AE-1 renewed and passed; AE-2 reuse qualified (no executable path
 changed); AE-3 independently confirmed by the presiding read of Complete steps
-1–5 and Return. HA-1 (revised) pending.
+1–5 and Return. HA-1 (revised): see `findings.md`, "Human Acceptance — revised delivery".
 
 
 ## Live test — owner-requested, supporting evidence for HA-1

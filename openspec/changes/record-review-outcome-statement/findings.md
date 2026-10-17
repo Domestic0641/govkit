@@ -412,3 +412,11 @@ revised delivery is satisfactory. Review records its execution and finding
 once. When Review records blockers, Completion explains them, recommends a
 resolution and asks whether to proceed. Proceeding is recorded as `waived`,
 not `passed`. The earlier HA-1 covers only the old delivery.
+
+### Human Acceptance — revised delivery
+
+- **HA-1 (revised):** passed. The owner reviewed the Stage 2 result and the
+  live-test evidence, including its stated limitations, and said "Accept and
+  complete". This covers delivery `b5ab60bf`, with review and live-test
+  records through this commit. Asking to complete does not by itself approve
+  launching a Change Complete session.
