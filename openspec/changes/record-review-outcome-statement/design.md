@@ -33,6 +33,23 @@ write obligation on the review side.
    implying the outcome may stay implicit. Delivery re-checks it and edits
    only on a real contradiction; otherwise it records "unchanged-compatible".
 
+## Documentation Plan
+
+| Target | Change | Task |
+| --- | --- | --- |
+| `.agents/skills/osgk-change-review/SKILL.md`, "Evidence and acceptance" | One bullet with Decision 4's settled content | 1.1 |
+| `.openspec-kit/standards/review-and-response.md` | Unchanged unless task 2.1 finds a contradiction | 2.1 |
+| `.openspec-kit/standards/planning-and-exploration.md` outcome rule | Unchanged-compatible (already allows one sentence) | none |
+| `docs/` and `.openspec-kit/docs/` | Unchanged: no guide describes Review's record contents | none |
+
+## Evidence and Acceptance Plan
+
+- **Automated Evidence AE-1:** `openspec validate record-review-outcome-statement --strict` and `git diff --check` pass (task 3.1).
+- **Automated Evidence AE-2:** `./osgk-test` passes with no regression (task 3.3). No new test: exact-text tests on skill prose are rejected by the testing standard.
+- **Automated Evidence AE-3:** recorded trace showing the new bullet and requirement supply exactly what the Change Complete guard reads (task 3.2); Change Review verifies it independently.
+- **Human Acceptance HA-1:** the owner confirms the skill bullet and requirement make Review's outcome statement explicit and leave Change Complete unchanged.
+- **Observation after completion (not a gate):** the next completed change carries the statement and Change Complete passes its outcome guard without stopping.
+
 ## Risks
 
 - Reviewers may still omit the statement. Mitigation: the requirement and
