@@ -1,3 +1,10 @@
+# Historical setup snapshot; NOT a replay of the successful live observation.
+# Later edits enabled the extension and changed source-identity adapters here.
+# The approved runs reused /tmp/osgk-local-default-live-f7t_28h5 in place;
+# this script instead creates a fresh fixture and writes original output names.
+# Its claim_limit string is superseded by design Decision 5 and approved-2 results.
+# Do not execute it to reproduce the passing run or overwrite preserved evidence.
+# See evidence.md, "Manual Check 1: approved corrected-protocol result".
 import os, json, tempfile, subprocess, pathlib, hashlib
 repo = pathlib.Path(__file__).resolve().parents[4]
 out = pathlib.Path(__file__).resolve().parent

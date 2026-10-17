@@ -46,9 +46,9 @@ No unresolved meaning change was found.
 
 Task 3.1: focused suites passed 9/9; `./osgk-test` passed 89/89;
 `openspec validate fast-forward-local-default-after-integration --strict`
-passed; `git diff --check` passed. The focused outcome matrix above maps the
-published-cleanup scenarios to the corresponding sequential test steps;
-the integrate-route test covers caller preservation through publication.
+passed; `git diff --check` passed. The scenario mapping below identifies
+the corresponding sequential test steps;
+the integrate-route test also covers caller preservation through publication.
 The default repository test runner is not an assertion of every optional tier.
 
 ## Execution checkpoint
@@ -70,7 +70,7 @@ harness-refusal run, not evidence that retention handling passed or failed.
 No integration or cleanup ran; the bare remote therefore does not contain
 the topic tip. Primary HEAD, main, index and edited file remained unchanged.
 
-- [Setup script](evidence/live-check.py)
+- [Setup script snapshot, not a replay of the passing run](evidence/live-check.py)
 - [Transcript](evidence/live-check-transcript.jsonl)
 - [Results and individual conditions](evidence/live-check-results.json)
 - [Stderr](evidence/live-check-stderr.txt)
@@ -136,7 +136,15 @@ the placeholder source identity. Inspection of pi-bundled-source.mjs established
 the cause. The scratch remote identity and fake Git/gh adapters were corrected
 to the real source repository identity, still rewritten exclusively to the
 scratch bare remote. No guard, trust file or production code was changed.
-The setup script now records that fixture correction and the approved flag.
+The retained setup script is a later-edited setup snapshot, not a replay of
+the passing run. It creates a new temporary fixture, writes the original
+output filenames and retains the superseded instruction-only claim limit.
+Do not run it to reproduce the successful observation or overwrite evidence.
+The approved attempts instead reused the original fixture in place at
+`/tmp/osgk-local-default-live-f7t_28h5`: the rerun omitted `--no-extensions`,
+then the remote identity and fake Git/gh adapters were corrected as described
+above before additional attempt 2. The successful command and actual claim
+limit are recorded in the linked results and design Decision 5, not this script.
 
 Additional attempt 2 passed all four fixed conditions:
 
@@ -182,3 +190,52 @@ around fixed conditions, actual results, source dependencies and claim limits;
 commands, hashes and authority boundaries were retained. No unresolved target.
 The reviewed and observed commits are preserved; create an Execute successor
 for final proof and ledger, then enter Change Review Preflight automatically.
+
+
+## Task 3.1 scenario-to-test mapping (CR-2)
+
+All cleanup steps below belong to `tests/branch-cleanup.test.mjs`, test
+`published cleanup advances only a safe local default and never blocks on retention`.
+They describe the existing assertions, not additional runs or broader claims.
+
+| Spec scenario | Existing test step |
+| --- | --- |
+| Unoccupied local default is behind | Switch primary to `operator-primary`; first `check(invoke(), 'advanced', B, T, ...)` verifies the guarded update result and main ref. |
+| Clean main checkout holds the default | Switch primary to main; publish again; check advanced, preserved `untracked` content and primary HEAD. The integrate-route test `integration advances a clean primary default without changing the separate caller` in `tests/default-branch-integration.test.mjs` additionally checks published merge, primary main/HEAD, untracked preservation and unchanged caller. |
+| Local default is already current | Immediately repeat cleanup and check `current`, with before/after equal T. |
+| Fast-forward is not safe | Sequential retained checks cover local commit, dirty `tracked`, `MERGE_HEAD`, untracked collision, ignored collision and invoking primary; final steps delete main for the absent-branch check, then hold main in neutral for the non-primary-holder check. Each checks the reason and observed before/after; applicable file/HEAD assertions verify preservation. |
+| Update fails or cannot be verified | Inject failing `update-ref`; check retained, observed tips and manual-command reason; compare cleanup status and exit code with the succeeding invocation. Remote-moved wrapper separately checks refusal after the verified target changes. This is injected command failure, not a separate post-update verification-mismatch observation. |
+| Inventory and local-only modes | `--dry-run` checks not-applicable and unchanged main; mismatched `--local-only --integration-tip B --default-branch main` checks stopped status with not-applicable. |
+
+The non-JSON invocation also asserts the human `local default:` line. Coverage
+is the reviewed local fixture matrix; it does not claim separate observations
+for every equivalent safeguard variant.
+
+## Execute correction packet: CR-1 and CR-2
+
+Source checkpoint: 98d14a8e33f36b725359f817bd66c6a48b17a2dc. CR-1 corrects
+the setup-script description and records the actual in-place fixture reuse;
+the script is explicitly labelled a non-replay snapshot. CR-2 supplies the
+six scenario mappings above. Only this evidence record and script comments
+change. No transcript, result JSON, production code, test, plan, specification,
+review disposition or acceptance record changes; no live check is rerun.
+
+The earlier claim that the script reproduces the corrected fixture is withdrawn.
+The recorded successful observation and its one-case/model/run limitation are
+preserved, as are the existing automated results. No behavioral proof is
+invalidated by these explanatory corrections. Independent Change Review must
+assess the corrected record; Human Acceptance remains pending.
+
+Writing reconciliation: for maintainers reviewing provenance, replaced the
+ambiguous script claim with the exact reused path, corrections, output warning
+and canonical result link. For reviewers tracing proof, replaced the general
+mapping claim with one row per spec scenario and explicit coverage limits.
+The script warning was rewritten as a direct pre-execution warning. Commands,
+identifiers and historical observations were retained; all three writing
+targets are reconciled without changing approved meaning.
+
+Correction validation: strict OpenSpec validation and `git diff --check` passed.
+Direct inspection matched all six mapping rows to the existing spec and tests;
+only explanatory text and Python comments changed. Existing focused 9/9 and
+repository 89/89 results are reused, not rerun, because their source and
+assumptions are unchanged.
