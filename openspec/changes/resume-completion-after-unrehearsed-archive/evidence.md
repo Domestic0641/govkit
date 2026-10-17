@@ -917,3 +917,11 @@ The earlier acceptance material above remains applicable except its first bullet
 Please accept or reject the delivered Completion behavior, including the mechanical-versus-judged boundary, checkpoint/idempotent resumption rules, replay classifications and four live reports summarized above. Expected result: pinned archive, preservation of T during restoration, mechanically verified continuation only, and exact owner grants for non-serious judged resolutions. Safe alternatives: withhold acceptance and name the remaining defect, or request an explicitly scoped observation. Review stability and passing tests are not Human Acceptance.
 
 Writing reconciliation: the actual findings disposition and acceptance request were rewritten for the owner to lead with the resolved defect and pending decision, retaining all lineage, evidence, stop and authority boundaries. Historical acceptance wording is preserved as historical material and explicitly superseded above rather than silently rewritten.
+
+## Human Acceptance 1 — approved
+
+After the stable bounded Change Review and evidence summary, the owner said: “Ok approve and complete.” This explicitly approves Human Acceptance 1, including the mechanical/judged-stop boundary, checkpointed idempotent resumption, preservation of T through P restoration, and the stated replay/live-report and platform limitations. No new test result, waiver or general judgment guarantee is inferred.
+
+Accepted reviewed delivery: `7e0ef97aa8a463080d5fb4820db93844c7db3c74` (substantive correction `fa0258d9`). This acceptance-record successor is the entry checkpoint for Completion; Completion independently qualifies its exact A and all operational authority, archive, integration and publication gates. Owner requests completion; fresh worker launch remains a separate approval question. No archive, integration or publication has occurred.
+
+Writing reconciliation: this acceptance record was rewritten to distinguish the explicit owner decision from evidence limits and pending operational gates; exact source words and immutable checkpoints remain unchanged.
