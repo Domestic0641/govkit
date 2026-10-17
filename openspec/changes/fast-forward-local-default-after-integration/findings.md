@@ -190,3 +190,22 @@ rewritten around resolved records, preserved proof and the next permission.
 Exact checkpoints, claim limits, acceptance source and launch boundary remain;
 no unresolved writing target. Preserve reviewed delivery be92a630 and put
 these review records in one linked Execute successor.
+
+
+## Owner acceptance and completion handoff
+
+After receiving the automated results, live-run verdicts and limitations,
+the owner stated: "Okay, HA approved, complete."
+This explicitly accepts the reviewed delivery and authorizes continuation to
+Change Complete. No separate Human Acceptance obligation was planned; this
+records the owner's additional acceptance, not a new test or a reliability
+claim. No evidence limitation is waived.
+
+The same response approves the offered Change Complete session launch on Pi,
+openai-codex/gpt-6.1-sol, low reasoning. The receiver must independently qualify
+Governance, placement, completion guards and publication effects. No archive,
+integration or publication has been performed by this source session.
+
+Writing reconciliation: the acceptance and handoff text was rewritten to
+separate owner approval from proof and downstream completion safeguards;
+the exact owner words, model and limitations were retained.
