@@ -52,3 +52,33 @@ changes. The owner replied "Agree". Change Update applied:
 Minimum sufficiency: D0 reuses the existing `instructionSection` on the
 loaded prompt. It adds no store or controller, and the retained complexity is
 the owner-decided recovery behavior.
+
+## Round 2 at `7085b45f`
+
+### Preflight
+
+- Coverage: `effectively new` (D0 adds new behavior). Rigor: Focused. Stage 1:
+  isolated, `pi-reviewer`, `claude-bridge/claude-opus-5-5` / medium.
+  Requested equals observed. Session `6e2b9f02-7ec7-4166-b3b4-8ca33f9dfa57`.
+  Validation: no problems.
+- Archive rehearsal: `passed`. Branch clean.
+
+### Stage 2 dispositions
+
+All ten findings are accepted.
+
+| Finding | Correction |
+| --- | --- |
+| RF2-1: `governance-action-qualification` "Dynamic rule omission requires matching actual loaded context" conflicts with D0 | Add a MODIFIED delta for it and list it in the proposal and design |
+| RF2-2: under D0, "complete" is only a heading check | **Owner decision needed.** Recommended: an older version qualifies only when it is byte-identical to the kernel already verified earlier in this session; otherwise fail |
+| RF2-3: reclassification must edit the spec | D2's rule also edits the spec scenario and docs |
+| RF2-4: D4 names a clearing site that doesn't exist | List the real sites (`:85`, `:94`, `:354`, `:554`) and decide explicitly for manual recovery |
+| RF2-5: follow-on scope and ordering | Align the spec with the design and capture the previous failure before marking; drop D4 state where D1 already covers the case |
+| RF2-6: input-rejection mismatch has no rendering path | Add it to D5 and Evidence 2 |
+| RF2-7: worktree-changed fix can't be performed by the agent | Expect `new-session` unless a proof path exists |
+| RF2-8: documentation that D0 makes wrong | Add `governance-confirmation.md:136-138` and `:576`, and the `install-or-upgrade.md` recovery section, each with a decision |
+| RF2-9: wrong test file named; one check passes by default; one test changes meaning | Name `tests/agent-action-runtime.test.mjs`; require explicit rows; treat the stale-kernel test as a meaning change |
+| RF2-10: manual recovery binds older rules with no notice | Include the notice on that path, or state why not |
+
+The defect-batch limit has been reached, so review stops here. The plan is not
+stable. It re-enters Change Update after the owner decides RF2-2.
