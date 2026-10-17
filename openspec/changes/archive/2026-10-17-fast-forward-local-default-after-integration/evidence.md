@@ -239,3 +239,51 @@ Direct inspection matched all six mapping rows to the existing spec and tests;
 only explanatory text and Python comments changed. Existing focused 9/9 and
 repository 89/89 results are reused, not rerun, because their source and
 assumptions are unchanged.
+
+
+## Completion guard and archive
+
+Owner acceptance and completion authority are recorded in findings.md. Accepted
+checkpoint A is c615a273d1d3cf15f2ca7d0453afee9de6158e3a. Exact generic Git and
+actual Paseo-session placement passed; workspace wks_e2d3e571f809bf52 remains
+retained. Fresh OpenSpec 1.14.1 preflight, Status, Apply (6/6 complete), strict
+change validation and direct-eligible GitHub policy passed.
+
+Qualified published target T is f1bba5c357f7a011a6ba92afad849fb05576de42.
+Its changes since local main bd39e943 are roadmap-only; the prospective merge
+preserves all T roadmap and improvement paths unchanged. This standalone change
+uses no improvement packet and has no roadmap origin item: Status preparation
+is a no-op. No material roadmap consequence or strategic follow-up was found.
+No incoming Markdown or executable reference to the retiring active path was
+found outside the selected change. All ten relative Markdown destinations in
+the archived change resolve unchanged; no link rewrite is required. No recovery
+tip from this completion journey is excluded.
+
+Archive rehearsal against T returned status passed, paths [], detail null.
+Whitespace source c615a273d1d3cf15f2ca7d0453afee9de6158e3a, target T,
+projected tree 5a097ecc397305300ce25b9d4280e67019041204. Both raw checks
+(synchronized-specs and prospective-integration) returned status 0 with empty
+stdout/stderr; findings [] and proofs []. No normalization or waiver was used.
+
+The single real archive transaction succeeded as
+2026-10-17-fast-forward-local-default-after-integration, adding two requirements
+and preserving all six scenarios in openspec/specs/default-branch-integration/spec.md.
+No removal, rename, retirement or migration occurred. The active directory is
+absent. Every archived file was byte-identical to A before this evidence append,
+including captured outputs. Strict accepted-spec validation passed 24/24 and
+ordinary diff whitespace passed. No implementation or plan was changed.
+
+Completion checkpoint C will contain only this archive, accepted-spec additions
+and this evidence append. Balanced policy authorizes one direct publication of
+verified no-fast-forward merge M with parents T then C. Immediately before that
+effect, recheck target, policy, scope, cleanliness and prospective roadmap tree.
+Use verified Git merge/default refs as the final integration result; do not create
+a post-publication evidence successor. The topic has no published remote ref.
+Ordinary cleanup must retain this current Paseo-held branch/worktree; no release
+or workspace archive is authorized. Primary checkout has only unrelated untracked
+.osgk/model-roles.yaml and two dist release archives; preserve them.
+
+Writing reconciliation: completion evidence was rewritten around actual guards,
+archive results and remaining conditional effects. Exact identities, raw statuses,
+retention limits and no-post-publication-record boundary were retained. No
+unresolved writing target remains.
