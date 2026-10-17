@@ -356,6 +356,11 @@ with these exact values:
   and limits. Record `supported within tested conditions`, `contradicted`,
   `inconclusive`, or `superseded` separately from implementation correctness;
   never promote external support or working apparatus into local value proof.
+- Before declaring acceptance readiness, record in `findings.md` whether the
+  confirmed outcome was achieved, cite the supporting evidence, and name the
+  delivery checkpoint. Change Complete relies on this statement and will not
+  infer the outcome. Record a new statement when the delivery checkpoint
+  changes.
 - Only after Stage 2 is stable, present every remaining Human Acceptance label
   with evidence, requested observation/decision, expected result, and safe
   alternatives. Preserve unaffected results, repeat only invalidated
