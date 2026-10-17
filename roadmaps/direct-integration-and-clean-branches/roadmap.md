@@ -113,7 +113,7 @@ evidence and acceptance.
 ### 2. DIRECT side work during governed changes
 
 - **Identity:** `isolate-direct-side-work`
-- **Status:** Proposed.
+- **Status:** Done; [isolate-direct-side-work](../../openspec/changes/archive/2026-10-17-isolate-direct-side-work).
 - **Outcome:** A small unrelated fix that comes up during a governed change
   goes on `direct/<slug>` from the default tip in its own temporary worktree,
   never on the change branch. One owner approval covers its commit,
