@@ -17,7 +17,7 @@ The earlier change [`recover-interrupted-change-completion`](../archive/2026-10-
    - spec bytes restored from a pinned rehearsal of **A**;
    - a merge with **T** in which every conflicting path is one of these.
 
-   Anything needing semantic judgment is a **judged stop**. Completion reports the paths and differences, its judgment of whether and how seriously protected meaning is affected, and a recommended resolution. It commits a recovery checkpoint first when the change is already archived. A resolution is *serious* when it affects protected meaning: the project's approved capabilities and functions. If the owner approves a recommendation that is not serious, Completion applies it as the owner's recorded grant and continues. A serious change leaves Completion for Execute, Update and Review. The `governed-work` rule and the Operations standard are updated so they allow only these mechanical classes; every other "never auto-resolve" protection stays. Every stop after the real archive commits a recovery checkpoint, so resumption can reach it.
+   Anything needing semantic judgment is a **judged stop**. Completion reports the paths and differences, its judgment of whether protected meaning is affected (which makes it serious), and a recommended resolution. It commits a recovery checkpoint first when the change is already archived. A resolution is *serious* when it affects protected meaning: the project's approved capabilities and functions. If the owner approves a recommendation that is not serious, Completion applies it as the owner's recorded grant and continues. A serious change leaves Completion for Execute, Update and Review. The `governed-work` rule and the Operations standard are updated so they allow only these mechanical classes; every other "never auto-resolve" protection stays. Every stop after the real archive commits a recovery checkpoint, so resumption can reach it.
 
 ## Capabilities
 
@@ -92,7 +92,7 @@ It also adds classification cases. A conflict that differs only in whitespace re
 A fixture test scripts each recovery path with the real helpers and Git in a disposable repository:
 
 - divergence: recovery checkpoint → from-ref restoration → `--compare-synced` passes;
-- post-archive whitespace: recovery checkpoint → whitespace normalization → `git diff --check` clean, with `git diff -w` empty against the checkpoint;
+- post-archive whitespace: recovery checkpoint → whitespace normalization → `git diff --check` clean, and stripping only D6-eligible bytes gives content byte-identical to the checkpoint;
 - integration stop: recovery checkpoint above **C** → mechanical merge of a fixture **T** whose only conflict is generated output → regeneration → `--check` passes and **C** remains an ancestor;
 - judgment conflict: an accepted-spec region conflict is classified `judgment` and no merge is made.
 
@@ -130,7 +130,7 @@ The owner reads the revised Change Complete steps 5–7 and 11 and the resumptio
 - the real archive uses the pinned entry;
 - a divergence is named, leaves a recovery checkpoint, and is restored mechanically when possible;
 - the mechanical classes match the owner's rule, and anything else is a judged stop with a judgment and a recommendation;
-- resumption permits only meaning-preserving corrections and integration, and skips effects already applied;
+- resumption permits only meaning-preserving corrections, owner-granted non-serious resolutions and integration, and skips effects already applied;
 - an owner-approved, non-serious recommendation continues inside Completion, and "serious" means affecting approved capabilities and functions;
 - the Automated Evidence 5 replay sorting and the Live Evidence 1 judged-stop reports are acceptable;
 - step 11 no longer contradicts the route.

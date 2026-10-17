@@ -84,7 +84,7 @@ The helper only classifies; it writes nothing.
 
 **Judged stop.** Completion stops when any path is `judgment`, when strict validation fails after the archive, when the archive returns warnings, or when a mechanical verification fails. Before stopping it records in `evidence.md`:
 - the paths and the exact differences;
-- its judgment of whether protected meaning (requirements, accepted behavior, design, policies or workflow rules) is affected, and how seriously;
+- its judgment of whether protected meaning (the approved capabilities and functions: requirements, accepted behavior, design, policies or workflow rules) is affected, which makes the resolution serious;
 - one recommended resolution, with its alternatives.
 
 When the change is already archived, Completion commits a recovery checkpoint first (`complete: recovery checkpoint after <stop> for <name>`).
@@ -117,5 +117,5 @@ The "no requirement-meaning change" rules in D4, the resumption requirement and 
 - **Canonical owners (PR5-F1).** The Operations standard's integration text ("Do not … automatically resolve conflicts") and its bounded whitespace policy are updated to name the D6 exception and the eligible whitespace bytes. Every other prohibition stays.
 - **Classifier gaps found by replay.** A raw Git merge of **A** and **T** misses spec conflicts that appear only after archive synchronization (historical `0659b6c7`, `99b4858a`). Classification therefore always uses the rehearsal or the final-tree checker, never a raw merge.
 - **Misclassification.** A conflict wrongly classed as mechanical would merge unreviewed meaning. Mitigation: the classes are narrow path and whitespace rules, every unrecognized path is `judgment`, and validation, tests and a repeated rehearsal must pass after the merge.
-- **Owner-approved resolution without re-review.** This is the owner's explicit choice. It is limited to resolutions that do not seriously change protected meaning, and Completion records it as an owner grant, not as a review pass.
+- **Owner-approved resolution without re-review.** This is the owner's explicit choice. It is limited to resolutions that are not serious, meaning they do not affect protected meaning (approved capabilities and functions), and Completion records it as an owner grant, not as a review pass.
 - **Recovery checkpoint content.** The divergent archive is committed before it is corrected. This is intentional: it preserves the evidence of what diverged, and the correction lands in a later commit inside **C**.

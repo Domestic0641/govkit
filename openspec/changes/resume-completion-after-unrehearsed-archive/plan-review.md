@@ -121,3 +121,24 @@ The presiding context checked every finding against the cited sources at `f7e82a
   - the changed-base scenario applies the same rule.
 - **PR5-F6, accepted (minor).** Add a Why paragraph citing the historical stop inventory.
 - **Result:** not stable. Route: owner confirmation of PR5-F1 and PR5-F5 → Change Update (all six) → Plan Review round 6.
+
+## Round 6 — Preflight, Stage 1 and Stage 2 (after PR5 corrections)
+
+- **Entry provenance:** automatic Change Update return. The owner approved PR5-F1, the seriousness definition, the historical replay and the live judgment test ("Yes, I approve."); the update checkpoint is `26bde0a4`.
+- **Placement:** same branch; tip `26bde0a4`; clean. Strict change validation passes; specs 24/24.
+- **Practice archive:** `--target-ref main` → `merge-conflict`, only on `.openspec-kit/docs/generated/governance-actions.html` (path only). All three deltas, including the new `governed-work` child under the completed `specs/**/*.md` glob, archived and validated strictly in the disposable copy. Archive applicability holds.
+- **Coverage:** **bounded**. The scope is the PR5-F1–F6 corrections plus the owner-requested evidence additions (Automated Evidence 5, Live Evidence 1, tasks 5.9–5.12). **Rigor:** Focused, context-integrated.
+- **Stage 1 (context-integrated):**
+  - PR5-F1: the `governed-work` MODIFIED requirement keeps both accepted scenarios and adds one; Operations task 5.9 is present.
+  - PR5-F2: `checkTree` classification and the post-archive verification set are in D6 and tasks 5.1/5.3.
+  - PR5-F3: first-parent history, merge verification and the at-most-two limit are in D6 and task 5.3.
+  - PR5-F4: the eligible-byte table and the indentation fixture (5.2) are in place.
+  - PR5-F5: the single seriousness rule is applied in D4, D6, both requirements and task 5.4.
+  - PR5-F6: the Why paragraph is added.
+  - The replay table names exact commits for all eight cases, all present locally. Live Evidence 1 states the owner launch approval at Execute.
+- **R6-1 (bounded wording leftovers):** Automated Evidence 4 still said `git diff -w`, contradicting PR5-F4. The Human Acceptance bullet said "only meaning-preserving", and two design lines said "seriously". Disposition: accepted; exact meaning-restoring correction, applied in the same session through Change Update.
+- **Acceptance preview:**
+  - Automated Evidence 1–3 as before; Automated Evidence 4 (walkthroughs) and 5 (historical replay);
+  - Live Evidence 1 (four live judgment sessions; launch approval at Execute);
+  - Human Acceptance 1 (procedure text, replay sorting, live judged-stop reports).
+- **Result:** **stable** after R6-1. Plan stability grants no execution authority. Next: Change Execute tasks 5.1–5.12, then the originating Change Review.
