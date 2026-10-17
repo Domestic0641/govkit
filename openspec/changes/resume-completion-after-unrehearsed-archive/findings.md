@@ -124,3 +124,15 @@ Coverage is **bounded** to CR2-F1 restoration source/comparison and dependent pr
 The originating presiding Change Review receives the frozen scope packet in evidence.md. Continue its bounded Stage 1/Stage 2 assessment and archive-applicability/acceptance gates; this worker has not disposed CR2-F1, declared stability or opened Human Acceptance. Full suite passes 386 with 2 platform skips; strict change and 24 accepted specs, catalog check, focused links and diff check pass.
 
 Writing reconciliation: this return packet was rewritten to lead with the frozen delivery and exact review boundary. Provenance, baselines, risk, evidence limits and pending review/acceptance remain explicit.
+
+## Bounded Stage 1 and Stage 2 — CR2-F1 resolved
+
+Owner direction: “Ok continue” resumes the pending bounded Change Review; no acceptance or Completion grant is inferred. Preflight retains automatic correction-return provenance, context-integrated Stage 1 and the frozen delivery/base recorded above.
+
+Stage 1 compared the complete four-path correction with round 7, D2/D4/D6 and the changed completion scenarios. Step 7 and rehearsal-bytes route to P restoration; P is A or the verified step 5 merge, while lineage checks retain A. Both regenerated and saved-pre-archive comparisons must pass. Missing saved JSON or failed comparison is a judged stop. The fixture exercises a generated-only merge with a cleanly merged T spec change, real fixture archive and byte divergence; its positive P and negative A results directly protect the reported failure. It introduces no production code or additional persistent state. No new blocker, warning or suggestion was found in this bounded scope.
+
+Stage 2: **CR2-F1 resolved**. The delivery realizes the approved minimal correction without weakening restoration proof or changing authority. Earlier review conclusions and unaffected evidence are preserved. The combined correction adds no architecture or operating burden beyond source selection and the existing saved JSON dependency. Documentation entry points, task source and delta scenarios agree; the generated projection is unchanged. No roadmap consequence or skip_specs contradiction exists.
+
+Archive applicability: fresh OpenSpec 1.14.1 Show inventory and strict validation passed. Direct comparison of current accepted counterparts retains all scenarios in the five MODIFIED requirements (2 governed-work, 9/7/2 change-completion, 2 agent-action-runtime). Changed divergence/resumption scenarios explicitly preserve T through P and require the saved rehearsal match. No scenario-loss or undispositioned note/retirement issue was found.
+
+Result: **review stable; Human Acceptance 1 pending**. No archive, integration, publication, acceptance or launch has been performed.
