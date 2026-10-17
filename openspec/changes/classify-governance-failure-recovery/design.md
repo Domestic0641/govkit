@@ -54,6 +54,11 @@ names the failure it follows.
 
 ### D0. Diverged rules warn and continue; only absent rules fail
 
+Change Review round 2 owner decision: a prompt that has the managed-block
+marker but cut-off or missing rules after it also counts as diverged ("any
+discrepancy … just gives an alert and asks them to read the live file"). Only
+a prompt with no marker is absent.
+
 The owner decided this in Plan Review round 2: "Couldn't that just be a
 message saying warning … they're diverged. Please read the template for the
 latest instructions … Continue unless there's a real problem."
@@ -237,10 +242,29 @@ Permission gates are unchanged.
 
 ## Specification impact
 
-This changes behavior in `agent-action-runtime`, so a delta is required. The
-delta modifies two requirements and adds three:
+This changes behavior in three capabilities, so deltas are required. Each
+modified requirement changes only the loaded/current rules-divergence meaning
+(warn and continue; a marker with cut-off rules counts as loaded); everything
+else is copied unchanged:
 
-- diverged rules warn and continue (both modified requirements);
+- `agent-action-runtime`: "Generated stable rules preserve complete effective
+  instructions" and "Essential later context comes from loaded policy or
+  qualified recovery";
+- `governance-action-qualification`: "Dynamic rule omission requires matching
+  actual loaded context" and "Loaded and current policy mismatches refuse and
+  hashes grant no authority";
+- `governed-work`: "Generated kernel presence supplies neither state nor
+  authority" and "Missing context stops effects and the kernel grants no
+  authority".
+
+`governance-action-qualification` "Clarification answers and policy delivery
+need no extra machinery" stays unmodified: the divergence warning is a
+delivered instruction to read a file, not a policy hot reload, a receipt store
+or a routine per-turn reread.
+
+The `agent-action-runtime` delta also adds three requirements:
+
+- diverged rules warn and continue (the first modified requirement above);
 - binding failures name their cause, and every failure names its class and
   fix;
 - classes are guidance only, and follow-on failures name their origin.

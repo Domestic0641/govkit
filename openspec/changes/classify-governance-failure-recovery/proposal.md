@@ -10,8 +10,9 @@ follow-on `osgk-context-receipt-uncertain` that hides the original cause.
 
 The agent therefore can't tell a failure it can recover from in-session from
 one that needs a new session, the owner, or a full stop. In the source session
-(`01a14735`), the managed `AGENTS.md` block was edited after the session
-started. `qualifiedKernel` then failed every later message with the generic
+(`01a14735`), the Governance rules template
+(`.openspec-kit/templates/agents-block.md`) changed after the session loaded
+its rules. `qualifiedKernel` then failed every later message with the generic
 error. The only remedy, a new session, was found only by reading the code.
 
 ## What Changes
@@ -31,8 +32,9 @@ error. The only remedy, a new session, was found only by reading the code.
   paragraph unchanged.
 - Make a follow-on `receipt-uncertain` name the earlier failure that caused
   it.
-- Add class and fix text to the three tool-error failures,
-  `osgk-native-bash-overlap-unsupported` and `osgk-bash-settings-unreadable`.
+- Add class and fix text to the three tool-error failures:
+  `osgk-native-bash-overlap-unsupported`, `osgk-bash-settings-unreadable` and
+  `osgk-native-input-rejection-context-mismatch`.
 - Extend `confirmationFailureDetails` with a class. Don't add a second
   registry.
 - Document the classes in `.openspec-kit/docs/governance-confirmation.md`.
@@ -51,10 +53,18 @@ None.
 ### Modified Capabilities
 
 - `governance-action-qualification`: diverged loaded rules warn and continue
-  (modifies "Dynamic rule omission requires matching actual loaded context").
+  (modifies "Dynamic rule omission requires matching actual loaded context"
+  and "Loaded and current policy mismatches refuse and hashes grant no
+  authority").
+- `governed-work`: diverged loaded rules warn and continue (modifies
+  "Generated kernel presence supplies neither state nor authority" and
+  "Missing context stops effects and the kernel grants no authority").
+  Added after Change Review round 3 with owner approval ("approve",
+  2026-10-17).
 - `agent-action-runtime`:
   - diverged loaded rules warn and continue (modifies "Generated stable
-    rules preserve complete effective instructions");
+    rules preserve complete effective instructions" and "Essential later
+    context comes from loaded policy or qualified recovery");
   - automatic failure guidance names the cause, class and fix;
   - follow-on failures name their origin.
 
@@ -203,10 +213,10 @@ unchanged code, record the delivered failure. After the change:
 - The existing suites pass. The only assertion edits allowed are:
   - code-string changes from `osgk-context-projection-unavailable` to the
     real code;
-  - the meaning change in "missing or stale loaded kernel blocks continuing
-    context and fresh projection" (`tests/agent-action-runtime.test.mjs`):
-    a stale kernel now warns and continues, and a missing kernel still
-    blocks. Each edited assertion keeps its fail-closed meaning (reuse
+  - the kernel test in `tests/agent-action-runtime.test.mjs`, renamed "a
+    session without the loaded managed block blocks…": it has no stale
+    case, so only its code string and name change; the stale case is covered
+    by the new Automated Evidence 1 tests. Each edited assertion keeps its fail-closed meaning (reuse
   suppressed, `osgk.cgf-failed` recorded), and `evidence.md` lists every
   edited test.
 - One assertion shows no raw exception text or path in delivered text or

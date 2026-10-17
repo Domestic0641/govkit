@@ -202,8 +202,8 @@ delivers qualified GOVERNED instructions.
 | Row | Proof |
 | --- | --- |
 | `binding-changed:history-rewritten` | live: "history causes and one-step restoration" |
-| `binding-changed:retained-entry-missing` | live: "re-establish rows restore delivery…" |
-| `binding-changed:state-result-mismatch` | live: Evidence 1 diverged test (manual recovery, then establish, then reminder) |
+| `binding-changed:retained-entry-missing` | live, fault kept: "re-establishment recovers with the fault still in place" |
+| `binding-changed:state-result-mismatch` | live, fault kept: "re-establishment recovers with the fault still in place" |
 | `confirmation-attempt-unresolved` | live: malformed private attempt (`invalid-attempt`), then restore |
 | `context-receipt-uncertain` | live: Evidence 3 (follow-on, then establish, then delivery) |
 | `automatic-preparation-unavailable` | existing: `agent-action-runtime` "fresh manual recovery retires failure guidance…" |
@@ -222,7 +222,7 @@ Review. They aren't treated as passed.
 | Class | Case | Test |
 | --- | --- | --- |
 | retry-safe | Bash overlap | "Bash tool errors keep their prefix…" |
-| owner-action | unreadable settings | existing settings test (prefix and `Recovery: owner-action.`) |
+| owner-action | unreadable settings | existing settings test (exact message with `Recovery: owner-action.` and fix) |
 | owner-action | native interruption before attempt | explicit-row test (`confirmationFailureDetails`) |
 | re-establish | input-rejection mismatch (tool error) | source and row check only (see above) |
 | new-session | session changed | Evidence 3, final step |

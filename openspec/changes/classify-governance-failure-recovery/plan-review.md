@@ -153,3 +153,26 @@ Added D6 with a proof-first, pre-approved fallback, Automated Evidence 5 and
 task 3.5. Context-integrated Verification: no spec scenario names this code,
 D2 is consistent, and the fallback preserves current behavior. Result:
 stable.
+
+## Round 6: Change Update after Change Review round 3
+
+- **Owner approval:** "approve" (2026-10-17), covering the RF3-1 spec
+  updates, including the third capability `governed-work`, plus the RF3-2
+  and RF3-3 wording fixes.
+- **Plan changes:**
+  - New MODIFIED deltas, each changing only the divergence meaning:
+    - `agent-action-runtime` "Essential later context…";
+    - `governance-action-qualification` "Loaded and current policy
+      mismatches…";
+    - `governed-work` "Generated kernel presence…" and "Missing context
+      stops effects…".
+  - The design records why "no policy hot reload" stays unmodified.
+  - The spec states that a marker with cut-off rules is divergence.
+  - The follow-on requirement is limited to receipt uncertainty and
+    describes the chained origin.
+  - The planning conditional is removed from the in-session scenario.
+  - The D0 owner decision from round 2 is recorded in the design.
+  - Proposal and evidence wording is reconciled with delivery.
+- **Validation:** `openspec validate --strict` passes. The archive
+  rehearsal follows the commit.
+- **Review:** isolated Plan Review, recorded below.

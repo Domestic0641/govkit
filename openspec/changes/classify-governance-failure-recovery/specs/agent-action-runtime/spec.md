@@ -23,6 +23,28 @@ Stable Frame Decision Rules and Working Mode Guidance SHALL be maintained togeth
 - **WHEN** a necessary decision or essential context remains unresolved
 - **THEN** dependent effects stop and existing qualified sources/recovery apply without replaying uncertain effects or importing historical question authority
 
+### Requirement: Essential later context comes from loaded policy or qualified recovery
+Actual qualified loaded policy, conversation/results and applicable workflow
+instructions SHALL supply essential later context; missing/stale essential
+context SHALL stop affected work or use existing qualified recovery. Loaded
+Governance rules that differ from the current rules template are not stale
+essential context: delivery continues with the divergence warning. Existing
+self-contained initial/manual serving MAY supply missing instructions when
+qualified, but SHALL NOT authorize repetitive automatic packets, source hot
+reload or stale reliance.
+
+#### Scenario: Kernel is absent or loading is unqualified
+- **WHEN** essential matching loaded policy cannot be established
+- **THEN** existing qualified self-contained initial/manual instructions may be used, but absent essential later context blocks affected work rather than normal repeated injection
+
+#### Scenario: Loaded rules differ from the current template
+- **WHEN** the session loaded the OSGK managed block, including a cut-off one, and its rules differ from the current template
+- **THEN** work continues with the divergence warning pointing to the template; no module is reloaded and the warning grants no permission
+
+#### Scenario: Unresolved assessment or manual recovery
+- **WHEN** a necessary decision or essential context remains unresolved
+- **THEN** dependent effects stop and existing qualified sources/recovery apply without replaying uncertain effects or importing historical question authority
+
 ## ADDED Requirements
 
 ### Requirement: Binding failures name their cause and every failure names its class
@@ -39,7 +61,7 @@ default to `stop`.
 
 #### Scenario: Failure recoverable in-session
 - **WHEN** a binding failure is caused by rewritten history, a missing retained entry or a changed state result
-- **THEN** it names that cause and class `re-establish` (or `new-session` where the restoration proof failed), and its fix says to re-establish once and to treat a recurrence as `stop`
+- **THEN** it names that cause and class `re-establish`, and its fix says to re-establish once and to treat a recurrence as `stop`
 
 #### Scenario: Tool-level failure
 - **WHEN** overlapping native Bash calls, unreadable Bash settings or an input-rejection context mismatch stop a command
@@ -59,13 +81,13 @@ existing safeguard unchanged.
 - **THEN** reuse suppression and `osgk.cgf-failed` recording behave as before and no command runs automatically
 
 ### Requirement: Follow-on failures name their origin
-A receipt-uncertainty or repeated failure that follows an earlier recorded
-failure SHALL name that earlier code and cause, until a recorded determination
+A receipt-uncertainty failure that follows an earlier recorded failure SHALL
+name the first such failure's code and cause and take its class, until a recorded determination
 or session reset clears the uncertainty.
 
 #### Scenario: Follow-on failure
-- **WHEN** a receipt-uncertainty or repeated failure follows an earlier recorded failure with no recorded determination between them
-- **THEN** the delivered text names the earlier code and cause
+- **WHEN** a receipt-uncertainty failure follows an earlier recorded failure with no recorded determination between them, including after other follow-ons
+- **THEN** the delivered text names the first failure's code and cause and gives its class; an exact repeat of the same code and cause names no separate origin
 
 #### Scenario: Failure after recovery
 - **WHEN** a failure follows a re-establishment that recorded a determination
