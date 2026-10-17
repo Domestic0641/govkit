@@ -350,3 +350,21 @@ unclaimed.
   refused with `SERVER_ALREADY_RUNNING`: another server instance already
   serves this checkout. Nothing was uploaded or run. Per host policy the
   attempt stopped; the owner must close the other instance or run from it.
+- **Windows rerun, third attempt (completed):** after the owner said "Try
+  again", the upload succeeded (`windows_put` request
+  `d2e3eb32-b010-41ef-970d-4442f49c3b34`, SHA-256 `5bc32472…`). That first
+  bundle was a setup defect: it was built without `--tags`, unlike E5. On host
+  `C3LV99J4` (Node v24.20.0, Git 2.55.0.windows.3) the run at `98d79cc0`
+  passed 12 and failed 6. Every failure was `git rev-parse v1.x.0` on a
+  missing release tag. The CR-1 source/cleanup test passed. The log is
+  [windows-cr1-untagged-tests.log](evidence/windows-cr1-untagged-tests.log)
+  (SHA-256 `49fa4742…`), kept as setup-failure evidence, not a code result.
+- **Windows rerun, corrected setup:** the bundle was rebuilt as in E5
+  (`--tags`, 59 tags). The same command, test file and pass criteria were used,
+  with only setup changed. Run request `29cd6acc-daf5-4d71-b2f0-5f27d77dcc3b`
+  exited 0: 18 passed, 0 failed, 0 cancelled, 0 skipped, in 125.7 s within the
+  600 s limit. The [complete log](evidence/windows-cr1-complete-tests.log) has
+  SHA-256 `237035ef…`. The clone was removed through Node, and
+  `windows_cleanup` reported `clean` for session `s-80fbb51b241f`. CR-1
+  cleanup on Windows is **supported within tested conditions**. The symlinked
+  `TMPDIR` case is skipped by design on `win32`, so it was not run there.

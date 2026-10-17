@@ -247,3 +247,11 @@ block, its test, evidence ledger) and reviews it in context.
   rerun needs owner approval. The owner may instead waive it, and the waiver
   will be recorded as waived, not passed.
 - **Stage 2:** stable apart from the Windows decision. No other findings.
+
+### Windows proof decision — resolved
+
+The owner approved the focused native rerun. At `98d79cc0` on work-laptop it
+passed 18/18 after one setup-only correction (the bundle lacked tags); see
+`evidence.md`. With CR-1 and CR-2 resolved and Windows proof restored, Stage 2
+is **stable**. The plan names no Human Acceptance observations. Acceptance of
+the delivered change is the owner's explicit decision before Change Complete.
