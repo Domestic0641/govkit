@@ -63,3 +63,41 @@ explicit approval; do not treat plan stability as new effect authority.
 
 Checkpoint action: b849f0ca is now reviewed and preserved; subsequent delivery
 and observation records use an Execute successor, not amendment.
+
+## Change Review Preflight: initial completed delivery
+
+- Entry provenance: automatic from the frozen Execute packet in evidence.md,
+  delivery checkpoint 13b59e3a8bc238aabc26ba8f29e020785ea76d66.
+- Placement: canonical change branch and exact checkpoint in the registered
+  worktree; actual Paseo session verification passed, worktree clean.
+- Runtime and readiness: fresh OpenSpec 1.14.1 preflight passed; Status resolves
+  this change in the repository root, planning complete; Apply reports all
+  6/6 tasks complete. Strict validation and diff whitespace checks passed.
+- Review baseline: stable plan 275103a3, with bounded protocol correction
+  b849f0ca reviewed in 9bba21d6. No prior independent delivery review exists.
+- Coverage: new. The full delivered implementation, documentation, test and
+  live-check evidence surfaces listed in the frozen Execute packet require
+  first delivery review. The protocol-only review does not supply a delivery
+  baseline. Scope is bounded by the named paths and observed Git history.
+- Stage 1 selection: isolated read-only, required for automatic new delivery.
+  Suggested rigor: Focused, covering Git safety, result/status preservation,
+  caller/primary contract, fixed proof conditions and documentation fidelity.
+- Evidence dependencies: cleanup library and renderer, two focused test files,
+  specified Operations passages, change plan and evidence. Other active
+  worktrees remain separate; no concurrent changes entered this clean branch.
+- Reason for session move: the Execute session must not dispatch isolated
+  Stage 1 directly. The receiving planner continues this automatic provenance,
+  freezes the contained packet, dispatches Stage 1 and presides over Stage 2.
+- Planner selection: configured planner role default tier,
+  claude-bridge/claude-opus-5-5, low thinking, ask-on-escalation. The profile
+  helper verified the live pair; no escalation or owner-model substitution.
+
+The review handoff explanation was rewritten around the practical next step
+and independent review boundary. Exact provenance, coverage, role/pair and
+checkpoint were retained. No review outcome, acceptance or completion is
+claimed.
+
+Checkpoint decision: source owner Execute; 13b59e3a is the frozen relied-upon
+delivery and is preserved. Append this preflight in one Execute successor for
+durable session transfer, then use session-handoff for Change Review. No push,
+archive or production mutation is included.
