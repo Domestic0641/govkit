@@ -50,3 +50,35 @@ supports the strategy and changes none of it.
 
 Writing reconciliation: the confirmed preview and `roadmap.md` agree. The
 roadmap adds a concrete real-use scenario and drops item 5's old "last" rationale.
+
+## Review
+
+Preflight: automatic entry from Authoring checkpoint `6148f5c7`; bounded
+coverage (item 5, sequence note, one evidence bullet); Focused rigor;
+context-integrated Stage 1.
+
+Stage 1 checks:
+
+- Item 5 carries every confirmed point: completion merges the default branch
+  itself, low-risk classes resolve automatically, proof gates the
+  resolution, only complex conflicts escalate with options, evidence is
+  recorded, and merge and push still move onto `./osgk integrate`.
+- The real-use scenario reproduces the 2026-10-17 failure and includes one
+  negative case.
+- The boundary keeps acceptance meaning. It is consistent with item 1, whose
+  `./osgk integrate` still stops on conflict, and with the no-rebase decision.
+- The sequence (5 → 2 → 4) is recorded with its friction rationale. Item 5
+  depends only on item 1, which is done.
+- The evidence link resolves to the archived change's
+  `## Completion rehearsal blocked by current default` section.
+- Link check over the collection found one stale link from before this
+  revision: item 3 still pointed at its packet's former active path. It now
+  points to the archived packet. This is a locator fix; meaning is unchanged.
+- The moved initial review is byte-identical to the former `review.md`.
+
+Stage 2: no correction findings. Nonblocking: generated
+`governance-actions.html` on `main` may be stale after the 2026-10-17 keep-main
+resolution; regenerating it is outside this roadmap's scope.
+
+Result: stable. Publication to `main` and worktree cleanup are covered by
+the owner's approved sequence.

@@ -136,7 +136,7 @@ evidence and acceptance.
 - **Primary real use scenario:** Defined at initiation.
 - **Dependencies:** Item 1 complete.
 - **Why now:** The owner planned it to follow item 1.
-- **Boundaries:** Its [active packet](../../improvements/features/govern-improvement-lifecycle-and-deduplication/improvement.md)
+- **Boundaries:** Its [packet](../../improvements/archive/2026-10-16-govern-improvement-lifecycle-and-deduplication/improvement.md)
   stays unchanged here; its initiation adopts it. Shares files with item 2;
   whichever is delivered second reconciles them.
 
