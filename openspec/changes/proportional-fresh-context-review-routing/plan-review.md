@@ -64,3 +64,25 @@ All ten findings were corrected in one batch, in a successor commit linked to `2
   - L11 now runs as two turns, and follow-ups are defined.
   - Documentation surfaces and paths are corrected, and the link-check scope is extended.
 - **Tasks:** 1.2, 1.3, 1.4, 3.1, 4.5 and 5.1 are updated to match.
+
+## Round 2
+
+### Preflight — scope the review
+
+- **Target:** `change/proportional-fresh-context-review-routing@b43c7e5d612fdfc9d1700e532ec3e3255419269c`, the Change Update successor of `2829abab`. The branch is clean, its base is `03251620`, and it is in its canonical worktree.
+- **Readiness:**
+  - `openspec validate --strict` passes;
+  - the practice archive against `main` returns `passed`;
+  - the link check finds 0 bad links;
+  - `git show --check` is clean.
+- **Entry provenance:** automatic, Change Update return.
+- **Coverage:** `effectively new`. The batch modified or removed about 40 requirements across 8 specs, so it cannot be bounded reliably against the Round 1 baseline.
+- **Rigor:** Deep, for the same reasons as Round 1.
+- **Stage 1 mode:** isolated (automatic, effectively new, above Verification).
+- **Reviewer:** contained `pi-reviewer` through `session-handoff.mjs start --kind plan`.
+  - Selection: role `plan-reviewer`, default tier, setting `ask-on-escalation`, so no question was asked.
+  - Requested pair: `claude-bridge/claude-opus-5-5` / `medium`.
+  - Session `09299e12-75b3-4a84-bf3f-6a2ae0ec68bd`.
+  - **Result:** status `ambiguous`, reason `review-timeout`. Cleanup and post-check `completed`.
+  - No partial result is admitted. Under *Isolation failures admit no partial result* the external-reviewer route applies, and the local reviewer is not run again.
+- **External packet:** the helper's frozen packet for `b43c7e5d` is preserved as [plan-review-r2-external-packet.md](plan-review-r2-external-packet.md).
