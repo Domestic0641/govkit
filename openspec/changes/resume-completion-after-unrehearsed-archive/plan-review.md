@@ -86,3 +86,12 @@ The presiding context checked every finding against the cited sources at `f7e82a
 - **Verification:** the scenario now matches D3, D4 and task 1.1; the spec delta remains behavior-changing; no new defects.
 - **Acceptance preview:** unchanged from round 3.
 - **Result:** **stable**. Plan stability grants no execution authority.
+
+## Round 5 — Preflight (Change Review correction RF1–RF4 and D6)
+
+- **Entry provenance:** automatic. This is the Change Update return from Change Review Stage 2. The owner confirmed the correction ("Approved.") as recorded in `findings.md` at `2b94cff4`; the update checkpoint is `83eee12f`. Ultimate route: stable Plan Review → Change Execute (tasks 5.1–5.8) → the originating Change Review.
+- **Placement:** branch `change/resume-completion-after-unrehearsed-archive`, canonical worktree, base `main`, tip `83eee12f`, clean. Strict change validation passes; specs 24/24 pass; `isPlanningComplete` true; the complete-plan ledger has tasks 1–4 done and 5.1–5.8 open.
+- **Practice archive:** `--target-ref main` → `merge-conflict`, only on `.openspec-kit/docs/generated/governance-actions.html`. The corrected deltas archived and validated strictly before the merge stage. Under this skill, a merge conflict is reported by path only; it is not a plan defect.
+- **Coverage:** **effectively new**. New decision D6 and a new accepted requirement loosen a kit-wide integration safeguard (a merge of **T** in **A..C**, and judged-stop continuation inside Completion). D2 and D4 are also revised.
+- **Rigor:** **Deep**. The consequential change is to a safety rule, on a recovery path the owner relies on.
+- **Stage 1:** isolated read-only, as automatic effectively-new review requires. Baseline `2b94cff4` (the plan before this correction), checkpoint `83eee12f`.
