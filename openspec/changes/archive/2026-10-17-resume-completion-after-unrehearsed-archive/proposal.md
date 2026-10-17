@@ -4,7 +4,7 @@ On 2026-10-16 Change Complete stopped after the real OpenSpec archive of `report
 
 Repository history shows the same pattern more broadly. About half of the ten recorded Completion stops were purely mechanical: whitespace, a generated file needing regeneration, or bytes from the wrong runtime. Each still forced a restart through Execute and Review, or a DIRECT bypass. The others genuinely needed judgment. The inventory is in `evidence.md` (PR5-F6).
 
-The earlier change [`recover-interrupted-change-completion`](../archive/2026-10-14-recover-interrupted-change-completion/proposal.md) kept that refusal and moved every check that can fail ahead of the real archive. That design assumes the rehearsal predicts the real archive exactly. This incident shows that the assumption can fail.
+The earlier change [`recover-interrupted-change-completion`](../2026-10-14-recover-interrupted-change-completion/proposal.md) kept that refusal and moved every check that can fail ahead of the real archive. That design assumes the rehearsal predicts the real archive exactly. This incident shows that the assumption can fail.
 
 ## What Changes
 
@@ -47,7 +47,7 @@ None.
 
 ## Origin
 
-- Adopted packet: [`resume-completion-after-unrehearsed-archive`](../../../improvements/archive/2026-10-16-resume-completion-after-unrehearsed-archive/improvement.md), with its [disposition](../../../improvements/archive/2026-10-16-resume-completion-after-unrehearsed-archive/disposition.md). All three recommendations are adopted.
+- Adopted packet: [`resume-completion-after-unrehearsed-archive`](../../../../improvements/archive/2026-10-16-resume-completion-after-unrehearsed-archive/improvement.md), with its [disposition](../../../../improvements/archive/2026-10-16-resume-completion-after-unrehearsed-archive/disposition.md). All three recommendations are adopted.
 - Packet scan (2026-10-16, base `7b83bbb`): the sibling bug packets `harden-release-command`, `preserve-working-state-after-refused-confirmation` and `untrusted-worktree-correlation-diagnostics` are being planned in parallel sessions. They are related only by history and stay unchanged. Other active packets are unrelated and stay unchanged.
 
 ## Confirmed planning authority

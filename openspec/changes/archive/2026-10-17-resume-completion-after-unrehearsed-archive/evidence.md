@@ -84,7 +84,7 @@ The archive guide now names the pinned entry and links its immediate post-archiv
 
 ### Human Acceptance 1 — material prepared (task 4.4; acceptance pending)
 
-After independent Change Review, the owner can inspect [Change Complete](../../../.agents/skills/osgk-change-complete/SKILL.md#procedure), steps 5–7 and 11, and [Resume after the real archive](../../../.agents/skills/osgk-change-complete/SKILL.md#resume-after-the-real-archive). The four acceptance points are: the real archive uses the pinned entry; divergence is named and leaves a committed recovery checkpoint; resumption permits only meaning-preserving corrections and existing integration; step 11 no longer contradicts that route. This prepares the review material only; it records no owner acceptance. Same-context rewrite replaced a proposed repeated excerpt with exact links and the four decision points, avoiding a second procedural source while retaining the reviewed acceptance scope.
+After independent Change Review, the owner can inspect [Change Complete](../../../../.agents/skills/osgk-change-complete/SKILL.md#procedure), steps 5–7 and 11, and [Resume after the real archive](../../../../.agents/skills/osgk-change-complete/SKILL.md#resume-after-the-real-archive). The four acceptance points are: the real archive uses the pinned entry; divergence is named and leaves a committed recovery checkpoint; resumption permits only meaning-preserving corrections and existing integration; step 11 no longer contradicts that route. This prepares the review material only; it records no owner acceptance. Same-context rewrite replaced a proposed repeated excerpt with exact links and the four decision points, avoiding a second procedural source while retaining the reviewed acceptance scope.
 
 ### Automated Evidence 3: Validation — incomplete (task 4.1)
 
@@ -618,7 +618,7 @@ The single content-conflict path is `.agents/skills/osgk-plan-review/SKILL.md`, 
 
 A has:
 
-> 3. For automatic isolation follow [Freeze a contained packet](../../../.openspec-kit/standards/review-and-response.md#freeze-a-contained-packet) for the owner-selected local/external route, validation, fallback and one-shot read-only return.
+> 3. For automatic isolation follow [Freeze a contained packet](../../../../.openspec-kit/standards/review-and-response.md#freeze-a-contained-packet) for the owner-selected local/external route, validation, fallback and one-shot read-only return.
 
 T has:
 
@@ -817,7 +817,7 @@ Final post-live checks: `node --test tests/*.test.mjs` ran 387 tests: 385 passed
 
 ### Human Acceptance 1 — refreshed material, acceptance pending
 
-After independent Change Review is stable, inspect [Completion's procedure](../../../.agents/skills/osgk-change-complete/SKILL.md#procedure), especially steps 5–7 and 10–11, [mechanical resolution and judged stops](../../../.agents/skills/osgk-change-complete/SKILL.md#mechanical-resolution-and-judged-stops), and [post-archive resumption](../../../.agents/skills/osgk-change-complete/SKILL.md#resume-after-the-real-archive). Decide whether the delivered behavior meets the approved outcome:
+After independent Change Review is stable, inspect [Completion's procedure](../../../../.agents/skills/osgk-change-complete/SKILL.md#procedure), especially steps 5–7 and 10–11, [mechanical resolution and judged stops](../../../../.agents/skills/osgk-change-complete/SKILL.md#mechanical-resolution-and-judged-stops), and [post-archive resumption](../../../../.agents/skills/osgk-change-complete/SKILL.md#resume-after-the-real-archive). Decide whether the delivered behavior meets the approved outcome:
 
 - The real archive uses the pinned runtime. Divergence is named, checkpointed and restored from unchanged A before continuation.
 - Only mechanically proven eligible whitespace, generated output and pinned rehearsal bytes continue automatically. Other problems get exact differences, a seriousness judgment and a recommendation with alternatives.
@@ -925,3 +925,37 @@ After the stable bounded Change Review and evidence summary, the owner said: “
 Accepted reviewed delivery: `7e0ef97aa8a463080d5fb4820db93844c7db3c74` (substantive correction `fa0258d9`). This acceptance-record successor is the entry checkpoint for Completion; Completion independently qualifies its exact A and all operational authority, archive, integration and publication gates. Owner requests completion; fresh worker launch remains a separate approval question. No archive, integration or publication has occurred.
 
 Writing reconciliation: this acceptance record was rewritten to distinguish the explicit owner decision from evidence limits and pending operational gates; exact source words and immutable checkpoints remain unchanged.
+
+## Completion admission, mechanical merge and approved validation correction
+
+Accepted A is `7ef16568284809030eef94e2b5a1fdb3be17cde7`; qualified published T is `03251620be438864f854784f398735cc6676e73a`. Canonical registered worktree and actual Paseo session match. Human Acceptance 1 and current bounded Change Review remain authoritative. All 31 tracked tasks are done. Evidence 1–5 and Live Evidence 1 retain their recorded terminal results and limitations. No retirement or skip-specs decision applies.
+
+Initial rehearsal returned `merge-conflict` only for `.openspec-kit/docs/generated/governance-actions.html`, class `generated`, mechanical true. All other paths merged cleanly. Current-default review, trust, checkout diagnostics, release and DIRECT rules remain preserved; no changed-base effect invalidates this delivery's accepted behavior. Regeneration resolves the sole conflict. The first required suite returned 396 passed, 1 failed, 2 skipped: `tests/improvement-organization.test.mjs:18` expected `['bugs', 'features']`, actual `['features']`. Adoption of the last bug packet leaves no Git-tracked bugs directory.
+
+Completion stopped before archive. The owner answered “Yes” to the exact recommendation: permit an absent empty class directory while still checking every existing packet. This is a non-serious validation-only resolution, not a waiver, new review pass or acceptance change. Only that test's directory-presence assertion and missing-class traversal changed; unknown classes and every present packet's classification remain checked. Alternatives were to leave Completion stopped or obtain a broader correction; neither was performed. The retained merge prevented compatibility preflight from admitting an evidence write at the stop; no evidence append was made then.
+
+Focused tests pass 3/3. Required full rerun passes 397, fails 0, skips 2 (399 total). All 24 accepted specs validate strictly; catalog --check and correction diff checks pass. Mechanical merge P is `1cea756ec997a92fd4ea079c05c9a71e9d3fbc3d`, parents A then T. A is unchanged. One pre-archive merge has been used. Rehearsal before the merge commit still projected old HEAD's catalog and reported the same generated conflict; the committed-P rehearsal passes with zero raw whitespace findings. External passing JSON is `/tmp/resume-completion-passing-rehearsal.json`; it must remain available through real-archive comparison. Raw broad staged diff checking also reported pre-existing whitespace in T's archived harden-release-command captured logs; those bytes were imported unchanged from T, not corrected or claimed clean. The actual prospective-tree checks against T pass.
+
+The used packet source `improvements/bugs/resume-completion-after-unrehearsed-archive/improvement.md` is unchanged between planning base `7b83bbb507916341a63657fdecc6095c12d1d073` and T. The sole authorized packet effect is its intact archive plus disposition. No unrelated packet effect or roadmap change appears in T-to-P. Standalone origin: no Status preparation and no roadmap mutation. Latest published strategy records this change as unrelated/standalone; no material strategic consequence identified.
+
+Precomputed links: nine outbound local destinations in active artifacts need one extra parent traversal after archive; the adopted packet disposition's incoming proposal link must point to the archive. No executable dependency on the active change path was found. No prior completion recovery checkpoint exists. Retain workspace `wks_62775fb326a5f806` and its current branch/worktree; no workspace archival or removal is authorized. Repository policy balanced and GitHub direct-eligible; publication and final safe cleanup remain pending independent final guards.
+
+Checkpoint decision: owner-authorized Completion; prefix `complete:`. Preserve relied-upon A and mechanical merge P. Finish one exact archive/link/evidence completion successor C, then integrate with parents T and C. No implementation, plan, review, acceptance or strategy mutation is included. Final integration/publication/cleanup results will be reported from verified refs without a post-publication evidence successor.
+
+Writing reconciliation: admission, failure/grant, validation and checkpoint passages were rewritten for the completion operator and owner to lead with actual results. Exact identifiers, failed diagnostics, authorization, retained bytes and unfinished effects remain explicit.
+
+## Completion archive and final-tree preparation
+
+The real archive ran exactly once through pinned `openspec-native.mjs`, OpenSpec 1.14.1, after fresh compatibility preflight and passing rehearsal. Structured success: archive `2026-10-17-resume-completion-after-unrehearsed-archive`; specsUpdated true; requirements added 3, modified 5, removed 0, renamed 0. No warnings. Immediately afterward, before corrections, links or evidence writes, `--compare-synced /tmp/resume-completion-passing-rehearsal.json` returned passed with empty paths and null detail. No divergence or output correction occurred. Active source is absent and exactly one archive destination exists.
+
+Updated accepted specs: agent-action-runtime, change-completion, governed-work. No capability deletion/migration or scenario-loss warning occurred. Applied nine precomputed link occurrences (six unique destinations) across archived evidence/proposal and the one incoming adopted-packet disposition link; all local Markdown destinations resolve. External, fragment-only and code text remain unchanged. No executable active-path dependency remains. Standalone/no material strategy consequence: no roadmap write or follow-up.
+
+Final checkpoint scope: exact selected active-to-archive move, three synchronized accepted specs, precomputed links and this evidence. Test-only correction and generated regeneration are already in P. Preserve A and P; C is their completion descendant. Integration, publication and cleanup are still pending their immediate guards. Workspace and current branch remain retained by design; no release of external recovery/use is inferred.
+
+### Final verification and publication boundary
+
+Strict post-archive specs validation passes 24/24; generated check, ordinary owned diff checks and archived/incoming link destination checks pass. Exported checkTree against A/current T passes both raw synchronized-spec and prospective-integration checks with no findings. First-parent A-to-C history contains only the permitted pre-archive merge and selected completion checkpoint; its second-parent T history is excluded from packet/roadmap effect checks. T-to-completion roadmap diff is empty. Used-packet drift check against planning base and current T is empty; the one authorized intact adoption is the only packet effect. There is no unfinished recovery container.
+
+Fresh origin fetch confirms T unchanged, GitHub remains direct-eligible, topic remote ref is absent, and the current change worktree is clean before this final evidence append. The primary checkout has only pre-existing untracked `.osgk/` and `dist/`; do not alter them. Balanced publication qualifies one non-force publication of verified no-fast-forward M (parents T then final C, tree equal to C because T is its ancestor), followed by exact-branch cleanup assessment. No unrelated branch release/deletion is authorized. Current Paseo-held branch/worktree/workspace must remain. Cleanup may safely advance local main or report retention. Actual M, remote verification and cleanup will be returned from resulting refs/output, without a post-publication evidence successor.
+
+The completion commit remains provisional and unreviewed by another actor. Fresh origin fetch finds no remote containment of its provisional tip; no dependent package or later commit relies on it. Amend only this evidence append into that same completion checkpoint, preserving A and P. Final-tree checks must be repeated afterward.
