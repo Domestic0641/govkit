@@ -135,7 +135,7 @@ and report any mismatch as `archive-divergence`, not as a whitespace failure.
 
 #### Scenario: Real archive diverges from the rehearsal
 - **WHEN** a synchronized spec after the real archive differs from, is missing from, or is absent in the rehearsal digests
-- **THEN** Completion reports `archive-divergence` with each path and its expected and actual digests, records it in the archived evidence, commits a recovery checkpoint descending from **A**, restores the expected bytes from a pinned rehearsal of **A** and continues when they verify, and otherwise stops and names the narrow resumption route as the governed next step
+- **THEN** Completion reports `archive-divergence` with each path and its expected and actual digests, records it in the archived evidence, commits a recovery checkpoint descending from **A**, restores the expected bytes from a pinned rehearsal of the pre-archive source (**A**, or the verified step 5 merge commit when one exists) and continues when they match both that rehearsal and the rehearsal saved before the real archive, and otherwise stops and names the narrow resumption route as the governed next step
 
 ### Requirement: Completion resumes an archived unintegrated change narrowly
 For a Governance-qualified archived-unintegrated resumption, Change Complete
@@ -149,8 +149,12 @@ steps, skipping effects already applied.
 - **THEN** Change Complete does not re-archive, unarchive, reopen acceptance, change protected meaning, apply a judged resolution without the owner's grant, or re-enter Change Execute or Change Review
 
 #### Scenario: Divergent archive is corrected and integrated
-- **WHEN** an accepted archived change stopped on `archive-divergence` with a recovery checkpoint descending from **A**, and a pinned rehearsal of **A**'s commit regenerates the expected spec bytes
+- **WHEN** an accepted archived change stopped on `archive-divergence` with a recovery checkpoint descending from **A**, and a pinned rehearsal of the pre-archive source commit regenerates spec bytes that match the rehearsal saved before the real archive
 - **THEN** Change Complete restores those bytes, verifies them against that rehearsal's digests, records the correction, reruns the final validation and whitespace checks, and integrates under the existing rules
+
+#### Scenario: Divergence after a pre-archive mechanical merge keeps the target's spec changes
+- **WHEN** a mechanical merge of **T** preceded the real archive, **T** changed an accepted spec that the archive also writes, and the real archive diverges from the saved rehearsal
+- **THEN** Change Complete regenerates from the merge commit, not from **A**, so the restored spec keeps **T**'s change and matches the saved rehearsal; a regeneration that does not match the saved rehearsal is a judged stop
 
 #### Scenario: Resumption skips effects already applied
 - **WHEN** the archived evidence records link rewrites, evidence sections or completion checkpoint **C** as already applied
