@@ -564,3 +564,15 @@ concrete producer/consumer contract change. Exact hashes, scope, profile,
 permissions and pending acceptance are retained. The handoff is materially
 simplified; factor labels and identifiers are substantially retained for
 reconstructable routing. No target remains unresolved.
+
+
+## Change Review — revised delivery
+
+See `findings.md`, "Revised delivery — isolated Stage 1 and presiding Stage 2",
+for the authoritative review entry. Commands at `aa2e144e`: `openspec
+validate record-review-outcome-statement --strict` (valid, 1.14.1); `git diff
+--check 05d50408..HEAD` (clean); `git diff --quiet 05d50408..HEAD --
+openspec/specs <change>/specs` (unchanged, so the archive rehearsal still
+applies). AE-1 renewed and passed; AE-2 reuse qualified (no executable path
+changed); AE-3 independently confirmed by the presiding read of Complete steps
+1–5 and Return. HA-1 (revised) pending.

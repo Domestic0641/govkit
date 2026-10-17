@@ -346,3 +346,69 @@ choice`. Frozen delivery `b5ab60bf` must remain recoverable as the cross-session
 baseline. Create one terminal records-only successor with that prefix/message;
 do not amend the frozen delivery. Only findings/evidence are staged. Local
 same-workspace handoff requires no publication under balanced policy.
+
+
+## Revised delivery — isolated Stage 1 and presiding Stage 2
+
+Presiding planner session (owner-approved session-handoff launch) continued the
+recorded automatic provenance and effectively-new coverage. Review checkpoint
+`aa2e144e`; baseline `05d50408`; frozen delivery `b5ab60bf`. Placement
+matched: branch `change/record-review-outcome-statement`, workspace
+`wks_c8c72515cc7e2d85`, clean.
+
+Isolated Stage 1: `paseo-session: contained (pi-reviewer)`, session
+`aca0bb04-41e3-4fc0-a238-82cc1712b6b7`. Selection: model-role, planner role,
+default tier, ask-on-escalation; requested and observed
+`pi-reviewer` / `claude-bridge/claude-opus-5-5` / low. Validation found no
+problems (5,935 bytes, markers and Limitations present). Cleanup was true and
+the post-check completed. Containment cannot detect pushes or writes outside
+this worktree, or changes to other refs, worktrees or the stash. The result was
+usable; no follow-up was sent.
+
+### Stage 2 dispositions
+
+- **RF1 (Complete step 1 omits the documentation-audit coverage check):**
+  nonblocking pre-existing observation; no correction in this change. The
+  audit-coverage duty is in the accepted Completion spec ("Documentation
+  completion guard" and "Documentation audit is missing"). This change's delta
+  keeps it verbatim and changes only blocker handling. The Complete skill at
+  baseline `05d50408` also lacked explicit audit text. This delivery neither
+  introduced nor widened the gap, and the confirmed outcome (one review record
+  plus an informed blocker choice) does not depend on it. If the owner wants it
+  fixed, capture it as a separate improvement.
+- **RF2 (`documentation.md` left unchanged):** decline; not a deviation. Task
+  4.3, the executable instruction, allows "corrected or unchanged-compatible
+  with a source pointer and reason". `evidence.md` (task 4.3) records the
+  sections and the reason. The reviewer independently found no blocker-
+  referral text there. The design's "reconcile" wording is satisfied by a
+  verified no-change result.
+- **RF3 (eight versus nine paths):** accepted as a record clarification. The
+  ninth path is `findings.md`, added by the records-only successor `aa2e144e`.
+  Under the delivered rule, a records-only successor does not invalidate
+  coverage. Scope remains the eight-path delivery `05d50408..b5ab60bf`.
+- **RF4 (no documentation-specific proceed scenario):** decline. "Documentation
+  finding remains" requires the explicit owner question. The general
+  waiver and proceed scenarios, plus Complete steps 3–5, cover an informed
+  proceed decision. A copy would duplicate those rules.
+
+Presiding checks closed the Stage 1 limitations: strict validation, `git diff
+--check`, unchanged deltas and accepted specs since the stable plan's
+rehearsal (archive applicability holds), and direct reading of Complete steps
+1–5 and Return. AE-2 reuse is qualified because the delivery changes no
+executable path. Remaining limitation: future agent compliance and live owner
+overrides are not provable by source review.
+
+**Result:** Stage 2 **stable**; no correction route. Change Review ran on
+delivery `b5ab60bf` (records through this successor), and its finding is
+that the revised contract was delivered as planned. Single-record
+qualification, blocker advice, the exact proceed question, honest `waived`
+recording and independent guards are present in the skills and the
+reconciled standards.
+
+### Acceptance readiness
+
+Acceptance is ready, pending renewed **HA-1**: the owner confirms that the
+revised delivery is satisfactory. Review records its execution and finding
+once. When Review records blockers, Completion explains them, recommends a
+resolution and asks whether to proceed. Proceeding is recorded as `waived`,
+not `passed`. The earlier HA-1 covers only the old delivery.
