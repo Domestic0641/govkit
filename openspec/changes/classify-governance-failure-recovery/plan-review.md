@@ -145,3 +145,11 @@ Context-integrated Verification:
 - the D2 restoration rule covers the new `re-establish` rows.
 
 Strict validation passes. Result: stable.
+
+## Round 5: D6 runtime reload
+
+The owner approved ("Ok approve") the runtime reload and Change Execute.
+Added D6 with a proof-first, pre-approved fallback, Automated Evidence 5 and
+task 3.5. Context-integrated Verification: no spec scenario names this code,
+D2 is consistent, and the fallback preserves current behavior. Result:
+stable.

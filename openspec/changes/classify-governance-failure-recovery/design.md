@@ -138,7 +138,7 @@ by `code` or `code:cause`. Each value is `{recovery, fix}`. Lookup tries
 | `osgk-native-bash-overlap-unsupported` | retry-safe | Rerun the command alone; don't run Bash calls in parallel. |
 | `osgk-bash-settings-unreadable` | owner-action | Ask the owner to repair the named Pi settings file. |
 | `osgk-confirmation-attempt-unresolved` | re-establish | The confirmation's recording is uncertain. Re-establish once from current owner authority; don't replay other uncertain effects. Keep the existing `confirmationFailureDetails` diagnostics. |
-| `osgk-confirmation-attempt-unresolved:loaded-definition-mismatch` | new-session | Keep the existing reload fix. |
+| `osgk-confirmation-attempt-unresolved:loaded-definition-mismatch` | new-session after a failed D6 reload | Keep the existing reload fix. |
 | `osgk-native-interruption` | owner-action | The command was interrupted, possibly by the owner. Report it and ask the owner whether to continue; don't retry on your own. |
 | `osgk-automatic-preparation-unavailable` | from its `confirmationFailureDetails` cause (as above), otherwise re-establish | Re-establish once; keep the existing diagnostics. |
 
@@ -200,6 +200,28 @@ The three Bash tool errors (overlap, settings unreadable,
 `osgk-native-input-rejection-context-mismatch`) keep their message prefix and append
 `Recovery: <class>. <fix>` from the table. The settings error keeps its
 existing scope and kind words. Paths aren't added.
+
+### D6. Changed runtime code reloads with a warning, when feasible
+
+The owner approved this after Plan Review round 4.
+
+On `loaded-definition-mismatch`, the extension re-imports the runtime modules
+once, with a cache-busting URL query derived from the current source
+identity. It then re-runs the same qualification:
+
+- **Qualifies:** continue. The delivery carries the warning "Runtime code
+  changed during this session; now using the current files."
+- **Fails:** keep `new-session` with the existing reload fix.
+
+Feasibility is uncertain. ESM caches transitive imports by URL, so a
+top-level query may not refresh nested modules. Execute first proves with a
+fixture that an edited nested runtime module is actually reloaded. If no
+bounded mechanism works, D6 is dropped, the row stays `new-session`, and
+`evidence.md` records why. This is not a return to planning, because the
+owner approved this fallback with the decision.
+
+The trade-off matches D0: a self-editing session may run its candidate code.
+Permission gates are unchanged.
 
 ## Risks / Trade-offs
 

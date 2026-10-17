@@ -40,6 +40,13 @@
 - [ ] 3.4 Do design D5 for the three Bash tool errors. Verify: existing prefix
   assertions pass.
 
+## 3b. Runtime reload
+
+- [ ] 3.5 Do design D6. First prove nested-module reload with the Automated
+  Evidence 5 fixture. If no bounded mechanism works, drop D6 per the design
+  and record why in `evidence.md`. Verify: Automated Evidence 5 passes, or
+  the drop is recorded.
+
 ## 4. Evidence tests
 
 - [ ] 4.1 Add the Automated Evidence 2 restoration fixtures and class cases.

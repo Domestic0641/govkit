@@ -107,8 +107,9 @@ owner approved two changes:
   (once, then `stop`);
 - native interruption becomes `owner-action`.
 
-The `loaded-definition-mismatch` reload proposal was not approved and stays
-`new-session`.
+The owner then approved ("Ok approve") the automatic runtime reload for
+`loaded-definition-mismatch` (design D6), with `new-session` as the fallback,
+and approved Change Execute.
 
 **Roadmap relationship: standalone.** None of the three active roadmaps covers
 failure diagnostics. `cli-agent-actions` item 1 (confirmation runtime) is
@@ -189,6 +190,16 @@ unchanged code, record the delivered failure. After the change:
   - `re-establish`: an unresolved confirmation attempt, proven by the same
     restoration fixture;
   - `stop`: body over 64 KiB, history over 4096 entries.
+
+### Automated Evidence 5: Runtime reload
+
+A fixture edits a nested runtime module after qualified delivery and
+triggers `loaded-definition-mismatch`:
+
+- with D6, delivery continues with the runtime warning and uses the edited
+  code;
+- otherwise, the drop is recorded, and the row stays `new-session` with its
+  fix.
 
 ### Automated Evidence 3: Follow-on attribution is bounded
 
