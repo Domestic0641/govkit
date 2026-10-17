@@ -94,3 +94,37 @@ and the non-blocking direction, then the plan re-enters Plan Review Preflight.
 ### Result
 
 **Stable.** Plan stability grants no execution authority.
+
+## Round 3
+
+### Preflight
+
+- **Entry:** automatic, after Change Update for owner-approved proof additions
+  (prior reviewed checkpoints are preserved).
+- **Coverage / rigor:** `bounded` to design Decision 4 ("Integrate route"),
+  the new Decision 5 and tasks 1.3 and 3.2 / Verification, context-integrated.
+
+### Stage 1 and Stage 2
+
+- **Integrate route:** it uses the real `./osgk integrate`, with the primary on
+  `main` and a separate caller worktree. This matches the production shape
+  `integrate.mjs:153/175` with `protectedPaths:[caller]`. The existing tests are
+  unaffected because they make no local-`main` assertion (checked
+  `tests/default-branch-integration.test.mjs`).
+- **Live check:** it follows the Testing and Evidence bounded real-use smoke
+  method, with no controlled scored experiment. The pass conditions are fixed in
+  advance and judged from Git state. Recovery has a finite allowance and a stop,
+  and the claim limit is stated. It needs no external effects or installation.
+- **Owner direction:** Execute model `openai-codex/gpt-6.1-sol`, low thinking.
+- No new defects were found.
+
+### Acceptance preview (updated)
+
+- **Automated evidence:** tasks 1.2 and 1.3, plus task 3.1's suites.
+- **Manual Check 1 (live):** task 3.2, design Decision 5.
+- **Human acceptance:** none planned. The owner can observe the result on the
+  next real publication.
+
+### Result
+
+**Stable.** Execution was owner-directed with GPT 6.1 low.

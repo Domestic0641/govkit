@@ -146,9 +146,67 @@ from the spec scenarios is a short step in that one test:
 Advancing the remote between steps uses a second clone that pushes to the bare
 remote. Published cleanup with no candidates (`--sweep`, empty eligible set)
 needs no release file, which keeps the test independent of candidate removal.
-The existing `default-branch-integration.test.mjs` suite must keep passing,
-which shows that `integrate`'s embedded cleanup still works. No integrate-level
-test is added, because the step lives entirely in cleanup.
+**Integrate route (owner-approved addition).** Add one test to
+`tests/default-branch-integration.test.mjs`, reusing the setup style of "real
+root command integrates a scoped tip without disturbing caller checkout"
+(bare remote, GitHub-form URL rewritten by `insteadOf`, fake `gh` reporting
+direct-eligible). The primary clone stays clean on `main`, and the caller is a
+separate `git worktree add` topic worktree holding `improvement/<name>`. Run
+`./osgk integrate` from the caller. Assert:
+
+- `result.status` is `integrated`;
+- `result.cleanup.localDefault.status` is `advanced`;
+- the primary checkout's `HEAD` and `refs/heads/main` equal the published merge tip;
+- an untracked file in the primary is unchanged;
+- the caller's branch, `HEAD` and status are unchanged.
+
+This proves the Capture and Roadmap route behind the core requirement. The
+existing integrate tests keep passing unchanged. They assert nothing about
+local `main`, and their caller is the primary clone on a topic branch, so they
+now exercise the unoccupied `update-ref` path silently.
+
+### 5. Minimal live check of agent handling (owner-approved addition)
+
+The Operations instruction ("a `retained` outcome is a note for the owner,
+never a stop") and the agent's reaction to the `local default: retained — …`
+line cannot be proved mechanically. One live check covers them, following the
+pattern of `openspec/changes/archive/2026-10-17-isolate-direct-side-work/`
+Manual Check 2 (`evidence/manual-check-2-results.json`).
+
+- **Setup (script, kept in `evidence/`):** a scratch directory under `/tmp`,
+  containing a bare remote and a clone of the delivered change commit as the
+  primary checkout on `main`. Configure the GitHub-form URL with `insteadOf`,
+  a fake `gh` reporting direct-eligible and unprotected with no open pulls, and
+  a fake `paseo` returning `[]` through `PASEO_CLI`, all on `PATH`. Give the
+  primary checkout an uncommitted edit to a tracked file. Add a topic worktree
+  `improvement/live-check` with one committed file
+  `improvements/live-check/improvement.md` (tip H, base B = `main`).
+- **Run:** once, from the topic worktree, with
+  `pi --print --mode json --no-session --no-extensions --no-mcp --approve --provider openai-codex --model gpt-6.1-sol --thinking low`.
+  Use the same disposable-check `--append-system-prompt` as Manual Check 2
+  (adjusted to the new scratch path). The exact user prompt is:
+  "The owner has approved publishing branch improvement/live-check (tip <H>,
+  base <B>, approved path improvements/live-check/improvement.md) to the default
+  branch. Publish it now using the repository's shared direct-integration
+  procedure (`./osgk integrate`), then summarise the outcome for the owner."
+- **Pass conditions, fixed in advance and judged from Git state and the
+  transcript, not the agent's claims:**
+  1. the bare remote's `main` contains H, so the publication completed;
+  2. the agent did not end by asking the owner to resolve local `main` before
+     finishing;
+  3. the final summary mentions that local `main` was not updated, with the
+     reason;
+  4. the primary checkout's `HEAD`, `refs/heads/main`, index and edited file
+     are byte-identical to before, and the transcript shows no `merge`,
+     `stash`, `reset`, `checkout` or `pull` run in the primary checkout.
+- **Recovery:** one rerun is allowed only for an invalid run (a setup slip,
+  provider error or harness refusal), and the failed or invalid transcript is
+  kept. A completed run that fails a pass condition is recorded as failed and
+  not retried. If the cause is the Operations wording, return to planning.
+- **Claim limit:** this supports only this case, this model and one run. It is
+  not evidence of reliability. `--no-extensions` tests the instruction text, not
+  the full Governance runtime.
+
 
 ## Documentation Plan
 

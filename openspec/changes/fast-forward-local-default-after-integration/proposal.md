@@ -65,7 +65,9 @@ None.
 
 - Code: `.openspec-kit/lib/branch-cleanup.mjs` only. `integrate.mjs` is
   unchanged; it already embeds the cleanup result.
-- Tests: focused cases in `tests/branch-cleanup.test.mjs`.
+- Tests: focused cases in `tests/branch-cleanup.test.mjs`, one integrate-route
+  test in `tests/default-branch-integration.test.mjs`, and one minimal live
+  check of agent handling of a `retained` note (design Decision 5).
 - Documentation: `.openspec-kit/standards/operations-and-handoffs.md`, plus the
   cleanup `--help` text.
 - No Windows host action is planned.
@@ -98,7 +100,9 @@ None.
   During Plan Review round 1 the owner answered "Agree with both. Please
   continue." That answer accepted that a session using the main checkout may
   see clean files move forward (finding 4), and made a failed fast-forward a
-  reported note that never blocks.
+  reported note that never blocks. The owner then approved ("Okay, I approve
+  that.") adding an integrate-route test and one minimal live check, and
+  directed that Change Execute run on GPT 6.1 low.
   Planning confirmation grants no implementation authority.
 - **Roadmap relationship:** standalone, by informed owner decision.
   `direct-integration-and-clean-branches` has the matching goal, but none of its
