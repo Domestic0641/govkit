@@ -301,3 +301,249 @@ renewed HA-1. Recommended provider/model/reasoning from worker/default is
 `pi`, `openai-codex/gpt-6.1-sol`, low. No execution/session-launch approval has
 been inferred from the planning yes. Retain workspace
 `wks_c8c72515cc7e2d85`, canonical branch and every relied-on predecessor.
+
+
+## Revised delivery — admission and task 4.1
+
+Owner execution/launch approval covers tasks 4.1–4.4 at reviewed plan
+`05d5040864b5b68e1988d1972396e287caa55b30`. Fresh OpenSpec 1.14.1 preflight,
+Status and Apply passed; Apply reported 5/9 complete and four remaining.
+Generic Git and actual Paseo session placement match the clean canonical
+non-primary worktree. The registered branch has one worktree; no active Git
+operation or unrelated dirt was observed. Evidence depends on the reviewed
+plan, both skills, their six named standards and accepted Review/Completion
+specs. Other worktrees are separate; no external, Windows or publication effect.
+
+Task 4.1 source diff replaces the separate outcome-success bullet in Review's
+“Evidence and acceptance” with one execution/checkpoint/finding entry and
+reference-only consumers. The adjoining Human Acceptance bullet permits one
+authoritative entry and an evidence reference, with honest results and no
+`acceptance.md`. AE-3 source traces: positive Review records the checkpoint
+and finding once; no actionable findings records a pass without an empty
+`findings.md`; one acceptance entry can be referenced from `evidence.md`.
+The existing outcome mapping and ordinary acceptance-readiness checks remain.
+This is procedural source analysis, not a live Review or acceptance event.
+
+Same-context rewrite target: the two new Review bullets, for Review agents
+recording execution and acceptance. The actual candidate replaces “Before
+declaring acceptance readiness, record ... whether ... achieved” with the
+execution-path instruction “Record that Change Review ran ... once”. A second
+comparison uses “no actionable finding” rather than “no-findings” to preserve
+the no-empty-file boundary while allowing nonblocking actionable findings.
+The rewritten bullets materially simplify the record contract; stable labels,
+result values and paths are retained for precision. No unresolved target.
+Plan-relative minimum: two local bullets implement the required record and
+acceptance boundary; no template, state, runtime or test apparatus is needed.
+
+
+## Task 4.2 — Completion record qualification and blocker decision
+
+Complete's Eligibility and Authority gate now accept one identified terminal
+acceptance entry and qualify Review coverage, not a separate success statement.
+“Qualify the Review record and decide on blockers” orders the consumer path:
+identify execution/change/checkpoint/finding; convey Review's finding and
+recommend resolution; ask the exact override question; record an explicit
+approval honestly; check independent guards. Correction and stop paths point
+back to that procedure instead of automatically referring recorded blockers.
+
+AE-3 source traces against that numbered procedure:
+
+- Positive review: step 1 qualifies current delivery coverage; no substantive
+  judgment is repeated. Record-only successors do not invalidate coverage.
+- Recorded negative, stopped or unresolved outcome: step 2 conveys the actual
+  result and risks and recommends Execute, Update or Review as appropriate.
+- Proceed: step 3 names target, completion result, precise prerequisite and
+  findings and risks under the unchanged shared exact-override rule. Step 4
+  records an informed yes as `waived`, never passed, without changing Review.
+- Decline/no decision: step 3 permits no completion effects. A general request
+  to complete is explicitly insufficient.
+- Missing/stale/mismatched Review: step 1 stops for Review unless an already
+  sufficient exact override covers that prerequisite. No judgment is invented.
+- Prior exact override: steps 1 and 3 reuse sufficient authority, not a repeated
+  request. The known risk and limitation remain recorded.
+- Independent failure: step 5 names unfinished tasks, acceptance, validation,
+  archive, Git and publication separately. A review-only waiver clears none
+  of them; platform/safety controls remain unwaivable. The unchanged rehearsal
+  failure routes still stop and prohibit bypass of a failed operation.
+
+These are source-path observations, not simulated owner decisions or live
+completion effects. `git diff --check` passed for the current edits.
+
+Same-context rewrite targets: Complete Eligibility, Authority gate, numbered
+Review qualification/decision procedure, correction Return and final stop
+consumer. For Completion agents, the rewrite replaces the old outcome-proof
+paragraph with an ordered path at its point of use. Compared with an initial
+single long paragraph, numbered steps separate record checks from judgment,
+owner choice and independent guards. The eligibility and return/stop bullets
+retain exact guard and workflow names for precision; their changed text is
+shorter consumer guidance rather than a duplicate procedure. All targets are
+simplified or substantially retained for those safety terms; none unresolved.
+Minimum-sufficiency comparison: changing only the outcome paragraph would
+leave conflicting eligibility/referral paths. One local procedure with thin
+consumers is the smallest complete delivery; no new machinery is added.
+
+
+## Task 4.3 — shared consumer reconciliation
+
+All six Documentation Plan standards were inspected at their points of use:
+
+- `review-and-response.md`, “Record review items and decisions”: corrected
+  Review/acceptance location wording to allow one authoritative entry and
+  evidence references. Material findings/dispositions and no-empty-findings
+  duties remain. “Scope proof and acceptance to the target” remains compatible:
+  ordinary Review readiness and explicit acceptance are not relaxed.
+- `operations-and-handoffs.md`, “Keep durable records in their owning location”:
+  corrected the review/acceptance location description. Checkpoint, archive
+  applicability, integration and publication procedures are unchanged. They
+  impose independent operational guards, not duplicate success statements.
+- `testing-and-evidence.md`, “Observable evidence and completion”: corrected
+  the record consumer to permit identified authoritative entries while keeping
+  stable IDs, source attribution and honest results. Required proof and
+  explicit post-review Human Acceptance remain.
+- `planning-and-exploration.md`, “Preserve the outcome of every change”:
+  corrected the universal leave-unfinished sentence with a link to Complete's
+  exact blocker-decision exception. Review keeps ordinary readiness duties;
+  the waiver changes neither findings nor unresolved outcome and clears no
+  independent guard. “Finish necessary work or route the discovery” remains
+  compatible: a waiver is not outcome proof or completed delivery work.
+- `documentation.md`, “Verify and disposition the final result” and “Produce
+  and rewrite the documentation”: unchanged-compatible. They require actual
+  review, correction, verification and owning evidence; neither imposes an
+  automatic Completion blocker referral or duplicate acceptance entry.
+- `workflow-rules.md`, “Apply exact owner overrides”: unchanged-compatible,
+  verified by empty Git diff. Complete step 3 links directly to this rule at
+  the proceed question and names target/result/prerequisite/findings/risks.
+  Shared waiver honesty, exact scope and unwaivable controls remain canonical.
+
+Link checking first rejected a code-block example as a real destination;
+a code-aware retry then exposed the pre-existing fragment
+`external-advisory.md#adopt-validated-advisory-substance` in unchanged planning
+text. Inspection confirmed that heading is absent. The method was reset to
+the actual obligation: direct verification of every added/changed destination
+and heading. All three new/changed links resolve: Complete's outcome rule,
+shared exact-override rule and planning's Complete blocker-decision procedure.
+The unrelated pre-existing fragment is not repaired or claimed valid. This
+focused check proves changed links, not all repository links. `git diff
+--check` passed. No executable risk or apparatus is added.
+
+Same-context rewrite targets: the four changed standards passages above, for
+agents locating authoritative records or applying the outcome boundary.
+The actual rewrite replaces lists that implied mandatory copies with a direct
+one-entry/reference instruction, then keeps detailed proof in its owner.
+For planning, a draft that copied the owner question was rejected in favor of
+one link to Complete's procedure plus the preserved outcome/guard limitation.
+Record filenames, stable-label and waiver terms are substantially retained
+for precision; explanatory prose is materially simplified. No unresolved
+writing target. Documentation's unchanged audit/writing duties remain applicable.
+Minimum sufficiency: four local corrections close the actual conflicts; no
+edits to documentation or workflow-rules, navigation, guides, runtime or
+accepted specs are needed. More consumers or generalized machinery would not
+advance the approved outcome.
+
+
+## Task 4.4 — renewed combined evidence
+
+### AE-1 — revised delivery
+
+OpenSpec 1.14.1 `openspec validate record-review-outcome-statement --strict`
+passed; owned-edit `git diff --check` passed. Structured Show reports eleven
+Completion MODIFIED blocks, one Review MODIFIED and one Review ADDED block.
+The plan/deltas are unchanged from the stable reviewed checkpoint. No accepted
+specification, generated skill, executable, roadmap or runtime edit occurs.
+
+### AE-3 — complete procedural trace
+
+Decision 1: Review's “Evidence and acceptance” records execution, checkpoint
+and finding once, permits linked acceptance and preserves no-empty-findings.
+The Review delta's four ADDED scenarios and two MODIFIED acceptance scenarios
+map to that text. Shared Operations, Review and Testing record consumers now
+permit references, retaining evidence, attribution and honest result duties.
+
+Decision 2: Complete's Eligibility, Authority gate and numbered step 1 consume
+that record, qualify current substantive coverage and do not demand a second
+outcome judgment. Missing/stale/mismatched review stops for Review absent exact
+authority; record-only successors do not alone invalidate delivery coverage.
+This maps to Completion's recorded-outcome and honest-eligibility requirements.
+
+Decision 3: Complete steps 2–4 convey negative/blocked/unresolved findings and
+risks, recommend Execute/Update/Review, and ask about completion regardless.
+The question names target, completion result, prerequisite, findings and risk
+under workflow-rules' exact override rule. Explicit yes records `waived`, not
+`passed`; decline or no decision makes no completion effects; sufficient prior
+exact authority is reused without asking again. Review's finding and unresolved
+outcome stay unchanged. Complete's correction Return and Stop consumers use
+the same procedure. Planning links that exception without relaxing Review's
+ordinary readiness. Task 4.2's individual branch traces remain applicable.
+
+Decision 4: Complete step 5 and the unchanged Feature-policy, ordered archive,
+rehearsal, integration, recovery and acceptance guards separate validation,
+tracked work, missing acceptance, failed operations, Git safety and publication
+from the review-result waiver. Review's outcome mapping, proof and explicit
+acceptance remain. Documentation's audit duties and no-fallback-sweep boundary
+are unchanged. A failure exposed by the same finding needs its own disposition;
+no review-only waiver bypasses it or a platform/safety control.
+
+Repeated accepted scenario owners were compared directly with all eleven
+Completion delta blocks: 43 accepted scenario occurrences retained, plus the
+two in Review's modified acceptance requirement (45 total). All affected
+copies are present and carry consistent consequences:
+
+- Default review has a blocking finding: Guarded completion qualification;
+  Completion requires honest recorded eligibility results; Blocking findings
+  have final dispositions without label renaming.
+- Finding or work remains: Guarded completion qualification; Blocking findings
+  have final dispositions without label renaming; Completion performs only
+  authorized operations and reports recoverable failure.
+- Review leaves the outcome unresolved: Guarded completion qualification;
+  Completion requires Change Review's recorded outcome for the current
+  checkpoint; Completion does not repeat review or infer the outcome.
+- Review records unfinished necessary work: Guarded completion qualification;
+  Completion requires Change Review's recorded outcome for the current checkpoint.
+- Documentation finding remains: Documentation completion guard; Unresolved
+  documentation work blocks completion without a fallback sweep.
+- A completion operation fails after a waiver: Guarded completion qualification;
+  Completion performs only authorized operations and reports recoverable failure.
+- True completion prerequisite fails: Pending strategy publication never undoes
+  accepted truth or real stops; Completion performs one separate strategic
+  reconciliation.
+
+The six new Completion scenarios explicitly cover current record/no separate
+statement, missing/stale record, proceed, decline/no decision, prior exact
+override and an independent failing guard. Existing unrelated scenarios and
+strategy remain intact. A first temporary comparison script mistakenly used
+a multiline-greedy heading capture; narrowing it to a single heading line
+produced the counts above. This affected only the inspection method, not source
+or proof obligations; no persistent test/fixture was added.
+
+Result: supported within source-analysis conditions. These observations prove
+procedural consistency, not future agent compliance, live owner overrides or
+completion. Independent Change Review must assess the trace; renewed HA-1 is
+pending. Historical review/acceptance is not revised-delivery acceptance.
+
+### AE-2 — qualified reuse
+
+Reuse the historical default-suite 89/89 result for unchanged executable
+behavior only. Inspection of the eight changed paths finds only skill/standard
+prose, this evidence and checkbox edits. No named executable risk justifies a
+new suite run; no prose-presence tests or apparatus were added. Optional
+integration/platform coverage and future live use remain unproved.
+
+### Writing and frozen Execute handoff
+
+Writing targets are the new task/evidence sections and delivery handoff for
+maintainers and the receiving reviewer. Same-context rewrite replaces an
+initial chronological account with task-owned results and one combined branch
+trace. Commands, stable labels, scenario/requirement names and old evidence
+remain precise; repeated scenario owners are retained because each is an
+explicit proof obligation. Historical sections are unchanged. All new targets
+are simplified or substantially retained for these exact tokens; none unresolved.
+
+Completed 4.1–4.4. Delivery paths are the two skills, Operations, Review,
+Testing and Planning standards, and this change's tasks/evidence. The two other
+named standards are unchanged-compatible. Dependencies are the stable plan,
+current accepted Review/Completion specs and shared safeguards. Preserved:
+AE-2's bounded executable claim, old checkpoints and historical acceptance.
+Superseded for revised delivery: old separate-statement AE-3, old Review and
+HA-1. No roadmap, publication, acceptance, completion or Windows effects.
+One `execute:` successor will preserve relied-on base `05d5040864b5b68e1988d1972396e287caa55b30`;
+automatic Change Review Preflight follows immediately, not an owner stop.

@@ -19,8 +19,11 @@ hidden state, or a parallel task system.
 Before execution, `plan-review.md` records material plan input, Stage 1 packet,
 Stage 2 dispositions, owner decisions, corrections, validation, and result.
 After execution begins, `findings.md` holds material input and dispositions;
-`evidence.md` holds actual proof, review returns, acceptance, completion,
-archive, and roadmap-transition results.
+`evidence.md` holds actual proof, completion, archive, and roadmap-transition
+results. Review execution, checkpoint and finding, and each acceptance result,
+have one authoritative existing change-local entry; `evidence.md` may reference
+that entry rather than duplicate it. Keep material findings and dispositions
+in their owning record; do not create an empty `findings.md`.
 
 Give each material item a readable section, not a Markdown table. Keep
 `tasks.md` to implementation, documentation, cleanup, validation, and evidence
