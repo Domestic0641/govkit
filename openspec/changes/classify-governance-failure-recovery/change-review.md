@@ -24,3 +24,24 @@
   correction round, check its meaning against the `c424fb5c` text.
 - **Result:** not accepted. All corrections stay within the approved
   meaning and are routed to Change Execute, then a fresh review round.
+
+## Round 2
+
+- **Reviewed commit:** `4aabe03c`, with baseline `c424fb5c`.
+- **Stage 1:** isolated session `11fd1bd1-e235-4cba-bf7f-a88f4f8e1413`
+  (`claude-bridge/claude-opus-5-5`, medium thinking). Stage 1 confirmed
+  that the round 1 corrections RF-1 to RF-5 are present.
+
+| Finding | Disposition | Route |
+| --- | --- | --- |
+| RF2-1: marker present but rules missing counts as diverged and continues | Accepted. The owner's direction was to fail only when the rules are absent, and this case is rules absent. | **Owner decision.** Recommended: treat it as absent (`system-prompt-missing`) when neither rule heading is in the prompt, and add a test. This refines D0, so it goes through Change Update and then Plan Review. |
+| RF2-2: restoration proofs are incomplete | Accepted. | Change Execute: re-run the `retained-entry-missing` and `state-result-mismatch` proofs with the fault left in place and a single `establish`. **Owner decision** for `receipt-unverified` and `input-rejection-mismatch`, which can't be proven without a forged transport: keep them `re-establish` as a disclosed limitation (recommended), or reclassify them `new-session`. |
+| RF2-3: link and structure check and the D0–D2 walkthrough not recorded | Accepted. | Change Execute: run both and record the results. |
+| RF2-4: inaccurate doc and message wording; `history-too-long` fix text contradicts its `stop` class | Accepted. | Change Execute: wording fixes only; classes unchanged. Specifically, scope "fails only" to rules failures, scope follow-on attribution, drop the self-citing repeat, make the `history-too-long` fix "Stop and report", and change "4096 messages" to "4096 owner messages". |
+| RF2-5: artifacts contradict themselves | Accepted. | Change Execute: reconcile the counts and the stale §3.4 text, rename the stale-kernel test, and reorder the evidence sections. |
+| RF2-6: always-passing `assert.ok(true, …)` | Accepted. | Change Execute: move the message onto `assertUnavailable`. |
+| RF2-7: possible stale "stale context blocks" and "edited rules do not govern" text | Accepted for checking. | Change Execute: check both sentences and fix the source if needed. |
+
+- **Result:** not accepted. Two owner decisions are needed (RF2-1 and the
+  unprovable rows in RF2-2). The defect-batch limit is reached, so this
+  stops for the owner.
