@@ -1,0 +1,36 @@
+## 1. Helper enforces placement and placement-launch approval
+
+- [ ] 1.1 Add `.openspec-kit/lib/session-handoff/placement.mjs` with the pure `placement({ coverage, rigor })` lookup from [design D6](design.md#d6-helper-chart-lookup): values `new|effectively-new|total|bounded|unbounded` × `verification|focused|deep|adversarial` → `fresh|same|stop` (`total` = `new`). Check: unit tests for every cell and for unknown values pass.
+- [ ] 1.2 In `bin/session-handoff.mjs` and `paseo.mjs`, require `--coverage` and `--rigor` for `start --entry osgk-plan-review|osgk-change-review`. Refuse with `placement-same-context`, `placement-stop` or `placement-required` before any Paseo command. Add the packet line `Placement: coverage <c>, rigor <r> → fresh.`. Accept `--route` (the three D3 route names) only for `osgk-change-execute` and `osgk-plan-review`, and print it in the packet. Make `profile --entry` report placement for given values. Check: helper tests with the stub Paseo show refusal with zero Paseo calls, and launch with the placement line.
+- [ ] 1.3 Add `--approval-source launch-approval-setting` per [design D5](design.md#d5-placement-launches-stop-only-as-launch-approval-prescribes). Accept it only when the merged setting is `ask-on-escalation`, the tier is default, and the launch is a placement launch (a review entry whose chart result is fresh, or a `--route` launch). Fill owner words with `launch-approval: ask-on-escalation` and the placement. Leave all other approval rules unchanged. Check: tests for acceptance and for refusal under `always-ask`, `always-external`, higher tier and non-placement launches.
+- [ ] 1.4 Confirm that no composed packet tells the receiver to return to, resume or message a source session, and that only the `osgk-change-initiate` packet references a source session. Correct `composeLifecyclePacket` if needed. Check: a test over every entry's packet.
+
+## 2. Contained reviewer and Stage 1 role keys removed
+
+- [ ] 2.1 Remove `start --kind plan|change`, `profile --kind` and `implementation: paseo-review` from `bin/session-handoff.mjs` and `index.mjs`. Delete `review.mjs` and `snapshot.mjs`, which are imported only by `index.mjs` and by tests. Preserve: `start --entry`, `--verify`, `--verify-session`, recovery and the manual-handoff fallbacks. Check: `grep -rn "review.mjs\|snapshot.mjs\|--kind" .openspec-kit bin tests` finds nothing active, and the helper still runs `--help`.
+- [ ] 2.2 Apply [design D7](design.md#d7-interim-model-mapping) to `.openspec-kit/config/model-roles.yaml`: `planner.workflows` = `osgk-change-initiate`, `osgk-change-review`; `plan-reviewer.workflows` = `osgk-plan-review`; leave `worker` and `launch-approval` unchanged. In `profiles.mjs`, drop `reviewWorkflow` and the `stage-1-*` lookups. An overlay that still lists `stage-1-*` keys must load and select nothing. Check: tests show `osgk-plan-review` resolves to `claude-bridge/claude-opus-5-5`/medium and an overlay with a `stage-1-change-review` key loads.
+- [ ] 2.3 Update `tests/session-handoff.test.mjs` as in [design § Helper tests](design.md#helper-tests-automated-evidence-2): remove the `--kind`, `pi-reviewer`, contract-insertion, diff-file, post-check, collection and `snapshot.mjs` tests; keep the tests from 1.1–2.2. Check: `node --test tests/session-handoff.test.mjs` passes (Automated Evidence 2).
+
+## 3. One policy owner
+
+- [ ] 3.1 Write `.openspec-kit/standards/context-and-handoffs.md` from the outline in [design § Documentation design](design.md#documentation-design), carrying the rules and chart from [proposal § What Changes](proposal.md#what-changes), plus D3, D4, D5 and the scenario map. Apply the documentation requirements and the same-context rewrite. Check: all 16 scenarios and all 7 rules appear with the same placement as the design; links resolve.
+- [ ] 3.2 Reduce `harness-workspaces.md`, `review-and-response.md`, `isolated-agent-profiles.md`, `operations-and-handoffs.md` and `planning-and-exploration.md` to their mechanics plus links, as set out per target in the design's Documentation design table. Preserve: launch mechanics, approval table (adding placement launches), Stage 1/2 procedure, the Roadmap/External frozen packet and the semantic `stage-1-reviewer` profile. Check: no remaining text selects contained Stage 1 dispatch or a planner hop for Change Review; links resolve.
+
+## 4. Skills follow the policy
+
+- [ ] 4.1 `osgk-change-initiate`: after the checkpoint, record Plan Review Preflight (`new`) and make one fresh `osgk-plan-review` launch with coverage and rigor; link the policy. Check: skill text matches D1 and scenario 1.
+- [ ] 4.2 `osgk-plan-review`: fresh session runs both stages and its own Change Update; same-context placement only per the chart; owner requests per D4; no reviewer dispatch, no manual-fresh-session instruction. Check: text matches the plan-review delta.
+- [ ] 4.3 `osgk-change-execute`: Execute runs Change Review Preflight, then reviews in place, launches once, or stops; it never edits the plan; planning problems launch a fresh planning session with `--route same-context-planning-problem`. Check: text matches the change-execution delta.
+- [ ] 4.4 `osgk-change-review`: fresh session changes no delivered output; implementation fixes launch a new Execute context (`--route fresh-review-implementation-fix`); planning problems use Change Update in session, then `--route fresh-review-planning-fix-execute`; no planner-session continuation. Check: text matches the change-review delta.
+- [ ] 4.5 `osgk-change-update` and `osgk-roadmap-develop`: replace mentions of contained Stage 1 dispatch with links. Behaviour stays the same (both specs unchanged-compatible). Check: no contained-dispatch text remains.
+
+## 5. Documentation reconciled
+
+- [ ] 5.1 Update `.openspec-kit/README.md`, `pi/package/README.md`, `docs/install-or-upgrade.md` (upgrade note: stale `stage-1-*` overlay keys and per-host `pi-reviewer` profiles are unused), `docs/governance-confirmation.md`, `docs/README.md` (index the new standard) and the `session-handoff` row of `docs/testing.md`. Check: link check passes; the descriptions match the shipped behaviour.
+
+## 6. Evidence
+
+- [ ] 6.1 Automated Evidence 1: run `openspec validate proportional-fresh-context-review-routing --strict`, the action-catalog generator `--check`, link checks on touched Markdown files and `git diff --check`; record the results in `evidence/`.
+- [ ] 6.2 Automated Evidence 3: text-search active Kit, skill, spec and doc files for `--kind plan`, `--kind change`, `pi-reviewer`, `stage-1-plan-review`, `stage-1-change-review`, planner-session review continuation and contained Stage 1 dispatch. Record the command and show that the only hits are history and the upgrade note.
+- [ ] 6.3 Manual Check 1: run live checks L1–L11 exactly as specified in [design § Live checks](design.md#live-checks-manual-check-1), including setup, models, recovery terms (up to 3 runs, 20 minutes each, fixed inputs) and the stub `paseo`. External effects: model calls to the configured providers only; no push, no Paseo daemon, no Windows host. Record transcripts, stub logs and verdicts under `evidence/`, delete the clones, and report any failed pass condition as a result.
+- [ ] 6.4 Run `./osgk-test`; record the result.
