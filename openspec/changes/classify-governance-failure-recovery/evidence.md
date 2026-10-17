@@ -369,3 +369,19 @@ Review. They aren't treated as passed.
   - `### Source and recording failures` gains a sentence. Edits stay
     candidates within the turn; the next owner message adopts current
     source, and the divergence warning points to the template.
+
+## Task 5.3: re-verification after the round 6 spec deltas
+
+- `openspec validate classify-governance-failure-recovery --strict`: valid.
+- Archive rehearsal against `main`: passed.
+- `git diff main --check`: clean.
+- Every `tests/*.test.mjs` file was run on its own. All pass except the
+  disclosed pre-existing failure in `tests/governance-fact-catalog.test.mjs`
+  ("generated catalog is stable…"). That exception is still open.
+- Docs check: `governance-confirmation.md` already describes template
+  divergence as a warning and continue, including the cut-off-marker case
+  (Change Review round 2). Compaction recovery is unchanged and still pauses
+  and recovers. No doc edits were needed.
+- RF3-3 wording is applied in `proposal.md` and `evidence.md`: the three
+  tool errors, the renamed kernel test, the template trigger, and the
+  fault-kept rows in §4.1.

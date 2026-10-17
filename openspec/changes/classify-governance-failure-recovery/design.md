@@ -183,9 +183,11 @@ follow-on path. For the remaining follow-ons, keep an in-memory
 
 - Capture the previous `lastFailure` before `markProjectionFailure` updates
   it.
-- When the new failure is `receipt-uncertain` or repeats the previous code
-  and cause, and a previous failure exists, delivery includes `followsFrom`.
-  A `receipt-uncertain` failure takes the origin's class and fix.
+- When the new failure is `receipt-uncertain` and a previous failure exists,
+  delivery includes `followsFrom` and takes the origin's class and fix. A
+  follow-on doesn't replace `lastFailure`, so a chain keeps naming the first
+  failure (Change Review RF-1/RF-2). An exact repeat of the same code and cause
+  prints no separate origin (Change Review RF2-4).
 - Clear `lastFailure` at the real `historyUncertain = false` sites:
   `index.ts:85` (session start with `forceFresh`), `:94` (tree change),
   `:354` (preparation determination) and `:554` (recorded tool-result
@@ -262,12 +264,22 @@ need no extra machinery" stays unmodified: the divergence warning is a
 delivered instruction to read a file, not a policy hot reload, a receipt store
 or a routine per-turn reread.
 
+Each modified requirement that used to refuse on a loaded/current mismatch
+keeps an "Other loaded and current context differ" scenario: other
+inconsistencies, including retirement and compaction, still pause and recover
+through re-establishment or a fresh session. Bodies that say stale context
+stops work note that template divergence is not stale context. The two
+"Partial kernel retains safe initial recovery" scenarios in
+`agent-action-runtime` ("Stable working mode guidance support minimal actions",
+"Reduced actions keep safeguards without new machinery") are scoped to a
+session with no marker; a marker with cut-off rules is divergence. Owner
+approval: "You can make changes to the specs, fine" (2026-10-17).
+
 The `agent-action-runtime` delta also adds three requirements:
 
-- diverged rules warn and continue (the first modified requirement above);
-- binding failures name their cause, and every failure names its class and
-  fix;
-- classes are guidance only, and follow-on failures name their origin.
+- "Binding failures name their cause and every failure names its class";
+- "Recovery classes are guidance only";
+- "Follow-on failures name their origin".
 
 Accepted requirements this delta must remain compatible with:
 
@@ -281,11 +293,11 @@ Accepted requirements this delta must remain compatible with:
 - "Native failure diagnostics preserve bounded observed causes": extended.
 - "Generated stable rules preserve complete effective instructions" in
   `agent-action-runtime`, and "Dynamic rule omission requires matching actual
-  loaded context" in `governance-action-qualification`: **both modified.**
-  Their "Loaded rules A differ from current source B" scenarios currently
-  require refusal or a fresh session. D0 replaces that with warn and continue,
-  and keeps "absent kernel blocks". Each delta restates its whole requirement
-  with only that scenario changed.
+  loaded context" in `governance-action-qualification`: **modified**, with the
+  other loaded/current requirements listed above. Their "Loaded rules A differ
+  from current source B" scenarios required refusal or a fresh session. D0
+  replaces that with warn and continue for template divergence only, and keeps
+  "absent kernel blocks" and the other-mismatch recovery.
 - "Semantic submission remains bound to applicable model-visible Governance
   source": compatible. Submission source identity checks are unchanged. D0
   binds the kernel actually visible to the model, and the source-changed path

@@ -193,3 +193,19 @@ stable.
 
 - **Result:** the plan is not stable. The defect-batch limit is reached;
   stopping for the owner on PR6-3 and PR6-4.
+
+## Round 7: in-context review (owner direction: "you don't need an isolated reviewer now. So you can just do in context review")
+
+- **Owner approval:** "You can make changes to the specs, fine" covers
+  PR6-1 to PR6-3 and PR6-5 to PR6-6.
+- **PR6-4:** the warning text is unchanged. The approval covered specs, not
+  code text. The design's rationale stands: the warning names a file to
+  read; it does not reload policy.
+- **Check:** each of the 5 + 2 modified requirements was compared with its
+  accepted text. Only the template-divergence meaning changes. The other
+  mismatches, including compaction, keep their pause-and-recover meaning.
+  Bodies now note that template divergence is not stale context. The two
+  Partial-kernel scenarios are scoped to a session with no marker. The
+  design's D4 and Specification impact sections and task 5.2 are
+  reconciled.
+- **Result:** stable. No new findings.

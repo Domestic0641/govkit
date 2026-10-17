@@ -63,5 +63,10 @@
   against D0–D2 is recorded in `evidence.md`.
 - [x] 5.2 Run the full `node --test tests/`, then
   `openspec validate classify-governance-failure-recovery --strict`, local
-  links and `git diff --check`. Record Automated Evidence 1–4 in
+  links and `git diff --check`. Record Automated Evidence 1–5 in
   `evidence.md` and leave Human Acceptance 1 pending. Verify: all pass.
+- [x] 5.3 After the round 6 spec deltas, re-run strict validation, the archive
+  rehearsal and the full test files, and check the docs against the newly
+  modified requirements and the cut-off case. Record the result and the RF3-3
+  wording in `evidence.md`. Verify: all pass, except the disclosed
+  pre-existing catalog failure.

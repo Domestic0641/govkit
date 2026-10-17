@@ -66,3 +66,13 @@
 
 - **Result:** not accepted. RF3-1 changes protected spec meaning in a
   third capability, so it stops for the owner.
+
+## Round 4: in-context review (owner direction)
+
+- **Scope:** the round 6 and 7 plan updates, plus RF3-3 wording.
+- **Code:** unchanged since round 3, so the delivered behavior already
+  reviewed stands.
+- **Evidence:** task 5.3 records validation, the rehearsal and test results.
+  The pre-existing catalog exception is still open.
+- **Findings:** none.
+- **Acceptance readiness:** ready for Human Acceptance 1.

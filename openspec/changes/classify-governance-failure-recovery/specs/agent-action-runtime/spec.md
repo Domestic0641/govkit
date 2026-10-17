@@ -15,6 +15,10 @@ Stable Frame Decision Rules and Working Mode Guidance SHALL be maintained togeth
 - **WHEN** the session loaded the OSGK managed block but its kernel sections differ from current template source B
 - **THEN** the session continues, and each delivery carries a warning that the loaded rules diverge and that the template holds the latest instructions; permission and source-identity gates are unchanged
 
+#### Scenario: Other loaded and current context differ
+- **WHEN** loaded/current policy or state becomes inconsistent for another reason, including after retirement or compaction
+- **THEN** delivery pauses and recovers through qualified reconstruction (re-establishment) or a fresh session, not automatic in-turn policy replacement
+
 #### Scenario: New delivered input with matching kernel
 - **WHEN** a new ordinary input, clarification answer or supported steering arrives
 - **THEN** it receives one ordinary qualified preparation/projection and kernel presence supplies no approval or state
@@ -26,7 +30,8 @@ Stable Frame Decision Rules and Working Mode Guidance SHALL be maintained togeth
 ### Requirement: Essential later context comes from loaded policy or qualified recovery
 Actual qualified loaded policy, conversation/results and applicable workflow
 instructions SHALL supply essential later context; missing/stale essential
-context SHALL stop affected work or use existing qualified recovery. Existing
+context SHALL stop affected work or use existing qualified recovery; template
+divergence is not stale context. Existing
 self-contained initial/manual serving MAY supply missing instructions when
 qualified, but SHALL NOT authorize repetitive automatic packets, source hot
 reload or stale reliance.
@@ -42,6 +47,42 @@ reload or stale reliance.
 #### Scenario: Unresolved assessment or manual recovery
 - **WHEN** a necessary decision or essential context remains unresolved
 - **THEN** dependent effects stop and existing qualified sources/recovery apply without replaying uncertain effects or importing historical question authority
+
+### Requirement: Stable working mode guidance support minimal actions
+Working Mode Guidance SHALL be maintained with Frame Decision Rules in .openspec-kit/templates/agents-block.md and generated into AGENTS.md. Only the current or validated mode SHALL apply. GOVERNED initial or new entry SHALL pass independent receiving admission; continuing work SHALL resume its actual workflow rather than restart authorizedEntry.
+
+#### Scenario: Both generated policy sections match actual loading
+- **WHEN** actual qualified context has Frame Decision Rules and Working mode guidance
+- **THEN** one initial selected delivery supplies turn guidance, later internal requests get no fresh CGF body and all actual-mode safeguards remain available
+
+#### Scenario: Partial kernel retains safe initial recovery
+- **WHEN** essential stable guidance is absent or unqualified because the session has no OSGK managed block marker
+- **THEN** existing qualified self-contained initial/manual serving is available but essential later-context absence blocks effects, not permits repeated automatic fallback; a marker with cut-off rules is divergence and continues with the warning
+
+#### Scenario: Newly validated GOVERNED state does not grant admission
+- **WHEN** initial/new or continuing GOVERNED state validates
+- **THEN** initial/new work passes the receiving gate while continuing work resumes actual progress, and native recording or validation grants no effect permission
+
+#### Scenario: All mode scopes survive reduced action text
+- **WHEN** selected instructions rely on matching stable policy
+- **THEN** OPERATE scope, informed bounded DIRECT and READ-ONLY no-effects remain binding and unresolved assessment blocks dependent effects
+
+### Requirement: Reduced actions keep safeguards without new machinery
+The three actions' initial effective instructions and later
+stable/conversation/workflow context SHALL retain required safeguards under
+“Dynamic rule omission requires matching actual loaded context”. No new
+semantic copy, controller, load-receipt database, provider rewriting, policy
+hot reload or routine per-turn reread SHALL be introduced. Recording
+uncertainty SHALL remain separate from validated results and permission.
+Smaller actions SHALL imply no savings, acceptance or activation.
+
+#### Scenario: Partial kernel retains safe initial recovery
+- **WHEN** essential stable guidance is absent or unqualified because the session has no OSGK managed block marker
+- **THEN** existing qualified self-contained initial/manual serving is available but essential later-context absence blocks effects, not permits repeated automatic fallback; a marker with cut-off rules is divergence and continues with the warning
+
+#### Scenario: All mode scopes survive reduced action text
+- **WHEN** selected instructions rely on matching stable policy
+- **THEN** OPERATE scope, informed bounded DIRECT and READ-ONLY no-effects remain binding and unresolved assessment blocks dependent effects
 
 ## ADDED Requirements
 

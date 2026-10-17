@@ -42,4 +42,4 @@ of body projection.
 
 #### Scenario: Other loaded and current source differ
 - **WHEN** other loaded action source differs from relevant current source
-- **THEN** reliance refuses or requires qualified reconstruction/fresh session
+- **THEN** reliance pauses and recovers through qualified reconstruction (re-establishment) or a fresh session
