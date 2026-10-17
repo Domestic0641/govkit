@@ -363,3 +363,73 @@ resume under existing owner direction.
 Writing reconciliation: replaced a proposed full merge recap with the review
 result, affected proof and preserved acceptance. Exact checkpoints, coverage,
 limits and imported-whitespace distinction remain in the referenced evidence.
+
+
+## Completion preparation
+
+A = `906ff530c0887ffd7d2c95d2f015102cff5b5b75`, the reviewed record
+successor of bounded delivery `3e1c65e8`. Prior accepted `8cf0a878` remains
+unchanged and reachable. T = `c424fb5cbc130ed015b5f5cfdfce476633430507`,
+verified local and published main; balanced publication policy, GitHub
+direct-eligible, no required PR and merge commits permitted. No topic remote
+branch exists. Current workspace `wks_e0694574581f70a9` remains retained.
+No recovery tip outside this ancestry was identified.
+
+All five tasks complete; Automated Evidence 2 and Manual Check 2 terminal
+results supported within recorded limits. Human Acceptance 1 is accepted in
+findings.md. Single governed-work requirement modification preserves all five
+scenarios, changing only Direct edit from change worktree. No retirement,
+removed scenario or skip_specs. Item 1 prerequisite is archived. No packet was
+used in planning; no improvement or unrelated roadmap effect occurs in the
+prospective tree relative to T.
+
+Origin preparation: read exact T bytes of
+`roadmaps/direct-integration-and-clean-branches/roadmap.md`, item
+`2. DIRECT side work during governed changes`, single Proposed status. Entry
+bytes equal T and are recoverable exactly from T; no entry dirt. Replace only
+that whole one-line status with Done and the relative archive-directory link.
+No other strategy text changes. Material reconciliation remains: published
+item 2 still describes the rejected direct/<slug> lane and cleanup family,
+whereas accepted delivery is only the DIRECT prohibition. Carry this exact
+boundary/outcome difference to separate Roadmap Develop after integration.
+
+Link inventory: two outbound proposal links to ../../../roadmaps/... require
+one additional ../ at archive depth; all local evidence/design links retain
+their destination bytes. No reference definitions, images, external or
+fragment-only destinations need edits. Repository incoming-reference scan
+found only identity mentions outside the change, no active-path links or
+executable dependency to rewrite. Archive destination
+`openspec/changes/archive/2026-10-17-isolate-direct-side-work` is unused.
+
+
+## Completion archive result
+
+Roadmap-inclusive rehearsal against T passed: no paths or detail, both raw
+whitespace checks zero. Real archive invoked exactly once; structured success,
+no warnings, one requirement modified, zero additions/removals/renames. Active
+change absent; complete payload present only at the reported dated archive.
+Applied only the two precomputed proposal roadmap-link depth corrections;
+all Markdown file destinations in the archive resolve. No spec-output
+normalization or captured-evidence rewrite needed.
+
+Writing reconciliation: shortened preparation/result prose to exact inputs,
+permitted status/link effects, observed transaction and remaining strategy
+boundary. Required identifiers, acceptance provenance and limitations retained.
+
+
+## Final completion verification
+
+All 24 canonical specs passed strict validation. Actual staged completion
+tree passed the shared checkTree policy with A `906ff530`, actual archive
+destination and T `c424fb5c`: synchronized-specs and prospective-integration
+raw checks both zero, no findings. Exact diff changes only the accepted
+scenario, archive move, two link corrections, evidence and origin-item status.
+Rechecked published T and direct-eligible policy before checkpoint; unchanged.
+No used-packet effect, incoming active-path dependency or excluded recovery tip.
+
+C will be the completion checkpoint containing this entry. M is to have first
+parent T and second parent C; publish its verified default ref once. Actual
+merge SHA, remote verification and cleanup dispositions are reported at control
+return rather than creating a post-publication evidence successor. Retain the
+current human-managed Paseo worktree/branch: no release of all owner use exists.
+No cleanup deletion is authorized for unrelated historical state.

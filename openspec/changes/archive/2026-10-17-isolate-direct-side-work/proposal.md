@@ -5,7 +5,7 @@
 When a fix comes up during a governed change, nothing stops a DIRECT agent
 from editing the change worktree or committing on the change branch. That
 mixes unreviewed work into the change's lineage. Roadmap item 2 of
-[direct integration and clean branches](../../../roadmaps/direct-integration-and-clean-branches/roadmap.md#2-direct-side-work-during-governed-changes)
+[direct integration and clean branches](../../../../roadmaps/direct-integration-and-clean-branches/roadmap.md#2-direct-side-work-during-governed-changes)
 asks for this change.
 
 ## What Changes
@@ -38,7 +38,7 @@ asks for this change.
 
 ## Origin and planning authority
 
-Origin: [roadmap item 2](../../../roadmaps/direct-integration-and-clean-branches/roadmap.md#2-direct-side-work-during-governed-changes),
+Origin: [roadmap item 2](../../../../roadmaps/direct-integration-and-clean-branches/roadmap.md#2-direct-side-work-during-governed-changes),
 read at default `main` `7b83bbb5`. Item status is informational. Its
 dependency, item 1 (`merge-approved-changes-without-pull-requests`), was
 archived on 2026-10-16.
