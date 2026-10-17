@@ -286,7 +286,8 @@ with these exact values:
    Verify that this recovery checkpoint descends from unchanged **A**, and
    retain it for inclusion in **C** under Operations' recovery rules. Apply
    the from-ref restoration in [Resume after the real archive](#resume-after-the-real-archive)
-   immediately in this run, using unchanged **A**. A passing comparison permits
+   immediately in this run, using pre-archive source **P** defined below. A passing
+   comparison permits
    continuation; unavailable or failed restoration requires a judged stop and
    the exact repository, worktree, branch and recovery checkpoint report.
    Do not call divergence a whitespace failure. On `setup-failed`, record the
@@ -401,7 +402,8 @@ one of these classes. Record the class, exact differences and verification:
   with `node .openspec-kit/bin/generate-agent-action-catalog.mjs` from merged
   sources; require `--check` to pass and no other edits to that path.
 - `rehearsal-bytes`: restore divergent specs from the pinned rehearsal of
-  unchanged **A** as described below; require `--compare-synced` to pass.
+  pre-archive source **P** as described below; require `--compare-synced`
+  against the saved step 5 rehearsal JSON to pass.
 
 A merge requires every conflict to be `whitespace` or `generated`, clean
 merging of other paths, no change-owned accepted-truth effect, and the stage's
@@ -460,9 +462,11 @@ authority through Operations, then emit the canonical declaration before effects
 Permitted corrections preserve meaning or apply an exact owner-approved non-serious
 judged-stop grant. For archive divergence:
 
-1. Choose an empty or absent directory outside the repository and save the JSON
-   outside it, also outside the repository. Regenerate the specs from **A**:
-   `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change <name> --source-ref <A> --write-specs <tmp> --json > <regenerated-json>`.
+1. Resolve the pre-archive source **P**: **A**, or the verified step 5
+   mechanical merge commit when one exists. **A** remains the lineage anchor.
+   Choose an empty or absent directory outside the repository and save the JSON
+   outside it, also outside the repository. Regenerate the specs from **P**:
+   `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change <name> --source-ref <P> --write-specs <tmp> --json > <regenerated-json>`.
    Require `passed`. This materializes committed `openspec/` inputs and runs
    the pinned archive in a disposable copy; it does not archive the real change.
 2. Replace only each divergent `openspec/specs/**` path with its matching bytes
@@ -471,8 +475,11 @@ judged-stop grant. For archive divergence:
    Do not edit requirement meaning or other paths during this restoration.
 3. Verify the restored tree:
    `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change <name> --compare-synced <regenerated-json> --json`.
-   Require `passed` before any prequalified exact spec-output correction, whose
-   original bytes must still match. An unavailable or divergent result stops.
+   Also run the same command with `--compare-synced <saved-step-5-rehearsal-json>`,
+   using the rehearsal JSON saved before the real archive. Require both comparisons
+   to return `passed` before any prequalified exact spec-output correction, whose
+   original bytes must still match. If the saved JSON is unavailable or either
+   comparison fails, follow the judged-stop procedure; do not continue restoration.
 
 The other permitted effects are the prequalified exact spec-output correction,
 precomputed link rewrites and evidence appends, and an exact owner-approved

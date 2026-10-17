@@ -880,3 +880,26 @@ At `aea992b7` (frozen delivery `ad4d452e` plus Preflight records):
 - `node .openspec-kit/bin/generate-agent-action-catalog.mjs --check`: exit 0. `git diff --check 6ae3ef9a aea992b7`: clean.
 - CR2-F1 direct verification: `.agents/skills/osgk-change-complete/SKILL.md` lines 242–246 (step 5 merge, **A** unchanged), 280–289 (step 7 restoration "using unchanged **A**"), 404 (`rehearsal-bytes` from **A**) and 465/473 (`--source-ref <A>`, compare against `<regenerated-json>`); `design.md` D4 permitted effects. No fixture covers divergence after a pre-archive merge. The finding is a procedural inconsistency; it was not executed.
 - Evidence unaffected by CR2-F1, which remains usable: the classifier, the from-ref containment and refusals, the pre-normalization digests, the compare-before-effect order, the recovery checkpoint for every post-archive stop (RF1), the resumption skip rules and preservation of **C** (RF2), the RF4 command, the historical replay results, and the Live Evidence 1 reports within their stated limits. Invalidated pending correction: the claim that archive-divergence restoration preserves meaning when a step 5 merge precedes the archive.
+
+
+## CR2-F1 execution — task 6.1
+
+Retargeted Completion step 7, the rehearsal-bytes class and resumption restoration to pre-archive source P (A or the verified step 5 merge). Restoration now requires both the regenerated comparison and the saved step 5 rehearsal comparison; unavailable saved evidence or failed comparison is a judged stop. A remains the lineage anchor. Focused inspection against round 7/D2/D4/D6 and `git diff --check` passed. No helper change was needed.
+
+Same-context rewrite: the actual skill passages were rewritten for the Completion operator, putting source selection before regeneration and both comparisons before correction. Commands, lineage and stop boundaries are retained; the class description was shortened to avoid a duplicated article. This is the smallest procedure-only realization, with no new state or mechanism.
+
+## Automated Evidence 4 — task 6.2 / CR2-F1
+
+`node --test --test-name-pattern='post-merge divergence' tests/openspec-archive-rehearsal.test.mjs` passed (1/1). One disposable repository reproduces a generated-only pre-archive merge conflict while T changes the accepted spec also written by archive. After real pinned fixture archive and byte divergence, CLI restoration from P preserves T and matches the saved rehearsal JSON; restoration from A loses T and fails that comparison. The existing bounded fixture and cleanup are reused; no production helper or new apparatus is added. The fixed generated projection models merge resolution, not production generator correctness or agent judgment. Prior live observations and replay claims are unaffected.
+
+## Automated Evidence 3 — task 6.3 / CR2-F1
+
+`node --test tests/*.test.mjs` passed: 388 tests, 386 passed, 0 failed, 2 platform skips (117.9 seconds). This reruns Automated Evidence 1–4, including the new post-merge fixture. Strict selected-change validation passed; strict accepted-spec validation passed 24/24. Generated catalog `--check` and `git diff --check` passed; no generated update is required. Focused link inspection resolved 30 local links/anchors across the three changed Markdown files, excluding the intentional template placeholder `<relative link to archived change>` after the first checker attempt exposed it. No broken real link was found.
+
+The full suite is the reviewed task 6.3 integration check; no extra replay or live agent launch was performed. Existing Automated Evidence 5 and Live Evidence 1 remain usable because their helper, historical inputs and judgment procedure are unchanged. The new fixture proves only the represented local Git/archive restoration combination, not historical prevalence, Windows behavior or agent judgment. Human Acceptance remains pending.
+
+### CR2-F1 frozen correction scope
+
+Completed tasks 6.1–6.3. Direct delivery paths: `.agents/skills/osgk-change-complete/SKILL.md` and `tests/openspec-archive-rehearsal.test.mjs`; execution records: this file and `tasks.md`. No helper, accepted specification, review disposition, acceptance, archive or remote state changed. The old unchanged-A restoration claim is superseded when a verified pre-archive merge exists; A's lineage role and all unaffected admission, classifier, containment, replay and live-observation claims remain. Dependency: the saved step 5 rehearsal JSON must be available; otherwise Completion makes a judged stop.
+
+Same-context rewrite covered this validation entry and scope packet for the receiving reviewer: results and changed behavior lead, limitations and exact scope remain explicit. The task 6.2 entry retains its concise claim/command/limitation wording after comparison with a longer candidate. No new proof mechanism or consequential design choice was introduced. Return automatically to originating Change Review with bounded CR2-F1 coverage against `9acf9589`.
