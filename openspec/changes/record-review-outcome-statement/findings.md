@@ -39,3 +39,50 @@ review-record successor, retaining the Execute prefix/message; no amendment.
 The record checkpoint supplies durable preflight state to the receiving planner.
 Only findings/evidence records are authorized; no publication is required for
 a same-workspace handoff under balanced policy.
+
+## Stage 1 — isolated read-only result
+
+Reviewer: Paseo contained session `92ff4638-fe46-45b7-9f02-80b9d0fcc3f8`,
+provider `pi-reviewer`, model `claude-bridge/claude-opus-5-5`, thinking `low`
+(planner role, default tier; requested and observed match). Packet: Stage 1
+section, review identity at `b679befe`, baseline `3fbfed45`, no owner
+feedback. Helper validation passed with no problems; post-check completed.
+
+- **Material findings:** none.
+- **CR-O1 (non-material observation):** the skill bullet does not repeat the
+  spec's "proportional; one sentence suffices" clause, so a reader could
+  over-build the statement.
+- **Limitations stated:** AE-1/AE-2 not rerun; task 2.1 and the accepted
+  `change-completion` lines not re-read; ancestry and records-only successor
+  not checked; future compliance unprovable; HA-1 not assessed.
+
+## Stage 2 — presiding assessment
+
+- **CR-O1:** decline, no correction. The bullet asks for no fixed form, and
+  the planning standard's outcome-preservation rule already allows one clear
+  sentence. Adding the clause would duplicate canonical guidance. No plan or
+  delivery effect.
+- **Limitations closed here:** see `evidence.md`, "Change Review Stage 2".
+  Ancestry, records-only successor, accepted completion requirement, shared
+  standard compatibility, strict validation, `git diff --check` and
+  `./osgk-test` were checked directly. Remaining limitation: real future
+  compliance is a post-completion observation, not a gate.
+- **Specs / archive:** one ADDED `change-review` requirement; `skip_specs`
+  absent and correct. Plan Review rehearsal passed; this delivery changes no
+  delta, so it stays applicable.
+- **Result:** Stage 2 **stable**. No correction route.
+
+## Outcome statement
+
+The confirmed outcome — a Change Review that opens acceptance always leaves an
+explicit, checkpoint-bound outcome statement that Change Complete's existing
+guard can find — **was achieved** at delivery checkpoint `a472c432` (records
+through this review successor). Evidence: `evidence.md` AE-1, AE-2, AE-3 and
+"Change Review Stage 2". This record is itself the first statement made under
+the new rule.
+
+## Acceptance readiness
+
+Acceptance ready, pending **HA-1**: the owner confirms the skill bullet and
+requirement make Review's outcome statement explicit and leave Change Complete
+unchanged.
