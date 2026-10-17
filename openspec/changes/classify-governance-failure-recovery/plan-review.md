@@ -103,3 +103,26 @@ problem. Change Update applied:
 
 Minimum sufficiency: the owner's direction removed the exact-match memory.
 The retained D0 is three branches plus a warning line.
+
+## Round 3 at `281bf8d6`
+
+- **Coverage and rigor:** coverage `bounded` (only the owner-directed D0
+  simplification and the RF2 corrections). Rigor: Verification.
+  Context-integrated Stage 1.
+- **Checks:** strict validation passes; `isPlanningComplete: true`; archive
+  rehearsal `passed`; `git diff --check` clean.
+- **Stage 1:**
+  - The marker `<!-- BEGIN OPENSPEC GOVERNANCE KIT -->` exists in both the
+    template and `AGENTS.md`, so D0's "absent" test is concrete.
+  - Both MODIFIED deltas differ from their accepted requirements only in the
+    A≠B scenario (checked by diff).
+  - Tasks 2.1–5.2 cover D0–D5, Evidence 1–4 and the Documentation Plan.
+  - D4 explicitly routes the unverified `:554` assumption back to planning.
+- **Findings:** none.
+- **Result:** stable.
+
+### Acceptance preview
+
+- **Automated Evidence 1–4:** planned and executable as written. Not yet run.
+- **Human Acceptance 1:** pending. The owner reviews the recovery table, one
+  rendered failure and the divergence warning.
