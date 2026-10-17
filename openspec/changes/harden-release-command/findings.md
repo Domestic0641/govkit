@@ -255,3 +255,11 @@ passed 18/18 after one setup-only correction (the bundle lacked tags); see
 `evidence.md`. With CR-1 and CR-2 resolved and Windows proof restored, Stage 2
 is **stable**. The plan names no Human Acceptance observations. Acceptance of
 the delivered change is the owner's explicit decision before Change Complete.
+
+## Human Acceptance
+
+The owner explicitly accepted the delivered change ("I accept.") on
+2026-10-17. The decision followed the stable Stage 2 result at `09f1b1d4`,
+with Linux 18/18 and 89/89 and native Windows 18/18 at `98d79cc0`. The
+plan named no separate Human Acceptance observations. Archive, integration
+and push remain with Change Complete.
