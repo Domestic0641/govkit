@@ -86,3 +86,9 @@ Launch the qualified planner only after approval through `session-handoff.mjs`, 
 - HA-1 (CR-2): review the live refusal and the injected Canonical worktree line, and confirm an agent would now run governance commands from the session's checkout rather than proposing to move the session.
 - HA-2 (original outcome): review the delivered mismatch diagnostic and the revised managed instructions line, and confirm they would have led the 2026-10-16 agent straight to the fix.
 - Neither is inferred. Delivery is not acceptance-ready until the owner answers; no Change Complete launch is offered before that.
+
+### Human Acceptance result
+
+- HA-1 and HA-2: accepted by the owner as delivered ("I'll accept it as it is"), after reviewing the full injected governance message and the CR-2 diff.
+- Considered and declined: a separate fact carrying the complete local establish command, referenced by the procedures instead of the path wording. The owner judged it beyond this change; it may be revisited if checkout-mismatch issues recur. This is not a defect in the accepted delivery.
+- Acceptance readiness: ready for Change Complete.
