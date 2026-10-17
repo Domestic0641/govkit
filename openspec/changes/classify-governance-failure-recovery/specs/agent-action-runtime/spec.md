@@ -26,9 +26,7 @@ Stable Frame Decision Rules and Working Mode Guidance SHALL be maintained togeth
 ### Requirement: Essential later context comes from loaded policy or qualified recovery
 Actual qualified loaded policy, conversation/results and applicable workflow
 instructions SHALL supply essential later context; missing/stale essential
-context SHALL stop affected work or use existing qualified recovery. Loaded
-Governance rules that differ from the current rules template are not stale
-essential context: delivery continues with the divergence warning. Existing
+context SHALL stop affected work or use existing qualified recovery. Existing
 self-contained initial/manual serving MAY supply missing instructions when
 qualified, but SHALL NOT authorize repetitive automatic packets, source hot
 reload or stale reliance.

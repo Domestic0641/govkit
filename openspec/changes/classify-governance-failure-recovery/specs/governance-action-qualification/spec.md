@@ -5,9 +5,7 @@ Stable Governance rules in generated AGENTS SHALL supply common policy only
 when actual qualified host loading is established. Dynamic Governance entry
 instructions SHALL be sent once per eligible delivered human input, not
 repeatedly on later internal requests. An unqualified or missing kernel SHALL
-NOT be presumed available. A session whose prompt contains the OSGK managed
-block marker SHALL count as having loaded it, even when the rules after the
-marker are cut off or differ; that case is divergence, not a missing kernel.
+NOT be presumed available.
 
 #### Scenario: Matching generated rules are actually loaded
 - **WHEN** supported actual context establishes matching complete generated rules/guidance

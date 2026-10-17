@@ -30,9 +30,7 @@ independent source/native qualification with one initial dynamic projection.
 ### Requirement: Missing context stops effects and the kernel grants no authority
 Missing/stale essential context SHALL stop dependent effects or use existing
 qualified source/manual recovery; self-contained initial instructions SHALL
-NOT permit routine later automatic repetition or stale policy. Loaded
-Governance rules that differ from the current rules template are handled by
-the divergence warning, not as stale policy.
+NOT permit routine later automatic repetition or stale policy.
 Kernel/history/receipts/cache/validation SHALL grant no authority or question
 bypass. Independent receiving gates, four-mode consequences and
 recording/source/result uncertainty SHALL remain.
