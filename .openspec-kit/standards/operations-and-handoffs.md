@@ -518,6 +518,11 @@ accepted non-roadmap result, unrelated T content, source overlaps, exact tree,
 ancestry and evidence before publication. Do not use wholesale tree replacement
 to hide actual accepted-result conflicts, automatically resolve conflicts,
 rewrite history or put strategic repair in C or a second post-merge publication.
+The sole automatic-resolution exception is Change Complete's
+[mechanically verified resolution](../../.agents/skills/osgk-change-complete/SKILL.md#mechanical-resolution-and-judged-stops):
+only its eligible whitespace, generated output and pinned rehearsal-byte classes,
+with its changed-base, verification and lineage safeguards. Every other conflict
+still stops for its owning route.
 A genuine accepted-result conflict routes to its owner; unavailable resolution
 retains exact refs/tree differences and stops recoverably.
 
@@ -727,8 +732,12 @@ returned zero. Never ignore whitespace globally or add broad attribute exclusion
    without another routine formatting decision. Preserve the original failure,
    exact byte diff and proof. Supported cases are surplus terminal blank lines
    in Markdown specs outside code and hard breaks, or trailing JSON whitespace
-   outside a valid top-level value. Preserve all preceding bytes, line-ending
-   style and one ordinary final newline. Parse JSON before and after and compare
+   outside a valid top-level value. Also supported are a missing final newline
+   and trailing spaces or tabs on Markdown lines outside code that do not form
+   a hard break (two or more trailing spaces). Indentation and internal blank
+   lines are not eligible. Compare bytes after stripping only these supported
+   differences; never use `git diff -w` as this proof. Preserve all other bytes,
+   line-ending style and one ordinary final newline. Parse JSON before and after and compare
    semantic values; evidence is never eligible. Unknown meaning or substantive
    corrections stop and return to the existing correction owner.
 4. Before archive, inspect the exact synchronized-spec correction using

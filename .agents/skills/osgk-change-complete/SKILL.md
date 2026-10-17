@@ -44,7 +44,8 @@ external-advisory standard; it does not use this local runtime.
   skill's exact inputs expose a consequential contradiction. An automatic
   same-turn handoff reuses applicable meaning and still passes this skill's
   own gate.
-- Run Operations' structured OpenSpec diagnostics, `openspec status --change
+- For archive-only local markers, use [Resume after the real archive](#resume-after-the-real-archive) instead of active-change diagnostics and steps 1–7.
+- For an active change, run Operations' structured OpenSpec diagnostics, `openspec status --change
   <name> --json`,
   `openspec instructions apply --change <name> --json`, and strict validation;
   read every reported context file.
@@ -94,7 +95,7 @@ Ordinary completion retains the Paseo workspace and worktree. Only later exact
 owner Direction may enter
 the [Paseo archive boundary](../../../.openspec-kit/standards/harness-workspaces.md#completion-and-retained-workspaces).
 
-- **Entry:** One active change is requested for completion.
+- **Entry:** One active change is requested for completion, or archive-only local markers qualify for [Resume after the real archive](#resume-after-the-real-archive).
 - **Pass:** Delivery and proof tasks are complete; every stable evidence and
   acceptance label has a valid terminal result; the applicable isolated or
   bounded Review record covers the current delivery; review blockers are
@@ -260,24 +261,35 @@ with these exact values:
    Record the conflict as material Roadmap Develop input for step 8. This
    fallback does not restart Execute or Review; only a passing rerun permits
    archive. All other results follow the rules below.
-   For an unresolved result after the applicable retry or fallback, on
-   `archive-blocked`, `archive-warning`, `specs-invalid`, `whitespace-failed`,
-   `merge-conflict` or `setup-failed`, stop before the real archive; leave the change active and
-   write only its evidence result. Report the returned paths and detail.
-   Route a plan or spec defect to Change Update. For a conflict with **T**, use
-   the changed-base scenario of **Completion rechecks current facts immediately
-   before integration**: Change Execute incorporates **T**, then Change Review
-   requalifies acceptance and supplies a new **A** before Change Complete
-   restarts. Do not add a merge to **A..C**. A setup failure requires its exact
-   prerequisite to be resolved; do not waive or bypass the rehearsal.
-   After real synchronization, apply only the prequalified exact spec-output
-   correction after comparing original bytes; output drift stops. Rerun strict
+   For `merge-conflict`, inspect `resolution` and `mechanical`. A mechanical
+   merge is permitted only under [Mechanical resolution and judged stops](#mechanical-resolution-and-judged-stops):
+   every conflict must be `whitespace` or `generated`, all other paths must
+   merge cleanly, and changed-base assessment must find no change-owned
+   accepted-truth effect. Merge qualified **T** into the change branch, never
+   rebase; resolve only by the reported classes. Verify strict validation,
+   `node --test tests/*.test.mjs`, generator `--check`, `git diff --check`, and
+   a repeated rehearsal. At most one such merge is allowed before the real
+   archive. Record its commit and resolutions; **A** stays unchanged.
+   Every other unresolved result follows the judged-stop procedure below.
+   Leave the change active and record its evidence before stopping. A setup
+   failure requires its exact prerequisite; never bypass the rehearsal.
+   Do not add a merge to **A..C** except this verified mechanical merge or
+   the one permitted at step 11. A serious protected-meaning change returns
+   to Execute, Update and Review rather than being resolved here.
+   Save the passing rehearsal JSON outside the repository for the step 7
+   comparison. After that comparison passes, apply only the prequalified exact
+   spec-output correction, checking its original bytes first. Report output
+   drift as `archive-divergence` and follow step 7, not as a whitespace failure.
+   Rerun strict
    specs validation and the shared final-tree policy after actual archive/link/
    evidence effects, using accepted **A** and the actual archive destination.
    Repeat if **T** or the prepared tree changes; never reuse the projection as
-   proof of later writes or rewrite preserved evidence.
+   proof of later writes or rewrite preserved evidence. After the real archive,
+   apply eligible `whitespace` corrections and continue. Any other failed
+   post-archive validation or final-tree check requires a recovery checkpoint
+   and the judged-stop report below.
 6. Keep OpenSpec archival independent from Paseo workspace retention. Invoke
-   `openspec archive <change> --json --yes` exactly once after all OpenSpec
+   `node .openspec-kit/bin/openspec-native.mjs archive <change> --json --yes` exactly once after all OpenSpec
    completion guards pass; do not archive a Paseo workspace as part of ordinary
    completion. Record its exact identity as retained by default even when
    workspace safety guards pass. Human-managed Paseo workspaces, backing
@@ -289,7 +301,25 @@ with these exact values:
    `skip_specs: true` metadata needs no invented delta or extra flag;
    `retire_capabilities: true` is consumed only after the feature-policy guard
    passes. Do not separately sync, move, prepare, or implement rollback.
-7. On structured success, verify every accepted-spec addition, modification,
+7. Immediately after structured archive success, before any correction, link
+   rewrite or evidence write, run:
+   `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change <name> --compare-synced <saved-rehearsal-json> --json`.
+   Compare against the passing JSON saved outside the repository in step 5.
+   On `archive-divergence`, record the returned paths and expected/actual
+   digests in the archived `evidence.md`. Commit the actual archive result and
+   that evidence on `change/<name>` as
+   `complete: recovery checkpoint after archive divergence for <name>`.
+   Verify that this recovery checkpoint descends from unchanged **A**, and
+   retain it for inclusion in **C** under Operations' recovery rules. Apply
+   the from-ref restoration in [Resume after the real archive](#resume-after-the-real-archive)
+   immediately in this run, using pre-archive source **P** defined below. A passing
+   comparison permits
+   continuation; unavailable or failed restoration requires a judged stop and
+   the exact repository, worktree, branch and recovery checkpoint report.
+   Do not call divergence a whitespace failure. On `setup-failed`, record the
+   result, commit a recovery checkpoint and give the judged-stop report;
+   never treat an unavailable comparison as a pass.
+   Only after a passing comparison, verify every accepted-spec addition, modification,
    removal, rename, migration, or retirement and verify the active change now
    has no working copy and is present only at the reported archive path. A
    successful result that carries warnings requires this state verification
@@ -298,7 +328,9 @@ with these exact values:
    Then apply only precomputed
    archived link rewrites and verify the inventory from archived locations.
    On a structured warning or blocked/error result, record the exact result and
-   rerun command, preserve the reported active/archive/spec state, and stop.
+   rerun command and preserve the reported active/archive/spec state. If the
+   archive exists, commit a recovery checkpoint before the judged stop;
+   archive warnings always require that report and block link effects.
    Never parse an interactive prompt, retry with broader flags, or begin link
    or roadmap mutation after a failed or rolled-back transaction.
 8. Reuse the status preparation and rehearsal result from step 5. Consult the
@@ -332,13 +364,18 @@ with these exact values:
 10. Create completion checkpoint **C** as the authorized descendant of accepted
    checkpoint **A** through the checkpoint procedure. Verify **A** remains
    unchanged and **A..C** contains only the authorized completion effects.
+   Follow first-parent history from **C** to **A**. A mechanical merge of **T**
+   is an authorized effect only with its class/verification record. For each,
+   verify `git diff <T> <merge>` touches only change-owned and classed paths;
+   exclude **T**'s second-parent history from used-packet and roadmap history
+   checks. Permit at most one pre-archive merge and one step-11 merge.
 11. Before integration, recheck the incoming links, executable dependencies
     and retained recovery state from step 4. Resolve the used packet paths and
     planning base from this change's origin and confirmed-plan records; missing
     or ambiguous evidence stops affected integration. Invoke the improvement
     standard's [used-packet drift check](../../../.openspec-kit/standards/improvement-proposals.md#disposition-packets-used-in-planning)
     against qualified **T** before integration. Verify that the complete
-    history and prospective tree contain only the confirmed, enumerated packet
+    first-parent change history (excluding merged **T** history) and prospective tree contain only the confirmed, enumerated packet
     effects, including any active remainder. Immediately re-invoke Operations'
     integration guards. Re-read target **T**, repository policy, effective GitHub
     integration report when applicable,
@@ -349,10 +386,22 @@ with these exact values:
     while preserving A and unfinished lineage. Apply the explicit preservation
     route or required-PR stop before effect. On a permitted direct route, create no-fast-forward merge **M** with
     first parent **T** and second parent **C**. Every non-direct policy result stops without a PR fallback.
-    Stop on drift or ambiguity; do not squash, rebase, bypass, force, change settings, or
-    auto-resolve. If **T** moves after rehearsal and a conflict appears after
-    the real archive, record this residual race and stop under the existing
-    integration rules. Do not admit the archived target or add a recovery route.
+    Do not squash, rebase, bypass, force or change settings. If **T** moves
+    and a conflict appears after the real archive, run the exported `checkTree`
+    against the prepared **C** and current **T**, with source **A**, actual
+    archive destination and qualified preserved-evidence paths. Do not classify
+    a raw merge in place of that final-tree check. When it is mechanical and
+    changed-base assessment finds no accepted-truth effect, merge **T** into
+    the change branch and resolve by class. At most one mechanical merge is
+    permitted at this stage. Verify strict specs validation,
+    `node --test tests/*.test.mjs`, generator `--check`, `git diff --check` and
+    the shared `checkTree` final-tree policy against **A**/**T**. No active-change
+    rehearsal can run after archive. Preserve the existing **C**; the verified
+    descendant becomes the new **C**. Repeat step 10's first-parent effect and
+    merge checks, excluding second-parent history from packet/roadmap checks.
+    Otherwise record the conflict or failed verification, commit a recovery
+    checkpoint descending from **C**, and give the judged-stop report. Name
+    [Resume after the real archive](#resume-after-the-real-archive) as the route.
 12. On a direct route, publish and verify the integrated default tip once when
     authorized by cadence/exact grant. Use the verified merge/default and topic
     refs as the result; create no post-merge evidence successor or second
@@ -364,6 +413,119 @@ with these exact values:
     local-only cleanup performs no remote mutation or publication claim.
     Report **A**, **C**, **T**, **M**, integration, cleanup, remote state and every
     actual success, failure and limitation in `evidence.md`.
+
+## Mechanical resolution and judged stops
+
+Resolve a problem without another owner decision only when a script proves
+one of these classes. Record the class, exact differences and verification:
+
+- `whitespace`: only Operations' supported eligible bytes differ; stripping
+  only those bytes makes the alternatives byte-identical. Preserve line-ending
+  style. Indentation, internal blank lines, Markdown hard breaks, code,
+  evidence and preserved outputs are ineligible. JSON values must compare
+  equal and `git diff --check` must be clean after correction.
+- `generated`: the path is under `.openspec-kit/docs/generated/`. Regenerate
+  with `node .openspec-kit/bin/generate-agent-action-catalog.mjs` from merged
+  sources; require `--check` to pass and no other edits to that path.
+- `rehearsal-bytes`: restore divergent specs from the pinned rehearsal of
+  pre-archive source **P** as described below; require `--compare-synced`
+  against the saved step 5 rehearsal JSON to pass.
+
+A merge requires every conflict to be `whitespace` or `generated`, clean
+merging of other paths, no change-owned accepted-truth effect, and the stage's
+verification set. The classifier only classifies; it never authorizes or
+performs a merge. **A** remains unchanged.
+
+For anything else—including a judgment conflict, post-archive strict-validation
+failure, archive warning or failed mechanical verification—give a judged-stop
+report. Record in current `evidence.md`:
+
+1. Paths and exact differences, including the failed result.
+2. Your judgment of whether protected meaning is affected and why. A resolution
+   is serious when it affects the project's approved capabilities and functions:
+   accepted requirements, behavior, design, policies or workflow rules.
+3. One recommended resolution and its alternatives.
+
+After the real archive, commit the actual state and report first as
+`complete: recovery checkpoint after <stop> for <name>`. Preserve **A** and
+existing **C** and report repository, worktree, branch, checkpoint and resumption
+route. Before archive, leave the change active. Do not apply a judged resolution
+without the owner's exact grant. Completion records its seriousness judgment;
+the owner's approval decides. An approved non-serious recommendation stays
+inside Completion: record the exact owner grant, apply only that resolution,
+and continue. It is not a review pass, changes no **A**, and does not reopen
+Human Acceptance unless the owner asks. A serious protected-meaning change
+routes to Execute, Update and Review; it is not implemented in Completion.
+
+## Resume after the real archive
+
+Use this route only when Change Complete is entered for a change whose only
+local markers are archived. Governance admission permits entry, not recovery
+effects. Keep the placement, authority, overlap and exact-path safeguards above;
+do not rerun active-change diagnostics, archive guards or steps 1–7 against an
+absent active change. Before any effect, verify all four conditions:
+
+1. The archived record contains Change Review's acceptance outcome for **A**.
+   The current tip is a committed recovery checkpoint descending from unchanged
+   **A**. A dirty worktree containing uncommitted archive results is ineligible:
+   stop, report the exact repository, worktree, branch and dirt under
+   [Retain and report recovery state](../../../.openspec-kit/standards/operations-and-handoffs.md#retain-and-report-recovery-state),
+   and leave the recovery decision to the owner.
+2. Exactly one `openspec/changes/archive/<date>-<name>/` destination exists and
+   no active `openspec/changes/<name>/` exists.
+3. The recovery checkpoint is not an ancestor of freshly qualified **T**. If
+   already integrated, refuse resumption without changing anything.
+4. Archived `evidence.md` identifies the stop: archive divergence, post-archive
+   whitespace or validation failure, post-archive archive warning, or an
+   integration stop after real archive. Each stop must have committed a recovery
+   checkpoint before stopping.
+
+If any condition is missing, ambiguous or false, stop with the exact state and
+the decision or evidence needed. Do not infer acceptance or silently qualify a
+dirty archived state. Resolve **A**, **C**, **T**, **M**, integration and cleanup
+authority through Operations, then emit the canonical declaration before effects.
+
+Permitted corrections preserve meaning or apply an exact owner-approved non-serious
+judged-stop grant. For archive divergence:
+
+1. Resolve the pre-archive source **P**: **A**, or the verified step 5
+   mechanical merge commit when one exists. **A** remains the lineage anchor.
+   Choose an empty or absent directory outside the repository and save the JSON
+   outside it, also outside the repository. Regenerate the specs from **P**:
+   `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change <name> --source-ref <P> --write-specs <tmp> --json > <regenerated-json>`.
+   Require `passed`. This materializes committed `openspec/` inputs and runs
+   the pinned archive in a disposable copy; it does not archive the real change.
+2. Replace only each divergent `openspec/specs/**` path with its matching bytes
+   under `<tmp>/openspec/specs/**`. Restore a missing expected file; remove an
+   unexpected divergent file only when absent from the regenerated path set.
+   Do not edit requirement meaning or other paths during this restoration.
+3. Verify the restored tree:
+   `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change <name> --compare-synced <regenerated-json> --json`.
+   Also run the same command with `--compare-synced <saved-step-5-rehearsal-json>`,
+   using the rehearsal JSON saved before the real archive. Require both comparisons
+   to return `passed` before any prequalified exact spec-output correction, whose
+   original bytes must still match. If the saved JSON is unavailable or either
+   comparison fails, follow the judged-stop procedure; do not continue restoration.
+
+The other permitted effects are the prequalified exact spec-output correction,
+precomputed link rewrites and evidence appends, and an exact owner-approved
+non-serious judged-stop recommendation. Skip a link rewrite if it already
+resolves to the archive; skip an evidence section if its heading is present.
+After an integration stop, preserve existing **C**, skip steps 8–10 and resume
+at step 11. Later fixes descend from **C** and their tip becomes new **C**.
+For other stop kinds, continue unfinished steps 8–13: separate strategy
+handoff, final strict validation and whitespace checks, **C**, integration,
+qualified publication and cleanup. Preserve the recovery checkpoint in **C**.
+Recheck current **T** and the actual final tree; do not reuse a projection as
+proof of later writes.
+
+Never archive again, unarchive, make a serious change, apply another judged
+resolution without the owner's exact grant, edit acceptance or review records,
+reopen acceptance, or re-enter Change Execute or Change Review through this
+resumption route. The prohibition on requirement-meaning edits admits no serious
+change and no other judged resolution without an owner-approved judged-stop grant.
+A defect requiring any forbidden effect stops with exact archived state and the
+owner's required decision; it does not broaden this route.
 
 ## Permitted writes
 
@@ -387,8 +549,9 @@ with these exact values:
   owner named by the authority gate for other missing prerequisites. Route
   strategic roadmap ambiguity to Roadmap Develop.
 - **Mutations while unresolved:** None before mutation. After a partial
-  failure, record only the exact recovery evidence required by the completion
-  contract.
+  failure, record only the exact recovery evidence and qualified recovery
+  checkpoint required by the completion contract; later continuation must pass
+  [Resume after the real archive](#resume-after-the-real-archive).
 - **Stop:** Preserve the exact partial state and stop. Do not destructively
   move an archived change back, fabricate success, or continue into
   unqualified effects.

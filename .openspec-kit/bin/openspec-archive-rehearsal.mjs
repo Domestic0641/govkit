@@ -1,6 +1,7 @@
 #!/usr/bin/env node
+import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
-import { cp, mkdtemp, mkdir, readdir, rm, lstat, readFile, writeFile } from 'node:fs/promises';
+import { cp, mkdtemp, mkdir, readdir, rm, lstat, realpath, readFile, writeFile } from 'node:fs/promises';
 import { mkdtempSync, mkdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { isAbsolute, join, resolve, relative } from 'node:path';
@@ -15,6 +16,53 @@ function checked(repo, args, env) {
   const run = git(repo, args, env);
   if (run.error || run.status !== 0) throw new Error(run.error?.message || run.stderr || run.stdout);
   return run.stdout.trim();
+}
+
+// Normalize only the byte classes approved for Completion. Unsupported syntax
+// stays byte-significant; captured evidence is excluded before reaching here.
+function eligibleWhitespace(text, path, terminal = true) {
+  if (path.endsWith('.json')) {
+    JSON.parse(text);
+    return text.replace(/[ \t\r\n]+$/, '');
+  }
+  if (!path.endsWith('.md')) return terminal ? text.replace(/\r?\n$/, '') : text;
+  let fence = null;
+  const lines = text.split(/(?<=\n)/);
+  const normalized = lines.map(line => {
+    const body = line.replace(/\r?\n$/, '');
+    const ending = line.slice(body.length);
+    const marker = /^ {0,3}(`{3,}|~{3,})/.exec(body)?.[1];
+    if (marker) {
+      if (!fence) fence = marker;
+      else if (marker[0] === fence[0] && marker.length >= fence.length) fence = null;
+      return line;
+    }
+    if (fence || /^(?: {4}|\t)/.test(body) || / {2,}$/.test(body)) return line;
+    return body.replace(/[ \t]+$/, '') + ending;
+  }).join('');
+  if (!terminal || fence || /(?: {2,}|\\)(?:\r?\n)*$/.test(normalized)) return normalized;
+  return normalized.replace(/(?:\r?\n)+$/, '');
+}
+function classifyConflict(repo, tree, path, env) {
+  if (path.startsWith('.openspec-kit/docs/generated/')) return 'generated';
+  if (/(?:^|\/)(?:evidence(?:\.[^/]*)?|[^/]*output[^/]*)(?:\/|$)/i.test(path)) return 'judgment';
+  const blob = git(repo, ['show', `${tree}:${path}`], env);
+  if (blob.status !== 0 || blob.error || blob.stdout.includes('\ufffd')) return 'judgment';
+  const text = blob.stdout;
+  const conflict = /^<<<<<<<[^\n]*\n([\s\S]*?)^=======\r?\n([\s\S]*?)^>>>>>>>[^\n]*(?:\n|$)/gm;
+  let count = 0;
+  let match;
+  try {
+    while ((match = conflict.exec(text))) {
+      count++;
+      // Compare the full alternatives, preserving surrounding Markdown context
+      // and allowing terminal normalization only at the actual file boundary.
+      const left = text.slice(0, match.index) + match[1] + text.slice(conflict.lastIndex);
+      const right = text.slice(0, match.index) + match[2] + text.slice(conflict.lastIndex);
+      if (eligibleWhitespace(left, path) !== eligibleWhitespace(right, path)) return 'judgment';
+    }
+  } catch { return 'judgment'; }
+  return count ? 'whitespace' : 'judgment';
 }
 
 // The optional environment carries the rehearsal's quarantined Git objects.
@@ -32,7 +80,13 @@ export function checkTree(repo, commit, targetRef, env = process.env, options = 
     const source = checked(repo, ['rev-parse', '--verify', `${options.sourceRef || 'HEAD'}^{commit}`], env);
     const target = checked(repo, ['rev-parse', '--verify', `${targetRef}^{commit}`], env);
     const merge = git(repo, ['merge-tree', '--write-tree', '--name-only', commit, target], env);
-    if (merge.status === 1) return result('merge-conflict', merge.stdout.split('\n\n')[0].split('\n').slice(1).filter(Boolean), merge.stdout);
+    if (merge.status === 1) {
+      const rows = merge.stdout.split('\n\n')[0].split('\n');
+      const paths = rows.slice(1).filter(Boolean);
+      const resolution = paths.map(path => ({ path, class: classifyConflict(repo, rows[0], path, env) }));
+      return { ...result('merge-conflict', paths, merge.stdout), resolution,
+        mechanical: resolution.length > 0 && resolution.every(item => item.class !== 'judgment') };
+    }
     if (merge.error || merge.status !== 0) return result('setup-failed', [], merge.error?.message || merge.stderr || merge.stdout);
     const tree = merge.stdout.split('\n')[0];
     const proofs = [];
@@ -93,6 +147,94 @@ async function files(root, prefix = '') {
   return found;
 }
 
+async function specDigests(root) {
+  const digests = {};
+  for (const path of (await files(root)).sort()) {
+    digests[`openspec/specs/${path}`] = createHash('sha256').update(await readFile(join(root, path))).digest('hex');
+  }
+  return digests;
+}
+
+export async function compareSynced(repo, rehearsal) {
+  try {
+    const expected = rehearsal?.syncedSpecs;
+    if (!expected || typeof expected !== 'object' || Array.isArray(expected)
+      || Object.entries(expected).some(([path, digest]) => !/^openspec\/specs\/.+/.test(path)
+        || path.includes('\\') || path.split('/').some(part => !part || part === '.' || part === '..')
+        || typeof digest !== 'string' || !/^[a-f0-9]{64}$/.test(digest))) {
+      throw new Error('Expected syncedSpecs path-to-SHA-256 mapping.');
+    }
+    const actual = await specDigests(join(repo, 'openspec/specs'));
+    const detail = [...new Set([...Object.keys(expected), ...Object.keys(actual)])].sort()
+      .filter(path => expected[path] !== actual[path])
+      .map(path => ({ path, expected: expected[path] ?? null, actual: actual[path] ?? null }));
+    return detail.length ? result('archive-divergence', detail.map(item => item.path), detail) : result('passed');
+  } catch (error) { return result('setup-failed', [], error.message); }
+}
+
+export async function rehearseFromRef(repo, change, rev, outDir) {
+  let temp;
+  try {
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(change)) throw new Error('Expected an active change identity.');
+    const runtime = resolveRuntime({ root: repo });
+    if (!runtime) throw new Error('A project-selected shared runtime is required.');
+    const source = checked(repo, ['rev-parse', '--verify', `${rev}^{commit}`]);
+    const repository = await realpath(repo);
+    const output = resolve(outDir);
+    // Resolve existing parents as well as the leaf, so a symlink cannot redirect
+    // the approved external export back into the repository.
+    let parent = output;
+    const missing = [];
+    while (true) {
+      try { parent = await realpath(parent); break; }
+      catch (error) {
+        if (error.code !== 'ENOENT') throw error;
+        const next = resolve(parent, '..');
+        if (next === parent) throw error;
+        missing.unshift(relative(next, parent));
+        parent = next;
+      }
+    }
+    const destination = resolve(parent, ...missing);
+    const within = relative(repository, destination);
+    if (!within || !isAbsolute(within) && within !== '..' && !within.startsWith('../')) throw new Error('Spec export must be outside the repository.');
+    try {
+      const entry = await lstat(output);
+      if (!entry.isDirectory() || entry.isSymbolicLink() || (await readdir(output)).length) throw new Error('Spec export must be an empty directory or absent.');
+    } catch (error) { if (error.code !== 'ENOENT') throw error; }
+    temp = await mkdtemp(join(tmpdir(), 'osgk-archive-from-ref-'));
+    // Stream the archive through a temporary file rather than bounding repository
+    // history-sized evidence by a subprocess output buffer.
+    const packed = join(temp, 'source.tar');
+    checked(repo, ['archive', `--output=${packed}`, source, 'openspec']);
+    const unpack = spawnSync('tar', ['-xf', packed, '-C', temp]);
+    if (unpack.error || unpack.status !== 0) throw new Error(unpack.error?.message || unpack.stderr.toString());
+    const run = runRuntime(runtime, ['archive', change, '--json', '--yes'], { cwd: temp });
+    let detail;
+    try { detail = JSON.parse(run.stdout); }
+    catch { return result('archive-blocked', [], { stdout: run.stdout, stderr: run.stderr, error: run.error?.message }); }
+    if (run.error || run.status !== 0 || !detail.archive?.path) return result('archive-blocked', [], detail);
+    if (detail.archive.warnings?.length) return result('archive-warning', [], detail);
+    const validation = runRuntime(runtime, ['validate', '--specs', '--strict', '--json'], { cwd: temp });
+    let report;
+    try { report = JSON.parse(validation.stdout); }
+    catch { return result('setup-failed', [], { stdout: validation.stdout, stderr: validation.stderr, error: validation.error?.message }); }
+    if (validation.error || !Array.isArray(report.items)) return result('setup-failed', [], report);
+    const invalid = report.items.filter(item => !item.valid).map(({ id, issues }) => ({ id, issues }));
+    if (invalid.length || validation.status !== 0) return result('specs-invalid', invalid.map(item => `openspec/specs/${item.id}/spec.md`), { summary: report.summary, items: invalid });
+    const specRoot = join(temp, 'openspec/specs');
+    const syncedSpecs = await specDigests(specRoot);
+    await mkdir(output, { recursive: true });
+    for (const path of await files(specRoot)) {
+      const file = join(output, 'openspec/specs', path);
+      await mkdir(resolve(file, '..'), { recursive: true });
+      await cp(join(specRoot, path), file);
+    }
+    return { ...result('passed'), syncedSpecs };
+  } catch (error) { return result('setup-failed', [], error.message); }
+  finally { if (temp) await rm(temp, { recursive: true, force: true }); }
+}
+
 export async function rehearse(repo, change, targetRef, roadmapFile = null, options = {}) {
   let temp;
   try {
@@ -142,6 +284,7 @@ export async function rehearse(repo, change, targetRef, roadmapFile = null, opti
       return result('specs-invalid', invalid.map(item => `openspec/specs/${item.id}/spec.md`), { summary: report.summary, items: invalid });
     }
 
+    const syncedSpecs = await specDigests(join(copy, 'openspec/specs'));
     const objects = join(temp, 'objects');
     await mkdir(objects);
     const realObjects = checked(repo, ['rev-parse', '--git-path', 'objects']);
@@ -208,6 +351,7 @@ export async function rehearse(repo, change, targetRef, roadmapFile = null, opti
     const tree = checked(repo, ['write-tree'], env);
     const commit = checked(repo, ['commit-tree', tree, '-p', 'HEAD', '-m', 'Temporary archive rehearsal'], env);
     const output = checkTree(repo, commit, targetRef, env, { ...options, change, archivePath });
+    output.syncedSpecs = syncedSpecs;
     if (options.normalizeSpecEof) {
       output.corrections = corrections;
       output.originalWhitespace = corrections.map(item => ({ path: item.path, original: item.original, removedBytes: item.removedBytes }));
@@ -223,6 +367,12 @@ export async function rehearse(repo, change, targetRef, roadmapFile = null, opti
 const help = `Usage: node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change <id> --target-ref <T> [--roadmap-file roadmaps/<collection>/roadmap.md] [--json]
 Rehearse the pinned archive in a temporary copy; validate the specs strictly, then check
 full prospective integration whitespace and merging with T.
+--change <id> --compare-synced <rehearsal-json-path> instead compares current spec
+bytes with saved syncedSpecs digests, without writing files or requiring T.
+--change <id> --source-ref <rev> --write-specs <dir> instead rehearses committed
+openspec/ content and writes uncorrected synchronized openspec/specs/** under an
+empty or absent external directory. It does not read working-tree openspec content
+or change repository files, index or refs. These modes cannot use --target-ref.
 --preserved-evidence <source-path> is repeatable: the caller must qualify immutable
 captured output under the selected change/evidence directory. Exact trusted HEAD
 bytes must match the actual archive destination; invalid claims fail closed.
@@ -235,9 +385,11 @@ neither authorizes its edit nor includes other dirty files. Without it, only the
 complete HEAD/spec/archive tree is rehearsed.
 --normalize-spec-eof optionally removes only unambiguous surplus terminal blank
 lines from disposable synchronized Markdown specs; real files remain unchanged.
-The real repository is unchanged; temporary files are removed. No result file is written.
+The real repository is unchanged; temporary files are removed. No result JSON file is written.
 Statuses: passed, archive-blocked, archive-warning, specs-invalid, whitespace-failed,
-merge-conflict, setup-failed.
+merge-conflict, archive-divergence, setup-failed.
+Merge conflicts include resolution: [{path, class}] (whitespace, generated or judgment)
+and mechanical, true only when every conflict is mechanically classed. Classification writes nothing.
 Exit codes: 0 for passed; 1 for every failure. --json prints {status, paths, detail}.
 `;
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
@@ -246,13 +398,23 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   else {
     let change, targetRef, roadmapFile = null, json = false, invalid = false;
     const preservedEvidence = [];
-    let normalizeSpecEof = false;
+    let normalizeSpecEof = false, comparePath, sourceRef, writeSpecs;
     for (let i = 0; i < args.length; i++) {
       if (args[i] === '--change') change = args[++i];
       else if (args[i] === '--target-ref') targetRef = args[++i];
       else if (args[i] === '--roadmap-file') {
         if (roadmapFile !== null || !args[i + 1] || args[i + 1].startsWith('--')) invalid = true;
         else roadmapFile = args[++i];
+      }
+      else if (args[i] === '--source-ref' || args[i] === '--write-specs') {
+        const key = args[i];
+        if (!args[i + 1] || args[i + 1].startsWith('--') || (key === '--source-ref' ? sourceRef : writeSpecs)) invalid = true;
+        else if (key === '--source-ref') sourceRef = args[++i];
+        else writeSpecs = args[++i];
+      }
+      else if (args[i] === '--compare-synced') {
+        if (comparePath || !args[i + 1] || args[i + 1].startsWith('--')) invalid = true;
+        else comparePath = args[++i];
       }
       else if (args[i] === '--normalize-spec-eof') normalizeSpecEof = true;
       else if (args[i] === '--preserved-evidence') {
@@ -262,8 +424,15 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
       else if (args[i] === '--json') json = true;
       else invalid = true;
     }
-    const output = invalid || !change || !targetRef ? result('setup-failed', [], help)
-      : await rehearse(process.cwd(), change, targetRef, roadmapFile, { preservedEvidence, normalizeSpecEof });
+    let output;
+    if (invalid || !change || ((comparePath || sourceRef || writeSpecs)
+      ? targetRef || roadmapFile || normalizeSpecEof || preservedEvidence.length || (comparePath ? sourceRef || writeSpecs : !sourceRef || !writeSpecs)
+      : !targetRef)) output = result('setup-failed', [], help);
+    else if (comparePath) {
+      try { output = await compareSynced(process.cwd(), JSON.parse(await readFile(comparePath, 'utf8'))); }
+      catch (error) { output = result('setup-failed', [], error.message); }
+    } else if (sourceRef) output = await rehearseFromRef(process.cwd(), change, sourceRef, writeSpecs);
+    else output = await rehearse(process.cwd(), change, targetRef, roadmapFile, { preservedEvidence, normalizeSpecEof });
     process.stdout.write(json || output.status !== 'passed' || output.whitespace?.findings.length ? `${JSON.stringify(output, null, 2)}\n` : 'Archive rehearsal passed.\n');
     process.exitCode = output.status === 'passed' ? 0 : 1;
   }

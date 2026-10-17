@@ -38,3 +38,8 @@ export function validateTestInventory() {
   if (!FAST_TEST_FILES.length || !INTEGRATION_TEST_FILES.length) throw new Error('empty-test-tier');
   return true;
 }
+
+// Explicitly invoked test-only historical apparatus; not an ordinary test tier.
+export const TEST_ONLY_TOOLS = Object.freeze([
+  'scripts/replay-completion-stops.mjs',
+]);

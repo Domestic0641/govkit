@@ -194,7 +194,11 @@ Confirmed default presence requires an inspected available default checkout.
 Unsafe, foreign or unreadable sources are coverage failures; absent registered
 roots are noted without automatic cleanup. Unchecked-out refs are not target
 sources. Local archive observations restrict qualification, but unseen archives
-remain unknown. No global absence or atomic cross-worktree snapshot is claimed.
+remain unknown. The sole exception admits Change Complete for an archive-only
+change whose archived markers are all observed on `change/<name>`; it grants
+entry only, leaving recovery eligibility to Change Complete (see the
+[local archive restriction requirement](../../openspec/specs/agent-action-runtime/spec.md#requirement-local-archive-restrictions-preserve-independent-receiving-admission)).
+No global absence or atomic cross-worktree snapshot is claimed.
 
 Exact submission uses `target.selected` instead of a catalog. It records the
 named identity's active/archive marker digests, canonical worktree paths and
