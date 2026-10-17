@@ -165,3 +165,11 @@ is stable. No blocking finding, warning or suggested expansion. Delivery stable
 and acceptance ready. Human Acceptance 1 remains pending: owner reviews the
 instruction and the two bounded behaviour results. No archive, publication or
 roadmap reconciliation authorized by this result.
+
+## Human Acceptance 1 — accepted
+
+On 2026-10-17 the owner reviewed the delivered DIRECT paragraph (shown as
+the exact diff against `4bf8cfcc`) and the two bounded live observations,
+including their limits, then stated: "I accept HA. Please complete."
+Human Acceptance 1: accepted. No findings remain open. The owner directed
+Change Complete.
