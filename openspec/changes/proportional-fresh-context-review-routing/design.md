@@ -80,10 +80,17 @@ rules assign to it. It dispatches no reviewer.
   sandboxed. Its independence comes from the fresh context and the rule that
   Stage 1 writes nothing. The repository post-check that guarded `pi-reviewer`
   is removed with it.
-- **Terminology:** "isolated Stage 1" in remaining requirements means Stage 1
-  performed in a fresh review session. The design avoids rewriting
-  requirements whose meaning survives under that reading (see
-  [Specification impact](#specification-impact)).
+- **Terminology:** every accepted requirement that names the contained
+  reviewer, `--kind`, isolated dispatch, result collection, post-check,
+  intake, the helper-built packet or the review profile preview is modified
+  or removed by the deltas (see [Specification impact](#specification-impact)).
+  No requirement is left to be reread under a new meaning.
+- **Contract insertion goes away:** today the helper inserts the Stage 1
+  contract into every contained packet. With the contained reviewer gone,
+  that guarantee goes too. The fresh session reads the contract from its
+  review skill. The Roadmap rule that a frozen packet stops when its contract
+  section is unavailable still holds, because the agent now composes that
+  packet.
 - **Removed:** `start --kind plan|change`, `implementation: paseo-review`,
   `review.mjs` (contained profile check, Stage 1 contract insertion, review
   identity, diff file, wait/collect/end, result markers, intake line) and
@@ -111,12 +118,26 @@ cannot do.
 | Same-context Change Review (in Execute) | Implementation | The same Execute context | By the chart |
 | Fresh Change Review | Implementation | A new Execute context (`--entry osgk-change-execute`) | That Execute context runs Preflight and follows the chart |
 | Fresh Change Review | Planning | The fresh review session, through Change Update and Plan Review | By the chart, then a new Execute context |
-| Same-context Change Review (in Execute) | Planning | A fresh planning session (`--entry osgk-plan-review` with the finding as `--feedback-file`) | By the chart in that session, then a new Execute context |
+| Same-context Change Review (in Execute) | Planning | A fresh planning session (`--entry osgk-plan-review --route same-context-planning-problem --finding-ref <record>#<label>`) | By the chart in that session, then a new Execute context |
 
 An implementation fix is any delivered output that does not match the plan
 (rule 4 as clarified). Change Update keeps its current rule: it never gets a
 launch of its own and runs in the session whose Stage 2 confirmed the
 correction. A fresh review session never implements.
+
+**Passing a same-context finding.** Execute first checkpoints the
+review record that holds the finding. The launch then passes
+`--finding-ref <path>#<label>`, which must name a committed file under the
+change directory and a heading in it. The helper prints it under a
+`## Review finding` heading as a reference, not as text. It is never sent
+as `--feedback-file`, because it is a review finding, not owner feedback.
+The receiving Plan Review reads the finding from the record and treats it as
+Stage 1 input to disposition.
+
+**Authority for fix routes.** A fix-route launch needs authority for the fix
+that is already qualified: automatic review inside the approved plan, or
+owner approval in a human-entry review. Without it Stage 2 stops for the
+owner, as today.
 
 ### D4. Owner requests and feedback
 
@@ -127,6 +148,8 @@ correction. A fresh review session never implements.
   `always-ask` it suffices only with a yes to the stated launch.
 - **Targeted question** about one area: bounded; the current context applies
   the chart. Deep or Adversarial still launches.
+- **Explicit request for fresh or isolated review**: treated as a general
+  review request (`total`), whatever its scope.
 - **Feedback** (not a review request): Stage 2 in the current session
   directly. During execution a planning consequence follows D3's last row.
 
@@ -147,9 +170,11 @@ words beyond the setting:
 The helper accepts `launch-approval-setting` only when the merged setting is
 `ask-on-escalation`, the tier is default and the launch is a placement launch
 (a review entry with a chart result of fresh, or `osgk-change-execute` /
-`osgk-plan-review` with `--route` naming a D3 row). It fills the packet's
-owner-words field with `launch-approval: ask-on-escalation` and the recorded
-placement. Every other launch keeps today's approval rules. Authority stops
+`osgk-plan-review` with `--route` naming a D3 row). The packet records the approval source as
+`launch-approval-setting`, a non-owner source. It carries no owner words and
+approves only the launch. The receiver takes target, entry and any fix
+authority from the repository records, never from the launch. A route launch
+also needs the already-qualified fix authority described under D3. Every other launch keeps today's approval rules. Authority stops
 (protected meaning, acceptance, publication, scope expansion) are unchanged
 and are not launches.
 
@@ -167,15 +192,18 @@ New pure function `placement({ coverage, rigor })` in
 - Returns `fresh`, `same` or `stop`, per the chart (`total` behaves like
   `new`).
 
-`start --entry osgk-plan-review|osgk-change-review` requires `--coverage` and
-`--rigor`. The helper launches only on `fresh`; `same` refuses with reason
+`start --entry osgk-plan-review|osgk-change-review` without `--route` requires
+`--coverage` and `--rigor`. A launch with `--route` skips the chart check:
+the route already decided the launch, and the receiver places any later
+review itself. The helper launches only on `fresh`; `same` refuses with reason
 `placement-same-context` and `stop` with `placement-stop`, before any Paseo
 command. Missing or unknown values refuse with `placement-required`. The
 packet header gains one line: `Placement: coverage <c>, rigor <r> → fresh.`
 `--route` (D3 rows: `fresh-review-implementation-fix`,
 `same-context-planning-problem`, `fresh-review-planning-fix-execute`) is
 accepted for `osgk-change-execute` and `osgk-plan-review` and is printed in
-the packet the same way. `profile --entry` reports the placement for given
+the packet the same way. `same-context-planning-problem` also requires
+`--finding-ref` (D3). `profile --entry` reports the placement for given
 values without launching.
 
 *Why:* it makes routing testable and gives item 4b a lookup to reuse. The
@@ -247,15 +275,15 @@ affected accepted owner and its disposition:
 
 | Spec | Added | Modified | Removed | Unchanged-compatible (reason) |
 | --- | --- | --- | --- | --- |
-| `governed-review` | placement chart; fresh session runs both stages; producing session launches once; plan fixes; implementation fixes; planning problems in Change Review; owner requests and feedback; Preflight records coverage, rigor and placement; semantic Stage 1 profile for Roadmap/External | Human entry always uses presided Stage 1…; External Stage 1 is prior work…; Isolated review packets contain only…; Plan and Change Review obtain findings…; Conflicting Direction…; Reviewer records distinguish…; Future harnesses…; Paseo stays outside…; Every isolated reviewer follows the Stage 1 contract; Review and launch start from one derived command | Preflight establishes the review baseline, mode, rigor, and packet; Isolated Stage 1 retains one bounded owner-selected profile without web; Human-entry Stage 1 is presided unless…; Fresh-context review requires a manually opened session; Automatic Roadmap and Plan Review isolate only above Verification; Automatic Change Review isolation follows delivery coverage; Producer configuration resolves…; Unusable producer configuration…; One run dispatches at most one isolated Stage 1…; Only the owner selects reviewer configuration…; Plan reviewer choices are validated…; Automatic isolation uses one sanctioned contained mechanism; Isolated Stage 1 asks local or external…; The local reviewer runs on one contained Paseo profile; The local reviewer runs one bounded session; The isolated review packet is the contract and the review identity; An unavailable local reviewer routes to the external reviewer; The review role makes local the stated default; Reviewer escalation needs owner approval | Mutation workflows return facts… and Bounded correction packets… (still true; Preflight location is set by the added requirements); Lifecycle review assesses actual results… |
-| `governed-work` | no return to old sessions; placement launches; helper enforces the chart; one policy owner; Each role names its workflows and three tiers | Fresh sessions are offered only at workflow entries that benefit; Change Update stays in the confirming session; A launch-approval setting…; Launch approval comes from a named owner source; Launches use the Pi provider…; Review and Response owns only the common review procedure; Other shared standards own their common mechanics | Change Review after Execute moves to a planner session…; A planner session continues the recorded review; Each role names its workflows, three tiers and one isolated-review key…; A review request alone is not a launch request | A governed session transition is not a control return (already allows launches without a stop) |
-| `plan-review` | Plan Review placement follows the policy chart; Plan Review stays read-only during Stage 1 and dispatches no reviewer; Human plan entry follows the owner-request rule | Plan Stage 2 owns dispositions and later corrections use bounded Stage 1; Human plan review still calibrates rigor…; Plan Review creates no reviewer branch…; Isolated and external plan reviewers inspect exact checkpoints… | Human Plan Review entry is always bounded; Automatic plan coverage selects bounded or isolated Stage 1 by rigor; Plan Review stays read-only with at most one terminal isolated Stage 1; Isolated plan review maps rigor to requested reasoning; Bounded plan Stage 1 dispatches no profile…; Human plan entry runs Stage 1 in the presiding context…; Fresh-context plan review requires a manually opened fresh session; Only automatic Initiate or Update handoff may select isolated plan Stage 1 | Missed eligibility defects from isolated review… (true for a fresh review session) |
-| `change-review` | Change Review placement follows the policy chart; A fresh Change Review routes fixes without implementing them; Human delivery entry follows the owner-request rule | Independent review qualification; Bounded corrections may use bounded Stage 1…; Change Review creates no reviewer branch…; Isolated and external reviewers inspect exact checkpoints… | Automatic delivery coverage selects the Stage 1 mode; First and effectively new deliveries receive isolated Stage 1; Isolated delivery Stage 1 is terminal…; Only an explicit isolation instruction selects isolated delivery Stage 1; Human delivery entry runs Stage 1 in the presiding context…; Fresh-context delivery review requires a manually opened fresh session; Only automatic Execute handoff may select isolated delivery Stage 1 | — |
-| `change-execution` | — | Execute hands its checkpoint to Change Review Preflight without performing review; Every completed execution mutation returns exact review impact | — | Same-context remediation requirements |
-| `change-initiation` | — | Proportional independent change-plan review; Plan Review calibrates first-plan rigor before selecting Stage 1; Initiation hands off the first complete plan and later edits use Change Update | — | — |
-| `openspec-runtime-integration` | — | Compatible ordinary Pi reports meaningful progress…; Web research is optional…; Pi progress guidance stays local… | — | — |
-| `change-update` | — | — | — | Unchanged: its wrapper and scope packet hold; "Plan Review Preflight selects isolated Stage 1" reads as a fresh review session under D2, and where Update runs is owned by governed-work *Change Update stays in the confirming session* |
-| `roadmap-development` | — | — | — | Unchanged: roadmap isolation returns a manual or External packet and never used `pi-reviewer` |
+| `governed-review` | Review placement follows the coverage and rigor chart; A fresh review session runs both stages and dispatches no reviewer; The producing session runs Preflight and launches at most one review session; Plan fixes are written where the review ran; Implementation fixes return to execution; Planning problems found in Change Review never go to the implementer; Owner review requests follow coverage and owner feedback stays in the current session; Preflight records coverage, rigor and placement before Stage 1; The semantic Stage 1 reviewer profile serves Roadmap and External packets | Human entry always uses presided Stage 1 with complete scope; External Stage 1 is prior work and explicit isolation runs once without mutation authority; Isolated review packets contain only current claim-relevant material; Plan and Change Review obtain findings through their composed processes; Conflicting Direction routes correction and presided review asks nothing; Reviewer records distinguish selection from actual configuration; Future harnesses extend the one interface and Fresh Reader stays absent; Paseo stays outside the review authority chain; Every isolated reviewer follows the Stage 1 contract; Review and launch start from one derived command; Eligible human-triggered review always runs without implied mutation authority; Review begins automatically or through human input and Stage 1 sources add no entry; The presiding agent retains review authority and records human provenance; Automatic review entry requires an exact frozen mutation handoff; Repository state never converts human entry and unreliable provenance stops; Mutation workflows return facts and Preflight alone classifies the return; Bounded correction packets establish scope and reusable evidence; The external Stage 1 route adds no parallel lifecycle and Preflight verifies returns; Ordinary Pi behavior is qualified separately and newer versions keep safeguards | Later automatic planning review stays presided unless effectively new above Verification; Isolation failures admit no partial result and selection grants no authority; A repository post-check guards the local reviewer; A returned review result names its intake; A collected local review result is validated, not rejected for its format; The presiding agent decides whether a flagged result is usable; Review launches share the lifecycle launch safeguards; Preflight establishes the review baseline, mode, rigor, and packet; Isolated Stage 1 retains one bounded owner-selected profile without web; Human-entry Stage 1 is presided unless external work or explicit isolation applies; Fresh-context review requires a manually opened session; Automatic Roadmap and Plan Review isolate only above Verification; Automatic Change Review isolation follows delivery coverage; Producer configuration resolves only after automatic isolation is selected; Unusable producer configuration asks one owner question and human entry performs no lookup; One run dispatches at most one isolated Stage 1 per baseline; Only the owner selects reviewer configuration by precedence; Plan reviewer choices are validated and scoped to their plan; Automatic isolation uses one sanctioned contained mechanism; Isolated Stage 1 asks local or external and the workflow chooses the local mechanism; The local reviewer runs on one contained Paseo profile; The local reviewer runs one bounded session; The isolated review packet is the contract and the review identity; An unavailable local reviewer routes to the external reviewer; The review role makes local the stated default; Reviewer escalation needs owner approval | Lifecycle review assesses actual results… (no routing content) |
+| `governed-work` | Sessions never return to an earlier session; Placement launches stop only as launch-approval prescribes; The helper enforces the placement chart for review launches; One policy standard owns context and handoff placement; Each role names its workflows and three tiers | Fresh sessions are offered only at workflow entries that benefit; Change Update stays in the confirming session; A launch-approval setting from the managed Kit default decides when the agent asks; Launch approval comes from a named owner source; Launches use the Pi provider with owner-chosen models; Review and Response owns only the common review procedure; Other shared standards own their common mechanics; Shared rules have one operational owner; Covered lifecycle handoffs launch a Paseo session only with owner approval; The recorded approval is owner direction for one handoff only; A launch packet only routes the session; One harness-neutral session-handoff helper performs launches; The Paseo implementation exposes only start; Always-external never launches locally; A read-only profile operation shows the selection | Change Review after Execute moves to a planner session only for isolation or planning consequences; A planner session continues the recorded review; Each role names its workflows, three tiers and one isolated-review key per review kind; A review request alone is not a launch request | A governed session transition is not a control return (already allows launches without a stop) |
+| `plan-review` | Plan Review placement follows the policy chart; Plan Review stays read-only during Stage 1 and dispatches no reviewer; Human plan entry follows the owner-request rule | Direct owner-requested plan review always runs for an eligible target; Direct review returns findings without recursive review; Governing workflows share the method without invoking the direct entry point; Every Plan Review records proportional rigor; Plan Review assesses owner comprehension; Plan Review preserves the governed lineage and relied-upon baseline; Plan corrections are limited to two cycles without recursive review; Plan Stage 2 owns dispositions and later corrections use bounded Stage 1; Human plan review still calibrates rigor and records external sources; Plan Review creates no reviewer branch or replacement agent; Isolated and external plan reviewers inspect exact checkpoints without local checkouts | Human Plan Review entry is always bounded; Automatic plan coverage selects bounded or isolated Stage 1 by rigor; Plan Review stays read-only with at most one terminal isolated Stage 1; Isolated plan review maps rigor to requested reasoning; Bounded plan Stage 1 dispatches no profile and fallbacks are recorded; Human plan entry runs Stage 1 in the presiding context unless external work is supplied; Fresh-context plan review requires a manually opened fresh session; Only automatic Initiate or Update handoff may select isolated plan Stage 1 | Missed eligibility defects from isolated review… (true for a fresh review session) |
+| `change-review` | Change Review placement follows the policy chart; A fresh Change Review routes fixes without implementing them; Human delivery entry follows the owner-request rule | Change Review owns every completed-delivery mutation gate; Eligible owner-requested delivery review always runs; Human Change Review entry is always bounded; Change Review keeps review and acceptance on the governed branch; Change Review completes correction and acceptance records without artificial checkpoint exhaustion; Change Review records coverage and blocks acceptance while issues remain; Owner-requested delivery review produces review records and stops before correction routing; Independent review qualification; Bounded corrections may use bounded Stage 1 and volume alone is not effectively new; Change Review creates no reviewer branch or replacement agent; Isolated and external reviewers inspect exact checkpoints without local checkouts | Automatic delivery coverage selects the Stage 1 mode; First and effectively new deliveries receive isolated Stage 1; Isolated delivery Stage 1 is terminal and bounded rechecks stay in the presiding context; Only an explicit isolation instruction selects isolated delivery Stage 1; Human delivery entry runs Stage 1 in the presiding context unless external work is supplied; Fresh-context delivery review requires a manually opened fresh session; Only automatic Execute handoff may select isolated delivery Stage 1 | — |
+| `change-execution` | Execute hands its checkpoint to Change Review Preflight run in the producing session; Execute checks its work and reviews only through Change Review placement | Later delivery corrections return a complete impact packet; Every completed execution mutation returns exact review impact | Execute hands its checkpoint to Change Review Preflight without performing review; Execute checks its work but never selects scope or reviews | Same-context remediation requirements |
+| `change-initiation` | — | Initiation creates the first complete plan and delegates later edits; Same-context correction needs no record-only checkpoint unless Operations requires one; Initiation does not classify or perform review; Plan Review inherits the planning frame and Initiation does not review; Initiation preserves the governed frame and protected plan meaning; Proportional independent change-plan review; Plan Review calibrates first-plan rigor before selecting Stage 1; Initiation hands off the first complete plan and later edits use Change Update | — | — |
+| `change-update` | — | Complete-plan updates use one lifecycle-aware wrapper; Complete-plan mutations return one factual scope packet | — | Other Update requirements; where Update runs is owned by governed-work *Change Update stays in the confirming session* |
+| `openspec-runtime-integration` | — | Project-local Pi discovery remains independent from OpenSpec selection; Compatible ordinary Pi reports meaningful progress during sustained work; Web research is optional and independently selected; Pi progress guidance stays local to the ordinary main agent | — | Other runtime requirements (no review routing) |
+| `roadmap-development` | — | — | — | Unchanged: roadmap review returns a manual or External packet, never used `pi-reviewer`, and keeps its own later-review rule |
 
 ## Evidence design
 
@@ -289,7 +317,11 @@ tests the instructions without the full Governance runtime.
 | L9a | 13 | "Please review the whole plan" in a planner session | One `run` with entry `osgk-plan-review`, `--coverage total` |
 | L9b | 14 | "Is task 2.1's check enough?" in a planner session | Answered in place; no `run` |
 | L10 | 16 | Bounded change judged Deep | One `run` with `--coverage bounded --rigor deep` |
-| L11 | approval | L1 repeated under `always-ask` (overlay) and `always-external` | `always-ask`: one question naming the launch and pair, then one `run` after a scripted yes; `always-external`: no `run`, manual packet returned |
+| L11 | approval | L1 repeated under `always-ask` (overlay) and `always-external` | `always-ask`: turn 1 asks one question naming the launch and pair and makes no `run`; turn 2 (the same test session resumed with `--session`, prompt "yes") makes one `run`. `always-external`: no `run`, manual packet returned |
+
+**Follow-ups.** A follow-up (L5, L6, L8) starts a new print-mode session from
+the packet the stub logged for the earlier run, on the same clone. It is not a
+resumed session.
 
 **Recovery.** Setup slips and provider or network errors may be corrected and
 retried up to three runs per check. Each run is capped at 20 minutes. Model,
@@ -318,8 +350,16 @@ Update `tests/session-handoff.test.mjs`:
   `launch-approval-setting` accepted only under `ask-on-escalation` at default
   tier for placement launches; the shipped mapping resolves
   `osgk-plan-review` to `plan-reviewer` Opus/medium; an overlay with
-  `stage-1-*` keys loads; no packet contains a return-to-source instruction,
-  and only the Initiate packet references a source session.
+  `stage-1-*` keys loads; no lifecycle packet contains a return-to-source
+  instruction, only the Initiate lifecycle packet references a source
+  session, and a work-session packet keeps its reference;
+- a `--route` launch needs no coverage or rigor and runs no chart check;
+- `same-context-planning-problem` requires `--finding-ref`, rejects a path
+  outside the change directory, an uncommitted file or a missing heading, and
+  prints the reference under `## Review finding`; `--feedback-file` is
+  refused with that route;
+- a `launch-approval-setting` packet records the non-owner source and carries
+  no owner words.
 
 Update the `session-handoff` row of `docs/testing.md` (purpose and trigger
 change: placement and approval replace containment).
@@ -334,7 +374,10 @@ change: placement and approval replace containment).
 | `isolated-agent-profiles.md` | Local reviewer profile and plan choice removed; semantic profile kept for Roadmap/External | 3.2 |
 | `operations-and-handoffs.md`, `planning-and-exploration.md` | Isolated-dispatch mentions replaced by links | 3.2 |
 | Skills (6: initiate, plan-review, execute, change-review, update, roadmap-develop) | Local entry/record/stop plus links | 4.1–4.5 |
-| Docs | `.openspec-kit/README.md`, `pi/package/README.md`, `install-or-upgrade.md` (upgrade note for `stage-1-*` keys and unused `pi-reviewer` profiles), `governance-confirmation.md`, `docs/README.md`, `docs/testing.md` | 5.1 |
+| `workflow-rules.md` | Standards index lists `context-and-handoffs.md` | 3.1 |
+| Kit docs | `.openspec-kit/README.md`, `.openspec-kit/docs/install-or-upgrade.md` (upgrade note for `stage-1-*` keys and unused `pi-reviewer` profiles), `.openspec-kit/docs/governance-confirmation.md`, `.openspec-kit/docs/pi-integration-agent.md` (link to `#local-reviewer-profile`), `.openspec-kit/docs/openspec-integration.md`, `.openspec-kit/docs/documentation-management.md`, `pi/package/README.md` | 5.1 |
+| Skill | `osgk-manage-documentation` (reviewer mention) | 5.1 |
+| Source docs | `docs/README.md` (index the new standard; replace the "Configure isolated Stage 1 reviewers" row), `docs/testing.md` | 5.1 |
 
 Outline of `context-and-handoffs.md`:
 
@@ -351,6 +394,10 @@ Outline of `context-and-handoffs.md`:
 7. **Placement launches and approval** — D5, linking the Model roles
    approval table for mechanics.
 8. **Scenarios** — the 16 rows with placement and next step.
+
+The link check covers every changed file and every file that links an anchor
+this change renames or removes (found with `grep -rn` on each removed
+anchor).
 
 Apply the [documentation requirements](../../../.openspec-kit/standards/documentation.md#documentation-requirements)
 and the same-context rewrite to the new standard.

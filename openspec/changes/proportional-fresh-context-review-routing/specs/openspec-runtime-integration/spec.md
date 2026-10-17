@@ -1,5 +1,38 @@
 ## MODIFIED Requirements
 
+### Requirement: Project-local Pi discovery remains independent from OpenSpec selection
+Current Pi compatibility SHALL admit stable Pi versions at or above 0.84.4 and
+require compatible integration interfaces and the supported host runtime,
+authoritative Kit/extension source qualified either through recognized
+consumer managed-state integrity or the documented exact OSGK
+source-development route, and a real trusted fresh-session discovery
+observation.
+
+#### Scenario: A qualified source checkout lacks consumer installation state
+- **WHEN** an authorized OSGK source-development checkout selects its tracked source extension without a consumer installed-state manifest
+- **THEN** its documented qualification may proceed using exact checkout/worktree, bundled source identity, intended local entry, dependencies and applicable host/source checks, without claiming immutable installed-release readiness or relaxing ordinary consumer managed-integrity requirements
+
+#### Scenario: Current Pi discovers shared project skills
+- **WHEN** a trusted compatible fresh session discovers root/ancestor AGENTS and canonical/generated `.agents/skills`
+- **THEN** integration uses that shared root without new skill projection or source-tool selection
+
+#### Scenario: Another provider is available
+- **WHEN** Pi exposes or defaults to another provider
+- **THEN** OSGK does not qualify or select it; governed launches use only the owner-chosen provider and model
+
+#### Scenario: Required provider cannot be selected
+- **WHEN** selection or observed provider identity is unavailable or mismatched
+- **THEN** the launch fails closed without substitution and returns the manual handoff
+
+#### Scenario: Discovery documentation is stale
+- **WHEN** guidance maps current Pi only to duplicated Pi skills despite qualified shared discovery
+- **THEN** the owning discovery guidance is corrected without changing OpenSpec source selection
+
+#### Scenario: Shared discovery or project resource loading fails
+- **WHEN** an actual supported-host run cannot discover required resources
+- **THEN** it records the exact gap and returns for appropriate planning correction without introducing custom loader/provider machinery
+
+
 ### Requirement: Compatible ordinary Pi reports meaningful progress during sustained work
 When the installed Governance Kit Pi package runs in a compatible project for the ordinary main agent, it SHALL add concise behavioral guidance directing the agent during longer tool work to report meaningful progress and what comes next. The guidance SHALL distinguish these informational updates from control return and SHALL direct the agent not to narrate routine tool calls.
 

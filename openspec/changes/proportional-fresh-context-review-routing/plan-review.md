@@ -1,0 +1,66 @@
+# Plan Review: proportional-fresh-context-review-routing
+
+This change's own reviews use the routing in force at `main@03251620`.
+
+## Round 1
+
+### Preflight — scope the review
+
+- **Target:** `change/proportional-fresh-context-review-routing@2829abab43c038b122928fff9eb0229e6573cc8f`. The branch is clean, its base is `03251620` (`main` and `origin/main`), and it is in its canonical worktree.
+- **Readiness:** `openspec status` reports all four artifacts and `isPlanningComplete`. `openspec validate --strict` passes. Specification impact is classified, with deltas for 7 capabilities and change-update and roadmap-development marked unchanged-compatible.
+- **Practice archive:** the first run at `57d081b3` returned `specs-invalid`. Three MODIFIED requirement bodies (governed-work *Review and Response owns…*, *Other shared standards…*, change-execution *Execute hands its checkpoint…*) were over 500 characters. Stage 2 dispositioned this as a wording-only plan defect. Change Update shortened the bodies without changing meaning and amended the unrelied-upon working commit. The rerun at `2829abab` returned `passed`, with no paths.
+- **Entry provenance:** automatic, Change Initiate handoff.
+- **Coverage:** `new`.
+- **Rigor:** Deep. The change alters launch-approval behaviour, removes a public helper path and a reviewer profile, and touches 7 accepted specs.
+- **Stage 1 mode:** isolated (automatic, `new`, above Verification).
+- **Reviewer:** contained `pi-reviewer` through `session-handoff.mjs start --kind plan`.
+  - Selection: role `plan-reviewer`, default tier, source `model-role`, setting `ask-on-escalation` (no question).
+  - Requested and observed: `pi-reviewer` / `claude-bridge/claude-opus-5-5` / `medium`.
+  - Session `a15f091d-4b06-40de-974c-e7027e2a3a3c`, cleaned up.
+  - Post-check `completed`. Limitation: it cannot detect pushes or writes outside the worktree.
+  - Validation: markers and limitations found, 17,426 bytes, no problems. The result is usable.
+
+### Stage 1 — findings
+
+The reviewer returned 10 findings (R1-1 to R1-10) and a Limitations section. The full text is preserved in [plan-review-r1-stage1.md](plan-review-r1-stage1.md). The reviewer ran no tools and scanned the large specs by heading and search.
+
+### Stage 2 — dispositions
+
+Stage 2 checked each finding against the repository. It confirmed every cited requirement heading in the accepted specs, the wrong `docs/` paths and the `composeLifecyclePacket` owner-feedback heading.
+
+| Finding | Disposition | Correction (through Change Update) |
+| --- | --- | --- |
+| R1-1 Removed-reviewer requirements survive archive | Accepted, plan defect | Inventory every accepted requirement naming the contained reviewer, `--kind`, collection, post-check, intake, packet shape or profile preview; MODIFY or REMOVE each; update the design table |
+| R1-2 Untouched requirements contradict chart, owner-request rule and D1 | Accepted, plan defect | MODIFY or REMOVE each cited requirement. Decision: Preflight run by the producing session **is** Plan/Change Review Preflight performed there; reword the Initiation and Execute non-review requirements to match. Retitle the change-execution requirement |
+| R1-3 Chart check blocks route launches and owner requests | Accepted, plan defect | `--route` launches skip the chart check; the receiving session places its later review. An explicit owner request for a fresh review (general or isolated) records `total` coverage. Add helper tests |
+| R1-4 Setting approval reads as owner authority | Accepted, plan defect | Record `launch-approval-setting` as a distinct non-owner source that approves only the launch, never the correction. Owner-words carry no setting text. A fix-route launch needs mutation authority that is already qualified; a human-entry review still stops before routing a fix without it. Restore the authority qualifier. MODIFY *The recorded approval is owner direction…* and *Covered lifecycle handoffs…* |
+| R1-5 Review finding labelled owner feedback | Accepted, plan defect | A same-context planning problem is carried by reference to the checkpointed review record (`--finding-ref <path>#<label>`) under a `## Review finding` packet heading, never `--feedback-file`. Add a test |
+| R1-6 Source-session rule conflicts with work packets | Accepted, plan defect | Limit the rule to lifecycle handoff packets; work packets keep their source-session reference |
+| R1-7 Documentation inventory and paths | Accepted, plan defect | Add the five missed surfaces and the standards index; correct the `.openspec-kit/docs/` paths; extend the link check to every file that links into changed anchors |
+| R1-8 Live checks in print mode | Accepted, plan defect | L11 `always-ask` runs as two print-mode turns of one session (`--session` continuation of the *same* test session, not a return to a lifecycle session). Follow-ups start a new print-mode session at the lifecycle point the stub log shows, using the logged packet as its prompt |
+| R1-9 Names and titles | Accepted, plan defect | Fix the migration reference; retitle through REMOVED plus renamed ADDED where meaning changed; reconcile repeated scenario names |
+| R1-10 Contract guarantee dropped | Accepted, plan defect, no owner decision | The helper inserted the contract only into plan/change Stage 1 packets (local and the external fallback), which this change removes with the owner-confirmed retirement of the contained reviewer. Roadmap packets were never helper-composed. Record this in D2 as a consequence; the Roadmap rule *Contract section is unavailable* remains |
+
+No finding changes owner-confirmed protected meaning. Every one corrects the completeness or coherence of the plan within the confirmed outcome, so no new owner confirmation is needed. Route: Change Update → Plan Review Preflight, in this session.
+
+### Change Update — Round 1 corrections
+
+All ten findings were corrected in one batch, in a successor commit linked to `2829abab`. That commit has been reviewed, so it is not amended.
+
+- **Deltas:** MODIFIED or REMOVED blocks were added for every accepted requirement found to still carry the old routing:
+  - governed-review: 9 modified, 7 removed;
+  - governed-work: 8 modified, plus 3 placement and source-session bodies reworded;
+  - plan-review: 7 modified;
+  - change-review: 7 modified;
+  - change-initiation: 5 modified;
+  - change-execution: 1 modified, 2 retitled through REMOVED plus ADDED;
+  - change-update (new delta): 2 modified;
+  - openspec-runtime-integration: 1 modified.
+- **Design:** D2 states that the contract guarantee goes away and that no requirement is left to be reread under a new meaning. The *Specification impact* table now covers all of this.
+  - D3 adds the `--finding-ref` mechanism and the rule that a fix route needs authority already qualified.
+  - D4 now covers explicit requests for a fresh or isolated review.
+  - D5 records the approval source as non-owner.
+  - D6 adds the `--route` exemption.
+  - L11 now runs as two turns, and follow-ups are defined.
+  - Documentation surfaces and paths are corrected, and the link-check scope is extended.
+- **Tasks:** 1.2, 1.3, 1.4, 3.1, 4.5 and 5.1 are updated to match.

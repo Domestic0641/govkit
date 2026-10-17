@@ -1,14 +1,18 @@
 ## ADDED Requirements
 
 ### Requirement: Sessions never return to an earlier session
-Every session handoff SHALL go forward to the receiving session. A receiving session SHALL take its context from the repository and its handoff packet. No packet SHALL instruct a return to, resumption of, or message to an earlier session. Only the Change Initiate continuation SHALL reference its source session log, because the confirmed planning meaning is held there.
+Every lifecycle handoff SHALL go forward to the receiving session. A receiving session SHALL take its context from the repository and its handoff packet. No lifecycle packet SHALL instruct a return to, resumption of, or message to an earlier session. Among lifecycle packets, only the Change Initiate continuation SHALL reference its source session log. Work-session packets keep their source-session reference under *Work transitions launch with owner-approved task text*.
 
 #### Scenario: Any session handoff
 - **WHEN** the helper composes a lifecycle packet for any entry
 - **THEN** the packet contains no instruction to return to the source session, and only an `osgk-change-initiate` packet references a source session
 
+#### Scenario: Work-session packet
+- **WHEN** the helper composes an owner-approved work-session packet
+- **THEN** it keeps the readable source-session reference and still contains no return instruction
+
 ### Requirement: Placement launches stop only as launch-approval prescribes
-A launch required by the placement chart or a fix-ownership route SHALL be a placement launch. At default tier it SHALL proceed without a question under `ask-on-escalation`, ask once under `always-ask`, and return the manual packet under `always-external`. A higher tier SHALL need escalation approval. Authority stops SHALL be unchanged and SHALL NOT be treated as launches.
+A launch required by the placement chart or a fix-ownership route SHALL be a placement launch. At default tier it SHALL proceed without a question under `ask-on-escalation`, ask once under `always-ask`, and return the manual packet under `always-external`. A higher tier SHALL need escalation approval. A fix-route launch SHALL also need already-qualified authority for the fix. Authority stops SHALL be unchanged and SHALL NOT be treated as launches.
 
 #### Scenario: Ask-on-escalation placement launch
 - **WHEN** Execute's Preflight selects fresh Change Review under `ask-on-escalation` at default tier
@@ -26,8 +30,12 @@ A launch required by the placement chart or a fix-ownership route SHALL be a pla
 - **WHEN** a launch that is not a placement launch, or a higher-tier launch, supplies `launch-approval-setting`
 - **THEN** the helper refuses before any Paseo command
 
+#### Scenario: Human-entry review finds a fix without mutation authority
+- **WHEN** an owner-requested review confirms an implementation fix and no qualified authority covers it
+- **THEN** Stage 2 stops for owner approval before any fix-route launch
+
 ### Requirement: The helper enforces the placement chart for review launches
-A review-entry launch SHALL supply coverage and rigor. The helper SHALL launch only when the chart gives fresh, SHALL refuse same-context, stop, missing or unknown values before any Paseo command, and SHALL record the placement in the packet. A fix-route launch MAY name its route, which the helper SHALL record. The profile preview SHALL report placement without launching.
+A review-entry launch without a route SHALL supply coverage and rigor; an owner request for a whole or fresh review SHALL use `total` coverage. The helper SHALL launch only when the chart gives fresh and SHALL refuse same-context, stop, missing or unknown values before any Paseo command. A route launch SHALL skip the chart check; its receiver places any later review. The helper SHALL record placement or route in the packet.
 
 #### Scenario: Bounded Verification review launch
 - **WHEN** a review launch supplies `bounded` coverage and `verification` rigor
@@ -38,8 +46,12 @@ A review-entry launch SHALL supply coverage and rigor. The helper SHALL launch o
 - **THEN** the helper launches one session and the packet states the coverage, rigor and fresh placement
 
 #### Scenario: Missing placement values
-- **WHEN** a review launch omits coverage or rigor
+- **WHEN** a review launch without a route omits coverage or rigor
 - **THEN** the helper refuses before any Paseo command
+
+#### Scenario: Same-context planning problem route launch
+- **WHEN** Execute launches `osgk-plan-review` with route `same-context-planning-problem` and a finding reference
+- **THEN** the helper launches without coverage or rigor and the packet carries the route and finding reference
 
 ### Requirement: One policy standard owns context and handoff placement
 `.openspec-kit/standards/context-and-handoffs.md` SHALL be the only owner of when a fresh context is required: the placement chart, the routing rules and scenarios, who writes fixes, owner requests and feedback, placement launches, and what each handoff carries. Other standards, skills and docs SHALL link to it and keep only their own mechanics.
@@ -132,7 +144,7 @@ The operations standard SHALL own checkpoint mechanics and linked successors. Th
 
 #### Scenario: Two isolated roles need model and reasoning selection
 - **WHEN** a placement launch starts a fresh review session
-- **THEN** it resolves the pair through model roles for the review entry while the policy standard owns placement
+- **THEN** it resolves the pair through model roles for the review entry while the context-and-handoffs policy standard owns placement
 
 #### Scenario: Checkpoint mechanics are needed
 - **WHEN** a lifecycle workflow needs governed-workflow-run checkpoint or linked cross-owner successor mechanics
@@ -142,11 +154,107 @@ The operations standard SHALL own checkpoint mechanics and linked successors. Th
 - **WHEN** a workflow produces a durable document
 - **THEN** documentation rules apply and the producer runs same-context rewrite without dispatching an isolated writing reader
 
+### Requirement: Shared rules have one operational owner
+Cross-cutting operational rules SHALL have one canonical owner and SHALL be linked rather than copied.
+
+#### Scenario: Review behavior is needed by several skills
+- **WHEN** Roadmap Develop, Plan Review, and Change Review require the same mode, stage, authority, or convergence rule
+- **THEN** the shared standard owns the rule and each skill links it with only local entry, write, record, and stop behavior
+
+#### Scenario: A skill relies on a shared or upstream rule
+- **WHEN** an affected skill needs a standard section or installed OpenSpec action
+- **THEN** `Consult when applicable` names the exact path or workflow, trigger, and purpose without copying the shared procedure or requiring unrelated rules up front
+
+#### Scenario: Several lifecycle gates need archive-applicability proof
+- **WHEN** changed delta specifications pass through Update, Plan Review, or Change Review
+- **THEN** Operations owns the complete protocol and each skill links it while stating only its local trigger, consequence, and route
+
+#### Scenario: Two isolated roles need model and reasoning selection
+- **WHEN** a placement launch starts a fresh review session
+- **THEN** it resolves the pair through model roles for the review entry while the context-and-handoffs policy standard owns placement
+
+#### Scenario: Raw owner input arrives
+- **WHEN** a message must be classified and routed before a review target is eligible
+- **THEN** Governance remains the router and the review standard does not create a competing controller
+
+#### Scenario: Bounded correction is warranted
+- **WHEN** Stage 2 proves an exact correction fits existing authority
+- **THEN** the review owner routes the mutation workflow, receives its factual result, and retains the decisions about review scope and stability
+
+### Requirement: Covered lifecycle handoffs launch a Paseo session only with owner approval
+At a covered handoff the agent SHALL launch a new Paseo session when the owner, or for a placement launch the `launch-approval` setting, approves it; otherwise it SHALL return the manual copyable handoff. Covered handoffs SHALL be change-lifecycle handoffs into the change workspace with a fresh receiver: the Initiate continuation, placement launches, and handoffs among Plan Review, Execute, Change Review and Complete. Roadmap Develop and Improvement Capture handoffs SHALL remain manual.
+
+#### Scenario: Owner asks for a fresh session of the same review
+- **WHEN** the owner asks the agent to start a fresh session for the same Plan Review or Change Review
+- **THEN** that launch is a covered handoff, while a fresh Roadmap Develop review session is not
+
+#### Scenario: Owner asks for a roadmap session
+- **WHEN** the owner asks the agent to start a session for roadmap or improvement work
+- **THEN** the agent returns the existing manual handoff and launches nothing
+
+#### Scenario: Owner declines the launch
+- **WHEN** the agent offers a Paseo session at a covered handoff and the owner answers no
+- **THEN** the owner receives the unchanged manual copyable handoff and no Paseo command runs
+
+### Requirement: The recorded approval is owner direction for one handoff only
+The packet SHALL record the approval source, requested provider, model and reasoning, selection source, role, tier and handoff identity. An owner approval SHALL be authentic owner direction for that one handoff: its target, authorized entry and any quoted owner words. A `launch-approval-setting` approval SHALL be a non-owner source that approves only the launch and carries no owner words. Neither SHALL approve a correction, authorize anything else, or be reused.
+
+#### Scenario: Receiving session uses the approval
+- **WHEN** a launched session receives a packet carrying the owner's launch approval
+- **THEN** it establishes its working state from the recorded owner approval for that handoff only, without asking the owner again
+
+#### Scenario: Receiving session gets a setting approval
+- **WHEN** a launched session receives a packet whose approval source is `launch-approval-setting`
+- **THEN** it treats the launch as approved but takes target, entry and any mutation authority only from the repository records, and gains no authority to apply a correction from the launch itself
+
+### Requirement: A launch packet only routes the session
+The helper SHALL compose every lifecycle launch packet from structured fields: the approval header, one line naming the skill to invoke and the target, and when applicable one placement line, one route line and one review-finding reference. The packet SHALL NOT restate scope, files, tasks, procedure or plan content, which the receiving Governance and skill take from the repository. Free caller text SHALL be refused. The manual handoff SHALL carry the same packet.
+
+#### Scenario: Caller supplies extra instructions
+- **WHEN** a lifecycle launch request carries free packet text
+- **THEN** the helper refuses before any Paseo command and launches nothing
+
+#### Scenario: Same-context planning problem is handed off
+- **WHEN** Execute launches a fresh planning session for a planning problem found in its own review
+- **THEN** the packet carries the finding as a reference to the checkpointed review record under a review-finding heading, never as owner feedback
+
+### Requirement: One harness-neutral session-handoff helper performs launches
+Launches SHALL go through the single supported session-handoff helper named in `harness-workspaces.md`. It SHALL be harness-neutral, with the operation start (a new session in the resolved workspace, then delivery of a packet, then detach), plus the read-only `profile` operation. Its manual implementation SHALL be the copyable handoff.
+
+#### Scenario: Manual implementation returns the handoff
+- **WHEN** the helper runs with its manual implementation
+- **THEN** it returns the complete copyable handoff and runs no Paseo command
+
+### Requirement: The Paseo implementation exposes only start
+The helper's Paseo implementation SHALL expose only start, which detaches after delivering the packet. Separate Paseo wait, collect, end and detach calls SHALL be refused, so the helper never addresses a session it did not start and never waits for a session's result. The read-only `profile` operation, which reads only the provider inventory, SHALL be allowed.
+
+#### Scenario: Separate Paseo operation is requested
+- **WHEN** the helper receives a Paseo wait, collect, end or detach call
+- **THEN** it refuses with the manual handoff and runs no Paseo command
+
+### Requirement: Always-external never launches locally
+Under `always-external` the helper SHALL start no local session unless the owner, the controlling plan or applicable Direction explicitly chose a local pair for that launch. Every lifecycle launch, including a placement launch, SHALL return the manual handoff packet.
+
+#### Scenario: External setting for a lifecycle handoff
+- **WHEN** the setting is `always-external` and a lifecycle handoff is approved
+- **THEN** no Paseo session starts and the complete manual handoff is returned with reason `always-external`
+
+#### Scenario: Explicit local choice under always-external
+- **WHEN** the setting is `always-external` and the owner names a local pair for the launch
+- **THEN** the explicit choice wins and the helper launches locally with that pair
+
+### Requirement: A read-only profile operation shows the selection
+The helper SHALL provide a read-only `profile` operation for an entry that reports the setting, the resolved role, each tier's pair and its exact inventory validation, and for a review entry given coverage and rigor, the placement. It SHALL call only Paseo's provider-inventory commands and SHALL never address, start or send to a session. The source session SHALL use it to compose the launch statement.
+
+#### Scenario: Agent previews a launch
+- **WHEN** the agent runs `profile --entry osgk-plan-review`
+- **THEN** it receives the setting, plan-reviewer role, tier pairs and validation, and no Paseo session is started
+
 ## REMOVED Requirements
 
 ### Requirement: Change Review after Execute moves to a planner session only for isolation or planning consequences
 **Reason**: Execute now launches the fresh Change Review directly; the extra planner hop is removed.
-**Migration**: Use governed-review *The producing session runs Preflight and launches at most one review session* and *Fixes are written where the review ran and implementation fixes return to execution*.
+**Migration**: Use governed-review *The producing session runs Preflight and launches at most one review session*, *Implementation fixes return to execution* and *Planning problems found in Change Review never go to the implementer*.
 
 ### Requirement: A planner session continues the recorded review
 **Reason**: No planner session continues a Change Review.

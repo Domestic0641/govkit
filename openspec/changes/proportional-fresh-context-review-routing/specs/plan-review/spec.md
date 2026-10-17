@@ -47,6 +47,154 @@ Owner Feedback, Direction and comments on a plan SHALL enter Stage 2 in the curr
 
 ## MODIFIED Requirements
 
+### Requirement: Direct owner-requested plan review always runs for an eligible target
+`plan-review` SHALL review one named, complete, Apply-ready OpenSpec change
+plan before execution. An eligible direct owner request SHALL always run and
+SHALL use the same mode, proportional-rigor, two-stage, authority, correction,
+and convergence contract as an automatic entry. It SHALL NOT create competing
+phase state or bypass required Preflight.
+
+#### Scenario: Owner requests review of an eligible complete plan
+- **WHEN** the owner invokes Plan Review for a complete Apply-ready change whose execution has not begun
+- **THEN** the producing session runs Preflight with `total` coverage and launches one fresh review session that runs the applicable proportional review
+
+#### Scenario: Plan already has a bounded review baseline
+- **WHEN** the owner directly requests review of a reliably bounded corrected plan
+- **THEN** a targeted question is placed by the chart, and a whole-plan request records `total` coverage and is reviewed in one fresh review session
+
+#### Scenario: Plan is incomplete
+- **WHEN** the named change lacks a required complete planning artifact
+- **THEN** Plan Review returns the target to Change Initiate and creates no review state
+
+#### Scenario: Execution has begun
+- **WHEN** the named change is executing or executed
+- **THEN** Plan Review returns a direct request to Change Execute or Change Review as applicable, while accepting plan-changing input from the active lifecycle owner into Stage 2
+
+### Requirement: Direct review returns findings without recursive review
+Plan Review SHALL disposition all human and Stage 1 items in Stage 2. It SHALL
+route only an authorized warranted correction to Change Update after
+completing Stage 1 and consolidating all dispositions into one batch. An
+effectively new plan is classified by the next Preflight.
+
+#### Scenario: Review is ready
+- **WHEN** Stage 1 returns no material finding and no supplied human item requires disposition or correction
+- **THEN** Plan Review skips the Stage 2 item loop, records supplied nonblocking input, completes scoped validation and the applicable acceptance preview, and returns the stable plan without invoking Update
+
+#### Scenario: Optional advice remains informational
+- **WHEN** review returns optional advice whose non-pursuit does not block the plan
+- **THEN** Plan Review records the disposition and returns the stable plan
+
+#### Scenario: Review dispositions an actionable finding
+- **WHEN** Plan Review verifies a warranted correction
+- **THEN** it records the disposition and routes only a qualified Change Update
+
+#### Scenario: Update return is effectively new
+- **WHEN** Preflight cannot bound the returned facts reliably against the current plan baseline
+- **THEN** the next Preflight records effectively new coverage and the chart places the review
+
+### Requirement: Governing workflows share the method without invoking the direct entry point
+Change Initiate SHALL hand its first complete frozen plan automatically to
+Plan Review and SHALL NOT perform Stage 1 or Stage 2 on it. Plan Review Preflight, run in the producing session, SHALL record `new` coverage, calibrate proportional rigor, and place the review by the coverage and rigor chart.
+
+#### Scenario: Initiation completes its first plan
+- **WHEN** Change Initiate checkpoints a complete Apply-ready plan
+- **THEN** it automatically hands off to Plan Review, whose Preflight in the producing session places the review in one fresh review session
+
+#### Scenario: Roadmap mutation completes
+- **WHEN** Roadmap Develop checkpoints an authorized roadmap mutation
+- **THEN** it uses its internal Review procedure without invoking Plan Review
+
+### Requirement: Every Plan Review records proportional rigor
+Plan Review SHALL calibrate every review from scope,
+risk, complexity, uncertainty, reversibility, invalidated claims, and credible
+alternative value. It SHALL record Verification, Focused challenge, Deep
+challenge, or Adversarial premise review and the reasons the selected depth is
+sufficient.
+
+#### Scenario: Small bounded correction is directly provable
+- **WHEN** the changed and affected surfaces are narrow, reversible, and have direct proof
+- **THEN** Plan Review may select Verification even though review remains mandatory
+
+#### Scenario: Plan is high risk and alternative-rich
+- **WHEN** failure is hard to reverse and several credible approaches could improve the result
+- **THEN** Plan Review selects Adversarial premise review and composes read-only Explore
+
+#### Scenario: Plan length is high but risk is low
+- **WHEN** a plan has many files or tasks but little uncertainty or consequential alternative value
+- **THEN** Plan Review does not select rigor from size alone
+
+#### Scenario: Deep challenge selects a stronger reasoning setting
+- **WHEN** Plan Review selects Deep challenge for a fresh review launch
+- **THEN** the launch follows the `launch-approval` setting for the resolved tier, and requested and actual settings are recorded when known
+
+#### Scenario: Host substitutes the requested review model
+- **WHEN** the launch cannot provide the selected pair
+- **THEN** Plan Review substitutes no model, keeps its declared rigor, and returns the manual handoff, recording the reason
+
+### Requirement: Plan Review assesses owner comprehension
+Plan Review SHALL assess whether the intended owner can understand the
+complete plan's practical outcome, important boundaries, authority, material
+risks, acceptance approach, and next decision. It SHALL ground a readability
+finding in an observable comprehension failure or a violated shared writing
+rule.
+
+#### Scenario: Owner cannot identify the plan's practical meaning
+- **WHEN** the plan is formally complete but its intended owner cannot identify the proposed result, a consequential boundary, their decision, or what later acceptance will establish because the artifacts rely on unexplained abstraction
+- **THEN** Plan Review records a material readability finding and routes the exact warranted correction through Change Update
+
+#### Scenario: Finding is only stylistic preference
+- **WHEN** a reviewer prefers different wording but identifies no comprehension failure, violated writing rule, or risk to the owner's decision
+- **THEN** Plan Review does not block the plan or require a correction for that preference
+
+#### Scenario: Existing review context is sufficient
+- **WHEN** the presiding review can assess owner readability from the stable plan, owner feedback, and existing writing evidence
+- **THEN** Plan Review completes the proportional check without a separate launch solely for readability
+
+### Requirement: Plan Review preserves the governed lineage and relied-upon baseline
+Presiding Plan Review SHALL retain mutation in the exact plan checkpoint's
+canonical branch and unique registered worktree.
+
+#### Scenario: Review begins on the bound branch
+- **WHEN** Preflight receives a complete first plan on its governed branch
+- **THEN** Plan Review records that exact tip as the review baseline and keeps every presiding review and correction return on the same branch and registered worktree
+
+#### Scenario: Automatic isolated Stage 1 is selected
+- **WHEN** Preflight places the review in a fresh review session
+- **THEN** the session starts in the change workspace on the same branch, Stage 1 writes nothing, and only Stage 2 writes review records and plan fixes there
+
+#### Scenario: Review checkpoint is unavailable remotely
+- **WHEN** genuinely cross-machine or owner-operated external Stage 1 requires remote access but the exact checkpoint or packet cannot be published and verified under applicable authority
+- **THEN** Plan Review stops that external route with the publication or access blocker and does not create a reviewer checkout as a fallback
+
+#### Scenario: One finding causes a successor correction
+- **WHEN** Stage 2 routes a correction that invalidates only named checks
+- **THEN** the original reviewed checkpoint remains inspectable, Change Update creates one linked successor on the same branch, and bounded recheck repeats only those named checks
+
+#### Scenario: Presiding review placement is wrong or ambiguous
+- **WHEN** the presiding process is outside the unique registered canonical worktree, on the wrong branch or checkpoint, or a conflicting same-branch worktree exists
+- **THEN** a Paseo-bound eligible source uses the shared transfer-and-stop route before generic mutation placement, while native or ineligible placement stops and reports the exact contradiction
+
+#### Scenario: Corrected target enters substantive re-review
+- **WHEN** Update has committed the corrected plan
+- **THEN** Plan Review freezes that exact identity and preserves any later terminal record as a successor
+
+### Requirement: Plan corrections are limited to two cycles without recursive review
+Plan Review SHALL review the returned plan through bounded Stage 1 and Stage 2
+and MAY route one further batch only for a defect newly introduced or exposed
+by the first batch. These are the only two correction cycles after initial
+inspection. A finding SHALL NOT itself launch another review context; only the next Preflight's placement may, and
+Change Update SHALL NOT certify the correction. Another blocking cycle SHALL
+stop with an exact packet for owner judgment or requalification.
+
+#### Scenario: Review dispositions an actionable finding
+- **WHEN** Plan Review verifies a warranted correction
+- **THEN** it records the disposition and routes only a qualified Change Update
+
+#### Scenario: Update return is effectively new
+- **WHEN** Preflight cannot bound the returned facts reliably against the current plan baseline
+- **THEN** the next Preflight records effectively new coverage and the chart places the review
+
+
 ### Requirement: Plan Stage 2 owns dispositions and later corrections use bounded Stage 1
 Stage 2 SHALL own dispositions and `plan-review.md`. A later correction SHALL be reviewed with coverage and rigor classified by Preflight and placed by the chart; a correction is not automatically bounded or low-rigor.
 

@@ -247,7 +247,138 @@ A lifecycle launch, including a fresh review launch, SHALL start with one helper
 - **WHEN** Execute launches a fresh Change Review
 - **THEN** it runs the documented `start --entry osgk-change-review` command with coverage and rigor, without reading the helper source or writing a request file
 
+### Requirement: Eligible human-triggered review always runs without implied mutation authority
+An owner SHALL be able to trigger review of a lifecycle-eligible roadmap, complete plan, or completed delivery whether or not a mutation caused entry. The owning wrapper SHALL run the applicable placement, rigor, two stages, records, and convergence rules and MAY produce review-owned findings, recommendations, dispositions, and checkpoints. A review request SHALL grant no mutation authority.
+
+#### Scenario: Owner requests review without a preceding mutation
+- **WHEN** the owner requests review of an eligible stable roadmap, complete plan, or completed delivery
+- **THEN** a roadmap is reviewed context-integrated, a whole plan or delivery is reviewed in one fresh review session, and findings and recommendations are recorded even though no automatic mutation handoff occurred
+
+#### Scenario: Owner supplies applicable external Stage 1 work
+- **WHEN** a human review entry includes applicable owner-operated external Stage 1 work for the exact target and checkpoint
+- **THEN** the presiding context checks applicability and local gaps and passes the prior work to Stage 2 without repeated unchanged semantic review
+
+#### Scenario: External advice is not a third review entry
+- **WHEN** an owner supplies applicable external Stage 1 work
+- **THEN** Review records human-entry provenance and treats the packet as prior Stage 1 work rather than a separate lifecycle entry
+
+#### Scenario: Manual review recommends a correction
+- **WHEN** human-triggered review identifies a warranted correction and the request supplied no mutation authority
+- **THEN** Stage 2 records impact and recommendation and stops for exact owner approval before mutation or any fix-route launch
+
+#### Scenario: Review request also authorizes an exact bounded correction
+- **WHEN** the owner's Direction separately and clearly authorizes the exact correction and qualification finds no new material effect or choice
+- **THEN** Stage 2 may route that correction under the qualified lifecycle workflow without treating review authority as mutation authority
+
+#### Scenario: Human requests review at the wrong lifecycle position
+- **WHEN** the target is incomplete planning, unfinished execution, or another lifecycle-ineligible state
+- **THEN** Governance returns the request to the current lifecycle owner instead of manufacturing a review target
+
+#### Scenario: Human explicitly requests isolated review
+- **WHEN** a human asks for isolated, fresh or sub-agent review without supplying external Stage 1 work
+- **THEN** one fresh review session is launched, no reviewer is dispatched, and no mutation authority is gained
+
+### Requirement: Review begins automatically or through human input and Stage 1 sources add no entry
+Review SHALL begin in exactly one of two ways: automatically after completed governed work, or through eligible human input. Stage 1 analysis MAY be performed in the presiding context, in one fresh review session, by a Roadmap manual or External Advisory reviewer from a frozen packet, or by an owner-operated external agent whose work the owner supplies through human entry. These sources of Stage 1 analysis SHALL NOT create additional review entry points or authority.
+
+#### Scenario: External advice is not a third review entry
+- **WHEN** an owner supplies applicable external Stage 1 work
+- **THEN** Review records human-entry provenance and treats the packet as prior Stage 1 work rather than a separate lifecycle entry
+
+### Requirement: The presiding agent retains review authority and records human provenance
+The presiding governed agent, in the producing context or the fresh review session, SHALL retain Preflight results, Stage 2, records, correction routing, acceptance, checkpointing, and lifecycle authority. Preflight SHALL record `human` provenance for human entry. Supplied Feedback or Direction SHALL enter Stage 2 directly under its original source.
+
+#### Scenario: Owner requests review without a preceding mutation
+- **WHEN** the owner requests review of an eligible stable roadmap, complete plan, or completed delivery
+- **THEN** a roadmap is reviewed context-integrated, a whole plan or delivery is reviewed in one fresh review session, and findings and recommendations are recorded even though no automatic mutation handoff occurred
+
+### Requirement: Automatic review entry requires an exact frozen mutation handoff
+Automatic entry SHALL require the exact frozen handoff from a completed Roadmap Develop Authoring, Change Initiate, Change Update, or Change Execute mutation. Human entry SHALL include eligible Feedback, Direction, comments, or direct review invocation.
+
+#### Scenario: Simple first planning result reaches review automatically
+- **WHEN** a first Roadmap or Plan result is automatically handed off and the accepted rigor rule classifies it as verification-dominant
+- **THEN** a first roadmap runs Stage 1 context-integrated and a first plan is reviewed in one fresh review session, each with `new` coverage recorded
+
+#### Scenario: Human entry targets a first result
+- **WHEN** a human directly invokes review for an existing first result
+- **THEN** coverage remains `new`; a roadmap is reviewed in the presiding context and a plan or delivery in one fresh review session
+
+### Requirement: Repository state never converts human entry and unreliable provenance stops
+Repository state, target freshness, prior commits, review-record writes, or mutation earlier in the conversation SHALL NOT convert human entry into automatic entry. Missing or conflicting provenance SHALL stop for Governance requalification without a review launch.
+
+#### Scenario: Entry provenance is unreliable
+- **WHEN** preflight cannot establish whether entry is automatic, human, new, or bounded
+- **THEN** it stops before Stage 1 rather than guessing a placement
+
+### Requirement: Mutation workflows return facts and Preflight alone classifies the return
+For automatic entry, the mutation workflow SHALL return facts: its run base and working commit, exact changed paths and direct effects, affected claims, evidence and assumptions, limitations, and unresolved uncertainty. Preflight alone SHALL compare those facts with the review baseline and record one proportional classification and its placement. For Plan and Change Review the producing session runs that Preflight.
+
+#### Scenario: Reliable bounded correction returns
+- **WHEN** an exact correction returns against a reliable accepted baseline
+- **THEN** the recheck is limited to that scope and is context-integrated unless the chart places it in a fresh review session
+
+#### Scenario: Bounded coverage is unreliable
+- **WHEN** the correction scope or retained prior baseline cannot be established reliably
+- **THEN** the workflow stops or requalifies the pass as `new` or `effectively new` rather than using a fresh review as a bounded-review escape hatch
+
+### Requirement: Bounded correction packets establish scope and reusable evidence
+For a bounded correction the workflow SHALL also establish the exact correction scope, retained accepted findings, and evidence that remains reusable.
+
+#### Scenario: Correction is exactly bounded
+- **WHEN** a reviewed result returns with an exact correction scope and a reliable retained baseline at Verification or Focused rigor
+- **THEN** Stage 1 rechecks only that scope in the presiding workflow context and nothing is launched
+
+#### Scenario: Reliable bounded correction returns
+- **WHEN** an exact correction returns against a reliable accepted baseline
+- **THEN** the recheck is limited to that scope and is context-integrated unless the chart places it in a fresh review session
+
+### Requirement: The external Stage 1 route adds no parallel lifecycle and Preflight verifies returns
+The external Stage 1 route SHALL reuse the frozen read-only packet architecture where applicable and SHALL NOT create a parallel review lifecycle, a second Stage 2, or a new authority source. On return, Preflight SHALL verify the packet's workflow, target, repository, checkpoint, scope, evidence, limitations, and current applicability.
+
+#### Scenario: Packet does not match the reviewed checkpoint
+- **WHEN** the returned packet inspected a checkpoint that does not contain the qualified review target
+- **THEN** Preflight rejects formal reliance on that result and reopens only the review work affected by the mismatch
+
+#### Scenario: Stage 2 authority remains local
+- **WHEN** the external result contains findings and owner discussion
+- **THEN** the presiding workflow retains current impact assessment, disposition, authority, routing, record, and acceptance responsibilities
+
+### Requirement: Ordinary Pi behavior is qualified separately and newer versions keep safeguards
+Ordinary main-agent confirmation/action/session behavior SHALL remain qualified separately. Stable Pi versions at or above the declared minimum MAY be admitted without an exact-baseline equality check, while the bundled-source and native-context safeguards remain required.
+
+#### Scenario: Paseo hosts ordinary project loading
+- **WHEN** an authorized supported fresh or resumed Paseo session loads project resources
+- **THEN** it uses the same intended bundled source without a provider wrapper and resume creates no persistent review path
+
 ## REMOVED Requirements
+
+### Requirement: Later automatic planning review stays presided unless effectively new above Verification
+**Reason**: Plan Review placement now follows the chart. Roadmap's later-review rule is kept by `roadmap-development` *Bounded later roadmap mutations and human entry stay context-integrated*.
+**Migration**: Use *Review placement follows the coverage and rigor chart*.
+
+### Requirement: Isolation failures admit no partial result and selection grants no authority
+**Reason**: No reviewer output is collected. A failed fresh launch follows the launch rules.
+**Migration**: A launch failure returns the manual handoff under `governed-work`. *Reviewer records distinguish selection from actual configuration* keeps the rule that selection grants no authority.
+
+### Requirement: A repository post-check guards the local reviewer
+**Reason**: The contained reviewer is removed. The owner confirmed that Stage 1 independence now rests on the fresh context and the read-only Stage 1 rule.
+**Migration**: None.
+
+### Requirement: A returned review result names its intake
+**Reason**: No reviewer result is returned to another session.
+**Migration**: None.
+
+### Requirement: A collected local review result is validated, not rejected for its format
+**Reason**: No reviewer result is collected.
+**Migration**: None.
+
+### Requirement: The presiding agent decides whether a flagged result is usable
+**Reason**: No reviewer result is collected.
+**Migration**: None.
+
+### Requirement: Review launches share the lifecycle launch safeguards
+**Reason**: There is no separate review start. Fresh review sessions are lifecycle launches.
+**Migration**: The lifecycle launch safeguards in `governed-work` apply.
 
 ### Requirement: Preflight establishes the review baseline, mode, rigor, and packet
 **Reason**: Its scenarios encode isolated dispatch and the human-entry rule that the chart replaces.
