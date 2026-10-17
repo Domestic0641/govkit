@@ -39,3 +39,27 @@ All three targets are reconciled; no ambiguity remains.
 Use one local update successor, preserving relied-upon delivery and evidence
 commits. The updated plan returns to bounded context-integrated Plan Review
 before Execute resumes under the owner's explicit continuation approval.
+
+### Plan Review return: round 4
+
+Preflight at b849f0ca: exact branch and placement verified; clean worktree;
+OpenSpec planning complete, strict validation passed, full ledger inspected
+(5/6 complete, only 3.2 pending). Canonical artifact locations and unchanged
+spec delta were reconciled with the existing stable readiness result. Archive
+rehearsal against main bd39e943 passed with no paths or whitespace findings.
+
+Coverage: bounded to P4-1; Verification rigor; context-integrated Stage 1.
+The correction preserves all four pass conditions, exact prompt/model,
+containment and no-retry-on-behavior-failure rule. The source check establishes
+that enabling the existing extension removes the known binding contradiction;
+only the live run can establish actual readiness. No production or automated
+proof assumption changes. The three additional retries are bounded to invalid
+runs. No Human Acceptance is introduced or inferred.
+
+Stage 2: P4-1 correction is stable. All prior automated proof is preserved.
+The Manual Check 1 preview is unchanged except enabled session binding and the
+owner-approved retry envelope. Resume Execute task 3.2 automatically under the
+explicit approval; do not treat plan stability as new effect authority.
+
+Checkpoint action: b849f0ca is now reviewed and preserved; subsequent delivery
+and observation records use an Execute successor, not amendment.
