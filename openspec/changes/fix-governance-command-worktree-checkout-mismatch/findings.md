@@ -92,3 +92,11 @@ Launch the qualified planner only after approval through `session-handoff.mjs`, 
 - HA-1 and HA-2: accepted by the owner as delivered ("I'll accept it as it is"), after reviewing the full injected governance message and the CR-2 diff.
 - Considered and declined: a separate fact carrying the complete local establish command, referenced by the procedures instead of the path wording. The owner judged it beyond this change; it may be revisited if checkout-mismatch issues recur. This is not a defect in the accepted delivery.
 - Acceptance readiness: ready for Change Complete.
+
+## Changed-base correction review
+
+Automatic entry from Execute `c55f66dc90d3c98ed56f0de601abcec6a8809e20`; bounded to importing main `fd5be7f7ba96d94960614a236bc862e824aafaee` and the owner-directed keep-main HTML resolution. Context-integrated Stage 1; no isolated reviewer launched. The prior delivery and Human Acceptance remain the substantive baseline.
+
+Stage 1 compared both runtime modules against current main and the earlier accepted delivery: the checkout comparison, diagnostic, error code/fix and no-attempt behavior remain, alongside main's trust-diagnostic and target-refusal changes. Runtime proof passes 107 tests; default suite passes 89 tests; strict change validation passes. Both added delta requirements remain absent from the imported accepted spec, and the archive rehearsal passes against current main. No new requirements, implementation abstraction or roadmap/packet effects were introduced. Roadmaps and improvement trees match main exactly. The generated HTML also matches main exactly.
+
+Stage 2: no further correction required. Generator checking reports HTML drift, waived rather than passed under the owner's instruction to leave that file unchanged; stale generated catalog is the disclosed limitation. The confirmed diagnostic outcome remains achieved. HA-1 and HA-2 observations concern unchanged behavior; preserve the owner's recorded acceptance rather than infer new acceptance. The subsequent owner instruction explicitly authorizes fixing the integration conflict and finishing completion. Review is stable; return to the already-authorized completion workflow in this session.
