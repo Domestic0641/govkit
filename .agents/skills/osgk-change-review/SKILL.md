@@ -356,6 +356,20 @@ with these exact values:
   and limits. Record `supported within tested conditions`, `contradicted`,
   `inconclusive`, or `superseded` separately from implementation correctness;
   never promote external support or working apparatus into local value proof.
+- Record that Change Review ran, the delivery checkpoint and its finding once
+  in an existing change-local review or evidence record (`findings.md` or
+  `evidence.md`). Other records may reference that entry; do not require a
+  duplicate success judgment, separate outcome-success statement or new format.
+  A review with no actionable finding records its checkpoint and passing result without
+  creating an empty `findings.md`. Substantive delivery changes require a new
+  review entry; a successor that changes only records does not by itself
+  invalidate coverage. Change Complete qualifies this record without
+  reassessing Review's finding.
+- Give each Human Acceptance obligation one honest result: `passed`,
+  `delegated`, `not applicable`, or `waived`, with its source and limitation.
+  Keep one authoritative change-local acceptance entry; `evidence.md` may
+  reference it rather than duplicate it. Never describe a waiver as a pass
+  or create `acceptance.md`.
 - Only after Stage 2 is stable, present every remaining Human Acceptance label
   with evidence, requested observation/decision, expected result, and safe
   alternatives. Preserve unaffected results, repeat only invalidated

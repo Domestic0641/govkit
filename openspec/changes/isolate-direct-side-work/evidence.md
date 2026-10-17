@@ -301,3 +301,33 @@ merged updates were preserved. Do you accept the rule and results?” Retained
 the two-case limitation, exact acceptance label and no automatic completion.
 This entry and findings were similarly condensed to claims, observed sources,
 results and limits; identifiers and immutable evidence were retained.
+
+
+## Current-default reconciliation
+
+Owner direction: “Just reconcile it directly now.” Merged qualified default
+`c424fb5cbc130ed015b5f5cfdfce476633430507` into accepted delivery
+`8cf0a878ce4ac1c5172a50ec4d9cbf354ded1d46`, preserving both parents.
+Only the generated action catalog conflicted. Regenerated it from the merged
+sources; no manual choice between competing generated text. Template and
+AGENTS merged cleanly and retain the exact accepted DIRECT paragraph plus
+default's startup-checkout instruction. No plan or acceptance meaning changed.
+
+Generator check and strict change validation passed. Focused regression command
+from Automated Evidence 2 passed 114/114 tests against current merged sources.
+`git diff --cached --check c424fb5c` passed. The whole first-parent staged
+whitespace check reported existing trailing whitespace in imported immutable
+`harden-release-command/evidence/windows-*.log` captures; those default-owned
+bytes were not edited or claimed clean. Working diff whitespace check passed.
+No unmerged path remains. Relative to default, only the accepted managed rule,
+generated catalog and this change's records/delta are different. Earlier bounded
+behaviour observations remain applicable: the DIRECT paragraph is unchanged;
+no new model, live-host or general-reliability claim is made.
+
+Frozen correction scope: the ordinary default merge, mechanically regenerated
+catalog and this evidence entry. Automatic Change Review must assess the
+bounded return. No archive, push, installation or roadmap mutation performed.
+
+Writing reconciliation: condensed the proposed process narrative into inputs,
+conflict resolution, checks and limits for the reviewer. Retained exact hashes,
+owner quotation, raw-whitespace limitation and acceptance boundary.

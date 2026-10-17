@@ -38,6 +38,20 @@ evidence and acceptance.
   branch, an upgrade carries that branch's commits and targets it.
 - Paseo workspaces are human-managed: they hold owner-created tabs alongside
   agent tabs. Change workspaces are always human-managed.
+- Completion stops on any conflict with a newer default branch, even a
+  trivial one. On 2026-10-17, completing
+  `fix-governance-command-worktree-checkout-mismatch` (accepted `707f18af`)
+  failed the archive rehearsal twice as `main` advanced (`abc04f0d`, then
+  `fd5be7f7`). The rehearsal reported conflicts in the generated
+  `.openspec-kit/docs/generated/governance-actions.html` and in
+  `openspec/specs/agent-action-runtime/spec.md`, which another change had just
+  updated. The skill then routed the work back to Change Execute and Change
+  Review and asked the owner twice how to handle the HTML file. The real
+  merge showed both conflicts were low risk: the only textual conflict was the
+  generated HTML (kept at `main`'s bytes, so the catalog may be stale), and
+  the archive kept `main`'s spec and added the change's two requirements.
+  The detour cost an Execute merge, a bounded review and a repeated rehearsal
+  ([evidence](../../openspec/changes/archive/2026-10-17-fix-governance-command-worktree-checkout-mismatch/evidence.md#completion-rehearsal-blocked-by-current-default)).
 
 ## Minimum viable sequence
 
@@ -122,7 +136,7 @@ evidence and acceptance.
 - **Primary real use scenario:** Defined at initiation.
 - **Dependencies:** Item 1 complete.
 - **Why now:** The owner planned it to follow item 1.
-- **Boundaries:** Its [active packet](../../improvements/features/govern-improvement-lifecycle-and-deduplication/improvement.md)
+- **Boundaries:** Its [packet](../../improvements/archive/2026-10-16-govern-improvement-lifecycle-and-deduplication/improvement.md)
   stays unchanged here; its initiation adopts it. Shares files with item 2;
   whichever is delivered second reconciles them.
 
@@ -140,19 +154,45 @@ evidence and acceptance.
 - **Boundaries:** Check for open return Issues before discontinuing. No change
   to advisory packet content rules.
 
-### 5. Change Complete uses `./osgk integrate`
+### 5. Change Complete reconciles with the default branch and uses `./osgk integrate`
 
 - **Identity:** `complete-changes-through-integrate`
 - **Status:** Proposed.
-- **Outcome:** Change Complete's merge, push and read-back move onto
-  `./osgk integrate`. Its accepted/completion checkpoints, archive and
-  roadmap-protection steps stay its own.
-- **Primary real use scenario:** A real change completion integrates through
-  the command and its completion evidence still records A, C, T and M.
+- **Outcome:** Change Complete brings the change up to date with the latest
+  default branch itself and escalates only conflicts that need a decision.
+  - Before archiving, it merges the current default branch into the change
+    branch in a recorded reconciliation commit. It does not route the change
+    back to Change Execute and Change Review for that merge.
+  - It resolves low-risk cases without asking the owner: clean merges;
+    generated files, which it regenerates from the merged sources; edits to
+    the same file that do not overlap, including specs where each side
+    changes different requirements; and roadmap status lines.
+  - It then proves the result: validation and tests pass, generated files
+    are current, and the merged accepted specs contain exactly the accepted
+    delta plus what is already on the default branch. A failed check makes
+    the conflict complex.
+  - It escalates only complex conflicts: overlapping edits to the same
+    requirement or code, any resolution that would change accepted meaning,
+    or a failed check. The owner gets the exact conflict and the options
+    (keep the default branch, keep the change, or route to Change Execute).
+    Full review repeats only when the owner chooses that route.
+  - Evidence records each conflict, how it was resolved and the proof.
+  - Merge, push and read-back move onto `./osgk integrate`. Completion's
+    accepted/completion checkpoints, archive and roadmap-protection steps
+    stay its own.
+- **Primary real use scenario:** A change whose default branch moved after
+  acceptance, with a generated-file conflict and a non-overlapping spec edit
+  like the 2026-10-17 failure, completes without owner input or another
+  review. Its evidence records A, the reconciliation commit, C, T and M. A
+  rehearsed overlapping edit to one requirement stops and asks the owner.
 - **Dependencies:** Item 1.
-- **Why now:** Last, so the most-used route moves only after the command has
-  been proved by the other routes.
-- **Boundaries:** No change to completion acceptance or archive meaning.
+- **Why now:** Next. Every completion against a moving default branch pays the
+  Execute-and-review detour, and the owner hit it on 2026-10-17. Items 2 and
+  4 are friction-ordered and can wait.
+- **Boundaries:** Acceptance keeps its meaning: automatic resolution may only
+  combine accepted work with the default branch, never change either. No
+  rebasing and no force pushes. `./osgk integrate` keeps stopping on conflict;
+  reconciliation happens in completion before it.
 
 ## Decisions and rejected paths
 
@@ -167,8 +207,9 @@ evidence and acceptance.
 - **OSGK archiving Paseo workspaces** was rejected: they hold owner tabs.
 - **Rebasing topic branches** was rejected: it invalidates recorded
   checkpoint identities and needs force pushes.
-- Items 2–5 depend only on item 1. The order 2 → 3 → 4 → 5 follows owner
-  friction; it is not a technical constraint.
+- Items 2–5 depend only on item 1. Item 3 is done. On 2026-10-17 the owner
+  moved item 5 ahead, giving 5 → 2 → 4; the order follows owner friction, not
+  a technical constraint.
 
 ## Revision triggers
 

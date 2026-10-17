@@ -2341,3 +2341,73 @@ Unattributed or unexpected edits SHALL require qualification.
 - **THEN** obsolete delivery/binding is retired and current source is qualified without relabelling old state
 - **AND** stale ordinary preparation is replaced if source changes again before delivery
 - **AND** initial delivery, semantic submission, session/worktree, ordered occurrences, receipts, loaded kernel and current-state-result safeguards remain
+
+### Requirement: Target refusals preserve the earlier qualified state
+A confirmation refused with `archived-target-requires-owning-route`,
+`frame-target-invalid`, `target-entry-incompatible`,
+`establishment-entry-invalid` or `foreign-target-worktree`, whose native
+correlation is verified, SHALL NOT record a failure marker or an invocation
+entry, and SHALL NOT invalidate the earlier qualified working state or its
+reminder. All other failures SHALL keep invalidating reuse. A later successful
+determination SHALL be retained for the next owner message.
+
+#### Scenario: Refused establish keeps prior state
+- **WHEN** a valid working state exists and a later establish is refused with one of the named target-refusal codes
+- **THEN** no `osgk.cgf-failed` or `osgk.action` entry is recorded for the refusal and the next owner message receives the earlier state and reminder
+
+#### Scenario: Valid establish after a refusal survives
+- **WHEN** an establish is refused and a later establish in the same session succeeds and is recorded
+- **THEN** the next owner message receives the new state without a binding-changed or other failure
+
+#### Scenario: Other failures and uncertain outcomes still invalidate
+- **WHEN** a confirmation fails with any other code, or its attempt is interrupted, mismatched, unverified, unrecorded or too large to record
+- **THEN** reuse is disabled as before
+
+### Requirement: Missing native correlation names its cause
+When the native action context is absent and a Pi session is present, the
+confirmation failure SHALL report the cause from a read-only lookup of Pi's
+saved trust decisions and global default, without asserting untrusted status
+when no saved decision exists. It SHALL NOT write Pi trust.
+
+#### Scenario: No saved trust decision
+- **WHEN** `PI_SESSION_ID` is set, no saved decision covers the worktree (including a missing trust file), and the default is not `always`
+- **THEN** the message says no saved Pi trust decision covers the path, names the path and its parent folder, and says to ask the owner to run `/trust` and start a new session
+
+#### Scenario: Saved decision declines the path
+- **WHEN** the closest saved decision is `false`
+- **THEN** the message names the declining entry and says to ask the owner whether to trust it
+
+#### Scenario: Trust covers the path
+- **WHEN** the closest saved decision is `true` or the global default is `always`
+- **THEN** the message says the extension did not load or bind and to restart the session
+
+#### Scenario: No Pi session or unreadable trust
+- **WHEN** `PI_SESSION_ID` is unset, or the trust or settings file is unreadable or malformed
+- **THEN** the existing wrapper message is kept, noting when trust could not be checked
+
+### Requirement: Checkout mismatch is diagnosed by name
+When a governance command runs with a verified-shape native context whose
+session checkout differs from the command's repository root, the runtime SHALL
+still refuse, and SHALL report a distinct checkout-mismatch reason that names
+both checkouts and instructs re-running governance commands from the session's
+checkout. The confirmation-transport refusal SHALL carry that reason and fix
+rather than discarding it. The binding between a session and its checkout
+SHALL NOT be loosened.
+
+#### Scenario: Governance command runs from a linked worktree
+- **WHEN** a session bound to checkout A runs `./osgk governance.confirm-frame` from worktree B
+- **THEN** the command refuses with `osgk-confirmation-transport-unqualified`, its diagnostic names A and B as a checkout mismatch, and its fix says to re-run from A while keeping worktree work in B by command working directory
+- **AND** no confirmation attempt is written
+
+#### Scenario: Other identity failures keep their reasons
+- **WHEN** the native context is malformed, oversized or fails a non-directory identity check
+- **THEN** the refusal reports that existing reason, not a checkout mismatch
+
+### Requirement: Governance instructions name the session checkout
+The establish and continue governance instructions SHALL show the checkout the
+session started in and SHALL direct governance commands to run from it.
+
+#### Scenario: Governance instructions name the session checkout
+- **WHEN** the establish or continue governance instructions are served to a session
+- **THEN** they include the Canonical worktree (`worktree.identity`) fact for the checkout the session started in
+- **AND** the submission step tells the agent to run `./osgk governance.confirm-frame` from that path, even when other work happens in a worktree

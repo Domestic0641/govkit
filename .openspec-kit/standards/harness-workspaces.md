@@ -66,7 +66,7 @@ For an exact strategic request from any working context:
 
 Only an owner-started fresh session under step 5 must have its actual startup
 cwd and `PASEO_AGENT_CWD` identify the separately qualified roadmap workspace.
-Otherwise the current session operates there by command working directory.
+Otherwise the current session operates there by command working directory, except that governance commands run from the root of the checkout where the session started.
 Existing change provisioning remains unchanged. Once the destination qualifies,
 Roadmap Develop confirms strategy, authors, checkpoints and reviews normally;
 default publication is a separate authorized effect.
@@ -151,6 +151,23 @@ session never substitutes direct
 transition. Provisioning ends with the exact copyable continuation, one eligible
 manual command, or a stop; a separate approved launch may deliver the continuation
 under [Owner-approved session launch](#owner-approved-session-launch).
+
+The helper reports read-only Pi trust coverage as `result.piTrust` after
+`--apply` has resolved the worktree and on every destination
+`--verify-session`; trust never changes placement status. Handle that result as
+follows:
+
+- For `no-saved-decision` after provisioning, tell the owner once during that
+  provisioning run that no saved decision covers the worktree. Name
+  `piTrust.suggestedFolder`. Explain that the choice must be made when the
+  destination session starts: Pi offers the destination folder or its immediate
+  parent, and choosing **Trust parent folder** covers later worktrees there.
+- For `declined`, report the saved decline without asking again. For `unknown`,
+  report that Pi trust could not be checked, also without asking again.
+- Do not block the handoff or launch on any trust status. Destination
+  `--verify-session` reports the status again; if the extension does not load,
+  confirmation reports the corresponding recovery instruction.
+- Never write `trust.json` or grant Pi trust on the owner's behalf.
 
 At every change lifecycle mutation boundary, transfer precedes mutation placement for
 a Paseo-bound agent outside the canonical workspace. After Operations qualifies

@@ -168,7 +168,7 @@ admission. Preliminary Governance default-placement evidence is
 superseded only by this independent narrow admission, never a branch name.
 Unsupported creation/transfer returns one exact owner-started destination and
 return handoff, without provider launch. Otherwise the current session operates
-in the qualified roadmap worktree by command working directory; change-session
+in the qualified roadmap worktree by command working directory, except that governance commands run from the root of the checkout where the session started; change-session
 startup-cwd and `PASEO_AGENT_CWD` equality do not apply.
 
 The initial protected-meaning approval may cover authoring, checkpoint, review,

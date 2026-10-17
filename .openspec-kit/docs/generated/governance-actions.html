@@ -103,7 +103,7 @@ Begin or continue work in the newly established working mode or GOVERNED frame i
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/after-validation.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/after-validation.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;1d44efdc8bceb0d2788ff94a8ac5c6e7bc58b4f9e7e6b92742a86f663b82dc78&quot;,
+  &quot;sourceIdentity&quot;: &quot;4ad5882a656126d683e8d78b8f851690ea60dd578c9582e44166c89e89d6bfad&quot;,
   &quot;facts&quot;: []
 }</pre></details></section><section id="governance.establish-frame"><h3>governance.establish-frame</h3><p>Complete CLI instruction preview — synthetic values; actual Pi recording is separate</p><pre>## Command result
 
@@ -130,7 +130,7 @@ Complete this procedure before responding or starting dependent work. While the 
    - If the intended work mode, GOVERNED target or authorized entry/workflow is unclear or only implied, ask a direct question identifying the missing decision and return control without beginning dependent work.
 
 2. **Submit the complete, authorized state.**
-   Use `./osgk governance.confirm-frame establish` with the [canonical submission arguments](../../../../../AGENTS.md#submission). Supply the mode and, for GOVERNED, the target, compatible authorized entry and faithful provenance.
+   Use `./osgk governance.confirm-frame establish` from the root at the Canonical worktree (`worktree.identity`) path, even when other work happens in a worktree, with the [canonical submission arguments](../../../../../AGENTS.md#submission). Supply the mode and, for GOVERNED, the target, compatible authorized entry and faithful provenance.
    Follow the returned instructions.
 
 ### Facts
@@ -154,12 +154,37 @@ No branch target
 Source: named openspec/changes/&lt;name&gt;/.openspec.yaml path checks for the current change branch · freshness: `every-confirmation`
 
 Use: Evidence only; it does not select the target.
-</pre><p>Requested observations</p><ul><li>git.branch</li><li>git.branch-target</li></ul><p>Rules</p><ul><li>.openspec-kit/templates/agents-block.md#frame-decision-rules (reference)</li></ul><details><summary>Advanced source, parameters, suppliers and captures</summary><pre>{
+
+#### Canonical worktree (`worktree.identity`)
+
+Path:
+
+```
+/SAMPLE/worktree
+```
+
+Source: realpath(repository root) · freshness: `session-binding`
+
+Use: Identifies the canonical worktree only.
+</pre><p>Requested observations</p><ul><li>git.branch</li><li>git.branch-target</li><li>worktree.identity</li></ul><p>Rules</p><ul><li>.openspec-kit/templates/agents-block.md#frame-decision-rules (reference)</li></ul><details><summary>Advanced source, parameters, suppliers and captures</summary><pre>{
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/establish-frame.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/establish-frame.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;1d44efdc8bceb0d2788ff94a8ac5c6e7bc58b4f9e7e6b92742a86f663b82dc78&quot;,
+  &quot;sourceIdentity&quot;: &quot;4ad5882a656126d683e8d78b8f851690ea60dd578c9582e44166c89e89d6bfad&quot;,
   &quot;facts&quot;: [
+    {
+      &quot;id&quot;: &quot;worktree.identity&quot;,
+      &quot;label&quot;: &quot;Canonical worktree&quot;,
+      &quot;presenter&quot;: &quot;path&quot;,
+      &quot;implementation&quot;: &quot;worktree.identity&quot;,
+      &quot;valueContract&quot;: &quot;canonical absolute worktree path string&quot;,
+      &quot;supplier&quot;: &quot;git&quot;,
+      &quot;source&quot;: &quot;realpath(repository root)&quot;,
+      &quot;freshness&quot;: &quot;session-binding&quot;,
+      &quot;failure&quot;: &quot;blocker&quot;,
+      &quot;applicability&quot;: &quot;always&quot;,
+      &quot;limitation&quot;: &quot;Identifies the canonical worktree only.&quot;
+    },
     {
       &quot;id&quot;: &quot;git.branch&quot;,
       &quot;label&quot;: &quot;Git branch&quot;,
@@ -219,7 +244,7 @@ Complete this procedure before responding or starting dependent work. While the 
    - If the intended mode, GOVERNED target, authorized entry/workflow or materially expanded DIRECT scope is unclear or only implied, ask a direct question identifying the missing decision before beginning dependent work.
 
 3. **Retain or submit the working state.**
-   If this procedure determines that the qualified current working mode and any governed frame should remain unchanged, continue the authorized work without invoking the confirmation CLI to retrieve confirmation or resubmit that state. Proceed to step 4 under that unchanged state. For a genuine establishment or change, submit the complete, authorized modified state through `./osgk governance.confirm-frame establish` using the [canonical submission arguments](../../../../../AGENTS.md#submission). Supply the mode and, for GOVERNED, the target, compatible authorized entry and faithful provenance. The command checks the state against current evidence. Do not submit a guessed state while a necessary decision remains unresolved. An approval, restriction or reaffirmation within the same target and entry is not a reason to resubmit or rewrite provenance.
+   If this procedure determines that the qualified current working mode and any governed frame should remain unchanged, continue the authorized work without invoking the confirmation CLI to retrieve confirmation or resubmit that state. Proceed to step 4 under that unchanged state. For a genuine establishment or change, submit the complete, authorized modified state through `./osgk governance.confirm-frame establish` from the root at the Canonical worktree (`worktree.identity`) path, even when other work happens in a worktree, using the [canonical submission arguments](../../../../../AGENTS.md#submission). Supply the mode and, for GOVERNED, the target, compatible authorized entry and faithful provenance. The command checks the state against current evidence. Do not submit a guessed state while a necessary decision remains unresolved. An approval, restriction or reaffirmation within the same target and entry is not a reason to resubmit or rewrite provenance.
 
    When recovery requires a new determination, use the owner’s still-applicable authority, not a later question or formatting request, to establish provenance. If the same recovery command fails again without new evidence, use the existing diagnostic procedure or report the blocker rather than repeating the command.
 
@@ -247,12 +272,37 @@ No branch target
 Source: named openspec/changes/&lt;name&gt;/.openspec.yaml path checks for the current change branch · freshness: `every-confirmation`
 
 Use: Evidence only; it does not select the target.
-</pre><p>Requested observations</p><ul><li>git.branch</li><li>git.branch-target</li></ul><p>Rules</p><ul><li>.openspec-kit/templates/agents-block.md#frame-decision-rules (reference)</li><li>.openspec-kit/templates/agents-block.md#working-mode-guidance (reference)</li></ul><details><summary>Advanced source, parameters, suppliers and captures</summary><pre>{
+
+#### Canonical worktree (`worktree.identity`)
+
+Path:
+
+```
+/SAMPLE/worktree
+```
+
+Source: realpath(repository root) · freshness: `session-binding`
+
+Use: Identifies the canonical worktree only.
+</pre><p>Requested observations</p><ul><li>git.branch</li><li>git.branch-target</li><li>worktree.identity</li></ul><p>Rules</p><ul><li>.openspec-kit/templates/agents-block.md#frame-decision-rules (reference)</li><li>.openspec-kit/templates/agents-block.md#working-mode-guidance (reference)</li></ul><details><summary>Advanced source, parameters, suppliers and captures</summary><pre>{
   &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/continue-frame.yaml&quot;,
   &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/continue-or-modify-frame.md&quot;,
   &quot;inputs&quot;: {},
-  &quot;sourceIdentity&quot;: &quot;1d44efdc8bceb0d2788ff94a8ac5c6e7bc58b4f9e7e6b92742a86f663b82dc78&quot;,
+  &quot;sourceIdentity&quot;: &quot;4ad5882a656126d683e8d78b8f851690ea60dd578c9582e44166c89e89d6bfad&quot;,
   &quot;facts&quot;: [
+    {
+      &quot;id&quot;: &quot;worktree.identity&quot;,
+      &quot;label&quot;: &quot;Canonical worktree&quot;,
+      &quot;presenter&quot;: &quot;path&quot;,
+      &quot;implementation&quot;: &quot;worktree.identity&quot;,
+      &quot;valueContract&quot;: &quot;canonical absolute worktree path string&quot;,
+      &quot;supplier&quot;: &quot;git&quot;,
+      &quot;source&quot;: &quot;realpath(repository root)&quot;,
+      &quot;freshness&quot;: &quot;session-binding&quot;,
+      &quot;failure&quot;: &quot;blocker&quot;,
+      &quot;applicability&quot;: &quot;always&quot;,
+      &quot;limitation&quot;: &quot;Identifies the canonical worktree only.&quot;
+    },
     {
       &quot;id&quot;: &quot;git.branch&quot;,
       &quot;label&quot;: &quot;Git branch&quot;,
@@ -287,7 +337,7 @@ Use: Evidence only; it does not select the target.
   &quot;applicability&quot;: &quot;Qualified native adapter and valid bounded invocation, model-context projection evidence.&quot;,
   &quot;evidence&quot;: &quot;Native delivery/tool details and visible native ancestry report append outcome; visibility alone is not proven disk persistence.&quot;
 }</pre></details><details><summary>Machine contracts and source identity</summary><pre>{
-  &quot;sourceIdentity&quot;: &quot;1d44efdc8bceb0d2788ff94a8ac5c6e7bc58b4f9e7e6b92742a86f663b82dc78&quot;,
+  &quot;sourceIdentity&quot;: &quot;4ad5882a656126d683e8d78b8f851690ea60dd578c9582e44166c89e89d6bfad&quot;,
   &quot;family&quot;: &quot;governance.confirm-frame&quot;,
   &quot;command&quot;: {
     &quot;path&quot;: &quot;.openspec-kit/config/agent-actions/governance/command.mjs&quot;,
@@ -414,7 +464,8 @@ Use: Evidence only; it does not select the target.
       &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/establish-frame.md&quot;,
       &quot;facts&quot;: [
         &quot;git.branch&quot;,
-        &quot;git.branch-target&quot;
+        &quot;git.branch-target&quot;,
+        &quot;worktree.identity&quot;
       ],
       &quot;rules&quot;: [
         {
@@ -424,14 +475,15 @@ Use: Evidence only; it does not select the target.
         }
       ],
       &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/establish-frame.yaml&quot;,
-      &quot;source&quot;: &quot;# Establish Working State\n\nUse when no working state is established.\n\nComplete this procedure before responding or starting dependent work. While the mode/frame or required confirmation is unresolved, pause dependent work; inspection needed to resolve it may continue. Obey stops, restrictions and withdrawn permission immediately.\n\n1. **Determine the intended working mode/frame.**\n   Use the [Frame Decision Rules](../../../../../AGENTS.md#frame-decision-rules).\n   - For standalone questions or information requests outside active authorized work, select READ-ONLY.\n   - If the owner is answering a previous Governance question, interpret the answer together with that question and applicable current context. Do not repeat a decision the owner has already supplied.\n   - Retrieve `./osgk actions facts --fact target.catalog` when repository evidence is needed to identify the intended target or distinguish candidates. Treat facts as evidence, not permission. Use `--json` when archive conflicts or source coverage matter.\n   - If the intended work mode, GOVERNED target or authorized entry/workflow is unclear or only implied, ask a direct question identifying the missing decision and return control without beginning dependent work.\n\n2. **Submit the complete, authorized state.**\n   Use `./osgk governance.confirm-frame establish` with the [canonical submission arguments](../../../../../AGENTS.md#submission). Supply the mode and, for GOVERNED, the target, compatible authorized entry and faithful provenance.\n   Follow the returned instructions.\n&quot;
+      &quot;source&quot;: &quot;# Establish Working State\n\nUse when no working state is established.\n\nComplete this procedure before responding or starting dependent work. While the mode/frame or required confirmation is unresolved, pause dependent work; inspection needed to resolve it may continue. Obey stops, restrictions and withdrawn permission immediately.\n\n1. **Determine the intended working mode/frame.**\n   Use the [Frame Decision Rules](../../../../../AGENTS.md#frame-decision-rules).\n   - For standalone questions or information requests outside active authorized work, select READ-ONLY.\n   - If the owner is answering a previous Governance question, interpret the answer together with that question and applicable current context. Do not repeat a decision the owner has already supplied.\n   - Retrieve `./osgk actions facts --fact target.catalog` when repository evidence is needed to identify the intended target or distinguish candidates. Treat facts as evidence, not permission. Use `--json` when archive conflicts or source coverage matter.\n   - If the intended work mode, GOVERNED target or authorized entry/workflow is unclear or only implied, ask a direct question identifying the missing decision and return control without beginning dependent work.\n\n2. **Submit the complete, authorized state.**\n   Use `./osgk governance.confirm-frame establish` from the root at the Canonical worktree (`worktree.identity`) path, even when other work happens in a worktree, with the [canonical submission arguments](../../../../../AGENTS.md#submission). Supply the mode and, for GOVERNED, the target, compatible authorized entry and faithful provenance.\n   Follow the returned instructions.\n&quot;
     },
     &quot;governance.continue-frame&quot;: {
       &quot;id&quot;: &quot;governance.continue-frame&quot;,
       &quot;procedure&quot;: &quot;.openspec-kit/config/agent-actions/governance/procedures/continue-or-modify-frame.md&quot;,
       &quot;facts&quot;: [
         &quot;git.branch&quot;,
-        &quot;git.branch-target&quot;
+        &quot;git.branch-target&quot;,
+        &quot;worktree.identity&quot;
       ],
       &quot;rules&quot;: [
         {
@@ -446,7 +498,7 @@ Use: Evidence only; it does not select the target.
         }
       ],
       &quot;declaration&quot;: &quot;.openspec-kit/config/agent-actions/governance/continue-frame.yaml&quot;,
-      &quot;source&quot;: &quot;# Continue or Modify Working State\n\nUse when a working state is already established. Apply the current instructions supplied by the qualified integration directly. Manual diagnostics and recovery after missing, failed or uncertain delivery remain available; they are not the routine healthy path.\n\nComplete this procedure before responding or starting dependent work. While the mode/frame or required confirmation is unresolved, pause dependent work; inspection needed to resolve it may continue. Obey stops, restrictions and withdrawn permission immediately.\n\n1. **Assess the latest owner response.**\n   - If answering a previous Governance question, interpret the answer together with the question, current mode/frame and applicable owner direction. Do not repeat a decision already supplied.\n   - If the owner asks a question about the current work or requests different formatting, without new direction, restriction or proposed scope change, retain the qualified frame, skip to step 4 and answer. Do not switch to READ-ONLY merely to explain ongoing governed work.\n   - For feedback, factual inputs, directions, approvals, waivers or restrictions, proceed to step 2. A question that also requests broader work is not information-only.\n\n2. **Determine whether the owner intends to continue or change the mode/frame.**\n   Use the [Frame Decision Rules](../../../../../AGENTS.md#frame-decision-rules).\n   - Retrieve `./osgk actions facts --fact target.catalog` when repository evidence is needed to identify the intended target or distinguish candidates. Treat facts as evidence, not permission. Use `--json` when archive conflicts or source coverage matter.\n   - Assess actual owner direction, new restrictions, proposed scope and any missing approvals.\n   - Decide separately whether the owner changed frame authority or gave permission for a workflow action. The workflow handles its approvals, waivers, restrictions and gates. A permitted automatic handoff retains the originating authorized entry, while the receiving workflow independently checks its admission and effects.\n   - If the intended mode, GOVERNED target, authorized entry/workflow or materially expanded DIRECT scope is unclear or only implied, ask a direct question identifying the missing decision before beginning dependent work.\n\n3. **Retain or submit the working state.**\n   If this procedure determines that the qualified current working mode and any governed frame should remain unchanged, continue the authorized work without invoking the confirmation CLI to retrieve confirmation or resubmit that state. Proceed to step 4 under that unchanged state. For a genuine establishment or change, submit the complete, authorized modified state through `./osgk governance.confirm-frame establish` using the [canonical submission arguments](../../../../../AGENTS.md#submission). Supply the mode and, for GOVERNED, the target, compatible authorized entry and faithful provenance. The command checks the state against current evidence. Do not submit a guessed state while a necessary decision remains unresolved. An approval, restriction or reaffirmation within the same target and entry is not a reason to resubmit or rewrite provenance.\n\n   When recovery requires a new determination, use the owner’s still-applicable authority, not a later question or formatting request, to establish provenance. If the same recovery command fails again without new evidence, use the existing diagnostic procedure or report the blocker rather than repeating the command.\n\n4. **Start or continue work under the new or existing mode/frame.**\n   Apply the [working mode guidance](../../../../../AGENTS.md#working-mode-guidance) for the selected mode. Before starting the work, obtain any missing approval for the specific actions and satisfy the selected workflow’s entry requirements.\n&quot;
+      &quot;source&quot;: &quot;# Continue or Modify Working State\n\nUse when a working state is already established. Apply the current instructions supplied by the qualified integration directly. Manual diagnostics and recovery after missing, failed or uncertain delivery remain available; they are not the routine healthy path.\n\nComplete this procedure before responding or starting dependent work. While the mode/frame or required confirmation is unresolved, pause dependent work; inspection needed to resolve it may continue. Obey stops, restrictions and withdrawn permission immediately.\n\n1. **Assess the latest owner response.**\n   - If answering a previous Governance question, interpret the answer together with the question, current mode/frame and applicable owner direction. Do not repeat a decision already supplied.\n   - If the owner asks a question about the current work or requests different formatting, without new direction, restriction or proposed scope change, retain the qualified frame, skip to step 4 and answer. Do not switch to READ-ONLY merely to explain ongoing governed work.\n   - For feedback, factual inputs, directions, approvals, waivers or restrictions, proceed to step 2. A question that also requests broader work is not information-only.\n\n2. **Determine whether the owner intends to continue or change the mode/frame.**\n   Use the [Frame Decision Rules](../../../../../AGENTS.md#frame-decision-rules).\n   - Retrieve `./osgk actions facts --fact target.catalog` when repository evidence is needed to identify the intended target or distinguish candidates. Treat facts as evidence, not permission. Use `--json` when archive conflicts or source coverage matter.\n   - Assess actual owner direction, new restrictions, proposed scope and any missing approvals.\n   - Decide separately whether the owner changed frame authority or gave permission for a workflow action. The workflow handles its approvals, waivers, restrictions and gates. A permitted automatic handoff retains the originating authorized entry, while the receiving workflow independently checks its admission and effects.\n   - If the intended mode, GOVERNED target, authorized entry/workflow or materially expanded DIRECT scope is unclear or only implied, ask a direct question identifying the missing decision before beginning dependent work.\n\n3. **Retain or submit the working state.**\n   If this procedure determines that the qualified current working mode and any governed frame should remain unchanged, continue the authorized work without invoking the confirmation CLI to retrieve confirmation or resubmit that state. Proceed to step 4 under that unchanged state. For a genuine establishment or change, submit the complete, authorized modified state through `./osgk governance.confirm-frame establish` from the root at the Canonical worktree (`worktree.identity`) path, even when other work happens in a worktree, using the [canonical submission arguments](../../../../../AGENTS.md#submission). Supply the mode and, for GOVERNED, the target, compatible authorized entry and faithful provenance. The command checks the state against current evidence. Do not submit a guessed state while a necessary decision remains unresolved. An approval, restriction or reaffirmation within the same target and entry is not a reason to resubmit or rewrite provenance.\n\n   When recovery requires a new determination, use the owner’s still-applicable authority, not a later question or formatting request, to establish provenance. If the same recovery command fails again without new evidence, use the existing diagnostic procedure or report the blocker rather than repeating the command.\n\n4. **Start or continue work under the new or existing mode/frame.**\n   Apply the [working mode guidance](../../../../../AGENTS.md#working-mode-guidance) for the selected mode. Before starting the work, obtain any missing approval for the specific actions and satisfy the selected workflow’s entry requirements.\n&quot;
     }
   },
   &quot;factCatalog&quot;: {

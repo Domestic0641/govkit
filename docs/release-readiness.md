@@ -10,9 +10,13 @@ patch, minor, and major candidates, and asks which release type to prepare:
 
 On Windows, use `.\osgk-release.cmd`. Press Enter to select the displayed
 minor version, or enter `patch`, `minor`, or `major`. For automation, pass
-`--patch`, `--minor`, or `--major`; an explicit tag remains supported. From a
-clean reviewed source commit, the selected version builds one deterministic
-candidate:
+`--patch`, `--minor`, or `--major`; an explicit tag remains supported. From any
+checkout, the command fetches the canonical default branch and builds one
+deterministic candidate using that commit's own builder in a temporary detached
+worktree (a separate checkout at the fetched commit). Your branch, `HEAD`,
+index, working files and existing tags stay unchanged. Missing release tags may be added; a conflicting local
+tag stops the command. The worktree is removed after the build, including on
+build failure. Output paths remain relative to your current directory:
 
 ```sh
 ./osgk-release v2.0.0
@@ -40,12 +44,26 @@ new manual Windows acceptance journey.
 
 Publication requires separate explicit authority. After recording and
 approving the reported tuple, either platform uses its same wrapper with
-`--publish --yes`. The shared Node coordinator creates the draft, uploads only
-the reviewed `osgk-release.tar.gz`, publishes it, requires immutable status,
+`--publish --yes --source <approved source commit>` (the full 40-hex commit
+from that tuple). A missing source refuses before fetching. If the fetched
+default branch has moved, `release-source-changed` reports both commits and
+stops before building or changing GitHub. Review a new tuple rather than
+substituting the new commit without approval.
+
+The shared Node coordinator creates the draft, uploads only the reviewed
+`osgk-release.tar.gz`, publishes it, requires immutable status,
 and verifies the release and asset with GitHub CLI. A missing `--yes` performs
 no release effect. Compare the published tag and digests to the reviewed tuple.
-Never replace or move a published release; correct a failed or ambiguous
-publication with a separately governed superseding version.
+
+Only verification is retried when GitHub reports an unavailable attestation:
+up to six calls per step, five seconds apart. A successful step is not repeated.
+If retries run out, `published-verification-unresolved` means **published,
+verification pending**, not verified; the command exits with code 2 and reports
+the release tuple and both exact verification commands as argv arrays. Run only
+those verification commands later—do not rerun publication or replace assets.
+Other verification errors fail immediately. If the later verification commands
+still fail, reconcile the failed or ambiguous publication through a separately
+governed superseding version. Never replace or move a published release.
 
 Candidate construction retains the exact canonical predecessor check and
 compares the Pi-owned entry, implementation, guard, protocol and package

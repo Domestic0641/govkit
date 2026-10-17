@@ -676,8 +676,11 @@ Use the lifecycle's owning surface:
 Roadmap Develop Review records material work in the dedicated linked roadmap
 review record. Before execution, use `plan-review.md`. After execution begins,
 use `findings.md` for material items and dispositions and `evidence.md` for
-proof, review returns, acceptance, and limitations. Do not create empty
-findings records or duplicate complete proof in them.
+proof and limitations. Record Review execution, delivery checkpoint and finding
+once in an existing change-local review or evidence record. Each acceptance
+result likewise has one authoritative change-local entry; `evidence.md` may
+reference it. Do not require duplicate success judgments or acceptance entries,
+create empty findings records, or duplicate complete proof in them.
 
 For every material item preserve source/checkpoint, evidence, assessment,
 disposition or governing response, owner decision when needed, affected

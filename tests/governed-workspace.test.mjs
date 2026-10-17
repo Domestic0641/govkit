@@ -305,7 +305,8 @@ if (args[1] === 'ls') {
     chmodSync(launcherScript, 0o755);
     chmodSync(launcher, 0o755);
     const helper = resolve('.openspec-kit/bin/paseo-workspace.mjs');
-    const env = { ...process.env, PASEO_CLI: launcher, TEST_REPOSITORY: repository, TEST_WORKSPACE: workspace, TEST_ATTEMPTS: attempts };
+    const agentDir = join(directory, 'pi-agent'); mkdirSync(agentDir);
+    const env = { ...process.env, PI_CODING_AGENT_DIR: agentDir, PASEO_CLI: launcher, TEST_REPOSITORY: repository, TEST_WORKSPACE: workspace, TEST_ATTEMPTS: attempts };
     const baseArgs = [helper, '--repository', repository, '--change', 'x', '--branch', 'change/x', '--checkpoint', checkpoint, '--title', 'change/x'];
     assert.throws(() => execFileSync(process.execPath, [...baseArgs.slice(0, -1), 'Readable title', '--apply'], { encoding: 'utf8', env, stdio: 'pipe' }), /--title must equal the branch/);
     assert.equal(existsSync(attempts) ? readFileSync(attempts, 'utf8') : '', '');
@@ -316,6 +317,9 @@ if (args[1] === 'ls') {
     const applied = JSON.parse(execFileSync(process.execPath, [...baseArgs, '--apply'], { encoding: 'utf8', env }));
     assert.equal(applied.creationState.branchCheckpoint, null);
     assert.equal(applied.result.status, 'ready');
+    assert.equal(applied.result.piTrust.status, 'no-saved-decision');
+    assert.equal(existsSync(join(agentDir, 'trust.json')), false);
+    assert.equal(existsSync(join(agentDir, 'settings.json')), false);
     assert.equal(applied.result.createAttempts, 1);
     assert.equal(readFileSync(attempts, 'utf8'), 'create\n');
     assert.equal(execFileSync('git', ['-C', repository, 'symbolic-ref', '--short', 'HEAD'], { encoding: 'utf8' }).trim(), originalHead);
@@ -327,8 +331,17 @@ if (args[1] === 'ls') {
     assert.equal(destination.creationState.branchCheckpoint, checkpoint);
     assert.equal(destination.result.status, 'ready');
     assert.equal(destination.result.createAttempts, 0);
+    const trustPath = join(agentDir, 'trust.json');
+    const trustedBytes = JSON.stringify({ [workspace]: true }); writeFileSync(trustPath, trustedBytes);
     const session = JSON.parse(execFileSync(process.execPath, [...baseArgs, '--verify-session'], { cwd: workspace, encoding: 'utf8', env: { ...env, PASEO_AGENT_CWD: workspace, PASEO_CLI: '/must-not-run' } }));
     assert.equal(session.result.status, 'ready-for-scaffold');
+    assert.equal(session.result.piTrust.status, 'trusted');
+    assert.equal(readFileSync(trustPath, 'utf8'), trustedBytes);
+    writeFileSync(trustPath, '{');
+    const unknown = JSON.parse(execFileSync(process.execPath, [...baseArgs, '--verify-session'], { cwd: workspace, encoding: 'utf8', env: { ...env, PASEO_AGENT_CWD: workspace, PASEO_CLI: '/must-not-run' } }));
+    assert.equal(unknown.result.status, 'ready-for-scaffold');
+    assert.equal(unknown.result.piTrust.status, 'unknown');
+    assert.equal(readFileSync(trustPath, 'utf8'), '{');
     assert.throws(() => execFileSync(process.execPath, [...baseArgs, '--verify-session'], { cwd: workspace, encoding: 'utf8', env: { ...env, PASEO_AGENT_CWD: repository, PASEO_CLI: '/must-not-run' }, stdio: 'pipe' }));
     const selfCheck = (cwd, hosted) => {
       const run = spawnSync(process.execPath, [...baseArgs, '--verify-session'], { cwd, encoding: 'utf8', env: { ...env, PASEO_AGENT_CWD: hosted, PASEO_CLI: '/must-not-run' } });
