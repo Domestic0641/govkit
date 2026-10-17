@@ -40,3 +40,29 @@ Writing reconciliation: the Preflight/continuation packet was rewritten to lead 
 - **RF4: accepted, nonblocking.** Fold into the same Change Update: correct the Automated Evidence 3 and task 4.1 command to `node --test tests/*.test.mjs`, and add the generated `governance-actions.html` projection to the proposal's Impact list.
 - No implementation-only correction is selected. No roadmap impact: the findings concern this change's own plan meaning. Route: Change Update → Plan Review → Change Execute → this originating Change Review (bounded return). This is a protected-planning correction, so it requires owner confirmation before Change Update.
 - Acceptance readiness: **not ready**. Human Acceptance 1 is not opened.
+
+## Stage 2 — owner direction and confirmed correction (2026-10-17)
+
+Owner direction, in sequence: approved the Change Update for RF1–RF4. Asked that the agent resolve easily resolvable whitespace and simple sync conflicts itself. Gave the test: is the fix safe, straightforward and administrative, or does it affect protected meaning? Asked for every historical Completion stop scenario to be checked. Then gave the rule: "if the agent can mechanically identify that the nature of the divergence is trivial … it should autoresolve it. If there needs to be a semantic judgment, then it's a stop. But give its judgment. And recommendation. And it should keep authority within … completion to clean that up. It shouldn't have to leave completion … unless there's a serious change to protected meaning that has to happen." The owner then approved the exact briefed rule and correction: "Approved."
+
+Historical inventory supporting the rule (repository history, 108 archive commits, about 10 Completion stops; details in `evidence.md`):
+
+- Mechanical: `64429a01` archived proposal whitespace; `54adbb5f` and `10aad9f4` conflicts only in generated `governance-actions.html`, each of which left Completion for an Execute → Review → Complete restart; `a94ea839`/`3d0cd918` spec blank-line divergence from an unpinned runtime, recovered by owner-approved DIRECT.
+- Judgment required: `0659b6c7` (generated HTML plus two accepted specs changed in the same region); `99b4858a` (`governed-work` spec region); `e6297ae5` (skill requirement wording); `d2ca9c2a` (main moved a canonical rule owner).
+
+Confirmed correction packet for Change Update (protected meaning; it replaces RF1–RF4's earlier routing):
+
+1. **Mechanical resolution inside Completion (new D6).** Completion resolves and continues, recording the class and the verification result, only for classes a script verifies:
+   - **whitespace-only**: before and after differ only in whitespace or blank lines;
+   - **generated-output**: the path is produced by `generate-agent-action-catalog.mjs`, it is resolved by regeneration, and `--check` then passes;
+   - **rehearsal-regenerated spec bytes**: restored bytes match the pinned rehearsal digests of **A** (existing D2/D4);
+   - **mechanical merge with T**: every conflicting path is one of the classes above; every other path merges cleanly; the changed-base assessment finds no change-owned accepted-truth effect; and strict validation, tests and whitespace checks pass after the merge.
+
+   A mechanical merge is a permitted **A..C** effect; it replaces "Do not add a merge to A..C" for that case only.
+2. **Judged stop.** Anything else is a stop. Before stopping, Completion records the paths and differences, its judgment of whether and how seriously protected meaning is affected, and a recommended resolution. It commits a recovery checkpoint first when the change is already archived. Under the owner's exact approval of a recommendation that does not seriously change protected meaning, Completion applies it and continues; entry is ordinary Completion if the change is still active, or resumption if it is archived. Only a serious protected-meaning change routes out to Execute/Update/Review.
+3. **RF1.** Every stop after the real archive commits a recovery checkpoint before stopping, so resumption check 4 is reachable for every listed stop kind. A divergence that mechanical restoration fixes continues in the same run after the checkpoint.
+4. **RF2.** Resumption records and skips effects already applied, by stop kind. After an integration stop, the existing **C** is preserved: later fixes descend from it and form the new **C**.
+5. **RF3.** Fixture proof covers each mechanical class, a judgment conflict that must stop, and resumption after each stop kind. Human Acceptance 1 inspects a judged-stop report.
+6. **RF4.** The proof command becomes `node --test tests/*.test.mjs`, and the generated HTML is added to Impact.
+
+Route: Change Update (this session) → Plan Review → Change Execute → this originating Change Review, which returns as **effectively new** coverage because the correction rewrites shared behavior.

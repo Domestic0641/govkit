@@ -141,3 +141,20 @@ Run at `6ae3ef9a` against baseline `f02aefeb`:
 - `git diff --check f02aefeb 6ae3ef9a`: clean.
 - Direct reading of the Change Complete skill steps 5–7, 11 and the resumption section, against design D2/D4 and the change-completion delta, confirms RF1 and RF2 as plan-level inconsistencies (see `findings.md`).
 - Limitations: no real archive, Windows/CRLF, publication or end-to-end resumption was exercised. Automated Evidence 1–2 are reused from Execute; their code basis is unchanged.
+
+## Change Review Stage 2 — historical Completion stop inventory (2026-10-17)
+
+Source: `git log --all` and the evidence diffs of each commit, inspected read-only.
+
+| Commit | Change | Stop | Class |
+|---|---|---|---|
+| `64429a01` | plan-small-verifiable-changes | archived proposal trailing whitespace | mechanical (whitespace) |
+| `54adbb5f` | report-governance-reset-on-kit-source-change | rehearsal `merge-conflict` only in `governance-actions.html` | mechanical (generated) |
+| `10aad9f4` | retain-qualified-frames-within-workflows | integration conflict only in `governance-actions.html` | mechanical (generated) |
+| `a94ea839` → `3d0cd918` | report-governance-reset-on-kit-source-change | post-archive EOF blank line from runtime 1.8.0 vs 1.14.1; resolved by DIRECT | mechanical (rehearsal bytes) |
+| `0659b6c7` | merge-approved-changes-without-pull-requests | generated HTML plus `change-completion` and `governed-work` spec conflicts | judgment |
+| `99b4858a` | automate-roadmap-workflow-transitions | `governed-work` spec region changed on both sides | judgment |
+| `e6297ae5` | offer-paseo-session-handoffs | skill requirement-wording conflict | judgment |
+| `d2ca9c2a` | clarify-governed-target-identity | T moved the canonical Submission owner | judgment |
+
+Limitations: this is commit-message and evidence-diff inspection, not a replay. Stops that were never committed are not visible. The generated-file class is verified only by `generate-agent-action-catalog.mjs --check`.
