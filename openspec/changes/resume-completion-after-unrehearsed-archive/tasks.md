@@ -47,7 +47,32 @@
 
 ## 4. Documentation and validation
 
-- [x] 4.1 Run `node --test tests/`, `openspec validate resume-completion-after-unrehearsed-archive --strict`, `openspec validate --specs --strict`, the focused link check for every changed Markdown file, and `git diff --check`. Record the results in `evidence.md`. Proof: Automated Evidence 3.
+- [x] 4.1 Run `node --test tests/*.test.mjs` (corrected from bare `tests/`, which fails on Node 22; Change Review RF4), `openspec validate resume-completion-after-unrehearsed-archive --strict`, `openspec validate --specs --strict`, the focused link check for every changed Markdown file, and `git diff --check`. Record the results in `evidence.md`. Proof: Automated Evidence 3.
 - [x] 4.2 Update the `openspec-archive-rehearsal` row in `docs/testing.md` to cover the divergence comparison and rehearsal from a ref.
 - [x] 4.3 Update `.openspec-kit/docs/openspec-integration.md` ("Let upstream Archive own the transaction") and `.openspec-kit/docs/agent-action-runtime.md` (line ~196) exactly as the proposal's Documentation Plan states.
 - [x] 4.4 Prepare Human Acceptance 1 material: the revised steps 5–7 and 11, and the resumption section.
+
+## 5. Mechanical resolution, judged stops and resumption corrections (design D2, D4, D6; Change Review RF1–RF4)
+
+- [ ] 5.1 In `.openspec-kit/bin/openspec-archive-rehearsal.mjs`, add the D6 classification to every `merge-conflict` result: `resolution: [{path, class}]` with class `whitespace`, `generated` or `judgment`, plus `mechanical: <bool>`. `whitespace` means Git's whitespace-ignoring merge resolves the path. `generated` means the path is under `.openspec-kit/docs/generated/`. Every other path is `judgment`. Classification writes nothing. Update the help text.
+- [ ] 5.2 In `tests/openspec-archive-rehearsal.test.mjs`, add classification fixtures: a whitespace-only conflict → `whitespace`; a generated-path conflict → `generated`; a same-region accepted-spec conflict → `judgment`, with `mechanical` false. Proof: Automated Evidence 2.
+- [ ] 5.3 In `.agents/skills/osgk-change-complete/SKILL.md`, apply D6 to:
+  - step 5's rehearsal `merge-conflict` route: a mechanical merge of **T**, verification and a repeated rehearsal, replacing "Do not add a merge to **A..C**" for that case only; otherwise a judged stop;
+  - step 5's post-archive final checks: `whitespace` normalization continues; any other failure commits a recovery checkpoint and is a judged stop;
+  - step 7: after the divergence checkpoint, from-ref restoration and continuation; an archive warning commits a recovery checkpoint and is a judged stop;
+  - step 10: a mechanical merge is a permitted **A..C** effect;
+  - step 11: classify an integration conflict; merge mechanically, or commit a recovery checkpoint and make a judged stop.
+- [ ] 5.4 In the same skill, add the D6 judged-stop report:
+  - paths and differences;
+  - its judgment of protected-meaning impact and seriousness;
+  - one recommendation with alternatives;
+  - application of an owner-approved non-serious recommendation inside Completion, recorded as an owner grant;
+  - routing of a serious protected-meaning change to Execute, Update and Review.
+- [ ] 5.5 In the resumption section, apply D4 as corrected:
+  - check 4 lists every post-archive stop kind and states that each commits a recovery checkpoint;
+  - skip already-applied link rewrites (the link resolves to the archive) and evidence sections (the heading is present);
+  - after an integration stop, preserve **C**, resume at step 11, and form the new **C** from its descendants;
+  - apply an approved judged-stop recommendation.
+- [ ] 5.6 Add the D6 sentence to `.openspec-kit/docs/openspec-integration.md` ("Let upstream Archive own the transaction") and the classification note to the `openspec-archive-rehearsal` row in `docs/testing.md`, as the Documentation Plan states.
+- [ ] 5.7 Add the Automated Evidence 4 walkthrough test (to `tests/openspec-archive-rehearsal.test.mjs` or a sibling file registered in the test inventory) covering divergence, post-archive whitespace, an integration stop above **C** with a generated-only conflict, and a judgment conflict. Also add `qualifySelectedTarget` admission for each recovery-checkpoint shape in `tests/agent-action-runtime.test.mjs`. Proof: Automated Evidence 4 and Automated Evidence 1.
+- [ ] 5.8 Rerun Automated Evidence 1–4 commands, the focused link check and `git diff --check`; regenerate generated documentation if sources changed. Record results in `evidence.md` and refresh the Human Acceptance 1 material. Proof: Automated Evidence 3.

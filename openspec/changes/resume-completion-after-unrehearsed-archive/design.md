@@ -19,7 +19,7 @@ Step 6 runs `node .openspec-kit/bin/openspec-native.mjs archive <change> --json 
 - `rehearse()` computes `syncedSpecs`: an object mapping each `openspec/specs/<path>` file to the SHA-256 of its bytes. It reads the bytes right after the disposable archive and strict validation, **before** `--normalize-spec-eof` corrections, because the real archive produces uncorrected bytes. The object is added to every `passed` result.
 - New CLI mode: `--compare-synced <rehearsal-json-path>` (with `--change`). It reads `syncedSpecs` from the saved JSON. It hashes the current working-tree `openspec/specs/` files and compares the two sets: same path set, same digests. Results: `passed`, `archive-divergence` (paths plus `{path, expected, actual}`, with `null` for a missing side) or `setup-failed` (unreadable JSON or missing `syncedSpecs`). It writes nothing.
 - Change Complete saves the step 5 JSON to a file outside the repository (for example under `$TMPDIR`). It runs the compare immediately after a structured-success real archive, before any spec-output correction, link rewrite or evidence write.
-- On `archive-divergence`, Change Complete records the result in the archived `evidence.md`. It then creates one **recovery checkpoint** commit on `change/<name>` (`complete: recovery checkpoint after archive divergence for <name>`) containing the actual archive result and that evidence, and stops. The commit descends from **A**. It is a recovery checkpoint under Operations' "Integrate accepted change checkpoints" and "Retain and report recovery state", so later **C** must contain it. The stop report names the repository, worktree, branch, recovery checkpoint and the resumption route. This removes any undefined dirty archived state between sessions (PR-2 F3).
+- On `archive-divergence`, Change Complete records the result in the archived `evidence.md`. It then creates one **recovery checkpoint** commit on `change/<name>` (`complete: recovery checkpoint after archive divergence for <name>`) containing the actual archive result and that evidence. The commit descends from **A**. Completion then applies D4's from-ref restoration in the same run and continues if it passes (D6 class `rehearsal-bytes`). It stops only if restoration is unavailable or fails. It is a recovery checkpoint under Operations' "Integrate accepted change checkpoints" and "Retain and report recovery state", so later **C** must contain it. The stop report names the repository, worktree, branch, recovery checkpoint and the resumption route. This removes any undefined dirty archived state between sessions (PR-2 F3).
 - New rehearsal-from-ref mode (PR-2 F2): `--source-ref <rev> --write-specs <dir>` (with `--change`). It materializes `openspec/` from `<rev>` into a temporary copy with `git archive <rev> openspec` and makes no read of the working tree and no repository write. It runs the same pinned archive and strict validation there. It writes the synchronized `openspec/specs/**` bytes into `<dir>`, which must be outside the repository and empty or absent. It returns `passed` with `syncedSpecs` digests, or the existing failure statuses. Resumption uses it with `<rev> = A` to obtain the expected bytes.
 - A separate exported `compareSynced(repo, rehearsal)` function keeps the logic testable.
 
@@ -44,22 +44,67 @@ A new section, **Resume after the real archive**, applies when Change Complete i
 1. Change Review's recorded acceptance outcome for **A** exists in the archived change, and the current branch tip is a committed recovery checkpoint that descends from **A** (D2). A dirty worktree with uncommitted archive results is not eligible: it stops and reports the exact state under Operations' "Retain and report recovery state", and the owner decides (PR-2 F3).
 2. The archive exists at exactly one `openspec/changes/archive/<date>-<name>/` path, and no active `openspec/changes/<name>/` exists.
 3. The recovery checkpoint is not an ancestor of the qualified **T** (not yet integrated).
-4. The recorded stop (archive divergence, a post-archive whitespace or validation failure, or an integration stop after the real archive) is identified from the archived `evidence.md`.
+4. The recorded stop (archive divergence, a post-archive whitespace or validation failure, a post-archive archive warning, or an integration stop after the real archive) is identified from the archived `evidence.md`. Every one of these stops commits a recovery checkpoint before stopping (D6), so each is reachable here (Change Review RF1).
 
 Permitted effects:
 
 - the prequalified exact spec-output correction from the rehearsal;
 - for an archive divergence: run the rehearsal-from-ref mode (D2) with `--source-ref A --write-specs <tmp>`, then replace each divergent `openspec/specs/**` file with the matching file from `<tmp>`, and verify the result with `--compare-synced` against that run's JSON (PR-2 F2);
-- the precomputed link rewrites and evidence appends;
+- the precomputed link rewrites and evidence appends, skipping any the archived evidence records as already applied. A link rewrite is skipped when the link already resolves to the archive path; an evidence section is skipped when its heading is already present (Change Review RF2);
+- after an integration stop, the existing **C** is preserved. Resumption skips steps 8–10 and resumes at step 11. Any later fix commits descend from **C**, and their tip becomes the new **C**. **A..C** then contains the earlier **C** (RF2);
+- applying an owner-approved judged-stop recommendation (D6);
 - steps 8–13: strategy handoff, final validation and whitespace checks, **C**, integration, publication and cleanup. Not permitted: a new archive, unarchive, edits to requirement meaning, acceptance or review records, or Execute/Review re-entry. A defect that needs any of those stops with the exact state and the owner decides.
+
+### D6. Mechanical resolution and judged stops
+
+Owner rule (Change Review Stage 2, 2026-10-17): Completion resolves a problem itself only when a script shows it is trivial. Anything needing semantic judgment stops, with a judgment and a recommendation. Authority to finish stays inside Completion unless a serious protected-meaning change is required.
+
+**Mechanical classes.** Completion applies a class, records it with its verification result, and continues:
+
+| Class | Applies when | Resolution | Verification |
+| --- | --- | --- | --- |
+| `whitespace` | before and after (or both merge sides) differ only in whitespace or blank lines | normalize trailing whitespace, blank EOF lines and the final newline | `git diff -w --ignore-blank-lines` against the unnormalized content is empty; `git diff --check` is clean |
+| `generated` | the path is under `.openspec-kit/docs/generated/` | regenerate with `node .openspec-kit/bin/generate-agent-action-catalog.mjs` from the merged sources | `--check` passes, and the path has no other edits |
+| `rehearsal-bytes` | an `openspec/specs/**` path diverges from the rehearsal | D4 from-ref restoration from **A** | `--compare-synced` passes |
+| mechanical merge with **T** | every conflicting path is `whitespace` or `generated`, and the changed-base assessment finds no change-owned accepted-truth effect | merge **T** into `change/<name>` (never rebase), resolving each path by its class | strict change and specs validation, `node --test tests/*.test.mjs`, `git diff --check` and a repeated rehearsal all pass |
+
+**Classification helper.** On `merge-conflict`, the rehearsal result adds `resolution: [{path, class}]` and `mechanical: <bool>`.
+- `whitespace` is assigned when Git's whitespace-ignoring merge resolves the path.
+- `generated` is assigned by the path rule above.
+- Every other path, and any accepted-spec, design, skill or code path that is not `whitespace`, is `judgment`.
+- `mechanical` is true only when no path is `judgment`.
+
+The helper only classifies; it writes nothing.
+
+**Lineage.** A mechanical merge commit, `complete: mechanically merge T for <name>`, is a permitted **A..C** effect. This replaces step 5's "Do not add a merge to **A..C**" for this case only. **A** is unchanged. Before the real archive, Completion reruns the rehearsal on the merged tip.
+
+**Judged stop.** Completion stops when any path is `judgment`, when strict validation fails after the archive, when the archive returns warnings, or when a mechanical verification fails. Before stopping it records in `evidence.md`:
+- the paths and the exact differences;
+- its judgment of whether protected meaning (requirements, accepted behavior, design, policies or workflow rules) is affected, and how seriously;
+- one recommended resolution, with its alternatives.
+
+When the change is already archived, Completion commits a recovery checkpoint first (`complete: recovery checkpoint after <stop> for <name>`).
+
+If the owner approves a recommendation that does not seriously change protected meaning, Completion applies exactly that resolution and continues. Entry is ordinary Completion if the change is still active, or D4 resumption if it is archived. The approval is recorded as the owner's exact grant, not as a review pass. A recommendation that requires a serious protected-meaning change routes to the existing Execute, Update and Review owners.
+
+**Post-archive stops.** Every stop after the real archive commits a recovery checkpoint first. This covers divergence that restoration cannot fix, strict-validation failure, archive warnings and integration conflicts. A post-archive whitespace-only `git diff --check` finding is applied as class `whitespace` and continues without a stop.
 
 ### D5. Spec deltas
 
-`change-completion`: MODIFIED "Ordered specification and change archive" (pinned entry); MODIFIED "Completion rehearses the archive before the real archive" (keeps the scenario names "Archived targets stay refused" and "Target moves after the rehearsal" and revises their outcomes to allow the narrow resumption); ADDED "Completion detects archive divergence from the rehearsal"; ADDED "Completion resumes an archived unintegrated change narrowly". `agent-action-runtime`: MODIFIED "Local archive restrictions preserve independent receiving admission".
+`change-completion`: MODIFIED "Ordered specification and change archive" (pinned entry); MODIFIED "Completion rehearses the archive before the real archive" (keeps the scenario names "Archived targets stay refused" and "Target moves after the rehearsal" and revises their outcomes to allow the narrow resumption); ADDED "Completion detects archive divergence from the rehearsal"; ADDED "Completion resumes an archived unintegrated change narrowly". Correction (Change Review RF1–RF4):
+- MODIFIED "Completion rechecks current facts immediately before integration" (a mechanically verified merge of **T** in **A..C**);
+- the rehearsal scenarios "Rehearsed specs conflict with T" and "Target moves after the rehearsal" now classify conflicts;
+- the divergence scenario now restores and continues;
+- the resumption requirement adds skipping of applied effects and reuse of **C**;
+- ADDED "Completion resolves mechanical problems and reports judged stops".
+
+`agent-action-runtime`: MODIFIED "Local archive restrictions preserve independent receiving admission".
 
 ## Risks / Trade-offs
 
 - **The predicate sees only local worktrees.** An archive integrated elsewhere but not fetched could look unintegrated. Mitigation: D4 check 3 re-verifies against the qualified **T** before any effect.
 - **Text overlap** with the `direct-integration-and-clean-branches` item 5 edits to the Change Complete skill. This is resolved by a text merge at integration; there is no dependency.
 - **Digest JSON lost between sessions.** Comparison runs in the same step as the archive; resumption regenerates the expected bytes by rehearsing **A** from its commit instead of relying on the saved file.
+- **Misclassification.** A conflict wrongly classed as mechanical would merge unreviewed meaning. Mitigation: the classes are narrow path and whitespace rules, every unrecognized path is `judgment`, and validation, tests and a repeated rehearsal must pass after the merge.
+- **Owner-approved resolution without re-review.** This is the owner's explicit choice. It is limited to resolutions that do not seriously change protected meaning, and Completion records it as an owner grant, not as a review pass.
 - **Recovery checkpoint content.** The divergent archive is committed before it is corrected. This is intentional: it preserves the evidence of what diverged, and the correction lands in a later commit inside **C**.

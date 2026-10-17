@@ -61,7 +61,7 @@ Before real archive, Completion SHALL rehearse the pinned transaction and strict
 
 #### Scenario: Rehearsed specs conflict with T
 - **WHEN** the rehearsed tree conflicts with **T**
-- **THEN** Change Complete reports the conflicting paths, leaves the real tree unchanged, and stops under the changed-base scenario of the integration-recheck requirement
+- **THEN** Change Complete classifies each conflicting path; when every path is mechanical it merges **T** into the change branch, resolves each path by its class, verifies the result and reruns the rehearsal, and otherwise it reports a judged stop with its judgment and recommendation, leaving the real tree unchanged
 
 #### Scenario: Rehearsed specs fail whitespace
 - **WHEN** `git diff --check` between `HEAD` and the rehearsed tree reports an error in an accepted specification
@@ -73,13 +73,55 @@ Before real archive, Completion SHALL rehearse the pinned transaction and strict
 
 #### Scenario: Target moves after the rehearsal
 - **WHEN** **T** changes after the rehearsal and the integration recheck finds a conflict
-- **THEN** Change Complete stops under the existing integration rules and records the residual race; only the narrow resumption route may later continue the archived change
+- **THEN** Change Complete records the residual race and classifies the conflict; a mechanical conflict is merged and verified within Completion, and otherwise Completion commits a recovery checkpoint and reports a judged stop, after which only the narrow resumption route may continue the archived change
 
 #### Scenario: Archived targets stay refused
 - **WHEN** any workflow entry selects an archived change after this rehearsal requirement applies
 - **THEN** Governance refuses the archived target unless the entry is Change Complete and every archived marker is on the change's own unintegrated branch, and that exception permits only the narrow resumption route
 
+### Requirement: Completion rechecks current facts immediately before integration
+Immediately before integration Change Complete SHALL recheck current facts
+against qualified target **T** and verify **A**, **C**, the authorized
+**A..C** completion effects, the proposed result, applicable repository merge
+and publication policies, changed-base semantic and evidence effects,
+cleanliness, recovery artifacts, active workspaces, and Git operation state.
+
+#### Scenario: Changed base can affect accepted truth
+- **WHEN** the latest default branch changes a genuine change-owned prerequisite, accepted requirement, source/API compatibility, approved effect, evidence premise or owner-visible accepted result
+- **THEN** Change Complete preserves A and the unfinished lineage, retains the branch and worktree, and requalifies only affected accepted meaning and proof through existing lifecycle owners before integration; an unrelated or later roadmap-only status, pointer, item-link or strategic revision is not by itself a completion stop, and a change whose only conflicts are mechanical is merged within Completion
+
+#### Scenario: Completion effects descend from acceptance
+- **WHEN** specification synchronization, archive, change-local link, validation, evidence, mechanically verified merge of **T**, or checkpoint work is authorized after acceptance
+- **THEN** Change Complete records those exact **A..C** effects, keeps **C** on the governed branch, and never treats **A** and **C** as interchangeable
+
 ## ADDED Requirements
+
+### Requirement: Completion resolves mechanical problems and reports judged stops
+Change Complete SHALL resolve a completion problem itself only when a script
+verifies it as mechanical. Every other problem SHALL be a judged stop with a
+judgment of protected-meaning impact and a recommended resolution. Every stop
+after the real archive SHALL first commit a recovery checkpoint.
+
+#### Scenario: Whitespace-only problem is fixed
+- **WHEN** a completion check fails only on trailing whitespace, blank lines at end of file or a missing final newline, and the content is otherwise identical
+- **THEN** Change Complete normalizes the whitespace, verifies that the whitespace-insensitive difference is empty and the whitespace check is clean, records it, and continues
+
+#### Scenario: Generated output conflicts
+- **WHEN** the only conflict with **T** is in a generated documentation path
+- **THEN** Change Complete merges **T**, regenerates the output with its generator, requires the generator check to pass, records the merge as an **A..C** effect, and continues
+
+#### Scenario: Conflict needs semantic judgment
+- **WHEN** a conflict or failure involves an accepted spec, design, skill or code path that is not whitespace-only, or any unclassified path
+- **THEN** Change Complete makes no merge or edit for it, commits a recovery checkpoint if already archived, and stops with the paths, the differences, its judgment of protected-meaning impact and seriousness, and a recommended resolution
+
+#### Scenario: Owner approves a judged-stop recommendation
+- **WHEN** the owner approves a recommendation that does not seriously change protected meaning
+- **THEN** Change Complete applies exactly that resolution under the owner's recorded grant, verifies it, and continues without re-entering Change Execute or Change Review
+
+#### Scenario: Resolution needs a serious protected-meaning change
+- **WHEN** the only acceptable resolution seriously changes requirements, accepted behavior, design, policies or workflow rules
+- **THEN** Change Complete stops and routes the correction to the existing Execute, Update and Review owners
+
 
 ### Requirement: Completion detects archive divergence from the rehearsal
 The rehearsal SHALL record SHA-256 digests of the synchronized specs before any
@@ -93,13 +135,14 @@ and report any mismatch as `archive-divergence`, not as a whitespace failure.
 
 #### Scenario: Real archive diverges from the rehearsal
 - **WHEN** a synchronized spec after the real archive differs from, is missing from, or is absent in the rehearsal digests
-- **THEN** Completion reports `archive-divergence` with each path and its expected and actual digests, records it in the archived evidence, commits a recovery checkpoint descending from **A**, stops, and names the narrow resumption route as the governed next step
+- **THEN** Completion reports `archive-divergence` with each path and its expected and actual digests, records it in the archived evidence, commits a recovery checkpoint descending from **A**, restores the expected bytes from a pinned rehearsal of **A** and continues when they verify, and otherwise stops and names the narrow resumption route as the governed next step
 
 ### Requirement: Completion resumes an archived unintegrated change narrowly
 For a Governance-qualified archived-unintegrated resumption, Change Complete
 SHALL verify recorded acceptance of **A**, a committed recovery checkpoint
-descending from **A**, one archive destination, and a tip not yet in **T**. It SHALL permit only meaning-preserving corrections and the
-existing link, evidence, integration, cleanup and strategy steps.
+descending from **A**, one archive destination, and a tip not yet in **T**. It SHALL permit only meaning-preserving corrections, owner-approved judged-stop
+resolutions, and the existing link, evidence, integration, cleanup and strategy
+steps, skipping effects already applied.
 
 #### Scenario: Resumption never repeats lifecycle transitions
 - **WHEN** a qualified resumption runs
@@ -108,6 +151,10 @@ existing link, evidence, integration, cleanup and strategy steps.
 #### Scenario: Divergent archive is corrected and integrated
 - **WHEN** an accepted archived change stopped on `archive-divergence` with a recovery checkpoint descending from **A**, and a pinned rehearsal of **A**'s commit regenerates the expected spec bytes
 - **THEN** Change Complete restores those bytes, verifies them against that rehearsal's digests, records the correction, reruns the final validation and whitespace checks, and integrates under the existing rules
+
+#### Scenario: Resumption skips effects already applied
+- **WHEN** the archived evidence records link rewrites, evidence sections or completion checkpoint **C** as already applied
+- **THEN** Change Complete skips those effects, preserves the existing **C** as an ancestor of any later **C**, and continues from the first unapplied step
 
 #### Scenario: Resumption needs more than a meaning-preserving correction
 - **WHEN** the remaining defect would require a new archive, a requirement meaning change, or new review or acceptance

@@ -158,3 +158,12 @@ Source: `git log --all` and the evidence diffs of each commit, inspected read-on
 | `d2ca9c2a` | clarify-governed-target-identity | T moved the canonical Submission owner | judgment |
 
 Limitations: this is commit-message and evidence-diff inspection, not a replay. Stops that were never committed are not visible. The generated-file class is verified only by `generate-agent-action-catalog.mjs --check`.
+
+## Change Update — RF1–RF4 and D6 correction (2026-10-17)
+
+- Packet: Change Review Stage 2 confirmed correction (`findings.md`, `2b94cff4`). Changed paths: `proposal.md`, `design.md` (D2, D4, new D6, D5, risks), `specs/change-completion/spec.md` (MODIFIED rehearsal scenarios, divergence scenario and resumption requirement; MODIFIED "Completion rechecks current facts immediately before integration"; ADDED "Completion resolves mechanical problems and reports judged stops"), and `tasks.md` (4.1 command text; new section 5, unchecked).
+- Preserved: D1, D3, the `agent-action-runtime` delta, delivered tasks 1–4 and their code, Automated Evidence 1–2 for unchanged code.
+- Invalidated: Human Acceptance 1 material (expanded) and the claim that delivery is complete (tasks 5.1–5.8 are open). `skip_specs` remains absent, so the change still changes accepted behavior.
+- Checks: preflight `ready` (1.14.1); `openspec validate … --strict` valid; `openspec validate --specs --strict` 24/24; `git diff --check` clean.
+- Archive applicability: `openspec-archive-rehearsal.mjs --change resume-completion-after-unrehearsed-archive --target-ref main --json` archived and validated the corrected deltas in a disposable copy. It then returned `merge-conflict` only on `.openspec-kit/docs/generated/governance-actions.html`. That is a generated-output conflict with local `main` for Execute to resolve by regeneration, not a delta defect.
+- Writing: the revised targets were written plainly in the producing context; protected meaning matches the confirmed packet.
