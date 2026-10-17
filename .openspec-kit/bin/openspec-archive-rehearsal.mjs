@@ -18,6 +18,53 @@ function checked(repo, args, env) {
   return run.stdout.trim();
 }
 
+// Normalize only the byte classes approved for Completion. Unsupported syntax
+// stays byte-significant; captured evidence is excluded before reaching here.
+function eligibleWhitespace(text, path, terminal = true) {
+  if (path.endsWith('.json')) {
+    JSON.parse(text);
+    return text.replace(/[ \t\r\n]+$/, '');
+  }
+  if (!path.endsWith('.md')) return terminal ? text.replace(/\r?\n$/, '') : text;
+  let fence = null;
+  const lines = text.split(/(?<=\n)/);
+  const normalized = lines.map(line => {
+    const body = line.replace(/\r?\n$/, '');
+    const ending = line.slice(body.length);
+    const marker = /^ {0,3}(`{3,}|~{3,})/.exec(body)?.[1];
+    if (marker) {
+      if (!fence) fence = marker;
+      else if (marker[0] === fence[0] && marker.length >= fence.length) fence = null;
+      return line;
+    }
+    if (fence || /^(?: {4}|\t)/.test(body) || / {2,}$/.test(body)) return line;
+    return body.replace(/[ \t]+$/, '') + ending;
+  }).join('');
+  if (!terminal || fence || /(?: {2,}|\\)(?:\r?\n)*$/.test(normalized)) return normalized;
+  return normalized.replace(/(?:\r?\n)+$/, '');
+}
+function classifyConflict(repo, tree, path, env) {
+  if (path.startsWith('.openspec-kit/docs/generated/')) return 'generated';
+  if (/(?:^|\/)(?:evidence(?:\.[^/]*)?|[^/]*output[^/]*)(?:\/|$)/i.test(path)) return 'judgment';
+  const blob = git(repo, ['show', `${tree}:${path}`], env);
+  if (blob.status !== 0 || blob.error || blob.stdout.includes('\ufffd')) return 'judgment';
+  const text = blob.stdout;
+  const conflict = /^<<<<<<<[^\n]*\n([\s\S]*?)^=======\r?\n([\s\S]*?)^>>>>>>>[^\n]*(?:\n|$)/gm;
+  let count = 0;
+  let match;
+  try {
+    while ((match = conflict.exec(text))) {
+      count++;
+      // Compare the full alternatives, preserving surrounding Markdown context
+      // and allowing terminal normalization only at the actual file boundary.
+      const left = text.slice(0, match.index) + match[1] + text.slice(conflict.lastIndex);
+      const right = text.slice(0, match.index) + match[2] + text.slice(conflict.lastIndex);
+      if (eligibleWhitespace(left, path) !== eligibleWhitespace(right, path)) return 'judgment';
+    }
+  } catch { return 'judgment'; }
+  return count ? 'whitespace' : 'judgment';
+}
+
 // The optional environment carries the rehearsal's quarantined Git objects.
 export function checkTree(repo, commit, targetRef, env = process.env, options = {}) {
   let quarantine;
@@ -33,7 +80,13 @@ export function checkTree(repo, commit, targetRef, env = process.env, options = 
     const source = checked(repo, ['rev-parse', '--verify', `${options.sourceRef || 'HEAD'}^{commit}`], env);
     const target = checked(repo, ['rev-parse', '--verify', `${targetRef}^{commit}`], env);
     const merge = git(repo, ['merge-tree', '--write-tree', '--name-only', commit, target], env);
-    if (merge.status === 1) return result('merge-conflict', merge.stdout.split('\n\n')[0].split('\n').slice(1).filter(Boolean), merge.stdout);
+    if (merge.status === 1) {
+      const rows = merge.stdout.split('\n\n')[0].split('\n');
+      const paths = rows.slice(1).filter(Boolean);
+      const resolution = paths.map(path => ({ path, class: classifyConflict(repo, rows[0], path, env) }));
+      return { ...result('merge-conflict', paths, merge.stdout), resolution,
+        mechanical: resolution.length > 0 && resolution.every(item => item.class !== 'judgment') };
+    }
     if (merge.error || merge.status !== 0) return result('setup-failed', [], merge.error?.message || merge.stderr || merge.stdout);
     const tree = merge.stdout.split('\n')[0];
     const proofs = [];
@@ -335,6 +388,8 @@ lines from disposable synchronized Markdown specs; real files remain unchanged.
 The real repository is unchanged; temporary files are removed. No result JSON file is written.
 Statuses: passed, archive-blocked, archive-warning, specs-invalid, whitespace-failed,
 merge-conflict, archive-divergence, setup-failed.
+Merge conflicts include resolution: [{path, class}] (whitespace, generated or judgment)
+and mechanical, true only when every conflict is mechanically classed. Classification writes nothing.
 Exit codes: 0 for passed; 1 for every failure. --json prints {status, paths, detail}.
 `;
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {

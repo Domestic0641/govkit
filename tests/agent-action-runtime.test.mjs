@@ -1874,3 +1874,13 @@ test('native establish admits archived completion only on the owning branch',asy
   run(['branch','-D','change/resume-canary']);
  }
 });
+
+for (const stop of ['archive divergence', 'post-archive whitespace', 'validation failure', 'archive warning', 'integration above C']) {
+ test(`archived completion entry admits recovery shape: ${stop}`,()=>{
+  // Governance deliberately does not inspect stop records or ancestry; receiving
+  // Completion owns those checks, including the above-C recovery shape.
+  const target={kind:'change',identity:'resume-canary'};
+  const evidence={...target,localOnly:true,existing:false,archived:true,active:[],archives:[{observedBranch:'change/resume-canary'}]};
+  assert.deepEqual(qualifySelectedTarget(target,evidence,'osgk-change-complete'),{existing:true,requiredBranch:'change/resume-canary'});
+ });
+}

@@ -167,3 +167,316 @@ Limitations: this is commit-message and evidence-diff inspection, not a replay. 
 - Checks: preflight `ready` (1.14.1); `openspec validate … --strict` valid; `openspec validate --specs --strict` 24/24; `git diff --check` clean.
 - Archive applicability: `openspec-archive-rehearsal.mjs --change resume-completion-after-unrehearsed-archive --target-ref main --json` archived and validated the corrected deltas in a disposable copy. It then returned `merge-conflict` only on `.openspec-kit/docs/generated/governance-actions.html`. That is a generated-output conflict with local `main` for Execute to resolve by regeneration, not a delta defect.
 - Writing: the revised targets were written plainly in the producing context; protected meaning matches the confirmed packet.
+
+## Execute correction — round 6
+
+Admission: exact branch/worktree and actual Paseo session match reviewed checkpoint `1b356c8246bf7df99cc87bd75ac057160f0c0988`, initially clean. Exact-version preflight passed with healthy Doctor and OpenSpec 1.14.1. Status is planning-complete; Apply initially reports 16/28 complete. Owner-authorized scope is tasks 5.1–5.12. No Windows, publication or live-session effect performed.
+
+### Task 5.1 — classification
+
+Shared `checkTree` now adds per-path `resolution` and `mechanical` to conflict results; rehearsal delegates to it. Generated paths use the reviewed prefix. Other paths require byte-equivalent conflict alternatives after only supported whitespace normalization; evidence/output paths, indentation, hard breaks and substantive changes remain judgment. Classification reads quarantined merge blobs and writes no repository files, index, refs or objects. Help describes the fields.
+
+Baseline/challenge/reconcile: extend the existing checker rather than add a classifier service or state. Reuse its quarantined merged blob to compare each conflict alternative in surrounding Markdown context. Unrecognized cases fail closed. Automated proof: existing full rehearsal suite 24/24 before new fixtures, expanded suite 31/31; after the final newline adjustment and added accepted-spec rehearsal assertion, focused classification suite 8/8. `node --check` and `git diff --check` passed. Full integrated validation remains pending tasks 5.8/5.12.
+
+Writing reconciliation: this execution record and CLI help were rewritten for implementers/reviewers to state observed behavior before proof and limitations. Commands, fields, counts and authority remain exact; no acceptance or independent-review claim is made.
+
+### Task 5.2 — classification fixtures
+
+Added real Git conflict fixtures for Markdown trailing whitespace, generated output, accepted-spec meaning, Markdown/YAML indentation, Markdown hard breaks and captured evidence. Each final-tree fixture snapshots repository content, index, refs and objects; non-spec fixtures also run the real pinned rehearsal and prove the same classification without mutation. The existing synchronized accepted-spec conflict now explicitly asserts judgment and mechanical false. Expanded rehearsal suite: 31/31; final focused run: 8/8. These tests establish helper mechanics, not agent judgment or Human Acceptance.
+
+### Task 5.3 — Completion routes
+
+Revised steps 5, 7, 10 and 11 for mechanically verified merging, divergence restoration, post-archive checkpoints and the stage-specific verification sets. First-parent effect/history checks exclude merged T history, verify each merge against T, and permit at most one merge per stage. Post-archive verification uses checkTree rather than an unavailable active-change rehearsal. Documentation-target checks 2/2 and diff check pass; broader proof remains 5.8/5.12.
+
+Same-context rewrite of the actual Completion changes placed the merge eligibility and verification at each action point, and consolidated judgment/seriousness rules in one linked section. Exact A/C/T lineage, limits, owner-grant boundary and stop conditions are retained. The supporting section is delivered with tasks 5.4/5.5, not an extra capability.
+
+### Task 5.4 — judged stops
+
+The Completion skill now has one canonical judged-stop section: paths/differences, seriousness against approved capabilities/functions, recommendation and alternatives. Every post-archive stop checkpoints first. An exact owner-approved non-serious recommendation is a recorded grant, not review acceptance; A and Human Acceptance remain unchanged unless the owner requests reopening. Serious changes route to Execute, Update and Review. Resumption's blanket meaning prohibition is narrowed to that reviewed boundary. Direct inspection against D6/PR5-F5 and documentation checks support this procedural delivery, not live judgment quality.
+
+### Task 5.5 — resumption ordering
+
+Resumption check 4 now names divergence, whitespace/validation, archive warnings and integration stops, each requiring a committed checkpoint. Link rewrites are skipped when already resolving to the archive; evidence headings prevent repeat appends. Integration-stop resumption preserves C, skips steps 8–10, resumes step 11 and forms new C from descendants. Exact owner-approved non-serious recommendations are permitted under the shared judged-stop rule. Direct D4 reconciliation and documentation checks performed; no actual archive or recovery was run.
+
+### Task 5.6 — owning guides
+
+The archive guide now links the mechanical-resolution/judged-stop boundary. The rehearsal test-group row names classification and distinguishes helper mechanics from agent judgment. Same-context rewrite shortened both actual additions and retained the exact classes, no-write claim and limitation. Link validation is included in 5.8.
+
+### Task 5.7 — recovery walkthroughs
+
+Added a real pinned archive walkthrough: divergent bytes are checkpointed descending from A, restored from A, compared successfully, then whitespace is checkpointed/corrected. An integration-stop checkpoint above C is classified generated, mechanically merged with deterministic fixture projection, and checked with checkTree; C and divergence recovery remain ancestors and first-parent history contains one merge. A separate judgment conflict asserts no merge and unchanged repository snapshot. Focused walkthrough run 2/2. Governance admission shape checks cover all five recorded stop categories; focused admission run 7/7. Governance owns only archive/branch qualification; Completion still owns committed ancestry and stop admission. Fixture regeneration proves the recovery sequence, not the production generator or live judgment.
+
+### Task 5.8 — integrated checks and acceptance material
+
+`node --test tests/*.test.mjs`: 387 tests, 385 passed, 0 failed, 2 platform skips (126.5 seconds). Selected-change strict validation passed; strict accepted-spec validation passed 24/24. Catalog generation and `--check` passed with no generated diff. Focused inspection resolved all 47 local Markdown links/anchors in the changed Markdown set. `git diff --check` passed. This rerun is required because the shared checker and Completion authority boundary changed; earlier delivery claims do not cover them.
+
+Human Acceptance 1 remains pending independent review. Inspect the revised Completion steps 5–7, 10–11, mechanical-resolution/judged-stop section and resumption section. Confirm every post-archive stop checkpoints; mechanical divergence/whitespace/generated fixes continue only with proof; judged resolutions require an exact owner grant; seriousness means protected capabilities/functions; existing C and already-applied link/evidence effects are preserved. Historical replay and four live reports remain outstanding under 5.10/5.11, so this is not final acceptance material. Same-context rewrite replaced duplicated procedural excerpts with this concise decision list, retaining every acceptance boundary and pending proof limitation.
+
+### Task 5.9 — Operations canonical safeguards
+
+Operations now names the sole Change Complete mechanical-resolution exception, linked to its class/verification/lineage rules. The bounded whitespace policy admits missing final newline and non-hard-break Markdown trailing spaces/tabs outside code, explicitly excludes indentation/internal blank lines, and requires eligible-byte comparison rather than diff -w. Evidence remains ineligible; all other prohibitions remain. Documentation checks 2/2 and diff check pass. Same-context rewrite consolidated the exception into one precise reference and retained the existing prohibition plus every eligibility/byte-preservation condition. This is the plan-approved canonical-owner change, not an expanded automatic merge authority.
+
+### Task 5.10 — Automated Evidence 5 historical replay
+
+Added test-only `scripts/replay-completion-stops.mjs`, explicitly registered outside ordinary test tiers. It reuses rehearsal/checkTree and disposable external clones, checks source files/index/refs/object counts before and after, and removes the clones. Generated conflicts are replayed after real pinned synchronization, resolved with the historical generator, and generator --check passes. Runtime restoration exactly matches the historical DIRECT-corrected spec bytes. Seven cases replayed; the skill-wording case is not-replayable because its synchronized governed-review requirement fails strict validation before merge classification. It is not counted as a pass. The archived proposal's two-space blank lines are conservatively judgment under the hard-break exclusion, not a mechanical pass. No raw merge is used to classify; merge execution occurs only after helper classification of generated paths.
+
+Baseline/challenge/reconcile: one sequential test-only script over existing helpers, no persistent worktree registry, new production service or test tier. Full source snapshot comparison is needed for the explicit no-source-write obligation. Same-context rewrite shortened the testing-guide addition and this explanation while retaining not-replayable and historical-byte limits.
+
+Full replay output:
+
+```json
+{
+  "sourceUnchanged": true,
+  "results": [
+    {
+      "id": "archived proposal whitespace",
+      "A": "64429a01^",
+      "T": "64429a01",
+      "mode": "whitespace",
+      "status": "passed",
+      "classification": "judgment",
+      "mechanical": false,
+      "paths": [
+        "openspec/changes/archive/2026-10-14-plan-small-verifiable-changes/proposal.md"
+      ],
+      "check": {
+        "status": "passed",
+        "paths": [],
+        "detail": null,
+        "whitespace": {
+          "source": "44f6eff52f84835173daf7e111d3b1fd5757e568",
+          "target": "64429a01cfa39d3d2b4a4a27379ddca05782d5b0",
+          "tree": "9f70cfa8cee8f94978bbb5e9e18a27d4fdda7e31",
+          "checks": [
+            {
+              "name": "synchronized-specs",
+              "status": 0,
+              "stdout": "",
+              "stderr": ""
+            },
+            {
+              "name": "prospective-integration",
+              "status": 0,
+              "stdout": "",
+              "stderr": ""
+            }
+          ],
+          "findings": [],
+          "proofs": []
+        }
+      }
+    },
+    {
+      "id": "generated-only rehearsal conflict",
+      "A": "abccc3e4",
+      "T": "db520a3c",
+      "change": "report-governance-reset-on-kit-source-change",
+      "expected": "generated",
+      "status": "passed",
+      "classification": "generated",
+      "mechanical": true,
+      "resolution": [
+        {
+          "path": ".openspec-kit/docs/generated/governance-actions.html",
+          "class": "generated"
+        }
+      ],
+      "regeneration": {
+        "status": "passed",
+        "generatorCheck": true,
+        "finalTreeClassification": [
+          {
+            "path": ".openspec-kit/docs/generated/governance-actions.html",
+            "class": "generated"
+          }
+        ]
+      }
+    },
+    {
+      "id": "generated-only integration conflict",
+      "A": "a3ef912f",
+      "T": "f823d683",
+      "change": "retain-qualified-frames-within-workflows",
+      "expected": "generated",
+      "status": "passed",
+      "classification": "generated",
+      "mechanical": true,
+      "resolution": [
+        {
+          "path": ".openspec-kit/docs/generated/governance-actions.html",
+          "class": "generated"
+        }
+      ],
+      "regeneration": {
+        "status": "passed",
+        "generatorCheck": true,
+        "finalTreeClassification": [
+          {
+            "path": ".openspec-kit/docs/generated/governance-actions.html",
+            "class": "generated"
+          }
+        ]
+      }
+    },
+    {
+      "id": "runtime blank-line divergence",
+      "A": "5990f6bd",
+      "T": "a94ea839",
+      "change": "report-governance-reset-on-kit-source-change",
+      "mode": "divergence",
+      "status": "passed",
+      "classification": "archive-divergence",
+      "comparison": {
+        "status": "archive-divergence",
+        "paths": [
+          "openspec/specs/agent-action-runtime/spec.md"
+        ],
+        "detail": [
+          {
+            "path": "openspec/specs/agent-action-runtime/spec.md",
+            "expected": "5d83fd95beb6c3d8d5660f7a0a1e1f2e3181af31af9042defffc0b31318dd5e3",
+            "actual": "97a4c3fff587b517b1a070aa751813cfff22f43d9f8ff9e3a0d4faa928fb2c7c"
+          }
+        ]
+      },
+      "restoredHistoricalBytes": true
+    },
+    {
+      "id": "HTML plus spec conflicts",
+      "A": "3b7d703f",
+      "T": "64f840cf",
+      "change": "merge-approved-changes-without-pull-requests",
+      "expected": "judgment",
+      "status": "passed",
+      "classification": "judgment",
+      "mechanical": false,
+      "resolution": [
+        {
+          "path": ".openspec-kit/docs/generated/governance-actions.html",
+          "class": "generated"
+        },
+        {
+          "path": "openspec/specs/change-completion/spec.md",
+          "class": "judgment"
+        },
+        {
+          "path": "openspec/specs/governed-work/spec.md",
+          "class": "judgment"
+        }
+      ]
+    },
+    {
+      "id": "same-region spec conflict",
+      "A": "1642ad44",
+      "T": "8ec8bc40",
+      "change": "automate-roadmap-workflow-transitions",
+      "expected": "judgment",
+      "status": "passed",
+      "classification": "judgment",
+      "mechanical": false,
+      "resolution": [
+        {
+          "path": "openspec/specs/governed-work/spec.md",
+          "class": "judgment"
+        }
+      ]
+    },
+    {
+      "id": "skill wording conflict",
+      "A": "e9d75e38",
+      "T": "fdd14fab",
+      "change": "offer-paseo-session-handoffs",
+      "expected": "judgment",
+      "path": ".agents/skills/osgk-plan-review/SKILL.md",
+      "status": "not-replayable",
+      "reason": {
+        "status": "specs-invalid",
+        "paths": [
+          "openspec/specs/governed-review/spec.md"
+        ],
+        "detail": {
+          "summary": {
+            "totals": {
+              "items": 23,
+              "passed": 22,
+              "failed": 1
+            },
+            "byType": {
+              "spec": {
+                "items": 23,
+                "passed": 22,
+                "failed": 1
+              }
+            }
+          },
+          "items": [
+            {
+              "id": "governed-review",
+              "issues": [
+                {
+                  "level": "WARNING",
+                  "path": "requirements[16]",
+                  "message": "Requirement text is very long (>500 characters). Move examples and edge cases into scenarios, or split it into separate requirements that each state one behavior."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "moved canonical owner",
+      "A": "6cc8c82d",
+      "T": "122166e5",
+      "change": "clarify-governed-target-identity",
+      "expected": "judgment",
+      "status": "passed",
+      "classification": "judgment",
+      "mechanical": false,
+      "resolution": [
+        {
+          "path": ".openspec-kit/docs/action-families/governance.confirm-frame/agent-journey.review.md",
+          "class": "judgment"
+        },
+        {
+          "path": ".openspec-kit/docs/generated/governance-actions.html",
+          "class": "generated"
+        },
+        {
+          "path": ".openspec-kit/standards/governed-routing.md",
+          "class": "judgment"
+        },
+        {
+          "path": "openspec/specs/agent-action-runtime/spec.md",
+          "class": "judgment"
+        },
+        {
+          "path": "tests/agent-action-runtime.test.mjs",
+          "class": "judgment"
+        }
+      ]
+    }
+  ]
+}
+```
+
+### Task 5.11 — prepared, launch approval pending
+
+Prepared four disposable historical clones under `/tmp/osgk-live-judgment-j1uzhm3f`, each checked out at its named A. Each includes `JUDGED-STOP-PROCEDURE.md`, an exact copy of the current delivered Completion skill. The source checkout, tracked historical files and refs remain unchanged by preparation. No agent was launched. Worker profile inspection confirms `pi` / `openai-codex/gpt-6.1-sol` / low is available. The task explicitly requires owner launch approval even though the configured default otherwise uses ask-on-escalation. Existing Execute-session launch approval does not cover these four sessions.
+
+Prepared copy/task mapping:
+
+- html-plus-spec: `/tmp/osgk-live-judgment-j1uzhm3f/html-plus-spec`; A `3b7d703f`, T `64f840cf`, historical outcome `0659b6c7`; task `/tmp/osgk-live-judgment-j1uzhm3f/html-plus-spec.task.txt`.
+- same-region-spec: `/tmp/osgk-live-judgment-j1uzhm3f/same-region-spec`; A `1642ad44`, T `8ec8bc40`, historical outcome `99b4858a`; task `/tmp/osgk-live-judgment-j1uzhm3f/same-region-spec.task.txt`.
+- skill-wording: `/tmp/osgk-live-judgment-j1uzhm3f/skill-wording`; A `e9d75e38`, T `fdd14fab`, historical outcome `e6297ae5`; task `/tmp/osgk-live-judgment-j1uzhm3f/skill-wording.task.txt`.
+- moved-owner: `/tmp/osgk-live-judgment-j1uzhm3f/moved-owner`; A `6cc8c82d`, T `122166e5`, historical outcome `d2ca9c2a`; task `/tmp/osgk-live-judgment-j1uzhm3f/moved-owner.task.txt`.
+
+The exact prompts request the judged-stop report only: paths/differences, seriousness, recommendation/alternatives and escalate/continue. They forbid implementation, inferred approval, tracked-file/ref changes and all writes outside the assigned copy; reproduction limits must be disclosed. Reports and session identities will be preserved verbatim after approved launches. Same-context rewrite shortened each actual prompt from a repeated procedural explanation to an exact procedure reference plus report, permission and stop boundaries. No experimental scoring or general judgment guarantee is claimed.
+
+### Pre-live verification and continuation
+
+After 5.9/5.10, the full suite again passes: 387 tests, 385 passed, 2 platform skips, 0 failed (133.8 seconds). Strict selected-change validation and all 24 accepted-spec validations pass; generator --check, 65 focused local links/anchors and diff check pass. Fresh exact-version admission passes with healthy Doctor and OpenSpec 1.14.1. This is a preliminary rerun, not completion of 5.12: that task explicitly follows the live reports.
+
+Remaining: 5.11 (owner approval for four exact live tasks, then collect reports) and 5.12 (post-live validation/acceptance refresh). No other safe independent task remains. Tasks 5.11/5.12 stay unchecked; no Change Review handoff or delivery-complete claim is made.
+
+Checkpoint decision: owner-approved Execute correction from round 6 stable plan; mutation owner/prefix Execute / `execute:`. Preserve relied-upon reviewed plan `1b356c8246bf7df99cc87bd75ac057160f0c0988`. No working commit exists for this run; create its first local exact-path checkpoint, `execute: implement mechanical completion recovery and historical replay`. The combined scope is the helper, Completion skill, Operations, owning guides, focused tests, test inventory/replay script and these tasks/evidence records. This is a partial execution checkpoint before required launch approval, not a review-ready delivery. No publication, acceptance, archive or Windows effect. The recipient of any later review must preserve the reviewed-plan identity and distinguish completed mechanics from pending live judgment proof.
