@@ -16,7 +16,10 @@ export async function beginConfirmationAttempt(root) {
   const native = await nativeContext(root);
   if (!isAbsolute(directory) || !native.verified || native.origin === 'pre-model'
     || !lstatSync(directory).isDirectory() || lstatSync(directory).isSymbolicLink()) {
-    throw Error('osgk-confirmation-transport-unqualified');
+    throw Object.assign(new Error('osgk-confirmation-transport-unqualified'), {
+      code: 'osgk-confirmation-transport-unqualified',
+      ...(native.checkoutMismatch ? {fix: native.reason} : {})
+    });
   }
   const {loadAction,actionSourceIdentity} = await import('./action.mjs');
   const sourceIdentity = await actionSourceIdentity(root,await loadAction(root));

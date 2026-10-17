@@ -31,8 +31,13 @@ export async function nativeContext(root, env = process.env) {
       || context.leafId !== null && !text(context.leafId) || !Array.isArray(context.ancestors)
       || context.ancestors.some(id => !text(id)) || new Set(context.ancestors).size !== context.ancestors.length
       || context.leafId !== null && context.ancestors.at(-1) !== context.leafId
-      || typeof context.forceFreshContext !== 'boolean' || context.paseoAgent !== null && !text(context.paseoAgent)
-      || await realpath(context.cwd) !== await realpath(root)) return unavailable('Unverified native identity or worktree; establish fresh.');
+      || typeof context.forceFreshContext !== 'boolean' || context.paseoAgent !== null && !text(context.paseoAgent)) return unavailable('Unverified native identity or worktree; establish fresh.');
+    const sessionCwd = await realpath(context.cwd);
+    const commandRoot = await realpath(root);
+    if (sessionCwd !== commandRoot) return {
+      ...unavailable(`Checkout mismatch: this session is bound to ${sessionCwd}, but this command ran in ${commandRoot}. Re-run governance commands from ${sessionCwd}; keep worktree work in the worktree by command working directory.`),
+      checkoutMismatch: { sessionCwd, root: commandRoot }
+    };
     return { ...context, verified: true, reason: context.sessionFile ? null : 'Ephemeral native session; reuse is disabled.', forceFreshContext: context.forceFreshContext || !context.sessionFile };
   } catch { return unavailable('Malformed or unavailable native context; establish fresh.'); }
 }

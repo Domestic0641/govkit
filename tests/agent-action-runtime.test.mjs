@@ -314,6 +314,36 @@ test('compact limits and optional telemetry exclude private payload without netw
  const envelope={schema:'osgk-pi-action-context/v1',piVersion:'0.84.4',sessionId:h.manager.getSessionId(),sessionFile:h.manager.getSessionFile(),headerId:h.manager.getHeader().id,toolCallId:'fixture-valid-call',cwd:fixture,leafId:null,ancestors:[],eventReason:'fixture',forceFreshContext:false,history:null,paseoAgent:null};
  assert.equal((await nativeContext(fixture,{OSGK_PI_ACTION_CONTEXT:JSON.stringify(envelope)})).verified,true);
  assert.equal((await nativeContext(fixture,{OSGK_PI_ACTION_CONTEXT:JSON.stringify({...envelope,cwd:'/another'})})).verified,false);
+ const mismatchEnvelope=JSON.stringify({...envelope,cwd:isolatedAgentDir});
+ const mismatch=await nativeContext(fixture,{OSGK_PI_ACTION_CONTEXT:mismatchEnvelope});
+ assert.equal(mismatch.verified,false);
+ assert.deepEqual(mismatch.checkoutMismatch,{sessionCwd:await realpath(isolatedAgentDir),root:fixture});
+ assert.equal(mismatch.reason,`Checkout mismatch: this session is bound to ${await realpath(isolatedAgentDir)}, but this command ran in ${fixture}. Re-run governance commands from ${await realpath(isolatedAgentDir)}; keep worktree work in the worktree by command working directory.`);
+ const malformed=await nativeContext(fixture,{OSGK_PI_ACTION_CONTEXT:JSON.stringify({...envelope,cwd:isolatedAgentDir,headerId:'wrong'})});
+ assert.equal(malformed.reason,'Unverified native identity or worktree; establish fresh.');
+ assert.equal(malformed.checkoutMismatch,undefined);
+ const {runConfirmFrame}=await import('../.openspec-kit/config/agent-actions/governance/command.mjs');
+ const rendered=await runConfirmFrame(['retrieve'],fixture,()=>assert.fail('retrieve reads no state'),{native:mismatch});
+ assert.ok(rendered.renderedAgent.includes('History recorded: false. '+mismatch.reason));
+ const transport=await mkdtemp(join(tmpdir(),'cgf-mismatch-'));
+ const previousContext=process.env.OSGK_PI_ACTION_CONTEXT,previousTransport=process.env.OSGK_PI_CONFIRMATION_TRANSPORT;
+ try {
+  process.env.OSGK_PI_ACTION_CONTEXT=mismatchEnvelope;
+  process.env.OSGK_PI_CONFIRMATION_TRANSPORT=transport;
+  const {beginConfirmationAttempt}=await import('../.openspec-kit/lib/agent-action-runtime/interfaces.mjs');
+  await assert.rejects(beginConfirmationAttempt(fixture),error=>{
+   assert.equal(error.message,'osgk-confirmation-transport-unqualified');
+   assert.equal(error.code,'osgk-confirmation-transport-unqualified');
+   assert.equal(error.fix,mismatch.reason);
+   return true;
+  });
+  assert.deepEqual(fs.readdirSync(transport),[]);
+ } finally {
+  if(previousContext===undefined)delete process.env.OSGK_PI_ACTION_CONTEXT;else process.env.OSGK_PI_ACTION_CONTEXT=previousContext;
+  if(previousTransport===undefined)delete process.env.OSGK_PI_CONFIRMATION_TRANSPORT;else process.env.OSGK_PI_CONFIRMATION_TRANSPORT=previousTransport;
+  await rm(transport,{recursive:true,force:true});
+ }
+
  if(process.platform==='win32'){t.skip('60 KB CLI argument exceeds Windows process command-line limit; object bounds above remain checked, oversized native-shell cases require a supporting host');return;}
  const large=await h.call('establish',{workingMode:'governed',frame:{...semantic('governed').frame,authority:{...semantic('governed').frame.authority,provenance:['x'.repeat(60000)]}}});
  assert.ifError(large.error);
@@ -478,7 +508,7 @@ test('owner visible-fact edit preserves continuation route without command edits
  const original=await readFile(path,'utf8'),commandPath=join(fixture,'.openspec-kit/config/agent-actions/governance/command.mjs'),commandSource=await readFile(commandPath,'utf8');
  const before=harness();await before.call('establish',semantic('governed'));const baseline=await before.call();
  try {
-  await writeFile(path,original.replaceAll('\r\n','\n').replace('facts:\n  - "git.branch"\n  - "git.branch-target"','facts: []'));
+  await writeFile(path,original.replaceAll('\r\n','\n').replace('facts:\n  - "git.branch"\n  - "git.branch-target"\n  - "worktree.identity"','facts: []'));
   const edited=harness();assert.ifError((await edited.call('establish',semantic('governed'),{sourceDrift:true})).error);
   const changed=await edited.call('',undefined,{sourceDrift:true});assert.ifError(changed.error);
   assert.equal(changed.record.route.id,baseline.record.route.id);assert.equal(changed.record.action,baseline.record.action);
@@ -1034,7 +1064,7 @@ test('single frame selectors share canonical rules and native qualification stay
  const kernel=nestInstructionHeadings(instructionSection(rules,'frame-decision-rules',true));
  for(const id of ['governance.establish-frame','governance.continue-frame']) {
   const action=loaded.action.actions[id],body=await renderAction(fixture,action);
-  assert.deepEqual(action.facts,['git.branch','git.branch-target']);assert.equal(body.split(kernel).length-1,0);assert.ok(body.includes('AGENTS.md#frame-decision-rules'));
+  assert.deepEqual(action.facts,['git.branch','git.branch-target','worktree.identity']);assert.equal(body.split(kernel).length-1,0);assert.ok(body.includes('AGENTS.md#frame-decision-rules'));assert.ok(body.includes('Canonical worktree (`worktree.identity`) path'),id+' submission step names the canonical worktree');
   assert.deepEqual(action.rules.filter(r=>r.delivery==='reference').map(r=>r.anchor),id==='governance.establish-frame'?['frame-decision-rules']:['frame-decision-rules','working-mode-guidance']);
   if(id.startsWith('governance.continue-')) {
    assert.equal(action.procedure,'.openspec-kit/config/agent-actions/governance/procedures/continue-or-modify-frame.md');
@@ -1815,6 +1845,13 @@ test('Establish and Continue deliver branch target evidence through fact present
  const h=harness();await h.call('establish',semantic('operate'));
  const continued=await h.call();assert.ifError(continued.error);
  assert.match(continued.result.content[0].text,/Current branch target: change confirm-governed-frame \(use --target confirm-governed-frame\)/);
+ // CR-2 Decision 5: both selectors serve the session checkout fact and name it in the submission step.
+ const checkout=await realpath(fixture);
+ for(const [id,served] of [['governance.establish-frame',fresh.renderedAgent],['governance.continue-frame',continued.result.content[0].text]]) {
+  assert.ok(served.includes('Canonical worktree (`worktree.identity`)'),id+' serves the canonical worktree fact');
+  assert.ok(served.includes(checkout),id+' serves the fixture checkout path');
+  assert.ok(served.includes('Canonical worktree (`worktree.identity`) path'),id+' names the canonical worktree in its submission step');
+ }
 });
 
 test('provenance content guidance appears once in template, effective root and Continue render',async()=>{
