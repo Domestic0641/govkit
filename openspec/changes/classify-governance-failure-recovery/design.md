@@ -137,10 +137,10 @@ by `code` or `code:cause`. Each value is `{recovery, fix}`. Lookup tries
 | `osgk-native-input-rejection-context-mismatch` | re-establish | Re-establish once. |
 | `osgk-native-bash-overlap-unsupported` | retry-safe | Rerun the command alone; don't run Bash calls in parallel. |
 | `osgk-bash-settings-unreadable` | owner-action | Ask the owner to repair the named Pi settings file. |
-| `osgk-confirmation-attempt-unresolved` | stop | Keep the existing `confirmationFailureDetails` fix. |
+| `osgk-confirmation-attempt-unresolved` | re-establish | The confirmation's recording is uncertain. Re-establish once from current owner authority; don't replay other uncertain effects. Keep the existing `confirmationFailureDetails` diagnostics. |
 | `osgk-confirmation-attempt-unresolved:loaded-definition-mismatch` | new-session | Keep the existing reload fix. |
-| `osgk-native-interruption` | stop | Keep the existing before-attempt fix (inspect the interruption; the owner may have cancelled it). |
-| `osgk-automatic-preparation-unavailable` | from its `confirmationFailureDetails` cause (as above), otherwise stop | Keep the existing fix. |
+| `osgk-native-interruption` | owner-action | The command was interrupted, possibly by the owner. Report it and ask the owner whether to continue; don't retry on your own. |
+| `osgk-automatic-preparation-unavailable` | from its `confirmationFailureDetails` cause (as above), otherwise re-establish | Re-establish once; keep the existing diagnostics. |
 
 Every `re-establish` row must be proven by a fixture showing that one
 `./osgk governance.confirm-frame` re-establishment restores qualified

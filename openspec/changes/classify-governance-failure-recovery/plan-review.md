@@ -126,3 +126,22 @@ The retained D0 is three branches plus a warning line.
 - **Automated Evidence 1–4:** planned and executable as written. Not yet run.
 - **Human Acceptance 1:** pending. The owner reviews the recovery table, one
   rendered failure and the divergence warning.
+
+## Round 4: bounded class correction after stable round 3
+
+The owner approved two class changes ("I do approve the other changes"):
+
+- `osgk-confirmation-attempt-unresolved` and the preparation fallback become
+  `re-establish`;
+- `osgk-native-interruption` becomes `owner-action`.
+
+The automatic runtime-reload proposal for `loaded-definition-mismatch` was not
+clearly approved and is not included.
+
+Context-integrated Verification:
+
+- the D2 rows, Automated Evidence 2 and the proposal record agree;
+- the spec scenarios don't name these codes, so they need no change;
+- the D2 restoration rule covers the new `re-establish` rows.
+
+Strict validation passes. Result: stable.

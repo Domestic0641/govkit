@@ -100,6 +100,16 @@ latest instructions … Continue unless there's a real problem." The plan now
 warns and continues on divergence. The only failure left is the real
 problem: OSGK rules not loaded at all.
 
+**Post-stable owner decision.** Asked which classes would be annoying, the
+owner approved two changes:
+
+- unresolved confirmation and preparation failures become `re-establish`
+  (once, then `stop`);
+- native interruption becomes `owner-action`.
+
+The `loaded-definition-mismatch` reload proposal was not approved and stays
+`new-session`.
+
 **Roadmap relationship: standalone.** None of the three active roadmaps covers
 failure diagnostics. `cli-agent-actions` item 1 (confirmation runtime) is
 done. The owner decided on standalone after disclosure of the following:
@@ -175,7 +185,10 @@ unchanged code, record the delivered failure. After the change:
   - `owner-action`: unreadable settings;
   - `re-establish`: input-rejection context mismatch (tool error);
   - `new-session`: session or worktree changed;
-  - `stop`: body over 64 KiB, history over 4096 entries, native interruption.
+  - `owner-action`: native interruption;
+  - `re-establish`: an unresolved confirmation attempt, proven by the same
+    restoration fixture;
+  - `stop`: body over 64 KiB, history over 4096 entries.
 
 ### Automated Evidence 3: Follow-on attribution is bounded
 
