@@ -95,3 +95,29 @@ The presiding context checked every finding against the cited sources at `f7e82a
 - **Coverage:** **effectively new**. New decision D6 and a new accepted requirement loosen a kit-wide integration safeguard (a merge of **T** in **A..C**, and judged-stop continuation inside Completion). D2 and D4 are also revised.
 - **Rigor:** **Deep**. The consequential change is to a safety rule, on a recovery path the owner relies on.
 - **Stage 1:** isolated read-only, as automatic effectively-new review requires. Baseline `2b94cff4` (the plan before this correction), checkpoint `83eee12f`.
+
+## Round 5 — Stage 1 (isolated) and Stage 2
+
+- **Stage 1:** `paseo-session: contained (pi-reviewer)`, session `b7af709e-bdbd-4dec-936c-86fca2617935`. Requested and observed: `claude-bridge/claude-opus-5-5` / medium (`plan-reviewer` default tier, `ask-on-escalation`). Baseline `2b94cff4`, checkpoint `be79169e`. Helper validation reported no problems; post-check completed (it cannot detect pushes or writes outside the worktree). The result is usable and unflagged; its limitations are covered by the presiding checks below.
+- **Presiding verification:** I confirmed by direct reading:
+  - accepted `governed-work` "Topic branches preserve checkpoints when taking default updates" (`openspec/specs/governed-work/spec.md:6873-6874`: conflicts "SHALL remain recoverable rather than automatically resolved");
+  - the Operations integration text (`operations-and-handoffs.md:502-506`: "Do not … automatically resolve conflicts");
+  - the bounded whitespace policy (`:695-722`: "Never ignore whitespace globally"; the supported cases are surplus terminal blank lines in Markdown specs, outside code and hard breaks, and trailing JSON whitespace; evidence is never eligible).
+- **PR5-F1, accepted (plan defect; owner confirmation required).** D6 contradicts the unmodified accepted `governed-work` requirement and the Operations standard. Correction: a MODIFIED `governed-work` requirement and an Operations-standard update admitting only the D6 mechanical classes, with tasks and Documentation Plan entries. This edits a kit-wide canonical owner, which the owner's earlier "Approved." did not explicitly cover.
+- **PR5-F2, accepted (plan defect, within confirmed intent).** After the real archive, the rehearsal cannot run. Correction: the post-archive classifier is the exported `checkTree` `merge-conflict` result, extended with the same `resolution`/`mechanical` fields. Post-archive verification is strict specs validation, `node --test tests/*.test.mjs`, generator `--check`, `git diff --check` and the shared final-tree checker against **A**/**T**, replacing "a repeated rehearsal".
+- **PR5-F3, accepted (plan defect, within confirmed intent).** Correction:
+  - **A..C** effect and history checks follow first-parent history from **C** to **A**;
+  - each mechanical merge commit's resolution is verified as **T**'s content plus only the classed resolutions;
+  - used-packet and roadmap history checks exclude the merged second-parent history of **T**;
+  - at most one mechanical merge per stage (pre-archive and step 11), so at most two;
+  - Automated Evidence 4 asserts this.
+- **PR5-F4, accepted (plan defect, within confirmed intent).** Correction: the `whitespace` class is limited to the canonical supported cases, plus a missing final newline and trailing spaces or tabs on a Markdown line outside code that do not form a hard break (two or more trailing spaces). That addition goes into the Operations policy update under PR5-F1. Indentation and internal blank-line differences are `judgment`; evidence and preserved outputs are never eligible. The exact check is a byte comparison after stripping only the eligible bytes, not `git diff -w`. Add an indentation-only fixture classified `judgment`.
+- **PR5-F5, accepted (plan defect; owner confirmation of boundary wording).** Proposed single rule:
+  - Completion records its judgment of protected-meaning impact and seriousness;
+  - the owner's approval decides;
+  - a non-serious owner-approved resolution is applied as a recorded owner grant, is not a review pass and does not change **A**; Human Acceptance is not reopened unless the owner says so;
+  - the "never change requirement meaning" bans in D4, the resumption scenario, proposal item 3 and the skill are narrowed to "without an owner-approved judged-stop grant";
+  - a serious change still routes to Execute, Update and Review;
+  - the changed-base scenario applies the same rule.
+- **PR5-F6, accepted (minor).** Add a Why paragraph citing the historical stop inventory.
+- **Result:** not stable. Route: owner confirmation of PR5-F1 and PR5-F5 → Change Update (all six) → Plan Review round 6.
