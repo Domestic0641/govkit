@@ -114,3 +114,13 @@ Writing reconciliation: Preflight and continuation were rewritten to lead with e
 The owner asked whether the correction overbuilds around an unproven edge case. They directed: rethink if it does; otherwise "let's go ahead". Assessment: the triggering combination is unproven historically (pre-archive merge, plus archive divergence, plus **T** touching the same spec), but the silent-reversion consequence is real. The minimal fix adds no code, mode or state; it retargets the existing `--source-ref` and adds a comparison against the already-saved rehearsal JSON. Not overbuilding, so it proceeds narrowed: one fixture; the earlier proposed extra Human Acceptance decision point is dropped.
 
 Applied by Change Update (this session) to `proposal.md` item 3, `design.md` D2/D4/D6 table, the `change-completion` delta (two scenarios reworded and one added), and `tasks.md` section 6. Route: Plan Review (bounded, context-integrated) → Change Execute → this originating Change Review (bounded return).
+
+## Return Preflight — CR2-F1 task 6 correction
+
+Automatic Execute → originating Change Review return. Frozen correction delivery: `fa0258d9f632892c0341f76b1871ce6eaa66cc89`; reviewed-plan base: `9acf9589b5ecf4da1a522719e1fc1fbe59e42879`. Placement and checkpoint match the owner-approved workspace; delivery is clean. Apply reports 31/31, all_done.
+
+Coverage is **bounded** to CR2-F1 restoration source/comparison and dependent proof. Stage 1 remains context-integrated; no isolated reviewer or new planner is selected. The correction changes only the Completion skill, one existing test file and task/evidence records. No helper, permission, architecture or production state is added. Risk is loss of T's accepted spec truth during restoration; the one new fixture directly distinguishes P restoration from A restoration against the saved rehearsal. Missing saved JSON remains a judged stop. Prior review baselines and unaffected claims remain preserved, with detailed proof/limitations in the execution evidence. No roadmap effect or new experiment.
+
+The originating presiding Change Review receives the frozen scope packet in evidence.md. Continue its bounded Stage 1/Stage 2 assessment and archive-applicability/acceptance gates; this worker has not disposed CR2-F1, declared stability or opened Human Acceptance. Full suite passes 386 with 2 platform skips; strict change and 24 accepted specs, catalog check, focused links and diff check pass.
+
+Writing reconciliation: this return packet was rewritten to lead with the frozen delivery and exact review boundary. Provenance, baselines, risk, evidence limits and pending review/acceptance remain explicit.
