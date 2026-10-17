@@ -316,3 +316,67 @@ test('authorized source edits retain Governance context through continued work a
     } finally { await rm(root, { recursive: true, force: true }); }
   }
 });
+
+
+// Native-session regression fixture: actual confirmation transport and Pi history, no model.
+test('served target refusals preserve qualified state and later valid establish survives', async () => {
+  const { SessionManager } = await import(pathToFileURL(join(localPi, 'dist/index.js')).href);
+  const { registerActionBash } = await jiti.import(join(process.cwd(), '.openspec-kit/pi/package/extensions/index.ts'));
+  for (const sequence of ['valid-refused-next', 'refused-valid-next']) {
+    const root = await mkdtemp(join(tmpdir(), 'osgk-refusal-state-'));
+    for (const path of ['.openspec-kit', '.agents', 'AGENTS.md', 'osgk']) await cp(path, join(root, path), { recursive: true });
+    await mkdir(join(root, 'openspec/changes/active'), { recursive: true });
+    await writeFile(join(root, 'openspec/changes/active/.openspec.yaml'), 'schema: spec-driven\n');
+    await mkdir(join(root, 'openspec/changes/archive/2026-01-01-archived'), { recursive: true });
+    await writeFile(join(root, 'openspec/changes/archive/2026-01-01-archived/.openspec.yaml'), 'schema: spec-driven\n');
+    execFileSync('git', ['init', '-b', 'change/active'], { cwd: root, stdio: 'ignore' });
+    const manager = SessionManager.inMemory(root), events = new Map(), tools = new Map();
+    registerActionBash({ on: (name, fn) => events.set(name, fn), registerTool: tool => tools.set(tool.name, tool), appendEntry: (type, data) => manager.appendCustomEntry(type, data) });
+    const prompt = await readFile(join(root, 'AGENTS.md'), 'utf8');
+    const ctx = { cwd: root, sessionManager: manager, getSystemPrompt: () => prompt, isProjectTrusted: () => true };
+    const context = () => events.get('context')({ messages: manager.buildSessionContext().messages }, ctx);
+    let serial = 0;
+    const native = async command => {
+      const id = 'native-refusal-' + (++serial);
+      try {
+        const result = await tools.get('bash').execute(id, { command, timeout: 10 }, undefined, undefined, ctx);
+        manager.appendMessage({ role: 'toolResult', toolCallId: id, toolName: 'bash', content: result.content, isError: false, timestamp: Date.now() });
+        return result;
+      } catch (error) {
+        manager.appendMessage({ role: 'toolResult', toolCallId: id, toolName: 'bash', content: [{ type: 'text', text: error.message }], isError: true, timestamp: Date.now() });
+        throw error;
+      }
+    };
+    const nextOwnerMessage = async () => {
+      await events.get('before_agent_start')({ prompt: 'Continue the same work' }, ctx);
+      manager.appendMessage({ role: 'user', content: 'Continue the same work', timestamp: Date.now() });
+      return context();
+    };
+    const projectedText = projected => projected.messages.flatMap(message =>
+      typeof message.content === 'string' ? [message.content] : Array.isArray(message.content) ? message.content.map(part => part?.text ?? '') : []).join('\n');
+    events.get('session_start')({ reason: 'startup' }, ctx);
+    await events.get('before_agent_start')({ prompt: 'Begin fixture' }, ctx);
+    manager.appendMessage({ role: 'user', content: 'Begin fixture', timestamp: Date.now() });
+    await context();
+    const establishActive = () => native("./osgk governance.confirm-frame establish --mode GOVERNED --target active --entry osgk-change-execute --provenance 'Synthetic fixture scope, not authentic approval'");
+    const refuseArchived = () => native("./osgk governance.confirm-frame establish --mode GOVERNED --target 2026-01-01-archived --entry osgk-change-execute --provenance 'Synthetic fixture scope, not authentic approval'");
+    const entries = type => manager.getBranch().filter(entry => entry.customType === type);
+    const baseline = { action: entries('osgk.action').length, failed: entries('osgk.cgf-failed').length };
+    if (sequence === 'valid-refused-next') {
+      await establishActive();
+      await assert.rejects(refuseArchived, /target-entry-incompatible/u);
+    } else {
+      await assert.rejects(refuseArchived, /target-entry-incompatible/u);
+      assert.equal(entries('osgk.action').length, baseline.action, 'refusal creates no action record');
+      assert.equal(entries('osgk.cgf-failed').length, baseline.failed, 'refusal creates no failure marker');
+      await establishActive();
+    }
+    assert.equal(entries('osgk.action').length, baseline.action + 1, 'only the valid establish is recorded');
+    assert.equal(entries('osgk.cgf-failed').length, baseline.failed, 'refusal does not invalidate history');
+    const projected = await nextOwnerMessage();
+    const text = projectedText(projected);
+    assert.match(text, /Working mode:\*\* GOVERNED/u);
+    assert.match(text, /active/u);
+    assert.doesNotMatch(text, /osgk-context-binding-changed|Automatic Governance instructions are unavailable/u);
+  }
+});
