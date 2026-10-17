@@ -176,3 +176,20 @@ stable.
 - **Validation:** `openspec validate --strict` passes. The archive
   rehearsal follows the commit.
 - **Review:** isolated Plan Review, recorded below.
+
+### Round 6 review result
+
+- **Stage 1:** isolated session `47122f25-26e8-4c92-a4a2-ae1093ede87c`
+  (`claude-bridge/claude-opus-5-5`, medium thinking), at `eb1a280a`.
+
+| Finding | Disposition | Route |
+| --- | --- | --- |
+| PR6-1: narrowed WHEN clauses drop the refusal for other inconsistencies, such as retirement or compaction and in-turn policy replacement | Accepted. It goes beyond "change only the divergence meaning". | Change Update: keep a residual scenario with the accepted refuse THEN, modeled on the `governance-action-qualification` delta |
+| PR6-2: unchanged "missing/stale … SHALL stop" bodies contradict the new scenarios | Accepted | Change Update: add a short bounded exception, keeping bodies under 500 characters |
+| PR6-3: two "Partial kernel" scenarios in `agent-action-runtime` conflict with the cut-off case | Accepted | **Owner:** two more requirements in an already-approved capability, with the same divergence-only meaning. Recommended: include them. |
+| PR6-4: a warning repeated on every delivery reads like a routine per-turn reread | Accepted | **Owner:** wording only. Recommended: "…read it once if you haven't this session". This touches warning text that Human Acceptance 1 covers. |
+| PR6-5: design D4 and Specification impact lists, and task 5.2, are out of date | Accepted | Change Update: wording only |
+| PR6-6: no open task for re-verification after the new deltas | Accepted | Change Update: add task 5.3 |
+
+- **Result:** the plan is not stable. The defect-batch limit is reached;
+  stopping for the owner on PR6-3 and PR6-4.
