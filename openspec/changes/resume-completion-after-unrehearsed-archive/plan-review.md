@@ -142,3 +142,10 @@ The presiding context checked every finding against the cited sources at `f7e82a
   - Live Evidence 1 (four live judgment sessions; launch approval at Execute);
   - Human Acceptance 1 (procedure text, replay sorting, live judged-stop reports).
 - **Result:** **stable** after R6-1. Plan stability grants no execution authority. Next: Change Execute tasks 5.1–5.12, then the originating Change Review.
+
+## Round 7 — CR2-F1 correction (Change Review return)
+
+- **Preflight:** automatic, from Change Review Stage 2 and the owner's confirmation; Change Update at `37f956f1`. **Coverage:** bounded to the restoration source and comparison, plus one fixture. **Rigor:** focused, context-integrated.
+- **Stage 1:** the pre-archive source **P** is defined once in D2 and is used consistently in D4, the D6 table, proposal item 3, two reworded delta scenarios and one new scenario. **A** remains the lineage anchor, and the recovery checkpoint still descends from **A** (**M** descends from **A**). Tasks 6.1–6.3 are executable from repository sources, with no helper code change. Step 11 merges happen after the step 7 comparison, so they are unaffected. Strict validation passes.
+- **R7-1 (nonblocking):** in a later resumption session the saved rehearsal JSON may no longer exist. The correction makes that a judged stop, which is conservative and needs no new state. Accepted as written.
+- **Result:** **stable**. Plan stability grants no execution authority. Next: Change Execute task 6, then the originating Change Review (bounded return).
