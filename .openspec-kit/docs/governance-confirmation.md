@@ -133,9 +133,20 @@ The normal automatic delivery happens once for the eligible human input.
 The shared framework assembles these instructions; the Pi adapter handles delivery timing and association with the Pi session.
 
 Stable policy must remain available alongside current conversation/results. No
-routine policy reread or new loaded-policy receipt store is introduced. During
-Kit self-development, explicitly inspect changed policy or use an authorized fresh
-test session where needed; do not mix stale loaded policy with new source in proof.
+routine policy reread or new loaded-policy receipt store is introduced.
+
+When the rules a session loaded differ from
+`.openspec-kit/templates/agents-block.md`, delivery continues. Each delivery
+and reminder then starts with a warning that points the agent to the
+template's Frame Decision Rules and Working mode guidance for the latest
+instructions, and to regenerate `AGENTS.md` if it is out of date. The warning
+grants no permission. Delivery fails only when the session never loaded the
+OSGK managed block.
+
+During Kit self-development, a diverged session may therefore follow template
+edits it did not load at start. For proof, explicitly inspect changed policy
+or use an authorized fresh test session; do not treat a diverged session's
+behavior as evidence about the loaded rules.
 Generation does not lift candidate pause settings or authorize activation/reload.
 
 ### Why both matter
@@ -434,6 +445,31 @@ inspection cannot detect `--approve`, extension-provided trust or session-only
 choices, so “no saved decision” does not assert that Pi treated the session as
 untrusted.
 
+### Recovery classes
+
+An automatic failure names its code and, for a binding change, its cause:
+
+`Automatic Governance instructions are unavailable (<code>[: <cause>]). Recovery: <class>. <fix>`
+
+The class tells the agent what to do next. It is advice, not permission, and
+the extension never retries automatically.
+
+| Class | What the agent does |
+| --- | --- |
+| `retry-safe` | Rerun the command once, alone. |
+| `re-establish` | Re-establish once with `./osgk governance.confirm-frame` under current owner authority. If the same code and cause recur, treat it as `stop`. |
+| `new-session` | Report it; the work needs a new session in the governed worktree. Examples: the rules were never loaded, the session or worktree changed, or the runtime code changed under a running process. |
+| `owner-action` | Ask the owner, for example to repair Pi settings or to say whether an interrupted command should continue. |
+| `stop` | Stop dependent work and report it, for example a delivery over 64 KiB or a history over 4096 messages. |
+
+A failure that follows an earlier one in the same uncertain period names it
+(`Follows from <code>[: <cause>]`), and a follow-on receipt uncertainty takes
+its origin's class. A recorded determination or a session reset clears the
+origin.
+
+The table in `.openspec-kit/pi/package/extensions/index.ts`
+(`FAILURE_RECOVERY`) is the source; this section summarizes it.
+
 ### Correcting rejected input
 
 `./osgk actions --help` and operation help show supported inspection commands
@@ -573,7 +609,9 @@ When OSGK is used to modify itself, the current Pi extension may read executable
 
 A released extension version does not necessarily freeze those checkout sources.
 
-In-place edits may cause source-integrity refusal or produce a mismatch with policy loaded at session initialization.
+In-place edits may cause source-integrity refusal. An edit to the Governance
+rules template no longer refuses: the session continues with the divergence
+warning described in [Turn-specific action instructions](#turn-specific-action-instructions).
 
 Source development must therefore distinguish actual governing dependencies from experimental files. See the source repository's [Pi extension development guidance](https://github.com/Domestic0641/openspec-governance-kit/blob/main/README.md#source-pi-extension-development).
 

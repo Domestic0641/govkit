@@ -1,0 +1,260 @@
+# Evidence: classify-governance-failure-recovery
+
+## 1.1 Reproduction (before any production edit, base `0f0bf39a`)
+
+- **Fixture:** `tests/pi-extension.test.mjs` "Automated Evidence 1"
+  (shared `recoveryFixture`). It establishes GOVERNED in a copied project,
+  edits `.openspec-kit/templates/agents-block.md`, then sends the next owner
+  message.
+- **Command:** `node --test --test-name-pattern='Automated Evidence 1' tests/pi-extension.test.mjs`
+- **Observed on unchanged code:**
+  - delivered to the agent: `Automatic Governance instructions are unavailable (osgk-context-projection-unavailable)`;
+  - recorded `osgk.cgf-failed` diagnostics:
+    `osgk-context-binding-changed`, then `osgk-context-receipt-uncertain`.
+- **Meaning:** the template/system-prompt mismatch in `qualifiedKernel`
+  raises `binding-changed` inside `prepareDelivery`. The `context` handler
+  then adds a follow-on `receipt-uncertain`, and the agent sees only the
+  generic code. This confirms RF-1 and the reported symptom.
+
+## 2.1 Diverged rules (D0) — Automated Evidence 1
+
+- **Code:** `qualifiedKernel` returns `{kernel, rulesDiverged}`, which has
+  three outcomes:
+  - **match:** the kernel matches the template, as before;
+  - **diverged:** the system prompt has the managed-block marker but the
+    kernel no longer matches;
+  - **absent:** no marker, which throws `binding-changed` /
+    `system-prompt-missing`.
+  
+  The binding records `rulesDiverged`. The retained check then needs only the
+  marker. The delivery body and `withinTurnReminder` start with the
+  divergence warning.
+- **Tests:** `tests/pi-extension.test.mjs`
+  - "Automated Evidence 1: diverged rules warn and continue, absent rules
+    fail closed";
+  - "Automated Evidence 1: a session without the OSGK managed block fails
+    closed".
+- **Command:** `node --test --test-name-pattern='Automated Evidence 1' tests/pi-extension.test.mjs`
+  passes 2/2.
+- **Observed:**
+  - after a template edit, the next owner message delivers normal
+    instructions that start with the warning, and records no failure;
+  - the later request's reminder also starts with the warning;
+  - a session with no marker fails on two consecutive messages with
+    `osgk-context-binding-changed: system-prompt-missing`, class
+    `new-session`.
+- **Discovery:** `agents-block.md` is part of the action source identity.
+  The owner message after an edit therefore adopts current source and starts
+  without state, which is existing adoption behavior ("earlier state is not
+  silently rebound at adoption"). D0 changes only the kernel check, so that
+  adoption now succeeds with the warning instead of failing.
+- **Manual recovery:** the recovery binding records `rulesDiverged` but
+  delivers no message, and reminders stay suppressed while recovery keeps
+  uncertainty (unchanged behavior). The test therefore proves the warning on
+  that binding's reminder after the next recorded determination.
+- **Assertion meaning:** the stale-kernel test in
+  `tests/agent-action-runtime.test.mjs` ("missing or stale loaded kernel
+  blocks…") uses a prompt with no managed block. It still blocks, now as
+  `system-prompt-missing`, so its meaning is unchanged; only the asserted
+  code string changed.
+
+## 3.1 Causes travel on the error (D1) — Automated Evidence 2, per-site causes
+
+- **Code:**
+  - Each binding throw site raises `bindingChanged(cause)`. The combined
+    user-ID condition is split into `history-too-long` (more than 4096) and
+    `history-rewritten`.
+  - The retained check is split into three causes:
+    `session-or-worktree-changed`, `retained-entry-missing` and
+    `system-prompt-missing`.
+  - Both catches pass `osgkCause` to `markProjectionFailure`, which keeps it
+    only for binding-changed and only when it's in the finite set.
+  - A `prepareDelivery` failure with an `osgk-context-*` code is delivered
+    under that code. Other exceptions stay
+    `osgk-automatic-preparation-unavailable` with their verifier cause.
+  - No check's logic changed.
+- **Per-site proof:**
+  - `tests/agent-action-runtime.test.mjs` "native compaction fails closed…"
+    now asserts both the delivered and the recorded `cause` for each variant:
+    - five state variants give `state-result-mismatch`;
+    - kernel missing gives `system-prompt-missing`;
+    - session and worktree changes give `session-or-worktree-changed`;
+    - a missing delivery entry gives `retained-entry-missing`.
+  - `tests/pi-extension.test.mjs` "Automated Evidence 2: history causes…"
+    covers `history-rewritten` and `history-too-long`.
+  - The `projectDelivery` session/worktree site uses the same cause as the
+    retained check, and is covered by the "session changed" variant's
+    family.
+- **Commands:** both focused runs pass, 1/1 each.
+
+## 3.2 Recovery table (D2)
+
+- **Code:** `FAILURE_RECOVERY` and `failureRecovery(code, cause)` sit next to
+  `confirmationFailureDetails` in `index.ts`. Lookup tries `code:cause`, then
+  `code`, then falls back to `stop`. `confirmationFailureDetails` now takes
+  both `recovery` and `fix` from the table, so there is one source.
+- **Classes and meaning:** exactly the design rows. The wording was edited
+  only for clarity:
+  - each `re-establish` fix names the command and ends with the D2
+    recurrence sentence;
+  - the interruption and loaded-definition fixes keep their earlier safety
+    sentences.
+- **Test:** `tests/pi-extension.test.mjs` "every allowlisted and designed
+  failure has an explicit recovery row" passes. It reads the allowlist from
+  source, so a new allowlisted code without a row fails the test.
+
+## 3.3 Real failure rendering and follow-on attribution (D3, D4) — Automated Evidence 3
+
+- **Rendering:** the first line of `failureDelivery` is now
+  `Automatic Governance instructions are unavailable (<code>[: <cause>]). Recovery: <class>. <fix>[ Follows from <code>[: <cause>].]`,
+  followed by the unchanged safety paragraph.
+  `osgk-context-projection-unavailable` is no longer emitted. A grep of
+  source, tests and docs outside this change and the archive finds no
+  references.
+- **D1 re-delivery:** when `currentDelivery.failed` came from preparation and
+  the `context` handler's follow-on is `receipt-uncertain`, the original
+  failure message is re-delivered. The follow-on is still recorded.
+- **D4:**
+  - `markProjectionFailure` captures the previous `lastFailure` before
+    updating it, and returns an origin for a receipt-uncertain follow-on or
+    an exact repeat.
+  - A receipt-uncertain failure takes its origin's class and fix.
+  - `lastFailure` clears at the four `historyUncertain = false` sites. It is
+    kept through manual recovery.
+- **`:554` check:** a re-establish (`establish` recording a determination)
+  reaches `:554` and clears the origin, as the test's final step shows. No
+  return to planning is needed.
+- **`osgk.cgf-failed`:** the record gains an optional `cause` field, set only
+  for binding-changed with a finite cause. The test asserts that the record
+  has no other new keys.
+- **Assertion edits (Evidence 4 rule):** in
+  `tests/agent-action-runtime.test.mjs`, 12
+  `osgk-context-projection-unavailable` assertions now go through
+  `assertUnavailable(text, code[, cause])` with the real observed code:
+  - `osgk-automatic-preparation-unavailable` at four sites;
+  - `osgk-context-receipt-uncertain` at two;
+  - `binding-changed` with `system-prompt-missing` at two;
+  - `binding-changed` with `state-result-mismatch` at three;
+  - the compaction table, with a per-variant cause.
+  
+  The "missing current state must block" check went from "an `osgk.cgf`
+  message exists" to the exact code and cause. That makes it stricter, not
+  weaker.
+- **Test:** "Automated Evidence 3: follow-on failures name their origin
+  until a recorded determination" passes.
+
+## 3.4 Bash tool errors (D5)
+
+- **Code:** each of the three tool errors keeps its message prefix and
+  appends `. Recovery: <class>. <fix>` from the table:
+  - overlap: `retry-safe`;
+  - settings unreadable: `owner-action`, keeping the scope and kind words,
+    with no paths;
+  - input-rejection context mismatch: `re-establish`.
+- **Tests:**
+  - "Automated Evidence 2: Bash tool errors keep their prefix…" runs a real
+    concurrent call and passes;
+  - the existing settings test passes after a listed assertion edit: exact
+    `equal` became a `startsWith` check on the unchanged prefix plus
+    `Recovery: owner-action.`.
+- **Limitation:** the input-rejection mismatch needs a forged transport that
+  fails `verifiedInputRejection`. Its rendering is checked against source
+  (the throw uses `recoveryLine`), and its row by the table test. No live
+  fixture exercises it.
+
+## 3.5 Runtime reload (D6): dropped under the owner-approved fallback — Automated Evidence 5
+
+- **Origin of the failure:** `loaded-definition-mismatch` comes from
+  `fact-implementation-invalid` in `facts.mjs` `validateFactDefinition`.
+  The in-memory `factRegistry`, from the module that is already loaded, no
+  longer matches the definitions on disk. `facts.mjs` is reached through
+  static imports from `command.mjs`.
+- **Probe:** a throwaway temp-dir script, not kept. Module `top.mjs`
+  statically imports `leaf.mjs`.
+  1. Import `top.mjs`.
+  2. Edit `leaf.mjs`.
+  3. Re-import `top.mjs?v=2`.
+- **Observed on Node v22.23.3:**
+  `{"first":"A","bustedTop":"A","nestedRefreshed":false}`. A cache-busting
+  query re-evaluates only the top module, and nested static imports keep
+  their cached instance.
+- **Other mechanisms considered and rejected as unbounded:**
+  - a process-wide `module.register` loader hook that rewrites every runtime
+    URL;
+  - loading the governed runtime through Pi's transitive `jiti` with
+    `moduleCache: false`.
+  
+  Each changes how all governed runtime code is loaded and trusted. That is
+  an architecture and trust-boundary change beyond D6.
+- **Result:** D6 is dropped as the design specifies. The row
+  `osgk-confirmation-attempt-unresolved:loaded-definition-mismatch` stays
+  `new-session` with the existing reload fix. The explicit-row test asserts
+  `confirmationFailureDetails({cause:'loaded-definition-mismatch'}).recovery === 'new-session'`.
+  No production code was added for D6.
+
+## 4.1 Restoration fixtures and class cases — Automated Evidence 2
+
+Restoration proof for each `re-establish` row: one
+`./osgk governance.confirm-frame establish`, then the next owner message
+delivers qualified GOVERNED instructions.
+
+| Row | Proof |
+| --- | --- |
+| `binding-changed:history-rewritten` | live: "history causes and one-step restoration" |
+| `binding-changed:retained-entry-missing` | live: "re-establish rows restore delivery…" |
+| `binding-changed:state-result-mismatch` | live: Evidence 1 diverged test (manual recovery, then establish, then reminder) |
+| `confirmation-attempt-unresolved` | live: malformed private attempt (`invalid-attempt`), then restore |
+| `context-receipt-uncertain` | live: Evidence 3 (follow-on, then establish, then delivery) |
+| `automatic-preparation-unavailable` | existing: `agent-action-runtime` "fresh manual recovery retires failure guidance…" |
+| `context-source-changed` | existing: "authorized source edits retain Governance context…" (the next owner message adopts current source) |
+| `context-receipt-unverified` | **no live proof.** It needs an owner message missing from outgoing context; the row is unchanged |
+| `native-input-rejection-context-mismatch` | **no live proof.** It needs a forged rejection transport; the row is unchanged |
+| `binding-changed` (no cause) | unreachable: every throw site now names a cause, so this is a defensive fallback |
+
+**Classification outcome:** no proof failed, so the D2 rule reclassified
+nothing. The table, spec scenario and docs need no reclassification edits.
+The two rows without a live proof are disclosed as limitations for Change
+Review. They aren't treated as passed.
+
+**One case per remaining class:**
+
+| Class | Case | Test |
+| --- | --- | --- |
+| retry-safe | Bash overlap | "Bash tool errors keep their prefix…" |
+| owner-action | unreadable settings | existing settings test (prefix and `Recovery: owner-action.`) |
+| owner-action | native interruption before attempt | explicit-row test (`confirmationFailureDetails`) |
+| re-establish | input-rejection mismatch (tool error) | source and row check only (see above) |
+| new-session | session changed | Evidence 3, final step |
+| new-session | rules absent | Evidence 1 absent test |
+| stop | history over 4096 | "history causes…" |
+| stop | body over 64 KiB | row only (`FAILURE_RECOVERY`), no live fixture |
+
+**Command:** each focused test passes.
+
+## 5.1 Documentation
+
+- `.openspec-kit/docs/governance-confirmation.md`:
+  - the stable-policy paragraph (formerly `:136-138`) now describes
+    warn-and-continue on divergence, failure only when the managed block is
+    absent, and the self-development caution;
+  - `## Manual confirmation and recovery` gains a `### Recovery classes`
+    subsection;
+  - `## Self-development limitation` no longer says template edits cause a
+    refusal.
+- `.openspec-kit/docs/install-or-upgrade.md` was checked. It makes no
+  divergence-refusal claim, so it needs no change.
+
+## 5.2 Verification
+
+- Every `tests/*.test.mjs` file was run explicitly (the directory form fails
+  as a runner problem). All pass except
+  `tests/governance-fact-catalog.test.mjs` "generated catalog is stable and
+  check mode detects drift".
+- **Pre-existing failure:** a clean detached worktree at `cf606e39`/HEAD
+  shows the same failure, and
+  `generate-agent-action-catalog.mjs --check` reports drift there too. The
+  drift is from earlier work, not this change. The regenerated catalog was
+  reverted as out of scope; it's disclosed for Change Review and not treated
+  as passed.
+- `openspec validate classify-governance-failure-recovery --strict`: valid.
+- `git diff --check`: clean.

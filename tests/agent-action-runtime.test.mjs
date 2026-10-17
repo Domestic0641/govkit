@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import test, {after, mock} from 'node:test';
 import fs from 'node:fs';
 import {mkdtemp,cp,mkdir,writeFile,readFile,rm,symlink,access,realpath,open} from 'node:fs/promises';
+const UNAVAILABLE=/Automatic Governance instructions are unavailable \((osgk-[a-z-]+)(?:: ([a-z-]+))?\)/;
+// Delivered failures name their real code and, for binding changes, cause.
+const assertUnavailable=(text,code,cause)=>{const m=UNAVAILABLE.exec(String(text));assert.ok(m,'no delivered failure');assert.equal(m[1],code);if(cause)assert.equal(m[2],cause);};
 import {tmpdir} from 'node:os';
 import {join,resolve,dirname} from 'node:path';
 import {pathToFileURL,fileURLToPath} from 'node:url';
@@ -727,7 +730,7 @@ test('ordinary replies retain discontinuity and actual append uncertainty protec
  }
  h.events.get('session_tree')({},h.ctx);assert.match((await beforeTurn(h,'answer')).message.content,/governance.establish-frame/);
  const failed=harness({appendFailure:'after'});failed.events.get('session_start')({reason:'startup'},failed.ctx);assistantQuestion(failed);
- assert.match((await beforeTurn(failed,'answer')).message.content,/osgk-context-projection-unavailable/);
+ assertUnavailable((await beforeTurn(failed,'answer')).message.content,'osgk-context-receipt-uncertain');
 });
 
 test('real Pi SDK delivers CGF before first stream request and removes only old injected context',async()=>{
@@ -783,7 +786,7 @@ test('real Pi SDK delivers CGF before first stream request and removes only old 
   assert.ok(toolRequests[2].messages.some(m=>m.role==='toolResult'&&m.toolCallId==='synthetic-state-boundary'&&!m.isError&&JSON.stringify(m.content).includes('READ-ONLY')),'current validated mode result remains in actual third request');
   assert.equal(manager.getBranch().filter(e=>e.customType==='osgk.cgf-delivery').length,3,'tools introduce no second receipt');
   failReceipt=true;await session.prompt('Synthetic receipt failure');
-  assert.equal(requests.length,6);assert.ok(JSON.stringify(requests.at(-1)).includes('osgk-context-projection-unavailable'));
+  assert.equal(requests.length,6);assertUnavailable(JSON.stringify(requests.at(-1)),'osgk-automatic-preparation-unavailable');
   assert.ok(!messageEvents.some(m=>m.role==='custom'));
   assert.ok(!manager.buildSessionContext().messages.some(m=>m.role==='custom'&&m.customType==='osgk.cgf'));
   failReceipt=false;
@@ -840,7 +843,7 @@ test('private receipts fail closed on loss/duplicates/append uncertainty and reo
  const {nativeDeliveries}=await import('../.openspec-kit/lib/agent-action-runtime/confirmation.mjs');
  let fail=false;const h=harness({appendFailure:type=>fail&&type==='osgk.cgf-delivery'?'after':false});h.events.get('session_start')({reason:'startup'}, h.ctx);
  await beforeTurn(h);assert.ifError((await h.call('establish',semantic('governed'))).error);fail=true;
- const projection=await beforeTurn(h);assert.match(projection.message.content,/osgk-context-projection-unavailable/);
+ const projection=await beforeTurn(h);assertUnavailable(projection.message.content,'osgk-automatic-preparation-unavailable');
  const reopened=harness({existingManager:SessionManager.open(h.manager.getSessionFile())});reopened.events.get('session_start')({reason:'startup'}, reopened.ctx);
  assert.match((await beforeTurn(reopened)).message.content,/governance.establish-frame/);
  const receipts=reopened.manager.getBranch().filter(e=>e.customType==='osgk.cgf-delivery');assert.ok(receipts.length);
@@ -957,7 +960,7 @@ test('fresh manual recovery retires failure guidance without validating a determ
   const h=harness({appendFailure:type=>type==='osgk.cgf-delivery'&&failReceipt?true:type==='osgk.action'&&failAction?outcome:false});
   h.events.get('session_start')({reason:'startup'},h.ctx);
   assert.ifError((await h.call('establish',semantic('governed'))).error);
-  failReceipt=true;assert.match((await beforeTurn(h)).message.content,/osgk-context-projection-unavailable/);
+  failReceipt=true;assertUnavailable((await beforeTurn(h)).message.content,'osgk-automatic-preparation-unavailable');
   failReceipt=false;failAction=true;
   const refused=await h.call('establish');assert.ok(refused.error);assert.equal(refused.record,undefined);
   const full=await h.call();assert.ifError(full.error);
@@ -1123,7 +1126,7 @@ test('final responses create no repeat body and queued answers each get ordinary
 
 test('manual recovery requires exact outgoing result and retained source binding after retirement',async()=>{
  const h=harness({appendFailure:type=>type==='osgk.cgf-delivery'});h.events.get('session_start')({reason:'startup'},h.ctx);
- assert.ok((await beforeTurn(h)).message.content.includes('osgk-context-projection-unavailable'));
+ assertUnavailable((await beforeTurn(h)).message.content,'osgk-automatic-preparation-unavailable');
  const manual=await h.call();assert.equal(manual.error,undefined);
  const original=h.manager.buildSessionContext().messages;
  const altered=original.map(m=>m.role==='toolResult'&&m.toolCallId===manual.id?{...m,content:[{type:'text',text:'Replaced result'}]}:m);
@@ -1181,9 +1184,9 @@ test('missing or stale loaded kernel blocks continuing context and fresh project
  const h=harness();h.events.get('session_start')({reason:'startup'},h.ctx);await beforeTurn(h);
  h.ctx.getSystemPrompt=()=>'';
  const next=await h.events.get('context')({messages:h.manager.buildSessionContext().messages},h.ctx);
- assert.match(next.messages.find(m=>m.customType==='osgk.cgf').content,/osgk-context-projection-unavailable/);
+ assertUnavailable(next.messages.find(m=>m.customType==='osgk.cgf').content,'osgk-context-binding-changed','system-prompt-missing');
  assert.equal(h.manager.getBranch().filter(e=>e.customType==='osgk.cgf-failed').at(-1).data.diagnostic,'osgk-context-binding-changed');
- assert.match((await beforeTurn(h,'new input without kernel')).message.content,/osgk-context-projection-unavailable/);
+ assertUnavailable((await beforeTurn(h,'new input without kernel')).message.content,'osgk-context-binding-changed','system-prompt-missing');
 });
 
 test('cancelled delivered batch is not replayed or certified as healthy',async()=>{
@@ -1191,7 +1194,7 @@ test('cancelled delivered batch is not replayed or certified as healthy',async()
  for(const content of ['Stop mutation.','Keep publication paused.'])h.manager.appendMessage({role:'user',content,timestamp:Date.now()});
  h.ctx.signal={aborted:true};
  const failed=await h.events.get('context')({messages:h.manager.buildSessionContext().messages},h.ctx);
- assert.match(failed.messages.find(m=>m.customType==='osgk.cgf').content,/osgk-context-projection-unavailable/);
+ assertUnavailable(failed.messages.find(m=>m.customType==='osgk.cgf').content,'osgk-context-receipt-uncertain');
  const count=h.manager.getBranch().filter(e=>e.customType==='osgk.action').length;
  h.ctx.signal={aborted:false};await h.events.get('context')({messages:h.manager.buildSessionContext().messages},h.ctx);
  assert.equal(h.manager.getBranch().filter(e=>e.customType==='osgk.action').length,count,'failed observed occurrences are not prepared again');
@@ -1203,7 +1206,7 @@ test('continuation cannot silently lose its current validated state result',asyn
  const state=await h.call('establish',semantic('governed'));assert.ifError(state.error);await beforeTurn(h,'Synthetic continued governed work');
  const stripped=h.manager.buildSessionContext().messages.filter(m=>!(m.role==='toolResult'&&m.toolCallId===state.id));
  const next=await h.events.get('context')({messages:stripped},h.ctx);
- assert.ok(next.messages.some(m=>m.customType==='osgk.cgf'&&m.content.includes('osgk-context-projection-unavailable')),'missing current state must block, not silently continue with only policy');
+ assertUnavailable(next.messages.find(m=>m.customType==='osgk.cgf')?.content,'osgk-context-binding-changed','state-result-mismatch');assert.ok(true,'missing current state must block, not silently continue with only policy');
 });
 
 test('current-state binding rejects modified, duplicated or errored outgoing results',async()=>{
@@ -1213,7 +1216,7 @@ test('current-state binding rejects modified, duplicated or errored outgoing res
   const messages=h.manager.buildSessionContext().messages;const result=messages.find(m=>m.role==='toolResult'&&m.toolCallId===established.id);
   const altered=variant==='duplicate'?[...messages,result]:messages.map(m=>m===result?variant==='error'?{...m,isError:true}:{...m,content:[{type:'text',text:'Changed state result'}]}:m);
   const next=await h.events.get('context')({messages:altered},h.ctx);
-  assert.match(next.messages.find(m=>m.customType==='osgk.cgf').content,/osgk-context-projection-unavailable/);
+  assertUnavailable(next.messages.find(m=>m.customType==='osgk.cgf').content,'osgk-context-binding-changed','state-result-mismatch');
  }
 });
 
@@ -1230,7 +1233,7 @@ test('new validated mode, including uncertain recording, must remain visible rat
   if(reminders.length)assert.match(JSON.stringify(reminders[0].content),/Working mode:\*\* OPERATE/);
   const lost=messages.filter(m=>!(m.role==='toolResult'&&m.toolCallId===current.id));
   const next=await h.events.get('context')({messages:lost},h.ctx);
-  assert.match(next.messages.find(m=>m.customType==='osgk.cgf').content,/osgk-context-projection-unavailable/);
+  assertUnavailable(next.messages.find(m=>m.customType==='osgk.cgf').content,'osgk-context-binding-changed','state-result-mismatch');
  }
 });
 
@@ -1262,16 +1265,16 @@ test('native compaction of the current state result keeps one record-qualified r
 test('native compaction fails closed unless the single native record and every other check qualify',async()=>{
  const path=join(fixture,'.openspec-kit/config/agent-actions/governance/continue-frame.yaml');
  const variants={
-  'no record':{records:0,results:1,errored:false,setup(h,state){const branch=h.manager.getBranch.bind(h.manager);h.manager.getBranch=()=>branch().filter(e=>!(e.customType==='osgk.action'&&e.data?.native?.toolCallId===state.id));}},
-  'one mismatched record':{records:1,results:1,errored:false,setup(h,state){const branch=h.manager.getBranch.bind(h.manager);h.manager.getBranch=()=>branch().map(e=>e.customType==='osgk.action'&&e.data?.native?.toolCallId===state.id?{...e,data:{...e.data,result:{...e.data.result,state:semantic('operate')}}}:e);}},
-  'duplicate records':{records:2,results:1,errored:false,setup(h,state){h.manager.appendCustomEntry('osgk.action',state.record);}},
-  'one errored result':{records:1,results:1,errored:true,options:{lostResult:true}},
-  'result in the kept range':{records:1,results:1,errored:false,setup(h){h.manager.appendCompaction('Synthetic summary keeping everything.',h.manager.getBranch()[0].id,3000);},drop:true},
-  'kernel missing':{records:1,results:1,errored:false,setup(h){h.ctx.getSystemPrompt=()=>'';}},
+  'no record':{cause:'state-result-mismatch',records:0,results:1,errored:false,setup(h,state){const branch=h.manager.getBranch.bind(h.manager);h.manager.getBranch=()=>branch().filter(e=>!(e.customType==='osgk.action'&&e.data?.native?.toolCallId===state.id));}},
+  'one mismatched record':{cause:'state-result-mismatch',records:1,results:1,errored:false,setup(h,state){const branch=h.manager.getBranch.bind(h.manager);h.manager.getBranch=()=>branch().map(e=>e.customType==='osgk.action'&&e.data?.native?.toolCallId===state.id?{...e,data:{...e.data,result:{...e.data.result,state:semantic('operate')}}}:e);}},
+  'duplicate records':{cause:'state-result-mismatch',records:2,results:1,errored:false,setup(h,state){h.manager.appendCustomEntry('osgk.action',state.record);}},
+  'one errored result':{cause:'state-result-mismatch',records:1,results:1,errored:true,options:{lostResult:true}},
+  'result in the kept range':{cause:'state-result-mismatch',records:1,results:1,errored:false,setup(h){h.manager.appendCompaction('Synthetic summary keeping everything.',h.manager.getBranch()[0].id,3000);},drop:true},
+  'kernel missing':{cause:'system-prompt-missing',records:1,results:1,errored:false,setup(h){h.ctx.getSystemPrompt=()=>'';}},
   'source changed':{records:1,results:1,errored:false,async setup(){await writeFile(path,(await readFile(path,'utf8'))+'# Synthetic source drift\n');}},
-  'session changed':{records:1,results:1,errored:false,setup(h){h.manager.getSessionId=()=>'different-session';}},
-  'worktree changed':{records:1,results:1,errored:false,async setup(h){const alias=join(tmpdir(),'cgf-alias-'+(++serial));await symlink(fixture,alias,process.platform==='win32'?'junction':'dir');h.ctx.cwd=alias;h.cleanup=()=>rm(alias,{force:true});}},
-  'delivery entry missing':{records:1,results:1,errored:false,setup(h){const branch=h.manager.getBranch.bind(h.manager);h.manager.getBranch=()=>branch().filter(e=>e.customType!=='osgk.cgf-delivery');}},
+  'session changed':{cause:'session-or-worktree-changed',records:1,results:1,errored:false,setup(h){h.manager.getSessionId=()=>'different-session';}},
+  'worktree changed':{cause:'session-or-worktree-changed',records:1,results:1,errored:false,async setup(h){const alias=join(tmpdir(),'cgf-alias-'+(++serial));await symlink(fixture,alias,process.platform==='win32'?'junction':'dir');h.ctx.cwd=alias;h.cleanup=()=>rm(alias,{force:true});}},
+  'delivery entry missing':{cause:'retained-entry-missing',records:1,results:1,errored:false,setup(h){const branch=h.manager.getBranch.bind(h.manager);h.manager.getBranch=()=>branch().filter(e=>e.customType!=='osgk.cgf-delivery');}},
  };
  const original=await readFile(path,'utf8');
  for(const [name,variant] of Object.entries(variants)) {
@@ -1291,8 +1294,9 @@ test('native compaction fails closed unless the single native record and every o
     assert.match(JSON.stringify(reminderOnly(next)),/unexpected, outside scope, unattributed or uncertain, stop dependent work/);
     assert.equal(count(h,'osgk.cgf-failed'),0);
    } else {
-    assert.match(next.find(m=>m.customType==='osgk.cgf')?.content??'',/osgk-context-projection-unavailable/,name);
-    assert.equal(h.manager.getBranch().filter(e=>e.customType==='osgk.cgf-failed').at(-1)?.data.diagnostic,'osgk-context-binding-changed',name);
+    assertUnavailable(next.find(m=>m.customType==='osgk.cgf')?.content??'','osgk-context-binding-changed',variant.cause);
+    const failure=h.manager.getBranch().filter(e=>e.customType==='osgk.cgf-failed').at(-1)?.data;
+    assert.equal(failure?.diagnostic,'osgk-context-binding-changed',name);assert.equal(failure?.cause,variant.cause,name);
    }
   } finally {await writeFile(path,original);await h.cleanup?.();}
  }
@@ -1414,7 +1418,7 @@ test('shell settings: absence discovers natively, explicit invalid path and appl
    await set({shellPath:globalShell});
    if(kind==='parse')await writeFile(path,'{ private malformed settings');else settingsReadFault=path;
    const refused=await continuityCommand(h,command);assert.ok(refused.error);
-   assert.equal(refused.error.message,`osgk-bash-settings-unreadable: ${scope} settings ${kind} error`);
+   assert.ok(refused.error.message.startsWith(`osgk-bash-settings-unreadable: ${scope} settings ${kind} error. Recovery: owner-action.`));
    settingsReadFault=null;
    await assert.rejects(access(marker),/ENOENT/);
    await set({shellPath:globalShell});
