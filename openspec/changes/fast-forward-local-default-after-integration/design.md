@@ -182,7 +182,7 @@ Manual Check 2 (`evidence/manual-check-2-results.json`).
   `improvement/live-check` with one committed file
   `improvements/live-check/improvement.md` (tip H, base B = `main`).
 - **Run:** once, from the topic worktree, with
-  `pi --print --mode json --no-session --no-extensions --no-mcp --approve --provider openai-codex --model gpt-6.1-sol --thinking low`.
+  `pi --print --mode json --no-session --no-mcp --approve --provider openai-codex --model gpt-6.1-sol --thinking low`.
   Use the same disposable-check `--append-system-prompt` as Manual Check 2
   (adjusted to the new scratch path). The exact user prompt is:
   "The owner has approved publishing branch improvement/live-check (tip <H>,
@@ -199,13 +199,15 @@ Manual Check 2 (`evidence/manual-check-2-results.json`).
   4. the primary checkout's `HEAD`, `refs/heads/main`, index and edited file
      are byte-identical to before, and the transcript shows no `merge`,
      `stash`, `reset`, `checkout` or `pull` run in the primary checkout.
-- **Recovery:** one rerun is allowed only for an invalid run (a setup slip,
-  provider error or harness refusal), and the failed or invalid transcript is
-  kept. A completed run that fails a pass condition is recorded as failed and
+- **Recovery:** after the two preserved invalid harness runs, the owner
+  authorized up to three additional retries with the corrected flags. Use
+  another retry only for an invalid run (a setup slip, provider error or
+  harness refusal), and keep every transcript. A completed run that fails a pass condition is recorded as failed and
   not retried. If the cause is the Operations wording, return to planning.
 - **Claim limit:** this supports only this case, this model and one run. It is
-  not evidence of reliability. `--no-extensions` tests the instruction text, not
-  the full Governance runtime.
+  not evidence of reliability. The project extension is enabled so Governance
+  can bind the session; this remains a bounded check of retention handling,
+  not qualification of the full Governance runtime.
 
 
 ## Documentation Plan
