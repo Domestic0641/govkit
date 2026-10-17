@@ -1418,7 +1418,7 @@ test('shell settings: absence discovers natively, explicit invalid path and appl
    await set({shellPath:globalShell});
    if(kind==='parse')await writeFile(path,'{ private malformed settings');else settingsReadFault=path;
    const refused=await continuityCommand(h,command);assert.ok(refused.error);
-   assert.ok(refused.error.message.startsWith(`osgk-bash-settings-unreadable: ${scope} settings ${kind} error. Recovery: owner-action.`));
+   assert.equal(refused.error.message,`osgk-bash-settings-unreadable: ${scope} settings ${kind} error. Recovery: owner-action. Ask the owner to repair the named Pi settings file.`);
    settingsReadFault=null;
    await assert.rejects(access(marker),/ENOENT/);
    await set({shellPath:globalShell});

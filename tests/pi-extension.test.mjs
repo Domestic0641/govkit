@@ -539,9 +539,13 @@ test('Automated Evidence 3: follow-on failures name their origin until a recorde
   const controller = new AbortController(); controller.abort();
   f.ctx.signal = controller.signal;
   const followOn = first(await f.ownerMessage('Interrupted'));
-  delete f.ctx.signal;
   assert.deepEqual(unavailable(followOn)?.slice(1, 4), ['osgk-context-receipt-uncertain', undefined, 're-establish']);
   assert.match(followOn, /Follows from osgk-context-binding-changed: state-result-mismatch\./);
+  // A second follow-on in the same uncertain period still names the first failure.
+  const chained = first(await f.ownerMessage('Interrupted again'));
+  delete f.ctx.signal;
+  assert.deepEqual(unavailable(chained)?.slice(1, 4), ['osgk-context-receipt-uncertain', undefined, 're-establish']);
+  assert.match(chained, /Follows from osgk-context-binding-changed: state-result-mismatch\./);
 
   // A recorded determination clears the origin; a later unrelated failure names none.
   await f.establish();
@@ -598,4 +602,24 @@ test('Automated Evidence 2: re-establish rows restore delivery after one re-esta
   });
   await restores(g, 'confirmation-attempt-unresolved');
   await rm(g.root, { recursive: true, force: true });
+});
+
+test('Automated Evidence 2: a changed fact definition renders new-session in the headline and details', async () => {
+  const f = await recoveryFixture('osgk-definition-');
+  await f.ownerMessage('Begin');
+  await f.establish();
+  const path = join(f.root, '.openspec-kit/config/agent-actions/facts.yaml');
+  await writeFile(path, (await readFile(path, 'utf8')).replace('Identifies the canonical worktree only.', 'Identifies the canonical worktree only, edited.'));
+  const delivered = (await f.ownerMessage('Continue')).messages.find(m => m.customType === 'osgk.cgf')?.content ?? '';
+  assert.deepEqual(unavailable(delivered)?.slice(1, 4), ['osgk-automatic-preparation-unavailable', undefined, 'new-session']);
+  const details = JSON.parse(delivered.slice(delivered.lastIndexOf('\n\n{') + 2));
+  assert.equal(details.diagnostic.cause, 'loaded-definition-mismatch');
+  assert.equal(details.recovery, 'new-session');
+  assert.ok(delivered.includes(details.fix));
+  // Privacy: no raw exception text or paths in delivered text or the failure record.
+  for (const text of [delivered, JSON.stringify(f.entries('osgk.cgf-failed').map(e => ({ ...e.data, worktree: undefined })))]) {
+    assert.ok(!text.includes(f.root), 'no path');
+    assert.doesNotMatch(text, /fact-implementation-invalid|Error:|\bat .+\.mjs:\d+/);
+  }
+  await rm(f.root, { recursive: true, force: true });
 });

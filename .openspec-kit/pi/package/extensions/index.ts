@@ -167,25 +167,30 @@ export function registerActionBash(pi: ExtensionAPI) {
   }
   function failureDelivery(code: string, cause: string | null = null, detail: any = null, origin: any = null) {
     // A follow-on receipt uncertainty takes its origin's class and fix.
-    const advice = code === "osgk-context-receipt-uncertain" && origin ? recoveryLine(origin.code, origin.cause) : recoveryLine(code, cause);
+    // The headline class matches the attached details, and a receipt
+    // uncertainty takes its origin's advice.
+    const advice = code === "osgk-context-receipt-uncertain" && origin ? origin.advice ?? recoveryLine(origin.code, origin.cause)
+      : detail?.recovery ? `Recovery: ${detail.recovery}. ${detail.fix}` : recoveryLine(code, cause);
     const followsFrom = origin ? ` Follows from ${origin.code}${origin.cause ? ": " + origin.cause : ""}.` : "";
     return {failed: true, message: {role: "custom", customType: "osgk.cgf", display: false,
       content: `Automatic Governance instructions are unavailable (${code}${cause ? ": " + cause : ""}). ${advice}${followsFrom}\n\nFrame-dependent work is paused. Previous determinations and failed delivery grant no current permission. Known native effects may be uncertain. You may inspect the failure and obtain fresh instructions with ./osgk governance.confirm-frame from the repository root if current tools/source qualification is available. Use only a successfully delivered current result and normal approval/workflow gates. Do not replay uncertain effects or infer permission from historical clarification records. If fresh qualification is unavailable, report the concrete blocker. Narrow read-only diagnosis does not require restored frame-dependent permission. Do not repeat a failed confirmation without new evidence.` + (detail ? "\n\n" + JSON.stringify(detail) : "")}};
   }
   // Most recent failure for follow-on attribution; cleared wherever
   // recording uncertainty clears. In memory only.
-  let lastFailure: {code: string, cause: string | null} | null = null;
-  function markProjectionFailure(ctx: any, diagnostic: string, cause: string | null = null) {
+  let lastFailure: {code: string, cause: string | null, advice?: string} | null = null;
+  function markProjectionFailure(ctx: any, diagnostic: string, cause: string | null = null, advice?: string) {
     // Never project or retain host exception text, paths or private arguments.
     const previous = lastFailure;
     diagnostic = ["osgk-context-body-too-large", "osgk-context-binding-changed", "osgk-context-source-changed", "osgk-context-receipt-uncertain", "osgk-context-receipt-unverified", "osgk-confirmation-attempt-unresolved"].includes(diagnostic) ? diagnostic : "osgk-automatic-preparation-unavailable";
     cause = diagnostic === "osgk-context-binding-changed" && BINDING_CAUSES.includes(cause as string) ? cause : null;
     historyUncertain = true;
-    lastFailure = {code: diagnostic, cause};
+    lastFailure = {code: diagnostic, cause, ...(advice ? {advice} : {})};
     try { pi.appendEntry("osgk.cgf-failed", {schema:"osgk-cgf-failure/v1",sessionId:ctx.sessionManager.getSessionId(),worktree:ctx.cwd,diagnostic:diagnostic.slice(0,1024),...(cause ? {cause} : {})}); }
     catch { /* No claim of durable failure recording; reuse stays uncertain. */ }
     // A follow-on names its origin: a receipt uncertainty or a repeat.
     const followOn = previous && (diagnostic === "osgk-context-receipt-uncertain" || (previous.code === diagnostic && previous.cause === cause));
+    // A chain of follow-ons keeps naming the first failure.
+    if (followOn) lastFailure = previous;
     return {code: diagnostic, cause, origin: followOn ? previous : null};
   }
   async function qualifiedKernel(ctx: any) {
@@ -418,12 +423,14 @@ export function registerActionBash(pi: ExtensionAPI) {
         details: {deliveryId: envelope.deliveryId, invocationId: record?.invocationId ?? null, osgk: {...result, renderedAgent: undefined, presentation: undefined, invocation: undefined, historyRecorded, historyReason: reason, historyDurability: "unknown", effects: [{id:"native-action-entry-append",attempted:Boolean(record && native.verified),outcome:historyRecorded===true?"performed":historyRecorded===false?"unavailable":"uncertain",durability:"unknown",reason}]}}}};
       return;
     } catch (error) {
-      const failure = markProjectionFailure(ctx, error instanceof Error ? error.message : "unknown", (error as any)?.osgkCause);
+      const message = error instanceof Error ? error.message : "unknown";
       // A qualified context failure keeps its own code and cause; only other
       // exceptions become preparation-unavailable with a verifier cause.
+      const details = message.startsWith("osgk-context-") ? null : confirmationFailureDetails({phase: "preparation", cause: finiteVerifierCause(error, "source")});
+      const failure = markProjectionFailure(ctx, message, (error as any)?.osgkCause, details ? `Recovery: ${details.recovery}. ${details.fix}` : undefined);
       currentDelivery = failure.code.startsWith("osgk-context-")
         ? failureDelivery(failure.code, failure.cause, null, failure.origin)
-        : failureDelivery("osgk-automatic-preparation-unavailable", null, confirmationFailureDetails({phase: "preparation", cause: finiteVerifierCause(error, "source")}), failure.origin);
+        : failureDelivery("osgk-automatic-preparation-unavailable", null, details, failure.origin);
       return;
     }
   }

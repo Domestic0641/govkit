@@ -250,7 +250,7 @@ Review. They aren't treated as passed.
   as a runner problem). All pass except
   `tests/governance-fact-catalog.test.mjs` "generated catalog is stable and
   check mode detects drift".
-- **Pre-existing failure:** a clean detached worktree at `cf606e39`/HEAD
+- **Pre-existing failure:** a clean detached worktree at `0f0bf39a` (the last plan commit, before any execute edit)
   shows the same failure, and
   `generate-agent-action-catalog.mjs --check` reports drift there too. The
   drift is from earlier work, not this change. The regenerated catalog was
@@ -258,3 +258,56 @@ Review. They aren't treated as passed.
   as passed.
 - `openspec validate classify-governance-failure-recovery --strict`: valid.
 - `git diff --check`: clean.
+
+## Base commits
+
+- **`c424fb5c`:** the change base (`main` when the change was scaffolded).
+  Use it for delivery diffs.
+- **`0f0bf39a`:** the last plan commit (D6 plan update). It has the same
+  runtime and test code as `c424fb5c`. The reproduction and the
+  pre-existing catalog-failure check ran there.
+- **`745a90de`:** the first delivered commit, reviewed in Change Review
+  round 1.
+
+## Change Review round 1 corrections
+
+- **RF-1:**
+  - **Code:** the headline class for `osgk-automatic-preparation-unavailable`
+    now comes from the attached `confirmationFailureDetails` (`recovery` and
+    `fix`), so the headline and details agree. The same advice is stored on
+    `lastFailure`, so a follow-on receipt uncertainty inherits it.
+  - **Test:** "a changed fact definition renders new-session in the
+    headline and details" edits a fact definition in the fixture. It
+    asserts the `loaded-definition-mismatch` cause, `new-session` in both
+    the headline and the details, and the same fix text.
+- **RF-2:**
+  - **Code:** a follow-on no longer replaces `lastFailure`, so a chain of
+    follow-ons keeps naming the first failure and its class.
+  - **Test:** Evidence 3 adds a second interrupted message and asserts it
+    still says "Follows from osgk-context-binding-changed:
+    state-result-mismatch".
+- **Check that the new tests catch the bugs:** with `index.ts` restored to
+  `745a90de`, both tests fail (0/2). With the fix, they pass.
+- **RF-3:**
+  - **Privacy:** the RF-1 test asserts that neither the delivered text nor
+    the `osgk.cgf-failed` records contain the fixture path,
+    `fact-implementation-invalid`, `Error:` or a stack frame. The record's
+    `worktree` field is excluded because it is an existing, intended
+    identity field.
+  - **Records:** the base commits are reconciled above, and 5.2 is restated
+    below.
+  - **Generated views:** this change edits no action definition or catalog
+    input. The catalog drift is present at `0f0bf39a`, so the catalog
+    `--check` cannot pass on this branch for reasons this change didn't
+    cause.
+- **RF-4:** the settings assertion is an exact `equal` again, on the full
+  new message (prefix, `Recovery: owner-action.` and the fix).
+- **RF-5:** the next review round uses `--baseline c424fb5c`.
+- **Observation (source-changed text):** at `c424fb5c`, `failureDelivery`
+  rendered every code, `source-changed` included, with the same shared
+  paragraph. The only change is the inserted recovery line, so the meaning
+  is preserved.
+- **5.2, restated:** every test file passes except the pre-existing
+  catalog-drift test in `tests/governance-fact-catalog.test.mjs`. This
+  change didn't cause that failure, and it is disclosed as a waived-scope
+  exception, not reported as passed.
