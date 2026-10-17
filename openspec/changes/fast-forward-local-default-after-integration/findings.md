@@ -101,3 +101,40 @@ Checkpoint decision: source owner Execute; 13b59e3a is the frozen relied-upon
 delivery and is preserved. Append this preflight in one Execute successor for
 durable session transfer, then use session-handoff for Change Review. No push,
 archive or production mutation is included.
+
+## Change Review: initial completed delivery at 75ade937
+
+Stage 1: isolated read-only, `paseo-session: contained (pi-reviewer)`,
+requested and observed claude-bridge/claude-opus-5-5 low; baseline 275103a3;
+result validated, post-check completed (cannot detect pushes or outside writes).
+It found no material production defect and reported two evidence-record gaps.
+
+Presiding checks at 75ade937: focused suites 9/9, `./osgk-test` 89/89, strict
+validation and `git diff --check 275103a3 HEAD` passed. No source or test path
+changed after delivery 7413f186.
+
+### CR-1: Setup script does not reproduce the passing live run
+
+Accepted. `evidence/live-check.py` always creates a new `mkdtemp` fixture, writes
+the first invalid run's file names and keeps the superseded claim limit, while
+the approved runs reused and corrected `/tmp/osgk-local-default-live-f7t_28h5`.
+evidence.md's statement that the script records the correction is inaccurate.
+The behavioral verdicts remain supported within the tested conditions; the
+provenance record is not. Implementation-only evidence correction: state the
+in-place fixture reuse and exact corrections, and either fix the script
+(new output names, current claim limit, recorded fixture correction) or mark it
+as the original-run script. Preserve all transcripts; do not rerun.
+
+### CR-2: Scenario-to-test mapping missing
+
+Accepted. Task 3.1 requires mapping each spec scenario to its test step;
+evidence.md gives only a general statement. Implementation-only evidence
+correction: add a table pairing each scenario in the spec delta with its test
+step or integrate-route test. No test changes.
+
+### Disposition and route
+
+Both are bounded Execute record corrections; no plan, spec, roadmap or
+production change. Acceptance readiness waits for them. Change Review has no
+Execute authority; the owner may invoke Change Execute for CR-1 and CR-2, then
+return to this Change Review with bounded coverage.
