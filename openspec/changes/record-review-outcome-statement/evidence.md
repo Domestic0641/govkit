@@ -547,3 +547,20 @@ Superseded for revised delivery: old separate-statement AE-3, old Review and
 HA-1. No roadmap, publication, acceptance, completion or Windows effects.
 One `execute:` successor will preserve relied-on base `05d5040864b5b68e1988d1972396e287caa55b30`;
 automatic Change Review Preflight follows immediately, not an owner stop.
+
+
+## Revised Change Review Preflight handoff
+
+Preflight execution, factor evidence, automatic provenance, frozen delivery
+and selected isolation are recorded once in findings, “Revised delivery —
+automatic Change Review Preflight”. This entry references that source rather
+than duplicating it. Renewed independent Review and HA-1 remain pending.
+
+Same-context rewrite targets: that Preflight record and the owner-facing
+routing explanation, for the receiving planner and owner. The rewrite leads
+with automatic provenance/frozen delivery, separates coverage factors from
+the routing decision, and replaces a generic “fresh review needed” with the
+concrete producer/consumer contract change. Exact hashes, scope, profile,
+permissions and pending acceptance are retained. The handoff is materially
+simplified; factor labels and identifiers are substantially retained for
+reconstructable routing. No target remains unresolved.

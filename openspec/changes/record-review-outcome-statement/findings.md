@@ -278,3 +278,71 @@ Checkpoint choice: `b85d7af2` is substantively reviewed and must remain.
 Create one terminal records-only successor with the source `update:` prefix,
 limited to this findings section and evidence result. Do not amend relied-on
 predecessors. No publication is needed for the retained same-workspace handoff.
+
+
+## Revised delivery — automatic Change Review Preflight
+
+Entry is automatic from completed Execute tasks 4.1–4.4, not a new human
+review request. Reviewed plan base: `05d5040864b5b68e1988d1972396e287caa55b30`.
+Frozen delivery: `b5ab60bfe0ff46d9ad2d2fd699a1500f07942ee6`.
+Prior independently reviewed delivery: `a472c432` (original producer-only
+rule), with historical review/acceptance records through `0a9ea291`.
+The revised plan was stable at `05d50408`; it is not delivery review.
+
+Fresh OpenSpec 1.14.1 preflight and actual Paseo placement passed at frozen
+delivery. Apply is all_done, 9/9 complete. Canonical worktree and workspace
+`wks_c8c72515cc7e2d85` are unchanged; no unrelated dirt or operation was found.
+Scope is the exact eight-path diff `05d50408..b5ab60bf`: Review and Complete
+skills; Operations, Planning, Review and Testing standards; change-local
+tasks/evidence. Documentation and workflow-rules remain unchanged-compatible.
+Evidence and direct effects are in evidence tasks 4.1–4.4. Both deltas remain
+unchanged from the reviewed plan; accepted specs remain untouched.
+
+Coverage factors:
+
+- Scope: known producer, consumer and directly conflicting shared passages;
+  all eight paths and consequential effects are identified.
+- Risk: owner may complete despite review blockers; exact question, honest
+  waiver and independent guards must work together. No executable or external
+  effect is introduced by delivery.
+- Complexity: modest prose changes, but record qualification, blocker advice,
+  owner choice and independent failures interact across lifecycle owners.
+- Uncertainty: source consistency is directly inspectable; future agent
+  compliance/live use remains unproved.
+- Reversibility: ordinary versioned prose; no migration or destructive state.
+- Invalidated claims: original separate-success-statement trace and original
+  acceptance do not cover revised behavior. Historical executable proof remains
+  usable only for unchanged executable behavior.
+- Credible alternatives: producer-only fix is insufficient; automatic
+  completion loses informed choice; selected contract follows the revised plan.
+- Direct provability: inspect all decision branches, 45 accepted scenario
+  occurrences and changed consumers. No prose-presence test establishes judgment.
+
+Coverage: **effectively new**, because the original producer-only contract is
+replaced by an interacting producer/consumer owner-decision contract, not
+merely a record-location wording correction. Rigor: focused procedural
+challenge. Automatic Change Review therefore selects isolated read-only Stage 1.
+Move to a fresh planner so it dispatches contained Stage 1 and presides over
+Stage 2. Do not reclassify this as human entry or infer renewed HA-1.
+
+The receiving planner must inspect the complete revised plan/deltas, actual
+delivery and AE-1/AE-3 trace, independently check archive applicability and
+all affected repeated-scenario owners, qualify AE-2 reuse, and resolve review
+findings before renewed HA-1. Preserve the known limitation: changed links
+resolve, but an unrelated pre-existing planning fragment is broken and was
+not repaired. No Review finding has yet been adjudicated for revised delivery.
+No completion, archive, acceptance or publication effect is authorized here.
+
+Routing selection: session-handoff profile for osgk-change-review resolves
+planner/default to `pi`, `claude-bridge/claude-opus-5-5`, low, with
+`ask-on-escalation`; live inventory validates the exact ID. The prior owner
+model choice covered only Execute and is not reused for Review. The configured
+default permits this launch without escalation or another yes. The receiver
+resolves the isolated Stage 1 role independently under its owning rules.
+
+Checkpoint action: automatic Review record preparation, source mutation owner
+Execute, prefix/message `execute: use one review record and informed completion
+choice`. Frozen delivery `b5ab60bf` must remain recoverable as the cross-session
+baseline. Create one terminal records-only successor with that prefix/message;
+do not amend the frozen delivery. Only findings/evidence are staged. Local
+same-workspace handoff requires no publication under balanced policy.
