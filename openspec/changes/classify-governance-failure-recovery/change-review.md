@@ -45,3 +45,24 @@
 - **Result:** not accepted. Two owner decisions are needed (RF2-1 and the
   unprovable rows in RF2-2). The defect-batch limit is reached, so this
   stops for the owner.
+
+- **Round 2 routing update:** the owner decided RF2-1 as warn-and-continue
+  ("it just gives an alert and asks them to read the live file"), so its
+  Change Update / Plan Review route was not needed. The unprovable RF2-2
+  rows were kept ("that's fine"). Corrections are at `f90013d9`.
+
+## Round 3
+
+- **Reviewed commit:** `f90013d9`, with baseline `c424fb5c`.
+- **Stage 1:** isolated session `ee13de2b-1cf3-4534-8973-cae276a65495`
+  (`claude-bridge/claude-opus-5-5`, medium thinking). Stage 1 confirmed
+  the round 1 and round 2 corrections.
+
+| Finding | Disposition | Route |
+| --- | --- | --- |
+| RF3-1: four or five other accepted requirements still require refusal on a loaded/current rules mismatch (`governance-action-qualification` ~600; `governed-work` 2363 and 6370; `agent-action-runtime` 1986; possibly "no policy hot reload") | Accepted. Without deltas, the accepted specs would contradict D0 after archive. | **Owner decision:** approve adding MODIFIED deltas that change only the divergence meaning, including the third capability `governed-work`. Then Change Update and Plan Review. |
+| RF3-2: (a) a planning conditional left in a spec scenario; (b) the follow-on requirement still names "repeated" failures; (c) the cut-off-marker case is not stated in the spec | Accepted. Spec wording only, matching delivered behavior and owner decisions. | Change Update, in the same batch as RF3-1. |
+| RF3-3: stale or contradictory proposal and evidence text (tool-error list, Evidence 4 kernel wording, the "Why" trigger, the §4.1 table) | Accepted. Wording only. | Change Execute, after Plan Review. |
+
+- **Result:** not accepted. RF3-1 changes protected spec meaning in a
+  third capability, so it stops for the owner.
