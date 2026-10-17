@@ -1,0 +1,204 @@
+﻿git : Note: switching to '4e0eefaf2fa5b921d70b0978d87c96b28f46c6da'.
+At line:6 char:3
++   git -c core.longpaths=true clone -q hrc-98d79cc0.bundle $clone *>>  ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Note: switching...c96b28f46c6da'.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD: 98d79cc0a97e10401dbe2b06ab2d966712c4e4e7
+node: v24.20.0; git: git version 2.55.0.windows.3
+fatal: ambiguous argument 'v1.12.0^{commit}': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+warning: in the working copy of '.openspec-kit/lib/pi-bundled-source.mjs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.openspec-kit/lib/pi-version.mjs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.openspec-kit/pi/package/extensions/index.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.pi/extensions/osgk.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.openspec-kit/lib/pi-bundled-source.mjs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.openspec-kit/lib/pi-version.mjs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.openspec-kit/pi/package/extensions/index.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.pi/extensions/osgk.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.openspec-kit/lib/pi-version.mjs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.pi/extensions/osgk.ts', LF will be replaced by CRLF the next time Git touches it
+fatal: ambiguous argument 'v1.12.0^{commit}': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+fatal: ambiguous argument 'v1.10.0^{commit}': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+✖ finite predecessor catalog covers every promised identity reproducibly (134.247ms)
+✔ historical manifest uses current bytes, modes, block, and no ancestry metadata (437.5586ms)
+✖ current manifest hashes the canonical marked block inside the archived template (712.5948ms)
+✔ release publication uses one platform-neutral immutable GitHub sequence (0.5177ms)
+✔ v1.13.0-shaped delayed attestation retries only the unfinished verification (0.283ms)
+✔ exhausted attestation verification returns commands without repeating publication (0.374ms)
+✔ non-attestation verification errors are rethrown on the first call (0.373ms)
+✔ publication stops before creating a release when its source commit is not pushed (0.1996ms)
+✔ release command suggests patch minor and major tags from the latest canonical tag (0.5281ms)
+✔ prompted and explicit candidates propagate the canonical predecessor identity (0.7124ms)
+✔ canonical source uses its own builder and preserves a dirty caller on success and failure (13538.7537ms)
+✖ release binding needs one coherent bundled source, not a package recommendation (127.0032ms)
+✖ bundled staged asset binds exact entry, implementation and guard bytes (700.8015ms)
+✔ bundled source rejects missing entry and mismatched entry before release construction (7010.3501ms)
+✔ release ownership flags follow the tar implementation, not the host platform (0.4414ms)
+✖ release bundle preserves same-source Pi bytes without independent package pins (187.1091ms)
+✖ release builder rejects invalid predecessor identities before writing a bundle (132.0605ms)
+✔ Linux and Windows launchers forward to the same Node entry points (1.1474ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 12
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 36412.4178
+
+✖ failing tests:
+
+test at tests\osgk-release-bundle.test.mjs:25:1
+✖ finite predecessor catalog covers every promised identity reproducibly (134.247ms)
+  Error: git-failed
+      at coded (file:///C:/Users/millard1/AppData/Local/paseo-remote-mcp/harden-relea-841c459b/s-80fbb51b241f/hrc-clone/scripts/osgk-release-bundle.mjs:25:52)
+      at run (file:///C:/Users/millard1/AppData/Local/paseo-remote-mcp/harden-relea-841c459b/s-80fbb51b241f/hrc-clone/scripts/osgk-release-bundle.mjs:28:51)
+      at text (file:///C:/Users/millard1/AppData/Local/paseo-remote-mcp/harden-relea-841c459b/s-80fbb51b241f/hrc-clone/scripts/osgk-release-bundle.mjs:31:36)
+      at supportedCompatibilityCatalog (file:///C:/Users/millard1/AppData/Local/paseo-remote-mcp/harden-relea-841c459b/s-80fbb51b241f/hrc-clone/scripts/osgk-release-bundle.mjs:144:25)
+      at TestContext.<anonymous> (file:///C:/Users/millard1/AppData/Local/paseo-remote-mcp/harden-relea-841c459b/s-80fbb51b241f/hrc-clone/tests/osgk-release-bundle.test.mjs:36:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    code: 'git-failed',
+    operation: 'rev-parse',
+    status: 128
+  }
+
+test at tests\osgk-release-bundle.test.mjs:57:1
+✖ current manifest hashes the canonical marked block inside the archived template (712.5948ms)
+  Error: git-failed
+      at coded (file:///C:/Users/millard1/AppData/Local/paseo-remote-mcp/harden-relea-841c459b/s-80fbb51b241f/hrc-clone/scripts/osgk-release-bundle.mjs:25:52)
+      at run (file:///C:/Users/millard1/AppData/Local/paseo-remote-mcp/harden-relea-841c459b/s-80fbb51b241f/hrc-clone/scripts/osgk-release-bundle.mjs:28:51)
+      at text (file:///C:/Users/millard1/AppData/Local/paseo-remote-mcp/harden-relea-841c459b/s-80fbb51b241f/hrc-clone/scripts/osgk-release-bundle.mjs:31:36)
+      at supportedCompatibilityCatalog (file:///C:/Users/millard1/AppData/Local/paseo-remote-mcp/harden-relea-841c459b/s-80fbb51b241f/hrc-clone/scripts/osgk-release-bundle.mjs:144:25)
+      at currentReleaseManifest (file:///C:/Users/millard1/AppData/Local/paseo-remote-mcp/harden-relea-841c459b/s-80fbb51b241f/hrc-clone/scripts/osgk-release-bundle.mjs:163:19)
+      at TestContext.<anonymous> (file:///C:/Users/millard1/AppData/Local/paseo-remote-mcp/harden-relea-841c459b/s-80fbb51b241f/hrc-clone/tests/osgk-release-bundle.test.mjs:58:26)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19) {
+    code: 'git-failed',
+    operation: 'rev-parse',
+    status: 128
+  }
+
+test at tests\osgk-release-bundle.test.mjs:273:1
+✖ release binding needs one coherent bundled source, not a package recommendation (127.0032ms)
+  Error: Command failed: git rev-parse v1.12.0^{commit}
+  fatal: ambiguous argument 'v1.12.0^{commit}': unknown revision or path not in the working tree.
+  Use '--' to separate paths from revisions, like this:
+  'git <command> [<revision>...] -- [<file>...]'
+  
+      at genericNodeError (node:internal/errors:986:15)
+      at wrappedFn (node:internal/errors:540:14)
+      at checkExecSyncError (node:child_process:942:11)
+      at execFileSync (node:child_process:978:15)
+      at TestContext.<anonymous> (file:///C:/Users/millard1/AppData/Local/paseo-remote-mcp/harden-relea-841c459b/s-80fbb51b241f/hrc-clone/tests/osgk-release-bundle.test.mjs:274:27)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12) {
+    status: 128,
+    signal: null,
+    output: [ null, 'v1.12.0^{commit}\n', "fatal: ambiguous argument 'v1.12.0^{commit}': unknown revision or path not in the working tree.\nUse '--' to separate paths from revisions, like this:\n'git <command> [<revision>...] -- [<file>...]'\n" ],
+    pid: 3228,
+    stdout: 'v1.12.0^{commit}\n',
+    stderr: "fatal: ambiguous argument 'v1.12.0^{commit}': unknown revision or path not in the working tree.\nUse '--' to separate paths from revisions, like this:\n'git <command> [<revision>...] -- [<file>...]'\n"
+  }
+
+test at tests\osgk-release-bundle.test.mjs:281:1
+✖ bundled staged asset binds exact entry, implementation and guard bytes (700.8015ms)
+  Error: git-failed
+      at coded (file:///C:/Users/millard1/AppData/Local/paseo-remote-mcp/harden-relea-841c459b/s-80fbb51b241f/hrc-clone/scripts/osgk-release-bundle.mjs:25:52)
+      at run (file:///C:/Users/millard1/AppData/Local/paseo-remote-mcp/harden-relea-841c459b/s-80fbb51b241f/hrc-clone/scripts/osgk-release-bundle.mjs:28:51)
+      at text (file:///C:/Users/millard1/AppData/Local/paseo-remote-mcp/harden-relea-841c459b/s-80fbb51b241f/hrc-clone/scripts/osgk-release-bundle.mjs:31:36)
+      at supportedCompatibilityCatalog (file:///C:/Users/millard1/AppData/Local/paseo-remote-mcp/harden-relea-841c459b/s-80fbb51b241f/hrc-clone/scripts/osgk-release-bundle.mjs:144:25)
+      at currentReleaseManifest (file:///C:/Users/millard1/AppData/Local/paseo-remote-mcp/harden-relea-841c459b/s-80fbb51b241f/hrc-clone/scripts/osgk-release-bundle.mjs:163:19)
+      at TestContext.<anonymous> (file:///C:/Users/millard1/AppData/Local/paseo-remote-mcp/harden-relea-841c459b/s-80fbb51b241f/hrc-clone/tests/osgk-release-bundle.test.mjs:282:24)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19) {
+    code: 'git-failed',
+    operation: 'rev-parse',
+    status: 128
+  }
+
+test at tests\osgk-release-bundle.test.mjs:331:1
+✖ release bundle preserves same-source Pi bytes without independent package pins (187.1091ms)
+  Error: Command failed: git rev-parse v1.12.0^{commit}
+  fatal: ambiguous argument 'v1.12.0^{commit}': unknown revision or path not in the working tree.
+  Use '--' to separate paths from revisions, like this:
+  'git <command> [<revision>...] -- [<file>...]'
+  
+      at genericNodeError (node:internal/errors:986:15)
+      at wrappedFn (node:internal/errors:540:14)
+      at checkExecSyncError (node:child_process:942:11)
+      at execFileSync (node:child_process:978:15)
+      at TestContext.<anonymous> (file:///C:/Users/millard1/AppData/Local/paseo-remote-mcp/harden-relea-841c459b/s-80fbb51b241f/hrc-clone/tests/osgk-release-bundle.test.mjs:336:29)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12) {
+    status: 128,
+    signal: null,
+    output: [ null, 'v1.12.0^{commit}\n', "fatal: ambiguous argument 'v1.12.0^{commit}': unknown revision or path not in the working tree.\nUse '--' to separate paths from revisions, like this:\n'git <command> [<revision>...] -- [<file>...]'\n" ],
+    pid: 31984,
+    stdout: 'v1.12.0^{commit}\n',
+    stderr: "fatal: ambiguous argument 'v1.12.0^{commit}': unknown revision or path not in the working tree.\nUse '--' to separate paths from revisions, like this:\n'git <command> [<revision>...] -- [<file>...]'\n"
+  }
+
+test at tests\osgk-release-bundle.test.mjs:365:1
+✖ release builder rejects invalid predecessor identities before writing a bundle (132.0605ms)
+  Error: Command failed: git rev-parse v1.10.0^{commit}
+  fatal: ambiguous argument 'v1.10.0^{commit}': unknown revision or path not in the working tree.
+  Use '--' to separate paths from revisions, like this:
+  'git <command> [<revision>...] -- [<file>...]'
+  
+      at genericNodeError (node:internal/errors:986:15)
+      at wrappedFn (node:internal/errors:540:14)
+      at checkExecSyncError (node:child_process:942:11)
+      at execFileSync (node:child_process:978:15)
+      at TestContext.<anonymous> (file:///C:/Users/millard1/AppData/Local/paseo-remote-mcp/harden-relea-841c459b/s-80fbb51b241f/hrc-clone/tests/osgk-release-bundle.test.mjs:366:17)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12) {
+    status: 128,
+    signal: null,
+    output: [ null, 'v1.10.0^{commit}\n', "fatal: ambiguous argument 'v1.10.0^{commit}': unknown revision or path not in the working tree.\nUse '--' to separate paths from revisions, like this:\n'git <command> [<revision>...] -- [<file>...]'\n" ],
+    pid: 34824,
+    stdout: 'v1.10.0^{commit}\n',
+    stderr: "fatal: ambiguous argument 'v1.10.0^{commit}': unknown revision or path not in the working tree.\nUse '--' to separate paths from revisions, like this:\n'git <command> [<revision>...] -- [<file>...]'\n"
+  }
+EXIT: 1
+CLONE_REMOVED: True

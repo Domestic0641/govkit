@@ -106,3 +106,26 @@ Review-owned correction: an earlier version of this section said the injection h
 - The owner reports the injection is not user-visible, which matches `display: false` and the accepted requirement "Automatic Governance guidance remains model-only context".
 
 No delivery code or document changed with this correction.
+
+## Completion rehearsal blocked by current default
+
+Accepted checkpoint A: `707f18af24c536043198158fc89a332dbbe25ca7`. HA-1 and HA-2 are accepted as delivered, as recorded in findings.md (owner: "I'll accept it as it is"). The owner authorized completion and subsequently instructed that the integrated result must leave main's generated HTML unchanged. That exception does not waive specification conflicts or the required passing archive rehearsal.
+
+Fresh OpenSpec 1.14.1 preflight passed; planning is complete, all 14 tracked tasks are done, and strict change validation passed. The initial GitHub policy report was direct-eligible; no integration occurred.
+
+Published main advanced from `abc04f0d7a502f91899b2efee0b0c30605e475a8` to qualified target T `fd5be7f7ba96d94960614a236bc862e824aafaee`. Ran `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change fix-governance-command-worktree-checkout-mismatch --target-ref fd5be7f7ba96d94960614a236bc862e824aafaee --json`. Result: `merge-conflict`, exit 1. Reported paths:
+
+- `.openspec-kit/docs/generated/governance-actions.html`
+- `openspec/specs/agent-action-runtime/spec.md`
+
+Raw merge diagnostics reported content conflicts in both paths, with automatic merging of interfaces.mjs, session.mjs, harness-workspaces.md and agent-action-runtime.test.mjs. The rehearsal's temporary copy was disposable; no real archive or accepted-spec synchronization occurred. No HTML, roadmap, implementation, branch, integration or remote publication mutation occurred. No completion checkpoint C or merge M exists. The active change, accepted checkpoint and Paseo workspace are retained.
+
+Recovery route: Change Execute incorporates current T under qualified correction authority, preserving the owner's HTML limit; Change Review requalifies affected proof and acceptance before Change Complete retries. Do not bypass the rehearsal or resolve the spec conflict within completion.
+
+## Authorized changed-base correction
+
+Owner authorized fixing the conflict and finishing. Incorporated published main `fd5be7f7ba96d94960614a236bc862e824aafaee` with a no-fast-forward merge, preserving the relied-upon accepted checkpoint. The only textual conflict was generated governance-actions.html; resolved with main's exact bytes under the owner's instruction not to change that file. Accepted specs are imported unchanged from main; this change's delta remains active for transactional archive synchronization. No implementation conflict required manual resolution.
+
+Focused runtime tests passed: 107 tests, zero failures or skips. `./osgk-test` passed: 89 tests, zero failures or skips. Strict change validation passed. Generator --check reports only governance-actions.html drift: this check is waived for that file by the owner's exact keep-main instruction, not passed; the generated catalog can be stale. Raw cached whitespace checking reported only immutable Windows evidence logs imported from main; those bytes were retained unchanged. Ordinary correction evidence passes whitespace checks.
+
+Rewrite reconciliation: simplified the correction explanation to distinguish imported main history, the exact HTML exception, passing runtime proof and the known generated-catalog limitation. Commands, counts and authority boundaries retained.

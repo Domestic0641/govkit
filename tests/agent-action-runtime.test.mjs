@@ -125,6 +125,23 @@ async function beforeTurn(h, prompt = 'Synthetic owner direction') {
 function assistantQuestion(h, text = 'Which target should I use?', stopReason = 'stop') {
  return h.manager.appendMessage({role:'assistant',content:[{type:'text',text}],api:'openai-responses',provider:'fixture',model:'fixture',usage:{input:0,output:0,cacheRead:0,cacheWrite:0,totalTokens:0,cost:{input:0,output:0,cacheRead:0,cacheWrite:0,total:0}},stopReason,timestamp:Date.now()});
 }
+test('missing native context names Pi trust coverage without changing the no-Pi message', async t => {
+ const root=await mkdtemp(join(tmpdir(),'osgk-native-trust-')),agent=join(root,'agent'),project=join(root,'workspaces','change');
+ await mkdir(project,{recursive:true});await mkdir(agent);t.after(()=>rm(root,{recursive:true,force:true}));
+ const noPi='Use the project-trusted Pi/Paseo bash wrapper; native correlation is unavailable.';
+ assert.equal((await nativeContext(project,{HOME:root,PI_CODING_AGENT_DIR:agent})).reason,noPi);
+ const env={HOME:root,PI_CODING_AGENT_DIR:agent,PI_SESSION_ID:'session'};
+ let value=await nativeContext(project,env);assert.match(value.reason,/No saved Pi trust decision covers/);assert.match(value.reason,/\/trust/);
+ await writeFile(join(agent,'trust.json'),JSON.stringify({[project]:false}));
+ value=await nativeContext(project,env);assert.match(value.reason,/saved trust decision declines/);assert.match(value.reason,/Do not edit trust\.json/);
+ await writeFile(join(agent,'trust.json'),JSON.stringify({[project]:true}));
+ assert.match((await nativeContext(project,env)).reason,/extension did not load or bind/);
+ await writeFile(join(agent,'trust.json'),'invalid');
+ assert.equal((await nativeContext(project,env)).reason,noPi+' Pi trust could not be checked.');
+ await writeFile(join(agent,'trust.json'),JSON.stringify({}));await writeFile(join(agent,'settings.json'),JSON.stringify({defaultProjectTrust:'always'}));
+ assert.match((await nativeContext(project,env)).reason,/Pi trust covers/);
+});
+
 test('four-mode semantic union rejects scope, frame leaks and approval tokens',()=>{
  for(const mode of ['governed','operate','direct','read-only'])assert.equal(validateWorkingStateInput(semantic(mode)).workingMode,mode);
  for(const value of [{workingMode:'unknown'},{workingMode:'direct',scope:'approved'},{...semantic('governed'),generation:2},{workingMode:'operate',frame:semantic('governed').frame}])assert.throws(()=>validateWorkingStateInput(value));
@@ -548,9 +565,11 @@ test('replacement continuity projection preserves verified history and rejects e
  assert.equal(projectHistory([...entries,{...entries[0],id:'duplicate-invocation'}],options).determination,null);
  assert.equal(projectHistory([{id:'malformed',data:{}}],options).determination,null);
  const invalid=semantic('governed');invalid.frame.target.identity='missing-existing-target';
- const error=await h.call('establish',invalid);assert.ok(error.record&&error.record.result.kind==='error');
+ const beforeErrors=h.manager.getBranch().filter(e=>e.customType==='osgk.action').length;
+ const error=await h.call('establish',invalid);assert.equal(error.record,undefined);assert.match(error.error.message,/target-entry-incompatible/);
  const later=h.manager.getBranch();const records=later.filter(e=>e.customType==='osgk.action').map(e=>({id:e.id,data:e.data}));
- assert.equal(projectHistory(records,{...options,ancestorIds:later.map(e=>e.id),resultCallIds:[call.id,error.id]}).determination,null);
+ assert.equal(records.length,beforeErrors,'target refusal creates no action history');
+ assert.equal(projectHistory(records,{...options,ancestorIds:later.map(e=>e.id),resultCallIds:[call.id]}).determination.frame.target.identity,'confirm-governed-frame');
 });
 
 test('replacement startup reuses verified persisted matching session',async()=>{

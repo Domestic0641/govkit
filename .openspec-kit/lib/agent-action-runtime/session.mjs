@@ -8,7 +8,16 @@ const text = value => typeof value === 'string' && value.length > 0;
 export async function nativeContext(root, env = process.env) {
   const unavailable = reason => ({ verified: false, reason, forceFreshContext: true, history: null });
   const raw = env.OSGK_PI_ACTION_CONTEXT;
-  if (!raw) return unavailable('Use the project-trusted Pi/Paseo bash wrapper; native correlation is unavailable.');
+  if (!raw) {
+    const fallback = 'Use the project-trusted Pi/Paseo bash wrapper; native correlation is unavailable.';
+    if (!env.PI_SESSION_ID) return unavailable(fallback);
+    const { piTrustCoverage } = await import('../pi-trust.mjs');
+    const trust = await piTrustCoverage(root, { env });
+    if (trust.status === 'declined') return unavailable(`Pi's saved trust decision declines ${JSON.stringify(trust.decisionPath)}, so the OSGK extension did not load. Ask the owner whether to trust it with Pi's /trust, then start a new session. Do not edit trust.json.`);
+    if (trust.status === 'no-saved-decision') return unavailable(`No saved Pi trust decision covers ${JSON.stringify(trust.path)}, so the OSGK extension probably did not load. Ask the owner to run Pi's /trust in this session and choose this folder or ${JSON.stringify(trust.suggestedFolder)}, then start a new session. Do not edit trust.json.`);
+    if (trust.status === 'trusted' || trust.status === 'default-trusted') return unavailable(`Pi trust covers ${JSON.stringify(trust.path)} but the OSGK extension did not load or bind. Restart the session.`);
+    return unavailable(`${fallback} Pi trust could not be checked.`);
+  }
   if (Buffer.byteLength(raw) > CONTEXT_LIMIT) return unavailable('Native adapter envelope exceeds 64 KiB.');
   try {
     const context = JSON.parse(raw);

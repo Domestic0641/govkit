@@ -152,6 +152,23 @@ transition. Provisioning ends with the exact copyable continuation, one eligible
 manual command, or a stop; a separate approved launch may deliver the continuation
 under [Owner-approved session launch](#owner-approved-session-launch).
 
+The helper reports read-only Pi trust coverage as `result.piTrust` after
+`--apply` has resolved the worktree and on every destination
+`--verify-session`; trust never changes placement status. Handle that result as
+follows:
+
+- For `no-saved-decision` after provisioning, tell the owner once during that
+  provisioning run that no saved decision covers the worktree. Name
+  `piTrust.suggestedFolder`. Explain that the choice must be made when the
+  destination session starts: Pi offers the destination folder or its immediate
+  parent, and choosing **Trust parent folder** covers later worktrees there.
+- For `declined`, report the saved decline without asking again. For `unknown`,
+  report that Pi trust could not be checked, also without asking again.
+- Do not block the handoff or launch on any trust status. Destination
+  `--verify-session` reports the status again; if the extension does not load,
+  confirmation reports the corresponding recovery instruction.
+- Never write `trust.json` or grant Pi trust on the owner's behalf.
+
 At every change lifecycle mutation boundary, transfer precedes mutation placement for
 a Paseo-bound agent outside the canonical workspace. After Operations qualifies
 the exact repository, branch and checkpoint, do not create or adopt a generic
@@ -234,9 +251,11 @@ Roles choose only the model and reasoning level. The review rules decide
 whether review is isolated and require its fresh `pi-reviewer` session and
 frozen packet; model selection does not change those safeguards.
 
-Lifecycle entries map to configured roles; `stage-1-review` maps to planner.
-Its extraordinary tier is deliberately absent, so ask the owner for that pair.
-Work launches are unmapped and always require an explicit pair.
+Lifecycle entries map to configured roles. Isolated Stage 1 looks up
+`stage-1-plan-review` for plan review or `stage-1-change-review` for change
+review. The managed `.openspec-kit/config/model-roles.yaml` sets the shipped
+mappings. If a tier is absent, the owner names the pair. Work launches are
+unmapped and always require an explicit pair.
 
 ### Confirm the launch
 
@@ -253,7 +272,7 @@ Original request words alone do not confirm a default-tier `always-ask`
 launch. An explicit owner-named pair counts as approval and bypasses this
 table. Escalation is a situational recommendation with reasons, never automatic;
 every escalation needs owner approval. For isolated review, selection order is
-controlling plan → current Direction → planner role under this setting →
+controlling plan → current Direction → review role under this setting →
 local-or-external question. Under `always-ask`, state the local pair and offer
 external as the alternative. If no usable role exists, recommend an available
 pair with a task-based reason, list alternatives and ask; do not launch until
@@ -319,7 +338,7 @@ fresh Execute session resumes delivery.
 
 1. Identify approval: an explicit lifecycle-session request; Initiate's
    confirmed planning meaning (including provisioning and continuation); the
-   review's local/external choice or configured planner role; or yes to a
+   review's local/external choice or configured review role; or yes to a
    handoff offer. Apply [Model roles](#model-roles), including `always-ask`.
    No or silence means manual handoff, no launch.
 2. Resolve the one project and change workspace above. The Paseo implementation

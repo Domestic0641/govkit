@@ -32,9 +32,97 @@ The owner set this direction on 2026-10-16, during Plan Review of
 - The handoff helper will later become effects in `cli-agent-actions`: "when
   you enter a certain lifecycle, part of that will automatically trigger the
   handoff". This roadmap proceeds separately and is woven in later.
-- The owner left the order of items 2 and 3 open. During Roadmap Develop the
-  owner approved the order below, deferred Windows support, and adopted the
-  findings proposal into item 2.
+- The owner left the order of items 2 and 3 open. During the first Roadmap
+  Develop the owner approved an order, deferred Windows support, and adopted
+  the findings proposal into the escalation item.
+
+The owner revised the direction on 2026-10-16, after reviewing the planning
+session of item 1 and the related improvement proposals, and confirmed the
+revision below ("I approve."):
+
+- Each workflow handoff deliberately decides what context it passes. The
+  written plan, evidence and implementation are canonical; the owner is
+  "pretty negative on automatically sharing context".
+- Agent profiles are named by responsibility and strength, and each plan
+  names the agents that plan and review it.
+- `never-ask` means "never ask me": the agent routes and escalates sessions on
+  its own judgment. Authority decisions are never covered by it.
+- Pi-native session provenance comes before escalation and transitions, so
+  they are not built on a Paseo mechanism that will be replaced. Paseo becomes
+  only a display of Pi sessions, and finished sessions are closed there.
+- Transitions are rolled out one by one as separate changes.
+- This roadmap stays separate from `cli-agent-actions`, which mechanizes the
+  work inside workflows. This roadmap mechanizes the transitions between
+  sessions and reduces the owner's session management. It uses the action
+  runtime that `cli-agent-actions` has delivered.
+
+The owner set the review routing direction on 2026-10-16, after a Change
+Review session launched to review a delivery stopped to ask for approval to
+start a second session for the same Stage 1 review. The owner confirmed the
+revision of item 3b below ("Yes"):
+
+- One review should not take two new sessions. "The whole purpose of the
+  isolated context is that the agent starts a new session with isolated
+  context", so the session doing an isolated review needs no further
+  separation from its own Stage 1.
+- "The review process should be proportional to what is being reviewed": a
+  small change is reviewed in the same context, a large change in a fresh one.
+- "I think it's more convenient if we just don't go back to old sessions."
+  Sessions get their context from the repository and their handoff input, and
+  only exceptionally a reference to an earlier session log.
+- "The person who comes up with" a plan, plan change or recommendation "should
+  write it".
+- Code fixes after an isolated review go to a new execution context; they
+  "shouldn't stay in the planning context just because the model is too high".
+- "If I ask for a review, it should always start in a fresh session. But if I
+  give feedback, that gets routed to stage two review, then it stays in the
+  same session."
+- The owner later refined this by coverage: "If the request is general and
+  the coverage is total, then that's isolated. If it's a question on a
+  particular area, then there can be an assessment." Deep and Adversarial
+  rigor "should probably always be fresh context", and a bounded Focused
+  review may stay in the same context.
+- Model profiles are not tied to lifecycle phases: "the roles themselves
+  could be used for any life cycle phase."
+- These rules go in place now, before transition mechanics are built on them.
+
+## Principles
+
+- **Context comes from the repository.** Each session works from the written
+  plan, evidence and implementation. Session context is shared only when it
+  holds evidence, feedback or information not yet written into the
+  repository. Execution never receives planning context, planning never
+  receives execution context, and isolated review always starts fresh. Today
+  the only transition that refers to its source session is approved protected
+  meaning → Change Initiate, because exploration, research, discussion and
+  feedback all shape the plan. A later structured action for developing
+  protected meaning will replace that reference with written output.
+- **Agent profiles.** One planner role at three levels: planner, deep planner
+  and architect. "Architect" is only the strongest planner level; it has the
+  same responsibilities and no extra authority. The Kit already has a separate
+  `plan-reviewer` role for isolated plan review, delivered by
+  `update-default-model-roles`; 3c decides how it fits with the planner
+  levels. The worker delivers reviewed
+  plans. A supervisor and an orchestrator come later. Each profile's model is a
+  setting, so changing models later doesn't change plans or profile names.
+- **Plans name their agents.** Each protected-meaning proposal names the
+  planning agent and the review agent, chosen from the same factors that set
+  review depth: complexity, risk and size. One owner yes covers the meaning,
+  the agents and the launch. There is no separate "complexity mode".
+- **`launch-approval` settings.**
+  - `always-ask`: as delivered in item 1.
+  - `ask-on-escalation`: the agents named in the plan are used without asking;
+    the owner is asked before any runtime escalation. Item 1 already delivered
+    it for role defaults, and it is now the Kit default; 3d extends it to
+    plan-named agents and runtime escalation.
+  - `never-ask`: the agent routes, launches and escalates sessions on its own
+    judgment.
+
+  No setting covers authority. Protected meaning, human acceptance,
+  publication and any other authority requirement stay with the owner.
+- **Transitions are actions.** Session transitions are built as actions on
+  the action runtime delivered by `cli-agent-actions`. This roadmap owns them;
+  that roadmap owns the runtime.
 
 ## Items
 
@@ -46,109 +134,340 @@ The owner set this direction on 2026-10-16, during Plan Review of
   two are matched up when the change completes; this roadmap makes no edit to
   the change or its branch.
 - **Outcome:** Model roles in a Kit default file with a project overlay; the
-  `launch-approval` setting, starting at `always-ask`, with a project override;
+  `launch-approval` setting (`always-ask`, `ask-on-escalation` or
+  `always-external`), with a project override;
   launch checks; safe retry without duplicate sessions; and a model check after
   launch. Every step up to a stronger model needs the owner's approval.
 - **Next usable state:** The owner configures models once per project and
   approves launches with a short yes instead of choosing a model each time.
 - **Detail:** The change's proposal, design, specifications and review
   records own the exact behavior. `never-ask` was deferred from this change to
-  item 2.
+  item 3. The standalone
+  [update-default-model-roles](../../openspec/changes/archive/2026-10-16-update-default-model-roles/proposal.md)
+  change later changed the Kit defaults, made `ask-on-escalation` the default
+  setting, and split isolated review into `stage-1-plan-review` (new
+  `plan-reviewer` role) and `stage-1-change-review`.
 
-### 2. Automatic escalation criteria, aligned with recovery and review depth
+### 2. Pi-native session provenance
 
 - **Status:** Proposed; no change initiated.
-- **Outcome:** Written, checkable criteria for when an agent may step up to a
-  stronger model without asking, and a real meaning for `never-ask`.
-- **First part — keep accepted findings visible.** Escalation depends on
-  knowing that the same problem came back unresolved. The adopted
-  [preserve-accepted-findings proposal](../../improvements/archive/2026-10-16-preserve-accepted-findings-across-review-returns/improvement.md)
-  closes an observed gap: an accepted Change Review finding was dropped when a
-  later correction worked on a different task group, and acceptance was asked
-  for anyway. Its recommendation clarifies the existing Execute handoff and
-  Change Review rules so each accepted finding stays visible until it is
-  resolved, rerouted with authority, or clearly pending. It adds no new record.
-- **Second part — design how the rules fit together, then build it.** Start
-  from the owner's rule: escalate only when the same problem comes back
-  unresolved more than once, never for each new problem, and judge each case on
-  its facts. Settle how it fits with:
-  - the [recovery standard](../../.openspec-kit/standards/recovery.md), which
-    already stops when "the same failure returns after a correction aimed at
-    it" or two corrections leave it at the same point. The question is whether
-    an escalation is an option at that stop before the work goes to the owner;
-  - [review rigor](../../.openspec-kit/standards/review-and-response.md#calibrate-roadmap-and-plan-review-rigor)
-    (Verification, Focused, Deep, Adversarial), which chooses how hard a review
-    challenges the work. Rigor sets the starting model choice; on its own it is
-    not a reason to escalate;
-  - the [review convergence limit](../../.openspec-kit/standards/review-and-response.md#limit-repeated-correction-and-review),
-    where a third correction cycle stops for an owner decision.
+- **Outcome:** Pi creates each governed session itself, with an origin record
+  (why it exists, which workflow and target it serves) and a link to the
+  session that created it. Paseo only imports and displays these sessions.
+- **Adopted proposal:** [session provenance graph](../../improvements/archive/2026-10-16-session-provenance-graph/improvement.md),
+  whole. Per-session metrics reuse the
+  [`cli-agent-actions` session reader](../cli-agent-actions/roadmap.md#evaluation-capability--native-session-reader-and-behaviour-evidence).
+  That reader doesn't provide the packet's graph queries, lineage views or
+  review-loop views; they move to Later direction, with ownership undecided.
+- **Parts, each its own change:**
+  - **2a. Feasibility proof.** Evidence only: create a Pi session with a
+    parent link, an origin record and a first message, then import it into
+    Paseo. The result chooses between Pi-native creation and the packet's
+    hybrid fallback.
+  - **2b. Pi-native creation for lifecycle launches.** The existing helper
+    creates sessions in Pi with the origin record and parent link. Paseo
+    imports them, and launch recovery is redesigned around the import. Titles
+    stay as they are.
+  - **2c. Paseo display.** Numbered titles and labels generated from the
+    session graph. Once a transition has verified that the next session
+    started, and the source session has no remaining work, the source session
+    is archived in Paseo. "No remaining work" means its checkpoint is
+    recorded, no question to the owner is pending, nothing it started is
+    still running, and it owes no further lifecycle work, such as an expected
+    return. Under 3b no session launches a reviewer and waits for its
+    result, so a review session is archived like any other once its own work
+    is finished. Archiving is a soft delete; the Pi session file stays.
+- **Why second:** Escalation and transitions launch sessions. Building them on
+  `paseo run` would mean moving them later. Session history also gives the
+  evidence for "the same problem came back".
+- **Dependencies:** Item 1 accepted.
+- **Boundaries:** Paseo is only a display; it never becomes the record. No
+  hard deletion of sessions. If 2a shows Pi-native creation won't work, the
+  item uses the hybrid fallback instead of being dropped. Under the fallback,
+  Paseo still creates sessions; they get origin records and parent links, but
+  Paseo as display only is not yet realized. Item 2 then returns to Roadmap
+  Develop for an owner decision before 2b or any later item builds on it.
+- **Primary real-use proof:** Sessions of a real change are created by Pi,
+  their origin and parent can be read from Pi session files alone, Paseo shows
+  them with numbered titles, and handed-on sessions are archived.
+- **Next usable state:** The owner can see where each session came from, and
+  Paseo no longer fills up with finished sessions.
 
-  The design decides what counts as "the same problem", how the agent shows its
-  evidence, which tier an escalation reaches, which role and how far a trigger
-  applies, and when the agent must still stop for the owner. It then defines
-  `never-ask` as the owner's standing permission for escalations that meet the
-  criteria.
-- **Why second:** Automated handoffs are safe only once the rules say when the
-  agent may step up a model and when it must stop.
-- **Dependencies:** Item 1 accepted, so model roles, tiers and
-  `launch-approval` exist.
+### 3. Agent profiles, review independence and escalation
+
+- **Status:** Proposed; no change initiated.
+- **Outcome:** Plans name their agents, reviews are routed in proportion to
+  what they review, and the
+  agent escalates only under written criteria, with a real meaning for each
+  `launch-approval` setting.
+- **Parts, each its own change:**
+  - **3a. Keep accepted findings visible.** The adopted
+    [preserve-accepted-findings proposal](../../improvements/archive/2026-10-16-preserve-accepted-findings-across-review-returns/improvement.md)
+    closes an observed gap: an accepted Change Review finding was dropped when
+    a later correction worked on a different task group, and acceptance was
+    asked for anyway. Its recommendation clarifies the existing Execute
+    handoff and Change Review rules so each accepted finding stays visible
+    until it is resolved, rerouted with authority, or clearly pending. It adds
+    no new record.
+  - **3b. Proportional review routing.** Replaces the earlier "isolated
+    first reviews" wording, which said only that the first Plan Review and
+    first Change Review run in a fresh, isolated session.
+    [The item 1 design](../../openspec/changes/archive/2026-10-16-configurable-recoverable-session-handoffs/design.md)
+    deferred isolation to the escalation item; 3b now delivers it ahead of the
+    rest of item 3. The rules:
+    1. **No returning to old sessions.** Each session works from the
+       repository and its handoff input. A reference to an earlier session
+       log is the exception, not the default.
+    2. **Reviews are proportional.** A bounded change is reviewed in the
+       same context at Verification or Focused rigor; Deep or Adversarial
+       rigor moves it to a fresh session (placement chart below). A new or
+       large change is reviewed in one fresh
+       session that runs both Stage 1 and Stage 2. No session dispatches a
+       separate reviewer and waits for its result.
+    3. **Plan Review fixes are written where the review ran.** In a
+       same-context Plan Review the planner writes the fix. In an isolated
+       Plan Review the fresh review session runs Change Update. The fix is
+       then re-reviewed according to the placement chart below.
+    4. **Code fixes go to execution, never to the review session.** After a
+       same-context Change Review they continue in the same Execute context.
+       After an isolated Change Review they go to a new Execute context. A
+       review session does not implement fixes because it runs on a stronger
+       model.
+    5. **Planning problems found in Change Review.** An isolated Change Review
+       session writes the plan fix itself (Change Update) and re-reviews it in
+       proportion. A same-context Change Review inside Execute sends the
+       problem to a fresh planning session, which dispositions it, writes the
+       fix and re-reviews it. The implementer never edits the plan its
+       delivery is judged against.
+    6. **Owner-requested reviews follow coverage.** A general review of the
+       whole plan or the whole implementation has total coverage and starts in
+       a fresh session. A question about one area is bounded and is assessed
+       in the current context according to the placement chart below.
+    7. **Owner feedback goes straight to Stage 2 in the current session.**
+       During planning the planner handles it as a bounded change. During
+       execution it enters Change Review Stage 2 in the Execute context; a
+       planning consequence then follows rule 5's same-context route.
+
+    The underlying principle: an implementer never judges its own new or
+    large delivery and never edits the plan. Everything else stays in the
+    current context only when the placement chart permits it.
+
+    3b removes in-session reviewer dispatch, the extra move from Execute to a
+    planner session solely to dispatch that reviewer, and Stage 2 returning
+    to the author's context. The planning-problem route in rule 5 remains. Each
+    review becomes at most one session launch, so one launch approval covers
+    the whole review.
+
+    **Placement chart.** Coverage and rigor are separate dimensions; together
+    they decide where a review runs. Rigor still sets how hard the review
+    challenges the work.
+
+    | Coverage ↓ / Rigor → | Verification | Focused | Deep | Adversarial |
+    | --- | --- | --- | --- | --- |
+    | New or effectively new | Fresh | Fresh | Fresh | Fresh |
+    | Bounded | Same context | Same context | Fresh | Fresh |
+    | Unbounded | Stop and rescope | Stop | Stop | Stop |
+
+    Any new plan and any first delivery therefore gets a fresh review session.
+
+    **Scenarios.** Every case the rules must handle. Re-review placement
+    follows the chart, including after a plan or code fix; a correction is not
+    automatically bounded or low-rigor.
+
+    | # | Situation | Where it runs | What happens next |
+    | --- | --- | --- | --- |
+    | 1 | New plan from Change Initiate | Plan Review in a fresh session, both stages | Plan fixes: that review session runs Change Update |
+    | 2 | Bounded plan change at Verification or Focused rigor | Plan Review in the same planner context | The planner writes the fix |
+    | 3 | Re-review of a plan fix | Same or fresh Plan Review according to the placement chart | — |
+    | 4 | New or first delivery from Execute | Change Review in a fresh session, both stages | — |
+    | 5 | Code fixes from an isolated Change Review | A new Execute context | Row 6 |
+    | 6 | Re-review of those code fixes | Assess coverage and rigor in the new Execute context; same-context Change Review only when the placement chart permits | — |
+    | 7 | Planning problem from an isolated Change Review | The same review session | It runs Change Update, re-reviews in proportion, then row 8 |
+    | 8 | Implementing a corrected plan (after row 7 or 10) | A new Execute context | — |
+    | 9 | Code fixes from a same-context Change Review | The same Execute context | — |
+    | 10 | Planning problem from a same-context Change Review | A fresh planning session | It dispositions the problem, writes the fix, re-reviews it, then row 8 |
+    | 11 | Owner feedback during planning | Plan Review Stage 2 in the same session, as a bounded change | — |
+    | 12 | Owner feedback during execution | Change Review Stage 2 in the Execute context | A planning issue follows row 10 |
+    | 13 | Owner asks for a general review of the whole plan or implementation | A fresh session (total coverage) | — |
+    | 14 | Owner asks a targeted review question | The current context, by the placement chart | — |
+    | 15 | Any session handoff | No return to an old session | Context from the repository and the handoff; a session-log reference only by exception |
+    | 16 | Deep or Adversarial rigor on a bounded change | A fresh session, by the placement chart | — |
+
+    **Policy standard.** The change creates
+    `.openspec-kit/standards/context-and-handoffs.md` as the single owner of
+    this policy: when a fresh context is required (the chart), the seven
+    rules and scenarios, who writes fixes, and what each handoff carries.
+    `harness-workspaces.md` and `operations-and-handoffs.md` keep only the
+    mechanics of launching and coordinating sessions and link to the policy;
+    the review standards and lifecycle skills link to it instead of restating
+    it.
+
+    Left to the change design: the full inventory of specifications,
+    standards, skills, helper code and tests that restate or implement the
+    current routing, and how the contained read-only Stage 1 reviewer is
+    retired from Plan Review and Change Review. 3b does not change model roles
+    or `model-roles.yaml`; fresh review sessions use the existing workflow
+    mappings until 3c. 3b launches sessions through today's session-handoff
+    helper; 4b later moves those launches onto the transition action.
+  - **3c. Plan-named agent profiles.** Planner, deep planner and architect
+    build on item 1's model roles and tiers, and on the existing
+    `plan-reviewer` role. Each protected-meaning proposal
+    names the planning agent and the review agent, and the Change Initiate
+    launch uses them. Plan Review may revise them. The owner set the
+    configuration model on 2026-10-16:
+    - Profiles describe capability, not lifecycle phase: planner, deep
+      planner, architect and worker. Any profile may serve any workflow, for
+      example a reviewer that executes or an architect that plans.
+    - The configuration has two sections: each profile mapped to a model
+      slug, and each lifecycle workflow mapped to a profile.
+    - A repository overlay mirrors the exact structure of the Kit default.
+    - A plan overlay, in the plan artifacts, contains only workflow-to-profile
+      assignments and overrides.
+    - Plans reference profile names, never lifecycle-specific role names.
+      3c decides how today's lifecycle-named entries, such as
+      `stage-1-plan-review` and the `plan-reviewer` role, migrate to this
+      model.
+  - **3d. Runtime escalation and `launch-approval`.** Start from the owner's
+    rule: escalate only when the same problem comes back unresolved more than
+    once, never for each new problem, and judge each case on its facts.
+    Runtime escalation moves to a stronger profile than the plan named. Settle
+    how it fits with:
+    - the [recovery standard](../../.openspec-kit/standards/recovery.md),
+      which already stops when "the same failure returns after a correction
+      aimed at it" or two corrections leave it at the same point. The question
+      is whether an escalation is an option at that stop before the work goes
+      to the owner;
+    - [review rigor](../../.openspec-kit/standards/review-and-response.md#calibrate-roadmap-and-plan-review-rigor)
+      (Verification, Focused, Deep, Adversarial), which chooses how hard a
+      review challenges the work. Rigor informs the plan's choice of agents;
+      on its own it is not a reason to escalate;
+    - the [review convergence limit](../../.openspec-kit/standards/review-and-response.md#limit-repeated-correction-and-review),
+      where a third correction cycle stops for an owner decision.
+
+    The design decides what counts as "the same problem", how the agent shows
+    its evidence, how far an escalation reaches, and when the agent must still
+    stop for the owner. It then extends `ask-on-escalation` to plan-named
+    agents and runtime escalation, and delivers `never-ask`, as defined in the
+    principles.
+- **Why third:** Profiles and escalation choose which session runs the work;
+  they rely on item 2 for session creation and history. 3a and 3b don't
+  depend on item 2. 3b runs first in the whole roadmap, so the transition
+  routes in item 4 are built on the corrected rules; 3a may run whenever there
+  is capacity.
+- **Dependencies:** Item 1 accepted. 3c and 3d need item 2. 3d needs 3a, so
+  that recurrence is visible.
 - **Boundaries:** No automatic difficulty detection, no counting of unrelated
   issues, and no worker choosing its own model. The recovery and review
   standards stay the owners of their rules; this item aligns them rather than
-  copying them. The first part and the design may be separate changes if that
-  makes each smaller.
-- **Primary real-use proof:** In real governed work, a problem that comes back
+  copying them.
+- **Primary real-use proof:** In real governed work, a plan names its agents
+  and they are used; review placement follows 3b's chart, with each fresh
+  review session doing both stages; a problem that comes back
   unresolved leads to a justified escalation with the evidence shown, a new
-  problem does not, and an accepted finding outside the latest task group stays
-  visible until resolved.
-- **Next usable state:** Under `never-ask`, the agent escalates on its own only
-  when the criteria are met, and it still stops for the owner where required.
+  problem does not; and an accepted finding outside the latest task group
+  stays visible until resolved.
+- **Next usable state:** Under `never-ask`, the plan's agents are used and the
+  agent escalates on its own only when the criteria are met, still stopping
+  for every authority decision.
 
-### 3. Automated lifecycle handoffs
+### 4. Transition actions
 
 - **Status:** Proposed; no change initiated.
-- **Outcome:** At a lifecycle transition, the agent starts the next session
-  itself with the right context and model. It asks the owner only where
-  `launch-approval` or a protected decision still requires it.
-- **Why third:** It removes the owner from routine transitions, which is safe
-  only with item 2's criteria in place.
-- **Dependencies:** Items 1 and 2 accepted. It reuses the existing
-  [session-handoff route](../../.openspec-kit/standards/harness-workspaces.md#owner-approved-session-launch)
-  and item 1's launch rules.
-- **Relationship to `cli-agent-actions`:** This item builds and proves the
-  handoff capability. The [`cli-agent-actions` roadmap](../cli-agent-actions/roadmap.md)
-  later makes entering a lifecycle trigger it as an effect. This roadmap only
-  records the link; neither roadmap waits for the other, and each item is owned
-  by one roadmap.
-- **Boundaries:** Protected-meaning decisions, human acceptance and
-  publication stay with the owner unless the owner's rules say otherwise.
-  Independent review stays independent. Item 3 builds the remaining automated
-  handoff behavior on item 1's consequence-based session routes. No general
-  scheduler or workflow engine.
+- **Outcome:** When a workflow phase completes or hits a blocker, one
+  transition action routes the work to the right next session with the right
+  context, profile and approval, and archives the source session.
+- **Shape:** One shared action, with one route definition per transition.
+  - Shared, built once in 4a: qualify the source state, write the handoff
+    packet, choose the profile, apply `launch-approval`, create the session
+    through item 2, check the result, and archive the source session.
+  - Each route defines: the source workflow and state it leaves and why
+    (completed or blocked); the destination workflow and its plan-named
+    agent; what the handoff contains, and whether it refers to the source
+    session; and when the route must not run. A route that needs its own
+    judgment links its procedure from the route definition.
+- **Rollout, each transition its own change with real-use proof before the
+  next:**
+  - **4a. Plan Review stable → Change Execute** (fresh worker). Frequent, a
+    clear boundary and low authority risk. This change also builds the shared
+    action, and qualifies any runtime extensions, effect contracts and
+    recovery proof the action needs.
+  - **4b. Fresh review session launch.** Change Initiate → fresh Plan
+    Review, and Change Execute → fresh Change Review, under 3b's rules. The
+    source session receives no return.
+  - **4c. Same-context Change Review → fresh planning session**, for a
+    planning problem found by a same-context Change Review (3b rule 5).
+  - **4d. Change Review → Change Execute** for delivery fixes: the same
+    Execute context after a same-context review, a new Execute context after
+    an isolated review (3b rule 4).
+  - **4e. Accepted → Change Complete.**
+  - **4f. Approved protected meaning → Change Initiate.** Refers to the
+    source session as a whole and uses the plan-named agents approved in the
+    same request.
 - **One approval per decision point:** When a workflow asks the owner to
   approve protected meaning and the next step will start a new session, it
   asks both in one request. The request includes the launch and the proposed
-  provider, model and reasoning level from item 1's configured roles, so one
-  yes covers all of it. A separate question is needed only when the owner
-  changes the model, or the launch needs a decision the combined request
-  didn't include.
+  agents with their provider, model and reasoning level, so one yes covers all
+  of it. A separate question is needed only when the owner changes the agents,
+  or the launch needs a decision the combined request didn't include.
+- **Why fourth, with 4a early:** Transitions are safe under `always-ask` and
+  `ask-on-escalation`, so 4a can follow item 2 before item 3 and give real
+  transitions to learn from. Only `never-ask` needs item 3.
+- **Dependencies:** Item 2 accepted. 4b–4d follow 3b's routing rules.
+  4b–4f need 3c and 3d; 4f launches the plan-named agents that 3c introduces.
+- **Relationship to `cli-agent-actions`:** Transitions reuse the
+  [action runtime](../cli-agent-actions/roadmap.md) that roadmap has
+  delivered. That roadmap's own boundary is no model router or orchestration
+  framework; transitions use plan-named agents rather than a model router.
+  Its post-review-routing exclusion applies only to its retained conditional
+  item 4, and bounded effects sit in its follow-on candidates; 4a qualifies what the action
+  needs from the runtime. This roadmap doesn't edit `cli-agent-actions`, and
+  each item is owned by one roadmap.
+- **Boundaries:** Authority decisions stay with the owner under every
+  setting. Independent review stays independent. Transitions outside changes,
+  such as to Improvement Capture or Roadmap Develop, are not part of this
+  item. No general scheduler or workflow engine.
 - **Primary real-use proof:** A real change moves through its lifecycle
-  transitions under `never-ask`, with the owner involved only at the decisions
-  that stay theirs. Each session uses the configured model and starts from the
-  right context.
+  transitions under `never-ask`, with the owner involved only at authority
+  decisions. Each session uses the plan-named agent, starts from the context
+  its route defines, and the handed-on session is archived.
 - **Next usable state:** Owners can let a governed change run from one session
-  to the next and step in only where needed.
+  to the next and step in only where their authority is needed.
 
 ## Sequence and simpler alternative
 
-Order: 1 → 2 → 3. Item 1 gives the configuration base. Item 2 settles when the
-agent may step up a model and when it must stop. Item 3 removes the owner from
-routine transitions.
+Order: 1 → 3b → 2a → 2b → 2c → 4a → 3c → 3d → 4b → 4c → 4d → 4e → 4f. 3a
+may run whenever there is capacity, but must be accepted before 3d.
 
-A simpler two-item sequence would merge items 2 and 3, saving one planning
-cycle. It would tie a judgment rule ("when to escalate") to an effect ("launch
-without asking"); that combination took most of item 1's four Plan Review
-rounds. Keeping them separate lets each be reviewed and used on its own.
+- 3b comes first because it settles the review routing rules that 4b–4d turn
+  into actions. It changes rules, not session creation, so it doesn't conflict
+  with provenance coming before the mechanisms that create sessions.
+- Provenance comes first, so nothing is built on `paseo run` and then moved.
+- 4a comes early because it works under the current settings and gives real
+  transitions to learn from.
+- `never-ask` becomes available only after 3d.
+
+A simpler alternative puts escalation before provenance and builds transitions
+on the current helper. `never-ask` would arrive sooner, but escalation,
+transitions and session records would all be reworked when session creation
+moves to Pi.
+
+## Later direction
+
+These are recorded direction, not items:
+
+- An orchestrator, which takes over escalation and routing judgment.
+- A structured action for developing protected meaning, whose output becomes
+  the Change Initiate handoff instead of the source session.
+- An explorer role.
+- A supervisor dispatching work units to a cheaper worker, for example Luna or
+  Haiku, while today's worker models become the supervisor. This follows
+  measured evaluation in
+  [`cli-agent-actions` item 5](../cli-agent-actions/roadmap.md#5-deliver-reviewed-work-through-a-bounded-lower-cost-worker).
+- Boards that only display state.
+- Session graph views: graph queries, lineage views and review-loop views
+  from the [session provenance graph](../../improvements/archive/2026-10-16-session-provenance-graph/improvement.md)
+  packet. The `cli-agent-actions` session reader covers only per-session
+  metrics. Ownership is undecided.
 
 ## Not included
 
@@ -156,16 +475,18 @@ rounds. Keeping them separate lets each be reviewed and used on its own.
   for now. The [Windows Paseo workspaces and session handoffs proposal](../../improvements/features/windows-paseo-workspaces-and-session-handoffs/improvement.md)
   stays active and unchanged for later.
 - Automatic difficulty detection, workers choosing their own model, and model
-  routing outside the configured roles.
-- Any edit to the `configurable-recoverable-session-handoffs` change or its
-  branch.
+  routing outside the configured profiles.
+- Automatic sharing of session context beyond the principle above.
+- Handoffs outside changes. A separate Improvement Capture may record them.
+- Any edit to the `cli-agent-actions` roadmap or to archived changes.
 
 ## Completion and next governed action
 
 The objective is realized when real governed changes move between lifecycle
-sessions with owner involvement only at the decisions that stay theirs, using
-the configured models and escalating only under item 2's criteria.
+sessions with owner involvement only at authority decisions, created and
+recorded by Pi, using the plan-named agents and escalating only under item 3's
+criteria.
 
-Item 1 is accepted and archived. After stable roadmap review, item 2 is the
-next candidate for separately authorized Change Initiate. Nothing starts
+Item 1 is accepted and archived. After stable roadmap review, 3b is the next
+candidate for separately authorized Change Initiate, then 2a. Nothing starts
 automatically.
