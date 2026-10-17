@@ -53,7 +53,7 @@ Permitted effects:
 - the precomputed link rewrites and evidence appends, skipping any the archived evidence records as already applied. A link rewrite is skipped when the link already resolves to the archive path; an evidence section is skipped when its heading is already present (Change Review RF2);
 - after an integration stop, the existing **C** is preserved. Resumption skips steps 8–10 and resumes at step 11. Any later fix commits descend from **C**, and their tip becomes the new **C**. **A..C** then contains the earlier **C** (RF2);
 - applying an owner-approved judged-stop recommendation (D6);
-- steps 8–13: strategy handoff, final validation and whitespace checks, **C**, integration, publication and cleanup. Not permitted: a new archive, unarchive, edits to requirement meaning, acceptance or review records, or Execute/Review re-entry. A defect that needs any of those stops with the exact state and the owner decides.
+- steps 8–13: strategy handoff, final validation and whitespace checks, **C**, integration, publication and cleanup. Not permitted: a new archive, unarchive, a serious change (D6), any other judged resolution without the owner's grant, edits to acceptance or review records, or Execute/Review re-entry. A defect that needs any of those stops with the exact state and the owner decides.
 
 ### D6. Mechanical resolution and judged stops
 
@@ -63,20 +63,24 @@ Owner rule (Change Review Stage 2, 2026-10-17): Completion resolves a problem it
 
 | Class | Applies when | Resolution | Verification |
 | --- | --- | --- | --- |
-| `whitespace` | before and after (or both merge sides) differ only in whitespace or blank lines | normalize trailing whitespace, blank EOF lines and the final newline | `git diff -w --ignore-blank-lines` against the unnormalized content is empty; `git diff --check` is clean |
+| `whitespace` | the only difference is an eligible byte: surplus terminal blank lines in Markdown outside code; trailing JSON whitespace outside a valid top-level value; a missing final newline; or trailing spaces or tabs on a Markdown line outside code that are not a hard break (two or more trailing spaces) | remove or add only those bytes, preserving line-ending style | stripping only the eligible bytes from both sides gives byte-identical content, JSON values compare equal, and `git diff --check` is clean. Indentation, internal blank lines, evidence and preserved outputs are never eligible |
 | `generated` | the path is under `.openspec-kit/docs/generated/` | regenerate with `node .openspec-kit/bin/generate-agent-action-catalog.mjs` from the merged sources | `--check` passes, and the path has no other edits |
 | `rehearsal-bytes` | an `openspec/specs/**` path diverges from the rehearsal | D4 from-ref restoration from **A** | `--compare-synced` passes |
-| mechanical merge with **T** | every conflicting path is `whitespace` or `generated`, and the changed-base assessment finds no change-owned accepted-truth effect | merge **T** into `change/<name>` (never rebase), resolving each path by its class | strict change and specs validation, `node --test tests/*.test.mjs`, `git diff --check` and a repeated rehearsal all pass |
+| mechanical merge with **T** | every conflicting path is `whitespace` or `generated`, and the changed-base assessment finds no change-owned accepted-truth effect | merge **T** into `change/<name>` (never rebase), resolving each path by its class | before the real archive: strict validation, `node --test tests/*.test.mjs`, generator `--check`, `git diff --check` and a repeated rehearsal pass. After the real archive, the rehearsal cannot run, so: strict specs validation, the same tests, generator `--check`, `git diff --check` and the shared final-tree checker `checkTree` against **A** and **T** pass (PR5-F2) |
 
-**Classification helper.** On `merge-conflict`, the rehearsal result adds `resolution: [{path, class}]` and `mechanical: <bool>`.
-- `whitespace` is assigned when Git's whitespace-ignoring merge resolves the path.
+**Classification helper.** On `merge-conflict`, both the rehearsal result and the exported final-tree checker `checkTree` (used after the real archive, at step 11 and in resumption; PR5-F2) add `resolution: [{path, class}]` and `mechanical: <bool>`.
+- `whitespace` is assigned only when the eligible-byte comparison in the table holds for every conflicting hunk.
 - `generated` is assigned by the path rule above.
 - Every other path, and any accepted-spec, design, skill or code path that is not `whitespace`, is `judgment`.
 - `mechanical` is true only when no path is `judgment`.
 
 The helper only classifies; it writes nothing.
 
-**Lineage.** A mechanical merge commit, `complete: mechanically merge T for <name>`, is a permitted **A..C** effect. This replaces step 5's "Do not add a merge to **A..C**" for this case only. **A** is unchanged. Before the real archive, Completion reruns the rehearsal on the merged tip.
+**Lineage (PR5-F3).** A mechanical merge commit, `complete: mechanically merge T for <name>`, is a permitted **A..C** effect. This replaces step 5's "Do not add a merge to **A..C**" for this case only. **A** is unchanged. At most one mechanical merge is made before the real archive and at most one at step 11.
+- Step 10's and step 11's **A..C** effect and history checks follow first-parent history from **C** to **A**.
+- Each merge commit is verified as **T**'s tree plus only the classed resolutions: `git diff <T> <merge>` touches only the change's own paths and the classed paths.
+- The used-packet and historical-roadmap history checks exclude the merge's second-parent history, which is already part of **T**.
+- Before the real archive, Completion reruns the rehearsal on the merged tip.
 
 **Judged stop.** Completion stops when any path is `judgment`, when strict validation fails after the archive, when the archive returns warnings, or when a mechanical verification fails. Before stopping it records in `evidence.md`:
 - the paths and the exact differences;
@@ -85,13 +89,18 @@ The helper only classifies; it writes nothing.
 
 When the change is already archived, Completion commits a recovery checkpoint first (`complete: recovery checkpoint after <stop> for <name>`).
 
-If the owner approves a recommendation that does not seriously change protected meaning, Completion applies exactly that resolution and continues. Entry is ordinary Completion if the change is still active, or D4 resumption if it is archived. The approval is recorded as the owner's exact grant, not as a review pass. A recommendation that requires a serious protected-meaning change routes to the existing Execute, Update and Review owners.
+**Seriousness (PR5-F5; owner definition, 2026-10-17).** A resolution is *serious* when it affects protected meaning, that is, the project's approved capabilities and functions: accepted requirements, accepted behavior, design, policies or workflow rules. Completion records its judgment, and the owner's approval decides.
+- **Not serious:** the owner approves the recommendation and Completion applies exactly that resolution and continues. Entry is ordinary Completion if the change is still active, or D4 resumption if archived. The approval is recorded as the owner's exact grant, not as a review pass; **A** is unchanged; Human Acceptance is not reopened unless the owner asks.
+- **Serious:** the resolution routes to the existing Execute, Update and Review owners.
+
+The "no requirement-meaning change" rules in D4, the resumption requirement and the skill mean: no serious change, and no other judged resolution without that owner grant.
 
 **Post-archive stops.** Every stop after the real archive commits a recovery checkpoint first. This covers divergence that restoration cannot fix, strict-validation failure, archive warnings and integration conflicts. A post-archive whitespace-only `git diff --check` finding is applied as class `whitespace` and continues without a stop.
 
 ### D5. Spec deltas
 
-`change-completion`: MODIFIED "Ordered specification and change archive" (pinned entry); MODIFIED "Completion rehearses the archive before the real archive" (keeps the scenario names "Archived targets stay refused" and "Target moves after the rehearsal" and revises their outcomes to allow the narrow resumption); ADDED "Completion detects archive divergence from the rehearsal"; ADDED "Completion resumes an archived unintegrated change narrowly". Correction (Change Review RF1–RF4):
+`change-completion`: MODIFIED "Ordered specification and change archive" (pinned entry); MODIFIED "Completion rehearses the archive before the real archive" (keeps the scenario names "Archived targets stay refused" and "Target moves after the rehearsal" and revises their outcomes to allow the narrow resumption); ADDED "Completion detects archive divergence from the rehearsal"; ADDED "Completion resumes an archived unintegrated change narrowly". Correction (Change Review RF1–RF4; Plan Review round 5):
+- `governed-work`: MODIFIED "Topic branches preserve checkpoints when taking default updates" (the Change Complete mechanical exception; PR5-F1);
 - MODIFIED "Completion rechecks current facts immediately before integration" (a mechanically verified merge of **T** in **A..C**);
 - the rehearsal scenarios "Rehearsed specs conflict with T" and "Target moves after the rehearsal" now classify conflicts;
 - the divergence scenario now restores and continues;
@@ -105,6 +114,8 @@ If the owner approves a recommendation that does not seriously change protected 
 - **The predicate sees only local worktrees.** An archive integrated elsewhere but not fetched could look unintegrated. Mitigation: D4 check 3 re-verifies against the qualified **T** before any effect.
 - **Text overlap** with the `direct-integration-and-clean-branches` item 5 edits to the Change Complete skill. This is resolved by a text merge at integration; there is no dependency.
 - **Digest JSON lost between sessions.** Comparison runs in the same step as the archive; resumption regenerates the expected bytes by rehearsing **A** from its commit instead of relying on the saved file.
+- **Canonical owners (PR5-F1).** The Operations standard's integration text ("Do not … automatically resolve conflicts") and its bounded whitespace policy are updated to name the D6 exception and the eligible whitespace bytes. Every other prohibition stays.
+- **Classifier gaps found by replay.** A raw Git merge of **A** and **T** misses spec conflicts that appear only after archive synchronization (historical `0659b6c7`, `99b4858a`). Classification therefore always uses the rehearsal or the final-tree checker, never a raw merge.
 - **Misclassification.** A conflict wrongly classed as mechanical would merge unreviewed meaning. Mitigation: the classes are narrow path and whitespace rules, every unrecognized path is `judgment`, and validation, tests and a repeated rehearsal must pass after the merge.
 - **Owner-approved resolution without re-review.** This is the owner's explicit choice. It is limited to resolutions that do not seriously change protected meaning, and Completion records it as an owner grant, not as a review pass.
 - **Recovery checkpoint content.** The divergent archive is committed before it is corrected. This is intentional: it preserves the evidence of what diverged, and the correction lands in a later commit inside **C**.

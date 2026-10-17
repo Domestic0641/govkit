@@ -115,11 +115,11 @@ after the real archive SHALL first commit a recovery checkpoint.
 - **THEN** Change Complete makes no merge or edit for it, commits a recovery checkpoint if already archived, and stops with the paths, the differences, its judgment of protected-meaning impact and seriousness, and a recommended resolution
 
 #### Scenario: Owner approves a judged-stop recommendation
-- **WHEN** the owner approves a recommendation that does not seriously change protected meaning
-- **THEN** Change Complete applies exactly that resolution under the owner's recorded grant, verifies it, and continues without re-entering Change Execute or Change Review
+- **WHEN** Completion judges that a recommended resolution does not affect protected meaning, meaning the project's approved capabilities and functions, and the owner approves it
+- **THEN** Change Complete applies exactly that resolution under the owner's recorded grant, which is not a review pass and leaves **A** and Human Acceptance unchanged, verifies it, and continues without re-entering Change Execute or Change Review
 
 #### Scenario: Resolution needs a serious protected-meaning change
-- **WHEN** the only acceptable resolution seriously changes requirements, accepted behavior, design, policies or workflow rules
+- **WHEN** the only acceptable resolution affects protected meaning: accepted requirements, behavior, design, policies or workflow rules that define the approved capabilities and functions
 - **THEN** Change Complete stops and routes the correction to the existing Execute, Update and Review owners
 
 
@@ -146,7 +146,7 @@ steps, skipping effects already applied.
 
 #### Scenario: Resumption never repeats lifecycle transitions
 - **WHEN** a qualified resumption runs
-- **THEN** Change Complete does not re-archive, unarchive, reopen acceptance, change requirement meaning, or re-enter Change Execute or Change Review
+- **THEN** Change Complete does not re-archive, unarchive, reopen acceptance, change protected meaning, apply a judged resolution without the owner's grant, or re-enter Change Execute or Change Review
 
 #### Scenario: Divergent archive is corrected and integrated
 - **WHEN** an accepted archived change stopped on `archive-divergence` with a recovery checkpoint descending from **A**, and a pinned rehearsal of **A**'s commit regenerates the expected spec bytes
@@ -157,7 +157,7 @@ steps, skipping effects already applied.
 - **THEN** Change Complete skips those effects, preserves the existing **C** as an ancestor of any later **C**, and continues from the first unapplied step
 
 #### Scenario: Resumption needs more than a meaning-preserving correction
-- **WHEN** the remaining defect would require a new archive, a requirement meaning change, or new review or acceptance
+- **WHEN** the remaining defect would require a new archive, a change to protected meaning, or new review or acceptance
 - **THEN** Change Complete stops with the exact archived state and the decision the owner must make, and performs no effect
 
 #### Scenario: Archived state is uncommitted

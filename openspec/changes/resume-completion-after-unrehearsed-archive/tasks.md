@@ -54,19 +54,21 @@
 
 ## 5. Mechanical resolution, judged stops and resumption corrections (design D2, D4, D6; Change Review RF1–RF4)
 
-- [ ] 5.1 In `.openspec-kit/bin/openspec-archive-rehearsal.mjs`, add the D6 classification to every `merge-conflict` result: `resolution: [{path, class}]` with class `whitespace`, `generated` or `judgment`, plus `mechanical: <bool>`. `whitespace` means Git's whitespace-ignoring merge resolves the path. `generated` means the path is under `.openspec-kit/docs/generated/`. Every other path is `judgment`. Classification writes nothing. Update the help text.
-- [ ] 5.2 In `tests/openspec-archive-rehearsal.test.mjs`, add classification fixtures: a whitespace-only conflict → `whitespace`; a generated-path conflict → `generated`; a same-region accepted-spec conflict → `judgment`, with `mechanical` false. Proof: Automated Evidence 2.
+- [ ] 5.1 In `.openspec-kit/bin/openspec-archive-rehearsal.mjs`, add the D6 classification to every `merge-conflict` result: `resolution: [{path, class}]` with class `whitespace`, `generated` or `judgment`, plus `mechanical: <bool>`. `whitespace` means the D6 eligible-byte comparison holds for every conflicting hunk. `generated` means the path is under `.openspec-kit/docs/generated/`. Every other path is `judgment`. Add the same classification to the exported `checkTree` `merge-conflict` result for use after the real archive (PR5-F2). Classification writes nothing. Update the help text.
+- [ ] 5.2 In `tests/openspec-archive-rehearsal.test.mjs`, add classification fixtures: a whitespace-only conflict → `whitespace`; a generated-path conflict → `generated`; a same-region accepted-spec conflict → `judgment`, with `mechanical` false; an indentation-only Markdown or YAML conflict → `judgment` (PR5-F4); the same cases through `checkTree`. Proof: Automated Evidence 2.
 - [ ] 5.3 In `.agents/skills/osgk-change-complete/SKILL.md`, apply D6 to:
   - step 5's rehearsal `merge-conflict` route: a mechanical merge of **T**, verification and a repeated rehearsal, replacing "Do not add a merge to **A..C**" for that case only; otherwise a judged stop;
   - step 5's post-archive final checks: `whitespace` normalization continues; any other failure commits a recovery checkpoint and is a judged stop;
   - step 7: after the divergence checkpoint, from-ref restoration and continuation; an archive warning commits a recovery checkpoint and is a judged stop;
-  - step 10: a mechanical merge is a permitted **A..C** effect;
-  - step 11: classify an integration conflict; merge mechanically, or commit a recovery checkpoint and make a judged stop.
+  - step 10: a mechanical merge is a permitted **A..C** effect; the effect and history checks follow first-parent history, verify each merge as **T** plus classed resolutions, and allow at most one merge before the real archive and one at step 11 (PR5-F3);
+  - step 11: classify an integration conflict through `checkTree`; merge mechanically with the post-archive verification set, or commit a recovery checkpoint and make a judged stop;
+  - narrow the step 11 used-packet and roadmap history checks to exclude the merge's second-parent history.
 - [ ] 5.4 In the same skill, add the D6 judged-stop report:
   - paths and differences;
   - its judgment of protected-meaning impact and seriousness;
   - one recommendation with alternatives;
-  - application of an owner-approved non-serious recommendation inside Completion, recorded as an owner grant;
+  - the D6 seriousness definition (affects approved capabilities and functions) and application of an owner-approved non-serious recommendation inside Completion, recorded as an owner grant that leaves **A** and Human Acceptance unchanged;
+  - narrowing of the skill's "Never … change requirement meaning" text to D4's corrected wording (PR5-F5);
   - routing of a serious protected-meaning change to Execute, Update and Review.
 - [ ] 5.5 In the resumption section, apply D4 as corrected:
   - check 4 lists every post-archive stop kind and states that each commits a recovery checkpoint;
@@ -76,3 +78,7 @@
 - [ ] 5.6 Add the D6 sentence to `.openspec-kit/docs/openspec-integration.md` ("Let upstream Archive own the transaction") and the classification note to the `openspec-archive-rehearsal` row in `docs/testing.md`, as the Documentation Plan states.
 - [ ] 5.7 Add the Automated Evidence 4 walkthrough test (to `tests/openspec-archive-rehearsal.test.mjs` or a sibling file registered in the test inventory) covering divergence, post-archive whitespace, an integration stop above **C** with a generated-only conflict, and a judgment conflict. Also add `qualifySelectedTarget` admission for each recovery-checkpoint shape in `tests/agent-action-runtime.test.mjs`. Proof: Automated Evidence 4 and Automated Evidence 1.
 - [ ] 5.8 Rerun Automated Evidence 1–4 commands, the focused link check and `git diff --check`; regenerate generated documentation if sources changed. Record results in `evidence.md` and refresh the Human Acceptance 1 material. Proof: Automated Evidence 3.
+- [ ] 5.9 Update `.openspec-kit/standards/operations-and-handoffs.md`: the integration sentence ("Do not … automatically resolve conflicts") gains the Change Complete D6 exception, and the bounded whitespace policy adds a missing final newline and non-hard-break Markdown trailing spaces or tabs outside code as supported cases. Keep evidence ineligible and every other prohibition unchanged (PR5-F1, PR5-F4).
+- [ ] 5.10 Add `scripts/replay-completion-stops.mjs` and register it in the test inventory as test-only tooling. Replay the eight Automated Evidence 5 cases in disposable worktrees outside the repository, assert the expected classifications, record `not-replayable` with a reason rather than a pass, and confirm no repository write. Record the full output in `evidence.md`. Proof: Automated Evidence 5.
+- [ ] 5.11 Run Live Evidence 1. For each of the four judgment cases, prepare a disposable copy at its historical state. State the launch to the owner (configured default worker pair, the exact prompt naming the judged-stop procedure and the copy path, and no writes outside the copy) and obtain approval. Then run one live session per case. Record each judged-stop report verbatim in `evidence.md`, with the historical outcome and the session identity. Proof: Live Evidence 1.
+- [ ] 5.12 After 5.9–5.11, rerun 5.8's checks and refresh the Human Acceptance 1 material to include the replay table and the live reports.
