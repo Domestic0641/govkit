@@ -331,3 +331,35 @@ bounded return. No archive, push, installation or roadmap mutation performed.
 Writing reconciliation: condensed the proposed process narrative into inputs,
 conflict resolution, checks and limits for the reviewer. Retained exact hashes,
 owner quotation, raw-whitespace limitation and acceptance boundary.
+
+
+## Bounded reconciliation review
+
+Automatic Change Review of `3e1c65e85d1a8c92b2dad774d6673a5a4b893559`
+against prior accepted `8cf0a878` and default `c424fb5c`: passed, no actionable
+finding. Coverage bounded; Stage 1 context-integrated, rigor Verification.
+Scope is an ordinary current-default import plus catalog regeneration, not a
+new implementation. Risk is generated-output compatibility; complexity is one
+mechanical conflict resolution; uncertainty is bounded by inspected sources,
+generator consistency and 114 passing regression tests. Ordinary successor
+history preserves reversibility and both relied-upon parents. Selecting either
+side's stale generated file would lose source changes; regeneration is the
+smallest complete resolution. No new mechanism or protected-plan change.
+
+Fresh preflight passed with correct runtime and placement; status/Apply remain
+5/5 complete. Compared the exact DIRECT paragraph against default and prior
+review: unchanged. Imported startup-checkout guidance and runtime contracts
+remain default-owned; no conflict with the prohibition. Catalog differs from
+default because regeneration includes its previously stale canonical-worktree
+facts and procedure renderings; inspected these against the merged sources.
+Generator check, strict validation and default-relative whitespace passed.
+Archive rehearsal against `c424fb5c` passed with both whitespace checks zero.
+The unchanged single governed-work delta remains applicable; no capability
+retirement or skip_specs change. Original bounded behavioural evidence and
+Human Acceptance 1 in findings.md remain valid: neither the accepted rule nor
+its acceptance obligation changed. Stage 2: correction stable; completion may
+resume under existing owner direction.
+
+Writing reconciliation: replaced a proposed full merge recap with the review
+result, affected proof and preserved acceptance. Exact checkpoints, coverage,
+limits and imported-whitespace distinction remain in the referenced evidence.
