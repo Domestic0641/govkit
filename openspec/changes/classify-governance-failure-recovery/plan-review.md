@@ -32,3 +32,23 @@ fix the propagation path; they add no component, store or counter.
 
 Plan not stable. RF-4 and RF-5 change previewed class assignments and fix
 meaning, so owner confirmation is required before Change Update.
+
+### Owner decision and correction
+
+The owner questioned the instructions-changed failure: why it isn't
+recoverable, the risk of ignoring it, and the 4096 limit. The agent
+recommended continuing under older complete loaded rules with a notice,
+keeping the failure only when the rules are missing, and the round-1 class
+changes. The owner replied "Agree". Change Update applied:
+
+- design D0 (new) and D1–D4 corrections for RF-1, RF-3, RF-4, RF-5 and RF-8;
+- RF-2 in Automated Evidence 4;
+- RF-6: a delta restructured into MODIFIED "Generated stable rules preserve
+  complete effective instructions" (the A≠B scenario now continues with a
+  notice) plus three ADDED requirements;
+- RF-7 in the Documentation Plan;
+- tasks re-sequenced to match.
+
+Minimum sufficiency: D0 reuses the existing `instructionSection` on the
+loaded prompt. It adds no store or controller, and the retained complexity is
+the owner-decided recovery behavior.

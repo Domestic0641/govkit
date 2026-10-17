@@ -16,9 +16,12 @@ error. The only remedy, a new session, was found only by reading the code.
 
 ## What Changes
 
+- When a session loaded an older, complete version of the Governance rules,
+  continue under those loaded rules with a notice instead of failing (design
+  D0). Fail only when the rules are absent from the session.
 - Give each `osgk-context-binding-changed` throw site a finite, private
-  `cause` value, such as `system-prompt-mismatch` or `history-rewritten`. The
-  code stays the same.
+  `cause` value, such as `system-prompt-missing` or `history-rewritten`. The
+  code stays the same. The cause also survives the `prepareDelivery` catch.
 - Add one finite recovery table in `index.ts`. It maps each automatic failure
   code (and cause, where applicable) to a recovery class and a specific fix.
   The classes are `retry-safe`, `re-establish`, `new-session`, `owner-action`
@@ -34,10 +37,10 @@ error. The only remedy, a new session, was found only by reading the code.
   registry.
 - Document the classes in `.openspec-kit/docs/governance-confirmation.md`.
 
-**Unchanged:** every safeguard. No failure gains permission. Nothing currently
+**Unchanged:** every other safeguard. No failure gains permission. Nothing currently
 refused becomes allowed. Reuse suppression, `historyUncertain`, the
-loaded-kernel check and source-change handling all keep their current
-behavior. The class is advice to the agent, not an automatic recovery
+source-change handling keep their current behavior. The loaded-kernel check
+changes only as D0 describes. The class is advice to the agent, not an automatic recovery
 controller.
 
 ## Capabilities
@@ -48,8 +51,11 @@ None.
 
 ### Modified Capabilities
 
-- `agent-action-runtime`: automatic failure guidance names the specific
-  cause, a recovery class and a fix. Follow-on failures name their origin.
+- `agent-action-runtime`:
+  - older loaded rules continue with a notice (modifies "Generated stable
+    rules preserve complete effective instructions");
+  - automatic failure guidance names the cause, class and fix;
+  - follow-on failures name their origin.
 
 ## Impact
 
@@ -72,6 +78,15 @@ table, scope, unchanged safeguards and the rejected simpler alternative), then
 replied "approve". The owner then approved fast-forwarding local `main` to
 `c424fb5c` and the launch of this session. Planning confirmation grants no
 implementation authority.
+
+**Plan Review round 1 owner decision.** After the review findings, the owner
+asked why the instructions-changed failure can't be recovered and what the
+risk of ignoring it is. The agent explained the two cases: rules missing from
+the session, and an older complete version loaded. It recommended continuing
+under the loaded rules with a notice in the second case, keeping the failure
+for the first, classing the 4096-message bound and native interruption as
+`stop`, and requiring proof for every `re-establish` class, with any failing
+row becoming `new-session`. The owner replied "Agree".
 
 **Roadmap relationship: standalone.** None of the three active roadmaps covers
 failure diagnostics. `cli-agent-actions` item 1 (confirmation runtime) is
@@ -119,40 +134,53 @@ adopted and archived by its change.
 
 ## Evidence and Acceptance Plan
 
-### Automated Evidence 1: The system-prompt mismatch is reproduced and classified
+### Automated Evidence 1: Older loaded rules continue; missing rules fail
 
 Before any production edit, a `tests/pi-extension.test.mjs` fixture
-establishes a qualified delivery. It then changes the working-mode-guidance
-section of the fixture's `agents-block.md` so that it no longer matches the
-system prompt, and sends the next owner message. Against the unchanged code,
-record that the agent sees `osgk-context-projection-unavailable`. After the
-change, the delivered text names `osgk-context-binding-changed`,
-`system-prompt-mismatch`, class `new-session` and a fix that says to start a
-new session. Reuse stays suppressed.
+establishes a qualified delivery, edits the fixture template's
+working-mode-guidance section and sends the next owner message. Against the
+unchanged code, record the delivered failure (expected:
+`osgk-context-receipt-uncertain` or `-projection-unavailable`). After the
+change:
 
-### Automated Evidence 2: One focused case per class
+- the same sequence delivers normal instructions with the older-rules notice,
+  and reuse continues;
+- a prompt with the kernel headings removed delivers
+  `osgk-context-binding-changed` / `system-prompt-missing` / `new-session`,
+  and reuse stays suppressed;
+- a prompt with a duplicated kernel heading also fails closed.
 
-Each class has one test that checks the delivered code, cause, class and fix.
+### Automated Evidence 2: Classes are correct and recoveries work
 
-- `retry-safe`: overlapping Bash calls.
-- `re-establish`: rewritten history (`coveredUsers` mismatch).
-- `owner-action`: unreadable Bash settings.
-- `stop`: body over 64 KiB.
+- **Per-site causes:** extend the existing table-driven variants in
+  `tests/agent-action-runtime.test.mjs` (the compaction and kernel predicate
+  cases) to assert the bounded `cause` on `osgk.cgf-failed` for every
+  binding throw site.
+- **Restoration:** for each `re-establish` cause, a fixture shows that one
+  `governance.confirm-frame` re-establishment restores qualified delivery on
+  the next message. A row that fails becomes `new-session` (design D2), and
+  the result is recorded.
+- **One case per remaining class:**
+  - `retry-safe`: Bash overlap;
+  - `owner-action`: unreadable settings;
+  - `stop`: body over 64 KiB, history over 4096 entries, native interruption.
 
-`new-session` is covered by Evidence 1.
+### Automated Evidence 3: Follow-on attribution is bounded
 
-### Automated Evidence 3: Follow-on failures name their origin
+- After a preparation failure, the agent-visible delivery is the original
+  failure, and a following `receipt-uncertain` names its origin.
+- After a successful re-establishment, a later unrelated failure names no
+  stale origin.
 
-After the Evidence 1 failure, the following owner message produces a
-`receipt-uncertain` delivery (or the same binding failure). Either way, the
-delivered text names the original code and cause.
+### Automated Evidence 4: Safeguards and privacy preserved
 
-### Automated Evidence 4: Safeguards and privacy unchanged
-
-- The full existing `tests/pi-extension.test.mjs` and
-  `tests/agent-action-runtime.test.mjs` suites pass unchanged.
-- One assertion shows that no delivered text or `osgk.cgf-failed` entry
-  contains raw exception text or paths.
+- The existing suites pass. The only assertion edits allowed are
+  code-string changes from `osgk-context-projection-unavailable` to the real
+  code. Each edited assertion keeps its fail-closed meaning (reuse
+  suppressed, `osgk.cgf-failed` recorded), and `evidence.md` lists every
+  edited test.
+- One assertion shows no raw exception text or path in delivered text or
+  `osgk.cgf-failed`.
 - Strict `openspec validate`, local links and `git diff --check` pass.
 
 ### Limitations
@@ -169,12 +197,16 @@ accepts or rejects them.
 
 ## Documentation Plan
 
-Update `.openspec-kit/docs/governance-confirmation.md` in two places:
-
-- Under `## Manual confirmation and recovery`, add a short "Recovery classes"
-  subsection: the five classes and what the agent does for each.
-- Note that a follow-on failure names its origin.
-
-The table in design D2 is the source; the documentation summarizes it and
-links to no code lines. No other documentation changes. Apply the
-documentation writing rules.
+- **Reader:** an agent that has just received an automatic Governance
+  failure, and the owner reviewing why it stopped.
+- **Change:** in `.openspec-kit/docs/governance-confirmation.md`
+  `## Manual confirmation and recovery`, add a "Recovery classes" subsection.
+  It states what each class means and what the agent does next; that a
+  session on older rules continues with a notice and a new session adopts
+  the changed rules; and that follow-on failures name their origin.
+- **Durable owners:** the `FAILURE_RECOVERY` table in `index.ts` and the
+  accepted `agent-action-runtime` spec. The documentation summarizes them and
+  doesn't copy the table row by row.
+- **Unchanged:** `.openspec-kit/docs/install-or-upgrade.md` only links to that
+  section and needs no change.
+- Apply the documentation writing rules.

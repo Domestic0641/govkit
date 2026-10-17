@@ -18,10 +18,11 @@ introduced by D1.
 
 | Site | Check | Cause |
 | --- | --- | --- |
-| `qualifiedKernel` | template kernel absent from the startup system prompt | `system-prompt-mismatch` |
-| `context`, retained-binding check | `retainedBinding.kernel` absent from the system prompt | `system-prompt-mismatch` |
+| `qualifiedKernel` | template kernel absent from the startup system prompt | D0: `loaded-rules-older` (continues) or `system-prompt-missing` |
+| `context`, retained-binding check | `retainedBinding.kernel` absent from the system prompt | `system-prompt-missing` (the bound kernel is the loaded one under D0) |
 | `projectDelivery`; `context` current-delivery and retained checks | session ID or `cwd` differs | `session-or-worktree-changed` |
 | `context`, user-ID check | `coveredUsers` prefix or ID shape broken | `history-rewritten` |
+| `context`, user-ID check | more than 4096 user entries | `history-too-long` |
 | `projectDelivery` prior state; `context` retained `entryId` | referenced entry missing | `retained-entry-missing` |
 | `context`, `stateToolCallId` check | state tool result missing, duplicated or altered | `state-result-mismatch` |
 
@@ -34,15 +35,55 @@ check throws its own cause.
 cause where one exists, one recovery class and a fix. A follow-on failure
 names the failure it follows.
 
+**Owner decision (Plan Review round 1, "Agree"):** when the session loaded an
+older complete version of the Governance rules, continue under the loaded
+version with a notice instead of failing. A session whose rules are absent
+still fails.
+
 **Non-goals:**
 
-- Changing any check, reuse rule, `historyUncertain` behavior or permission.
+- Changing any other check, reuse rule, `historyUncertain` behavior or
+  permission. D0 is the only check whose outcome changes.
 - Any automatic retry or re-establishment.
 - A counter or persistent store.
 - CLI or runtime-library changes.
 - Changing the source-changed adoption path.
 
 ## Decisions
+
+### D0. Older loaded rules continue with a notice
+
+`qualifiedKernel` reads the two kernel sections (`frame-decision-rules`,
+`working-mode-guidance`) from `agents-block.md` on disk. Today it throws when
+they are not in the system prompt. Change it to:
+
+1. When both template sections are present, return them. This is unchanged.
+2. Otherwise, extract each section from the system prompt itself with the
+   same `instructionSection(prompt, anchor, true)`. When both extract exactly
+   once, the session loaded an older complete rule set. Return the loaded
+   sections as the kernel and mark the delivery `loadedRulesOlder: true`. The
+   binding then retains the loaded kernel, so the later retained-binding check
+   passes against the same prompt.
+3. When either section is absent or ambiguous in the prompt, throw
+   `osgk-context-binding-changed` with cause `system-prompt-missing`. This is
+   unchanged fail-closed behavior.
+
+A delivery with `loadedRulesOlder` prepends one notice line to the delivered
+instructions:
+
+> Governance rules on disk differ from the version this session loaded. This
+> session follows its loaded rules; start a new session to adopt the changed
+> rules.
+
+The notice grants nothing. Per-turn instructions still come from current
+action source under the existing source-identity rules. The existing
+candidate-source path ("edited rules do not become governing instructions")
+is unchanged and consistent: neither path adopts unloaded rules mid-session.
+
+Proof (Automated Evidence 1): after a template edit, the next message
+delivers normally with the notice, and qualified reuse continues. When the
+kernel headings are removed from the prompt, it fails with
+`system-prompt-missing` and reuse stays suppressed.
 
 ### D1. Causes travel on the error, the code stays
 
@@ -52,6 +93,17 @@ Causes come only from the finite set in the Context table. The catch reads
 code string stays the same, so existing code-based checks and tests keep
 working.
 
+`markProjectionFailure(ctx, diagnostic, cause)` takes the bounded cause.
+Both catches read `error.osgkCause`: the `context` catch and the
+`prepareDelivery` catch. In the `prepareDelivery` catch, a qualified
+`osgk-context-*` error is rendered under its own code and cause, not as
+`osgk-automatic-preparation-unavailable` with a verifier cause. The verifier
+cause applies only to other exceptions. The `context` handler's follow-on
+`receipt-uncertain` (thrown when `currentDelivery.failed`) then attributes
+the origin under D4. The agent-visible delivery is the original failure: when
+`currentDelivery.failed` came from preparation, the catch re-delivers that
+failure's message, not a new `receipt-uncertain` message.
+
 ### D2. One finite recovery table
 
 Add `const FAILURE_RECOVERY` next to `confirmationFailureDetails`. It's keyed
@@ -60,9 +112,10 @@ by `code` or `code:cause`. Each value is `{recovery, fix}`. Lookup tries
 
 | Key | Class | Fix (meaning; final wording at execution) |
 | --- | --- | --- |
-| `osgk-context-binding-changed:system-prompt-mismatch` | new-session | The Governance instructions on disk differ from those this session loaded at start (for example, the managed `AGENTS.md` block was edited). This session can't recover. Start a new session in this worktree; carry the task via handoff. |
+| `osgk-context-binding-changed:system-prompt-missing` | new-session | This session's system prompt doesn't contain the Governance rules. Check that `AGENTS.md`'s managed block matches `.openspec-kit/templates/agents-block.md`; if it doesn't, report it to the owner. Then start a new session in this worktree. |
 | `osgk-context-binding-changed:session-or-worktree-changed` | re-establish | Run `./osgk governance.confirm-frame` once from the correct worktree in this session. |
 | `osgk-context-binding-changed:history-rewritten` | re-establish | History was branched or edited. Re-establish once from current history. |
+| `osgk-context-binding-changed:history-too-long` | stop | Session history exceeds the 4096-message bound. Start a new session. |
 | `osgk-context-binding-changed:retained-entry-missing` | re-establish | Same as history-rewritten. |
 | `osgk-context-binding-changed:state-result-mismatch` | re-establish | Same as history-rewritten. |
 | `osgk-context-binding-changed` (no cause) | re-establish | Re-establish once. |
@@ -75,8 +128,14 @@ by `code` or `code:cause`. Each value is `{recovery, fix}`. Lookup tries
 | `osgk-bash-settings-unreadable` | owner-action | Ask the owner to repair the named Pi settings file. |
 | `osgk-confirmation-attempt-unresolved` | stop | Keep the existing `confirmationFailureDetails` fix. |
 | `osgk-confirmation-attempt-unresolved:loaded-definition-mismatch` | new-session | Keep the existing reload fix. |
-| `osgk-native-interruption` | retry-safe | Keep the existing before-attempt fix. |
+| `osgk-native-interruption` | stop | Keep the existing before-attempt fix (inspect the interruption; the owner may have cancelled it). |
 | `osgk-automatic-preparation-unavailable` | from its `confirmationFailureDetails` cause (as above), otherwise stop | Keep the existing fix. |
+
+Every `re-establish` row must be proven by a fixture showing that one
+`./osgk governance.confirm-frame` re-establishment restores qualified
+delivery on the next message. A row whose proof fails becomes `new-session`
+in the table, and the change is recorded in `evidence.md`. This is the owner's
+approved reclassification rule, so it needs no further confirmation.
 
 Every `re-establish` fix ends with the same sentence: if the same code and
 cause recur after one re-establishment, treat it as `stop`. The agent applies
@@ -102,8 +161,9 @@ tests and docs for it and update the references.
 ### D4. Follow-on attribution
 
 Keep an in-memory `lastFailure = {code, cause}`. `markProjectionFailure` sets
-it, and the session lifecycle resets that clear `historyUncertain` also clear
-it. When a later failure is `receipt-uncertain` and `lastFailure` exists,
+it. Every assignment `historyUncertain = false` also clears it: session start,
+tree change, a recorded determination in preparation, and validated manual
+recovery. When a later failure is `receipt-uncertain` and `lastFailure` exists,
 delivery includes `followsFrom: lastFailure` and takes the origin's class and
 fix. When the later failure has the same code and cause as `lastFailure`,
 delivery says so. `osgk.cgf-failed` gains an optional `cause` field, bounded
@@ -121,16 +181,22 @@ existing scope and kind words. Paths aren't added.
   (proposal Automated Evidence 2), and the unknown fallback is `stop`.
 - **Text a model reads is not a guarantee.** The safety paragraph stays, and
   no class grants permission.
-- **New Governance-source edits during delivery** will hit the
-  system-prompt mismatch in the executing session itself. Execute edits
-  `index.ts`, not `agents-block.md`, so the kernel check is unaffected. The
-  source-change path still applies.
+- **A session continuing on older rules** may receive per-turn instructions
+  that reference newer rules. Permission gates are unchanged, and the notice
+  tells the agent which version governs it.
+- **Prompt extraction could match a non-OSGK heading with the same slug.**
+  `instructionSection` requires exactly one match, and ambiguity fails closed
+  as `system-prompt-missing`.
 
 ## Specification impact
 
-This changes behavior in `agent-action-runtime`, so a delta is required. Add
-one requirement: failure guidance names the cause, class and fix, and
-follow-on failures name their origin.
+This changes behavior in `agent-action-runtime`, so a delta is required. The
+delta adds three requirements:
+
+- older loaded rules continue with a notice;
+- binding failures name their cause, and every failure names its class and
+  fix;
+- classes are guidance only, and follow-on failures name their origin.
 
 Accepted requirements this delta must remain compatible with:
 
@@ -142,3 +208,13 @@ Accepted requirements this delta must remain compatible with:
 - "Confirmation failure stops dependent work without a bypass": preserved. A
   class isn't a bypass.
 - "Native failure diagnostics preserve bounded observed causes": extended.
+- "Generated stable rules preserve complete effective instructions":
+  **modified.** Its scenario "Loaded rules A differ from current source B"
+  requires refusal or a fresh session. D0 replaces that with continuing under
+  the complete loaded rules plus a notice, by the owner's round-1 decision. A
+  missing kernel still blocks. The delta restates the whole requirement with
+  only that scenario changed.
+- "Semantic submission remains bound to applicable model-visible Governance
+  source": compatible. Submission source identity checks are unchanged. D0
+  binds the kernel actually visible to the model, and the source-changed path
+  still retires stale state.

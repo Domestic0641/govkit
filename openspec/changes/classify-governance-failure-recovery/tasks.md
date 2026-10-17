@@ -1,51 +1,55 @@
 ## 1. Reproduce
 
-- [ ] 1.1 Add the Automated Evidence 1 fixture to `tests/pi-extension.test.mjs`:
-  qualified delivery, then edit the fixture `agents-block.md` working-mode
-  guidance, then send the next owner message. Reuse the native-fixture setup
-  from the existing test "authorized source edits retain Governance
-  context...". Run it against the unchanged code and record the delivered code
-  in `evidence.md` (expected: `osgk-context-projection-unavailable`). If the
-  failure doesn't reproduce, stop and return to planning. Verify: output
-  recorded.
+- [ ] 1.1 Add the Automated Evidence 1 fixture (template edit after
+  qualified delivery, then the next owner message) to
+  `tests/pi-extension.test.mjs`. Reuse the native-fixture setup from "authorized
+  source edits retain Governance context...". Run it against the unchanged
+  code and record the delivered code in `evidence.md`. If no failure
+  reproduces, stop and return to planning. Verify: output recorded.
 
-## 2. Classify and render
+## 2. Older loaded rules
 
-- [ ] 2.1 Do design D1 in `.openspec-kit/pi/package/extensions/index.ts`. Give
-  every `osgk-context-binding-changed` throw site its cause from the design's
-  Context table, and split combined retained-binding conditions so each check
-  throws its own cause. Change no check's logic. Verify: the existing
-  `pi-extension` tests pass.
-- [ ] 2.2 Do design D2: add `FAILURE_RECOVERY` with exactly the design's rows
+- [ ] 2.1 Do design D0 in `qualifiedKernel` and the delivery notice. Keep the
+  missing/ambiguous path fail-closed with cause `system-prompt-missing`.
+  Verify: all three Automated Evidence 1 cases pass.
+
+## 3. Classify and render
+
+- [ ] 3.1 Do design D1: give every binding throw site its cause from the
+  Context table, splitting combined conditions and the 4096 bound. Carry
+  `osgkCause` through both catches and `markProjectionFailure`, and render
+  `prepareDelivery` failures under their own code. Change no other check's
+  logic. Verify: the per-site cause assertions from Automated Evidence 2
+  pass.
+- [ ] 3.2 Do design D2: add `FAILURE_RECOVERY` with exactly the design's rows
   and the `stop` fallback, and add `recovery` to `confirmationFailureDetails`.
-  Keep its existing fix texts. Final fix wording may be edited for clarity,
-  but each fix must keep its class and meaning. Verify: unit assertions show
-  every code in `markProjectionFailure`'s allowlist resolves to a class.
-- [ ] 2.3 Do design D3 and D4: catch-path rendering, the `lastFailure`
-  attribution, and the optional bounded `cause` field on `osgk.cgf-failed`.
-  Remove emission of `osgk-context-projection-unavailable` and update every
-  reference to it found by `rg` in `tests/` and `.openspec-kit/`. Verify: test
-  1.1 now shows the code, cause, `new-session` class and fix, and reuse
-  remains suppressed.
-- [ ] 2.4 Do design D5 for the two Bash tool errors. Verify: the existing
-  error-prefix assertions still pass.
+  Fix wording may be edited for clarity; class and meaning may not, except by
+  the D2 restoration rule. Verify: every code in the
+  `markProjectionFailure` allowlist resolves to a class.
+- [ ] 3.3 Do design D3 and D4: render the real failure, re-deliver the
+  original preparation failure instead of a new follow-on, keep `lastFailure`
+  attribution, clear it at every `historyUncertain = false` site, and add the
+  optional bounded `cause` field on `osgk.cgf-failed`. Replace
+  `osgk-context-projection-unavailable` assertions under the Automated
+  Evidence 4 rule. Verify: Automated Evidence 3 passes.
+- [ ] 3.4 Do design D5 for the two Bash tool errors. Verify: existing prefix
+  assertions pass.
 
-## 3. Evidence tests
+## 4. Evidence tests
 
-- [ ] 3.1 Add one case for each of Automated Evidence 2 and 3, plus the
-  privacy assertion from Automated Evidence 4. Assert only the code, cause,
-  class and the fact that a fix is present; don't assert the fix's prose.
+- [ ] 4.1 Add the Automated Evidence 2 restoration fixtures and class cases.
+  Apply the D2 rule to any failing `re-establish` row and record the outcome
+  in `evidence.md`. Assert only code, cause, class and that a fix is present.
   Verify: the focused tests pass.
 
-## 4. Documentation and verification
+## 5. Documentation and verification
 
-- [ ] 4.1 Update `.openspec-kit/docs/governance-confirmation.md` per the
-  Documentation Plan. Regenerate any generated view that changes, using
-  `.openspec-kit/bin/generate-agent-action-catalog.mjs --check`. Verify: links
-  and structure check pass, and the walkthrough against D2 is recorded in
-  `evidence.md`.
-- [ ] 4.2 Run the full `tests/pi-extension.test.mjs` and
-  `tests/agent-action-runtime.test.mjs`, then the full suite with `node --test tests/`. Also run
+- [ ] 5.1 Update `.openspec-kit/docs/governance-confirmation.md` per the
+  Documentation Plan. If a generated view is affected, regenerate it with
+  `.openspec-kit/bin/generate-agent-action-catalog.mjs`, then verify with
+  `--check`. Verify: links and structure check pass, and the walkthrough
+  against D0–D2 is recorded in `evidence.md`.
+- [ ] 5.2 Run the full `node --test tests/`, then
   `openspec validate classify-governance-failure-recovery --strict`, local
-  links and `git diff --check`. Record Automated Evidence 1–4 in `evidence.md`
-  and leave Human Acceptance 1 pending. Verify: all pass.
+  links and `git diff --check`. Record Automated Evidence 1–4 in
+  `evidence.md` and leave Human Acceptance 1 pending. Verify: all pass.
