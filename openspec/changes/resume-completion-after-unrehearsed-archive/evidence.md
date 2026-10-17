@@ -870,3 +870,13 @@ Checkpoint decision: create a local `execute:` successor, `execute: finish live 
 Completed delivery is frozen at `ad4d452eb22cd98d1b8dc1f5cc021482b8a42c08`, 28/28 CLI tasks complete. Review Preflight, in the Execute session under the unchanged frame, selected automatic/effectively-new coverage and isolated read-only Stage 1. The full Preflight factor record and planner routing reason are in findings.md. Prior independently reviewed baseline is `6ae3ef9a43436f4af1fdcc3734e606731138053f`; stable corrected plan is `1b356c82`. No Stage 1 or stability verdict is claimed here.
 
 Checkpoint only the two review-owned records as an `execute:` successor preserving ad4d452e. Default planner profile is available as pi / claude-bridge/claude-opus-5-5 / low, ask-on-escalation; no escalation or new launch approval is required for this configured default continuation. The receiving planner must retain the automatic provenance, effectively-new coverage, baseline and isolated Stage 1 selection, independently qualify admission, and preside over Stage 2. Human Acceptance and Change Complete remain unauthorized/pending. No delivery, task, plan, roadmap, accepted-spec or publication effect is permitted by this Preflight record.
+
+## Change Review — correction return presiding checks (2026-10-17)
+
+At `aea992b7` (frozen delivery `ad4d452e` plus Preflight records):
+
+- `openspec validate resume-completion-after-unrehearsed-archive --strict`: valid. `openspec validate --specs --strict`: 24 passed, 0 failed.
+- `node --test tests/*.test.mjs`: 385 pass, 0 fail, 2 skipped (platform).
+- `node .openspec-kit/bin/generate-agent-action-catalog.mjs --check`: exit 0. `git diff --check 6ae3ef9a aea992b7`: clean.
+- CR2-F1 direct verification: `.agents/skills/osgk-change-complete/SKILL.md` lines 242–246 (step 5 merge, **A** unchanged), 280–289 (step 7 restoration "using unchanged **A**"), 404 (`rehearsal-bytes` from **A**) and 465/473 (`--source-ref <A>`, compare against `<regenerated-json>`); `design.md` D4 permitted effects. No fixture covers divergence after a pre-archive merge. The finding is a procedural inconsistency; it was not executed.
+- Evidence unaffected by CR2-F1, which remains usable: the classifier, the from-ref containment and refusals, the pre-normalization digests, the compare-before-effect order, the recovery checkpoint for every post-archive stop (RF1), the resumption skip rules and preservation of **C** (RF2), the RF4 command, the historical replay results, and the Live Evidence 1 reports within their stated limits. Invalidated pending correction: the claim that archive-divergence restoration preserves meaning when a step 5 merge precedes the archive.
