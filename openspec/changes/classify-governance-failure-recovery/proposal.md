@@ -37,11 +37,11 @@ error. The only remedy, a new session, was found only by reading the code.
   registry.
 - Document the classes in `.openspec-kit/docs/governance-confirmation.md`.
 
-**Unchanged:** every other safeguard. No failure gains permission. Nothing currently
-refused becomes allowed. Reuse suppression, `historyUncertain`, the
-source-change handling keep their current behavior. The loaded-kernel check
-changes only as D0 describes. The class is advice to the agent, not an automatic recovery
-controller.
+**Unchanged:** every other safeguard. No failure gains permission. The only
+refusal that becomes allowed is D0's: an older, complete set of loaded rules,
+which continues under those rules. Reuse suppression, `historyUncertain` and
+source-change handling keep their current behavior. The class is advice to
+the agent, not an automatic recovery controller.
 
 ## Capabilities
 
