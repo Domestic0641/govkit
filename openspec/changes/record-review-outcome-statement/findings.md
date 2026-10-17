@@ -217,3 +217,64 @@ than amend. Include the exact same-context record content with Update's plan
 corrections in one `update:` successor. No unrelated dirt or overlapping
 plan writes were observed. This is the first authorized correction batch for
 this revised Plan Review run, not an additional independent outcome.
+
+
+## Revised Plan Review — bounded correction return
+
+Reviewed correction `b85d7af2b561bebef8e8e3dd252350e26f0e10e6`, predecessor
+`efd8bdc6`. Entry automatic from the exact PR1–PR3 Update packet; coverage
+bounded, rigor Focused, Stage 1 context-integrated. Every changed surface and
+direct effect is known and restores CR-2's approved meaning; no new isolated
+reviewer. Current schema planning is complete; four revision delivery tasks
+remain open, correctly distinguished from plan readiness.
+
+- **PR1 resolved:** both repeated-scenario owners are now full MODIFIED
+  blocks. Presiding direct comparison checks all seven affected scenario
+  names throughout the accepted Completion spec: eleven owning requirements
+  are covered. All 45 accepted scenario occurrences in twelve modified blocks
+  survive; unrelated scenarios/notes and strategy behavior remain intact.
+- **PR2 resolved:** Documentation Plan now names six standards, including
+  unchanged-compatible workflow-rules; Decision 3 names the exact information
+  the owner answers when choosing to waive a review prerequisite. Task 4.3
+  points to that owner rather than changing its waiver policy.
+- **PR3 resolved:** no-empty-findings protection is retained. Evidence can
+  index the single authoritative entry; accepted headings remain identifiers,
+  not a requirement for duplicated contents. No rename needed.
+- **PR4 resolved:** clean-checkpoint rehearsals and limitations are recorded
+  in evidence. This section is the authoritative current Plan Review result;
+  pre-execution `plan-review.md` Rounds 1–2 remain historical.
+
+Minimum sufficiency recheck: the original producer-only bullet cannot deliver
+the revised owner-decision contract. Copying acceptance merely hides the
+record defect; unconditional completion loses informed consent. The plan
+retains only the two procedural owners, directly conflicting shared consumers
+and full accepted scenario blocks needed for a coherent archive. It adds no
+runtime, template, validator, experiment, roadmap or external effect. Source
+inspection and the owner's actual clarification resolve the design choice;
+no external research or scoring apparatus could change this bounded decision.
+
+Documentation Plan covers the required record owner, consumer actions,
+reference-only exact-override owner and proof. Tasks 4.1–4.4 preserve settled
+realization and its verification rather than leaving consequential choices
+to the executor. Shared standards reconciliation is future delivery; no
+claim is made that the current skills implement this plan. `skip_specs` is
+absent and correct because accepted behavior changes.
+
+Acceptance preview: AE-1 renews strict validation/whitespace for delivery;
+AE-2 reuses only unchanged executable-suite proof; AE-3 independently checks
+the single-record path, each blocker/owner branch and independent safeguards.
+HA-1 requires renewed owner satisfaction after fresh revised-delivery Review.
+No old acceptance or future agent compliance is promoted into revised proof.
+
+**Result: revised plan stable.** No blocking planning finding remains.
+CR-2's final protected meaning is proposal Confirmed outcome and design
+Decisions 1–5; original producer-only constraints are superseded. Implementation
+has not resumed. Owner approval covered plan revision and review only; request
+separately authorized Change Execute for this final plan before any skill or
+shared-standard mutation. Completion remains paused until revised delivery,
+Review and acceptance qualify it under the then-applicable rules.
+
+Checkpoint choice: `b85d7af2` is substantively reviewed and must remain.
+Create one terminal records-only successor with the source `update:` prefix,
+limited to this findings section and evidence result. Do not amend relied-on
+predecessors. No publication is needed for the retained same-workspace handoff.

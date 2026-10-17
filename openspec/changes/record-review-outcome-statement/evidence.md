@@ -258,3 +258,46 @@ is `efd8bdc6381e9ab3c9cbd59d3e66c4abde60502c`. Re-enter bounded Plan Review
 for these exact corrections, run the clean-checkpoint rehearsal, and preserve
 old review/HA results as historical. No second isolated reviewer or new owner
 meaning decision is needed for this restoration.
+
+
+## Bounded revised-plan verification
+
+OpenSpec 1.14.1 fresh preflight ready at `b85d7af2`; generic and actual Paseo
+placement checks passed. `git merge-base --is-ancestor 0a9ea291 HEAD` passed.
+The complete predecessor-to-current changed-path inventory contains only the
+seven authorized change-local planning/record paths. Neither delivered skills,
+shared standards nor accepted specs changed in this correction.
+
+`openspec validate record-review-outcome-statement --strict`: valid.
+`git diff --check 0a9ea291 HEAD`: clean. Structured Show confirms eleven
+Completion MODIFIED blocks, one Review ADDED and one Review MODIFIED.
+Independent bounded review directly compared the two added full blocks and
+restored Review scenario against their accepted counterparts, checked the
+exact-override explanation and all affected repeated-scenario owners, and
+found no additional defect. No requirement or accepted scenario is silently
+lost. This verifies the plan, not revised delivery or future compliance.
+
+Clean-checkpoint rehearsal command used the same change and qualified target
+`6758fb33d9073532b22d463b1b53449d53ff4a86`. Raw result: `status: passed`,
+`paths: []`, `detail: null`; whitespace source
+`b85d7af2b561bebef8e8e3dd252350e26f0e10e6`, target as above, tree
+`5905d72820064624cc086d21463754ae92805abf`. Both `synchronized-specs` and
+`prospective-integration` checks returned status 0, empty stdout/stderr;
+findings/proofs empty. No real archive, normalization, preservation exception
+or waiver. Required rehearsal setup is resolved, not retroactively passed.
+
+Final writing targets were bounded review dispositions, this verification
+summary and the owner handoff. The rewrite replaces "admission-contract
+reconciliation" with the concrete result: one Review record, advice on
+blockers and an explicit owner choice. Findings remain individually accounted
+for; precise commands, hashes, authority and proof limitations are retained.
+All targets are simplified or substantially retained for those precision
+needs; none is unresolved. Full rewritten results appear in their owning
+sections rather than a duplicate review worksheet.
+
+Next eligible effect: owner-authorized implementation of tasks 4.1–4.4 in a
+fresh Change Execute session, followed by normal automatic Change Review and
+renewed HA-1. Recommended provider/model/reasoning from worker/default is
+`pi`, `openai-codex/gpt-6.1-sol`, low. No execution/session-launch approval has
+been inferred from the planning yes. Retain workspace
+`wks_c8c72515cc7e2d85`, canonical branch and every relied-on predecessor.
