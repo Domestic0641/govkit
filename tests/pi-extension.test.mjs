@@ -623,3 +623,45 @@ test('Automated Evidence 2: a changed fact definition renders new-session in the
   }
   await rm(f.root, { recursive: true, force: true });
 });
+
+test('Automated Evidence 2: re-establishment recovers with the fault still in place', async () => {
+  const first = out => out.messages.find(m => m.customType === 'osgk.cgf')?.content ?? '';
+  // Retained delivery entry stays missing.
+  const f = await recoveryFixture('osgk-keep-entry-');
+  await f.ownerMessage('Begin');
+  await f.establish();
+  await f.ownerMessage('Bind');
+  const branch = f.manager.getBranch.bind(f.manager);
+  const hidden = new Set(branch().filter(e => e.customType === 'osgk.cgf-delivery').map(e => e.id));
+  f.manager.getBranch = () => branch().filter(e => !hidden.has(e.id));
+  assert.equal(unavailable(first(await f.context()))?.[2], 'retained-entry-missing');
+  await f.establish();
+  const next = await f.ownerMessage('After entry loss');
+  assert.equal(unavailable(f.text(next)), null);
+  assert.match(f.text(next), /Working mode:\*\* GOVERNED/);
+  await rm(f.root, { recursive: true, force: true });
+
+  // The state result stays stripped from every later context.
+  const g = await recoveryFixture('osgk-keep-state-');
+  await g.ownerMessage('Begin');
+  await g.establish();
+  const stateCall = g.manager.getBranch().filter(e => e.customType === 'osgk.action' && e.data.native?.toolCallId).at(-1).data.native.toolCallId;
+  const build = g.manager.buildSessionContext.bind(g.manager);
+  g.manager.buildSessionContext = () => { const c = build(); return { ...c, messages: c.messages.filter(m => !(m.role === 'toolResult' && m.toolCallId === stateCall)) }; };
+  assert.equal(unavailable(first(await g.context()))?.[2], 'state-result-mismatch');
+  await g.establish();
+  const after = await g.ownerMessage('After state loss');
+  assert.equal(unavailable(g.text(after)), null);
+  assert.match(g.text(after), /Working mode:\*\* GOVERNED/);
+  await rm(g.root, { recursive: true, force: true });
+});
+
+test('Automated Evidence 1: cut-off rules after the marker warn and continue', async () => {
+  const agents = await readFile(join(process.cwd(), 'AGENTS.md'), 'utf8');
+  const marker = '<!-- BEGIN OPENSPEC GOVERNANCE KIT -->';
+  const f = await recoveryFixture('osgk-cutoff-', { prompt: agents.slice(0, agents.indexOf(marker) + marker.length) });
+  const out = (await f.ownerMessage('Begin')).messages.find(m => m.customType === 'osgk.cgf')?.content ?? '';
+  assert.match(out, DIVERGED);
+  assert.equal(unavailable(out), null);
+  await rm(f.root, { recursive: true, force: true });
+});

@@ -50,7 +50,7 @@ export const FAILURE_RECOVERY: Record<string, {recovery: string, fix: string}> =
   "osgk-context-binding-changed:system-prompt-missing": {recovery: "new-session", fix: "This session never loaded the OSGK rules. Check that AGENTS.md contains the managed block (regenerate it if not), then start a new session in this worktree."},
   "osgk-context-binding-changed:session-or-worktree-changed": {recovery: "new-session", fix: "The session or its working directory changed from the bound one. Start a new session in the governed worktree."},
   "osgk-context-binding-changed:history-rewritten": {recovery: "re-establish", fix: HISTORY_CHANGED},
-  "osgk-context-binding-changed:history-too-long": {recovery: "stop", fix: "Session history exceeds the 4096-message bound. Start a new session."},
+  "osgk-context-binding-changed:history-too-long": {recovery: "stop", fix: "Session history exceeds the 4096 owner-message bound. Stop dependent work and report it to the owner."},
   "osgk-context-binding-changed:retained-entry-missing": {recovery: "re-establish", fix: HISTORY_CHANGED},
   "osgk-context-binding-changed:state-result-mismatch": {recovery: "re-establish", fix: HISTORY_CHANGED},
   "osgk-context-binding-changed": {recovery: "re-establish", fix: REESTABLISH},
@@ -171,7 +171,8 @@ export function registerActionBash(pi: ExtensionAPI) {
     // uncertainty takes its origin's advice.
     const advice = code === "osgk-context-receipt-uncertain" && origin ? origin.advice ?? recoveryLine(origin.code, origin.cause)
       : detail?.recovery ? `Recovery: ${detail.recovery}. ${detail.fix}` : recoveryLine(code, cause);
-    const followsFrom = origin ? ` Follows from ${origin.code}${origin.cause ? ": " + origin.cause : ""}.` : "";
+    // An exact repeat does not cite itself.
+    const followsFrom = origin && !(origin.code === code && origin.cause === cause) ? ` Follows from ${origin.code}${origin.cause ? ": " + origin.cause : ""}.` : "";
     return {failed: true, message: {role: "custom", customType: "osgk.cgf", display: false,
       content: `Automatic Governance instructions are unavailable (${code}${cause ? ": " + cause : ""}). ${advice}${followsFrom}\n\nFrame-dependent work is paused. Previous determinations and failed delivery grant no current permission. Known native effects may be uncertain. You may inspect the failure and obtain fresh instructions with ./osgk governance.confirm-frame from the repository root if current tools/source qualification is available. Use only a successfully delivered current result and normal approval/workflow gates. Do not replay uncertain effects or infer permission from historical clarification records. If fresh qualification is unavailable, report the concrete blocker. Narrow read-only diagnosis does not require restored frame-dependent permission. Do not repeat a failed confirmation without new evidence.` + (detail ? "\n\n" + JSON.stringify(detail) : "")}};
   }

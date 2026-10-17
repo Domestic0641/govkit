@@ -140,8 +140,9 @@ When the rules a session loaded differ from
 and reminder then starts with a warning that points the agent to the
 template's Frame Decision Rules and Working mode guidance for the latest
 instructions, and to regenerate `AGENTS.md` if it is out of date. The warning
-grants no permission. Delivery fails only when the session never loaded the
-OSGK managed block.
+grants no permission. Of the rules checks, only a session that never loaded the
+OSGK managed block fails delivery; other failures are listed under
+[Recovery classes](#recovery-classes).
 
 During Kit self-development, a diverged session may therefore follow template
 edits it did not load at start. For proof, explicitly inspect changed policy
@@ -460,11 +461,11 @@ the extension never retries automatically.
 | `re-establish` | Re-establish once with `./osgk governance.confirm-frame` under current owner authority. If the same code and cause recur, treat it as `stop`. |
 | `new-session` | Report it; the work needs a new session in the governed worktree. Examples: the rules were never loaded, the session or worktree changed, or the runtime code changed under a running process. |
 | `owner-action` | Ask the owner, for example to repair Pi settings or to say whether an interrupted command should continue. |
-| `stop` | Stop dependent work and report it, for example a delivery over 64 KiB or a history over 4096 messages. |
+| `stop` | Stop dependent work and report it, for example a delivery over 64 KiB or a history over 4096 owner messages. |
 
-A failure that follows an earlier one in the same uncertain period names it
-(`Follows from <code>[: <cause>]`), and a follow-on receipt uncertainty takes
-its origin's class. A recorded determination or a session reset clears the
+A receipt uncertainty that follows an earlier failure in the same uncertain
+period names the first failure (`Follows from <code>[: <cause>]`) and takes
+its class. Other later failures name no origin. A recorded determination or a session reset clears the
 origin.
 
 The table in `.openspec-kit/pi/package/extensions/index.ts`
@@ -500,6 +501,10 @@ An agent continues authorized Governance source edits without stopping merely
 because the source fingerprint changed. After a qualified
 delivery, the adapter retains the original source-bound frame, reminder and
 candidate-edit guidance. Edited rules do not become governing instructions.
+Within the same owner turn, edits stay candidates. On the next owner message the
+adapter adopts current source; if the loaded rules then differ from the
+template, the [divergence warning](#turn-specific-action-instructions) points the
+agent to the current template.
 
 When that guidance reports changed or unavailable candidate source:
 

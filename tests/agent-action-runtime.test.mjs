@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import {mkdtemp,cp,mkdir,writeFile,readFile,rm,symlink,access,realpath,open} from 'node:fs/promises';
 const UNAVAILABLE=/Automatic Governance instructions are unavailable \((osgk-[a-z-]+)(?:: ([a-z-]+))?\)/;
 // Delivered failures name their real code and, for binding changes, cause.
-const assertUnavailable=(text,code,cause)=>{const m=UNAVAILABLE.exec(String(text));assert.ok(m,'no delivered failure');assert.equal(m[1],code);if(cause)assert.equal(m[2],cause);};
+const assertUnavailable=(text,code,cause,message)=>{const m=UNAVAILABLE.exec(String(text));assert.ok(m,message??'no delivered failure');assert.equal(m[1],code,message);if(cause)assert.equal(m[2],cause,message);};
 import {tmpdir} from 'node:os';
 import {join,resolve,dirname} from 'node:path';
 import {pathToFileURL,fileURLToPath} from 'node:url';
@@ -1180,7 +1180,7 @@ test('generated stable policy has one owner and refuses ambiguous or drifting ma
 });
 
 
-test('missing or stale loaded kernel blocks continuing context and fresh projection',async()=>{
+test('a session without the loaded managed block blocks continuing context and fresh projection',async()=>{
  const h=harness();h.events.get('session_start')({reason:'startup'},h.ctx);await beforeTurn(h);
  h.ctx.getSystemPrompt=()=>'';
  const next=await h.events.get('context')({messages:h.manager.buildSessionContext().messages},h.ctx);
@@ -1206,7 +1206,7 @@ test('continuation cannot silently lose its current validated state result',asyn
  const state=await h.call('establish',semantic('governed'));assert.ifError(state.error);await beforeTurn(h,'Synthetic continued governed work');
  const stripped=h.manager.buildSessionContext().messages.filter(m=>!(m.role==='toolResult'&&m.toolCallId===state.id));
  const next=await h.events.get('context')({messages:stripped},h.ctx);
- assertUnavailable(next.messages.find(m=>m.customType==='osgk.cgf')?.content,'osgk-context-binding-changed','state-result-mismatch');assert.ok(true,'missing current state must block, not silently continue with only policy');
+ assertUnavailable(next.messages.find(m=>m.customType==='osgk.cgf')?.content,'osgk-context-binding-changed','state-result-mismatch','missing current state must block, not silently continue with only policy');
 });
 
 test('current-state binding rejects modified, duplicated or errored outgoing results',async()=>{

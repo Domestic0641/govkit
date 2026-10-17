@@ -154,9 +154,10 @@
 - **Tests:**
   - "Automated Evidence 2: Bash tool errors keep their prefix…" runs a real
     concurrent call and passes;
-  - the existing settings test passes after a listed assertion edit: exact
-    `equal` became a `startsWith` check on the unchanged prefix plus
-    `Recovery: owner-action.`.
+  - the existing settings test passes after a listed assertion edit: its expected
+    message gained the recovery line. It was briefly loosened to
+    `startsWith`, and restored to an exact `equal` in Change Review round 1
+    (RF-4).
 - **Limitation:** the input-rejection mismatch needs a forged transport that
   fails `verifiedInputRejection`. Its rendering is checked against source
   (the throw uses `recoveryLine`), and its row by the table test. No live
@@ -311,3 +312,60 @@ Review. They aren't treated as passed.
   catalog-drift test in `tests/governance-fact-catalog.test.mjs`. This
   change didn't cause that failure, and it is disclosed as an open
   exception, not reported as passed.
+
+## Change Review round 2 corrections
+
+- **Owner decisions (2026-10-17):**
+  - Dropping D6 under the fallback is "fine".
+  - RF2-1: "any discrepancy between the loaded AGENTS.md and the live one
+    just gives an alert and asks them to read the live file". The marker
+    with missing or cut-off rules therefore warns and continues, which is
+    unchanged behavior. A session with no OSGK marker still fails as
+    `system-prompt-missing`, as decided in round 2 planning.
+  - RF2-2: the rows without a live proof stay `re-establish` as a disclosed
+    limitation ("that's fine").
+- **RF2-1 test:** "cut-off rules after the marker warn and continue". The
+  prompt ends right after the marker, and delivery starts with the warning
+  with no failure.
+- **RF2-2 tests:** "re-establishment recovers with the fault still in
+  place".
+  - `retained-entry-missing`: the delivery entries stay hidden.
+  - `state-result-mismatch`: the state result is stripped from every later
+    context.
+  - Each recovers after one `establish` and the next owner message, which
+    delivers GOVERNED instructions.
+
+  The earlier, weaker proofs are superseded. `receipt-unverified` and
+  `input-rejection-mismatch` remain without a live proof, as the owner
+  decided.
+- **RF2-3:**
+  - **Link check:** a local relative-link and anchor check of
+    `governance-confirmation.md` passes, with 23 links and none broken.
+  - **D0–D2 walkthrough:**
+    - D0: the stable-policy paragraph and the self-development section
+      match the three outcomes.
+    - D1: the docs give the per-cause format.
+    - D2: the Recovery classes table matches the `FAILURE_RECOVERY` classes,
+      and the docs say the table is the source.
+- **RF2-4:**
+  - The "fails only" sentence is scoped to the rules checks.
+  - Follow-on attribution is scoped to receipt uncertainty.
+  - An exact repeat no longer prints "Follows from" itself.
+  - The `history-too-long` fix now says "Stop dependent work and report it
+    to the owner", with class `stop` unchanged.
+  - The docs say "4096 owner messages".
+- **RF2-5:**
+  - Proposal counts: "three" tool errors and "several" sites.
+  - §3.4 now describes the restored exact assertion.
+  - The stale-kernel test is renamed "a session without the loaded managed
+    block blocks…".
+  - The Automated Evidence sections are in order (1 to 5).
+- **RF2-6:** the always-passing assertion is removed, and its message moved
+  onto `assertUnavailable`.
+- **RF2-7:**
+  - The generated `agent-journey.review.md:311` sentence refers to
+    conversation and tool-result context, not the kernel, so it's left
+    unchanged.
+  - `### Source and recording failures` gains a sentence. Edits stay
+    candidates within the turn; the next owner message adopts current
+    source, and the divergence warning points to the template.

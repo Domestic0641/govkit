@@ -3,7 +3,7 @@
 Automatic Governance failures in the Pi extension mostly reach the agent as
 the same generic paragraph under `osgk-context-projection-unavailable`
 (`.openspec-kit/pi/package/extensions/index.ts`, `failureDelivery` and the
-`context` catch). Only `osgk-context-source-changed` keeps its own name. Seven
+`context` catch). Only `osgk-context-source-changed` keeps its own name. Several
 different checks throw the same `osgk-context-binding-changed`. Each failure
 also sets `historyUncertain`, so an unrecoverable failure usually triggers a
 follow-on `osgk-context-receipt-uncertain` that hides the original cause.
@@ -31,7 +31,7 @@ error. The only remedy, a new session, was found only by reading the code.
   paragraph unchanged.
 - Make a follow-on `receipt-uncertain` name the earlier failure that caused
   it.
-- Add class and fix text to the two tool-error failures,
+- Add class and fix text to the three tool-error failures,
   `osgk-native-bash-overlap-unsupported` and `osgk-bash-settings-unreadable`.
 - Extend `confirmationFailureDetails` with a class. Don't add a second
   registry.
@@ -132,7 +132,7 @@ done. The owner decided on standalone after disclosure of the following:
   without parsing prose.
 
 **Retained complexity:** one finite table (needed so every code has exactly
-one class and fix), plus per-site cause values (needed because six sites share
+one class and fix), plus per-site cause values (needed because several sites share
 one code). No registry, counter, store or controller.
 
 ## Origin and packet scan
@@ -191,16 +191,6 @@ unchanged code, record the delivered failure. After the change:
     restoration fixture;
   - `stop`: body over 64 KiB, history over 4096 entries.
 
-### Automated Evidence 5: Runtime reload
-
-A fixture edits a nested runtime module after qualified delivery and
-triggers `loaded-definition-mismatch`:
-
-- with D6, delivery continues with the runtime warning and uses the edited
-  code;
-- otherwise, the drop is recorded, and the row stays `new-session` with its
-  fix.
-
 ### Automated Evidence 3: Follow-on attribution is bounded
 
 - After a preparation failure, the agent-visible delivery is the original
@@ -222,6 +212,16 @@ triggers `loaded-definition-mismatch`:
 - One assertion shows no raw exception text or path in delivered text or
   `osgk.cgf-failed`.
 - Strict `openspec validate`, local links and `git diff --check` pass.
+
+### Automated Evidence 5: Runtime reload
+
+A fixture edits a nested runtime module after qualified delivery and
+triggers `loaded-definition-mismatch`:
+
+- with D6, delivery continues with the runtime warning and uses the edited
+  code;
+- otherwise, the drop is recorded, and the row stays `new-session` with its
+  fix.
 
 ### Limitations
 
