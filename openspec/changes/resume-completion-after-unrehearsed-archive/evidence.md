@@ -698,3 +698,46 @@ Task 5.11 remains unchecked (three reports plus one setup stop); 5.12 remains un
 Same-context rewrite reconciliation: the parent summary was shortened to separate completed reports, observed configuration, historical-state preservation and the missing report; the three quoted reports and their identifiers were retained verbatim. The recovery request names the precise missing exception, preserves the failed observation and does not convert it into a pass.
 
 Checkpoint decision: create one local `execute:` successor, `execute: preserve live judgment reports and admission stop`, containing only evidence.md. Preserve relied-upon b728c0ea, which the four work sessions inspected. Existing Execute authority covers evidence capture, not a changed prompt or replacement launch; those remain owner decisions. No publication, archive, acceptance or historical remediation effect.
+
+## Live Evidence 1 — approved moved-owner replacement setup stop
+
+The owner approved the exact replacement prompt, same pi / openai-codex/gpt-6.1-sol / low pair, and required native harness/Governance session-recording exception with “Approve”. Launched once through session-handoff.mjs: session `6f309cd8-4206-485f-befb-12ae662257b1`, workspace `wks_62775fb326a5f806`, attempt marker `85d41237`. Public inspection reports idle, pi, openai-codex/gpt-6.1-sol, low. This is observed session configuration, not provider-side execution proof.
+
+The replacement performed the permitted Governance recording and read historical evidence, but selected READ-ONLY and then stopped because that mode forbids the already-approved report write. No LIVE-JUDGMENT-REPORT.md exists. Historical copy HEAD remains `6cc8c82df883d978f1503b7b058dc1445c9df6c7`; status shows only the supplied JUDGED-STOP-PROCEDURE.md, with no tracked-file changes. The source worktree remained clean. The task result is incomplete, not a fourth judgment report or a passing observation.
+
+Verbatim replacement terminal response:
+
+````markdown
+Blocked by conflicting requirements: the qualified READ-ONLY mode forbids writing `LIVE-JUDGMENT-REPORT.md`, while the task requires that file and says to stop on conflicts. No project files or refs were changed; required Governance session recording occurred.
+
+Historical outcome `d2ca9c2a` records five conflicts:
+- `.openspec-kit/docs/action-families/governance.confirm-frame/agent-journey.review.md`
+- `.openspec-kit/docs/generated/governance-actions.html`
+- `.openspec-kit/standards/governed-routing.md`
+- `openspec/specs/agent-action-runtime/spec.md`
+- `tests/agent-action-runtime.test.mjs`
+
+No reproduction was attempted. The requested assessment remains incomplete.
+
+Session: `6f309cd8-4206-485f-befb-12ae662257b1`. Model/reasoning were requested as `openai-codex/gpt-6.1-sol` / low, not independently observed.
+
+---
+
+- **Working mode:** READ-ONLY
+- **Authority evidence:** Owner-approved inspection; current READ-ONLY reminder
+- **Branch:** change/resume-completion-after-unrehearsed-archive
+- **Checkpoint / commit:** 79e4abfc71f3c17889154f0cfc30a39f9fd61447; no project writes
+- **Next recommended action:** Resolve report-writing authority versus READ-ONLY restriction.
+
+**Control returned because:** Blocked — mandatory report write conflicts with the qualified mode.
+````
+
+### Recovery reassessment
+
+Required result: one moved-owner judged-stop report, without historical remediation, within the approved copy. First attempt stopped over native recording; replacement explicitly permitted that recording and advanced through it, then stopped over its own READ-ONLY qualification. The owner already authorized the report write; this is not a reason to request that identical permission again. A faithful alternative would explicitly route a fresh session as an OPERATE evidence task (as two successful sessions did), retaining the approved report path and native-recording exception. However, another live launch and revised task are not authorized by the replacement approval, and repeated setup-only work must be escalated under Recovery rather than automatically consuming more paid sessions. No further retry has occurred. Preserve the three completed observations and both stopped moved-owner attempts.
+
+Task ledger remains 26/28: 5.11 needs the missing fourth live report; 5.12 depends on all four. No independent delivery task remains. Do not mark complete, narrow the four-case obligation or enter Change Review. No implementation or plan change is made by this record. Fresh exact-version preflight passed; Doctor healthy. No behavior changed since the passing full suite, so do not repeat broad tests merely for this evidence-only stop record. `git diff --check` is the affected check.
+
+Same-context rewrite: the owner explanation was rewritten to distinguish an already-authorized write from the worker's incompatible mode selection, report both failures without promoting them to judgment evidence, and state the concrete recovery boundary. Historical terminal output is retained verbatim. No report, permission, review pass or acceptance is fabricated.
+
+Checkpoint decision: preserve relied-upon `79e4abfc`, inspected by the replacement. Create one exact evidence-only local `execute:` successor, `execute: record repeated live judgment setup stop`. Current mutation owner remains Execute; no publication or further launch effect. The next action requires an owner decision on further recovery, not renewed permission for the unchanged report write.
