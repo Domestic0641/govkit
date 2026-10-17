@@ -106,3 +106,91 @@ Independent checks by the presiding reviewer at record checkpoint `b679befe`:
 
 Claim assessment: producer-to-consumer completeness is **supported within
 tested conditions** (source trace). Future agent compliance is untested.
+
+
+## CR-2 — planning correction, not revised delivery
+
+Owner authority and exact correction packet: `findings.md`, CR-2. The new
+proposal, design, task additions and two deltas replace the original
+separate-success-statement plan. Only change-local planning and records are
+written. Both skills, shared standards, accepted specs and historical
+checkpoints remain unchanged. New tasks 4.1–4.4 are unchecked.
+
+Evidence scope: AE-1's old validation and AE-3's producer/consumer trace prove
+only original delivery. The revised-plan checks below do not prove revised
+implementation. AE-2 remains the historical 89/89 unchanged-executable suite
+result, not a fresh run. HA-1's original owner acceptance is preserved in
+`findings.md`, Human Acceptance, for delivery `a472c432` only; renewed HA-1
+is pending for revised delivery. No success or acceptance is inferred.
+
+Writing reconciliation: targets were proposal's problem/outcome/revision and
+impact, design's Decisions/Documentation Plan/proof/risks, revision tasks,
+both delta bodies and scenarios, and CR-2's authority/handoff explanation.
+Readers are the owner, next executor and reviewers. The actual rewrite moved
+record qualification before the blocker decision and separated independent
+guards. A second bounded attempt replaced "without substantive reassessment"
+with "without reassessing Review", "records-only successor" with "successor
+that changes only records", and "qualifies review for the same delivery"
+with "checks review coverage for the same delivery" where present. The
+proposal and design are materially simplified into the execution path; tasks
+retain precise identifiers and verification conditions; delta requirement
+names and accepted scenario headings are substantially retained to preserve
+archive identity, while scenario consequences reflect the approved rule.
+CR-2 keeps exact owner quotations and checkpoint tokens for authority fidelity.
+No writing target remains unresolved. Historical sections were not rewritten.
+
+Runtime/placement: fresh OpenSpec 1.14.1 preflight ready; Status reports the
+repo-local root and completed planning artifacts. Generic placement and
+`paseo-workspace.mjs --verify-session` match the canonical branch/worktree at
+`0a9ea291`. Startup cwd and `PASEO_AGENT_CWD` match. No unrelated dirt was
+present. Other worktrees do not share this plan's paths. Default moved from
+`fa6eb035` to remote-qualified `6758fb33`; fetched for rehearsal only. No
+remote write or Windows action. No packets are used; no roadmap effect.
+
+The new `specs/change-completion/spec.md` is an absent concrete child under
+the already-populated schema `specs/**/*.md` artifact. Fresh Status and Specs
+instructions admitted the same repo-local artifact and completed proposal
+dependency; the creation stayed beneath the resolved change root and used
+exclusive creation. `skip_specs` remains absent: both deltas change accepted
+behavior. No top-level artifact or generic file-creation route was added.
+
+
+### CR-2 plan validation and checkpoint packet
+
+`openspec validate record-review-outcome-statement --strict`: valid with
+OpenSpec 1.14.1. `git diff --check`: clean. Structured
+`openspec show record-review-outcome-statement --json --deltas-only`
+reports one Review ADDED requirement, one Review MODIFIED requirement and
+nine Completion MODIFIED requirements. Direct comparison preserves all 34
+accepted scenarios in those ten modified blocks; six new Completion branches
+cover record qualification and owner decisions. Changed consequences replace
+automatic blocker referral with informed choice, not silent scenario loss.
+No note-bearing sections are removed, no capability is retired and no
+requirement is removed or renamed. The original unarchived ADDED outcome-
+statement delta is replaced by the approved Review execution/finding delta.
+
+Pre-checkpoint rehearsal against `6758fb33d9073532b22d463b1b53449d53ff4a86`
+returned `setup-failed`, paths `[]`, detail: `Unsupported or untracked archive
+source: openspec/changes/record-review-outcome-statement/specs/change-completion/spec.md`.
+No archive, spec or roadmap mutation occurred. This is the newly authorized
+untracked schema child; the helper requires a tracked clean checkpoint.
+Resolve that exact setup prerequisite by checkpointing the qualified planning
+write set, then run Plan Review's required clean-checkpoint rehearsal. Do not
+claim the failed attempt passed or reuse the earlier original-plan rehearsal.
+
+Run base and accepted predecessor: `0a9ea291a346945f5fc06773359693ac75b954c1`.
+CR-2 is the implemented planning finding; 4.1–4.4 remain delivery work.
+Changed paths: proposal, design, tasks, both deltas, findings and this evidence.
+Direct context: Review/Complete skills and the six named shared standards.
+Prior review, outcome, AE trace and HA-1 do not qualify revised delivery;
+old executable tests remain reusable only for unchanged executable claims.
+Standalone origin, no packet use, no roadmap relationship or strategic effect,
+and independent safety/publication rules are preserved.
+
+Checkpoint choice: source mutation owner Change Update; prior prefix/message
+`execute: record review outcome statement`; predecessor is reviewed, accepted
+and relied upon, so amendment is unsafe. Create one `update: revise review
+record and completion admission plan` successor, preserving all earlier tips.
+Plan Review follows automatically in this session and records its results in
+findings/evidence because execution has already begun. A new commit's identity
+is preserved once substantive review relies upon it. No publication or cleanup.

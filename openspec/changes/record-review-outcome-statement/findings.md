@@ -93,3 +93,41 @@ unchanged.
   "Okay. I approve this. Please complete it." Applies to delivery `a472c432`
   with review records through this commit. The request to complete does not
   itself approve a Change Complete session launch.
+
+
+## CR-2 — owner-approved plan correction after completion stop
+
+Source: owner feedback in the completion conversation after accepted checkpoint
+`0a9ea291`. The owner rejected requiring success in two places, directed that
+Review record that it ran and its finding, and that Completion advise on
+blockers, recommend resolution and ask whether to proceed regardless. The
+owner answered "Yes" to revising this plan and reopening planning and review.
+
+Stage 2 disposition: accept as a protected-plan correction, not a completion
+waiver or implementation grant. It remains the same standalone Review-to-
+Complete handoff objective, now explicitly including the consumer and owner
+choice. No roadmap, package, remote or Windows effect. The old non-goal that
+Complete stays unchanged is superseded. Historical Review/HA-1 above applies
+only to the old delivery, not the revised contract.
+
+Correction packet: update `proposal.md`, `design.md`, `tasks.md`, existing
+`specs/change-review/spec.md` and the schema-contained new child
+`specs/change-completion/spec.md`; append this record and correction evidence.
+Changed meaning and settled realization are in proposal Owner-approved
+revision and design Decisions 1–5. Review execution/finding and acceptance
+results have one authoritative entry; references suffice; Completion checks
+current review execution rather than independently judging success. Recorded
+blockers require informed advice, recommended resolution and an explicit
+resolve/proceed decision. Review's ordinary readiness and independent guards
+remain. Evidence dependencies and invalidated acceptance are in design.
+
+Route: Change Update -> Plan Review -> separately authorized Change Execute
+-> automatic Change Review -> renewed HA-1 -> Completion. No execution,
+archive or publication is authorized by this planning approval.
+
+Same-context checkpoint scope: this Review-owned incoming CR-2 section plus
+Update's enumerated plan paths and `evidence.md`, followed by Plan Review's
+own `plan-review.md`. All incoming content comes from this owner-approved
+correction and presiding Stage 2; no unrelated dirt was present. Preserve
+`0a9ea291` (accepted and relied upon), create one linked `update:` successor,
+and consolidate same-run review records while that new identity is provisional.

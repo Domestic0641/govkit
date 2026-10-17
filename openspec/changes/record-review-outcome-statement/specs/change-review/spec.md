@@ -1,25 +1,38 @@
 ## ADDED Requirements
 
-### Requirement: Acceptance readiness records the confirmed-outcome statement
-When Change Review declares acceptance readiness, it SHALL record in the
-change's review record a statement of whether the confirmed outcome was
-achieved. The statement SHALL cite the supporting evidence and name the
-delivery checkpoint it applies to. The statement SHALL be proportional; one
-clear sentence suffices for a small change, and no fixed template or field
-set is required.
+### Requirement: Change Review records its execution and finding once
+Change Review SHALL record that it ran, the delivery checkpoint and its
+finding in one authoritative existing change-local review or evidence record.
+Other records MAY reference that entry. Review SHALL NOT require a duplicate
+success judgment, a separate outcome-success statement or a new record format.
 
-#### Scenario: Ready review leaves an explicit statement
-- **WHEN** Change Review's Stage 2 is stable and it declares acceptance readiness
-- **THEN** the review record states that the confirmed outcome was achieved,
-  cites the evidence, and names the delivery checkpoint
+#### Scenario: Review has no blocking finding
+- **WHEN** Change Review finishes for a delivery checkpoint with no blocking finding
+- **THEN** its authoritative entry records execution, checkpoint and finding without another success statement in a second file
 
-#### Scenario: Completion finds the recorded result
-- **WHEN** Change Complete checks for Change Review's recorded outcome at the
-  same delivery checkpoint
-- **THEN** it finds the statement without inferring the result from stability
-  or Human Acceptance
+#### Scenario: Review reports blockers
+- **WHEN** Change Review finds unresolved blocking issues
+- **THEN** it records its finding and applicable risks honestly without falsely declaring acceptance readiness
 
-#### Scenario: Later delivery makes the statement stale
-- **WHEN** delivery changes after the statement was recorded
-- **THEN** the statement no longer applies to the new checkpoint and Change
-  Review records a new one before acceptance readiness
+#### Scenario: Completion consumes the review record
+- **WHEN** Change Complete checks review coverage for the same delivery
+- **THEN** it can identify that Review ran and what it found from the authoritative entry without reassessing the finding or demanding duplicate proof
+
+#### Scenario: Delivery changes
+- **WHEN** substantive delivery changes after Review
+- **THEN** the old record does not qualify review of the new delivery and Review records the new execution and finding
+
+## MODIFIED Requirements
+
+### Requirement: Each acceptance obligation has one honest result recorded in evidence.md
+Each Human Acceptance obligation SHALL have one recorded result: `passed`, `delegated`, `not applicable`, or `waived`. Review SHALL NOT infer a result or describe a waiver as a pass. The remaining observations and their eventual results SHALL have one authoritative change-local entry; `evidence.md` MAY reference that entry instead of duplicating it. Review SHALL NOT create `acceptance.md`.
+
+#### Scenario: Owner delegates or waives an observation
+- **WHEN** the owner explicitly delegates a named observation to an accepted source or waives it for the selected change
+- **THEN** review records `delegated` with the named source and result or
+  `waived` with the limitation, without claiming that the owner performed or
+  passed the observation
+
+#### Scenario: Review passes without findings
+- **WHEN** independent review passes and identifies no actionable finding
+- **THEN** review records the reviewed commit and passing result once in an existing change-local review or evidence record; another record may reference it without duplication
