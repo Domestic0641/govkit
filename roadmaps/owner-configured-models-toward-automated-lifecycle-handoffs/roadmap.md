@@ -227,8 +227,7 @@ revision of item 3b below ("Yes"):
     3. **Plan Review fixes are written where the review ran.** In a
        same-context Plan Review the planner writes the fix. In an isolated
        Plan Review the fresh review session runs Change Update. The fix is
-       then re-reviewed in proportion: in the same context when small, in a
-       fresh Plan Review when large.
+       then re-reviewed according to the placement chart below.
     4. **Code fixes go to execution, never to the review session.** After a
        same-context Change Review they continue in the same Execute context.
        After an isolated Change Review they go to a new Execute context. A
@@ -251,10 +250,11 @@ revision of item 3b below ("Yes"):
 
     The underlying principle: an implementer never judges its own new or
     large delivery and never edits the plan. Everything else stays in the
-    current context when small and moves to a fresh one when large.
+    current context only when the placement chart permits it.
 
-    3b removes in-session reviewer dispatch, the move from Execute to a
-    planner session, and Stage 2 returning to the author's context. Each
+    3b removes in-session reviewer dispatch, the extra move from Execute to a
+    planner session solely to dispatch that reviewer, and Stage 2 returning
+    to the author's context. The planning-problem route in rule 5 remains. Each
     review becomes at most one session launch, so one launch approval covers
     the whole review.
 
@@ -270,16 +270,18 @@ revision of item 3b below ("Yes"):
 
     Any new plan and any first delivery therefore gets a fresh review session.
 
-    **Scenarios.** Every case the rules must handle:
+    **Scenarios.** Every case the rules must handle. Re-review placement
+    follows the chart, including after a plan or code fix; a correction is not
+    automatically bounded or low-rigor.
 
     | # | Situation | Where it runs | What happens next |
     | --- | --- | --- | --- |
     | 1 | New plan from Change Initiate | Plan Review in a fresh session, both stages | Plan fixes: that review session runs Change Update |
     | 2 | Bounded plan change at Verification or Focused rigor | Plan Review in the same planner context | The planner writes the fix |
-    | 3 | Re-review of a plan fix | Same context when small; fresh Plan Review when large | — |
+    | 3 | Re-review of a plan fix | Same or fresh Plan Review according to the placement chart | — |
     | 4 | New or first delivery from Execute | Change Review in a fresh session, both stages | — |
     | 5 | Code fixes from an isolated Change Review | A new Execute context | Row 6 |
-    | 6 | Re-review of those code fixes | Bounded Change Review in that new Execute context | — |
+    | 6 | Re-review of those code fixes | Assess coverage and rigor in the new Execute context; same-context Change Review only when the placement chart permits | — |
     | 7 | Planning problem from an isolated Change Review | The same review session | It runs Change Update, re-reviews in proportion, then row 8 |
     | 8 | Implementing a corrected plan (after row 7 or 10) | A new Execute context | — |
     | 9 | Code fixes from a same-context Change Review | The same Execute context | — |
@@ -359,8 +361,8 @@ revision of item 3b below ("Yes"):
   standards stay the owners of their rules; this item aligns them rather than
   copying them.
 - **Primary real-use proof:** In real governed work, a plan names its agents
-  and they are used; a new or large review runs in one fresh session that
-  does both stages, while a small one stays in place; a problem that comes back
+  and they are used; review placement follows 3b's chart, with each fresh
+  review session doing both stages; a problem that comes back
   unresolved leads to a justified escalation with the evidence shown, a new
   problem does not; and an accepted finding outside the latest task group
   stays visible until resolved.
