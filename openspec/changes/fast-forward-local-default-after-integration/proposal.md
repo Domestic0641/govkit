@@ -30,16 +30,19 @@ main checkout to fall behind. The same applies to every other OSGK publication.
      moved in the meantime.
    - If the primary (main) checkout holds it, has no uncommitted tracked
      changes, has no operation in progress and is not the invoking or startup
-     checkout, it runs `git merge --ff-only T` there.
+     checkout, it runs `git merge --ff-only --no-overwrite-ignore T` there.
    - Otherwise it leaves the local default unchanged and reports why: absent
      local branch, local commits not in `T`, uncommitted tracked changes, an
-     operation in progress, held by a non-primary worktree, held by the
-     invoking checkout, or default moved.
+     operation in progress, untracked or ignored files in the way, held by a
+     non-primary worktree, held by the invoking checkout, or default moved.
+   - **Never blocking.** No outcome, including a failed or unverifiable update,
+     changes the cleanup or integration status or exit code. The agent sees a
+     one-line note and carries on.
 2. **Additive result field.** `osgk-branch-cleanup/v1` gains `localDefault`:
    `{status: advanced|current|retained|not-applicable, before, after, reason}`.
    The schema version is unchanged.
-3. **Documentation.** Operations' shared cleanup section and `--help` text
-   describe the new step.
+3. **Documentation.** Operations' integrate and shared-cleanup passages and the
+   `--help` text describe the new step and its non-blocking report.
 
 Every route that publishes already runs published-mode cleanup afterwards:
 `integrate` (Capture, Roadmap Develop, install/upgrade) and Change Complete's
@@ -92,6 +95,10 @@ None.
   (Paseo agent `31d9f7af-c3a6-48e8-94b0-1fadad809c26`) the owner stated the core
   requirement above and answered "Approve" to narrowing the scope to option 2:
   no fast-forward during `--dry-run`, so the sweep requirement was dropped.
+  During Plan Review round 1 the owner answered "Agree with both. Please
+  continue." That answer accepted that a session using the main checkout may
+  see clean files move forward (finding 4), and made a failed fast-forward a
+  reported note that never blocks.
   Planning confirmation grants no implementation authority.
 - **Roadmap relationship:** standalone, by informed owner decision.
   `direct-integration-and-clean-branches` has the matching goal, but none of its
@@ -121,5 +128,13 @@ Checked against `default-branch-integration`:
   because local-only reports `not-applicable` and makes no local-default change.
 - "Cleanup requires current safe local and remote state" covers branch removal
   only. The new step adds no removal.
+- "Qualified native cleanup and canonical release identity" (line 195,
+  "Caller/primary paths SHALL remain protected") is unchanged-compatible. That
+  protection is from removal, and the ADDED requirement states it is unchanged
+  and that the clean fast-forward is the only primary effect.
+- "Command results distinguish integration cleanup and uncertainty" is
+  unchanged-compatible. `localDefault` is not a cleanup effect on residue, so a
+  non-blocking `retained` report is truthful and is never represented as an
+  advance.
 - The capability Purpose ("without disturbing the operator checkout") is kept
   for the same reason as the first item.

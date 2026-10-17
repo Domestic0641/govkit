@@ -27,7 +27,7 @@
 | 1. A fast-forward can overwrite ignored files or be refused by untracked files, and the refusal is misreported as `partial` | Accepted | Correction inside the confirmed meaning: it carries out the stated "never touch untracked/ignored files" boundary | Change Update |
 | 2. The reconciliation leaves out spec line 195 ("Caller/primary paths SHALL remain protected") and the Purpose | Accepted | Wording reconciliation. The ADDED requirement should say that primary protection from removal is unchanged and that the clean fast-forward is the only primary effect. The proposal reconciliation should list line 195 | Change Update |
 | 3. The Documentation Plan misses Operations lines 335–337 and step 1, and task 2.1 forbids fixing them | Accepted | Documentation-plan correction | Change Update |
-| 4. The primary checkout may be in use by another session | **Owner decision required** | The main checkout `/home/ubuntu/Dev/openspec-governance-kit` is a registered Paseo workspace (`paseo workspace ls`). Reviewer option (a), retaining when Paseo-held, would therefore always retain and defeat the core requirement. Option (b), an accepted trade-off, needs an informed owner decision | Pending the owner |
+| 4. The primary checkout may be in use by another session | **Owner accepted the trade-off** ("Agree with both. Please continue.") | The main checkout `/home/ubuntu/Dev/openspec-governance-kit` is a registered Paseo workspace (`paseo workspace ls`). Reviewer option (a), retaining when Paseo-held, would therefore always retain and defeat the core requirement. Option (b), an accepted trade-off, needs an informed owner decision | Pending the owner |
 
 The lower-severity observations are accepted into the same Change Update:
 
@@ -38,8 +38,15 @@ The lower-severity observations are accepted into the same Change Update:
 
 The Stage 1 limitations are noted. Change Complete's local M route is confirmed by `branch-cleanup.mjs:127-131` to require the local default to equal M, so `localDefault` reports `not-applicable` there and publication-route cleanup does the advancing.
 
+### Owner direction during Stage 2
+
+The owner directed that a failed fast-forward must not block the agent. The
+recommendation was to report it and carry on, and the owner agreed in the same
+answer. This replaces the planned "uncertain → partial" behaviour with a
+reported, never-blocking `localDefault`. It narrows effects and is folded into
+the same Change Update.
+
 ### Result
 
-Not stable. The plan is waiting on the owner's Finding 4 decision. After that,
-one Change Update covers Findings 1–4 and the observations, then the plan
-re-enters Plan Review Preflight.
+Not stable in round 1. One Change Update covers Findings 1–4, the observations
+and the non-blocking direction, then the plan re-enters Plan Review Preflight.
