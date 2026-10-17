@@ -1,6 +1,6 @@
 # Direct integration and clean branches roadmap: completion reconciliation review
 
-Earlier review: [2026-10-15 initial review](review-history/2026-10-15-initial-review.md),
+Earlier review: [2026-10-15 initial review](2026-10-15-initial-review.md),
 closed at `fa6eb03588d691cc1c88bf3b5c7cc7e59ad59b85`.
 
 ## Authority and scope

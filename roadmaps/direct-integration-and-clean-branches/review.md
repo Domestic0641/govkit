@@ -2,7 +2,8 @@
 
 Previous review: [completion reconciliation revision](review-history/2026-10-17-completion-reconciliation-review.md),
 closed at `bd39e94308f120f200f57f801f0e1f12ad713caa`.
-The previous review was preserved byte-for-byte.
+The previous review text is preserved; only its initial-review link was
+adjusted for the history subdirectory.
 
 ## Authority and approved meaning
 
@@ -68,4 +69,23 @@ history is immutable and not rewritten. No unresolved meaning.
 
 ## Review
 
-Pending automatic review of the frozen Authoring checkpoint.
+Automatic Preflight from Authoring `ecc20f60`; bounded coverage, Verification
+rigor, context-integrated Stage 1. Scope is item 2 and review records. Risk is
+misstating accepted delivery; complexity is one local correction; uncertainty
+is bounded by archived accepted evidence; successor history is reversible.
+No dependency, sequence or mechanism changes. No isolated dispatch needed.
+
+Stage 1: the diff matches the accepted three-part rule and bounded observation
+limits. No other item's bytes change. Done status and archive link remain.
+Collection link checking initially found the moved review's initial-review
+link broken at its new depth. Corrected that single locator without semantic
+rewriting; comparison proves every other byte of that historical file unchanged.
+All collection Markdown file destinations now resolve. Whitespace checks pass;
+no packet or completed change changed. Status-only would leave false delivery
+claims; this is the smallest complete correction. No remaining finding.
+
+Stage 2: stable; item 2 complete. Items 4/5 and the whole objective are not
+marked complete. Approved conditional publication and safe cleanup may proceed.
+Review writing was shortened from repeated change history to inspected claims,
+checks and limitations; exact authority, boundaries and completion distinction
+remain. No new agent-reliability claim or observation was introduced.
