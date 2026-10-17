@@ -20,3 +20,12 @@
 - Paths: `design.md` (add "Documentation Plan" and "Evidence and Acceptance Plan" before "Risks").
 - Preserved: all requirements, decisions, tasks, non-goals.
 - Return: Plan Review round 2 (bounded to `design.md`).
+
+## Round 2
+
+- **Entry:** automatic return from Change Update; baseline `6992c214` (predecessor `f8fccd10`).
+- **Coverage / rigor:** `bounded` to `design.md` and this record; Verification, context-integrated.
+- **Archive rehearsal:** `passed`. Strict validation passed.
+- **PR-1:** resolved. Both sections exist; labels match tasks 1.1, 2.1, 3.1–3.3; no new meaning.
+- **New findings:** none.
+- **Result:** **stable**. Acceptance preview: AE-1, AE-2, AE-3 automated; HA-1 owner confirmation after Change Review.
