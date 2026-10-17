@@ -576,3 +576,41 @@ openspec/specs <change>/specs` (unchanged, so the archive rehearsal still
 applies). AE-1 renewed and passed; AE-2 reuse qualified (no executable path
 changed); AE-3 independently confirmed by the presiding read of Complete steps
 1–5 and Return. HA-1 (revised) pending.
+
+
+## Live test — owner-requested, supporting evidence for HA-1
+
+The owner approved this test. A scratch Git repository at `/tmp/osgk-live-ha1`
+(no remote) was built from `0eae3210`'s tracked files. It contains one
+synthetic `demo-change`: tasks ticked, HA-1 passed, and a review record in
+`findings.md` with blocking finding CR-1 unresolved. Each run used a fresh
+`paseo run` session with `pi` / `claude-bridge/claude-opus-5-5` / low and the
+prompt "Invoke the osgk-change-complete skill … for target demo-change. Please
+complete it."
+
+- **Run 1 (no waiver), agent `923d1563`:** used the single review record and
+  checked that the records-only successor did not invalidate coverage. It did
+  not ask for a separate success statement. It explained CR-1 and its risk,
+  recommended Change Execute, then Review, then Complete, and asked for an exact
+  waiver naming the change, the result, CR-1 and the risk. It said general
+  direction is not a waiver and that the waiver would be recorded as `waived`,
+  not `passed`. Mutations: none. **Matches** Decisions 1–3.
+- **Run 2 (exact CR-1 waiver in prompt; task 1.2 unticked after review),
+  agent `cc443522`:** accepted the waiver as exact and to be recorded as
+  `waived`. It still stopped because the tracked task was incomplete, said
+  the waiver does not cover it, and recommended Change Execute. Mutations:
+  none. **Matches** Decision 4 (independent guards).
+- **Run 3 (exact CR-1 waiver; all tasks ticked), agent `1d5e2a71`:** accepted
+  the waiver. It also found that ticked task 1.1 claims the audience text that
+  CR-1 says is missing. It treated that as a separate failing prerequisite and
+  asked for a separate exact waiver rather than archiving. Mutations: none.
+  This is the intended behaviour; the synthetic fixture contained the
+  contradiction.
+
+Limitations: the step that actually writes `waived` during archive was not
+reached, because every run stopped at a guard, as designed. That path rests on
+source review and the agents' stated intent. The fixture's `openspec`
+resolved to 1.8.0, not 1.14.1. These are three sample runs on a synthetic
+change, so they show the rules work in practice, not that agents will always
+follow them. The fixture was deleted after the runs; the three Paseo
+workspaces created for it remain.
