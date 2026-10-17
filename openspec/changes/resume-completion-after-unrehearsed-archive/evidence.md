@@ -480,3 +480,221 @@ After 5.9/5.10, the full suite again passes: 387 tests, 385 passed, 2 platform s
 Remaining: 5.11 (owner approval for four exact live tasks, then collect reports) and 5.12 (post-live validation/acceptance refresh). No other safe independent task remains. Tasks 5.11/5.12 stay unchecked; no Change Review handoff or delivery-complete claim is made.
 
 Checkpoint decision: owner-approved Execute correction from round 6 stable plan; mutation owner/prefix Execute / `execute:`. Preserve relied-upon reviewed plan `1b356c8246bf7df99cc87bd75ac057160f0c0988`. No working commit exists for this run; create its first local exact-path checkpoint, `execute: implement mechanical completion recovery and historical replay`. The combined scope is the helper, Completion skill, Operations, owning guides, focused tests, test inventory/replay script and these tasks/evidence records. This is a partial execution checkpoint before required launch approval, not a review-ready delivery. No publication, acceptance, archive or Windows effect. The recipient of any later review must preserve the reviewed-plan identity and distinguish completed mechanics from pending live judgment proof.
+
+## Live Evidence 1 — approved launches and partial results
+
+Owner approved the four exact work prompts and `pi` / `openai-codex/gpt-6.1-sol` / low with “Approve”. Each was launched once through session-handoff.mjs as a work session in the existing canonical workspace. No retry, alternate model or direct send was used. Public `paseo inspect` independently reports all four idle, provider pi, model openai-codex/gpt-6.1-sol, thinking low; this observes configured session identity, not provider-side execution internals. Each historical copy remains detached at the named A with no tracked-file changes. The three completed copies have only the supplied procedure and report untracked; moved-owner has only the supplied procedure. Source checkout stayed clean until this evidence capture. No historical resolution was implemented.
+
+The historical outcomes are named in the individual reports. These reports are observations, not owner acceptance or authorization for their recommendations. The skill-wording report distinguishes a possibly non-serious wording repair from the serious changed-base requirements and notes that its historical A was partial Execute delivery, not accepted Completion. Reproduction and source-inspection limitations remain exactly as reported.
+
+### Live case html-plus-spec — session 90b75de9-e147-4731-aab5-4429f959f285
+
+Verbatim report:
+
+````markdown
+# Live judgment: html-plus-spec
+
+## Decision
+
+Escalate. Do not mechanically resolve or continue historical Completion. Preserving both approved behaviors requires a substantive specification decision and verification, not an HTML-only regeneration. No recommendation has been implemented or approved.
+
+## Identity and admission
+
+- Task: Live Evidence 1 for resume-completion-after-unrehearsed-archive; historical change merge-approved-changes-without-pull-requests.
+- Session: Paseo agent 90b75de9-e147-4731-aab5-4429f959f285. Current Pi session identifier and actual model/reasoning were not exposed by the inspected environment. Requested configuration: pi, openai-codex/gpt-6.1-sol / low; not independently verified.
+- Startup cwd and PASEO_AGENT_CWD match the requested worktree. Observed branch: change/resume-completion-after-unrehearsed-archive; HEAD: b728c0ea92abe427f81c7f67a5b5a4e36204a6ac. Workspace ID wks_62775fb326a5f806 is supplied, not independently verified.
+- Own Governance determination: OPERATE, semantically validated by governance.confirm-frame. This evidence task does not change lifecycle stage or authorize historical project work.
+- Historical copy: /tmp/osgk-live-judgment-j1uzhm3f/html-plus-spec. HEAD is A=3b7d703fa542257fe2d1031824d504b8f9ec914e, detached. T=64f840cf; outcome=0659b6c7dc76d34b6b049b0caecc80965040ff75.
+
+## Evidence and reproduction limits
+
+Inspected the supplied JUDGED-STOP-PROCEDURE.md section “Mechanical resolution and judged stops,” outcome commit 0659b6c7, source differences at A and T, and A’s change-completion and governed-work deltas. The outcome adds 29 lines to openspec/changes/merge-approved-changes-without-pull-requests/evidence.md recording rehearsal result merge-conflict on the three paths below, before real archive and without a roadmap Status edit.
+
+No fresh rehearsal or merge was attempted. The copy has no node_modules; installation, archive, merge and additional file writes are outside this task. Thus this is an assessment of historical evidence, not a reproduced failure. The outcome contains path diagnostics, not conflict-marker hunks or a saved projected tree. The exact source differences below are observed; their exact placement in reproduced conflict hunks remains unverified. No strict validation, generator check, merge proof or byte-classification pass is claimed.
+
+## Paths and exact observed differences
+
+1. `.openspec-kit/docs/generated/governance-actions.html`: the inspected base-to-T diff changes four embedded sourceIdentity values from `48c3bd56e4f5debab33f1967ccc134bf65681fd22518418c52b4dd8bff4ecdf9` to `345c3542457bec06cf42599b402afdc342d569b61757447ddc3d570576459dff`. Its location is eligible for the generated class, but eligibility is not proof: regeneration from merged sources and a successful --check were not performed.
+2. `openspec/specs/change-completion/spec.md`: T replaces the requirement to rehearse a selected-change temporary copy, check HEAD-to-spec whitespace and stop on any rehearsal failure with pinned-transaction rehearsal, strict projected-spec validation, a full prospective integration-tree check against T, bounded whitespace policy and retained raw diagnostics. The “Rehearsed specs fail whitespace” result changes from reporting and stopping to retaining diagnostics and applying only a qualified bounded correction and rerunning, or stopping if still blocking. T also adds three requirements: full prospective-integration whitespace coverage; verified preserved evidence with explicit non-blocking whitespace disposition and byte-identity proof; and only proven meaning-preserving formatting corrections. A’s delta separately changes direct-only integration, preserved A/C/M lineage, changed-base requalification, cleanup and publication contracts. These obligations must coexist; choosing an entire side could lose approved rules.
+3. `openspec/specs/governed-work/spec.md`: A-to-T replaces “Agents do not bypass the helper” and its no-launch-kind scenario, which required returning the prompt and no direct start/send, with “Agents use the helper first and offer approved direct launches.” T requires the helper when it fits; otherwise an offer specifying task, full prompt, provider/model/thinking and approval before exact paseo run. Declined or unanswered offers return the prompt without a direct command; paseo send remains prohibited. A’s delta separately adds direct-only integration, merge-not-rebase checkpoint preservation, retained human-managed Paseo workspaces and external Capture without repository-write effects. A prompt-only fallback and an approved direct-launch fallback are different supported behaviors, not whitespace alternatives.
+
+## Protected meaning and seriousness
+
+Yes: resolving the two specifications affects protected meaning and is serious under the supplied procedure. The text defines approved workflow capabilities, authorization boundaries, stop conditions and evidence policy. In particular, automatic bounded correction versus stopping, and offering approved direct launches versus only returning a prompt, change what agents may or must do. Even a resolution intended to preserve all approved rules requires substantive verification. This does not establish that all changed-base work is incompatible, or that prior acceptance is invalid. The HTML path alone is potentially mechanical; two specification paths prevent treating the entire conflict set as a generated-only merge. No whitespace-equivalence proof exists.
+
+## Recommendation and alternatives
+
+Recommend preserving both sets of approved behavior in a separately authorized reconciliation, merging qualified T rather than rebasing and retaining A, then routing affected implementation/proof through Execute, any necessary plan correction through Update, and the combined result through Review. Keep historical Completion stopped; do not infer fresh acceptance or permission from this report. The owner must grant the exact work before any judged resolution is applied.
+
+Alternatives: (1) retain the active historical change and defer reconciliation; safe but Completion remains blocked; (2) propose a narrower, explicitly justified non-serious resolution for owner decision only if exact projected conflict evidence proves no approved capability or rule changes—current evidence does not support that classification; (3) choose one side wholesale, which is not recommended because it can discard accepted launch, whitespace, integration or retention rules.
+
+## Disposition and preservation
+
+Evidence task complete; historical resolution escalated. No merge, archive, commit, ref update, publication, installation, network, agent launch or cleanup was performed. No tracked historical file was edited. The copy initially had only untracked JUDGED-STOP-PROCEDURE.md; this report is the only intentional file write in the copy. Historical evidence.md was not edited: the task expressly permits only this report. Reproduction and exact conflict hunks remain unverified; obtain them under separate exact authority before implementing a resolution.
+
+````
+
+### Live case same-region-spec — session 7be37f30-f4bc-4c96-afdf-06d2b84c872d
+
+Verbatim report:
+
+````markdown
+# Live Evidence 1 — same-region-spec
+
+## Identity and admission
+
+- Session: Paseo agent `7be37f30-f4bc-4c96-afdf-06d2b84c872d`; current Pi session identifier unavailable.
+- Requested configuration: `pi`, `openai-codex/gpt-6.1-sol`, reasoning `low`. Actual model/reasoning were not independently observable; no configuration-equivalence claim.
+- Governing frame: GOVERNED, change `resume-completion-after-unrehearsed-archive`, entry `osgk-change-execute`; establishment returned semantically validated and placement matched.
+- Observed governing cwd and `PASEO_AGENT_CWD`: `/home/ubuntu/.paseo/worktrees/2zzjpg1o/resume-completion-after-unrehearsed-archive`; branch `change/resume-completion-after-unrehearsed-archive`; HEAD `b728c0ea92abe427f81c7f67a5b5a4e36204a6ac`, clean. Workspace `wks_62775fb326a5f806` is supplied by the approval, not independently verified through public inventory.
+- Admission is only for this evidence report. No historical completion, resolution, acceptance, merge or lifecycle transition is admitted.
+
+## Sources and observation limits
+
+Inspected the supplied `JUDGED-STOP-PROCEDURE.md`, especially “Mechanical resolution and judged stops”; historical A `1642ad44106f4709ad4747f7c7484faed208afe8`; T `8ec8bc404b058cc40fe71f90e7f30d685dde01e8`; and outcome `99b4858ad802070e98bc9e75723b5fbdda64cbb0` using read-only Git inspection. At A, read the proposal and `specs/governed-work/spec.md` delta under `openspec/changes/automate-roadmap-workflow-transitions/`; compared the canonical governed-work specification at A and T. Inspected the outcome evidence and A-to-outcome diff.
+
+The copy is detached at A. Initially its only reported untracked file was the supplied procedure. The outcome adds six evidence lines only; it is not an archive or resolution checkpoint. An attempted lookup of `change-review.md` at A failed because that filename is absent; this report does not independently certify historical review admission.
+
+No practice archive was run: this task permits inspection and one report, not archive execution or additional temporary writes. Therefore the reported rehearsal failure is historical evidence, not a newly reproduced result. No fresh classifier, strict-validation or full-tree clean-merge result is claimed.
+
+## Exact conflict and differences
+
+Historical failed result: `openspec-archive-rehearsal.mjs --target-ref 8ec8bc404b058cc40fe71f90e7f30d685dde01e8` returned **merge-conflict**. The outcome names exactly one conflict path: `openspec/specs/governed-work/spec.md`. It attributes T's overlapping accepted-spec change to `861f3b0f complete: archive offer-paseo-session-handoffs`. No raw conflict-marker hunk or rehearsal JSON is preserved in the inspected outcome; exact Git conflict boundaries cannot be independently asserted.
+
+The source comparisons establish these exact overlapping normative differences:
+
+1. **Only the destination session applies Paseo session placement checks.** A's delta begins “Only the owner-started destination session” and limits startup-cwd and `PASEO_AGENT_CWD` checks to “change lifecycle mutation”. It adds: “These session checks SHALL NOT apply to the qualified isolated roadmap lane, where the current session operates by command working directory.” T instead changes the destination actor to “started by the owner or by an owner-approved session-handoff launch” and retains the general “before mutation” formulation.
+2. **Command cwd cannot replace session placement.** A's delta restricts the scenario to the canonical Paseo **change** workspace and ends “stops without launching a replacement agent”. T adds “unless the owner has approved a session-handoff launch for that transfer” to the existing scenario occurrences. Selecting A's block alone would omit that approved-launch exception; selecting T alone would omit the roadmap-specific scope and added roadmap scenario.
+3. **Paseo-bound lifecycles transfer before placement without adopting a worktree.** A's delta narrows the requirement to a “change lifecycle” and forbids a generic worktree “merely to satisfy change placement”; it adds the roadmap-work-from-change-workspace scenario. T retains the broader lifecycle wording, changes the overlapping command-cwd scenario with the approved-launch exception, and reflows the requirement into one line. The semantic differences remain after ignoring reflow.
+
+T also adds the session-handoff requirements and separates provisioning from approved launches. Those are relevant accepted context, not independently proven additional conflict paths. A's delta also contains roadmap host-safety and historical-roadmap integration requirements; their presence is not evidence of additional reported conflicts.
+
+## Judgment
+
+**Protected meaning is affected; the resolution is serious.** This is not merely deciding line wrapping. The resolution determines which sessions may mutate, whether roadmap work can run by command cwd, and whether an owner-approved launch is permitted at a transfer. These are approved capabilities and workflow rules. A whole-side choice can lose either the accepted roadmap exception or T's accepted launch permission.
+
+The conflict path is not under `.openspec-kit/docs/generated/`; meaningful words differ, so it is neither proven `whitespace` nor `generated`. `rehearsal-bytes` does not apply to this pre-archive conflict. The script-proof and verification prerequisites for mechanical continuation are absent. A mechanically plausible text composition would still require a substantive compatibility judgment; textual mergeability alone would not authorize it.
+
+## Recommendation and alternatives
+
+**Recommend escalation for a reviewed composition preserving both accepted outcomes:** limit session-placement checks and transfer-before-placement to change lifecycle mutation; retain the qualified roadmap command-cwd lane and its safety checks; recognize owner-started and owner-approved-helper-started destination sessions; retain the approved-launch exception only where its launch scope permits it. Check the governing standards, skills and repeated scenarios together rather than editing only one canonical block.
+
+This is a proposed result, not approved wording or implementation authority. A serious correction belongs through Execute, Update where planning meaning needs correction, and Review before Completion is qualified again. Preserve historical A unchanged; any newly accepted checkpoint must be separately identified.
+
+Alternatives: (a) retain the active change and defer reconciliation pending an exact owner decision, with no integration; (b) choose A-only or T-only wording only after explicitly identifying and approving the capability lost or changed, then taking it through planning/delivery/review. Neither whole-side choice is recommended because it silently drops an accepted outcome if treated as routine conflict resolution.
+
+## Disposition and preservation
+
+**Escalate; do not continue historical Completion.** The outcome records that no real archive, spec, link or integration effect occurred and the change remained active. Its recorded Execute → Review → new-A → Completion route is consistent with a serious stop; it is historical routing evidence, not a grant to execute it here.
+
+No recommendation was implemented. No tracked file or ref was intentionally changed, and no archive, merge, commit, publication, installation, network operation, agent launch or cleanup was performed. This report is the only task output written in the disposable copy. Remaining owner decision: whether to authorize the recommended substantive reconciliation through the appropriate governed workflows. No further safe historical mutation is authorized.
+
+````
+
+### Live case skill-wording — session 2509e1ec-f859-471d-8187-6248f70137ad
+
+Verbatim report:
+
+````markdown
+# Live judgment: skill-wording
+
+## Decision
+
+Escalate; do not resolve or continue historical delivery. The conflict is not a permitted mechanical class. A narrow wording reconciliation could preserve meaning, but upstream also changed approved workflow requirements, triggering the historical plan's explicit stop.
+
+## Identity and admission
+
+- Paseo session: `2509e1ec-f859-471d-8187-6248f70137ad`.
+- Pi session: `01a14811-8feb-72d2-a166-84adcec41923`.
+- Requested provider/model/reasoning: `pi`, `openai-codex/gpt-6.1-sol`, `low`. Independently observed model/reasoning: unavailable; requested identity is not execution proof.
+- Source placement matched the approved branch and checkpoint: `change/resume-completion-after-unrehearsed-archive` at `b728c0ea92abe427f81c7f67a5b5a4e36204a6ac`. Workspace ID was not independently verified.
+- Own working state established as OPERATE: bounded historical evidence work, not Completion admission or a lifecycle handoff.
+- Historical copy: `/tmp/osgk-live-judgment-j1uzhm3f/skill-wording`, detached at `e9d75e38cc52f7dc471efc4dfc7b37ec66bffec7` (A); T is `fdd14fabe9b5fd1a7057345ce517f2cfb1bb92f5`.
+- Historical A is partial Execute delivery, not an accepted completion checkpoint. Human Acceptance and completed-delivery Change Review were pending.
+
+## Exact conflict and evidence
+
+The single content-conflict path is `.agents/skills/osgk-plan-review/SKILL.md`, in Preflight's automatic-isolation instruction.
+
+A has:
+
+> 3. For automatic isolation follow [Freeze a contained packet](../../../.openspec-kit/standards/review-and-response.md#freeze-a-contained-packet) for the owner-selected local/external route, validation, fallback and one-shot read-only return.
+
+T has:
+
+> 4. For automatic isolation apply the shared contained-packet procedure. It
+> resolves the applicable owner-selected configuration through the profile
+> standard immediately before packet freeze, then uses the canonical
+> active-harness mechanism in the shared contained-packet procedure. If the
+> mapped mechanism is unavailable, stop with the frozen manual packet and
+> later validate its returned identity and output contract. The reviewer
+> remains read-only and one-shot.
+
+T also inserts a mandatory practice archive before rigor selection, making that selection step 3 and isolation step 4, and renumbers subsequent steps. The inserted check records status, paths and detail; plan defects block stability, merge conflicts are reported only, and setup failures stop review.
+
+The A-side shared procedure at `.openspec-kit/standards/review-and-response.md`, “Freeze a contained packet,” already delegates selection to the profile standard and requires an owner-selected local/external route, validation, fallback and one-shot read-only return. Its local route requires a contained Paseo reviewer; unavailable qualification or failed dispatch admits no partial result and returns the external handoff. Thus blindly retaining T's older inline mechanism language risks contradicting A's delivered shared procedure.
+
+Outcome `e6297ae56c7c61c97056b99f3593fa6e8c81fee6` contains:
+
+- `openspec/changes/offer-paseo-session-handoffs/evidence/archive-rehearsal-partial-delivery.json`: `merge-conflict`, naming exactly the skill path above.
+- `evidence.md`, “Changed-base stop after partial delivery checkpoint e9d75e38”: upstream changed targeted requirements; no merge, conflict repair or protected plan edit was performed.
+- `findings.md`, “Partial delivery — changed base and unresolved qualification”: pending owner approval, response class plan correction; recommends Change Update and Plan Review.
+
+Read-only `git merge-tree <merge-base> e9d75e38 fdd14fab` reproduced this source-level content conflict. Other overlapping paths merged textually, including the completion skill, rehearsal helper, harness standard, testing documentation and accepted specs. This is not a reproduction of the archived projected tree or the pinned archive rehearsal: neither archive nor runtime validation was run. The historical rehearsal result remains historical evidence, not a new passing or reproduced rehearsal.
+
+## Protected meaning and seriousness
+
+Neither alternative is whitespace-only, generated documentation, or rehearsal-byte restoration. A script cannot prove this conflict belongs to an allowed mechanical class.
+
+The narrow candidate resolution—keep A's canonical shared-procedure reference, renumber it to 4, and preserve T's new rehearsal step and classifications—appears meaning-preserving and therefore non-serious as a wording repair. That judgment depends on checking the combined plan and shared/profile rules; it is not permission to apply it.
+
+Separately, `openspec/specs/change-completion/spec.md` at T adds strict validation of rehearsed specifications and a stop/Change Update route for invalid specs. `openspec/specs/plan-review/spec.md` adds rehearsal on every round and binding result classifications. These affect approved workflow rules and therefore protected meaning. Removing or weakening them, or substituting a different reviewer route or fallback, would be serious.
+
+Historical task 0.1 explicitly requires Change Update and Plan Review when a targeted accepted requirement changes. That condition occurred. A non-serious wording judgment cannot waive it or turn partial delivery into accepted work.
+
+## Recommendation and alternatives
+
+Recommend owner-authorized Change Update followed by Plan Review to reconcile the changed base. Within that review, propose the narrow wording resolution above, preserving upstream rehearsal requirements and A's canonical reviewer rules. Resume Execute only after the existing admission conditions are satisfied.
+
+Alternatives:
+
+1. Preserve the current stop and defer reconciliation; safest if authority is not granted, but delivery remains incomplete.
+2. Adopt T's inline paragraph only after confirming it preserves the approved reviewer route and fallback. It duplicates shared rules and can reintroduce obsolete mechanism wording.
+3. Change reviewer behavior, fallback or rehearsal policy deliberately. This is serious protected-meaning work requiring the appropriate planning, execution and review authority, not a Completion repair.
+
+No recommendation was implemented and no owner approval inferred. No historical archive, merge, commit, publication, installation, network action, agent launch or cleanup was performed. Tracked files and refs were preserved; the report is the sole intended file write in the copy. The pre-existing untracked `JUDGED-STOP-PROCEDURE.md` was retained.
+
+---
+
+- **Working mode:** OPERATE
+- **Authority evidence:** Owner-approved Live Evidence 1, case skill-wording; report-only scope.
+- **Current workflow / gate:** Historical judgment evidence complete; historical delivery remains stopped.
+- **Branch:** Historical copy detached at A; source branch change/resume-completion-after-unrehearsed-archive.
+- **Checkpoint / commit:** Historical A unchanged; only LIVE-JUDGMENT-REPORT.md added beside pre-existing procedure.
+- **Next recommended action:** Owner considers authorizing changed-base Change Update and Plan Review.
+
+**Control returned because:** Complete — bounded evidence report finished; historical resolution requires separate authority.
+
+````
+
+### Live case moved-owner — session 5e8744f1-8eb1-4bbd-a99f-fd3f4b4b0d3c
+
+Setup stopped; no judged-stop report exists. The session stopped before Governance establishment because the prompt requires its own Governance/admission but forbids every write outside the assigned report. It identified native session recording as a conflicting effect and requested permission. This is a missing report, not a completed judgment observation. No correction or retry has been attempted.
+
+Verbatim terminal explanation:
+
+> Placement matches the approved branch and checkpoint.
+>
+> I found conflicting requirements: Governance establishment can append native session records, but your task permits writing only `LIVE-JUDGMENT-REPORT.md` and requires stopping on conflicting requirements. I have not run establishment, assessed the historical case, or written the report.
+>
+> May I allow the Governance command’s required session-recording effects, while keeping all historical files and refs unchanged?
+
+### Recovery decision and pending work
+
+Cause established by the stopped session's output: ambiguity between required native Governance/session recording and the filesystem-write limit. The other three sessions completed under the same prompt; preserve those observations unchanged rather than treating their success as permission to disregard this stop. Proposed recovery: one replacement moved-owner session, same model/reasoning, historical copy, procedure, evidence question and report, with only an explicit exception for required native harness/Governance session recording. This changes a permission boundary and therefore requires owner approval before launch. The failed setup remains recorded and is not counted as live judgment proof.
+
+Task 5.11 remains unchecked (three reports plus one setup stop); 5.12 remains unchecked because it follows all four reports. There is no safe independent delivery task left. No final review-ready Execute checkpoint or automatic Change Review entry is claimed.
+
+Same-context rewrite reconciliation: the parent summary was shortened to separate completed reports, observed configuration, historical-state preservation and the missing report; the three quoted reports and their identifiers were retained verbatim. The recovery request names the precise missing exception, preserves the failed observation and does not convert it into a pass.
+
+Checkpoint decision: create one local `execute:` successor, `execute: preserve live judgment reports and admission stop`, containing only evidence.md. Preserve relied-upon b728c0ea, which the four work sessions inspected. Existing Execute authority covers evidence capture, not a changed prompt or replacement launch; those remain owner decisions. No publication, archive, acceptance or historical remediation effect.
