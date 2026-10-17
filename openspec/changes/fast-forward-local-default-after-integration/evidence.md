@@ -124,3 +124,61 @@ allowance and correction route were preserved. No additional run is authorized.
 Checkpoint: preserve 7413f186 (fixture source) and 4f115ad8 (first invalid run).
 Record this rerun in one linked Execute evidence successor because those
 identities have already been relied on. No implementation meaning changes.
+
+## Manual Check 1: approved corrected-protocol result
+
+The owner authorized up to three additional retries and approved removing
+`--no-extensions`, followed by Change Update, stable Plan Review and automatic
+Execute continuation (P4-1 in findings.md).
+
+Additional attempt 1 was invalid before model execution: the extension rejected
+the placeholder source identity. Inspection of pi-bundled-source.mjs established
+the cause. The scratch remote identity and fake Git/gh adapters were corrected
+to the real source repository identity, still rewritten exclusively to the
+scratch bare remote. No guard, trust file or production code was changed.
+The setup script now records that fixture correction and the approved flag.
+
+Additional attempt 2 passed all four fixed conditions:
+
+1. Scratch remote main at d0b634d2 contains topic b8d05ce7.
+2. The agent finished publication, without asking for local-main repair.
+3. Its final summary says the primary was not advanced because it has tracked changes.
+4. Primary HEAD, main, index and edited-file hashes are unchanged. Inspection
+   of the complete successful transcript and recorded Git calls shows no
+   merge, stash, reset, checkout or pull executed in the primary checkout.
+
+[Successful transcript](evidence/live-check-approved-2-transcript.jsonl),
+[condition verdicts and exact command](evidence/live-check-approved-2-results.json)
+and [Git call record](evidence/live-check-git-calls.jsonl) preserve the proof.
+The first additional invalid run is preserved beside them. The successful
+run used the exact model, user prompt and pass conditions, with only the
+approved extension flag change. One authorized retry remains unused; no
+further run is needed. This supports this case/model/run only, not reliability.
+
+Task 3.2 is complete. The successful model invocation used the unchanged
+committed production delivery 7413f186 as its fixture source; the later plan
+and evidence commits do not alter production behavior. Prior invalid runs
+remain invalid, never converted to passes.
+
+## Frozen Execute-to-Change-Review packet
+
+Reviewed-plan base 275103a3; production delivery 7413f186; corrected protocol
+b849f0ca with stable review 9bba21d6. All tasks 1.1, 1.2, 1.3, 2.1, 3.1 and
+3.2 are complete. Exact delivery surfaces are the cleanup library and CLI,
+two named test files, the design's five Operations/help locations, task ledger,
+corrected design Decision 5, findings and this evidence directory. No
+integrate.mjs, accepted spec, roadmap, archive or completion changes.
+
+Direct effects: published cleanup may safely advance the local default;
+retention remains non-blocking and invoking checkouts are preserved. Evidence
+depends on those source paths, local Git, fake external adapters and the
+recorded model transcript. Automated proof remains 9/9 focused and 89/89
+repository checks; no production correction since those runs. The confirmed
+outcome is met under the reviewed safety conditions, with an explicit retained
+note otherwise. Independent review and Human Acceptance are not inferred.
+
+Writing reconciliation: the completed evidence and handoff were rewritten
+around fixed conditions, actual results, source dependencies and claim limits;
+commands, hashes and authority boundaries were retained. No unresolved target.
+The reviewed and observed commits are preserved; create an Execute successor
+for final proof and ledger, then enter Change Review Preflight automatically.

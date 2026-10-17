@@ -1,0 +1,2 @@
+Error: Failed to load extension "/tmp/osgk-local-default-live-f7t_28h5/caller/.pi/extensions/osgk.ts": Failed to load extension: source-checkout-identity-unqualified
+Hint: Start without extensions using "pi -ne".
