@@ -25,7 +25,7 @@
     kernel no longer matches;
   - **absent:** no marker, which throws `binding-changed` /
     `system-prompt-missing`.
-  
+
   The binding records `rulesDiverged`. The retained check then needs only the
   marker. The delivery body and `withinTurnReminder` start with the
   divergence warning.
@@ -136,7 +136,7 @@
   - `binding-changed` with `system-prompt-missing` at two;
   - `binding-changed` with `state-result-mismatch` at three;
   - the compaction table, with a per-variant cause.
-  
+
   The "missing current state must block" check went from "an `osgk.cgf`
   message exists" to the exact code and cause. That makes it stricter, not
   weaker.
@@ -183,7 +183,7 @@
     URL;
   - loading the governed runtime through Pi's transitive `jiti` with
     `moduleCache: false`.
-  
+
   Each changes how all governed runtime code is loaded and trusted. That is
   an architecture and trust-boundary change beyond D6.
 - **Result:** D6 is dropped as the design specifies. The row
