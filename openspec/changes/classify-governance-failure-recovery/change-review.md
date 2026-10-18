@@ -76,3 +76,13 @@
   The pre-existing catalog exception is still open.
 - **Findings:** none.
 - **Acceptance readiness:** ready for Human Acceptance 1.
+
+## Human Acceptance
+
+- **Human Acceptance 1:** passed. The owner replied "Approve ha and
+  complete" (2026-10-18) for the delivery reviewed at `86436fbb`, which
+  covers the recovery table and the rendered failure message.
+- **Limitation:** the owner accepted without the table and message being
+  shown again in the accepting session. The pre-existing catalog-drift
+  exception in `tests/governance-fact-catalog.test.mjs` remains open and
+  disclosed. It is not caused by this change.
