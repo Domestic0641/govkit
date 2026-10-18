@@ -179,3 +179,49 @@ test('command-local verifier refuses a different advertised old tip', () => {
   const accepted=guardedPush(caller,'origin',{localRef:H,localTip:H,remoteRef:'refs/heads/main',oldTip:B});
   assert.equal(accepted.status,0,accepted.stderr);assert.equal(run(remote,['rev-parse','main']),H);rmSync(dir,{recursive:true});
 });
+
+test('integration advances a clean primary default without changing the separate caller', () => {
+  const dir = mkdtempSync(join(tmpdir(),'osgk-integration-test-'));
+  const remote = join(dir,'remote.git'), primary = join(dir,'primary'), caller = join(dir,'caller'), tools = join(dir,'tools');
+  mkdirSync(tools);
+  const run = (cwd,args) => { const r=spawnSync('git',args,{cwd,encoding:'utf8'}); assert.equal(r.status,0,r.stderr); return r.stdout.trim(); };
+  run(dir,['init','--bare','--initial-branch=main',remote]);
+  run(dir,['clone',remote,primary]);
+  run(primary,['config','user.name','Test']); run(primary,['config','user.email','test@example.invalid']);
+  writeFileSync(join(primary,'base'),'base\n'); run(primary,['add','.']); run(primary,['commit','-m','base']);
+  const B=run(primary,['rev-parse','HEAD']); run(primary,['push','origin','main']);
+  run(primary,['remote','set-url','origin','https://github.com/example/fixture.git']);
+  run(primary,['config','url.'+remote+'.insteadOf','https://github.com/example/fixture.git']);
+  run(primary,['worktree','add','-b','improvement/test',caller]);
+  writeFileSync(join(primary,'untracked'),'primary preserve');
+  writeFileSync(join(caller,'approved'),'approved\n');
+  run(caller,['add','approved']);run(caller,['commit','-m','approved']);const H=run(caller,['rev-parse','HEAD']);
+  writeFileSync(join(caller,'untracked'),'preserve');
+  const status=run(caller,['status','--porcelain=v1']);
+  const gitBinary=spawnSync('which',['git'],{encoding:'utf8'}).stdout.trim();
+  // Supply only the external repository identity; all ref/worktree operations
+  // still execute real Git against the disposable local bare remote.
+  writeFileSync(join(tools,'git'),`#!/usr/bin/env node
+const {spawnSync}=require('node:child_process');const args=process.argv.slice(2);
+if(args.includes('get-url'))console.log('https://github.com/example/fixture.git');
+else {const r=spawnSync(${JSON.stringify(gitBinary)},args,{stdio:'inherit'});process.exit(r.status??1);}
+`);chmodSync(join(tools,'git'),0o700);
+  writeFileSync(join(tools,'gh'),`#!/usr/bin/env node
+const endpoint=process.argv.at(-1); let value;
+if(endpoint.endsWith('/rules/branches/main'))value=[[]];
+else if(endpoint.endsWith('/branches/main'))value={name:'main',protected:false};
+else value={full_name:'example/fixture',default_branch:'main',allow_merge_commit:true,delete_branch_on_merge:false};
+console.log(JSON.stringify(value));
+`);chmodSync(join(tools,'gh'),0o700);
+  const r=spawnSync(resolve('osgk'),['integrate','--target',caller,'--branch','improvement/test','--tip',H,'--base',B,'--expected-default',B,'--path','approved','--json'],{cwd:caller,encoding:'utf8',env:{...process.env,PATH:tools+':'+process.env.PATH}});
+  const result=JSON.parse(r.stdout).result; assert.equal(result.status,'integrated',JSON.stringify(result));
+  assert.equal(r.status,0,r.stderr); assert.equal(result.publication,'verified');
+  const M=run(remote,['rev-parse','main']);assert.equal(run(remote,['show','-s','--format=%P',M]),B+' '+H);
+  assert.deepEqual(result.changedPaths,['approved']);assert.equal(run(caller,['rev-parse','HEAD']),H);
+  assert.equal(run(caller,['status','--porcelain=v1']),status); assert.equal(readFileSync(join(caller,'untracked'),'utf8'),'preserve');
+  assert.equal(result.cleanup.localDefault.status,'advanced',JSON.stringify(result));
+  assert.equal(run(primary,['rev-parse','HEAD']),M);assert.equal(run(primary,['rev-parse','refs/heads/main']),M);
+  assert.equal(readFileSync(join(primary,'untracked'),'utf8'),'primary preserve');
+  assert.equal(run(caller,['branch','--show-current']),'improvement/test');
+  rmSync(dir,{recursive:true,force:true});
+});

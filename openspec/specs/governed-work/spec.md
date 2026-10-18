@@ -2165,8 +2165,8 @@ scope approval before effects.
 - **THEN** each has exact fresh scope; reassess departure as needed and never persist file target or reusable grant
 
 #### Scenario: Direct edit from change worktree
-- **WHEN** a direct mutation is requested in a change worktree without qualified default placement
-- **THEN** stop or use only already-qualified handoff; do not repair generalized placement here
+- **WHEN** a direct mutation is requested in a change worktree
+- **THEN** DIRECT never edits or commits in a governed change worktree or on its branch; it works on the default branch or in a non-governed checkout or worktree the owner directs, and work on the change's own content goes to the change's governed workflow
 
 #### Scenario: Governed behavior disguised as direct work
 - **WHEN** an edit has protected implications without informed bounded approval
@@ -6871,7 +6871,7 @@ Operations SHALL own Integrate approved work directly and compose osgk integrate
 - **THEN** it preserves that procedure and uses branch-cleanup at its eligible final cleanup boundary, without migrating onto integrate
 
 ### Requirement: Topic branches preserve checkpoints when taking default updates
-An authorized update of a topic branch from default SHALL merge qualified default history rather than rebase, squash or force-rewrite relied-upon checkpoints. Drift affecting meaning or evidence SHALL return to its owning workflow; conflicts SHALL remain recoverable rather than automatically resolved.
+An authorized update of a topic branch from default SHALL merge qualified default history rather than rebase, squash or force-rewrite relied-upon checkpoints. Drift affecting meaning or evidence SHALL return to its owning workflow; conflicts SHALL remain recoverable rather than automatically resolved, except that Change Complete MAY resolve a conflict a script verifies as mechanical under its completion rules.
 
 #### Scenario: Topic needs newer default
 - **WHEN** the default advances and an authorized update is needed
@@ -6880,6 +6880,10 @@ An authorized update of a topic branch from default SHALL merge qualified defaul
 #### Scenario: Conflict needs a choice
 - **WHEN** the update cannot preserve the approved result without a decision
 - **THEN** the workflow stops with exact retained state and the required decision
+
+#### Scenario: Completion resolves a mechanical conflict
+- **WHEN** Change Complete merges the default and every conflicting path is verified as eligible whitespace, regenerated generated output or rehearsal-restored spec bytes
+- **THEN** it resolves those paths by their class, verifies the result, records it as a completion effect, and every other conflict still stops
 
 ### Requirement: Human-managed Paseo workspaces are not ordinary cleanup targets
 OSGK SHALL report and preserve human-managed Paseo workspaces and their backing worktrees/held branches. The owner SHALL manage their later lifecycle through Paseo; ordinary agent cleanup SHALL not archive them even when safe. The creation-recorded temporary test exception SHALL remain narrowly governed by default-branch-integration.

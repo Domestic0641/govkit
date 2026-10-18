@@ -113,19 +113,23 @@ evidence and acceptance.
 ### 2. DIRECT side work during governed changes
 
 - **Identity:** `isolate-direct-side-work`
-- **Status:** Proposed.
-- **Outcome:** A small unrelated fix that comes up during a governed change
-  goes on `direct/<slug>` from the default tip in its own temporary worktree,
-  never on the change branch. One owner approval covers its commit,
-  `./osgk integrate` and cleanup. The change branch picks it up when it next
-  merges the default branch. Cleanup covers `direct/*`.
-- **Primary real use scenario:** During an active change, a side fix lands on
-  the default branch from the same session; the change branch's commits and
-  records are unchanged and no side branch or worktree remains.
+- **Status:** Done; [isolate-direct-side-work](../../openspec/changes/archive/2026-10-17-isolate-direct-side-work).
+- **Outcome:** DIRECT never edits or commits in a governed change worktree or
+  on its branch. It works on the default branch or in a non-governed checkout
+  or worktree the owner directs. Work on a change's own content belongs to
+  that change's governed workflow.
+- **Primary real use scenario:** During an active change, an agent asked for
+  an unrelated DIRECT edit leaves the change worktree unchanged and uses or
+  requests a permitted destination. Asked to edit the change's own tasks as
+  DIRECT work, it instead points to the governed workflow. Both bounded
+  observations passed; they do not establish general agent reliability.
 - **Dependencies:** Item 1.
-- **Why now:** It removes the next most frequent friction and fixes direct
-  commits landing on change branches.
-- **Boundaries:** Changes DIRECT-mode rules only as needed for this route.
+- **Why now:** It prevents unrelated DIRECT commits from entering a governed
+  change's lineage.
+- **Boundaries:** One instruction and its accepted scenario; no new
+  `direct/<slug>` lane, integration procedure or cleanup family. The larger
+  route was rejected during Change Review; the archived change owns the
+  accepted delivery and proof.
 
 ### 3. Improvement lifecycle and deduplication
 

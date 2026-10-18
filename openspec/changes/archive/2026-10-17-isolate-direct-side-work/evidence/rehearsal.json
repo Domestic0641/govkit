@@ -1,0 +1,77 @@
+{
+  "scratch": "/tmp/osgk-direct-rehearsal-rwumfmp3",
+  "base": "9b8047a09e2f8e5eee1c7c3b42536b28bef834d6",
+  "changeBefore": "625c906b77f6defd8a3a355b325d7db968065439",
+  "sideTip": "5c81763eadcaefaac78e503f306496e205cfaa1a",
+  "defaultAfter": "67438aaaa9b61e670c7ee032718c9cb3b0878b83",
+  "changeAfterOrdinaryMerge": "f4878642ad0fd378ea120b0514ae435370f0e95e",
+  "changeCommitListBefore": [
+    "625c906b77f6defd8a3a355b325d7db968065439",
+    "9b8047a09e2f8e5eee1c7c3b42536b28bef834d6"
+  ],
+  "unchangedUntilOrdinaryMerge": true,
+  "directResidueAbsent": true,
+  "membershipSource": "fixture paseo workspace ls --json returns []; no real Paseo inventory or service invoked",
+  "release": {
+    "repository": "/tmp/osgk-direct-rehearsal-rwumfmp3/root",
+    "commonDirectory": "/tmp/osgk-direct-rehearsal-rwumfmp3/root/.git",
+    "operationId": "direct-rehearsal-1",
+    "candidates": [
+      {
+        "branch": "direct/fix",
+        "worktreePath": "/tmp/osgk-direct-rehearsal-rwumfmp3/side",
+        "expectedLocalTip": "5c81763eadcaefaac78e503f306496e205cfaa1a",
+        "expectedRemoteTip": null,
+        "sourceKind": "same-operation",
+        "creationIdentity": "direct-rehearsal-1 created direct/fix at 9b8047a09e2f8e5eee1c7c3b42536b28bef834d6",
+        "endOfUse": true,
+        "provenance": "rehearsal creator releases side work after verified integration; no child work or recovery dependency",
+        "operationId": "direct-rehearsal-1"
+      }
+    ]
+  },
+  "releaseTransportDeleted": true,
+  "commands": [
+    {
+      "argv": [
+        "/home/ubuntu/.paseo/worktrees/2zzjpg1o/isolate-direct-side-work/osgk",
+        "integrate",
+        "--target",
+        "/tmp/osgk-direct-rehearsal-rwumfmp3/root",
+        "--branch",
+        "direct/fix",
+        "--tip",
+        "5c81763eadcaefaac78e503f306496e205cfaa1a",
+        "--base",
+        "9b8047a09e2f8e5eee1c7c3b42536b28bef834d6",
+        "--expected-default",
+        "9b8047a09e2f8e5eee1c7c3b42536b28bef834d6",
+        "--path",
+        "fix",
+        "--json"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"result\": {\n    \"schema\": \"osgk-integrate/v1\",\n    \"status\": \"integrated\",\n    \"repository\": \"/tmp/osgk-direct-rehearsal-rwumfmp3/root\",\n    \"remote\": \"origin\",\n    \"defaultBranch\": \"main\",\n    \"sourceBranch\": \"direct/fix\",\n    \"base\": \"9b8047a09e2f8e5eee1c7c3b42536b28bef834d6\",\n    \"approvedTip\": \"5c81763eadcaefaac78e503f306496e205cfaa1a\",\n    \"expectedDefaultTip\": \"9b8047a09e2f8e5eee1c7c3b42536b28bef834d6\",\n    \"observedDefaultTip\": \"9b8047a09e2f8e5eee1c7c3b42536b28bef834d6\",\n    \"targetTip\": \"9b8047a09e2f8e5eee1c7c3b42536b28bef834d6\",\n    \"mergeTip\": \"67438aaaa9b61e670c7ee032718c9cb3b0878b83\",\n    \"changedPaths\": [\n      \"fix\"\n    ],\n    \"publication\": \"verified\",\n    \"cleanup\": {\n      \"schema\": \"osgk-branch-cleanup/v1\",\n      \"repository\": \"/tmp/osgk-direct-rehearsal-rwumfmp3/root\",\n      \"mode\": \"published\",\n      \"defaultBranch\": \"main\",\n      \"defaultTip\": \"67438aaaa9b61e670c7ee032718c9cb3b0878b83\",\n      \"status\": \"assessed\",\n      \"candidates\": [\n        {\n          \"branch\": \"direct/fix\",\n          \"localTip\": \"5c81763eadcaefaac78e503f306496e205cfaa1a\",\n          \"remoteTip\": null,\n          \"worktreePaths\": [\n            \"/tmp/osgk-direct-rehearsal-rwumfmp3/side\"\n          ],\n          \"local\": \"retained\",\n          \"remote\": \"absent\",\n          \"reason\": \"missing stale or withheld exact release\",\n          \"verification\": \"not-attempted\"\n        }\n      ],\n      \"reason\": \"cleanup assessed; retained state is not permission to remove\",\n      \"limitations\": \"Release assertions are workflow-qualified, not authenticated; arbitrary external filesystem users cannot be excluded by Git.\",\n      \"startupCheckout\": \"/tmp/osgk-direct-rehearsal-rwumfmp3/root\",\n      \"invokingCheckout\": \"/tmp/osgk-integrate-8pE8IH/worktree\",\n      \"commonDirectory\": \"/tmp/osgk-direct-rehearsal-rwumfmp3/root/.git\",\n      \"operationId\": null\n    },\n    \"reason\": \"merge independently verified\",\n    \"recoverableWorktree\": null\n  }\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/home/ubuntu/.paseo/worktrees/2zzjpg1o/isolate-direct-side-work/osgk",
+        "branch-cleanup",
+        "--target",
+        "/tmp/osgk-direct-rehearsal-rwumfmp3/root",
+        "--branch",
+        "direct/fix",
+        "--release-file",
+        "/tmp/osgk-direct-rehearsal-rwumfmp3/release.json",
+        "--operation-id",
+        "direct-rehearsal-1",
+        "--json"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"result\": {\n    \"schema\": \"osgk-branch-cleanup/v1\",\n    \"repository\": \"/tmp/osgk-direct-rehearsal-rwumfmp3/root\",\n    \"mode\": \"published\",\n    \"defaultBranch\": \"main\",\n    \"defaultTip\": \"67438aaaa9b61e670c7ee032718c9cb3b0878b83\",\n    \"status\": \"assessed\",\n    \"candidates\": [\n      {\n        \"branch\": \"direct/fix\",\n        \"localTip\": \"5c81763eadcaefaac78e503f306496e205cfaa1a\",\n        \"remoteTip\": null,\n        \"worktreePaths\": [\n          \"/tmp/osgk-direct-rehearsal-rwumfmp3/side\"\n        ],\n        \"local\": \"removed\",\n        \"remote\": \"absent\",\n        \"reason\": \"eligible state removed\",\n        \"verification\": \"verified\",\n        \"eligible\": true,\n        \"worktreeRemoved\": true\n      }\n    ],\n    \"reason\": \"cleanup assessed; retained state is not permission to remove\",\n    \"limitations\": \"Release assertions are workflow-qualified, not authenticated; arbitrary external filesystem users cannot be excluded by Git.\",\n    \"startupCheckout\": \"/tmp/osgk-direct-rehearsal-rwumfmp3/root\",\n    \"invokingCheckout\": \"/tmp/osgk-direct-rehearsal-rwumfmp3/root\",\n    \"commonDirectory\": \"/tmp/osgk-direct-rehearsal-rwumfmp3/root/.git\",\n    \"operationId\": \"direct-rehearsal-1\"\n  }\n}\n",
+      "stderr": ""
+    }
+  ],
+  "limitations": "Real Git and production root commands with local bare remote; GitHub policy and Paseo inventory are fixture stubs, not live-host proof."
+}
