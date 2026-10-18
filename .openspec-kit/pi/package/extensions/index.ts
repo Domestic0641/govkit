@@ -13,6 +13,8 @@ import {
 } from "@earendil-works/pi-coding-agent";
 import { Type } from "typebox";
 
+const RULES_MARKER = "<!-- BEGIN OPENSPEC GOVERNANCE KIT -->";
+const RULES_DIVERGED_WARNING = "Warning: the Governance rules this session loaded differ from `.openspec-kit/templates/agents-block.md`. Read that template's Frame Decision Rules and Working mode guidance for the latest instructions. If `AGENTS.md` is out of date, regenerate it.";
 const MAIN_PROGRESS_GUIDANCE = "During longer tool work, briefly update the user on meaningful progress and what comes next. Do not narrate routine tool calls. These updates are informational and do not return control.";
 
 async function assertCompatibleProject(cwd: string) {
@@ -38,6 +40,43 @@ export function createOsgkExtension() {
   };
 }
 
+// One finite recovery table: advice to the agent, never permission or an
+// automatic retry. Keys are `code:cause` or `code`; unmapped failures stop.
+const BINDING_CAUSES = ["system-prompt-missing", "session-or-worktree-changed", "history-rewritten", "history-too-long", "retained-entry-missing", "state-result-mismatch"];
+const RECUR = " If the same code and cause recur after one re-establishment, treat it as stop.";
+const REESTABLISH = "Re-establish once with ./osgk governance.confirm-frame from the repository root, under current owner authority." + RECUR;
+const HISTORY_CHANGED = "History was branched or edited. Re-establish once from current history with ./osgk governance.confirm-frame." + RECUR;
+export const FAILURE_RECOVERY: Record<string, {recovery: string, fix: string}> = {
+  "osgk-context-binding-changed:system-prompt-missing": {recovery: "new-session", fix: "This session never loaded the OSGK rules. Check that AGENTS.md contains the managed block (regenerate it if not), then start a new session in this worktree."},
+  "osgk-context-binding-changed:session-or-worktree-changed": {recovery: "new-session", fix: "The session or its working directory changed from the bound one. Start a new session in the governed worktree."},
+  "osgk-context-binding-changed:history-rewritten": {recovery: "re-establish", fix: HISTORY_CHANGED},
+  "osgk-context-binding-changed:history-too-long": {recovery: "stop", fix: "Session history exceeds the 4096 owner-message bound. Stop dependent work and report it to the owner."},
+  "osgk-context-binding-changed:retained-entry-missing": {recovery: "re-establish", fix: HISTORY_CHANGED},
+  "osgk-context-binding-changed:state-result-mismatch": {recovery: "re-establish", fix: HISTORY_CHANGED},
+  "osgk-context-binding-changed": {recovery: "re-establish", fix: REESTABLISH},
+  "osgk-context-source-changed": {recovery: "re-establish", fix: "The next owner message prepares from current source; or " + REESTABLISH[0].toLowerCase() + REESTABLISH.slice(1)},
+  "osgk-context-receipt-unverified": {recovery: "re-establish", fix: REESTABLISH},
+  "osgk-context-receipt-uncertain": {recovery: "re-establish", fix: REESTABLISH + " Do not replay uncertain effects."},
+  "osgk-context-body-too-large": {recovery: "stop", fix: "Delivery exceeds 64 KiB and needs a kit fix. Report it to the owner."},
+  "osgk-native-input-rejection-context-mismatch": {recovery: "re-establish", fix: REESTABLISH},
+  "osgk-native-bash-overlap-unsupported": {recovery: "retry-safe", fix: "Rerun the command alone; do not run Bash calls in parallel."},
+  "osgk-bash-settings-unreadable": {recovery: "owner-action", fix: "Ask the owner to repair the named Pi settings file."},
+  "osgk-confirmation-attempt-unresolved": {recovery: "re-establish", fix: "The confirmation's recording is uncertain. Inspect the reported phase/cause, then " + REESTABLISH[0].toLowerCase() + REESTABLISH.slice(1) + " Do not replay other uncertain effects or reuse an old determination."},
+  "osgk-confirmation-attempt-unresolved:loaded-definition-mismatch": {recovery: "new-session", fix: "Loaded runtime definitions disagree with current files. Preserve edits and stop dependent work. Qualify a runtime reload or fresh process before fresh confirmation; do not retry blindly. Narrow read-only diagnosis may continue."},
+  "osgk-native-interruption": {recovery: "owner-action", fix: "No confirmation attempt was discovered; the command was interrupted, possibly by the owner. Report it and ask the owner whether to continue; do not retry on your own. This does not certify any unrelated command effects."},
+  "osgk-automatic-preparation-unavailable": {recovery: "re-establish", fix: REESTABLISH},
+};
+export function failureRecovery(code: string, cause?: string | null) {
+  return FAILURE_RECOVERY[`${code}:${cause}`] ?? FAILURE_RECOVERY[code] ?? {recovery: "stop", fix: "Stop dependent work and report the failure to the owner."};
+}
+const recoveryLine = (code: string, cause?: string | null) => {
+  const {recovery, fix} = failureRecovery(code, cause);
+  return `Recovery: ${recovery}. ${fix}`;
+};
+function bindingChanged(cause: string) {
+  return Object.assign(new Error("osgk-context-binding-changed"), {osgkCause: cause});
+}
+
 // Diagnostic values are finite observations, never raw host exception text.
 export function confirmationFailureDetails(observed: any) {
   const causes = ["discovery-unavailable", "multiple-attempts", "invalid-attempt", "invalid-transport-file", "attempt-missing", "completion-missing", "invalid-json", "attempt-shape", "session-mismatch", "tool-call-mismatch", "worktree-mismatch", "source-mismatch", "loaded-definition-mismatch", "source-load-unavailable", "completion-mismatch", "inspection-mismatch", "result-context-mismatch", "result-invalid", "append-uncertain", "native-interruption", "verification-unavailable"];
@@ -46,12 +85,9 @@ export function confirmationFailureDetails(observed: any) {
   const tri = (value: any) => value === true || value === false ? value : "unknown";
   const details = {phase, cause, attemptPresent: tri(observed.attemptPresent), completionPresent: tri(observed.completionPresent), semanticValidated: tri(observed.semanticValidated), nativeInterruption: ["abort", "timeout", "none"].includes(observed.nativeInterruption) ? observed.nativeInterruption : "unknown", historyRecorded: tri(observed.historyRecorded), historyDurability: "unknown"};
   const beforeAttempt = cause === "native-interruption" && details.attemptPresent === false && details.completionPresent === false;
-  const fix = beforeAttempt
-    ? "No confirmation attempt was discovered. Preserve otherwise qualified context, inspect the interruption and proceed only under sufficient current authority. This does not certify any unrelated command effects."
-    : cause === "loaded-definition-mismatch"
-    ? "Loaded runtime definitions disagree with current files. Preserve edits and stop dependent work. Qualify a runtime reload or fresh process before fresh confirmation; do not retry blindly. Narrow read-only diagnosis may continue."
-    : "Stop dependent work and inspect the reported phase/cause. Preserve validated results separately from recording uncertainty. Do not replay uncertain effects or reuse an old determination; narrow read-only diagnosis may continue.";
-  return {status: "error", code: beforeAttempt ? "osgk-native-interruption" : "osgk-confirmation-attempt-unresolved", diagnostic: details, knownOutcome: "These fields report only observed attempt/completion/result facts; unknown does not mean absent or unserved.", fix};
+  const code = beforeAttempt ? "osgk-native-interruption" : "osgk-confirmation-attempt-unresolved";
+  const {recovery, fix} = failureRecovery(code, cause);
+  return {status: "error", code, diagnostic: details, knownOutcome: "These fields report only observed attempt/completion/result facts; unknown does not mean absent or unserved.", recovery, fix};
 }
 function finiteVerifierCause(error: any, phase: string) {
   if (error?.code === "fact-implementation-invalid") return "loaded-definition-mismatch";
@@ -82,7 +118,7 @@ export function registerActionBash(pi: ExtensionAPI) {
     // Process startup is neutral: reuse still requires the native history
     // validator. Explicit discontinuities remain fresh.
     forceFresh = !["startup", "resume", "reload"].includes(event.reason ?? "startup");
-    if (forceFresh) historyUncertain = false;
+    if (forceFresh) { historyUncertain = false; lastFailure = null; }
     eventReason = event.reason ?? "startup";
   });
   pi.on("session_tree", (_event: any, ctx: any) => {
@@ -92,6 +128,7 @@ export function registerActionBash(pi: ExtensionAPI) {
     currentDelivery = null;
     forceFresh = true;
     historyUncertain = false;
+    lastFailure = null;
     eventReason = "tree";
   });
   // Also cover fork/switch requests before the matching session_start arrives.
@@ -128,16 +165,34 @@ export function registerActionBash(pi: ExtensionAPI) {
       paseoAgent: process.env.PASEO_AGENT_ID ?? null,
     };
   }
-  function failureDelivery(code: string, detail: any = null) {
+  function failureDelivery(code: string, cause: string | null = null, detail: any = null, origin: any = null) {
+    // A follow-on receipt uncertainty takes its origin's class and fix.
+    // The headline class matches the attached details, and a receipt
+    // uncertainty takes its origin's advice.
+    const advice = code === "osgk-context-receipt-uncertain" && origin ? origin.advice ?? recoveryLine(origin.code, origin.cause)
+      : detail?.recovery ? `Recovery: ${detail.recovery}. ${detail.fix}` : recoveryLine(code, cause);
+    // An exact repeat does not cite itself.
+    const followsFrom = origin && !(origin.code === code && origin.cause === cause) ? ` Follows from ${origin.code}${origin.cause ? ": " + origin.cause : ""}.` : "";
     return {failed: true, message: {role: "custom", customType: "osgk.cgf", display: false,
-      content: `Automatic Governance instructions are unavailable (${code}). Frame-dependent work is paused. Previous determinations and failed delivery grant no current permission. Known native effects may be uncertain. You may inspect the failure and obtain fresh instructions with ./osgk governance.confirm-frame from the repository root if current tools/source qualification is available. Use only a successfully delivered current result and normal approval/workflow gates. Do not replay uncertain effects or infer permission from historical clarification records. If fresh qualification is unavailable, report the concrete blocker. Narrow read-only diagnosis does not require restored frame-dependent permission. Do not repeat a failed confirmation without new evidence.` + (detail ? "\n\n" + JSON.stringify(detail) : "")}};
+      content: `Automatic Governance instructions are unavailable (${code}${cause ? ": " + cause : ""}). ${advice}${followsFrom}\n\nFrame-dependent work is paused. Previous determinations and failed delivery grant no current permission. Known native effects may be uncertain. You may inspect the failure and obtain fresh instructions with ./osgk governance.confirm-frame from the repository root if current tools/source qualification is available. Use only a successfully delivered current result and normal approval/workflow gates. Do not replay uncertain effects or infer permission from historical clarification records. If fresh qualification is unavailable, report the concrete blocker. Narrow read-only diagnosis does not require restored frame-dependent permission. Do not repeat a failed confirmation without new evidence.` + (detail ? "\n\n" + JSON.stringify(detail) : "")}};
   }
-  function markProjectionFailure(ctx: any, diagnostic: string) {
+  // Most recent failure for follow-on attribution; cleared wherever
+  // recording uncertainty clears. In memory only.
+  let lastFailure: {code: string, cause: string | null, advice?: string} | null = null;
+  function markProjectionFailure(ctx: any, diagnostic: string, cause: string | null = null, advice?: string) {
     // Never project or retain host exception text, paths or private arguments.
+    const previous = lastFailure;
     diagnostic = ["osgk-context-body-too-large", "osgk-context-binding-changed", "osgk-context-source-changed", "osgk-context-receipt-uncertain", "osgk-context-receipt-unverified", "osgk-confirmation-attempt-unresolved"].includes(diagnostic) ? diagnostic : "osgk-automatic-preparation-unavailable";
+    cause = diagnostic === "osgk-context-binding-changed" && BINDING_CAUSES.includes(cause as string) ? cause : null;
     historyUncertain = true;
-    try { pi.appendEntry("osgk.cgf-failed", {schema:"osgk-cgf-failure/v1",sessionId:ctx.sessionManager.getSessionId(),worktree:ctx.cwd,diagnostic:diagnostic.slice(0,1024)}); }
+    lastFailure = {code: diagnostic, cause, ...(advice ? {advice} : {})};
+    try { pi.appendEntry("osgk.cgf-failed", {schema:"osgk-cgf-failure/v1",sessionId:ctx.sessionManager.getSessionId(),worktree:ctx.cwd,diagnostic:diagnostic.slice(0,1024),...(cause ? {cause} : {})}); }
     catch { /* No claim of durable failure recording; reuse stays uncertain. */ }
+    // A follow-on names its origin: a receipt uncertainty or a repeat.
+    const followOn = previous && (diagnostic === "osgk-context-receipt-uncertain" || (previous.code === diagnostic && previous.cause === cause));
+    // A chain of follow-ons keeps naming the first failure.
+    if (followOn) lastFailure = previous;
+    return {code: diagnostic, cause, origin: followOn ? previous : null};
   }
   async function qualifiedKernel(ctx: any) {
     const base = resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime");
@@ -145,8 +200,12 @@ export function registerActionBash(pi: ExtensionAPI) {
     const policy = await readInstructionSource(ctx.cwd, ".openspec-kit/templates/agents-block.md");
     const kernel = ["frame-decision-rules", "working-mode-guidance"].map(anchor =>
       instructionSection(policy, anchor, true));
-    if (!kernel.every(body => instructionPresent(ctx.getSystemPrompt?.(), body))) throw new Error("osgk-context-binding-changed");
-    return kernel;
+    const prompt = ctx.getSystemPrompt?.();
+    if (kernel.every(body => instructionPresent(prompt, body))) return {kernel, rulesDiverged: false};
+    // Loaded rules that diverge from the template warn and continue; only
+    // rules that were never loaded fail closed.
+    if (typeof prompt === "string" && prompt.includes(RULES_MARKER)) return {kernel, rulesDiverged: true};
+    throw bindingChanged("system-prompt-missing");
   }
   async function projectDelivery(ctx: any, delivery: any) {
     if (delivery.projected && !delivery.failed) return null;
@@ -156,7 +215,7 @@ export function registerActionBash(pi: ExtensionAPI) {
     if (delivery.record && delivery.historyRecorded === true) {
       const {createHash} = await import("node:crypto");
       const {actionSourceIdentity} = await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/action.mjs")).href);
-      if (ctx.sessionManager.getSessionId() !== delivery.record.native.sessionId || ctx.cwd !== delivery.record.worktree) throw new Error("osgk-context-binding-changed");
+      if (ctx.sessionManager.getSessionId() !== delivery.record.native.sessionId || ctx.cwd !== delivery.record.worktree) throw bindingChanged("session-or-worktree-changed");
       if (await actionSourceIdentity(ctx.cwd, delivery.loaded) !== delivery.record.sourceIdentity) throw new Error("osgk-context-source-changed");
       const receipt = {schema:"osgk-cgf-delivery/v1",scope:"model-bound-context-projection",providerAcceptance:"not-observed",durability:"unknown",deliveryId:delivery.record.native.deliveryId,invocationId:delivery.record.invocationId,
         preparationId:delivery.preparationId,sessionId:delivery.record.native.sessionId,worktree:delivery.record.worktree,
@@ -172,8 +231,8 @@ export function registerActionBash(pi: ExtensionAPI) {
       if (!nativeDeliveries(ctx.sessionManager.getBranch()).includes(receipt.deliveryId)) throw new Error("osgk-context-receipt-unverified");
       const prior = delivery.record.priorDeterminationRef;
       const stateEntry = prior ? ctx.sessionManager.getBranch().find((entry: any) => entry.id === prior.entryId && entry.data?.invocationId === prior.invocationId) : null;
-      if (prior && !stateEntry?.data?.native?.toolCallId) throw new Error("osgk-context-binding-changed");
-      const binding = {sessionId: receipt.sessionId, worktree: receipt.worktree, sourceIdentity: receipt.sourceIdentity, entryId: visible[0].id, kernel: delivery.kernel, state: delivery.record.result.state, action: delivery.record.action, stateToolCallId: stateEntry?.data?.native?.toolCallId ?? null};
+      if (prior && !stateEntry?.data?.native?.toolCallId) throw bindingChanged("retained-entry-missing");
+      const binding = {sessionId: receipt.sessionId, worktree: receipt.worktree, sourceIdentity: receipt.sourceIdentity, entryId: visible[0].id, kernel: delivery.kernel, rulesDiverged: delivery.rulesDiverged, state: delivery.record.result.state, action: delivery.record.action, stateToolCallId: stateEntry?.data?.native?.toolCallId ?? null};
       retainedBinding = {...binding, ...await reminderSnapshot(ctx, binding, delivery.loaded)};
     }
     delivery.projected = delivery.historyRecorded === true && !delivery.failed;
@@ -194,7 +253,7 @@ export function registerActionBash(pi: ExtensionAPI) {
   async function withinTurnReminder(_ctx: any, binding: any) {
     if (!binding) return null;
     const text = binding?.candidateSourceChanged ? binding.candidateReminder : binding?.reminder;
-    return text == null ? null : {role:"user", content:[{type:"text", text}], timestamp:Date.now()};
+    return text == null ? null : {role:"user", content:[{type:"text", text: binding.rulesDiverged ? RULES_DIVERGED_WARNING + "\n\n" + text : text}], timestamp:Date.now()};
   }
   async function replaceBindingState(ctx: any, state: any, toolCallId: string, sourceIdentity: string) {
     if (!retainedBinding) return;
@@ -209,9 +268,10 @@ export function registerActionBash(pi: ExtensionAPI) {
       // Native persistence, not message_end, owns occurrence and final content.
       const users = userEntries(ctx);
       const ids = users.map((entry: any) => entry.id);
-      if (ids.length > 4096 || ids.some((id: any) => typeof id !== "string" || !id)
+      if (ids.length > 4096) throw bindingChanged("history-too-long");
+      if (ids.some((id: any) => typeof id !== "string" || !id)
         || new Set(ids).size !== ids.length || coveredUsers.some((id, index) => ids[index] !== id)) {
-        throw new Error("osgk-context-binding-changed");
+        throw bindingChanged("history-rewritten");
       }
       const incoming = users.slice(coveredUsers.length);
       if (incoming.length) {
@@ -224,7 +284,7 @@ export function registerActionBash(pi: ExtensionAPI) {
         }
         if (currentDelivery?.record) {
           const {actionSourceIdentity} = await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/action.mjs")).href);
-          if (ctx.sessionManager.getSessionId() !== currentDelivery.record.native.sessionId || ctx.cwd !== currentDelivery.record.worktree) throw new Error("osgk-context-binding-changed");
+          if (ctx.sessionManager.getSessionId() !== currentDelivery.record.native.sessionId || ctx.cwd !== currentDelivery.record.worktree) throw bindingChanged("session-or-worktree-changed");
           if (await actionSourceIdentity(ctx.cwd, currentDelivery.loaded) !== currentDelivery.record.sourceIdentity) {
             // A correlated new occurrence prepares from current source, including
             // replacement of an ordinary preparation that became stale.
@@ -254,9 +314,11 @@ export function registerActionBash(pi: ExtensionAPI) {
       if (retainedBinding && !currentDelivery?.failed) {
         const {actionSourceIdentity} = await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/action.mjs")).href);
         const {instructionPresent} = await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/template.mjs")).href);
-        if (ctx.sessionManager.getSessionId() !== retainedBinding.sessionId || ctx.cwd !== retainedBinding.worktree
-          || !ctx.sessionManager.getBranch().some((entry: any) => entry.id === retainedBinding.entryId)
-          || !retainedBinding.kernel?.every((body: string) => instructionPresent(ctx.getSystemPrompt?.(), body))) throw new Error("osgk-context-binding-changed");
+        const prompt = ctx.getSystemPrompt?.();
+        if (ctx.sessionManager.getSessionId() !== retainedBinding.sessionId || ctx.cwd !== retainedBinding.worktree) throw bindingChanged("session-or-worktree-changed");
+        if (!ctx.sessionManager.getBranch().some((entry: any) => entry.id === retainedBinding.entryId)) throw bindingChanged("retained-entry-missing");
+        if (retainedBinding.rulesDiverged ? !(typeof prompt === "string" && prompt.includes(RULES_MARKER))
+          : !retainedBinding.kernel?.every((body: string) => instructionPresent(prompt, body))) throw bindingChanged("system-prompt-missing");
         // Observe candidate bytes using the original safe path inventory. Do
         // not parse/import unfinished candidate instructions as governing rules.
         try { retainedBinding.candidateSourceChanged = await actionSourceIdentity(ctx.cwd, retainedBinding.loaded) !== retainedBinding.sourceIdentity; }
@@ -283,7 +345,7 @@ export function registerActionBash(pi: ExtensionAPI) {
           const visible = branch.filter((entry: any) => entry.type === "message" && matches(entry.message));
           if (outgoing.length === 0 ? !compactedFromRecord(branch)
             : outgoing.length !== 1 || visible.length !== 1 || outgoing[0].isError || visible[0].message.isError
-              || JSON.stringify(outgoing[0].content) !== JSON.stringify(visible[0].message.content)) throw new Error("osgk-context-binding-changed");
+              || JSON.stringify(outgoing[0].content) !== JSON.stringify(visible[0].message.content)) throw bindingChanged("state-result-mismatch");
         }
       }
       if (!currentDelivery) {
@@ -304,8 +366,8 @@ export function registerActionBash(pi: ExtensionAPI) {
             .some((entry: any) => entry.customType === "osgk.cgf-failed" || (entry.customType === "osgk.action" && entry.data?.family === "governance.confirm-frame"))
           && ctx.sessionManager.getSessionId() === manual.sessionId && ctx.cwd === manual.worktree
           && await actionSourceIdentity(ctx.cwd, await loadAction(ctx.cwd)) === manual.sourceIdentity) {
-          const kernel = await qualifiedKernel(ctx);
-          const binding = {sessionId: manual.sessionId, worktree: manual.worktree, sourceIdentity: manual.sourceIdentity, entryId: visible[0].id, kernel, state: manual.state, action: manual.action, stateToolCallId: manual.stateToolCallId};
+          const {kernel, rulesDiverged} = await qualifiedKernel(ctx);
+          const binding = {sessionId: manual.sessionId, worktree: manual.worktree, sourceIdentity: manual.sourceIdentity, entryId: visible[0].id, kernel, rulesDiverged, state: manual.state, action: manual.action, stateToolCallId: manual.stateToolCallId};
           retainedBinding = {...binding, ...await reminderSnapshot(ctx, binding, await loadAction(ctx.cwd))};
           currentDelivery = null; // Retain failure history and recording uncertainty.
           return {messages};
@@ -316,9 +378,11 @@ export function registerActionBash(pi: ExtensionAPI) {
       const reminder = !initialProjections.length && !projected && !delivery.failed && !historyUncertain ? await withinTurnReminder(ctx, retainedBinding) : null;
       return {messages: [...messages, ...initialProjections, ...(projected ? [projected] : []), ...(reminder ? [reminder] : [])]};
     } catch (error) {
-      const diagnostic = error instanceof Error ? error.message : "unknown";
-      markProjectionFailure(ctx, diagnostic);
-      currentDelivery = failureDelivery(diagnostic === "osgk-context-source-changed" ? diagnostic : "osgk-context-projection-unavailable");
+      const original = currentDelivery?.failed ? currentDelivery : null;
+      const failure = markProjectionFailure(ctx, error instanceof Error ? error.message : "unknown", (error as any)?.osgkCause);
+      // A failed preparation is re-delivered as itself, not as a new follow-on.
+      currentDelivery = original && failure.code === "osgk-context-receipt-uncertain" ? original
+        : failureDelivery(failure.code, failure.cause, null, failure.origin);
       return {messages:[...messages,currentDelivery.message]};
     }
   });
@@ -351,17 +415,23 @@ export function registerActionBash(pi: ExtensionAPI) {
       if (historyRecorded !== true) historyUncertain = true;
       else {
         forceFresh = false;
-        if (record?.result?.determination) historyUncertain = false;
+        if (record?.result?.determination) { historyUncertain = false; lastFailure = null; }
       }
       const {renderActionDelivery} = await import(pathToFileURL(resolve(base, "render.mjs")).href);
-      const kernel = await qualifiedKernel(ctx);
-      currentDelivery = {record, loaded, preparationId, historyRecorded, kernel, projected: false, message: {role:"custom", customType: "osgk.cgf", display: false,
-        content: "Automatic pre-model Governance context (not a tool invocation).\n\n" + renderActionDelivery(result.presentation, {historyRecorded, reason}),
+      const {kernel, rulesDiverged} = await qualifiedKernel(ctx);
+      currentDelivery = {record, loaded, preparationId, historyRecorded, kernel, rulesDiverged, projected: false, message: {role:"custom", customType: "osgk.cgf", display: false,
+        content: (rulesDiverged ? RULES_DIVERGED_WARNING + "\n\n" : "") + "Automatic pre-model Governance context (not a tool invocation).\n\n" + renderActionDelivery(result.presentation, {historyRecorded, reason}),
         details: {deliveryId: envelope.deliveryId, invocationId: record?.invocationId ?? null, osgk: {...result, renderedAgent: undefined, presentation: undefined, invocation: undefined, historyRecorded, historyReason: reason, historyDurability: "unknown", effects: [{id:"native-action-entry-append",attempted:Boolean(record && native.verified),outcome:historyRecorded===true?"performed":historyRecorded===false?"unavailable":"uncertain",durability:"unknown",reason}]}}}};
       return;
     } catch (error) {
-      markProjectionFailure(ctx, error instanceof Error ? error.message : "unknown");
-      currentDelivery = failureDelivery("osgk-automatic-preparation-unavailable", confirmationFailureDetails({phase: "preparation", cause: finiteVerifierCause(error, "source")}));
+      const message = error instanceof Error ? error.message : "unknown";
+      // A qualified context failure keeps its own code and cause; only other
+      // exceptions become preparation-unavailable with a verifier cause.
+      const details = message.startsWith("osgk-context-") ? null : confirmationFailureDetails({phase: "preparation", cause: finiteVerifierCause(error, "source")});
+      const failure = markProjectionFailure(ctx, message, (error as any)?.osgkCause, details ? `Recovery: ${details.recovery}. ${details.fix}` : undefined);
+      currentDelivery = failure.code.startsWith("osgk-context-")
+        ? failureDelivery(failure.code, failure.cause, null, failure.origin)
+        : failureDelivery("osgk-automatic-preparation-unavailable", null, details, failure.origin);
       return;
     }
   }
@@ -377,7 +447,7 @@ export function registerActionBash(pi: ExtensionAPI) {
     description: "Execute bash commands through Pi's native bash tool.",
     parameters,
     async execute(toolCallId, params, signal, onUpdate, ctx) {
-      if (active) throw new Error("osgk-native-bash-overlap-unsupported");
+      if (active) throw new Error("osgk-native-bash-overlap-unsupported. " + recoveryLine("osgk-native-bash-overlap-unsupported"));
       active = true;
       try {
         const manager = ctx.sessionManager;
@@ -395,7 +465,7 @@ export function registerActionBash(pi: ExtensionAPI) {
           // Do not expose upstream messages: they can contain settings or paths.
           const scope = settingsError.scope === "project" ? "project" : "global";
           const kind = settingsError.error instanceof SyntaxError ? "parse" : "read";
-          throw new Error(`osgk-bash-settings-unreadable: ${scope} settings ${kind} error`);
+          throw new Error(`osgk-bash-settings-unreadable: ${scope} settings ${kind} error. ` + recoveryLine("osgk-bash-settings-unreadable"));
         }
         const native = createBashTool(ctx.cwd, {shellPath: settings.getShellPath(), spawnHook: spawn => {
           const env = {...spawn.env};
@@ -491,7 +561,7 @@ export function registerActionBash(pi: ExtensionAPI) {
             } catch { /* Unavailable qualification must not preserve reuse. */ }
             if (!rejectionVerified) {
               historyUncertain = true;
-              throw new Error("osgk-native-input-rejection-context-mismatch");
+              throw new Error("osgk-native-input-rejection-context-mismatch. " + recoveryLine("osgk-native-input-rejection-context-mismatch"));
             }
             // Rejected argv does not invalidate an earlier qualified result.
             // Preserve the tool error, and create no native action/result entry.
@@ -551,7 +621,7 @@ export function registerActionBash(pi: ExtensionAPI) {
           diagnostic.historyRecorded = historyRecorded;
           if (historyRecorded !== true) markProjectionFailure(ctx, "osgk-confirmation-attempt-unresolved");
           else forceFresh = false;
-          if (record.result.determination && historyRecorded === true) {forceFresh = false; historyUncertain = false;}
+          if (record.result.determination && historyRecorded === true) {forceFresh = false; historyUncertain = false; lastFailure = null;}
           const effects = [{id:"native-action-entry-append",attempted:true,outcome:historyRecorded===true?"performed":"uncertain",durability:"unknown",reason}];
           let rendered = transport.presentation ? (await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/render.mjs")).href)).renderActionDelivery(transport.presentation,{historyRecorded,reason}) : transport.renderedAgent;
           if (historyRecorded !== true) rendered += "\n\nNative verification diagnostic:\n" + JSON.stringify(confirmationFailureDetails({...diagnostic, cause: "append-uncertain"}).diagnostic);

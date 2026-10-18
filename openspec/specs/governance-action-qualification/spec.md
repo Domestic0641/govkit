@@ -4,7 +4,9 @@
 Provide bounded, explainable, read-only deterministic qualification facts for
 one explicitly requested governance operation without inferring authority or
 replacing the semantic judgment of agents and owners.
+
 ## Requirements
+
 ### Requirement: Request exposure never creates semantic authority
 A presentation-stage transition SHALL NOT certify completed assessment or
 grant permission. Repeated exposure to Governance instructions SHALL NOT
@@ -329,8 +331,8 @@ NOT be presumed available.
 - **THEN** existing qualified initial/manual self-contained serving is permitted, but absent essential later context stops affected work or uses qualified recovery
 
 #### Scenario: Loaded rules A differ from current source B
-- **WHEN** known loaded policy A differs from relevant current source B
-- **THEN** reliance refuses or requires qualified reconstruction/fresh session; hashes and disk B cannot silently rebind policy or grant permission
+- **WHEN** the session loaded the OSGK managed block, including a cut-off one, but its policy A differs from relevant current template source B
+- **THEN** work continues with a delivered divergence warning that names the template as the latest instructions; hashes and disk B grant no permission and every other gate still applies
 
 #### Scenario: New delivered input with matching kernel
 - **WHEN** a clarification answer, ordinary turn or supported steering is newly delivered
@@ -599,14 +601,20 @@ authorize repetitive automatic injection or stale-policy reliance.
 
 ### Requirement: Loaded and current policy mismatches refuse and hashes grant no authority
 A known loaded-A/current-source-B mismatch SHALL refuse or require qualified
-reconstruction. No source hash, cache hit or historical record SHALL grant
-owner authority. Source/session/worktree/ancestry, current
-target/archive/entry/stability, native receipt/result and uncertainty
-qualification SHALL remain independent of body projection.
+reconstruction, except that loaded Governance rules differing from the current
+rules template SHALL continue with the divergence warning. No source hash,
+cache hit or historical record SHALL grant owner authority.
+Source/session/worktree/ancestry, current target/archive/entry/stability,
+native receipt/result and uncertainty qualification SHALL remain independent
+of body projection.
 
 #### Scenario: Loaded rules A differ from current source B
-- **WHEN** known loaded policy A differs from relevant current source B
-- **THEN** reliance refuses or requires qualified reconstruction/fresh session; hashes and disk B cannot silently rebind policy or grant permission
+- **WHEN** known loaded rules A differ from the current rules template B
+- **THEN** work continues with the divergence warning pointing to B; hashes and disk B cannot silently rebind state or grant permission
+
+#### Scenario: Other loaded and current source differ
+- **WHEN** other loaded action source differs from relevant current source
+- **THEN** reliance pauses and recovers through qualified reconstruction (re-establishment) or a fresh session
 
 ### Requirement: Clarification answers and policy delivery need no extra machinery
 No native question consumption or terminal formatting SHALL be a precondition
@@ -827,4 +835,3 @@ error.
   hint cannot be observed
 - **THEN** the original error code is kept and the fix omits the branch line
   and includes the catalog instruction and the resubmit sentence
-
