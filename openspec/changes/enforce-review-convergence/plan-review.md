@@ -155,3 +155,22 @@ all findings. Correction cycle after this batch: 1 of 2.
 - **Coverage:** `effectively new` — replacement-level rewrite of the plan.
 - **Rigor:** Focused. **Stage 1:** isolated, local (owner's earlier choice),
   plan-reviewer default pair.
+
+## Round 3 — Stage 1 and Stage 2
+
+- **Stage 1:** contained `pi-reviewer`, `claude-bridge/claude-opus-5-5` medium;
+  target `716433f6`; result `evidence/plan-review-round-3-stage-1.md`.
+  Validation flagged `missing-markers`: the result block is complete between
+  its markers and the reviewer's trailing notes were dropped. Usability
+  decision: usable.
+- **Stage 2 dispositions:**
+  - F1 (isolation model differs from owner words) — `pending owner decision`.
+  - F2 (Plan Review Stage 2 and Change Update would run on the worker pair in
+    the Execute session) — `pending owner decision`.
+  - F3 (shared-standard text too broad), F4 (contradictory route text outside
+    the edit set), F5 (requalification exit dropped), F6 (R1/L4 seeding, check
+    model pairs), F8 (recovery wording) — `accept`, `plan correction` within
+    the confirmed meaning; held for one batch with F1/F2.
+  - F7 (continuation past the limit inferred) — `accept`; needs the owner's
+    explicit words before any correction is routed.
+- **Route:** stop for owner decision (past the limit; F1, F2, F7).
