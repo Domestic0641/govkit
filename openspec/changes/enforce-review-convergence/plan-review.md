@@ -145,3 +145,13 @@ all findings. Correction cycle after this batch: 1 of 2.
   error); the full prior design remains at `6e9d4798` and this rewrite
   replaces it.
 - **Round 2 findings:** superseded by the rewrite; none carried forward.
+
+## Round 3 — Preflight
+
+- **Target:** checkpoint after this record; baseline `73ce7b89` (round 2
+  reviewed checkpoint). Provenance: automatic (Change Update return).
+- **Round:** 3. **Correction cycle:** past the limit by recorded owner decision.
+- **Readiness:** strict validation passes; practice archive `passed`.
+- **Coverage:** `effectively new` — replacement-level rewrite of the plan.
+- **Rigor:** Focused. **Stage 1:** isolated, local (owner's earlier choice),
+  plan-reviewer default pair.
