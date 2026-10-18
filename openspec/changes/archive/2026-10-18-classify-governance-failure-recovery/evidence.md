@@ -385,3 +385,31 @@ Review. They aren't treated as passed.
 - RF3-3 wording is applied in `proposal.md` and `evidence.md`: the three
   tool errors, the renamed kernel test, the template trigger, and the
   fault-kept rows in §4.1.
+
+## Change Complete (2026-10-18)
+
+- **Accepted checkpoint A:** `3e64b473` (Human Acceptance 1 recorded in
+  `change-review.md`). **Target T:** `main` at `b06b3d9b`.
+- **Changed base:** `main` gained `resume-completion-after-unrehearsed-archive`.
+  The first rehearsal against T passed, but the prospective tree failed
+  "generated catalog is stable and check mode detects drift": this change's
+  `index.ts` edit changes the source identity shown in
+  `.openspec-kit/docs/generated/governance-actions.html`. Main alone passes
+  that test, so the earlier "pre-existing exception" note no longer holds.
+- **Mechanical resolution (`generated` class):** merged T into the change
+  branch (`c7c22aca`, the one permitted pre-archive merge) and regenerated
+  the catalog in that merge; no other path was edited. Owner grant: "Approve
+  ha and complete", followed by the direction that Change Complete recovers
+  this case. `git diff main` touches only change-owned paths and the
+  generated catalog.
+- **Verification on the merged tree:** strict change validation, generator
+  `--check`, `git diff --check` and `node --test tests/*.test.mjs` (409 tests,
+  407 pass, 0 fail, 2 skipped) all pass; repeat rehearsal against T `passed`
+  with no whitespace findings.
+- **Archive:** `openspec-native.mjs archive --json --yes` archived as
+  `2026-10-18-classify-governance-failure-recovery`; specs updated (3 added,
+  8 modified). `--compare-synced` against the saved rehearsal `passed`.
+  `openspec validate --specs --strict` passes.
+- **Links:** the change has no Markdown links and no incoming links; no
+  rewrites.
+- **Roadmap:** standalone; no Status edit.
