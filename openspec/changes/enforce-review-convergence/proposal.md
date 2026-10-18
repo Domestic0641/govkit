@@ -148,6 +148,11 @@ gaps above.
   isolated session is just that it's a fresh context window … the reviewer
   that we launch should be the reviewer model. Stage one and stage two can
   happen in the same context." Write access is acceptable.
+- **Plan Review round 2 correction (F2, F3):** the owner approved ("that
+  sounds good") limiting fresh-session Stage 1 to the first Stage 1 of the
+  automatic review it was launched for, excluding human-requested launches,
+  and replacing the local-or-external question with the launch offer, which
+  names the external reviewer as the alternative.
 - **Roadmap relationship: standalone.** Disclosed before confirmation: the
   change overlaps item 3 of `owner-configured-models-toward-automated-lifecycle-handoffs`,
   which cites the convergence limit; the deferred change
