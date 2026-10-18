@@ -85,3 +85,15 @@ all findings. Correction cycle after this batch: 1 of 2.
   - RF7: Why section corrected to the consumer record.
 - **Preserved:** items 1–4 meaning, standalone route, non-goals, deferred
   change boundary.
+
+## Round 2 — Preflight
+
+- **Target:** checkpoint `6e9d4798`; baseline `f2804fcd` (round 1 reviewed
+  checkpoint); clean. Provenance: automatic (Change Update return).
+- **Round:** 2. **Correction cycle:** 1 of 2.
+- **Readiness:** passed; strict validation passes; practice archive `passed`.
+- **Coverage:** `effectively new` — item 5's protected meaning changed by owner
+  decision (RF1), with new accepted owners touched (`isolated-agent-profiles.md`,
+  `change-review`), so `bounded` (stable protected meaning) does not apply.
+- **Rigor:** Focused. **Stage 1:** isolated, local (owner's round 1 choice
+  carried as current direction), plan-reviewer default pair.
