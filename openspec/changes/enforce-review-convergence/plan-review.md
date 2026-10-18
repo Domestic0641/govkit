@@ -123,3 +123,25 @@ all findings. Correction cycle after this batch: 1 of 2.
   defects — satisfied).
 - **Owner approval (F2, F3):** "that sounds good" — both protected-meaning
   points confirmed; recorded in `proposal.md` Decisions.
+
+## Round 3 — owner direction and Change Update
+
+- **Owner direction (replaces RF1 and the round 2 F2/F3 approvals):** small
+  improvements are not limited to blocking findings; no helper guardrails; the
+  reviewer never edits; Change Review Stage 2 only routes (Execute, Plan Review
+  Stage 2, no action); Plan Review Stage 2 proposes meaning changes to the
+  owner, then Change Update -> bounded Plan Review -> Execute; Stage 1 isolated
+  only for first, deep, adversarial or unbounded review, with Stage 2 in the
+  original context; Plan Review Stage 2 for Change Review findings runs in the
+  Execute session. Quoted in `proposal.md`. This direction is the owner's
+  decision to continue past the two-cycle limit.
+- **Change Update:** plan rewritten. Removed: helper admission and
+  `--review-role`, blocking-only admission, fresh-session Stage 1, packet
+  identity change, `isolated-agent-profiles.md` edit, related tests and live
+  checks. Added: confirmed corrections return `bounded`; recorded count across
+  baselines and sessions; Change Review routes, Plan Review dispositions;
+  Change Review stays in the Execute session. Live checks L1–L4, R1–R4.
+- **Disclosure:** commit `b0dd0940` accidentally emptied `design.md` (script
+  error); the full prior design remains at `6e9d4798` and this rewrite
+  replaces it.
+- **Round 2 findings:** superseded by the rewrite; none carried forward.
