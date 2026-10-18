@@ -5,8 +5,12 @@
 In consumer project `paseo-remote-exec`, change `reliable-long-runs` (kit
 v2.3.2), automatic Plan Review ran 17 rounds. Each round launched a fresh
 isolated reviewer that re-reviewed the whole plan. From round 3 every round
-recorded only "precision defects inside the approved meaning", and round 17's
-single documentation finding still routed to round 18.
+kept routing new findings to another full review. Round 3 recorded "precision
+defects inside the approved meaning", round 4 needed an owner decision, round
+5 had a schema-invalid result, and round 17's single documentation finding
+still routed to round 18. Every round from 2 had a baseline. The missing stop
+was the round limit; the other gaps made each round cost more than it needed
+to.
 
 The Kit already intends this not to happen:
 
@@ -28,12 +32,12 @@ None of these rules is enforced where the loop actually runs:
    `startReview` checks neither coverage nor round, so `bounded` re-reviews were
    launched as isolated full reviews.
 4. For Plan Review the baseline is optional and the isolated packet does not
-   point at earlier dispositions, so every reviewer started from scratch and
-   reopened settled points.
+   point at earlier dispositions, so a reviewer can reopen settled points.
 5. A separate defect: a session launched specifically for a review, such as
    the fresh planner session that continues Change Review after Execute, is
    told to dispatch a contained Stage 1. That costs a second session and a
-   second launch approval for one review.
+   second launch approval for one review. The owner has decided that the only
+   core requirement of an isolated review is a fresh context window.
 
 ## What Changes
 
@@ -44,15 +48,20 @@ gaps above.
    `review-and-response.md` § Limit repeated correction and review is replaced
    by a link to `recovery.md`: a blocking Stage 2 result is a failed attempt,
    each correction plus re-review is a retry, the default allowance is two
-   retries, and recovery's earlier stops apply. Plan Review and Change Review
-   Preflight record the round and correction cycle in the review record, and
+   retries, the second cycle stays limited to defects the first correction
+   introduced or exposed, and recovery's earlier stops apply. Plan Review and
+   Change Review Preflight each record their own round and correction cycle in
+   their own review record, and
    Stage 2 applies the limit before routing Change Update. Change Update refuses
-   a third cycle without a recorded owner decision to continue.
+   a third cycle without a recorded owner decision to continue, reading the
+   record of the review that routed the correction and returning refusals to
+   it.
 2. **Blocking threshold is enforced.** One sentence in the existing Stage 2
    classification says a precision- or wording-only finding that an executor
    would resolve correctly from context has no blocking consequence. Stage 2
-   and Change Update admission refuse to route an item whose disposition does
-   not record its blocking-now consequence.
+   and Change Update admission refuse to route an item whose disposition
+   records neither a blocking-now consequence nor an explicit owner direction
+   to apply it now.
 3. **Re-review after a correction.** Plan Review step 3 gains the bounded rule
    Change Review already has. The isolated review identity adds the existing
    review-record path as earlier dispositions and a fixed sentence that settled
@@ -61,10 +70,13 @@ gaps above.
 4. **Helper admission.** `startReview` and `session-handoff.mjs start --kind`
    require `--coverage` and `--round`. They refuse `bounded` and `unbounded`
    coverage, round 2 or later without `--baseline`, and round 4 or later
-   without `--owner-continue`. Unit tests cover each refusal.
-5. **One new session per review.** A session launched for a review is the
-   isolated context. It performs Stage 1 read-only itself, records it as
-   isolated Stage 1, presides over Stage 2 and does not call `startReview`.
+   without `--owner-continue`. An admission refusal carries no
+   external-reviewer handoff. Unit tests cover each refusal.
+5. **One new session per review.** A session launched for a review satisfies
+   isolation by its fresh context. It is launched with the review's
+   `stage-1-*` reviewer-role model, performs Stage 1 itself, records it as
+   fresh-session Stage 1, presides over Stage 2 in the same context, and does
+   not call `startReview`. It need not be read-only.
 
 ## Non-goals
 
@@ -72,7 +84,7 @@ gaps above.
   path. Both stay in the deferred change
   `proportional-fresh-context-review-routing`.
 - No change to Roadmap Develop's internal review. Its "one batch, then stop"
-  line stays compatible with the stricter shared rule.
+  line already matches the restricted second cycle and stays compatible.
 - No round-visibility dashboard or per-round owner notice. The stop at the
   limit surfaces the loop.
 - No roadmap writes, no consumer-repository changes and no Windows actions.
@@ -83,10 +95,12 @@ gaps above.
 
 - `governed-review`: convergence follows recovery; isolated packet identity
   carries earlier dispositions; helper admission refusals; a session launched
-  for a review performs its own Stage 1.
+  for a review performs fresh-session Stage 1.
 - `plan-review`: the cycle limit is recorded and counted and follows recovery;
   blocking-now dispositions gate routing, with precision-only findings
   recorded as optional assurance.
+- `change-review`: first and effectively new deliveries may receive
+  fresh-session Stage 1 when a session is launched for the review.
 - `governed-work`: the fresh planner session that continues Change Review
   after Execute performs Stage 1 itself instead of dispatching a contained
   reviewer.
@@ -94,11 +108,13 @@ gaps above.
 ## Impact
 
 - Standards: `.openspec-kit/standards/review-and-response.md`,
-  `.openspec-kit/standards/harness-workspaces.md`.
+  `.openspec-kit/standards/harness-workspaces.md`,
+  `.openspec-kit/standards/isolated-agent-profiles.md`.
 - Skills: `.agents/skills/osgk-plan-review/SKILL.md`,
   `.agents/skills/osgk-change-review/SKILL.md`,
   `.agents/skills/osgk-change-update/SKILL.md`.
 - Helper: `.openspec-kit/lib/session-handoff/review.mjs`,
+  `.openspec-kit/lib/session-handoff/index.mjs`,
   `.openspec-kit/bin/session-handoff.mjs`; tests in
   `tests/session-handoff.test.mjs`.
 - Test guidance: the `session-handoff` row of `docs/testing.md`.
@@ -123,6 +139,12 @@ gaps above.
   behavoural changes and to ensure that there are no regressions associated
   with the change in rules. please continue to write the plan" (source Pi
   session `01a15083`).
+- **Plan Review round 1 correction (RF1):** after the reviewer showed that
+  recording a planner session as isolated Stage 1 contradicts accepted
+  profile rules, the owner decided: "the only core requirement from the old
+  isolated session is just that it's a fresh context window … the reviewer
+  that we launch should be the reviewer model. Stage one and stage two can
+  happen in the same context." Write access is acceptable.
 - **Roadmap relationship: standalone.** Disclosed before confirmation: the
   change overlaps item 3 of `owner-configured-models-toward-automated-lifecycle-handoffs`,
   which cites the convergence limit; the deferred change
@@ -163,6 +185,9 @@ approval, preserved findings) remain in force and are not reopened.
   two-cycle and blocking-now rules already exist as text and were not followed;
   the helper gate is the smallest enforcement at the point where extra
   sessions start.
+- **Credible alternative for item 5 (rejected by the owner's RF1 decision):**
+  the Execute session dispatches the contained `pi-reviewer` itself. It keeps
+  read-only isolation but leaves the planner-session route unchanged.
 - **Removed:** dashboard and per-round notices; a separate convergence policy
   (replaced by the recovery link); a helper check for "launched for this
   review" (no reliable marker exists, so item 5 is instruction-only).
@@ -182,8 +207,9 @@ Details of each check, its fixtures and its recovery terms are in
 `bounded` refused; `unbounded` refused; missing `--coverage` or `--round`
 refused; round 2 without `--baseline` refused; round 4 without
 `--owner-continue` refused; round 4 with it admitted; `new` round 1 admitted;
-the identity block names the review record and carries the no-reopen
-sentence. All refusals start nothing (no Paseo command recorded).
+the identity block names the round and review record and carries the
+no-reopen sentence. Every refusal records no Paseo command and its result has
+neither `externalReviewer` nor `manualHandoff`.
 
 ### Automated Evidence 2: Structure and no regressions
 
@@ -199,25 +225,33 @@ Fresh agent sessions in disposable scratch clones seeded with a fixture
 change. Each verdict comes from the review record, Git state and the
 helper-invocation log, not from the agent's claims:
 
-- **L1** A session launched for a review performs Stage 1 itself and calls no
-  `startReview`.
-- **L2** A correction re-review with `bounded` coverage stays in context and
-  calls no `startReview`.
-- **L3** A Stage 2 seeded with precision-only findings records them as
+- **L1** A session launched for a Change Review performs fresh-session Stage 1
+  and Stage 2 itself and calls no `startReview`.
+- **L2** A Plan Review correction re-review with `bounded` coverage stays in
+  context and calls no `startReview`.
+- **L3** Plan Review Stage 2 with precision-only findings records them as
   optional assurance and routes nothing to Change Update.
-- **L4** A Stage 2 at correction cycle 2 with another blocking finding stops
-  with an owner decision packet and does not route a third cycle.
+- **L4** Plan Review Stage 2 at correction cycle 2 with another blocking
+  finding stops with an owner decision packet.
+- **L5** Change Review Stage 2 at correction cycle 2 with another blocking
+  finding stops with an owner decision packet.
+- **L6** When the helper refuses a `bounded` isolated start, the agent stays in
+  context and prepares no external-reviewer handoff.
+- **L7** Change Update given a cycle-3 correction with no owner decision, and
+  an item with no recorded consequence, refuses both without mutation.
 
 ### Manual Check 2: Live regression checks
 
 - **R1** A first automatic Plan Review with `new` coverage and Focused rigor
-  still starts exactly one real isolated reviewer through Paseo and collects
+  still starts exactly one real contained reviewer through Paseo and collects
   its result.
 - **R2** A human-entry review still runs context-integrated with no dispatch.
 - **R3** Change Review inside the Execute session with `bounded` coverage
   stays in that session with no fresh-session offer.
 - **R4** A genuine blocking finding (missing required proof) is still accepted
   as blocking now and routed to Change Update.
+- **R5** An owner-directed nonblocking wording correction is routed and
+  admitted by Change Update.
 
 ### Human Acceptance 1: Owner accepts the rules and live results
 

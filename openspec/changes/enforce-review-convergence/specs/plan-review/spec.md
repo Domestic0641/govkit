@@ -3,7 +3,8 @@
 ### Requirement: Plan corrections are limited to two cycles without recursive review
 Plan Review SHALL review the returned plan through bounded Stage 1 and Stage 2
 under the shared convergence limit, which follows the recovery standard.
-Preflight SHALL record the round and correction cycle in `plan-review.md`, and
+Preflight SHALL record its own round and correction cycle in `plan-review.md`,
+and
 Stage 2 SHALL apply the limit before routing Change Update. A finding SHALL
 NOT directly launch another review context, and Change Update SHALL NOT
 certify the correction. A blocking result at the allowance SHALL stop for
@@ -17,6 +18,10 @@ owner judgment or requalification.
 - **WHEN** Preflight cannot bound the returned facts reliably against the current plan baseline
 - **THEN** the next Preflight selects isolated Stage 1 from the contained frozen packet
 
+#### Scenario: Correction from Change Review
+- **WHEN** Plan Review is entered for a Change Review-origin correction
+- **THEN** it records round 1 under a heading naming the originating Change Review round, and Change Review's own count bounds the outer loop
+
 #### Scenario: Bounded update return stays in context
 - **WHEN** Preflight records `bounded` coverage for a returned correction
 - **THEN** Stage 1 stays context-integrated and no reviewer is started
@@ -27,7 +32,8 @@ permission, correctness, or recovery consequence that makes deferral
 unacceptable. Technical usefulness alone SHALL NOT make a finding a current
 prerequisite. A finding whose only effect is precision or wording, and which
 an executor would resolve correctly from the plan's own context, SHALL be
-recorded as optional assurance and SHALL NOT be routed to Change Update.
+recorded as optional assurance and SHALL NOT be routed to Change Update unless
+the owner explicitly directs it be applied now.
 
 #### Scenario: Missing permission proof blocks the current plan
 - **WHEN** the plan cannot establish permission required for its intended current effect
@@ -44,7 +50,7 @@ recorded as optional assurance and SHALL NOT be routed to Change Update.
 ## ADDED Requirements
 
 ### Requirement: Change Update admits only consequence-bearing corrections within the allowance
-Stage 2 SHALL route, and Change Update SHALL admit, only items whose disposition records the blocking-now consequence. Change Update SHALL refuse without mutation a correction beyond the convergence allowance unless the review record holds an owner decision to continue, and SHALL return either refusal to Plan Review.
+Stage 2 SHALL route, and Change Update SHALL admit, only items whose disposition records a blocking-now consequence or an explicit owner direction to apply it now. Change Update SHALL read the record of the routing review, refuse without mutation a correction beyond that review's allowance unless the record holds an owner decision to continue, and return either refusal to that review.
 
 #### Scenario: Third cycle is requested without owner decision
 - **WHEN** Change Update receives a correction that would start correction cycle 3 and the review record holds no owner decision to continue
@@ -53,3 +59,7 @@ Stage 2 SHALL route, and Change Update SHALL admit, only items whose disposition
 #### Scenario: Routed item lacks a consequence
 - **WHEN** Change Update receives an item whose disposition records no blocking-now consequence
 - **THEN** it refuses without mutation and returns the item to Plan Review
+
+#### Scenario: Owner directs a nonblocking correction
+- **WHEN** the owner explicitly asks Stage 2 to apply a precision finding now
+- **THEN** the disposition records that direction and Change Update admits it

@@ -9,7 +9,7 @@ Change Review Preflight SHALL run in the Execute session after its checkpoint. W
 
 #### Scenario: Preflight selects isolated Stage 1 after Execute
 - **WHEN** Change Review Preflight in the Execute session selects isolated Stage 1
-- **THEN** the review records are checkpointed, a fresh planner session is offered with the recorded provenance and coverage, and that session performs Stage 1 read-only itself as the isolated context and presides over Stage 2
+- **THEN** the review records are checkpointed, a fresh session is offered with the `stage-1-change-review` role pair and the recorded provenance and coverage, and that session performs fresh-session Stage 1 and presides over Stage 2 in the same context
 
 #### Scenario: Finding has a planning consequence
 - **WHEN** Stage 2 in the Execute session finds a material plan correction
@@ -20,4 +20,4 @@ Before a fresh planner session continues a Change Review from the Execute sessio
 
 #### Scenario: Planner session receives an isolated review
 - **WHEN** a fresh planner session continues a Change Review whose recorded Preflight selected isolated Stage 1
-- **THEN** it performs Stage 1 read-only itself as the isolated context, records it as isolated Stage 1, and starts no contained reviewer, rather than reclassifying the launch as human entry
+- **THEN** it performs fresh-session Stage 1 itself and starts no contained reviewer, rather than reclassifying the launch as human entry

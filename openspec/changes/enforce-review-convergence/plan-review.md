@@ -61,3 +61,27 @@ result carries `externalReviewer: true`); RF2 confirmed against
 Change Update batch. RF1 changes item 5's protected meaning and needs an owner
 decision first; the batch waits for it so that one correction cycle covers
 all findings. Correction cycle after this batch: 1 of 2.
+
+## Round 1 — owner decision and Change Update
+
+- **RF1 owner decision:** "the only core requirement from the old isolated
+  session is just that it's a fresh context window … the reviewer that we
+  launch should be the reviewer model. Stage one and stage two can happen in
+  the same context." Earlier: fresh session without read-only access is fine.
+- **Change Update batch (correction cycle 1 of 2):** RF1–RF7 applied to
+  `proposal.md`, `design.md`, `tasks.md` and the deltas; new delta
+  `specs/change-review/spec.md`. RF8 is record-only.
+  - RF1: item 5 is now fresh-session Stage 1 with the Stage 1 role pair;
+    Decision 5 adds `isolated-agent-profiles.md` and the § Model roles
+    exception; `change-review` and `governed-work` deltas reconciled.
+  - RF2: second cycle limited to newly introduced or exposed defects again;
+    Non-goals sentence fixed.
+  - RF3: admission refusals carry no external-reviewer fields or
+    `manualHandoff` (`index.mjs` option); standard fallback sentence; tests.
+  - RF4: owner-direction exception in Decision 1–2 and `plan-review` delta.
+  - RF5: per-review counting and routing-review record in Decision 1.
+  - RF6: R1 workspace provisioning and cleanup; L1 from
+    `composeLifecyclePacket`; added L5–L7 and R5; budget 36 sessions / 6 h.
+  - RF7: Why section corrected to the consumer record.
+- **Preserved:** items 1–4 meaning, standalone route, non-goals, deferred
+  change boundary.

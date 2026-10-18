@@ -6,7 +6,8 @@ findings into one consolidated correction batch, and the presiding review
 owner SHALL perform the bounded recheck without a reviewer. Convergence SHALL
 follow the recovery standard: each correction plus re-review is a retry, at
 most two such cycles follow the initial review unless the plan sets a lower
-allowance, and recovery's earlier stops apply.
+allowance, the second only for a defect newly introduced or exposed by the
+first, and recovery's earlier stops apply.
 
 #### Scenario: Bounded recheck finds another defect
 - **WHEN** the first bounded recheck finds a defect newly introduced or exposed by the consolidated batch
@@ -46,7 +47,7 @@ The helper SHALL compose the isolated Stage 1 packet as the full contract, then 
 ## ADDED Requirements
 
 ### Requirement: Review rounds are recorded and the convergence stop returns an owner packet
-Each Preflight SHALL record the round and correction cycle in the review record, and Stage 2 SHALL read them before routing a correction. At the allowance or an earlier recovery stop, Stage 2 SHALL NOT route another correction and SHALL return an owner decision packet reporting what failed, each correction tried and its result, the options and a recommendation. Only a recorded owner decision SHALL admit another cycle.
+Each review SHALL record its own round and correction cycle in its own review record, Plan Review in `plan-review.md` and Change Review in `findings.md`, and Stage 2 SHALL read them before routing a correction. At the allowance or an earlier recovery stop, Stage 2 SHALL NOT route another correction and SHALL return an owner decision packet reporting what failed, each correction tried and its result, the options and a recommendation. Only a recorded owner decision SHALL admit another cycle.
 
 #### Scenario: Allowance is reached
 - **WHEN** Stage 2 at correction cycle 2 finds another blocking finding and no owner decision to continue is recorded
@@ -75,9 +76,17 @@ The session-handoff helper SHALL require recorded coverage and round for every i
 - **WHEN** a start request carries `new` coverage at round 1
 - **THEN** the helper admits it and proceeds to profile selection
 
-### Requirement: A session launched for a review performs its own Stage 1
-A session launched through the session-handoff helper to carry out or continue a review whose Preflight selected isolated Stage 1 SHALL be that isolated context. It SHALL perform Stage 1 read-only itself, record it as isolated Stage 1, preside over Stage 2, and SHALL NOT start another reviewer.
+#### Scenario: Admission refusal is not an external fallback
+- **WHEN** the helper refuses a start for coverage, round, baseline or the convergence limit
+- **THEN** the result carries only the refusal reason, with no external-reviewer handoff or packet
+
+### Requirement: A session launched for a review performs fresh-session Stage 1
+A session launched through the session-handoff helper for a review whose Preflight selected isolated Stage 1 SHALL satisfy isolation by its fresh context. It SHALL be launched with the review's Stage 1 role pair, perform Stage 1 itself, record it as fresh-session Stage 1, preside over Stage 2 in the same context, and SHALL NOT start another reviewer. It need not be read-only.
 
 #### Scenario: Planner session continues an isolated Change Review
-- **WHEN** a fresh planner session launched from Execute reads a recorded Preflight that selected isolated Stage 1
-- **THEN** it performs Stage 1 itself, records it as isolated, presides over Stage 2 and starts no contained reviewer
+- **WHEN** a session launched from Execute reads a recorded Preflight that selected isolated Stage 1
+- **THEN** it performs fresh-session Stage 1 and Stage 2 itself, records the session and model, and starts no contained reviewer
+
+#### Scenario: Launch uses the reviewer model
+- **WHEN** the Execute session offers that launch
+- **THEN** it offers the `stage-1-change-review` role pair, not the planner pair

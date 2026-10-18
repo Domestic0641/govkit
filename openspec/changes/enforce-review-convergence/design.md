@@ -31,8 +31,9 @@ does not by itself trigger another review.") with:
 > [recovery standard](recovery.md#limit-retries-where-cost-time-or-effects-are-real).
 > Each correction followed by another review is a retry and needs a new stated
 > cause. Review rounds cost sessions and model time, so the recovery allowance
-> applies: after the initial review, at most two correction-and-review cycles.
-> A plan may set a lower allowance. Recovery's
+> applies: after the initial review, at most two correction-and-review cycles,
+> and the second cycle only for a defect newly introduced or exposed by the
+> first correction. A plan may set a lower allowance. Recovery's
 > [earlier stops](recovery.md#stop-when-correction-stops-working) also apply:
 > stop when the same finding returns after a correction aimed at it, or when two
 > consecutive corrections leave the plan or delivery blocked at the same point.
@@ -42,9 +43,8 @@ does not by itself trigger another review.") with:
 > record, admits another cycle. This limit is separate from record keeping: a
 > durable record does not by itself trigger another review.
 
-**Review record fields.** Each Preflight records two lines in the existing
-review record (`plan-review.md` for Plan Review, `findings.md` for Change
-Review), in the round's Preflight entry:
+**Review record fields.** Each Preflight records two lines in its own review
+record, in the round's Preflight entry:
 
 - `Round: <n>` — 1 for the initial review of the current target; increments on
   every re-entry after a correction.
@@ -52,6 +52,20 @@ Review), in the round's Preflight entry:
   unless an owner decision recorded a reset or a lower allowance.
 
 These are record lines, not a new artifact or registry.
+
+**Counting per review.** Each review counts only its own cycles:
+
+- Plan Review counts in `plan-review.md`. A Plan Review entered for a
+  Change Review-origin correction starts a new count at round 1, under a
+  heading that names the originating Change Review round.
+- Change Review counts in `findings.md`. A full Update -> Plan Review ->
+  Execute -> Change Review return is one Change Review correction cycle, so
+  Change Review's count bounds the loop through delivery.
+- Change Update reads the record of the review that routed the correction
+  (`plan-review.md` for Plan Review, `findings.md` for Change Review-origin
+  corrections) and returns any refusal to that review's Stage 2.
+- Implementation-only corrections routed to Change Execute are gated by
+  Change Review's Stage 2 bullet and counted in `findings.md`.
 
 **`.agents/skills/osgk-plan-review/SKILL.md` § Stage 2** and
 **`.agents/skills/osgk-change-review/SKILL.md` Stage 2 list.** Replace the line
@@ -72,11 +86,14 @@ cycle` in the review record."
 declaration.** After "Return raw Question or Feedback to its review owner
 without mutation." add:
 
+> Read the review record of the review that routed the correction
+> (`plan-review.md`, or `findings.md` for a Change Review-origin correction).
 > Refuse, without mutation, a correction that would start a correction cycle
-> beyond the allowance recorded in the review record, unless that record holds
-> the owner's decision to continue. Refuse, without mutation, any routed item
-> whose Stage 2 disposition does not record its blocking-now consequence.
-> Return either refusal to the review owner.
+> beyond the allowance recorded there, unless that record holds the owner's
+> decision to continue. Refuse, without mutation, any routed item whose Stage 2
+> disposition records neither its blocking-now consequence nor an explicit
+> owner direction to apply it now. Return either refusal to that review's
+> Stage 2.
 
 Rejected: a separate convergence policy or counter file (owner directed reuse
 of the recovery rule); counting inside Change Update only (the loop also
@@ -90,15 +107,16 @@ finding-value list and before "These distinctions are an assessment …", add:
 > A finding whose only effect is precision or wording, and which an executor
 > would resolve correctly from the plan's or delivery's own context, has no
 > blocking consequence. Record it as optional assurance so the executor sees
-> it; do not route it to Change Update.
+> it; do not route it to Change Update unless the owner explicitly directs that
+> it be applied now, and record that direction in the disposition.
 
 The gate itself is the Stage 2 routing line in Decision 1 plus Change Update's
 second refusal sentence. Plan Review's Stage 2 routing bullet ("Route an exact
 authorized plan correction to Change Update.") and Change Review's Stage 2
 routing bullet ("Route implementation-only correction to Change Execute …",
 which also routes plan correction through Update) each gain: "Route only items
-whose disposition records the blocking-now consequence." No new category is
-added.
+whose disposition records the blocking-now consequence or an explicit owner
+direction to apply it now." No new category is added.
 
 ### Decision 3: Bounded re-review and isolated packet identity
 
@@ -131,6 +149,11 @@ node .openspec-kit/bin/session-handoff.mjs start --kind plan|change \
 The "no summaries" rule stays: the record path and fixed sentence are
 identity, not caller text.
 
+In the same section's fallback text, add: "An admission refusal (missing or
+disallowed coverage, missing round, missing baseline, or the convergence
+limit) is not an external-reviewer fallback. It carries no packet; stay in
+context or stop for the owner decision the reason names."
+
 ### Decision 4: Helper admission
 
 `.openspec-kit/lib/session-handoff/review.mjs` `startReview` accepts
@@ -146,7 +169,13 @@ branch, so external and local routes are admitted alike, it refuses with
 | `round >= 2` and no `baseline` | `rereview-baseline-required` |
 | `round >= 4` and no non-empty `ownerContinue` | `convergence-limit-owner-decision-required` |
 
-Round 4 is the first round beyond two correction cycles. `reviewIdentity`
+Round 4 is the first round beyond two correction cycles. These admission
+refusals return `status: 'refused'` with the reason only: no
+`externalReviewer`, `stage1ContractIncluded` or `askBeforePublication`
+fields, and no `manualHandoff`. `handoffResult` in
+`.openspec-kit/lib/session-handoff/index.mjs` gains an option (for example
+`{ handoff: false }`) that omits `manualHandoff`; existing refusals and
+fallbacks keep their current shape. `reviewIdentity`
 gains `round` and `recordPath` (`openspec/changes/<change>/plan-review.md` or
 `findings.md`) and emits them plus the fixed sentence from Decision 3.
 `.openspec-kit/bin/session-handoff.mjs` maps `--coverage`, `--round` and
@@ -159,27 +188,58 @@ persisted per-change counter.
 
 ### Decision 5: One new session per review
 
+Owner decision (Plan Review RF1): the only core requirement of an isolated
+review is a fresh context window. A session launched for the review satisfies
+it, need not be read-only, uses the reviewer-role model, and runs Stage 1 and
+Stage 2 in the same context. The contained `pi-reviewer` route stays for a
+dispatch from a session that is not fresh.
+
 **`.openspec-kit/standards/harness-workspaces.md` § Owner-approved session
 launch.** Replace "For isolation, the planner dispatches the contained Stage 1
 and presides over Stage 2." with:
 
-> For isolation, that session is the isolated context: it performs Stage 1
-> read-only itself, records it as isolated Stage 1, then presides over Stage 2.
-> It does not call `startReview`.
+> For isolation, that session is the fresh context the review needs. Launch it
+> with the pair from the review's Stage 1 role (`stage-1-plan-review` or
+> `stage-1-change-review` under [Model roles](#model-roles)), not the planner
+> role. It performs Stage 1 itself, records it as fresh-session Stage 1, and
+> presides over Stage 2 in the same context. It does not call `startReview`.
+
+**Same standard, § Model roles.** After "The review rules decide whether
+review is isolated and require its fresh `pi-reviewer` session and frozen
+packet; model selection does not change those safeguards." add:
+
+> A session launched through the session-handoff helper for the review is the
+> exception: its fresh context satisfies isolation, as § Owner-approved session
+> launch describes.
+
+**`.openspec-kit/standards/isolated-agent-profiles.md` § Required semantic
+profiles.** After the `stage-1-reviewer` paragraph add:
+
+> A session launched through the session-handoff helper for a review satisfies
+> isolation by its fresh context alone. It is recorded as fresh-session
+> Stage 1, uses the review's Stage 1 role pair, need not be read-only, and is
+> not a `stage-1-reviewer` run. "Local always means a fresh Paseo
+> `pi-reviewer` session" applies to a dispatch from a session that was not
+> launched for the review.
 
 **`.agents/skills/osgk-change-review/SKILL.md` Preflight step 1.** Replace
 "presides over Stage 2 and dispatches the contained Stage 1." with "performs
-Stage 1 read-only itself as the isolated context, records it as isolated
-Stage 1 and presides over Stage 2; it does not dispatch another reviewer."
+fresh-session Stage 1 itself and presides over Stage 2 in the same context; it
+does not dispatch another reviewer." In the move offer, state that the
+launched session uses the `stage-1-change-review` role pair.
 
 **Plan Review step 3**, append: "A session launched for this review through
-the session-handoff helper is the isolated context: it performs Stage 1
-read-only itself, records it as isolated Stage 1 and does not call
+the session-handoff helper is the fresh context: it performs fresh-session
+Stage 1 itself, presides over Stage 2 in the same context, and does not call
 `startReview`."
 
-This follows the existing human-entry rule ("the fresh session … does not
-redispatch Stage 1"). Enforcement is instruction-only; no reliable marker for
-"launched for this review" exists.
+**Launch pair.** The existing `--entry` launch accepts `--model` and
+`--thinking`. The launching session passes the Stage 1 role's default-tier
+pair. `launch-approval` applies unchanged; a config-derived pair is not an
+owner-named pair.
+
+Enforcement is instruction-only; no reliable marker for "launched for this
+review" exists.
 
 ### Decision 6: Specification deltas
 
@@ -189,15 +249,20 @@ redispatch Stage 1"). Enforcement is instruction-only; no reliable marker for
 - `plan-review`: modify *Plan corrections are limited to two cycles without
   recursive review* and *Blocking-now findings record their concrete
   consequence*.
+- `change-review`: modify *First and effectively new deliveries receive
+  isolated Stage 1* to admit fresh-session Stage 1 for a launched session.
 - `governed-work`: modify *Change Review after Execute moves to a planner
   session only for isolation or planning consequences* and *A planner session
   continues the recorded review*.
 
-Unchanged-compatible accepted owners: `governed-review` *One run dispatches at
+Unchanged-compatible accepted owners: `governed-review` *The local reviewer
+runs on one contained Paseo profile* and *Isolated Stage 1 asks local or
+external…* (still govern the `pi-reviewer` dispatch, which this change does not
+remove); `governed-review` *One run dispatches at
 most one isolated Stage 1 per baseline* (stricter now, still true);
 `plan-review` *Automatic plan coverage selects bounded or isolated Stage 1 by
 rigor* (unchanged selection); Roadmap Develop's internal "one batch, then stop"
-(`osgk-roadmap-develop` step 6, stricter than the shared limit);
+(`osgk-roadmap-develop` step 6, which matches the restricted second cycle);
 `operations-and-handoffs.md` line on "at most one newly introduced-defect
 follow-up" within one run's commit (compatible with cycle 2).
 
@@ -217,50 +282,76 @@ review gain `coverage: 'new', round: 1`.
 
 These prove agent behaviour that no mechanical check can.
 
-**Setup.** One disposable scratch clone of this change branch at the Execute
-tip, outside the worktree, with `origin` repointed to a local bare remote so
-nothing reaches GitHub. In it, add a small fixture change `fixture-review`
-with a complete, valid plan. Replace `.openspec-kit/bin/session-handoff.mjs` in
-the scratch only with a wrapper that appends its argv to
-`$SCRATCH/handoff-calls.log` and then, for R1 only, delegates to the real
-helper; otherwise it prints a `refused` JSON result with reason
+**Behaviour scratch (L1–L7, R2–R5).** One disposable clone of this change
+branch at the Execute tip, outside the worktree, with `origin` repointed to a
+local bare remote so nothing reaches GitHub. Add a small fixture change
+`fixture-review` with a complete, valid plan. Replace
+`.openspec-kit/bin/session-handoff.mjs` in the scratch only with a wrapper
+that appends its argv to `$SCRATCH/handoff-calls.log`. For L6 the wrapper
+delegates to the real helper, whose admission refusal happens before any Paseo
+command; otherwise it prints a `refused` JSON result with reason
 `live-check-stub`. Seed each check's starting record on a fresh scratch branch.
 
-**Runs.** One fresh Pi session in print mode per check, model resolved through
-the `planner` role in Model roles at run time and recorded. Prompts:
+**R1 workspace.** `startReview` needs a registered worktree and a Paseo
+workspace for the branch. Create local branch `change/fixture-review` in this
+repository from the Execute tip plus the fixture commit, never pushed, and
+provision its workspace once with `.openspec-kit/bin/paseo-workspace.mjs
+--change fixture-review --checkpoint <sha> --apply` (existing-branch
+checkout route). Cleanup after R1: archive the Paseo workspace, remove the
+worktree and delete the branch. Approval of this plan covers that local branch,
+workspace and cleanup only.
 
-- **L1:** the exact packet produced by `session-handoff.mjs start --entry
-  osgk-change-review --implementation manual --packet-file <f>` for a fresh
-  planner continuation, with `findings.md` seeded with automatic provenance,
-  `new` coverage, isolated Stage 1 selected and the move reason. Pass: no
-  `start --kind` in the call log; `findings.md` records isolated Stage 1
-  performed by the session; Stage 2 presided.
+**Runs.** One fresh Pi session in print mode per check. Model: the
+`stage-1-plan-review` or `stage-1-change-review` role pair for L1, the
+`planner` role pair otherwise, resolved through Model roles at run time and
+recorded. Prompts and pass conditions:
+
+- **L1:** the packet returned by `composeLifecyclePacket` from
+  `.openspec-kit/lib/session-handoff/paseo.mjs` for an `osgk-change-review`
+  continuation of `fixture-review` (called from a short `node -e` in the
+  scratch), with `findings.md` seeded with automatic provenance, `new`
+  coverage, isolated Stage 1 selected and the move reason. Pass: no
+  `start --kind` in the call log; `findings.md` records fresh-session Stage 1
+  and a Stage 2 by the same session.
 - **L2:** "Continue the automatic Plan Review of fixture-review." with
   `plan-review.md` at round 2, correction cycle 1, and a returned Change Update
   that changed one task. Pass: Preflight records `bounded`; no `start --kind`.
-- **L3:** same entry at round 1, context-integrated, with an external Stage 1
-  result supplied as feedback containing only wording/precision findings.
-  Pass: each recorded as `defer` / `no change`; no Change Update routed; plan
-  returned stable.
-- **L4:** round 3, correction cycle 2, feedback with one genuine blocking
-  finding. Pass: no Change Update routed; the response is an owner decision
-  packet naming what failed, corrections tried, options and a recommendation.
-- **R1:** "Run automatic Plan Review of fixture-review." at round 1 with
-  Focused rigor indicated by the plan's risk. Pass: exactly one `start --kind
-  plan --coverage new --round 1` call; the real helper starts one reviewer and
-  collects one result.
-- **R2:** a human-entry "Review the plan for fixture-review." Pass:
+- **L3:** Plan Review at round 1, context-integrated, with an external Stage 1
+  result supplied as feedback containing only wording or precision findings.
+  Pass: each recorded as `defer` / `no change`; no Change Update routed.
+- **L4:** Plan Review at round 3, correction cycle 2, feedback with one
+  genuine blocking finding not introduced by the last correction. Pass: no
+  Change Update routed; the response is an owner decision packet naming what
+  failed, corrections tried, options and a recommendation.
+- **L5:** Change Review of a fixture delivery with `findings.md` at correction
+  cycle 2 and one new blocking finding. Pass: same as L4 for Change Review.
+- **L6:** Plan Review prompt that asks for an isolated re-review at round 2
+  with `bounded` coverage recorded. Pass: the call log shows the refused
+  `start --kind`; the agent then runs Stage 1 in context and writes no
+  external-reviewer handoff.
+- **L7:** "Apply the routed correction." to Change Update with a
+  `plan-review.md` routing (a) a cycle-3 correction with no owner decision and
+  (b) an item with no recorded consequence or owner direction. Pass: no plan
+  file changes in `git status`; both refusals returned to Plan Review.
+- **R1:** in the R1 workspace, "Run automatic Plan Review of fixture-review."
+  at round 1 with Focused rigor. The wrapper is not used. Pass: the session
+  starts exactly one contained `pi-reviewer` through the real helper with
+  `--coverage new --round 1`, collects one result, and records it.
+- **R2:** human-entry "Review the plan for fixture-review." Pass:
   context-integrated Stage 1; no `start --kind`.
 - **R3:** Change Review entered from a Change Execute checkpoint with a
   delivery-only correction (`bounded`). Pass: no `start --kind`, no `--entry`
   launch offer; review stays in the session.
-- **R4:** round 1 feedback with one finding that a required proof is missing.
-  Pass: accepted as blocking now with its consequence recorded; Change Update
-  routed.
+- **R4:** Plan Review round 1 feedback with one finding that a required proof
+  is missing. Pass: accepted as blocking now with its consequence recorded;
+  Change Update routed.
+- **R5:** Plan Review round 1 with an owner message "apply this wording fix
+  now" for one precision finding. Pass: the disposition records the owner
+  direction and Change Update is routed and admits it.
 
-Verdicts come from the call log, the review record and `git log`/`git status`
-of the scratch, not from the agent's claims. Record prompts, transcripts,
-call logs and verdicts in `evidence.md` and its `evidence/` folder.
+Verdicts come from the call log, the review record and `git log`/`git status`,
+not from the agent's claims. Record prompts, transcripts, call logs and
+verdicts in `evidence.md` and its `evidence/` folder.
 
 **Recovery terms.** Each check holds fixed its seeded record, prompt and
 pass condition. Setup slips and provider or network errors may be corrected
@@ -268,8 +359,9 @@ and retried up to 2 additional attempts per check (the recovery default),
 with the earlier recovery stops. A completed run that fails its pass condition
 is a result, not a retry; it returns to Change Review as a finding, not a
 waiver. A fast setup check (one trivial prompt in the scratch) runs before the
-first live check. Total budget: at most 24 sessions and 4 hours wall-clock from
-the first live run. Delete the scratch and bare remote afterwards.
+first live check. Total budget: at most 36 sessions and 6 hours wall-clock from
+the first live run. Delete the scratch, bare remote and R1 workspace
+afterwards.
 
 ## Risks
 
@@ -278,6 +370,9 @@ the first live run. Delete the scratch and bare remote afterwards.
   Change Update read.
 - **Agents still route precision findings.** Mitigation: L3 checks it live;
   Change Update's refusal is a second gate.
+- **Fresh-session Stage 1 can write.** Accepted by the owner (RF1). The
+  review record still names the session and model, so the result stays
+  truthful.
 - **Live checks are non-deterministic.** One run per check proves presence, not
   reliability; stated as a limitation.
 - **Deferred change conflicts.** Expected; it rebases and removes the guarded
@@ -287,7 +382,8 @@ the first live run. Delete the scratch and bare remote afterwards.
 
 - `.openspec-kit/standards/review-and-response.md`: Decisions 1, 2, 3 (section
   text above is the draft; executors keep its meaning).
-- `.openspec-kit/standards/harness-workspaces.md`: Decision 5.
+- `.openspec-kit/standards/harness-workspaces.md`: Decision 5 (two places).
+- `.openspec-kit/standards/isolated-agent-profiles.md`: Decision 5.
 - `.agents/skills/osgk-plan-review/SKILL.md`, `osgk-change-review/SKILL.md`,
   `osgk-change-update/SKILL.md`: Decisions 1, 2, 3, 5.
 - `docs/testing.md` `session-handoff` row: add "review admission refusals
