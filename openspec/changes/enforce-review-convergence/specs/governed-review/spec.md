@@ -81,7 +81,7 @@ The session-handoff helper SHALL require recorded coverage and round for every i
 - **THEN** the result carries only the refusal reason, with no external-reviewer handoff or packet
 
 ### Requirement: A session launched for a review performs fresh-session Stage 1
-A session launched through the session-handoff helper for a review whose Preflight selected isolated Stage 1 SHALL satisfy isolation by its fresh context. It SHALL be launched with the review's Stage 1 role pair, perform Stage 1 itself, record it as fresh-session Stage 1, preside over Stage 2 in the same context, and SHALL NOT start another reviewer. It need not be read-only.
+An automatic launch through the session-handoff helper for a review whose Preflight selected isolated Stage 1 SHALL satisfy isolation by its fresh context for that review's first Stage 1 only. The session SHALL be launched with the Stage 1 role pair under normal launch approval, perform Stage 1 itself, record it as fresh-session Stage 1, preside over Stage 2 in the same context, and SHALL NOT start another reviewer for it.
 
 #### Scenario: Planner session continues an isolated Change Review
 - **WHEN** a session launched from Execute reads a recorded Preflight that selected isolated Stage 1
@@ -89,4 +89,19 @@ A session launched through the session-handoff helper for a review whose Preflig
 
 #### Scenario: Launch uses the reviewer model
 - **WHEN** the Execute session offers that launch
-- **THEN** it offers the `stage-1-change-review` role pair, not the planner pair
+- **THEN** it offers the `stage-1-change-review` role pair through the Stage 1 role selection, applies `launch-approval`, and names the external reviewer as the alternative
+
+#### Scenario: Later Stage 1 in the launched session
+- **WHEN** the launched session applies a correction and its follow-up review has `new` or `effectively new` coverage
+- **THEN** that Stage 1 follows the normal isolated route and is not recorded as fresh-session Stage 1
+
+#### Scenario: Human-requested fresh session
+- **WHEN** the owner asks for a fresh session for a review
+- **THEN** that session stays context-integrated and is not fresh-session Stage 1
+
+### Requirement: Launched review sessions replace the local-or-external question
+When Preflight selects isolation and a launch for the review is offered, the launch offer SHALL replace the local-or-external question and SHALL name the external reviewer as the alternative. The contained `pi-reviewer` and its question SHALL still apply to a dispatch from a session not launched for the review.
+
+#### Scenario: Owner prefers external at the launch offer
+- **WHEN** the owner declines the launch and chooses the external reviewer
+- **THEN** review prepares the External Advisory handoff and starts no session

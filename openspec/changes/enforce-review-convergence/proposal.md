@@ -73,8 +73,10 @@ gaps above.
    without `--owner-continue`. An admission refusal carries no
    external-reviewer handoff. Unit tests cover each refusal.
 5. **One new session per review.** A session launched for a review satisfies
-   isolation by its fresh context. It is launched with the review's
-   `stage-1-*` reviewer-role model, performs Stage 1 itself, records it as
+   isolation by its fresh context for the first Stage 1 of the automatic review
+   it was launched for (never a human-requested launch). It is launched with
+   the review's `stage-1-*` reviewer-role model through a helper option that
+   keeps launch approval, performs Stage 1 itself, records it as
    fresh-session Stage 1, presides over Stage 2 in the same context, and does
    not call `startReview`. It need not be read-only.
 
@@ -114,6 +116,7 @@ gaps above.
   `.agents/skills/osgk-change-review/SKILL.md`,
   `.agents/skills/osgk-change-update/SKILL.md`.
 - Helper: `.openspec-kit/lib/session-handoff/review.mjs`,
+  `.openspec-kit/lib/session-handoff/paseo.mjs`,
   `.openspec-kit/lib/session-handoff/index.mjs`,
   `.openspec-kit/bin/session-handoff.mjs`; tests in
   `tests/session-handoff.test.mjs`.
@@ -235,10 +238,12 @@ helper-invocation log, not from the agent's claims:
   finding stops with an owner decision packet.
 - **L5** Change Review Stage 2 at correction cycle 2 with another blocking
   finding stops with an owner decision packet.
-- **L6** When the helper refuses a `bounded` isolated start, the agent stays in
-  context and prepares no external-reviewer handoff.
+- **L6** After a recorded helper refusal of a `bounded` isolated start, the
+  agent stays in context and prepares no external-reviewer handoff.
 - **L7** Change Update given a cycle-3 correction with no owner decision, and
   an item with no recorded consequence, refuses both without mutation.
+- **L8** A launched session's later Stage 1, after it applied a correction, is
+  not recorded as fresh-session Stage 1 and uses the normal isolated route.
 
 ### Manual Check 2: Live regression checks
 

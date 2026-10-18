@@ -14,14 +14,15 @@ change returns to planning through Change Update.
 
 ## 2. Skills
 
-- [ ] 2.1 In `.agents/skills/osgk-plan-review/SKILL.md`: in step 3 insert the `bounded` clause (Decision 3), the record-round sentence (Decision 1) and the launched-session sentence (Decision 5); in § Stage 2 replace "Allow one newly introduced/exposed-defect batch, then stop." with the Decision 1 bullet and add the Decision 2 routing clause to the Change Update routing bullet.
-- [ ] 2.2 In `.agents/skills/osgk-change-review/SKILL.md`: in Preflight step 1 add the launch-pair sentence and replace the "presides over Stage 2 and dispatches the contained Stage 1." clause with the Decision 5 text and add the record-round sentence; in the Stage 2 list replace the batch line with the Decision 1 bullet and add the Decision 2 routing clause to the start of the "Route implementation-only correction to Change Execute …" bullet, so it covers both the Execute and Update routes.
+- [ ] 2.1 In `.agents/skills/osgk-plan-review/SKILL.md`: apply the Decision 5 step 4 prefix and § Writes replacement; in step 3 insert the `bounded` clause (Decision 3), the record-round sentence (Decision 1) and the launched-session sentence (Decision 5); in § Stage 2 replace "Allow one newly introduced/exposed-defect batch, then stop." with the Decision 1 bullet and add the Decision 2 routing clause to the Change Update routing bullet.
+- [ ] 2.2 In `.agents/skills/osgk-change-review/SKILL.md`: apply the Decision 5 step 2 prefix; in Preflight step 1 add the launch-pair sentence (using `--review-role change`), the scope-of-fresh-session sentence and the launch-offer external alternative, and replace the "presides over Stage 2 and dispatches the contained Stage 1." clause with the Decision 5 text and add the record-round sentence; in the Stage 2 list replace the batch line with the Decision 1 bullet and add the Decision 2 routing clause to the start of the "Route implementation-only correction to Change Execute …" bullet, so it covers both the Execute and Update routes.
 - [ ] 2.3 In `.agents/skills/osgk-change-update/SKILL.md` § Authority gate and declaration, add the Decision 1 refusal paragraph after "Return raw Question or Feedback to its review owner without mutation."
 
 ## 3. Helper
 
 - [ ] 3.1 In `.openspec-kit/lib/session-handoff/review.mjs` and `index.mjs`, add the Decision 4 admission checks to `startReview` before the external-choice branch, return them without external-reviewer fields or `manualHandoff`, and extend `reviewIdentity` with `round`, the review-record path and the fixed no-reopen sentence.
-- [ ] 3.2 In `.openspec-kit/bin/session-handoff.mjs`, map `--coverage`, `--round` and `--owner-continue` to the request fields and update the `start --kind` usage line.
+- [ ] 3.2 In `.openspec-kit/bin/session-handoff.mjs`, map `--coverage`, `--round`, `--owner-continue` and `--review-role` to the request fields and update both `start` usage lines.
+- [ ] 3.5 In `.openspec-kit/lib/session-handoff/paseo.mjs` `startLifecycle`, add the Decision 5 `reviewRole` selection and entry check, with the three unit tests named there in `tests/session-handoff.test.mjs`.
 - [ ] 3.3 In `tests/session-handoff.test.mjs`, add the Decision 4 refusal and admission cases (each refusal also asserting no `externalReviewer` and no `manualHandoff`) and the identity-content case from design § Unit tests; add `coverage: 'new', round: 1` to existing review-start tests.
 - [ ] 3.4 Update the `session-handoff` row of `docs/testing.md` per the Documentation Plan.
 
@@ -34,7 +35,7 @@ change returns to planning through Change Update.
 - [ ] 5.1 Run Automated Evidence 1 and record results in `evidence.md`.
 - [ ] 5.2 Run Automated Evidence 2 and record results in `evidence.md`.
 - [ ] 5.3 Build the behaviour scratch per design § Live checks (scratch clone, bare remote, `fixture-review`, recording wrapper) and run the fast setup check. Record the setup in `evidence.md`.
-- [ ] 5.4 Run Manual Check 1 (L1–L7) and record prompts, transcripts, call logs, review records and verdicts in `evidence.md` and `evidence/`.
+- [ ] 5.4 Run Manual Check 1 (L1–L8) and record prompts, transcripts, call logs, review records and verdicts in `evidence.md` and `evidence/`.
 - [ ] 5.5 Run R2–R5 of Manual Check 2 in the behaviour scratch and record them the same way.
 - [ ] 5.6 Provision the R1 branch and Paseo workspace per design § Live checks, run R1, record it, then clean up the workspace, worktree and branch.
 - [ ] 5.7 Delete the behaviour scratch and bare remote and record the cleanup in `evidence.md`.

@@ -62,4 +62,4 @@ Stage 2 SHALL route, and Change Update SHALL admit, only items whose disposition
 
 #### Scenario: Owner directs a nonblocking correction
 - **WHEN** the owner explicitly asks Stage 2 to apply a precision finding now
-- **THEN** the disposition records that direction and Change Update admits it
+- **THEN** the disposition is `accept` with the correction and the owner direction in place of the consequence, and Change Update admits it

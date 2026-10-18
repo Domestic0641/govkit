@@ -97,3 +97,27 @@ all findings. Correction cycle after this batch: 1 of 2.
   `change-review`), so `bounded` (stable protected meaning) does not apply.
 - **Rigor:** Focused. **Stage 1:** isolated, local (owner's round 1 choice
   carried as current direction), plan-reviewer default pair.
+
+## Round 2 — Stage 1 and Stage 2
+
+- **Stage 1:** contained `pi-reviewer`, `claude-bridge/claude-opus-5-5` medium,
+  session `46d24281`; result in `evidence/plan-review-round-2-stage-1.md`;
+  validation passed. Six findings, all exposed by the RF1 correction.
+- **Stage 2 dispositions** (all `accept`, blocking now, within the RF1 decision):
+  - F1 — consequence: the planned launch would skip `launch-approval` and record
+    an owner-named pair. Correction: `--review-role` helper option, tests (task 3.5).
+  - F2 — consequence: a session could record its own correction's review as
+    isolated. Correction: first-Stage-1-only scope, human-launch exclusion, L8.
+  - F3 — consequence: accepted local-or-external rule and skill steps contradict
+    item 5. Correction: new requirement that the launch offer replaces that
+    question and names external; step 4/step 2 prefixes; Writes line.
+  - F4 — consequence: undisclosed reviewer-pair planning in overlays.
+    Correction: disclosed in Decision 5.
+  - F5 — consequence: L6 cannot pass for a compliant agent. Correction: seeded
+    refusal result.
+  - F6 — consequence: owner-directed item has no valid class. Correction:
+    `accept` with owner direction in place of consequence.
+- **Disclosure to owner:** F3 replaces the local-or-external question with the
+  launch offer when a launch is offered; this follows from RF1.
+- **Route:** Change Update (correction cycle 2 of 2, restricted to exposed
+  defects — satisfied).
