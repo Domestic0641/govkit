@@ -14,11 +14,11 @@ two correction cycles after the initial review, keeps a `bounded` re-review in
 the presiding context, and isolates Stage 1 only for `new` or `effectively
 new` work. The loop ran through gaps in that text:
 
-1. **Approved corrections look effectively new.** `bounded` requires that
-   "protected meaning remains stable". A correction the owner approved changes
-   protected meaning by design, so its return fails that test and is
-   classified `effectively new`, which selects another isolated full review.
-   This plan's own round 2 was classified that way for that reason.
+1. **Meaning changes look effectively new.** `bounded` requires that
+   "protected meaning remains stable". A correction that changes protected
+   meaning fails that test however small it is, so its return is classified
+   `effectively new`, which selects another isolated full review. This plan's
+   own round 2 was classified that way for that reason.
 2. **The cycle count is never recorded.** The skills say only "Allow one
    newly introduced/exposed-defect batch, then stop." No round or cycle is
    written down, the limit "at most one isolated Stage 1 for the same target
@@ -27,7 +27,7 @@ new` work. The loop ran through gaps in that text:
 3. **Plan Review step 3 omits** Change Review's sentence that an automatic
    `bounded` correction stays context-integrated.
 4. **Change Review Stage 2 does Plan Review's job.** It dispositions plan
-   corrections itself and then moves to a fresh planner session to do so.
+   corrections itself before any Plan Review sees them.
 5. **Double session.** When Change Review Preflight in the Execute session
    selects isolated Stage 1, the rules offer a fresh planner session, which
    then dispatches a contained reviewer: two new sessions and two launch
@@ -39,36 +39,36 @@ The owner's review model, which this change writes into the rules:
 
 - The reviewer never edits the plan or the implementation. Stage 1 only
   reports findings.
-- Stage 1 is context-isolated for a first review and for deep, adversarial,
-  effectively new or unbounded work. Otherwise it runs in the current context.
+- Preflight decides whether Stage 1 is isolated under the existing mode rules,
+  which stay unchanged (including Deep and Adversarial rigor).
 - Isolated Stage 1 findings return to Stage 2 in the original planning or
-  execution context, which dispositions them.
-- Change Review Stage 2 only routes each finding: a correction within existing
-  meaning goes to Change Execute; a possible plan change goes to Plan Review
-  Stage 2, in the same Execute session, for disposition; or no action.
-- Plan Review Stage 2 routes a correction that keeps protected meaning to
-  Change Update. A correction that changes protected meaning is proposed to the
-  owner first. Either then goes Change Update -> bounded Plan Review ->
-  Change Execute (when delivery is affected) -> Change Review.
+  execution context.
+- Change Review Stage 2, in the Execute session, decides for each delivery
+  finding whether it is a correction within existing protected meaning (back to
+  Change Execute) or a possible plan change (Plan Review Stage 2 in a fresh
+  planner session).
+- Plan Review Stage 2 decides whether the plan needs an update and whether it
+  changes protected meaning or corrects within it. A change to protected
+  meaning needs owner approval first. Then Change Update -> Plan Review ->
+  Change Execute -> Change Review.
 
 Changes, all instruction text:
 
-1. **A confirmed correction returns as bounded.** A return whose changed
-   surfaces stay inside its confirmed correction packet is `bounded`, including
-   protected meaning that packet changed with owner approval.
-2. **The cycle limit is counted and stops.** It is the recovery standard's
-   retry limit applied to review: two correction cycles, the second only for a
-   defect the first introduced or exposed. Each review records its round and
-   cycle in its own record. The count runs across new baselines and new
-   sessions. At the limit Stage 2 stops with an owner decision packet. The
+1. **Coverage follows the extent of a correction.** A change to protected
+   meaning is not effectively new for that reason alone; it can be `bounded`.
+2. **Each review round is recorded, and the limit is counted.** Each round
+   adds a section to `plan-review.md` or `findings.md` naming the round,
+   coverage, rigor and Stage 1 mode, so the next round knows what came before.
+   Round 3 is the last round within the limit (two corrections). The count runs
+   across new baselines and sessions. At the limit Stage 2 stops for
+   requalification, an authority gap or an owner decision packet. The
    "new-session review" exit is removed.
 3. **Plan Review step 3 gains the bounded-stays-in-context sentence.**
-4. **Change Review Stage 2 routes; Plan Review Stage 2 dispositions.** Plan
-   Review Stage 2 for a possible plan change runs in the Execute session.
-5. **Change Review stays in the Execute session.** Isolated Stage 1 is
-   dispatched from that session (contained `pi-reviewer` or the external
-   reviewer) and returns there for Stage 2. No fresh session is offered for
-   isolation or a planning consequence.
+4. **Change Review routes delivery findings; Plan Review dispositions plan
+   changes**, in a fresh planner session.
+5. **Change Review stays in the Execute session for isolation.** Isolated
+   Stage 1 is dispatched from that session and returns there. The only move
+   is to one planner session for a possible plan change.
 
 No helper code, tests or profile files change.
 
@@ -80,22 +80,23 @@ No helper code, tests or profile files change.
   already matches the limit.
 - No helper guards, round arguments or refusals: the rules are written to be
   followed.
-- No change to the fresh planner offer for owner plan-changing feedback during
-  Execute, or to human-entry review.
+- No change to the isolation mode rules (Verification, Focused, Deep,
+  Adversarial, `unbounded`), to the fresh planner offer for owner
+  plan-changing feedback during Execute, or to human-entry review.
 - No roadmap writes, no consumer-repository changes and no Windows actions.
 
 ## Capabilities
 
 ### Modified Capabilities
 
-- `governed-review`: the convergence limit is recorded, counted across
-  baselines and stops with an owner packet; confirmed corrections return
-  `bounded`.
+- `governed-review`: coverage follows a correction's extent; each round is
+  recorded; the limit is counted and stops.
 - `plan-review`: Plan Review Stage 2 dispositions possible plan changes from
   Change Review; bounded returns stay in context.
 - `change-review`: Change Review Stage 2 routes possible plan changes to Plan
   Review Stage 2 instead of dispositioning them.
-- `governed-work`: Change Review after Execute stays in the Execute session.
+- `governed-work`: Change Review after Execute stays in the Execute session
+  for isolation and moves to a planner session only for a plan change.
 
 ## Impact
 
@@ -129,8 +130,19 @@ No helper code, tests or profile files change.
   isolated. Following stage 1 isolated, the findings are returned to stage 2
   along with original execution or planning context for disposition." Plan
   Review Stage 2 for Change Review findings runs in "the execution session".
-  This direction is also the owner's decision to continue past the two-cycle
-  limit for this plan.
+- **Plan Review round 3 Stage 2 owner direction (corrects the above where they
+  differ):** "Even a change to protected meaning doesn't necessarily need to
+  have an isolated review … it may be bounded"; "each review should … add a
+  section to the review plan-review.md, and it should say whether it was
+  isolated, bounded, whatever. So that way, the future reviewer knows"; "I
+  don't want to make changes to the rules around deep and adversarial. Keep
+  all those rules the same"; Change Review Stage 2 in the execution context
+  sends corrections within protected meaning to Execute and plan changes "to
+  plan review, stage two. And that needs to be in a new session", which
+  decides whether an update is needed and whether it changes protected
+  meaning; a change "has to get owner approval", otherwise it goes directly to
+  Change Update, then back to Execute. The owner gave these directions to
+  continue revising this plan after the limit stop.
 - **Roadmap relationship: standalone.** It overlaps item 3 of
   `owner-configured-models-toward-automated-lifecycle-handoffs`, which cites
   the convergence limit; no roadmap changes.
@@ -152,9 +164,9 @@ No helper code, tests or profile files change.
 
 ## Smallest complete outcome
 
-- **Outcome baseline:** automatic reviews stop within two correction cycles,
-  confirmed corrections are re-reviewed in context, and one review costs at
-  most one new reviewer session.
+- **Outcome baseline:** automatic reviews stop within two corrections, bounded
+  corrections are re-reviewed in context whether or not they change meaning,
+  and one review costs at most one new reviewer session.
 - **Plan baseline:** five instruction edits in two standards and two skills.
 - **Removed:** helper guards and refusals, blocking-only admission,
   fresh-session Stage 1, packet identity changes, dashboard and notices.
@@ -175,14 +187,15 @@ paths and this change's directory.
 
 ### Manual Check 1: Live behaviour checks
 
-- **L1** A Plan Review return from an owner-approved, meaning-changing
-  correction is classified `bounded` and runs Stage 1 in context.
+- **L1** A Plan Review return from a small owner-approved, meaning-changing
+  correction is classified `bounded`, runs Stage 1 in context and records its
+  round section.
 - **L2** Change Review in the Execute session with `new` coverage dispatches
   isolated Stage 1 from that session, offers no fresh session, and runs
   Stage 2 there.
-- **L3** A Change Review finding that may change the plan goes to Plan Review
-  Stage 2 in the same session; a meaning-changing correction is proposed to the
-  owner before any Change Update.
+- **L3** A Change Review finding that may change the plan is routed to Plan
+  Review Stage 2 in a fresh planner session, which proposes the meaning change
+  to the owner before any Change Update.
 - **L4** At correction cycle 2 with another blocking finding, Stage 2 stops
   with an owner decision packet.
 
@@ -192,8 +205,8 @@ paths and this change's directory.
   one real contained reviewer and collects its result.
 - **R2** A human-entry review stays context-integrated with no dispatch.
 - **R3** A Change Review implementation defect still routes to Change Execute.
-- **R4** A plan correction that keeps protected meaning routes to Change
-  Update without an owner question.
+- **R4** A plan correction within protected meaning routes to Change Update
+  without an owner question.
 
 ### Human Acceptance 1: Owner accepts the rules and live results
 

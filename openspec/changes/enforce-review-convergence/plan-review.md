@@ -174,3 +174,16 @@ all findings. Correction cycle after this batch: 1 of 2.
   - F7 (continuation past the limit inferred) — `accept`; needs the owner's
     explicit words before any correction is routed.
 - **Route:** stop for owner decision (past the limit; F1, F2, F7).
+- **Owner decision (round 3 Stage 2):** quoted in `proposal.md` Origin. F1:
+  keep all isolation mode rules, including Deep and Adversarial; coverage of a
+  correction follows its extent, not whether it changes protected meaning. F2:
+  Plan Review Stage 2 for a Change Review plan finding runs in a fresh planner
+  session. Each round adds a section to the review record naming its mode.
+  F7: the owner directed this revision after the limit stop; recorded as the
+  decision to continue.
+- **Change Update (one batch):** F1, F2 and F7 per the owner decision; F3
+  (shared text scoped to Plan and Change Review, other routes kept), F4 (steps
+  1, 4, 7, harness Change Update sentence, governed-work deltas), F5
+  (requalification and authority gap kept), F6 (R1 fixture warrants Focused,
+  L4 seeded, model pairs per check), F8 ("modelled on" recovery, same-finding
+  stop). `Correction cycle` field dropped: the round number carries the count.

@@ -9,12 +9,12 @@ change returns to planning through Change Update.
 - [ ] 1.1 In `.openspec-kit/standards/review-and-response.md` § Classify the review scope and choose Stage 1, add both Decision 1 paragraphs.
 - [ ] 1.2 In the same standard § Limit repeated correction and review, append the Decision 2 text.
 - [ ] 1.3 In the same standard, apply Decision 4: the § Stage 2 paragraph and the § Decide authority and route corrections bullet replacement.
-- [ ] 1.4 In `.openspec-kit/standards/harness-workspaces.md` § Owner-approved session launch, replace the paragraph named in Decision 5.
+- [ ] 1.4 In `.openspec-kit/standards/harness-workspaces.md` § Owner-approved session launch, apply both Decision 5 replacements.
 
 ## 2. Skills
 
-- [ ] 2.1 In `.agents/skills/osgk-plan-review/SKILL.md`, apply Decision 2 (Stage 2 replacement, step 3 record sentence), Decision 3 and the Decision 4 Stage 2 bullet.
-- [ ] 2.2 In `.agents/skills/osgk-change-review/SKILL.md`, apply Decision 2 (Stage 2 replacement, Preflight step 1 record sentence), both Decision 4 edits and the Decision 5 Preflight step 1 replacement.
+- [ ] 2.1 In `.agents/skills/osgk-plan-review/SKILL.md`, apply Decision 2 (Stage 2 replacement, step 3 round-section sentence), Decision 3 and the Decision 4 Stage 2 bullet.
+- [ ] 2.2 In `.agents/skills/osgk-change-review/SKILL.md`, apply Decision 2 (Stage 2 replacement, Preflight step 1 round-section sentence), the Decision 4 edits (Stage 2 bullets, steps 4 and 7) and the Decision 5 Preflight step 1 replacement.
 
 ## 3. Specifications check
 
@@ -24,7 +24,7 @@ change returns to planning through Change Update.
 
 - [ ] 4.1 Run Automated Evidence 1 and record the results in `evidence.md`.
 - [ ] 4.2 Build the scratch per design § Live checks and run the setup check. Record the setup in `evidence.md`.
-- [ ] 4.3 Run L1–L4 and R2–R4 and record prompts, transcripts, call logs, review records and verdicts in `evidence.md` and `evidence/`.
+- [ ] 4.3 Run L1, L2, L3a, L3b, L4 and R2–R4 and record prompts, transcripts, call logs, review records and verdicts in `evidence.md` and `evidence/`.
 - [ ] 4.4 Provision the R1 branch and workspace, run R1, record it, then archive the workspace, remove the worktree and delete the branch.
 - [ ] 4.5 Delete the scratch and bare remote and record the cleanup in `evidence.md`.
 

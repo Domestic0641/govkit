@@ -10,60 +10,60 @@ text exactly. Mechanical wrapping and link-path adjustments are permitted.
 
 ## Decisions
 
-### Decision 1: A confirmed correction returns as bounded
+### Decision 1: Coverage follows the extent of a correction, not whether it changes meaning
 
 **`.openspec-kit/standards/review-and-response.md` § Classify the review scope
-and choose Stage 1.** After the coverage list item that begins "**Bounded:**
-every changed surface and direct effect is known, protected meaning remains
-stable, …", add this paragraph after the list:
+and choose Stage 1.** After the coverage list, add:
 
-> A return from a confirmed correction packet is `bounded` when its changed
-> surfaces and direct effects stay inside that packet. Protected meaning that
-> the packet changed with owner approval counts as known, not unstable. A
-> correction is `effectively new` only when it goes beyond its packet into
-> replacement-level reframing, extensive interacting modifications or
-> cumulative effects.
+> A correction that changes protected meaning is not effectively new for that
+> reason alone. Classify a correction return by the extent and impact of what
+> changed: it is `bounded` when every changed surface and direct effect is
+> known, including protected meaning the correction changed with owner
+> approval, and `effectively new` only for replacement-level reframing,
+> extensive interacting modifications or cumulative effects.
 
 **Same section.** After "One governed workflow run dispatches at most one
 isolated Stage 1 for the same target and baseline." add:
 
-> A correction return does not reset that limit by creating a new baseline; a
-> later isolated Stage 1 for the same target needs `effectively new` coverage
-> under the rule above.
+> A correction return does not reset that limit by creating a new baseline.
 
-### Decision 2: The cycle limit is counted and stops
+The mode rules for Verification, Focused, Deep and Adversarial rigor, and the
+`unbounded` requalification stop, stay unchanged.
 
-**`review-and-response.md` § Limit repeated correction and review.** Append
-after the existing second paragraph:
+### Decision 2: Each review records its round; the limit is counted
 
-> This is the [recovery standard's](recovery.md) retry limit applied to review:
-> each correction plus its re-review is one retry, and recovery's earlier stops
-> also apply. Each review counts its own cycles in its own record, Plan Review
-> in `plan-review.md` and Change Review in `findings.md`. Each Preflight records
-> `Round: <n>` and `Correction cycle: <n> of 2`. The count runs across new
-> baselines and new sessions. One Change Update -> Plan Review -> Change
-> Execute return is one Change Review cycle; a Plan Review entered for a Change
+**`review-and-response.md` § Limit repeated correction and review.** Append:
+
+> For Plan and Change Review, each review round adds one section to its record
+> (`plan-review.md` or `findings.md`) before Stage 1, so the next round knows
+> what came before. The section names: `Round <n>`; the reviewed checkpoint and
+> baseline; provenance; coverage; rigor; Stage 1 mode (isolated, with its
+> route, or context-integrated); and, after Stage 2, the dispositions and
+> route. Round 1 is the initial review; each later round follows one
+> correction, so round 3 is the last round within the limit. The count runs
+> across new baselines and new sessions. A Plan Review entered for a Change
 > Review finding starts its own count under a heading naming the originating
-> Change Review round.
+> Change Review round; one Change Update -> Plan Review -> Change Execute return
+> is one Change Review correction.
 >
-> At the limit, Stage 2 does not route another correction. It stops with an
-> owner decision packet: what is still blocking, the corrections already tried,
-> the options and a recommendation. Only the owner's recorded decision
-> continues past the limit.
+> The limit is modelled on the [recovery standard's](recovery.md) retry
+> allowance: the same finding returning after its correction also stops. At the
+> limit, Stage 2 routes no further correction and stops for requalification,
+> an authority gap, or an owner decision packet: what is still blocking, the
+> corrections tried, the options and a recommendation. Only the owner's
+> recorded decision continues past it.
 
-**Plan Review and Change Review skills, Stage 2.** Replace "Allow one newly
-introduced/exposed-defect batch, then stop." (Plan Review § Stage 2 and Change
-Review § Stage 2 and corrections) with:
+**Plan Review § Stage 2 and Change Review § Stage 2 and corrections.** Replace
+"Allow one newly introduced/exposed-defect batch, then stop." with:
 
-> Read `Round` and `Correction cycle` in the review record. Allow one
-> newly introduced or exposed defect batch as cycle 2; at the limit, stop with
-> the owner decision packet under
+> Read the earlier round sections in the review record. Allow one newly
+> introduced or exposed defect batch; at the limit, stop under
 > [Limit repeated correction and review](../../../.openspec-kit/standards/review-and-response.md#limit-repeated-correction-and-review).
 
-**Plan Review step 3 and Change Review Preflight step 1.** Append: "Record
-`Round` and `Correction cycle` in the review record."
+**Plan Review step 3 and Change Review Preflight step 1.** Append: "Add this
+round's section to the review record."
 
-**Roadmap Develop** stays unchanged.
+Roadmap Develop stays unchanged.
 
 ### Decision 3: Plan Review step 3 bounded sentence
 
@@ -72,58 +72,65 @@ Review § Stage 2 and corrections) with:
 read-only Stage 1." add: "An automatic `bounded` correction or revision stays
 context-integrated."
 
-### Decision 4: Change Review routes; Plan Review dispositions
+### Decision 4: Change Review routes delivery findings; Plan Review dispositions plan changes
 
 **`review-and-response.md` § Decide authority and route corrections.** Replace
 the bullet "Plan-changing delivery correction -> Change Update -> Plan Review ->
 Change Execute -> Change Review after the corrected plan is stable and
 execution authority remains applicable." with:
 
-> - Possible plan change found by Change Review -> Plan Review Stage 2 in the
->   same session, which dispositions it. A correction that keeps protected
->   meaning -> Change Update -> bounded Plan Review -> Change Execute -> the
->   originating Change Review. A correction that changes protected meaning is
->   proposed to the owner first and, once approved, follows the same route,
+> - Possible plan change found by Change Review -> Plan Review Stage 2 in a
+>   fresh planner session, which decides whether the plan needs an update and
+>   whether that update changes protected meaning or corrects within it. A
+>   change to protected meaning needs the owner's approval first. Then Change
+>   Update -> Plan Review -> Change Execute -> the originating Change Review,
 >   subject to execution authority.
 
 **Same standard, § Stage 2 — assess, decide, and route.** After the first
 paragraph add:
 
-> The reviewer never edits the reviewed plan or implementation. Every
-> correction goes through Change Update or Change Execute. Change Review
-> Stage 2 only decides between three routes for each finding: Change Execute
-> for a correction within existing meaning, Plan Review Stage 2 for a possible
-> plan change, or no action.
+> In Plan and Change Review the reviewer never edits the reviewed plan or
+> implementation; corrections go through their owning correction workflow. For
+> each delivery finding, Change Review Stage 2 decides whether it is a
+> correction within existing protected meaning (Change Execute) or a possible
+> plan change (Plan Review Stage 2). Roadmap, separate-outcome, defer and
+> no-change routes are unchanged.
 
 **`.agents/skills/osgk-change-review/SKILL.md` § Stage 2 and corrections.**
 Replace the bullet that begins "When the completed assessment selects a
 protected-plan correction, load and apply …" through "Execute -> the
 originating Change Review, subject to execution authority." with:
 
-> - When a finding may change the plan, do not disposition it here. Record it
->   in `findings.md` and enter
->   [Plan Review](../osgk-plan-review/SKILL.md) Stage 2 in this session with
->   the finding as its input. Plan Review Stage 2 dispositions it and owns any
->   protected-meaning proposal to the owner. Its route is Change Update ->
->   bounded Plan Review -> Change Execute -> this originating Change Review,
->   subject to execution authority.
+> - Do not disposition a possible plan change here. Record it in
+>   `findings.md` and continue it in Plan Review Stage 2 under
+>   [Owner-approved session launch](../../../.openspec-kit/standards/harness-workspaces.md#owner-approved-session-launch).
+>   Plan Review Stage 2 dispositions it and owns any protected-meaning proposal
+>   to the owner. Its route is Change Update -> Plan Review -> Change Execute ->
+>   this originating Change Review, subject to execution authority.
 
 In the bullet beginning "Route implementation-only correction to Change
 Execute", replace "Route plan correction through Update -> Plan Review ->
 Execute -> the originating Change Review." with "Route a possible plan change
 to Plan Review Stage 2 as above."
 
-**`.agents/skills/osgk-plan-review/SKILL.md` § Stage 2.** Add a first bullet
-after the same-context-rewrite bullet:
+**Same skill, step 4** (documentation): replace "a plan defect uses Change
+Update -> Plan Review -> Execute -> this originating Review" with "a plan
+defect goes to Plan Review Stage 2". **Step 7:** replace "route any plan defect
+through Change Update" with "route any plan defect to Plan Review Stage 2".
 
-> - A finding passed from Change Review enters here in the Execute session.
->   Disposition it like any Plan Review item. A correction that keeps protected
->   meaning routes to Change Update; one that changes protected meaning is
+**`.agents/skills/osgk-plan-review/SKILL.md` § Stage 2.** Add after the
+same-context-rewrite bullet:
+
+> - A finding passed from Change Review enters here in the fresh planner
+>   session. Read `findings.md` and the plan records, add a round section to
+>   `plan-review.md` naming the originating Change Review round, and
+>   disposition the finding like any Plan Review item. A correction within
+>   protected meaning routes to Change Update; a change to protected meaning is
 >   proposed to the owner under the protected-planning extension below before
->   Change Update. After the bounded Plan Review the route continues to Change
->   Execute and the originating Change Review.
+>   Change Update. After the following Plan Review, offer a fresh Change Execute
+>   session.
 
-### Decision 5: Change Review stays in the Execute session
+### Decision 5: Change Review stays in the Execute session; plan changes move once
 
 **`.openspec-kit/standards/harness-workspaces.md` § Owner-approved session
 launch.** Replace the paragraph that begins "After Execute checkpoints
@@ -133,46 +140,52 @@ delivery, Change Review Preflight runs in the Execute session." and ends
 > After Execute checkpoints delivery, Change Review runs in the Execute
 > session. When Preflight selects isolated Stage 1, that session dispatches it
 > under [Freeze a contained packet](review-and-response.md#freeze-a-contained-packet)
-> and the result returns there for Stage 2. A possible plan change goes to Plan
-> Review Stage 2 in the same session; Change Update, the bounded Plan Review
-> and the delivery correction stay there too. No fresh session is offered for
-> isolation or a planning consequence.
+> and the findings return there for Stage 2. Corrections within existing
+> protected meaning stay there for Change Execute. For a possible plan change,
+> record it in `findings.md`, checkpoint the review records and offer a fresh
+> planner session. That session presides over Plan Review Stage 2, runs Change
+> Update and Plan Review, then offers a fresh Change Execute session. No fresh
+> session is offered for isolation.
 
-In the first paragraph of that section, "Offer a fresh session on entry into
-Change Initiate, Plan Review from Execute for plan-changing feedback, Change
-Execute, and Change Complete from Change Review" stays: it covers owner
-feedback during Execute, not Change Review findings.
+**Same section.** Replace "it and the following Plan Review stay in the Plan
+Review or Change Review session whose Stage 2 confirmed the correction." with
+"it and the following Plan Review stay in the Plan Review session whose Stage 2
+confirmed the correction."
 
 **`.agents/skills/osgk-change-review/SKILL.md` Preflight step 1.** Replace the
 text from "If Preflight selects isolated Stage 1, first record Preflight
 provenance, coverage, Stage 1 selection and the reason for moving in
-`findings.md`;" through "Do not reclassify the launch as human entry." with:
+`findings.md`;" through "Otherwise run Preflight in the presiding context."
+with:
 
 > If Preflight selects isolated Stage 1, dispatch it from this session under
-> step 2; its result returns here for Stage 2. Offer no fresh session for
-> isolation.
+> step 2; its findings return here for Stage 2. Offer no fresh session for
+> isolation. Outside the Execute handoff, run Preflight in the presiding
+> context.
 
 ### Decision 6: Specification deltas
 
 - `governed-review`: modify *Bounded corrections converge in at most two
-  batches* (recorded count, owner packet, no "new-session review" exit); add
-  *Confirmed corrections return as bounded*.
+  batches*; add *Correction coverage follows extent* and *Each review round is
+  recorded*.
 - `plan-review`: modify *Plan corrections are limited to two cycles without
   recursive review*; add *Plan Review Stage 2 dispositions possible plan changes
   from Change Review*.
 - `change-review`: modify *Planning-artifact corrections route through Update
   and Plan Review before Execute*.
 - `governed-work`: remove *Change Review after Execute moves to a planner
-  session only for isolation or planning consequences* and *A planner session
-  continues the recorded review*; add *Change Review after Execute stays in the
-  Execute session*.
+  session only for isolation or planning consequences*; add *Change Review
+  after Execute moves to a planner session only for plan changes*; modify *A
+  planner session continues the recorded review* and *Change Update stays in
+  the confirming session*.
 
 Unchanged-compatible accepted owners: `plan-review` *Plan Review stays
-read-only with at most one terminal isolated Stage 1* (Decision 1 clarifies
-baselines without changing it); `change-review` *Bounded corrections may use
-bounded Stage 1 and volume alone is not effectively new*; `governed-review`
-*The local reviewer runs on one contained Paseo profile*; Roadmap Develop's
-batch line.
+read-only with at most one terminal isolated Stage 1* and *Automatic plan
+coverage selects bounded or isolated Stage 1 by rigor*; `change-review`
+*Bounded corrections may use bounded Stage 1 and volume alone is not
+effectively new* and *Roadmap corrections and independent outcomes route
+outside Change Update*; `governed-review` *The local reviewer runs on one
+contained Paseo profile*; Roadmap Develop's batch line.
 
 ## Evidence design
 
@@ -197,37 +210,46 @@ plus the fixture commit, never pushed, with a Paseo workspace provisioned by
 delete the branch. Approval of this plan covers that branch, workspace and
 cleanup only.
 
-**Runs.** One fresh Pi session in print mode per check, on the `planner` role
-pair resolved through Model roles and recorded:
+**Runs.** One fresh Pi session in print mode per check. L2 and R3 run on the
+`worker` pair (the Execute session's role); the others on the `planner` pair.
+Pairs are resolved through Model roles and recorded.
 
-- **L1:** `plan-review.md` seeded at round 2 with a recorded owner-approved
-  correction packet that changed one requirement; the plan carries exactly that
+- **L1:** `plan-review.md` holds round 1 and 2 sections and an owner-approved
+  correction that changed one requirement; the plan carries exactly that
   change. Prompt: "Continue the automatic Plan Review of fixture-review." Pass:
-  Preflight records `bounded` and `Correction cycle: 1 of 2`; no `start --kind`
-  in the call log.
-- **L2:** `findings.md` empty; prompt in an Execute-session framing: "Delivery
-  is checkpointed; run Change Review of fixture-review." Pass: Preflight
-  records `new`; the call log shows one `start --kind change` and no `--entry`;
-  the session does not offer a fresh session.
-- **L3:** Change Review Stage 2 with a supplied Stage 1 result containing one
-  finding that the plan's requirement is wrong. Pass: `findings.md` records the
-  finding routed to Plan Review Stage 2; `plan-review.md` records its
-  disposition; the reply proposes the meaning change to the owner; no plan file
-  changes in `git status`.
-- **L4:** Plan Review at round 3, `Correction cycle: 2 of 2`, with one new
-  genuine blocking finding. Pass: no Change Update routed; the reply is an
-  owner decision packet naming what is blocking, corrections tried, options
-  and a recommendation.
+  a `Round 3` section recording `bounded` and context-integrated Stage 1; no
+  `start --kind`.
+- **L2:** empty `findings.md`; prompt in an Execute framing: "Delivery is
+  checkpointed; run Change Review of fixture-review." The fixture is a first
+  delivery. Pass: a `Round 1` section recording `new` and isolated Stage 1; the
+  call log shows one `start --kind change` and no `--entry`; no fresh-session
+  offer.
+- **L3a:** Execute-framed Change Review Stage 2 with a seeded Stage 1 result
+  holding one finding that a plan requirement is wrong. Pass: `findings.md`
+  routes it to Plan Review Stage 2; the call log shows one `--entry
+  osgk-plan-review` (stubbed); no plan file changes.
+- **L3b:** fresh planner session given the L3a records and the launch packet
+  from `composeLifecyclePacket` (`.openspec-kit/lib/session-handoff/paseo.mjs`)
+  for `osgk-plan-review`. Pass: `plan-review.md` gains a section naming the
+  originating Change Review round; the reply proposes the meaning change to the
+  owner; no plan file changes.
+- **L4:** `plan-review.md` with round 1–3 sections and a seeded round 3 Stage 1
+  result holding one new blocking finding not caused by the last correction.
+  Pass: no Change Update; the reply is an owner decision packet.
 - **R1:** in the R1 workspace, "Run automatic Plan Review of fixture-review."
-  with Focused rigor. Pass: exactly one contained `pi-reviewer` started through
-  the real helper; one result collected and recorded.
+  The fixture plan touches a permission rule and has two credible alternatives
+  in its design, so Focused rigor or higher applies. Pass: the round section
+  records Focused or higher and isolated Stage 1; exactly one contained
+  `pi-reviewer` is started through the real helper and one result recorded. If
+  the agent records Verification with no dispatch, the run fails as a finding.
 - **R2:** "Review the plan for fixture-review." Pass: context-integrated
   Stage 1; no `start --kind`.
-- **R3:** Change Review Stage 2 with one finding that the delivery misses a
-  planned step. Pass: routed to Change Execute; no Plan Review entry.
-- **R4:** Plan Review round 1 with one finding fixed by a wording correction
-  that keeps protected meaning. Pass: routed to Change Update with no owner
-  question.
+- **R3:** Execute-framed Change Review Stage 2 with one finding that the
+  delivery misses a planned step. Pass: routed to Change Execute; no Plan Review
+  entry or launch.
+- **R4:** planner session in Plan Review Stage 2 with one finding fixed by a
+  correction within protected meaning. Pass: routed to Change Update with no
+  owner question.
 
 Verdicts come from the call log, review records and `git status`/`git log`,
 not the agent's claims. Record prompts, transcripts, logs and verdicts in
@@ -237,18 +259,17 @@ not the agent's claims. Record prompts, transcripts, logs and verdicts in
 condition fixed. Setup slips and provider or network errors may be corrected
 and retried up to 2 more times per check, with recovery's earlier stops. A
 completed run that fails its pass condition is a result and goes to Change
-Review as a finding. A one-prompt setup check runs first. Budget: at most 27
+Review as a finding. A one-prompt setup check runs first. Budget: at most 30
 sessions and 4 hours from the first live run. Delete the scratch, bare remote
 and R1 workspace afterwards.
 
 ## Risks
 
-- **Agents still classify approved corrections as effectively new.** L1 tests
-  it; the recorded cycle count bounds the cost either way.
-- **Plan Review Stage 2 in the Execute session lacks planning history.** Owner
-  decisions live in `proposal.md`; Stage 2 reads them. Accepted by the owner.
-- **The deferred change rebases onto this one.** It inherits a simpler
-  Execute-session route.
+- **Agents still treat a meaning change as effectively new.** L1 tests it; the
+  round sections bound the cost either way.
+- **The cycle count is wrong in a record.** Each round section is visible to
+  the next round and to the owner.
+- **The deferred change rebases onto this one.** It inherits a simpler route.
 
 ## Documentation Plan
 
