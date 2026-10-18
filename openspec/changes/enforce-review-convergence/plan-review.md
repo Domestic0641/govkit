@@ -121,3 +121,5 @@ all findings. Correction cycle after this batch: 1 of 2.
   launch offer when a launch is offered; this follows from RF1.
 - **Route:** Change Update (correction cycle 2 of 2, restricted to exposed
   defects — satisfied).
+- **Owner approval (F2, F3):** "that sounds good" — both protected-meaning
+  points confirmed; recorded in `proposal.md` Decisions.
