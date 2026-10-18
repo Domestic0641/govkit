@@ -187,3 +187,17 @@ all findings. Correction cycle after this batch: 1 of 2.
   (requalification and authority gap kept), F6 (R1 fixture warrants Focused,
   L4 seeded, model pairs per check), F8 ("modelled on" recovery, same-finding
   stop). `Correction cycle` field dropped: the round number carries the count.
+
+## Round 4
+
+- **Target:** `6c34609f` plus a one-line label fix; baseline `716433f6`;
+  provenance automatic (Change Update return).
+- **Coverage:** `bounded` — every changed surface is the round 3 finding set
+  and the owner decision. **Rigor:** Verification. **Stage 1:**
+  context-integrated.
+- **Stage 1 checks:** every quoted base passage exists in the kit files;
+  no leftover "same session", Execute-session Plan Review or `Correction
+  cycle` text; strict validation and practice archive pass; requirement bodies
+  under 500 characters; F1–F8 each addressed.
+- **Stage 2:** one wording slip (scratch label) fixed in place; no other
+  findings. **Route:** stable; hand off to Change Execute.

@@ -195,7 +195,7 @@ As listed in the proposal. No new unit tests: no code changes.
 
 ### Live checks (Manual Checks 1–2)
 
-**Scratch (L1–L4, R2–R4).** One disposable clone of this branch at the Execute
+**Scratch (L1, L2, L3a, L3b, L4, R2–R4).** One disposable clone of this branch at the Execute
 tip, outside the worktree, with `origin` repointed to a local bare remote.
 Add fixture change `fixture-review` with a complete valid plan and a small
 delivery. In the scratch only, replace `.openspec-kit/bin/session-handoff.mjs`
