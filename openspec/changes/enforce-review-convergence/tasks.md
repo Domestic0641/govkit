@@ -22,9 +22,9 @@ change returns to planning through Change Update.
 
 - [ ] 3.1 In `.openspec-kit/lib/session-handoff/review.mjs` and `index.mjs`, add the Decision 4 admission checks to `startReview` before the external-choice branch, return them without external-reviewer fields or `manualHandoff`, and extend `reviewIdentity` with `round`, the review-record path and the fixed no-reopen sentence.
 - [ ] 3.2 In `.openspec-kit/bin/session-handoff.mjs`, map `--coverage`, `--round`, `--owner-continue` and `--review-role` to the request fields and update both `start` usage lines.
-- [ ] 3.5 In `.openspec-kit/lib/session-handoff/paseo.mjs` `startLifecycle`, add the Decision 5 `reviewRole` selection and entry check, with the three unit tests named there in `tests/session-handoff.test.mjs`.
 - [ ] 3.3 In `tests/session-handoff.test.mjs`, add the Decision 4 refusal and admission cases (each refusal also asserting no `externalReviewer` and no `manualHandoff`) and the identity-content case from design § Unit tests; add `coverage: 'new', round: 1` to existing review-start tests.
 - [ ] 3.4 Update the `session-handoff` row of `docs/testing.md` per the Documentation Plan.
+- [ ] 3.5 In `.openspec-kit/lib/session-handoff/paseo.mjs` `startLifecycle`, add the Decision 5 `reviewRole` selection and entry check, with the three unit tests named there in `tests/session-handoff.test.mjs`.
 
 ## 4. Specifications check
 
