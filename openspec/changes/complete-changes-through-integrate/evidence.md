@@ -563,3 +563,36 @@ other tasks are complete and no independent Execute work remains. See O5.
 Same-context rewrite covered this entry, O5 and the owner handoff: simplified
 the failure and next decision while retaining exact paths, hashes, teardown,
 unchanged proof obligations and authority limits.
+
+## D5 execution: synthetic proof and candidate checkpoint
+
+Task 4.7 / Automated Evidence 6: the two `install generated setup scope:`
+cases pass. They exercise `prepareInstall` with bundle-derived workflow roots:
+both roots' markers and workflows, plus the install-only OpenSpec placeholders,
+are committed; an additional unrelated file is refused with exactly
+`unapproved-prepared-path` and `paths: ["unrelated.txt"]`.
+Command: `node --test --test-name-pattern='install generated setup scope:' tests/osgk-updater.test.mjs`.
+These are synthetic outputs; the supported local candidate install is still pending.
+
+Automated Evidence 3 rerun: `node --test tests/*.test.mjs` completed with
+419 tests, 417 passed, zero failed, two platform skips (141.7 seconds).
+Existing tests were not edited. Strict change validation,
+`node .openspec-kit/bin/generate-agent-action-catalog.mjs --check`, and
+`git diff --check` pass. No remote effect occurred.
+
+Plan-relative minimum sufficiency: retain the existing approval-set mechanism;
+add only the marker derived for roots receiving workflows and the two
+install-only placeholders. No actual output becomes approval;
+`commitPreparedWorktree` is unchanged. Two cases reuse `prepareInstall`
+without exporting internals or adding apparatus.
+
+Checkpoint selection: owner-invoked Execute; mutation owner Execute; preserve
+reviewed plan `adb8b949`. Create the first `execute: deliver D5 installer correction`
+working commit for updater, tests and this evidence. The local candidate build
+requires a clean source commit; once embedded in its manifest that identity
+is relied upon and must be preserved. Task 4.7 remains unchecked until the
+local install succeeds. No publication is needed for this candidate.
+
+Rewrite reconciliation: this entry is for the receiving reviewer and executor.
+Rewrote around result, limitation, next proof and checkpoint dependency;
+retained exact commands, counts and approval boundaries. No unresolved target.

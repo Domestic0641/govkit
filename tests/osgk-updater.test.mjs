@@ -415,6 +415,39 @@ test('preparation commits ignored managed entries without adopting unrelated ign
   });
 });
 
+for (const unrelated of [false, true]) test(`install generated setup scope: ${unrelated ? 'still refuses others' : 'approves exact outputs'}`, async (t) => {
+  const root = await mkdtemp(join(tmpdir(), 'osgk-generated-scope-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const target = join(root, 'target'), bundle = join(root, 'bundle');
+  execFileSync('git', ['init', '-q', target]);
+  const git = args => execFileSync('git', ['-C', target, ...args], { encoding: 'utf8' }).trim();
+  git(['-c', 'user.name=T', '-c', 'user.email=t@e', 'commit', '--allow-empty', '-qm', 'baseline']);
+  const configPath = '.openspec-kit/config/openspec-compatibility.json';
+  const generationPath = '.openspec-kit/config/openspec-generation/openspec/config.json';
+  const contents = {
+    [configPath]: JSON.stringify({ selectedTools: ['pi'], toolDiscovery: { pi: { repositoryLocalSkillRoots: ['.agents/skills', '.other/skills'] } } }),
+    [generationPath]: JSON.stringify({ workflows: ['apply'] }),
+  };
+  for (const [path, bytes] of Object.entries(contents)) await put(bundle, path, bytes);
+  await put(bundle, '.openspec-kit/templates/agents-block.md', block);
+  const incoming = manifest(Object.entries(contents).map(([path, bytes]) => ({ path, source: path, type: 'regular-file', sha256: digest(bytes), executable: false })));
+  const outputs = ['.agents/skills/.openspec-target', '.other/skills/.openspec-target', '.agents/skills/openspec-apply-change/SKILL.md', '.other/skills/openspec-apply-change/SKILL.md', 'openspec/config.yaml', 'openspec/specs/.gitkeep', 'openspec/changes/archive/.gitkeep'];
+  let worktree;
+  const operation = prepareInstall({ targetRoot: target, bundleRoot: bundle, manifest: incoming, bundleSha256: 'e'.repeat(64), manifestSha256: 'f'.repeat(64), runIntegration: async path => {
+    worktree = path;
+    for (const output of outputs) await put(path, output, 'generated');
+    if (unrelated) await put(path, 'unrelated.txt', 'not approved');
+  } });
+  try {
+    if (unrelated) await assert.rejects(operation, error => error.code === 'unapproved-prepared-path' && JSON.stringify(error.paths) === JSON.stringify(['unrelated.txt']));
+    else {
+      const prepared = await operation;
+      for (const output of outputs) assert.ok(prepared.changedPaths.includes(output), output);
+      assert.equal(git(['show', `${prepared.commit}:openspec/specs/.gitkeep`]), 'generated');
+    }
+  } finally { if (worktree) await rm(worktree, { recursive: true, force: true }); }
+});
+
 test('upgrade refuses ignored incoming occupancy and unsafe parents in the active target', async (t) => {
   const root = await mkdtemp(join(tmpdir(), 'osgk-ignored-collision-'));
   t.after(() => rm(root, { recursive: true, force: true }));
