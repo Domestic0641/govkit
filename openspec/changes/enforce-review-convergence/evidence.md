@@ -242,3 +242,13 @@ Tasks 6.1–6.3 remain unperformed (Apply: 16/19 complete). No scratch, bare rem
 - OpenSpec 1.14.1 preflight healthy; strict validation and whitespace checks passed; focused documentation/distribution tests 4/4 passed; complete-inventory proof reused for unchanged runtime/tests/instructions. Independent full-scenario archive-applicability comparison completed and practice archive passed against `main`, no paths.
 - Human Acceptance 1 is pending: owner reviews instruction changes and Manual Checks 1–2. No acceptance inferred, no archive or publication performed.
 - Same-context rewrite: targets were the Round 3 assessment, finding disposition and owner acceptance request. For the owner, replaced a chronology-heavy candidate with “Both remaining live checks met their criteria; review is stable. Please accept Human Acceptance 1 after reviewing the rules and results.” Retained the native-fixture/model and synthetic-launch limits, separate historical failures, and no-acceptance inference. For future reviewers, kept exact evidence paths/identifiers and moved detailed proof to the existing linked captures. All targets reconciled; no meaning or permission changed.
+
+## Human Acceptance 1 — Owner accepts the rules and live results
+
+- **Result:** passed.
+- **Source:** owner, after the Change Review Round 3 result, walkthrough and clarification of nine live-agent checks versus one real downstream reviewer launch: “i approve HA and completion.”
+- **Claim accepted:** instruction changes and Manual Checks 1–2 results, including preserved historical failures and the latest L3a/R4 observations.
+- **Limitations:** L3a proves synthetic launch intent, not real-helper start admission; representative model/fixture observations are not universal conformance. The narrow temporary trust waiver remains a waiver, not a passed safeguard.
+- **Next route:** owner-authorized Change Complete in a fresh worker session, which independently qualifies archive, integration, publication and retained-workspace safeguards. Acceptance does not waive those guards or itself archive anything.
+- **Checkpoint selection:** preserve substantively reviewed delivery `cdaac8e0` and relied-upon review record `292cdd57`. Create one acceptance-record successor, retaining source Execute's message `execute: record qualified L3a and R4 reruns`, before the receiving session relies on it. Only this evidence entry changes.
+- **Writing reconciliation:** for the receiving completion worker, simplified the approval narrative to the exact owner words, accepted claim and remaining safeguards. Retained the evidence limits and distinction between acceptance and completion effects; no inferred waiver.
