@@ -334,3 +334,20 @@ all findings. Correction cycle after this batch: 1 of 2.
   results stay on record.
 - **Route:** Change Update in this session, then Plan Review; then a fresh
   Change Execute session for tasks 6.1–6.3, returning to Change Review.
+
+## Round 4 for Change Review Round 2
+
+- **Target:** Change Update commit `c79d2bca` (parent `a02f93d5`, preserved);
+  provenance automatic (Change Update return).
+- **Coverage:** `bounded` — the Remote and Models bullets and task 6.1.
+  **Rigor:** Verification. **Stage 1:** context-integrated.
+- **Checks:** planning complete; strict validation, practice archive against
+  `main` (`passed`, no paths) and `git diff --check` pass. A clone carries no
+  `install-state.json` and keeps the files that `pi-bundled-source.mjs`
+  requires to be tracked, so with a canonical fetch URL it qualifies as
+  source development. Pass conditions, retries, budget and cleanup are
+  unchanged; scratch-local `pushInsteadOf` config is deleted with the scratch.
+- **Stage 2:** no findings. **Route:** stable. Offer a fresh Change Execute
+  session for tasks 6.1–6.3, returning to Change Review.
+- **Acceptance preview:** Automated Evidence 1 and Manual Checks 1–2
+  unchanged in scope; Human Acceptance 1 follows Change Review.
