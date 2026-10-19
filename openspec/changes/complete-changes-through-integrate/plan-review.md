@@ -53,3 +53,50 @@ per-commit path union, which is needed because the command checks each
 commit.
 
 **Status:** awaiting owner confirmation of the corrections; plan not stable.
+
+**Owner decision (2026-10-19):** "Yes, and please make sure to explain what
+tests will be run, both synthetic but also live tests to prove that the
+behavioral behaviors that we want are maintained and that the new behaviors
+we want happen consistently." The four corrections were applied through
+Change Update at `17f602ae`. The Evidence and Acceptance Plan now has
+synthetic Evidence 1–4 (including a 5-run consistency loop) and Live
+Evidence 1 (disposable real-repository clone, no push) and 2 (this change's
+own completion through `./osgk integrate`).
+
+## Round 2
+
+### Preflight
+
+- **Entry:** automatic, after Change Update. Checkpoint `17f602ae`, clean.
+- **Readiness:** strict validation passes; planning complete.
+- **Archive rehearsal:** `--target-ref main`: `passed`.
+- **Coverage / rigor:** `bounded` (corrections to the round 1 findings, plus
+  the owner-requested evidence); Verification; context-integrated Stage 1.
+
+### Stage 1 (context-integrated)
+
+- Finding 1: D2 now lists exactly the paths `verifyTopicHistory` checks (the
+  net diff plus each `rev-list C ^B ^T` commit against its default-side or
+  only parent). It names the archive deletion as the reason. The ADDED
+  `default-branch-integration` requirement now describes only what the
+  command already checks; the planned fixture is archive-style and uses the
+  skill's command. Resolved.
+- Finding 2: new MODIFIED "Balanced and always policies…" states the
+  publish, read back, then clean up order. The kept scenario
+  "Accepted lineage integrates locally" is scoped to the local-only route
+  (renaming it was refused by validation, so the name is kept), and a
+  publishing-route scenario was added. Resolved.
+- Finding 3: D1, a new scenario and task 2.2 report `recoverableWorktree`
+  and require no retry until it is released. Resolved.
+- Finding 4: Automated Evidence 2 computes the paths with the skill's exact
+  command. Resolved.
+- No new defect found. Live Evidence 1 has no remote effect. Live Evidence
+  2's real publication runs only at Change Complete, under its own approval.
+
+### Stage 2
+
+All findings are resolved, and no further items need a disposition. Labels
+previewed: Automated Evidence 1–4, Live Evidence 1–2, Human Acceptance 1.
+
+**Status:** stable at `17f602ae`. Plan stability grants no execution
+authority.
