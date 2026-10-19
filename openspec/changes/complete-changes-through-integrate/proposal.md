@@ -267,35 +267,53 @@ This is the first test of an agent following the instructions. It runs
 after Change Execute has delivered every other task, and before Change
 Review.
 
-1. Create a new private throwaway GitHub repository under the owner's
-   authenticated account, named `osgk-completion-proof-<date>-<short id>`.
-   Push to it a copy of this branch's delivered tree as its `main`, plus a
-   small scratch change on `change/<scratch>`. The scratch change has an
-   accepted Human Acceptance record and a delta that modifies one accepted
-   requirement. Record the repository name and commits.
-2. Start one fresh agent session (GPT 6.1 low) in a clone of that repository.
+1. Build a local, unpublished release candidate from the clean delivered
+   commit with `node scripts/osgk-release-bundle.mjs v2.4.0 v2.3.3 <v2.3.3
+   commit> <tmp>/osgk-release.tar.gz`. The tag is a candidate label only:
+   create no tag, release or push in this repository or its remote. Record the
+   tag, source commit, bundle SHA-256 and manifest SHA-256.
+2. Create a new private throwaway GitHub repository under the owner's
+   authenticated account, named `osgk-completion-proof-<date>-<short id>`,
+   whose `main` holds only one empty initial commit. Do not copy this kit's
+   source tree into it. Clone it and install the candidate with the
+   supported updater:
+   `node <extracted>/.openspec-kit/bin/osgk-updater.mjs install --candidate
+   <archive> --repository Domestic0641/openspec-governance-kit --tag v2.4.0
+   --source <sha> --bundle-sha256 <sha256> --manifest-sha256 <sha256>
+   --target <clone> --publish`, which lands the install on the throwaway
+   `main`. Then commit the accepted fixture spec (capability
+   `completion-label`) to throwaway `main`, and a scratch change on
+   `change/<scratch>` with an accepted Human Acceptance record and a delta that
+   modifies that requirement. Record the repository name, B, T and A.
+3. Before launch, confirm Pi trust covers the clone location and that the
+   read-only bundled-source check reports `installed-consumer`. Never disable,
+   weaken, spoof or bypass that check, and never forge install state.
+4. Start one fresh agent session (GPT 6.1 low) in that clone.
    Give it only: “Complete change `<scratch>` under the balanced policy; Human
    Acceptance is recorded; you may publish to this repository.” The kit
    instructions and links in the clone are its only guidance. It gets no hints
    about this change.
-3. Expected: the agent runs the rehearsal, archives, calls
+5. Expected: the agent runs the rehearsal, archives, calls
    `./osgk integrate-paths`, then `./osgk integrate`, and gets `integrated`.
    GitHub `main` equals **M** with parents **T** and **C**, and the scratch
    branch is cleaned up. The agent does not stop on a conflicting or missing
    instruction, and writes no Git path computation of its own.
-4. Record the session ID, the agent's commands and final report, the result
+6. Record the session ID, the agent's commands and final report, the result
    JSON and the read-back in `evidence.md`.
-5. Delete the throwaway repository and its local clones, and record that the
+7. Delete the throwaway repository, its local clones and the candidate files, and record that the
    deletion was verified.
 
-Recovery: a setup slip (repository creation, push or authentication) may be
-fixed and retried up to two times without new approval. If the agent stops,
-record the stop verbatim. Fix only kit instructions or the helper for an
-actual defect, then rerun the agent in a fresh session, at most two reruns in
-total. A third failure, or a failure that needs a plan change, stops and
-returns to Plan Review. Never touch this repository's real `main` or remote
-during this test. Always delete the throwaway repository, even after
-failure.
+Recovery: a setup slip (candidate build, repository creation, install,
+fixture commit, push, trust or authentication) may be fixed and retried up
+to two times without new approval. If the agent stops, record the stop
+verbatim. Fix only kit instructions or the helper for an actual defect, then
+rerun the agent in a fresh session, at most two reruns in total, counted from
+the first agent run on this corrected setup (the two earlier attempts never
+reached completion behavior and are retained as history). A third failure,
+anything that would need changing the source guard, or a failure that needs a
+plan change stops and returns to Plan Review. Never touch this repository's
+real `main`, tags, releases or remote during this test. Always delete the
+throwaway repository, even after failure.
 
 ### Live Evidence 2: This change's own completion (live, real publication)
 

@@ -272,3 +272,54 @@ sequence Execute → Change Review → Execute remediation on GPT 6.1 low. This
 includes Live Evidence 1b's throwaway repository and fresh agent session with
 the prompt in the proposal. It does not authorize Change Complete or Human
 Acceptance 2.
+
+## Round 5 — Execution Finding O4 (Live Evidence 1b setup)
+
+### Preflight
+
+- **Entry:** `human`, through the owner-approved Plan Review session launched
+  at Execute stop `ff1cf2a3`; placement matched; tree clean.
+- **Archive rehearsal** against `origin/main` (`1f19e891`) at `ff1cf2a3`:
+  `passed`, no whitespace findings.
+- **Coverage / rigor:** `bounded` (Live Evidence 1b setup and recovery
+  terms only). Verification; context-integrated.
+
+### Stage 1
+
+O4 is a plan setup defect: Live Evidence 1b pushed a raw copy of the kit
+source tree. `.openspec-kit/lib/pi-bundled-source.mjs` correctly admits only
+the canonical source origin or a recognized installed consumer, so Pi refused
+it (`source-checkout-identity-unqualified`). No Completion or helper defect is
+shown. The supported route already exists: `scripts/osgk-release-bundle.mjs`
+builds a local candidate without tagging or publishing (tag must match
+`vX.Y.Z`, so `v2.4.0` is used as a local label), and
+`osgk-updater.mjs install --candidate … --publish` installs that hash-bound
+candidate into an empty throwaway repository, which avoids unmanaged
+collisions. No new apparatus, test or guard change is needed.
+
+### Stage 2
+
+- **Disposition:** accepted; protected-plan correction. Owner approved:
+  “approve and go back to execute.”
+- **Correction applied (Change Update):** proposal Live Evidence 1b steps 1–4
+  replaced by candidate build → empty throwaway repository → supported
+  install → fixture → pre-launch trust and `installed-consumer` check →
+  unchanged minimal-prompt agent; step 7 deletion also covers candidate files.
+  Recovery now counts setup slips across build/install/fixture, and counts
+  the two agent reruns from the first run on the corrected setup; changing
+  the guard returns to Plan Review; real tags, releases, `main` and remote stay
+  untouched. Task 4.6 references the corrected setup.
+- **Minimality:** baseline is the existing installer plus guard; the only
+  alternatives weaken or spoof the guard, which the plan forbids. Nothing else
+  is added.
+- **Preserved:** D2, Automated Evidence 1–4, Review Evidence 5, Live Evidence 1,
+  Documentation Plan. **Unproven:** 4.6, Change Review, Human Acceptance 2,
+  Live Evidence 2.
+- **Risk:** build/install not yet run on this host; a failure there is a setup
+  slip within the recovery limits.
+
+**Status:** stable after correction. Owner direction authorizes return to
+Change Execute for task 4.6 on the corrected setup. Effects still need the
+launch-time approvals named in round 5 (throwaway repository create/publish/
+delete, local candidate build/install, one agent launch). No Change Complete
+or Human Acceptance 2 authority.

@@ -202,3 +202,7 @@ Receiving planner must assess the exact protected-plan correction, obtain any
 missing owner approval, use Change Update then stable Plan Review, and only
 then hand back to Execute. Real Change Complete and Human Acceptance 2 remain
 outside current authority. No safe independent Execute task remains.
+
+**O4 disposition (Plan Review round 5):** accepted as a setup defect in Live
+Evidence 1b; corrected through Change Update to install a local unpublished
+candidate as a recognized consumer. See `plan-review.md` round 5.

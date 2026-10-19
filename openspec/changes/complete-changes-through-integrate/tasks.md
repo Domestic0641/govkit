@@ -67,8 +67,10 @@ are the source for every reopened task.
 - [x] 4.3 Rename the existing Live Evidence 1 record in `evidence.md` to say it
   ran the rehearsal script, not an agent. No rerun is needed unless the helper
   changes (it does not).
-- [ ] 4.6 Run Live Evidence 1b exactly as the proposal states, including its
-  recovery limits and throwaway-repository deletion. Record the session,
+- [ ] 4.6 Run Live Evidence 1b exactly as the proposal states (corrected after
+  Execution Finding O4: local unpublished candidate installed into an empty
+  throwaway repository, `installed-consumer` check before launch), including
+  its recovery limits and throwaway-repository deletion. Record the session,
   commands, result and deletion in `evidence.md`.
 - [x] 4.4 Update the Live Evidence 2 record in `evidence.md` with the corrected
   commands (`./osgk integrate-paths`, then `./osgk integrate`). It stays
