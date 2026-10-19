@@ -112,3 +112,54 @@ Acceptance record checkpoint: terminal record-only successor to 3d4f8b85,
 preserving reviewed substantive delivery 40b4a410 and existing Execute prefix.
 No implementation or proof assumptions change. Completion receives this exact
 accepted state and must run its own Governance, placement and admission checks.
+
+## Owner feedback after failed completion — return to Plan Review Stage 2
+
+Owner direction, verbatim:
+
+> The completion session also failed. So tell me exactly what changes you made to the kit instructions because I'm shocked you would put a huge amount of code into a written instruction. That should be a Helper function or something terrible. And then the completion failed as well. So this is not a success. Go back to plan review with this feedback. Change your view with this feedback. Thank you.
+
+Observed completion session `828d25b7-234d-409d-a2a2-dcc2c847f72b` is idle.
+Its final report stops before any archive, commit or publication because
+Operations' “Integrate accepted change checkpoints” still says “do not move it
+to the generic integrate command,” contradicting the revised skill and Operations
+introduction. Current HEAD remains 9eb38e39 with active change and clean tree.
+Source inspection confirms the contradictory rule. No completed outcome or
+successful live publication is claimed.
+
+Exact instruction changes delivered: Completion skill step 5 spec-combination
+result/stop; step 11 post-archive touched-spec movement stop; step 12 route split,
+embedded Git path-union algorithm, integrate invocation and result handling;
+step 13 embedded-versus-local cleanup and result reporting; judged-stop fixed
+choices; Operations “Integrate approved work directly” introduction. The later
+Operations completion-integration owner was missed. Helper help text additionally
+describes the independent comparison and diagnostic phase. No generated skill
+was edited.
+
+Presiding assessment of the feedback: prior acceptance and stable review are
+historical, not authority to disregard this new objection or resume completion.
+The outcome is unfinished. Plan D2 explicitly chose an exact shell algorithm in
+the skill; moving it to an executable owner changes that settled realization
+and must be assessed in Plan Review Stage 2, not patched as prose-only cleanup.
+The full suite and synthetic lineages did not establish executable workflow
+consistency. Earlier mechanical test results remain bounded historical evidence;
+the completion-usability claim is contradicted by the actual stop.
+
+Plan Review input, not a preapproved correction: replace embedded Git-processing
+code with the smallest executable helper/shared boundary and a short skill
+invocation; preserve explicit approval scope and fail-closed checks. Reconcile
+all canonical completion/integration instruction owners, including the missed
+Operations subsection and related accepted requirements. Assess proof that can
+expose this actual workflow failure before acceptance, and retain completion-time
+real publication evidence as pending. Do not add a framework, weaken safeguards,
+claim success from tests alone, or reuse earlier acceptance for corrected work.
+Planner owns assessment, proposed exact protected-meaning changes, owner
+confirmation, Change Update and Plan Review. No implementation or completion
+restart is authorized by this handoff.
+
+Checkpoint: terminal feedback-record successor preserving reviewed delivery and
+acceptance history, existing Execute prefix/message retained. Fresh planner
+receives exact owner words and completion report provenance. Same-context rewrite
+covered the owner explanation and this handoff: simplified the instruction
+inventory and separated observed blocker, revised assessment and proposed review
+scope; preserved quoted feedback, limits, authority and unresolved decisions.
