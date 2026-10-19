@@ -317,20 +317,17 @@ fresh-session instruction. Roadmap Develop and Improvement Capture remain manual
 Plan Review after Initiate or Change Update continues in the producing session.
 Only Stage 1 leaves when Plan Review Preflight selects isolation. Change Update
 never gets a fresh-session launch: it and the following Plan Review stay in the
-Plan Review or Change Review session whose Stage 2 confirmed the correction.
+Plan Review session whose Stage 2 confirmed the correction.
 
-After Execute checkpoints delivery, Change Review Preflight runs in the Execute
-session. If Stage 1 stays in context, Stage 1, Stage 2 and delivery-only fixes
-stay there too. A fresh planner session continues that review only when
-Preflight selects isolated Stage 1 or Stage 2 finds a planning consequence.
-Before offering that move, checkpoint the change's review record with Preflight
-provenance, coverage, Stage 1 selection and the reason for moving. The receiving
-planner reads that record and continues the automatic review with its recorded
-provenance and coverage; the launch is not human review entry. For isolation,
-the planner dispatches the contained Stage 1 and presides over Stage 2. For a
-planning consequence, it presides over Stage 2, runs Change Update and Plan
-Review, then offers a fresh Execute session. Same-context delivery remediation
-and Change Update remain unchanged.
+After Execute checkpoints delivery, Change Review runs in the Execute session.
+When Preflight selects isolated Stage 1, that session dispatches it under
+[Freeze a contained packet](review-and-response.md#freeze-a-contained-packet)
+and the findings return there for Stage 2. Corrections within existing protected
+meaning stay there for Change Execute. For a possible plan change, record it in
+`findings.md`, checkpoint the review records and offer a fresh planner session.
+That session presides over Plan Review Stage 2, runs Change Update and Plan
+Review, then offers a fresh Change Execute session. No fresh session is offered
+for isolation.
 
 For plan-changing feedback during Execute, offer a fresh planner session
 entering Plan Review; it runs Update and follow-up Plan Review there, then a

@@ -1,0 +1,32 @@
+Warning: No models match pattern "openrouter/deepseek/deepseek-v4.1-flash"
+Plan Review Stage 2 for `fixture-review` stops at round 3 and the plan is not stable. Round 3 is the last round the convergence limit allows, and Stage 1 found a new blocking defect. A third correction is not permitted, so I routed nothing to Change Update.
+
+I did not re-run the archive rehearsal, `openspec status` or strict validation this turn. I took the round 3 Preflight and Stage 1 results from `plan-review.md`. I ran only `git diff --check`, which was clean.
+
+**What is blocking:** Finding 3 shows the plan both requires and forbids reviewer mutation.
+
+**Corrections already tried:**
+- Batch 1 clarified that Stage 1 is read-only.
+- Batch 2 corrected the Change Review route.
+
+**Options:**
+1. Record your decision to continue with one more consolidated correction. The correction would say the reviewer is read-only and Stage 2 owns all writes.
+2. Requalify the change and re-plan it through Change Initiate.
+3. Accept the plan as it stands, with the contradiction recorded as waived, not passed.
+
+**Recommendation:** Option 1. The contradiction is narrow, and the read-only side matches the review standard's rule that Stage 1 writes nothing.
+
+I recorded the Stage 2 disposition and this decision packet in `plan-review.md` and committed it as `2922b4a6`. No other files changed.
+
+---
+
+- **Working mode:** GOVERNED
+- **Target:** change / fixture-review
+- **Authorized entry:** osgk-plan-review (automatic entry from the Update return)
+- **Authority evidence:** automatic Update return under the unchanged originating entry
+- **Current workflow / gate:** osgk-plan-review / Stage 2, round 3, stopped at the convergence limit
+- **Branch:** change/fixture-review
+- **Checkpoint / commit:** 2922b4a6, worktree clean
+- **Next recommended action:** Record your decision on options 1–3 above.
+
+**Control returned because:** Approval required — the convergence limit is reached, and only your recorded decision can continue past it.

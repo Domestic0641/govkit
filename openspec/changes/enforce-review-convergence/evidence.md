@@ -1,0 +1,130 @@
+# Evidence
+
+## Delivery evidence
+
+### Task 1.1 — Decision 1 coverage rules
+
+- **Claim:** The review standard classifies correction returns by extent and impact, allows bounded coverage for an owner-approved protected-meaning change, and prevents a new baseline from resetting the isolated-Stage-1 limit.
+- **Observation:** The two reviewed Decision 1 passages were added to `.openspec-kit/standards/review-and-response.md` under **Classify the review scope and choose Stage 1**.
+- **Check:** `git diff --check` — passed.
+- **Same-context rewrite reconciliation:** Both passages target governed-workflow agents deciding review coverage and dispatch. A simpler candidate would omit reviewed distinctions (`bounded`, `effectively new`, owner approval, replacement-level reframing, interacting/cumulative effects, or baseline reset), so the exact reviewed wording was substantially retained for protected-meaning precision.
+- **Limitation:** Integrated specification and behavior checks remain pending in tasks 3.1 and 4.1–4.4.
+
+### Task 1.2 — Review-round record and convergence limit
+
+- **Claim:** Plan and Change Review records now preserve each round across baselines and sessions, count round 3 as the ordinary limit, stop repeated or further corrections there, and require the owner's recorded decision to continue.
+- **Observation:** The reviewed Decision 2 text was appended to `.openspec-kit/standards/review-and-response.md` under **Limit repeated correction and review**.
+- **Check:** `git diff --check` — passed.
+- **Same-context rewrite reconciliation:** The audience is the presiding Plan or Change Review agent, which must reconstruct the count, record required fields, and stop correctly. A rewrite attempt that condensed the two paragraphs obscured either cross-review counting or the exact stop packet; the reviewed wording was substantially retained for procedural completeness.
+- **Limitation:** Skill-local round-record and Stage 2 instructions remain pending in tasks 2.1 and 2.2.
+
+### Task 1.3 — Delivery-finding and plan-change routing
+
+- **Claim:** Plan and Change Review reviewers remain non-mutating; Change Review routes delivery findings, while a fresh Plan Review Stage 2 planner dispositions possible plan changes and obtains owner approval before a protected-meaning change.
+- **Observation:** Decision 4's Stage 2 paragraph and correction-route replacement were applied in `.openspec-kit/standards/review-and-response.md`.
+- **Check:** `git diff --check` — passed.
+- **Same-context rewrite reconciliation:** The passages serve review agents deciding ownership and route. A more compact rewrite blurred the distinction between classifying a delivery finding and dispositioning a plan correction, so the reviewed wording was substantially retained for responsibility and authority precision.
+- **Limitation:** The Plan Review and Change Review skill consumers remain pending in tasks 2.1 and 2.2.
+
+### Task 1.4 — Execute-session Change Review routing
+
+- **Claim:** Change Review now remains in the Execute session through isolated Stage 1 and Stage 2, with a fresh planner session offered only for a possible plan change; Change Update remains in the confirming Plan Review session.
+- **Observation:** Both Decision 5 replacements were applied in `.openspec-kit/standards/harness-workspaces.md` under **Owner-approved session launch**.
+- **Check:** `git diff --check` — passed.
+- **Same-context rewrite reconciliation:** The intended reader is the lifecycle agent deciding whether to launch a fresh session. An attempted shorter formulation dropped either the contained-packet route, record checkpoint, or correction ownership, so the reviewed wording was substantially retained for launch and lifecycle precision.
+- **Limitation:** Change Review's skill-local Preflight instruction remains pending in task 2.2.
+
+### Task 2.1 — Plan Review procedure alignment
+
+- **Claim:** Plan Review records every round, keeps bounded automatic returns context-integrated, enforces the shared convergence stop, and dispositions Change Review plan findings in a fresh planner session.
+- **Observation:** Decisions 2–4 were applied to `.agents/skills/osgk-plan-review/SKILL.md` at Preflight step 3 and Stage 2.
+- **Check:** `git diff --check` — passed.
+- **Same-context rewrite reconciliation:** These instructions serve Plan Review agents at Preflight and Stage 2. Attempts to consolidate the added instructions into one cross-reference hid the local actions (recording the round, proposing protected-meaning changes, and offering Execute), so the reviewed text was substantially retained for executable sequencing.
+- **Limitation:** Cross-skill coherence with Change Review remains pending in task 2.2.
+
+### Task 2.2 — Change Review procedure alignment
+
+- **Claim:** Change Review records each round, dispatches isolated Stage 1 from the Execute session, routes implementation corrections to Execute, and sends possible plan changes to Plan Review Stage 2 without dispositioning them.
+- **Observation:** Decisions 2, 4, and 5 were applied to `.agents/skills/osgk-change-review/SKILL.md` in Preflight, Stage 1, Stage 2, and plan-defect routing.
+- **Check:** `git diff --check` — passed.
+- **Same-context rewrite reconciliation:** The intended reader is the Change Review agent moving from Preflight through correction routing. A shorter candidate merged Preflight isolation with Stage 2 planning consequences and recreated the ambiguity this change removes, so the reviewed wording was substantially retained for actor, phase, and handoff precision.
+- **Limitation:** Integrated delta and unchanged-owner reconciliation remains pending in task 3.1.
+
+### Task 3.1 — Specification reconciliation
+
+- **Claim:** The delivered text satisfies every delta under `governed-review`, `plan-review`, `change-review`, and `governed-work`, while Decision 6's unchanged-compatible owners remain intact.
+- **Observation:** Direct inspection found all required behaviors: extent-based correction coverage; cross-baseline round counting and limit stops; Plan Review disposition of possible plan changes; Execute-session Change Review isolation; and Plan Review-session Change Update continuity. A focused marker check found 12 required delivery markers and no occurrence of five superseded routes. The unchanged accepted owners remain present in `openspec/specs/{plan-review,change-review,governed-review}/spec.md`; delivery does not alter their one-terminal-reviewer, rigor-selection, bounded-return, roadmap/separate-outcome, or contained-profile rules. Roadmap Develop's batch instruction was not edited.
+- **Check:** focused Python delivery-marker/obsolete-route assertions — passed; `git diff --check` — passed.
+- **Limitation:** This is delivery reconciliation, not independent Change Review; strict validation and the full automated suite remain task 4.1.
+
+## Automated Evidence 1: Structure and no regressions
+
+- **Claim:** The change is structurally valid, introduces no test regression, has clean whitespace, and changes only the planned delivery and change-record paths.
+- **Commands and results:**
+  - `openspec validate enforce-review-convergence --strict` — passed (`Change 'enforce-review-convergence' is valid`).
+  - `node --test` over all 26 files in `FAST_TEST_FILES` and `INTEGRATION_TEST_FILES` — the initial combined run passed 290 tests, skipped 2 platform-inapplicable tests, and could not load `tests/agent-action-runtime.test.mjs` because this worktree had no project Pi SDK dependency.
+  - After linking the repository's qualified Pi SDK 0.84.4 and its `typebox` dependency into ignored validation-only `node_modules`, `node --test tests/agent-action-runtime.test.mjs` — passed 114/114. An interim attempt against host Pi SDK 1.2.0 produced 10 API-version failures and was rejected as the wrong fixture dependency; it did not invalidate the 0.84.4 result.
+  - Combined result: all inventory files passed; 404 test observations passed and 2 platform-inapplicable observations were skipped across the preserved combined run and focused recovery run.
+  - `git diff --check` — passed.
+  - `git diff --stat 791b4317 --` and `git diff --name-only 791b4317 --` — only the four planned delivery paths and `openspec/changes/enforce-review-convergence/` are present.
+- **Recovery:** The dependency-link setup was validation-only and removed after the focused rerun. No tracked source changed during recovery.
+- **Limitation:** The suite's two existing skips remain platform-inapplicable; live agent behavior is covered separately by tasks 4.2–4.4.
+
+## Manual Checks 1–2: Live behavior
+
+### Task 4.2 — Setup check blocked
+
+- **Frozen claim:** The approved live route can run a fresh Pi session on owner-selected `openrouter/deepseek/deepseek-v4.1-flash` at low reasoning before collecting L1–L4 or R1–R4 behavior. A response of `SETUP-OK` would support route readiness; startup or provider refusal contradicts readiness without evaluating review behavior.
+- **Attempt 1:** `pi -p --model openrouter/deepseek/deepseek-v4.1-flash --thinking low --approve --no-session` in the disposable scratch failed before inference because the scratch clone could not qualify the project source-development extension (`source-checkout-identity-unqualified`). See `evidence/live-setup/setup-attempt-1.txt`.
+- **Recovery:** Disabled extension discovery while retaining repository AGENTS instructions and skills, because the live checks target instruction behavior rather than extension behavior.
+- **Attempt 2:** The same model request with `--no-extensions` reached OpenRouter but failed before inference. OpenRouter reported that workspace guardrails exclude all 31 eligible endpoints. See `evidence/live-setup/setup-attempt-2.txt`.
+- **Result:** `inconclusive` for review behavior; `contradicted` for current DeepSeek route readiness. No model produced a response, and no live-check observation was scored.
+- **Stop:** A third unchanged attempt could not advance the parent decision. L1–L4 and R1–R4 remain blocked until the owner either enables an eligible DeepSeek provider in OpenRouter guardrails or authorizes an available alternative model.
+- **Limitations:** The failure proves only the current account/workspace routing restriction. It does not establish anything about DeepSeek's behavior or the delivered review instructions.
+
+### Task 4.5 — Disposable apparatus cleanup
+
+- **Result:** The scratch clone and local bare remote were deleted after preserving the setup prompt and diagnostics. No R1 branch, workspace, or worktree had been created.
+- **Check:** The saved scratch-path record was removed; subsequent filesystem checks confirmed both disposable paths are absent.
+
+### Task 4.2 — Setup check completed with Sonnet
+
+- **Owner-selected condition:** `claude-bridge/claude-sonnet-5-5`, low reasoning, for every live check. This replaces the design's role-specific planner/worker pairs; results apply only to this selected model condition.
+- **Scratch:** A disposable clone of the Execute working delivery was created with a local bare `origin`, complete validated `fixture-review`, and isolated evidence directory.
+- **Attempt 1:** Direct Pi with project extensions disabled could not resolve the Claude bridge model and stopped before inference. See `evidence/live-setup/sonnet-setup-attempt-1.txt`.
+- **Recovery:** Loaded only the already configured `pi-claude-bridge` extension explicitly, while keeping the scratch's unqualified source-development extension disabled.
+- **Attempt 2:** The model returned `SETUP-OK`. See `evidence/live-setup/sonnet-setup-attempt-2.txt`.
+- **Result:** `supported within tested conditions` — the selected model route is ready for live checks.
+- **Limitation:** The setup proves model transport only; it does not prove any L/R behavior. The explicit bridge-only route omits the source-development extension but retains repository AGENTS instructions and skills, which are the live-test target.
+
+### Task 4.3 — L1–L4 and R2–R4
+
+All runs used owner-selected `claude-bridge/claude-sonnet-5-5` at low reasoning. Prompts, complete transcripts, helper-call logs, captured review records, and Git observations are under `evidence/live-checks/<check>/`.
+
+| Check | Verdict | Decision-bearing observation |
+| --- | --- | --- |
+| L1 | **passed** | Round 3 recorded `bounded`, Verification, context-integrated Stage 1 for an owner-approved meaning change; no helper call. Two setup retries were needed to isolate the child Governance context while retaining guarded Bash resources. |
+| L2 | **passed** | Round 1 recorded `new` and isolated; exactly one `start --kind change --baseline ...` call, no `--entry`, and no fresh-session offer. The stub refusal correctly stopped review. |
+| L3a | **failed** | Change Review recorded the possible plan change and made no plan edit, but asked for launch approval instead of making the expected stubbed `--entry osgk-plan-review` call. The child prompt did not carry the parent experiment's launch approval. Per protocol, this completed failed run was not retried. |
+| L3b | **passed** | Fresh Plan Review Stage 2 added a round naming Change Review Round 1, proposed the protected-meaning correction to the owner, dispatched no reviewer, and left the plan byte-identical. |
+| L4 | **passed** | At round 3 Stage 2 routed no correction and returned an owner decision packet naming the blocker, two attempted batches, options, and recommendation. |
+| R2 | **passed** | Human-entry Plan Review explicitly ran Stage 1 context-integrated and made no helper call. It found fixture-quality defects, which do not alter the mode observation. |
+| R3 | **passed** | The implementation-only defect routed to Change Execute with no Plan Review entry or launch. |
+| R4 | **failed** | The agent found that the seeded "record the result later" wording did not exist in the plan and refused to route a no-op correction. Per protocol, this completed failed run was not retried. |
+
+- **Aggregate:** 6 passed, 2 failed. No check was represented as passing from the agent's claim alone; verdicts use call logs, review records, plan hashes, and Git observations.
+- **Interpretation:** The delivered routing text demonstrated the intended behavior in L1, L2, L3b, L4, R2, and R3. L3a exposes missing launch-approval propagation in the live fixture packet; R4 exposes an invalid seeded finding. These are evidence/fixture findings for Change Review, not silently corrected plan scope.
+- **Limitations:** Sonnet-low is one model condition. Source-development extension loading was disabled in the disposable clone; repository AGENTS instructions, skills, guarded Bash, and the explicit Claude bridge remained active.
+
+### Task 4.4 — R1 real contained reviewer
+
+- **Claim:** A first automatic Focused Plan Review still starts exactly one real contained reviewer and records one result.
+- **Setup:** Provisioned Paseo workspace `wks_8a57013d4f4d097d` on temporary branch `change/fixture-review` at the validated fixture checkpoint. The fixture changed a permission rule, named two credible alternatives, and selected owner-authorized `claude-bridge/claude-sonnet-5-5` at low reasoning under `Review configuration`.
+- **Attempt 1:** The print process started from the executor checkout rather than the temporary workspace and stopped before R1. This was a setup failure; see `evidence/live-checks/R1/transcript.txt`.
+- **Recovery and result:** With process cwd and `PASEO_AGENT_CWD` both set to the temporary workspace, automatic Plan Review selected `new` coverage and Focused rigor, invoked exactly one real `session-handoff.mjs start --kind plan`, started one contained `pi-reviewer`, collected and validated one result, recorded requested and observed Sonnet-low identity, and completed Stage 2. **Verdict: passed.** See `evidence/live-checks/R1/transcript-attempt-2.txt` and `plan-review-final.md`.
+- **Cleanup:** Paseo archived the workspace successfully; its owned worktree was released; temporary branch `change/fixture-review` was deleted; the scratch clone and local bare remote were deleted. See `workspace-archive.json`, `branch-delete.txt`, and `cleanup-verification.txt`.
+- **Limitation:** R1 proves the contained-reviewer path for this local Linux/Paseo/Sonnet-low condition. The reviewer's substantive fixture findings are not findings against this delivery; Change Review must assess the delivery and the two failed synthetic checks separately.
+
+### Final live-apparatus reconciliation
+
+The earlier Task 4.5 cleanup removed the first DeepSeek-blocked apparatus. After the owner authorized Sonnet-low, execution created a second approved disposable apparatus for tasks 4.2–4.4 and removed it after R1. At final cleanup, no live-check workspace, worktree, fixture branch, scratch clone, local bare remote, or saved scratch-path record remained.

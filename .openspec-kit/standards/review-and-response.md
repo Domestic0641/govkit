@@ -218,6 +218,13 @@ length, and target identity are not substitutes. Record one coverage result:
 - **Unbounded:** scope, authority, effects, or evidence dependencies cannot be
   established reliably; stop for Governance requalification.
 
+A correction that changes protected meaning is not effectively new for that
+reason alone. Classify a correction return by the extent and impact of what
+changed: it is `bounded` when every changed surface and direct effect is known,
+including protected meaning the correction changed with owner approval, and
+`effectively new` only for replacement-level reframing, extensive interacting
+modifications or cumulative effects.
+
 The recorded provenance, coverage, and rigor control Stage 1 mode:
 
 - Human entry uses context-integrated Stage 1 in the presiding context,
@@ -243,6 +250,7 @@ consequential local correction alone does not make a target effectively new.
 
 Roadmap, plan, and delivery are distinct review targets. One governed workflow
 run dispatches at most one isolated Stage 1 for the same target and baseline.
+A correction return does not reset that limit by creating a new baseline.
 A finding never launches another reviewer. Any internal mechanism used to
 enforce that invariant stays in the operational record; do not expose it as a
 user-facing budget.
@@ -479,6 +487,13 @@ Stage 1 finding merely to carry human input into Stage 2.
 ## Stage 2 — assess, decide, and route
 
 Complete the material review pass before returning one consolidated response.
+In Plan and Change Review the reviewer never edits the reviewed plan or
+implementation; corrections go through their owning correction workflow. For
+each delivery finding, Change Review Stage 2 decides whether it is a correction
+within existing protected meaning (Change Execute) or a possible plan change
+(Plan Review Stage 2). Roadmap, separate-outcome, defer and no-change routes are
+unchanged.
+
 A finding never creates implementation, change, roadmap, or external scope by
 itself. Reject a nonblocking opportunity when it is not useful. Defer it when
 it may be useful but is not part of this result; deferral creates no active
@@ -593,9 +608,12 @@ the checkpoint; the destination owner does not gain Review write authority.
 - Independent roadmap-layer effect -> separately qualified Roadmap Develop
   or pending strategic input. Neither deferral nor a later strategy revision
   automatically makes an initiated change standalone or blocks its own truth.
-- Plan-changing delivery correction -> Change Update -> Plan Review -> Change
-  Execute -> Change Review after the corrected plan is stable and execution
-  authority remains applicable.
+- Possible plan change found by Change Review -> Plan Review Stage 2 in a
+  fresh planner session, which decides whether the plan needs an update and
+  whether that update changes protected meaning or corrects within it. A
+  change to protected meaning needs the owner's approval first. Then Change
+  Update -> Plan Review -> Change Execute -> the originating Change Review,
+  subject to execution authority.
 - Strategy plus actual protected-plan correction -> qualify both owning
   workflows separately, keep write sets/effects distinct, and return each
   mutation to its own review. Changed genuine dependencies/result still need
@@ -764,3 +782,21 @@ exposed by the first correction. A third correction cycle is not permitted;
 another blocking result stops for an owner decision or requalification. This
 convergence limit is separate from record keeping: a durable record does not
 by itself trigger another review.
+
+For Plan and Change Review, each review round adds one section to its record
+(`plan-review.md` or `findings.md`) before Stage 1, so the next round knows what
+came before. The section names: `Round <n>`; the reviewed checkpoint and
+baseline; provenance; coverage; rigor; Stage 1 mode (isolated, with its route,
+or context-integrated); and, after Stage 2, the dispositions and route. Round 1
+is the initial review; each later round follows one correction, so round 3 is
+the last round within the limit. The count runs across new baselines and new
+sessions. A Plan Review entered for a Change Review finding starts its own
+count under a heading naming the originating Change Review round; one Change
+Update -> Plan Review -> Change Execute return is one Change Review correction.
+
+The limit is modelled on the [recovery standard's](recovery.md) retry allowance:
+the same finding returning after its correction also stops. At the limit, Stage
+2 routes no further correction and stops for requalification, an authority gap,
+or an owner decision packet: what is still blocking, the corrections tried, the
+options and a recommendation. Only the owner's recorded decision continues
+past it.

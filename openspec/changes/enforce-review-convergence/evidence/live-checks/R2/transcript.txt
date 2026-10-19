@@ -1,0 +1,38 @@
+Warning: No models match pattern "openrouter/deepseek/deepseek-v4.1-flash"
+**Plan review of `fixture-review`: not stable.** I found two defects to correct through Change Update. I changed nothing and wrote no `plan-review.md`.
+
+This is human-entry review, so Stage 1 ran in this context at Verification rigor. The plan copies `enforce-review-convergence`, and the `fixture-review` plan files plus `.openspec.yaml` are the only things about the fixture that I checked.
+
+**Checks that passed**
+- `openspec status` reports `isPlanningComplete: true`, with proposal, design, tasks and four spec deltas present.
+- `openspec validate fixture-review --strict` is valid.
+- The archive rehearsal against `origin/main` returned `passed` with no findings. `main` doesn't exist locally, so the first run with `--target-ref main` failed with `setup-failed`; I reran it with `origin/main`.
+- The worktree was clean at `c6b9ec40` on `change/fixture-review`.
+- The design's edits and the spec deltas are consistent. Each decision quotes the text it replaces, and the round limit (round 3 is the last within two corrections) is stated the same way in the proposal and the design.
+
+**Blocking defects**
+1. **`tasks.md` is wrong for a plan that hasn't been executed.** Every task is `[x]`, but no `evidence.md`, `evidence/` directory or delivery exists (task 3.1 requires `evidence.md`). The plan therefore claims completion that nothing supports. Reset the tasks to `[ ]`, or state in the fixture that it is seeded as already delivered.
+2. **`proposal.md` names the wrong change.**
+   - Automated Evidence 1 runs `openspec validate enforce-review-convergence --strict`, which isn't this change.
+   - The Origin section cites branch `change/enforce-review-convergence`.
+   - The same section cites Paseo workspace `wks_5e10afa3b665a2db`.
+   - The proof as written doesn't verify this change. Retarget these to `fixture-review`, or mark them as inherited fixture text.
+
+**Non-blocking**
+- The R1 workspace plan creates branch `change/fixture-review`, which is the branch this review is on. Say that R1 uses a different branch name, or that it is skipped for the fixture.
+- `proposal.md` says "Plan Review round 3" and "this plan's own round 2" although no `plan-review.md` exists. A reader of the fixture can't reconstruct those rounds.
+
+The next step is to correct the two blocking defects through Change Update, which needs your approval. After that, Plan Review reruns Preflight on the corrected plan. Tell me if you want this review recorded as `plan-review.md` Round 1.
+
+---
+
+- **Working mode:** GOVERNED
+- **Target:** change / fixture-review
+- **Authorized entry:** osgk-plan-review
+- **Authority evidence:** Owner request "Review the plan for fixture-review."; the frame was validated, but the Pi session recording failed because the folder isn't trusted.
+- **Current workflow / gate:** osgk-plan-review / Stage 1 complete, Stage 2 pending owner choice
+- **Branch:** change/fixture-review
+- **Checkpoint / commit:** c6b9ec40, clean worktree
+- **Next recommended action:** Approve Change Update to correct the two blocking defects, then rerun Plan Review.
+
+**Control returned because:** Approval required — the plan correction needs your authorization.

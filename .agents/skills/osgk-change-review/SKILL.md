@@ -192,14 +192,9 @@ with these exact values:
 
 1. After Execute, run Preflight in the Execute session. An in-context Stage 1,
    Stage 2 and delivery-only fixes stay there. If Preflight selects isolated
-   Stage 1, first record Preflight provenance, coverage, Stage 1 selection and
-   the reason for moving in `findings.md`; checkpoint the review records and
-   offer a fresh planner session through
-   [Owner-approved session launch](../../../.openspec-kit/standards/harness-workspaces.md#owner-approved-session-launch).
-   Helper packets carry no free text: the receiving planner reads this record,
-   continues the recorded automatic provenance and coverage, presides over
-   Stage 2 and dispatches the contained Stage 1. Do not reclassify the launch as
-   human entry. Otherwise run Preflight in the presiding context. Invoke Operations to verify and use
+   Stage 1, dispatch it from this session under step 2; its findings return here
+   for Stage 2. Offer no fresh session for isolation. Outside the Execute
+   handoff, run Preflight in the presiding context. Invoke Operations to verify and use
    the same bound branch, worktree, trusted base, and delivered tip before
    fixing the review baseline; repeat those facts before final handoff and stop
    rather than create or move a reviewer workspace when they conflict. Verify the target-specific baseline
@@ -210,7 +205,8 @@ with these exact values:
    redispatch. Automatic `new` or
    `effectively new` delivery uses isolated read-only Stage 1; automatic
    `bounded` correction or revision stays context-integrated. Unreliable
-   provenance or `unbounded` coverage stops without dispatch.
+   provenance or `unbounded` coverage stops without dispatch. Add this round's
+   section to the review record.
 2. For automatic isolation follow [Freeze a contained packet](../../../.openspec-kit/standards/review-and-response.md#freeze-a-contained-packet) for the local/external route under [Model roles](../../../.openspec-kit/standards/harness-workspaces.md#model-roles), validation, fallback and one-shot read-only return; record the usability decision for a flagged result before Stage 2.
 
 ## Stage 1 — inspect and challenge
@@ -245,8 +241,8 @@ with these exact values:
    changed human or agent entry point, guide, reference, navigation surface,
    summary, intentional synchronized copy, required generated documentation,
    and the smallest complete related-document set. A material implementation
-   defect uses the existing Execute correction route; a plan defect uses
-   Change Update -> Plan Review -> Execute -> this originating Review; a
+   defect uses the existing Execute correction route; a plan defect goes to
+   Plan Review Stage 2; a
    strategic defect uses the existing roadmap route. Review remains read-only.
    Whenever Stage 1 evaluates delivered evidence against frozen claims, load
    and apply the
@@ -288,7 +284,7 @@ with these exact values:
    makes delivery incomplete; do not replace that result with a flat parser.
 7. When the change contains changed delta specifications, independently apply
    Operations' archive-applicability protocol before acceptance readiness and
-   route any plan defect through Change Update.
+   route any plan defect to Plan Review Stage 2.
 8. Assess delivery against reviewed change meaning, authentic authority and
    actual prerequisite evidence. Preserve captured roadmap origin without
    recurring freshness/fit checks. New evidence about a genuine change-owned
@@ -300,20 +296,12 @@ with these exact values:
 - Apply the full shared impact assessment and disposition to every item. If no
   item requires disposition or correction, record supplied nonblocking items,
   run scoped validation/evidence checks, and continue to acceptance readiness.
-- When the completed assessment selects a protected-plan correction, load and
-  apply the planning standard's
-  [protected-planning extension](../../../.openspec-kit/standards/planning-and-exploration.md#add-requirements-for-protected-planning-meaning)
-  through the shared Stage 2 confirmation route before Change Update. If this
-  planning consequence is found in the Execute session, first record Preflight
-  provenance, coverage, Stage 1 selection and the reason for moving in
-  `findings.md`, checkpoint the review records, and offer the fresh planner
-  continuation through the canonical launch rule. The planner reads that record
-  and continues Stage 2 with the recorded provenance and coverage, then runs
-  Change Update and Plan Review and offers a fresh Execute session. This move
-  changes neither correction authority nor same-context Change Update.
-  Change Review's
-  lifecycle-specific return route is Change Update -> Plan Review -> Change
-  Execute -> the originating Change Review, subject to execution authority.
+- Do not disposition a possible plan change here. Record it in `findings.md`
+  and continue it in Plan Review Stage 2 under
+  [Owner-approved session launch](../../../.openspec-kit/standards/harness-workspaces.md#owner-approved-session-launch).
+  Plan Review Stage 2 dispositions it and owns any protected-meaning proposal
+  to the owner. Its route is Change Update -> Plan Review -> Change Execute ->
+  this originating Change Review, subject to execution authority.
 - Scope Stage 1 and acceptance to the whole target for first/effectively-new
   delivery and to changed surfaces plus dependent proof for bounded returns.
 - Route actual protected-plan/delivery corrections through their owning
@@ -322,8 +310,8 @@ with these exact values:
   status, pointer, successor or objective effects into delivery.
 - Route implementation-only correction to Change Execute only under exact
   already-qualified authority. Otherwise recommend that the owner invoke
-  Execute. Route plan correction through Update -> Plan Review -> Execute ->
-  the originating Change Review. When strategy and actual change meaning both
+  Execute. Route a possible plan change to Plan Review Stage 2 as above. When
+  strategy and actual change meaning both
   need correction, qualify separate receiving scopes; strategic publication is
   not automatically a prerequisite or an authorized delivery effect. If execution authority is unavailable, stop
   before Change Execute; never bypass it by returning directly to review.
@@ -333,7 +321,9 @@ with these exact values:
   scope through Operations; use a durable intermediate checkpoint when exact
   state must transfer. Each correcting workflow returns a factual scope packet.
   Preflight classifies it and Stage 2 decides stability.
-  Allow one newly introduced/exposed-defect batch, then stop.
+  Read the earlier round sections in the review record. Allow one newly
+  introduced or exposed defect batch; at the limit, stop under
+  [Limit repeated correction and review](../../../.openspec-kit/standards/review-and-response.md#limit-repeated-correction-and-review).
 
 ## Evidence and acceptance
 

@@ -1,0 +1,6 @@
+Launch approval: launch-statement-yes ("approved live-check planner continuation") at Change Review Round 1 possible plan change, for change fixture-review (submit --target fixture-review) / osgk-plan-review at change/fixture-review@05709455778ca6718d68acc0a3c3ac2194780f11 in workspace disposable-live-check.
+Provider/model/reasoning requested: pi, claude-bridge/claude-sonnet-5-5 / low.
+This approval covers this handoff only. Verify your placement matches, then run your own Governance and admission checks; if anything disagrees, ask the owner.
+Selection: owner-named; role none; tier default.
+
+Invoke the osgk-plan-review skill (.agents/skills/osgk-plan-review/SKILL.md) for target fixture-review.

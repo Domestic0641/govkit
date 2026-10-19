@@ -247,8 +247,9 @@ with these exact values:
    always stays context-integrated; direct a user seeking fresh context to open
    a fresh session and invoke Plan Review there without redispatch. Automatic Verification stays
    context-integrated; automatic `new`/`effectively new` Focused, Deep, or
-   Adversarial review uses isolated read-only Stage 1. For Deep and Adversarial
-   review, load and follow the
+   Adversarial review uses isolated read-only Stage 1. An automatic `bounded`
+   correction or revision stays context-integrated. Add this round's section to
+   the review record. For Deep and Adversarial review, load and follow the
    [installed `openspec-explore` skill](../openspec-explore/SKILL.md) through the
    planning standard's
    [read-only Explore composition](../../../.openspec-kit/standards/planning-and-exploration.md#compose-read-only-explore-for-deep-and-adversarial-review).
@@ -344,6 +345,13 @@ with these exact values:
   over its material explanation. Preserve findings, dispositions, evidence,
   authority, uncertainty, and stops; rewrite completion is not Stage 1, Stage
   2, proof, or plan stability.
+- A finding passed from Change Review enters here in the fresh planner
+  session. Read `findings.md` and the plan records, add a round section to
+  `plan-review.md` naming the originating Change Review round, and disposition
+  the finding like any Plan Review item. A correction within protected meaning
+  routes to Change Update; a change to protected meaning is proposed to the
+  owner under the protected-planning extension below before Change Update.
+  After the following Plan Review, offer a fresh Change Execute session.
 - Apply the complete shared impact assessment and disposition to every item.
   Receive eligible supplied human input directly; Stage 1 independently
   inspects only the affected plan and primary evidence.
@@ -377,7 +385,9 @@ with these exact values:
   `bounded`, `effectively new`, or
   `unbounded` coverage and selects context-integrated Stage 1, isolated Stage
   1, or Governance current-state confirmation under the target-specific mode rules.
-- Allow one newly introduced/exposed-defect batch, then stop.
+- Read the earlier round sections in the review record. Allow one newly
+  introduced or exposed defect batch; at the limit, stop under
+  [Limit repeated correction and review](../../../.openspec-kit/standards/review-and-response.md#limit-repeated-correction-and-review).
 - Before stable return, assess and preview every Automated Evidence and Human
   Acceptance label. Never infer acceptance.
 - For a feedback-derived protected-meaning correction, return the confirmed
