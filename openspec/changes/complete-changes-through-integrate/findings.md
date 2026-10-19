@@ -206,3 +206,30 @@ outside current authority. No safe independent Execute task remains.
 **O4 disposition (Plan Review round 5):** accepted as a setup defect in Live
 Evidence 1b; corrected through Change Update to install a local unpublished
 candidate as a recognized consumer. See `plan-review.md` round 5.
+
+## Execution Finding O5 — candidate installer refuses its own generated setup files
+
+The round-5 setup was attempted unchanged at `c611fd02` after owner effect
+approval. The candidate build succeeded. Installation into an empty private
+throwaway repository stopped with `unapproved-prepared-path` for
+`.agents/skills/.openspec-target`, `openspec/changes/archive/.gitkeep`, and
+`openspec/specs/.gitkeep`. No installation publication or agent launch occurred.
+The repository and temporary files were deleted; see the corrected-setup entry
+in `evidence.md` and its linked diagnostics.
+
+The installer computes its scope without these generated paths, then refuses
+them at `commitPreparedWorktree`. This contradicts the plan's supported empty
+repository installation prerequisite. Do not bypass the path check, forge state,
+preseed the supposedly empty repository, or change the candidate under test.
+
+Plan Review Stage 2 should decide whether a narrowly scoped installer correction
+belongs in this change or must be delivered separately before task 4.6 resumes.
+Any correction must preserve exact generated-path ownership and refuse unrelated
+files; assess affected installer tests and supported bootstrap behavior.
+Preserve the minimal prompt, model, installed-consumer check, completion proof,
+recovery limits, real-remote exclusion and verified teardown obligations.
+
+Preserved: D2 implementation, prior synthetic and script evidence, documentation
+and leftover search. Unproven: task 4.6, Change Review, Human Acceptance 2 and
+Live Evidence 2. This finding authorizes no installer or protected-plan edit.
+No safe independent execution task remains.

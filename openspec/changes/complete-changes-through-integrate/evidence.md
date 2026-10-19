@@ -523,3 +523,43 @@ Same-context rewrite targets: this evidence, O4 and the session handoff for the
 owner/planner. Reorganized around observed failure, canonical guard, proof
 limit and required assessment; retained exact error, identities, rerun limits,
 teardown and approval boundaries. No protected plan was rewritten.
+
+## Live Evidence 1b: corrected setup stopped during candidate installation
+
+Owner approved the bounded build/install, private repository create/publish/delete,
+and one minimal-prompt agent launch (“yes”). Candidate built from clean
+`c611fd02dba50f40008a157a0e636e861cdbc8ab`, label `v2.4.0`, predecessor
+`v2.3.3` at `1f19e8915365af5de44aaa5270e8b1d4aee59fed`.
+[Build digests](evidence/live-1b-corrected-setup/build.json) preserve bundle and
+manifest identity. No source tag, release or real remote was changed.
+
+Created private `Domestic0641/osgk-completion-proof-20261019-c611fd02`; its
+`main` contained only empty commit `190b103e9132499f782e7fdfa9daf308f3f1acbc`.
+The exact proposal candidate-install command, with these recorded hashes, stopped
+with `unapproved-prepared-path` before committing or publishing the installation.
+[Failure diagnostic](evidence/live-1b-corrected-setup/failure.json) preserves the
+reported paths and installer worktree. The install stdout record is empty; the
+diagnostic was emitted on stderr and is transcribed verbatim in that JSON.
+
+Inspection: `scopeForPreparation` in `.openspec-kit/bin/osgk-updater.mjs` permits
+`openspec/config.yaml` and generated workflow SKILL.md files for installation,
+but not the generated `.agents/skills/.openspec-target` or the two OpenSpec
+`.gitkeep` files. `commitPreparedWorktree` correctly refuses those unapproved
+paths. No check was bypassed, source changed or setup retry attempted. No agent
+launched on the corrected setup; Completion behavior remains unobserved.
+
+Cleanup completed: `gh repo delete ... --yes` succeeded, and `gh api repos/`
+for that exact repository returned HTTP 404. Removed installer worktree through
+Git, then the local repository, extracted candidate and archive. No throwaway
+repository, clone, installer worktree or candidate files remain.
+
+Parent-relative reset: the unresolved decision remains whether an agent can
+complete through the installed kit. This observation establishes an installer
+scope/setup contradiction, not a Completion defect. Changing the installer or
+empty-repository prerequisite requires Plan Review assessment; repeating the
+unchanged command cannot advance the decision. Task 4.6 stays unchecked; all
+other tasks are complete and no independent Execute work remains. See O5.
+
+Same-context rewrite covered this entry, O5 and the owner handoff: simplified
+the failure and next decision while retaining exact paths, hashes, teardown,
+unchanged proof obligations and authority limits.

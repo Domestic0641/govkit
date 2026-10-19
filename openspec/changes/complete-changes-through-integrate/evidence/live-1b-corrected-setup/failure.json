@@ -1,0 +1,7 @@
+{
+  "status": "failed",
+  "code": "unapproved-prepared-path",
+  "paths": [".agents/skills/.openspec-target", "openspec/changes/archive/.gitkeep", "openspec/specs/.gitkeep"],
+  "branch": "osgk/install-2.4.0-c92da5",
+  "worktree": "file:///tmp/osgk-install-kiAxWn"
+}
