@@ -91,3 +91,22 @@ Owner reply, summarized faithfully:
 - **Result:** strict validation and practice archive results recorded in the
   checkpoint commit; no other text depends on 3b. **Stable**, no recorded
   dependency remains.
+
+## Round 4 — Change Review Round 1 findings (Stage 2)
+
+- **Entry:** owner-approved fresh planner session, `findings.md` Round 1
+  (RF1–RF3), checkpoint `5511341e`; delivery `858852de`/`9a8aa351`
+  preserved. Practice archive `passed` against `main` (`1f19e891`), no
+  paths. Strict validation valid. Coverage `bounded`; rigor Verification,
+  context-integrated.
+- **History:** none of these blockers has been corrected before; each starts
+  its own cycle count at 0 of 2.
+
+| Finding | Disposition | Route |
+| --- | --- | --- |
+| CR-RF1 Execute step 4 sends safety failures to the owner; Stop and return says Execute never returns to the owner | Accepted, plan defect copied from Decision 3. D-D already settled the meaning (safety goes to the owner). Correction: Stop and return excepts step 4's safety route, and the earlier-stop sentence stops claiming safety blockers go to Plan Review. Check the change-execution delta still agrees. | Change Update (in meaning), then re-Execute task 3.2 |
+| CR-RF2 kit-run lifecycle launches and mandatory isolated reviews have no envelope treatment | Accepted, protected-meaning gap. Recommended rule: the envelope covers model calls that delivery itself makes. Lifecycle launches and reviews the kit routes between workflows are governed by the confirmed plan's launch authority and the review workflows' own reviewer selection, not by envelope entries. | Owner decision D-F |
+| CR-RF3 replay "22 removed" ignores new stop types | Accepted as an evidence limitation. Add one sentence to the replay and evidence: review-permission stops and manual-launch fallback are not counted, so the tally is not a net benefit. Row classifications stay unchanged. | Change Update (task 6.2 limitation), with D-F |
+
+**Stability:** not stable until D-F is answered and the correction is
+applied and re-reviewed.
