@@ -9,7 +9,7 @@ Operations SHALL own Integrate approved work directly and compose osgk integrate
 
 #### Scenario: Completion integrates a change
 - **WHEN** Completion has qualified A, C, T and an authorized publishing route
-- **THEN** it invokes osgk integrate with its planning base, C, T and net paths and records the command's merge, publication and cleanup results
+- **THEN** it invokes osgk integrate with its planning base, C, T and every path the command checks and records the command's merge, publication and cleanup results
 
 #### Scenario: Completion stays local
 - **WHEN** Completion has qualified A, C, T and only a local-only route

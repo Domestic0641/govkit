@@ -45,6 +45,8 @@ None.
   publishing route with a completion lineage.
 - `governed-work`: Operations' shared integration owner now covers Change
   Complete's publishing route.
+- `change-completion` also: publish-then-cleanup order on the publishing
+  route; stopped-command worktree handling.
 
 ## Impact
 
@@ -130,41 +132,114 @@ by its own change; both stay unchanged.
 
 ## Evidence and Acceptance Plan
 
-### Automated Evidence 1: Overlapping requirement stops with fixed choices
+The plan proves two things: the new behavior happens every time, and the
+existing completion behavior is unchanged. Synthetic tests run in temporary
+repositories. Live tests use this real repository and, for publication, its
+real GitHub remote.
 
-A fixture in `tests/openspec-archive-rehearsal.test.mjs`: **T** and the
-change each modify the same requirement of one accepted spec. The rehearsal
-reports a non-mechanical result for that spec. Also a fixture where **T** and
-the change modify different requirements of one spec and Git merges cleanly:
-the spec-combination check passes. A third fixture where the Git merge is
-clean but the merged spec differs from the archive of the delta applied to
-**T** reports `spec-combination-mismatch` with the path.
+### Automated Evidence 1: Spec-combination proof (synthetic)
 
-### Automated Evidence 2: Completion lineage integrates through `./osgk integrate`
+Three new fixtures in `tests/openspec-archive-rehearsal.test.mjs`. Each one
+builds a temporary repository with an accepted spec, a change branch and a
+moved **T**:
 
-A fixture in `tests/default-branch-integration.test.mjs` with a bare remote:
-a change branch with base **B**, accepted **A**, a mechanical merge of a
-moved **T**, and completion commit **C**. Calling `./osgk integrate` with the
-arguments design D2 specifies returns `integrated`, **M** has parents **T**
-and **C**, and the remote default equals **M**. Passing only the **A..C**
-paths stops with a scope error, which shows why D2 uses net paths.
+- **Different requirements:** **T** and the change modify different
+  requirements of one spec, and Git merges cleanly. Expected: `passed`,
+  spec-combination check clean.
+- **Same requirement:** both modify the same requirement. Expected: a
+  non-mechanical result naming the spec.
+- **Clean merge, wrong result:** Git merges cleanly, but the merged spec
+  differs from the delta archived onto **T**'s spec. Expected:
+  `spec-combination-mismatch` with the path and both digests.
 
-### Automated Evidence 3: Existing behavior unchanged
+### Automated Evidence 2: Completion lineage through `./osgk integrate` (synthetic)
 
-`node --test tests/*.test.mjs`, strict OpenSpec validation, generator
-`--check` and `git diff --check` pass.
+Two new fixtures in `tests/default-branch-integration.test.mjs`, using its
+existing temporary bare remote. The lineage is completion-shaped: base **B**,
+a commit that creates `openspec/changes/<name>/`, accepted **A**, a merge of a
+moved **T**, then **C**, which archives that directory.
+
+- **Correct paths:** paths are computed with the exact shell command the
+  skill specifies (design D2), not a hand-built list. Expected: `integrated`;
+  **M** has parents **T** and **C**; the remote default equals **M**; the
+  merged change branch is cleaned up.
+- **Net paths only:** expected: `stopped` with a scope reason, before any
+  push.
+
+A third fixture covers the stop path. A conflicting **T** makes the command
+stop. Expected: `stopped`, a reported `recoverableWorktree`, and an
+unchanged remote default.
+
+### Automated Evidence 3: Existing behavior unchanged (synthetic)
+
+These checks show that existing behavior still works:
+
+- the full suite, `node --test tests/*.test.mjs`;
+- the existing rehearsal tests for whitespace and generated-file mechanical
+  merges, the roadmap-Status fallback, archive divergence and setup failure;
+- the existing integration tests for caller-checkout preservation,
+  moved-default refusal, `already-integrated` and local-only cleanup;
+- strict OpenSpec validation, generator `--check` and `git diff --check`.
+
+Every existing test must pass unmodified. A test that needs editing is
+recorded with its reason, and Change Review assesses it.
+
+### Automated Evidence 4: Consistency (synthetic)
+
+The new fixtures from Evidence 1 and 2 run 5 times in a row:
+`node --test --test-name-pattern=<new names>` in a loop. The result is
+recorded each time. Every run must give the same status, paths and parents.
+Any flake blocks.
+
+### Live Evidence 1: Real-repository rehearsal (live, no remote effect)
+
+Run in a disposable local clone of this repository at the real `main`. No
+push, and the clone is deleted afterwards. Using the real archive helper and
+real accepted specs:
+
+- **Overlapping requirement:** a scratch change modifies a requirement in
+  `openspec/specs/change-completion/spec.md`. A local commit on the clone's
+  `main` modifies the same requirement. Expected: the rehearsal stops with a
+  non-mechanical result. The judged-stop report lists the three fixed
+  choices, which are recorded verbatim in `evidence.md`.
+- **Non-overlapping requirement:** the same setup, but the `main` commit
+  changes a different requirement. Expected: `passed`, spec-combination
+  clean.
+- **Repeat:** each case runs 3 times with identical results.
+
+### Live Evidence 2: This change's own completion (live, real publication)
+
+This change is completed with the new procedure itself, under the
+repository's `balanced` policy, after Change Review and your completion
+approval. Expected:
+
+- the rehearsal reports the spec-combination result;
+- `./osgk integrate` is called with the skill's exact paths command and
+  returns `integrated`;
+- GitHub `main` equals **M**, with parents **T** and **C**;
+- the remote `change/` branch is cleaned up, or retained with a reason;
+- `evidence.md` records **A**, **C**, **T**, **M**, the exact command and the
+  result.
+
+If `main` moved after acceptance, the reconciliation merge is also exercised
+live. If the command stops, the change follows the judged-stop route, and the
+stop itself is recorded as evidence. This is the only real-GitHub
+publication; it happens during Change Complete, not Change Execute.
 
 ### Limitations
 
-Completion is a skill, not a command; the fixtures exercise the command
-invocations the skill specifies, not a live agent completing a change. The
-fixed judged-stop choices are procedure text and are checked at Human
-Acceptance, not by exact-text tests.
+- Completion is a skill, not a command. Synthetic tests prove the commands
+  and the exact arguments the skill specifies. Live Evidence 2 is the single
+  real end-to-end agent completion.
+- A live moved-default completion happens only if `main` actually moves.
+  Otherwise that path has synthetic proof only.
+- The fixed-choice wording is checked at Human Acceptance, not by exact-text
+  tests.
 
 ### Human Acceptance 1
 
-The owner reviews the revised Change Complete steps 11–13 and the judged-stop
-choices, then accepts or rejects them.
+You review the revised Change Complete steps 11–13 and the judged-stop text.
+You also review the Live Evidence 1 report, then accept or reject.
 
 ## Documentation Plan
 

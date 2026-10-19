@@ -14,12 +14,14 @@
 
 - [ ] 2.1 Add the Automated Evidence 2 fixture to
   `tests/default-branch-integration.test.mjs`, reusing its bare-remote setup:
-  integrate with D2's arguments succeeds; **A..C** paths alone stop on scope.
-  If the command rejects the D2 lineage, stop and return to planning. Verify:
-  fixture passes.
+  the archive-style lineage, paths computed with D2's exact command, the
+  net-paths-only stop, and the conflict stop with `recoverableWorktree`. If
+  the command rejects the D2 lineage, stop and return to planning. Verify:
+  all three fixtures pass.
 - [ ] 2.2 Revise `.agents/skills/osgk-change-complete/SKILL.md` steps 10–13
   to design D1 and D2: publishing route through `./osgk integrate`, result
-  handling, local route unchanged, post-archive spec-change stop from D4.
+  handling (including `recoverableWorktree`), publish-then-cleanup order, local
+  route unchanged, post-archive spec-change stop from D4.
   Keep every existing recheck, packet, roadmap and recovery safeguard.
   Verify: the steps name D2's exact arguments and both routes.
 
@@ -34,4 +36,9 @@
 - [ ] 4.1 Do the Documentation Plan: operations standard
   `### Integrate approved work directly` and the `.openspec-kit/docs/` check;
   record results in `evidence.md`.
-- [ ] 4.2 Run Automated Evidence 3 and record results in `evidence.md`.
+- [ ] 4.2 Run Automated Evidence 3 and 4 and record results in `evidence.md`.
+- [ ] 4.3 Run Live Evidence 1 in a disposable clone (no push; delete it
+  afterwards) and record the commands, results and judged-stop text in
+  `evidence.md`.
+- [ ] 4.4 Record in `evidence.md` that Live Evidence 2 runs at Change
+  Complete, together with the exact commands it will use.

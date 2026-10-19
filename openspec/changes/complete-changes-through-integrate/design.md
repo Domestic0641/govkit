@@ -50,7 +50,14 @@ step 11's reconciliation, at most once, and otherwise gives a judged stop.
 A merge conflict reported by the command is a judged stop (D3);
 reconciliation stays in Completion before the call. `partial` with verified
 publication preserves it and reports cleanup residue. Never retry a possibly
-completed push.
+completed push. When the result has a non-null `recoverableWorktree`,
+Completion reports its path with the result. It does not call the command
+again until that worktree is released under the existing recovery or
+cleanup rules.
+
+Order on the publishing route: the command publishes and reads back, then
+cleans up. The local route keeps Completion's local merge, then cleanup.
+The accepted "Balanced and always policies…" requirement is changed to match.
 
 ### D2. Integrate arguments
 
@@ -62,11 +69,20 @@ completed push.
 - **B** is the change's qualified planning base recorded at initiation (an
   ancestor of **A**).
 - **T** is the freshly qualified default tip used in step 11.
-- Paths are `git diff --no-renames --name-only $(git merge-base <T> <C>) <C>`:
-  the change's net effect against the default it last merged. This equals
-  the tree change from **T** to **M** that the command checks. **A..C**
-  alone is not enough, because **M** also carries the delivered
-  implementation.
+- Paths are the union of exactly what the command checks
+  (`verifyTopicHistory` in `.openspec-kit/lib/integrate.mjs`):
+  - the net diff `git diff --no-renames --name-only $(git merge-base <T> <C>) <C>`;
+  - for each commit in `git rev-list <C> ^<B> ^<T>`, its
+    `git diff --no-renames --name-only <parent> <commit>`, where the parent
+    is the default-side parent of a merge (a parent that is an ancestor of
+    **T**) and otherwise the only parent.
+
+  The per-commit part is needed because the archive deletes
+  `openspec/changes/<name>/**`. Those files are in neither the merge base
+  nor **C**, so they are missing from the net diff, but commits create and
+  delete them. **A..C** alone is not enough either, because **M** also
+  carries the delivered implementation. The skill gives this as one exact
+  shell command; Automated Evidence 2 runs that same command.
 - Add `--release-file`/`--operation-id` only with the existing shared release
   evidence from step 13.
 
@@ -124,8 +140,9 @@ Behavior changes, so delta specs are required:
 - `governed-work`: modify "Shared integration and cleanup have one
   procedural owner", which currently forbids Completion from using
   `./osgk integrate`.
+- `change-completion`: also modify "Balanced and always policies publish and
+  reconcile the integrated result" (order on the publishing route).
 - Checked and unchanged-compatible: `change-completion` "Change Complete
-  integrates and cleans the governed lineage safely", "Balanced and always
-  policies publish and reconcile the integrated result" and "Local completion
+  integrates and cleans the governed lineage safely" and "Local completion
   supplies its qualified default explicitly" (they describe outcomes, not who
   performs the merge).

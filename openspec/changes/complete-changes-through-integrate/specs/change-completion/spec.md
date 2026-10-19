@@ -30,12 +30,31 @@ Completion creates it. A required-PR policy result SHALL stop without a
 fallback.
 
 #### Scenario: Accepted lineage integrates locally
-- **WHEN** direct local integration is permitted and authorized and every base, semantic, evidence, parent, policy, and cleanup predicate passes
+- **WHEN** the local-only route is permitted and authorized and every base, semantic, evidence, parent, policy, and cleanup predicate passes
 - **THEN** Change Complete preserves **A**, verifies authorized descendant **C**, creates and verifies **M** with parents **T** and **C**, removes the clean temporary worktree, and deletes the merged local governed branch without force
+
+#### Scenario: Accepted lineage integrates on the publishing route
+- **WHEN** the publishing route is authorized and every recheck passes
+- **THEN** `./osgk integrate` creates and verifies **M** with parents **T** and **C**, and Completion records **M** from the command's result
 
 #### Scenario: Required pull request preserves the governed merge boundary
 - **WHEN** a required PR could preserve A/C but policy is not direct-eligible
 - **THEN** Completion retains A and the unfinished lineage and performs no PR merge or cleanup dependent on it
+
+### Requirement: Balanced and always policies publish and reconcile the integrated result
+`balanced` and `always` SHALL require Change Complete to publish and verify
+the exact integrated default-branch result through the permitted route. On
+the publishing route `./osgk integrate` publishes and reads back first, then
+runs its cleanup, which reconciles the exact remote governed branch only when
+its expected identity, containment, protection, and recovery predicates pass.
+
+#### Scenario: Balanced completion publishes and cleans the remote lineage
+- **WHEN** `balanced` is selected and direct integration is permitted
+- **THEN** `./osgk integrate` publishes and verifies the integrated default-branch tip, then deletes and verifies only an eligible contained remote governed branch, and Completion creates no post-merge evidence successor or second default publication
+
+#### Scenario: Always completion publishes and cleans the remote lineage
+- **WHEN** `always` is selected and direct integration is permitted
+- **THEN** `./osgk integrate` publishes and verifies the integrated default-branch tip, then deletes and verifies only an eligible contained remote governed branch, and Completion creates no post-merge evidence successor or second default publication
 
 ### Requirement: Completion resolves mechanical problems and reports judged stops
 Change Complete SHALL resolve a problem itself only when a script verifies it
@@ -68,7 +87,7 @@ commit a recovery checkpoint.
 ### Requirement: Completion integrates through the shared command on the publishing route
 After its rechecks and reconciliation, Completion SHALL integrate **C** through
 `./osgk integrate` on a publishing route, binding the change branch, **C**,
-planning base **B**, qualified **T** and the change's net paths. It SHALL
+planning base **B**, qualified **T** and every path the command checks. It SHALL
 record the command's results and run no second merge, push or cleanup. A
 local-only route SHALL keep the local merge and local-only cleanup. A/C/T,
 archive, rehearsal and roadmap safeguards stay Completion's.
@@ -80,6 +99,10 @@ archive, rehearsal and roadmap safeguards stay Completion's.
 #### Scenario: Default moves before integration
 - **WHEN** `./osgk integrate` stops because the default moved
 - **THEN** **C** is unchanged and Completion returns to its reconciliation step once, otherwise giving a judged stop
+
+#### Scenario: Command leaves a recoverable worktree
+- **WHEN** `./osgk integrate` stops and reports a `recoverableWorktree`
+- **THEN** Completion reports that path with the result and does not call the command again until the worktree is released under the existing recovery or cleanup rules
 
 #### Scenario: Manual completion lacks remote authority
 - **WHEN** local completion is qualified but remote mutation is not authorized
