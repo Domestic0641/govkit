@@ -306,3 +306,46 @@ If normalization is not purely mechanical, stop before further correction.
 Dependent archive/spec-combination applicability remains unverified in this
 review until the rehearsal can finish. Human Acceptance 2 and real Change
 Complete remain unauthorized; no acceptance request is opened.
+
+### Review Finding 4 disposition correction: no log correction required
+
+The owner questioned why routine whitespace required approval. Reinspection
+of Operations' `Apply bounded completion whitespace checks` shows the
+review invoked the rehearsal incorrectly: immutable captured output must be
+qualified with `--preserved-evidence`, never trimmed. The earlier accepted
+defect and proposed normalization are withdrawn. The raw Git diagnostic is
+real, but it is not a blocking defect once exact preserved bytes are proven.
+No new permission, waiver or plan change is needed.
+
+Reran the rehearsal at `206816ed12eba71d93cf2134cf0e9566417f327b` against
+local main `1f19e8915365af5de44aaa5270e8b1d4aee59fed`, adding
+`--preserved-evidence openspec/changes/complete-changes-through-integrate/evidence/d5-local-install/install-tty.log`.
+Result: `passed`, including spec-combination comparisons for all three
+capabilities. The helper proves the captured source and archived destination
+are identical, including line endings. No log bytes were changed. Full raw
+statuses, diagnostics, mappings and blob identities are preserved in
+[evidence/review-preserved-evidence-rehearsal.json](evidence/review-preserved-evidence-rehearsal.json).
+This is a passing policy assessment, not a raw Git whitespace pass.
+
+Stage 1 archive applicability: independently compared complete accepted
+requirements/scenarios with the delta operations using OpenSpec 1.14.1 Show.
+The local-lineage and required-PR scenarios remain; publishing is split out
+explicitly. Both balanced/always scenarios preserve eligible-only cleanup and
+no second publication. All five mechanical/judged-stop scenarios remain, with
+the fixed choices added. The renamed cleanup requirement is explicitly
+modified to shared integration while retaining local-only and retention
+safeguards. Governed-work preserves the consumer and incompatible-policy
+scenarios, explicitly replaces Completion's publishing behavior and adds the
+local route. The integration additions describe the shared-path report and
+lineage scope. No unexplained scenario omission or skip_specs contradiction
+was found. Strict validation and quarantined archive/spec comparison pass.
+
+Stage 2 result: bounded review stable; no remaining actionable finding.
+Completeness, correctness and coherence checks described in round 3 and the
+corrected rehearsal support acceptance readiness. Previous automated and
+real-agent evidence remains bounded to its recorded conditions; the failed
+raw invocation remains history, superseded by the correctly qualified policy
+check. No product or instruction correction was needed. Human Acceptance 1
+is historical only. Human Acceptance 2 is pending and has not been passed,
+delegated, waived or treated as authorized by the owner's question. Real
+Change Complete and Live Evidence 2 remain unauthorized and unperformed.

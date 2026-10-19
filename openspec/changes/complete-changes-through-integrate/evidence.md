@@ -787,3 +787,31 @@ blocking file, observed failed check and exact correction permission needed.
 Retained checkpoint identifiers, commands, evidence limitations and stops.
 Both findings and evidence targets are reconciled; no meaning change or
 unresolved writing target. No log bytes were changed.
+
+## Change Review round 3 correction: preserved evidence passes
+
+The owner's whitespace question exposed an incorrect review method, not an
+implementation defect. The corrected Finding 4 disposition in `findings.md`
+is authoritative; its earlier normalization request is withdrawn.
+
+Command: `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change
+complete-changes-through-integrate --target-ref main --preserved-evidence
+openspec/changes/complete-changes-through-integrate/evidence/d5-local-install/install-tty.log --json`.
+Result: `passed`, including synchronized validation and all three
+spec-combination comparisons. [Full helper result](evidence/review-preserved-evidence-rehearsal.json)
+preserves raw Git status 2 and diagnostics alongside the byte-equality and
+nonblocking preserved-evidence disposition. No captured log was normalized.
+This is a quarantined local rehearsal, not a real archive or publication.
+
+Fresh preflight is healthy on OpenSpec 1.14.1. Independent accepted/delta
+scenario comparison is recorded in findings; prior source/test checks remain
+applicable because only review records changed. The review is stable, with
+Human Acceptance 2 and real Change Complete still pending and unauthorized.
+No execution task remains.
+
+Rewrite reconciliation: rewrote the correction for owner/reviewer to lead
+with the mistaken check and its resolved result, separating raw Git failure
+from passing preserved-evidence policy. Retained commands, immutable
+checkpoints, diagnostics, limitations and authority boundaries. Findings,
+evidence and owner explanation reconciled; saved helper JSON is verbatim
+output, not rewritten guidance. No unresolved writing target.
