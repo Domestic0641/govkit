@@ -153,7 +153,9 @@ None.
   meaning and decisions 1–4 below. The proposal text above preserves that
   meaning.
   1. Run as a standalone change, planned now, implemented after
-     `proportional-fresh-context-review-routing` is complete.
+     `proportional-fresh-context-review-routing` is complete. *(Superseded:
+     3b is indefinitely deferred; the owner approved dropping the
+     dependency.)*
   2. Confirming a plan also authorizes Execute after stable Plan Review.
   3. Change Review also runs on Opus 5.5 medium. *(Superseded at Plan Review
      round 1: the owner chose isolated Stage 1 Plan Review on medium and kept
@@ -173,10 +175,9 @@ None.
   change also edits. The owner chose to go ahead without the roadmap and
   revise it later, accepting the risks of merge conflicts with 3b and the
   roadmap being out of date until revised. No roadmap writes.
-- **Execution timing (decision 1):** this plan's own Execute waits until
-  `proportional-fresh-context-review-routing` is complete and integrated.
-  Execute then rebases onto that result and rechecks every delta and edit
-  against it before implementing.
+- **Execution timing:** no dependency. The owner approved dropping the 3b
+  dependency ("Ok approve") after 3b was indefinitely deferred; if 3b
+  resumes, it reconciles with this change.
 - **Base:** `main` at `1f19e8915365af5de44aaa5270e8b1d4aee59fed`; branch
   `change/autonomous-recovery-and-plan-scoped-effect-grants`; Paseo workspace
   `wks_ce381359cedcd37c`.

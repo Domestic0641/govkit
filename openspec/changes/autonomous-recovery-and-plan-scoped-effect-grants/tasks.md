@@ -2,15 +2,13 @@
 
 Each task applies the exact text in the named `design.md` decision.
 Mechanical edits (wrapping, numbering, equivalent link paths) are permitted.
-Where `proportional-fresh-context-review-routing` moved or reworded a target
-paragraph, apply the same meaning at the corresponding place and record the
-mapping in `evidence.md`. Any meaning change or conflict with that change
-returns to Plan Review Stage 2.
+If `main` has moved and reworded a target paragraph, apply the same meaning
+at the corresponding place and record the mapping in `evidence.md`. Any
+meaning conflict returns to Plan Review Stage 2.
 
 ## 1. Base
 
-- [ ] 1.1 Confirm `proportional-fresh-context-review-routing` is archived and integrated on `main`, then rebase this branch onto that `main` through Operations. Verify `openspec validate autonomous-recovery-and-plan-scoped-effect-grants --strict` still passes and record the new base in `evidence.md`.
-- [ ] 1.2 Recheck every MODIFIED and RENAMED requirement in `specs/` against the rebased accepted specs. Where 3b changed a requirement's text or scenarios, carry its accepted wording into the MODIFIED block with only this change's meaning added; verify strict validation passes and record each reconciliation in `evidence.md`.
+- [ ] 1.1 Through Operations, compare this branch's base with current `main`; if `main` has moved, rebase onto it and recheck every MODIFIED and RENAMED requirement against the accepted specs. Verify `openspec validate autonomous-recovery-and-plan-scoped-effect-grants --strict` passes and record the base in `evidence.md`.
 
 ## 2. Effect envelope and planning (Decision 1)
 

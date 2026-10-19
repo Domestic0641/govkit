@@ -15,10 +15,10 @@ See `proposal.md` § Why for the five patterns. Four rules produce them:
   execution, ask the owner before using available remote access. Planning
   grants no permission."
 
-Change `proportional-fresh-context-review-routing` (3b) is open and edits
-`osgk-plan-review`, `harness-workspaces.md` and several of the same specs.
-This change is implemented after 3b is integrated (proposal § Origin,
-decision 1).
+Change `proportional-fresh-context-review-routing` (3b) also edits
+`osgk-plan-review`, `harness-workspaces.md` and several of the same specs. It
+is indefinitely deferred, so this change no longer waits for it (proposal §
+Origin, decision 1 superseded).
 
 ## Goals / Non-Goals
 
@@ -34,10 +34,9 @@ counter, registry or helper code. Cycle counts stay in the existing
 ## Decisions
 
 Each decision gives the text Execute applies. Wrapping, list numbering and
-equivalent link paths may change. If 3b has moved or reworded a target
+equivalent link paths may change. If `main` has moved or reworded a target
 paragraph, apply the same meaning at the corresponding place and record the
-mapping in `evidence.md`. A meaning conflict with 3b returns to Plan Review
-Stage 2.
+mapping in `evidence.md`. A meaning conflict returns to Plan Review Stage 2.
 
 ### Decision 1: The effect envelope is part of the plan
 
@@ -385,8 +384,8 @@ repository's worktree. No remote host, paid model call, publication beyond the
 - **Agents count retries as a quota.** → The text says "ceiling, not a
   quota", links the recovery standard's stop rules, and Plan Review checks
   each escalation's attempt record.
-- **Merge conflicts with 3b.** → Execute waits for 3b, rebases, and records
-  any text mapping; a meaning conflict returns to Plan Review.
+- **3b resumes later.** → That change then reconciles with this one's
+  edits to the shared files.
 - **Model IDs drift.** → The helper validates pairs against the live
   inventory at launch, as today.
 - **The replay is a judgment.** → It records its deciding rule per entry so

@@ -78,3 +78,16 @@ Owner reply, summarized faithfully:
   Recorded dependency: Execute must wait for
   `proportional-fresh-context-review-routing` to be archived and integrated
   (task 1.1), which it is not yet.
+
+## Round 3 — Owner-directed dependency removal (bounded)
+
+- **Owner direction:** 3b is "indefinitely deferred"; the owner approved
+  dropping the dependency ("Ok approve"). This is an owner-approved
+  protected-meaning correction, not a review correction cycle.
+- **Correction:** tasks 1.1–1.2 replaced by one base check against current
+  `main`; proposal decision 1 marked superseded; design context, decisions
+  preamble and risk updated.
+- **Coverage:** `bounded`. **Rigor:** Verification, context-integrated.
+- **Result:** strict validation and practice archive results recorded in the
+  checkpoint commit; no other text depends on 3b. **Stable**, no recorded
+  dependency remains.
