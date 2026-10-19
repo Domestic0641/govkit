@@ -297,6 +297,14 @@ with these exact values:
    also find every path that can try again after failure or invalidity and
    apply the [experiment recovery
    rule](../../../.openspec-kit/standards/testing-and-evidence.md#5-recover-only-within-approved-limits).
+   Check the effect envelope against the [planning
+   standard](../../../.openspec-kit/standards/planning-and-exploration.md#structure-delivery-tasks):
+   block an effect delivery needs that no entry covers, an entry described so
+   narrowly that an ordinary rerun or setup fix falls outside it, a
+   production, destructive, private-data or permission effect covered only by
+   a kind, and a remote task without environment-readiness work before it. An
+   envelope larger than the one the owner confirmed is a protected-meaning
+   change.
    For reused prerequisite evidence, apply the testing standard's
    [evidence-reuse rule](../../../.openspec-kit/standards/testing-and-evidence.md#reuse-earlier-governed-evidence-truthfully).
    Stop when the authoritative result cannot be reconstructed safely.
@@ -345,13 +353,35 @@ with these exact values:
   over its material explanation. Preserve findings, dispositions, evidence,
   authority, uncertainty, and stops; rewrite completion is not Stage 1, Stage
   2, proof, or plan stability.
+- An escalation from Change Execute enters here. Read its `evidence.md`
+  escalation and the plan records, add a round section to `plan-review.md`
+  naming the escalation, and disposition it like any Plan Review item.
+  Correct the plan yourself whenever protected meaning is preserved: task,
+  setup or environment-readiness steps, test method, ordering, and retry or
+  time limits inside the envelope, and a test method when the replacement
+  proves the same obligation. Route those corrections to Change Update
+  without asking the owner; the confirmed plan is the authority, so this
+  is not an owner-requested manual review. You have up to 2 correction
+  cycles per blocker. Read `plan-review.md` and every earlier escalation in
+  `evidence.md`, and record whether the blocker is genuinely new or a
+  recurrence of one already corrected; a recurrence continues that
+  blocker's count, a genuinely new blocker starts a new one. Each cycle
+  needs a stated cause and a new correction with a credible chance of
+  working, under the [recovery
+  standard](../../../.openspec-kit/standards/recovery.md) and the
+  [convergence
+  limit](../../../.openspec-kit/standards/review-and-response.md#limit-repeated-correction-and-review).
+  A blocker that returns after its second correction goes to the owner. Ask the owner only when the
+  fix would change protected meaning (outcome, requirements, specs,
+  boundaries, acceptance criteria or the effect envelope) or a true blocker
+  remains after the cycles, and show the evidence from every attempt.
 - A finding passed from Change Review enters here in the fresh planner
   session. Read `findings.md` and the plan records, add a round section to
   `plan-review.md` naming the originating Change Review round, and disposition
   the finding like any Plan Review item. A correction within protected meaning
   routes to Change Update; a change to protected meaning is proposed to the
   owner under the protected-planning extension below before Change Update.
-  After the following Plan Review, offer a fresh Change Execute session.
+  After the following Plan Review returns stable, start Change Execute as in § Stop and return.
 - Apply the complete shared impact assessment and disposition to every item.
   Receive eligible supplied human input directly; Stage 1 independently
   inspects only the affected plan and primary evidence.
@@ -390,12 +420,11 @@ with these exact values:
   [Limit repeated correction and review](../../../.openspec-kit/standards/review-and-response.md#limit-repeated-correction-and-review).
 - Before stable return, assess and preview every Automated Evidence and Human
   Acceptance label. Never infer acceptance.
-- For a feedback-derived protected-meaning correction, return the confirmed
-  correction, final requirements/design/tasks, preserved meaning, roadmap,
-  evidence/acceptance, and execution consequences. Stop before Change Execute
-  unless exact prior authority already approved that final meaning and the
-  Execute-after-stable-review sequence; plan stability supplies no execution
-  authority.
+- For a protected-meaning correction, return the confirmed correction, final
+  requirements/design/tasks, preserved meaning, roadmap,
+  evidence/acceptance, and execution consequences. The owner's
+  confirmation of the correction also confirms execution unless the owner
+  withholds it. Plan stability alone supplies no execution authority.
 
 ## Writes, validation, and checkpoint
 
@@ -423,6 +452,11 @@ with these exact values:
 
 ## Stop and return
 
-Return only a stable plan, one exact correction/decision, or concrete blocker.
-A stable plan still needs separately qualified Change Execute authority. End
-with the Governance footer.
+Return only a stable plan, one exact owner decision, or a concrete blocker
+remaining after the correction cycles. When the plan is stable and its
+confirmed execution authority covers it (proposal or plan-review record),
+launch Change Execute in a fresh session through the [session-handoff
+helper](../../../.openspec-kit/standards/harness-workspaces.md#owner-approved-session-launch)
+without another owner question, and end with its short launch report. A
+recorded plan-only choice, an unmet recorded dependency or a declined
+launch returns the stable plan to the owner. End with the Governance footer.

@@ -324,17 +324,20 @@ When Preflight selects isolated Stage 1, that session dispatches it under
 [Freeze a contained packet](review-and-response.md#freeze-a-contained-packet)
 and the findings return there for Stage 2. Corrections within existing protected
 meaning stay there for Change Execute. For a possible plan change, record it in
-`findings.md`, checkpoint the review records and offer a fresh planner session.
+`findings.md`, checkpoint the review records and start a fresh planner session under the plan's confirmed execution authority.
 That session presides over Plan Review Stage 2, runs Change Update and Plan
-Review, then offers a fresh Change Execute session. No fresh session is offered
-for isolation.
+Review, then starts a fresh Change Execute session under the plan's confirmed execution authority. No fresh session is offered
+for isolation. Under `launch-approval: always-ask` each of these starts asks its launch question instead.
 
-For plan-changing feedback during Execute, offer a fresh planner session
-entering Plan Review; it runs Update and follow-up Plan Review there, then a
+For plan-changing feedback or an escalation during Execute, start a fresh planner session
+entering Plan Review under the plan's confirmed execution authority; it runs Update and follow-up Plan Review there, then a
 fresh Execute session resumes delivery.
 
 1. Identify approval: an explicit lifecycle-session request; Initiate's
    confirmed planning meaning (including provisioning and continuation); the
+   plan's confirmed execution authority, which covers Execute's escalation to
+   Plan Review and Plan Review's start of Execute for that plan (record
+   `--approval-source plan-confirmation` and the owner's confirmation words); the
    review's local/external choice or configured review role; or yes to a
    handoff offer. Apply [Model roles](#model-roles), including `always-ask`.
    No or silence means manual handoff, no launch.

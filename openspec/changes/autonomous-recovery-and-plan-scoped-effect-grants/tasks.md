@@ -8,32 +8,32 @@ meaning conflict returns to Plan Review Stage 2.
 
 ## 1. Base
 
-- [ ] 1.1 Through Operations, compare this branch's base with current `main`; if `main` has moved, rebase onto it and recheck every MODIFIED and RENAMED requirement against the accepted specs. Verify `openspec validate autonomous-recovery-and-plan-scoped-effect-grants --strict` passes and record the base in `evidence.md`.
+- [x] 1.1 Through Operations, compare this branch's base with current `main`; if `main` has moved, rebase onto it and recheck every MODIFIED and RENAMED requirement against the accepted specs. Verify `openspec validate autonomous-recovery-and-plan-scoped-effect-grants --strict` passes and record the base in `evidence.md`.
 
 ## 2. Effect envelope and planning (Decision 1)
 
-- [ ] 2.1 In `.openspec-kit/standards/planning-and-exploration.md`, apply Decision 1's three edits (§ Structure delivery tasks paragraph, protected-planning bullet, final confirmation paragraph). Verify the in-file anchor resolves with the documentation link check.
-- [ ] 2.2 In `.agents/skills/osgk-change-initiate/SKILL.md` § Confirm the protected planning meaning, apply Decision 1's sentence replacement. Verify no "grant no execution authority" wording remains there.
+- [x] 2.1 In `.openspec-kit/standards/planning-and-exploration.md`, apply Decision 1's three edits (§ Structure delivery tasks paragraph, protected-planning bullet, final confirmation paragraph). Verify the in-file anchor resolves with the documentation link check.
+- [x] 2.2 In `.agents/skills/osgk-change-initiate/SKILL.md` § Confirm the protected planning meaning, apply Decision 1's sentence replacement. Verify no "grant no execution authority" wording remains there.
 
 ## 3. Execute (Decisions 2 and 3)
 
-- [ ] 3.1 In `.agents/skills/osgk-change-execute/SKILL.md`, apply Decision 2 (authority-gate paragraph, eligibility sentence). Verify "is not a grant" survives only in the new sentence's sense.
-- [ ] 3.2 In the same skill, apply Decision 3 (step 2 stopping-cause bullet, step 4, § Stop and return). Verify links resolve.
-- [ ] 3.3 In `.openspec-kit/standards/recovery.md` and `.openspec-kit/standards/workflow-rules.md`, apply Decision 3's escalation-route edits. Verify links resolve.
+- [x] 3.1 In `.agents/skills/osgk-change-execute/SKILL.md`, apply Decision 2 (authority-gate paragraph, eligibility sentence). Verify "is not a grant" survives only in the new sentence's sense.
+- [x] 3.2 In the same skill, apply Decision 3 (step 2 stopping-cause bullet, step 4, § Stop and return). Verify links resolve.
+- [x] 3.3 In `.openspec-kit/standards/recovery.md` and `.openspec-kit/standards/workflow-rules.md`, apply Decision 3's escalation-route edits. Verify links resolve.
 
 ## 4. Plan Review and launches (Decision 4)
 
-- [ ] 4.1 In `.agents/skills/osgk-plan-review/SKILL.md`, apply Decision 4 (escalation intake bullet, Change Review bullet sentence, protected-meaning correction bullet, Stage 1 envelope check, § Stop and return). Verify links resolve.
-- [ ] 4.2 In `.openspec-kit/standards/harness-workspaces.md` § Owner-approved session launch, apply Decision 4's approval-source and route replacements. Verify links resolve.
+- [x] 4.1 In `.agents/skills/osgk-plan-review/SKILL.md`, apply Decision 4 (escalation intake bullet, Change Review bullet sentence, protected-meaning correction bullet, Stage 1 envelope check, § Stop and return). Verify links resolve.
+- [x] 4.2 In `.openspec-kit/standards/harness-workspaces.md` § Owner-approved session launch, apply Decision 4's approval-source and route replacements. Verify links resolve.
 
 ## 5. Specifications check
 
-- [ ] 5.1 Confirm the delivered text satisfies every delta in `specs/change-execution`, `specs/plan-review`, `specs/change-initiation` and `specs/governed-work`, and that the unchanged-compatible owners in Decision 6 still hold. Record the result in `evidence.md`.
+- [x] 5.1 Confirm the delivered text satisfies every delta in `specs/change-execution`, `specs/plan-review`, `specs/change-initiation` and `specs/governed-work`, and that the unchanged-compatible owners in Decision 6 still hold. Record the result in `evidence.md`.
 
 ## 6. Evidence
 
-- [ ] 6.1 Run Automated Evidence 1 (`./osgk-test`, `./osgk-test --integration`, strict validation, `git diff --check`, scoped `git diff --stat`) and record the results in `evidence.md`.
-- [ ] 6.2 Produce Automated Evidence 2 per design § Evidence design: classify all 173 entries of `support/discovery-control-returns.json` without reading owner replies, save `evidence/replay.md` with per-pattern counts, and link it from `evidence.md` with its limitation.
+- [x] 6.1 Run Automated Evidence 1 (`./osgk-test`, `./osgk-test --integration`, strict validation, `git diff --check`, scoped `git diff --stat`) and record the results in `evidence.md`.
+- [x] 6.2 Produce Automated Evidence 2 per design § Evidence design: classify all 173 entries of `support/discovery-control-returns.json` without reading owner replies, save `evidence/replay.md` with per-pattern counts, and link it from `evidence.md` with its limitation.
 
 ## Workflow follow-up
 

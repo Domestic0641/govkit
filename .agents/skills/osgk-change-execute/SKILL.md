@@ -25,7 +25,8 @@ external-advisory standard; it does not use this local runtime.
 ## Eligibility and inputs
 
 - Use for one complete stable Plan-Reviewed plan under exact execution
-  authority. Route plan-changing corrections to Update, incomplete planning
+  authority: an owner invocation, or the plan's confirmed execution authority
+  carried by Plan Review's automatic launch. Route plan-changing corrections to Update, incomplete planning
   to Initiate, strategy to Roadmap Develop, and completed delivery to Change Review.
 - Run `openspec status --change <name> --json` and `openspec instructions apply
   --change <name> --json`; compose installed `openspec-apply-change`.
@@ -111,16 +112,16 @@ Pass only when plan/checkpoint are unchanged and stable, dependencies are
 ready, exact execution authority exists, progress is trustworthy, and paths
 and overlap are safe.
 
-Before the first effect, compare the plan's anticipated effects with the
-owner's existing grants. The owner's execution invocation covers the plan's
-local delivery inside the approved paths: editing, building, testing and
-recording there. Any external, private, paid, destructive or
-permission-changing effect needs an explicit grant. Reuse a sufficient existing
-grant. For every anticipated effect still uncovered, ask once, together, for a
-bounded envelope naming its targets, purpose, limits, stop conditions and
-recovery terms. Do
-not ask again for an unchanged operation inside that envelope. Plan text, a
-passed check or a confirmed frame is not a grant.
+Before the first effect, read the plan's effect envelope. The owner approved
+it when confirming the plan's protected meaning, or a later
+protected-meaning correction; it is Execute's grant. Perform every effect
+inside it, including its environment-readiness work and allowed retries,
+without asking. Local delivery inside the approved paths needs no entry. An
+effect outside the envelope (another host, kind, target, budget or limit, or
+a named effect the envelope does not list) is not granted: do not perform
+it, continue independent work, and escalate it under step 4. A plan without
+an envelope grants local delivery only. A passed check, a confirmed frame or
+plan prose outside the envelope is not a grant.
 
 Before mutation emit the shared
 [canonical declaration](../../../.openspec-kit/standards/workflow-rules.md#declare-the-complete-state-before-mutation)
@@ -158,14 +159,16 @@ Paseo entry behavior only through that shared procedure.
    - **Ordinary defect** in implementation, test, fixture or debugging method that the plan and grant cover: fix it, rerun the affected check, continue.
    - **Unclear task or design question that an approved proposal, design, spec, draft or review record answers:** read that source and continue.
    - **Planning text made inaccurate by an in-scope correction:** update it under the Correction boundary and continue.
-   - **Stopping cause, for the affected tasks only:** a missing prerequisite;
-     an unclear task or design issue that no approved source settles; work
-     beyond what the spec and tasks describe, or any narrowing, deferral or
-     exception to specified behaviour; a material plan contradiction; an
-     unauthorized effect; or an external blocker. Record the exact unmet
-     condition in `evidence.md`, continue tasks that do not depend on it, and
-     return the condition only when no safe work remains. Route plan-changing
-     conditions through Plan Review Stage 2 → Change Update → Plan Review.
+   - **Stopping cause, for the affected tasks only:** a missing prerequisite
+     that no in-envelope readiness work can supply; an unclear task or design
+     issue that no approved source settles; work beyond what the spec and tasks
+     describe, or any narrowing, deferral or exception to specified behaviour;
+     a material plan contradiction; an effect outside the envelope; or an
+     external blocker that step 4's recovery could not clear. A missing
+     prerequisite that the envelope's readiness work covers is an ordinary
+     defect: prepare it and continue. Record the exact unmet condition in
+     `evidence.md`, continue tasks that do not depend on it, and escalate under
+     step 4 when no safe work remains.
 
    Never implement past a CLI `blocked` state, guess past an unsettled question, absorb or narrow scope to finish a task, or mark partial work done.
 
@@ -190,16 +193,46 @@ Paseo entry behavior only through that shared procedure.
    serves the approved outcome—stop the affected work and return through Plan
    Review Stage 2 -> Change Update -> Plan Review.
 4. When an attempt fails, apply the [recovery
-   standard](../../../.openspec-kit/standards/recovery.md). When a correction
-   does not move the problem forward, or you are unsure of the diagnosis,
-   reassess before another attempt. State the required result, what the
-   attempts established, and the simplest faithful in-scope alternative.
+   standard](../../../.openspec-kit/standards/recovery.md). Cheap, fast
+   local loops keep its progress and stop rules and have no numeric cap.
+   For a live, paid, external, shared or long run, or an envelope effect, you
+   may make up to 2 corrections against the same blocker, inside the
+   envelope and plan. A blocker is the condition stopping the result; a
+   failure that moves further, or a genuinely different blocker, starts a
+   new count. Each correction must be justified and bounded under that
+   standard: state the cause you now believe, the new approach and why it
+   should now succeed, and never repeat an approach already tried. A brief
+   host problem counts as a cause only when it is named and checked, such as
+   a busy remote slot confirmed free again. Confirm with the fastest faithful
+   check before any slow or live rerun. The 2 corrections are a ceiling, not
+   a quota: stop earlier when the recovery standard's stop rules apply or no
+   credible new approach exists, including when the cause is unknown.
    Replacing a brittle test or fixture method is fine when the replacement
-   proves the same obligation; record it in `evidence.md`. Keep valid earlier
-   evidence and rerun only affected proof. If no in-scope path remains,
-   escalate that exact decision and continue independent work. This is not
-   independent review and launches no other agent. For proof work, also apply
+   proves the same obligation; record it in `evidence.md`. Keep valid
+   earlier evidence and rerun only affected proof. For proof work, also apply
    the testing standard's parent-relative reset.
+
+   When a correction does not move the problem forward, or you are unsure of
+   the diagnosis, reassess before another attempt. State the required
+   result, what the attempts established, and the simplest faithful in-scope
+   alternative. This is not independent review and launches no other agent.
+
+   A privacy, safety, containment or permission failure stops the affected
+   work at once and returns directly to the owner with the evidence; it is
+   not escalated to Plan Review.
+
+   When recovery stops, or a fix would go outside the plan or its envelope,
+   escalate to Plan Review Stage 2, never to the owner. Record the
+   escalation in `evidence.md` (the blocker, each correction and its result,
+   the best explanation, the options and a recommendation), checkpoint
+   through Operations, and launch Plan Review in a fresh session through the
+   [session-handoff helper](../../../.openspec-kit/standards/harness-workspaces.md#owner-approved-session-launch)
+   with `--entry osgk-plan-review`, using the plan's confirmed execution
+   authority as the approval source. Do not ask the owner first. Continue
+   independent work before the handoff when any remains. If the launch
+   cannot start, or the project's `launch-approval` setting is
+   `always-ask`, return its complete manual packet or launch question; that
+   is the only owner-facing return Execute makes for an escalation.
 5. Use CLI-reported tracked tasks and progress, including every nested
    checkbox, rather than parsing a familiar top-level task file. Preserve
    schema-reported artifact and nested capability paths plus action context.
@@ -388,6 +421,9 @@ condition, listing every remaining and blocked task. A checkpoint, a completed
 task or group, or a blocker affecting only some tasks is not a reason to stop
 while safe authorized work remains.
 
-Stop earlier only for one exact decision or concrete safety, access,
-external-state, or inseparable-overlap blocker. Emit the Governance footer only when the automatically entered
-Change Review later returns control or an earlier canonical stop applies.
+Stop earlier only for a concrete safety, access, external-state or
+inseparable-overlap blocker, and escalate it to Plan Review Stage 2 under
+step 4. Execute never returns a decision to the owner directly; Plan Review
+decides whether the owner is needed. Emit the Governance footer only when
+the automatically entered Change Review later returns control, a launch
+falls back to its manual packet, or an earlier canonical stop applies.

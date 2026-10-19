@@ -244,10 +244,13 @@ For initiation, emphasize the problem, explored direction, important design
 decisions, proposed outcome, boundaries, and acceptance approach. Preserve the
 exact explanation, confirmation source, and authorized sequence in the
 proposal and frozen scope packet. Reuse an earlier Direction only when it
-covers the exact explanation and sequence. Planning confirmation grants no
-implementation authority. Informational Proposed/Done snapshots and legacy Ready/Active labels do not
+covers the exact explanation and sequence. Informational Proposed/Done snapshots and legacy Ready/Active labels do not
 qualify planning. Genuine prerequisites and exact planning-only exceptions still
-apply; perform no status, command or link write and grant no execution authority.
+apply; perform no status, command or link write.
+Confirmation approves the effect envelope and Change Execute of the stable
+reviewed plan under the planning standard's [confirmation
+grant](../../../.openspec-kit/standards/planning-and-exploration.md#add-requirements-for-protected-planning-meaning);
+it starts nothing before Plan Review returns the plan stable.
 
 ## Authority gate and declaration
 

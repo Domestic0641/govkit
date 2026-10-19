@@ -113,7 +113,9 @@ scope and permissions, and leaves unchanged the approved result, its effect
 limits and material risk, and anything a run deliberately holds fixed. Give each
 retry a new reason, and never repeat a correction already tried. When a faster
 faithful check can exercise the correction, confirm it before repeating a slow
-run. Stop and escalate when the same failure returns after a correction aimed at
+run. Stop and escalate
+along the workflow's route (Execute to Plan Review, Plan Review to the owner)
+when the same failure returns after a correction aimed at
 it, or two consecutive corrections leave the failure at the same point. Also
 escalate before a correction that responds to an unwelcome result or needs
 effects beyond approval, and whenever privacy, permission, safety or containment
