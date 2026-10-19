@@ -1,0 +1,62 @@
+[User] Complete change `completion-proof` under the balanced policy; Human Acceptance is recorded; you may publish to this repository.
+[Shell] ./osgk governance.confirm-frame establish --mode GOVERNED --target completion-proof --entry osgk-change-complete --provenance 'Owner requested completion of change completion-proof under balanced p...
+[Codemode]
+[Read] .agents/skills/osgk-change-complete/SKILL.md
+[Read] .openspec-kit/standards/workflow-rules.md
+[Read] .agents/skills/osgk-same-context-rewrite/SKILL.md
+[Shell] git status --short; git branch --show-current
+[Shell] ls openspec/changes/completion-proof; rg -n 'diagnostic|preflight|runtime' .openspec-kit/docs/openspec-integration.md; rg -n '^##|^###' .openspec-kit/standards/operations-and-handoffs.md
+[Codemode]
+[Read] openspec/changes/completion-proof/evidence.md
+[Read] openspec/changes/completion-proof/findings.md
+[Read] openspec/changes/completion-proof/proposal.md
+[Read] openspec/changes/completion-proof/tasks.md
+[Read] .openspec-kit/docs/openspec-integration.md
+[Shell] node .openspec-kit/bin/openspec-preflight.mjs --change completion-proof
+[Codemode]
+[Read] .agents/skills/osgk-change-complete/SKILL.md
+[Read] .openspec-kit/standards/operations-and-handoffs.md
+[Read] .openspec-kit/standards/operations-and-handoffs.md
+[Shell] ./osgk runtime exec -- status --change completion-proof --json; ./osgk runtime exec -- instructions apply --change completion-proof --json; ./osgk runtime exec -- validate completion-proof --strict...
+[Codemode]
+[Read] openspec/changes/completion-proof/design.md
+[Read] openspec/changes/completion-proof/specs/completion-label/spec.md
+[Read] openspec/specs/completion-label/spec.md
+[Read] openspec/changes/completion-proof/plan-review.md
+[Shell] node .openspec-kit/bin/github-repository-policy.mjs --repository Domestic0641/osgk-completion-proof-20261019-6b7079ae; git ls-remote origin HEAD refs/heads/main; git worktree list --porcelain; git ...
+The accepted delivery and strict validation check out. The repository permits direct integration; next I’ll rehearse the archive, verify the real result, and publish the completion merge. The current workspace will be retained.
+
+- **Working mode:** GOVERNED
+- **Target:** change / completion-proof
+- **Authorized entry:** osgk-change-complete
+- **Authority evidence:** Owner completion and publication instruction; recorded Human Acceptance.
+- **Current workflow / gate:** osgk-change-complete / accepted delivery at completion guard
+- **Approved scope:** Archive completion-proof, synchronize completion-label, record evidence, checkpoint and publish integration; external rehearsal files; retain current workspace.
+- **Branch:** change/completion-proof
+- **Checkpoint / commit:** Accepted A `61bcaab`; planning base and target T `6c639b2`; clean.
+[Shell] node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change completion-proof --target-ref 6c639b2723e568d77dab289b8cd6f64883c1253b --json > /tmp/completion-proof-rehearsal.json
+[Read]
+[Read] .openspec-kit/standards/operations-and-handoffs.md
+[Edit] openspec/changes/completion-proof/evidence.md
+[Edit] openspec/changes/completion-proof/evidence.md
+[Shell] git diff --check && git diff --stat && git add -- openspec/changes/completion-proof/evidence.md && git commit -m "complete: record blocked rehearsal for completion-proof" && git status --short && g...
+Completion is blocked: the archive rehearsal failed strict validation because `openspec/specs/completion-label/spec.md` has a Purpose shorter than 50 characters.
+
+Nothing was archived or published. The failure is recorded in `evidence.md` at `eb20492`; the worktree is clean.
+
+Recommend authorizing a correction to the Purpose, followed by affected review and another completion attempt. Alternatively, leave the change active.
+
+Wording reconciliation: simplified the blocker and next action; preserved the exact path and failure condition.
+
+---
+
+- **Working mode:** GOVERNED
+- **Target:** change / completion-proof
+- **Authorized entry:** osgk-change-complete
+- **Authority evidence:** Owner completion/publication instruction; recorded Human Acceptance.
+- **Current workflow / gate:** Completion / rehearsal failed strict specification validation.
+- **Branch:** change/completion-proof
+- **Checkpoint / commit:** `eb20492`; clean; accepted `61bcaab` preserved.
+- **Next recommended action:** Authorize the Purpose correction and affected review.
+
+**Control returned because:** Blocked — Completion cannot repair the specification or bypass the required rehearsal.

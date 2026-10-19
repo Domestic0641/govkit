@@ -1,0 +1,34 @@
+{
+  "status": "specs-invalid",
+  "paths": [
+    "openspec/specs/completion-label/spec.md"
+  ],
+  "detail": {
+    "summary": {
+      "totals": {
+        "items": 1,
+        "passed": 0,
+        "failed": 1
+      },
+      "byType": {
+        "spec": {
+          "items": 1,
+          "passed": 0,
+          "failed": 1
+        }
+      }
+    },
+    "items": [
+      {
+        "id": "completion-label",
+        "issues": [
+          {
+            "level": "WARNING",
+            "path": "overview",
+            "message": "Purpose section is too brief (less than 50 characters)"
+          }
+        ]
+      }
+    ]
+  }
+}

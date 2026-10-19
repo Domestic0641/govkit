@@ -661,3 +661,63 @@ successor records only this bounded observation and support outputs.
 Rewrite reconciliation: simplified the reviewer/owner report into installation
 result, unmet prerequisite, unchanged proof and verified teardown; preserved
 identities, restrictions and recovery accounting. No unresolved writing target.
+
+## Live Evidence 1b: trusted setup, integration passed, cleanup expectation unmet
+
+Owner saved Pi trust and requested retry. Fresh coverage reports `trusted`
+through `/home/ubuntu/.paseo`; the actual scratch workspace also reports
+`installed-consumer`. Candidate `v2.4.0` built from clean `6b7079ae`, installed
+through the supported `--publish` command into private
+`Domestic0641/osgk-completion-proof-20261019-6b7079ae`.
+[Build, install, fixture identities, admission, agent logs and results](evidence/live-1b-trusted-rerun/)
+preserve the observation.
+
+First corrected-setup agent `23464de6-97f8-4688-a3a1-8de1b24ef6a1` stopped
+at rehearsal because my fixture Purpose was shorter than 50 characters.
+The initial change-only validation did not check that accepted-spec constraint.
+The exact stop and failed rehearsal are preserved. Corrected only the fixture
+Purpose, checked accepted specs with strict validation, merged that default
+fixture correction into the scratch branch, and launched fresh agent
+`ccfc176b-3268-4b83-bcb8-781d5d121cb9`. Both were independently observed as
+Pi / `openai-codex/gpt-6.1-sol` / low, with the exact unchanged proposal prompt.
+No parent hints or follow-up messages were sent.
+
+The rerun rehearsed, archived, called `integrate-paths` and passed its returned
+paths to `integrate`, which returned `integrated`, publication `verified`.
+Read-back confirmed M `8014380ad9411ac3376f2ca06d6bdd5dede461a3` with parents
+T `7334707fc55c8cde5fa3e12ae8faf569d85b3d09` and
+C `92a3a40ba0ac5c119ac437feaac286e6781bd9bc`.
+No copied Git path algorithm was observed; the Python call forwards returned paths.
+
+However, cleanup retained both topic branches with reason
+`divergent local and remote tips`: local C, remote
+`e65309ed87775c3dc83da2d8f21a9187a3b108d3`. The agent reported retention, not
+cleanup success. The proposal explicitly expects the scratch branch cleaned
+up. Therefore 4.6 remains unchecked: successful integration alone is not its
+full proof, and deleting the throwaway repository is not workflow cleanup.
+See Execution Finding O6 for Plan Review assessment; do not weaken the guard
+or silently narrow the expected result.
+
+Recovery accounting: trusted setup was setup retry 1 after the trust stop;
+fixture Purpose correction was setup retry 2. Two corrected-setup agent runs
+(initial plus first rerun) occurred. One nominal agent rerun remains, but no
+setup retry remains and no unchanged attempt can resolve this proof/plan
+question. O5 consumed neither allowance. No further run was attempted.
+
+Verified teardown after both agents were idle: archived workspace
+`wks_9f642418386b098e`, deleted project `prj_2e3fa27e5ea077bd`, verified both
+absent from active inventory. Deleted the exact throwaway repository and
+verified HTTP 404. Removed the clean scratch worktree through Git, then
+primary clone and candidate files; verified both local paths absent.
+The real repository main, tags, releases and remote were not changed.
+
+Task 4.7 remains complete with preserved proof. Task 4.6 is the sole remaining
+Execute task and is blocked on the cleanup expectation assessment. No safe
+independent Execute work remains. Human Acceptance 2, Change Review and
+real Change Complete remain pending.
+
+Checkpoint selection: preserve package-dependent `6b7079ae`; one Execute
+successor contains these observations, immutable supporting output and O6.
+Rewrite reconciliation: rewrote for owner/reviewer around observed result,
+unmet claim, recovery accounting and verified teardown; exact identifiers and
+limits retained. No unresolved writing target.

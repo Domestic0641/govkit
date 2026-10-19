@@ -233,3 +233,26 @@ Preserved: D2 implementation, prior synthetic and script evidence, documentation
 and leftover search. Unproven: task 4.6, Change Review, Human Acceptance 2 and
 Live Evidence 2. This finding authorizes no installer or protected-plan edit.
 No safe independent execution task remains.
+
+## Execution Finding O6 — Live 1b integration succeeds but topic cleanup is retained
+
+The fresh minimal-prompt agent used the installed candidate and completed
+rehearsal, archive, integrate-paths and integrate. Publication and T/C parents
+were independently verified. However, embedded cleanup retained both topic
+branches because local C and the earlier remote topic tip differed. The
+agent accurately reported retention. Exact result and logs are linked from
+evidence.md under the trusted-setup observation.
+
+Live Evidence 1b requires the scratch branch cleaned up, so 4.6 is not done.
+Plan Review Stage 2 must assess this mismatch against the accepted safeguards
+and plan: determine whether a supported in-scope instruction correction can
+satisfy the existing cleanup expectation or whether protected-plan meaning
+needs correction. This finding grants no guard change, extra push, rerun,
+acceptance or narrowed proof. Do not treat disposable-repository teardown as
+Completion cleanup.
+
+Preserve the successful integration evidence, original completion proof,
+minimal prompt/model, installed-consumer check and no-real-remote-effects
+boundary. Setup retry allowance is exhausted; one nominal agent rerun remains
+but does not authorize new setup effects or a changed plan. Verified teardown
+is complete. No safe independent Execute work remains.

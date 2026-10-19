@@ -1,0 +1,65 @@
+{
+  "result": {
+    "schema": "osgk-integrate/v1",
+    "status": "integrated",
+    "repository": "/home/ubuntu/.paseo/worktrees/0omcn3oi/completion-proof",
+    "remote": "origin",
+    "defaultBranch": "main",
+    "sourceBranch": "change/completion-proof",
+    "base": "6c639b2723e568d77dab289b8cd6f64883c1253b",
+    "approvedTip": "92a3a40ba0ac5c119ac437feaac286e6781bd9bc",
+    "expectedDefaultTip": "7334707fc55c8cde5fa3e12ae8faf569d85b3d09",
+    "observedDefaultTip": "7334707fc55c8cde5fa3e12ae8faf569d85b3d09",
+    "targetTip": "7334707fc55c8cde5fa3e12ae8faf569d85b3d09",
+    "mergeTip": "8014380ad9411ac3376f2ca06d6bdd5dede461a3",
+    "changedPaths": [
+      "label.txt",
+      "openspec/changes/archive/2026-10-19-completion-proof/.openspec.yaml",
+      "openspec/changes/archive/2026-10-19-completion-proof/design.md",
+      "openspec/changes/archive/2026-10-19-completion-proof/evidence.md",
+      "openspec/changes/archive/2026-10-19-completion-proof/findings.md",
+      "openspec/changes/archive/2026-10-19-completion-proof/plan-review.md",
+      "openspec/changes/archive/2026-10-19-completion-proof/proposal.md",
+      "openspec/changes/archive/2026-10-19-completion-proof/specs/completion-label/spec.md",
+      "openspec/changes/archive/2026-10-19-completion-proof/tasks.md",
+      "openspec/specs/completion-label/spec.md"
+    ],
+    "publication": "verified",
+    "cleanup": {
+      "schema": "osgk-branch-cleanup/v1",
+      "repository": "/home/ubuntu/.paseo/worktrees/2zzjpg1o/osgk-completion-proof-Kk6siX/source",
+      "mode": "published",
+      "defaultBranch": "main",
+      "defaultTip": "8014380ad9411ac3376f2ca06d6bdd5dede461a3",
+      "status": "assessed",
+      "candidates": [
+        {
+          "branch": "change/completion-proof",
+          "localTip": "92a3a40ba0ac5c119ac437feaac286e6781bd9bc",
+          "remoteTip": "e65309ed87775c3dc83da2d8f21a9187a3b108d3",
+          "worktreePaths": [
+            "/home/ubuntu/.paseo/worktrees/0omcn3oi/completion-proof"
+          ],
+          "local": "retained",
+          "remote": "retained",
+          "reason": "divergent local and remote tips",
+          "verification": "not-attempted"
+        }
+      ],
+      "localDefault": {
+        "status": "advanced",
+        "before": "7334707fc55c8cde5fa3e12ae8faf569d85b3d09",
+        "after": "8014380ad9411ac3376f2ca06d6bdd5dede461a3",
+        "reason": "fast-forwarded to published default"
+      },
+      "reason": "cleanup assessed; retained state is not permission to remove",
+      "limitations": "Release assertions are workflow-qualified, not authenticated; arbitrary external filesystem users cannot be excluded by Git.",
+      "startupCheckout": "/home/ubuntu/.paseo/worktrees/0omcn3oi/completion-proof",
+      "invokingCheckout": "/tmp/osgk-integrate-lcmiEV/worktree",
+      "commonDirectory": "/home/ubuntu/.paseo/worktrees/2zzjpg1o/osgk-completion-proof-Kk6siX/source/.git",
+      "operationId": null
+    },
+    "reason": "merge independently verified",
+    "recoverableWorktree": null
+  }
+}
