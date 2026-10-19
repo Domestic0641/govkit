@@ -416,3 +416,55 @@ as an `execute:` successor. No implementation or prior proof changed.
 Same-context rewrite: simplified this blocker and owner return around the
 missing scope, unchanged launch approval and absence of remote effects;
 retained exact account, scope, task and authority limits. No ambiguity.
+
+## Live Evidence 1b: attempt 1 stopped at Pi trust
+
+Deletion-capable authentication was verified (`delete_repo` present) before
+setup. Created private `Domestic0641/osgk-completion-proof-20261019-59da8d` under the same account as the real remote.
+Seeded the delivered tree from `355d505bfb85fea8020df659cb8156a28869a068` and the bounded label fixture.
+Planning base B: `197de863ce48587433fda2410d892a82ded2c8f0`; published default T: `82b679e1f3b9a8798b4896856168f40e19f66529`;
+accepted scratch A: `de1215a1f1fd984445d9ad34663c749eb03b31eb`. Fixture capability `completion-label` modifies
+one accepted requirement from alpha to beta, with matching implementation and
+owner-approved fixture acceptance. Strict scratch validation passed.
+A local setup correction separated the change and capability names to avoid
+CLI ambiguity; it changed no kit behavior. No real project remote was used.
+
+The approved exact prompt launched session
+`8fdfae66-0151-4399-b907-d469d137b146` in
+`/tmp/osgk-completion-proof-5cp95mln/source`, workspace
+`wks_d3368d2ccba0ed6a`. Inspection confirmed provider Pi,
+`openai-codex/gpt-6.1-sol`, thinking `low`, exact cwd, then idle.
+The only agent command was `./osgk governance.confirm-frame`.
+Its stop and final report are retained verbatim in
+[attempt 1](evidence/live-1b-attempt-1.txt).
+
+Result: **inconclusive** for completion behavior. The agent stopped before
+Governance admission because Pi had no saved trust decision for the disposable
+folder. It never reached rehearsal, archive, `integrate-paths` or `integrate`.
+No M exists and none of those behaviors is claimed proven. The frozen claim
+remains the proposal's end-to-end integrated result; this observation neither
+establishes that claim nor identifies a helper/instruction defect. Do not
+modify trust settings or bypass the gate on the owner's behalf.
+
+Teardown completed even after failure: verified idle agent, clean native test
+worktrees and unchanged published A/T; archived the test-created workspace
+through Paseo's public API, removed its test project, and confirmed neither
+remained active. Deleted exactly `Domestic0641/osgk-completion-proof-20261019-59da8d` with `gh repo delete --yes`;
+`gh api repos/Domestic0641/osgk-completion-proof-20261019-59da8d` returned HTTP 404. Removed the released native test
+worktree with `git worktree remove`, then its primary clone. Verified the test
+root and all clones absent. No remote repository or local clone remains.
+
+Task 4.6 stays unchecked, blocked on an owner-made Pi trust decision for the
+next test location. Launch approval remains settled. One initial agent run,
+zero of two permitted reruns used. Resume only after trust is qualified; preserve
+this stop and use a fresh session with the same minimal prompt. No kit edit is
+justified by this platform prerequisite. All other Execute tasks are complete,
+no independent safe work remains, and Change Review has not begun.
+
+Checkpoint choice: preserve relied-upon `355d505b`; create one `execute:`
+successor containing only this observation and the verbatim attempt report.
+No implementation, accepted specs, review dispositions or acceptance changed.
+Same-context rewrite covered this entry and the owner blocker report: organized
+observed setup, agent stop, limitation, verified cleanup and next prerequisite;
+retained exact prompt in the linked immutable report, identities, hashes and
+rerun limits. No unresolved protected-meaning question.
