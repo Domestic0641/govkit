@@ -619,3 +619,45 @@ no setup retries or agent reruns.
 
 Rewrite reconciliation: simplified this observation for the reviewer around
 result, prompt handling, teardown and limits; exact evidence retained in links.
+
+## Live Evidence 1b after D5 — stopped before launch on trust prerequisite
+
+Candidate `v2.4.0` built from clean `df8af4c6`. Supported installation with
+`--publish` into private
+`Domestic0641/osgk-completion-proof-20261019-df8af4c6` returned `integrated`.
+The repository initially had one empty commit. Recorded
+[build/install and fixture identities](evidence/live-1b-d5-setup/):
+B = T = `b919da7bdbebdc77673d3135dbe26fe112a6204c`;
+A = `0982da7c88c5b76aeb9078325c69acfd48f28b50`.
+The fixture is completion-proof / completion-label, alpha to beta, with
+owner-approved fixture acceptance; no real-project acceptance was written.
+
+The primary clone was beneath the previously approved trusted directory
+`/home/ubuntu/.paseo/worktrees/2zzjpg1o`. Paseo's canonical workspace creation
+placed its scratch worktree instead at
+`/home/ubuntu/.paseo/worktrees/2zdkhqck/completion-proof`, workspace
+`wks_390e7f6ef79f58c2`. The required read-only checks found
+`installed-consumer` but `no-saved-decision` for Pi trust; suggested folder
+`/home/ubuntu/.paseo/worktrees/2zdkhqck`. No trust setting was changed and no
+agent was launched. This proves supported remote installation, not completion.
+The minimal prompt/model and all completion proof obligations remain unchanged.
+
+Recovery accounting: this setup is stopped for an owner-made trust decision,
+not retried. No corrected-setup agent run or rerun was consumed. O5 consumes
+neither allowance. This setup observation does not reset any prior limits.
+Task 4.6 remains unchecked; no other Execute task remains. Change Review,
+Human Acceptance 2 and real Completion remain pending.
+
+Verified teardown: clean scratch worktree and remote A/T observed before
+cleanup; archived the scratch workspace, deleted project
+`prj_27e2c916b49904e7`, and verified both absent from active inventories.
+Deleted the exact throwaway GitHub repository; read-back returned HTTP 404.
+Removed the scratch worktree, primary clone, extracted candidate and archive;
+verified both scratch path and temporary root absent. Installer cleanup had
+already removed its worktree. Real main, tags, releases and remote untouched.
+
+Checkpoint selection: preserve package-dependent `df8af4c6`; one Execute
+successor records only this bounded observation and support outputs.
+Rewrite reconciliation: simplified the reviewer/owner report into installation
+result, unmet prerequisite, unchanged proof and verified teardown; preserved
+identities, restrictions and recovery accounting. No unresolved writing target.
