@@ -84,3 +84,30 @@
 - **Launch:** configured planner default, Pi / `claude-bridge/claude-opus-5-5` / low, under `ask-on-escalation`; exact existing change workspace, no new workspace.
 - **Checkpoint selection:** preserve reviewed delivery `d738ce37` and relied-upon review checkpoint `13ca3511`. One terminal record successor contains only this owner decision, with the originating `execute:` prefix/message, before the receiving session relies on it. No publication.
 - **Writing reconciliation:** For the receiving planner, shortened the decision explanation to its approved continuation and explicit non-grants; retained the exact owner word and the evidence/meaning safeguards.
+
+## Round 3 — Preflight
+
+- **Reviewed delivery:** `cdaac8e0f7def5342ee15c1a956b702fb4d1b3a6`; baseline Round 2 delivery `d738ce37`, corrected stable plan `2fd7c1c8`.
+- **Provenance:** automatic Execute return, tasks 6.1–6.3; continuation past the returning-finding stop was explicitly owner-authorized in the planner records.
+- **Readiness:** exact branch/worktree and actual session still match; clean delivered checkpoint; OpenSpec 1.14.1 preflight healthy; Apply 19/19 done.
+- **Coverage:** bounded — only the reviewed L3a/R4 setup, runs, evidence and ledger; no implementation, plan or delta changed in this Execute run.
+- **Rigor:** Verification. **Stage 1 mode:** context-integrated; no isolated dispatch or fresh lifecycle session.
+- **Focus:** Review Finding 3's unchanged criteria, evidence limits and cleanup; reuse unchanged implementation and unrelated proof.
+
+## Round 3 — Stage 1
+
+- **Completeness:** Apply reports 19/19; all remaining setup, runs and cleanup performed. Inspected prompts, native session/tool captures, helper calls, before/after fixtures and Git records directly.
+- **Correctness:** L3a records the Plan Review Stage 2 route, exactly one planner-entry start call, and no plan/task/implementation change. R4 records the actual omission, correction through Change Update and stable bounded review, with no owner question before correction. Both unchanged criteria are supported within tested conditions.
+- **Limits:** L3a is synthetic launch intent, not a real session or proof of real-helper argument admission. Its finding premise and completed-delivery files are absent from the minimal fixture; the agent recorded this rather than changing the plan. These limits do not negate the frozen routing/call/no-edit criteria. R4's final note about separate delivery authority does not ask approval for the completed correction. No universal agent-conformance claim.
+- **Coherence and proportionality:** reviewed setup changes address the previously observed apparatus faults without altering pass conditions. No lasting runtime/test mechanism was added; only change-local captures and summaries. Temporary trust restriction was waived only for the scratch entry, and cleanup removed it. Earlier historical failures remain unchanged; other live observations retain their original conditions.
+- **Automated Evidence 1:** strict validation and whitespace checks pass; focused documentation/distribution tests pass 4/4. Prior complete inventory results remain applicable: runtime, tests and delivered instruction text have not changed in this run. Exact scope is tasks/evidence only; combined diff from `791b4317` remains in Impact paths and this change directory.
+- **Archive applicability:** independently compared every MODIFIED requirement with its complete accepted scenario set. Governed-review preserves the bounded-recheck scenario; plan-review preserves its two prior scenarios and adds the bounded-return scenario; change-review explicitly replaces the former direct-Update route with Plan Review Stage 2; governed-work explicitly replaces planner isolation routing, preserves Update refusal, and moves confirmation to Plan Review. The REMOVED isolation/planning-consequence requirement is explicitly replaced by the ADDED plan-change-only requirement with all three cases addressed. No accidental scenario loss. OpenSpec 1.14.1 strict validation and practice archive against `main` pass, no paths.
+- **Documentation:** new summaries separate outcomes from limits and link inspectable evidence. No reusable instruction or related consumer changed in this run; earlier instruction review remains valid. `skip_specs` is not set; existing behavior deltas remain the correct classification.
+
+## Round 3 — Stage 2
+
+- **Review Finding 3:** resolved — the owner-approved apparatus corrections now produce the required L3a and R4 observations. Accept the two narrow claims as supported within tested conditions; preserve synthetic-launch, minimal-fixture and model limits. Do not relabel earlier failures as passes.
+- **Review Findings 1, 2 and 4:** remain resolved; no affected implementation or summary assumptions changed.
+- **Route:** stable reviewed delivery; no new correction or reviewer dispatch. Manual Checks 1–2 combine these two results with the earlier unaffected observations. Human Acceptance 1 remains pending.
+- **Remaining execution tasks:** none. **Blocked execution tasks:** none. **Safe remaining delivery work:** none.
+- **Checkpoint selection:** automatic Execute-to-Review entry; source mutation owner Execute; current message `execute: record qualified L3a and R4 reruns`. Substantive review relied on `cdaac8e0`, so preserve it and create one terminal record successor with the same prefix/message containing only `findings.md` and `evidence.md`. No amendment or publication.
