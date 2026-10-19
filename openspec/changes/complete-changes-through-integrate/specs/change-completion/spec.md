@@ -87,12 +87,11 @@ commit a recovery checkpoint.
 ### Requirement: Completion integrates through the shared command on the publishing route
 After its rechecks and reconciliation, Completion SHALL integrate **C** through
 `./osgk integrate` on a publishing route, binding the change branch, **C**,
-planning base **B**, qualified **T** and exactly the paths reported by
-`./osgk integrate-paths` for those commits. The skill SHALL NOT compute Git
-paths itself; a `stopped` path report stops before integration. It SHALL
-record the command's results and run no second merge, push or cleanup. A
-local-only route SHALL keep the local merge and local-only cleanup. A/C/T,
-archive, rehearsal and roadmap safeguards stay Completion's.
+**B**, qualified **T** and exactly the paths `./osgk integrate-paths`
+reports, computing no Git paths itself. It SHALL record the results and run no
+second merge, push or cleanup. A
+local-only route SHALL keep the local merge and local-only cleanup.
+Completion keeps its A/C/T, archive, rehearsal and roadmap safeguards.
 
 #### Scenario: Direct completion succeeds
 - **WHEN** the publishing route is authorized and `./osgk integrate` returns `integrated` or `already-integrated` with verified publication
