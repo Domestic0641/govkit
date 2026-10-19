@@ -163,3 +163,42 @@ receives exact owner words and completion report provenance. Same-context rewrit
 covered the owner explanation and this handoff: simplified the instruction
 inventory and separated observed blocker, revised assessment and proposed review
 scope; preserved quoted feedback, limits, authority and unresolved decisions.
+
+## Execution Finding O4: Live Evidence 1b source copy cannot load Pi
+
+Execute input to Plan Review Stage 2; not an approved plan correction.
+
+The owner-approved Live Evidence 1b copies the delivered source tree to a
+throwaway private GitHub repository, then starts a fresh Pi completion agent.
+Attempt 1 stopped for missing trust. After the owner approved the trusted
+location, attempt 2 passed trust qualification but failed before agent creation
+with `source-checkout-identity-unqualified`. Exact attempts and verified
+teardown are in `evidence.md` and its linked attempt reports.
+
+`.openspec-kit/lib/pi-bundled-source.mjs` intentionally admits only canonical
+source origin or a recognized installed consumer. The planned copied source
+has the throwaway origin and no verified installed state. This source guard
+must not be disabled, weakened, spoofed or bypassed to make evidence pass.
+The failed observation does not establish a Completion/helper defect.
+
+Plan Review should assess a supported setup for testing the delivered kit as
+a recognized installed consumer in the disposable repository, including how a
+candidate containing the current delivery is qualified and installed, how
+unmanaged source-tree collisions are avoided, and which local build/install,
+publication, fixture acceptance and teardown effects require exact approval.
+Keep the fresh minimal-prompt agent, real GitHub integration/read-back,
+verified deletion, finite recovery and no-real-main-effects obligations.
+Do not replace the agent proof with a script or mark 4.6 done.
+
+Preserved: implemented D2 and its synthetic regression/consistency evidence,
+Documentation Plan delivery, leftover inventory and historical script proof.
+Unproven: Live Evidence 1b; task 4.6; dependent Change Review/acceptance readiness.
+Live Evidence 2 remains separately gated at real Completion. One initial agent
+and one failed rerun launch used; at most one further rerun remains unless the
+owner approves a reviewed change to that limit.
+
+No plan amendment or implementation expansion is authorized by this finding.
+Receiving planner must assess the exact protected-plan correction, obtain any
+missing owner approval, use Change Update then stable Plan Review, and only
+then hand back to Execute. Real Change Complete and Human Acceptance 2 remain
+outside current authority. No safe independent Execute task remains.

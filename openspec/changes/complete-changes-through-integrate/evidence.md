@@ -468,3 +468,58 @@ Same-context rewrite covered this entry and the owner blocker report: organized
 observed setup, agent stop, limitation, verified cleanup and next prerequisite;
 retained exact prompt in the linked immutable report, identities, hashes and
 rerun limits. No unresolved protected-meaning question.
+
+## Live Evidence 1b: attempt 2 exposed a setup/plan contradiction
+
+Owner approved the trusted location (“agree”). Read-only `piTrustCoverage`
+reported `trusted`, covered by `/home/ubuntu/.paseo/worktrees/2zzjpg1o`.
+Created private `Domestic0641/osgk-completion-proof-20261019-1182f9` with delivered tree `e4a8e01ad6c5aaa92f4ae144d21586a97cc995d3` and
+accepted scratch fixture `completion-proof` / capability `completion-label`.
+B = T = `32768f506f731d1e4394cef6b602b49e4a20843b`; accepted fixture A = `a183097caf26b21d29addc53c3bf2cc3e0875129`.
+Scratch preflight and strict validation passed. The primary checkout stayed
+on main; the scratch branch occupied one registered linked worktree. Created
+test project `prj_d8d575ad67927760` at the primary checkout and workspace
+`wks_b281302f82f72686` at the scratch worktree.
+
+One approved rerun was attempted using Pi, `openai-codex/gpt-6.1-sol`, low,
+with the unchanged exact prompt. Paseo returned `AGENT_CREATE_FAILED` before
+creating a session: the bundled extension threw
+`source-checkout-identity-unqualified`. Read-only agent inventory contained no
+matching attempt. [Exact launch response](evidence/live-1b-attempt-2.txt).
+No agent performed Governance, rehearsal, archive or integration.
+
+Direct source inspection explains the failure:
+`.openspec-kit/lib/pi-bundled-source.mjs` accepts either a recognized installed
+consumer (verified managed install state) or the exact canonical kit-source
+origin. A copy of this source tree under a new GitHub repository is neither.
+The refusal is an existing safeguard, not a demonstrated defect in Completion
+or `integrate-paths`. Disabling extensions, forging installation state or
+spoofing the real origin would invalidate the proof and was not attempted.
+The supported installer owns recognized consumer state, and rejects existing
+unmanaged collisions. Adopting that consumer route would require a different
+reviewed setup rather than silently adding a receipt or altering the guard.
+
+Result: **inconclusive** for end-to-end completion; the setup assumption in
+Live Evidence 1b needs Plan Review Stage 2 assessment. Task 4.6 remains open.
+One initial agent run and one failed rerun launch have been observed; at most
+one further rerun remains under the current bound, subject to any reviewed
+correction. No third attempt is authorized merely by this finding.
+
+Teardown completed: verified clean native worktrees and unchanged remote A/T;
+archived the test workspace through Paseo, deleted the test project, and
+confirmed neither remained active. Deleted `Domestic0641/osgk-completion-proof-20261019-1182f9`;
+GitHub read-back returned HTTP 404. Removed the released native test worktree,
+primary clone and test root; verified all absent. The real repository's main
+and remote were not mutated. No throwaway repository or clone remains.
+
+Execute cannot settle the new setup/proof realization. All other tasks remain
+complete and their bounded evidence is preserved; Change Review, Human
+Acceptance 2 and real Change Complete remain pending. The exact input for
+Plan Review is in `findings.md` under Execution Finding O4.
+
+Checkpoint: preserve relied-upon `e4a8e01a`; one Execute successor owns this
+observation, exact response and plan-input finding. No implementation changed.
+Same-context rewrite targets: this evidence, O4 and the session handoff for the
+owner/planner. Reorganized around observed failure, canonical guard, proof
+limit and required assessment; retained exact error, identities, rerun limits,
+teardown and approval boundaries. No protected plan was rewritten.
