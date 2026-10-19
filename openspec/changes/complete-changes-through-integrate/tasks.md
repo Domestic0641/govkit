@@ -67,7 +67,7 @@ are the source for every reopened task.
 - [x] 4.3 Rename the existing Live Evidence 1 record in `evidence.md` to say it
   ran the rehearsal script, not an agent. No rerun is needed unless the helper
   changes (it does not).
-- [ ] 4.7 Implement design D5 in `.openspec-kit/bin/osgk-updater.mjs`
+- [x] 4.7 Implement design D5 in `.openspec-kit/bin/osgk-updater.mjs`
   (`generatedApprovalPaths` adds `<root>/.openspec-target` for each derived
   skill root that receives generated workflows; `scopeForPreparation` adds
   `openspec/specs/.gitkeep` and `openspec/changes/archive/.gitkeep` for

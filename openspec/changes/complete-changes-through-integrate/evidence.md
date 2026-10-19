@@ -596,3 +596,26 @@ local install succeeds. No publication is needed for this candidate.
 Rewrite reconciliation: this entry is for the receiving reviewer and executor.
 Rewrote around result, limitation, next proof and checkpoint dependency;
 retained exact commands, counts and approval boundaries. No unresolved target.
+
+### D5 local install check — passed
+
+Built unpublished candidate `v2.4.0` from `e2bde198` with predecessor
+`v2.3.3` / `1f19e891`. [Build hashes](evidence/d5-local-install/build.json),
+[installer transcript](evidence/d5-local-install/install-tty.log), and
+[result](evidence/d5-local-install/result.json) preserve the exact observation.
+The proposal's candidate install command, without `--publish`, returned
+`prepared`, `localOnly: true`, commit `450a90c979d0ebdb1e5c38a76a3e72d086651e96`.
+The target had one empty commit and no remote. The prepared commit includes
+the generated marker and placeholders; no unapproved-path refusal occurred.
+The initial non-TTY invocation declined before preparation; reran the same
+command through a PTY and answered its disclosed confirmation with `yes`.
+No installer change or publication flag was used to avoid the prompt.
+
+Verified the prepared commit existed, removed its clean installer worktree
+with `git worktree remove`, deleted the local repository and candidate files,
+and verified both temporary paths absent. Task 4.7 is complete. This proves
+local installation, not agent completion or remote publication. O5 consumes
+no setup retries or agent reruns.
+
+Rewrite reconciliation: simplified this observation for the reviewer around
+result, prompt handling, teardown and limits; exact evidence retained in links.
