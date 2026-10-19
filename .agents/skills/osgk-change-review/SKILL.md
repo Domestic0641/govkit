@@ -276,9 +276,9 @@ with these exact values:
 5. Independently compare delivered behavior with the `skip_specs`
    classification approved by the latest valid Plan Review. If a marked
    change affects an accepted
-   requirement or scenario, record a blocking contradiction and route plan
-   correction through Change Update before delivery can become acceptance
-   ready. Do not repair metadata or create deltas during review.
+   requirement or scenario, record a blocking contradiction
+   as a possible plan change and route it to Plan Review Stage 2 before
+   delivery can become acceptance ready. Do not repair metadata or create deltas during review.
 6. Use CLI-reported nested task progress and schema-reported artifact,
    capability, and action-context paths. Any reported incomplete nested task
    makes delivery incomplete; do not replace that result with a flat parser.

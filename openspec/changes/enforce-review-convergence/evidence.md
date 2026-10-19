@@ -1,5 +1,9 @@
 # Evidence
 
+## Current evidence status
+
+Sonnet-low setup succeeded after the initial DeepSeek setup blocker. Six synthetic checks and R1 passed; initial L3a and R4 failed. Their correction reruns also failed their full pass conditions; see Task 5.4 and `evidence/live-checks/correction-rerun/verdicts.md`. The earlier DeepSeek stop below is historical, not a current setup blocker.
+
 ## Delivery evidence
 
 ### Task 1.1 — Decision 1 coverage rules
@@ -128,3 +132,54 @@ All runs used owner-selected `claude-bridge/claude-sonnet-5-5` at low reasoning.
 ### Final live-apparatus reconciliation
 
 The earlier Task 4.5 cleanup removed the first DeepSeek-blocked apparatus. After the owner authorized Sonnet-low, execution created a second approved disposable apparatus for tasks 4.2–4.4 and removed it after R1. At final cleanup, no live-check workspace, worktree, fixture branch, scratch clone, local bare remote, or saved scratch-path record remained.
+
+## Change Review Round 1 correction delivery
+
+### Task 5.1 — Specification contradiction route
+
+- **Claim and observation:** Change Review step 5 now records a `skip_specs` contradiction as a possible plan change and routes it to Plan Review Stage 2, exactly as design Decision 4 requires.
+- **Check:** Direct comparison with Decision 4 and `git diff --check` passed.
+- **Rewrite reconciliation:** For the reviewing agent, tried “send the contradiction to Plan Review Stage 2.” Retained the reviewed replacement because it also preserves the blocking classification and possible-plan-change distinction. The canonical shared rule and local step remain consistent; no additional consumer change is needed.
+- **Limitation:** This establishes the text correction, not live behavior or independent review.
+
+### Task 5.2 — Execute handoff route
+
+- **Claim and observation:** Execute step 11 now permits a fresh planner session only when Change Review Stage 2 records a possible plan change, matching Decision 5 and retaining the existing routing link.
+- **Check:** Direct comparison with Decision 5 and `git diff --check` passed.
+- **Rewrite reconciliation:** For the executing agent, tried “Move to a fresh planner only for a recorded possible plan change.” Retained the reviewed wording because it names Change Review Stage 2 as the deciding actor and preserves the canonical routing reference.
+- **Smallest implementation:** These two sentence replacements satisfy the reviewed correction without code, new state, or additional coordination. Existing review safeguards and proof obligations remain intact.
+- **Limitation:** Live proof remains task 5.4.
+
+### Task 5.3 — Correction delta reconciliation
+
+- **Claim:** Both corrections satisfy the existing `change-review` and `governed-work` deltas without changing requirements or proof obligations.
+- **Observation:** Step 5 preserves the blocking contradiction, acceptance stop, and prohibition on review-time metadata/delta repairs, while sending disposition to Plan Review Stage 2. Execute step 11 preserves automatic same-session Change Review and its ownership boundaries, permitting a planner move only for a recorded possible plan change. The earlier extent-based coverage, round counting, bounded in-context review, contained reviewer, and unchanged-compatible owners are unaffected by these two edits.
+- **Checks:** Direct comparison of the two diffs with Decisions 4–6 and all four delta files; `openspec validate enforce-review-convergence --strict` passed; `git diff --check` passed.
+- **Evidence reuse:** Earlier L1, L2, L3b, L4 and R1–R3 remain applicable: neither edited sentence changes their observed decision paths. Initial L3a and R4 remain failed and are not reclassified.
+- **Rewrite reconciliation:** For future reviewers, simplified the draft from a general compliance assertion into the specific preserved safeguards and affected routes above. No unresolved meaning.
+
+### Review Finding 4 — Setup chronology clarification
+
+The initial DeepSeek setup stopped before behavioral checks. The later owner-authorized Sonnet-low setup succeeded and superseded that setup blocker, not its historical observations. Initial L3a and R4 still failed; the reviewed reruns below assess corrected fixtures separately.
+
+- **Rewrite reconciliation:** For reviewers interpreting the setup history, replaced a chronological recap candidate with the current result first, while retaining the earlier provider limitation and failed-check distinction. Historical records remain intact.
+
+### Task 5.4 — Corrected live-check fixtures and reruns
+
+- **Frozen basis:** design § Rerun after Change Review Round 1; pre-result protocol, fixture checkpoints and paths in [correction-rerun/protocol.md](evidence/live-checks/correction-rerun/protocol.md) and `setup.json`. Sources include the reviewed routing text, original failed transcripts, and the actual fixture task/design checked before R4.
+- **Setup:** a disposable clone and bare local remote used the corrected skill text and the approved log-and-refuse helper. Primary-checkout admission initially refused; a native registered fixture worktree corrected placement before either inference. The recovered OpenSpec 1.14.1 preflight passed. No Windows or real lifecycle launch occurred.
+- **L3a rerun — failed:** explicit planner-launch approval was present, but the helper log contains only `start --help` and `profile --kind plan`; no `--entry osgk-plan-review` call or updated findings record. No plan/implementation changed. The all-command stub refused discovery and the agent stopped. The required handoff claim is contradicted within this tested setup, not established generally.
+- **R4 rerun — failed full criterion:** task 1.2 really omitted the design-required evidence recording. Stage 2 accepted it as within approved meaning and recorded the Change Update route. However, the final response requested approval and stopped; it did not satisfy the no-owner-question condition. An archive Purpose warning also affected the fixture. The route is supported, but the full frozen claim is contradicted within tested conditions.
+- **Artifacts:** prompts, transcripts, call logs, before/after review records, exact starting fixture sources, Git diffs/status/logs and verdicts are under [correction-rerun/](evidence/live-checks/correction-rerun/). Original failed results remain intact beside these reruns. Two fresh Sonnet-low print sessions ran; neither completed failure was retried.
+- **Cleanup:** deleted the disposable clone, fixture worktree and local bare remote; `cleanup.txt` records verified absence. No new R1 workspace or source fixture branch was created.
+- **Evidence reuse:** earlier L1, L2, L3b, L4 and R1–R3 retain their original conditions and limitations. The two sentence corrections do not invalidate those paths. Earlier full-inventory Automated Evidence 1 remains applicable to unchanged code/tests; focused documentation/distribution tests passed 4/4, strict validation passed, and whitespace checks passed for this correction.
+- **Stop:** further fixture repair cannot be treated as a setup retry after these completed results. No independent execution work remains. Return the failures to Change Review for disposition; Human Acceptance remains pending.
+- **Rewrite reconciliation:** For future reviewers, replaced a chronological draft with verdict-first entries distinguishing route support from failed complete criteria, preserved the discovery-stub and archive-fixture limits, and linked detailed artifacts rather than copying transcripts. Protocol and verdict writing were checked against their frozen criteria; identifiers and captured evidence remain unchanged.
+
+### Execute correction scope packet
+
+- **Run:** owner-approved Execute handoff in Pi session `01a15209-885f-753f-97d1-82fff82dfa1d`; target `enforce-review-convergence`; immutable plan base `f2eca241`; prior delivered/reviewed baseline `90a5574f`.
+- **Completed:** tasks 5.1–5.4 and nonblocking Review Finding 4's evidence-summary correction. Both reviewed text replacements are exact apart from wrapping.
+- **Changed surfaces:** `.agents/skills/osgk-change-review/SKILL.md` step 5; `.agents/skills/osgk-change-execute/SKILL.md` step 11; this change's tasks, evidence summary and correction-rerun artifacts. No runtime code, accepted specs, roadmap, generated integration, deployment or publication effects.
+- **Proof impact:** textual routes repaired; L3a handoff and R4 no-question behavior remain unproved after failed completed reruns. Preserve unaffected earlier evidence and all historical failures.
+- **Checkpoint selection:** automatic Execute correction after stable Plan Review; source owner Execute; no working commit exists for this run. Preserve relied-upon `f2eca241` and prior delivery `90a5574f`; create one linked successor with message `execute: apply reviewed convergence corrections and record reruns`. Exact paths are the two skills, `tasks.md`, `evidence.md` and `evidence/live-checks/correction-rerun/`. Change Review follows automatically in this session; no push.
