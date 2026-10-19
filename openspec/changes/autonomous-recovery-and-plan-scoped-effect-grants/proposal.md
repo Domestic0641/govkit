@@ -1,0 +1,205 @@
+# Proposal
+
+## Why
+
+The owner is pulled back into governed work far more often than the Kit
+intends. On 2026-10-19, control returned to the owner 173 times across the
+DAGSTR ETL and Governance Kit projects. About 75 of those returns came from
+Change Execute or Plan Review, not from planning conversations, acceptance or
+cleanup. Most fall into five patterns, and current Kit rules cause each one:
+
+| # | Pattern | Count | Cause in the Kit |
+| --- | --- | --- | --- |
+| 1 | Execute asks again for RDP, laptop, live-test or external effects the plan already described | ~8 | `osgk-change-execute`: "Plan text … is not a grant", so each new Execute session asks again |
+| 2 | Execute stops on a missing prerequisite it could have fixed (release files, Python dependencies, test folder, trust file, login) | ~14 | Plans have no environment-readiness tasks for remote hosts; Execute treats every missing prerequisite as an immediate stop |
+| 3 | Execute stops without retrying | several | Execute's stop rules fire before the recovery standard's retry allowance |
+| 4 | Execute asks the owner before handing a problem to Plan Review | ~8 | The skill returns the problem to the owner instead of launching Plan Review |
+| 5 | Plan Review asks about every correction, then again before Execute | ~35 | Every protected-plan change goes to the owner, including setup steps and rerun limits; a stable plan "needs separately qualified Change Execute authority" |
+
+Also, the Kit's default model roles run `osgk-plan-review` on the planner
+role (Opus 5.5 low). Projects without an overlay, such as DAGSTR ETL, ran
+Plan Review on that weaker setting.
+
+The discovery data is preserved in
+[`support/discovery-control-returns.json`](support/discovery-control-returns.json)
+(owner replies removed) with the script that produced it,
+[`support/discovery-extract.py`](support/discovery-extract.py).
+
+## What Changes
+
+Once the owner confirms a plan, only Plan Review brings work back to the
+owner, and only when the plan's protected meaning has to change or a true
+blocker remains after two bounded correction attempts. Execute never returns to
+the owner directly; it escalates only to Plan Review.
+
+1. **Effects are approved with the plan.** Every plan records an **effect
+   envelope**: the hosts it uses, the kinds of effect allowed, their targets
+   and limits, and recovery allowances. Confirming the plan approves its
+   envelope. Execute treats the envelope as its grant and never asks again for
+   anything inside it.
+2. **Plans prepare remote environments.** Planning names what each remote
+   host needs before a task can run (interpreter, dependencies, release files,
+   staging folders, login) as delivery tasks inside the envelope. Plan Review
+   checks this.
+3. **Execute retries, then escalates on its own.** On a failure inside the
+   envelope, Execute may make up to 2 corrections. Each must follow the
+   recovery standard: a stated cause, a new approach with a credible reason to
+   expect a different result, and bounds that keep it inside the envelope and
+   plan. Execute stops early when a correction stops working or no credible
+   approach exists. It then launches Plan Review Stage 2 itself with the
+   evidence, without asking the owner.
+4. **Plan Review fixes problems itself.** Plan Review gets up to 2 correction
+   cycles under the same rules and the existing convergence limit. A fix that
+   keeps protected meaning goes through Change Update without asking the
+   owner, then Execute restarts automatically. Plan Review asks the owner only
+   when the fix would change protected meaning (including the envelope) or a
+   true blocker remains after the cycles, and shows the evidence from every
+   attempt.
+5. **Confirming the plan authorizes Execute.** The owner's confirmation of
+   protected meaning also authorizes Execute of the stable reviewed plan, so a
+   stable Plan Review launches Execute without another question. The owner
+   can withhold this at confirmation (plan-only).
+6. **Default models.** The Kit's `model-roles.yaml` maps Initiate and Change
+   Update to the planner role (Opus 5.5 low); Plan Review, Change Review and
+   both isolated Stage 1 kinds to the plan-reviewer role (Opus 5.5 medium);
+   Execute and Complete stay on the worker role (GPT 6.1 sol low).
+
+Unchanged: Human Acceptance and Change Complete stay owner decisions. The
+recovery standard and review convergence limit are linked, not copied.
+
+## Non-goals
+
+- Runtime escalation to a stronger model (roadmap item 3d) or a profile
+  redesign (item 3c).
+- The review-routing rules being changed by
+  `proportional-fresh-context-review-routing` (item 3b).
+- The host instruction file `~/.pi/agent/AGENTS.md`. Seven of today's stops
+  (`SERVER_ALREADY_RUNNING`, busy RDP slot) come from its "stop and tell the
+  user" rule, which Kit rules cannot override. A separate one-line edit there
+  is recommended and is outside this change.
+- Any change to the session-handoff helper's code. The existing free-text
+  `--approval-source` and `--owner-words` fields already carry plan
+  confirmation as the launch approval.
+
+## Capabilities
+
+### New Capabilities
+
+None.
+
+### Modified Capabilities
+
+- `change-execution`: the plan's effect envelope is Execute's grant; Execute
+  recovers within it under the recovery standard and escalates only to Plan
+  Review Stage 2; a stable plan under confirmed execution authority starts
+  Execute without another owner question.
+- `plan-review`: Plan Review corrects within protected meaning without owner
+  approval for up to two justified cycles, launches Execute when stable under
+  confirmed authority, checks the envelope and environment readiness, and
+  returns to the owner only for protected-meaning changes or true blockers.
+- `change-initiation`: plans record an effect envelope and environment-
+  readiness tasks; protected-meaning confirmation approves the envelope and
+  Execute of the stable reviewed plan unless the owner withholds it.
+- `governed-work`: Kit default model roles map Plan Review, Change Review and
+  isolated Stage 1 to the plan-reviewer role and Change Update to the planner
+  role.
+
+## Impact
+
+- Standards: `.openspec-kit/standards/recovery.md`,
+  `.openspec-kit/standards/workflow-rules.md`,
+  `.openspec-kit/standards/planning-and-exploration.md`,
+  `.openspec-kit/standards/harness-workspaces.md`.
+- Skills: `.agents/skills/osgk-change-execute/SKILL.md`,
+  `.agents/skills/osgk-plan-review/SKILL.md`,
+  `.agents/skills/osgk-change-initiate/SKILL.md`.
+- Configuration: `.openspec-kit/config/model-roles.yaml`.
+- Tests: one added assertion block in `tests/session-handoff.test.mjs`.
+- Every change planned after delivery records an effect envelope.
+
+## Origin and planning authority
+
+- **Owner objective (standalone):** reduce owner intervention while the Kit
+  works on changes. Recovery applies to both Execute and Plan Review; the
+  executor only ever escalates to Plan Review; only Plan Review comes back to
+  the owner, and only for a protected-meaning change or a true blocker after
+  two failed retries; plans grant tests, Windows host and production effects
+  broadly; Plan Review on Opus 5.5 medium, planner on Opus 5.5 low, executor
+  on GPT 6.1 low (source Pi session `01a154a7-5434-746d-b633-0a69521bc8ab`,
+  2026-10-19).
+- **Owner direction during planning:** "important that the 2 retries folow
+  the recovery rules. retry has to be bounded + justified. (credible chance of
+  success via a new approach)."
+- **Confirmation:** the owner answered "approve." to the protected planning
+  meaning and decisions 1–4 below. The proposal text above preserves that
+  meaning.
+  1. Run as a standalone change, planned now, implemented after
+     `proportional-fresh-context-review-routing` is complete.
+  2. Confirming a plan also authorizes Execute after stable Plan Review.
+  3. Change Review also runs on Opus 5.5 medium.
+  4. The name `autonomous-recovery-and-plan-scoped-effect-grants`.
+- **Roadmap relationship: standalone, informed.** The work overlaps roadmap
+  `owner-configured-models-toward-automated-lifecycle-handoffs` item 3d
+  (runtime escalation) and 3c (profiles), and edits files that 3b's open
+  change also edits. The owner chose to go ahead without the roadmap and
+  revise it later, accepting the risks of merge conflicts with 3b and the
+  roadmap being out of date until revised. No roadmap writes.
+- **Execution timing (decision 1):** this plan's own Execute waits until
+  `proportional-fresh-context-review-routing` is complete and integrated.
+  Execute then rebases onto that result and rechecks every delta and edit
+  against it before implementing.
+- **Base:** `main` at `1f19e8915365af5de44aaa5270e8b1d4aee59fed`; branch
+  `change/autonomous-recovery-and-plan-scoped-effect-grants`; Paseo workspace
+  `wks_ce381359cedcd37c`.
+- **Publication policy:** `balanced` (recorded in root `AGENTS.md`).
+
+### Improvement packet scan
+
+- `windows-paseo-workspaces-and-session-handoffs`: related host area, different
+  problem (Windows-hosted Paseo). Unused, unchanged.
+- `require-minimal-live-behaviour-checks`: related; this plan's proof was
+  confirmed without live checks (see Evidence and Acceptance Plan). Unused,
+  unchanged.
+- `add-bounded-cheap-classifier`, `cross-platform-line-endings`,
+  `documentation-family-authoring-in-planning`,
+  `optimize-harness-context-compaction`: unrelated, unchanged.
+
+## Smallest complete outcome
+
+- **Outcome baseline:** after plan confirmation, the owner hears only from
+  Plan Review, only for protected meaning or a true blocker.
+- **Smallest plan considered:** delete "Plan text … is not a grant", have
+  Execute launch Plan Review, and fix the model mapping. It would bring back
+  patterns 1 and 2 whenever a plan left out environment setup or named
+  effects loosely, because Execute would have nothing exact to check.
+- **Retained:** the effect envelope (gives Execute a checkable grant) and the
+  environment-readiness planning rule (removes pattern 2 at its source).
+- **Removed or routed:** stronger-model escalation and profile redesign
+  (3c/3d); helper code changes; a second recovery rulebook; live checks.
+
+## Evidence and Acceptance Plan
+
+Details are in `design.md` § Evidence design.
+
+### Automated Evidence 1: Structure and no regressions
+
+`openspec validate autonomous-recovery-and-plan-scoped-effect-grants
+--strict`; `./osgk-test` and `./osgk-test --integration` (including the new
+model-role assertion and documentation link checks); `git diff --check`; and
+`git diff --stat` against the rebased base lists only the Impact paths and this
+change's directory.
+
+### Automated Evidence 2: Replay of the 2026-10-19 control returns
+
+Each of the 173 recorded returns is classified against the delivered rules as
+*removed* (the new rules would continue without the owner) or *remains*, with
+the rule that decides it. Every simulated retry names its cause and new
+approach, and is checked against the recovery standard's stop rules. The
+result table is saved under `evidence/` with the counts per pattern.
+
+### Human Acceptance 1: Owner accepts the rules and the replay
+
+The owner reviews the instruction changes and the replay after Change Review.
+Real use in the first governed change after delivery (Execute recovers or
+hands off to Plan Review without asking the owner) is the owner's later
+observation and is not a gate for this change.
