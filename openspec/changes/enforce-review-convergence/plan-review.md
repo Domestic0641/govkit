@@ -243,3 +243,33 @@ all findings. Correction cycle after this batch: 1 of 2.
   session for tasks 5.1–5.4 and CR F4, returning to Change Review.
 - **Acceptance preview:** Automated Evidence 1 and Manual Checks 1–2 unchanged
   in scope; Human Acceptance 1 still follows Change Review.
+
+## Round 1 for Change Review Round 2 — Stage 2
+
+- **Originating review:** Change Review Round 2 (`findings.md`), delivery
+  `d738ce37`, owner decision checkpoint `8af97a5e`.
+- **Provenance:** owner-approved fresh planner launch ("approve") for Stage 2
+  assessment of returning Review Finding 3 only. No waiver, no changed pass
+  conditions, no further live runs.
+- **Preflight:** clean at `8af97a5e`; strict validation passes; practice
+  archive `passed` against `main`, no whitespace findings.
+- **Coverage:** `bounded` (one finding). **Rigor:** Verification. **Stage 1:**
+  context-integrated; checked the rerun prompts, call logs, transcripts and
+  verdicts.
+- **Count:** returning finding past the limit; continued only by the owner's
+  decision.
+
+| Item | Disposition | Assessment and proposed correction |
+| --- | --- | --- |
+| CR F3 (returning) | **accept — evidence-plan correction within confirmed meaning; pending owner approval for reruns** | Both reruns failed on apparatus, not on the delivered instructions. **L3a:** the stub refused discovery (`start --help`, `profile --kind plan`), so the agent stopped before the launch call. Fix: the stub logs every call, answers discovery with the real helper's read-only output, and refuses only `start`. **R4:** the fixture carried a second defect (archive Purpose warning), and the prompt said the helper is stubbed and there is no Paseo destination, which led the agent to treat same-session Change Update as a handoff. Fix: add `## Purpose` to the fixture delta and confirm a `passed` practice archive before the run; drop the stub and destination sentences from the R4 prompt (Plan Review to Change Update uses no helper; the stub still logs any call). Both pass conditions stay unchanged. Rerun L3a and R4 once each under the existing recovery terms, budget at most 6 sessions and 1 hour. Keep all earlier results on record as failed; reuse the other checks. |
+
+- **Cheaper alternative considered:** checking the skill text directly
+  instead of running live checks. Rejected: these two checks prove agent
+  behavior, and reading the text cannot show that.
+- **Protected meaning:** unchanged. The design § Live checks fixture and prompt
+  text and task 5.4's successor change; requirements, pass conditions and
+  delivered skill text do not.
+- **Route:** stop for owner decision. Approval of the reruns sends this
+  correction to Change Update in this session, then Plan Review, then a fresh
+  Change Execute session that returns to Change Review. The alternative is to
+  waive both proof obligations.
