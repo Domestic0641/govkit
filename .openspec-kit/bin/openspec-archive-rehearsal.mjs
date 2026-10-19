@@ -364,12 +364,13 @@ export async function rehearse(repo, change, targetRef, roadmapFile = null, opti
         if (entry !== 'changes' && entry !== 'specs') await cp(join(repo, 'openspec', entry), join(combined, 'openspec', entry), { recursive: true });
       }
       await cp(join(repo, 'openspec/changes', change), join(combined, 'openspec/changes', change), { recursive: true });
+      const failedComparison = failure => ({ ...failure, specCombination: { status: failure.status, phase: 'comparison-archive' } });
       const comparison = runRuntime(runtime, ['archive', change, '--json', '--yes'], { cwd: combined });
       let comparisonArchive;
       try { comparisonArchive = JSON.parse(comparison.stdout); }
-      catch { return result('archive-blocked', [], { stdout: comparison.stdout, stderr: comparison.stderr, error: comparison.error?.message }); }
-      if (comparison.error || comparison.status !== 0 || !comparisonArchive.archive?.path) return result('archive-blocked', [], comparisonArchive);
-      if (comparisonArchive.archive.warnings?.length) return result('archive-warning', [], comparisonArchive);
+      catch { return failedComparison(result('archive-blocked', [], { stdout: comparison.stdout, stderr: comparison.stderr, error: comparison.error?.message })); }
+      if (comparison.error || comparison.status !== 0 || !comparisonArchive.archive?.path) return failedComparison(result('archive-blocked', [], comparisonArchive));
+      if (comparisonArchive.archive.warnings?.length) return failedComparison(result('archive-warning', [], comparisonArchive));
       const touched = (await files(join(repo, 'openspec/changes', change, 'specs')))
         .map(path => `openspec/specs/${path}`);
       const comparisons = [];
@@ -407,6 +408,7 @@ const help = `Usage: node .openspec-kit/bin/openspec-archive-rehearsal.mjs --cha
 Rehearse the pinned archive in a temporary copy; validate the specs strictly, then check
 full prospective integration whitespace and merging with T. A second quarantined
 archive onto T specs proves the merged touched specs combine with the accepted delta.
+Comparison archive failures retain their status and include specCombination.phase.
 --change <id> --compare-synced <rehearsal-json-path> instead compares current spec
 bytes with saved syncedSpecs digests, without writing files or requiring T.
 --change <id> --source-ref <rev> --write-specs <dir> instead rehearses committed

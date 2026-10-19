@@ -175,3 +175,37 @@ were rewritten around observed results, commands and limitations, for reviewer
 and owner. Retained evidence labels, counts, paths, grants and pending states;
 removed attempt narration not needed to explain results. All delivered writing
 targets are reconciled; no unresolved protected-meaning ambiguity identified.
+
+## Review correction evidence
+
+Review Findings 1 and 3 corrected under the existing execution grant; Finding 2
+rejected with direct source reasoning in `findings.md`. Bash pipefail plus explicit
+producer-command checks now expose failure; a real merge whose neither parent is
+contained in T returns nonzero. The initial negative check also showed that
+pipefail alone does not catch errors hidden inside command substitutions, so
+those commands now check their statuses explicitly. No scope semantics changed.
+Comparison archive failures retain existing statuses and attach
+`specCombination: {status, phase: "comparison-archive"}`; a renamed target
+requirement proves this failure path. No existing test was changed except the
+new path-command fixture introduced in this delivery.
+
+Affected complete suites: `node --test tests/openspec-archive-rehearsal.test.mjs
+tests/default-branch-integration.test.mjs`: 47/47 pass. Five further focused runs
+with pattern `spec combination:|completion lineage:|completion path union`:
+each 8/8 pass. Strict OpenSpec validation, generator check and diff check pass.
+Earlier full-suite 413-pass/2-skip result remains applicable outside the two
+changed groups; these groups were rerun in full. Live clone observations remain
+valid because comparison success semantics did not change. Real publication
+and Human Acceptance remain pending.
+
+Correction rewrite reconciliation: skill shell instructions now name Bash and
+explain failure propagation; exact identifiers/command semantics retained. Help
+text identifies the comparison phase marker without inventing a new status.
+Findings and evidence were rewritten to separate accepted defects, rejected
+claims, actual correction results and limitations. All targets reconciled with
+the reviewed D1–D4; no protected-plan change or unresolved target.
+
+Checkpoint action: preserve reviewed delivery 0823a9d4; one linked Execute
+correction successor includes the exact Review-owned findings above and this
+evidence, plus the four corrected delivery/test paths. Prefix/message remains
+`execute: deliver complete-changes-through-integrate`. No unrelated dirt.

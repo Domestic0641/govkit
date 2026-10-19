@@ -707,3 +707,15 @@ for (const mode of ['different requirements', 'same requirement', 'clean merge w
     assert.deepEqual(await snapshot(root), before);
   });
 }
+
+test('spec combination: comparison archive failure identifies its phase', async t => {
+  const root = await fixture(t, modified);
+  const base = git(root, ['rev-parse', 'HEAD']);
+  git(root, ['checkout', '-qb', 'target']);
+  await writeFile(join(root, specPath), accepted.replace('### Requirement: Existing behavior', '### Requirement: Renamed on target'));
+  git(root, ['add', specPath]); git(root, ['commit', '-qm', 'Rename target requirement']);
+  git(root, ['checkout', '--detach', base]);
+  const output = await rehearse(root, 'canary-change', 'target');
+  assert.equal(output.status, 'archive-blocked', JSON.stringify(output));
+  assert.deepEqual(output.specCombination, { status: 'archive-blocked', phase: 'comparison-archive' });
+});

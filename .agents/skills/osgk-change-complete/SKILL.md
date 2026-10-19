@@ -422,10 +422,14 @@ with these exact values:
     exact shell command (paths must also pass the existing exact-scope guards):
 
     ```sh
+    # Run in Bash; pipefail preserves producer failures.
+    set -o pipefail
     paths=$({
-      git diff --no-renames --name-only "$(git merge-base "$T" "$C")" "$C"
-      for commit in $(git rev-list "$C" "^$B" "^$T"); do
-        set -- $(git rev-list --parents -n 1 "$commit")
+      git diff --no-renames --name-only "$(git merge-base "$T" "$C")" "$C" || exit 1
+      commits=$(git rev-list "$C" "^$B" "^$T") || exit 1
+      for commit in $commits; do
+        parents=$(git rev-list --parents -n 1 "$commit") || exit 1
+        set -- $parents
         shift
         parent=$1
         if [ "$#" -gt 1 ]; then
@@ -435,9 +439,9 @@ with these exact values:
           done
           [ -n "$parent" ] || exit 1
         fi
-        git diff --no-renames --name-only "$parent" "$commit"
+        git diff --no-renames --name-only "$parent" "$commit" || exit 1
       done
-    } | LC_ALL=C sort -u)
+    } | LC_ALL=C sort -u) || exit 1
     ```
 
     The union includes both the net delivery and paths created then deleted by

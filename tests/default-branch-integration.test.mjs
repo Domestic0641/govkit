@@ -227,10 +227,13 @@ console.log(JSON.stringify(value));
 });
 
 // This command is also supplied verbatim by Change Complete. B/C/T are bound SHAs.
-const completionPathsCommand = `{
-  git diff --no-renames --name-only "$(git merge-base "$T" "$C")" "$C"
-  for commit in $(git rev-list "$C" "^$B" "^$T"); do
-    set -- $(git rev-list --parents -n 1 "$commit")
+const completionPathsCommand = `set -o pipefail
+{
+  git diff --no-renames --name-only "$(git merge-base "$T" "$C")" "$C" || exit 1
+  commits=$(git rev-list "$C" "^$B" "^$T") || exit 1
+  for commit in $commits; do
+    parents=$(git rev-list --parents -n 1 "$commit") || exit 1
+    set -- $parents
     shift
     parent=$1
     if [ "$#" -gt 1 ]; then
@@ -240,7 +243,7 @@ const completionPathsCommand = `{
       done
       [ -n "$parent" ] || exit 1
     fi
-    git diff --no-renames --name-only "$parent" "$commit"
+    git diff --no-renames --name-only "$parent" "$commit" || exit 1
   done
 } | LC_ALL=C sort -u`;
 
@@ -286,7 +289,7 @@ for (const mode of ['correct paths', 'net paths only', 'conflict stop']) {
       T = run(caller, ['rev-parse', 'HEAD']);
       run(caller, ['push', 'origin', 'main']);
     }
-    const pathsRun = spawnSync('sh', ['-c', completionPathsCommand], { cwd: caller, encoding: 'utf8', env: { ...process.env, B, C, T } });
+    const pathsRun = spawnSync('bash', ['-c', completionPathsCommand], { cwd: caller, encoding: 'utf8', env: { ...process.env, B, C, T } });
     assert.equal(pathsRun.status, 0, pathsRun.stderr);
     const paths = mode === 'net paths only'
       ? run(caller, ['diff', '--no-renames', '--name-only', run(caller, ['merge-base', T, C]), C]).split('\n')
@@ -324,3 +327,24 @@ console.log(JSON.stringify(endpoint.endsWith('/rules/branches/main')?[[]]:endpoi
     }
   });
 }
+
+test('completion path union exposes failed producer', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'osgk-path-failure-'));
+  const run = args => {
+    const output = spawnSync('git', args, { cwd: dir, encoding: 'utf8' });
+    assert.equal(output.status, 0, output.stderr);
+    return output.stdout.trim();
+  };
+  try {
+    run(['init', '-q', '-b', 'main']);
+    run(['config', 'user.name', 'Test']); run(['config', 'user.email', 'test@example.invalid']);
+    writeFileSync(join(dir, 'base'), 'base'); run(['add', '.']); run(['commit', '-qm', 'base']);
+    const B = run(['rev-parse', 'HEAD']);
+    run(['checkout', '-qb', 'left']); writeFileSync(join(dir, 'left'), 'left'); run(['add', '.']); run(['commit', '-qm', 'left']);
+    run(['checkout', '-qb', 'right', B]); writeFileSync(join(dir, 'right'), 'right'); run(['add', '.']); run(['commit', '-qm', 'right']);
+    run(['merge', '--no-ff', 'left', '-m', 'Neither parent belongs to T']);
+    const C = run(['rev-parse', 'HEAD']);
+    const output = spawnSync('bash', ['-c', completionPathsCommand], { cwd: dir, encoding: 'utf8', env: { ...process.env, B, C, T: B } });
+    assert.notEqual(output.status, 0);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
