@@ -553,3 +553,105 @@ Change Complete authority.
 - **Stage 2:** no new defect. **Status:** stable. The owner's direction covers
   returning to Change Execute to close 4.6 from the recorded evidence, with no
   live effect. No Human Acceptance 2 or Change Complete authority.
+
+## Round 11: Change Review round 3, Finding 5 (rehearsal run without the whitespace policy)
+
+This is the first Plan Review round under a new count, started from Change
+Review round 3.
+
+### Preflight
+
+- **Entry:** `human`, through the owner-approved handoff ("approve this.")
+  from Change Review Finding 5 at `00ee570b`. Placement matched and the tree
+  was clean. Default `main` = `1f19e891`, which is also the merge base.
+- **Readiness:** OpenSpec 1.14.1 reports `isPlanningComplete: true`. Strict
+  validation passes.
+- **Archive rehearsal** at `00ee570b` against `main`: the raw run returns
+  `whitespace-failed` for `evidence/d5-local-install/install-tty.log` only.
+  Every finding is marked `"disposition":"blocking"`, with no other cue. With
+  `--preserved-evidence` for that log, already qualified in round 9, the run
+  returns `passed` and specCombination `passed`. The finding is preserved, not
+  waived.
+- **Coverage / rigor:** `bounded` (Finding 5 only). Verification,
+  context-integrated, as required for human entry.
+
+### Stage 1
+
+Confirmed from the source:
+
+- The Change Review skill never mentions the rehearsal or the whitespace
+  policy. Step 7 links only Operations' archive-applicability protocol, whose
+  step 5 allows a temporary-copy archive as extra evidence but does not link
+  the whitespace policy. Plan Review step 2 and Change Complete step 5 do link
+  it.
+- Operations' `Apply bounded completion whitespace checks` step 1 already
+  forbids trimming. Step 2 already requires recording paths and mappings. It
+  does not say that later checks of the same change reuse that qualification.
+- Accepted `plan-review` and `change-completion` requirements cover the
+  policy. The accepted `change-review` requirement "Stage 1 invokes the
+  archive-applicability protocol before acceptance readiness" does not.
+- `checkTree` (`openspec-archive-rehearsal.mjs:128`) knows both `change` and
+  `archivePath`, so it can flag blocking findings under the archived
+  `evidence/` directory without guessing.
+
+This defect existed before this change. It is a gap in Change Review and
+Operations, not a Completion or D1–D5 defect. The owner directed that it be
+corrected in this change, so a separate change is not recommended again.
+
+### Stage 2
+
+- **Disposition:** accepted. This is a protected-plan correction because it
+  adds a fourth capability (`change-review`) and new helper output. It routes
+  through Change Update only after the owner confirms it.
+- **Change from Finding 5's recommendation:** put the policy link in
+  Operations' archive-applicability protocol step 5, not in the Change Review
+  skill. Change Review step 7 already loads that protocol, and the accepted
+  requirement says to link the shared procedure rather than copy it. One owner
+  then covers Change Review and any later caller.
+- **Proposed corrections:**
+  1. *Operations, archive-applicability step 5:* when a temporary-copy archive
+     is run, use the rehearsal helper under `Apply bounded completion
+     whitespace checks`.
+  2. *Operations, whitespace policy step 1:* later checks of the same change
+     reuse the preserved-evidence source paths recorded by earlier rounds
+     (in `plan-review.md`, `findings.md` or `evidence.md`). The helper re-proves
+     the bytes on every run. Requalify only when an evidence role changes.
+  3. *Rehearsal helper (design D4 addendum):* in `checkTree`, a blocking
+     finding whose path lies under `<archivePath>/evidence/` gets
+     `hint: {kind: "preserved-evidence-candidate", sourcePath}`. The help text
+     says the caller must qualify the role or correct the file. Status, exit
+     code, dispositions and the fail-closed behavior are unchanged. The helper
+     never qualifies anything itself.
+  4. *Spec:* a `change-review` MODIFIED delta for "Stage 1 invokes the
+     archive-applicability protocol before acceptance readiness". It keeps the
+     existing text and scenario and adds one scenario: when Change Review runs
+     the rehearsal, it applies the linked whitespace policy and reuses recorded
+     preserved-evidence qualifications. The hint is additive diagnostic output
+     that changes no decision, so it needs no delta. The design records this.
+  5. *Proof:* one fixture in `tests/openspec-archive-rehearsal.test.mjs`
+     (the hint appears for an unqualified evidence capture, does not appear
+     outside `evidence/`, and status is unchanged). Rerun that file, then the
+     full suite once, because the helper is shared by Plan Review and Change
+     Complete. Add a recorded one-time search showing that every skill or
+     standard that invokes the rehearsal links the policy. Run the bare command
+     at the delivery checkpoint and record the hint on `install-tty.log`; also
+     record the qualified run passing.
+  6. *Tasks and Documentation Plan:* new tasks for items 1–5. The
+     Documentation Plan adds the two Operations sections and the helper's
+     `--help`. The Change Review skill is not edited.
+- **Minimality:** the baseline is to do nothing and rely on Finding 4's
+  correction, which was rejected because the same failure would recur. A
+  skill-only edit was rejected because it misses callers that copy commands
+  from evidence, as round 3 did. Retained complexity is one optional output
+  field, two sentences of Operations text, one scenario and one fixture. There
+  is no new status, gate or apparatus.
+- **Preserved:** D1–D5 and their tests, Automated Evidence 1–4 and 6, Review
+  Evidence 5, Live Evidence 1 and 1b (their claims do not depend on the new
+  field), and the Documentation Plan. **Reopened:** Change Review (a new
+  round), Human Acceptance 2 (pending). Live Evidence 2 stays gated at real
+  Completion and will use the corrected helper.
+
+**Status:** not stable. Waiting for owner confirmation of corrections 1–6,
+then Change Update and a Plan Review recheck. This round edits no plan,
+helper or standard, and grants no Execute, Human Acceptance 2 or Change
+Complete authority.
