@@ -1,15 +1,19 @@
 ## MODIFIED Requirements
 
 ### Requirement: Fresh sessions are offered only at workflow entries that benefit
-The agent SHALL offer a fresh session on entry into Change Initiate, Change Execute, and Change Complete from Change Review. Plan Review from Change Execute, and the resumed Change Execute after it, SHALL start in a fresh session under the plan's confirmed execution authority without an offer. Change Complete SHALL map to the worker role. Plan Review after Change Initiate SHALL continue in the planning session; only Stage 1 SHALL leave it, when Plan Review Preflight selects isolation.
+The agent SHALL apply the configured `launch-approval` policy first and SHALL use a fresh session on entry into Change Initiate, Change Execute, and Change Complete from Change Review. Plan Review from Change Execute, and the resumed Change Execute after it, SHALL start under the plan's confirmed execution authority without an offer. Plan Review after Change Initiate SHALL continue in the planning session; only an isolated Stage 1 SHALL leave it.
 
 #### Scenario: Initiate hands the plan to Plan Review
 - **WHEN** Change Initiate checkpoints the first complete plan
 - **THEN** Plan Review runs in the same session without a fresh-session offer, and only an isolated Stage 1 that Preflight selects leaves it
 
 #### Scenario: Accepted change hands off to Change Complete
-- **WHEN** Change Review hands accepted work to Change Complete
-- **THEN** the agent offers a fresh session selected from the worker role
+- **WHEN** the owner approves Change Complete for accepted work and `launch-approval` is `ask-on-escalation`
+- **THEN** the agent starts a fresh session with the configured worker-role pair without asking a separate launch question
+
+#### Scenario: Acceptance without a completion direction
+- **WHEN** the owner accepts the work but does not approve Change Complete
+- **THEN** the agent offers the Change Complete session and does not launch it
 
 #### Scenario: Plan-changing feedback during Change Execute
 - **WHEN** feedback or an escalation during Change Execute needs a plan correction

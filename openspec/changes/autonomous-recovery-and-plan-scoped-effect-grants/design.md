@@ -356,10 +356,51 @@ deferred.
 | `change-execution` | MODIFIED: effect envelope at entry; authority and continuation. RENAMED and MODIFIED: corrections beyond the result escalate to Plan Review. ADDED: recovery per blocker; early stop; safety failures stop and escalate to Plan Review; readiness gaps as ordinary defects; escalation only to Plan Review; only the envelope grants | `Stalled methods are reassessed in the same context` (its skill text is kept); `Execution routes exceptional discoveries by their effect` and `Execution neither stretches tasks nor fragments new-authority requests` ("requests only the approval required", which is none inside protected meaning); `Execute imposes no Paseo health gate or agent orchestration` (escalation starts only through the session-handoff helper under the plan's confirmed approval) |
 | `plan-review` | MODIFIED: cycle limit per blocker; execution permission; bounded Update authority. ADDED: justified cycles from review history; safety escalations assessed first; in-envelope mechanics preserve meaning; Execute escalation intake; envelope and readiness checks | `Plan Review challenges finite recovery plans`; `Plan Review Stage 2 dispositions possible plan changes from Change Review` (it already routes in-meaning corrections without an owner question) |
 | `change-initiation` | MODIFIED: execution-approved boundary; anticipated effects and cross-host steps. ADDED: sensitive effects named and preapproved; lifecycle launches and reviews outside the envelope; environment readiness | `Execution permission and same-session continuation are recorded separately`: compatible, confirmation records both |
-| `governed-work` | MODIFIED: fresh sessions at workflow entries (Plan Review from Execute and the resumed Execute start under confirmed execution authority); Change Review's plan-change route starts the planner session | `launch-approval` setting and model-role mapping: unchanged |
+| `governed-work` | MODIFIED: fresh sessions at workflow entries (Plan Review from Execute and the resumed Execute start under confirmed execution authority; the configured launch policy is applied first, so an approved transition into Change Complete launches without another question under `ask-on-escalation`); Change Review's plan-change route starts the planner session | `launch-approval` setting and model-role mapping: unchanged |
 
 `governed-review` and `change-review` are unchanged: review isolation,
 reviewer-route choice and Change Review routing keep their current rules.
+
+### Decision 7: Launches apply the configured policy first
+
+Source: [findings.md](findings.md) Review Finding 4 and owner direction "ok
+update plan + execute." An owner-approved lifecycle transition is both the
+transition authority and the launch provenance. Under default-tier
+`ask-on-escalation` the configured pair launches without another question.
+`always-ask`, higher-tier escalation approval, `always-external`, missing or
+invalid pairs and placement checks are unchanged. Unmapped work sessions and
+direct `paseo run` launches keep their own task, pair and approval rules. No
+helper or runtime change.
+
+**Where:** `.agents/skills/osgk-change-review/SKILL.md`, the bullet beginning
+"After Human Acceptance, offer the Change Complete launch". Replace it with:
+
+> - After Human Acceptance, when the owner has approved Change Complete, start
+>   it through
+>   [Owner-approved session launch](../../../.openspec-kit/standards/harness-workspaces.md#owner-approved-session-launch)
+>   with the worker role. That approval is the launch provenance; ask a
+>   separate launch question only when the configured `launch-approval`
+>   policy requires one. Acceptance alone does not approve completion.
+
+**Where:** `.openspec-kit/standards/harness-workspaces.md` § Owner-approved
+session launch. Replace "Offer a fresh session on entry into Change Initiate,
+Plan Review from Execute for plan-changing feedback, Change Execute, and
+Change Complete from Change Review." with:
+
+> Apply the configured `launch-approval` policy in [Model
+> roles](#model-roles) first. A fresh session is used on entry into Change
+> Initiate, Plan Review from Execute for plan-changing feedback, Change
+> Execute, and Change Complete from Change Review. When the owner has
+> approved the transition into that workflow, a default-tier
+> `ask-on-escalation` launch starts without a separate question; otherwise
+> offer it.
+
+In approval step 1, after "the review's local/external choice or configured
+review role;" insert "the owner's approval of the transition into the
+destination lifecycle workflow (for example, a direction to complete accepted
+work; record `--approval-source` with that approval and its words);". Replace
+"No or silence means manual handoff, no launch." with "When no source applies,
+no or silence means manual handoff, no launch."
 
 ## Evidence design
 
@@ -425,5 +466,6 @@ unchanged.
 - `.agents/skills/osgk-change-initiate/SKILL.md`: Decision 1.
 - `.agents/skills/osgk-change-execute/SKILL.md`: Decisions 2 and 3.
 - `.agents/skills/osgk-plan-review/SKILL.md`: Decision 4.
+- `.agents/skills/osgk-change-review/SKILL.md`, `.openspec-kit/standards/harness-workspaces.md`: Decision 7.
 - No README or user-guide change: the standards are the documentation for
   agents, and the owner-facing behaviour is visible at plan confirmation.

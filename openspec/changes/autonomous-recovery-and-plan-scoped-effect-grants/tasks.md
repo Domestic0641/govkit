@@ -46,6 +46,13 @@ Earlier completed tasks stay complete; rerun only affected proof.
 - [x] 7.4 In `evidence/replay.md` and the Automated Evidence 2 entry in `evidence.md`, add the limitation that review-permission stops and manual-launch fallbacks are not counted, so "22 removed" is not a net measured benefit. Leave row classifications unchanged.
 - [x] 7.5 Rerun the focused documentation tests, strict validation, `git diff --check` and scoped `git diff --stat`; reuse Automated Evidence 1's full-suite results unless an executable file changed. Record results and the 5.1 delta recheck for the revised requirements in `evidence.md`.
 
+## 8. Launch-policy correction (Decision 7)
+
+Source: Review Finding 4. Earlier tasks and their evidence stay valid; rerun only affected proof.
+
+- [ ] 8.1 In `.agents/skills/osgk-change-review/SKILL.md` and `.openspec-kit/standards/harness-workspaces.md` § Owner-approved session launch, apply Decision 7. Re-read the related launch instructions (Execute, Initiate, Plan Review, Change Complete, workflow-rules) and record in `evidence.md` that none of them still asks for a launch yes that `ask-on-escalation` does not require, or record the mapping of any other passage you correct.
+- [ ] 8.2 Rerun the focused documentation tests, strict validation, `git diff --check` and scoped `git diff --stat`; reuse Automated Evidence 1's full-suite results because no executable file changes. Recheck the governed-work delta against the delivered text. Record the results in `evidence.md`, together with the correction to the Human Acceptance 1 entry from findings.md RF4 (append only; keep its history).
+
 ## Workflow follow-up
 
-- Human Acceptance 1 is presented after Change Review.
+- Human Acceptance 1 is presented after Change Review. After task 8, reassess only the acceptance claims that the Decision 7 delivery affects.

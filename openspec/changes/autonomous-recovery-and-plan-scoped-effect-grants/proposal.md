@@ -247,3 +247,11 @@ observation and is not a gate for this change.
   lifecycle launches and reviews are governed by the confirmed launch authority
   and reviewer selection (owner: "I agree with your recommendation. Please
   proceed."). Execution authority is unchanged.
+
+## Launch-policy correction (Review Finding 4)
+
+- Owner: "ok update plan + execute." Launches apply the configured
+  `launch-approval` policy first. Owner approval of a lifecycle transition,
+  including completion, also counts as launch approval. Under
+  `ask-on-escalation` no second question is asked. See design Decision 7.
+  Execution authority: this direction.

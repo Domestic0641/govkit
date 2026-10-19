@@ -160,3 +160,25 @@ applied and re-reviewed.
   requirement. Nothing else is added. Runtime tests are reused because no
   executable file changes.
 - **Execution authority:** "ok update plan + execute."
+
+## Round 7 — Change Update and bounded review
+
+- **Change Update:** design Decision 7, Decision 6 governed-work row and
+  Documentation Plan; governed-work delta requirement text (policy first),
+  Change Complete scenario, new "Acceptance without a completion direction"
+  scenario; tasks 8.1–8.2; proposal decision record. The worker-role mapping
+  moved from the requirement text into the scenario to meet the 500-character
+  limit; its meaning is unchanged. Cycle 1 of 2.
+- **Coverage:** `bounded`. **Rigor:** Verification, context-integrated.
+- **Check:** Decision 7 keeps `always-ask`, higher-tier, `always-external`,
+  unmapped work-launch and placement safeguards. The new scenario keeps
+  completion authority separate from acceptance. Strict validation valid,
+  practice archive `passed` against `origin/main` (one "requirement too
+  long" warning found during the update and corrected), `git diff --check`
+  clean.
+- **Acceptance preview:** Automated Evidence 1 reused (no executable change);
+  task 8.2 focused rerun. Only the Human Acceptance 1 claims that Decision 7
+  affects are reassessed after Change Review.
+- **Stability:** stable. Execution authority: "ok update plan + execute."
+  Start Change Execute for tasks 8.1–8.2, then return to the originating
+  Change Review.
