@@ -76,7 +76,7 @@ are the source for every reopened task.
   Then rerun Automated Evidence 3 once, run Automated Evidence 6's local
   install check (no remote), and record all the results in `evidence.md`. Do
   this before 4.6; 4.6 starts only after the local install check passes.
-- [ ] 4.6 Run Live Evidence 1b exactly as the proposal states (corrected after
+- [x] 4.6 Run Live Evidence 1b exactly as the proposal states (corrected after
   Execution Finding O4: local unpublished candidate installed into an empty
   throwaway repository, `installed-consumer` check before launch), including
   its recovery limits and throwaway-repository deletion. Record the session,

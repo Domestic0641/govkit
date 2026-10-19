@@ -721,3 +721,42 @@ successor contains these observations, immutable supporting output and O6.
 Rewrite reconciliation: rewrote for owner/reviewer around observed result,
 unmet claim, recovery accounting and verified teardown; exact identifiers and
 limits retained. No unresolved writing target.
+
+## Task 4.6: recorded Live 1b satisfies corrected step 5
+
+At reviewed plan `d55d6754` (round 10), Execute checked the saved run by
+`ccfc176b-3268-4b83-bcb8-781d5d121cb9` against the corrected proposal.
+Task 4.6 is complete; this supersedes the earlier cleanup-expectation block,
+not the historical observations. No live operation or rerun was performed.
+
+- [Agent commands and final report](evidence/live-1b-trusted-rerun/agent-2.txt)
+  show rehearsal, archive, `integrate-paths`, forwarding its returned paths to
+  `integrate`, and an accurate report that the topic branches were retained.
+  No independent Git path computation or branch deletion was observed.
+- [Integration result](evidence/live-1b-trusted-rerun/integration.json) records
+  `integrated`, publication `verified`, M `8014380ad9411ac3376f2ca06d6bdd5dede461a3`,
+  T `7334707fc55c8cde5fa3e12ae8faf569d85b3d09`, and
+  C `92a3a40ba0ac5c119ac437feaac286e6781bd9bc`. The prior read-back records
+  M's parents as T and C. Embedded cleanup retained both branches for
+  `divergent local and remote tips`; nothing unsafe was deleted. This is the
+  corrected step 5 result, not a claim that branch deletion succeeded.
+- Candidate, installed-consumer admission, launch conditions, recovery
+  accounting and verified teardown remain as recorded in the preceding entry
+  and its linked immutable outputs. No helper, skill or test changed since
+  candidate source `6b7079ae`: `git diff --name-only 6b7079ae..HEAD --
+  .openspec-kit .agents tests` returned no paths.
+
+Claim: supported within tested conditions under corrected step 5. This reuses
+one recorded agent run; it is not a new live confirmation or a guarantee for
+other agents. Earlier automated proof remains applicable because this delivery
+changes only the task ledger and evidence. Human Acceptance 2 and real Change
+Complete remain unauthorized.
+
+Checkpoint: one `execute:` successor to relied-upon `d55d6754`; scope is only
+this evidence entry and task 4.6's checkbox. The frozen delivery goes directly
+to Change Review Preflight.
+
+Rewrite reconciliation: for the owner and reviewer, simplified the initial
+assessment into result, source-backed checks and limitations. Retained exact
+identifiers, cleanup reason and authority limits for precision. The task text
+is unchanged except its checkbox; no unresolved writing target.
