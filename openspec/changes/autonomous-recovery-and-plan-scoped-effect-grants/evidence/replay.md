@@ -6,6 +6,8 @@ One agent inspected all 173 workflow/reason pairs in `../support/discovery-contr
 
 The always-ask column states whether that setting would retain a launch question on the classified transition. “No launch established” does not predict that a later workflow will need no launch. Tool/host policies and explicit trust restrictions are not waived. Historical busy-slot records are assessed against the preserved host-policy non-goal, not the current host instruction's later behavior.
 
+Review-permission stops and manual-launch fallbacks are not counted, so “22 removed” is not a net measured benefit.
+
 ## Counts
 
 | Pattern | removed | remains | undetermined | total |

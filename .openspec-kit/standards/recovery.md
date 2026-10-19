@@ -101,8 +101,9 @@ containment fails. Continue other independent authorized work.
 The route is the workflow's own. Change Execute escalates to Plan Review
 Stage 2. Plan Review escalates to the owner only when the fix would change
 protected plan meaning, including the effect envelope, or a true blocker
-remains after its correction cycles. A privacy, permission, safety or
-containment failure always goes directly to the owner. A workflow without
+remains after its correction cycles. Execute stops a privacy, permission,
+safety or containment failure at once and escalates it to Plan Review, which
+decides whether it goes to the owner. A workflow without
 its own route asks the owner.
 
 When escalating, report what failed, each correction tried and its result, the

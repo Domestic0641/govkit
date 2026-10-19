@@ -376,6 +376,13 @@ destructive, private-data and permission-changing effects individually; a
 kind never covers them. When nothing beyond local delivery is needed, write
 "Local delivery only."
 
+The envelope covers model calls that delivery itself makes, such as
+experiments or throwaway test sessions. Lifecycle launches and reviews that
+the kit routes between workflows (session handoffs and isolated Stage 1
+reviews) are not envelope effects. The plan's confirmed launch authority and
+each review workflow's own reviewer selection govern them, and an envelope
+that excludes paid model calls does not stop them.
+
 For each task that runs on another host or environment, plan its
 **environment readiness**: what the host needs before the task can run
 (interpreter, dependencies, release files, staging folders, credentials or

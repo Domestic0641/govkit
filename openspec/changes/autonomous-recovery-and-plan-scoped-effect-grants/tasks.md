@@ -40,11 +40,11 @@ meaning conflict returns to Plan Review Stage 2.
 These tasks apply the revised text in `design.md` after Change Review round 1.
 Earlier completed tasks stay complete; rerun only affected proof.
 
-- [ ] 7.1 In `.agents/skills/osgk-change-execute/SKILL.md` step 4 and `.openspec-kit/standards/recovery.md` § Escalate anything else, apply Decision 3's revised safety text (stop at once, no retry, escalate to Plan Review as a safety escalation). Verify § Stop and return no longer contradicts step 4 and that no text sends a safety failure from Execute directly to the owner.
-- [ ] 7.2 In `.agents/skills/osgk-plan-review/SKILL.md` § Stage 2 escalation bullet, add Decision 4's safety-escalation sentences. Verify links resolve.
-- [ ] 7.3 In `.openspec-kit/standards/planning-and-exploration.md` § Structure delivery tasks, add Decision 1's paragraph placing kit lifecycle launches and reviews outside the envelope. Verify the anchor still resolves.
-- [ ] 7.4 In `evidence/replay.md` and the Automated Evidence 2 entry in `evidence.md`, add the limitation that review-permission stops and manual-launch fallbacks are not counted, so "22 removed" is not a net measured benefit. Leave row classifications unchanged.
-- [ ] 7.5 Rerun the focused documentation tests, strict validation, `git diff --check` and scoped `git diff --stat`; reuse Automated Evidence 1's full-suite results unless an executable file changed. Record results and the 5.1 delta recheck for the revised requirements in `evidence.md`.
+- [x] 7.1 In `.agents/skills/osgk-change-execute/SKILL.md` step 4 and `.openspec-kit/standards/recovery.md` § Escalate anything else, apply Decision 3's revised safety text (stop at once, no retry, escalate to Plan Review as a safety escalation). Verify § Stop and return no longer contradicts step 4 and that no text sends a safety failure from Execute directly to the owner.
+- [x] 7.2 In `.agents/skills/osgk-plan-review/SKILL.md` § Stage 2 escalation bullet, add Decision 4's safety-escalation sentences. Verify links resolve.
+- [x] 7.3 In `.openspec-kit/standards/planning-and-exploration.md` § Structure delivery tasks, add Decision 1's paragraph placing kit lifecycle launches and reviews outside the envelope. Verify the anchor still resolves.
+- [x] 7.4 In `evidence/replay.md` and the Automated Evidence 2 entry in `evidence.md`, add the limitation that review-permission stops and manual-launch fallbacks are not counted, so "22 removed" is not a net measured benefit. Leave row classifications unchanged.
+- [x] 7.5 Rerun the focused documentation tests, strict validation, `git diff --check` and scoped `git diff --stat`; reuse Automated Evidence 1's full-suite results unless an executable file changed. Record results and the 5.1 delta recheck for the revised requirements in `evidence.md`.
 
 ## Workflow follow-up
 

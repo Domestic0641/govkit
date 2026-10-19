@@ -218,8 +218,10 @@ Paseo entry behavior only through that shared procedure.
    alternative. This is not independent review and launches no other agent.
 
    A privacy, safety, containment or permission failure stops the affected
-   work at once and returns directly to the owner with the evidence; it is
-   not escalated to Plan Review.
+   work at once, with no retry. Escalate it to Plan Review Stage 2 as below,
+   marked as a safety escalation, with the evidence. Plan Review may correct
+   it, find a safe workaround inside the plan, or decide it is not a safety
+   issue; only Plan Review returns it to the owner.
 
    When recovery stops, or a fix would go outside the plan or its envelope,
    escalate to Plan Review Stage 2, never to the owner. Record the

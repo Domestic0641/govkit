@@ -375,6 +375,12 @@ with these exact values:
   fix would change protected meaning (outcome, requirements, specs,
   boundaries, acceptance criteria or the effect envelope) or a true blocker
   remains after the cycles, and show the evidence from every attempt.
+  For a safety escalation (privacy, safety, containment or permission),
+  first assess whether it is a real safety issue. When it is not, record
+  why and treat it as an ordinary blocker. When it is, correct or work
+  around it within protected meaning if a safe fix exists; otherwise
+  return it to the owner promptly with the evidence, without spending
+  correction cycles on it.
 - A finding passed from Change Review enters here in the fresh planner
   session. Read `findings.md` and the plan records, add a round section to
   `plan-review.md` naming the originating Change Review round, and disposition

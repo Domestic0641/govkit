@@ -51,7 +51,7 @@ Limitation: structural and fixture checks do not prove agents follow the new rul
 
 ## Automated Evidence 2: Replay of the 2026-10-19 control returns
 
-Classified all 173 entries in [the replay](evidence/replay.md): 22 removed, 135 remain (including 75 other/completed-work records), 16 undetermined. No owner replies, original logs, paid calls or remote hosts used. No retry is simulated because checked causes and new approaches cannot be established from reasons alone. Each row names its deciding rule and always-ask consequence. This single-agent desk classification is not causal or behavioral proof.
+Classified all 173 entries in [the replay](evidence/replay.md): 22 removed, 135 remain (including 75 other/completed-work records), 16 undetermined. No owner replies, original logs, paid calls or remote hosts used. No retry is simulated because checked causes and new approaches cannot be established from reasons alone. Each row names its deciding rule and always-ask consequence. This single-agent desk classification is not causal or behavioral proof. Review-permission stops and manual-launch fallbacks are not counted, so “22 removed” is not a net measured benefit.
 
 Rewrite reconciliation for the replay: candidate “22 interruptions eliminated” was rejected because it falsely implies measured outcomes and known grants. Retained conditional “removed” with explicit authority and evidence limitations; table identifiers and quoted recorded reasons remain unchanged.
 
@@ -74,3 +74,31 @@ Owner-facing rewrite reconciliation: replaced “review authority conflict requi
 The owner approved one isolated review; it completed with matching requested/observed Opus 5.5 low, clean repository post-check and successful cleanup. [findings.md](findings.md) owns the configuration, result, three findings, limitations and Stage 2 routing. Possible plan defects RF1/RF2 require Plan Review Stage 2; RF3 limits the replay benefit claim. No independent pass or Human Acceptance is claimed. A fresh planner launch remains outside the completed one-review grant.
 
 Owner-facing rewrite reconciliation: changed “two plan defects reached delivery” to “two possible plan defects need Plan Review assessment” to preserve Change Review's routing boundary. Replaced an abstract authority explanation with the concrete choice to approve one planner launch or use the frozen manual handoff. Finding identities, model pair, no-edit boundary and pending acceptance are preserved.
+
+## Task 7.1 — Safety escalation correction
+
+Applied revised Decision 3 to Execute step 4 and Recovery's escalation route. Execute stops affected work at once without retry, marks the safety escalation and sends it to Plan Review; its Stop and return section agrees. Inspection found no remaining direct-owner safety route in either delivered owner. `node --test tests/documentation-target-review.test.mjs`: 2 passed.
+
+Same-context rewrite targets: Execute step 4 and Recovery's route paragraph, for executing agents. Candidate “Send safety issues to Plan Review immediately” drops the no-retry rule, evidence and Plan Review's options; retained the approved detailed wording after comparison. The local route belongs at the failure decision; no structural move or additional consumer is needed. Minimum implementation is the two paragraph replacements, with no new mechanism.
+
+## Task 7.2 — Plan Review safety assessment
+
+Applied Decision 4's safety-escalation sentences at Stage 2 intake: assess first, record a non-safety classification, safely correct within protected meaning or promptly return the real unfixable issue with evidence without spending cycles. Documentation link tests: 2 passed. Rewrite target: this added intake passage, for presiding review agents. Candidate “Review safety before retrying” loses the classification record, protected-meaning boundary and prompt owner route; retained the approved wording after comparison. Intake is the point of need; no duplicated procedure or new mechanism was added.
+
+## Task 7.3 — Lifecycle launches outside the envelope
+
+Applied Decision 1's paragraph in Structure delivery tasks, immediately after envelope coverage and before readiness. Delivery-made model calls remain envelope effects; kit workflow launches and isolated reviews retain their own confirmed launch authority and reviewer-selection gates. Documentation link tests: 2 passed, including the section anchor. Rewrite target: added planning paragraph, for planning and reviewing agents. Candidate “Lifecycle calls need no envelope approval” loses the distinction from delivery-made calls and the separate authority gates; retained the approved concrete examples and boundaries after comparison. The planning standard remains the canonical owner; no helper or configuration change.
+
+## Task 7.4 — Replay limitation
+
+Added the omitted-stop limitation to the replay method and Automated Evidence 2. All 173 classification rows and counts remain unchanged (compared with the reviewed checkpoint). Rewrite targets: both limitation sentences, for the owner and reviewers interpreting the tally. Replaced candidate “The replay omits some costs” with the concrete sentence naming review-permission stops, manual-launch fallbacks and the non-net nature of “22 removed”; no benefit or causal claim is added. Table identifiers and historical reasons were not rewritten.
+
+## Task 7.5 — Revised delivery verification and frozen handoff
+
+Automated Evidence 1 affected rerun: `node --test tests/documentation-target-review.test.mjs` (2 passed), OpenSpec 1.14.1 strict validation (valid), `git diff --check` (clean). Scoped diff contains only four planned instruction files plus this change's evidence, replay and tasks. No executable changed; the earlier fast/integration results and dependency-specific rerun remain applicable with their recorded platform limitations. Automated Evidence 2 retains all row classifications and now states the omitted-stop limitation.
+
+Rechecked task 5.1 against revised deltas: Execute's no-retry safety escalation, Plan Review's first safety assessment and prompt owner return when no safe in-meaning fix exists, and initiation's lifecycle-call exclusion are delivered at the exact Decision 1/3/4 locations. Other delta requirements and Decision 6's unchanged-compatible owners are unaffected; accepted specs remain untouched. No skip-specs classification applies. Direct comparison supports instruction fidelity, not live agent compliance or net owner-burden reduction.
+
+Run `e3ebb084-c1ed-4746-a8e2-717cae9ab670`: successor of relied-upon plan checkpoint `db68fe8a710ff774679504385ec53ed7b99c8656`, immutable base `1f19e8915365af5de44aaa5270e8b1d4aee59fed`. No overlap or unexpected dirt; other change worktrees remain untouched. Completed 7.1–7.5, remaining none, blocked none. Frozen scope: Execute safety paragraph, Plan Review intake, Recovery route, Planning envelope paragraph, replay limitation and this ledger/evidence. Preserved: prior delivery and review history, all replay rows, helper/configuration/tests and unrelated rules. Invalidated: earlier direct-owner safety route and interpretation of 22 removed as net benefit; replaced by revised instructions and explicit limitation. No remote or production effects. Minimum sufficient correction is the reviewed paragraph edits, not new state or apparatus.
+
+Rewrite reconciliation for this evidence entry: replaced candidate “All behavior verified” with the bounded instruction-fidelity claim above; command results, reuse basis and live-behavior limitations remain explicit. Task entries 7.1–7.4 reconcile every delivered writing target. Automatic next owner is Change Review Preflight; Execute does not select review scope or mode.
