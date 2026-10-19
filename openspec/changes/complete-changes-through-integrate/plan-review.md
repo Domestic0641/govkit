@@ -323,3 +323,54 @@ Change Execute for task 4.6 on the corrected setup. Effects still need the
 launch-time approvals named in round 5 (throwaway repository create/publish/
 delete, local candidate build/install, one agent launch). No Change Complete
 or Human Acceptance 2 authority.
+
+## Round 6: Execution Finding O5 (installer refuses generated setup files)
+
+### Preflight
+
+- **Entry:** `human`, through the owner-approved Plan Review session launched
+  at Execute stop `38187d56`. Placement matched and the tree was clean.
+- **Archive rehearsal** at `38187d56` against `origin/main` (`1f19e891`):
+  `passed`, no whitespace findings. Strict validation: valid.
+- **Coverage / rigor:** `bounded` (O5 only). Verification, context-integrated.
+
+### Stage 1
+
+O5 is confirmed from `evidence.md` (corrected-setup entry) and
+`evidence/live-1b-corrected-setup/failure.json`. `scopeForPreparation` in
+`.openspec-kit/bin/osgk-updater.mjs` approves `openspec/config.yaml` and the
+generated workflow `SKILL.md` files for an install. It does not approve the
+generated `.agents/skills/.openspec-target` file or the
+`openspec/{specs,changes/archive}/.gitkeep` files that OpenSpec creates. As a
+result, `commitPreparedWorktree` refuses them. The file is identical on this
+branch and on `origin/main`, which means the defect is already in the released
+installer and blocks every supported fresh install. It was not introduced by
+this change and is not a Completion defect. The existing installer tests do
+not run a real OpenSpec integration into an empty repository, so they miss it.
+
+### Stage 2
+
+- **Recommendation:** deliver the fix as a **separate prerequisite change**.
+  Do not add it to this change. The installer is a separate capability with
+  its own requirements, tests and release consequences, and every consumer of
+  the current release is affected. Fixing it here would widen this change
+  beyond Completion and put an installer fix behind this change's unrelated
+  acceptance. The prerequisite fix should approve exactly these generated
+  paths, keep refusing unrelated files, and add an empty-repository install
+  test that runs a real integration.
+- **Effect on this plan:** none to its protected meaning. Once the fix is on
+  `main`, bring it into this branch through the normal governed route.
+  Execute then reruns Live Evidence 1b unchanged from a fresh candidate build.
+  The O5 attempt does not count against the agent-rerun allowance because no
+  agent was launched.
+- **Alternative (not recommended):** add the narrow fix here through Change
+  Update. That needs owner approval to add the installer to this change's
+  scope, a revised design, specs and tasks, and a Plan Review recheck.
+- **Preserved:** minimal prompt and model, `installed-consumer` check,
+  completion proof, recovery limits, no effects on real remotes, verified
+  teardown, D2, and all earlier evidence. **Unproven:** 4.6, Change Review,
+  Human Acceptance 2, Live Evidence 2.
+
+**Status:** the plan is stable, but Execute is blocked on task 4.6 until the
+installer prerequisite reaches `main`. This round edits no plan or installer
+file, and grants no Execute, Human Acceptance 2 or Change Complete authority.
