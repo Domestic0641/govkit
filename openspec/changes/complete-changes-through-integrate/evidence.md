@@ -387,3 +387,32 @@ Same-context rewrite covered this launch request and pending evidence for the
 owner: exact prompt, model, pending task and authority limits retained; separated
 launch admission from already-approved repository effects. No unresolved writing
 target or protected-meaning change.
+
+## Live Evidence 1b: launch approved; deletion permission missing
+
+The owner replied “Yes, go ahead” to the exact direct Pi launch offer above.
+That launch approval is settled; do not request it again. Live inventory confirms
+`openai-codex/gpt-6.1-sol` supports `low`.
+
+Before creating the throwaway repository, checked teardown prerequisites.
+`gh api -i user` reports OAuth scopes `gist, read:org, repo, workflow` for the
+active account `Domestic0641`; `delete_repo` is absent. Installed
+`gh repo delete --help` explicitly requires that scope. The real remote is a
+private repository under that same account, as the plan requires.
+
+Task 4.6 remains blocked on deletion-capable authentication. No throwaway
+repository, clone or agent session was created, and no remote mutation occurred.
+Do not create a repository until guaranteed teardown can be performed. Changing
+account/token permissions is outside the approved repository/test effects;
+no authentication refresh or permission change was attempted. The owner can
+supply deletion-capable authentication, then this session can resume the
+already-approved launch without repeating launch approval. All other tasks are
+complete; Change Review still waits for 4.6. No safe independent execution
+work remains.
+
+Checkpoint: preserve relied-upon partial delivery `c8c51316`; this separately
+authorized continuation records only the observed prerequisite in `evidence.md`
+as an `execute:` successor. No implementation or prior proof changed.
+Same-context rewrite: simplified this blocker and owner return around the
+missing scope, unchanged launch approval and absence of remote effects;
+retained exact account, scope, task and authority limits. No ambiguity.
