@@ -133,8 +133,7 @@ None.
 - Skills: `.agents/skills/osgk-change-execute/SKILL.md`,
   `.agents/skills/osgk-plan-review/SKILL.md`,
   `.agents/skills/osgk-change-initiate/SKILL.md`.
-- Configuration: `.openspec-kit/config/model-roles.yaml`.
-- Tests: one added assertion block in `tests/session-handoff.test.mjs`.
+- Configuration and tests: unchanged.
 - Every change planned after delivery records an effect envelope.
 
 ## Origin and planning authority

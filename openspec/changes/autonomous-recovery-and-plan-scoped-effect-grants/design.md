@@ -395,10 +395,9 @@ repository's worktree. No remote host, paid model call, publication beyond the
 ## Migration Plan
 
 Plans approved before delivery have no envelope and grant local delivery
-only; their Execute asks as before. Projects with a `.osgk/model-roles.yaml`
-overlay that maps `osgk-plan-review` to `planner` keep their own mapping;
-duplicate mappings introduced by the upgrade are reported as malformed under
-the existing rule and the project fixes its overlay.
+only; any other effect they need escalates to Plan Review, which proposes an
+envelope to the owner. Model-role configuration and project overlays are
+unchanged.
 
 ## Documentation Plan
 
@@ -408,6 +407,5 @@ the existing rule and the project fixes its overlay.
 - `.agents/skills/osgk-change-initiate/SKILL.md`: Decision 1.
 - `.agents/skills/osgk-change-execute/SKILL.md`: Decisions 2 and 3.
 - `.agents/skills/osgk-plan-review/SKILL.md`: Decision 4.
-- `.openspec-kit/config/model-roles.yaml`: Decision 5.
 - No README or user-guide change: the standards are the documentation for
   agents, and the owner-facing behaviour is visible at plan confirmation.

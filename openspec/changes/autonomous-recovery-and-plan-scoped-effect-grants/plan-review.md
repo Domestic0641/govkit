@@ -43,3 +43,38 @@
 **Stability:** not stable. Correction cycle 1 waits for owner decisions
 D-A to D-E because they touch protected meaning; in-meaning corrections will
 be applied in the same Change Update.
+
+## Owner decisions on round 1 (D-A to D-E)
+
+Owner reply, summarized faithfully:
+
+- **D-A:** accepted, provided Stage 2 reads the review history and judges
+  whether a blocker is genuinely new. The limit is two retries against the
+  same blocker; a genuinely new blocker resets it.
+- **D-B:** isolated Stage 1 Plan Review on Opus medium; bounded Stage 1 and
+  Stage 2 stay in the planning context on Opus low; Change Review stays on
+  Opus low. Higher reasoning for a second retry is wanted but deferred.
+- **D-C:** yes. **D-D:** yes.
+- **D-E:** accepted; sensitive actions may be preapproved explicitly by the
+  owner in the plan.
+
+## Round 2 — Preflight and review (bounded)
+
+- **Correction cycle:** 1 of 2 applied at `1cd0b71d` (Change Update, all
+  RF1–RF11 plus D-A to D-E). The shipped model roles already match D-B, so
+  Decision 5 and task 5.1 make no configuration or test change; proposal
+  decision 3 is recorded as superseded.
+- **Coverage:** `bounded` (diff against `833af88f`). **Rigor:** Verification,
+  context-integrated; no reviewer dispatched.
+- **Readiness:** strict validation valid; practice archive `passed` against
+  `main`, no paths; `git diff --check` clean.
+- **Stage 1/2 result:** each RF1–RF11 remedy and each D-A to D-E decision is
+  present in proposal, design, specs and tasks. One defect exposed by cycle 1:
+  stale model-role references in proposal Impact, design Migration Plan and
+  Documentation Plan. Corrected as cycle 2 (in meaning).
+- **Stability:** stable after cycle 2 at the checkpoint below. Execution
+  authority: the owner's "approve." confirmed planning meaning including
+  Execute (proposal decision 2), and the round 1 decisions are in meaning.
+  Recorded dependency: Execute must wait for
+  `proportional-fresh-context-review-routing` to be archived and integrated
+  (task 1.1), which it is not yet.
