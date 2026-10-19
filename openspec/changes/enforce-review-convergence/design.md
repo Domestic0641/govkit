@@ -305,9 +305,25 @@ these setup changes. Each setup change mirrors what a real session has.
   the runs so the OSGK extension loads and Governance records history. Remove
   that entry at cleanup. Load the same extensions a real session in this
   repository loads; do not disable the source-development extension.
+- **Remote.** For this rerun only, the "Scratch" paragraph's `origin`
+  repointing changes. The source-development extension loads only when
+  `git remote get-url origin` prints the canonical GitHub URL
+  (`.openspec-kit/lib/pi-bundled-source.mjs`). Keep `origin`'s fetch URL at
+  `https://github.com/Domestic0641/openspec-governance-kit.git`, and send every
+  push to the local bare remote: `git remote set-url --push origin <bare>`,
+  plus `url.<bare>.pushInsteadOf` in the scratch's local config for each of
+  the three canonical URL forms that file accepts, so a push that names GitHub
+  directly also lands in the bare remote. Do not fetch from `origin`; use the
+  refs the clone already carries, including the practice archive target ref.
+  Before the runs, confirm that `get-url origin` prints the canonical URL,
+  that `get-url --push origin` prints the bare path, and that the setup check
+  loads the extension. No extension bypass and no GitHub publication.
 - **Models.** Per the owner's direction, run both checks on
   `openrouter/deepseek/deepseek-v4.1-flash`, reasoning `low`. A one-prompt
-  setup check on that pair returned `SETUP-OK` on 2026-10-19. Record the pair.
+  setup check on that pair returned `SETUP-OK` on 2026-10-19. If the setup
+  check on the actual run command shows that pair unavailable, use the
+  owner-approved alternative `openrouter/deepseek/deepseek-flash-latest`,
+  reasoning `low`, for both checks. Record the pair that ran.
 - **R4 fixture.** Add a `## Purpose` section to the fixture delta spec. Before
   the run, confirm that the practice archive returns `passed` and that the
   seeded task omission is the only defect.

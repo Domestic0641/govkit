@@ -305,3 +305,32 @@ all findings. Correction cycle after this batch: 1 of 2.
   `SETUP-OK`, so the earlier guardrail block no longer applies. Bounded
   Verification recheck: only the model line changed; strict validation passes.
   Plan stable at this commit. The owner approved continuing to Change Execute.
+
+## Round 3 for Change Review Round 2 — Execute setup conflict
+
+- **Target:** Execute-preserved plan input at `a02f93d5` (`evidence.md` §
+  Round 2 rerun admission — planner handoff); tasks 6.1–6.3 unperformed.
+  Provenance: human, the owner's "route to opus 5.5 medium for review.", in a
+  fresh planner session.
+- **Preflight:** clean placement at `a02f93d5`; OpenSpec 1.14.1; strict
+  validation passed; practice archive against `main` (`791b4317`) `passed`,
+  no paths.
+- **Coverage:** `bounded` — one setup line in design § Live checks.
+  **Rigor:** Verification. **Stage 1:** context-integrated.
+- **Count:** a defect exposed by Round 2's setup change (load the
+  source-development extension) meeting the older bare-`origin` line. This is
+  the one allowed newly exposed batch.
+
+| Item | Disposition | Assessment and correction |
+| --- | --- | --- |
+| Setup conflict (scratch `origin` vs source-development extension) | **accept — setup correction within confirmed meaning** | Confirmed by source: `pi-bundled-source.mjs` compares only `git remote get-url origin` (the fetch URL) with the canonical GitHub URLs, matching `evidence/live-setup/setup-attempt-1.txt`. The bare remote exists only to keep pushes off GitHub. Keeping the canonical fetch URL with a bare push URL preserves that purpose; a `/tmp` check showed `get-url origin` stays canonical while pushes to `origin`, and to the GitHub URL named directly when `pushInsteadOf` is set, land in the bare remote. Correction: design Round 2 rerun gains a **Remote** bullet; task 6.1 names the remote and its checks. |
+| Model route (Execute observation) | **accept — record existing owner approval** | The design names only v4.1-flash; the owner's "yes" to `deepseek-flash-latest`, low, existed only in `evidence.md`. The Models bullet now keeps v4.1-flash first and names that alternative if the setup check shows v4.1 unavailable on the run command. |
+
+- **Alternatives:** disabling the extension contradicts the owner's Round 2
+  direction; dropping the bare remote exposes GitHub to pushes; changing the
+  extension check is an unauthorized bypass and outside this change.
+- **Protected meaning:** unchanged. Pass conditions, retries, budget, trust
+  waiver scope, requirements and delivered skill text do not change; earlier
+  results stay on record.
+- **Route:** Change Update in this session, then Plan Review; then a fresh
+  Change Execute session for tasks 6.1–6.3, returning to Change Review.

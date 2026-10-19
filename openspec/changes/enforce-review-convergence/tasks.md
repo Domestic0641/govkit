@@ -37,7 +37,7 @@ change returns to planning through Change Update.
 
 ## 6. Change Review Round 2 corrections
 
-- [ ] 6.1 Per design § Live checks "Rerun after Change Review Round 2", rebuild the scratch with the new helper stub, prompts, trust entry, extensions, model pairs and R4 fixture; confirm the R4 practice archive passes.
+- [ ] 6.1 Per design § Live checks "Rerun after Change Review Round 2", rebuild the scratch with the new helper stub, prompts, trust entry, extensions, remote, model pairs and R4 fixture; confirm the remote URLs, that the setup check loads the source-development extension, and that the R4 practice archive passes.
 - [ ] 6.2 Run L3a and R4 under that section's retry and budget terms. Record every run, cause analysis and verdict in `evidence.md` and `evidence/live-checks/correction-rerun-2/`, next to the earlier results.
 - [ ] 6.3 Delete the scratch, bare remote and trust entry, and record the cleanup in `evidence.md`.
 
