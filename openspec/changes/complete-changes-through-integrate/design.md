@@ -22,7 +22,9 @@ the delta means.
 a script proof that merged accepted specs only combine the delta with **T**;
 the same three judged-stop choices every time.
 
-**Non-Goals:** changing `./osgk integrate`, the mechanical classes, the
+**Non-Goals:** changing what `./osgk integrate` accepts, refuses or does
+(D2 only extracts its path rule into a shared function and adds a read-only
+report), the mechanical classes, the
 rehearsal's other checks, roadmap Status handling, the resume route, or
 item 4. No new conflict class, rebase or force push.
 
@@ -59,9 +61,16 @@ Order on the publishing route: the command publishes and reads back, then
 cleans up. The local route keeps Completion's local merge, then cleanup.
 The accepted "Balanced and always policies…" requirement is changed to match.
 
-### D2. Integrate arguments
+### D2. Integrate arguments and the path helper
+
+*Revised in Plan Review round 3. The earlier D2 put a Bash path-union
+algorithm in the skill and copied it into a test. That version is
+superseded.*
+
+Completion makes two calls:
 
 ```sh
+./osgk integrate-paths --tip <C> --base <B> --expected-default <T> --json
 ./osgk integrate --branch change/<name> --tip <C> --base <B> \
   --expected-default <T> --path <p> ... --json
 ```
@@ -69,20 +78,60 @@ The accepted "Balanced and always policies…" requirement is changed to match.
 - **B** is the change's qualified planning base recorded at initiation (an
   ancestor of **A**).
 - **T** is the freshly qualified default tip used in step 11.
-- Paths are the union of exactly what the command checks
-  (`verifyTopicHistory` in `.openspec-kit/lib/integrate.mjs`):
-  - the net diff `git diff --no-renames --name-only $(git merge-base <T> <C>) <C>`;
-  - for each commit in `git rev-list <C> ^<B> ^<T>`, its
-    `git diff --no-renames --name-only <parent> <commit>`, where the parent
-    is the default-side parent of a merge (a parent that is an ancestor of
-    **T**) and otherwise the only parent.
+- `integrate-paths` reports exactly the paths that `integrate` checks. Pass
+  each reported path as one `--path`. Do not add, remove or substitute paths
+  (for example **A..C** or the net diff alone). Any status other than `ok`
+  stops before `integrate`, and the skill reports it with step 12's
+  judged-stop or setup-failure route.
 
-  The per-commit part is needed because the archive deletes
-  `openspec/changes/<name>/**`. Those files are in neither the merge base
-  nor **C**, so they are missing from the net diff, but commits create and
-  delete them. **A..C** alone is not enough either, because **M** also
-  carries the delivered implementation. The skill gives this as one exact
-  shell command; Automated Evidence 2 runs that same command.
+**Implementation.** In `.openspec-kit/lib/integrate.mjs`, add an exported
+`checkedTopicPaths(root, base, tip, target)`. It returns the sorted, unique
+union of:
+
+- the net diff from the unique `merge-base --all <tip> <target>` to the tip;
+- for each commit in `rev-list <tip> ^<base> ^<target>`, its diff against the
+  parent that `verifyTopicHistory` uses today (the default-side parent of a
+  merge, the later of two default-side parents, otherwise the only parent).
+
+It keeps today's refusals: an ambiguous merge base, octopus ancestry,
+ambiguous default parents and a missing reviewed parent. `verifyTopicHistory`
+then checks that every path in `checkedTopicPaths` is in the approved paths.
+The command's accepted and rejected inputs stay the same; the check and the
+report now share one function. `./osgk integrate-paths` is a read-only
+subcommand (dispatched in `.openspec-kit/bin/osgk.mjs`, entry in
+`.openspec-kit/bin/integrate.mjs`, `--help` text). It validates the three
+exact commit IDs, never fetches, writes or publishes, and returns
+`{schema: "osgk-integrate-paths/v1", status: "ok" | "stopped", paths, reason}`.
+A path that would fail `integrate`'s `--path` safety check makes the result
+`stopped` rather than being reported. A `stopped` result exits non-zero.
+
+**Logic ownership.** Every computation the old step 12 asked the agent to do
+now has one owner:
+
+| Logic | Owner |
+| --- | --- |
+| Net diff from the merge base | `checkedTopicPaths` |
+| Per-commit diffs and topic commit list | `checkedTopicPaths` |
+| Choosing a merge's default-side parent | `checkedTopicPaths` (same rule as the check) |
+| Refusing ambiguous, octopus or parentless ancestry | `checkedTopicPaths` |
+| Stopping on Git failure (formerly pipefail) | `checkedTopicPaths` (throws → `stopped`) |
+| Rejecting unsafe path encodings | `integrate-paths` (same validator as `--path`) |
+| Sorting and removing duplicates | `checkedTopicPaths` |
+| Merge, parents, push, read-back, cleanup | `./osgk integrate` (unchanged) |
+| Choosing the publishing or local-only route | Skill (policy and authority judgment) |
+| What a `stopped`/`partial` result means and when to ask the owner | Skill (judged stop) |
+
+The skill and tests contain no Git path computation. On this route the paths
+come from the accepted lineage itself, so `integrate`'s scope check protects
+against lineage or tip movement and unexpected merge content, not against an
+over-broad delivery. The A/C rechecks, the rehearsal and the exact tip
+binding remain the safeguards for that.
+
+Alternatives rejected: fixing only the prose kept code in the skill and the
+drift found in round 3. Letting `integrate` derive its own paths would remove
+the independent approved-path check for Capture, Roadmap and upgrade callers
+and change their contract.
+
 - Add `--release-file`/`--operation-id` only with the existing shared release
   evidence from step 13.
 
@@ -119,6 +168,10 @@ change also changed, Completion gives a judged stop instead of merging.
 
 ## Risks / Trade-offs
 
+- `integrate-paths` derives approved paths from the lineage, so it is not an
+  independent scope approval (see D2). Completion's earlier checks carry
+  that.
+
 - A second archive run makes the rehearsal slower; it runs once per
   completion.
 - Two routes remain (publishing and local). The local route is rarely used
@@ -139,7 +192,11 @@ Behavior changes, so delta specs are required:
   lineage. Every other requirement there is unchanged and compatible.
 - `governed-work`: modify "Shared integration and cleanup have one
   procedural owner", which currently forbids Completion from using
-  `./osgk integrate`.
+  `./osgk integrate`, and "The integration rule stays scoped to governed
+  change integration", which still limits the shared rule to Capture, Roadmap,
+  installation and upgrade (missed before round 3).
+- `default-branch-integration`: the ADDED requirement also covers
+  `./osgk integrate-paths`.
 - `change-completion`: also modify "Balanced and always policies publish and
   reconcile the integrated result" (order on the publishing route).
 - Checked and unchanged-compatible: `change-completion` "Change Complete

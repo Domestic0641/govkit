@@ -14,3 +14,12 @@ Operations SHALL own Integrate approved work directly and compose osgk integrate
 #### Scenario: Completion stays local
 - **WHEN** Completion has qualified A, C, T and only a local-only route
 - **THEN** it creates its own local merge and uses local-only branch-cleanup
+
+### Requirement: The integration rule stays scoped to governed change integration
+The workflow SHALL scope the shared direct integration rule to approved capture, roadmap publication, installation, upgrade and Change Complete's publishing route, while Completion's local-only route keeps its own local merge and local-only cleanup, and SHALL NOT
+change repository settings, mandate a pull request, bypass a rule, or impose
+the method on unrelated branches.
+
+#### Scenario: Repository merge method is incompatible
+- **WHEN** the effective repository rules permit only squash, rebase, linear history, or another result that cannot preserve and verify the governed checkpoints and merge parents
+- **THEN** the workflow reports the incompatibility and performs no merge, bypass, setting change, or cleanup

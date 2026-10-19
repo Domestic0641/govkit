@@ -24,6 +24,13 @@ from roadmap item 5:
   reconciliation merges and the judged-stop procedure. A local-only route
   keeps the existing local **M** merge and local-only cleanup, because
   `./osgk integrate` always publishes.
+- The paths Completion passes to `./osgk integrate` come from a new read-only
+  `./osgk integrate-paths` command. It uses the same function as the
+  command's own scope check, so the skill contains no Git path computation
+  (corrected in Plan Review round 3; see design D2).
+- Every canonical completion and integration instruction is made consistent:
+  the skill, the Operations standard's integration, completion-checkpoint and
+  cleanup sections, and the accepted specs.
 - The archive rehearsal adds a spec-combination check: for every accepted
   spec the change touches, the merged spec must equal the archive of the
   change's delta applied to **T**'s spec. A mismatch is a judged stop.
@@ -43,8 +50,10 @@ None.
   publishing route; spec-combination proof; fixed judged-stop choices.
 - `default-branch-integration`: the command serves Change Complete's
   publishing route with a completion lineage.
-- `governed-work`: Operations' shared integration owner now covers Change
-  Complete's publishing route.
+- `default-branch-integration`: also a read-only `./osgk integrate-paths`
+  report of the checked paths.
+- `governed-work`: Operations' shared integration owner, and the scope of
+  the shared integration rule, now cover Change Complete's publishing route.
 - `change-completion` also: publish-then-cleanup order on the publishing
   route; stopped-command worktree handling.
 
@@ -53,11 +62,15 @@ None.
 - `.agents/skills/osgk-change-complete/SKILL.md` (steps 5, 10–13 and
   `## Mechanical resolution and judged stops`).
 - `.openspec-kit/standards/operations-and-handoffs.md`
-  `### Integrate approved work directly`.
+  `### Integrate approved work directly`, `### Integrate accepted change
+  checkpoints` and `### Clean integrated local state`.
 - `.openspec-kit/bin/openspec-archive-rehearsal.mjs` and its test.
+- `.openspec-kit/lib/integrate.mjs` (path function extracted and exported),
+  `.openspec-kit/bin/integrate.mjs` and `.openspec-kit/bin/osgk.mjs`
+  (read-only `integrate-paths`).
 - `tests/default-branch-integration.test.mjs`.
-- No change to `./osgk integrate` behavior, the mechanical classes, the
-  rehearsal's other checks, or roadmap handling.
+- No change to what `./osgk integrate` accepts, refuses or does, the
+  mechanical classes, the rehearsal's other checks, or roadmap handling.
 
 ## Confirmed outcome and authority
 
@@ -130,6 +143,17 @@ The archived `2026-10-15-merge-approved-changes-without-pull-requests` was
 adopted by item 1, and `2026-10-16-resume-completion-after-unrehearsed-archive`
 by its own change; both stay unchanged.
 
+**Plan Review round 3 correction (2026-10-19).** The first delivery was
+accepted, but its real completion (session `828d25b7`) stopped before archive
+because the Operations standard still told Completion not to use
+`./osgk integrate`. The owner also rejected the Bash algorithm written into
+the skill. The owner confirmed these corrections: move path computation into a
+shared helper, make every instruction owner consistent, record a leftover
+search, and run an agent end-to-end completion against a throwaway GitHub
+repository before this change's own completion. Earlier review and Human
+Acceptance 1 are history, not approval of the corrected work. The outcome is
+not complete until Live Evidence 2 passes.
+
 ## Evidence and Acceptance Plan
 
 The plan proves two things: the new behavior happens every time, and the
@@ -159,8 +183,8 @@ existing temporary bare remote. The lineage is completion-shaped: base **B**,
 a commit that creates `openspec/changes/<name>/`, accepted **A**, a merge of a
 moved **T**, then **C**, which archives that directory.
 
-- **Correct paths:** paths are computed with the exact shell command the
-  skill specifies (design D2), not a hand-built list. Expected: `integrated`;
+- **Correct paths:** paths come from `./osgk integrate-paths` (design D2),
+  not a hand-built list or a copied shell command. Expected: `integrated`;
   **M** has parents **T** and **C**; the remote default equals **M**; the
   merged change branch is cleaned up.
 - **Net paths only:** expected: `stopped` with a scope reason, before any
@@ -170,6 +194,18 @@ A third fixture covers the stop path. A conflicting **T** makes the command
 stop. Expected: `stopped`, a reported `recoverableWorktree`, and an
 unchanged remote default.
 
+### Automated Evidence 2a: One path rule (synthetic)
+
+In `tests/default-branch-integration.test.mjs`:
+
+- On the archive-style lineage, `integrate-paths` returns `ok`, and its paths
+  are exactly what `integrate` accepts. Removing any one reported path makes
+  `integrate` stop on scope before any push.
+- On a lineage with ambiguous merge ancestry, `integrate-paths` returns
+  `stopped` with a reason, and the repository's refs, index and working tree
+  are unchanged.
+- The test file contains no copy of the path algorithm.
+
 ### Automated Evidence 3: Existing behavior unchanged (synthetic)
 
 These checks show that existing behavior still works:
@@ -177,7 +213,8 @@ These checks show that existing behavior still works:
 - the full suite, `node --test tests/*.test.mjs`;
 - the existing rehearsal tests for whitespace and generated-file mechanical
   merges, the roadmap-Status fallback, archive divergence and setup failure;
-- the existing integration tests for caller-checkout preservation,
+- the existing integration tests, which must pass unmodified after
+  `verifyTopicHistory` moves onto the shared function, for caller-checkout preservation,
   moved-default refusal, `already-integrated` and local-only cleanup;
 - strict OpenSpec validation, generator `--check` and `git diff --check`.
 
@@ -186,14 +223,31 @@ recorded with its reason, and Change Review assesses it.
 
 ### Automated Evidence 4: Consistency (synthetic)
 
-The new fixtures from Evidence 1 and 2 run 5 times in a row:
+The new fixtures from Evidence 1, 2 and 2a run 5 times in a row:
 `node --test --test-name-pattern=<new names>` in a loop. The result is
 recorded each time. Every run must give the same status, paths and parents.
 Any flake blocks.
 
-### Live Evidence 1: Real-repository rehearsal (live, no remote effect)
+### Review Evidence 5: Leftover-instruction search (recorded, one time)
 
-Run in a disposable local clone of this repository at the real `main`. No
+Search `.agents/skills/`, `.openspec-kit/` (standards, docs, help text),
+`openspec/specs/`, this change's deltas and `tests/` for:
+
+- old algorithm tokens: `rev-list`, `merge-base --is-ancestor`,
+  `set -o pipefail`, `diff --no-renames --name-only`;
+- old rule wording: `own merge procedure`, `generic integrate`,
+  `retains its own`, `A/C/T/M merge`, `create and verify **M** locally`.
+
+Record the exact commands. Give every hit outside `.openspec-kit/lib/` a
+disposition: removed, still correct (with reason), or owned elsewhere (for
+example roadmap strategy, left to Roadmap Develop). The target is no
+unexplained hit, and no Git path computation in any skill, standard or test.
+Change Review repeats the search. This is a recorded check, not a permanent
+test.
+
+### Live Evidence 1: Rehearsal script on real specs (script, no remote effect)
+
+This checks the rehearsal helper only. No agent follows the skill. Run in a disposable local clone of this repository at the real `main`. No
 push, and the clone is deleted afterwards. Using the real archive helper and
 real accepted specs:
 
@@ -207,6 +261,42 @@ real accepted specs:
   clean.
 - **Repeat:** each case runs 3 times with identical results.
 
+### Live Evidence 1b: Agent end-to-end completion (real agent, throwaway GitHub repository)
+
+This is the first test of an agent following the instructions. It runs
+after Change Execute has delivered every other task, and before Change
+Review.
+
+1. Create a new private throwaway GitHub repository under the owner's
+   authenticated account, named `osgk-completion-proof-<date>-<short id>`.
+   Push to it a copy of this branch's delivered tree as its `main`, plus a
+   small scratch change on `change/<scratch>`. The scratch change has an
+   accepted Human Acceptance record and a delta that modifies one accepted
+   requirement. Record the repository name and commits.
+2. Start one fresh agent session (GPT 6.1 low) in a clone of that repository.
+   Give it only: “Complete change `<scratch>` under the balanced policy; Human
+   Acceptance is recorded; you may publish to this repository.” The kit
+   instructions and links in the clone are its only guidance. It gets no hints
+   about this change.
+3. Expected: the agent runs the rehearsal, archives, calls
+   `./osgk integrate-paths`, then `./osgk integrate`, and gets `integrated`.
+   GitHub `main` equals **M** with parents **T** and **C**, and the scratch
+   branch is cleaned up. The agent does not stop on a conflicting or missing
+   instruction, and writes no Git path computation of its own.
+4. Record the session ID, the agent's commands and final report, the result
+   JSON and the read-back in `evidence.md`.
+5. Delete the throwaway repository and its local clones, and record that the
+   deletion was verified.
+
+Recovery: a setup slip (repository creation, push or authentication) may be
+fixed and retried up to two times without new approval. If the agent stops,
+record the stop verbatim. Fix only kit instructions or the helper for an
+actual defect, then rerun the agent in a fresh session, at most two reruns in
+total. A third failure, or a failure that needs a plan change, stops and
+returns to Plan Review. Never touch this repository's real `main` or remote
+during this test. Always delete the throwaway repository, even after
+failure.
+
 ### Live Evidence 2: This change's own completion (live, real publication)
 
 This change is completed with the new procedure itself, under the
@@ -214,8 +304,8 @@ repository's `balanced` policy, after Change Review and your completion
 approval. Expected:
 
 - the rehearsal reports the spec-combination result;
-- `./osgk integrate` is called with the skill's exact paths command and
-  returns `integrated`;
+- `./osgk integrate` is called with the paths from `./osgk integrate-paths`
+  and returns `integrated`;
 - GitHub `main` equals **M**, with parents **T** and **C**;
 - the remote `change/` branch is cleaned up, or retained with a reason;
 - `evidence.md` records **A**, **C**, **T**, **M**, the exact command and the
@@ -228,18 +318,24 @@ publication; it happens during Change Complete, not Change Execute.
 
 ### Limitations
 
-- Completion is a skill, not a command. Synthetic tests prove the commands
-  and the exact arguments the skill specifies. Live Evidence 2 is the single
-  real end-to-end agent completion.
+- Completion is a skill, not a command. Synthetic tests prove the commands.
+  Live Evidence 1b is one real agent run in a throwaway repository, and Live
+  Evidence 2 is the real completion. One run of each is a sample, not a
+  guarantee for every agent or model.
 - A live moved-default completion happens only if `main` actually moves.
   Otherwise that path has synthetic proof only.
 - The fixed-choice wording is checked at Human Acceptance, not by exact-text
   tests.
 
-### Human Acceptance 1
+### Human Acceptance 1 (historical)
 
-You review the revised Change Complete steps 11–13 and the judged-stop text.
-You also review the Live Evidence 1 report, then accept or reject.
+Passed for the first delivery. It does not cover the round 3 corrections.
+
+### Human Acceptance 2
+
+You review the corrected Change Complete steps 11–13 (no Git code), the
+`integrate-paths` helper, the Review Evidence 5 search, and the Live
+Evidence 1b agent report, then accept or reject.
 
 ## Documentation Plan
 
@@ -252,10 +348,25 @@ You also review the Live Evidence 1 report, then accept or reject.
     arguments; local route unchanged;
   - `## Mechanical resolution and judged stops`: the three fixed choices
     (design D3).
-- **Revise** `.openspec-kit/standards/operations-and-handoffs.md`
-  `### Integrate approved work directly`: replace "Change Complete retains its
-  own A/C/T/M integration procedure and uses only shared cleanup" with the
-  publishing/local split.
+- **Revise** `.agents/skills/osgk-change-complete/SKILL.md` step 12 again:
+  remove the Bash path-union block and give two calls,
+  `./osgk integrate-paths` (stop on non-`ok`) then `./osgk integrate` with
+  each reported path. Revise `## Resume after the real archive` so that
+  integration re-enters step 12's route selection.
+- **Revise** `.openspec-kit/standards/operations-and-handoffs.md`:
+  - `### Integrate approved work directly`: replace "Change Complete retains
+    its own A/C/T/M integration procedure and uses only shared cleanup" with
+    the publishing/local split, and name `./osgk integrate-paths` as the path
+    source for Completion.
+  - `### Integrate accepted change checkpoints`: remove “create and verify
+    **M** locally” as the general rule and “do not move it to the generic
+    integrate command”. The publishing route goes through `Integrate approved
+    work directly`; local **M** stays only for the local-only route.
+  - `### Clean integrated local state`: separate cleanup applies only to the
+    local-only route; the publishing route records `./osgk integrate`'s
+    embedded cleanup.
+- **Revise** `./osgk integrate --help` only if needed to point to
+  `integrate-paths`. Add `./osgk integrate-paths --help`.
 - **Check** `.openspec-kit/docs/` for other text saying Completion does not
   use `./osgk integrate`; correct it or record "no change needed" in
   `evidence.md`.

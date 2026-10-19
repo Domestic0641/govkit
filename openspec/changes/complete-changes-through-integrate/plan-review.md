@@ -188,5 +188,34 @@ contract). *Retained complexity:* one exported function that `integrate` uses
 itself, plus one read-only subcommand. No new framework or conflict class,
 and no safeguard is weakened.
 
-**Status:** awaiting owner confirmation; plan not stable. No implementation or
-completion is authorized.
+**Owner follow-up and evidence correction.** The owner asked how to make sure
+the old instructions are gone, that judgment-free logic moves fully into the
+helper, and whether a real agent had ever tested completion. Answer recorded:
+no agent had followed the Change Complete skill end to end before session
+`828d25b7`. “Live Evidence 1” called the rehearsal script directly in a
+disposable clone, and Automated Evidence 2 called `./osgk integrate` from test
+code. Calling those “live” and calling the delivery “acceptance-ready” claimed
+more than the proof showed. Additions proposed:
+
+5. **Logic ownership table** in design D2. List every computation the old step
+   12 asked the agent to perform and give each one a single owner. Anything a
+   script can compute belongs to the helper. Only route selection, stop
+   meaning and owner questions stay in the skill.
+6. **One implementation.** `integrate` checks paths with the same function the
+   new command reports from, and the test keeps no copy of that logic.
+7. **Leftover search (Review Evidence 5).** A one-time recorded search of the
+   skills, standards, docs, accepted specs, deltas and tests for the old
+   algorithm tokens and the old rule wording. Every hit outside `integrate.mjs`
+   gets a disposition. Change Review rechecks it. It is not a permanent test.
+8. **Live Evidence 1b, option A.** A fresh agent completes a scratch change end
+   to end, including `./osgk integrate`, against a throwaway GitHub
+   repository, which is then deleted. It replaces the walk-through that
+   stopped before integration.
+
+**Owner decision (2026-10-19):** “Okay, I approve all of that. Please update
+the plan and then move to execution through review and then back through
+execution through GPT 6.1 low.” This confirms corrections 1–8, including
+option A's creation and deletion of a throwaway GitHub repository. It also
+approves the sequence Change Update → Plan Review → Change Execute → Change
+Review → Execute remediation as needed, with execution sessions on GPT 6.1
+low. Route: Change Update in this session, then Plan Review round 4.
