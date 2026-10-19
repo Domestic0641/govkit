@@ -256,3 +256,53 @@ minimal prompt/model, installed-consumer check and no-real-remote-effects
 boundary. Setup retry allowance is exhausted; one nominal agent rerun remains
 but does not authorize new setup effects or a changed plan. Verified teardown
 is complete. No safe independent Execute work remains.
+
+## Round 3: automatic bounded review after corrected delivery
+
+Preflight: delivery `974ba340054df28a8f1a4329fc97a58dd7aee054`,
+Execute run base `d55d675463474bb591c481ed9e8e218a404d2b80`; prior
+independently reviewed delivery `40b4a410fd53664fa804489b069346c50b859f1d`.
+Coverage bounded, context-integrated Stage 1: the complete return adds the
+shared path-report owner, reconciles Completion and Operations, and approves
+the installer's exact generated paths. These are known, directly inspectable
+corrections, not replacement architecture. Local code/record edits are
+reversible; publication and cleanup safeguards remain unchanged. Risks are
+path-scope equivalence, instruction consistency, installer scope and truthful
+live evidence. No new permission or infrastructure is introduced. Prior
+spec-combination implementation and proof remain applicable. The recorded
+real agent run resolves the earlier instruction-usability uncertainty only
+within its observed conditions. No second isolated review is dispatched.
+
+Completeness: CLI reports 14/14 complete. Correctness: focused integration
+suite passes 9/9; installer generated-scope cases pass 2/2. Coherence: path
+computation has one shared function, Completion has two short invocations,
+and Operations agrees about publishing versus local-only behavior. No
+additional framework or unnecessary test apparatus was added. Automated
+Evidence 1–4 and 6 are reused where their code and assumptions are unchanged;
+Live 1b is supported under the corrected expectation, not a new live run.
+
+### Review Finding 4: archived terminal log fails prospective whitespace check
+
+`node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change
+complete-changes-through-integrate --target-ref main --json` at delivery
+`974ba340` and local main `1f19e8915365af5de44aaa5270e8b1d4aee59fed`
+returns `whitespace-failed`. The affected source is
+`evidence/d5-local-install/install-tty.log` under this change. Its archived
+path has trailing-whitespace diagnostics beginning at line 1; terminal CRLF
+bytes are visible in the output. Synchronized-spec whitespace passes; the
+prospective-integration check fails. No real archive or remote effect ran.
+
+Stage 2: accepted implementation/evidence-artifact defect, not a plan change.
+Strict active-change validation and a clean current diff do not prove the
+prospective archive passes. Do not declare acceptance readiness. The owner
+granted only closure of 4.6 from saved evidence; editing this historical log
+is outside that bounded grant. Preserve it pending exact correction authority.
+
+Recommended correction: normalize only trailing whitespace/line endings in
+this log, verify the whitespace-insensitive content is unchanged, record the
+normalization, and rerun the rehearsal and strict validation. Preserve all
+observed results and identifiers; do not rerun Live 1b or change its claims.
+If normalization is not purely mechanical, stop before further correction.
+Dependent archive/spec-combination applicability remains unverified in this
+review until the rehearsal can finish. Human Acceptance 2 and real Change
+Complete remain unauthorized; no acceptance request is opened.

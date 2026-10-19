@@ -760,3 +760,30 @@ Rewrite reconciliation: for the owner and reviewer, simplified the initial
 assessment into result, source-backed checks and limitations. Retained exact
 identifiers, cleanup reason and authority limits for precision. The task text
 is unchanged except its checkbox; no unresolved writing target.
+
+## Change Review round 3: blocked before acceptance readiness
+
+Authoritative review result and correction request: [Review Finding 4](findings.md#review-finding-4-archived-terminal-log-fails-prospective-whitespace-check),
+reviewed delivery `974ba340`. OpenSpec 1.14.1 preflight/Doctor healthy; Status
+and Apply identify this repo-local root and report 14/14 complete.
+
+Checks run: `node --test tests/default-branch-integration.test.mjs` passes
+9/9; `node --test --test-name-pattern='install generated setup scope:'
+tests/osgk-updater.test.mjs` passes 2/2. Earlier full-suite result (419 tests,
+417 passes, two platform skips) remains applicable; no code changed since
+that qualified run. Strict change validation and `git diff --check` pass.
+The archive rehearsal fails as recorded in Finding 4, so no archive readiness
+or completed spec-combination recheck is claimed.
+
+Review Evidence 5 repeated the exact search recorded earlier. Its hits remain
+the same: shared implementation is the intended algorithm owner; rehearsal
+tests count merges rather than compute paths; unrelated occurrences retain
+their prior disposition; obsolete accepted-spec wording is replaced by the
+reviewed deltas at completion, not edited now. No copied path algorithm or
+contradictory active Completion/Operations instruction was found.
+
+Rewrite reconciliation: simplified review and owner-return text around the
+blocking file, observed failed check and exact correction permission needed.
+Retained checkpoint identifiers, commands, evidence limitations and stops.
+Both findings and evidence targets are reconciled; no meaning change or
+unresolved writing target. No log bytes were changed.
