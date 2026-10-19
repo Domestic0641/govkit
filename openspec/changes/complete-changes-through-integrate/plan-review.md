@@ -100,3 +100,93 @@ previewed: Automated Evidence 1–4, Live Evidence 1–2, Human Acceptance 1.
 
 **Status:** stable at `17f602ae`. Plan stability grants no execution
 authority.
+
+## Round 3: owner feedback after failed completion
+
+### Preflight
+
+- **Entry:** human (owner feedback in `findings.md` § “Owner feedback after
+  failed completion”). It follows Change Review round 2, Human Acceptance 1 and
+  completion session `828d25b7`, which stopped before archive. The owner
+  explicitly requested this fresh planner session at Opus 5.5 medium.
+- **Placement:** branch `change/complete-changes-through-integrate`, base
+  `1f19e891` (= `origin/main`), checkpoint `0c141df7`, clean.
+- **Readiness:** `openspec status` reports all artifacts present. Strict
+  validation passes.
+- **Archive rehearsal:** `--target-ref origin/main` at `0c141df7` returned
+  `passed`, with no whitespace findings and specCombination `passed`.
+- **Coverage / rigor:** `effectively new` for D2's realization and the proof
+  plan; `bounded` elsewhere. Focused. Context-integrated, as required for human
+  entry.
+
+### Stage 2 assessment
+
+Earlier stability (round 2), Change Review and Human Acceptance 1 stay on
+record as history. They do not approve corrected work. The outcome is not
+complete: no archive or publication happened.
+
+| # | Item | Assessment | Disposition | Class |
+| --- | --- | --- | --- | --- |
+| O1 | Executable Git algorithm is embedded in the skill | Confirmed. Skill step 12 has a ~20-line Bash path-union algorithm. A copy sits in `tests/default-branch-integration.test.mjs`, and a third version is `verifyTopicHistory` in `integrate.mjs`. They have already drifted: the shell picks the first default-side parent, but `integrate.mjs` picks the later of two default parents, and the shell accepts octopus merges that `integrate.mjs` rejects. Round 2 accepted D2's “one exact shell command” without challenging who should own it as executable code. | Accepted, blocking | Protected-meaning change (D2 realization, delta requirement) |
+| O2 | Canonical instructions contradict each other | Confirmed. Operations `### Integrate accepted change checkpoints` still says “create and verify **M** locally” and “do not move it to the generic integrate command”. `### Clean integrated local state` still says to invoke cleanup separately after published completion. Accepted governed-work “The integration rule stays scoped to governed change integration” still limits the shared rule to Capture/Roadmap/install/upgrade with “Completion retains its own merge procedure”. No delta touches it, so archive would carry the contradiction into the accepted specs. The skill's `Resume after the real archive` integration wording does not name the route split. | Accepted, blocking | Correction within confirmed outcome (Documentation Plan, delta, tasks) |
+| O3 | Proof gap and success claim | Confirmed. The proof covered commands and copied shell. Nothing checked that the canonical instruction owners agree, and the first real agent reading stopped on that conflict. “Acceptance-ready” and “supported” claims overstated what had been proven. | Accepted | Evidence-plan correction |
+
+### Proposed corrections (await owner confirmation; route Change Update → Plan Review)
+
+1. **D2 executable owner.** Move path selection into `integrate.mjs`: an
+   exported `checkedTopicPaths(root, base, tip, target)` that returns the
+   sorted union `verifyTopicHistory` checks (net diff from the unique merge
+   base plus each `rev-list tip ^base ^target` commit against its
+   default-side or only parent, with the same ambiguity and octopus refusals).
+   `verifyTopicHistory` is rewritten to use it, so the check and the path list
+   come from one function. Expose it as one read-only command,
+   `./osgk integrate-paths --tip <C> --base <B> --expected-default <T> --json`,
+   which prints `{schema, status, paths, reason}` and writes nothing.
+   Integration behavior, result fields and existing `--path` validation stay
+   unchanged. The skill replaces the Bash block with two short steps: run
+   `integrate-paths` and stop on any non-`ok` status, then pass each returned
+   path as `--path` to `./osgk integrate`. The test calls the command and
+   drops its shell copy. Stated limit: on this route the paths come from the
+   accepted lineage itself, so the command's scope check protects against
+   lineage or tip changes and unexpected tree content, not against an
+   over-broad delivery. The A/C rechecks, rehearsal and exact tip binding
+   remain the safeguards for that.
+2. **Instruction consistency.** The Documentation Plan and tasks add
+   Operations `### Integrate accepted change checkpoints` (remove the local-M
+   and “do not move” sentences and point the publishing route to `Integrate
+   approved work directly`), `### Clean integrated local state` (scope separate
+   cleanup to the local-only route; the publishing route records the embedded
+   cleanup), and the skill's resume section (re-enter step 12's route
+   selection). Add a governed-work MODIFIED delta for “The integration rule
+   stays scoped to governed change integration” that includes Completion's
+   publishing route. Roadmap item 5's older wording stays with Roadmap
+   Develop.
+3. **Proof.** Add Automated Evidence 2a: `integrate-paths` returns exactly the
+   set `integrate` accepts on the archive lineage. It returns a non-`ok`
+   status for an ambiguous parent, and dropping one returned path makes
+   `integrate` stop on scope. Add Review Evidence 5, a recorded owner-
+   instruction inventory: search terms, every hit in the skill, the Operations
+   standard, installed docs and accepted specs plus synced deltas, and a
+   disposition for each, with no unresolved contradiction. Add Live Evidence 1b:
+   a fresh read-only agent session gets only the revised skill and linked
+   standards. In a disposable clone it walks steps 10–13 to just before
+   `./osgk integrate`, using the real `integrate-paths` output, and reports any
+   conflicting or missing instruction. This is judgment evidence, not a test
+   pass. Live Evidence 2 (the real completion) stays pending; the change is not
+   successful until it happens. Human Acceptance 1 becomes historical; add
+   Human Acceptance 2 for the corrected skill steps, helper and evidence.
+4. **Tasks.** Reopen 2.1, 2.2 and 4.1–4.4. Add tasks for the helper and
+   command, the Operations and resume edits, Evidence 2a/5 and Live 1b.
+   Existing 1.x (spec-combination) and 3.1 (fixed choices) are preserved.
+
+**Minimum-sufficiency check.** The three confirmed points are unchanged.
+*Baseline:* keep the shell and fix only the prose (rejected: the drift already
+exists, and the owner rejected code in prose). *Alternative:* let
+`./osgk integrate` derive its own paths (rejected: other callers would lose
+their independent approved-path check, and it changes the command's
+contract). *Retained complexity:* one exported function that `integrate` uses
+itself, plus one read-only subcommand. No new framework or conflict class,
+and no safeguard is weakened.
+
+**Status:** awaiting owner confirmation; plan not stable. No implementation or
+completion is authorized.
