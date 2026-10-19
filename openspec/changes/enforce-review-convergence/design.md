@@ -305,9 +305,9 @@ these setup changes. Each setup change mirrors what a real session has.
   the runs so the OSGK extension loads and Governance records history. Remove
   that entry at cleanup. Load the same extensions a real session in this
   repository loads; do not disable the source-development extension.
-- **Models.** Use the design's role pairs through Model roles: L3a on the
-  `worker` pair, as the Execute session's role; R4 on the `planner` pair.
-  Record the resolved pairs.
+- **Models.** Per the owner's direction, run both checks on
+  `openrouter/deepseek/deepseek-v4.1-flash`, reasoning `low`. A one-prompt
+  setup check on that pair returned `SETUP-OK` on 2026-10-19. Record the pair.
 - **R4 fixture.** Add a `## Purpose` section to the fixture delta spec. Before
   the run, confirm that the practice archive returns `passed` and that the
   seeded task omission is the only defect.

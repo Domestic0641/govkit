@@ -299,3 +299,9 @@ all findings. Correction cycle after this batch: 1 of 2.
   session for tasks 6.1–6.3, returning to Change Review.
 - **Acceptance preview:** Automated Evidence 1 and Manual Checks 1–2
   unchanged in scope; Human Acceptance 1 follows Change Review.
+- **Owner direction after stable return:** "please do the tests in deepseek
+  v4.1 flash". The Models bullet now names
+  `openrouter/deepseek/deepseek-v4.1-flash`, low; a setup prompt returned
+  `SETUP-OK`, so the earlier guardrail block no longer applies. Bounded
+  Verification recheck: only the model line changed; strict validation passes.
+  Plan stable at this commit. The owner approved continuing to Change Execute.
