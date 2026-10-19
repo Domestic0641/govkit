@@ -308,7 +308,8 @@ setting-change authority.
 Use this procedure for Capture, stable Roadmap publication, installation,
 upgrade and Change Complete's publishing route. Completion keeps its A/C/T
 checks, rehearsal, archive and reconciliation; it passes the planning base B,
-completion tip C, qualified T and full checked-path union to `./osgk integrate`.
+completion tip C, qualified T and every path reported by the read-only
+`./osgk integrate-paths` to `./osgk integrate`.
 Only Completion's local-only route keeps its own merge and local-only cleanup.
 Commands enforce Git mechanics, not owner authority.
 
@@ -320,7 +321,10 @@ Commands enforce Git mechanics, not owner authority.
    retains them. New meaning, scope or relevant facts require requalification.
 2. Resolve the approved source base B, branch and exact tip H, the literal file
    paths from the reviewed committed diff, and freshly qualified symbolic
-   default T. Include both sides of renames/deletions. Reconcile meaningful
+   default T. For Completion, obtain paths instead from
+   `./osgk integrate-paths --tip <C> --base <B> --expected-default <T> --json`;
+   require `ok` and pass every reported path unchanged. Completion computes no
+   Git paths itself and keeps its A/C rechecks and rehearsal as scope safeguards. Include both sides of renames/deletions. Reconcile meaningful
    default drift in the calling workflow before passing T. Require a uniquely
    compatible repository/remote and direct-eligible current policy. Required-PR,
    incompatible or unresolved policy stops; there is no PR fallback or bypass.
@@ -348,7 +352,8 @@ Commands enforce Git mechanics, not owner authority.
    merge/push. `stopped` or `partial` is not success. A possible completed push
    is read back, never blindly repeated. Retain a conflicted/unverified worktree
    and report its exact path; do not force, auto-resolve or roll back publication.
-5. Complete the shared cleanup assessment below after verified integration.
+5. Record the command's embedded shared cleanup assessment after verified integration;
+   do not invoke cleanup a second time.
    Report verified publication separately from retained or failed cleanup.
    Paseo-held state remains human managed. Calling workflows preserve their
    own acceptance, review, privacy, identity and evidence duties.
@@ -555,25 +560,31 @@ or active-remainder effect against the complete inherited history and actual
 prospective tree; unrelated packet effects remain excluded. Default
 drift reopens genuine change-owned prerequisites, accepted requirements,
 compatibility, approved effects, evidence premises or accepted results; a later
-roadmap-only status/pointer/item-link/strategy revision is not itself a veto. On a permitted direct route, create and verify **M** locally. Every non-direct
-policy result stops without a PR fallback. Squash, rebase, linear history,
-disabled merge commits or an unverifiable result do not satisfy this boundary.
-Do not change settings or bypass rules. Completion retains this A/C/T/M merge
-procedure; do not move it to the generic integrate command.
+roadmap-only status/pointer/item-link/strategy revision is not itself a veto.
+On the authorized publishing route, use [Integrate approved work directly](#integrate-approved-work-directly)
+with **B**, **C**, **T** and the paths from `integrate-paths`; the command
+creates and verifies **M**, publishes, reads back and runs cleanup. Only the
+local-only route creates and verifies **M** locally. Every non-direct policy
+result stops without a PR fallback. Squash, rebase, linear history, disabled
+merge commits or an unverifiable result do not satisfy this boundary. Do not
+change settings or bypass rules.
 
 ### Clean integrated local state
 
-After verified integration, invoke [shared cleanup](#assess-and-clean-integrated-residue)
-for the completed branch using exact current release and disclosed authority.
-For a separately qualified manual local result use `--local-only
---integration-tip <M> --default-branch <name>`; this performs no remote mutation or publication claim.
-Retain current/Paseo-held/unsafe state and report why. Do not archive a
-human-managed workspace to satisfy cleanup. Successful published completion
-leaves the local default current, or reports why it was retained without blocking.
+On the publishing route, record `./osgk integrate`'s embedded cleanup result;
+do not invoke separate cleanup. `balanced` and `always` publish and verify
+integrated default once before that cleanup. Under `manual`, publishing requires
+exact remote authority. Successful published completion leaves the local default
+current, or reports why it was retained without blocking.
 
-For direct published completion, `balanced` and `always` publish and verify
-integrated default once, then invoke cleanup for independently eligible residue.
-Under `manual`, require exact remote authority. Verified merge/default and topic
+Only after a separately qualified local-only merge, invoke
+[shared cleanup](#assess-and-clean-integrated-residue) for the completed branch
+with exact current release and disclosed authority, using
+`--local-only --integration-tip <M> --default-branch <name>`. This performs no
+remote mutation or publication claim.
+
+Both routes retain current/Paseo-held/unsafe state and report why. Do not archive
+a human-managed workspace to satisfy cleanup. Verified merge/default and topic
 presence/absence carry the result; do not create another evidence commit or
 second default publication. Never force, retry blindly or roll back publication.
 

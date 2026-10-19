@@ -8,11 +8,13 @@ import {runTools} from './agent-action-tools.mjs';
 import {runCreationCheck} from './target-creation-check.mjs';
 import { actionRegistry, dispatchAction, writeAgentCliSuccess, writeActionCliFailure, writeCliSuccess } from '../lib/agent-action-runtime/interfaces.mjs';
 import {runCleanupCli} from './branch-cleanup.mjs';
-import {runIntegrationCli} from './integrate.mjs';
+import {runIntegrationCli, runIntegrationPathsCli} from './integrate.mjs';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const actionHandlers = new Map([['governance.confirm-frame', (args) => confirmFrame(args, root)]]);
 if (process.argv[2] === 'branch-cleanup') {
   await runCleanupCli(process.argv.slice(3), root);
+} else if (process.argv[2] === 'integrate-paths') {
+  runIntegrationPathsCli(process.argv.slice(3), root);
 } else if (process.argv[2] === 'integrate') {
   await runIntegrationCli(process.argv.slice(3), root);
 } else if (process.argv[2] === 'target-creation-check') {

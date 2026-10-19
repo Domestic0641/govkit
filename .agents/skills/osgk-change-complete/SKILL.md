@@ -418,41 +418,28 @@ with these exact values:
       Create and verify local no-fast-forward **M** with first parent **T**
       and second parent **C**. Do not publish or claim remote verification.
 
-    On the publishing route, compute the full approved path union with this
-    exact shell command (paths must also pass the existing exact-scope guards):
+    On the publishing route:
 
-    ```sh
-    # Run in Bash; pipefail preserves producer failures.
-    set -o pipefail
-    paths=$({
-      git diff --no-renames --name-only "$(git merge-base "$T" "$C")" "$C" || exit 1
-      commits=$(git rev-list "$C" "^$B" "^$T") || exit 1
-      for commit in $commits; do
-        parents=$(git rev-list --parents -n 1 "$commit") || exit 1
-        set -- $parents
-        shift
-        parent=$1
-        if [ "$#" -gt 1 ]; then
-          parent=
-          for candidate do
-            if git merge-base --is-ancestor "$candidate" "$T"; then parent=$candidate; break; fi
-          done
-          [ -n "$parent" ] || exit 1
-        fi
-        git diff --no-renames --name-only "$parent" "$commit" || exit 1
-      done
-    } | LC_ALL=C sort -u) || exit 1
-    ```
+    1. Ask the read-only helper for the checked lineage paths:
 
-    The union includes both the net delivery and paths created then deleted by
-    archive. Do not substitute **A..C** or the net diff alone. Reject unsupported
-    path encodings rather than splitting them by guesswork. Supply each exact
-    path as a separate `--path` argument:
+       ```sh
+       ./osgk integrate-paths --tip <C> --base <B> --expected-default <T> --json
+       ```
 
-    ```sh
-    ./osgk integrate --branch change/<name> --tip <C> --base <B> \
-      --expected-default <T> --path <p> ... --json
-    ```
+       Require `status: ok`. Any other status stops before integration; report
+       its reason through the judged-stop or setup-failure route. The helper
+       owns path computation and rejects unsupported encodings. Do not compute
+       paths yourself or substitute **A..C** or the net diff alone.
+    2. Pass every returned path, unchanged, as one separate `--path` argument:
+
+       ```sh
+       ./osgk integrate --branch change/<name> --tip <C> --base <B> \
+         --expected-default <T> --path <p> ... --json
+       ```
+
+    These paths come from the accepted lineage; they are not an independent
+    approval of delivery scope. Keep the A/C rechecks, rehearsal and exact-tip
+    binding above.
 
     Add `--release-file <file> --operation-id <id>` only with the existing
     qualified shared release evidence. The command verifies **M**'s parents,
@@ -587,10 +574,11 @@ precomputed link rewrites and evidence appends, and an exact owner-approved
 non-serious judged-stop recommendation. Skip a link rewrite if it already
 resolves to the archive; skip an evidence section if its heading is present.
 After an integration stop, preserve existing **C**, skip steps 8–10 and resume
-at step 11. Later fixes descend from **C** and their tip becomes new **C**.
+at step 11, then re-enter step 12's publishing/local-only route selection.
+Later fixes descend from **C** and their tip becomes new **C**.
 For other stop kinds, continue unfinished steps 8–13: separate strategy
-handoff, final strict validation and whitespace checks, **C**, integration,
-qualified publication and cleanup. Preserve the recovery checkpoint in **C**.
+handoff, final strict validation and whitespace checks, **C**, step 12's
+route selection and its integration, publication and cleanup. Preserve the recovery checkpoint in **C**.
 Recheck current **T** and the actual final tree; do not reuse a projection as
 proof of later writes.
 

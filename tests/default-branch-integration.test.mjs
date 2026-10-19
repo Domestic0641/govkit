@@ -18,6 +18,10 @@ test('integration accepts exact facts and rejects unsafe inputs before effects',
 test('root dispatcher supplies help and versioned refusal, not updater fallback', () => {
   const help = spawnSync('./osgk',['integrate','--help'],{encoding:'utf8'});
   assert.equal(help.status,0); assert.match(help.stdout,/--expected-default/u);
+  const pathsHelp = spawnSync('./osgk',['integrate-paths','--help'],{encoding:'utf8'});
+  assert.equal(pathsHelp.status,0); assert.match(pathsHelp.stdout,/--expected-default/u);
+  const rejectedPaths = spawnSync('./osgk',['integrate-paths','--json'],{encoding:'utf8'});
+  assert.equal(rejectedPaths.status,1); assert.equal(JSON.parse(rejectedPaths.stdout).schema,'osgk-integrate-paths/v1');
   const rejected = spawnSync('./osgk',['integrate','--json'],{encoding:'utf8'});
   assert.equal(rejected.status,1);
   const {result} = JSON.parse(rejected.stdout);
@@ -226,27 +230,6 @@ console.log(JSON.stringify(value));
   rmSync(dir,{recursive:true,force:true});
 });
 
-// This command is also supplied verbatim by Change Complete. B/C/T are bound SHAs.
-const completionPathsCommand = `set -o pipefail
-{
-  git diff --no-renames --name-only "$(git merge-base "$T" "$C")" "$C" || exit 1
-  commits=$(git rev-list "$C" "^$B" "^$T") || exit 1
-  for commit in $commits; do
-    parents=$(git rev-list --parents -n 1 "$commit") || exit 1
-    set -- $parents
-    shift
-    parent=$1
-    if [ "$#" -gt 1 ]; then
-      parent=
-      for candidate do
-        if git merge-base --is-ancestor "$candidate" "$T"; then parent=$candidate; break; fi
-      done
-      [ -n "$parent" ] || exit 1
-    fi
-    git diff --no-renames --name-only "$parent" "$commit" || exit 1
-  done
-} | LC_ALL=C sort -u`;
-
 for (const mode of ['correct paths', 'net paths only', 'conflict stop']) {
   test(`completion lineage: ${mode}`, t => {
     const dir = mkdtempSync(join(tmpdir(), 'osgk-completion-integration-'));
@@ -289,11 +272,15 @@ for (const mode of ['correct paths', 'net paths only', 'conflict stop']) {
       T = run(caller, ['rev-parse', 'HEAD']);
       run(caller, ['push', 'origin', 'main']);
     }
-    const pathsRun = spawnSync('bash', ['-c', completionPathsCommand], { cwd: caller, encoding: 'utf8', env: { ...process.env, B, C, T } });
+    const pathsRun = spawnSync(process.execPath, [resolve('.openspec-kit/bin/integrate.mjs'), 'integrate-paths', '--tip', C, '--base', B, '--expected-default', T, '--json'], { cwd: caller, encoding: 'utf8' });
     assert.equal(pathsRun.status, 0, pathsRun.stderr);
+    const report = JSON.parse(pathsRun.stdout);
+    assert.equal(report.schema, 'osgk-integrate-paths/v1');
+    assert.equal(report.status, 'ok');
+    assert.deepEqual(report.paths, ['delivery', 'openspec/changes/archive/completion-fixture/tasks.md', 'openspec/changes/completion-fixture/tasks.md']);
     const paths = mode === 'net paths only'
-      ? run(caller, ['diff', '--no-renames', '--name-only', run(caller, ['merge-base', T, C]), C]).split('\n')
-      : pathsRun.stdout.trim().split('\n');
+      ? ['delivery', 'openspec/changes/archive/completion-fixture/tasks.md']
+      : report.paths;
     const gitBinary = spawnSync('which', ['git'], { encoding: 'utf8' }).stdout.trim();
     run(caller, ['remote', 'set-url', 'origin', 'https://github.com/example/fixture.git']);
     run(caller, ['config', 'url.' + remote + '.insteadOf', 'https://github.com/example/fixture.git']);
@@ -311,6 +298,17 @@ console.log(JSON.stringify(endpoint.endsWith('/rules/branches/main')?[[]]:endpoi
     chmodSync(join(tools, 'paseo'), 0o700);
     const releaseFile = join(dir, 'release.json');
     writeFileSync(releaseFile, JSON.stringify({ repository: realpathSync(caller), commonDirectory: realpathSync(join(caller, '.git')), operationId: 'completion-fixture', candidates: [{ branch: 'change/completion-fixture', worktreePath: null, expectedLocalTip: C, expectedRemoteTip: null, sourceKind: 'owner-release', provenance: 'fixture owner releases archived branch', operationId: 'completion-fixture' }] }));
+    if (mode === 'correct paths') {
+      for (const removed of report.paths) {
+        const subset = report.paths.filter(path => path !== removed);
+        const rejected = spawnSync(resolve('osgk'), ['integrate', '--target', caller, '--branch', 'change/completion-fixture', '--tip', C, '--base', B, '--expected-default', T, ...subset.flatMap(path => ['--path', path]), '--json'], { encoding: 'utf8', env: { ...process.env, PATH: tools + ':' + process.env.PATH } });
+        const stopped = JSON.parse(rejected.stdout).result;
+        assert.equal(stopped.status, 'stopped');
+        assert.match(stopped.reason, /approved paths/u);
+        assert.equal(stopped.publication, 'not-attempted');
+        assert.equal(run(remote, ['rev-parse', 'main']), T);
+      }
+    }
     const invocation = spawnSync(resolve('osgk'), ['integrate', '--target', caller, '--branch', 'change/completion-fixture', '--tip', C, '--base', B, '--expected-default', T, ...paths.flatMap(path => ['--path', path]), '--release-file', releaseFile, '--operation-id', 'completion-fixture', '--json'], { encoding: 'utf8', env: { ...process.env, PASEO_CLI: join(tools, 'paseo'), PATH: tools + ':' + process.env.PATH } });
     const result = JSON.parse(invocation.stdout).result;
     if (mode === 'correct paths') {
@@ -328,7 +326,7 @@ console.log(JSON.stringify(endpoint.endsWith('/rules/branches/main')?[[]]:endpoi
   });
 }
 
-test('completion path union exposes failed producer', () => {
+test('completion path report: ambiguous ancestry is read-only', () => {
   const dir = mkdtempSync(join(tmpdir(), 'osgk-path-failure-'));
   const run = args => {
     const output = spawnSync('git', args, { cwd: dir, encoding: 'utf8' });
@@ -341,10 +339,22 @@ test('completion path union exposes failed producer', () => {
     writeFileSync(join(dir, 'base'), 'base'); run(['add', '.']); run(['commit', '-qm', 'base']);
     const B = run(['rev-parse', 'HEAD']);
     run(['checkout', '-qb', 'left']); writeFileSync(join(dir, 'left'), 'left'); run(['add', '.']); run(['commit', '-qm', 'left']);
+    const left = run(['rev-parse', 'HEAD']);
     run(['checkout', '-qb', 'right', B]); writeFileSync(join(dir, 'right'), 'right'); run(['add', '.']); run(['commit', '-qm', 'right']);
-    run(['merge', '--no-ff', 'left', '-m', 'Neither parent belongs to T']);
-    const C = run(['rev-parse', 'HEAD']);
-    const output = spawnSync('bash', ['-c', completionPathsCommand], { cwd: dir, encoding: 'utf8', env: { ...process.env, B, C, T: B } });
-    assert.notEqual(output.status, 0);
+    const right = run(['rev-parse', 'HEAD']);
+    // Two default parents neither of which contains the other. commit-tree
+    // makes the criss-cross ancestry exact, without duplicating path logic.
+    const tree = run(['rev-parse', 'HEAD^{tree}']);
+    const C = run(['commit-tree', tree, '-p', left, '-p', right, '-m', 'topic merge']);
+    const T = run(['commit-tree', tree, '-p', right, '-p', left, '-m', 'default merge']);
+    writeFileSync(join(dir, 'untracked'), 'preserve');
+    const snapshot = () => ({refs: run(['show-ref']), head: run(['rev-parse', 'HEAD']), status: run(['status', '--porcelain=v1']), index: readFileSync(join(dir, '.git/index')), working: readFileSync(join(dir, 'right')), untracked: readFileSync(join(dir, 'untracked'))});
+    const before = snapshot();
+    const output = spawnSync(process.execPath, [resolve('.openspec-kit/bin/integrate.mjs'), 'integrate-paths', '--tip', C, '--base', B, '--expected-default', T, '--json'], { cwd: dir, encoding: 'utf8' });
+    assert.equal(output.status, 1);
+    const result = JSON.parse(output.stdout);
+    assert.equal(result.status, 'stopped'); assert.deepEqual(result.paths, []);
+    assert.match(result.reason, /ambiguous/u);
+    assert.deepEqual(snapshot(), before);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });

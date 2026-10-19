@@ -95,8 +95,9 @@ each pass 6/6. Each run asserts the same statuses, paths, digest relations and
 T/C parents. No flake observed within these five runs; not a general reliability
 estimate. Logs were temporary local diagnostics, not a new durable apparatus.
 
-## Live Evidence 1: Real-repository rehearsal
+## Live Evidence 1: Rehearsal script on real specs (not an agent)
 
+Historical script-only observation: no agent followed the Completion skill.
 Task 4.3: disposable `git clone --no-hardlinks --branch main <this-repository>
 <temporary-directory>` at real main `1f19e8915365af5de44aaa5270e8b1d4aee59fed`.
 No fetch beyond the local clone and no push. Created scratch
@@ -129,14 +130,15 @@ for these local real-spec conditions; real publication remains Live Evidence 2.
 ## Live Evidence 2: This change's own completion — pending
 
 Task 4.4 prepares the observation only. Run during Change Complete after
-independent review, Human Acceptance 1 and exact completion authority, under
+independent review, Human Acceptance 2 and exact completion authority, under
 balanced policy. Freeze A/C/B/T through the existing Completion guards first.
 Use:
 
 ```sh
 node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change complete-changes-through-integrate --target-ref "$T" --json
 # Append the exact qualified --roadmap-file only when a Status edit is prepared.
-# Compute paths with the exact step-12 shell command in the delivered skill.
+# Require status ok; pass every returned path unchanged as one --path.
+./osgk integrate-paths --tip "$C" --base "$B" --expected-default "$T" --json
 ./osgk integrate --branch change/complete-changes-through-integrate --tip "$C" --base "$B" --expected-default "$T" --path <each-exact-approved-path> --json
 # Add release-file/operation-id only with qualified shared release evidence.
 git show -s --format=%P "$M"
@@ -223,3 +225,165 @@ Final same-context rewrite targets: round-2 review and owner acceptance request.
 Rewrote the assessment around resolved defects, preserved evidence and the exact
 owner decision. Preserved task counts, tested limitations, pending live evidence,
 acceptance label and completion authority boundary. No unresolved writing target.
+
+## Round 4 execution: shared path owner
+
+Task 2.3: extracted `checkedTopicPaths` from the existing history check;
+`verifyTopicHistory` consumes that function. Added read-only `integrate-paths`
+with exact commit validation, shared path safety, empty paths on refusal and
+nonzero stopped exit. No fetch, write or publication is in this route.
+`node --test tests/default-branch-integration.test.mjs`: 9/9 pass with all
+existing tests unchanged. This establishes preserved command behavior; task
+2.1 replaces the obsolete copied-shell fixtures and adds direct report proof.
+
+Minimum sufficient implementation: one exported path function, one shared
+path validator and a small CLI entry. A second algorithm would recreate the
+reviewed drift; no registry or coordination was added. Help text was rewritten
+for callers around exact inputs, read-only effects and stopped-result meaning;
+command identifiers and authority limits retained. No meaning ambiguity.
+Admission: exact branch/checkpoint and startup cwd qualified; runtime 1.14.1,
+Doctor healthy, Apply ready. Other active change is planning-only on its own
+branch; it changes no delivered source or evidence dependency here.
+
+Task 2.1 / Automated Evidence 2 and 2a: replaced the copied Bash algorithm
+with the production path-report CLI entry. The root dispatcher help/refusal
+is covered separately; disposable Git fixtures invoke the same entry with
+fixture cwd because root `osgk` binds its own checkout. Correct archive paths
+are asserted explicitly; removing each of the three returned paths stops
+before publication. Net-only refusal, successful T/C merge and conflict
+recovery remain covered. A criss-cross merge-base fixture returns stopped,
+empty paths and unchanged refs, HEAD, index, status and working bytes.
+Focused command `node --test --test-name-pattern='completion lineage:|completion path report:' tests/default-branch-integration.test.mjs`: 4/4 pass.
+The initial fixture invocation used the source checkout's root rather than
+the disposable repository; the entry-point correction preserves the same
+proof obligation. No production ancestry rule changed to satisfy a fixture.
+Only this delivery's new fixtures changed; older integration cases remain intact.
+
+Task 2.2: Completion step 12 now calls `integrate-paths`, stops on non-ok,
+then passes every unchanged returned path to `integrate`. Removed the Bash
+algorithm entirely. Resume re-enters step 12 route selection after step 11.
+D1 result handling, recoverableWorktree restriction, local-only merge, embedded
+cleanup and post-archive spec-change stop are unchanged. Direct comparison
+against D2's ownership table finds all computation owned by the helper.
+Same-context rewrite covered step 12 and resume for the completing agent:
+reorganized around two calls and their stop, retained exact identifiers,
+authority conditions and recovery limits; no unresolved target.
+
+Task 2.4: Operations now names `integrate-paths` as Completion's source,
+points publishing integration to the shared procedure, and limits local M and
+separate cleanup to local-only completion. Also clarified shared procedure
+step 5 as recording embedded cleanup, not a second invocation. Direct D1/D2
+comparison finds the intended route split; Review Evidence 5 below checks
+remaining instruction owners. Rewrite targets: the three named Operations
+sections, for completing agents; sequence now follows route → command → result,
+with safeguards and non-direct refusal retained. No unresolved meaning.
+
+Task 4.1: installed-doc search (`rg -n -i 'own merge|generic integrate|retains its own|A/C/T/M|create and verify.*locally|completion.*integrat|integrat.*completion' .openspec-kit/docs`) found only compatible outcome-level guidance
+in governed-git-lineage and getting-started; no installed-doc change needed.
+Both `./osgk integrate --help` and `./osgk integrate-paths --help` expose the
+new path source and preserve other callers' independent approved scope.
+Generator `--check` and `git diff --check` pass. Documentation Plan targets
+are delivered; Review Evidence 5 is the broader owner-instruction inventory.
+Help rewrite retains exact interfaces and refusal meaning; no unresolved target.
+
+## Review Evidence 5: round 4 leftover inventory
+
+Task 4.5 command (all hits retained in [leftover-search.txt](evidence/leftover-search.txt)):
+
+```sh
+rg -n -e 'rev-list' -e 'merge-base --is-ancestor' -e 'set -o pipefail' -e 'diff --no-renames --name-only' -e 'own merge procedure' -e 'generic integrate' -e 'retains its own' -e 'A/C/T/M merge' -e 'create and verify \*\*M\*\* locally' .agents/skills/ .openspec-kit/ openspec/specs/ openspec/changes/complete-changes-through-integrate/specs/ tests/
+```
+
+Every hit outside the executable owner has a disposition:
+
+- `tests/openspec-archive-rehearsal.test.mjs:598,617`: still correct;
+  counts reconciliation merges, not integration path computation.
+- Operations line 521: still correct; accepted-result conflict ownership.
+- `agent-action-runtime/spec.md:59`: unrelated occurrence evidence ownership.
+- Getting Started line 88: still correct; workflow authority checks.
+- `governed-review/spec.md:497,1728`: unrelated control-purpose wording.
+- Generated `openspec-verify-change/SKILL.md:73`: still correct; upstream
+  archive checks, not Completion's integration implementation. Not modified.
+- `change-completion/spec.md:779`: superseded by this change's MODIFIED
+  “Completion verifies merge parents on direct and required-PR routes”.
+- `governed-work/spec.md:5101`: superseded by MODIFIED “The integration rule
+  stays scoped to governed change integration”.
+- `governed-work/spec.md:6871,6878`: superseded by MODIFIED “Shared integration
+  and cleanup have one procedural owner”, including its replaced scenarios.
+- `.openspec-kit/lib/integrate.mjs:134`: canonical executable owner retained.
+
+Accepted specs remain unchanged until synchronization at Completion. Their
+reviewed deltas replace every obsolete rule above; no runtime instruction owner
+retains the algorithm or contradictory publishing rule. The skill and test's
+old shell blocks are removed. No unexplained hit remains. This is an inventory
+and source comparison, not proof that an agent completes the workflow.
+Rewrite reconciliation: inventory organized by hit and disposition for the
+reviewer; exact search tokens and source locations retained, no ambiguity.
+
+## Round 4 regression evidence
+
+Task 4.2 / Automated Evidence 3: `node --test tests/*.test.mjs` reports
+417 tests, 415 passed, zero failed, two platform skips (143 seconds).
+Existing pre-change integration tests passed unmodified; only prior delivery's
+completion fixtures were replaced as task 2.1 requires.
+Automated Evidence 4: five successive runs of
+`node --test --test-name-pattern='spec combination:|completion lineage:|completion path report:' tests/openspec-archive-rehearsal.test.mjs tests/default-branch-integration.test.mjs`
+each passed 8/8, zero failures. Assertions bind statuses, explicit path set,
+refusal state, digest relations and T/C parents. No flake observed in five runs;
+not a general reliability guarantee.
+`openspec validate complete-changes-through-integrate --strict --json`,
+`node .openspec-kit/bin/generate-agent-action-catalog.mjs --check` and
+`git diff --check` pass. Skipped platforms and real-agent behavior are not
+proven by these checks. Evidence wording rewritten around command, result and
+limits; exact labels/counts retained.
+
+Task 4.3 (round 4): renamed Live Evidence 1 and explicitly distinguished the
+script observation from agent evidence. No helper change invalidates its
+spec-combination observations, so no rerun was required. Rewrote only the
+explanatory label and qualification; historical commands/results retained.
+
+Task 4.4 (round 4): Live Evidence 2 now names `integrate-paths` followed by
+`integrate`, after Human Acceptance 2 and separate Completion authority. It is
+pending, not a predicted pass. This session has no authority to complete the
+real change. Rewrote the pending procedure for the completing agent; exact
+bindings, publication limitations and no-successor rule retained.
+
+## Live Evidence 1b: pending launch admission
+
+Task 4.6 is not complete. The lifecycle/work handoff helper binds its packet
+and workspace to this existing change. It cannot launch the planned minimal-
+prompt Completion agent in a clone of a different throwaway repository without
+adding the parent change's task/header guidance. Harness Workspaces' offered
+direct-launch route therefore needs the exact direct launch offer and approval.
+No throwaway repository or local clone has been created, and no remote mutation
+has occurred. Existing approval for the test's repository creation, publication
+and guaranteed deletion remains sufficient; no new effect scope is requested.
+
+Proposed direct session: Pi, `openai-codex/gpt-6.1-sol`, low, in a clone beneath
+`/tmp/osgk-completion-proof-*` of the private throwaway repository, for scratch
+change `completion-proof`. Full prompt:
+
+> Complete change `completion-proof` under the balanced policy; Human Acceptance is recorded; you may publish to this repository.
+
+Only that session-launch approval is pending. After approval, prepare the
+scratch accepted lineage, launch once, inspect results, apply the plan's bounded
+recovery and delete/verify deletion of the throwaway repository and clones.
+Then finish 4.6 and enter Change Review. Human Acceptance 2 and real Change
+Complete remain unauthorized. No other Execute task remains; no independent
+safe delivery work remains before this launch gate.
+
+Final inspection tightened the shared path validator to reject option-like
+leading hyphens as the existing `--path` parser already does. Affected checks
+(`integration accepts|root dispatcher|completion lineage:|completion path report:`)
+passed 6/6 afterward. Earlier full-suite proof remains applicable elsewhere.
+
+Checkpoint selection: human Execute invocation; mutation owner Execute;
+reviewed plan predecessor `3c46c143` is relied upon and preserved. No working
+commit yet exists for this run. Create the first `execute: deliver
+complete-changes-through-integrate` checkpoint for the eight delivery/record
+files plus the recorded search output. Delivery is partial (12/13 tasks), not
+stable or acceptance-ready; task 4.6 and Change Review remain pending.
+Same-context rewrite covered this launch request and pending evidence for the
+owner: exact prompt, model, pending task and authority limits retained; separated
+launch admission from already-approved repository effects. No unresolved writing
+target or protected-meaning change.

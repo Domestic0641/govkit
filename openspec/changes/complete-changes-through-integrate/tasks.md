@@ -17,20 +17,20 @@ are the source for every reopened task.
 
 ## 2. Completion through `./osgk integrate`
 
-- [ ] 2.3 Do design D2's implementation: export `checkedTopicPaths` from
+- [x] 2.3 Do design D2's implementation: export `checkedTopicPaths` from
   `.openspec-kit/lib/integrate.mjs`, make `verifyTopicHistory` use it with no
   change to accepted or refused inputs, and add read-only
   `./osgk integrate-paths` (`.openspec-kit/bin/integrate.mjs`,
   `.openspec-kit/bin/osgk.mjs`, `--help`) with the D2 result shape and path
   safety rule. Verify: every existing `tests/default-branch-integration.test.mjs`
   case passes unmodified.
-- [ ] 2.1 Rework the Automated Evidence 2 fixtures in
+- [x] 2.1 Rework the Automated Evidence 2 fixtures in
   `tests/default-branch-integration.test.mjs` to take paths from
   `./osgk integrate-paths`, and delete the copied shell command. Add the
   Automated Evidence 2a cases (exact-set match, one-path-removed stop,
   ambiguous-ancestry `stopped` with unchanged repository). Verify: all pass,
   and the file contains no path algorithm.
-- [ ] 2.2 Revise `.agents/skills/osgk-change-complete/SKILL.md` step 12 to
+- [x] 2.2 Revise `.agents/skills/osgk-change-complete/SKILL.md` step 12 to
   D2's two calls: run `./osgk integrate-paths`, stop on non-`ok` under the
   judged-stop or setup-failure route, then pass each reported path to
   `./osgk integrate`. Remove the Bash block and every other Git path
@@ -39,7 +39,7 @@ are the source for every reopened task.
   post-archive spec-change stop. Revise `## Resume after the real archive`
   so that integration re-enters step 12's route selection. Verify: the skill
   follows D2's logic-ownership table.
-- [ ] 2.4 Revise the Operations standard
+- [x] 2.4 Revise the Operations standard
   (`.openspec-kit/standards/operations-and-handoffs.md`) as the
   Documentation Plan states: `### Integrate approved work directly` names
   `integrate-paths`; `### Integrate accepted change checkpoints` loses the
@@ -56,20 +56,20 @@ are the source for every reopened task.
 
 ## 4. Documentation and verification
 
-- [ ] 4.1 Finish the Documentation Plan, including the `.openspec-kit/docs/`
+- [x] 4.1 Finish the Documentation Plan, including the `.openspec-kit/docs/`
   check and help text, and record the results in `evidence.md`.
-- [ ] 4.5 Run Review Evidence 5 (leftover search) with the exact commands and
+- [x] 4.5 Run Review Evidence 5 (leftover search) with the exact commands and
   record every hit and its disposition in `evidence.md`. Fix any
   contradiction it finds within this plan's scope.
-- [ ] 4.2 Rerun Automated Evidence 3 (full suite, strict validation,
+- [x] 4.2 Rerun Automated Evidence 3 (full suite, strict validation,
   generator `--check`, `git diff --check`) and Automated Evidence 4 (5-run
   consistency loop including 2a), and record results in `evidence.md`.
-- [ ] 4.3 Rename the existing Live Evidence 1 record in `evidence.md` to say it
+- [x] 4.3 Rename the existing Live Evidence 1 record in `evidence.md` to say it
   ran the rehearsal script, not an agent. No rerun is needed unless the helper
   changes (it does not).
 - [ ] 4.6 Run Live Evidence 1b exactly as the proposal states, including its
   recovery limits and throwaway-repository deletion. Record the session,
   commands, result and deletion in `evidence.md`.
-- [ ] 4.4 Update the Live Evidence 2 record in `evidence.md` with the corrected
+- [x] 4.4 Update the Live Evidence 2 record in `evidence.md` with the corrected
   commands (`./osgk integrate-paths`, then `./osgk integrate`). It stays
   pending until Change Complete.

@@ -9,9 +9,41 @@ export const INTEGRATE_SCHEMA = 'osgk-integrate/v1';
 export const INTEGRATE_HELP = `Usage: ./osgk integrate --branch <name> --tip <H> --base <B> --expected-default <T> --path <file> [--path <file> ...] [--target <repository>] [--release-file <file> --operation-id <id>] [--json]
 Integrate an approved exact tip; calling workflows must qualify authority first.
 Paths are literal repository-relative files, including both sides of renames.
+Completion obtains its checked lineage paths from ./osgk integrate-paths; other callers retain their independent approved scope.
 Example: ./osgk integrate --branch improvement/example --tip <H> --base <B> --expected-default <T> --path improvements/example/improvement.md --json
 Stops retain recovery state; never force, retry blindly or fall back to a PR.
 `;
+export const INTEGRATE_PATHS_HELP = `Usage: ./osgk integrate-paths --tip <C> --base <B> --expected-default <T> --json
+Report the paths integration checks, using exact commit IDs. Read-only: no fetch, write or publication.
+Any stopped result prevents integration; qualify authority and the lineage before using the reported paths.
+`;
+function validateIntegrationPath(value) {
+  if (value.startsWith('-') || value.includes('\\') || /[\x00-\x1f*?\[\]]/u.test(value) || value.startsWith('/') || /^[A-Za-z]:/u.test(value) || value.split('/').some(p => !p || p === '.' || p === '..') || posix.normalize(value) !== value) throw Error('unsafe integration path');
+}
+export function integrationPaths(args, root) {
+  const result = {schema: 'osgk-integrate-paths/v1', status: 'stopped', paths: [], reason: null};
+  try {
+    const options = {}, seen = new Set();
+    for (let i = 0; i < args.length; i++) {
+      const key = args[i];
+      if (!['--tip','--base','--expected-default','--json'].includes(key) || seen.has(key)) throw Error('unknown or duplicate path-report option');
+      seen.add(key);
+      if (key === '--json') continue;
+      const value = args[++i];
+      if (!/^(?:[0-9a-f]{40}|[0-9a-f]{64})$/u.test(value ?? '')) throw Error(`exact ${key.slice(2)} commit required`);
+      options[key] = value;
+    }
+    for (const key of ['--tip','--base','--expected-default']) {
+      if (!options[key]) throw Error(`exact ${key.slice(2)} commit required`);
+      if (output(root, ['rev-parse','--verify',`${options[key]}^{commit}`]) !== options[key]) throw Error('exact commit required');
+    }
+    if (!ancestor(root, options['--base'], options['--tip'])) throw Error('reviewed base is not an ancestor');
+    const paths = checkedTopicPaths(root, options['--base'], options['--tip'], options['--expected-default']);
+    for (const path of paths) validateIntegrationPath(path);
+    Object.assign(result, {status: 'ok', paths});
+  } catch (error) { result.reason = error.message; }
+  return result;
+}
 export function parseIntegrationArgs(args, root) {
   const options = {target: resolve(root), paths: []}, seen = new Set();
   for (let i = 0; i < args.length; i++) {
@@ -23,7 +55,7 @@ export function parseIntegrationArgs(args, root) {
     const value = args[++i];
     if (!value || value.startsWith('-')) throw Error('missing or option-like integration value');
     if (key === '--path') {
-      if (value.includes('\\') || /[\x00-\x1f*?\[\]]/u.test(value) || value.startsWith('/') || /^[A-Za-z]:/u.test(value) || value.split('/').some(p => !p || p === '.' || p === '..') || posix.normalize(value) !== value) throw Error('unsafe integration path');
+      validateIntegrationPath(value);
       options.paths.push(value);
     } else options[key.slice(2).replace(/-([a-z])/gu, (_, c) => c.toUpperCase())] = value;
   }
@@ -95,10 +127,10 @@ function verifyScope(root, base, tip, paths) {
   if(observed.some(path=>!paths.includes(path)))throw Error('changes exceed approved paths');
   return observed.sort();
 }
-function verifyTopicHistory(root,base,tip,target,paths){
+export function checkedTopicPaths(root,base,tip,target){
   const bases=output(root,['merge-base','--all',tip,target]).split('\n').filter(Boolean);
   if(bases.length!==1)throw Error('ambiguous source/default merge base');
-  verifyScope(root,bases[0],tip,paths);
+  const paths = new Set(changed(root,bases[0],tip));
   const commits=output(root,['rev-list',tip,`^${base}`,`^${target}`]).split('\n').filter(Boolean);
   for(const commit of commits){
     const parents=output(root,['show','-s','--format=%P',commit]).split(' ').filter(Boolean);
@@ -110,8 +142,12 @@ function verifyTopicHistory(root,base,tip,target,paths){
       else if(!ancestor(root,defaultParents[1],defaultParents[0]))throw Error('ambiguous qualified default parents');
     }
     if(!parent)throw Error('topic ancestry lacks reviewed parent');
-    verifyScope(root,parent,commit,paths);
+    for (const path of changed(root,parent,commit)) paths.add(path);
   }
+  return [...paths].sort();
+}
+function verifyTopicHistory(root,base,tip,target,paths){
+  if (checkedTopicPaths(root,base,tip,target).some(path=>!paths.includes(path))) throw Error('changes exceed approved paths');
 }
 async function policy(topology) {
   const match = topology.url.match(/^(?:https:\/\/github\.com\/|git@github\.com:)([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+?)(?:\.git)?$/u);
