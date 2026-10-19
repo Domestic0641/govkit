@@ -137,3 +137,26 @@ applied and re-reviewed.
   focused rerun; Human Acceptance 1 after Change Review.
 - **Stability:** stable. Execution authority: the owner's confirmation of
   these corrections; start Change Execute for tasks 7.1–7.5.
+
+## Round 6 — Owner-directed launch-policy correction (Stage 2)
+
+- **Entry:** owner-approved fresh planner session; owner direction "ok update
+  plan + execute." ([findings.md](findings.md) Review Finding 4), checkpoint
+  `c288ab9a`. Human entry, context-integrated. Practice archive `passed`
+  against `origin/main` (`1f19e891`), no paths. Strict validation valid.
+  Coverage `bounded`; rigor Verification.
+- **History:** a new blocker; cycle 1 of 2.
+- **Audit check:** confirmed. Change Review skill lines 367–370, and Harness
+  Workspaces lines 310–314 and step 1 (336–343), can ask for a launch
+  yes that `ask-on-escalation` does not require. `selectPair` asks only under
+  `always-ask`. No other consumer has the same wording: Execute line 236 and
+  workflow-rules lines 81–86 already ask only when the setting requires it.
+
+| Finding | Disposition | Route |
+| --- | --- | --- |
+| RF4 Transition approval and configured launch policy | Accepted. The owner directed and confirmed this protected-meaning correction. Correction: Decision 7 and task 8.1 change those consumers to apply the configured policy first. Owner approval of a covered lifecycle transition, including completion, is the transition authority and the launch provenance. Under default-tier `ask-on-escalation`, the configured pair launches without asking again. `always-ask`, higher-tier approval, `always-external`, missing-pair and placement safeguards stay unchanged, as do unmapped work sessions and direct `paseo run` launches. The governed-work delta changes the Change Complete scenario and adds a scenario showing the policy is applied first. No runtime change. | Change Update, then bounded Plan Review, then fresh Execute, then the originating Change Review |
+
+- **Minimum sufficiency:** the baseline is three text passages plus one delta
+  requirement. Nothing else is added. Runtime tests are reused because no
+  executable file changes.
+- **Execution authority:** "ok update plan + execute."
