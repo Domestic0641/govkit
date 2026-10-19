@@ -1,3 +1,8 @@
+## RENAMED Requirements
+
+- FROM: `### Requirement: Corrections beyond the approved result stop for an owner decision`
+- TO: `### Requirement: Corrections beyond the approved result escalate to Plan Review`
+
 ## MODIFIED Requirements
 
 ### Requirement: Execution qualifies one bounded effect envelope at entry
@@ -25,7 +30,7 @@ be escalated to Plan Review Stage 2.
 - **WHEN** a task needs an effect outside the envelope
 - **THEN** execution does not perform it, continues independent work, and escalates the need to Plan Review Stage 2 rather than to the owner
 
-### Requirement: Corrections beyond the approved result stop for an owner decision
+### Requirement: Corrections beyond the approved result escalate to Plan Review
 Execution SHALL stop the affected work when a correction creates a new
 result, expands beyond the listed files or directly related rules, or
 importantly changes architecture, public behavior, permissions, risk,
@@ -55,11 +60,12 @@ without another owner question.
 ## ADDED Requirements
 
 ### Requirement: Execute recovers within the envelope before escalating
-When an attempt fails inside the envelope, execution SHALL apply the recovery
-standard and MAY make up to 2 corrections in one recovery sequence, inside the
-plan and envelope. Each correction SHALL state the believed cause, a new
-approach not tried before, and why it should now succeed. A brief host problem
-SHALL count as a cause only when named and checked.
+When an attempt fails, execution SHALL apply the recovery standard. For a
+live, paid, external, shared or long run, or an envelope effect, it MAY make up
+to 2 corrections against the same blocker, inside the plan and envelope; a
+failure that moves further or a genuinely new blocker SHALL start a new count.
+Each correction SHALL state the believed cause, a new approach not tried
+before, and why it should now succeed.
 
 #### Scenario: A justified correction succeeds
 - **WHEN** a remote test fails because a dependency is missing and the envelope covers environment setup on that host
@@ -72,6 +78,23 @@ SHALL count as a cause only when named and checked.
 #### Scenario: The same failure returns
 - **WHEN** the same failure returns after a correction aimed at it
 - **THEN** execution stops recovery even though a second correction remains in the allowance
+
+### Requirement: Local fix loops are not capped by count
+Cheap, fast local loops SHALL follow the recovery standard's progress and stop
+rules and SHALL NOT escalate merely because a numeric allowance was reached.
+
+#### Scenario: A local build keeps improving
+- **WHEN** each local fix moves a build or check failure further
+- **THEN** execution keeps correcting without counting toward the allowance
+
+### Requirement: Safety failures go directly to the owner
+A privacy, safety, containment or permission failure SHALL stop the affected
+work at once and return directly to the owner with the evidence, without
+escalating to Plan Review.
+
+#### Scenario: Private data is exposed
+- **WHEN** a task's output reveals that private data reached an unintended place
+- **THEN** execution stops that work and returns to the owner immediately
 
 ### Requirement: Execute stops recovery early when it is not working
 Execution SHALL stop before using both corrections when the recovery

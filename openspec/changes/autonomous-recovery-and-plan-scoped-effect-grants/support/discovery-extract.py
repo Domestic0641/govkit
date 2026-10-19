@@ -23,9 +23,7 @@ for d in sorted(os.listdir(root)):
             mm=re.search(r'\*\*Control returned because:\*\*\s*(.*)',t)
             if not mm: continue
             wf=re.search(r'\*\*Current workflow / gate:\*\*\s*(.*)',t)
-            nxt=next((x[1] for x in msgs[i+1:] if x[0]=='user'),'')
-            nxt=re.split(r'\n\s*(Automatic pre-model|Governance context)',nxt)[0]
-            out.append(dict(proj=proj,ws=d.replace('--home-ubuntu-','').strip('-'),file=os.path.basename(f)[:19],model=model,ts=ts[11:16],why=mm.group(1)[:300],wf=(wf.group(1) if wf else '')[:120],owner=nxt.strip()[:300]))
+            out.append(dict(proj=proj,ws=d.replace('--home-ubuntu-','').strip('-'),file=os.path.basename(f)[:19],model=model,ts=ts[11:16],why=mm.group(1)[:300],wf=(wf.group(1) if wf else '')[:120]))  # owner replies are deliberately not kept
 json.dump(out,open('/tmp/osgk-discovery/returns.json','w'),indent=1)
 print(len(out))
-for o in out: print(f"[{o['proj']}] {o['ws'][-45:]} {o['ts']} {o['model']}\n  WF: {o['wf']}\n  WHY: {o['why']}\n  OWNER: {o['owner'][:200]!r}")
+for o in out: print(f"[{o['proj']}] {o['ws'][-45:]} {o['ts']} {o['model']}\n  WF: {o['wf']}\n  WHY: {o['why']}")

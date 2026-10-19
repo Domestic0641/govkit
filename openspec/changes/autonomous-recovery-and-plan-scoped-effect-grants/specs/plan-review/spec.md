@@ -2,11 +2,10 @@
 
 ### Requirement: Plan corrections are limited to two cycles without recursive review
 Plan Review SHALL review the returned plan through bounded Stage 1 and Stage 2
-and MAY route one further batch only for a defect newly introduced or exposed
-by the first batch. These are the only two correction cycles after initial
-inspection, counted in `plan-review.md`. A finding SHALL NOT launch another
-review context, and Change Update SHALL NOT certify the correction. Another
-blocking cycle SHALL stop with an exact packet for owner judgment or
+and SHALL allow at most two correction cycles per blocker, counted in
+`plan-review.md`. A finding SHALL NOT launch another review context, and Change
+Update SHALL NOT certify the correction. A blocker that returns after its
+second correction SHALL stop with an exact packet for owner judgment or
 requalification.
 
 #### Scenario: Review dispositions an actionable finding
@@ -100,18 +99,26 @@ owner confirmed SHALL be treated as a protected-meaning change.
 
 ### Requirement: Plan correction cycles are justified under the recovery standard
 Each Plan Review correction cycle SHALL rest on a stated cause and a new
-correction with a credible chance of working, under the recovery standard. A
-finding that returns after its correction SHALL end the cycles, and the stop
-packet SHALL show the evidence from every attempt.
+correction with a credible chance of working, under the recovery standard.
+Stage 2 SHALL read the review record and earlier escalations and record
+whether each blocker is genuinely new or a recurrence; a recurrence SHALL
+continue that blocker's count and a genuinely new blocker SHALL start a new
+one. The stop packet SHALL show the evidence from every attempt.
 
-#### Scenario: A correction does not work
-- **WHEN** the finding a correction cycle addressed returns after that correction
+#### Scenario: The same blocker keeps returning
+- **WHEN** a blocker returns after its second correction, whether found in review or escalated again by Execute
 - **THEN** Plan Review makes no further cycle and returns the exact packet with every attempt's evidence to the owner
 
+#### Scenario: A genuinely new blocker appears
+- **WHEN** an escalation's blocker differs in cause from every blocker in the record
+- **THEN** Stage 2 records it as new and it gets its own two cycles
+
 ### Requirement: In-envelope plan mechanics are corrections within protected meaning
-Corrections to tasks, setup or environment-readiness steps, test method,
-ordering, and retry or time limits inside the confirmed envelope SHALL be
-treated as preserving protected meaning.
+Corrections to tasks, setup or environment-readiness steps, a test method
+whose replacement proves the same obligation, ordering, and retry or time
+limits inside the confirmed envelope SHALL be treated as preserving protected
+meaning. An Execute escalation under confirmed execution authority SHALL NOT be
+an owner-requested manual review.
 
 #### Scenario: A rerun limit is too tight
 - **WHEN** an escalation shows a retry limit inside the envelope left no room for an ordinary setup fix

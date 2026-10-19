@@ -71,7 +71,8 @@ none of these effects.
 Envelope entries SHALL be described by kind and bounds so that an ordinary
 correction or rerun stays inside them. Production, destructive, private-data
 and permission-changing effects SHALL be named individually and SHALL NOT be
-covered by a kind.
+covered by a kind; the owner's confirmation SHALL preapprove each named one
+explicitly.
 
 #### Scenario: A production effect is planned
 - **WHEN** delivery includes a production deployment on a remote host

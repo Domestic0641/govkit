@@ -1,17 +1,35 @@
 ## MODIFIED Requirements
 
-### Requirement: A read-only profile operation shows the selection
-The helper SHALL provide a read-only `profile` operation for an entry or review kind that reports the setting, the resolved role, each tier's pair and its exact inventory validation. It SHALL call only Paseo's provider-inventory commands and SHALL never address, start or send to a session. The source session SHALL use it to compose the launch statement.
+### Requirement: Fresh sessions are offered only at workflow entries that benefit
+The agent SHALL offer a fresh session on entry into Change Initiate, Change Execute, and Change Complete from Change Review. Plan Review from Change Execute, and the resumed Change Execute after it, SHALL start in a fresh session under the plan's confirmed execution authority without an offer. Change Complete SHALL map to the worker role. Plan Review after Change Initiate SHALL continue in the planning session; only Stage 1 SHALL leave it, when Plan Review Preflight selects isolation.
 
-#### Scenario: Agent previews a launch
-- **WHEN** the agent runs `profile --entry osgk-plan-review`
-- **THEN** it receives the setting, plan-reviewer role, tier pairs and validation, and no Paseo session is started
+#### Scenario: Initiate hands the plan to Plan Review
+- **WHEN** Change Initiate checkpoints the first complete plan
+- **THEN** Plan Review runs in the same session without a fresh-session offer, and only an isolated Stage 1 that Preflight selects leaves it
 
-## ADDED Requirements
+#### Scenario: Accepted change hands off to Change Complete
+- **WHEN** Change Review hands accepted work to Change Complete
+- **THEN** the agent offers a fresh session selected from the worker role
 
-### Requirement: Kit default roles separate planning from review
-The Kit default SHALL map `osgk-plan-review`, `osgk-change-review`, `stage-1-plan-review` and `stage-1-change-review` to the plan-reviewer role, and `osgk-change-initiate` and `osgk-change-update` to the planner role.
+#### Scenario: Plan-changing feedback during Change Execute
+- **WHEN** feedback or an escalation during Change Execute needs a plan correction
+- **THEN** a fresh planner session starts for Plan Review under the confirmed execution authority, its Stage 2 runs Change Update and the follow-up Plan Review in that session, and a fresh Change Execute session starts to resume
 
-#### Scenario: Kit default review pair
-- **WHEN** no project overlay changes the mapping and the agent resolves the default tier for Plan Review or Change Review
-- **THEN** the pair is the plan-reviewer role's default, which is a stronger reasoning level than the planner role's default
+#### Scenario: The project always asks
+- **WHEN** the project's `launch-approval` setting is `always-ask`
+- **THEN** each of these starts asks its launch question instead
+
+### Requirement: Change Review after Execute moves to a planner session only for plan changes
+Change Review SHALL run in the Execute session after its checkpoint. When Preflight selects isolated Stage 1, that session SHALL dispatch it and receive the findings for Stage 2. Corrections within existing protected meaning SHALL stay there for Change Execute. A fresh planner session SHALL start, under the plan's confirmed execution authority, only for a possible plan change, never for isolation.
+
+#### Scenario: Bounded review stays with the executor
+- **WHEN** Preflight keeps Stage 1 in context and Stage 2 finds only delivery defects
+- **THEN** review and the delivery corrections stay in the Execute session and no fresh session starts
+
+#### Scenario: Isolated Stage 1 after Execute
+- **WHEN** Preflight in the Execute session selects isolated Stage 1
+- **THEN** that session dispatches one contained or external reviewer, receives its findings and presides over Stage 2
+
+#### Scenario: Finding has a planning consequence
+- **WHEN** Stage 2 in the Execute session finds a possible plan change
+- **THEN** the review records are checkpointed and a fresh planner session starts to preside over Plan Review Stage 2, run Change Update and Plan Review, and then start a fresh Change Execute session

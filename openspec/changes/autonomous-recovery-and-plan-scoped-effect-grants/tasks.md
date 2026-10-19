@@ -10,7 +10,7 @@ returns to Plan Review Stage 2.
 ## 1. Base
 
 - [ ] 1.1 Confirm `proportional-fresh-context-review-routing` is archived and integrated on `main`, then rebase this branch onto that `main` through Operations. Verify `openspec validate autonomous-recovery-and-plan-scoped-effect-grants --strict` still passes and record the new base in `evidence.md`.
-- [ ] 1.2 Recheck every MODIFIED requirement in `specs/` against the rebased accepted specs. Where 3b changed a requirement's text or scenarios, carry its accepted wording into the MODIFIED block with only this change's meaning added; verify strict validation passes and record each reconciliation in `evidence.md`.
+- [ ] 1.2 Recheck every MODIFIED and RENAMED requirement in `specs/` against the rebased accepted specs. Where 3b changed a requirement's text or scenarios, carry its accepted wording into the MODIFIED block with only this change's meaning added; verify strict validation passes and record each reconciliation in `evidence.md`.
 
 ## 2. Effect envelope and planning (Decision 1)
 
@@ -28,18 +28,14 @@ returns to Plan Review Stage 2.
 - [ ] 4.1 In `.agents/skills/osgk-plan-review/SKILL.md`, apply Decision 4 (escalation intake bullet, Change Review bullet sentence, protected-meaning correction bullet, Stage 1 envelope check, § Stop and return). Verify links resolve.
 - [ ] 4.2 In `.openspec-kit/standards/harness-workspaces.md` § Owner-approved session launch, apply Decision 4's approval-source and route replacements. Verify links resolve.
 
-## 5. Model roles (Decision 5)
+## 5. Specifications check
 
-- [ ] 5.1 Update `.openspec-kit/config/model-roles.yaml` to Decision 5 and add the Decision 5 assertions to `tests/session-handoff.test.mjs`. Verify `node --test tests/session-handoff.test.mjs` passes.
+- [ ] 5.1 Confirm the delivered text satisfies every delta in `specs/change-execution`, `specs/plan-review`, `specs/change-initiation` and `specs/governed-work`, and that the unchanged-compatible owners in Decision 6 still hold. Record the result in `evidence.md`.
 
-## 6. Specifications check
+## 6. Evidence
 
-- [ ] 6.1 Confirm the delivered text satisfies every delta in `specs/change-execution`, `specs/plan-review`, `specs/change-initiation` and `specs/governed-work`, and that the unchanged-compatible owners in Decision 6 still hold. Record the result in `evidence.md`.
-
-## 7. Evidence
-
-- [ ] 7.1 Run Automated Evidence 1 (`./osgk-test`, `./osgk-test --integration`, strict validation, `git diff --check`, scoped `git diff --stat`) and record the results in `evidence.md`.
-- [ ] 7.2 Produce Automated Evidence 2 per design § Evidence design: classify all 173 entries of `support/discovery-control-returns.json`, save `evidence/replay.md` with per-pattern counts, and link it from `evidence.md` with its limitation.
+- [ ] 6.1 Run Automated Evidence 1 (`./osgk-test`, `./osgk-test --integration`, strict validation, `git diff --check`, scoped `git diff --stat`) and record the results in `evidence.md`.
+- [ ] 6.2 Produce Automated Evidence 2 per design § Evidence design: classify all 173 entries of `support/discovery-control-returns.json` without reading owner replies, save `evidence/replay.md` with per-pattern counts, and link it from `evidence.md` with its limitation.
 
 ## Workflow follow-up
 

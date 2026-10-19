@@ -163,32 +163,46 @@ the **Stopping cause** bullet. Replace it with:
 Replace step 4 with:
 
 > 4. When an attempt fails, apply the [recovery
->    standard](../../../.openspec-kit/standards/recovery.md). You may make up
->    to 2 corrections in one recovery sequence, inside the envelope and
->    plan. Each must be justified and bounded under that standard: state the
->    cause you now believe, the new approach and why it should now succeed,
->    and never repeat an approach already tried. A brief host problem counts
->    as a cause only when it is named and checked, such as a busy remote slot
->    confirmed free again. Confirm with the fastest faithful check before any
->    slow or live rerun. The 2 corrections are a ceiling, not a quota: stop
->    earlier when the recovery standard's stop rules apply or no credible new
->    approach exists, including when the cause is unknown. Replacing a brittle
->    test or fixture method is fine when the replacement proves the same
->    obligation; record it in `evidence.md`. Keep valid earlier evidence and
->    rerun only affected proof. For proof work, also apply the testing
->    standard's parent-relative reset.
+>    standard](../../../.openspec-kit/standards/recovery.md). Cheap, fast
+>    local loops keep its progress and stop rules and have no numeric cap.
+>    For a live, paid, external, shared or long run, or an envelope effect, you
+>    may make up to 2 corrections against the same blocker, inside the
+>    envelope and plan. A blocker is the condition stopping the result; a
+>    failure that moves further, or a genuinely different blocker, starts a
+>    new count. Each correction must be justified and bounded under that
+>    standard: state the cause you now believe, the new approach and why it
+>    should now succeed, and never repeat an approach already tried. A brief
+>    host problem counts as a cause only when it is named and checked, such as
+>    a busy remote slot confirmed free again. Confirm with the fastest faithful
+>    check before any slow or live rerun. The 2 corrections are a ceiling, not
+>    a quota: stop earlier when the recovery standard's stop rules apply or no
+>    credible new approach exists, including when the cause is unknown.
+>    Replacing a brittle test or fixture method is fine when the replacement
+>    proves the same obligation; record it in `evidence.md`. Keep valid
+>    earlier evidence and rerun only affected proof. For proof work, also apply
+>    the testing standard's parent-relative reset.
+>
+>    When a correction does not move the problem forward, or you are unsure of
+>    the diagnosis, reassess before another attempt. State the required
+>    result, what the attempts established, and the simplest faithful in-scope
+>    alternative. This is not independent review and launches no other agent.
+>
+>    A privacy, safety, containment or permission failure stops the affected
+>    work at once and returns directly to the owner with the evidence; it is
+>    not escalated to Plan Review.
 >
 >    When recovery stops, or a fix would go outside the plan or its envelope,
 >    escalate to Plan Review Stage 2, never to the owner. Record the
->    escalation in `evidence.md` (what failed, each correction and its result,
+>    escalation in `evidence.md` (the blocker, each correction and its result,
 >    the best explanation, the options and a recommendation), checkpoint
 >    through Operations, and launch Plan Review in a fresh session through the
 >    [session-handoff helper](../../../.openspec-kit/standards/harness-workspaces.md#owner-approved-session-launch)
 >    with `--entry osgk-plan-review`, using the plan's confirmed execution
 >    authority as the approval source. Do not ask the owner first. Continue
 >    independent work before the handoff when any remains. If the launch
->    cannot start, return its complete manual packet; that is the only
->    owner-facing return Execute makes for an escalation.
+>    cannot start, or the project's `launch-approval` setting is
+>    `always-ask`, return its complete manual packet or launch question; that
+>    is the only owner-facing return Execute makes for an escalation.
 
 **Where:** the same skill, § Stop and return. Replace the paragraph beginning
 "Stop earlier only for one exact decision" with:
@@ -211,8 +225,9 @@ and add after the first paragraph:
 > The route is the workflow's own. Change Execute escalates to Plan Review
 > Stage 2. Plan Review escalates to the owner only when the fix would change
 > protected plan meaning, including the effect envelope, or a true blocker
-> remains after its correction cycles. A workflow without its own route asks
-> the owner.
+> remains after its correction cycles. A privacy, permission, safety or
+> containment failure always goes directly to the owner. A workflow without
+> its own route asks the owner.
 
 **Where:** `.openspec-kit/standards/workflow-rules.md` § Recover
 proportionately. Replace "Stop and escalate when" with "Stop and escalate
@@ -229,14 +244,20 @@ first bullet after the same-context rewrite bullet:
 >   naming the escalation, and disposition it like any Plan Review item.
 >   Correct the plan yourself whenever protected meaning is preserved: task,
 >   setup or environment-readiness steps, test method, ordering, and retry or
->   time limits inside the envelope. Route those corrections to Change Update
->   without asking the owner; the confirmed plan is the authority. You have
->   up to 2 correction cycles under the [convergence
+>   time limits inside the envelope, and a test method when the replacement
+>   proves the same obligation. Route those corrections to Change Update
+>   without asking the owner; the confirmed plan is the authority, so this
+>   is not an owner-requested manual review. You have up to 2 correction
+>   cycles per blocker. Read `plan-review.md` and every earlier escalation in
+>   `evidence.md`, and record whether the blocker is genuinely new or a
+>   recurrence of one already corrected; a recurrence continues that
+>   blocker's count, a genuinely new blocker starts a new one. Each cycle
+>   needs a stated cause and a new correction with a credible chance of
+>   working, under the [recovery
+>   standard](../../../.openspec-kit/standards/recovery.md) and the
+>   [convergence
 >   limit](../../../.openspec-kit/standards/review-and-response.md#limit-repeated-correction-and-review).
->   Each cycle needs a stated cause and a new correction with a credible
->   chance of working, under the [recovery
->   standard](../../../.openspec-kit/standards/recovery.md); a finding that
->   returns after its correction ends the cycles. Ask the owner only when the
+>   A blocker that returns after its second correction goes to the owner. Ask the owner only when the
 >   fix would change protected meaning (outcome, requirements, specs,
 >   boundaries, acceptance criteria or the effect envelope) or a true blocker
 >   remains after the cycles, and show the evidence from every attempt.
@@ -288,81 +309,60 @@ meaning (including provisioning and continuation);" with:
 > that plan (record `--approval-source plan-confirmation` and the owner's
 > confirmation words);
 
-In the two paragraphs describing routes, replace "then offers a fresh Change
+In the paragraphs describing routes, replace "then offers a fresh Change
 Execute session" with "then starts a fresh Change Execute session under the
-plan's confirmed execution authority" and replace "For plan-changing feedback
+plan's confirmed execution authority"; replace "For plan-changing feedback
 during Execute, offer a fresh planner session entering Plan Review" with "For
-plan-changing feedback or an escalation during Execute, start a fresh Plan
-Review session under the plan's confirmed execution authority".
+plan-changing feedback or an escalation during Execute, start a fresh planner
+session entering Plan Review under the plan's confirmed execution
+authority"; and in the Change Review paragraph replace "checkpoint the review
+records and offer a fresh planner session" with "checkpoint the review records
+and start a fresh planner session under the plan's confirmed execution
+authority" and "then offers a fresh Change Execute session" with "then starts
+a fresh Change Execute session". Add after that paragraph: "Under
+`launch-approval: always-ask` each of these starts asks its launch question
+instead." Leave "No fresh session is offered for isolation." unchanged.
 
-### Decision 5: Default model roles
+### Decision 5: Default model roles stay unchanged
 
-**Where:** `.openspec-kit/config/model-roles.yaml`. Set the roles to:
-
-```yaml
-roles:
-  planner:
-    workflows:
-      - osgk-change-initiate
-      - osgk-change-update
-    default:
-      model: claude-bridge/claude-opus-5-5
-      thinking: low
-    first-line:
-      model: claude-bridge/claude-opus-5-5
-      thinking: medium
-    # extraordinary: owner names the pair at escalation, for example
-    # claude-bridge/claude-fable-5-1 low or openai-codex/gpt-6-astra low.
-  plan-reviewer:
-    workflows:
-      - osgk-plan-review
-      - osgk-change-review
-      - stage-1-plan-review
-      - stage-1-change-review
-    default:
-      model: claude-bridge/claude-opus-5-5
-      thinking: medium
-  worker:
-    # unchanged
-```
-
-`plan-reviewer` gets no higher tier; an escalation names its pair, as the
-standard already allows. **Where:** `tests/session-handoff.test.mjs`, in the
-test that loads the shipped default, assert that `osgk-plan-review`,
-`osgk-change-review`, `stage-1-plan-review` and `stage-1-change-review`
-resolve to `claude-bridge/claude-opus-5-5` / `medium`, and
-`osgk-change-initiate` and `osgk-change-update` to
-`claude-bridge/claude-opus-5-5` / `low`. These are machine-consumed values,
-so exact assertions are appropriate.
+The shipped `.openspec-kit/config/model-roles.yaml` already maps
+`stage-1-plan-review` to the plan-reviewer role (Opus 5.5 medium) and
+Initiate, Plan Review, Change Review and `stage-1-change-review` to the
+planner role (Opus 5.5 low), with Execute and Complete on the worker role
+(GPT 6.1 sol low). That is the owner's round 1 choice. Plan Review's bounded
+Stage 1 and Stage 2 stay in the planning session on that session's pair. No
+configuration or test change is made. Raising reasoning for a second retry is
+deferred.
 
 ### Decision 6: Specification deltas
 
 | Capability | Delta | Accepted owners checked unchanged-compatible |
 | --- | --- | --- |
-| `change-execution` | MODIFIED: effect envelope at entry; corrections beyond the result; authority and continuation. ADDED: recovery within the envelope; early stop; readiness gaps as ordinary defects; escalation only to Plan Review; only the envelope grants | `Execute supervises Apply pauses`, `Stalled methods are reassessed in the same context`: compatible, they already route plan conflicts to Plan Review Stage 2 |
-| `plan-review` | MODIFIED: two-cycle limit; execution permission; bounded Update authority. ADDED: justified cycles; in-envelope mechanics preserve meaning; Execute escalation intake; envelope and readiness checks | `Plan Review challenges finite recovery plans`: compatible |
-| `change-initiation` | MODIFIED: execution-approved boundary; anticipated effects and cross-host steps. ADDED: bounded entries naming sensitive effects; environment readiness | `Execution permission and same-session continuation are recorded separately`: compatible, confirmation records both |
-| `governed-work` | MODIFIED: read-only profile preview scenario (plan-reviewer role). ADDED: Kit default roles separate planning from review | `launch-approval` setting and higher-tier escalation approval: unchanged |
+| `change-execution` | MODIFIED: effect envelope at entry; authority and continuation. RENAMED and MODIFIED: corrections beyond the result escalate to Plan Review. ADDED: recovery per blocker; early stop; safety failures go to the owner; readiness gaps as ordinary defects; escalation only to Plan Review; only the envelope grants | `Stalled methods are reassessed in the same context` (its skill text is kept); `Execution routes exceptional discoveries by their effect` and `Execution neither stretches tasks nor fragments new-authority requests` ("requests only the approval required", which is none inside protected meaning); `Execute imposes no Paseo health gate or agent orchestration` (escalation starts only through the session-handoff helper under the plan's confirmed approval) |
+| `plan-review` | MODIFIED: cycle limit per blocker; execution permission; bounded Update authority. ADDED: justified cycles from review history; in-envelope mechanics preserve meaning; Execute escalation intake; envelope and readiness checks | `Plan Review challenges finite recovery plans`; `Plan Review Stage 2 dispositions possible plan changes from Change Review` (it already routes in-meaning corrections without an owner question) |
+| `change-initiation` | MODIFIED: execution-approved boundary; anticipated effects and cross-host steps. ADDED: sensitive effects named and preapproved; environment readiness | `Execution permission and same-session continuation are recorded separately`: compatible, confirmation records both |
+| `governed-work` | MODIFIED: fresh sessions at workflow entries (Plan Review from Execute and the resumed Execute start under confirmed execution authority); Change Review's plan-change route starts the planner session | `launch-approval` setting and model-role mapping: unchanged |
 
 `governed-review` and `change-review` are unchanged: review isolation,
-reviewer-route choice and Change Review routing keep their current rules;
-only the model mapping changes, which `governed-work` owns.
+reviewer-route choice and Change Review routing keep their current rules.
 
 ## Evidence design
 
 **Automated Evidence 1** uses the existing suites through `./osgk-test` and
-`./osgk-test --integration`, the new model-role assertion, strict OpenSpec
+`./osgk-test --integration`, strict OpenSpec
 validation and `git diff --check`. No new test file or apparatus.
 
 **Automated Evidence 2** replays `support/discovery-control-returns.json`.
-For each of the 173 entries, read the workflow, reason and (from the source
-session logs on this VPS, when still present) the owner's reply, and assign:
+For each of the 173 entries, read the recorded workflow and reason, and assign:
 pattern 1–5 or *other*; *removed* or *remains*; and the deciding rule
 (decision number or unchanged rule). For entries where a retry is simulated,
 state the cause, the new approach and why the recovery standard would allow
 it. Save the table as `evidence/replay.md` with per-pattern counts. It is a
 desk classification by one agent, with that limitation stated; no sessions are
-launched, no model calls are paid, and no remote host is used.
+launched, no model calls are paid, no remote host is used, and owner replies
+are not read (the support data omits them), so entries whose outcome depended
+on the reply are marked *undetermined*. Each entry also records whether an
+`always-ask` setting would keep its launch question.
 
 ## Effect envelope
 
@@ -376,6 +376,12 @@ repository's worktree. No remote host, paid model call, publication beyond the
   Production, destructive, private-data and permission effects must be named
   individually; Plan Review blocks kind-only coverage of them; the owner sees
   the envelope at confirmation.
+- **Escalation delays owner notice of an incident.** → Privacy, safety,
+  containment and permission failures bypass Plan Review and go directly to
+  the owner.
+- **The same blocker loops between Execute and Plan Review.** → Plan Review
+  counts cycles per blocker from the recorded history; a recurrence after its
+  second correction goes to the owner.
 - **Agents count retries as a quota.** → The text says "ceiling, not a
   quota", links the recovery standard's stop rules, and Plan Review checks
   each escalation's attempt record.

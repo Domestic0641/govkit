@@ -29,27 +29,40 @@ The discovery data is preserved in
 
 Once the owner confirms a plan, only Plan Review brings work back to the
 owner, and only when the plan's protected meaning has to change or a true
-blocker remains after two bounded correction attempts. Execute never returns to
+blocker remains after two bounded correction attempts against the same
+blocker. Execute never returns to
 the owner directly; it escalates only to Plan Review.
 
 1. **Effects are approved with the plan.** Every plan records an **effect
    envelope**: the hosts it uses, the kinds of effect allowed, their targets
-   and limits, and recovery allowances. Confirming the plan approves its
-   envelope. Execute treats the envelope as its grant and never asks again for
+   and limits, and recovery allowances. Tests and remote-host work are granted
+   broadly by kind. Production, destructive, private-data and
+   permission-changing effects are named individually, so the owner
+   preapproves each one explicitly when confirming the plan. Confirming the
+   plan approves its envelope. Execute treats the envelope as its grant and never asks again for
    anything inside it.
 2. **Plans prepare remote environments.** Planning names what each remote
    host needs before a task can run (interpreter, dependencies, release files,
    staging folders, login) as delivery tasks inside the envelope. Plan Review
    checks this.
-3. **Execute retries, then escalates on its own.** On a failure inside the
-   envelope, Execute may make up to 2 corrections. Each must follow the
+3. **Execute retries, then escalates on its own.** On a failure of a live,
+   paid, external, shared or long run, or of an envelope effect, Execute may
+   make up to 2 corrections against the same blocker; a genuinely new blocker
+   starts a new count. Cheap local fix loops keep the recovery standard's
+   progress rules and have no numeric cap. Each must follow the
    recovery standard: a stated cause, a new approach with a credible reason to
    expect a different result, and bounds that keep it inside the envelope and
    plan. Execute stops early when a correction stops working or no credible
    approach exists. It then launches Plan Review Stage 2 itself with the
-   evidence, without asking the owner.
+   evidence, without asking the owner. Privacy, safety, containment and
+   permission failures are the exception: they stop and go directly to the
+   owner.
 4. **Plan Review fixes problems itself.** Plan Review gets up to 2 correction
-   cycles under the same rules and the existing convergence limit. A fix that
+   cycles per blocker under the same rules. Stage 2 reads the review and
+   escalation history and decides whether a blocker is genuinely new or a
+   recurrence; a recurrence keeps its count, so the same blocker cannot loop
+   between Execute and Plan Review, while a genuinely new blocker starts a new
+   count. A fix that
    keeps protected meaning goes through Change Update without asking the
    owner, then Execute restarts automatically. Plan Review asks the owner only
    when the fix would change protected meaning (including the envelope) or a
@@ -59,10 +72,12 @@ the owner directly; it escalates only to Plan Review.
    protected meaning also authorizes Execute of the stable reviewed plan, so a
    stable Plan Review launches Execute without another question. The owner
    can withhold this at confirmation (plan-only).
-6. **Default models.** The Kit's `model-roles.yaml` maps Initiate and Change
-   Update to the planner role (Opus 5.5 low); Plan Review, Change Review and
-   both isolated Stage 1 kinds to the plan-reviewer role (Opus 5.5 medium);
-   Execute and Complete stay on the worker role (GPT 6.1 sol low).
+6. **Default models stay as they are.** The Kit's current `model-roles.yaml`
+   already matches the owner's choice: isolated Stage 1 Plan Review runs on the
+   plan-reviewer role (Opus 5.5 medium); Initiate, Plan Review's bounded
+   Stage 1 and Stage 2 in the planning session, and Change Review stay on the
+   planner role (Opus 5.5 low); Execute and Complete stay on the worker role
+   (GPT 6.1 sol low). No configuration change is needed.
 
 Unchanged: Human Acceptance and Change Complete stay owner decisions. The
 recovery standard and review convergence limit are linked, not copied.
@@ -77,6 +92,11 @@ recovery standard and review convergence limit are linked, not copied.
   (`SERVER_ALREADY_RUNNING`, busy RDP slot) come from its "stop and tell the
   user" rule, which Kit rules cannot override. A separate one-line edit there
   is recommended and is outside this change.
+- Raising the reasoning level for a second retry. The owner deferred this
+  escalation rule.
+- Projects whose `launch-approval` setting is `always-ask` keep their launch
+  question; that setting is the project owner's choice. Automatic launches in
+  this change apply under `ask-on-escalation` and `never-ask`.
 - Any change to the session-handoff helper's code. The existing free-text
   `--approval-source` and `--owner-words` fields already carry plan
   confirmation as the launch approval.
@@ -100,9 +120,9 @@ None.
 - `change-initiation`: plans record an effect envelope and environment-
   readiness tasks; protected-meaning confirmation approves the envelope and
   Execute of the stable reviewed plan unless the owner withholds it.
-- `governed-work`: Kit default model roles map Plan Review, Change Review and
-  isolated Stage 1 to the plan-reviewer role and Change Update to the planner
-  role.
+- `governed-work`: Plan Review after a plan change starts automatically under
+  the plan's confirmed execution authority instead of being offered, and so
+  does the resumed Change Execute.
 
 ## Impact
 
@@ -136,8 +156,18 @@ None.
   1. Run as a standalone change, planned now, implemented after
      `proportional-fresh-context-review-routing` is complete.
   2. Confirming a plan also authorizes Execute after stable Plan Review.
-  3. Change Review also runs on Opus 5.5 medium.
+  3. Change Review also runs on Opus 5.5 medium. *(Superseded at Plan Review
+     round 1: the owner chose isolated Stage 1 Plan Review on medium and kept
+     Change Review on Opus low.)*
   4. The name `autonomous-recovery-and-plan-scoped-effect-grants`.
+- **Plan Review round 1 owner decisions** (recorded in `plan-review.md`):
+  the retry limit is two retries against the same blocker, judged by Stage 2
+  from the review history, and resets for a genuinely new blocker; isolated
+  Stage 1 Plan Review on Opus medium, other planning and Change Review on Opus
+  low; higher reasoning for the second retry deferred; `always-ask` keeps its
+  question; privacy, safety, containment and permission failures go directly to
+  the owner; sensitive effects are named individually and preapproved
+  explicitly by the owner in the plan.
 - **Roadmap relationship: standalone, informed.** The work overlaps roadmap
   `owner-configured-models-toward-automated-lifecycle-handoffs` item 3d
   (runtime escalation) and 3c (profiles), and edits files that 3b's open
@@ -193,7 +223,8 @@ change's directory.
 
 Each of the 173 recorded returns is classified against the delivered rules as
 *removed* (the new rules would continue without the owner) or *remains*, with
-the rule that decides it. Every simulated retry names its cause and new
+the rule that decides it. Owner replies are not read; the classification uses
+the recorded workflow and reason only, with that limitation stated. Every simulated retry names its cause and new
 approach, and is checked against the recovery standard's stop rules. The
 result table is saved under `evidence/` with the counts per pattern.
 
