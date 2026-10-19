@@ -352,6 +352,45 @@ export async function rehearse(repo, change, targetRef, roadmapFile = null, opti
     const commit = checked(repo, ['commit-tree', tree, '-p', 'HEAD', '-m', 'Temporary archive rehearsal'], env);
     const output = checkTree(repo, commit, targetRef, env, { ...options, change, archivePath });
     output.syncedSpecs = syncedSpecs;
+    if (output.status === 'passed') {
+      // Reapply the accepted delta to T, independently of Git's textual merge.
+      const combined = join(temp, 'combined');
+      await mkdir(combined);
+      const packed = join(temp, 'target-specs.tar');
+      checked(repo, ['archive', `--output=${packed}`, targetRef, 'openspec/specs']);
+      const unpack = spawnSync('tar', ['-xf', packed, '-C', combined]);
+      if (unpack.error || unpack.status !== 0) throw new Error(unpack.error?.message || unpack.stderr.toString());
+      for (const entry of await readdir(join(repo, 'openspec'))) {
+        if (entry !== 'changes' && entry !== 'specs') await cp(join(repo, 'openspec', entry), join(combined, 'openspec', entry), { recursive: true });
+      }
+      await cp(join(repo, 'openspec/changes', change), join(combined, 'openspec/changes', change), { recursive: true });
+      const comparison = runRuntime(runtime, ['archive', change, '--json', '--yes'], { cwd: combined });
+      let comparisonArchive;
+      try { comparisonArchive = JSON.parse(comparison.stdout); }
+      catch { return result('archive-blocked', [], { stdout: comparison.stdout, stderr: comparison.stderr, error: comparison.error?.message }); }
+      if (comparison.error || comparison.status !== 0 || !comparisonArchive.archive?.path) return result('archive-blocked', [], comparisonArchive);
+      if (comparisonArchive.archive.warnings?.length) return result('archive-warning', [], comparisonArchive);
+      const touched = (await files(join(repo, 'openspec/changes', change, 'specs')))
+        .map(path => `openspec/specs/${path}`);
+      const comparisons = [];
+      for (const path of touched) {
+        const merged = git(repo, ['show', `${output.whitespace.tree}:${path}`], env);
+        let expected;
+        try { expected = await readFile(join(combined, path), 'utf8'); }
+        catch (error) { if (error.code !== 'ENOENT') throw error; }
+        if (merged.error || merged.status !== 0 && expected !== undefined) throw new Error(`Cannot read prospective spec: ${path}`);
+        const digest = text => text === undefined ? null : createHash('sha256').update(eligibleWhitespace(text, path)).digest('hex');
+        comparisons.push({ path, merged: digest(merged.status === 0 ? merged.stdout : undefined), expected: digest(expected) });
+      }
+      output.specCombination = { status: 'passed', comparisons };
+      const mismatches = comparisons.filter(item => item.merged !== item.expected);
+      if (mismatches.length) {
+        output.status = 'spec-combination-mismatch';
+        output.paths = mismatches.map(item => item.path);
+        output.detail = mismatches;
+        output.specCombination.status = 'spec-combination-mismatch';
+      }
+    }
     if (options.normalizeSpecEof) {
       output.corrections = corrections;
       output.originalWhitespace = corrections.map(item => ({ path: item.path, original: item.original, removedBytes: item.removedBytes }));
@@ -366,7 +405,8 @@ export async function rehearse(repo, change, targetRef, roadmapFile = null, opti
 
 const help = `Usage: node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change <id> --target-ref <T> [--roadmap-file roadmaps/<collection>/roadmap.md] [--json]
 Rehearse the pinned archive in a temporary copy; validate the specs strictly, then check
-full prospective integration whitespace and merging with T.
+full prospective integration whitespace and merging with T. A second quarantined
+archive onto T specs proves the merged touched specs combine with the accepted delta.
 --change <id> --compare-synced <rehearsal-json-path> instead compares current spec
 bytes with saved syncedSpecs digests, without writing files or requiring T.
 --change <id> --source-ref <rev> --write-specs <dir> instead rehearses committed
@@ -387,7 +427,7 @@ complete HEAD/spec/archive tree is rehearsed.
 lines from disposable synchronized Markdown specs; real files remain unchanged.
 The real repository is unchanged; temporary files are removed. No result JSON file is written.
 Statuses: passed, archive-blocked, archive-warning, specs-invalid, whitespace-failed,
-merge-conflict, archive-divergence, setup-failed.
+merge-conflict, archive-divergence, spec-combination-mismatch, setup-failed.
 Merge conflicts include resolution: [{path, class}] (whitespace, generated or judgment)
 and mechanical, true only when every conflict is mechanically classed. Classification writes nothing.
 Exit codes: 0 for passed; 1 for every failure. --json prints {status, paths, detail}.

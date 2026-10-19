@@ -305,9 +305,12 @@ setting-change authority.
 
 ### Integrate approved work directly
 
-Use this procedure for Capture, stable Roadmap publication, installation and
-upgrade. Change Complete retains its own A/C/T/M integration procedure and
-uses only shared cleanup. Commands enforce Git mechanics, not owner authority.
+Use this procedure for Capture, stable Roadmap publication, installation,
+upgrade and Change Complete's publishing route. Completion keeps its A/C/T
+checks, rehearsal, archive and reconciliation; it passes the planning base B,
+completion tip C, qualified T and full checked-path union to `./osgk integrate`.
+Only Completion's local-only route keeps its own merge and local-only cleanup.
+Commands enforce Git mechanics, not owner authority.
 
 1. The calling workflow previews one conditional sequence: exact local writes,
    checks/checkpoint, review where required, default integration, publication and
