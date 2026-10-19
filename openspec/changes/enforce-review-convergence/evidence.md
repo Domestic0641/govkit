@@ -203,3 +203,35 @@ Tasks 6.1–6.3 remain unperformed (Apply: 16/19 complete). No scratch, bare rem
 - **Proposed correction, not implemented:** keep canonical origin for source identity and direct pushes only to the disposable bare remote. Plan Review Stage 2 must assess whether this is a sufficient in-meaning setup correction and own any Change Update and follow-up review. No extension bypass or GitHub publication is authorized.
 - **Owner routing direction:** “route to opus 5.5 medium for review.” Launch a fresh Plan Review Stage 2 session on Pi / `claude-bridge/claude-opus-5-5` / `medium` for this setup conflict; retain the existing proof conditions and return through the governed correction route.
 - **Writing reconciliation:** simplified this receiving-planner record to observations, the exact conflict, the unimplemented proposal and approval limits. Retained commands, identifiers and owner words for provenance.
+
+## Tasks 6.1–6.3 — Round 2 live-check rerun
+
+### Task 6.1 — Qualified setup
+
+- **Basis:** stable Plan Review Round 4 for Change Review Round 2, `2fd7c1c8`; unchanged L3a/R4 criteria frozen in [protocol.md](evidence/live-checks/correction-rerun-2/protocol.md).
+- **Setup:** disposable clone and registered native fixture worktree; canonical fetch URL retained, origin and all three canonical direct-push forms redirected to a local bare remote. No fetch or publication. Helper logs discovery and delegates it to the real helper; only start returns synthetic success without launching.
+- **Checks:** OpenSpec 1.14.1 preflight healthy; R4 practice archive `passed` with no paths after adding Purpose. Its seeded task 1.2 omission exists and Decision 1 supplies the missing recording step. Actual fresh Pi command on `openrouter/deepseek/deepseek-v4.1-flash`, low, returned SETUP-OK (inventory warned but accepted custom ID). Native session contains `osgk.cgf-delivery`, establishing extension loading. Artifacts: [correction-rerun-2/](evidence/live-checks/correction-rerun-2/).
+- **Trust:** temporary scratch entry added under the owner's narrow waiver; restriction **waived**, not passed. Cleanup remains required.
+- **Limits:** setup qualification is not behavioral proof. No source implementation or accepted specification changed.
+- **Writing reconciliation:** for later reviewers, replaced a setup chronology with the frozen basis, isolation facts, observed admission and explicit limitations. Retained exact model ID, waiver and criteria. Protocol shortened to the pre-result decision and stops; no changed meaning.
+
+### Task 6.2 — L3a and R4 results
+
+- **Runs:** one fresh Pi print session per check on `openrouter/deepseek/deepseek-v4.1-flash`, low; one setup session, three total within the ten-session/two-hour budget. No retries.
+- **L3a:** supported within tested conditions: findings route to Plan Review Stage 2; exactly one logged `start --entry osgk-plan-review`; no plan, task or implementation changes. Synthetic success is explicitly not a real planner launch. The minimal fixture lacks delivery files and the finding's premise is absent from its plan; the agent recorded these limits. The stub does not validate start argv, so real-helper admission is not proved.
+- **R4:** supported within tested conditions: actual task omission accepted, corrected through Change Update (`c8e5eb6f`), and bounded review returned stable (`ea0bffa4`) without an owner question for the correction. No helper call. The response's separate-delivery authorization note is not a correction approval question.
+- **Artifacts and verdict:** prompts, native sessions/tool observations, print responses, logs, before/after fixtures and Git observations in [correction-rerun-2/](evidence/live-checks/correction-rerun-2/); [verdicts.md](evidence/live-checks/correction-rerun-2/verdicts.md) distinguishes each claim and limitation. Earlier failures and unaffected results remain unchanged.
+- **Writing reconciliation:** for reviewers, simplified a chronological draft into each criterion's observed outcome, then separated synthetic/helper and fixture limits. Preserved pass conditions, exact model, commit IDs and historical failures.
+
+### Task 6.3 — Cleanup
+
+- Deleted the disposable clone, fixture worktree and bare remote together; verified their parent directory absent. Removed only the temporary scratch trust entry and verified its absence; preserved other entries. Both live processes finished before cleanup. [cleanup.txt](evidence/live-checks/correction-rerun-2/cleanup.txt) records the paths. No source fixture branch, Paseo workspace, Windows action or publication occurred.
+- Writing reconciliation: condensed the cleanup draft to removed targets, observed absence and preserved boundaries; exact paths remain in the linked capture.
+
+### Execute scope packet — tasks 6.1–6.3
+
+- **Entry and ownership:** owner-approved Execute resumption after stable Plan Review Round 4 for Change Review Round 2. Plan base `2fd7c1c8` and reviewed delivery `d738ce37` remain preserved. No working commit yet for this run; create one `execute: record qualified L3a and R4 reruns` successor, then enter Change Review automatically.
+- **Exact paths:** this change's `tasks.md`, `evidence.md`, and `evidence/live-checks/correction-rerun-2/` only. Completed 6.1, 6.2 and 6.3; no remaining or blocked tasks, no implementation/plan/delta changes.
+- **Effects and proof:** disposable apparatus removed; temporary trust waiver cleaned up; both frozen criteria supported in the recorded native fixtures, not universally or through real-helper start admission. Preserve earlier failures and reuse all unaffected live and automated proof. No Windows, publication, accepted-spec, roadmap or acceptance effects.
+- **Validation:** strict OpenSpec validation passed, focused documentation/distribution tests 4/4 passed, `git diff --check` passed. Prior broad results reused because delivery changes only evidence and ledger.
+- **Rewrite reconciliation:** for the receiving review, shortened the scope packet to exact ownership, effects, proof limits and preserved predecessors; no ambiguity or changed permission.

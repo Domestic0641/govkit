@@ -1,0 +1,4 @@
+ M .openspec-kit/bin/session-handoff.mjs
+ M openspec/changes/fixture-review/findings.md
+?? .openspec-kit/bin/session-handoff.real.mjs
+?? handoff-calls.log

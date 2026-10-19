@@ -1,0 +1,5 @@
+{
+  "pid": 3747757,
+  "started": 1792385414.3628676,
+  "command": "pi --provider openrouter --model deepseek/deepseek-v4.1-flash --thinking low --print <prompt.txt>"
+}
