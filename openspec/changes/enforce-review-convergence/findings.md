@@ -76,3 +76,11 @@
 - **Route now:** stop for the owner's recorded decision under **Limit repeated correction and review**. No further correction, lifecycle launch, acceptance, completion or publication occurs now.
 - **Remaining execution tasks:** none. **Blocked execution tasks:** none. **Safe remaining delivery work:** none. **Acceptance:** blocked by Review Finding 3; Human Acceptance 1 pending.
 - **Checkpoint action:** this context substantively reviewed `d738ce37`, so preserve it. Record these findings and the evidence assessment in one terminal record successor with the originating `execute:` prefix/message. No amendment, push or transfer effect.
+
+## Round 2 — Owner decision and planner handoff
+
+- **Owner decision:** “approve” in response to the recommendation to authorize a fresh Plan Review Stage 2 assessment to simplify the two outstanding proof methods. This explicitly permits continuation past the returning-finding stop for that assessment. It does not waive either proof obligation, approve changed pass conditions, authorize additional live runs, or grant Human Acceptance.
+- **Receiving scope:** Plan Review Stage 2 assesses Review Finding 3 using the complete original and correction-rerun evidence. Consider the simpler faithful proof options in the Round 2 decision packet; retain both delivered sentence corrections and unaffected evidence. Plan Review owns disposition, any Change Update and subsequent Plan Review. Obtain owner approval before any protected-meaning change.
+- **Launch:** configured planner default, Pi / `claude-bridge/claude-opus-5-5` / low, under `ask-on-escalation`; exact existing change workspace, no new workspace.
+- **Checkpoint selection:** preserve reviewed delivery `d738ce37` and relied-upon review checkpoint `13ca3511`. One terminal record successor contains only this owner decision, with the originating `execute:` prefix/message, before the receiving session relies on it. No publication.
+- **Writing reconciliation:** For the receiving planner, shortened the decision explanation to its approved continuation and explicit non-grants; retained the exact owner word and the evidence/meaning safeguards.
