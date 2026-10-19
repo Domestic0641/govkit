@@ -307,9 +307,13 @@ Results report selection and attempt records; no persistent registry is used.
 ## Owner-approved session launch
 
 Use `.openspec-kit/bin/session-handoff.mjs` for eligible fresh-session
-change-lifecycle handoffs into the verified workspace. Offer a fresh session
-on entry into Change Initiate, Plan Review from Execute for plan-changing
-feedback, Change Execute, and Change Complete from Change Review. An explicit
+change-lifecycle handoffs into the verified workspace. Apply the configured
+`launch-approval` policy in [Model roles](#model-roles) first. A fresh session
+is used on entry into Change Initiate, Plan Review from Execute for
+plan-changing feedback, Change Execute, and Change Complete from Change Review.
+When the owner has approved the transition into that workflow, a default-tier
+`ask-on-escalation` launch starts without a separate question; otherwise
+offer it. An explicit
 request for a fresh session for the same Plan or Change Review is also covered;
 independent review alone is not a launch request and retains the review's
 fresh-session instruction. Roadmap Develop and Improvement Capture remain manual.
@@ -338,9 +342,12 @@ fresh Execute session resumes delivery.
    plan's confirmed execution authority, which covers Execute's escalation to
    Plan Review and Plan Review's start of Execute for that plan (record
    `--approval-source plan-confirmation` and the owner's confirmation words); the
-   review's local/external choice or configured review role; or yes to a
+   review's local/external choice or configured review role; the owner's
+   approval of the transition into the destination lifecycle workflow (for
+   example, a direction to complete accepted work; record `--approval-source`
+   with that approval and its words); or yes to a
    handoff offer. Apply [Model roles](#model-roles), including `always-ask`.
-   No or silence means manual handoff, no launch.
+   When no source applies, no or silence means manual handoff, no launch.
 2. Resolve the one project and change workspace above. The Paseo implementation
    is Linux/local-host only. On Windows, a remote configured host, missing or
    incompatible CLI, or an unresolved workspace, return the same complete manual

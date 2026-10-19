@@ -50,8 +50,8 @@ Earlier completed tasks stay complete; rerun only affected proof.
 
 Source: Review Finding 4. Earlier tasks and their evidence stay valid; rerun only affected proof.
 
-- [ ] 8.1 In `.agents/skills/osgk-change-review/SKILL.md` and `.openspec-kit/standards/harness-workspaces.md` § Owner-approved session launch, apply Decision 7. Re-read the related launch instructions (Execute, Initiate, Plan Review, Change Complete, workflow-rules) and record in `evidence.md` that none of them still asks for a launch yes that `ask-on-escalation` does not require, or record the mapping of any other passage you correct.
-- [ ] 8.2 Rerun the focused documentation tests, strict validation, `git diff --check` and scoped `git diff --stat`; reuse Automated Evidence 1's full-suite results because no executable file changes. Recheck the governed-work delta against the delivered text. Record the results in `evidence.md`, together with the correction to the Human Acceptance 1 entry from findings.md RF4 (append only; keep its history).
+- [x] 8.1 In `.agents/skills/osgk-change-review/SKILL.md` and `.openspec-kit/standards/harness-workspaces.md` § Owner-approved session launch, apply Decision 7. Re-read the related launch instructions (Execute, Initiate, Plan Review, Change Complete, workflow-rules) and record in `evidence.md` that none of them still asks for a launch yes that `ask-on-escalation` does not require, or record the mapping of any other passage you correct.
+- [x] 8.2 Rerun the focused documentation tests, strict validation, `git diff --check` and scoped `git diff --stat`; reuse Automated Evidence 1's full-suite results because no executable file changes. Recheck the governed-work delta against the delivered text. Record the results in `evidence.md`, together with the correction to the Human Acceptance 1 entry from findings.md RF4 (append only; keep its history).
 
 ## Workflow follow-up
 
