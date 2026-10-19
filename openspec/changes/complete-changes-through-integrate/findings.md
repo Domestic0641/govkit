@@ -48,3 +48,52 @@ qualified for the combined correction checkpoint. Preserve reviewed 0823a9d4;
 use one linked execute-prefixed successor for corrections and these records.
 No unrelated dirt or overlapping active delivery was found. Independent review
 is not yet stable; Human Acceptance remains pending.
+
+## Round 2: bounded correction recheck
+
+Automatic return from Execute at
+`40b4a410fd53664fa804489b069346c50b859f1d`; preserve this reviewed target.
+Coverage bounded: only failure propagation, comparison diagnostic metadata and
+their focused tests changed; requirements, architecture, scope and successful
+comparison behavior remain stable. Existing broader evidence remains valid
+outside those surfaces. Context-integrated Stage 1 rechecked the entire
+correction diff and dependent proof; no second isolated reviewer.
+
+Finding 1 resolved: exact shell copies use Bash pipefail and explicit Git
+status checks, with a real unqualified-parent merge negative case.
+Finding 2 remains rejected for the source reasons above.
+Finding 3 resolved: comparison archive failures carry their phase and existing
+status; the renamed-requirement fixture exercises archive-blocked.
+
+Verification: completeness 9/9 CLI-tracked tasks; all three delta capabilities
+map to delivered helper, unchanged integration command and revised procedural
+owners. Correctness: spec combination cases, checked-path lineage, publication
+parents, stop recovery and local-only preservation have implementation and
+fixture/procedure coverage. Coherence: D1–D4 followed with no extra framework.
+Reviewed accepted requirement owners and scenario sets against the ADDED,
+MODIFIED and RENAMED operations: rename target is also MODIFIED, all modified
+baseline owners exist, no scenario omission beyond the reviewed publishing/local
+split was found. The actual pinned archive rehearsal passes strict synchronized
+spec validation and specCombination against main. skip_specs is not enabled;
+behavior changes have the reviewed deltas. No remaining critical issue, warning,
+or suggested delivery correction. No tests of ordinary prose were added.
+
+Automated Evidence 1–4 and Live Evidence 1 are supported within tested
+conditions, with the recorded platform and live-publication limits. Earlier
+full-suite result is reused; affected suites and consistency runs were repeated.
+Live Evidence 2 is intentionally pending at Completion, not a claimed pass.
+The delivered mechanism supports the confirmed outcome; actual real publication
+still requires the separately gated completion observation. No outcome was
+narrowed, silently deferred or waived.
+
+Documentation review: complete skill publishing/local sequence and fixed-choice
+conditions align with Operations and help; directly affected installed docs
+contain no obsolete exception. Exact shell tokens retained, audience-facing
+explanations place route, command, result and recovery in execution order.
+Human Acceptance 1 remains pending: owner reviews steps 11–13, judged-stop
+choices and Live Evidence 1 before accepting or rejecting. Review is stable and
+acceptance-ready at 40b4a410; no completion/archive authority inferred.
+
+Final record-only successor: this terminal review result and evidence reference
+preserve both substantively reviewed delivery commits. It retains the Execute
+prefix/message; it changes no reviewed implementation and invalidates no proof.

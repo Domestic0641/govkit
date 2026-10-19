@@ -209,3 +209,17 @@ Checkpoint action: preserve reviewed delivery 0823a9d4; one linked Execute
 correction successor includes the exact Review-owned findings above and this
 evidence, plus the four corrected delivery/test paths. Prefix/message remains
 `execute: deliver complete-changes-through-integrate`. No unrelated dirt.
+
+## Final review reference
+
+Authoritative Change Review result and Human Acceptance status are in
+`findings.md`, round 2, for delivery 40b4a410. Final rehearsal command:
+`node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change
+complete-changes-through-integrate --target-ref main --json`: `passed`,
+`specCombination.status: passed`; strict synchronized specs valid. This is an
+independent archive-applicability check, not the real archive.
+
+Final same-context rewrite targets: round-2 review and owner acceptance request.
+Rewrote the assessment around resolved defects, preserved evidence and the exact
+owner decision. Preserved task counts, tested limitations, pending live evidence,
+acceptance label and completion authority boundary. No unresolved writing target.
