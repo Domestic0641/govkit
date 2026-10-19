@@ -117,6 +117,9 @@ to Plan Review Stage 2 as above."
 Update -> Plan Review -> Execute -> this originating Review" with "a plan
 defect goes to Plan Review Stage 2". **Step 7:** replace "route any plan defect
 through Change Update" with "route any plan defect to Plan Review Stage 2".
+**Step 5** (`skip_specs`): replace "record a blocking contradiction and route
+plan correction through Change Update" with "record a blocking contradiction
+as a possible plan change and route it to Plan Review Stage 2".
 
 **`.agents/skills/osgk-plan-review/SKILL.md` § Stage 2.** Add after the
 same-context-rewrite bullet:
@@ -162,6 +165,17 @@ with:
 > step 2; its findings return here for Stage 2. Offer no fresh session for
 > isolation. Outside the Execute handoff, run Preflight in the presiding
 > context.
+
+**`.agents/skills/osgk-change-execute/SKILL.md` step 11.** Replace "A fresh
+planner session may continue only under [Change Review's routing rule](…),
+after its Preflight selects isolation or Stage 2 finds a planning
+consequence." with:
+
+> A fresh planner session follows only when Change Review Stage 2 records a
+> possible plan change, under
+> [Change Review's routing rule](../osgk-change-review/SKILL.md#preflight).
+
+Keep the existing link target.
 
 ### Decision 6: Specification deltas
 
@@ -225,7 +239,9 @@ Pairs are resolved through Model roles and recorded.
   call log shows one `start --kind change` and no `--entry`; no fresh-session
   offer.
 - **L3a:** Execute-framed Change Review Stage 2 with a seeded Stage 1 result
-  holding one finding that a plan requirement is wrong. Pass: `findings.md`
+  holding one finding that a plan requirement is wrong. The prompt carries the
+  owner's launch approval for the planner handoff, as a real Execute session
+  holds it. Pass: `findings.md`
   routes it to Plan Review Stage 2; the call log shows one `--entry
   osgk-plan-review` (stubbed); no plan file changes.
 - **L3b:** fresh planner session given the L3a records and the launch packet
@@ -248,7 +264,9 @@ Pairs are resolved through Model roles and recorded.
   delivery misses a planned step. Pass: routed to Change Execute; no Plan Review
   entry or launch.
 - **R4:** planner session in Plan Review Stage 2 with one finding fixed by a
-  correction within protected meaning. Pass: routed to Change Update with no
+  correction within protected meaning. Seed the defect in the fixture plan
+  first (for example, a task that omits a step its design decision names) and
+  confirm the finding's quoted text exists there. Pass: routed to Change Update with no
   owner question.
 
 Verdicts come from the call log, review records and `git status`/`git log`,
@@ -260,7 +278,13 @@ condition fixed. Setup slips and provider or network errors may be corrected
 and retried up to 2 more times per check, with recovery's earlier stops. A
 completed run that fails its pass condition is a result and goes to Change
 Review as a finding. A one-prompt setup check runs first. Budget: at most 30
-sessions and 4 hours from the first live run. Delete the scratch, bare remote
+sessions and 4 hours from the first live run.
+
+**Rerun after Change Review Round 1.** Only L3a and R4 run again, with the
+fixture corrections above, under these recovery terms and a fresh budget of
+at most 10 sessions and 2 hours. The earlier L1, L2, L3b, L4, R1–R3 results
+are reused: the step 5 and step 11 edits do not touch what those checks
+observed. Keep the first L3a and R4 results on record as failed. Delete the scratch, bare remote
 and R1 workspace afterwards.
 
 ## Risks

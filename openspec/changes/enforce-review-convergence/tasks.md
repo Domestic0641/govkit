@@ -28,6 +28,13 @@ change returns to planning through Change Update.
 - [x] 4.4 Provision the R1 branch and workspace, run R1, record it, then archive the workspace, remove the worktree and delete the branch.
 - [x] 4.5 Delete the scratch and bare remote and record the cleanup in `evidence.md`.
 
+## 5. Change Review Round 1 corrections
+
+- [ ] 5.1 In `.agents/skills/osgk-change-review/SKILL.md` step 5, apply the Decision 4 step 5 replacement.
+- [ ] 5.2 In `.agents/skills/osgk-change-execute/SKILL.md` step 11, apply the Decision 5 step 11 replacement.
+- [ ] 5.3 Repeat the 3.1 delta check for the two edits and record it in `evidence.md`.
+- [ ] 5.4 Per design § Live checks "Rerun after Change Review Round 1", correct the L3a prompt and the R4 fixture, rerun L3a and R4, record them next to the first results, and delete the scratch afterwards.
+
 ## Workflow follow-up
 
 - Human Acceptance 1 is presented after Change Review.
