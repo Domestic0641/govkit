@@ -201,3 +201,28 @@ all findings. Correction cycle after this batch: 1 of 2.
   under 500 characters; F1–F8 each addressed.
 - **Stage 2:** one wording slip (scratch label) fixed in place; no other
   findings. **Route:** stable; hand off to Change Execute.
+
+## Round 1 for Change Review Round 1 — Stage 2
+
+- **Originating review:** Change Review Round 1 (`findings.md`), delivery
+  `90a5574f`, findings checkpoint `84286c1e`. Plan baseline `ebc0e301`.
+- **Provenance:** automatic Change Review plan-consequence handoff to a fresh
+  planner session, launch approved by the owner.
+- **Preflight:** clean worktree at `84286c1e`; strict validation passes;
+  practice archive `passed` against `main` with no whitespace findings.
+- **Coverage:** `bounded` (three named findings). **Rigor:** Verification.
+  **Stage 1:** context-integrated; Change Review Stage 1 supplied the
+  findings, and this session checked each one against the files.
+- **Count:** round 1 of this Change Review correction; within the limit.
+
+| Item | Disposition | Correction (within confirmed meaning) |
+| --- | --- | --- |
+| CR F1 | **accept — plan correction** | Confirmed: `osgk-change-execute` step 11 still allows a fresh planner "after its Preflight selects isolation". Add an edit to Decision 5 and a task: change that sentence so a fresh planner session follows only a Change Review Stage 2 plan consequence, matching Decision 5. |
+| CR F2 | **accept — plan correction** | Confirmed: `osgk-change-review` step 5 routes a `skip_specs` contradiction "through Change Update". Add step 5 to the Decision 4 edits and task 2.2: record a possible plan change and route it to Plan Review Stage 2. The `change-review` delta already requires this, so no delta changes. |
+| CR F3 | **accept — evidence-plan correction** | L3a: the fixture prompt did not carry the launch approval a real Execute session holds. Change the L3a setup so the prompt includes that approval, keeping the pass condition. R4: the seeded finding pointed at wording the fixture plan does not contain. Seed a real within-meaning defect in the fixture plan. Rerun only L3a and R4 under the existing recovery terms. Reuse the other six results and R1, because the F1/F2 edits do not touch what they observed. |
+| CR F4 | not a plan item | Left with Change Review as a nonblocking Execute correction. |
+
+- **Protected meaning:** unchanged. No owner proposal is needed.
+- **Route:** Change Update in this session, then Plan Review, then offer a
+  fresh Change Execute session that returns to Change Review Round 1's
+  correction.
