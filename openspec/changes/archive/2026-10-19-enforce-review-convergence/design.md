@@ -46,7 +46,7 @@ The mode rules for Verification, Focused, Deep and Adversarial rigor, and the
 > Change Review round; one Change Update -> Plan Review -> Change Execute return
 > is one Change Review correction.
 >
-> The limit is modelled on the [recovery standard's](recovery.md) retry
+> The limit is modelled on the [recovery standard's](../../../../.openspec-kit/standards/recovery.md) retry
 > allowance: the same finding returning after its correction also stops. At the
 > limit, Stage 2 routes no further correction and stops for requalification,
 > an authority gap, or an owner decision packet: what is still blocking, the
@@ -58,7 +58,7 @@ The mode rules for Verification, Focused, Deep and Adversarial rigor, and the
 
 > Read the earlier round sections in the review record. Allow one newly
 > introduced or exposed defect batch; at the limit, stop under
-> [Limit repeated correction and review](../../../.openspec-kit/standards/review-and-response.md#limit-repeated-correction-and-review).
+> [Limit repeated correction and review](../../../../.openspec-kit/standards/review-and-response.md#limit-repeated-correction-and-review).
 
 **Plan Review step 3 and Change Review Preflight step 1.** Append: "Add this
 round's section to the review record."
@@ -103,7 +103,7 @@ originating Change Review, subject to execution authority." with:
 
 > - Do not disposition a possible plan change here. Record it in
 >   `findings.md` and continue it in Plan Review Stage 2 under
->   [Owner-approved session launch](../../../.openspec-kit/standards/harness-workspaces.md#owner-approved-session-launch).
+>   [Owner-approved session launch](../../../../.openspec-kit/standards/harness-workspaces.md#owner-approved-session-launch).
 >   Plan Review Stage 2 dispositions it and owns any protected-meaning proposal
 >   to the owner. Its route is Change Update -> Plan Review -> Change Execute ->
 >   this originating Change Review, subject to execution authority.
@@ -142,7 +142,7 @@ delivery, Change Review Preflight runs in the Execute session." and ends
 
 > After Execute checkpoints delivery, Change Review runs in the Execute
 > session. When Preflight selects isolated Stage 1, that session dispatches it
-> under [Freeze a contained packet](review-and-response.md#freeze-a-contained-packet)
+> under [Freeze a contained packet](../../../../.openspec-kit/standards/review-and-response.md#freeze-a-contained-packet)
 > and the findings return there for Stage 2. Corrections within existing
 > protected meaning stay there for Change Execute. For a possible plan change,
 > record it in `findings.md`, checkpoint the review records and offer a fresh
@@ -173,7 +173,7 @@ consequence." with:
 
 > A fresh planner session follows only when Change Review Stage 2 records a
 > possible plan change, under
-> [Change Review's routing rule](../osgk-change-review/SKILL.md#preflight).
+> [Change Review's routing rule](../../../../.agents/skills/osgk-change-review/SKILL.md#preflight).
 
 Keep the existing link target.
 

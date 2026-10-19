@@ -853,15 +853,17 @@ For each warranted correction, Change Review SHALL classify protected-plan effec
 - **THEN** Change Review routes Change Execute without asking for redundant authority
 
 ### Requirement: Planning-artifact corrections route through Update and Plan Review before Execute
-For a warranted correction:
-- planning-artifact correction SHALL route through Change Update, automatic
-  proportional Plan Review, and then Change Execute only after a stable plan
-  and applicable execution authority, after which the corrected delivery SHALL
-  return to this originating Change Review.
+For each delivery finding, Change Review Stage 2 SHALL decide whether it is a
+correction within existing protected meaning, routed to Change Execute, or a
+possible plan change, routed to Plan Review Stage 2 in a fresh planner session
+for disposition. Change Review SHALL NOT disposition plan changes itself. A
+plan correction SHALL return to this originating Change Review through Change
+Update, Plan Review and Change Execute after a stable plan and applicable
+execution authority.
 
 #### Scenario: Correction requires a planning edit
-- **WHEN** an accepted response requires planning artifacts to change
-- **THEN** Change Review routes Change Update and waits for automatic Plan Review before Change Execute
+- **WHEN** a finding may require planning artifacts to change
+- **THEN** Change Review records it, routes it to Plan Review Stage 2, and waits for a stable plan before Change Execute
 
 ### Requirement: Roadmap corrections and independent outcomes route outside Change Update
 For a warranted correction:

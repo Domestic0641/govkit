@@ -7090,27 +7090,12 @@ The agent SHALL offer a fresh session on entry into Change Initiate, Plan Review
 - **WHEN** feedback during Change Execute needs a plan correction
 - **THEN** a fresh planner session is offered for Plan Review, its Stage 2 runs Change Update and the follow-up Plan Review in that session, and a fresh Change Execute session is offered to resume
 
-### Requirement: Change Review after Execute moves to a planner session only for isolation or planning consequences
-Change Review Preflight SHALL run in the Execute session after its checkpoint. When Preflight keeps Stage 1 in context, Stage 1, Stage 2 and delivery-only corrections SHALL stay in that session. A fresh planner session SHALL continue the review only when Preflight selects isolated Stage 1 or Stage 2 finds a planning consequence.
-
-#### Scenario: Bounded review stays with the executor
-- **WHEN** Change Review Preflight after Execute keeps Stage 1 in context and Stage 2 finds only delivery defects
-- **THEN** review and the delivery corrections stay in the Execute session and no fresh-session offer is made
-
-#### Scenario: Preflight selects isolated Stage 1 after Execute
-- **WHEN** Change Review Preflight in the Execute session selects isolated Stage 1
-- **THEN** the review records are checkpointed, a fresh planner session is offered to preside over Stage 2 with the recorded provenance and coverage, and that session dispatches the contained Stage 1
-
-#### Scenario: Finding has a planning consequence
-- **WHEN** Stage 2 in the Execute session finds a material plan correction
-- **THEN** the review records are checkpointed and a fresh planner session is offered to preside over Stage 2, run Change Update and Plan Review, and then offer a fresh Change Execute session
-
 ### Requirement: A planner session continues the recorded review
-Before a fresh planner session continues a Change Review from the Execute session, the Execute session SHALL checkpoint the review records durably. The planner session SHALL continue the automatic review with the recorded Preflight provenance and coverage and SHALL NOT treat the launch as human entry.
+Before a fresh planner session continues from a Change Review in the Execute session, the Execute session SHALL checkpoint the review records durably. The planner session SHALL preside over Plan Review Stage 2 for the recorded possible plan change, continue the automatic provenance, and SHALL NOT treat the launch as human entry.
 
 #### Scenario: Planner session receives an isolated review
-- **WHEN** a fresh planner session continues a Change Review whose recorded Preflight selected isolated Stage 1
-- **THEN** it dispatches the contained Stage 1 rather than reclassifying the launch as human entry and staying in context
+- **WHEN** a fresh planner session continues from a Change Review whose isolated Stage 1 findings include a possible plan change
+- **THEN** it presides over Plan Review Stage 2 for that finding, dispatches no reviewer, and does not reclassify the launch as human entry
 
 ### Requirement: A governed session transition is not a control return
 Continuing an automatic handoff without stopping SHALL NOT require staying in the same session. Moving to a fresh session through the session-handoff helper SHALL count as a governed transition, not a control return. When `launch-approval` requires a yes, the agent SHALL ask only for that launch and SHALL NOT treat the question as completion or a stop of the authorized work; a declined or unavailable launch SHALL return the manual handoff.
@@ -7120,11 +7105,11 @@ Continuing an automatic handoff without stopping SHALL NOT require staying in th
 - **THEN** the agent asks only for the launch yes, does not report the work as complete or stopped, and on no or silence returns the manual handoff
 
 ### Requirement: Change Update stays in the confirming session
-Change Update SHALL run in the Plan Review or Change Review session whose Stage 2 confirmed the correction, and the helper SHALL refuse it as a launch entry. Plan Review after Change Update SHALL continue in that session unless Plan Review Preflight selects isolated Stage 1, which SHALL use the isolated Stage 1 route.
+Change Update SHALL run in the Plan Review session whose Stage 2 confirmed the correction, and the helper SHALL refuse it as a launch entry. Plan Review after Change Update SHALL continue in that session unless Plan Review Preflight selects isolated Stage 1, which SHALL use the isolated Stage 1 route.
 
 #### Scenario: Change Review sends a correction to Change Update
-- **WHEN** Change Review Stage 2 confirms a plan correction
-- **THEN** Change Update and the following Plan Review run in the same session and no fresh-session offer is made
+- **WHEN** a plan correction passed from Change Review is confirmed by Plan Review Stage 2 in the planner session
+- **THEN** Change Update and the following Plan Review run in that planner session and no further fresh-session offer is made
 
 #### Scenario: Change Update launch is requested
 - **WHEN** the helper receives `osgk-change-update` as a lifecycle entry
@@ -7147,3 +7132,18 @@ The Kit default and the project overlay `.osgk/model-roles.yaml` MAY each carry 
 #### Scenario: Kit default applies without an overlay
 - **WHEN** no overlay replaces `launch-approval`
 - **THEN** the setting is the managed Kit default file's `launch-approval` value for every lifecycle and review launch
+
+### Requirement: Change Review after Execute moves to a planner session only for plan changes
+Change Review SHALL run in the Execute session after its checkpoint. When Preflight selects isolated Stage 1, that session SHALL dispatch it and receive the findings for Stage 2. Corrections within existing protected meaning SHALL stay there for Change Execute. A fresh planner session SHALL be offered only for a possible plan change, never for isolation.
+
+#### Scenario: Bounded review stays with the executor
+- **WHEN** Preflight keeps Stage 1 in context and Stage 2 finds only delivery defects
+- **THEN** review and the delivery corrections stay in the Execute session and no fresh-session offer is made
+
+#### Scenario: Isolated Stage 1 after Execute
+- **WHEN** Preflight in the Execute session selects isolated Stage 1
+- **THEN** that session dispatches one contained or external reviewer, receives its findings and presides over Stage 2
+
+#### Scenario: Finding has a planning consequence
+- **WHEN** Stage 2 in the Execute session finds a possible plan change
+- **THEN** the review records are checkpointed and a fresh planner session is offered to preside over Plan Review Stage 2, run Change Update and Plan Review, and then offer a fresh Change Execute session
