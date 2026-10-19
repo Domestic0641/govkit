@@ -226,3 +226,20 @@ all findings. Correction cycle after this batch: 1 of 2.
 - **Route:** Change Update in this session, then Plan Review, then offer a
   fresh Change Execute session that returns to Change Review Round 1's
   correction.
+
+## Round 2 for Change Review Round 1
+
+- **Target:** `50929ee1`; baseline `3133ca6a`; provenance automatic (Change
+  Update return).
+- **Coverage:** `bounded` — edits are exactly the CR F1–F3 corrections.
+  **Rigor:** Verification. **Stage 1:** context-integrated.
+- **Checks:** the quoted base text for step 5 and step 11 exists in the
+  delivered skills; the replacements match Decision 4/5 and the existing
+  `change-review` and `governed-work` deltas, so no delta changes; tasks 5.1–5.4
+  carry every edit, the fixture corrections and the rerun budget; reuse of
+  the other live results is justified; strict validation and practice archive
+  pass; `git diff --check` clean.
+- **Stage 2:** no findings. **Route:** stable. Offer a fresh Change Execute
+  session for tasks 5.1–5.4 and CR F4, returning to Change Review.
+- **Acceptance preview:** Automated Evidence 1 and Manual Checks 1–2 unchanged
+  in scope; Human Acceptance 1 still follows Change Review.
