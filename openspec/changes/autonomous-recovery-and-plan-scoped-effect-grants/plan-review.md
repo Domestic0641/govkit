@@ -110,3 +110,30 @@ Owner reply, summarized faithfully:
 
 **Stability:** not stable until D-F is answered and the correction is
 applied and re-reviewed.
+
+## Owner decisions on round 4
+
+- **CR-RF1 (replaces D-D):** safety failures reach the owner only through
+  Plan Review, which may fix, work around or reclassify them. This changes
+  protected meaning, so the correction is no longer "in meaning".
+- **D-F:** recommended rule accepted ("I agree with your recommendation.
+  Please proceed."). Execution authority unchanged; owner did not withhold it.
+
+## Round 5 — Change Update and bounded review
+
+- **Change Update:** design Decisions 1, 3, 4, Effect envelope, Risks and
+  Decision 6; change-execution requirement renamed in place to "Safety
+  failures stop at once and escalate to Plan Review"; plan-review safety
+  scenario; change-initiation lifecycle-launch requirement; proposal round 4
+  decisions; tasks 7.1–7.5 (CR-RF3 is task 7.4). Cycle 1 of 2 for each
+  blocker.
+- **Coverage:** `bounded`. **Rigor:** Verification, context-integrated.
+- **Check:** no plan text still sends an Execute safety failure directly to
+  the owner (proposal line 170 is marked superseded); Stop and return and
+  step 4 now agree; the envelope rule gives Change Review and planner
+  handoffs no envelope stop. Strict validation valid, practice archive
+  `passed` against `main`, `git diff --check` clean.
+- **Acceptance preview:** Automated Evidence 1 and 2 unchanged plus task 7.5
+  focused rerun; Human Acceptance 1 after Change Review.
+- **Stability:** stable. Execution authority: the owner's confirmation of
+  these corrections; start Change Execute for tasks 7.1–7.5.

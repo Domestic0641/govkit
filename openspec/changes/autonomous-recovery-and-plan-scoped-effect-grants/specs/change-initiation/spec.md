@@ -87,3 +87,13 @@ staging folders, credentials or login) before the first dependent task.
 #### Scenario: Tests run on an RDP host
 - **WHEN** a task runs tests on an RDP host
 - **THEN** an earlier task checks or prepares that host's interpreter, dependencies, files and login with the fastest faithful check
+
+### Requirement: Kit lifecycle launches and reviews are outside the envelope
+The effect envelope SHALL cover model calls that delivery itself makes.
+Session handoffs and isolated Stage 1 reviews that the kit routes between
+lifecycle workflows SHALL NOT be envelope effects; the plan's confirmed launch
+authority and each review workflow's reviewer selection SHALL govern them.
+
+#### Scenario: A local-only plan reaches Change Review
+- **WHEN** a plan's envelope excludes paid model calls and Change Review selects a mandatory isolated Stage 1 reviewer
+- **THEN** the review launches under its reviewer selection without an envelope stop

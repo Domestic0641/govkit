@@ -55,8 +55,9 @@ the owner directly; it escalates only to Plan Review.
    plan. Execute stops early when a correction stops working or no credible
    approach exists. It then launches Plan Review Stage 2 itself with the
    evidence, without asking the owner. Privacy, safety, containment and
-   permission failures are the exception: they stop and go directly to the
-   owner.
+   permission failures stop at once with no retry and also go to Plan Review,
+   which may fix or reclassify them; only Plan Review returns anything to the
+   owner. *(Changed at Plan Review round 4 by owner decision.)*
 4. **Plan Review fixes problems itself.** Plan Review gets up to 2 correction
    cycles per blocker under the same rules. Stage 2 reads the review and
    escalation history and decides whether a blocker is genuinely new or a
@@ -167,7 +168,8 @@ None.
   Stage 1 Plan Review on Opus medium, other planning and Change Review on Opus
   low; higher reasoning for the second retry deferred; `always-ask` keeps its
   question; privacy, safety, containment and permission failures go directly to
-  the owner; sensitive effects are named individually and preapproved
+  the owner *(superseded at Plan Review round 4: they go to the owner only
+  through Plan Review)*; sensitive effects are named individually and preapproved
   explicitly by the owner in the plan.
 - **Roadmap relationship: standalone, informed.** The work overlaps roadmap
   `owner-configured-models-toward-automated-lifecycle-handoffs` item 3d
@@ -234,3 +236,14 @@ The owner reviews the instruction changes and the replay after Change Review.
 Real use in the first governed change after delivery (Execute recovers or
 hands off to Plan Review without asking the owner) is the owner's later
 observation and is not a gate for this change.
+
+## Plan Review round 4 decisions
+
+- **Safety route (replaces D-D):** "safety failures should go to me … but only
+  after they've been reviewed by … plan review. Nothing goes to me except by a
+  plan review. The plan review may have a fix to work around it or may decide
+  that it isn't a safety issue."
+- **D-F:** the envelope covers model calls that delivery itself makes; kit
+  lifecycle launches and reviews are governed by the confirmed launch authority
+  and reviewer selection (owner: "I agree with your recommendation. Please
+  proceed."). Execution authority is unchanged.

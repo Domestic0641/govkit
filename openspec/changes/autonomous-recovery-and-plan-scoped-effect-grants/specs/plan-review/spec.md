@@ -77,6 +77,10 @@ remains after its correction cycles.
 - **WHEN** Execute escalates a failure whose fix is a task or setup correction inside the envelope
 - **THEN** Plan Review corrects through Change Update and bounded Plan Review, then starts Change Execute, without asking the owner
 
+#### Scenario: A safety escalation arrives
+- **WHEN** Execute escalates a privacy, safety, containment or permission failure
+- **THEN** Stage 2 first decides whether it is a real safety issue; it treats a non-issue as an ordinary blocker, corrects a real one within protected meaning when a safe fix exists, and otherwise returns it to the owner promptly with the evidence
+
 #### Scenario: Escalation needs protected meaning to change
 - **WHEN** the only credible fix changes a requirement, boundary, acceptance criterion or the envelope
 - **THEN** Plan Review proposes that change to the owner with the escalation evidence

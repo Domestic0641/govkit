@@ -87,14 +87,15 @@ rules and SHALL NOT escalate merely because a numeric allowance was reached.
 - **WHEN** each local fix moves a build or check failure further
 - **THEN** execution keeps correcting without counting toward the allowance
 
-### Requirement: Safety failures go directly to the owner
+### Requirement: Safety failures stop at once and escalate to Plan Review
 A privacy, safety, containment or permission failure SHALL stop the affected
-work at once and return directly to the owner with the evidence, without
-escalating to Plan Review.
+work at once, without retry, and SHALL be escalated to Plan Review Stage 2 as
+a safety escalation with the evidence. Execution SHALL NOT return it to the
+owner directly.
 
 #### Scenario: Private data is exposed
 - **WHEN** a task's output reveals that private data reached an unintended place
-- **THEN** execution stops that work and returns to the owner immediately
+- **THEN** execution stops that work, records the evidence and starts Plan Review Stage 2 marked as a safety escalation, without retrying
 
 ### Requirement: Execute stops recovery early when it is not working
 Execution SHALL stop before using both corrections when the recovery

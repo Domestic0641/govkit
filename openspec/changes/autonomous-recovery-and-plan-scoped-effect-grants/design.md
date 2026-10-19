@@ -68,6 +68,13 @@ effects" and ending "Planning grants no permission." with:
 > kind never covers them. When nothing beyond local delivery is needed, write
 > "Local delivery only."
 >
+> The envelope covers model calls that delivery itself makes, such as
+> experiments or throwaway test sessions. Lifecycle launches and reviews that
+> the kit routes between workflows (session handoffs and isolated Stage 1
+> reviews) are not envelope effects. The plan's confirmed launch authority and
+> each review workflow's own reviewer selection govern them, and an envelope
+> that excludes paid model calls does not stop them.
+>
 > For each task that runs on another host or environment, plan its
 > **environment readiness**: what the host needs before the task can run
 > (interpreter, dependencies, release files, staging folders, credentials or
@@ -187,8 +194,10 @@ Replace step 4 with:
 >    alternative. This is not independent review and launches no other agent.
 >
 >    A privacy, safety, containment or permission failure stops the affected
->    work at once and returns directly to the owner with the evidence; it is
->    not escalated to Plan Review.
+>    work at once, with no retry. Escalate it to Plan Review Stage 2 as below,
+>    marked as a safety escalation, with the evidence. Plan Review may correct
+>    it, find a safe workaround inside the plan, or decide it is not a safety
+>    issue; only Plan Review returns it to the owner.
 >
 >    When recovery stops, or a fix would go outside the plan or its envelope,
 >    escalate to Plan Review Stage 2, never to the owner. Record the
@@ -224,8 +233,9 @@ and add after the first paragraph:
 > The route is the workflow's own. Change Execute escalates to Plan Review
 > Stage 2. Plan Review escalates to the owner only when the fix would change
 > protected plan meaning, including the effect envelope, or a true blocker
-> remains after its correction cycles. A privacy, permission, safety or
-> containment failure always goes directly to the owner. A workflow without
+> remains after its correction cycles. Execute stops a privacy, permission,
+> safety or containment failure at once and escalates it to Plan Review, which
+> decides whether it goes to the owner. A workflow without
 > its own route asks the owner.
 
 **Where:** `.openspec-kit/standards/workflow-rules.md` § Recover
@@ -260,6 +270,12 @@ first bullet after the same-context rewrite bullet:
 >   fix would change protected meaning (outcome, requirements, specs,
 >   boundaries, acceptance criteria or the effect envelope) or a true blocker
 >   remains after the cycles, and show the evidence from every attempt.
+>   For a safety escalation (privacy, safety, containment or permission),
+>   first assess whether it is a real safety issue. When it is not, record
+>   why and treat it as an ordinary blocker. When it is, correct or work
+>   around it within protected meaning if a safe fix exists; otherwise
+>   return it to the owner promptly with the evidence, without spending
+>   correction cycles on it.
 
 In the bullet beginning "A finding passed from Change Review enters here",
 replace "After the following Plan Review, offer a fresh Change Execute
@@ -337,9 +353,9 @@ deferred.
 
 | Capability | Delta | Accepted owners checked unchanged-compatible |
 | --- | --- | --- |
-| `change-execution` | MODIFIED: effect envelope at entry; authority and continuation. RENAMED and MODIFIED: corrections beyond the result escalate to Plan Review. ADDED: recovery per blocker; early stop; safety failures go to the owner; readiness gaps as ordinary defects; escalation only to Plan Review; only the envelope grants | `Stalled methods are reassessed in the same context` (its skill text is kept); `Execution routes exceptional discoveries by their effect` and `Execution neither stretches tasks nor fragments new-authority requests` ("requests only the approval required", which is none inside protected meaning); `Execute imposes no Paseo health gate or agent orchestration` (escalation starts only through the session-handoff helper under the plan's confirmed approval) |
-| `plan-review` | MODIFIED: cycle limit per blocker; execution permission; bounded Update authority. ADDED: justified cycles from review history; in-envelope mechanics preserve meaning; Execute escalation intake; envelope and readiness checks | `Plan Review challenges finite recovery plans`; `Plan Review Stage 2 dispositions possible plan changes from Change Review` (it already routes in-meaning corrections without an owner question) |
-| `change-initiation` | MODIFIED: execution-approved boundary; anticipated effects and cross-host steps. ADDED: sensitive effects named and preapproved; environment readiness | `Execution permission and same-session continuation are recorded separately`: compatible, confirmation records both |
+| `change-execution` | MODIFIED: effect envelope at entry; authority and continuation. RENAMED and MODIFIED: corrections beyond the result escalate to Plan Review. ADDED: recovery per blocker; early stop; safety failures stop and escalate to Plan Review; readiness gaps as ordinary defects; escalation only to Plan Review; only the envelope grants | `Stalled methods are reassessed in the same context` (its skill text is kept); `Execution routes exceptional discoveries by their effect` and `Execution neither stretches tasks nor fragments new-authority requests` ("requests only the approval required", which is none inside protected meaning); `Execute imposes no Paseo health gate or agent orchestration` (escalation starts only through the session-handoff helper under the plan's confirmed approval) |
+| `plan-review` | MODIFIED: cycle limit per blocker; execution permission; bounded Update authority. ADDED: justified cycles from review history; safety escalations assessed first; in-envelope mechanics preserve meaning; Execute escalation intake; envelope and readiness checks | `Plan Review challenges finite recovery plans`; `Plan Review Stage 2 dispositions possible plan changes from Change Review` (it already routes in-meaning corrections without an owner question) |
+| `change-initiation` | MODIFIED: execution-approved boundary; anticipated effects and cross-host steps. ADDED: sensitive effects named and preapproved; lifecycle launches and reviews outside the envelope; environment readiness | `Execution permission and same-session continuation are recorded separately`: compatible, confirmation records both |
 | `governed-work` | MODIFIED: fresh sessions at workflow entries (Plan Review from Execute and the resumed Execute start under confirmed execution authority); Change Review's plan-change route starts the planner session | `launch-approval` setting and model-role mapping: unchanged |
 
 `governed-review` and `change-review` are unchanged: review isolation,
@@ -366,7 +382,9 @@ on the reply are marked *undetermined*. Each entry also records whether an
 ## Effect envelope
 
 Local delivery only: editing, building, testing and recording inside this
-repository's worktree. No remote host, paid model call, publication beyond the
+repository's worktree. No remote host, delivery-made paid model call (kit
+lifecycle launches and reviews are outside the envelope, per Decision 1),
+publication beyond the
 `balanced` policy's required checkpoints, or production effect.
 
 ## Risks / Trade-offs
@@ -375,9 +393,10 @@ repository's worktree. No remote host, paid model call, publication beyond the
   Production, destructive, private-data and permission effects must be named
   individually; Plan Review blocks kind-only coverage of them; the owner sees
   the envelope at confirmation.
-- **Escalation delays owner notice of an incident.** → Privacy, safety,
-  containment and permission failures bypass Plan Review and go directly to
-  the owner.
+- **Escalation delays owner notice of an incident.** → Execute stops the
+  affected work at once, and Plan Review assesses a safety escalation before
+  any correction cycle and returns a real, unfixable one to the owner
+  promptly (owner decision at Plan Review round 4, replacing D-D).
 - **The same blocker loops between Execute and Plan Review.** → Plan Review
   counts cycles per blocker from the recorded history; a recurrence after its
   second correction goes to the owner.

@@ -35,6 +35,17 @@ meaning conflict returns to Plan Review Stage 2.
 - [x] 6.1 Run Automated Evidence 1 (`./osgk-test`, `./osgk-test --integration`, strict validation, `git diff --check`, scoped `git diff --stat`) and record the results in `evidence.md`.
 - [x] 6.2 Produce Automated Evidence 2 per design § Evidence design: classify all 173 entries of `support/discovery-control-returns.json` without reading owner replies, save `evidence/replay.md` with per-pattern counts, and link it from `evidence.md` with its limitation.
 
+## 7. Plan Review round 4 corrections
+
+These tasks apply the revised text in `design.md` after Change Review round 1.
+Earlier completed tasks stay complete; rerun only affected proof.
+
+- [ ] 7.1 In `.agents/skills/osgk-change-execute/SKILL.md` step 4 and `.openspec-kit/standards/recovery.md` § Escalate anything else, apply Decision 3's revised safety text (stop at once, no retry, escalate to Plan Review as a safety escalation). Verify § Stop and return no longer contradicts step 4 and that no text sends a safety failure from Execute directly to the owner.
+- [ ] 7.2 In `.agents/skills/osgk-plan-review/SKILL.md` § Stage 2 escalation bullet, add Decision 4's safety-escalation sentences. Verify links resolve.
+- [ ] 7.3 In `.openspec-kit/standards/planning-and-exploration.md` § Structure delivery tasks, add Decision 1's paragraph placing kit lifecycle launches and reviews outside the envelope. Verify the anchor still resolves.
+- [ ] 7.4 In `evidence/replay.md` and the Automated Evidence 2 entry in `evidence.md`, add the limitation that review-permission stops and manual-launch fallbacks are not counted, so "22 removed" is not a net measured benefit. Leave row classifications unchanged.
+- [ ] 7.5 Rerun the focused documentation tests, strict validation, `git diff --check` and scoped `git diff --stat`; reuse Automated Evidence 1's full-suite results unless an executable file changed. Record results and the 5.1 delta recheck for the revised requirements in `evidence.md`.
+
 ## Workflow follow-up
 
 - Human Acceptance 1 is presented after Change Review.
