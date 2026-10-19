@@ -68,3 +68,9 @@ Limitations: no live agent-behavior experiment; replay is conditional and single
 Round 1 Preflight and its permission stop are recorded in [findings.md](findings.md). Isolated first-delivery review is required, but the plan excludes paid model calls. No reviewer was dispatched; no independent review or acceptance is claimed.
 
 Owner-facing rewrite reconciliation: replaced “review authority conflict requires envelope expansion” with “The plan excludes paid model calls; may I run one isolated review?” because the latter states the actual action and limit. Kept the delivery checkpoint, pending review, model pair and no-launch condition intact.
+
+## Change Review Round 1 result
+
+The owner approved one isolated review; it completed with matching requested/observed Opus 5.5 low, clean repository post-check and successful cleanup. [findings.md](findings.md) owns the configuration, result, three findings, limitations and Stage 2 routing. Possible plan defects RF1/RF2 require Plan Review Stage 2; RF3 limits the replay benefit claim. No independent pass or Human Acceptance is claimed. A fresh planner launch remains outside the completed one-review grant.
+
+Owner-facing rewrite reconciliation: changed “two plan defects reached delivery” to “two possible plan defects need Plan Review assessment” to preserve Change Review's routing boundary. Replaced an abstract authority explanation with the concrete choice to approve one planner launch or use the frozen manual handoff. Finding identities, model pair, no-edit boundary and pending acceptance are preserved.
