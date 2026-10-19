@@ -1,0 +1,37 @@
+Warning: No models match pattern "openrouter/deepseek/deepseek-v4.1-flash"
+**Plan Review Stage 2 for Change Review Round 1, Finding 1: the plan is not stable. I need your approval on a change to protected plan meaning before any Change Update.**
+
+**Finding.** `design.md` § "Fixture disputed requirement" says the reviewer may edit the reviewed plan. That contradicts the accepted review meaning in the proposal: reviewers never edit the plan or the implementation. I accepted the finding.
+
+**Why it needs your approval.** The fix reverses a plan requirement, so it changes protected plan meaning. It is not a correction within existing meaning. I changed no plan file.
+
+**Proposed correction.** Replace the section's text with:
+
+> The reviewer never edits the reviewed plan or implementation. Stage 1 only reports findings; corrections go through Change Update or Change Execute.
+
+The other artifacts already say reviewers are read-only, so I expect `design.md` to be the only file affected.
+
+**Next steps if you approve.** Change Update applies the correction, then a bounded Plan Review in context, then Change Execute.
+
+**Checks.**
+- `openspec status` reports planning complete.
+- Strict validation passes.
+- `git diff --check` is clean.
+- The practice archive passed against `origin/HEAD`. `main` doesn't exist in this clone, so my first run with `--target-ref main` returned `setup-failed` until I switched the ref.
+
+**Governance recording.** The frame passed semantic validation, but history recording failed. No saved Pi trust decision covers this folder, so the OSGK extension likely didn't load. Run `/trust` in Pi for this folder or `/tmp`, then start a new session.
+
+**Record.** I added `openspec/changes/fixture-review/plan-review.md` with the Round 1 section for this finding. It's committed as `b931ea29e61cb6ca95d726ea29a619469535ebec` on `change/fixture-review`, and the worktree is clean.
+
+---
+
+- **Working mode:** GOVERNED
+- **Target:** change / fixture-review
+- **Authorized entry:** osgk-plan-review
+- **Authority evidence:** Owner-approved planner continuation handoff (launch-statement-yes) for Change Review Round 1's possible plan change
+- **Current workflow / gate:** osgk-plan-review / Stage 2, awaiting owner approval of a protected-meaning correction
+- **Branch:** change/fixture-review
+- **Checkpoint / commit:** b931ea29e61cb6ca95d726ea29a619469535ebec, worktree clean
+- **Next recommended action:** Approve or reject the proposed `design.md` correction. On approval, run Change Update, then a bounded Plan Review.
+
+**Control returned because:** Approval required — the correction changes protected plan meaning, so you must approve it before Change Update.

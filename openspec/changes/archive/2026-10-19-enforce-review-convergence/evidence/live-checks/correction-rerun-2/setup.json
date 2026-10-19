@@ -1,0 +1,8 @@
+{
+  "base": "/tmp/osgk-convergence-rerun2-t7cyn6lj",
+  "primary": "/tmp/osgk-convergence-rerun2-t7cyn6lj/clone",
+  "scratch": "/tmp/osgk-convergence-rerun2-t7cyn6lj/fixture",
+  "remote": "/tmp/osgk-convergence-rerun2-t7cyn6lj/remote.git",
+  "fixtureCheckpoint": "080ccdbfa3c47f82acafdd32b13d695940240764",
+  "sourceCheckpoint": "2fd7c1c8aed60d205fcda6b6304c8cd2ce258dde"
+}

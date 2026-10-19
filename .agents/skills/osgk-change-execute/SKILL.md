@@ -320,9 +320,9 @@ Paseo entry behavior only through that shared procedure.
    Execute mutation phase, but do not return control or emit a terminal
    response at this boundary: the presiding agent immediately enters Change
    Review Preflight in this session without another owner prompt. A fresh planner
-   session may continue only under
-   [Change Review's routing rule](../osgk-change-review/SKILL.md#preflight),
-   after its Preflight selects isolation or Stage 2 finds a planning consequence.
+   session follows only when Change Review Stage 2 records a possible plan
+   change, under
+   [Change Review's routing rule](../osgk-change-review/SKILL.md#preflight).
    Execute does not classify the
    review scope, select Stage 1, launch a reviewer, perform review, or decide
    that delivery is stable.

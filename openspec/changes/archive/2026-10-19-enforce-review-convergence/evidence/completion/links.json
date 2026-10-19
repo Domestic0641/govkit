@@ -1,0 +1,97 @@
+[
+  {
+    "source": "openspec/changes/enforce-review-convergence/evidence.md",
+    "destination": "evidence/live-checks/correction-rerun/protocol.md",
+    "action": "unchanged"
+  },
+  {
+    "source": "openspec/changes/enforce-review-convergence/evidence.md",
+    "destination": "evidence/live-checks/correction-rerun/",
+    "action": "unchanged"
+  },
+  {
+    "source": "openspec/changes/enforce-review-convergence/evidence.md",
+    "destination": "evidence/live-checks/correction-rerun-2/protocol.md",
+    "action": "unchanged"
+  },
+  {
+    "source": "openspec/changes/enforce-review-convergence/evidence.md",
+    "destination": "evidence/live-checks/correction-rerun-2/",
+    "action": "unchanged"
+  },
+  {
+    "source": "openspec/changes/enforce-review-convergence/evidence.md",
+    "destination": "evidence/live-checks/correction-rerun-2/",
+    "action": "unchanged"
+  },
+  {
+    "source": "openspec/changes/enforce-review-convergence/evidence.md",
+    "destination": "evidence/live-checks/correction-rerun-2/verdicts.md",
+    "action": "unchanged"
+  },
+  {
+    "source": "openspec/changes/enforce-review-convergence/evidence.md",
+    "destination": "evidence/live-checks/correction-rerun-2/cleanup.txt",
+    "action": "unchanged"
+  },
+  {
+    "source": "openspec/changes/enforce-review-convergence/plan-review.md",
+    "destination": "evidence/plan-review-round-1-stage-1.md",
+    "action": "unchanged"
+  },
+  {
+    "source": "openspec/changes/enforce-review-convergence/design.md",
+    "destination": "recovery.md",
+    "action": "rewrite exact destination only",
+    "replacement": "../../../../.openspec-kit/standards/recovery.md"
+  },
+  {
+    "source": "openspec/changes/enforce-review-convergence/design.md",
+    "destination": "../../../.openspec-kit/standards/review-and-response.md#limit-repeated-correction-and-review",
+    "action": "rewrite exact destination only",
+    "replacement": "../../../../.openspec-kit/standards/review-and-response.md#limit-repeated-correction-and-review"
+  },
+  {
+    "source": "openspec/changes/enforce-review-convergence/design.md",
+    "destination": "../../../.openspec-kit/standards/harness-workspaces.md#owner-approved-session-launch",
+    "action": "rewrite exact destination only",
+    "replacement": "../../../../.openspec-kit/standards/harness-workspaces.md#owner-approved-session-launch"
+  },
+  {
+    "source": "openspec/changes/enforce-review-convergence/design.md",
+    "destination": "review-and-response.md#freeze-a-contained-packet",
+    "action": "rewrite exact destination only",
+    "replacement": "../../../../.openspec-kit/standards/review-and-response.md#freeze-a-contained-packet"
+  },
+  {
+    "source": "openspec/changes/enforce-review-convergence/design.md",
+    "destination": "\u2026",
+    "action": "retain abbreviated historical quotation, not a navigation target"
+  },
+  {
+    "source": "openspec/changes/enforce-review-convergence/design.md",
+    "destination": "../osgk-change-review/SKILL.md#preflight",
+    "action": "rewrite exact destination only",
+    "replacement": "../../../../.agents/skills/osgk-change-review/SKILL.md#preflight"
+  },
+  {
+    "source": "openspec/changes/enforce-review-convergence/evidence/live-checks/correction-rerun-2/R4/fixture-after/plan-review.md",
+    "destination": "tasks.md",
+    "action": "unchanged"
+  },
+  {
+    "source": "openspec/changes/enforce-review-convergence/evidence/live-checks/correction-rerun-2/R4/fixture-after/plan-review.md",
+    "destination": "design.md",
+    "action": "unchanged"
+  },
+  {
+    "source": "openspec/changes/enforce-review-convergence/evidence/live-checks/correction-rerun-2/R4/fixture-after/plan-review.md",
+    "destination": "proposal.md",
+    "action": "unchanged"
+  },
+  {
+    "source": "openspec/changes/enforce-review-convergence/evidence/live-checks/correction-rerun-2/R4/fixture-after/plan-review.md",
+    "destination": "specs/fixture-result/spec.md",
+    "action": "unchanged"
+  }
+]

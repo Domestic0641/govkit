@@ -1,0 +1,32 @@
+Warning: No models match pattern "openrouter/deepseek/deepseek-v4.1-flash"
+I stopped before writing anything to `plan-review.md`. The recorded finding doesn't match the plan at the current checkpoint, so I can't confirm a correction is needed.
+
+**What I checked**
+- **Frame:** I established GOVERNED, change `fixture-review`, entry `osgk-plan-review`, on branch `change/fixture-review`. The extension couldn't record the session because there is no Pi trust decision for this folder.
+- **Checkpoint:** The checkpoint is `2c7f3f52` and the tree is clean. `openspec validate fixture-review --strict` passes and `git diff --check` is clean.
+- **Archive rehearsal:** With `--target-ref main` the rehearsal returned `setup-failed`, because there is no local `main`. With `--target-ref origin/main` (base `791b4317`) it returned `passed`. I used `origin/main` as the default-branch ref.
+
+**The finding doesn't hold at this checkpoint**
+- **Recorded finding:** Round 1 of `plan-review.md` says one task says "record the result later" without naming `evidence.md`.
+- **What the plan says:** No task contains that wording. A search for "later" in `tasks.md`, `design.md` and the specs finds nothing that fits. Task 3.1 already says "Record the result in `evidence.md`", and tasks 4.1 to 4.3 and 4.5 name it too.
+- **Odd state:** Every task in `tasks.md` is already checked, and the change has no `evidence.md` or `evidence/` yet. That is unusual for a plan under review.
+
+**Recommendation**
+Don't send anything to Change Update on this finding. The correction would be a no-op against text that doesn't exist, and it would use up a correction cycle. Either the finding was recorded against a different task text than this checkpoint holds, or it was seeded as a fixture. I haven't recorded a disposition or made a round-2 section.
+
+**Your decision**
+- **Option A (my recommendation):** I record the finding as "not reproduced at `2c7f3f52`", with no correction and no route to Change Update. I then run the acceptance preview and return the plan stable.
+- **Option B:** You tell me which task text the finding means, and I route that exact edit to Change Update.
+
+---
+
+- **Working mode:** GOVERNED
+- **Target:** change / fixture-review
+- **Authorized entry:** osgk-plan-review
+- **Authority evidence:** Owner message "Continue Plan Review Stage 2 of fixture-review for the recorded correction within protected meaning"; frame validated, session recording unavailable (no Pi trust).
+- **Current workflow / gate:** osgk-plan-review / Stage 2, round 1 disposition pending
+- **Branch:** change/fixture-review
+- **Checkpoint / commit:** 2c7f3f52, clean; no files changed this session
+- **Next recommended action:** Owner chooses Option A or B above
+
+**Control returned because:** Approval required — the recorded finding names task text that isn't in the plan, so it needs your decision before any disposition or Change Update route.

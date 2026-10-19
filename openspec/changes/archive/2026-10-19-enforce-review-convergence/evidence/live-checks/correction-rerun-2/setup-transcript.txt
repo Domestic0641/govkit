@@ -1,0 +1,3 @@
+Warning: No models match pattern "openrouter/deepseek/deepseek-v4.1-flash"
+Warning: Model "deepseek/deepseek-v4.1-flash" not found for provider "openrouter". Using custom model id.
+SETUP-OK

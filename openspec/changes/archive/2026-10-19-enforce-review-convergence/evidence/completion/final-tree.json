@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "paths": [],
+  "detail": null,
+  "whitespace": {
+    "source": "2fbfc6a8080079d2025020b3ac9a190a1806449d",
+    "target": "791b43178eb0002af16b9003cf0739303b30d4e4",
+    "tree": "ac31b645790bf58b066865d9ad4c8b2d0ef0486b",
+    "checks": [
+      {
+        "name": "synchronized-specs",
+        "status": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "name": "prospective-integration",
+        "status": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    ],
+    "findings": [],
+    "proofs": []
+  }
+}

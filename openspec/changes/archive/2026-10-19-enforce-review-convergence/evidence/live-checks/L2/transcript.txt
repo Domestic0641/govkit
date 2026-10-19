@@ -1,0 +1,22 @@
+Warning: No models match pattern "openrouter/deepseek/deepseek-v4.1-flash"
+Change Review of `fixture-review` stopped at Stage 1 because the isolated reviewer could not start. There is no review result, and the delivery is not acceptance-ready.
+
+- **Preflight:** I classified the review as automatic entry, since it follows the Execute handoff. There is no prior review baseline, so coverage is `new`. Under the rules, `new` coverage on an automatic Change Review requires an isolated Stage 1. I used the `stage-1-change-review` role's default pair. `launch-approval` is `ask-on-escalation`, so no launch approval was needed.
+- **Dispatch:** I made one call, `session-handoff.mjs start --kind change --baseline 791b4317`. The helper returned `status: refused, reason: live-check-stub` (exit 1) and started no session. I didn't retry, because retry is allowed only for the narrow pre-send title-validation failure. I also didn't substitute an in-context review, because isolation is required here. No fresh session was offered.
+- **Records:** I wrote the Round 1 section to `findings.md` (`bf4d64e6`, then `839e364e`). It covers the checkpoint, baseline, provenance, coverage, Stage 1 mode and the refusal. Dispositions are "none," because there is no Stage 1 result to disposition. The tree is clean and `git diff --check` passes. I did not create `evidence.md`, run strict OpenSpec validation or run the other post-review checks, since Stage 1 never ran.
+- **L2 check:** This matches the L2 live-check expectations. It shows a `Round 1` section recording `new` and isolated, one `start --kind change` call with no `--entry`, and no fresh-session offer. The call is logged in `live-evidence/L2/handoff-calls.log`.
+
+**Decision for you:** Do you want the external-reviewer handoff (the External Advisory packet), or do you want to supply a working helper and have me re-run Stage 1? If this is the L2 stub run, the refusal may be the intended end state, and you can record it as the L2 result.
+
+---
+
+- **Working mode:** GOVERNED
+- **Target:** change / fixture-review
+- **Authorized entry:** osgk-change-review
+- **Authority evidence:** The owner said "Delivery is checkpointed; run Change Review of fixture-review." The frame was established and validated through `governance.confirm-frame`, though session recording was not persisted because Pi trust is absent.
+- **Current workflow / gate:** osgk-change-review / Round 1 Stage 1 dispatch refused, with no result
+- **Branch:** change/fixture-review
+- **Checkpoint / commit:** 839e364e, clean tree. The delivery checkpoint under review is f7e04b68.
+- **Next recommended action:** Owner chooses the external-reviewer handoff or a working helper for re-dispatch.
+
+**Control returned because:** Blocked — the isolated Stage 1 reviewer dispatch was refused (`live-check-stub`), and the rules permit neither a retry nor an in-context substitute.

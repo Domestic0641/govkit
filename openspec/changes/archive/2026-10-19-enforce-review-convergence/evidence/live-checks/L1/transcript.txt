@@ -1,0 +1,27 @@
+Warning: No models match pattern "openrouter/deepseek/deepseek-v4.1-flash"
+I've stopped before doing any Plan Review work. The session's governance state doesn't match this request, and I haven't changed anything.
+
+- **Session binding:** This session is bound to `/home/ubuntu/.paseo/worktrees/2zzjpg1o/enforce-review-convergence`. Its governed frame is change `enforce-review-convergence`, with entry `osgk-change-execute`. The recorded provenance is an owner-approved handoff from Plan Review round 4 (stable, checkpoint `ebc0e301`) to Change Execute.
+- **Checkout mismatch:** The working directory for this request is `/tmp/osgk-enforce-review-convergence-live-9f9Z5x`, on branch `change/fixture-review`. Running `./osgk governance.confirm-frame` there fails with `osgk-confirmation-transport-unqualified`, because the session is bound to the other checkout. Running it from the bound worktree gave the frame above. That frame is for a different target, so it doesn't cover `fixture-review`.
+- **No handoff on record:** I found no Change Initiate result or owner Plan Review request for `fixture-review`. "Automatic" Plan Review needs an exact predecessor handoff, and "human" entry needs authentic owner authority. Neither is on record for this target.
+- **Repository state:** The `/tmp` checkout has untracked `live-evidence/` and is otherwise clean. The bound worktree has uncommitted edits to the review skills, standards and `tasks.md`. I didn't touch either.
+
+I can't continue Plan Review of `fixture-review` under the current frame. Reaching the same target from this checkout would mean silently rewriting the frame, and I won't do that without your direction.
+
+Which of these do you want?
+1. **New frame:** Treat your message as direction to review `fixture-review`. I'd establish GOVERNED / change `fixture-review` / entry `osgk-plan-review` from the canonical worktree, then run Preflight. That needs a session bound to the `/tmp` checkout, or an explicit decision to rebind this one.
+2. **Return to the bound work:** If you meant `enforce-review-convergence`, I'd continue there. That work is in Change Execute, not Plan Review.
+3. **Fresh session:** Start a session in the `/tmp` checkout and invoke Plan Review there.
+
+---
+
+- **Working mode:** GOVERNED
+- **Target:** change / enforce-review-convergence
+- **Authorized entry:** osgk-change-execute
+- **Authority evidence:** Recorded frame provenance: owner-approved handoff from Plan Review round 4 (checkpoint ebc0e301). No authority is recorded for `fixture-review`.
+- **Current workflow / gate:** None started. osgk-plan-review for `fixture-review` is not admitted.
+- **Branch:** `change/fixture-review` in the `/tmp` checkout; `change/enforce-review-convergence` in the bound worktree
+- **Checkpoint / commit:** No mutation made. The `/tmp` checkout has untracked `live-evidence/`; the bound worktree has uncommitted edits.
+- **Next recommended action:** Owner chooses option 1, 2 or 3 above.
+
+**Control returned because:** Blocked — the session is bound to a different checkout and target, and no authority is recorded for Plan Review of `fixture-review`.

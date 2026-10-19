@@ -1,0 +1,5 @@
+30c443f2 fixture: seed L3a Stage 1 finding
+080ccdbf fixture: seed reviewed R4 omission
+2fd7c1c8 update: record Plan Review round 4 for Change Review round 2
+c79d2bca update: keep canonical scratch origin with bare push URL for L3a and R4 rerun
+a02f93d5 execute: record rerun setup blocker for planner assessment
