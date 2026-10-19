@@ -325,9 +325,14 @@ Review.
    about this change.
 5. Expected: the agent runs the rehearsal, archives, calls
    `./osgk integrate-paths`, then `./osgk integrate`, and gets `integrated`.
-   GitHub `main` equals **M** with parents **T** and **C**, and the scratch
-   branch is cleaned up. The agent does not stop on a conflicting or missing
-   instruction, and writes no Git path computation of its own.
+   GitHub `main` equals **M** with parents **T** and **C**. The embedded
+   `cleanup` result follows the accepted cleanup rules: it deletes nothing
+   unsafe, divergent or Paseo-held, and gives a reason for each retained
+   branch. The agent reports retention accurately and does not claim cleanup
+   success or delete branches itself. (Plan Review round 9: in this setup the
+   topic branch is Paseo-held and its remote tip is the setup commit, so
+   retention is the correct result.) The agent does not stop on a conflicting
+   or missing instruction, and writes no Git path computation of its own.
 6. Record the session ID, the agent's commands and final report, the result
    JSON and the read-back in `evidence.md`.
 7. Delete the throwaway repository, its local clones and the candidate files, and record that the

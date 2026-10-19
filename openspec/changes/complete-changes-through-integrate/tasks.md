@@ -80,7 +80,11 @@ are the source for every reopened task.
   Execution Finding O4: local unpublished candidate installed into an empty
   throwaway repository, `installed-consumer` check before launch), including
   its recovery limits and throwaway-repository deletion. Record the session,
-  commands, result and deletion in `evidence.md`.
+  commands, result and deletion in `evidence.md`. After Plan Review round 9
+  corrected the step 5 cleanup expectation, the recorded run by agent
+  `ccfc176b-3268-4b83-bcb8-781d5d121cb9` (candidate from `6b7079ae`) can
+  satisfy this task without a rerun: check it against corrected step 5 and
+  record that check.
 - [x] 4.4 Update the Live Evidence 2 record in `evidence.md` with the corrected
   commands (`./osgk integrate-paths`, then `./osgk integrate`). It stays
   pending until Change Complete.

@@ -524,3 +524,32 @@ used up.
 **Status:** not stable. This round recommends one protected-plan correction,
 which waits for owner confirmation. No rerun, Execute, Human Acceptance 2 or
 Change Complete authority.
+
+### Round 9 owner decision and Change Update
+
+- **Owner decision:** "All right, go ahead." This confirms the recommended
+  correction.
+- **Correction applied (Change Update):** proposal Live Evidence 1b step 5 now
+  expects the embedded `cleanup` result to follow the accepted cleanup rules,
+  with a reason for each retained branch and an accurate agent report, instead
+  of "the scratch branch is cleaned up". Task 4.6 notes that the recorded
+  `ccfc176b` run can satisfy it without a rerun, once Execute checks that run
+  against corrected step 5 and records the check. Live Evidence 2 already
+  reads "cleaned up, or retained with a reason", so it is unchanged.
+
+## Round 10: recheck after the round 9 Change Update
+
+- **Entry:** automatic return from Change Update in this session.
+  **Coverage / rigor:** `bounded` (Live 1b step 5 and the task 4.6 note).
+  Verification, context-integrated.
+- **Stage 1:** the corrected expectation matches `branch-cleanup.mjs`, the
+  Operations cleanup rules and the Completion skill. It is consistent with
+  Live Evidence 2. It weakens no safeguard and adds no effect. The evidence
+  reuse is valid: no helper or instruction file has changed since `6b7079ae`
+  (the commits since then touch only change records and evidence). A fresh
+  executor can complete 4.6 from repository-local records alone. Strict
+  validation passed and `git diff --check` was clean. The round 9 archive
+  rehearsal result still applies, because only change-local Markdown changed.
+- **Stage 2:** no new defect. **Status:** stable. The owner's direction covers
+  returning to Change Execute to close 4.6 from the recorded evidence, with no
+  live effect. No Human Acceptance 2 or Change Complete authority.
