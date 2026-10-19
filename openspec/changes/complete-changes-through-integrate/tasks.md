@@ -72,9 +72,10 @@ are the source for every reopened task.
   skill root that receives generated workflows; `scopeForPreparation` adds
   `openspec/specs/.gitkeep` and `openspec/changes/archive/.gitkeep` for
   install only). Leave `commitPreparedWorktree` and upgrade scope unchanged.
-  Add Automated Evidence 6's three cases to `tests/osgk-updater.test.mjs`.
-  Then rerun Automated Evidence 3 once and record the results in
-  `evidence.md`. Do this before 4.6.
+  Add Automated Evidence 6's two cases to `tests/osgk-updater.test.mjs`.
+  Then rerun Automated Evidence 3 once, run Automated Evidence 6's local
+  install check (no remote), and record all the results in `evidence.md`. Do
+  this before 4.6; 4.6 starts only after the local install check passes.
 - [ ] 4.6 Run Live Evidence 1b exactly as the proposal states (corrected after
   Execution Finding O4: local unpublished candidate installed into an empty
   throwaway repository, `installed-consumer` check before launch), including

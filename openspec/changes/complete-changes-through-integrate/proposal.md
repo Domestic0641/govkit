@@ -241,12 +241,22 @@ Added to `tests/osgk-updater.test.mjs`, reusing its existing install fixtures:
   generated workflows, the install scope's approved paths include
   `<root>/.openspec-target` for each such root, plus `openspec/specs/.gitkeep`
   and `openspec/changes/archive/.gitkeep`.
-- **Upgrade scope:** the upgrade scope does not gain the two `.gitkeep` paths.
 - **Still refuses others:** a prepared worktree with one extra unrelated file
   still fails with `unapproved-prepared-path`, naming only that file.
 
-The full suite (Automated Evidence 3) is rerun once afterward. The real
-empty-repository install in Live Evidence 1b step 3 is the end-to-end proof.
+The full suite (Automated Evidence 3) is rerun once afterward.
+
+**Local install check (no remote).** Before Live Evidence 1b creates any
+remote repository, build the candidate as in its step 1 from the commit that
+contains D5. Run the same candidate install command without `--publish` into a
+new empty local Git repository that has one empty commit and no remote.
+Expected: the install passes `commitPreparedWorktree` and creates its local
+prepared commit, with no `unapproved-prepared-path` result. Record the result,
+then delete the local repository, the installer worktree and the candidate
+files. A failure here stops before 4.6, and an installer defect returns to
+Plan Review. This check has no remote effect and needs no new approval. The
+real empty-repository install in Live Evidence 1b step 3 remains the
+end-to-end proof.
 
 ### Review Evidence 5: Leftover-instruction search (recorded, one time)
 

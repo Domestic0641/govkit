@@ -409,3 +409,27 @@ file, and grants no Execute, Human Acceptance 2 or Change Complete authority.
   launch ("go back to execute") covers resuming Change Execute for 4.7 and
   then 4.6. The 4.6 effects keep their launch-time approvals. No Human
   Acceptance 2 or Change Complete authority.
+
+## Round 8: owner minimum-sufficiency recheck
+
+- **Owner input:** asked why the fix is needed and why it was missed, and
+  asked for a minimum-sufficiency review. Then approved the recommended trim
+  ("ok i approve").
+- **Why it was missed:** the `unapproved-prepared-path` check entered in
+  `efb24acd` (2026-10-16) and shipped in `v2.3.3`, tagged 2026-10-19. Its tests
+  use fixtures with no OpenSpec integration, so the generated-path list is
+  empty there. In Round 5 the review adopted the install route without running
+  it, and accepted "build/install not yet run" as a risk instead of requiring
+  a cheap local check.
+- **Minimality:** the alternative of installing `v2.3.2` and then upgrading
+  was rejected. It would be an untested workaround that tests upgrade rather
+  than install, and it would leave fresh installs broken. D5 remains the
+  smallest fix that keeps the guard.
+- **Correction (Change Update):** Automated Evidence 6 drops the upgrade-scope
+  case, which guarded no named risk, and keeps two cases. It adds a local
+  install check with no remote, using the unpublished candidate and an empty
+  local repository, which must pass before 4.6. Task 4.7 is updated to match.
+- **Recheck (bounded, Verification, context-integrated):** consistent with D5.
+  The local check adds no remote effect, and a failure stops before 4.6 with a
+  route back to Plan Review. **Status:** stable. No Human Acceptance 2 or
+  Change Complete authority.
