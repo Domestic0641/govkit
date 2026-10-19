@@ -433,3 +433,94 @@ file, and grants no Execute, Human Acceptance 2 or Change Complete authority.
   The local check adds no remote effect, and a failure stops before 4.6 with a
   route back to Plan Review. **Status:** stable. No Human Acceptance 2 or
   Change Complete authority.
+
+## Round 9: Execution Finding O6 (Live 1b integrated, topic branch retained)
+
+### Preflight
+
+- **Entry:** `human`, through the owner-approved Plan Review session launched
+  at Execute stop `26137ba3`. The owner asked whether the evidence is enough to
+  support another live completion attempt. Placement matched and the tree was clean.
+- **Archive rehearsal** at `26137ba3` against `origin/main` (`1f19e891`): the
+  raw run returned `whitespace-failed` for CRLF line endings in the captured
+  terminal output `evidence/d5-local-install/install-tty.log`. The file is
+  immutable captured output, so the rerun used
+  `--preserved-evidence` for that path and returned `passed`. Its
+  `prospective-integration` check still reports the same preserved finding
+  (status 2). This preserves the finding; it does not waive it or make the raw
+  check clean. Strict validation: valid.
+- **Coverage / rigor:** `bounded` (O6 and the Live Evidence 1b expected
+  cleanup result only). Verification, context-integrated.
+
+### Stage 1
+
+The evidence confirms O6 (`evidence/live-1b-trusted-rerun/integration.json`).
+`integrate` returned `integrated` with publication `verified`, and GitHub
+`main` = M `8014380a` with parents T `7334707f` and C `92a3a40b`. Embedded
+cleanup retained `change/completion-proof` because the local tip was C and the
+remote topic tip was `e65309ed` (A2, the corrected fixture tip that was pushed
+during setup). `.openspec-kit/lib/branch-cleanup.mjs:91` retains whenever both
+tips exist and differ. This is an accepted safeguard. It worked correctly:
+Completion publishes M, not C, to the topic branch, so the stale topic
+checkpoint is expected to remain.
+
+There is a second reason. The agent ran in a Paseo-held scratch worktree. The
+Operations standard ("Both routes retain current/Paseo-held/unsafe state") and
+the Completion skill ("Ordinary completion retains the Paseo workspace and
+worktree") both require the local branch to be retained in that case.
+`branch-cleanup.mjs:101` does this. So even if the tips had matched, the local
+branch could not have been cleaned up.
+
+Live Evidence 1b step 5, "the scratch branch is cleaned up", therefore
+contradicts accepted behavior for the setup the plan itself requires (a Paseo
+agent session on a topic branch that was published during setup). This is a
+plan defect, not a Completion, helper or instruction defect. No in-scope
+instruction correction can produce the expected result without weakening a
+safeguard or adding an unlisted push.
+
+**Is the evidence enough for another live attempt?** No. An unchanged rerun
+would retain the branch again for the same reasons, so it would spend the last
+agent rerun without resolving anything. The setup retry allowance is also
+used up.
+
+### Stage 2
+
+- **Recommendation:** correct the expected result through Change Update. Do
+  not rerun. Replace "the scratch branch is cleaned up" in Live Evidence 1b
+  step 5 with: "the embedded `cleanup` result follows the accepted cleanup
+  rules: it deletes nothing that is unsafe, divergent or Paseo-held, gives the
+  reason for each retained branch, and the agent reports the retention
+  accurately instead of claiming cleanup succeeded or deleting branches
+  itself."
+- **Evidence reuse:** the existing run (agent
+  `ccfc176b-3268-4b83-bcb8-781d5d121cb9`, candidate built from `6b7079ae`)
+  already meets the corrected expectation in full. It used the unchanged
+  prompt and model, the installed consumer, rehearsal, archive,
+  `integrate-paths` then `integrate`, publication read-back with the correct
+  parents, no copied path algorithm, and an accurate retention report. Verified
+  teardown is recorded. No helper or instruction file has changed since that
+  run, so Execute can mark 4.6 done from the recorded evidence with no new
+  live effect.
+- **Alternatives rejected:** (a) publish C to the topic branch before
+  `integrate`. This changes Completion's publication behavior, which is outside
+  this change's scope, and the Paseo-held local branch would still be
+  retained. (b) Run the agent outside Paseo. This changes the minimal-session
+  setup, and the remote tip would still diverge. (c) Rerun unchanged. This
+  cannot pass. (d) Weaken the cleanup guard. This is forbidden.
+- **Minimality:** the baseline is the existing proof. The correction changes
+  only the wording of one expected result and adds no tests, apparatus or
+  effects.
+- **Protected meaning:** this changes an Evidence Plan expectation, so the
+  owner must confirm it before Change Update.
+- **Preserved:** D2, D5, Automated Evidence 1–4 and 6, Review Evidence 5,
+  Live Evidence 1, the local install check, Live 1b integration and
+  publication proof, minimal prompt and model, installed-consumer check,
+  recovery limits, and the exclusion of real remotes. **Unproven:** 4.6
+  (pending correction), Change Review, Human Acceptance 2, Live Evidence 2.
+  Live Evidence 2 at real Completion should expect the same retention
+  behavior. The correction should note this in that record without changing
+  its gate.
+
+**Status:** not stable. This round recommends one protected-plan correction,
+which waits for owner confirmation. No rerun, Execute, Human Acceptance 2 or
+Change Complete authority.
