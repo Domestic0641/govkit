@@ -166,6 +166,30 @@ For step 11 after the real archive (no active change to rehearse): if
 **T**'s `openspec/specs` changed since the rehearsal's **T** in a path the
 change also changed, Completion gives a judged stop instead of merging.
 
+### D5. Installer approves its own generated setup files (Execution Finding O5)
+
+Live Evidence 1b needs a supported install into an empty repository. The
+installer currently refuses three files that its own OpenSpec integration
+generates, so that install cannot finish. The accepted `toolkit-installation`
+requirement "Consumers preserve corrected release and approval inputs" already
+requires the frozen publication set to include "exact generated outputs". This
+decision restores that behavior; it adds no new behavior.
+
+In `.openspec-kit/bin/osgk-updater.mjs`, `generatedApprovalPaths` adds
+`<root>/.openspec-target` for each repository-local skill root it already
+derives from the bundle's compatibility and generation configuration. It adds
+this only when that root also receives generated workflows.
+`scopeForPreparation` adds `openspec/specs/.gitkeep` and
+`openspec/changes/archive/.gitkeep` only for `action === 'install'`, alongside
+the existing `openspec/config.yaml`. The paths come from the bundle and the
+action, never from what the integration actually wrote. `commitPreparedWorktree`
+is unchanged and still refuses any other path. Upgrade scope is unchanged.
+
+Rejected: approving whatever the integration produced (this is the
+actual-output-as-approval that the requirement forbids); preseeding the
+throwaway repository; bypassing the check. Each would either weaken the guard
+or fail to test the supported route.
+
 ## Risks / Trade-offs
 
 - `integrate-paths` derives approved paths from the lineage, so it is not an
@@ -182,6 +206,9 @@ change also changed, Completion gives a judged stop instead of merging.
 ## Specification impact
 
 Behavior changes, so delta specs are required:
+
+- D5 needs no delta: it brings the installer into line with the existing
+  `toolkit-installation` requirement on exact generated outputs.
 
 - `change-completion`: rename and modify "Completion invokes shared cleanup
   without replacing its merge procedure"; modify "Completion verifies merge

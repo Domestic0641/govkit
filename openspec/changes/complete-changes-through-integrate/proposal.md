@@ -69,6 +69,11 @@ None.
   `.openspec-kit/bin/integrate.mjs` and `.openspec-kit/bin/osgk.mjs`
   (read-only `integrate-paths`).
 - `tests/default-branch-integration.test.mjs`.
+- `.openspec-kit/bin/osgk-updater.mjs` (`generatedApprovalPaths`,
+  `scopeForPreparation`) and `tests/osgk-updater.test.mjs`. This is design D5,
+  added after Execution Finding O5 by owner direction ("fix it in this
+  change"). It conforms to the existing `toolkit-installation` requirement,
+  so there is no spec delta.
 - No change to what `./osgk integrate` accepts, refuses or does, the
   mechanical classes, the rehearsal's other checks, or roadmap handling.
 
@@ -228,6 +233,21 @@ The new fixtures from Evidence 1, 2 and 2a run 5 times in a row:
 recorded each time. Every run must give the same status, paths and parents.
 Any flake blocks.
 
+### Automated Evidence 6: Installer approves exactly its generated setup files (synthetic)
+
+Added to `tests/osgk-updater.test.mjs`, reusing its existing install fixtures:
+
+- **Install scope:** for a bundle whose configuration selects a tool with
+  generated workflows, the install scope's approved paths include
+  `<root>/.openspec-target` for each such root, plus `openspec/specs/.gitkeep`
+  and `openspec/changes/archive/.gitkeep`.
+- **Upgrade scope:** the upgrade scope does not gain the two `.gitkeep` paths.
+- **Still refuses others:** a prepared worktree with one extra unrelated file
+  still fails with `unapproved-prepared-path`, naming only that file.
+
+The full suite (Automated Evidence 3) is rerun once afterward. The real
+empty-repository install in Live Evidence 1b step 3 is the end-to-end proof.
+
 ### Review Evidence 5: Leftover-instruction search (recorded, one time)
 
 Search `.agents/skills/`, `.openspec-kit/` (standards, docs, help text),
@@ -314,6 +334,10 @@ anything that would need changing the source guard, or a failure that needs a
 plan change stops and returns to Plan Review. Never touch this repository's
 real `main`, tags, releases or remote during this test. Always delete the
 throwaway repository, even after failure.
+
+After Execution Finding O5, build the candidate from the clean commit that
+contains design D5. The O5 install refusal was a plan defect, not a setup
+slip, so it uses neither the setup retries nor the agent reruns.
 
 ### Live Evidence 2: This change's own completion (live, real publication)
 

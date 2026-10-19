@@ -374,3 +374,38 @@ not run a real OpenSpec integration into an empty repository, so they miss it.
 **Status:** the plan is stable, but Execute is blocked on task 4.6 until the
 installer prerequisite reaches `main`. This round edits no plan or installer
 file, and grants no Execute, Human Acceptance 2 or Change Complete authority.
+
+### Round 6 owner decision and Change Update
+
+- **Owner decision:** "no fix it in this change". This overrides the
+  separate-prerequisite recommendation and adds the installer correction to
+  this change's scope.
+- **Correction applied (Change Update):** design D5 (exact generated setup
+  paths: `<root>/.openspec-target` for each derived skill root, plus the two
+  OpenSpec `.gitkeep` files for install only, derived from the bundle and the
+  action, never from actual output; `commitPreparedWorktree` and upgrade scope
+  unchanged); a no-delta note in Specification impact (this conforms to the
+  `toolkit-installation` requirement on exact generated outputs); a proposal
+  Impact entry; Automated Evidence 6 (three synthetic cases plus one rerun of
+  Automated Evidence 3); a Live Evidence 1b note (rebuild the candidate from
+  the commit containing D5; O5 uses no retries or reruns); task 4.7, which
+  must run before 4.6.
+- **Minimality:** the baseline is the existing approval-set mechanism. The
+  change adds three derived paths and one test group. The rejected
+  alternatives would weaken the guard or skip the supported route.
+- **Preserved:** everything listed in Stage 2 above.
+
+## Round 7: recheck after the round 6 Change Update
+
+- **Entry:** automatic return from Change Update in this session.
+  **Coverage / rigor:** `bounded` (D5, Automated Evidence 6, task 4.7, the
+  Live Evidence 1b note). Verification, context-integrated.
+- **Stage 1:** D5 matches the O5 diagnostic paths exactly. The approval set
+  stays independent of actual output, as the accepted requirement demands.
+  Task 4.7 names the exact functions, cases and order, so a fresh executor can
+  carry it out. No spec delta is needed, because the behavior is already
+  required. The recovery terms stay finite and do not charge O5 against them.
+- **Stage 2:** no new defect. **Status:** stable. Owner direction from the
+  launch ("go back to execute") covers resuming Change Execute for 4.7 and
+  then 4.6. The 4.6 effects keep their launch-time approvals. No Human
+  Acceptance 2 or Change Complete authority.
