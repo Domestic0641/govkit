@@ -219,3 +219,56 @@ option A's creation and deletion of a throwaway GitHub repository. It also
 approves the sequence Change Update → Plan Review → Change Execute → Change
 Review → Execute remediation as needed, with execution sessions on GPT 6.1
 low. Route: Change Update in this session, then Plan Review round 4.
+
+## Round 4: recheck after the round 3 Change Update
+
+### Preflight
+
+- **Entry:** automatic, after Change Update in this session. Run base
+  `0c141df7` (round 3 baseline). Plan checkpoint `74859fa7` (preceded by
+  `e9c0d795`, an unreviewed intermediate commit from the same Update),
+  clean. Default `origin/main` is still `1f19e891`.
+- **Readiness:** planning complete; strict validation passes.
+- **Archive rehearsal:** the first run at `e9c0d795` returned
+  `specs-invalid` (the synced “Completion integrates through the shared
+  command…” requirement was over 500 characters). Update shortened it without
+  changing its meaning. At `74859fa7`: `passed`, no whitespace findings,
+  specCombination `passed`.
+- **Coverage / rigor:** `bounded`. It applies exactly the corrections the owner
+  confirmed in round 3. Verification; context-integrated.
+
+### Stage 1 (context-integrated)
+
+- **O1 / items 1, 5, 6:** D2 now names `checkedTopicPaths` as the single
+  path rule that `verifyTopicHistory` uses, with the read-only
+  `./osgk integrate-paths`, its result shape, and a logic-ownership table in
+  which the skill keeps only route, stop meaning and owner questions. The
+  deltas require the skill to compute no Git paths. Task 2.1 removes the
+  test's shell copy. Resolved.
+- **O2 / item 2:** the Documentation Plan and task 2.4 cover all three
+  Operations sections and the skill's resume section. A governed-work
+  MODIFIED delta replaces “The integration rule stays scoped…”. Resolved.
+- **O3 / items 3, 7, 8:** Automated Evidence 2a, Review Evidence 5 (recorded
+  search with exact token lists) and Live Evidence 1b (fresh GPT 6.1 low agent,
+  throwaway private GitHub repository under the same account as the real
+  private remote, finite recovery, guaranteed deletion) are planned. Live
+  Evidence 1 is relabelled as a script check. Human Acceptance 2 replaces 1
+  for the corrected work. Resolved.
+- Recovery terms for 1b: two setup retries, two agent reruns, then return to
+  Plan Review; the real `main` and remote are never touched. Acceptable.
+- `skip_specs` is absent and the deltas are coherent. Archive applicability
+  passes through the rehearsal.
+- The tasks carry D2's realization in the repository; a fresh executor needs
+  no chat context.
+
+### Stage 2
+
+No new defect. Previewed labels: Automated Evidence 1, 2, 2a, 3, 4; Review
+Evidence 5; Live Evidence 1 (script), 1b (agent) and 2 (pending until
+completion); Human Acceptance 1 (historical) and 2 (pending).
+
+**Status:** stable at `74859fa7`. The owner's round 3 decision approved the
+sequence Execute → Change Review → Execute remediation on GPT 6.1 low. This
+includes Live Evidence 1b's throwaway repository and fresh agent session with
+the prompt in the proposal. It does not authorize Change Complete or Human
+Acceptance 2.
