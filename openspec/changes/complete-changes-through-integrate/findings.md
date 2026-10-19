@@ -349,3 +349,68 @@ check. No product or instruction correction was needed. Human Acceptance 1
 is historical only. Human Acceptance 2 is pending and has not been passed,
 delegated, waived or treated as authorized by the owner's question. Real
 Change Complete and Live Evidence 2 remain unauthorized and unperformed.
+
+## Review Finding 5: Change Review ran the archive rehearsal without the whitespace policy — possible plan change
+
+**Status:** recorded for Plan Review Stage 2. The round 3 "stable" result at
+`49a39614` is withdrawn: delivery is not acceptance-ready while this possible
+plan change is open. The owner directed, in this session, that the failure be
+diagnosed and corrected as part of this change.
+
+**What happened.** Round 3 ran the rehearsal with the bare command
+`--change complete-changes-through-integrate --target-ref main --json`. It
+returned `whitespace-failed` for the CRLF terminal capture
+`evidence/d5-local-install/install-tty.log`. Review then recommended trimming
+that log and asked the owner for approval. Both steps were wrong. Operations'
+`Apply bounded completion whitespace checks` says captured output is qualified
+with `--preserved-evidence` and is never trimmed ("evidence is never
+eligible"). With that flag the same check passes (Finding 4 correction).
+
+**Failure path.**
+
+1. The review copied its command from the round 2 evidence entry
+   (`evidence.md`, Change Review round 2). That run predates the log, which
+   was added at `df8af4c6`, so the bare command was correct then and incomplete now.
+2. Plan Review round 9 had already hit this exact log, qualified it as
+   immutable captured output and passed with `--preserved-evidence`. Change
+   Review's required context includes the stable Plan Review, but the review
+   did not read that round before running the check. The qualification existed
+   only as prose in `plan-review.md`, so nothing carried it forward.
+3. The Change Review skill never mentions the rehearsal or the whitespace
+   policy. Only Plan Review (step 2) and Change Complete link that policy. The
+   review ran a check whose qualification rules it never loaded.
+4. The helper's `whitespace-failed` result gives no sign that a blocking path
+   is the change's own captured evidence. The reviewer saw an ordinary
+   formatting failure and proposed the forbidden fix.
+5. Having proposed an edit to evidence, the review treated it as outside the
+   bounded grant and asked for approval. The question was a symptom; the
+   check should never have needed an edit.
+
+**Failure mode.** A lifecycle step ran a shared, policy-bound check without
+the policy, and the result carried no cue to recover. A qualification already
+made in one round was not carried to the next. The owner was then asked to
+approve a change that the governing rule forbids.
+
+**Recommended correction (for Plan Review Stage 2; not yet approved):**
+
+- *Change Review skill:* wherever Change Review runs the archive rehearsal,
+  apply the same full-tree whitespace policy as Plan Review step 2 by link,
+  reusing preserved-evidence qualifications recorded by earlier rounds of the
+  same change. Keep the rehearsal optional supporting evidence for the
+  archive-applicability check, as it is now.
+- *Operations whitespace policy, step 1:* record each qualified
+  preserved-evidence source path with its result; later rounds for the same
+  change reuse that recorded list (the helper re-proves exact bytes every run).
+  Never trim a captured-output failure under the change's `evidence/` directory.
+- *Rehearsal helper:* on `whitespace-failed`, mark each blocking finding whose
+  archived path lies under the change's `evidence/` directory with a short hint
+  naming `--preserved-evidence` qualification. Status, exit code and
+  fail-closed behaviour stay unchanged; qualification stays with the caller.
+- *Proof:* one rehearsal fixture for the hint; rerun affected rehearsal tests
+  and the full suite once; a recorded search that every skill invoking the
+  rehearsal links the policy; and a recorded rerun of the bare command at the
+  delivery checkpoint showing the hint on this log.
+
+Preserved: all delivered integration behaviour, its tests and the Live 1b
+result. This finding does not invalidate Automated Evidence 1-4 and 6. Human
+Acceptance 2 and real Change Complete remain unauthorized.
