@@ -62,3 +62,9 @@ Run: owner-invoked Execute, Paseo session `0859e420-a4af-4a73-a90c-841daaea659c`
 Completed labels: 1.1, 2.1, 2.2, 3.1, 3.2, 3.3, 4.1, 4.2, 5.1, 6.1, 6.2. Changed surfaces: the seven instruction paths in design Decisions 1–4, this change's tasks/evidence and replay. Effects: plan-level grants, readiness planning, recovery/escalation and launch routes. No executable implementation, accepted specs, model config, generated skill, roadmap, deployment or host change. Evidence depends on pinned plan/deltas, these instruction bytes, existing test inventory and cached declared dependencies. Earlier plan review remains origin evidence, not delivery review.
 
 Limitations: no live agent-behavior experiment; replay is conditional and single-agent; integration used an initial broad run plus the repaired dependency-specific file rerun, with 2 platform skips. Human Acceptance 1 pending. Remaining delivery tasks: none; blocked delivery tasks: none. Automatic receiving owner: Change Review Preflight, which selects coverage, Stage 1 and reviewer independently. No publication required for local review reliance under balanced policy.
+
+## Change Review continuation
+
+Round 1 Preflight and its permission stop are recorded in [findings.md](findings.md). Isolated first-delivery review is required, but the plan excludes paid model calls. No reviewer was dispatched; no independent review or acceptance is claimed.
+
+Owner-facing rewrite reconciliation: replaced “review authority conflict requires envelope expansion” with “The plan excludes paid model calls; may I run one isolated review?” because the latter states the actual action and limit. Kept the delivery checkpoint, pending review, model pair and no-launch condition intact.
