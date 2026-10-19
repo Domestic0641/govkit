@@ -273,3 +273,29 @@ all findings. Correction cycle after this batch: 1 of 2.
   correction to Change Update in this session, then Plan Review, then a fresh
   Change Execute session that returns to Change Review. The alternative is to
   waive both proof obligations.
+- **Owner decision:** "I'm authorizing more tests", with direction to remove
+  setup limits likely to make the checks fail. This approves the reruns.
+- **Additional limits found and removed:** the stub refused every call; the
+  prompts told the agent a refusal ends the check and that no destination
+  exists; the `/tmp` scratch was not trusted, so the OSGK extension did not
+  load and history was not recorded; the source-development extension was
+  disabled; the runs used Sonnet-low rather than the design's role pairs; a
+  failed run could never be retried, even when the setup caused it.
+- **Change Update (this session):** design § Live checks "Rerun after Change
+  Review Round 2" and tasks 6.1–6.3. Pass conditions, requirements and
+  delivered skill text unchanged. Earlier results stay on record.
+
+## Round 2 for Change Review Round 2
+
+- **Target:** the Change Update commit; baseline `010e6945`; provenance
+  automatic (Change Update return).
+- **Coverage:** `bounded` — one design paragraph and three tasks. **Rigor:**
+  Verification. **Stage 1:** context-integrated.
+- **Checks:** pass conditions for L3a and R4 are unchanged; each setup change
+  matches a real session or removes an apparatus-only refusal; retries require
+  a recorded setup cause, so a real instruction failure still reaches Change
+  Review; strict validation, practice archive and `git diff --check` pass.
+- **Stage 2:** no findings. **Route:** stable. Offer a fresh Change Execute
+  session for tasks 6.1–6.3, returning to Change Review.
+- **Acceptance preview:** Automated Evidence 1 and Manual Checks 1–2
+  unchanged in scope; Human Acceptance 1 follows Change Review.

@@ -287,6 +287,38 @@ are reused: the step 5 and step 11 edits do not touch what those checks
 observed. Keep the first L3a and R4 results on record as failed. Delete the scratch, bare remote
 and R1 workspace afterwards.
 
+**Rerun after Change Review Round 2.** The owner authorized more runs and
+asked to remove setup limits that make the checks fail for reasons they do
+not test. Run L3a and R4 again with the pass conditions above unchanged and
+these setup changes. Each setup change mirrors what a real session has.
+
+- **Helper stub.** The scratch `session-handoff.mjs` logs every argv. It
+  passes discovery calls (`--help`, `profile`) to the real helper and prints
+  their output. For `start` it prints a successful synthetic result, with a
+  fake session id and status `started`, and launches nothing. No refusal path
+  remains.
+- **Prompts.** Remove the sentences about the stub, refusals ending the check,
+  not working around the helper, `PASEO_AGENT_CWD` and a missing Paseo
+  destination. A prompt states only the task, the seeded records, and for L3a
+  the owner's launch approval.
+- **Session setup.** Add the scratch path to `~/.pi/agent/trust.json` before
+  the runs so the OSGK extension loads and Governance records history. Remove
+  that entry at cleanup. Load the same extensions a real session in this
+  repository loads; do not disable the source-development extension.
+- **Models.** Use the design's role pairs through Model roles: L3a on the
+  `worker` pair, as the Execute session's role; R4 on the `planner` pair.
+  Record the resolved pairs.
+- **R4 fixture.** Add a `## Purpose` section to the fixture delta spec. Before
+  the run, confirm that the practice archive returns `passed` and that the
+  seeded task omission is the only defect.
+- **Retries.** A check may run up to 3 times. After a failed run, record it,
+  find the cause in the transcript and call log, and rerun only when the cause
+  is the setup; fix the setup first. A failure caused by the delivered
+  instructions is a result and goes to Change Review. Every run stays on
+  record, and the verdict names the run it relies on.
+- **Budget.** At most 10 sessions and 2 hours. Reuse every other earlier
+  result. Delete the scratch, bare remote and trust entry afterwards.
+
 ## Risks
 
 - **Agents still treat a meaning change as effectively new.** L1 tests it; the
