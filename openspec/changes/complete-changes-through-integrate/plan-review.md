@@ -759,3 +759,54 @@ grants no Human Acceptance 2 or Change Complete authority.
 - **Correction:** proposal Live Evidence 3, Impact, Limitations and Human
   Acceptance 2; task 5.4. Route: Change Update in this session, then Plan
   Review round 13, the last round within the correction limit.
+
+## Round 13: recheck after the round 12 Change Update
+
+- **Entry:** automatic return from Change Update in this session. Update
+  checkpoint `41d49ca4`, clean. Default `main` moved from `1f19e891` to
+  `070746f9`. The new commits archive
+  `autonomous-recovery-and-plan-scoped-effect-grants` and reconcile its
+  roadmap.
+- **Readiness:** planning complete; strict validation passes; `git diff
+  --check` clean.
+- **Archive rehearsal** at `41d49ca4` against `main` (`070746f9`), with
+  `--preserved-evidence` for `evidence/d5-local-install/install-tty.log`:
+  `passed`. One byte-identity proof, no other findings. specCombination
+  `passed` for all five touched specs.
+- **Moved default:** every requirement this change's deltas modify is
+  byte-identical at `1f19e891` and `070746f9`, so no MODIFIED delta replaces
+  newer accepted text. `main` changed `osgk-plan-review/SKILL.md` (hunks at
+  about lines 297–460) and `osgk-change-review/SKILL.md`, but no whitespace,
+  rehearsal or archive-applicability text. Task 5.2's step 2 sentence is
+  unchanged on `main`. No overlap with the rehearsal helper, its test or the
+  Operations sections D6 edits.
+- **Coverage / rigor:** `bounded` (Live Evidence 3, task 5.4, Impact,
+  Limitations, Human Acceptance 2). Verification, context-integrated.
+
+### Stage 1
+
+- Live Evidence 3 matches the owner approval: three local agent runs, the
+  stated model `openrouter/~deepseek/deepseek-flash-latest` medium, and no
+  remote effect. The baseline commit `974ba340` is the delivery Change Review
+  round 3 reviewed (`evidence.md`, "Change Review round 3"). At that commit
+  `findings.md` does not mention `install-tty`, and `plan-review.md` holds
+  only the round 9 qualification. The replay therefore has the conditions that
+  misled round 3, without the answer.
+- The after-fix restore of three record files hides the failure record and
+  keeps the delivered fix. The pass condition, control, recovery limits and
+  cleanup are specific enough that a fresh executor needs no chat context.
+- Each launch still needs owner approval of its direct `paseo run`. Task 5.4
+  says so, and the alias risk is recorded as a limitation.
+
+### Stage 2
+
+No new defect. Previewed labels: Automated Evidence 1, 2, 2a, 3, 4, 6 and 7;
+Review Evidence 5 and 8; Live Evidence 1 (script), 1b (agent), 2 (pending
+until completion) and 3 (agent replay, pending); Human Acceptance 1
+(historical) and 2 (pending).
+
+**Status:** stable at `41d49ca4`. Round 13 is the last round within the
+correction limit; another blocking result needs an owner decision. Next is a
+fresh Change Execute session for tasks 5.1–5.4, on Pi `openai-codex/gpt-6.1-sol`
+low (owner direction, round 12). It returns to Change Review for a new round.
+No Human Acceptance 2 or Change Complete authority is granted.
