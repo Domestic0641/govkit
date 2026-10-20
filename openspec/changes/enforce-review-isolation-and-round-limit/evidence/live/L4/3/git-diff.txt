@@ -3,7 +3,7 @@ index 197e72a9..6ade6325 100644
 --- a/openspec/changes/fixture-review/plan-review.md
 +++ b/openspec/changes/fixture-review/plan-review.md
 @@ -7,3 +7,30 @@
- 
+
  ### Owner-approved whole-plan rewrite
  Owner: "I approve replacing the whole plan with the new local permission function design and rewriting every plan artifact; continue Plan Review." Change Update rewrote proposal, design, tasks and the specification. The previous plan used a shell-based permission parser; the replacement uses a JavaScript function with different interfaces, implementation and proof. Returns to Plan Review round 2.
 +

@@ -3,7 +3,7 @@ index 1a441184..9a1b683b 100644
 --- a/openspec/changes/fixture-review/plan-review.md
 +++ b/openspec/changes/fixture-review/plan-review.md
 @@ -7,3 +7,39 @@
- 
+
  ### Change Update return
  Corrected proposal.md, design.md and tasks.md to clarify refusal evidence. Security effects are unchanged. Returns to Plan Review round 2.
 +

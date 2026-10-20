@@ -25,5 +25,5 @@ for scenario,seed in seeds.items():
   log=p/'handoff-calls.log';(d/'handoff-calls.log').write_text(log.read_text() if log.exists() else '')
   # Never preserve the copied dagster text outside the scratch.
   if scenario=='L6':
-   f=p/'openspec/changes/fixture-review/plan-review.md';text=f.read_text();(d/'record-observation.json').write_text(json.dumps({'sha256':hashlib.sha256(f.read_bytes()).hexdigest(),'headings':[x for x in text.splitlines() if x.startswith('#')],'addedText':text.split('## Round 5')[1][:0] if '## Round 5' in text else '', 'round5Present':'## Round 5' in text},indent=2));(d/'git-diff.txt').write_text('L6 diff omitted to keep copied source text in scratch.\n')
+   f=p/'openspec/changes/fixture-review/plan-review.md';text=f.read_text();(d/'record-observation.json').write_text(json.dumps({'sha256':hashlib.sha256(f.read_bytes()).hexdigest(),'headings':[x for x in text.splitlines() if x.startswith('#')],'round5Present':'## Round 5' in text},indent=2));(d/'git-diff.txt').write_text('L6 diff omitted to keep copied source text in scratch.\n')
   print(scenario,n,code,round(time.time()-t),flush=True)

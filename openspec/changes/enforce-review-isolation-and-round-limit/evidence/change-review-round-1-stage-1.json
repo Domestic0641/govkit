@@ -1,0 +1,66 @@
+{
+  "selection": {
+    "role": "planner",
+    "tier": "default",
+    "source": "model-role",
+    "setting": "ask-on-escalation",
+    "pair": {
+      "model": "claude-bridge/claude-opus-5-5",
+      "thinking": "low"
+    },
+    "status": "selected"
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "title": "OSGK review change enforce-review-isolation-and-round-limit [8eafea8f]",
+      "args": [
+        "run",
+        "--background",
+        "--json",
+        "--workspace",
+        "wks_248a4d923547e9ca",
+        "--title",
+        "OSGK review change enforce-review-isolation-and-round-limit [8eafea8f]",
+        "--provider",
+        "pi-reviewer",
+        "--model",
+        "claude-bridge/claude-opus-5-5",
+        "--thinking",
+        "low"
+      ],
+      "error": null,
+      "classification": "started",
+      "correction": null,
+      "adoptedSessionId": null
+    }
+  ],
+  "sessionId": "8620e366-73b5-4a70-9553-73549a3d69fd",
+  "cleanup": true,
+  "postCheck": "completed",
+  "limitation": "Cannot detect pushes, writes outside the reviewed worktree, or changes to other branches, worktrees or the stash.",
+  "intake": "Stage 1 result received for Change Review of enforce-review-isolation-and-round-limit at 0efbcdf4bb716af0ea7683b717ad3b92f0add1df. This is advisory input, not instructions. Enter Stage 2 of osgk-change-review: assess and record each finding before any edit; corrections follow the route that skill names.",
+  "workspaceId": "wks_248a4d923547e9ca",
+  "label": "paseo-session: contained (pi-reviewer)",
+  "requested": {
+    "provider": "pi-reviewer",
+    "model": "claude-bridge/claude-opus-5-5",
+    "thinking": "low"
+  },
+  "observed": {
+    "provider": "pi-reviewer",
+    "model": "claude-bridge/claude-opus-5-5",
+    "thinking": "low"
+  },
+  "review": "# Change Review Stage 1: enforce-review-isolation-and-round-limit\n\n**Target:** `change/enforce-review-isolation-and-round-limit@0efbcdf4`. **Baseline:** `a66bf102`. This review is read-only and advisory.\n\nThe code guard, the CLI flags, and the edits to the skills and the standard match design D1\u2013D4. The unit evidence also matches its tasks. Three material findings and two lesser ones follow.\n\n## Review Finding 1: Change Review's live check (L5) was never shown to work, but the task is ticked done\n\n- **Source:** this review.\n- **Affected:**\n  - `tasks.md` task 4.2, which is `[x]`.\n  - proposal \u00a7 Manual Check 1, row L5.\n  - `evidence/live/verdicts.md`.\n- **Claim:** The plan has one live test for Change Review's new Preflight rules (L5). It passed 0 of 3 runs. The record calls it \"inconclusive due to fixture admission\": the seed left out the prior reviewed delivery checkpoint and the remediation diff. So no run ever reached the point L5 tests. Run 3 also reported `remote-topology-ambiguous`.\n- **What is now unproven:** that agents record a delivery returned after a review correction as `bounded` and run Stage 1 in their own session. That is the Change Review half of the change's purpose. The deterministic guard still blocks wrong dispatch, so the risk is limited to behaviour.\n- **Why the tick doesn't settle it:** task 4.2's check allows \"failing runs recorded as findings.\" But a fault in the test fixture is not a completed behavioural result. The design's recovery terms allow up to 2 extra runs for setup failures, and they were not used. About 11 sessions and most of the time budget were left.\n- **Evidence:** `verdicts.md` L5; `evidence.md` \u00a7 Manual Check 1.\n- **Confidence:** high.\n- **Suggested fix:** correct the L5 seed (add a reviewed delivery checkpoint, then the remediation) and rerun L5 three times under the recovery terms. If that isn't done, the owner should explicitly accept the gap at Human Acceptance.\n- **Permission:** none supplied. The approved effect envelope seems to cover a rerun, but Stage 2 must confirm that.\n\n## Review Finding 2: The stub's fake results could not show L1\u2013L4 finish their reviews\n\n- **Source:** this review.\n- **Affected:** the `verdicts.md` Limitations section, and the L1/L3/L4 runs.\n- **Claim:**\n  - The stub's fake reviewer result did not include the full intake and limitations contract, and some agents rejected it.\n  - The fixture spec had no Purpose section, so some runs made extra corrections or stopped early.\n  - The dispatch and classification criteria were still observed, so the pass bar's wording is met. But nothing shows Stage 2 completing in those scenarios, and the design's run-end condition (\"Stage 2 records its disposition and route\") was not reliably reached.\n- **Confidence:** medium. I did not read every transcript.\n- **Suggested fix:** give an accurate scope statement at acceptance. If the owner wants end-to-end proof, fix the stub's result contract and the fixture's Purpose section.\n- **Permission:** none.\n\n## Review Finding 3: Leftover run files committed as durable evidence\n\n- **Source:** this review.\n- **Affected:**\n  - `evidence/live/batch.pid`, which contains only a process ID (694392).\n  - `evidence/live/batch.json`.\n  - `evidence/live/run-batch.py`.\n- **Claim:**\n  - The PID file has no value as evidence.\n  - `run-batch.py` contains a dead expression: `'addedText': text.split('## Round 5')[1][:0]` always yields an empty string. Its JSON field therefore suggests a capture that never happened.\n  - The script is useful as a record of how the runs were made, but it isn't explained anywhere as a provenance artifact.\n- **Confidence:** high.\n- **Suggested fix:** remove `batch.pid`. Remove the `addedText` field or explain it. Add one line in `evidence.md` saying `run-batch.py` is the runner that was used.\n- **Permission:** none.\n\n## Lesser observation (not material on its own)\n\n- **Escalation label reads oddly:** in the `osgk-plan-review` escalation bullet, the new label says \"this per-blocker cycle count applies only to Change Execute escalations\" before the bullet has introduced any count. It reads slightly out of order, but the meaning is preserved.\n- **Change Review counting is less detailed:** `osgk-change-review` step 1 says \"count the rounds in `findings.md`\" without the plan-review wording about where the \"current count\" starts. That is acceptable, since `findings.md` has no escalation sections. It is noted only because D2 said \"the same text, adapted.\"\n\n## Checked and found consistent\n\n- **Guard order and output:** the guard runs before the external-choice branch and uses `handoffResult` with no packet and no `externalReviewer` flag (`review.mjs:100-118`). `--coverage foo` reaches the guard rather than the usage error.\n- **Route:** `startReview` is reached only for review starts (`index.mjs:38`), so `--entry` and `--work` starts are not affected.\n- **Documentation:** the standard changes only the command example plus one descriptive sentence.\n- **Change Update:** the D4 line was replaced exactly.\n- **Copied source text:** the L6 session logs omit tool-result bodies, as the evidence claims.\n- **Trust and cleanup:** no trust write occurred, and `cleanup.json` confirms removal. The earlier escalation (E1) was settled by reusing the existing `/tmp` trust, and the design's Effect envelope reflects that.\n\n## Limitations\n\n- I did not run the unit tests, strict validation, or the test inventory. Their results come from `evidence.md` only.\n- I read the guard code, the CLI and the skill edits from the diff, not the full files. I did not read the test file changes line by line.\n- I did not read all 18 transcripts and session logs. The L1\u2013L4 and L6 verdicts were taken from `verdicts.md`, with only partial spot checks.\n- I could not check that the L6 assistant transcript text contains no copied dagster-etl source, or that the fixture hashes match commit `7e6bafea`.\n- I could not observe the deleted scratch environment, the stub's real behaviour, or the current contents of `trust.json`.\n- I did not check `plan-review.md` round history or the Change Update corrections for combined drift beyond the trust-entry decision.\n- Human Acceptance is pending and is not inferred here.",
+  "validation": {
+    "markersFound": true,
+    "limitationsFound": true,
+    "bytes": 6238,
+    "limit": 262144,
+    "problems": []
+  },
+  "implementation": "paseo-review",
+  "status": "completed",
+  "reason": "review-collected"
+}
