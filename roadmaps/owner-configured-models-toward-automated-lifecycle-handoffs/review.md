@@ -23,3 +23,25 @@ Targets: accepted-delivery paragraph, 3b deferral qualifier, 3d boundary, sequen
 ## Authoring checkpoint and frozen return
 
 First roadmap-owned working commit for this run, prefix `roadmap:`, message `roadmap: reconcile accepted recovery and deferred review routing`. B and prior reviewed roadmap history remain immutable. Exact three paths above only; local result, no publication authority. Review must assess every changed claim and retained 3b boundary, historical byte preservation, links and whole-roadmap dependency coherence. No implementation proof or overall objective realization is claimed.
+
+## Review — completion reconciliation
+
+### Preflight
+
+Entry automatic from the frozen Authoring return `3b6a9e2fde74df242f3517cf5369f25986078705`, base B `333863b17e3ba16867171d4462f769a043d62721`. Prior independently reviewed strategy: the preserved placement-chart episode, correction `f3d7f3b5`, terminal result published through `main@d6265c5f` as cited by the paused 3b proposal; exact current published roadmap bytes remain inspectable at B. Only the three frozen collection paths changed. Actual destination is the unique registered roadmap worktree/branch, clean at entry, sharing the canonical common directory. Source change branch remains clean at `eea92d37` and untouched.
+
+Coverage bounded; rigor Focused; Stage 1 context-integrated, no dispatch. Factors: scope is accepted-delivery attribution, future/current boundary, deferred sequencing and historical review placement; risk is mistaking deferred routing or runtime model escalation for delivered behavior; complexity is those direct relationships, without new machinery or items; uncertainty is limited to future next-item selection, explicitly left open; edits are reversible strategy text. Invalidated claims: 3b is next, no item-3 change has been initiated, and recovery still needs defining by 3d. Preserved claims: objective, profiles/provenance, routing intent and genuine dependencies. Alternatives: no-op leaves false sequencing; choosing a new next item exceeds approval. Direct comparison, accepted evidence and scoped link checks can settle the bounded claims. No external research or runtime suite is needed for strategy-only edits.
+
+### Stage 1 — inspect and challenge
+
+Inspected all changed roadmap paragraphs, the retained 3b block, item 2/3/4 relationships, source acceptance and evidence, and the paused 3b proposal as historical planning input only. The accepted standalone section does not mark any roadmap item complete and explicitly preserves evidence limits. The 3b qualifier says its policy is future intent, not current behavior; rules 1–7, chart, sixteen scenarios and policy ownership are byte-identical to B. Implementation-specific additions from the paused proposal were not adopted. Deferral removes the automatic-next claim without canceling the policy or inventing an alternative sequence. Future model escalation remains distinct from existing bounded recovery; recovery and review standards remain canonical owners. Provenance and profile dependencies are retained. Objective realization is not claimed. No new item or supporting apparatus was introduced.
+
+Validation: Python source comparison proves the complete 3b policy block unchanged and all sixteen numbered scenario rows present. Prior review bytes equal B's original after reversing only the relocated link destination. All Markdown destinations in the three changed files resolve. `git diff 333863b1 HEAD --check` clean; full base-to-result path inventory is exactly the approved three files. No OpenSpec artifact changed, so no OpenSpec mutation preflight is triggered. No new material finding. Limit: documentation/strategy consistency, not live agent behavior or future helper feasibility.
+
+### Stage 2 — decision
+
+Owner input accepted as the exact strategic correction already authorized; the retention question is answered by preserving existing 3b intent, not adopting new paused-plan details. No additional correction, decision or affected proof remains within this local update. Result stable for the approved bounded reconciliation. Next-item selection and publication remain separate owner decisions; neither is inferred from “approve.”
+
+Checkpoint: substantive review relied on `3b6a9e2f`; preserve it. One linked terminal-record successor, prefix `roadmap:`, exact path this review record, retains review outcome and validation for owner reliance. No amendment, remote publication, deletion or source-change successor. This reconciliation episode remains current in review.md while publication is pending; no second history destination beyond the approved prior-episode preservation is introduced.
+
+Owner-summary rewrite: replaced candidate “3b is kept” with “3b's intended routing is retained, but indefinitely deferred and not delivered.” The summary preserves the unchanged chart/scenarios, implementation boundary, stable local result and publication requirement. Required branch/path/commit identifiers are retained for traceability; no new strategic claim or permission.
