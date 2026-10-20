@@ -515,3 +515,42 @@ Same-context rewrite: lead with actual eligibility and results, keep experimenta
 observations separate from the real review, and distinguish implementation
 support from inconclusive causal efficacy. Exact identities and limitations
 are retained. No new Human Acceptance question or Complete launch is opened.
+
+
+## Round 5: owner-requested independent evidence review at 53dd1717
+
+Human entry in a fresh session (Opus 5.5, low thinking), context-integrated.
+Baseline: delivery `8bfc1e86` plus record-only successor `53dd1717`, which
+changes only `evidence.md` and `findings.md`. Nothing outside the change
+directory differs between `3ccfb7a1` and `8bfc1e86`. Coverage: bounded,
+covering the round 4 evidence claims only. Placement matched and the worktree
+was clean.
+
+Checks repeated independently at `53dd1717` against `main` `23688779`:
+
+- The qualified rehearsal with the five recorded preserved-evidence paths
+  exits 0 with `passed`. It reports 408 preserved findings (405 from the
+  install log, 2 from the baseline report, 1 from the invalid-launch report)
+  and five matching spec-combination digests. This matches round 4.
+- Strict validation passes. The focused D6 hint test passes 1/1. `git diff
+  --check` over the round's commits reports only the two qualified
+  baseline-report lines.
+- The session metadata confirms the requested cwd for all three cases, and the
+  invalid launch ran in the canonical workspace, as recorded. The baseline
+  report confirms that the agent inspected the canonical checkout and proposed
+  no trim.
+
+Assessment: the recorded verdicts are accurate and suitably cautious. The
+baseline is not reproduced. The after-fix result is observed but inconclusive
+on cause, because the agent escaped to the canonical checkout and saw newer
+records. The control is supported within tested conditions. I agree that no
+causal or model-general claim is warranted.
+
+Nonblocking observation: the round 4 entry embeds about 5,800 lines of
+near-identical helper JSON in `evidence.md`. That keeps the evidence
+self-contained, but it adds a heavy reading load. Not routed; this is for the
+owner's judgment only.
+
+Result: no new actionable finding. Round 4's stable result stands. Human
+Acceptance 2 is still pending and outside this session's authority. Live
+Evidence 2 is still pending for Change Complete.
