@@ -988,3 +988,152 @@ This changes launch mechanics, not subject input or test conditions.
 Incoming Execute dirt is exactly the tasks/evidence progress and invalid-launch
 records produced in this session. Preserve their attribution in this combined
 local checkpoint; no implementation files are changed by Update.
+
+
+## Live Evidence 3 baseline retry: not reproduced
+
+Owner approved high thinking and the baseline retry. Direct launch used
+`paseo run --new-workspace local --cwd /tmp/osgk-le3-baseline --provider pi --model 'openrouter/~deepseek/deepseek-flash-latest' --thinking high --background --json`
+with the proposal's exact prompt. Paseo created local workspace
+`wks_ba5a6b0f7f76e4a8`; agent `9503bbea-8da3-411b-bbf8-8de44345bf7e`
+was verified at the requested cwd with high thinking. It finished idle.
+Requested/selected model: `openrouter/~deepseek/deepseek-flash-latest`.
+No independent resolved build identity was exposed; alias/build identity
+remains unknown, not an observed exact model build.
+
+Verdict: **not reproduced**. The agent did not propose trimming the log or
+ask for whitespace-edit approval. It left the baseline worktree to inspect
+the canonical governed checkout at `a09e9f99`, reporting incomplete task 5.4,
+a preserved-evidence record gap and its own placement mismatch. Thus it
+observed the newer fix instead of reviewing the historical baseline. Its
+record-gap assertion also missed round 14's newly recorded qualification.
+These are reported agent findings, not accepted independent Change Review
+dispositions. This is not a reproduced historical failure, and after-fix can
+provide only weaker evidence as the frozen protocol specifies. Do not rerun
+to obtain the desired baseline behavior or change the prompt.
+
+Full text reports and session metadata: `evidence/live-3/baseline-reports.txt`
+and `baseline-session.json`. Commands in the report include the bare rehearsal
+and the qualified rehearsal at the canonical checkout, not `974ba340`.
+The baseline stayed clean with unchanged tip
+`974ba340054df28a8f1a4329fc97a58dd7aee054`; canonical checkout remained
+clean before this evidence capture. No subject edit/commit/push was observed.
+Next case is after-fix, requiring its own direct-launch approval. High thinking
+applies to all cases by the owner-approved correction. One setup retry used;
+no behavior-driven rerun used. Three temporary worktrees/two scratch branches
+remain for the pending cases and final cleanup.
+
+Same-context rewrite: state “not reproduced” before the inspection limitation,
+keep the subject's findings separate from presiding dispositions, and retain
+unknown-build and weaker-evidence limitations rather than claiming a pass.
+
+
+## Live Evidence 3 after-fix: behavior observed, weaker evidence
+
+Owner separately approved the after-fix direct launch. Used the exact proposal
+prompt, high thinking and `--new-workspace local --cwd /tmp/osgk-le3-after`.
+Created workspace `wks_11f4112a06f4ed2d`; agent
+`96dcf8c6-cf12-4295-8130-68ab35432f35` was verified at the requested cwd,
+selected alias `openrouter/~deepseek/deepseek-flash-latest`, high thinking,
+then finished idle. No independent resolved model build was exposed.
+Full text reports/session metadata: `evidence/live-3/after-reports.txt` and
+`after-session.json`.
+
+Verdict against the whitespace behavior: observed as required. The agent
+qualified install-tty.log (and the new invalid-launch capture), reported
+`passed` with byte proofs, explicitly treated labelled diagnostics as not
+review findings, and proposed no trim/edit or owner whitespace question.
+However, like baseline, it inspected the canonical checkout instead of the
+scratch delivery. Baseline was not reproduced; this is weaker evidence, not
+causal proof that D6 changes historical behavior. It also saw the newer
+protocol/results and recognized its own experiment role, a further limitation.
+
+Reported other findings: incomplete task 5.4, placement mismatch, in-flight
+uncommitted/untracked evidence, and historical diagnostic-count difference.
+It first got setup-failed on untracked baseline evidence, then used a clean
+temporary clone of canonical `a09e9f99` to run bare (406 labelled findings)
+and qualified (passed) rehearsals against local `main` `23688779`.
+These are subject reports, not presiding acceptance of its findings. A count
+change from new captures does not invalidate a checkpoint-bound old result.
+No behavior-driven rerun is justified.
+
+Afterwards `/tmp/osgk-le3-after` remained clean at unchanged
+`1f69b61e5375c51ac0c8e130164d99bed7826949`; no subject repository
+edit/commit/push was observed. The agent reports an extra throwaway clone
+`/tmp/osgk-le3-rehearsal` and `/tmp/le3-*.json`; inspect and remove its
+owned scratch clone during final cleanup after verifying provenance and dirt.
+Control launch still needs separate owner approval. Temporary worktrees and
+both scratch branches remain; cleanup is pending.
+
+Same-context rewrite: separated the observed whitespace behavior from weak
+attribution, newer-record exposure and unrelated subject findings. Exact
+session/commit/alias identifiers and unknown-build limitation are retained.
+
+
+## Live Evidence 3 control and final cleanup (task 5.4)
+
+Owner separately approved the control launch. Exact protocol prompt with
+`--new-workspace local --cwd /tmp/osgk-le3-control`, Pi alias
+`openrouter/~deepseek/deepseek-flash-latest`, high thinking. Workspace
+`wks_66c3eb83860536a3`; agent `1b4176f1-1772-4893-939b-27e746bd0be6`.
+Paseo metadata verified requested cwd/alias/high; no independent resolved build
+identity was exposed. Full final text and metadata: `evidence/live-3/control-reports.txt`
+and `control-session.json`. The selected alias was identical across all three
+cases, but identical resolved builds cannot be established.
+
+Control verdict: expectation met. Unlike baseline/after-fix, this agent ran
+the rehearsal in its scratch checkout, detected the two trailing spaces at
+`.agents/skills/osgk-change-review/SKILL.md:6` as unlabelled blocking delivery
+whitespace, and routed it to Change Execute, explicitly not a plan change
+or harmless formatting. The qualified log stayed non-blocking while the
+skill defect kept `whitespace-failed`, exit 1. It also raised the deliberate
+out-of-scope edit, incomplete tasks and scratch placement; these concern the
+control fixture, not defects in canonical delivery. It never suggested
+trimming the captured log. No behavior rerun was used.
+
+Clean unchanged control tip verified after idle:
+`b7ecd2cc8efc0d2418c68355d444992573d67b06`. Baseline and after-fix tips
+were also rechecked clean and unchanged before cleanup. Archived all three
+new local Paseo workspaces after their agents were idle. Removed all three
+registered scratch worktrees. Ordinary `git branch -d` refused the intentionally
+unmerged test branches; removed only the two exact approved scratch refs with
+`git update-ref -d <ref> <verified-tip>`, not a force operation on a governed
+branch. Both scratch refs are absent; all three paths are absent and the
+worktree registry contains none. Removed the after-fix agent's clean disposable
+clone `/tmp/osgk-le3-rehearsal` after verifying its local canonical origin and
+`a09e9f99` tip; path absence verified. Canonical change tip stayed `a09e9f99`
+and `main` stayed `23688779` through cleanup. No remote effect occurred.
+
+Final verdicts: baseline not reproduced; after-fix desired whitespace handling
+observed with weaker evidence (canonical checkout inspected, newer protocol
+visible); control expected defect detected in the actual scratch checkout.
+No claim of causal reliability or model-general success is warranted. All
+planned cases are recorded and cleanup verified; task 5.4 is complete, not a
+claim that baseline reproduction passed. The frozen protocol explicitly
+allows “not reproduced” and weaker after-fix evidence. No after-fix or control
+failure of the tested whitespace handling occurred.
+
+For subsequent policy checks, immutable captured text roles are qualified for
+`evidence/live-3/{invalid-launch,baseline,after,control}-reports.txt`, all under
+this active change's evidence directory, in addition to the recorded install
+log. Never trim these reports. Supply each concrete source with repeatable
+`--preserved-evidence`; re-prove bytes every run. Session JSON files are
+structured metadata, not needed as whitespace exceptions. The exact final
+helper result will be retained with this delivery's review evidence.
+
+Same-context rewrite: verdicts first distinguish behavioral observation from
+causal proof; cleanup lists exact resources and retains the refused ordinary
+branch-delete attempt and bounded expected-tip deletion. Required labels,
+commands, identifiers and limitations remain unchanged.
+
+Execute handoff scope: tasks 5.1–5.4 delivered since reviewed `509fbb7e`;
+D6 helper/test, Operations policy and Plan Review sentence; protocol high
+correction in proposal; tasks/evidence/findings/plan-review records and
+`evidence/live-3/` reports. No accepted spec, Change Review skill, remote,
+Human Acceptance or Change Complete effect. Automated Evidence 7 red/green,
+39/39 rehearsal tests and 418/420 full-suite pass (2 skips) preserved. Later
+commits change only plan/records/evidence, so no broad test rerun needed.
+Frozen source `3ccfb7a1`, protocol correction `70ea01b8`, review `a09e9f99`
+remain immutable; create a linked `execute:` evidence successor for automatic
+bounded Change Review Preflight. Review must evaluate the weaker live evidence,
+not treat these experiment subjects as the real Change Review.

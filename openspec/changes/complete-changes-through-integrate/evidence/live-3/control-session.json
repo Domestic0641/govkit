@@ -1,0 +1,30 @@
+{
+  "Id": "1b4176f1-1772-4893-939b-27e746bd0be6",
+  "Name": "Invoke osgk-change-review for complete-changes-through-integ",
+  "Provider": "pi",
+  "Model": "openrouter/~deepseek/deepseek-flash-latest",
+  "Thinking": "high",
+  "Status": "idle",
+  "Archived": false,
+  "ArchivedAt": null,
+  "Mode": "default",
+  "Cwd": "/tmp/osgk-le3-control",
+  "CreatedAt": "2026-10-20T12:46:51.194Z",
+  "UpdatedAt": "2026-10-20T12:49:56.295Z",
+  "LastUsage": {
+    "InputTokens": 71384,
+    "OutputTokens": 22388,
+    "CachedTokens": 1415552,
+    "CostUsd": 0.056774111999999995
+  },
+  "Capabilities": {
+    "Streaming": true,
+    "Persistence": true,
+    "DynamicModes": true,
+    "McpServers": false
+  },
+  "AvailableModes": [],
+  "PendingPermissions": [],
+  "Worktree": null,
+  "ParentAgentId": "34129178-f3e0-4681-b670-caf7bece522d"
+}

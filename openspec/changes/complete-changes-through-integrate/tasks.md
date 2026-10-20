@@ -111,7 +111,7 @@ are the source for every reopened task.
   in `evidence.md`. Earlier Automated Evidence 1–4 and 6, Review Evidence 5
   and Live Evidence 1 and 1b are reused; record that no rerun is needed
   because none depends on the new field.
-- [ ] 5.4 After 5.3, run Live Evidence 3 exactly as the proposal states:
+- [x] 5.4 After 5.3, run Live Evidence 3 exactly as the proposal states:
   baseline at `974ba340`, after-fix on `scratch/le3-after`, control on
   `scratch/le3-control`, with the stated prompt, model, trust check, recovery
   limits and cleanup. Launch each run only with the owner's approval of that
