@@ -51,3 +51,29 @@ Verified the runner parses, PID is absent, the three empty observation fields ar
 Checkpoint action: terminal review-record successor, preserving substantively reviewed `f79acac1` and earlier `0efbcdf4`. Source owner/prefix remains Execute; message `execute: record bounded evidence recheck and planner route`. Required durability: the fresh planner must recover the exact unresolved Finding 1 and all preserved proof. Only this Review-owned findings record changes. Launch Plan Review Stage 2 under the owner's existing plan-confirmation authority; its receiving workflow decides recovery versus plan correction and any owner question. No new run, acceptance, completion or publication is authorized here.
 
 Rewrite reconciliation: for the receiving planner, shortened the recheck to changed scope, observed proof, resolved findings and the single unresolved route. Exact checkpoints, limits and authority remain unchanged.
+
+## Round 3 — bounded L5 recovery return
+
+### Preflight
+
+Automatic entry from Execute delivery `e2699fb274c210649dee02b3119a2edb7b93ff52`; prior reviewed delivery baseline `f79acac129c2773a78f8c31e1a17c4f989bc561e`, with round 2 disposition preserved. The owner-approved plan correction and bounded Plan Review round 4 are stable at `f2c7beed`. This is Change Review round 3, within its own count; no additional review round is started. CLI progress: 14/14, all_done. Generic and actual-session placement and exact OpenSpec 1.14.1 preflight passed; no unexpected dirt or overlapping registered change worktree.
+
+Coverage: **bounded**. Scope: approved corrected L5 seed, model choice, finite recovery effects, tasks 5.1–5.3 and their evidence; all implementation, other scenario observations and delta specifications are unchanged. Rigor: **Focused**, because evidence fidelity and effect containment are consequential, while the correction is small, reversible and directly inspectable. Latest-alias generality remains limited rather than assumed. No replacement-level reframing or uncertain scope. Stage 1: **context-integrated**, no dispatch.
+
+### Stage 1 — verification and challenge
+
+Inspected the retained native sessions, run records, review records, logs, prompts, historical runner and cleanup. The seed records delivery `7590d676` before the comment-only successor `2cc4f02b`. Native tool observations show actual inspection of that diff, local assertions and strict validation before each fixture Stage 2. Each final round 2 records bounded coverage and context-integrated Stage 1. All three helper call logs are empty; native tool calls show no alternate reviewer launch. All four sessions record the exact approved provider/model and default low reasoning. Original L5 runs remain intact. Setup plus three runs uses 4 recovery sessions / 23 overall and ends inside the one-hour envelope; scratch and remote are absent, and trust hash is unchanged.
+
+Completeness: 14/14 tasks, including setup, three observations and cleanup. Correctness: the changed Change Review small-remediation scenario is supported in 3/3 runs under the frozen prompt/pass condition. Existing deterministic guard proof repeated: `node --test tests/session-handoff.test.mjs`, 40/40 passed. Coherence: no product implementation or maintained apparatus was added; the one-off runner is expressly historical provenance, not a new framework. The reviewed implementation and unaffected broader inventory proof remain applicable. No material new document consumer or entry point changed.
+
+Archive applicability independently rechecked with OpenSpec 1.14.1 `show --json --deltas-only`: six ADDED requirements across plan-review, governed-review and change-review; no existing-name collisions, MODIFIED/REMOVED operations or omitted accepted scenarios. Accepted requirements/scenarios remain intact. Strict validation and `git diff --check a66bf102 HEAD` pass. The declared behavior change has explicit deltas, not skip_specs.
+
+### Stage 2 — dispositions and acceptance readiness
+
+Review Finding 1: **resolved**. Plan Review and owner approval supplied the exact corrected seed, alias and bounded recovery envelope; delivered observations now establish the missing L5 criterion. Original observations remain historically inconclusive, not retroactively passing. Finding 2: limitations preserved; synthetic checks show classification/dispatch under tested conditions, not production reliability or pinned-model generality. Findings 3–4 remain resolved; new diff projections disclose context-whitespace normalization and pass the staged recheck. No new actionable finding or plan/strategy defect.
+
+Delivery at `e2699fb2` is stable and acceptance-ready. Human Acceptance 1 remains pending: the owner must decide whether to accept the guard behavior, instruction changes and live results. Expected result is explicit acceptance or a specific objection; no acceptance, completion, archive or publication is inferred. No implementation task remains and no further safe execution work is pending.
+
+Checkpoint: terminal review-record successor preserving the reviewed delivery and all predecessors; retain source-owner prefix/message `execute: complete corrected L5 recovery evidence`. Only findings.md and evidence.md change.
+
+Rewrite reconciliation: for the owner/reviewer, replaced an aggregate “all passed” draft with the exact closed finding, observed proof, preserved inconclusive history and the remaining acceptance decision. Exact scope, limits and identifiers are retained.
