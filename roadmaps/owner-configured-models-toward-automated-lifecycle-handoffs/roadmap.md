@@ -124,6 +124,24 @@ revision of item 3b below ("Yes"):
   the action runtime delivered by `cli-agent-actions`. This roadmap owns them;
   that roadmap owns the runtime.
 
+## Accepted standalone delivery
+
+[Autonomous recovery and plan-scoped effect grants](../../openspec/changes/archive/2026-10-20-autonomous-recovery-and-plan-scoped-effect-grants/)
+was accepted and integrated at `main@333863b1`. It remains a standalone change,
+not a completed roadmap item. Confirmed plans now grant their bounded effect
+envelopes and execution after stable Plan Review; Execute recovers within
+those limits and escalates to Plan Review, which alone returns unresolved
+planning decisions to the owner. Approved lifecycle transitions supply launch
+provenance under the configured policy without a redundant launch question.
+Human acceptance, completion and other authority boundaries remain separate.
+
+The evidence establishes instruction fidelity and one model's prompted
+launch-policy decisions, not reliable live compliance or a measured reduction
+in owner involvement. The conditional replay is not a net-benefit measurement.
+Stronger-model escalation, plan-named profiles and 3b's replacement review
+routing were not delivered. Those future items must build on the accepted
+recovery and launch rules rather than reintroduce routine approvals.
+
 ## Items
 
 ### 1. Configurable model selection
@@ -195,7 +213,8 @@ revision of item 3b below ("Yes"):
 
 ### 3. Agent profiles, review independence and escalation
 
-- **Status:** Proposed; no change initiated.
+- **Status:** Proposed. The initiated 3b change is indefinitely deferred;
+  its intended routing is retained below, not implemented or the next item.
 - **Outcome:** Plans name their agents, reviews are routed in proportion to
   what they review, and the
   agent escalates only under written criteria, with a real meaning for each
@@ -209,12 +228,21 @@ revision of item 3b below ("Yes"):
     handoff and Change Review rules so each accepted finding stays visible
     until it is resolved, rerouted with authority, or clearly pending. It adds
     no new record.
-  - **3b. Proportional review routing.** Replaces the earlier "isolated
+  - **3b. Proportional review routing.** Indefinitely deferred. Its initiated
+    change, `proportional-fresh-context-review-routing`, and its planning
+    history remain preserved on their own branch. Resumption requires separate
+    owner direction and reconciliation with the accepted standalone delivery
+    above. The following rules, chart and scenarios retain the intended future
+    outcome; they do not describe current Kit behavior or authorize execution.
+    Helper flags, reviewer retirement, model-key migration and test design
+    belong to that change's plan, not a new roadmap commitment.
+
+    Replaces the earlier "isolated
     first reviews" wording, which said only that the first Plan Review and
     first Change Review run in a fresh, isolated session.
     [The item 1 design](../../openspec/changes/archive/2026-10-16-configurable-recoverable-session-handoffs/design.md)
-    deferred isolation to the escalation item; 3b now delivers it ahead of the
-    rest of item 3. The rules:
+    deferred isolation to the escalation item; the retained 3b proposal would
+    deliver it separately from the rest of item 3. The rules:
     1. **No returning to old sessions.** Each session works from the
        repository and its handoff input. A reference to an earlier session
        log is the exception, not the default.
@@ -332,28 +360,30 @@ revision of item 3b below ("Yes"):
     once, never for each new problem, and judge each case on its facts.
     Runtime escalation moves to a stronger profile than the plan named. Settle
     how it fits with:
-    - the [recovery standard](../../.openspec-kit/standards/recovery.md),
-      which already stops when "the same failure returns after a correction
-      aimed at it" or two corrections leave it at the same point. The question
-      is whether an escalation is an option at that stop before the work goes
-      to the owner;
+    - the [recovery standard](../../.openspec-kit/standards/recovery.md)
+      and accepted standalone delivery above, which already govern bounded
+      corrections, recurrence and Execute → Plan Review escalation. Stronger-
+      model escalation is a distinct future choice, not another permission
+      gate for effects already granted by the plan;
     - [review rigor](../../.openspec-kit/standards/review-and-response.md#calibrate-roadmap-and-plan-review-rigor)
       (Verification, Focused, Deep, Adversarial), which chooses how hard a
       review challenges the work. Rigor informs the plan's choice of agents;
       on its own it is not a reason to escalate;
     - the [review convergence limit](../../.openspec-kit/standards/review-and-response.md#limit-repeated-correction-and-review),
-      where a third correction cycle stops for an owner decision.
+      preserving the accepted per-blocker correction and owner-decision rules.
 
-    The design decides what counts as "the same problem", how the agent shows
-    its evidence, how far an escalation reaches, and when the agent must still
-    stop for the owner. It then extends `ask-on-escalation` to plan-named
+    The design decides when a recurring blocker justifies a stronger profile,
+    how the agent shows its evidence, how far that model escalation reaches,
+    and when the agent must still stop for the owner. It reuses the accepted
+    recurrence and recovery rules rather than resetting their counts or
+    redefining them here. It then extends `ask-on-escalation` to plan-named
     agents and runtime escalation, and delivers `never-ask`, as defined in the
-    principles.
+    principles. None of those future capabilities is claimed as delivered.
 - **Why third:** Profiles and escalation choose which session runs the work;
-  they rely on item 2 for session creation and history. 3a and 3b don't
-  depend on item 2. 3b runs first in the whole roadmap, so the transition
-  routes in item 4 are built on the corrected rules; 3a may run whenever there
-  is capacity.
+  they rely on item 2 for session creation and history. 3a and 3b do not
+  depend on item 2. The intended review rules still precede the transition
+  routes that depend on them, but 3b is deferred, not the next action. 3a may
+  run whenever there is capacity under separate owner authority.
 - **Dependencies:** Item 1 accepted. 3c and 3d need item 2. 3d needs 3a, so
   that recurrence is visible.
 - **Boundaries:** No automatic difficulty detection, no counting of unrelated
@@ -435,12 +465,16 @@ revision of item 3b below ("Yes"):
 
 ## Sequence and simpler alternative
 
-Order: 1 → 3b → 2a → 2b → 2c → 4a → 3c → 3d → 4b → 4c → 4d → 4e → 4f. 3a
-may run whenever there is capacity, but must be accepted before 3d.
+The previously approved order was 1 → 3b → 2a → 2b → 2c → 4a → 3c → 3d →
+4b → 4c → 4d → 4e → 4f. It is retained as historical sequencing, not an active
+instruction: 3b is indefinitely deferred, and no replacement next item is
+selected by this reconciliation. Existing genuine dependencies remain; a
+future owner decision must settle a usable sequence before initiating its
+next item. 3a still must be accepted before 3d.
 
-- 3b comes first because it settles the review routing rules that 4b–4d turn
-  into actions. It changes rules, not session creation, so it doesn't conflict
-  with provenance coming before the mechanisms that create sessions.
+- The original reason for putting 3b first was to settle the review routing
+  rules that 4b–4d turn into actions. That dependency is retained; it does not
+  require resuming 3b now or block independent work merely by sequence.
 - Provenance comes first, so nothing is built on `paseo run` and then moved.
 - 4a comes early because it works under the current settings and gives real
   transitions to learn from.
@@ -487,6 +521,9 @@ sessions with owner involvement only at authority decisions, created and
 recorded by Pi, using the plan-named agents and escalating only under item 3's
 criteria.
 
-Item 1 is accepted and archived. After stable roadmap review, 3b is the next
-candidate for separately authorized Change Initiate, then 2a. Nothing starts
-automatically.
+Item 1 is accepted and archived. The accepted standalone recovery change is
+linked above; it does not complete 3b, 3c or 3d. Item 3b is indefinitely
+deferred, with its strategic intent and paused change history retained.
+Selecting the next item requires a separate owner decision; this update starts
+no change and authorizes no resumption. The overall objective remains active,
+not realized or archived by this delivery.
