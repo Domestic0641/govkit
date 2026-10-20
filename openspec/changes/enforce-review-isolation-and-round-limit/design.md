@@ -37,8 +37,27 @@ A guard refusal must not go through the existing `result` helper. That helper
 adds `externalReviewer: true` and the full packet to every refusal, and the
 standard tells agents to take such a packet to an external reviewer. That
 would start exactly the isolated review the guard refuses. The guard returns
-`handoffResult('paseo-review', 'refused', <reason>, '')` instead: no packet,
-no `externalReviewer`, no `manualHandoff`. The guard goes
+`handoffResult('paseo-review', 'refused', <reason>, '', { received, accepted, recovery })`
+instead: no packet and no `externalReviewer`.
+
+**Friendly failure (owner direction after round 2).** Each guard refusal
+carries `received` (the value given, or `null`), `accepted` and one
+`recovery` sentence:
+
+- `review-coverage-not-isolated`: accepted `new`, `effectively-new`.
+  Recovery: "A bounded return runs Stage 1 in this session with no reviewer.
+  Pass effectively-new only if the review record says why the return is
+  effectively new; never change the recorded coverage to get past this."
+- `review-round-missing`: accepted a positive integer. Recovery: "Pass
+  --round with this review's round number from the current count in the
+  review record."
+- `review-round-limit`: accepted rounds 1–3, or a higher round with
+  `--owner-decision`. Recovery: "Stop and give the owner a decision packet;
+  pass --owner-decision <ref> only after the owner decides to continue."
+
+The CLI prints this JSON on stdout and exits 1, like every other refusal. An
+unknown `--coverage` value reaches the guard and gets the coverage refusal,
+not the generic usage error. The guard goes
 before the external branch because an external reviewer is also an isolated
 reviewer. Otherwise a bounded round could still get one by choosing
 `external`. The alternative of guarding in `sessionHandoff` (`index.mjs`) was

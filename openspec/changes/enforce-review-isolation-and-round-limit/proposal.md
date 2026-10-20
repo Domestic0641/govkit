@@ -31,7 +31,11 @@ breaks either rule.
    The guard runs before every other review-helper check, including the
    external-reviewer choice, so it also stops an external isolated reviewer.
    A guard refusal carries no reviewer packet and no external-reviewer
-   fallback. It's the only check that runs at the moment a reviewer is
+   fallback. It fails in a way the agent can recover from: the JSON result
+   names what was wrong, the accepted values and a `recovery` line saying what
+   to do next (run Stage 1 in this session, pass the round from the review
+   record, or stop for the owner). An unknown flag value gets the same kind of
+   result instead of a bare usage error. It's the only check that runs at the moment a reviewer is
    started.
 2. **Preflight wording** in `osgk-plan-review` step 3 and `osgk-change-review`
    step 1:
@@ -163,7 +167,8 @@ New deterministic cases in `tests/session-handoff.test.mjs` cover:
 `review-round-missing`; round 4 refused with `review-round-limit`; round 4
 accepted with `--owner-decision`; rounds 1–3 with `new` or `effectively-new`
 passing the guard; the guard also applying to `--choice external`; every
-guard refusal carrying no `externalReviewer` flag and no reviewer packet; and
+guard refusal carrying no `externalReviewer` flag and no reviewer packet;
+every guard refusal carrying its `recovery` line and the accepted values; and
 CLI flag parsing for all three new flags. Existing review-helper cases are
 updated to pass the new inputs and still pass.
 

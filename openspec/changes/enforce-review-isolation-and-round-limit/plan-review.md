@@ -65,3 +65,46 @@ Nothing contradicts the confirmed meaning, and no new defect was found. The prac
 - **Result:** the plan is stable at round 2.
 - **Planning readiness:** complete. `isPlanningComplete` is true, strict validation passed, and the task ledger covers every proposal item and evidence obligation.
 - **Execution permission:** Change Execute may start under the owner's planning approval. That approval covers the effect envelope and the live-run batch.
+
+### Owner feedback after round 2
+
+The owner said: "and make sure the new cli command fails friendly so the agent can recover".
+
+- **Stage 2 disposition:** accepted. It is owner-directed and adds to the guard's refusal behaviour. The outcome and the other fixes don't change.
+- **Route:** Change Update in this session, then a bounded round 3.
+
+### Change Update applied
+
+Scope packet: base `a4b94a34`. Changed files:
+
+- `proposal.md`: What Changes 1, Automated Evidence 1.
+- `design.md`: D1, the "Friendly failure" paragraph with each refusal's `received`, `accepted` and `recovery`.
+- `tasks.md`: 1.2, 1.3.
+- `specs/governed-review/spec.md`: the refusal-content clause and the "Refusal tells the agent how to recover" scenario.
+
+Strict validation passed and `git diff --check` is clean.
+
+## Round 3
+
+### Preflight
+
+- **Reviewed checkpoint:** the `update:` commit that follows `a4b94a34`. Baseline `a4b94a34`.
+- **Provenance:** automatic, from Change Update.
+- **Round count:** round 3 of 3 in the current count, the last round within the limit.
+- **Coverage:** bounded.
+- **Rigor:** Focused.
+- **Stage 1 mode:** context-integrated. No reviewer is started.
+
+### Stage 1
+
+- The recovery text agrees with D2's dispatch rule: never restate coverage, and stop for the owner at the limit.
+- An unknown coverage value is routed to the guard, which is consistent with D1 placing the guard first.
+- The tasks check the new fields.
+- Refusals still carry no packet, so F1 still holds.
+
+No new defect.
+
+### Stage 2
+
+- **Dispositions:** no findings.
+- **Result:** the plan is stable at round 3. Any further correction would need an owner decision.
