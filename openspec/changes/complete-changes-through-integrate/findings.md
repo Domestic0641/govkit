@@ -431,3 +431,87 @@ Update scope: proposal's Live Evidence 3 model paragraph only, plus owning
 review/evidence records. No delta, product, architecture, roadmap or remote
 effect. Return through bounded Plan Review, then resume task 5.4 under the
 existing Execute authority and the separately approved baseline retry.
+
+
+## Round 4: automatic bounded Change Review of D6 and Live Evidence 3
+
+Preflight: reviewed delivery `8bfc1e8653256bf9ddd8552603cb43a48a74d306`,
+prior reviewed plan handoff `509fbb7e`, protocol correction `70ea01b8`,
+Plan Review `a09e9f99`. Automatic Execute handoff; canonical workspace and
+startup cwd match, clean at entry. Coverage bounded, Verification,
+context-integrated Stage 1: known D6 helper/policy correction and dependent
+proof, not new architecture. Owner-directed correction of Finding 5 and the
+explicit high-setting continuation supply the bounded correction authority
+beyond the historical round limit. No new correction is routed here.
+
+Completeness: CLI reports 18/18 tasks, all artifacts complete. Correctness:
+D6 changes only optional hints, reusing eligibleWhitespace on the checked
+blob; dispositions, paths, status and exits remain unchanged. CRLF evidence
+is labelled but still requires exact-byte qualification. Spec labels require
+the supported exact problem to disappear; code and hard breaks retain the
+shared exclusions. The new case proves classification and no mutation;
+existing 39/39 rehearsal cases and the 418-pass/2-skip suite remain valid.
+Review repeated the focused new case (1/1), strict validation, generator check
+and diff check successfully, not a redundant full suite.
+
+Coherence/documentation: Operations owns qualification/reuse and the new
+label rule. Archive applicability links it; Plan Review narrows only the
+unlabelled whitespace defect condition. Change Review skill remains byte
+unchanged. Repeated Review Evidence 8's exact seven-hit search; Completion's
+compare/export calls are proof operations inside its policy-bound procedure,
+not uncovered rehearsal callers. Documentation/help communicates advisory
+labels, caller qualification and Completion-only correction with no new
+permission or clean-check claim. No duplicate path algorithm or extra
+framework was introduced.
+
+Archive applicability: OpenSpec 1.14.1 Show reports 12 delta operations over
+five capabilities. Independently compared all eight MODIFIED requirements
+with accepted counterparts, using the explicit FROM name for the renamed
+completion requirement. All accepted scenario titles remain; body changes
+are exactly the reviewed publishing/local split, fixed choices, shared route
+and D6 unlabelled condition. Existing change-review scenario is unchanged;
+Plan Review preserves its other five scenarios and adds labelled handling.
+No scenario loss, skip_specs contradiction or new plan defect. Qualified
+archive rehearsal at delivery against `main` `23688779` passes including all
+five spec-combination comparisons, 408 preserved-evidence diagnostics, five
+exact-blob proofs. Full helper output is preserved in evidence.md below the
+round 4 evidence entry; raw Git failure remains visible, not waived.
+
+### Review Finding 5 resolution and live-evidence limits
+
+Implementation correction is supported within tested conditions. The approved
+three-case protocol ran with separately approved launches and corrected high
+thinking. Baseline is **inconclusive/not reproduced**, not a pass: its agent
+switched to canonical newer delivery. After-fix desired handling was observed
+but also against newer canonical delivery and visible experiment records;
+therefore causal efficacy is **inconclusive**, not demonstrated. Control
+**supported within tested conditions**: actual scratch rehearsal flagged the
+planted unlabelled skill whitespace for Execute, not plan change or harmless
+formatting. All subject tips stayed clean and unchanged; cleanup verified.
+No independent resolved model builds were exposed. Subject reviewers are
+experiment observations, not independent review of this actual delivery.
+
+Stage 2: resolve Finding 5's implementation/policy defect; retain the above
+limitations. The frozen protocol explicitly permits baseline not reproduced
+and weaker after-fix evidence; no after-fix/control failure requires another
+plan correction. No claim that D6 guarantees agent compliance is accepted.
+Subject reports about deliberately incomplete tasks, control-only skill edits,
+scratch placement and in-flight evidence are not canonical delivery defects.
+Their stale record-gap/count assertions do not supersede checkpoint-specific
+facts. No new actionable implementation or plan finding remains.
+
+Result: bounded Change Review stable for delivered D6 at `8bfc1e86`, with
+live-evidence limitations explicitly preserved for owner judgment. Human
+Acceptance 2 is pending and outside this session's authority; no acceptance
+result is invented. Historical Human Acceptance 1 does not cover this return.
+Live Evidence 2 remains pending for separately authorized Change Complete.
+No archive, integration, publication, roadmap or completion action performed.
+
+Checkpoint: substantive review relies on `8bfc1e86`, so preserve it. Record
+this review and its raw proof in one linked `execute:` record successor,
+retaining the predecessor's prefix/message. Only findings.md/evidence.md are
+changed; reviewed delivery and scratch source identities remain immutable.
+Same-context rewrite: lead with actual eligibility and results, keep experimental
+observations separate from the real review, and distinguish implementation
+support from inconclusive causal efficacy. Exact identities and limitations
+are retained. No new Human Acceptance question or Complete launch is opened.
