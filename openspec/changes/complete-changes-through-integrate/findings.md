@@ -414,3 +414,20 @@ approve a change that the governing rule forbids.
 Preserved: all delivered integration behaviour, its tests and the Live 1b
 result. This finding does not invalidate Automated Evidence 1-4 and 6. Human
 Acceptance 2 and real Change Complete remain unauthorized.
+
+
+## Execution protocol correction: Live Evidence 3 thinking
+
+Plan Review Stage 2 received Execute's setup contradiction and owner direction
+“Use high go” after the exact high-setting correction and baseline retry
+were proposed. The earlier round limit requires an owner decision; this is
+that explicit bounded continuation, not an automatic extra correction cycle.
+
+Assessment: the selected alias has no medium option; requested medium became
+high. Accept only changing Live Evidence 3's requested thinking to high for
+all cases. Keep model, prompt, conditions, verdicts, recovery limits, cleanup
+and read-only scope unchanged. The invalid launch proves no baseline result.
+Update scope: proposal's Live Evidence 3 model paragraph only, plus owning
+review/evidence records. No delta, product, architecture, roadmap or remote
+effect. Return through bounded Plan Review, then resume task 5.4 under the
+existing Execute authority and the separately approved baseline retry.

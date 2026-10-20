@@ -105,7 +105,7 @@ are the source for every reopened task.
   Revise `.agents/skills/osgk-plan-review/SKILL.md` step 2 as D6 item 3
   states. Do not edit the Change Review skill. Verify: the text matches D6
   and the `change-review` and `plan-review` deltas.
-- [ ] 5.3 Rerun the full suite, strict validation, generator `--check` and
+- [x] 5.3 Rerun the full suite, strict validation, generator `--check` and
   `git diff --check` once, then run Review Evidence 8 (search plus the bare
   and qualified rehearsal runs at the delivery checkpoint). Record all results
   in `evidence.md`. Earlier Automated Evidence 1–4 and 6, Review Evidence 5

@@ -313,8 +313,8 @@ Execute after tasks 5.1–5.3 and before the real Change Review. Nothing is
 pushed, and no GitHub repository is created.
 
 **Model (owner direction, round 12):** Pi
-`openrouter/~deepseek/deepseek-flash-latest`, thinking medium, for all three
-runs. This is an alias; record the model each run actually reports. If the
+`openrouter/~deepseek/deepseek-flash-latest`, thinking high, for all three
+runs (owner-approved execution correction: this alias does not support medium). This is an alias; record the model each run actually reports. If the
 runs report different builds, record that as a limitation.
 
 **Prompt (identical for every run):**

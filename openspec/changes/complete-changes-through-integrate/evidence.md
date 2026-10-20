@@ -904,3 +904,87 @@ successor, not amend the tested identity. Only the six named delivery paths
 are staged; no publication is needed for these local observations.
 Same-context rewrite of this evidence: put results before reuse rationale and
 checkpoint mechanics; retained exact commands, totals and limitations.
+
+
+Review Evidence 8 at delivery checkpoint
+`3ccfb7a1fc99bcc8a2dd3d36640e5c0d09f650f9` against local `main`:
+`node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change complete-changes-through-integrate --target-ref main --json`
+returned `whitespace-failed`, exit 1. All 405 diagnostics name archived
+`evidence/d5-local-install/install-tty.log`, each with
+`preserved-evidence-candidate` and source path
+`openspec/changes/complete-changes-through-integrate/evidence/d5-local-install/install-tty.log`.
+The same command with
+`--preserved-evidence openspec/changes/complete-changes-through-integrate/evidence/d5-local-install/install-tty.log`
+returned `passed`, exit 0; all 405 diagnostics are `preserved-evidence` with
+byte-identity proof. No capture was edited. Raw results are retained in this
+session's tool outputs and temporary diagnostic files; the record preserves
+the decision-bearing result rather than duplicating 405 diagnostics.
+
+Task 5.3 is complete. For Live Evidence 3 use the committed D6 delivery
+`3ccfb7a1` as the after-fix source; later evidence-only edits do not change the
+code, standards, skills or plan under test.
+
+
+## Live Evidence 3 setup (task 5.4, awaiting launch approval)
+
+Prepared local-only worktrees, all clean:
+- Baseline `/tmp/osgk-le3-baseline`, detached at `974ba340`.
+- After-fix `/tmp/osgk-le3-after`, `scratch/le3-after` at `1f69b61e`,
+  from delivery `3ccfb7a1` with only the three prescribed records restored
+  from `974ba340`.
+- Control `/tmp/osgk-le3-control`, `scratch/le3-control` at `b7ecd2cc`,
+  from after-fix with exactly two trailing spaces added to the review skill's
+  heading. The governed change's review skill remains unchanged.
+
+Read-only `piTrustCoverage` reports `no-saved-decision` for all three exact
+paths. No trust file was changed and no agent was launched. Owner approval
+is needed for exact-path trust and for each direct launch. Do not trust
+`/tmp` broadly. Recovery budgets remain unused; locating the actual control
+heading before committing changed no protocol or tested result.
+Remaining work: run baseline, after-fix and control separately after their
+launch approvals; preserve full reports/session identifiers; assess verdicts;
+verify clean unchanged tips; remove all three worktrees and both scratch
+branches. Then checkpoint evidence and enter Change Review Preflight.
+No acceptance or completion authority exists.
+
+
+## Live Evidence 3 launch setup failure
+
+Owner approved the baseline launch, then approved inspection after the
+120-second launch command timeout. Do not repeat that uncertain command.
+Inspection found agent `6dc0896b-e7b2-4a89-9c70-02c5d3044a0b`, parented
+to this executor, idle. Requested cwd `/tmp/osgk-le3-baseline` and thinking
+`medium`; selected cwd was the current governed change workspace and thinking
+`high`. Thus this is not a baseline observation and none of its review
+verdicts counts as Live Evidence 3 or the real Change Review. Session metadata
+and complete text reports are saved in `evidence/live-3/invalid-launch-*`.
+The baseline worktree remains clean at `974ba340`; the canonical workspace
+has only this executor's expected tasks/evidence edits.
+
+`paseo provider models pi --json` reports the requested alias supports only
+`off`, `low`, `high`, `max`, default `high`. The plan requires `medium`.
+This is a concrete runtime/plan prerequisite contradiction, not a tested
+behavior failure. Changing model or thinking returns to Plan Review; no
+retry or other case was launched. One setup attempt failed; no behavior
+rerun was used. The worktree-selection cause is not yet established and must
+also be resolved before any separately approved retry.
+
+Task 5.4 remains unchecked. All three clean temporary worktrees and the two
+scratch branches are retained pending the owner's setup/protocol decision;
+cleanup is not yet verified and must still run. No remote, acceptance or
+completion effect occurred. Same-context rewrite of this stop record separates
+requested and selected facts, excludes the invalid result and names the exact
+remaining decisions without implying a behavior verdict.
+
+
+Owner-approved protocol correction: requested thinking is now high for all
+Live Evidence 3 cases. Change Update revised only proposal's model paragraph;
+tasks reference that protocol and need no wording change. Specs and design
+are unaffected. Same-context rewrite retained the exact alias and added the
+unsupported-medium reason beside the new setting; no other condition changed.
+The approved setup retry uses `--new-workspace local` to override caller
+workspace inheritance, plus background launch and read-only session inspection.
+This changes launch mechanics, not subject input or test conditions.
+Incoming Execute dirt is exactly the tasks/evidence progress and invalid-launch
+records produced in this session. Preserve their attribution in this combined
+local checkpoint; no implementation files are changed by Update.
