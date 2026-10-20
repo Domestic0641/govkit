@@ -554,3 +554,10 @@ owner's judgment only.
 Result: no new actionable finding. Round 4's stable result stands. Human
 Acceptance 2 is still pending and outside this session's authority. Live
 Evidence 2 is still pending for Change Complete.
+
+## Human Acceptance 2 — passed
+
+The owner replied "Ok approve and complete" to the round 5 acceptance request.
+This accepts the delivered D6 whitespace hint and the Operations and Plan Review
+guidance changes at `8bfc1e86`, with the Live Evidence 3 limits recorded in
+round 4. Live Evidence 2 remains pending for Change Complete.
