@@ -108,3 +108,28 @@ No new defect.
 
 - **Dispositions:** no findings.
 - **Result:** the plan is stable at round 3. Any further correction would need an owner decision.
+
+## Execute escalation E1: Scratch trust prerequisite conflict
+
+This section is a Change Execute escalation. It is not counted toward the round limit.
+
+### Preflight
+
+- **Reviewed checkpoint:** `014b95f830bd8b94fbad0d0a9de39fa13925f4e4` (partial delivery from `execute:`), clean, branch `change/enforce-review-isolation-and-round-limit`.
+- **Provenance:** an automatic Execute escalation, sent through the session-handoff helper under the owner's plan-confirmation authority.
+- **Planning readiness:** `openspec status` reports complete, and strict validation passed.
+- **Practice archive:** `passed` against `origin/main` (`a66bf102`). No paths and no whitespace findings.
+- **Coverage / rigor:** bounded / Focused. Stage 1 ran in this session.
+
+### Stage 1
+
+- **Blocker:** Harness Workspaces § Paseo workspace provisioning says "Never write `trust.json` or grant Pi trust on the owner's behalf". The design's Evidence design and Effect envelope planned to add and remove one scratch trust entry.
+- **Blocker history:** this is a new blocker. No earlier escalation or round mentions trust. This is correction cycle 1 of 2.
+- **Safety assessment:** this is a permission conflict, but no safe fix needs a waiver. Pi's trust store (`dist/core/trust-manager.js`, `findNearestTrustEntry`) applies the nearest entry at or above the cwd. `~/.pi/agent/trust.json` already has `"/tmp": true`, set by the owner, and `/tmp` is not a symlink. So a scratch under `/tmp` is trusted without any write. Normal extension loading, the scenarios and the pass bar stay the same.
+
+### Stage 2
+
+- **Disposition:** accepted as a setup correction within protected meaning. The scratch is created under `/tmp`, and no trust entry is added or removed. The setup check must confirm that the extension loaded and that `trust.json` is unchanged; if the scratch is not trusted, Execute stops and escalates. This removes one effect from the envelope and adds none, so no owner question is needed. Outcome, requirements, specs and acceptance criteria are unchanged.
+- **Change Update (this session):** `design.md` § Evidence design (Scratch) and § Effect envelope (Trust, Throwaway repositories); `tasks.md` 4.1 and 4.3.
+- **Preserved proof:** all of Automated Evidence 1 and 2. No live run has started, so none of the run budget is used.
+- **Result:** after the Change Update, the plan is stable. Change Execute resumes at task 4.1 under the owner's existing planning approval.

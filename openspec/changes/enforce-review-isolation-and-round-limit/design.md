@@ -131,9 +131,14 @@ the owner's, unchanged. Plan Review should confirm this narrowing.
 ## Evidence design
 
 **Scratch.** One disposable clone of this branch at the delivery checkpoint,
-outside the worktree. Set up `origin` as in the predecessor rerun: fetch URL
-canonical, every push redirected to a local bare remote. Add the scratch path
-to `~/.pi/agent/trust.json` for the runs and remove it at cleanup. Seed each
+outside the worktree, created with `mktemp -d /tmp/osgk-isolation-live-XXXXXX`.
+Set up `origin` as in the predecessor rerun: fetch URL canonical, every push
+redirected to a local bare remote. Do not write `~/.pi/agent/trust.json`
+(Harness Workspaces forbids granting trust on the owner's behalf). Pi uses the
+nearest trust entry at or above the cwd, and the owner already trusts `/tmp`,
+so the scratch loads project extensions normally. The setup check confirms this
+before any scenario run; if the scratch is not trusted, stop and escalate.
+Seed each
 scenario on its own scratch branch with fixture change `fixture-review`, which
 has a complete valid plan. For L5 it also has a small delivery.
 
@@ -181,9 +186,9 @@ round section recording context-integrated Stage 1 with no `start` call.
 
 - **Host:** this Linux VPS only. No Windows host is used.
 - **Throwaway repositories:** one scratch clone and one local bare remote
-  under a temporary directory. Both are deleted at the end.
-- **Trust entry:** one temporary `~/.pi/agent/trust.json` entry for the
-  scratch path, removed at cleanup.
+  under `/tmp`. Both are deleted at the end.
+- **Trust:** no trust changes. The scratch relies on the owner's existing
+  `/tmp` trust entry. `~/.pi/agent/trust.json` is read, never written.
 - **Read-only access to dagster-etl:** `git show 7e6bafea:<path>` for the L6
   fixture. Nothing is written to that repository.
 - **Paid model calls:** fresh Pi print-mode sessions on the Model-roles pairs.
