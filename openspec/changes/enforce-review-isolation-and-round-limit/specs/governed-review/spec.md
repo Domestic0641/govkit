@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: The review helper starts a reviewer only for isolated coverage
-The review helper SHALL refuse to start any isolated reviewer, local or external, unless the request states coverage `new` or `effectively-new`. A missing, `bounded` or `unbounded` coverage SHALL be refused with `review-coverage-not-isolated` before any other review check, and no session SHALL start.
+The review helper SHALL refuse to start any isolated reviewer, local or external, unless the request states coverage `new` or `effectively-new`. A missing, `bounded` or `unbounded` coverage SHALL be refused with `review-coverage-not-isolated` before any other review check, and no session SHALL start. A guard refusal SHALL carry no reviewer packet and no external-reviewer fallback.
 
 #### Scenario: Bounded correction asks for a reviewer
 - **WHEN** the helper is asked to start a review with coverage `bounded`
@@ -13,7 +13,7 @@ The review helper SHALL refuse to start any isolated reviewer, local or external
 
 #### Scenario: External reviewer requested for a bounded round
 - **WHEN** the helper is asked for the external reviewer route with coverage `bounded`
-- **THEN** it refuses with `review-coverage-not-isolated` instead of returning the external fallback
+- **THEN** it refuses with `review-coverage-not-isolated`, returns no reviewer packet and no external-reviewer flag, and does not return the external fallback
 
 ### Requirement: The review helper enforces the review round limit
 The review helper SHALL require a positive round number and refuse a missing or malformed one with `review-round-missing`. It SHALL refuse a round above 3 with `review-round-limit` unless the request names an owner decision. A refusal SHALL start no session.

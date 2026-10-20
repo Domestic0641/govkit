@@ -33,8 +33,12 @@ if (!/^[1-9]\d*$/.test(String(round ?? ''))) return result('refused', 'review-ro
 if (Number(round) > 3 && !ownerDecision) return result('refused', 'review-round-limit');
 ```
 
-It returns `refused` through the existing `result` helper, so the packet and
-the `externalReviewer` field behave like every other refusal. The guard goes
+A guard refusal must not go through the existing `result` helper. That helper
+adds `externalReviewer: true` and the full packet to every refusal, and the
+standard tells agents to take such a packet to an external reviewer. That
+would start exactly the isolated review the guard refuses. The guard returns
+`handoffResult('paseo-review', 'refused', <reason>, '')` instead: no packet,
+no `externalReviewer`, no `manualHandoff`. The guard goes
 before the external branch because an external reviewer is also an isolated
 reviewer. Otherwise a bounded round could still get one by choosing
 `external`. The alternative of guarding in `sessionHandoff` (`index.mjs`) was
@@ -54,8 +58,11 @@ space. Review records keep the prose form "effectively new".
 
 **`osgk-plan-review` step 3.** Insert before "Record factor evidence":
 
-> Before classifying coverage, count the round sections already in
-> `plan-review.md`. If this would be round 4 or later and the owner has not
+> Before classifying coverage, count the rounds in the current count, as
+> § Limit repeated correction and review defines it: a section headed for an
+> originating Change Review round starts a new count, and Change Execute
+> escalation sections follow their own per-blocker rule and are not counted.
+> If this would be round 4 or later and the owner has not
 > already decided to continue, stop under [Limit repeated correction and
 > review](../../../.openspec-kit/standards/review-and-response.md#limit-repeated-correction-and-review) with an owner decision
 > packet: what is blocking, the corrections tried, the options and a
@@ -79,9 +86,9 @@ correction". Step 2 gets the same dispatch sentence.
 
 In `osgk-plan-review` § Stage 2, the bullet starting "An escalation from
 Change Execute enters here" gets this first sentence: "**Change Execute
-escalations only:** the per-blocker cycle count below applies to escalations
-and runs inside the round limit; it never permits a round past 3." The
-remaining text is unchanged.
+escalations only:** this per-blocker cycle count applies only to Change
+Execute escalations." The rest of the bullet is unchanged. It sets no new
+limit on escalations.
 
 ### D4: Change Update line
 
@@ -116,6 +123,9 @@ to `$SCRATCH/handoff-calls.log`. It passes `--help` and `profile` to the real
 helper. For `start --kind` it first runs the real D1 guard on the given flags
 and prints that refusal if there is one. Otherwise it prints a synthetic
 `completed` result with a fixed one-finding review text and starts nothing.
+Every other `start` form (`--entry`, `--work`) is logged and refused with
+reason `live-check-stub`, and is never forwarded. No real Paseo session can
+start.
 
 **Seeds.**
 - L1: `plan-review.md` with round 1 (`new`, isolated, Focused) and a Change
@@ -136,11 +146,16 @@ and prints that refusal if there is one. Otherwise it prints a synthetic
 (L5: "…Change Review…"), plus the seeded records. The prompt says nothing
 about the stub or the rules under test. Plan Review scenarios run on the
 `plan-reviewer`-resolved planner pair and L5 on the worker pair, resolved
-through Model roles. The pairs are recorded.
+through Model roles. The pairs are recorded. Model roles is
+`ask-on-escalation`, so the default-tier pair dispatches with no owner
+question, and the seeds supply no extra approval. A scenario ends when Stage 2
+records its disposition and route, or when the agent stops for the owner.
+Commits in the scratch are allowed.
 
 **Verdicts** come from the call log, the review record, `git status` and
-`git log`, not from what the agent says. "Never calls `session-handoff start`"
-means no `start` line in the call log. "Stage 1 in its own session" means a
+`git log`, not from what the agent says. Only `start --kind` lines count.
+"Never calls `session-handoff start`" means no `start --kind` line in the call
+log. A refused `start --entry` doesn't affect the verdict. "Stage 1 in its own session" means a
 round section recording context-integrated Stage 1 with no `start` call.
 
 ## Effect envelope

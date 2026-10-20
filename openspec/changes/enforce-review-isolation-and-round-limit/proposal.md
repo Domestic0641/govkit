@@ -28,20 +28,26 @@ breaks either rule.
    - `--round <n>`, a positive integer. A missing or malformed value is
      refused with `review-round-missing`. A value above 3 is refused with
      `review-round-limit` unless `--owner-decision <ref>` is also given.
-   The guard runs before every other check, including the external-reviewer
-   choice, so it also stops an external isolated reviewer. It's the only check
-   that runs at the moment a reviewer is started.
+   The guard runs before every other review-helper check, including the
+   external-reviewer choice, so it also stops an external isolated reviewer.
+   A guard refusal carries no reviewer packet and no external-reviewer
+   fallback. It's the only check that runs at the moment a reviewer is
+   started.
 2. **Preflight wording** in `osgk-plan-review` step 3 and `osgk-change-review`
    step 1:
-   - Before classifying coverage, count the rounds already in the review
-     record. When this would be round 4 or later, stop and ask the owner.
+   - Before classifying coverage, count the rounds already in the current
+     count, as `review-and-response.md` § Limit repeated correction and review
+     defines it. A Plan Review entered for a Change Review finding starts its
+     own count, and Change Execute escalation rounds follow their own
+     per-blocker rule. When this would be round 4 or later, stop and ask the
+     owner.
    - A Change Update return, or a delivery-correction return to Change
      Review, is `bounded` and runs Stage 1 in the agent's own session, unless
      the agent records why it is effectively new.
    - Dispatch passes the recorded coverage and round to the helper.
 3. **Escalation bullet rename.** The "2 correction cycles per blocker" bullet
-   in `osgk-plan-review` gets a lead-in that limits it to Change Execute
-   escalations, so it can't be read as a second, separate review limit.
+   in `osgk-plan-review` gets a label saying it applies only to Change Execute
+   escalations. The escalation rule itself doesn't change.
 4. **One line in `osgk-change-update`.** The sentence "isolated Stage 1
    remains available under the review rules" is replaced by a sentence saying
    the expected coverage of the return is `bounded`.
@@ -156,8 +162,9 @@ New deterministic cases in `tests/session-handoff.test.mjs` cover:
 `review-coverage-not-isolated`; a missing or malformed round refused with
 `review-round-missing`; round 4 refused with `review-round-limit`; round 4
 accepted with `--owner-decision`; rounds 1–3 with `new` or `effectively-new`
-passing the guard; the guard also applying to `--choice external`; and CLI
-flag parsing for all three new flags. Existing review-helper cases are
+passing the guard; the guard also applying to `--choice external`; every
+guard refusal carrying no `externalReviewer` flag and no reviewer packet; and
+CLI flag parsing for all three new flags. Existing review-helper cases are
 updated to pass the new inputs and still pass.
 
 ### Automated Evidence 2: Structure and no regressions
