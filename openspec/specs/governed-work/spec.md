@@ -5098,7 +5098,7 @@ repository and refs.
 - **THEN** the workflow performs and verifies only that publication without treating the policy as standing authority for another remote effect
 
 ### Requirement: The integration rule stays scoped to governed change integration
-The workflow SHALL scope the shared direct integration rule to approved capture, roadmap publication, installation and upgrade, while Completion retains its own merge procedure and uses shared cleanup and SHALL NOT
+The workflow SHALL scope the shared direct integration rule to approved capture, roadmap publication, installation, upgrade and Change Complete's publishing route, while Completion's local-only route keeps its own local merge and local-only cleanup, and SHALL NOT
 change repository settings, mandate a pull request, bypass a rule, or impose
 the method on unrelated branches.
 
@@ -6868,15 +6868,19 @@ OSGK SHALL use only direct integration when the bound repository policy is direc
 - **THEN** the speculative checkpoint remains local
 
 ### Requirement: Shared integration and cleanup have one procedural owner
-Operations SHALL own Integrate approved work directly and compose osgk integrate plus branch-cleanup for approved Capture, roadmap publication, installation and upgrade. Completion SHALL retain its own merge procedure and invoke shared cleanup. Consumers SHALL retain their review, acceptance, authority and scope gates rather than duplicate Git procedures.
+Operations SHALL own Integrate approved work directly and compose osgk integrate plus branch-cleanup for approved Capture, roadmap publication, installation, upgrade and Change Complete's publishing route. Completion SHALL keep its own local merge only on its local-only route. Consumers SHALL retain their review, acceptance, authority and scope gates rather than duplicate Git procedures.
 
 #### Scenario: Consumer integrates approved work
 - **WHEN** its exact workflow gates and approval pass
 - **THEN** it invokes the shared route with bound base, tip and approved paths and reports verified integration and cleanup separately
 
 #### Scenario: Completion integrates a change
-- **WHEN** Completion has qualified A, C, T and its own merge procedure
-- **THEN** it preserves that procedure and uses branch-cleanup at its eligible final cleanup boundary, without migrating onto integrate
+- **WHEN** Completion has qualified A, C, T and an authorized publishing route
+- **THEN** it invokes osgk integrate with its planning base, C, T and every path the command checks and records the command's merge, publication and cleanup results
+
+#### Scenario: Completion stays local
+- **WHEN** Completion has qualified A, C, T and only a local-only route
+- **THEN** it creates its own local merge and uses local-only branch-cleanup
 
 ### Requirement: Topic branches preserve checkpoints when taking default updates
 An authorized update of a topic branch from default SHALL merge qualified default history rather than rebase, squash or force-rewrite relied-upon checkpoints. Drift affecting meaning or evidence SHALL return to its owning workflow; conflicts SHALL remain recoverable rather than automatically resolved, except that Change Complete MAY resolve a conflict a script verifies as mechanical under its completion rules.

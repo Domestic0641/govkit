@@ -1691,14 +1691,14 @@ Update/Execute merely to reconcile planning snapshots.
 - **THEN** review requires the exact existing confirmation/correction route before stability
 
 ### Requirement: Plan Review rehearses the archive on every round
-In every Preflight round, Plan Review SHALL rehearse archive against the qualified default ref using Completion's full-tree whitespace policy. Unresolved whitespace, strict-validation, archive-blocked and archive-warning failures SHALL be plan defects. Verified preserved-evidence findings SHALL be recorded as non-blocking, not clean checks or waivers. Merge conflicts SHALL be report-only; setup failure SHALL block stability.
+In every Preflight round, Plan Review SHALL rehearse archive against the qualified default ref using Completion's full-tree whitespace policy. Unresolved whitespace findings without a helper label, and strict-validation, archive-blocked and archive-warning failures, SHALL be plan defects. Verified preserved-evidence findings SHALL be recorded as non-blocking, not clean checks or waivers. Merge conflicts SHALL be report-only; setup failure SHALL block stability.
 
 #### Scenario: Rehearsal passes
 - **WHEN** the rehearsal returns `passed`
 - **THEN** Plan Review records the result and continues
 
 #### Scenario: Projected specs or archive are defective
-- **WHEN** the rehearsal returns `specs-invalid`, `archive-blocked`, `archive-warning` or `whitespace-failed`
+- **WHEN** the rehearsal returns `specs-invalid`, `archive-blocked` or `archive-warning`, or `whitespace-failed` with at least one unlabelled finding
 - **THEN** Plan Review records a plan defect with the returned paths and detail and routes it through the existing correction route
 
 #### Scenario: Projected specs conflict with the default branch
@@ -1716,6 +1716,10 @@ In every Preflight round, Plan Review SHALL rehearse archive against the qualifi
 #### Scenario: Evidence exemption lacks proof
 - **WHEN** a claimed preserved-evidence exception lacks its exact role, source, destination or byte-identity proof
 - **THEN** Plan Review keeps the finding blocking and routes the defect through the existing correction route
+
+#### Scenario: Whitespace findings carry a helper label
+- **WHEN** the rehearsal returns `whitespace-failed` and every blocking finding is labelled `preserved-evidence-candidate` or `completion-correctable`
+- **THEN** Plan Review records the labelled findings and continues without a plan defect, qualifying any captured evidence with `--preserved-evidence` and never trimming it
 
 ### Requirement: Plan Review Stage 2 dispositions possible plan changes from Change Review
 A finding that Change Review passes as a possible plan change SHALL enter Plan Review Stage 2 in a fresh planner session, which SHALL decide whether the plan needs an update and whether it changes protected meaning. A change to protected meaning SHALL be proposed to the owner before Change Update; a correction within it SHALL route to Change Update directly. The route SHALL continue through Plan Review, Change Execute and the originating Change Review.
