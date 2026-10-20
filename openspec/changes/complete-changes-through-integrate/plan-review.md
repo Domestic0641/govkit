@@ -655,3 +655,35 @@ corrected in this change, so a separate change is not recommended again.
 then Change Update and a Plan Review recheck. This round edits no plan,
 helper or standard, and grants no Execute, Human Acceptance 2 or Change
 Complete authority.
+
+### Round 11 owner discussion, decision and correction packet
+
+- **Owner questions:** whether Completion already fixes cosmetic whitespace,
+  whether Change Review could use the same code, and whether whitespace should
+  be a review finding at all. Answer: Completion corrects supported whitespace
+  only in files it writes, and never edits evidence; preserved evidence passes
+  without a question; delivered files are not fixed by Completion and are
+  caught by Execute's `git diff --check`. Reviews only identify; they never
+  edit delivered files.
+- **Owner decision:** "ok approve." This confirms corrections 1–6, with item 3
+  revised as below.
+- **Revised item 3 (replaces the evidence-only hint):** on a whitespace
+  failure, `checkTree` labels each blocking finding with
+  `hint.kind`. A finding under `<archivePath>/evidence/` is labelled
+  `preserved-evidence-candidate`, with its `sourcePath`. A trailing-whitespace
+  or terminal-blank-line finding in a synchronized spec under
+  `openspec/specs/` whose line the existing `eligibleWhitespace` rules would
+  correct is labelled `completion-correctable`. Every other finding has no
+  label. Status, exit code, dispositions and fail-closed behavior are
+  unchanged, and the helper edits nothing.
+- **Added rule:** labelled findings are not review findings. Change Review
+  and Plan Review record them in evidence and continue, with no edit proposal
+  and no owner question. Only unlabelled findings count. In delivered files
+  they return to Execute as an ordinary correction, not a possible plan
+  change. Plan Review step 2 and the accepted `plan-review` rehearsal
+  requirement therefore change too, so all reviews read the labels the same
+  way.
+- **Route:** Change Update in this session, then Plan Review round 12. After a
+  stable round 12, offer a fresh Change Execute session; its delivery returns
+  to Change Review. No Execute, Human Acceptance 2 or Change Complete
+  authority is granted here.

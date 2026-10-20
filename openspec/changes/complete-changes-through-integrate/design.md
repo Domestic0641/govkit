@@ -190,7 +190,55 @@ actual-output-as-approval that the requirement forbids); preseeding the
 throwaway repository; bypassing the check. Each would either weaken the guard
 or fail to test the supported route.
 
+### D6. Whitespace finding labels for every review (Change Review Finding 5)
+
+Change Review ran the archive rehearsal without the whitespace policy and
+treated a captured terminal log as a formatting defect. The fix makes every
+caller read the same policy and gives each whitespace finding a label from
+code, so no reviewer has to judge "is this harmless?" by reading prose.
+
+1. **Labels.** In `checkTree` (`.openspec-kit/bin/openspec-archive-rehearsal.mjs`),
+   each finding whose disposition is `blocking` may get a `hint` object:
+   - `{kind: "preserved-evidence-candidate", sourcePath}` when its path is
+     under `<archivePath>/evidence/`. `sourcePath` is the matching
+     `openspec/changes/<change>/evidence/...` path to pass with
+     `--preserved-evidence`.
+   - `{kind: "completion-correctable"}` when its path is under
+     `openspec/specs/`, its message is `trailing whitespace.` or
+     `new blank line at EOF.`, and the existing `eligibleWhitespace` rules,
+     applied to that file's text in the checked tree, remove that exact
+     problem (the line's trailing spaces or tabs, or the terminal blank lines).
+     Fenced code, indented code and Markdown hard breaks stay unlabelled
+     because `eligibleWhitespace` keeps them.
+   - No `hint` for anything else.
+   Status, exit code, `disposition`, `paths` and fail-closed behavior are
+   unchanged. The helper qualifies and edits nothing. `--help` describes the
+   two labels and says the caller must qualify evidence or let Completion
+   correct its own output.
+2. **Policy owner.** Operations `## Verify delta archive applicability`
+   step 5: a temporary-copy archive is run with the rehearsal helper under
+   `## Apply bounded completion whitespace checks`. Operations whitespace
+   policy step 1: later checks of the same change reuse preserved-evidence
+   source paths recorded by earlier rounds (`plan-review.md`, `findings.md`
+   or `evidence.md`). The helper re-proves bytes every run. Requalify only
+   when an evidence role changes. A new step in that policy states the label
+   rule: labelled findings are recorded and are not review findings;
+   unlabelled findings keep their existing owners.
+3. **Reviews.** The Change Review skill is unchanged; its step 7 already loads
+   the archive-applicability protocol. Plan Review step 2 changes one
+   sentence: `whitespace-failed` is a plan defect only when a finding has no
+   label.
+
+Rejected: Change Review fixing the files (review writes only its records,
+and an edit would change the commit under review); a skill-only reminder
+(round 3 failed by copying a command from an old record, which a skill line
+would not stop); a new helper status (would change every caller's result
+handling).
+
 ## Risks / Trade-offs
+
+- D6 labels are advice from the helper. A label never changes a status, so
+  a caller that ignores labels still fails closed.
 
 - `integrate-paths` derives approved paths from the lineage, so it is not an
   independent scope approval (see D2). Completion's earlier checks carry
@@ -207,6 +255,11 @@ or fail to test the supported route.
 
 Behavior changes, so delta specs are required:
 
+- D6: `change-review` MODIFIED "Stage 1 invokes the archive-applicability
+  protocol before acceptance readiness" (two added scenarios), and
+  `plan-review` MODIFIED "Plan Review rehearses the archive on every round"
+  (labelled findings are not plan defects; one scenario narrowed, one added).
+  Both keep every existing scenario.
 - D5 needs no delta: it brings the installer into line with the existing
   `toolkit-installation` requirement on exact generated outputs.
 

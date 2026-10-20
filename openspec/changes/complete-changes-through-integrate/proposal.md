@@ -37,6 +37,12 @@ from roadmap item 5:
 - A judged stop for a conflict with the default branch always offers the same
   three choices: keep the default branch's version, keep the change's
   version, or route to Change Execute.
+- Every review reads the archive rehearsal's whitespace result the same way
+  (added after Change Review Finding 5; see design D6). The helper labels each
+  blocking whitespace finding as captured evidence to qualify, or as spec
+  formatting Completion corrects itself. Labelled findings are recorded, not
+  raised as review findings or owner questions. Only unlabelled findings
+  count.
 
 ## Capabilities
 
@@ -56,6 +62,10 @@ None.
   the shared integration rule, now cover Change Complete's publishing route.
 - `change-completion` also: publish-then-cleanup order on the publishing
   route; stopped-command worktree handling.
+- `change-review`: a rehearsal run inside archive applicability follows the
+  whitespace policy, and labelled whitespace findings are not review findings
+  (design D6).
+- `plan-review`: labelled whitespace findings are not plan defects (design D6).
 
 ## Impact
 
@@ -74,6 +84,11 @@ None.
   added after Execution Finding O5 by owner direction ("fix it in this
   change"). It conforms to the existing `toolkit-installation` requirement,
   so there is no spec delta.
+- Design D6 (Change Review Finding 5, owner approval "ok approve."):
+  `checkTree` labels in `.openspec-kit/bin/openspec-archive-rehearsal.mjs`
+  and its test; Operations `## Verify delta archive applicability` step 5 and
+  `## Apply bounded completion whitespace checks`; Plan Review skill step 2.
+  The Change Review skill is not edited.
 - No change to what `./osgk integrate` accepts, refuses or does, the
   mechanical classes, the rehearsal's other checks, or roadmap handling.
 
@@ -258,6 +273,34 @@ Plan Review. This check has no remote effect and needs no new approval. The
 real empty-repository install in Live Evidence 1b step 3 remains the
 end-to-end proof.
 
+### Automated Evidence 7: Whitespace finding labels (synthetic)
+
+One new case in `tests/openspec-archive-rehearsal.test.mjs`, reusing its
+repository setup. A change has a CRLF captured file under `evidence/`, a
+synchronized spec with trailing spaces, and a delivered non-spec file with
+trailing spaces. Without `--preserved-evidence`, expected: status
+`whitespace-failed` and exit code unchanged; the evidence finding is labelled
+`preserved-evidence-candidate` with the right `sourcePath`; the spec finding
+is labelled `completion-correctable`; the delivered-file finding has no label.
+With `--preserved-evidence` for the capture, the evidence finding becomes
+`preserved-evidence` as today. Then rerun the whole rehearsal test file and
+the full suite once, because Plan Review and Change Complete share this
+helper. Existing rehearsal tests must pass unmodified.
+
+### Review Evidence 8: Whitespace policy is linked wherever the rehearsal runs (recorded, one time)
+
+Search `.agents/skills/` and `.openspec-kit/standards/` for
+`openspec-archive-rehearsal` and `temporary-copy archive`. Record the exact
+command. Every hit must run the rehearsal under, or link to, `Apply bounded
+completion whitespace checks`, either directly or through the
+archive-applicability protocol. Also record, at the delivery checkpoint, the
+bare command
+`node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change complete-changes-through-integrate --target-ref main --json`
+showing the `preserved-evidence-candidate` label on
+`evidence/d5-local-install/install-tty.log`, and the same command with
+`--preserved-evidence` for that log returning `passed`. Change Review
+repeats the search. This is a recorded check, not a permanent test.
+
 ### Review Evidence 5: Leftover-instruction search (recorded, one time)
 
 Search `.agents/skills/`, `.openspec-kit/` (standards, docs, help text),
@@ -391,8 +434,9 @@ Passed for the first delivery. It does not cover the round 3 corrections.
 ### Human Acceptance 2
 
 You review the corrected Change Complete steps 11–13 (no Git code), the
-`integrate-paths` helper, the Review Evidence 5 search, and the Live
-Evidence 1b agent report, then accept or reject.
+`integrate-paths` helper, the Review Evidence 5 search, the Live
+Evidence 1b agent report, and the D6 whitespace labels with Automated
+Evidence 7 and Review Evidence 8, then accept or reject.
 
 ## Documentation Plan
 
@@ -427,5 +471,13 @@ Evidence 1b agent report, then accept or reject.
 - **Check** `.openspec-kit/docs/` for other text saying Completion does not
   use `./osgk integrate`; correct it or record "no change needed" in
   `evidence.md`.
+- **Revise** (design D6) `.openspec-kit/standards/operations-and-handoffs.md`
+  `## Verify delta archive applicability` step 5 (a temporary-copy archive
+  runs under the whitespace policy) and `## Apply bounded completion
+  whitespace checks` (reuse recorded preserved-evidence paths; labelled
+  findings are recorded, not review findings). **Revise**
+  `.agents/skills/osgk-plan-review/SKILL.md` step 2 (only unlabelled
+  findings are plan defects) and the rehearsal helper's `--help` (the two
+  labels). Reader: an agent running a review or a completion.
 - Durable owners: the accepted specs and the skill. Apply the documentation
   writing rules.

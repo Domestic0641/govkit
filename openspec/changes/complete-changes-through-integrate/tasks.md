@@ -88,3 +88,26 @@ are the source for every reopened task.
 - [x] 4.4 Update the Live Evidence 2 record in `evidence.md` with the corrected
   commands (`./osgk integrate-paths`, then `./osgk integrate`). It stays
   pending until Change Complete.
+
+## 5. Whitespace labels for every review (design D6, Change Review Finding 5)
+
+- [ ] 5.1 Implement design D6 item 1 in `checkTree`
+  (`.openspec-kit/bin/openspec-archive-rehearsal.mjs`): add `hint` to
+  `blocking` findings exactly as D6 states, reusing `eligibleWhitespace`, and
+  update `--help`. Change no status, exit code, disposition or `paths`. Add
+  Automated Evidence 7's case to `tests/openspec-archive-rehearsal.test.mjs`.
+  Verify: the new case fails before the change and passes after; the whole
+  rehearsal test file passes with existing cases unmodified.
+- [ ] 5.2 Revise Operations
+  (`.openspec-kit/standards/operations-and-handoffs.md`) as D6 item 2 states:
+  archive-applicability step 5 links the whitespace policy; whitespace policy
+  step 1 reuses recorded preserved-evidence paths; add the label rule.
+  Revise `.agents/skills/osgk-plan-review/SKILL.md` step 2 as D6 item 3
+  states. Do not edit the Change Review skill. Verify: the text matches D6
+  and the `change-review` and `plan-review` deltas.
+- [ ] 5.3 Rerun the full suite, strict validation, generator `--check` and
+  `git diff --check` once, then run Review Evidence 8 (search plus the bare
+  and qualified rehearsal runs at the delivery checkpoint). Record all results
+  in `evidence.md`. Earlier Automated Evidence 1–4 and 6, Review Evidence 5
+  and Live Evidence 1 and 1b are reused; record that no rerun is needed
+  because none depends on the new field.
