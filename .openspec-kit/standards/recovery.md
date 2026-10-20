@@ -91,11 +91,20 @@ recovery rules still apply.
 
 ## Escalate anything else
 
-Stop before another attempt and ask the owner when a correction would change
+Stop before another attempt and escalate along the receiving workflow's
+route when a correction would change
 anything a correction must preserve, including a fixed subject or condition,
 responds to an unwelcome result rather than a cause, has an unknown cause, or
 needs effects beyond current approval, or when privacy, permission, safety or
 containment fails. Continue other independent authorized work.
+
+The route is the workflow's own. Change Execute escalates to Plan Review
+Stage 2. Plan Review escalates to the owner only when the fix would change
+protected plan meaning, including the effect envelope, or a true blocker
+remains after its correction cycles. Execute stops a privacy, permission,
+safety or containment failure at once and escalates it to Plan Review, which
+decides whether it goes to the owner. A workflow without
+its own route asks the owner.
 
 When escalating, report what failed, each correction tried and its result, the
 best current explanation, the options, and a recommendation.

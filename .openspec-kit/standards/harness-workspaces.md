@@ -307,9 +307,13 @@ Results report selection and attempt records; no persistent registry is used.
 ## Owner-approved session launch
 
 Use `.openspec-kit/bin/session-handoff.mjs` for eligible fresh-session
-change-lifecycle handoffs into the verified workspace. Offer a fresh session
-on entry into Change Initiate, Plan Review from Execute for plan-changing
-feedback, Change Execute, and Change Complete from Change Review. An explicit
+change-lifecycle handoffs into the verified workspace. Apply the configured
+`launch-approval` policy in [Model roles](#model-roles) first. A fresh session
+is used on entry into Change Initiate, Plan Review from Execute for
+plan-changing feedback, Change Execute, and Change Complete from Change Review.
+When the owner has approved the transition into that workflow, a default-tier
+`ask-on-escalation` launch starts without a separate question; otherwise
+offer it. An explicit
 request for a fresh session for the same Plan or Change Review is also covered;
 independent review alone is not a launch request and retains the review's
 fresh-session instruction. Roadmap Develop and Improvement Capture remain manual.
@@ -324,20 +328,26 @@ When Preflight selects isolated Stage 1, that session dispatches it under
 [Freeze a contained packet](review-and-response.md#freeze-a-contained-packet)
 and the findings return there for Stage 2. Corrections within existing protected
 meaning stay there for Change Execute. For a possible plan change, record it in
-`findings.md`, checkpoint the review records and offer a fresh planner session.
+`findings.md`, checkpoint the review records and start a fresh planner session under the plan's confirmed execution authority.
 That session presides over Plan Review Stage 2, runs Change Update and Plan
-Review, then offers a fresh Change Execute session. No fresh session is offered
-for isolation.
+Review, then starts a fresh Change Execute session under the plan's confirmed execution authority. No fresh session is offered
+for isolation. Under `launch-approval: always-ask` each of these starts asks its launch question instead.
 
-For plan-changing feedback during Execute, offer a fresh planner session
-entering Plan Review; it runs Update and follow-up Plan Review there, then a
+For plan-changing feedback or an escalation during Execute, start a fresh planner session
+entering Plan Review under the plan's confirmed execution authority; it runs Update and follow-up Plan Review there, then a
 fresh Execute session resumes delivery.
 
 1. Identify approval: an explicit lifecycle-session request; Initiate's
    confirmed planning meaning (including provisioning and continuation); the
-   review's local/external choice or configured review role; or yes to a
+   plan's confirmed execution authority, which covers Execute's escalation to
+   Plan Review and Plan Review's start of Execute for that plan (record
+   `--approval-source plan-confirmation` and the owner's confirmation words); the
+   review's local/external choice or configured review role; the owner's
+   approval of the transition into the destination lifecycle workflow (for
+   example, a direction to complete accepted work; record `--approval-source`
+   with that approval and its words); or yes to a
    handoff offer. Apply [Model roles](#model-roles), including `always-ask`.
-   No or silence means manual handoff, no launch.
+   When no source applies, no or silence means manual handoff, no launch.
 2. Resolve the one project and change workspace above. The Paseo implementation
    is Linux/local-host only. On Windows, a remote configured host, missing or
    incompatible CLI, or an unresolved workspace, return the same complete manual

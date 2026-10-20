@@ -179,6 +179,9 @@ the same explanation with:
 - the affected artifacts and direct roadmap, dependency, risk, evidence, and
   acceptance consequences; and
 - the exact planning effects and proposed lifecycle sequence.
+- for Change Initiate and Change Update, the effect envelope or its change,
+  and whether Change Execute will start automatically after stable Plan
+  Review.
 
 While developing the recommendation, apply Change Boundaries' rule for the
 [simplest complete result](change-boundaries.md#choose-the-minimum-sufficient-result).
@@ -229,9 +232,13 @@ run the required mutation admission immediately before the admitted write.
 Preserve the exact explanation, its confirmation source, and the authorized
 sequence in the workflow's existing roadmap review, proposal, or plan-review
 record and frozen scope packet. Protected-planning confirmation authorizes
-only the stated planning writes. It grants no
-implementation, external-effect, acceptance, completion, or later unnamed
-phase authority.
+the stated planning writes. For Change Initiate, and for a Change Update the
+owner confirms, it also authorizes Change Execute of the resulting plan
+once Plan Review returns it stable, together with the plan's effect
+envelope, unless the owner withholds execution at confirmation (plan-only).
+Record which applies in the proposal or plan-review record. It grants no
+acceptance, completion, archive or later unnamed phase authority, and no
+effect outside the envelope.
 
 ### Make planning artifacts understandable to their owner
 
@@ -345,15 +352,48 @@ test, fixture and debugging choices to the executor unless correctness
 requires a particular method. This guidance changes no execution permission
 or stop.
 
-List foreseeable external effects and steps requiring another host or
-environment, with their purpose, targets, limits, safeguards and stop
-conditions. For runs that touch real systems, cost money or take a long time,
-add recovery terms under the [recovery
-standard](recovery.md#plan-recovery-permissively): what each run holds fixed,
-its retry allowance and its time limit. Propose bounded approval at Execute
-entry where appropriate;
-identify decisions that must wait. During execution, ask the owner before
-using available remote access. Planning grants no permission.
+Record an **effect envelope** in the design (`## Effect envelope`). It lists
+every effect delivery may need beyond editing, building, testing and
+recording inside the approved paths. For each entry give:
+
+- the host or environment, such as the VPS, an RDP host or a work laptop;
+- the kind of effect, such as local or remote tests, commands on a remote
+  host, environment setup (installing dependencies into the project's
+  environment, copying release files, creating staging folders), throwaway
+  test repositories or sessions, paid model calls, publication, or a named
+  production effect;
+- its targets and purpose;
+- its limits: run, spend and wall-clock budgets, and anything it must not
+  touch;
+- its recovery terms under the [recovery
+  standard](recovery.md#plan-recovery-permissively): what each run holds
+  fixed, its retry allowance and its time limit; and
+- its stop conditions.
+
+Describe entries by kind and bounds, not by single command, so that a
+reasonable correction or rerun stays inside them. Name production,
+destructive, private-data and permission-changing effects individually; a
+kind never covers them. When nothing beyond local delivery is needed, write
+"Local delivery only."
+
+The envelope covers model calls that delivery itself makes, such as
+experiments or throwaway test sessions. Lifecycle launches and reviews that
+the kit routes between workflows (session handoffs and isolated Stage 1
+reviews) are not envelope effects. The plan's confirmed launch authority and
+each review workflow's own reviewer selection govern them, and an envelope
+that excludes paid model calls does not stop them.
+
+For each task that runs on another host or environment, plan its
+**environment readiness**: what the host needs before the task can run
+(interpreter, dependencies, release files, staging folders, credentials or
+login) and a task that checks or prepares it inside the envelope. Put the
+check before the first task that depends on it, using the fastest faithful
+check.
+
+The owner approves the envelope when confirming the protected planning
+meaning. It is then Change Execute's grant (see [Protected-planning
+confirmation grants](#add-requirements-for-protected-planning-meaning)).
+Planning itself performs none of these effects.
 
 Groups are not gates. Keep independent review, finding decisions, Human
 Acceptance, completion, archive and roadmap transitions outside the ledger.
