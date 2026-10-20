@@ -687,3 +687,54 @@ Complete authority.
   stable round 12, offer a fresh Change Execute session; its delivery returns
   to Change Review. No Execute, Human Acceptance 2 or Change Complete
   authority is granted here.
+
+## Round 12: recheck after the round 11 Change Update
+
+- **Entry:** automatic return from Change Update in this session. Run base
+  `98a50201`; Update checkpoint `3468969b`, clean. Default `main` is still
+  `1f19e891`.
+- **Readiness:** planning complete; strict validation passes; `git diff
+  --check` clean.
+- **Archive rehearsal** at `3468969b` against `main`, with
+  `--preserved-evidence` for `evidence/d5-local-install/install-tty.log`
+  (qualified in round 9): `passed`. One byte-identity proof, no other
+  findings. specCombination `passed` for all five touched specs, including the
+  new `change-review` and `plan-review`. Before the checkpoint, a working-tree
+  run returned `specs-invalid` because the synced `plan-review` requirement
+  was over 500 characters. Update removed one sentence that duplicated the new
+  scenario, without changing meaning.
+- **Coverage / rigor:** `bounded` (D6, two new deltas, Automated Evidence 7,
+  Review Evidence 8, tasks 5.1–5.3, Documentation Plan entry). Verification,
+  context-integrated.
+
+### Stage 1
+
+- D6 matches the owner-approved revised item 3 and the added rule. The
+  `completion-correctable` label covers only synced specs and only the cases
+  `eligibleWhitespace` already removes, which are the cases Operations lets
+  Completion correct in its own output. Code, hard breaks, indentation and
+  delivered files stay unlabelled. No status or exit code changes, so a caller
+  that ignores labels still fails closed.
+- Archive applicability (OpenSpec 1.14.1 Show): both MODIFIED requirements
+  keep every accepted scenario. `change-review` adds two scenarios.
+  `plan-review` narrows "Projected specs or archive are defective" to
+  unlabelled whitespace findings and adds one scenario; the narrowing is the
+  approved rule, not an omission. `skip_specs` is absent and the deltas are
+  coherent.
+- The Plan Review skill step 2 edit is a direct consequence of the approved
+  rule. The Change Review skill is not edited, as approved.
+- Tasks 5.1–5.3 name the exact functions, files, cases and evidence. A fresh
+  executor needs no chat context. Proof is one test case, one full-suite run
+  and one recorded search. Earlier evidence is reused with a stated reason.
+  No new apparatus.
+
+### Stage 2
+
+No new defect. Previewed labels: Automated Evidence 1, 2, 2a, 3, 4, 6 and 7;
+Review Evidence 5 and 8; Live Evidence 1 (script), 1b (agent) and 2 (pending
+until completion); Human Acceptance 1 (historical) and 2 (pending, now
+including D6).
+
+**Status:** stable at `3468969b`. Next is a fresh Change Execute session for
+tasks 5.1–5.3. Its delivery returns to Change Review for a new round. This
+grants no Human Acceptance 2 or Change Complete authority.
