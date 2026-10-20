@@ -206,3 +206,15 @@ No new defect.
 - **Result:** the plan is stable.
 - **Acceptance preview:** Automated Evidence 1–2 are preserved. Manual Check 1 L5 is pending tasks 5.1–5.2. Human Acceptance 1 opens after Change Review.
 - **Execution permission:** Change Execute resumes at task 5.1 under the owner's option A approval.
+
+### Owner direction after round 2: live-session model
+
+- **Owner direction:** "all live sessions should use deepseek 4.1 flash". When asked to confirm, the owner answered "openrouter deepseek v4.1 flash". OpenRouter lists `deepseek/deepseek-v4.1-flash`; Pi's local model list does not show it yet.
+- **Disposition:** accepted. The model choice is owner-directed. It affects only the remaining L5 recovery sessions, because no other live runs remain. The reasoning level is Pi's default, because none was specified.
+- **Change Update (this session):** `design.md` § Effect envelope (L5 recovery): model, the setup-check gate and the limitation. `tasks.md` 5.1 check.
+
+## Round 3 (from Change Review round 1, Finding 1)
+
+- **Coverage / rigor:** bounded / Focused, round 3 of 3. Stage 1 ran in this session.
+- **Stage 1:** the model change adds no new effect; the provider is a paid model call already in the envelope. An unrunnable model stops at the setup check rather than being swapped silently. The limitation is stated. No new defect.
+- **Stage 2:** the plan is stable. Change Execute resumes at task 5.1 under the owner's option A approval and model direction.

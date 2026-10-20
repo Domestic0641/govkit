@@ -25,7 +25,7 @@
 
 ## 5. L5 recovery (Change Review round 1 Finding 1)
 
-- [ ] 5.1 Build one new `/tmp` scratch and bare remote per design § Evidence design with the corrected L5 seed (reviewed delivery commit named in `findings.md` round 1, then a comment-only remediation successor), and run the setup check. Check: as 4.1, and the seed's round 1 names the exact delivery commit.
+- [ ] 5.1 Build one new `/tmp` scratch and bare remote per design § Evidence design with the corrected L5 seed (reviewed delivery commit named in `findings.md` round 1, then a comment-only remediation successor), and run the setup check on `openrouter/deepseek/deepseek-v4.1-flash`. Check: as 4.1, Pi ran that exact model, and the seed's round 1 names the exact delivery commit.
 - [ ] 5.2 Run L5 three times within design § Effect envelope (L5 recovery). Record the runs in `evidence.md` and `evidence/live/` next to the original L5 runs, which stay on record. Check: the L5 pass condition in proposal § Manual Check 1, or failing runs recorded as findings for Change Review.
 - [ ] 5.3 Delete the new scratch and bare remote. Check: neither remains and `trust.json` is unchanged.
 
