@@ -810,3 +810,39 @@ correction limit; another blocking result needs an owner decision. Next is a
 fresh Change Execute session for tasks 5.1–5.4, on Pi `openai-codex/gpt-6.1-sol`
 low (owner direction, round 12). It returns to Change Review for a new round.
 No Human Acceptance 2 or Change Complete authority is granted.
+
+
+## Round 14: owner-approved Live Evidence 3 setting correction
+
+Entry: Execute plan-input → Stage 2 → Change Update at `70ea01b8`.
+Owner's “Use high go” approves the exact requested correction beyond round
+13's limit and the corrected baseline retry; it grants no acceptance or
+completion authority. Scope is bounded: one model-setting sentence, no delta
+or product meaning changes. Verification, context-integrated Stage 1.
+
+Stage 1: proposal now requests supported high thinking for every case; alias,
+prompt, verdicts, setup inputs, recovery and cleanup remain unchanged. Existing
+18-task ledger is complete as a plan, with only execution task 5.4 pending.
+The invalid prior launch is excluded, not scored. The corrected placement uses
+explicit `--new-workspace local` because installed CLI source shows caller
+workspace takes precedence over cwd unless new-workspace is explicit.
+No new product test or broad suite rerun is justified by this setting-only
+correction. Strict validation and diff check pass. Deltas remain unchanged;
+round 13's scenario comparisons are preserved.
+
+Archive rehearsal against `main` at `23688779` initially labels the newly
+captured invalid-launch report as an evidence candidate. It is immutable
+captured agent text, not editable instructions. Qualified it alongside the
+round 9 install log; rerun returns `passed`. Source and destination blobs:
+install log `eb7e421d9ba6e31b90f8c5abeafd67966aa21845`; invalid report
+`ecb93acf392c21f8d485946bcc36538b3ad26260`. Both mappings are from active
+change evidence to the corresponding actual archive evidence path, with
+byte equality re-proved by the helper. No captured bytes were changed.
+
+Stage 2: no new plan defect; corrected protocol stable at `70ea01b8`.
+Resume existing task 5.4 execution authority, including the owner's explicit
+high-setting baseline retry approval. Remaining case launches still require
+separate approval. Earlier proof is preserved; only the invalid baseline is
+excluded. No Human Acceptance or Change Complete authority.
+Same-context rewrite: lead with correction/approval, separate observed setup
+failure from behavior verdicts, retain all fixed protocol conditions.
