@@ -236,8 +236,8 @@ with these exact values:
    defect, conflict-report-only and setup-failure routes below.
    Record its status, paths and detail in `plan-review.md`. On `passed`,
    continue. Treat `specs-invalid`, `archive-blocked`, `archive-warning` and
-   `whitespace-failed` as Stage 2 plan defects carrying the returned paths and
-   detail; route them through the existing correction route, and the plan
+   `whitespace-failed` with at least one unlabelled finding as Stage 2 plan
+   defects carrying the returned paths and detail; route them through the existing correction route, and the plan
    cannot be stable while one remains. Report `merge-conflict` paths only; it
    depends on when other work lands, and Change Complete still stops on it.
    On `setup-failed`, stop before stability, report the prerequisite and

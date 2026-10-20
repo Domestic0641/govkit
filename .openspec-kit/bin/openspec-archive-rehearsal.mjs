@@ -125,7 +125,24 @@ export function checkTree(repo, commit, targetRef, env = process.env, options = 
         parsed++;
         // Quoted Git paths are conservatively blocking, not decoded by guesswork.
         const proof = proofs.find(item => item.destination === match[1]);
-        findings.push({ check: name, path: match[1], line: Number(match[2]), message: match[3], disposition: proof ? 'preserved-evidence' : 'blocking', ...(proof ? { proof } : {}) });
+        let hint;
+        const path = match[1], lineNumber = Number(match[2]), message = match[3];
+        if (!proof && options.archivePath && options.change && path.startsWith(`${options.archivePath}/evidence/`)) {
+          hint = { kind: 'preserved-evidence-candidate', sourcePath: `openspec/changes/${options.change}/${path.slice(options.archivePath.length + 1)}` };
+        } else if (!proof && path.startsWith('openspec/specs/') && ['trailing whitespace.', 'new blank line at EOF.'].includes(message)) {
+          const blob = git(repo, ['show', `${name === 'synchronized-specs' ? commit : tree}:${path}`], env);
+          if (!blob.error && blob.status === 0 && !blob.stdout.includes('\ufffd')) {
+            const text = blob.stdout;
+            const normalized = eligibleWhitespace(text, path);
+            const lines = text.split('\n'), cleanLines = normalized.split('\n');
+            const corrected = message === 'trailing whitespace.'
+              ? /[ \t]+$/.test((lines[lineNumber - 1] || '').replace(/\r$/, '')) &&
+                (cleanLines[lineNumber - 1] || '').replace(/\r$/, '') === (lines[lineNumber - 1] || '').replace(/\r$/, '').replace(/[ \t]+$/, '')
+              : lineNumber > cleanLines.length && lines.slice(lineNumber - 1).every(line => /^\r?$/.test(line));
+            if (corrected) hint = { kind: 'completion-correctable' };
+          }
+        }
+        findings.push({ check: name, path, line: lineNumber, message, disposition: proof ? 'preserved-evidence' : 'blocking', ...(proof ? { proof } : {}), ...(hint ? { hint } : {}) });
       }
       if (raw.status !== 0 && !parsed) findings.push({ check: name, path: null, message: raw.stdout, disposition: 'blocking' });
     }
@@ -425,6 +442,12 @@ It must be regular and tracked at HEAD, or at T if absent at HEAD, without
 symlink file or parents. A nonregular HEAD entry is rejected. The option
 neither authorizes its edit nor includes other dirty files. Without it, only the
 complete HEAD/spec/archive tree is rehearsed.
+Blocking findings may carry advisory hints: preserved-evidence-candidate includes
+sourcePath for the caller to qualify with --preserved-evidence;
+completion-correctable identifies supported spec formatting for Completion to
+correct in its own output. Hints change no status or disposition and qualify
+or edit nothing.
+
 --normalize-spec-eof optionally removes only unambiguous surplus terminal blank
 lines from disposable synchronized Markdown specs; real files remain unchanged.
 The real repository is unchanged; temporary files are removed. No result JSON file is written.

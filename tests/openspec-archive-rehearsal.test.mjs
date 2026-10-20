@@ -719,3 +719,31 @@ test('spec combination: comparison archive failure identifies its phase', async 
   assert.equal(output.status, 'archive-blocked', JSON.stringify(output));
   assert.deepEqual(output.specCombination, { status: 'archive-blocked', phase: 'comparison-archive' });
 });
+
+
+test('blocking whitespace hints distinguish captured evidence, correctable specs and delivery defects', async t => {
+  const root = await fixture(t, modified.replace('The system SHALL preserve behavior.', 'The system SHALL preserve behavior.\t'));
+  git(root, ['branch', 'target']);
+  const capture = 'openspec/changes/canary-change/evidence/install-tty.log';
+  await mkdir(join(root, 'openspec/changes/canary-change/evidence'), { recursive: true });
+  await writeFile(join(root, capture), 'captured\r\n');
+  await writeFile(join(root, 'source.txt'), 'delivery  \n');
+  git(root, ['add', '.']);
+  git(root, ['commit', '-qm', 'Whitespace label inputs']);
+  const before = await snapshot(root);
+  const bare = cli(root);
+  assert.equal(bare.code, 1);
+  assert.equal(bare.output.status, 'whitespace-failed');
+  const findings = bare.output.whitespace.findings;
+  assert.deepEqual(findings.find(item => item.path.endsWith('/evidence/install-tty.log')).hint,
+    { kind: 'preserved-evidence-candidate', sourcePath: capture });
+  assert.deepEqual(findings.find(item => item.path === specPath).hint, { kind: 'completion-correctable' });
+  assert.equal(findings.find(item => item.path === 'source.txt').hint, undefined);
+  assert.ok(findings.every(item => item.disposition === 'blocking'));
+  const qualified = cli(root, ['--preserved-evidence', capture]);
+  assert.equal(qualified.code, 1);
+  assert.equal(qualified.output.status, 'whitespace-failed');
+  assert.ok(qualified.output.whitespace.findings.filter(item => item.path.endsWith('/evidence/install-tty.log'))
+    .every(item => item.disposition === 'preserved-evidence' && item.hint === undefined));
+  assert.deepEqual(await snapshot(root), before);
+});

@@ -815,3 +815,92 @@ from passing preserved-evidence policy. Retained commands, immutable
 checkpoints, diagnostics, limitations and authority boundaries. Findings,
 evidence and owner explanation reconciled; saved helper JSON is verbatim
 output, not rewritten guidance. No unresolved writing target.
+
+
+## D6 execution: Automated Evidence 7 (task 5.1)
+
+Resumed at reviewed checkpoint `509fbb7e`; exact workspace
+`wks_5c95a73c5217faac`, startup cwd and `PASEO_AGENT_CWD` match the
+registered canonical worktree. OpenSpec preflight: 1.14.1, healthy, ready.
+Round 13's overlap assessment remains applicable: default changes do not
+alter D6's helper, test or Operations sections; no other worktree dirt is
+included in this delivery.
+
+Added one incident-shaped fixture using the existing repository setup:
+CRLF capture, synchronized-spec trailing tab and ordinary delivery whitespace.
+`node --test --test-name-pattern='blocking whitespace hints'
+tests/openspec-archive-rehearsal.test.mjs` failed before implementation on
+the missing evidence hint, as expected. After implementation,
+`node --test tests/openspec-archive-rehearsal.test.mjs` passed 39/39
+(64.6 seconds), with existing cases unmodified. The fixture checks bare and
+qualified results, unchanged blocking status and unchanged real repository.
+
+Plan-relative baseline/challenge/reconcile: keep classification local to
+`checkTree`, reuse `eligibleWhitespace`, and add only optional hints. No new
+status, mutation, normalization or exception mechanism is needed. The checked
+blob is the synchronized commit for the spec check and the merged tree for
+the integration check; only removal of the exact reported problem earns the
+spec label. Existing code/hard-break exclusions remain in the shared rule.
+
+Same-context rewrite of helper help: replaced an abstract label explanation
+with direct caller actions (qualify the evidence source; let Completion
+correct its own spec output). Required labels and no-effect boundary retained.
+
+
+## D6 documentation (task 5.2)
+
+Operations archive-applicability step 5 now links the canonical whitespace
+policy. That policy reuses earlier same-change preserved-evidence source
+paths, re-proves their bytes on every run and requalifies only a changed role.
+Its new label rule records labelled diagnostics without review findings,
+proposed edits or owner questions, while preserving unlabelled owners and
+Completion's exclusive correction responsibility. Plan Review step 2 narrows
+only the whitespace defect condition. Change Review is unmodified.
+
+Compared these passages directly with D6 and the `change-review` and
+`plan-review` deltas: the two labels are advisory; evidence qualification and
+all existing failure/authority rules remain. Documentation reader: an agent
+running review or completion; Operations remains the single policy owner.
+Same-context rewrite: simplified the policy additions into action-first steps
+(reuse, requalify, record, qualify), placed the label rule before correction,
+and replaced the archive paragraph's optional-sounding wording with the
+required helper/policy link. Retained the exact labels, paths and narrowed
+Plan Review condition for precision. Helper help from 5.1 was reconciled with
+this policy. No new documentation owner or generated output is needed.
+`git diff --check` passes.
+
+
+## D6 verification and delivery checkpoint (task 5.3)
+
+`node --test tests/*.test.mjs`: 418 passed, 2 skipped, 0 failed
+(420 tests; 152.5 seconds). Strict validation
+`openspec validate complete-changes-through-integrate --strict`,
+`node .openspec-kit/bin/generate-agent-action-catalog.mjs --check` and
+`git diff --check` pass. The shared rehearsal risk justifies this one broad
+rerun; existing rehearsal cases were not edited.
+
+Review Evidence 8 search:
+`rg -n 'openspec-archive-rehearsal|temporary-copy archive' .agents/skills/ .openspec-kit/standards/`.
+Seven hits: Change Complete lines 221, 310, 557 and 565; Operations lines
+778 and 854; Plan Review line 229. The first Completion hit invokes the
+whitespace policy directly; its compare-synced and source-export hits are
+byte proof/recovery operations within that same completion procedure, not
+independent whitespace checks. Operations' exported checker is inside the
+policy itself; the temporary-copy archive now links that policy. Plan Review
+links it immediately after the command. No uncovered rehearsal caller found.
+
+Reuse Automated Evidence 1–4 and 6, Review Evidence 5, and Live Evidence 1
+and 1b: their result, integration, installer and completion claims do not
+depend on the optional hint field. The full-suite rerun above covers the
+shared helper's regression risk; no repeated loops or live completion needed.
+Live Evidence 2 remains pending for Change Complete, outside this authority.
+
+Checkpoint decision: owner-approved Execute resumption from reviewed
+`509fbb7e`; source owner Execute; no working commit yet for this run.
+Preserve the reviewed predecessor and create one provisional `execute:`
+successor for D6 delivery. Live Evidence 3 needs this exact committed source;
+therefore it becomes relied upon and subsequent evidence will use a linked
+successor, not amend the tested identity. Only the six named delivery paths
+are staged; no publication is needed for these local observations.
+Same-context rewrite of this evidence: put results before reuse rationale and
+checkpoint mechanics; retained exact commands, totals and limitations.

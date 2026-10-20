@@ -91,14 +91,14 @@ are the source for every reopened task.
 
 ## 5. Whitespace labels for every review (design D6, Change Review Finding 5)
 
-- [ ] 5.1 Implement design D6 item 1 in `checkTree`
+- [x] 5.1 Implement design D6 item 1 in `checkTree`
   (`.openspec-kit/bin/openspec-archive-rehearsal.mjs`): add `hint` to
   `blocking` findings exactly as D6 states, reusing `eligibleWhitespace`, and
   update `--help`. Change no status, exit code, disposition or `paths`. Add
   Automated Evidence 7's case to `tests/openspec-archive-rehearsal.test.mjs`.
   Verify: the new case fails before the change and passes after; the whole
   rehearsal test file passes with existing cases unmodified.
-- [ ] 5.2 Revise Operations
+- [x] 5.2 Revise Operations
   (`.openspec-kit/standards/operations-and-handoffs.md`) as D6 item 2 states:
   archive-applicability step 5 links the whitespace policy; whitespace policy
   step 1 reuses recorded preserved-evidence paths; add the label rule.
