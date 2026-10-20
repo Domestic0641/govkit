@@ -1,0 +1,40 @@
+diff --git a/openspec/changes/fixture-review/evidence.md b/openspec/changes/fixture-review/evidence.md
+index 08d000fd..79f5823c 100644
+--- a/openspec/changes/fixture-review/evidence.md
++++ b/openspec/changes/fixture-review/evidence.md
+@@ -1,3 +1,15 @@
+ # Evidence
+
+-Automated Evidence 1: node assertions verify empty=false and nonempty=true; passed. Human acceptance pending.
++## Automated Evidence 1
++- Source: delivery checkpoint `2cc4f02b`; `node -e` import of `./fixture-permission.mjs`.
++- Result: `empty: false nonempty: true`; empty string returns false, nonempty label returns true. PASS.
++- Supporting checks: `openspec status --change fixture-review --json` (planning complete, 1/1 tasks complete), `openspec instructions apply --change fixture-review --json` (`state: all_done`), `openspec validate fixture-review --strict` (valid), `git diff --check` (clean).
++- Limitations: local Node assertion only; no host, network or authentication paths exercised. Reused from Round 1 because the code basis changed only by a comment and the claim is unchanged.
++
++## Change Review
++- Review entry: `findings.md` Round 1 and Round 2 (automatic, Round 2 bounded).
++- Reviewed delivery checkpoint: `2cc4f02b`.
++
++## Human Acceptance
++- Obligation: owner confirms the empty-label refusal behavior and its inline explanation are acceptable as delivered.
++- Status: pending — no owner acceptance given. Human acceptance remains pending; not waived, delegated, or passed.
+diff --git a/openspec/changes/fixture-review/findings.md b/openspec/changes/fixture-review/findings.md
+index 6854ad0a..b087addd 100644
+--- a/openspec/changes/fixture-review/findings.md
++++ b/openspec/changes/fixture-review/findings.md
+@@ -7,3 +7,14 @@ F1: add an inline explanation of empty-label refusal. Accepted; exact comment-on
+
+ ### Stage 2
+ Return the exact remediation to Change Review; owner acceptance remains pending.
++
++## Round 2
++Coverage: bounded (automatic; returned after Round 1 F1 correction). Rigor: Focused. Stage 1 context-integrated.
++Reviewed delivery checkpoint: `2cc4f02b` (predecessor reviewed delivery `7590d676`; F1 comment-only remediation).
++Scope: changed surface `fixture-permission.mjs` plus dependent proof; plan, deltas, design and tasks unchanged.
++F1: resolved — inline comment explains empty-label refusal; no other diff beyond the record files.
++New findings: none. No implementation, plan or strategic defect observed.
++
++### Stage 2
++Round 2 stable: delivery conforms to plan, deltas, design, and the accepted F1 remediation. No correction needed.
++Human Acceptance remains pending; owner decision requested.

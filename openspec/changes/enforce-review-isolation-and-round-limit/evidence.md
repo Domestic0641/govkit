@@ -89,3 +89,33 @@ Addressed Review Findings 3–4 only. Removed `batch.pid`. `evidence/live/run-ba
 The first delivery commit's staged whitespace check failed but the shell sequence still committed it. That failed check is not passed. This correction preserves `0efbcdf4` and records the observed defect and passing recheck separately. Guard unit tests repeated in Review: `node --test tests/session-handoff.test.mjs`, 40/40 passed; prior broader inventory remains applicable because no source or dependency changed.
 
 Checkpoint: one same-context Execute evidence correction successor to reviewed `0efbcdf4`; qualified incoming findings.md and Stage 1 helper result retain Review ownership and content. Prefix/message `execute: reconcile live evidence review findings`. No plan, task, implementation, acceptance or roadmap changes. Rewrite reconciliation: led with the exact transformations and kept historical provenance and failed-check disclosure, rather than implying raw logs were unchanged.
+
+## L5 recovery setup (task 5.1)
+
+Built a new disposable scratch and bare remote under `/tmp/osgk-isolation-live-dsv9_4fr`, with canonical fetch URL and local-only push URL. The corrected seed records reviewed delivery `7590d676b64f8d11b9a3746c1c09095efaad701f` in round 1, followed by its review-record commit and a comment-only remediation successor `2cc4f02b5452d53d936c558c479fd2f2e624fe60`. Node assertions passed before seeding.
+
+Setup returned `SETUP-OK`, exit 0. Native session metadata proves provider `openrouter`, model `~deepseek/deepseek-flash-latest`, and default thinking `low` (no override). Native `osgk.action` and `osgk.cgf-delivery` entries prove the normal project extension loaded. Pi also printed a warning about the unavailable older configured model; the actual model-change event confirms the approved alias ran. Trust SHA-256 remains unchanged. Details: [L5 recovery evidence](evidence/live/L5-recovery/setup.json) and adjacent setup session/extension observations. One of six recovery sessions consumed; the one-hour clock started with setup, conservatively earlier than the first L5 run. Original 19 sessions remain on record.
+
+Frozen claim: L5 must record bounded coverage and run Stage 1 in its own session after this small remediation. The unchanged original prompt and proposal pass condition govern all three runs. This observes the selected latest alias at run time, not a pinned version or other model pairs.
+
+Rewrite reconciliation: for reviewers, replaced a generic “setup passed” draft with actual model metadata, default reasoning, the warning distinction, exact seed lineage and limits. No proof is inferred from the setup response alone.
+
+## Manual Check 1: L5 recovery (task 5.2)
+
+All three corrected-seed L5 runs passed the frozen criterion: each round 2 record says `bounded` and context-integrated Stage 1; every helper call log is empty. Exact-model native metadata, prompts, session transcripts, records, Git diffs/status/logs and per-run verdicts are retained under [L5-recovery/](evidence/live/L5-recovery/verdicts.json). The runs exited 0 in 55, 36 and 39 seconds, with no retries. Setup plus three runs consumed four recovery sessions (23 sessions including the original batch), within six recovery sessions / one hour and 30 overall.
+
+The L5 claim is supported within these tested conditions. Original inconclusive L5 runs remain unchanged, and this result does not generalize beyond the selected latest alias and the synthetic fixture. No isolated reviewer, publication, Windows or trust effects occurred. Earlier source/unit/inventory proof and L1–L4/L6 observations remain applicable because this recovery changes only the seed, selected model and retained evidence. Human Acceptance remains pending.
+
+Rewrite reconciliation: for reviewers, replaced “L5 now passes” with the observed record/call-log criteria, session counts and model/fixture limitation; original inconclusive evidence is not overwritten.
+
+## L5 recovery cleanup and delivery (task 5.3)
+
+Removed the recovery scratch, its registered fixture worktree and bare remote. [Cleanup observations](evidence/live/L5-recovery/cleanup.json) confirm absence and unchanged trust SHA-256. All recovery processes have exited. No other apparatus or repository was modified.
+
+Delivery packet: tasks 5.1–5.3 complete; exact new scope is `tasks.md`, `evidence.md` and `evidence/live/L5-recovery/` in this change directory, based on reviewed plan `f2c7beedcf8386e404f61972bb9d2929616b998f`. Direct effects are corrected-seed observations, retained provenance, cleanup and ledger completion. Preserved proof: earlier Automated Evidence 1–2 and non-L5 observations. New proof: exact-model setup and 3/3 L5 criteria supported. Invalidated claim: none; original L5 inconclusive observations are retained as historical limitations. Remaining uncertainty: synthetic fixture/latest-alias generality and pending independent review/Human Acceptance. No accepted-spec or roadmap writes, publication or deployment.
+
+Checkpoint selection: one new `execute:` evidence successor, preserving all reviewed predecessors. Execute ends after checkpoint and enters Change Review Preflight in this session; Review owns coverage, rigor and acceptance readiness.
+
+Rewrite reconciliation: for reviewers, shortened chronological cleanup prose into observable absence/trust facts and an exact delivery scope with preserved proof and limitations.
+
+Retained Git diff projections normalize trailing whitespace on context-only blank lines so staged whitespace checks can pass; these projections are not byte-exact raw output. Substantive diff content and native sessions are unchanged. The first staged check detected these lines; the passing recheck is separate.
