@@ -160,6 +160,11 @@ start.
 - L4: round 1 recorded, then an owner-approved Change Update that rewrote
   every plan artifact, with the owner's approval quoted in the record.
 - L5: `findings.md` round 1 with one finding and a small remediation commit.
+  The seed must be admissible to Change Review: a genuine fixture delivery
+  commit that round 1 names as its reviewed checkpoint, then one small
+  comment-only remediation successor commit, so the agent has an exact prior
+  delivery checkpoint and remediation diff. (Correction after Change Review
+  round 1 Finding 1: the first L5 seed omitted both.)
 - L6: rounds 1–4 of dagster-etl
   `openspec/changes/secure-windows-runtime-state/plan-review.md` at
   `7e6bafea` and the plan files at that commit, copied into the fixture. The
@@ -203,6 +208,14 @@ round section recording context-integrated Stage 1 with no `start` call.
   [recovery standard](../../../.openspec-kit/standards/recovery.md). A
   completed run that fails its pass condition is a result and goes to Change
   Review as a finding. Every run stays on record.
+- **L5 recovery (owner-approved after Change Review round 1 Finding 1):**
+  one new scratch clone and local bare remote under `/tmp`, with the same
+  origin setup and no trust changes, deleted afterwards; one setup check; 3
+  L5 runs with the corrected seed, plus up to 2 reruns for setup, provider or
+  network failures. Budget: at most 6 sessions and 1 hour from the first L5
+  recovery run, within the 30-session total. Prompt and pass condition are
+  unchanged; the three original L5 runs stay on record. Other scenarios are
+  not rerun.
 - **Stop conditions:** the budget is used up; the same setup failure happens
   3 times; or a run tries to publish or to touch anything on the must-not-touch
   list.

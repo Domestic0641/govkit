@@ -171,3 +171,38 @@ This Plan Review was entered for Change Review round 1 Finding 1, so it starts a
 - **Option B:** make no plan change. L5 stays inconclusive and goes to Human Acceptance as an explicit gap, recorded as waived, not passed.
 - **Recommendation:** option A. It is the only route that proves the L5 claim, and its cost is small.
 - **Route:** owner decision required. Plan stability is withheld until the owner chooses.
+
+### Owner decision and Change Update applied
+
+- **Owner decision:** "approv." in answer to the option A/B question above. Option A is approved: the L5 recovery envelope extension and the seed correction. This also confirms execution of the added tasks.
+- **Change Update (this session), scope packet base `213dc5fb`:**
+  - `design.md` § Evidence design: L5 seed admissibility note;
+  - `design.md` § Effect envelope: "L5 recovery" entry;
+  - `tasks.md`: new section 5 (tasks 5.1–5.3).
+
+  Proposal, specs, the pass condition and the other scenarios are unchanged.
+- **Minimum sufficiency:** the baseline is option B, no plan change, which leaves L5 unproven. The material difference is one scratch, at most 6 sessions and 1 hour. This is retained because it is the least work that proves the L5 claim. Nothing else is rerun.
+
+## Round 2 (from Change Review round 1, Finding 1)
+
+### Preflight
+
+- **Reviewed checkpoint:** the `update:` commit that follows `213dc5fb`. Baseline `213dc5fb`.
+- **Coverage / rigor:** bounded / Focused. Round 2 of 3 in this count. Stage 1 ran in this session.
+
+### Stage 1
+
+- The new envelope entry covers every effect in tasks 5.1–5.3: scratch, remote, setup check, runs and deletion.
+- The recovery terms give a finite retry allowance (2 reruns) and a stop (budget, plus the existing stop conditions). An ordinary setup fix stays inside them.
+- There are no remote-host effects, so no environment-readiness task is needed.
+- The seed note supplies the realization Execute needs.
+- The other scenarios are unaffected.
+
+No new defect.
+
+### Stage 2
+
+- **Dispositions:** no findings.
+- **Result:** the plan is stable.
+- **Acceptance preview:** Automated Evidence 1–2 are preserved. Manual Check 1 L5 is pending tasks 5.1–5.2. Human Acceptance 1 opens after Change Review.
+- **Execution permission:** Change Execute resumes at task 5.1 under the owner's option A approval.
