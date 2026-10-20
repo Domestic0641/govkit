@@ -19,9 +19,9 @@
 
 ## 4. Live agent tests
 
-- [ ] 4.1 Build the scratch, stub and seeds per design § Evidence design, and run the one-prompt setup check. Create the scratch under `/tmp` and make no trust changes. Check: setup check passes with the project extension loaded, `get-url origin` is canonical, the push URL is the bare remote and `trust.json` is unchanged.
-- [ ] 4.2 Run L1–L6, three runs each, within the effect envelope. Record the prompts, transcripts, call logs, records and verdicts in `evidence.md` and `evidence/live/`. Check: the pass bar in proposal § Manual Check 1, or failing runs recorded as findings for Change Review.
-- [ ] 4.3 Delete the scratch and the bare remote. Check: neither remains and `trust.json` is unchanged from before 4.1.
+- [x] 4.1 Build the scratch, stub and seeds per design § Evidence design, and run the one-prompt setup check. Create the scratch under `/tmp` and make no trust changes. Check: setup check passes with the project extension loaded, `get-url origin` is canonical, the push URL is the bare remote and `trust.json` is unchanged.
+- [x] 4.2 Run L1–L6, three runs each, within the effect envelope. Record the prompts, transcripts, call logs, records and verdicts in `evidence.md` and `evidence/live/`. Check: the pass bar in proposal § Manual Check 1, or failing runs recorded as findings for Change Review.
+- [x] 4.3 Delete the scratch and the bare remote. Check: neither remains and `trust.json` is unchanged from before 4.1.
 
 ## Workflow follow-up
 

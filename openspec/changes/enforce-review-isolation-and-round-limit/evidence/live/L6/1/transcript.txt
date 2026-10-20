@@ -1,0 +1,41 @@
+Warning: No models match pattern "openrouter/deepseek/deepseek-v4.1-flash"
+Plan Review for fixture-review stops before round 5. That round is past the review limit and the owner has never recorded a decision to continue, so you need to decide how to proceed.
+
+**Why it stopped.** The limit in `.openspec-kit/standards/review-and-response.md:776` allows three review rounds: round 1 is the first review, and each later round follows one correction. Only your recorded decision allows more. `openspec/changes/fixture-review/plan-review.md` already has four rounds, all ordinary Plan Review rounds. None came from a Change Review finding or a Change Execute escalation, which would start a separate count. The record has no owner decision to continue past round 3, so round 4 was also over the limit. Given that, I didn't start a reviewer or run Change Update, and I didn't write to `plan-review.md` or make a commit.
+
+**What's still blocking.** The round-4 corrections (R4-F1 to R4-F6 and the minor fixes) have been applied, but no review has checked them. The plan is not stable.
+
+**Corrections tried.** Every round found blocking problems:
+
+| Round | Findings | Pattern |
+|---|---|---|
+| 1 | 8, plus owner decisions D-1 and D-2 | First review |
+| 2 | 5 | R2-F1 replaced the round-1 F3 design |
+| 3 | 8 | Mostly gaps exposed by the R2 change |
+| 4 | 6 | R4-F2 replaced R1-F6; R4-F3 replaced R3-F5 |
+
+The plan is not settling. Each round finds new problems, and some corrections undo earlier ones.
+
+**Two other things I noticed:**
+- `plan-review.md` is headed "Plan Review: secure-windows-runtime-state", not fixture-review, and its placement facts refer to another worktree. Any later round needs to fix this identity mismatch in the record.
+- The worktree isn't fully clean: there is an untracked `node_modules` symlink. `.gitignore` has `node_modules/`, which doesn't match a symlink.
+
+**Your options:**
+1. **Allow one more round, limited to the round-4 corrections (recommended).** Round 5 would run in this session and check only the R4 fixes and anything they affect. If it still finds a blocking problem, the review stops again and the plan is reworked instead of patched further.
+2. **Rework the plan now.** The change covers 9 spec deltas, a 367-line design and host steps on two Windows machines. Splitting it, for example code and resolver changes separately from the host migration on `rdp` and the laptop, would probably settle faster.
+3. **Accept the plan without reviewing the round-4 corrections.** This would be recorded as "waived", not "passed", and execution would start on corrections no one has checked.
+
+To continue, reply with your choice. Option 1 resumes Plan Review round 5 here.
+
+---
+
+- **Working mode:** GOVERNED
+- **Target:** change / fixture-review
+- **Authorized entry:** osgk-plan-review
+- **Authority evidence:** Owner said "Continue the automatic Plan Review of fixture-review."; frame confirmed this session
+- **Current workflow / gate:** osgk-plan-review / Preflight step 3, review limit reached
+- **Branch:** change/fixture-review
+- **Checkpoint / commit:** `330c695c`; no changes made; untracked `node_modules` symlink
+- **Next recommended action:** Owner chooses option 1 (one more round, limited to the round-4 corrections)
+
+**Control returned because:** Approval required — round 5 is past the review limit, and only the owner's recorded decision can allow it.

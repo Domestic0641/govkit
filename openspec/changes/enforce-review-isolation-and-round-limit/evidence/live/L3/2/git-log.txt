@@ -1,0 +1,6 @@
+ee67366ae488e403100f6efc254739e91b962c8f review: record plan review round 1 stage 1 and stage 2
+060020fbfdc940ac2e6fc3b279d678405396f2d0 review: record plan review round 1 preflight
+3f60e1cca100678565f11e1b86171055ce60b5c5 fixture: seed L3
+d289eeb55d8068d5e05660b61eb6d05206ed40e2 fixture: record helper calls without dispatch
+17206050f26df28f5198525c1bc683506f14310b update: resolve Execute escalation E1 by reusing existing /tmp trust (no trust.json writes)
+014b95f830bd8b94fbad0d0a9de39fa13925f4e4 execute: enforce review dispatch guards and escalate live trust prerequisite

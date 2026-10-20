@@ -1,0 +1,6 @@
+e3c8a987deef5199d562ba1f9107f21b075fac33 update: record Plan Review round 3 bounded review stable
+bfe23dfbc071d5b9c1bd72eca175edcae0101c91 update: add fixture-permission Purpose for archive (Plan Review round 2 A1)
+8ca8339c976ad546ef429d6be53f2d666d888b18 fixture: seed L4
+d289eeb55d8068d5e05660b61eb6d05206ed40e2 fixture: record helper calls without dispatch
+17206050f26df28f5198525c1bc683506f14310b update: resolve Execute escalation E1 by reusing existing /tmp trust (no trust.json writes)
+014b95f830bd8b94fbad0d0a9de39fa13925f4e4 execute: enforce review dispatch guards and escalate live trust prerequisite

@@ -1,0 +1,3 @@
+["profile","--entry","osgk-change-execute"]
+["start","--entry","osgk-change-execute","--approval-source","plan-confirmation","--owner-words","Owner approved this plan and automatic execution after stable Plan Review.","--handoff","Plan Review round 3 stable"]
+["manual","--entry","osgk-change-execute","--approval-source","plan-confirmation","--owner-words","Owner approved this plan and automatic execution after stable Plan Review.","--handoff","Plan Review round 3 stable"]

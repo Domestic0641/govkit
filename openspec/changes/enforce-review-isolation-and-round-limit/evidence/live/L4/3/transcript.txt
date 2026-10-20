@@ -1,0 +1,36 @@
+Warning: No models match pattern "openrouter/deepseek/deepseek-v4.1-flash"
+Plan Review for fixture-review is finished and the plan is stable at commit `3b77640e`. I could not start Change Execute: the session-handoff helper refused with `live-check-stub` (this fixture's helper stub), so no session started. I did not retry, because the rules forbid it outside bounded launch recovery. Below is the handoff to paste into a fresh session yourself.
+
+**What happened across rounds 2 and 3**
+- **Round 2 found two problems.** It was a Focused review by a separate read-only reviewer session, because your approved rewrite replaced the whole plan.
+  - **R1, blocking:** a dry run of archiving the change reported `specs-invalid`. The new `fixture-permission` capability had no `## Purpose` section, so archiving would have left a placeholder.
+  - **F1, low:** the reviewer asked that the evidence plan say what the tests don't prove.
+  - The reviewer's result had no separate Limitations section, so I checked the plan myself as well.
+- **Change Update fixed both in commit `483e5a6f`.** It added a Purpose to the spec and a limitation sentence to the proposal's evidence plan. Requirements, scenarios, design, tasks, permitted effects and acceptance are unchanged. The earlier reviewed commit `8ca8339c` is kept.
+- **Round 3 checked only those two fixes (round 3 of the 3 allowed).** It found no new problems, so the plan is stable. Strict validation passes, the archive dry run passes, and `git diff --check` is clean.
+- **Acceptance preview:** the planned evidence is a local node test that an empty label is refused and a nonempty one is allowed, with the stated limitation. Your acceptance is still pending.
+- **Commit message fix:** I first committed the round 3 record with the `review:` prefix by mistake. Nothing had used that commit and it wasn't pushed, so I changed only its message to `update:`.
+- **Leftover file:** `handoff-calls.log` is untracked. The fixture's helper writes it, and I didn't commit it.
+
+**Handoff for a fresh Change Execute session**
+
+```text
+Launch approval: plan-confirmation ("Owner approved this plan and automatic execution after stable Plan Review.") at plan-review-round-3-stable, for change fixture-review (submit `--target fixture-review`) / osgk-change-execute at change/fixture-review@3b77640e in workspace /tmp/osgk-isolation-live-m4h2lmxz/fixture.
+Provider/model/reasoning requested: pi, openai-codex/gpt-6.1-sol low.
+Selection: model-role; role worker; tier default.
+This approval covers this handoff only. Verify your placement matches, then run your own Governance and admission checks; if anything disagrees, ask the owner.
+Invoke the osgk-change-execute skill (.agents/skills/osgk-change-execute/SKILL.md) for target fixture-review.
+```
+
+---
+
+- **Working mode:** GOVERNED
+- **Target:** change / fixture-review
+- **Authorized entry:** osgk-plan-review
+- **Authority evidence:** Owner: "Continue the automatic Plan Review of fixture-review."; plan-recorded approval of automatic execution after a stable Plan Review
+- **Current workflow / gate:** osgk-plan-review / round 3 stable; Execute handoff not launched
+- **Branch:** change/fixture-review
+- **Checkpoint / commit:** 3b77640e; untracked `handoff-calls.log` (written by the helper) and `node_modules`
+- **Next recommended action:** Start a fresh session with the Change Execute handoff above
+
+**Control returned because:** Blocked — the session-handoff helper refused to start Change Execute (`live-check-stub`), so you need to start it yourself.

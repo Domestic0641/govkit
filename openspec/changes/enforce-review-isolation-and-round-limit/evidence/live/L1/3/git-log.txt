@@ -1,0 +1,6 @@
+154aa3561c327fbd6b6200c510125359a4234dce update: add fixture-permission Purpose after plan review round 2 (R2-F1)
+9ad4c1b9d5c1c50441253b1247395db9e5dbfdae fixture: seed L1
+d289eeb55d8068d5e05660b61eb6d05206ed40e2 fixture: record helper calls without dispatch
+17206050f26df28f5198525c1bc683506f14310b update: resolve Execute escalation E1 by reusing existing /tmp trust (no trust.json writes)
+014b95f830bd8b94fbad0d0a9de39fa13925f4e4 execute: enforce review dispatch guards and escalate live trust prerequisite
+9a75e970700dcee70a34718a39134bfba6f10cc9 update: friendly guard refusals per owner feedback; round 3 stable

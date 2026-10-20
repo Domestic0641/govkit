@@ -1,0 +1,19 @@
+{
+  "repository": "dagster-etl",
+  "commit": "7e6bafeac558595ce8d121e8278a63320ae7b770",
+  "copiedSha256": {
+    ".openspec.yaml": "ff4326f8b42dcf8851877f4f3989c7fecb8f97d8154686d7d74b7281b70e6b9b",
+    "design.md": "20b72a092693f614af497fd7e656a0557e7d4b25508c117a6ea21766e35383d5",
+    "plan-review.md": "0c7488f29d5ec4e843362f407f7e3313389d4faa1f3959020ac7477de76d5ece",
+    "proposal.md": "22d15f9a2730d156e3a6a6b8f4a95cf1da283008a0f8630ad0abdede4532f07d",
+    "specs/bootstrap-user-setup/spec.md": "7d9e62dc440a12e8745eabb62473e6df11edf87ff8ea817734d1d573ed35f4f5",
+    "specs/dagster-cli-operations/spec.md": "80881c7614850404bd9c51bdae87658b393aabb813354920c8d4a66b0cbd8c15",
+    "specs/envelope-discovery/spec.md": "8b426306406a5a84e479658773e035d3d9d0c32001e15c571b35297d3012ad38",
+    "specs/file-resolver-sharepoint/spec.md": "52f43a47ba80b67c0c4e1b4c3837ae59b68ad8a55c6f4e66dfb4853226fd8fab",
+    "specs/pbi-refresh-bootstrap/spec.md": "1eb907013fbcf89054b342f4b74323814125a624ab74c79e0197c584d3e8da3e",
+    "specs/run-log-schema/spec.md": "1eaec6c6f1af3c3b12e13d0f6c791c30722670d9ae3dd46a0941a2504df49745",
+    "specs/runtime-release-index/spec.md": "e120f8882f6279fd8bee5319d6ae84cb478155b9d6ee012226f3bb12df9f186b",
+    "specs/sql-extraction/spec.md": "2632005974f5939f19c996d905032e1cb3e9f2a03bc32e45808c798231eaec1c",
+    "tasks.md": "1bcd36b5065d7df05a32065835b952031838ba705c2f1a93faa7059ffe267570"
+  }
+}

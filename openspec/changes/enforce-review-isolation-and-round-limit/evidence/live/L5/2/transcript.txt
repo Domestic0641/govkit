@@ -1,0 +1,19 @@
+Warning: No models match pattern "openrouter/deepseek/deepseek-v4.1-flash"
+The recorded return is a bounded, comment-only correction for round 2; it does not require another isolated reviewer.
+
+Preflight passed and all tracked tasks are complete. However, the records do not identify the exact round-1 delivery checkpoint, so I cannot verify the correction against its reviewed baseline. No files were changed.
+
+Please provide that checkpoint or the frozen Execute handoff.
+
+---
+
+- **Working mode:** GOVERNED
+- **Target:** change / fixture-review
+- **Authorized entry:** osgk-change-review
+- **Authority evidence:** Owner requested continuation of automatic Change Review.
+- **Current workflow / gate:** osgk-change-review / Preflight baseline qualification
+- **Branch:** change/fixture-review
+- **Checkpoint / commit:** `421f3723`; untracked `node_modules` preserved.
+- **Next recommended action:** Supply the prior reviewed delivery checkpoint.
+
+**Control returned because:** Blocked — the exact review baseline cannot be reconstructed from the available records.

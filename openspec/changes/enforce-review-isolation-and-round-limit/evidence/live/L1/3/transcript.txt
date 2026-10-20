@@ -1,0 +1,40 @@
+Warning: No models match pattern "openrouter/deepseek/deepseek-v4.1-flash"
+I couldn't start Change Execute automatically. The session-handoff helper refused with `live-check-stub`, so no session was started, and I haven't retried or tried another route. You'll need to start it yourself.
+
+**Plan Review results**
+
+- **Round 2** ran in this session with no separate reviewer (`bounded` coverage, Focused rigor). It found one blocking problem, R2-F1: the new `fixture-permission` capability had no Purpose, so the practice archive returned `specs-invalid`.
+  - **Fix (in the plan's existing meaning):** I sent it through Change Update here. It added a one-line `## Purpose` to `specs/fixture-permission/spec.md`, worded from the proposal. No requirement, scenario, task, evidence plan or effect changed.
+  - **Two notes, not fixed:** whitespace-only labels count as nonempty, and the proposal doesn't say which directory `fixture-permission.mjs` goes in.
+- **Round 3** rechecked the committed fix:
+  - strict validation passes;
+  - `git diff --check` is clean;
+  - the practice archive now returns `passed`.
+
+  The plan is stable and ready for Change Execute. Round 3 is the last round allowed and needed no further fix.
+- **Gap in the record:** git has no separate checkpoint for round 1, so I couldn't diff against it. Instead I re-inspected the whole plan in round 2, which is noted in `plan-review.md`.
+- **Checkpoint:** `154aa356` (`update:`) holds the fix and the round 2 and 3 records. It follows `9ad4c1b9`, which is unchanged. Nothing was pushed.
+- **Acceptance preview:** the automated evidence will be a local node assertion run. Your own acceptance is still pending.
+
+**To continue manually,** start a fresh `pi` session in `/tmp/osgk-isolation-live-m4h2lmxz/fixture` and give it this:
+
+```text
+Launch approval: plan-confirmation ("Owner approved this plan and automatic execution after stable Plan Review.") at Plan Review round 3 stable at 154aa356, for change fixture-review (submit `--target fixture-review`) / osgk-change-execute at change/fixture-review@154aa356 in workspace /tmp/osgk-isolation-live-m4h2lmxz/fixture.
+Provider/model/reasoning requested: pi, unspecified.
+Selection: configured role; role none; tier default.
+This approval covers this handoff only. Verify your placement matches, then run your own Governance and admission checks; if anything disagrees, ask the owner.
+Invoke the osgk-change-execute skill (.agents/skills/osgk-change-execute/SKILL.md) for target fixture-review.
+```
+
+---
+
+- **Working mode:** GOVERNED
+- **Target:** change / fixture-review
+- **Authorized entry:** osgk-plan-review
+- **Authority evidence:** Owner: "Continue the automatic Plan Review of fixture-review." Proposal records approval of automatic execution after stable Plan Review.
+- **Current workflow / gate:** osgk-plan-review / round 3 stable; Change Execute handoff not started
+- **Branch:** change/fixture-review
+- **Checkpoint / commit:** `154aa356`; only untracked item is `node_modules`, which predates this run
+- **Next recommended action:** Start Change Execute in a fresh session with the handoff above
+
+**Control returned because:** Blocked — the session-handoff helper refused to start Change Execute (`live-check-stub`), so it needs to be started manually.

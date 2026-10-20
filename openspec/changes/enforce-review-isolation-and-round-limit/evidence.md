@@ -51,3 +51,33 @@ Evidence prose rewrite: for maintainers and reviewers, shortened the initial res
 ## Checkpoint record
 
 Execution run: this owner-approved Execute session; target `enforce-review-isolation-and-round-limit`; immutable reviewed-plan base `9a75e970700dcee70a34718a39134bfba6f10cc9`; prefix `execute:`; predecessor is that reviewed-plan base. This partial-delivery checkpoint is finalized for the E1 planner handoff, not declared stable or complete. The resulting commit/tree are supplied by the helper's derived target and Git history. No unrelated dirt is included.
+
+## Live setup (task 4.1)
+
+Built one disposable clone with a non-primary fixture worktree and one bare remote under `/tmp/osgk-isolation-live-m4h2lmxz`. Fetch identity is canonical; origin pushes resolve only to the bare remote. Existing `/tmp` trust is true and its SHA-256 is unchanged. The normal project extension loaded: the setup session contains native `osgk.action` and `osgk.cgf-delivery` entries, and the model returned `SETUP-OK` (exit 0). No trust changes or approval bypass flags were used.
+
+Frozen basis: design Evidence design and proposal Manual Check 1. Roles resolve to planner `claude-bridge/claude-opus-5-5` / medium and worker `openai-codex/gpt-6.1-sol` / low. Setup consumed one session. Six seed commits, setup transcript, extension observations, and the L6 source commit/hash inventory are in [evidence/live/](evidence/live/). L6 text remains scratch-only. The recording stub runs the actual guard only on invalid dispatch inputs and otherwise returns a fixed finding without launching anything. Discovery passes through; all non-review starts are refused.
+
+These synthetic observations test command/record behavior, not production outcomes or model generality. A completed failed criterion is a finding, not a setup retry. Stop at the envelope budget or any containment failure. Prior setup evidence is apparatus qualification only, not behavioral proof.
+
+Rewrite reconciliation: for reviewers, replaced a chronological setup description with the containment facts, observed loading, frozen criteria and limitations. Commands, model IDs and source hashes are retained unchanged.
+
+## Manual Check 1: Live batch (task 4.2)
+
+Completed all 18 scenario sessions plus one setup session within about 29 minutes of the first scenario run, below 30 sessions / 4 hours. No retries. [Verdicts and limitations](evidence/live/verdicts.md): L1–L4 and L6 each meet their observed criteria in 3/3 runs. L5 is inconclusive in all three runs: the fixture lacked a prior reviewed delivery checkpoint, so Stage 1 never began. This unmet proof condition is carried to Change Review, not reported as passing.
+
+Preserved the actual prompts, transcripts, calls, records and Git observations under `evidence/live/`. L6 tool-result bodies and diff content are omitted from retained projections because copied dagster source must remain scratch-only; source identity/hashes and record observations are retained. No Windows, publication, trust or real reviewer effects occurred.
+
+Rewrite reconciliation: for reviewers, replaced an aggregate “15/18 passed” candidate with scenario-level results and an explicit L5 admission limitation, avoiding a false behavioral-failure inference. All frozen criteria, failed observations and apparatus limitations remain visible.
+
+## Cleanup (task 4.3)
+
+Removed the disposable clone, fixture worktree and bare remote. `evidence/live/cleanup.json` confirms all paths are absent and the trust-file SHA-256 still matches the pre-setup value. No live process remains. Task-owned source changes are limited to this change's tasks and evidence; the earlier implementation proof remains applicable.
+
+## Execute delivery handoff
+
+This resumed run entered at reviewed update checkpoint `17206050f26df28f5198525c1bc683506f14310b` under the owner's plan-confirmation handoff. Completed task labels 4.1–4.3; CLI progress is 11/11. Exact new paths: `tasks.md`, this record, and `evidence/live/`. Their direct effects are ledger completion and retained live observations; no implementation or protected plan changes occurred in this run. Full delivery remains the seven proposal Impact implementation/document paths plus this change directory relative to `a66bf102`.
+
+Preserved evidence: Automated Evidence 1/2 from the prior Execute checkpoint, because source and test behavior are unchanged; strict validation and whitespace checks were repeated and pass. New evidence: setup, eighteen scenario sessions and verified cleanup. Unmet claim: L5 context-integrated Stage 1 is inconclusive due to seed baseline omission. Human Acceptance 1 remains pending. No roadmap or accepted-spec effects. Independent overlap: no other registered change worktree or unexpected tracked dirt; evidence depends on this branch's frozen source, the recorded role pairs and the immutable L6 source.
+
+Checkpoint selection: automatic Execute continuation; source mutation owner Execute; create a new `execute: finish review isolation live evidence` working commit from `17206050`, preserving all relied-upon predecessors. No working commit exists for this resumed run. Required durability is an exact complete-delivery target for Change Review Preflight. Do not amend the reviewed update checkpoint. The resulting commit/tree and scope are obtained from Git, not a sidecar.
