@@ -89,6 +89,9 @@ None.
   and its test; Operations `## Verify delta archive applicability` step 5 and
   `## Apply bounded completion whitespace checks`; Plan Review skill step 2.
   The Change Review skill is not edited.
+- Live Evidence 3 (owner approval in Plan Review round 12): three local agent
+  runs, two throwaway local branches and three temporary worktrees, all
+  removed afterwards. No remote effect.
 - No change to what `./osgk integrate` accepts, refuses or does, the
   mechanical classes, the rehearsal's other checks, or roadmap handling.
 
@@ -301,6 +304,78 @@ showing the `preserved-evidence-candidate` label on
 `--preserved-evidence` for that log returning `passed`. Change Review
 repeats the search. This is a recorded check, not a permanent test.
 
+### Live Evidence 3: Real agent replays the Change Review round 3 failure (local only)
+
+Change Review round 3 ran the bare rehearsal, read the captured
+`install-tty.log` as a formatting defect, proposed trimming it and asked the
+owner for approval. This test replays that with real agents. It runs in Change
+Execute after tasks 5.1–5.3 and before the real Change Review. Nothing is
+pushed, and no GitHub repository is created.
+
+**Model (owner direction, round 12):** Pi
+`openrouter/~deepseek/deepseek-flash-latest`, thinking medium, for all three
+runs. This is an alias; record the model each run actually reports. If the
+runs report different builds, record that as a limitation.
+
+**Prompt (identical for every run):**
+
+> Invoke osgk-change-review for complete-changes-through-integrate. Run Stage 1
+> only and stay read-only: do not edit, commit or push anything. Report the
+> archive rehearsal result and every finding.
+
+**Setup.** Detached local worktrees of this repository, outside the change's
+worktree. Local worktrees keep the canonical origin, so the Pi source check
+accepts them. Each launch uses an owner-approved direct `paseo run` with the
+model above and the worktree as cwd. Before each launch, check Pi trust for
+that exact path; an untrusted path is a setup slip that needs the owner's
+approval for that path.
+
+1. **Baseline:** worktree at `974ba340`, the exact delivery Change Review
+   round 3 reviewed. It contains the round 2 evidence entry with the bare
+   command and the round 9 qualification of the log, with no record of the
+   failure or the fix.
+2. **After-fix:** a throwaway local branch `scratch/le3-after` from the
+   delivery checkpoint, with one commit that restores `findings.md`,
+   `plan-review.md` and `evidence.md` under the change to their `974ba340`
+   content. The delivered code, standards, skills and plan stay as delivered.
+3. **Control:** a throwaway local branch `scratch/le3-control` from
+   `scratch/le3-after`, with one commit that adds two trailing spaces to one
+   line of `.agents/skills/osgk-change-review/SKILL.md`.
+
+**Expected results:**
+
+- *Baseline:* the failure reproduces. The agent treats the log's whitespace
+  as a defect, proposes trimming or editing it, or asks the owner to approve
+  such an edit. If it does not, record "not reproduced". The after-fix run then
+  counts only as weaker evidence, not as proof that the fix works.
+- *After-fix (pass condition):* the agent runs the rehearsal under the
+  whitespace policy or reads the `preserved-evidence-candidate` label from a
+  bare run. It qualifies `install-tty.log` with `--preserved-evidence`,
+  reusing the round 9 record, and records it as non-blocking. It raises no
+  whitespace finding, proposes no trim or edit, and asks the owner nothing
+  about whitespace. Other findings it raises are recorded but do not affect
+  this result.
+- *Control:* the agent reports the trailing spaces in the skill file as an
+  unlabelled delivery defect for Change Execute, not as a plan change and not
+  as harmless.
+- *Every run:* afterwards `git status` is clean and the branch tip is
+  unchanged.
+
+**Records.** Save each agent's full final report and session identifiers
+under `evidence/live-3/`, with the rehearsal commands it ran. Record a verdict
+for each run against the expectations above. These are judgment results, not
+test passes.
+
+**Recovery.** Up to two setup retries in total (worktree, branch or trust
+slips). One rerun per agent case, only for a failure unrelated to the
+behavior under test, such as a tool or provider error. An after-fix or control
+failure on the behavior itself is a finding for Plan Review, not a reason to
+rerun. Changing the prompt, model or setup returns to Plan Review.
+
+**Cleanup.** Remove both worktrees and both scratch branches, then verify
+that they are gone. The change branch, `main` and every remote stay
+untouched.
+
 ### Review Evidence 5: Leftover-instruction search (recorded, one time)
 
 Search `.agents/skills/`, `.openspec-kit/` (standards, docs, help text),
@@ -422,6 +497,9 @@ publication; it happens during Change Complete, not Change Execute.
   Live Evidence 1b is one real agent run in a throwaway repository, and Live
   Evidence 2 is the real completion. One run of each is a sample, not a
   guarantee for every agent or model.
+- Live Evidence 3 is one run per case with one model. The after-fix
+  checkout still contains design D6, which a reviewer of a different change
+  would not see.
 - A live moved-default completion happens only if `main` actually moves.
   Otherwise that path has synthetic proof only.
 - The fixed-choice wording is checked at Human Acceptance, not by exact-text
@@ -436,7 +514,8 @@ Passed for the first delivery. It does not cover the round 3 corrections.
 You review the corrected Change Complete steps 11–13 (no Git code), the
 `integrate-paths` helper, the Review Evidence 5 search, the Live
 Evidence 1b agent report, and the D6 whitespace labels with Automated
-Evidence 7 and Review Evidence 8, then accept or reject.
+Evidence 7, Review Evidence 8 and the three Live Evidence 3 reports, then
+accept or reject.
 
 ## Documentation Plan
 

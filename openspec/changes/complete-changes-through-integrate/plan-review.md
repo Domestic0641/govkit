@@ -738,3 +738,24 @@ including D6).
 **Status:** stable at `3468969b`. Next is a fresh Change Execute session for
 tasks 5.1–5.3. Its delivery returns to Change Review for a new round. This
 grants no Human Acceptance 2 or Change Complete authority.
+
+### Round 12 owner question, decision and correction packet
+
+- **Owner question:** how the fix will be tested in a realistic scenario,
+  ideally recreating the exact earlier failure. Answer: Automated Evidence 7
+  and Review Evidence 8 test the helper, not an agent reviewing. Proposed Live
+  Evidence 3: a real agent replays Change Review round 3, with a baseline run,
+  an after-fix run and a control run.
+- **Owner decision:** "Approve and use gpt 6.1 for execution and deepseek v4.1
+  for the live tests", then "Deepseek v4.1 flash". On this host that is
+  `openrouter/~deepseek/deepseek-flash-latest`, the only Flash model listed.
+  It is an alias, so each run records the model it reports. Execution sessions
+  use Pi `openai-codex/gpt-6.1-sol`, low (as in round 3).
+- **Realization change found while writing:** the baseline uses `974ba340`
+  (the delivery Change Review round 3 reviewed), not `fc96895a`. At `fc96895a`,
+  `findings.md` already describes the failure and the fix, so an agent could
+  succeed by reading it. For the same reason, the after-fix and control runs
+  restore the change's three record files to their `974ba340` content.
+- **Correction:** proposal Live Evidence 3, Impact, Limitations and Human
+  Acceptance 2; task 5.4. Route: Change Update in this session, then Plan
+  Review round 13, the last round within the correction limit.
