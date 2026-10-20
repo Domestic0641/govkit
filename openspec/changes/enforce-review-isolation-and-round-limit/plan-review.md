@@ -228,3 +228,5 @@ No new defect.
 - **Minimum sufficiency:** without the correction, setup cannot run. One model substitution removes that prerequisite blocker; no new apparatus, runs or effects are added.
 - **Route:** Change Update, then owner-approved bounded Plan Review round 4. Execution remains authorized by option A and this model direction.
 - **Rewrite reconciliation:** design's model/limitation passage and task 5.1 retain exact executable identifiers and checks; the limitation now distinguishes a latest alias from a pinned version. This record states the owner's action and unchanged limits directly.
+
+The live inventory's exact Pi ID includes a tilde: `openrouter/~deepseek/deepseek-flash-latest`. The design and task use that executable ID for the owner's selected Flash latest alias. This corrects the displayed spelling, not the selected model.

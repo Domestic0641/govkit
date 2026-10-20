@@ -215,7 +215,7 @@ round section recording context-integrated Stage 1 with no `start` call.
   network failures. Budget: at most 6 sessions and 1 hour from the first L5
   recovery run, within the 30-session total. Owner direction: every
   remaining live session (setup check and L5 runs) uses
-  `openrouter/deepseek/deepseek-flash-latest` at Pi's default reasoning level,
+  `openrouter/~deepseek/deepseek-flash-latest` at Pi's default reasoning level,
   not the Model-roles pairs; record the exact model and level. The setup
   check must show Pi runs that model; if it cannot, stop and escalate. The
   L5 result shows behaviour on the selected latest alias at run time, not on
