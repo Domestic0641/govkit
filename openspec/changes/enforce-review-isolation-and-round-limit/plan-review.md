@@ -230,3 +230,24 @@ No new defect.
 - **Rewrite reconciliation:** design's model/limitation passage and task 5.1 retain exact executable identifiers and checks; the limitation now distinguishes a latest alias from a pinned version. This record states the owner's action and unchanged limits directly.
 
 The live inventory's exact Pi ID includes a tilde: `openrouter/~deepseek/deepseek-flash-latest`. The design and task use that executable ID for the owner's selected Flash latest alias. This corrects the displayed spelling, not the selected model.
+
+
+## Round 4 (from Change Review round 1, Finding 1; owner-approved continuation)
+
+### Preflight
+
+- **Reviewed checkpoint:** `c3685ec4`, successor to `22e00b9b`; original base `e61b6e79`. Exact change branch/worktree remains qualified and clean.
+- **Authority:** owner approved the model correction and the offered bounded review beyond round 3: "approve model correction. go".
+- **Coverage / rigor:** bounded / Focused. Stage 1 ran in this session; no isolated reviewer was started.
+- **Readiness:** planning complete; strict validation passed; delivery ledger remains 11/14. Practice archive against `origin/main` at `a66bf102` passed, with no paths or whitespace findings.
+
+### Stage 1
+
+The design and task 5.1 use the same exact inventory ID, `openrouter/~deepseek/deepseek-flash-latest`. Pi's default reasoning level remains unchanged. Only remaining L5 recovery sessions use it. The alias limitation is explicit: results describe the selected alias at run time, not a pinned model version. Setup must still prove the actual model, extension loading, origin redirection and unchanged trust. The seed, prompt, pass condition, original runs, six-session/one-hour recovery budget, 30-session total and cleanup remain unchanged. No new defect was found.
+
+### Stage 2
+
+- **Disposition:** model correction accepted and reconciled. The corrected plan is stable.
+- **Evidence / acceptance preview:** Automated Evidence 1–2 and other scenario observations are preserved; Manual Check 1 L5 remains pending tasks 5.1–5.2; Human Acceptance 1 remains pending Change Review.
+- **Route:** fresh Change Execute resumes task 5.1 under option A approval and the owner's model correction. No new execution scope is added.
+- **Rewrite reconciliation:** this review section was rewritten around the executor's next action and retained exact model ID, owner words, checkpoints, budgets, setup gates and evidence limitations. No unresolved meaning remains.
