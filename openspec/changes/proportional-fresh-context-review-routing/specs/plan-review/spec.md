@@ -195,6 +195,10 @@ stop with an exact packet for owner judgment or requalification.
 - **THEN** the next Preflight records effectively new coverage and the chart places the review
 
 
+#### Scenario: Automatic bounded return
+- **WHEN** an automatic Update return is classified `bounded`
+- **THEN** Stage 1 stays context-integrated and no reviewer is dispatched
+
 ### Requirement: Plan Stage 2 owns dispositions and later corrections use bounded Stage 1
 Stage 2 SHALL own dispositions and `plan-review.md`. A later correction SHALL be reviewed with coverage and rigor classified by Preflight and placed by the chart; a correction is not automatically bounded or low-rigor.
 
