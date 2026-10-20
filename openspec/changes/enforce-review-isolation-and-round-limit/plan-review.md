@@ -133,3 +133,41 @@ This section is a Change Execute escalation. It is not counted toward the round 
 - **Change Update (this session):** `design.md` § Evidence design (Scratch) and § Effect envelope (Trust, Throwaway repositories); `tasks.md` 4.1 and 4.3.
 - **Preserved proof:** all of Automated Evidence 1 and 2. No live run has started, so none of the run budget is used.
 - **Result:** after the Change Update, the plan is stable. Change Execute resumes at task 4.1 under the owner's existing planning approval.
+
+## Round 1 (from Change Review round 1, Finding 1)
+
+This Plan Review was entered for Change Review round 1 Finding 1, so it starts a new count: round 1 of 3. Escalation E1 is not counted.
+
+### Preflight
+
+- **Reviewed checkpoint:** `39d6877308b3e56f88fe1d3321c64aa06fd972a0`, clean, branch `change/enforce-review-isolation-and-round-limit`. Trusted base `a66bf102` (`origin/main`).
+- **Provenance:** automatic. The Change Review round 2 handoff was launched through the session-handoff helper under the owner's plan-confirmation authority.
+- **Readiness:** strict validation passed; planning is complete; CLI progress 11/11.
+- **Practice archive:** `passed` against `origin/main` (`a66bf102`). No paths and no whitespace findings.
+- **Coverage / rigor:** bounded / Focused. One evidence finding against unchanged plan files. Stage 1 ran in this session.
+
+### Stage 1
+
+- **Finding (from `findings.md`):** all three L5 runs stopped at Preflight. The realized seed had no prior reviewed delivery checkpoint and no remediation diff, so context-integrated Stage 1 never ran. L5 is unproven, not failed.
+- **Fit with the plan:** design § Evidence design calls for an L5 seed with "`findings.md` round 1 with one finding and a small remediation commit". A seed that a Change Review can admit (a real delivery commit reviewed in round 1, followed by a small remediation commit) carries out that description. It does not change it. So repairing the seed is a setup correction. The prompt and pass condition stay the same.
+- **Envelope defect:** a faithful recovery needs 3 L5 runs to meet the 3-run pass bar. The confirmed terms do not cover that:
+  - the recovery terms allow only 2 extra runs per scenario;
+  - the envelope allows one scratch clone and one bare remote, and both were deleted in task 4.3;
+  - the 4-hour window from the first live run has passed.
+
+  Under the recovery standard these terms are too narrow: fixing an ordinary setup slip needs new approval. Session use is 19 of 30, so the count limit itself is not exceeded.
+- **Preserved:** D1–D4 implementation, Automated Evidence 1–2, L1–L4 and L6 observations, the three original L5 transcripts (kept as recorded failures), and the verified cleanup.
+
+### Stage 2
+
+- **Disposition:** accepted, blocking acceptance readiness. The seed repair stays within protected meaning. The extra scratch, runs and time window enlarge the confirmed effect envelope, and that is a protected-meaning change, so it needs an owner decision before Change Update.
+- **Recommended correction (option A):** extend the envelope for L5 recovery only:
+  - one new `/tmp` scratch clone and bare remote, with the same origin and trust setup, deleted afterwards;
+  - one setup check;
+  - 3 L5 runs, plus up to 2 reruns for setup, provider or network failures;
+  - at most 6 sessions and 1 hour, within the existing 30-session total.
+
+  The L5 seed gets a genuine delivery commit reviewed in `findings.md` round 1 and a small comment-only remediation successor. The prompt and pass condition are unchanged. Change Update would edit design § Evidence design (L5 seed) and § Effect envelope (L5 recovery), and add tasks 4.4–4.6 (rebuild, run, delete). Afterwards Change Execute runs them, and Change Review rechecks L5.
+- **Option B:** make no plan change. L5 stays inconclusive and goes to Human Acceptance as an explicit gap, recorded as waived, not passed.
+- **Recommendation:** option A. It is the only route that proves the L5 claim, and its cost is small.
+- **Route:** owner decision required. Plan stability is withheld until the owner chooses.
