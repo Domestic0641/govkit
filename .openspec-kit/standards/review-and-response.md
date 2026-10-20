@@ -298,10 +298,13 @@ checkpoint:
 
 ```sh
 node .openspec-kit/bin/session-handoff.mjs start --kind plan|change \
+  --coverage new|effectively-new --round <n> [--owner-decision <ref>] \
   [--model <model> --thinking <level>] [--baseline <sha>] [--feedback-file <f>] \
   [--approval-source launch-statement-yes --owner-words <yes>] \
   [--tier first-line|extraordinary] [--escalation-approval <words>]
 ```
+
+The helper refuses other coverage values and rounds above 3 without an owner decision.
 
 `--baseline` is required for Change Review. Resolve an omitted pair and its
 confirmation through [Model roles](harness-workspaces.md#model-roles). Do not read the helper source or

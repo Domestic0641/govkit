@@ -198,8 +198,18 @@ with these exact values:
    the same bound branch, worktree, trusted base, and delivered tip before
    fixing the review baseline; repeat those facts before final handoff and stop
    rather than create or move a reviewer workspace when they conflict. Verify the target-specific baseline
-   and full scope packet, and record `automatic` or `human` provenance plus
-   factor evidence and `new`, `bounded`, `effectively new`, or `unbounded`
+   and full scope packet, and record `automatic` or `human` provenance in the review record. Before classifying coverage, count the rounds in
+   `findings.md` under
+   [Limit repeated correction and review](../../../.openspec-kit/standards/review-and-response.md#limit-repeated-correction-and-review).
+   If this would be round 4 or later and the owner has not already decided
+   to continue, stop under that rule with an owner decision packet: what is
+   blocking, the corrections tried, the options and a recommendation. Start
+   no reviewer or correction. A delivery returned after a review correction
+   is `bounded`, and Stage 1 runs in this session, unless you record why it
+   is effectively new (replacement-level reframing, extensive interacting
+   modifications or cumulative effects). Security, permission or other
+   high-rigor factors raise rigor, not coverage. Record factor evidence and
+   `new`, `bounded`, `effectively new`, or `unbounded`
    coverage. Human entry always stays context-integrated; direct a user seeking
    fresh context to open a fresh session and invoke Change Review there without
    redispatch. Automatic `new` or
@@ -207,7 +217,12 @@ with these exact values:
    `bounded` correction or revision stays context-integrated. Unreliable
    provenance or `unbounded` coverage stops without dispatch. Add this round's
    section to the review record.
-2. For automatic isolation follow [Freeze a contained packet](../../../.openspec-kit/standards/review-and-response.md#freeze-a-contained-packet) for the local/external route under [Model roles](../../../.openspec-kit/standards/harness-workspaces.md#model-roles), validation, fallback and one-shot read-only return; record the usability decision for a flagged result before Stage 2.
+2. For automatic isolation follow [Freeze a contained packet](../../../.openspec-kit/standards/review-and-response.md#freeze-a-contained-packet) for the local/external route under [Model roles](../../../.openspec-kit/standards/harness-workspaces.md#model-roles), validation, fallback and one-shot read-only return; record the usability decision for a flagged result before Stage 2. Pass
+   `--coverage new|effectively-new` and `--round <n>` as recorded, and
+   `--owner-decision <ref>` only when the owner decided to continue past round 3.
+   A helper refusal for coverage or round is not a setup failure: correct the
+   classification or stop for the owner. Never change the recorded values to
+   get past it.
 
 ## Stage 1 — inspect and challenge
 

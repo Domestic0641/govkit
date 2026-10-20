@@ -242,7 +242,19 @@ with these exact values:
    depends on when other work lands, and Change Complete still stops on it.
    On `setup-failed`, stop before stability, report the prerequisite and
    resume once it is resolved; do not waive the check.
-3. Record factor evidence, `new`, `bounded`, `effectively new`, or `unbounded`
+3. Before classifying coverage, count the rounds in the current count, as
+   [Limit repeated correction and review](../../../.openspec-kit/standards/review-and-response.md#limit-repeated-correction-and-review)
+   defines it: a section headed for an originating Change Review round starts
+   a new count, and Change Execute escalation sections follow their own
+   per-blocker rule and are not counted. If this would be round 4 or later
+   and the owner has not already decided to continue, stop under that rule
+   with an owner decision packet: what is blocking, the corrections tried,
+   the options and a recommendation. Start no reviewer or Change Update.
+   A Change Update return is `bounded`, and Stage 1 runs in this session,
+   unless you record why it is effectively new (replacement-level reframing,
+   extensive interacting modifications or cumulative effects). Security,
+   permission or other high-rigor factors raise rigor, not coverage.
+   Record factor evidence, `new`, `bounded`, `effectively new`, or `unbounded`
    coverage, and Verification, Focused, Deep, or Adversarial rigor. Human entry
    always stays context-integrated; direct a user seeking fresh context to open
    a fresh session and invoke Plan Review there without redispatch. Automatic Verification stays
@@ -253,7 +265,12 @@ with these exact values:
    [installed `openspec-explore` skill](../openspec-explore/SKILL.md) through the
    planning standard's
    [read-only Explore composition](../../../.openspec-kit/standards/planning-and-exploration.md#compose-read-only-explore-for-deep-and-adversarial-review).
-4. For automatic isolation follow [Freeze a contained packet](../../../.openspec-kit/standards/review-and-response.md#freeze-a-contained-packet) for the local/external route under [Model roles](../../../.openspec-kit/standards/harness-workspaces.md#model-roles), validation, fallback and one-shot read-only return; record the usability decision for a flagged result before Stage 2.
+4. For automatic isolation follow [Freeze a contained packet](../../../.openspec-kit/standards/review-and-response.md#freeze-a-contained-packet) for the local/external route under [Model roles](../../../.openspec-kit/standards/harness-workspaces.md#model-roles), validation, fallback and one-shot read-only return; record the usability decision for a flagged result before Stage 2. Pass
+   `--coverage new|effectively-new` and `--round <n>` as recorded, and
+   `--owner-decision <ref>` only when the owner decided to continue past round 3.
+   A helper refusal for coverage or round is not a setup failure: correct the
+   classification or stop for the owner. Never change the recorded values to
+   get past it.
 
 ## Stage 1 — inspect and challenge
 
@@ -353,7 +370,7 @@ with these exact values:
   over its material explanation. Preserve findings, dispositions, evidence,
   authority, uncertainty, and stops; rewrite completion is not Stage 1, Stage
   2, proof, or plan stability.
-- An escalation from Change Execute enters here. Read its `evidence.md`
+- **Change Execute escalations only:** this per-blocker cycle count applies only to Change Execute escalations. An escalation from Change Execute enters here. Read its `evidence.md`
   escalation and the plan records, add a round section to `plan-review.md`
   naming the escalation, and disposition it like any Plan Review item.
   Correct the plan yourself whenever protected meaning is preserved: task,

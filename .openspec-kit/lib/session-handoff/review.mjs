@@ -97,6 +97,25 @@ export function validateReviewResult(log, packetTail) {
 
 /** One fresh pi-reviewer session: check, start, deliver, wait, collect, end, post-check. */
 export async function startReview(options) {
+  const { coverage, round, ownerDecision } = options;
+  if (!['new', 'effectively-new'].includes(coverage)) {
+    return handoffResult('paseo-review', 'refused', 'review-coverage-not-isolated', '', {
+      received: coverage ?? null, accepted: ['new', 'effectively-new'],
+      recovery: 'A bounded return runs Stage 1 in this session with no reviewer. Pass effectively-new only if the review record says why the return is effectively new; never change the recorded coverage to get past this.',
+    });
+  }
+  if (!/^[1-9]\d*$/.test(String(round ?? ''))) {
+    return handoffResult('paseo-review', 'refused', 'review-round-missing', '', {
+      received: round ?? null, accepted: 'a positive integer',
+      recovery: "Pass --round with this review's round number from the current count in the review record.",
+    });
+  }
+  if (Number(round) > 3 && !ownerDecision) {
+    return handoffResult('paseo-review', 'refused', 'review-round-limit', '', {
+      received: round, accepted: 'rounds 1–3, or a higher round with --owner-decision',
+      recovery: 'Stop and give the owner a decision packet; pass --owner-decision <ref> only after the owner decides to continue.',
+    });
+  }
   const { repository, change, branch, checkpoint, choice, needsPublication, feedback, reviewKind, baseline,
     platform = process.platform, env = process.env } = options;
   let { model, thinking } = options;
