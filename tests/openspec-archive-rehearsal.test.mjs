@@ -667,3 +667,83 @@ test('post-merge divergence restoration preserves target spec truth against save
     assert.ok(bytes.includes('### Requirement: Added behavior'));
   }
 });
+
+for (const mode of ['different requirements', 'same requirement', 'clean merge wrong result']) {
+  test(`spec combination: ${mode}`, async t => {
+    const baseSpec = `${accepted}\n${requirement('Independent behavior')}`;
+    const delta = '## MODIFIED Requirements\n\n' + accepted.split('## Requirements\n\n')[1].replace('SHALL preserve behavior.', 'SHALL preserve changed behavior.');
+    const root = await fixture(t, delta);
+    await writeFile(join(root, specPath), baseSpec);
+    git(root, ['add', specPath]);
+    git(root, ['commit', '-qm', 'Two accepted requirements']);
+    const base = git(root, ['rev-parse', 'HEAD']);
+    git(root, ['checkout', '-qb', 'target']);
+    const targetSpec = mode === 'different requirements'
+      ? baseSpec.replace('SHALL add behavior.', 'SHALL add independent behavior.')
+      : mode === 'same requirement'
+        ? baseSpec.replace('SHALL preserve behavior.', 'SHALL preserve target behavior.')
+        : baseSpec.replace('- **THEN** preserve', '- **THEN** preserve target');
+    await writeFile(join(root, specPath), targetSpec);
+    git(root, ['add', specPath]);
+    git(root, ['commit', '-qm', 'Moved target']);
+    git(root, ['checkout', '--detach', base]);
+    const before = await snapshot(root);
+    const output = await rehearse(root, 'canary-change', 'target');
+    if (mode === 'different requirements') {
+      assert.equal(output.status, 'passed', JSON.stringify(output));
+      assert.equal(output.specCombination.status, 'passed');
+      assert.deepEqual(output.specCombination.comparisons.map(item => item.path), [specPath]);
+    } else if (mode === 'same requirement') {
+      assert.equal(output.status, 'merge-conflict', JSON.stringify(output));
+      assert.equal(output.mechanical, false);
+      assert.ok(output.paths.includes(specPath));
+    } else {
+      assert.equal(output.status, 'spec-combination-mismatch', JSON.stringify(output));
+      assert.deepEqual(output.paths, [specPath]);
+      assert.match(output.detail[0].merged, /^[a-f0-9]{64}$/);
+      assert.match(output.detail[0].expected, /^[a-f0-9]{64}$/);
+      assert.notEqual(output.detail[0].merged, output.detail[0].expected);
+    }
+    assert.deepEqual(await snapshot(root), before);
+  });
+}
+
+test('spec combination: comparison archive failure identifies its phase', async t => {
+  const root = await fixture(t, modified);
+  const base = git(root, ['rev-parse', 'HEAD']);
+  git(root, ['checkout', '-qb', 'target']);
+  await writeFile(join(root, specPath), accepted.replace('### Requirement: Existing behavior', '### Requirement: Renamed on target'));
+  git(root, ['add', specPath]); git(root, ['commit', '-qm', 'Rename target requirement']);
+  git(root, ['checkout', '--detach', base]);
+  const output = await rehearse(root, 'canary-change', 'target');
+  assert.equal(output.status, 'archive-blocked', JSON.stringify(output));
+  assert.deepEqual(output.specCombination, { status: 'archive-blocked', phase: 'comparison-archive' });
+});
+
+
+test('blocking whitespace hints distinguish captured evidence, correctable specs and delivery defects', async t => {
+  const root = await fixture(t, modified.replace('The system SHALL preserve behavior.', 'The system SHALL preserve behavior.\t'));
+  git(root, ['branch', 'target']);
+  const capture = 'openspec/changes/canary-change/evidence/install-tty.log';
+  await mkdir(join(root, 'openspec/changes/canary-change/evidence'), { recursive: true });
+  await writeFile(join(root, capture), 'captured\r\n');
+  await writeFile(join(root, 'source.txt'), 'delivery  \n');
+  git(root, ['add', '.']);
+  git(root, ['commit', '-qm', 'Whitespace label inputs']);
+  const before = await snapshot(root);
+  const bare = cli(root);
+  assert.equal(bare.code, 1);
+  assert.equal(bare.output.status, 'whitespace-failed');
+  const findings = bare.output.whitespace.findings;
+  assert.deepEqual(findings.find(item => item.path.endsWith('/evidence/install-tty.log')).hint,
+    { kind: 'preserved-evidence-candidate', sourcePath: capture });
+  assert.deepEqual(findings.find(item => item.path === specPath).hint, { kind: 'completion-correctable' });
+  assert.equal(findings.find(item => item.path === 'source.txt').hint, undefined);
+  assert.ok(findings.every(item => item.disposition === 'blocking'));
+  const qualified = cli(root, ['--preserved-evidence', capture]);
+  assert.equal(qualified.code, 1);
+  assert.equal(qualified.output.status, 'whitespace-failed');
+  assert.ok(qualified.output.whitespace.findings.filter(item => item.path.endsWith('/evidence/install-tty.log'))
+    .every(item => item.disposition === 'preserved-evidence' && item.hint === undefined));
+  assert.deepEqual(await snapshot(root), before);
+});

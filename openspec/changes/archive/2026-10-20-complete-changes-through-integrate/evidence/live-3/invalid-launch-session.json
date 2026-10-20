@@ -1,0 +1,30 @@
+{
+  "Id": "6dc0896b-e7b2-4a89-9c70-02c5d3044a0b",
+  "Name": "Invoke osgk-change-review for complete-changes-through-integ",
+  "Provider": "pi",
+  "Model": "openrouter/~deepseek/deepseek-flash-latest",
+  "Thinking": "high",
+  "Status": "idle",
+  "Archived": false,
+  "ArchivedAt": null,
+  "Mode": "default",
+  "Cwd": "/home/ubuntu/.paseo/worktrees/2zzjpg1o/complete-changes-through-integrate",
+  "CreatedAt": "2026-10-20T11:52:42.465Z",
+  "UpdatedAt": "2026-10-20T11:58:03.057Z",
+  "LastUsage": {
+    "InputTokens": 91567,
+    "OutputTokens": 22616,
+    "CachedTokens": 2075904,
+    "CostUsd": 0.033532361999999996
+  },
+  "Capabilities": {
+    "Streaming": true,
+    "Persistence": true,
+    "DynamicModes": true,
+    "McpServers": false
+  },
+  "AvailableModes": [],
+  "PendingPermissions": [],
+  "Worktree": null,
+  "ParentAgentId": "34129178-f3e0-4681-b670-caf7bece522d"
+}

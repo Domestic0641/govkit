@@ -161,7 +161,7 @@ evidence and acceptance.
 ### 5. Change Complete reconciles with the default branch and uses `./osgk integrate`
 
 - **Identity:** `complete-changes-through-integrate`
-- **Status:** Proposed.
+- **Status:** Done; [complete-changes-through-integrate](../../openspec/changes/archive/2026-10-20-complete-changes-through-integrate).
 - **Outcome:** Change Complete brings the change up to date with the latest
   default branch itself and escalates only conflicts that need a decision.
   - Before archiving, it merges the current default branch into the change

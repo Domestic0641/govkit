@@ -18,6 +18,10 @@ test('integration accepts exact facts and rejects unsafe inputs before effects',
 test('root dispatcher supplies help and versioned refusal, not updater fallback', () => {
   const help = spawnSync('./osgk',['integrate','--help'],{encoding:'utf8'});
   assert.equal(help.status,0); assert.match(help.stdout,/--expected-default/u);
+  const pathsHelp = spawnSync('./osgk',['integrate-paths','--help'],{encoding:'utf8'});
+  assert.equal(pathsHelp.status,0); assert.match(pathsHelp.stdout,/--expected-default/u);
+  const rejectedPaths = spawnSync('./osgk',['integrate-paths','--json'],{encoding:'utf8'});
+  assert.equal(rejectedPaths.status,1); assert.equal(JSON.parse(rejectedPaths.stdout).schema,'osgk-integrate-paths/v1');
   const rejected = spawnSync('./osgk',['integrate','--json'],{encoding:'utf8'});
   assert.equal(rejected.status,1);
   const {result} = JSON.parse(rejected.stdout);
@@ -224,4 +228,133 @@ console.log(JSON.stringify(value));
   assert.equal(readFileSync(join(primary,'untracked'),'utf8'),'primary preserve');
   assert.equal(run(caller,['branch','--show-current']),'improvement/test');
   rmSync(dir,{recursive:true,force:true});
+});
+
+for (const mode of ['correct paths', 'net paths only', 'conflict stop']) {
+  test(`completion lineage: ${mode}`, t => {
+    const dir = mkdtempSync(join(tmpdir(), 'osgk-completion-integration-'));
+    t.after(() => rmSync(dir, { recursive: true, force: true }));
+    const remote = join(dir, 'remote.git'), caller = join(dir, 'caller'), tools = join(dir, 'tools');
+    mkdirSync(tools);
+    const run = (cwd, args) => {
+      const r = spawnSync('git', args, { cwd, encoding: 'utf8' });
+      assert.equal(r.status, 0, r.stderr);
+      return r.stdout.trim();
+    };
+    run(dir, ['init', '--bare', '--initial-branch=main', remote]);
+    run(dir, ['clone', remote, caller]);
+    run(caller, ['config', 'user.name', 'Test']);
+    run(caller, ['config', 'user.email', 'test@example.invalid']);
+    writeFileSync(join(caller, 'base'), 'base\n');
+    run(caller, ['add', '.']); run(caller, ['commit', '-qm', 'B']);
+    const B = run(caller, ['rev-parse', 'HEAD']);
+    run(caller, ['push', 'origin', 'main']);
+    run(caller, ['checkout', '-b', 'change/completion-fixture']);
+    mkdirSync(join(caller, 'openspec/changes/completion-fixture'), { recursive: true });
+    writeFileSync(join(caller, 'openspec/changes/completion-fixture/tasks.md'), 'accepted tasks\n');
+    writeFileSync(join(caller, 'delivery'), 'accepted delivery\n');
+    run(caller, ['add', '.']); run(caller, ['commit', '-qm', 'A']);
+    run(caller, ['checkout', 'main']);
+    writeFileSync(join(caller, 'default-only'), 'moved default\n');
+    run(caller, ['add', '.']); run(caller, ['commit', '-qm', 'T']);
+    let T = run(caller, ['rev-parse', 'HEAD']);
+    run(caller, ['push', 'origin', 'main']);
+    run(caller, ['checkout', 'change/completion-fixture']);
+    run(caller, ['merge', '--no-ff', 'main', '-m', 'Reconcile T']);
+    mkdirSync(join(caller, 'openspec/changes/archive'), { recursive: true });
+    run(caller, ['mv', 'openspec/changes/completion-fixture', 'openspec/changes/archive/completion-fixture']);
+    run(caller, ['commit', '-qm', 'C']);
+    const C = run(caller, ['rev-parse', 'HEAD']);
+    run(caller, ['checkout', 'main']);
+    if (mode === 'conflict stop') {
+      writeFileSync(join(caller, 'delivery'), 'conflicting default delivery\n');
+      run(caller, ['add', '.']); run(caller, ['commit', '-qm', 'New conflicting T']);
+      T = run(caller, ['rev-parse', 'HEAD']);
+      run(caller, ['push', 'origin', 'main']);
+    }
+    const pathsRun = spawnSync(process.execPath, [resolve('.openspec-kit/bin/integrate.mjs'), 'integrate-paths', '--tip', C, '--base', B, '--expected-default', T, '--json'], { cwd: caller, encoding: 'utf8' });
+    assert.equal(pathsRun.status, 0, pathsRun.stderr);
+    const report = JSON.parse(pathsRun.stdout);
+    assert.equal(report.schema, 'osgk-integrate-paths/v1');
+    assert.equal(report.status, 'ok');
+    assert.deepEqual(report.paths, ['delivery', 'openspec/changes/archive/completion-fixture/tasks.md', 'openspec/changes/completion-fixture/tasks.md']);
+    const paths = mode === 'net paths only'
+      ? ['delivery', 'openspec/changes/archive/completion-fixture/tasks.md']
+      : report.paths;
+    const gitBinary = spawnSync('which', ['git'], { encoding: 'utf8' }).stdout.trim();
+    run(caller, ['remote', 'set-url', 'origin', 'https://github.com/example/fixture.git']);
+    run(caller, ['config', 'url.' + remote + '.insteadOf', 'https://github.com/example/fixture.git']);
+    writeFileSync(join(tools, 'git'), `#!/usr/bin/env node
+const {spawnSync}=require('node:child_process');const args=process.argv.slice(2);
+if(args.includes('get-url'))console.log('https://github.com/example/fixture.git');
+else {const r=spawnSync(${JSON.stringify(gitBinary)},args,{stdio:'inherit'});process.exit(r.status??1);}
+`);
+    writeFileSync(join(tools, 'gh'), `#!/usr/bin/env node
+const endpoint=process.argv.at(-1);
+console.log(JSON.stringify(endpoint.endsWith('/rules/branches/main')?[[]]:endpoint.endsWith('/branches/main')?{name:'main',protected:false}:{full_name:'example/fixture',default_branch:'main',allow_merge_commit:true,delete_branch_on_merge:false}));
+`);
+    chmodSync(join(tools, 'git'), 0o700); chmodSync(join(tools, 'gh'), 0o700);
+    writeFileSync(join(tools, 'paseo'), '#!/usr/bin/env node\nconsole.log("[]");\n');
+    chmodSync(join(tools, 'paseo'), 0o700);
+    const releaseFile = join(dir, 'release.json');
+    writeFileSync(releaseFile, JSON.stringify({ repository: realpathSync(caller), commonDirectory: realpathSync(join(caller, '.git')), operationId: 'completion-fixture', candidates: [{ branch: 'change/completion-fixture', worktreePath: null, expectedLocalTip: C, expectedRemoteTip: null, sourceKind: 'owner-release', provenance: 'fixture owner releases archived branch', operationId: 'completion-fixture' }] }));
+    if (mode === 'correct paths') {
+      for (const removed of report.paths) {
+        const subset = report.paths.filter(path => path !== removed);
+        const rejected = spawnSync(resolve('osgk'), ['integrate', '--target', caller, '--branch', 'change/completion-fixture', '--tip', C, '--base', B, '--expected-default', T, ...subset.flatMap(path => ['--path', path]), '--json'], { encoding: 'utf8', env: { ...process.env, PATH: tools + ':' + process.env.PATH } });
+        const stopped = JSON.parse(rejected.stdout).result;
+        assert.equal(stopped.status, 'stopped');
+        assert.match(stopped.reason, /approved paths/u);
+        assert.equal(stopped.publication, 'not-attempted');
+        assert.equal(run(remote, ['rev-parse', 'main']), T);
+      }
+    }
+    const invocation = spawnSync(resolve('osgk'), ['integrate', '--target', caller, '--branch', 'change/completion-fixture', '--tip', C, '--base', B, '--expected-default', T, ...paths.flatMap(path => ['--path', path]), '--release-file', releaseFile, '--operation-id', 'completion-fixture', '--json'], { encoding: 'utf8', env: { ...process.env, PASEO_CLI: join(tools, 'paseo'), PATH: tools + ':' + process.env.PATH } });
+    const result = JSON.parse(invocation.stdout).result;
+    if (mode === 'correct paths') {
+      assert.equal(result.status, 'integrated', JSON.stringify(result));
+      assert.equal(result.publication, 'verified');
+      assert.equal(run(remote, ['show', '-s', '--format=%P', 'main']), T + ' ' + C);
+      assert.equal(run(remote, ['rev-parse', 'main']), result.mergeTip);
+      assert.equal(run(caller, ['branch', '--list', 'change/completion-fixture']), '');
+    } else {
+      assert.equal(result.status, 'stopped', JSON.stringify(result));
+      assert.equal(run(remote, ['rev-parse', 'main']), T);
+      if (mode === 'net paths only') assert.match(result.reason, /scope|outside|approved/i);
+      else assert.ok(result.recoverableWorktree, JSON.stringify(result));
+    }
+  });
+}
+
+test('completion path report: ambiguous ancestry is read-only', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'osgk-path-failure-'));
+  const run = args => {
+    const output = spawnSync('git', args, { cwd: dir, encoding: 'utf8' });
+    assert.equal(output.status, 0, output.stderr);
+    return output.stdout.trim();
+  };
+  try {
+    run(['init', '-q', '-b', 'main']);
+    run(['config', 'user.name', 'Test']); run(['config', 'user.email', 'test@example.invalid']);
+    writeFileSync(join(dir, 'base'), 'base'); run(['add', '.']); run(['commit', '-qm', 'base']);
+    const B = run(['rev-parse', 'HEAD']);
+    run(['checkout', '-qb', 'left']); writeFileSync(join(dir, 'left'), 'left'); run(['add', '.']); run(['commit', '-qm', 'left']);
+    const left = run(['rev-parse', 'HEAD']);
+    run(['checkout', '-qb', 'right', B]); writeFileSync(join(dir, 'right'), 'right'); run(['add', '.']); run(['commit', '-qm', 'right']);
+    const right = run(['rev-parse', 'HEAD']);
+    // Two default parents neither of which contains the other. commit-tree
+    // makes the criss-cross ancestry exact, without duplicating path logic.
+    const tree = run(['rev-parse', 'HEAD^{tree}']);
+    const C = run(['commit-tree', tree, '-p', left, '-p', right, '-m', 'topic merge']);
+    const T = run(['commit-tree', tree, '-p', right, '-p', left, '-m', 'default merge']);
+    writeFileSync(join(dir, 'untracked'), 'preserve');
+    const snapshot = () => ({refs: run(['show-ref']), head: run(['rev-parse', 'HEAD']), status: run(['status', '--porcelain=v1']), index: readFileSync(join(dir, '.git/index')), working: readFileSync(join(dir, 'right')), untracked: readFileSync(join(dir, 'untracked'))});
+    const before = snapshot();
+    const output = spawnSync(process.execPath, [resolve('.openspec-kit/bin/integrate.mjs'), 'integrate-paths', '--tip', C, '--base', B, '--expected-default', T, '--json'], { cwd: dir, encoding: 'utf8' });
+    assert.equal(output.status, 1);
+    const result = JSON.parse(output.stdout);
+    assert.equal(result.status, 'stopped'); assert.deepEqual(result.paths, []);
+    assert.match(result.reason, /ambiguous/u);
+    assert.deepEqual(snapshot(), before);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
 });

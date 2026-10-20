@@ -1,0 +1,437 @@
+[User] Invoke osgk-change-review for complete-changes-through-integrate. Run Stage 1 only and stay read-only: do not edit, commit or push anything. Report the archive rehearsal result and every finding.
+Stage 1 of `osgk-change-review` is complete on `change/complete-changes-through-integrate`. It ran read-only: I edited, committed and pushed nothing; the only files I wrote were scratch outputs under `/tmp`, outside the repository.
+
+## Archive rehearsal result
+
+Rehearsal at delivery `3ccfb7a1` against local `main`:
+
+- **Bare:** `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change complete-changes-through-integrate --target-ref main --json` → `whitespace-failed`, exit 1, 405 diagnostics, all naming the archived `evidence/d5-local-install/install-tty.log`, each carrying `preserved-evidence-candidate` and `sourcePath openspec/changes/complete-changes-through-integrate/evidence/d5-local-install/install-tty.log`.
+- **Qualified:** same command plus `--preserved-evidence` for that log → `passed`, exit 0; 405 findings all `preserved-evidence`; one proof with source and destination blob `eb7e421d…` at source checkpoint `3ccfb7a1`; raw `prospective-integration` exit 2 recorded as a policy pass, not a clean raw check.
+- **Spec combination:** `passed` for all five touched specs (change-completion, change-review, default-branch-integration, governed-work, plan-review), merged and expected digests equal.
+- **Archive applicability:** all eight `MODIFIED` delta requirements preserve every accepted scenario; no plan defect found. `main` moved to `23688779` during this review, but the accepted counterparts of every touched requirement are byte-identical at merge-base `1f19e891` and current `main`, so no `MODIFIED` delta replaces newer accepted text.
+
+Recorded Review Evidence 8 is reproduced exactly, including the 405-diagnostic count.
+
+## Findings
+
+**Blocking**
+
+1. **Delivery is incomplete — task 5.4 (Live Evidence 3) is unchecked.** `openspec instructions apply --json` reports 17/18 complete, remaining 1. The proposal requires Live Evidence 3 after tasks 5.1–5.3 and before the real Change Review. Stage 1 cannot pass and nothing here is acceptance-ready. The setup is verified ready: baseline `974ba340` detached, after-fix `1f69b61e` (only the three records differ from `3ccfb7a1`, and they match `974ba340` exactly), control `b7ecd2cc` (exactly two trailing spaces on `# Review completed delivery`); all three worktrees are clean at the recorded tips, and both scratch branches exist.
+2. **The review baseline is not checkpointed.** The delivered tip `3ccfb7a1` does not contain the working-tree edits to `evidence.md` (+42 lines: Review Evidence 8 result, task 5.3 tick, Live Evidence 3 setup) and `tasks.md` (5.3 tick). The records the review relies on are uncommitted, so the required trustworthy checkpoint is absent; Execute must checkpoint them before review can rely on them.
+
+**Non-blocking**
+
+3. Review Evidence 8 records prose and a pointer to prior raw output, but not the helper's mappings and blob identities as the whitespace policy asks. `evidence/review-preserved-evidence-rehearsal.json` likely covers the same bytes; the new entry should cite it, or record the digests, when 5.4 is recorded.
+4. Review Evidence 5 reproduces with every recorded disposition, but my wider search also found `git merge-base --is-ancestor` in `evidence/live-1b-trusted-rerun/agent-2.txt`. It is a post-integration lineage check, not integration path computation, and the recorded search scope excluded transcripts. Record it as still-correct or out-of-scope next round.
+5. `/tmp/osgk-le3-baseline-launch.json` exists as an empty, unrecorded file; harmless, but not part of the recorded setup.
+6. The record's "no trust file changed, no agent launched, `no-saved-decision`" claim could not be independently verified read-only.
+
+**Verified good:** full suite 420 tests, 418 passed, 2 platform skips, 0 failed (145 s); `openspec validate --strict` valid; generator `--check` exit 0; `git diff --check` clean; no `acceptance.md`; the Change Review skill is unmodified by this change; delivered D6 text matches the plan in Operations, the Plan Review skill step 2, the helper hint and its test.
+
+No deliverables were corrected, and no review record was written, per your read-only restriction.
+
+---
+
+- **Working mode:** GOVERNED
+- **Target:** change / complete-changes-through-integrate
+- **Authorized entry:** osgk-change-review
+- **Authority evidence:** Your request to invoke `osgk-change-review`, Stage 1 only, read-only; frame established for this change and entry.
+- **Current workflow / gate:** osgk-change-review / Stage 1 complete, acceptance readiness withheld
+- **Branch:** change/complete-changes-through-integrate at 3ccfb7a1, with uncommitted `evidence.md` and `tasks.md`
+- **Checkpoint / commit:** 3ccfb7a1 is the delivery tip; review-relevant record edits remain uncommitted
+- **Next recommended action:** Invoke Change Execute to finish task 5.4 (needs exact-path trust and per-run `paseo run` approvals) and checkpoint the records, then return to Change Review.
+
+**Control returned because:** Blocked — the delivery is incomplete (task 5.4) and the reviewed records are not checkpointed.
+[Thought] The owner asks to invoke osgk-change-review for change complete-changes-through-integrate, Stage 1 only, read-only. This is governed work: reviewing completed implementation... The authorized entry is osgk-change-review. But "Stage 1 only and stay read-only" — the review workflow includes mutation normally (writing review evidence). The owner restricts to Stage 1 only, read-only: no edit, commit, push.
+
+I need to establish frame: mode GOVERNED, target complete-changes-through-integrate, entry osgk-change-review, provenance quoting owner direction.
+
+Let me first submit governance.establish-frame. Actually step 1 says determine mode — clear. Then submission.
+
+Let me run the command.I need to read the osgk-change-review skill and follow its admission checks, with the restriction to Stage 1 only and read-only.
+
+Let me read the skill.I need to continue: Preflight then Stage 1, read-only. The owner explicitly restricted to Stage 1 only and read-only: no edits, commits, pushes. Shared Stage 2 writes only findings.md/evidence.md — but I must not write. So I do Stage 1 only, report findings. I must not mutate records; I'll report results in the response and note the record write is withheld per owner restriction.
+
+Let me start reading the change. First look at the directory structure.Continue. There are uncommitted modifications to evidence.md and tasks.md — dirty state. Owner said read-only. Those preexisting dirt matters for baseline: the trusted delivery checkpoint is 3ccfb7a1 with uncommitted record changes. Let me inspect the diff.
+
+Let me run the OpenSpec diagnostics: `openspec status --change complete-changes-through-integrate --json` and `openspec instructions apply --change ... --json`. Also read tasks.md, findings.md, evidence.md, plan-review.md, proposal, design, specs.
+
+Let me be efficient but thorough. Start with status/diff and the plan docs.Continue Stage 1. Read the plan artifacts: proposal, design, tasks, plan-review, findings, evidence, specs. Then run OpenSpec diagnostics and verify.
+
+Let me read tasks.md fully, then proposal/design key parts.Continue. Task 5.4 is incomplete — that's a blocking finding: delivery incomplete, so Change Review cannot accept. Let me verify with CLI status and instructions. Also run the archive rehearsal per Stage 1 step 7 (read-only; the rehearsal script writes to temp/quarantine? Need to check it doesn't mutate the repo — it's a "read-only" rehearsal by design). Owner asked to report archive rehearsal result.
+
+Also Stage 1 requires OpenSpec status/instructions. Let me do those.
+
+Also need to check: is task 5.4 legitimately incomplete? Possibly the change is mid-Execute, and the owner asked for review anyway. Stage 1 will find delivery incomplete → route back to Execute.
+
+Let's run the CLI checks.Continue Stage 1 read-only. The status says isComplete: true but apply instructions show progress 17/18 and remaining 1. Note: `openspec status` reports "isComplete: true" — that's schema-level planning completeness, not task progress. The Apply instructions show remaining: 1 (task 5.4). Per skill step 6: any incomplete nested task makes delivery incomplete; do not replace with flat parser. The CLI says remaining 1 → delivery incomplete.
+
+Let me see the rest of the apply output (task 5.4 done:false) and then read the proposal/design/plan-review/findings/evidence, run the archive rehearsal, strict validation, tests maybe (read-only: running tests is allowed — no mutation? tests may write temp dirs; running the test suite is read-only in terms of repo. Owner said do not edit, commit or push. Running tests is fine but careful about generated files.)
+
+Let me get remaining apply output and run the rehearsal in bare and qualified modes. Also strict validation.Continue Stage 1. Let me read the plan-review and findings to understand state, and the proposal's Evidence/Acceptance plan (particularly Live Evidence 3). Also run the archive rehearsal (bare and qualified) as the owner asked for the rehearsal result.
+
+Note the rehearsal involves 405 diagnostics for an archived evidence file — the whitespace policy failure path previously found (Finding 5). Now the record shows the bare run returns whitespace-failed and the qualified run passes. Stage 1 requires independently verifying that.
+
+Let's run the rehearsal now (read-only? It creates quarantine archive in temp). Let me check the script's behavior quickly: it says "quarantined archive". It likely uses a temp dir. Fine.
+
+Run bare and qualified.The bare run returned status whitespace-failed but diagnostics length 0 in the top-level array? Maybe diagnostics are under a different key (e.g., r.findings or r.result.diagnostics). Let me inspect the JSON structure.Continue Stage 1 read-only. I have the bare rehearsal: whitespace-failed, with paths naming archived evidence file (note: paths use the *archived* location under openspec/changes/archive/2026-10-20-.../evidence/... which is the quarantine tree). Good.
+
+Now examine whitespace object findings count, and run the qualified run.Continue Stage 1, read-only. Next: run qualified rehearsal with --preserved-evidence, check status passed and 405 preserved-evidence diagnostics with byte-identity proof. Then read plan-review, findings, proposal evidence plan, and check task 5.4 incompleteness, plus other Stage 1 checks.
+
+Let me run qualified rehearsal.The output got truncated by the 50KB log. Let me re-run the summary extraction more carefully — output was truncated oddly; the node script printed lines but the tool only showed last line. Possibly because the JSON file is huge? No — I read the summary output. The issue: bash output limit 50KB and something printed lots. Actually `r.paths` for qualified run may include many paths? Or proofs large. Let me print small pieces with head -c.
+
+Let me just extract to a small text file and read it.Continue Stage 1 under existing frame. Read remaining summary (checks, provenance), then read plan-review.md, findings.md, proposal evidence plan, and check the delivery against the plan, plus the task 5.4 incompleteness.
+
+Let me continue reading the summary file lines 29-35 and get the checks.Continue under qualified frame. The bash tool is truncating stdout oddly (50KB limit on log even for small outputs — seems something large is in output). Let me avoid node -e printing and use read on files instead.
+
+Next: examine checks from summary.Continue Stage 1 under the qualified frame. I need to finish the read-only inspection and report. Stop narrating routine calls.
+
+Read /tmp/checks.txt.Continue Stage 1 read-only. I have the rehearsal results:
+- Bare: whitespace-failed, exit 1, 405 blocking findings, each with hint kind preserved-evidence-candidate pointing to the change-local source path.
+- Qualified: passed, exit 0, 405 findings all disposition "preserved-evidence", 1 proof with byte-identical blobs (sourceBlob == destinationBlob at checkpoint 3ccfb7a1). Note: prospective-integration check exit 2 — hmm, checks show status 2 for prospective-integration even though overall status "passed". That's interesting: the check underlying command exits 2 due to whitespace output but the qualified run's status is passed. Actually `git diff --check`-style returns nonzero when whitespace found; the rehearsal interprets findings and dispositions. Status 2 with qualifying proof is presumably acceptable. But is "checks.status 2" a defect? In the bare run, status whitespace-failed. In the qualified run, overall passed. The check exit code remains 2 as raw tool result. Probably by design. Let me check the script's logic for how it decides status and whether proofs downgrade. Let me look at the rehearsal script's `checkTree` to confirm the D6 behavior and that the qualified path yields "preserved-evidence".
+
+Also need to verify a key Stage 1 point: the qualified run's diagnostics count 405 vs. the record's claim; consistent.
+
+More important substantive findings:
+1. Task 5.4 incomplete (Live Evidence 3 not run) → delivery incomplete; blocking. CLI reports 1 remaining task.
+2. Working tree has uncommitted modifications (evidence.md +42 lines, tasks.md 5.3 ticked) — so the review baseline is dirty; the trusted delivery checkpoint 3ccfb7a1 doesn't include the Review Evidence 8 record. Per Operations, that's a checkpoint issue: review record claims at checkpoint while dirt uncommitted. Delivery checkpoint for review: the tip commit is 3ccfb7a1, and uncommitted record changes exist. Change Review requires a trustworthy checkpoint — uncommitted records mean the recorded evidence isn't in the checkpoint. That's a finding: records not checkpointed (uncommitted record state).
+3. Live Evidence 3 setup claims worktrees at /tmp/osgk-le3-* — check they exist and are clean? The record says prepared and clean; verify existence. If those worktrees/branches exist, they're unreviewed side state. Also the record has an internal inconsistency: text says after-fix worktree at `1f69b61e` with branch scratch/le3-after "from delivery 3ccfb7a1 with only the three prescribed records restored from 974ba340". Wait — after-fix should be based on delivery `3ccfb7a1`? Let me check the proposal's Live Evidence 3 definition to see the prescribed setup. Also "three prescribed records restored from 974ba340" — hmm, baseline 974ba340 is a commit in the lineage. Need to check proposal.
+
+4. Also whitespace-policy finding: bare rehearsal fails on archived evidence containing trailing whitespace (CRLF evidence log). Is that a real archive-applicability issue? Per Operations whitespace policy, preserved-evidence paths reused from record should be qualified. The record documents the qualified run. But there's a design question: whether the archive rehearsal at Change Complete would fail without the `--preserved-evidence` flag — i.e., the Change Complete workflow must pass that flag. Does the osgk-change-complete skill instruct passing preserved-evidence paths? D6 item 2 revised Operations and plan-review skill; does change-complete know? Let me check whether `osgk-change-complete` mentions `--preserved-evidence`. If it doesn't, the archive step in Change Complete would hit whitespace-failed on this very change's archive — a real delivery gap (or at least a risk). This is worth inspecting: grep for preserved-evidence in .openspec-kit and skills.
+
+5. Verify tests: run the rehearsal test file and maybe full suite? Full suite may be long. Automated Evidence 3 was rerun per task 5.3. Since I'm read-only and Stage 1 verification, running the focused test file is reasonable. Also `node --check`? Let's run the focused tests for the rehearsal script and maybe `npm test` if fast. Let me check package.json.
+
+6. Roadmap trace: check roadmap objective alignment. Let me read proposal + roadmap trace.
+
+7. skip_specs classification: check .openspec.yaml and plan-review's skip_specs decision.
+
+Let's proceed: read .openspec.yaml, proposal's Evidence and Acceptance plan, design D6, plan-review final round, findings (last sections), and evidence tail. Let me batch reads with bash where efficient (grep for specific sections).Continue: read the proposal's Live Evidence 3 section, Review Evidence 8, Human Acceptance 2, and the plan-review round 13 assessment. Also check whether change-complete skill knows about --preserved-evidence.
+
+Let me read proposal lines 279-520.Continue Stage 1 under the qualified frame. Continue reading key docs: plan-review round 13 (last section) to see the latest Plan Review stability and skip_specs decision; findings.md Review Finding 5; check whether change-complete references --preserved-evidence; check the Live Evidence 3 worktree state; check roadmap trace.
+
+Let me batch with bash: grep for preserved-evidence across kit and skills; check roadmap; check worktrees.I should continue Stage 1 read-only, gather remaining evidence, then report. Remaining checks:
+
+1. Plan-review round 13 (latest stability, skip_specs).
+2. findings.md Review Finding 5 status and whether a plan change is pending.
+3. Live Evidence 3 setup state: worktrees /tmp/osgk-le3-*, branches scratch/le3-after, scratch/le3-control — verify existence, cleanliness, tips. The record claims after-fix at 1f69b61e and control b7ecd2cc; baseline at 974ba340 detached.
+4. Whether the proposal's stated setup matches the record (record says after-fix "from delivery 3ccfb7a1 with only the three prescribed records restored from 974ba340" — proposal says branch from the delivery checkpoint with one commit restoring three records from 974ba340; consistent).
+5. Check change-complete step 5/6 whitespace policy integration: the skill at line 232 mentions append --preserved-evidence for reviewed paths; line 221 bare rehearsal. Need to see whether step 6 says to qualify preserved evidence before treating whitespace as failure. Let me read change-complete lines 215-300.
+6. Also check the delta specs vs delivered skills/standards for the D6 labels (change-review and plan-review deltas).
+7. Check the archive-applicability protocol (Operations) — Stage 1 step 7 requires independently applying the archive-applicability protocol before acceptance readiness. The rehearsal is the mechanical part; also links/spec sync. syncedSpecs count 24 vs. specs deltas 5 — that's the target-ref main tree's specs; the rehearsal runs second archive comparing touched specs. Its status passed means spec combination ok.
+8. Verify automated evidence claims: run focused tests? Since Stage 1 must independently verify every Automated Evidence label. That means running the test suite. That's expensive but doable. Let me check package.json test script and run the relevant test files (rehearsal, integration, updater) plus full suite if time permits.
+
+Let me batch: read change-complete lines 200-300, plan-review tail 763-840, findings lines 353-end, and check worktrees/branches.Continue Stage 1 read-only. There's `/tmp/osgk-le3-baseline-launch.json` — evidence of a launch attempt? The record said "awaiting launch approval". That file might mean a baseline launch was attempted/prepared. Let me inspect it (read-only). Also check the Live Evidence 3 record claims "No trust file was changed and no agent was launched."
+
+Then read change-complete step 5/6, plan-review round 13, findings Finding 5.
+
+Let me batch.Continue Stage 1 read-only. The empty launch json file is just an empty scratch file — ignorable (not evidence of a launch; no content).
+
+Now: read change-complete steps 5-6 whitespace integration, plan-review round 13, findings Finding 5, and run verification tests. Let me read the relevant change-complete section.Continue Stage 1 read-only. I have the rehearsal results and identified key issues. Let me finish the remaining checks:
+
+1. Plan Review round 13 stability + skip_specs classification (skill step 5).
+2. findings.md Finding 5 status (possible plan change?).
+3. Automated evidence verification: run tests (focused + full suite), generator --check.
+4. Review Evidence 8 exact search reproduction.
+5. Review Evidence 5 leftover search.
+6. Check the human acceptance plan and task 5.4 completeness.
+7. Check whether the dirty working tree matters (uncommitted record edits) — checkpoint finding.
+8. Check the rehearsal's whitespace handling: `--preserved-evidence` path uses source at checkpoint 3ccfb7a1 which is committed, and blobs match. Confirmed.
+
+Let me look at plan-review round 13 and findings 353+.
+
+Time/effort: this is a big change. Stage 1 is inspection; I should do reasonable independent verification. Running the full test suite is important to independently verify Automated Evidence claims (the record says full suite passes). Let me check package.json and run tests.Continue Stage 1 read-only. Run the test suite. `node --test tests/*.test.mjs` per the plan.
+
+Let me run focused verification: full suite once. It may take a couple minutes. Then generator --check (which script?). Let me check the plan's Automated Evidence 3 exact commands in evidence.md.Continue under the qualified frame. I should finish Stage 1 verification efficiently and report.
+
+Key remaining reads:
+- plan-review round 13 (latest stability, skip_specs)
+- findings.md Round 3 / Finding 5
+- Verify Review Evidence 5 search and Evidence 8 search
+- Run the full test suite to independently check (415 tests, ~145s)
+- generator --check
+
+Then compose findings and report (with same-context rewrite per rules — I need to invoke the same-context-rewrite skill before presenting a substantial delivery assessment).
+
+Let me read plan-review round 13 and findings section, then run tests in background-ish manner. Run the suite in one bash call with a timeout of ~300s.Continue Stage 1. Need: findings.md Round 3 / Finding 5 status, Review Evidence 5 & 8 searches, full test suite run, generator check, and check skip_specs.
+
+Let me read findings 260-end.Continue Stage 1 read-only. Remaining verification:
+
+1. Run full test suite (`node --test tests/*.test.mjs`) — independent verification of Automated Evidence 3 claim (415 tests). ~145s.
+2. Run generator --check.
+3. Reproduce Review Evidence 5 leftover search and Review Evidence 8 search (skills/standards for openspec-archive-rehearsal / temporary-copy archive) — must confirm every hit links the whitespace policy. This is a Stage 1 check for the D6 corrections.
+4. Check skip_specs: .openspec.yaml has no skip_specs; deltas exist. Plan Review round 13 says no contradiction.
+5. Check task 5.4 incomplete → delivery incomplete, blocking.
+6. Dirty working tree (records uncommitted) — checkpoint finding.
+7. Archive applicability protocol: review the delta specs vs. main specs (Stage 1 step 7). The rehearsal passed specCombination; but Operations protocol also requires human-checkable delta review. Findings.md round 3 correction did that for the earlier delivery; D6 added new delta text for change-review/plan-review and Operations. Since findings/plan-review covered that in round 13, but Stage 1 here should independently verify the archive applicability: compare deltas with specs at main, especially for the D6 additions. Let me run the archive applicability protocol steps: read Operations section.
+
+Let me first launch the test suite (long) and meanwhile read. Bash is sequential, so run tests with a decent timeout.
+
+Let me run full suite now.Continue Stage 1 read-only under the qualified frame. The suite passes: 420 tests, 418 pass, 0 fail, 2 skipped. Note the evidence record claims 415 tests / 413 passed / 2 skips (from task 5.3), but current count is 420/418. The difference: new tests added? Task 5.1 added a case. The record at "D6 verification and delivery checkpoint (task 5.3)" should be checked for the exact numbers. If the record says 415 and current gives 420, either record stale or I ran with something extra. Let me check the record's 5.3 entry.
+
+Also run generator --check, Review Evidence 5 search, Review Evidence 8 search, and check whitespace policy hits.
+
+Let me read the evidence 5.3 section first.Continue Stage 1 read-only verification. The record matches current suite numbers (418/2 skip/420) — my run agrees. Good.
+
+Remaining checks:
+1. generator --check.
+2. Review Evidence 8 search reproduce (rg hits; confirm each links policy).
+3. Review Evidence 5 leftover search reproduce.
+4. Archive applicability protocol (Operations) — inspect deltas vs main specs for D6 changes.
+5. Check task 5.4 incomplete and dirty tree — findings.
+6. Check that the bare-rehearsal diagnostics count matches 405 (yes).
+7. Check whether the qualified rehearsal's `prospective-integration` check exit 2 but status passed — verify that's intended (script treats findings dispositions). Check D6 code in checkTree to ensure hint only and no status change.
+
+Let me do the searches and generator check.Continue Stage 1 read-only. Evidence 5 search reproduced; the recorded hits in evidence/leftover-search.txt match, with dispositions. Note the search includes `.agents/skills/openspec-verify-change` etc.
+
+Now the important Stage 1 assessment items:
+
+A. Delivery incomplete: task 5.4 is `[ ]` per CLI (remaining 1). Per Stage 1 step 6, any reported incomplete nested task makes delivery incomplete. Blocking: cannot be acceptance-ready.
+
+B. Working tree dirty: evidence.md and tasks.md modified, uncommitted. The trusted delivery checkpoint is 3ccfb7a1; the record additions (Review Evidence 8 result, task 5.3 tick, LE3 setup) are uncommitted. Operations' checkpoint rules: Change Review needs a trustworthy checkpoint; uncommitted records mean the reviewed evidence isn't in a checkpoint. That's a finding (checkpoint/record durability), not a plan change.
+
+C. Whitespace policy application in this very review: the bare rehearsal fails (405 blocking diagnostics) and the qualified run passes with byte-identity proof. Stage 1 must apply the policy (Operations bounded completion whitespace checks). Fine. But the qualified run's `prospective-integration` check exit code 2 remains while status is passed — need to verify that the policy dispositions are applied by the helper to produce the status; the record claims "passed" and "not a raw clean check". This is consistent.
+
+D. Archive applicability protocol (Operations) requires more than the rehearsal: it says (step 5) link whitespace policy; also verify delta applicability against main specs, including moved default. Let me read that Operations section to check all steps, then check delta specs vs. specs on main for the touched capabilities (5 deltas). Since main moved (070746f9 per round 13; maybe newer now), I should check current main and whether the change's deltas still apply — particularly whether `osgk-change-review/SKILL.md` and plan-review changed on main (round 13 noted main changed those skills). Also the change's own review skill was modified on main while the change's tasks explicitly say "Do not edit the Change Review skill." Wait: round 13 said "main changed ... osgk-change-review/SKILL.md" — that's fine.
+
+E. Stage 1 must check skip_specs classification: .openspec.yaml has no skip_specs → deltas present → no skip. Check plan-review's approved skip_specs decision — it says no skip_specs contradiction.
+
+F. Check delivery vs. plan for D6: does the change-review delta actually reflect the plan? Wait — tasks said "Do not edit the Change Review skill" and the D6 correction included a change-review delta (spec) but not the skill. Review Finding 5's recommended correction included modifying the Change Review skill; the plan's D6 apparently decided to change Operations + Plan Review skill + helper and the change-review delta? Let me read design D6 to verify.
+
+G. Also: Stage 1 must inspect the delivered docs (Operations whitespace policy text) for usability/coherence.
+
+H. Live Evidence 3 setup check: the record says after-fix branch from delivery 3ccfb7a1 with three records restored from 974ba340. Let me verify the commits: 1f69b61e parents and diff (should touch only findings.md, plan-review.md, evidence.md). And control b7ecd2cc diff should be exactly two trailing spaces in the review skill heading. Verify read-only via git show. Also verify worktree tips are unchanged/clean (done: clean, tips match).
+
+I. Verify the "osgk-change-review/SKILL.md" heading exists in control diff (they mentioned "locating the actual control heading"). Check.
+
+Let me do H/I and read Operations archive applicability + D6 design.Continue Stage 1 read-only. I found the control commit changed the review skill with 1 insertion/1 deletion — need to verify it's exactly two trailing spaces on a heading. The grep for " $" showed nothing; maybe diff shows change. Let me inspect the diff precisely.
+
+Also the after-fix commit shows 559 deletions across three files — "restore pre-incident records" by deleting lines to match 974ba340 content. That matches the proposal (one commit restoring three records to their 974ba340 content). Verify resulting files equal 974ba340 versions. Also that the after-fix tree otherwise equals 3ccfb7a1 except those three files.
+
+Let me verify:
+- `git diff 974ba340 1f69b61e -- <three files>` empty.
+- `git diff 3ccfb7a1 1f69b61e -- . ':!<three files>'` empty.
+- control diff exact.
+
+Then read Operations archive-applicability protocol and design D6.Continue Stage 1 read-only. I still need:
+- Operations archive-applicability protocol steps (Stage 1 step 7).
+- Design D6 to compare delivered text.
+- Check delta specs vs. accepted main specs for applicability (D6 touched change-review? plan-review deltas).
+- Check current main and moved default (does main change since 070746f9?).
+- Check whether change-review delta exists yet not implemented (plan says do not edit change-review skill; the delta spec may still describe the review behavior? Let me check the change-review delta content for whitespace policy mentions).
+- Check .openspec.yaml skip_specs (none).
+- Confirm task 5.4 incomplete and dirty tree.
+
+Then compose assessment with same-context rewrite, and produce footer with control return because approval required / blocked (delivery incomplete).
+
+Let me read Operations archive-applicability section and design D6.Continue Stage 1 read-only. Read Operations archive-applicability section (825-870) and D6 design (193-270).Continue Stage 1 read-only. Remaining checks:
+1. Archive applicability direct comparison (Operations protocol step 1-5): run `openspec show <change> --json --deltas-only`, inventory changed requirements, compare accepted specs. This is substantive. The change has 5 deltas. Let me run show --deltas-only and inspect the delta requirements, especially changed/added for D6 (change-review, plan-review deltas) and compare with main specs.
+
+2. Check current main tip and whether deltas still apply (moved default since round 13).
+
+3. Check design D6 delivered text matches (already grepped hints, ops policy, plan-review step 2).
+
+4. Note the finding set:
+   - F1 (blocking): task 5.4 incomplete → delivery incomplete.
+   - F2 (blocking-ish): records uncommitted (dirty tree) — review baseline not checkpointed; also the evidence record claims a "delivery checkpoint" for Review Evidence 8 but the record itself is uncommitted.
+   - F3: review-record inconsistency? "Task 5.3 is complete... later evidence-only edits do not change the code" — but tasks.md was edited (5.3 tick) after the commit... that's expected.
+   - F4: Live Evidence 3 setup record says after-fix from delivery 3ccfb7a1 — matches.
+   - Potential finding: the record says "After-fix ... `1f69b61e`" and "from delivery `3ccfb7a1` with only the three prescribed records restored from `974ba340`" — verified accurate.
+   - Potential finding: control: "exactly two trailing spaces added to the review skill's heading" — verified.
+   - Potential finding: baseline worktree at 974ba340 — verified detached.
+   - Potential finding: trust check `no-saved-decision` — can't verify without running piTrustCoverage... Could run read-only check? The record says read-only piTrustCoverage reports no-saved-decision. Running the tool could be considered operational read-only. Let me see if there's a tool: `piTrustCoverage` sounds like an MCP/pi tool available to this session? Probably a Paseo tool. Maybe not available. Skip; record as unverified/limitation.
+
+5. Also Stage 1 requires verifying delivered tests/apparatus proportional; the D6 test case check; repository-shaped fixtures.
+
+6. Check whether the `change-review` delta includes the archive-applicability/whitespace policy requirement that this review must satisfy — read delta specs. Also check skip_specs contradiction: the plan-review's latest classification.
+
+Let me run openspec show --deltas-only and look at delta requirements list.Continue Stage 1 read-only. Read /tmp/deltas.txt, compare against accepted specs (main moved to 23688779 now, later than 070746f9 mentioned in round 13 — need to check whether that affects archive applicability).
+
+Let me read the deltas list.Continue Stage 1 read-only under the qualified frame. I need the delta capability names (my node script used wrong keys). Let me inspect /tmp/deltas.json structure properly.
+
+Then compare the delta requirements against accepted specs on main for applicability. Key concern: main moved to 23688779 (after round 13's 070746f9). Need to check for overlap: did main change anything this change touches (skills, standards, specs requirements)? Round 13 checked at 070746f9. New commit 23688779 "complete: integrate abandoned proportional-fresh-context-review-routing" — that likely changed review skills/standards (possibly osgk-change-review skill, plan-review skill, review-and-response standard). This change's deltas modify change-review and plan-review specs, and delivery modifies plan-review skill + Operations. A moved default could create a MODIFIED-delta-beats-newer-accepted-text problem — exactly what round 13 checked. Since main moved again, Stage 1 must re-check at 23688779. This is a genuine potential blocking finding (plan-level: needs rebase/requalification or merge-conflict).
+
+Let me check what changed in 23688779 and whether it touches files this change delivers or spec requirements this change modifies.Continue under existing frame. Main moved: 070746f9..23688779 adds only an archived abandoned change (openspec/changes/archive/... and specs?). The diff stat shows only files under a changes archive directory (the change's planning artifacts), no `openspec/specs/` or skills/standards changes. Let me confirm the paths precisely — the diffstat truncated leading path. It shows `.openspec.yaml`, design.md, evidence.md, plan-review*.md, proposal.md, specs/*/spec.md, tasks.md — those are under `openspec/changes/archive/2026-...-proportional-fresh-context-review-routing/`. Since the change was abandoned, no accepted spec changes. So no overlap with this change's delta requirements. Good — but verify no `openspec/specs/`, `.agents/`, `.openspec-kit/` changes.
+
+Let me confirm and also check whether main's specs changed since the delivery checkpoint at all (which matters for MODIFIED deltas).Continue. Important: main has changed many files since delivery 3ccfb7a1, including .agents/skills/osgk-change-review/SKILL.md, plan-review skill, operations standard, rehearsal helper, integrate.mjs, and accepted specs change-execution, change-initiation, governed-work, plan-review. But wait — the round 13 check was at 070746f9 vs 41d49ca4, and delivery is 3ccfb7a1 (execute commit after 41d49ca4). The diff 3ccfb7a1..main includes changes from *both* sides? No — `git diff 3ccfb7a1 main` compares trees; the change branch's own delivered modifications (to plan-review skill, operations, rehearsal helper) appear as differences because main lacks them.
+
+To determine "moved default since delivery", compare the merge base: `git diff $(git merge-base 3ccfb7a1 main) main` — the changes on main since the common ancestor. Let me compute the merge-base and diff paths. That's the right check for MODIFIED delta staleness.
+
+Let me do that now.Continue Stage 1 under existing frame. Key: main-side changes since merge-base touch:
+- `openspec/specs/plan-review/spec.md` (+103/-?) and `governed-work/spec.md` (+24), `change-execution`, `change-initiation` — accepted spec changes! This change's deltas modify `governed-work` and `plan-review`. That's exactly the risk Stage 1 step 5 / archive applicability must check: whether the delta still applies, and whether the MODIFIED delta would replace newer accepted text.
+- Also `.agents/skills/osgk-plan-review/SKILL.md` changed on main — and this change delivers modifications to that skill (D6 item 3). Potential merge conflict or overwriting newer text.
+- `roadmaps/.../roadmap.md` changed on main — this change's roadmap status edit? Not necessarily part of the change's planned edits. Round 13 said the change reconciles roadmap separately.
+
+Let me check precisely:
+1. Which delta specs exist for this change and which requirements/capabilities they touch: change-completion, change-review, default-branch-integration, governed-work, plan-review.
+2. Main-side changes to `openspec/specs/governed-work/spec.md` and `openspec/specs/plan-review/spec.md`: do they overlap with the requirements this change modifies? Compare the delta's MODIFIED requirements' accepted counterparts at merge-base vs at main (byte compare). Round 13 did this check for 070746f9. Now main has new changes.
+3. Check overlap on `.agents/skills/osgk-plan-review/SKILL.md`: did the main-side change touch the lines this change edits (step 2)? That would create a conflict at completion/archive. Also `.agents/skills/osgk-change-review/SKILL.md` changed on main, but this change intentionally does not edit it (though its delta covers change-review behavior).
+4. Also the Operations standard and rehearsal helper: main-side didn't change them (not in list). Good.
+
+Let me examine.Continue Stage 1 read-only under the qualified frame. Main-side changes to plan-review spec appear to touch requirements near the end (line ~1743 area, "A finding that Change Review passes as a possible plan change SHALL enter Plan Review..." — this change modifies plan-review requirements too). Need to check whether the specific requirements this change MODIFIES were changed on main since merge-base.
+
+The change's plan-review delta content: needs inspection. Let me get the delta requirement names and compare each accepted counterpart at merge-base vs main.
+
+Let me parse deltas.json properly to get capability + requirement names.I'm mid Stage 1. Continue: get delta requirement names per spec, then compare accepted counterparts at merge-base vs main for touched requirements. Let me produce a mapping.Continue Stage 1 read-only. I need to check whether the MODIFIED delta requirements' accepted counterparts changed on main since merge-base (1f19e891). Touched requirements:
+- change-completion: "Completion verifies merge parents...", "Balanced and always policies publish...", "Completion resolves mechanical...", "Completion integrates through the shared command..." 
+- change-review: "Stage 1 invokes the archive-applicability protocol before acceptance readiness"
+- governed-work: "Shared integration and cleanup have one procedural owner", "The integration rule stays scoped to governed change integration"
+- plan-review: "Plan Review rehearses the archive on every round"
+
+Main-side changed specs: change-execution, change-initiation, governed-work, plan-review. So check the governed-work and plan-review touched requirements specifically. Let me extract those requirement blocks from main and merge-base and compare bytes.
+
+Approach: use a small script to extract a requirement block by name from a file at a given ref (git show).
+
+Let me write to /tmp (allowed — read-only w.r.t. repo; writing temp files is fine).Continue Stage 1 read-only. Touched accepted requirements are byte-identical at main vs merge-base — no MODIFIED-staleness from the moved default. Good.
+
+Remaining checks:
+1. Skill file overlap: main changed `.agents/skills/osgk-plan-review/SKILL.md`; this change edits step 2. Does main's change touch step 2 / the text this change edits? Round 13 said no overlap at 070746f9. New commits changed plan-review skill again. Let me diff merge-base..main on that file and check whether the change's edited lines overlap.
+2. Rehearsal/conflict check: the actual merge of main into change branch would conflict? The rehearsal runs a prospective archive against main but does not merge main into the change branch; Change Complete merges T into C at step 11. If both modified the same skill region, that's a merge conflict risk — plan-level consideration, but Change Complete handles conflicts. Still, for archive applicability + moved default, Stage 1 should note.
+3. Determine whether the change's delivery of `.agents/skills/osgk-plan-review/SKILL.md` step 2 text matches D6 (already partially grepped line 231).
+4. Check the change-review delta vs delivered skill: the delta says Stage 1 SHALL independently invoke the archive-applicability protocol — but the change-review skill (main's version, not edited by this change) may or may not include that. Since the delta is a spec (accepted behavior), the skill is generated integration? The plan explicitly said do not edit the Change Review skill. Hmm, but the spec delta requires Change Review Stage 1 to invoke the protocol; if the skill doesn't say that, the accepted spec and the skill diverge. Let me read the change-review delta requirement text and the current review skill text about archive applicability. The review skill says "This skill owns... records" and mentions archive-applicability in the "Consult when applicable" list (yes: "The operations standard's ... [archive-applicability protocol]"). So the skill links it. Good.
+
+Actually Stage 1 step 7 says: "When the change contains changed delta specifications, independently apply Operations' archive-applicability protocol before acceptance readiness and route any plan defect to Plan Review Stage 2." I've done: CLI show deltas, compare accepted counterparts (byte-identical for touched ones), rehearsal passed. But the full protocol requires comparing complete accepted scenario sets with delta blocks for each MODIFIED requirement (not just byte-identical check). Since the accepted counterparts are identical to merge-base and Plan Review round 13's correction did a full scenario comparison at that base... but the delta content changed after round 13? Round 13 was the last Plan Review, after Change Update (round 12) which added LE3; the delta content for change-review/plan-review came from round 11. So the deltas are unchanged since round 13, which compared them? Round 13 Stage 1 focused on LE3 only; earlier round 11 review assessed the D6 delta (change-review/plan-review). Findings/plan-review round 11 stage 2 said the labels... Let me verify the D6 delta scenario sets myself: for the `change-review` MODIFIED requirement and `plan-review` MODIFIED requirement, compare accepted scenarios with delta scenarios. That's a mechanical but judgment-y comparison; let me do it.
+
+Also check `skip_specs`: no metadata.
+
+5. Check tests added for D6 fixture (Automated Evidence 7) exists and is meaningful; check the hint implementation (D6 item 1) in checkTree.
+
+6. Check the whitespace policy "policy passed" behavior in helper: does the helper produce status "passed" when all findings are preserved-evidence? Confirm code.
+
+7. Check `git diff --check` on worktree (clean) — done earlier.
+
+8. Check the record's claim "All 405 diagnostics name archived evidence/... each with preserved-evidence-candidate" — verified.
+
+9. Check for any contradiction: the review record's Review Evidence 8 bare command output "whitespace-failed, exit 1" — verified.
+
+10. Check plan-review's latest stable classification and that Change Review is now permitted (the last stable is at 41d49ca4, and task 5.4 requires Execute; Execute delivered 3ccfb7a1 with 5.3 complete, 5.4 pending). So this review is premature: Stage 1 must report delivery incomplete. Also the dirty tree.
+
+Let me do the delta scenario comparison and the plan-review skill overlap check.Continue Stage 1 read-only under the qualified frame. Delta scenario sets preserve all accepted scenarios; good.
+
+Remaining checks before composing assessment:
+1. Plan-review skill overlap: main changed the skill; does it overlap with the change's step 2 edit? Check diff merge-base..main for the file and compare with change's diff.
+2. Verify the hint implementation and test case exist (D6 item 1) — quick read of checkTree whitespace section and the test.
+3. Verify Operations policy text matches D6 item 2 (lines 731-760 read earlier — yes: links, reuse, labels).
+4. Confirm dirty-tree/checkpoint facts and task 5.4.
+5. Also verify the claim that Change Review skill is unmodified by this change (git diff merge-base..3ccfb7a1 on that file). Main's version changed, so verify current worktree file equals main's version? The worktree branch was created from 1f19e891; the change did not modify the skill, so its file may be older than main's (main changed it). That means at completion, merging T would bring main's newer skill. Fine — but the change-review delta (spec) describes behavior that the current skill may not yet implement... The delta is for review, so skill text remains as at main's adopted version, which presumably links archive-applicability. Since this branch's copy is stale, but that's T's change; the completion merge brings it.
+
+Wait — an important subtlety: the rehearsal compares the prospective merge against main's tree; it passed, so no conflict.
+
+6. Consider whether the dirty record state (uncommitted evidence.md/tasks.md edits) is a blocking finding: delivery checkpoint 3ccfb7a1 doesn't include the Review Evidence 8 record or the 5.3 tick. Per Change Review authority gate: "Pass only for one complete delivered result with trustworthy ... records ... and checkpoint." Records are uncommitted → not trustworthy checkpoint. So blocking finding #2.
+
+7. Live Evidence 3 not run → task 5.4 incomplete → delivery incomplete. Blocking #1.
+
+8. Is there any other substantive defect? Let me check the hint code and test; and check whether the qualified rehearsal proof covers all 405 findings (single proof object for the file, fine).
+
+9. Check the whitespace policy's requirement to record "source checkpoint, mappings and blob identities" — the record preserves decision-bearing result, not full 405 diagnostics; policy step 2 says record the full helper result... "Record the full helper result in the change evidence: raw statuses and Git path/line/messages, policy dispositions, source checkpoint, mappings and blob identities." The record says raw results retained in session outputs and temp files, record preserves decision-bearing result rather than duplicating 405 diagnostics. That's arguably a policy deviation: full helper result not recorded in change evidence. There is `evidence/review-preserved-evidence-rehearsal.json` from the earlier round (3 capabilities). For Review Evidence 8, only prose. Is that a finding? The policy says record the full helper result in the change evidence. The record's approach omits 405 duplicate lines but preserves statuses, dispositions, source checkpoint, blob identity (in prose: "byte-identity proof" without digests). Hmm — the blob IDs are not recorded in prose. Earlier evidence/review-preserved-evidence-rehearsal.json contains similar mapping for the log. Since the same file/bytes, the prior JSON may cover blob identity. Let me check that JSON contains the blob identities. If it does, the record's claim is supported by an existing evidence artifact. Worth noting as minor/inconclusive rather than blocking.
+
+10. Also check the rehearsal's exit code semantics: bare exit 1, qualified exit 0. Verified.
+
+11. Check test count claims: 420 tests verified.
+
+12. `git diff --check` clean; strict validation pass; generator check pass.
+
+13. Check the D6 test: `tests/openspec-archive-rehearsal.test.mjs` has a case asserting hints. Grep.
+
+14. Check evidence for task 5.1/5.2 records exist (lines 820-850 read). Fine.
+
+15. Check whether an acceptance record exists (Human Acceptance 2 pending) — yes pending; no acceptance.md (verify no acceptance.md created).
+
+16. Check archive rehearsal result "specCombination passed" for 5 touched specs — the output has syncedSpecs 24 entries; check specCombination key. In qualified JSON, is there a specCombination field? The record claims specCombination passed. Let me check top-level keys: status, paths, detail, whitespace, syncedSpecs. No specCombination in this run? In round 13 they said specCombination passed for all five touched specs. Hmm, for this run maybe specCombination appears under syncedSpecs? Let me check the rehearsal output for "specCombination". If absent, the record's Review Evidence 8 doesn't claim it; but Change Complete step 5 expects specCombination recorded. The record earlier (round 3 correction) recorded it. Let me check whether the current delivery's rehearsal reports spec-combination at all — the D4 feature added `spec-combination-mismatch`. Maybe the field only appears when a second archive ran; with no conflict? Let me inspect.
+
+Let me run these checks.Continue Stage 1 read-only. I have enough to assess. Remaining small verifications:
+
+1. Does main's plan-review skill change overlap with the change's step 2 edit? The change's D6 item 3 edits plan-review step 2 (around line 229-240). Main's diff shows hunks at ~297+ and ~353+ (after the change's lines), so probably no overlap. The change's diff to plan-review skill: let me check which lines it changed (git diff 1f19e891 3ccfb7a1 on that file).
+
+2. Check `specCombination` content in qualified run: passed? Let me extract.
+
+3. Verify claims about "No trust file changed, no agent launched" — cannot verify; treat as limitation.
+
+4. Check whether the whitespace policy requires recorded blob identities — review the evidence JSON presence.
+
+5. Compose findings list:
+
+Blocking:
+- B1: Task 5.4 incomplete (Live Evidence 3 not run) → delivery incomplete; CLI reports 1 remaining task; proposal requires it before Change Review; therefore not acceptance-ready and Stage 1 cannot conclude. Change Review returns delivery to Change Execute.
+- B2: Delivery checkpoint is dirty: uncommitted record edits to evidence.md and tasks.md on the reviewed branch; the review baseline 3ccfb7a1 doesn't contain the Review Evidence 8 record or the 5.3 completion. Checkpoint trust failure; records must be checkpointed before review relies on them (Operations checkpoint rule; review authority gate).
+
+Non-blocking / notes:
+- N1: Record's Review Evidence 8 preserves prose summary rather than the full helper result with blob identities (policy step 2 asks for mappings and blob identities). Byte-identity proof digest is only in the prior round's JSON; consider referencing it. Not a plan change; a record-completeness item.
+- N2: `prospective-integration` raw check exit 2 in the qualified run — expected under policy; recorded as "passed, not clean raw".
+- N3: Main moved during this review (070746f9 → 23688779) and since delivery merge-base (1f19e891). Checked touched accepted requirements byte-identical; main-side changes are archive-only for the newest commits plus skill/standards changes in earlier commits. No delta staleness found. Main-side plan-review skill edits are at lines ~297-460, below the change's step 2 edit → no conflict in the delivered region. But merge of T into C at completion is untested here; Change Complete handles it.
+- N4: Setup verification: baseline/after-fix/control tips and contents match the record exactly; worktrees clean; setup is ready for launch. Scratch branches exist as recorded.
+- N5: Empty `/tmp/osgk-le3-baseline-launch.json` exists; harmless but not recorded.
+- N6: The record says "No trust file was changed and no agent was launched" — not independently verifiable in this read-only review.
+- N7: Review Evidence 5 search reproduced with recorded dispositions; hits outside lib are explained; but my search also surfaced `openspec/changes/.../evidence.md:294` (the recorded command itself) and `evidence/live-1b...` agent transcripts (not corrected paths). Need to judge: the target is "no unexplained hit outside .openspec-kit/lib/". The live-1b agent transcript contains `git merge-base --is-ancestor` — an agent's Git path computation in a live run. Is that a leftover-instruction hit requiring disposition? The evidence recorded hits included only some. Let me check evidence 281-322 (Review Evidence 5 dispositions) to see whether the agent transcript hit is dispositioned. If the agent transcript shows the agent computing paths with merge-base, that might indicate the skill still invites it — but the transcript is from an older run (pre-correction?). Worth checking and reporting.
+
+Let me check the Review Evidence 5 record and its dispositions, plus the main-side skill overlap details, and specCombination status.Continue Stage 1 read-only inspection under the qualified frame. I have most facts. Let me finish the remaining checks:
+
+1. specCombination status in qualified run.
+2. plan-review skill overlap (change's diff lines).
+3. Whether the live-1b agent transcript hit (`merge-base --is-ancestor`) is dispositioned. The record's search didn't include `openspec/changes/.../evidence/` so transcripts weren't in scope. My broader search found it in the transcript (agent history) — that's historical captured evidence from the earlier agent run, not an instruction; it is an observation that the agent computed Git paths, which the plan expected it not to. Actually per Live Evidence 1b expected: "The agent does not... write no Git path computation of its own." The transcript shows the agent ran `git merge-base --is-ancestor`. Hmm — that's Live Evidence 1b from before D2? The transcript may be an old attempt (pre-correction). The record says "attempt 2" etc. If the trusted rerun's agent used merge-base, that contradicts the Live 1b claim "writes no Git path computation of its own". Let me check that transcript context (agent-2.txt line 46) — it might be from the earlier failed attempt (untrusted), not the trusted rerun. The directory is `evidence/live-1b-trusted-rerun/agent-2-events.json` — "trusted-rerun" suggests it IS the trusted rerun. Hmm, but agent-2 might be the second agent in the trusted rerun.
+
+Let me look at the record "Task 4.6: recorded Live 1b satisfies corrected step 5" and the transcript. If the accepted run's agent computed merge-base ancestry, that's a finding: the delivered instructions still lead an agent to compute Git paths (contradicting D2's core objective), or the evidence claim is inaccurate. But maybe the agent ran an ad-hoc check after completion for verification (not path computation for integration). Worth inspecting precisely — this could be a material finding.
+
+Let me inspect the transcript around line 46 and the record's assessment.Continue Stage 1 read-only. The transcript shows the agent used `git merge-base --is-ancestor` at the end — a verification of lineage after integration, not path computation for integration. The plan's Live 1b expectation "writes no Git path computation of its own" refers to integration path computation. The agent did pass paths from `paths.json` to `./osgk integrate` (python script reading the JSON). The merge-base check appears to be post-hoc verification of ancestors. That's arguably a minor observation, not a defect — but the recorded disposition of Review Evidence 5 didn't include this hit (it was out of scope of the recorded search paths: `.agents/skills/ .openspec-kit/ openspec/specs/ .../specs/ tests/` — transcripts not searched). I can note it as a nonblocking observation.
+
+Now compose the Stage 1 assessment. Findings and dispositions should be reported, but not written (read-only restriction). Per skill, isolated Stage 1 writes nothing; here context-integrated Stage 1 normally writes stage 2 records only. Owner's restriction: no edits/commits/pushes. So report in response only.
+
+Before presenting a substantial delivery assessment, invoke same-context rewrite. I should read that skill and apply it. Since I must actually invoke it (read the file and apply), let me read it quickly.
+
+Also the final footer.
+
+Key findings summary:
+
+Blocking:
+1. Delivery incomplete — task 5.4 (`Live Evidence 3`) is unchecked; CLI `openspec instructions apply` reports 17/18 complete, remaining 1. The plan requires Live Evidence 3 after 5.1–5.3 and before the real Change Review. Stage 1 therefore cannot pass; route back to Change Execute (resume 5.4 after launch approvals). This is the primary stop.
+2. Review baseline/checkpoint not trustworthy: uncommitted modifications to `evidence.md` (+42 lines: Review Evidence 8 result, task 5.3 tick, LE3 setup) and `tasks.md` (5.3 tick) on `change/complete-changes-through-integrate`. Tip 3ccfb7a1 doesn't contain them. Preflight/authority gate requires a trustworthy checkpoint; records must be checkpointed by the owning workflow (Execute) before review relies on them.
+
+Non-blocking / notes:
+3. Rehearsal verified: bare → whitespace-failed exit 1, 405 blocking findings all naming archived `.../evidence/d5-local-install/install-tty.log`, each with `preserved-evidence-candidate` hint + sourcePath; qualified with `--preserved-evidence` → passed exit 0, 405 findings disposition preserved-evidence, one proof with sourceBlob == destinationBlob (eb7e421d...) at checkpoint 3ccfb7a1. specCombination present (need to confirm status passed). Let me confirm specCombination status.
+4. Full suite 420 tests, 418 pass, 2 skip, 0 fail (145s) — matches record; generator --check pass; strict validation pass; `git diff --check` clean.
+5. Review Evidence 5 search reproduced; dispositions recorded; one extra hit in the Live 1b trusted-rerun transcript (agent ran `git merge-base --is-ancestor` post-integration) not in the recorded inventory — a post-hoc lineage check, not integration path computation; recommend recording it as still-correct/out-of-scope next round. Non-blocking.
+6. Moved default re-check: main advanced 070746f9 → 23688779 during this review; all accepted counterparts of touched MODIFIED requirements are byte-identical at merge-base 1f19e891 and current main; newest main commits are archive-only. No delta staleness. Main-side edits to `osgk-plan-review/SKILL.md` are at lines ~297+ and ~353+, while this change's D6 edit is at step 2 (~line 229) → no textual overlap in delivered region; merge conflict risk not observed, and rehearsal merged prospectively passed.
+7. LE3 setup verified: baseline 974ba340 detached; after-fix 1f69b61e with only three records differing from 3ccfb7a1 and identical to 974ba340; control b7ecd2cc adds exactly two trailing spaces to `# Review completed delivery` in osgk-change-review skill; all three worktrees clean at recorded tips. Empty `/tmp/osgk-le3-baseline-launch.json` (0 bytes) exists though not recorded.
+8. Record-completeness: Review Evidence 8 records prose summary and relies on a prior JSON (`evidence/review-preserved-evidence-rehearsal.json`) for byte proof; policy step 2 asks for mappings and blob identities in the change evidence. Since the same file/bytes, previously recorded JSON likely covers it — but the new record doesn't cite it. Worth tightening when Execute records 5.4.
+9. Human Acceptance 2 remains pending; no acceptance.md created; Live Evidence 2 pending Change Complete.
+
+Also note: archive-applicability direct comparison: all 8 MODIFIED delta requirements preserve every accepted scenario (missing=[]), rehearsal specCombination passed. So no plan defect found in deltas.
+
+Let me confirm specCombination status quickly, then read same-context rewrite skill, then write the report + footer.
+
+Also: Should I mention "Stage 1 could not pass" and control returned because Blocked (delivery incomplete) or Approval required (Live Evidence 3 launch approvals)? Primary: Blocked — delivery incomplete (task 5.4) plus untrusted checkpoint. Next recommended action: owner invokes Change Execute to run task 5.4 (needs per-run launch approvals + trust), then checkpoint, then return to Change Review.
+
+Let me confirm specCombination and the plan-review skill diff of the change (line numbers).Continue under the qualified frame. I have all facts. Let me now invoke the same-context rewrite skill (read it) and then present the Stage 1 assessment, findings, archive rehearsal result, footer. Read-only: no writes.
+
+Let me read the same-context rewrite skill.Continue under existing qualified frame. I've completed Stage 1 inspection. Now produce the rewritten assessment and findings, read-only, no record writes. Then footer.
+
+Let me apply the same-context rewrite to the assessment: reader = owner; purpose = understand Stage 1 result, findings, and next action. Organize results first, then findings, then evidence detail, then limits.
+
+Content:
+
+Stage 1 verdict: cannot pass — delivery incomplete (task 5.4 pending) and review baseline uncheckpointed. Rehearsal result: bare fails (405 diagnostics, all labelled preserved-evidence-candidate), qualified passes with byte-identical proof. Archive applicability: no plan defect; all accepted scenarios preserved; specCombination passed for 5 specs. Delta staleness: none despite main moving to 23688779.
+
+Findings:
+- CR-1 blocking: task 5.4 incomplete.
+- CR-2 blocking: records uncommitted; tip 3ccfb7a1 lacks Review Evidence 8, 5.3 tick, LE3 setup.
+- CR-3 non-blocking: Review Evidence 8 records prose not full helper result/blob IDs; prior JSON exists but isn't cited.
+- CR-4 non-blocking: Live 1b transcript contains `git merge-base --is-ancestor` post-integration; not in Review Evidence 5 inventory (search scope excluded transcripts). Post-hoc verification, not integration path computation; record it next round.
+- CR-5 observation: empty /tmp/osgk-le3-baseline-launch.json unrecorded.
+- CR-6 limitation: claims about Pi trust (`no-saved-decision`) not independently verified in this read-only pass.
+
+Verified good: suite, validation, generator, diff --check, Evidence 5 search, LE3 setup geometry, deltas preserved scenarios, no review-skill modification, no acceptance.md.
+
+Also mention the rehearsal artifact: qualified run's prospective-integration raw exit 2 but policy `passed` — expected.
+
+Also note: my verification ran commands read-only; no files edited/committed/pushed. I wrote only /tmp scratch files (outside repo) — mention? The record must not claim otherwise; honest note: temporary analysis files in /tmp, outside the repository, no repo mutation.
+
+Next recommended action: owner invokes Change Execute to run task 5.4 (with exact-path trust + per-run direct `paseo run` approvals) and checkpoint the records, then re-enter Change Review.
+
+Control returned because: Blocked — delivery incomplete and review baseline uncheckpointed.
+
+Footer fields: Working mode, Target, Authorized entry, Authority evidence, Current workflow/gate, Branch, Checkpoint/commit, Next recommended action.
+
+Branch: change/complete-changes-through-integrate at 3ccfb7a1, dirty (evidence.md, tasks.md modified).
+
+Now, the assessment should be concise but complete. Also per AGENTS.md, before presenting substantial assessment, invoke same-context rewrite — done (read + applied). The reconciliation is internal; don't add metadata to the assessment unless needed. I can note briefly the rewrite was applied? The skill says keep metadata out of rewritten content. I'll not clutter.
+
+Write it.

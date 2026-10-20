@@ -1,0 +1,18 @@
+{
+  "trust": {
+    "status": "trusted",
+    "path": "/home/ubuntu/.paseo/worktrees/0omcn3oi/completion-proof",
+    "decisionPath": "/home/ubuntu/.paseo",
+    "suggestedFolder": "/home/ubuntu/.paseo/worktrees/0omcn3oi"
+  },
+  "source": {
+    "kind": "installed-consumer",
+    "release": {
+      "repository": "Domestic0641/openspec-governance-kit",
+      "tag": "v2.4.0",
+      "bundleSha256": "24bb3934371bd79c5bf9bcca682a3435f1c6ef39c952924db435d32a37498051",
+      "manifestSha256": "9c031a9a39daa1d2555adecbfc0e7ff5c534984a006abdee595dc8db1803b568"
+    },
+    "loading": "unobserved"
+  }
+}

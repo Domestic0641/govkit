@@ -1086,6 +1086,14 @@ plan defect through Change Update.
 - **WHEN** strict validation passes but archive applicability detects that a changed delta would drop accepted scenario coverage
 - **THEN** the Operations protocol exposes the mismatch and Change Review records the plan defect, closes acceptance readiness, and routes Change Update before completion
 
+#### Scenario: Change Review runs the archive rehearsal
+- **WHEN** Change Review runs the archive rehearsal as supporting archive-applicability evidence
+- **THEN** it applies Operations' bounded completion whitespace policy linked from that protocol and reuses the preserved-evidence source paths recorded by earlier rounds of the same change, and it never proposes trimming captured evidence
+
+#### Scenario: Whitespace findings carry a helper label
+- **WHEN** the rehearsal reports whitespace findings labelled `preserved-evidence-candidate` or `completion-correctable`
+- **THEN** Change Review records them in evidence without raising a review finding, proposing an edit or asking the owner, and treats only unlabelled findings as delivery defects routed to Change Execute
+
 ### Requirement: Change Review explains every material result relative to the parent outcome
 For every governed change, Change Review SHALL explain what every material
 task, diagnostic-arm, apparatus, evidence, negative, `not applicable`,

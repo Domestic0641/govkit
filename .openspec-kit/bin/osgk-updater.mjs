@@ -415,6 +415,7 @@ async function generatedApprovalPaths(bundleRoot,manifest){
     if(workflows.length&&(!Array.isArray(roots)||!roots.length))throw coded('generated-scope-unknown');
     for(const root of roots??[]){
       if(!/^\.[A-Za-z0-9_.-]+\/skills$/u.test(root))throw coded('generated-scope-unknown');
+      if(workflows.length)result.push(`${root}/.openspec-target`);
       for(const workflow of workflows)result.push(`${root}/openspec-${GENERATED_WORKFLOWS[workflow]}/SKILL.md`);
     }
   }
@@ -424,7 +425,7 @@ async function scopeForPreparation({targetRoot,bundleRoot,manifest,base,action,o
   const generatedPaths=await generatedApprovalPaths(bundleRoot,manifest);
   const incoming=manifest.managedFiles.map(file=>file.path);
   const removePaths=oldPaths.filter(path=>!incoming.includes(path)).sort();
-  return {base,removePaths,generatedPaths,approvedPaths:[...new Set([STATE_PATH,'AGENTS.md',...incoming,...oldPaths,...generatedPaths,...(action==='install'?['openspec/config.yaml']:[])])].sort()};
+  return {base,removePaths,generatedPaths,approvedPaths:[...new Set([STATE_PATH,'AGENTS.md',...incoming,...oldPaths,...generatedPaths,...(action==='install'?['openspec/config.yaml','openspec/specs/.gitkeep','openspec/changes/archive/.gitkeep']:[])])].sort()};
 }
 async function previewUpdaterScope({targetRoot,bundleRoot,manifest,action}){
   let base=null,oldPaths=[];

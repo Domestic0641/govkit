@@ -270,6 +270,10 @@ with these exact values:
    `node --test tests/*.test.mjs`, generator `--check`, `git diff --check`, and
    a repeated rehearsal. At most one such merge is allowed before the real
    archive. Record its commit and resolutions; **A** stays unchanged.
+   The rehearsal's `specCombination` compares touched specs in the prospective
+   merge with a second pinned archive onto **T**'s specs. Record its paths and
+   digests. `spec-combination-mismatch` and failure to compute that comparison
+   are judged stops, not mechanical merge permission.
    Every other unresolved result follows the judged-stop procedure below.
    Leave the change active and record its evidence before stopping. A setup
    failure requires its exact prerequisite; never bypass the rehearsal.
@@ -384,8 +388,11 @@ with these exact values:
     completion veto; genuine change-owned dependency, requirement, compatibility,
     effect, evidence or accepted-result drift requalifies only affected truth
     while preserving A and unfinished lineage. Apply the explicit preservation
-    route or required-PR stop before effect. On a permitted direct route, create no-fast-forward merge **M** with
-    first parent **T** and second parent **C**. Every non-direct policy result stops without a PR fallback.
+    route or required-PR stop before effect. Every non-direct policy result stops
+    without a PR fallback. After archive, compare the current **T** with the
+    passing rehearsal's **T** for spec paths touched by this change. If any of
+    those paths changed, give a judged stop instead of merging; the active-change
+    rehearsal cannot prove that new combination after archive.
     Do not squash, rebase, bypass, force or change settings. If **T** moves
     and a conflict appears after the real archive, run the exported `checkTree`
     against the prepared **C** and current **T**, with source **A**, actual
@@ -402,17 +409,63 @@ with these exact values:
     Otherwise record the conflict or failed verification, commit a recovery
     checkpoint descending from **C**, and give the judged-stop report. Name
     [Resume after the real archive](#resume-after-the-real-archive) as the route.
-12. On a direct route, publish and verify the integrated default tip once when
-    authorized by cadence/exact grant. Use the verified merge/default and topic
-    refs as the result; create no post-merge evidence successor or second
-    publication. Every non-direct policy result stops without fallback.
-13. After verified integration/publication, invoke Operations' [shared cleanup](../../../.openspec-kit/standards/operations-and-handoffs.md#assess-and-clean-integrated-residue)
-    for the completed branch with exact release and disclosed authority. For a
-    qualified manual local result use `--local-only --integration-tip <M> --default-branch <qualified-name>`.
-    Preserve current/Paseo-held/unsafe state and report every actual effect;
-    local-only cleanup performs no remote mutation or publication claim.
+12. Select the route only after step 11's rechecks and reconciliation:
+    - **Publishing:** `balanced`, `always`, or `manual` with an exact remote
+      grant. Invoke the shared command below; do not create **M**, push or
+      read back separately. Bind **B** to the qualified planning base, **C**
+      to the completion tip and **T** to the freshly qualified default tip.
+    - **Local-only:** `manual` without a remote grant, or no compatible remote.
+      Create and verify local no-fast-forward **M** with first parent **T**
+      and second parent **C**. Do not publish or claim remote verification.
+
+    On the publishing route:
+
+    1. Ask the read-only helper for the checked lineage paths:
+
+       ```sh
+       ./osgk integrate-paths --tip <C> --base <B> --expected-default <T> --json
+       ```
+
+       Require `status: ok`. Any other status stops before integration; report
+       its reason through the judged-stop or setup-failure route. The helper
+       owns path computation and rejects unsupported encodings. Do not compute
+       paths yourself or substitute **A..C** or the net diff alone.
+    2. Pass every returned path, unchanged, as one separate `--path` argument:
+
+       ```sh
+       ./osgk integrate --branch change/<name> --tip <C> --base <B> \
+         --expected-default <T> --path <p> ... --json
+       ```
+
+    These paths come from the accepted lineage; they are not an independent
+    approval of delivery scope. Keep the A/C rechecks, rehearsal and exact-tip
+    binding above.
+
+    Add `--release-file <file> --operation-id <id>` only with the existing
+    qualified shared release evidence. The command verifies **M**'s parents,
+    publishes and reads back, then runs cleanup. Record its structured result:
+    - `integrated` or `already-integrated` with verified publication succeeds;
+      record **M** from the result or verified published default when the
+      already-integrated result has no new merge tip.
+    - `stopped` preserves **C**. A moved default returns to step 11 once;
+      otherwise give a judged stop. A command merge conflict is a judged stop,
+      not permission for an additional reconciliation merge.
+    - `partial` with verified publication preserves publication; report cleanup
+      residue. Never retry a possibly completed push.
+    - Report any non-null `recoverableWorktree` path. Do not invoke integration
+      again until that worktree is released under the existing recovery or
+      cleanup rules, even when the default-moved reconciliation would apply.
+13. On the publishing route, record the command's embedded `cleanup` result;
+    run no second merge, push or cleanup. On the local-only route, invoke
+    Operations' [shared cleanup](../../../.openspec-kit/standards/operations-and-handoffs.md#assess-and-clean-integrated-residue)
+    with exact release and disclosed authority, using
+    `--local-only --integration-tip <M> --default-branch <qualified-name>`.
+    Preserve current/Paseo-held/unsafe state and report every actual effect.
+    Local-only cleanup performs no remote mutation or publication claim.
     Report **A**, **C**, **T**, **M**, integration, cleanup, remote state and every
-    actual success, failure and limitation in `evidence.md`.
+    actual success, failure and limitation. Preserve the pre-integration record
+    in `evidence.md`; report later command results without creating a post-merge
+    evidence successor or second default publication.
 
 ## Mechanical resolution and judged stops
 
@@ -444,7 +497,16 @@ report. Record in current `evidence.md`:
 2. Your judgment of whether protected meaning is affected and why. A resolution
    is serious when it affects the project's approved capabilities and functions:
    accepted requirements, behavior, design, policies or workflow rules.
-3. One recommended resolution and its alternatives.
+3. For a conflict or failed proof involving the default branch, list exactly
+   these three choices, naming the affected paths, then recommend one:
+   1. **Keep the default branch's version** for the named paths.
+   2. **Keep the change's version** for the named paths.
+   3. **Route to Change Execute**, then Update and Review as required.
+   Choices 1 and 2 are available as non-serious resolutions only when accepted
+   meaning is unaffected; they still require the owner's exact grant. Any
+   resolution changing accepted meaning must use choice 3. For other stops,
+   such as archive warnings or setup failures, give one recommended resolution
+   and its alternatives under the existing rule.
 
 After the real archive, commit the actual state and report first as
 `complete: recovery checkpoint after <stop> for <name>`. Preserve **A** and
@@ -512,10 +574,11 @@ precomputed link rewrites and evidence appends, and an exact owner-approved
 non-serious judged-stop recommendation. Skip a link rewrite if it already
 resolves to the archive; skip an evidence section if its heading is present.
 After an integration stop, preserve existing **C**, skip steps 8–10 and resume
-at step 11. Later fixes descend from **C** and their tip becomes new **C**.
+at step 11, then re-enter step 12's publishing/local-only route selection.
+Later fixes descend from **C** and their tip becomes new **C**.
 For other stop kinds, continue unfinished steps 8–13: separate strategy
-handoff, final strict validation and whitespace checks, **C**, integration,
-qualified publication and cleanup. Preserve the recovery checkpoint in **C**.
+handoff, final strict validation and whitespace checks, **C**, step 12's
+route selection and its integration, publication and cleanup. Preserve the recovery checkpoint in **C**.
 Recheck current **T** and the actual final tree; do not reuse a projection as
 proof of later writes.
 

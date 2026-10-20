@@ -1,0 +1,25 @@
+{
+  "schema": "osgk-integrate-paths/v1",
+  "status": "ok",
+  "paths": [
+    "label.txt",
+    "openspec/changes/archive/2026-10-19-completion-proof/.openspec.yaml",
+    "openspec/changes/archive/2026-10-19-completion-proof/design.md",
+    "openspec/changes/archive/2026-10-19-completion-proof/evidence.md",
+    "openspec/changes/archive/2026-10-19-completion-proof/findings.md",
+    "openspec/changes/archive/2026-10-19-completion-proof/plan-review.md",
+    "openspec/changes/archive/2026-10-19-completion-proof/proposal.md",
+    "openspec/changes/archive/2026-10-19-completion-proof/specs/completion-label/spec.md",
+    "openspec/changes/archive/2026-10-19-completion-proof/tasks.md",
+    "openspec/changes/completion-proof/.openspec.yaml",
+    "openspec/changes/completion-proof/design.md",
+    "openspec/changes/completion-proof/evidence.md",
+    "openspec/changes/completion-proof/findings.md",
+    "openspec/changes/completion-proof/plan-review.md",
+    "openspec/changes/completion-proof/proposal.md",
+    "openspec/changes/completion-proof/specs/completion-label/spec.md",
+    "openspec/changes/completion-proof/tasks.md",
+    "openspec/specs/completion-label/spec.md"
+  ],
+  "reason": null
+}
