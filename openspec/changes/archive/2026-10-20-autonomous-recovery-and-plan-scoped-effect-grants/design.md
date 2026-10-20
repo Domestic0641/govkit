@@ -118,7 +118,7 @@ write.":
 
 > Confirmation approves the effect envelope and Change Execute of the stable
 > reviewed plan under the planning standard's [confirmation
-> grant](../../../.openspec-kit/standards/planning-and-exploration.md#add-requirements-for-protected-planning-meaning);
+> grant](../../../../.openspec-kit/standards/planning-and-exploration.md#add-requirements-for-protected-planning-meaning);
 > it starts nothing before Plan Review returns the plan stable.
 
 **Alternative rejected:** keep asking at Execute entry, once, for one
@@ -169,7 +169,7 @@ the **Stopping cause** bullet. Replace it with:
 Replace step 4 with:
 
 > 4. When an attempt fails, apply the [recovery
->    standard](../../../.openspec-kit/standards/recovery.md). Cheap, fast
+>    standard](../../../../.openspec-kit/standards/recovery.md). Cheap, fast
 >    local loops keep its progress and stop rules and have no numeric cap.
 >    For a live, paid, external, shared or long run, or an envelope effect, you
 >    may make up to 2 corrections against the same blocker, inside the
@@ -204,7 +204,7 @@ Replace step 4 with:
 >    escalation in `evidence.md` (the blocker, each correction and its result,
 >    the best explanation, the options and a recommendation), checkpoint
 >    through Operations, and launch Plan Review in a fresh session through the
->    [session-handoff helper](../../../.openspec-kit/standards/harness-workspaces.md#owner-approved-session-launch)
+>    [session-handoff helper](../../../../.openspec-kit/standards/harness-workspaces.md#owner-approved-session-launch)
 >    with `--entry osgk-plan-review`, using the plan's confirmed execution
 >    authority as the approval source. Do not ask the owner first. Continue
 >    independent work before the handoff when any remains. If the launch
@@ -263,9 +263,9 @@ first bullet after the same-context rewrite bullet:
 >   blocker's count, a genuinely new blocker starts a new one. Each cycle
 >   needs a stated cause and a new correction with a credible chance of
 >   working, under the [recovery
->   standard](../../../.openspec-kit/standards/recovery.md) and the
+>   standard](../../../../.openspec-kit/standards/recovery.md) and the
 >   [convergence
->   limit](../../../.openspec-kit/standards/review-and-response.md#limit-repeated-correction-and-review).
+>   limit](../../../../.openspec-kit/standards/review-and-response.md#limit-repeated-correction-and-review).
 >   A blocker that returns after its second correction goes to the owner. Ask the owner only when the
 >   fix would change protected meaning (outcome, requirements, specs,
 >   boundaries, acceptance criteria or the effect envelope) or a true blocker
@@ -295,7 +295,7 @@ Add to Stage 1's checks, after the recovery-terms check ("…apply the
 [experiment recovery rule]…"):
 
 > Check the effect envelope against the [planning
-> standard](../../../.openspec-kit/standards/planning-and-exploration.md#structure-delivery-tasks):
+> standard](../../../../.openspec-kit/standards/planning-and-exploration.md#structure-delivery-tasks):
 > block an effect delivery needs that no entry covers, an entry described so
 > narrowly that an ordinary rerun or setup fix falls outside it, a
 > production, destructive, private-data or permission effect covered only by
@@ -309,7 +309,7 @@ Replace § Stop and return with:
 > remaining after the correction cycles. When the plan is stable and its
 > confirmed execution authority covers it (proposal or plan-review record),
 > launch Change Execute in a fresh session through the [session-handoff
-> helper](../../../.openspec-kit/standards/harness-workspaces.md#owner-approved-session-launch)
+> helper](../../../../.openspec-kit/standards/harness-workspaces.md#owner-approved-session-launch)
 > without another owner question, and end with its short launch report. A
 > recorded plan-only choice, an unmet recorded dependency or a declined
 > launch returns the stable plan to the owner. End with the Governance footer.
@@ -377,7 +377,7 @@ helper or runtime change.
 
 > - After Human Acceptance, when the owner has approved Change Complete, start
 >   it through
->   [Owner-approved session launch](../../../.openspec-kit/standards/harness-workspaces.md#owner-approved-session-launch)
+>   [Owner-approved session launch](../../../../.openspec-kit/standards/harness-workspaces.md#owner-approved-session-launch)
 >   with the worker role. That approval is the launch provenance; ask a
 >   separate launch question only when the configured `launch-approval`
 >   policy requires one. Acceptance alone does not approve completion.

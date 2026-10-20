@@ -160,3 +160,51 @@ Passed for the affected Decision 7 claims. After Change Review Round 3 and discl
 The same owner direction supplies provenance for a newly authorized completion handoff under the configured default-tier ask-on-escalation policy. It is not a retry of the earlier interrupted completion launch. Receiving Change Complete must independently qualify all completion, integration, publication and cleanup gates; no publication bypass or Windows grant is inferred.
 
 Same-context rewrite targets: supplemental-test evidence, affected acceptance result and completion handoff explanation. Replaced candidate “Live tests prove the fix works” with the bounded one-session decision-report claim above; replaced “retry completion” with “newly authorized completion handoff” to preserve the unknown interrupted outcome. Exact owner words, checkpoints, model identity, three decisions, evidence limits and receiving-workflow safeguards remain unchanged. No unresolved wording ambiguity.
+
+## Change Complete — admission, archive and integration preparation
+
+Run: completion session `bc51c0d2-24d5-4172-a753-618c350e1346`, workspace `wks_ce381359cedcd37c`, canonical branch and registered non-primary worktree. Actual startup cwd and PASEO_AGENT_CWD match. Accepted record A and pre-archive source P: `26983292fd08450b4aece0806b0d9f48116b3f18`; substantive delivery `64e7eb74`, Round 3 review and explicit affected Human Acceptance 1 above. Owner authorized this new completion handoff, not a retry. No waived prerequisite or Windows operation.
+
+Fresh OpenSpec preflight: healthy exact shared `@fission-ai/openspec@1.14.1`, correct schema/root and placement. Status planning complete; Apply 18/18 complete; strict change validation valid. Automated Evidence 1 and 2 have terminal results above with disclosed platform/dependency/replay limitations. Human Acceptance 1 is passed for unaffected and affected claims at their named checkpoints. Review has no unresolved blocker; no acceptance inferred from diagnostics. Dependency on deferred 3b was explicitly removed. No used improvement packets or packet effects; complete inherited history changes no improvement or roadmap paths.
+
+Qualified T: local and freshly observed origin/main `1f19e8915365af5de44aaa5270e8b1d4aee59fed`. Unique origin fetch/push endpoint: Domestic0641/openspec-governance-kit; complete head mapping. Balanced publication policy applies. Effective GitHub policy report: direct-eligible, no active rules, unprotected main, merge commits compatible. Recheck before integration. Intended M has parents T then C; C will be the completion-only descendant of A. Other active worktrees remain separate and unchanged. Primary checkout has unrelated untracked `.osgk/model-roles.yaml` and two `dist/` release archives; no tracked dirt, no collision with completion paths; preserve them. No completion recovery tip found.
+
+Archive applicability: compared all MODIFIED requirement/scenario sets in four deltas against accepted counterparts, including the renamed execution correction requirement. Existing applicable scenarios retained; grant, continuation and escalation consequences are explicit reviewed replacements. No requirement retirement, capability deletion, note loss or skip_specs decision. Strict validator and rehearsal agree.
+
+Links: no incoming repository reference or executable dependency to the retiring active-change path outside this change. Internal relative links remain valid after the move. Precomputed outbound rewrite: eight design.md destinations `../../../.openspec-kit/` become `../../../../.openspec-kit/`. The quoted Decision 1 `recovery.md` example is text for its target standard, not a change-local dependency; preserve it. An initial count assertion expected nine and refused without a write; verified actual count eight and applied only that prefix change. Archived Markdown destinations checked and resolve, excluding that intentional target-file example. No unsupported affected link syntax or external/fragment rewrite.
+
+Standalone origin: no exact roadmap item and no Done-status write. Historical/prospective roadmap and packet effects: none. One-time strategy read at published T identifies material pending reconciliation for `owner-configured-models-toward-automated-lifecycle-handoffs`: its sequence still puts deferred 3b first and 3d describes retry/escalation criteria that must distinguish this accepted bounded recovery from future stronger-model escalation. Proposed separate Roadmap Develop scope: reconcile those boundaries and deferred sequencing with accepted delivery, preserving profile/provenance non-goals; no strategy edits in C. Owner's plan explicitly deferred roadmap revision; separate strategy confirmation/publication remain required.
+
+Practice archive command: `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change autonomous-recovery-and-plan-scoped-effect-grants --target-ref 1f19e8915365af5de44aaa5270e8b1d4aee59fed --json`. Passed without normalization or preserved-evidence exceptions. Exact raw diagnostics:
+
+```json
+{
+  "source": "26983292fd08450b4aece0806b0d9f48116b3f18",
+  "target": "1f19e8915365af5de44aaa5270e8b1d4aee59fed",
+  "tree": "ff46b66200b1c0de33dbd3d0a75cae9261099342",
+  "checks": [
+    {
+      "name": "synchronized-specs",
+      "status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "prospective-integration",
+      "status": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "findings": [],
+  "proofs": []
+}
+```
+
+Pinned real archive called exactly once with `archive autonomous-recovery-and-plan-scoped-effect-grants --json --yes`: success, specsUpdated true; 14 added, 10 modified, zero removed, one renamed. Actual archive: `openspec/changes/archive/2026-10-20-autonomous-recovery-and-plan-scoped-effect-grants/`. Active path absent; one archive destination present. Immediate compare-synced against the saved passing rehearsal: passed, paths empty, detail null, before any link or evidence edit. No warnings, recovery checkpoint, divergence or spec-output correction. Verified four spec changes and archive payload; unaffected captured outputs preserved. Strict specs validation: 24 passed, zero failed. Focused documentation tests: 2 passed; generator --check passed; ordinary git diff --check clean. Broad delivery suites reused because completion changes no executable implementation or its assumptions.
+
+Checkpoint selection: first completion-owned commit, prefix `complete:`, message `complete: archive autonomous-recovery-and-plan-scoped-effect-grants`; preserve relied-upon A and all predecessors. Exact paths: retiring active directory, actual archive directory, and four accepted `openspec/specs/{change-execution,change-initiation,governed-work,plan-review}/spec.md` files only. No other implementation, strategy, packet or configuration write. Final-tree checker and fresh integration guards must pass before M/publication. Integration, publication and cleanup results are not yet claimed; actual refs and command reports establish those later results without a post-publication successor.
+
+Writing reconciliation: completion evidence and owner-facing completion explanation were simplified from “all guards passed” to named observations and remaining operations. Exact commands, provenance, evidence limits, A/T identities, unrelated dirt, retained-workspace requirement and separate strategy ownership remain. No protected meaning changed.
+
+Final-tree validation: the first checkTree call supplied a tree object where its commit parameter requires a commit; Git returned an empty-path merge-conflict diagnostic (no real conflict was established). Corrected the invocation, not repository content: created a temporary commit with parent A in an external quarantined object directory and checked that commit. Result passed; synchronized-specs and prospective-integration raw statuses both zero, empty stdout/stderr, no findings/proofs. Quarantine removed. Repeat against committed C before integration. This known invocation error changed no accepted truth and required no merge or resolution.
