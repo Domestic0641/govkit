@@ -23,7 +23,7 @@ applies it to its selected review target. It checks:
 - for Plan Review, whether the proposed change outcome serves the roadmap or
   standalone objective and whether the proposed plan serves that outcome under
   the [simplest-complete-result
-  rule](change-boundaries.md#choose-the-minimum-sufficient-result),
+  rule](../../../../.openspec-kit/standards/change-boundaries.md#choose-the-minimum-sufficient-result),
   including comparison with any credible simpler complete alternative across
   behavior, dependencies, risk, reversibility, documentation, proof, and
   roadmap effects without treating fewer files or tasks as sufficient by
@@ -71,9 +71,9 @@ Assess the proposed documentation responsibility and result:
 
 This is prospective governance and design review. Separately inspect the
 actual planning artifacts against applicable
-[Documentation requirements](documentation.md#documentation-requirements).
+[Documentation requirements](../../../../.openspec-kit/standards/documentation.md#documentation-requirements).
 Where they carry protected planning meaning, also apply Planning's
-[owner-readable contract](planning-and-exploration.md#make-planning-artifacts-understandable-to-their-owner).
+[owner-readable contract](../../../../.openspec-kit/standards/planning-and-exploration.md#make-planning-artifacts-understandable-to-their-owner).
 
 Keep the two results distinct:
 

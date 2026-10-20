@@ -76,3 +76,26 @@ Run: owner-approved-abandonment-2026-10-20; workflow: osgk-change-complete.
 This record and the approved scenario restoration are one abandonment preparation
 successor to A. The archive/checkpoint successor preserves that preparation and
 all earlier review commits. No implementation review or acceptance is inferred.
+
+## Actual abandonment archive
+
+Preparation checkpoint P: `056bd622`; final adapted rehearsal against T:
+`passed`, raw spec and prospective-integration whitespace statuses both 0,
+no findings or corrections. The pinned OpenSpec 1.14.1 transaction ran once:
+`archive proportional-fresh-context-review-routing --json --yes --skip-specs`.
+It returned the archive at
+`openspec/changes/archive/2026-10-20-proportional-fresh-context-review-routing`
+with `specsUpdated: false` and no warnings. Immediate `--compare-synced`
+against the saved rehearsal returned `passed` before any link/evidence edits.
+The active directory is absent. Strict accepted-spec validation passed.
+All 27 local Markdown destinations/anchors resolve after exactly the
+precomputed link repairs. `tasks.md` is byte-identical to P, all 19 unchecked.
+No accepted spec or delivered implementation file changed.
+
+Integration scope is this archived record only. Preserve all roadmap,
+improvement, recovery and other main-owned content at T in the prospective
+merge. Balanced publication permits one verified no-fast-forward default
+publication after final guards. No remote topic update/deletion is authorized;
+retain its divergent historical tip. Cleanup has no release/deletion grant.
+Final merge/default refs and the session result report publication and retention;
+no post-publication evidence successor or second push is planned.

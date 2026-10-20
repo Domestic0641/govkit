@@ -11,7 +11,7 @@ so agents get it wrong. In the incident behind this change, a Change Review
 session launched to review a delivery stopped to ask for approval to start a
 second session for the same Stage 1.
 
-[Roadmap item 3b](../../../roadmaps/owner-configured-models-toward-automated-lifecycle-handoffs/roadmap.md#3-agent-profiles-review-independence-and-escalation)
+[Roadmap item 3b](../../../../roadmaps/owner-configured-models-toward-automated-lifecycle-handoffs/roadmap.md#3-agent-profiles-review-independence-and-escalation)
 asks for proportional review routing, delivered ahead of the rest of item 3.
 
 ## What Changes
@@ -158,7 +158,7 @@ None.
 
 ## Origin and planning authority
 
-Origin: [roadmap item 3b](../../../roadmaps/owner-configured-models-toward-automated-lifecycle-handoffs/roadmap.md#3-agent-profiles-review-independence-and-escalation),
+Origin: [roadmap item 3b](../../../../roadmaps/owner-configured-models-toward-automated-lifecycle-handoffs/roadmap.md#3-agent-profiles-review-independence-and-escalation),
 stable after its fresh review at `117ff109`, published to `main` in `d6265c5f`,
 read at default `main` `03251620`. Item status is informational. 3b depends
 only on item 1, which is archived

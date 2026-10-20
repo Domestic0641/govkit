@@ -429,7 +429,7 @@ The link check covers every changed file and every file that links an anchor
 this change renames or removes (found with `grep -rn` on each removed
 anchor).
 
-Apply the [documentation requirements](../../../.openspec-kit/standards/documentation.md#documentation-requirements)
+Apply the [documentation requirements](../../../../.openspec-kit/standards/documentation.md#documentation-requirements)
 and the same-context rewrite to the new standard.
 
 ## Risks / Trade-offs
