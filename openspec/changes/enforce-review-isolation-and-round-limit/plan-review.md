@@ -218,3 +218,13 @@ No new defect.
 - **Coverage / rigor:** bounded / Focused, round 3 of 3. Stage 1 ran in this session.
 - **Stage 1:** the model change adds no new effect; the provider is a paid model call already in the envelope. An unrunnable model stops at the setup check rather than being swapped silently. The limitation is stated. No new defect.
 - **Stage 2:** the plan is stable. Change Execute resumes at task 5.1 under the owner's option A approval and model direction.
+
+
+### Owner-approved model correction after round 3
+
+- **Source:** owner selected "deepseek flash latest", then approved the offered model correction and one bounded review round: "approve model correction. go".
+- **Stage 2 disposition:** accepted. Replace the unavailable `openrouter/deepseek/deepseek-v4.1-flash` with `openrouter/deepseek/deepseek-flash-latest` for the remaining setup check and L5 runs, at Pi's default reasoning level. Pi's current inventory lists that alias. No live call has started in this recovery.
+- **Scope:** design's L5 recovery envelope and task 5.1. Prompt, seed correction, pass condition, session/time limits, trust restrictions and cleanup are unchanged. Prior evidence is preserved. The result will describe the alias at run time, not a pinned version.
+- **Minimum sufficiency:** without the correction, setup cannot run. One model substitution removes that prerequisite blocker; no new apparatus, runs or effects are added.
+- **Route:** Change Update, then owner-approved bounded Plan Review round 4. Execution remains authorized by option A and this model direction.
+- **Rewrite reconciliation:** design's model/limitation passage and task 5.1 retain exact executable identifiers and checks; the limitation now distinguishes a latest alias from a pinned version. This record states the owner's action and unchanged limits directly.
