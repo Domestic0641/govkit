@@ -52,3 +52,18 @@
 - Automated Evidence 1–3: deterministic. They can be planned as written.
 - Automated Evidence 4: observed at the Execute-to-Review launch.
 - Human Acceptance 1: owner judgment at Change Review. Not to be inferred.
+
+## Round 2 — after Change Update at de29c63e
+
+- **Coverage / rigor:** `bounded` (a split of two requirements' structure
+  only, with the meaning preserved), Verification, context-integrated.
+- **Placement:** same branch, tip
+  `de29c63e21ce898bdb16135dd4a3467163839b14`, clean. Trusted base unchanged.
+- **Readiness:** planning is complete. `openspec validate --strict` passes.
+- **Practice archive:** `passed` against `main` (`da8ed0e5`), with no
+  whitespace findings.
+- **PR1-F1:** resolved. The new ADDED requirements carry the moved rules and
+  scenarios unchanged, and the MODIFIED bodies keep the rest.
+- **No new findings.** PR1-N1 stays recorded as nonblocking.
+- **Result: stable.** The proposal records the owner's confirmation of Change
+  Execute after a stable Plan Review.
