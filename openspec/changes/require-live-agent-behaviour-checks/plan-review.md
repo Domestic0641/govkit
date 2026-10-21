@@ -158,3 +158,35 @@ All round 1 findings are closed. The plan is **stable** at the `update:` commit,
 - the mechanical results.
 
 **Route:** the plan is **not stable**. After the owner decides, all six corrections go to Change Update together, then back to this Plan Review. The full-target Change Review is still incomplete.
+
+### Owner decisions
+
+- "yes and you can use deepseek latest flash with high reasoning". This approves decisions 1–4: the CR-1 hook move with new LC1 and LC2 runs; the CR-2 two-turn LC3 prompt; the CR-4 waiver of the committed-record basis for LC4 only; and the batch 2 envelope. Batch 2 runs on `openrouter/~deepseek/deepseek-flash-latest` with `--thinking high`. The `live-check` role default stays `low`, because the owner gave permission for these runs, not a role change.
+
+### Change Update applied
+
+Scope packet: base `8ced06f6`.
+
+- `design.md`:
+  - D2: Plan Review hook moved to Stage 1 step 5 (CR-1).
+  - D5 steps 4–5: `PASEO_CLI` export, probe-worktree refusal self-test and `target-marker-missing` check (CR-5, CR-6).
+  - Evidence design: the LC3 second turn and its `--session` mechanics (CR-2), the LC4 waiver (CR-4) and batch 2 with its model limit.
+  - Effect envelope: the batch 2 entry.
+- `proposal.md`: claims-table LC4 waiver; Manual Check 2 adds batch 2 and the proof-status table (CR-3).
+- `tasks.md`: 4.2 check wording (CR-3, which also governs 4.3 "as 4.2"); new group 5 (tasks 5.1–5.6).
+- Specs unchanged; `skip_specs` is unaffected. Delivered tasks 1.1–4.4 and all batch 1 records are kept.
+
+### Change Update return — Preflight and Stage 1
+
+- **Coverage / rigor:** bounded, Focused, context-integrated. Round 2 of this count. Every edit is listed in the scope packet above.
+- **Stage 1:**
+  - Every CR item now has a concrete, executable realization in the plan.
+  - The owner's waiver is recorded as "waived".
+  - The completed LC1 run is not retried: batch 2 tests the changed delivery.
+  - The LC3 pass conditions and premises are unchanged. The added turn is a real owner confirmation and carries no coaching.
+  - The envelope is finite, with retries and stops.
+  - Containment and target checks run before any paid call.
+  - No new defect.
+- **Stage 2:** CR-1 to CR-6 are closed in the plan. The plan is **stable** at the `update:` commit, subject to the practice archive passing there.
+- **Execution permission:** the owner's confirmation of these corrections also confirms execution of group 5.
+- **Practice archive (update return):** `passed` against `main` at the `update:` commit.

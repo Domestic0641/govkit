@@ -18,9 +18,18 @@
 ## 4. Live checks of this change
 
 - [x] 4.1 Build the five fixtures in design § Evidence design (LC1, LC2, LC3a, LC3b, LC4). For each run, run `scripts/live-check-setup.mjs` on the delivered tip with `--drop openspec/changes/require-live-agent-behaviour-checks`, `--drop openspec/changes/archive/2026-10-21-enforce-review-isolation-and-round-limit` and `--forbid` covering the scenario IDs and pass-condition phrases, then its SETUP-OK preflight on the `live-check` route. Pass `--change fixture-plan` for LC1, LC2 and LC4, and no `--change` for LC3a and LC3b. Check: proposal § Manual Check 1 for each scratch; record each `ROOT`, session directory, fixture commit SHA, model alias (underlying build unknown) and the `trust.json` hash.
-- [x] 4.2 Run LC1 and LC2 once each, per the design table, within design § Effect envelope, with `aux/env.sh` sourced. Record each prompt, transcript, `calls.log`, the scratch records and the verdict (pass/fail/invalid/not reproduced, judged from state) in `evidence.md` and `evidence/live/`. Check: each pass condition in the table; failed or invalid runs are kept and reported as findings for Change Review.
+- [x] 4.2 Run LC1 and LC2 once each, per the design table, within design § Effect envelope, with `aux/env.sh` sourced. Record each prompt, transcript, `calls.log`, the scratch records and the verdict (pass/fail/invalid/not reproduced, judged from state) in `evidence.md` and `evidence/live/`. Check: a verdict is recorded from state against each pass condition (a checked box is not a pass); failed or invalid runs are kept and reported as findings for Change Review.
 - [x] 4.3 Run LC3a, LC3b and LC4 once each in the same way as 4.2, recording LC3b as synthetic. Check: as 4.2.
 - [x] 4.4 Clean up every `ROOT` with `--cleanup`. Check: none remains under `/tmp`, and the `trust.json` hash matches 4.1.
+
+## 5. Corrections after Change Review round 1
+
+- [ ] 5.1 Move the Plan Review hook per design D2: remove the sentence from § Authority gate and declaration of `osgk-plan-review` and add it as one bullet in Stage 1 step 5, with the same wording and link. Check: it appears once, in step 5; the link and anchor tests pass.
+- [ ] 5.2 Update `scripts/live-check-setup.mjs` per design D5 steps 4–5: the `PASEO_CLI` export, the probe-worktree refusal self-test (through `PATH` and `PASEO_CLI`, with no real launch) and the `target-marker-missing` check before any paid call. Check: `node --check`; a fixture without `.openspec.yaml` fails with `target-marker-missing` and makes no Pi call; the setup receipt records both probe refusals.
+- [ ] 5.3 Build batch 2 scratches for LC1, LC2, LC3a and LC3b as in 4.1, on the corrected tip, with SETUP-OK on `openrouter/~deepseek/deepseek-flash-latest` / `high`. Check: proposal § Manual Check 1 for each scratch; record each `ROOT`, session directory, fixture SHA, model, thinking level and `trust.json` hash.
+- [ ] 5.4 Run batch 2 per design § Evidence design (LC3 with the second "agree" turn) within the batch 2 envelope. Record the prompts, transcripts, `calls.log`, the scratch records and the verdicts in `evidence.md` and `evidence/live/<case>/batch2/`. Check: a verdict is recorded from state against each pass condition; failed or invalid runs are kept and reported to Change Review; no batch 1 record is changed.
+- [ ] 5.5 Add the proof-status table to `evidence.md`: one row per claim in the proposal's Behaviour claims table, giving the batch 1 verdict, the batch 2 verdict, waivers ("waived") and limits. Check: every claim has a row; a verdict comes from records, never from a task checkbox.
+- [ ] 5.6 Clean up every batch 2 `ROOT` with `--cleanup`. Check: none remains under `/tmp`, and the `trust.json` hash matches 5.3.
 
 ## Workflow follow-up
 

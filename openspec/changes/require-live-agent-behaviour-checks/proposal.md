@@ -178,7 +178,7 @@ owner decided the proof for each (Plan Review round 1 F1: "approve decision
 | Plan Review does not ask for a live check when no agent-facing surface changes | preserve | Live: LC2 |
 | Change Initiate lists change/preserve claims for a kit-skill change | change | Live: LC3a |
 | Change Initiate lists claims for a change to a project's own AI system | change | Live: LC3b (synthetic premise) |
-| Change Review rejects a pass that rests only on the agent's own report | change | Live: LC4 |
+| Change Review rejects a pass that rests only on the agent's own report | change | Live: LC4 (committed-record basis **waived** by the owner after Change Review round 1) |
 | Change Initiate adds no claims to a plan with no agent-facing change | preserve | **Waived** by the owner (round 1 F1); low risk. LC2 covers the matching Plan Review side |
 | Change Execute runs checks as the rule says (keeps failed runs, retry limits, verdicts from state) | change | **Waived** by the owner (round 1 F1). Change Review inspects this change's own runs directly |
 | The `live-check` role resolves without changing any launch selection | preserve | Mechanical: Automated Evidence 1–2 |
@@ -236,10 +236,13 @@ owner decided the proof for each (Plan Review round 1 F1: "approve decision
 #### Manual Check 2: Live checks LC1, LC2, LC3a, LC3b and LC4
 
 - **Check:** one run each, per design § Evidence design, within design §
-  Effect envelope.
+  Effect envelope. After Change Review round 1, batch 2 re-runs LC1, LC2,
+  LC3a and LC3b on the corrected delivery.
 - **Expected result:** each run meets its pass condition in the design's
   table, judged from the recorded state. Failed and invalid runs are kept and
-  reported to Change Review.
+  reported to Change Review. `evidence.md` keeps one proof-status table with
+  each claim's current verdict per batch. A checked task means that a verdict
+  was recorded, not that the claim passed.
 
 ### Human Acceptance
 

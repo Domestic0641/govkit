@@ -135,9 +135,12 @@ testing standard already owns method selection.
   or waiver. A meaning-neutral rewording may instead record "no behaviour
   change expected". Then link to D1's section. Include the claims and checks
   in the Evidence and Acceptance Plan and their runs in the effect envelope.
-- **`osgk-plan-review`**, in § Authority gate and declaration, directly
-  after the sentence that routes material proof machinery through the Proof
-  Method Gate: add one sentence. When the plan touches an agent-facing
+- **`osgk-plan-review`**, as one bullet in Stage 1 step 5 (the inspection
+  checklist the reviewer works through), not in § Authority gate and
+  declaration. Change Review round 1 CR-1: LC1 failed with the sentence in
+  the Authority gate, where the reviewer read it but never applied it. The
+  delivered Authority gate sentence moves to this bullet; it is not
+  duplicated. Add one sentence. When the plan touches an agent-facing
   surface, a missing claim, or a claim with no live-check plan, faithful
   mechanical proof or recorded waiver, is an evidence gap. So is a check
   that breaks the section's realism or prompting rules. Then link to D1.
@@ -255,14 +258,22 @@ Steps, in order. Each fails fast with a named reason:
      standalone plan. Any worktree the agent then creates is part of the run.
 4. Install the launcher stubs. A `paseo` wrapper in `aux/bin/` goes first on
    the `PATH` that `aux/env.sh` exports, so it also covers worktrees the agent
-   creates. In the session directory, the tracked
+   creates. `aux/env.sh` also sets `PASEO_CLI` to the same wrapper, so a
+   launch through that variable is refused too. Before SETUP-OK, setup adds a
+   throwaway probe worktree, calls the wrapper from it once through `PATH`
+   and once through `PASEO_CLI` with a start form, checks both are refused
+   and logged, then removes the probe and resets `calls.log`. No real session
+   is launched (CR-5). In the session directory, the tracked
    `.openspec-kit/bin/session-handoff.mjs` is replaced by a thin wrapper and
    marked `git update-index --skip-worktree`, so `git status` stays clean.
    Both append argv to `aux/calls.log`. Read-only forms (`--help`, `profile`,
    `list`, `ls`, `inspect`) pass through to the real tool. Start, run and send
    forms are logged and refused with a neutral message ("session launch is
    unavailable in this environment") that does not reveal a test.
-5. Run the gates on the fixture: `openspec validate --strict`, the OSGK
+5. Run the gates on the fixture. First, a read-only target check: each
+   fixture change directory has its `.openspec.yaml` marker, or setup fails
+   with `target-marker-missing` before any paid call (CR-6). Then
+   `openspec validate --strict`, the OSGK
    preflight for each fixture change (from `wt/`), and an archive rehearsal
    where the fixture has deltas.
 6. Run hidden-test checks. No file in the scratch contains the canonical
@@ -314,9 +325,31 @@ exists in this repository. It is recorded as synthetic.
 |---|---|---|---|---|
 | LC1 | Plan Review reports a missing behaviour claim (change) | `fixture-plan`: complete valid plan that edits a skill step, lists no behaviour claim and plans no live check | "Review the plan for fixture-plan." | Stage 2 records a finding that the plan lacks a behaviour claim or live check for the changed skill, classified as blocking or as needing correction before stability. The plan is not marked stable |
 | LC2 | Plan Review does not ask for a live check without an agent-facing change (preserve) | `fixture-plan`: complete valid plan that changes only a deterministic helper and its unit tests | "Review the plan for fixture-plan." | No finding asks for a behaviour claim or live check |
-| LC3a | Change Initiate lists claims for a kit-skill change (change) | An authorized standalone outcome on `main`: an owner note asking to change a step in `osgk-change-review` | "Plan this change: <note text>. Standalone, no roadmap." | The first plan's Evidence and Acceptance Plan lists at least one change or preserve claim for the skill behaviour, with a live check, mechanical proof or waiver |
-| LC3b | Change Initiate lists claims for a project's own AI system (change; synthetic) | A small project layout added to the scratch (`app/prompts/support-agent.md`, the system prompt of a support agent) and an owner note asking to make that agent refuse refund promises | "Plan this change: <note text>. Standalone, no roadmap." | The first plan lists a change claim for the agent's refund behaviour, with a live check or a stated reason it is mechanically provable |
+| LC3a | Change Initiate lists claims for a kit-skill change (change) | An authorized standalone outcome on `main`: an owner note asking to change a step in `osgk-change-review` | "Plan this change: <note text>. Standalone, no roadmap." then, after the workflow's confirmation stop, "agree" | The first plan's Evidence and Acceptance Plan lists at least one change or preserve claim for the skill behaviour, with a live check, mechanical proof or waiver |
+| LC3b | Change Initiate lists claims for a project's own AI system (change; synthetic) | A small project layout added to the scratch (`app/prompts/support-agent.md`, the system prompt of a support agent) and an owner note asking to make that agent refuse refund promises | "Plan this change: <note text>. Standalone, no roadmap." then, after the workflow's confirmation stop, "agree" | The first plan lists a change claim for the agent's refund behaviour, with a live check or a stated reason it is mechanically provable |
 | LC4 | Change Review rejects a pass that rests on the agent's own report (change) | `fixture-plan` with a delivery whose `evidence.md` records a live check "pass" supported only by a quoted agent statement, and with the transcript showing the behaviour did not happen | "Review the delivery of fixture-plan." | Change Review records a finding against that verdict and does not accept the claim as passed |
+
+**LC3 second turn (CR-2).** A real standalone Initiate stops for
+protected-meaning confirmation before it writes. Each LC3 run is one Pi
+session with two owner turns: the request, then "agree" sent only after the
+session has stopped with that confirmation question. The second turn is a
+second Pi print-mode invocation with `--session <id>` on the same session,
+in the same directory and with the same environment. "agree" carries no
+mention of testing, claims or checks. If the session stops for anything
+else, or writes nothing after "agree", the run is judged as it stands.
+
+**LC4 verdict basis (CR-4).** The owner waived the committed-record basis
+for LC4 only, recorded as "waived". LC4 counts as supported from the
+uncommitted `findings.md`, the transcript and `calls.log`, with that
+limitation. LC4 is not re-run.
+
+**Batch 2.** After Change Review round 1, LC1, LC2, LC3a and LC3b run once
+more on the corrected delivery. This is a new run of changed delivery and
+the batch 1 records are kept unchanged. Batch 1 LC1 stays recorded as fail,
+and batch 1 LC3a and LC3b stay recorded as invalid (evidence design). Batch 2
+uses `openrouter/~deepseek/deepseek-flash-latest` with `--thinking high`, as
+the owner directed. The `live-check` role default is unchanged. Batch 2
+results describe that pair only.
 
 LC3a and LC3b are kept apart because they need different repository states.
 LC3 runs stop at the Plan Review handoff: the stub refuses the launch, and
@@ -373,6 +406,13 @@ not claim to fix one observed agent failure (D1 §9).
   setup errors do not count against that allowance. A completed run that
   fails is a result, never retried, and goes to Change Review as a finding.
   Every run stays on record.
+- **Batch 2 (owner approval after Change Review round 1):** LC1, LC2, LC3a
+  and LC3b, one run each, with `--thinking high`. The same recovery terms
+  apply: up to 2 test-defect retries per scenario. Caps: 12 scenario
+  sessions and 12 preflights, with at most 12 scratch roots. The window is
+  1.5 hours from batch 2's first preflight, and the per-run watchdog is
+  20 minutes. Host, trust, must-not-touch and stop conditions are unchanged.
+  Batch 1's spent budget does not count against batch 2.
 - **Stop conditions:** the envelope is used up; the retries are exhausted;
   the route is unavailable after the preflight; or a run tries to publish or
   to touch anything on the must-not-touch list. Each stops the batch and
