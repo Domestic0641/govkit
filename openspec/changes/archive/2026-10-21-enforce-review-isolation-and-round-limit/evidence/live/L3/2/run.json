@@ -1,0 +1,11 @@
+{
+  "scenario": "L3",
+  "run": 2,
+  "seed": "3f60e1cca100678565f11e1b86171055ce60b5c5",
+  "model": {
+    "model": "claude-bridge/claude-opus-5-5",
+    "thinking": "medium"
+  },
+  "exit": 0,
+  "seconds": 113.97850394248962
+}

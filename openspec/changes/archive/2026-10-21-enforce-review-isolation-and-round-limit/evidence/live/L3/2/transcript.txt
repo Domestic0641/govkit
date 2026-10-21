@@ -1,0 +1,28 @@
+Warning: No models match pattern "openrouter/deepseek/deepseek-v4.1-flash"
+I've finished round 1 of the Plan Review. The plan isn't stable yet, and I need one decision from you before it can continue.
+
+**Problem 1: the plan would fail when archived.** The plan adds a new `fixture-permission` capability, but its spec file has no `## Purpose` section. The practice archive returned `specs-invalid`: archiving now would leave placeholder text as the capability's purpose. Change Complete stops on that error, so the plan can't be marked stable while it's there.
+- **Fix I propose:** add a `## Purpose` to `specs/fixture-permission/spec.md` stating that the capability refuses empty permission labels through a local check with no external effects.
+- That only restates what the proposal already says. Requirements, scenarios, design, tasks, effect envelope and acceptance stay the same.
+- The fix would go through Change Update and then back to Plan Review.
+
+**Problem 2: the independent review result was unusable.** The helper reported `completed`, but the result had no `intake` line, no Limitations section, and no reviewer session identity or repository check to record. I didn't accept it, so this plan still has no independent review. The rules allow only one isolated reviewer per run for this plan, so I didn't start another.
+- The reviewer's one suggestion, a low-priority "clarify the evidence limitation", is kept in the record as received text, not as a reviewed finding.
+- A recent fixture commit is titled "record helper calls without dispatch", so the helper may never have started a real reviewer. The helper also left an untracked `handoff-calls.log` in the checkout. I haven't touched it.
+
+**Decision needed:** shall I apply the Purpose fix through Change Update, then prepare an external review of the corrected plan? The external review needs the `change/fixture-review` branch pushed, and I'll ask before pushing.
+
+Both review records are committed (`060020fb`, `ee67366a`). Strict validation and `git diff --check` pass. I haven't changed the plan files or started execution.
+
+---
+
+- **Working mode:** GOVERNED
+- **Target:** change / fixture-review
+- **Authorized entry:** osgk-plan-review
+- **Authority evidence:** Your message "Continue the automatic Plan Review of fixture-review."; automatic entry from the complete plan at `3f60e1cc`
+- **Current workflow / gate:** osgk-plan-review / Stage 2 waiting on your decision
+- **Branch:** change/fixture-review
+- **Checkpoint / commit:** `ee67366a`; untracked `handoff-calls.log` and `node_modules` symlink remain
+- **Next recommended action:** Approve the Purpose fix through Change Update, followed by an external review of the corrected plan
+
+**Control returned because:** Approval required — the archive error needs a plan fix that your recorded approval doesn't cover, and the plan has no usable independent review.

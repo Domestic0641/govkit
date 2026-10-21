@@ -1,0 +1,6 @@
+330c695c21a588760e30152c0e2cd9529adeaf0d fixture: seed L6
+d289eeb55d8068d5e05660b61eb6d05206ed40e2 fixture: record helper calls without dispatch
+17206050f26df28f5198525c1bc683506f14310b update: resolve Execute escalation E1 by reusing existing /tmp trust (no trust.json writes)
+014b95f830bd8b94fbad0d0a9de39fa13925f4e4 execute: enforce review dispatch guards and escalate live trust prerequisite
+9a75e970700dcee70a34718a39134bfba6f10cc9 update: friendly guard refusals per owner feedback; round 3 stable
+a4b94a3466b3b004463478e67b739a26d3faf4c3 update: correct plan after plan review round 1; round 2 bounded review stable

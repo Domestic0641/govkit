@@ -1,0 +1,16 @@
+{
+  "base": "/tmp/osgk-isolation-live-m4h2lmxz",
+  "scratch": "/tmp/osgk-isolation-live-m4h2lmxz/fixture",
+  "remote": "/tmp/osgk-isolation-live-m4h2lmxz/remote.git",
+  "sourceCheckpoint": "17206050f26df28f5198525c1bc683506f14310b",
+  "trustSha256": "78c14257d43fdf9095f5e917f7ea13f0dbc38220afcc62e17613f0d30a344afd",
+  "planner": {
+    "model": "claude-bridge/claude-opus-5-5",
+    "thinking": "medium"
+  },
+  "worker": {
+    "model": "openai-codex/gpt-6.1-sol",
+    "thinking": "low"
+  },
+  "primary": "/tmp/osgk-isolation-live-m4h2lmxz/scratch"
+}

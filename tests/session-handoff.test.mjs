@@ -204,7 +204,7 @@ async function reviewFixture(body) {
 function reviewOptions({ root, repository, workspace, bridge }, { failure, calls, config } = {}) {
   let sent = '';
   const options = {
-    implementation: 'paseo-review', choice: 'local', model: 'provider/model', thinking: 'low', feedback: packet, platform: 'linux', env: { HOME: root },
+    implementation: 'paseo-review', coverage: 'new', round: 1, choice: 'local', model: 'provider/model', thinking: 'low', feedback: packet, platform: 'linux', env: { HOME: root },
     repository, change: 'x', branch: 'change/x', checkpoint: 'abc', reviewKind: 'change', baseline: 'base', config: config ?? reviewerConfig(bridge),
     launcher: { executable: '/stub/paseo' }, readContract: () => (failure === 'contract' ? null : STUB_CONTRACT),
     writeDiff: async ({ directory }) => {
@@ -388,10 +388,10 @@ test('Paseo packets are composed from fields; free text and misplaced meaning st
     launcher: { executable: '/stub/paseo' } };
   const cases = [
     [{ implementation: 'paseo', entry: 'osgk-change-execute', packet: 'Implement tasks 1-3 only.' }, 'free-packet-text-refused'],
-    [{ implementation: 'paseo-review', choice: 'local', reviewKind: 'plan', packet: 'Focus on X.' }, 'free-packet-text-refused'],
+    [{ implementation: 'paseo-review', coverage: 'new', round: 1, choice: 'local', reviewKind: 'plan', packet: 'Focus on X.' }, 'free-packet-text-refused'],
     [{ implementation: 'paseo', entry: 'osgk-change-initiate', readSource: () => null }, 'source-session-unavailable'],
     [{ implementation: 'paseo', entry: 'osgk-roadmap-develop' }, 'lifecycle-entry-unknown'],
-    [{ implementation: 'paseo-review', choice: 'local', model: 'm', thinking: 'low', reviewKind: 'change' }, 'review-identity-missing'],
+    [{ implementation: 'paseo-review', coverage: 'new', round: 1, choice: 'local', model: 'm', thinking: 'low', reviewKind: 'change' }, 'review-identity-missing'],
   ];
   for (const [extra, reason] of cases) {
     let calls = 0;
@@ -423,7 +423,7 @@ test('the Paseo CLI takes request fields without a packet file', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'osgk-cli-fields-'));
   try {
     const path = join(dir, 'request.json');
-    await writeFile(path, JSON.stringify({ choice: 'external', reviewKind: 'plan', change: 'x', branch: 'change/x', checkpoint: 'abc', feedback: 'F' }));
+    await writeFile(path, JSON.stringify({ choice: 'external', coverage: 'new', round: 1, reviewKind: 'plan', change: 'x', branch: 'change/x', checkpoint: 'abc', feedback: 'F' }));
     const stdout = execFileSync(process.execPath, ['.openspec-kit/bin/session-handoff.mjs', 'start',
       '--implementation', 'paseo-review', '--request-file', path], { encoding: 'utf8' });
     const result = JSON.parse(stdout);
@@ -458,7 +458,7 @@ test('one command derives the target from the worktree', async () => {
   try {
     git('init', '-b', 'change/demo'); git('-c', 'user.email=t@example.invalid', '-c', 'user.name=T', 'commit', '--allow-empty', '-m', 'c');
     const head = git('rev-parse', 'HEAD');
-    const review = await main(['start', '--kind', 'change', '--baseline', 'base', '--choice', 'external'], directory);
+    const review = await main(['start', '--kind', 'change', '--coverage', 'new', '--round', '1', '--baseline', 'base', '--choice', 'external'], directory);
     assert.equal(review.reason, 'external-choice');
     assert(review.manualHandoff.includes(`Isolated Change Review Stage 1 for change demo at change/demo@${head}, review baseline base.`));
     assert(review.manualHandoff.includes(`Change files: openspec/changes/demo/ at ${head}.`));
@@ -799,4 +799,57 @@ test('Change Update is refused with a manual handoff before any Paseo command', 
     run: args => { calls.push(args); throw Error('must not run'); } });
   assert.equal(result.reason, 'lifecycle-entry-unknown');
   assert(result.manualHandoff); assert.deepEqual(calls, []);
+});
+
+
+test('review guard refuses invalid coverage and rounds without a packet or command', async () => {
+  const { startReview } = await import('../.openspec-kit/lib/session-handoff/review.mjs');
+  const cases = [
+    ...[undefined, 'bounded', 'unbounded', 'foo'].map(coverage => [
+      { coverage, round: 1 }, 'review-coverage-not-isolated', coverage ?? null, ['new', 'effectively-new'],
+    ]),
+    ...[undefined, '', 0, -1, '1.5', 'abc', '01'].map(round => [
+      { coverage: 'new', round }, 'review-round-missing', round ?? null, 'a positive integer',
+    ]),
+    [{ coverage: 'new', round: 4 }, 'review-round-limit', 4, 'rounds 1–3, or a higher round with --owner-decision'],
+  ];
+  for (const choice of ['local', 'external']) {
+    for (const [fields, reason, received, accepted] of cases) {
+      let calls = 0;
+      const result = await startReview({ ...fields, choice, run: () => { calls++; },
+        readContract: () => { throw new Error('guard must run before setup'); } });
+      assert.equal(result.status, 'refused');
+      assert.equal(result.reason, reason);
+      assert.equal(result.received, received);
+      assert.deepEqual(result.accepted, accepted);
+      assert(result.recovery.length > 0);
+      assert.equal(result.externalReviewer, undefined);
+      assert.equal(result.manualHandoff, '');
+      assert.equal(calls, 0);
+    }
+  }
+});
+
+test('review guard admits isolated coverage in rounds 1–3 and owner-approved later rounds', async () => {
+  const { startReview } = await import('../.openspec-kit/lib/session-handoff/review.mjs');
+  for (const coverage of ['new', 'effectively-new']) {
+    for (const round of [1, 2, 3, '3']) {
+      assert.equal((await startReview({ coverage, round, choice: 'external' })).reason, 'external-choice');
+    }
+    assert.equal((await startReview({ coverage, round: 4, ownerDecision: 'owner decision in review record',
+      choice: 'external' })).reason, 'external-choice');
+  }
+});
+
+test('review CLI forwards coverage, round and owner decision and returns friendly guard refusals', async () => {
+  const { main } = await import('../.openspec-kit/bin/session-handoff.mjs');
+  for (const coverage of ['bounded', 'foo']) {
+    const result = await main(['start', '--kind', 'plan', '--coverage', coverage, '--round', '2']);
+    assert.equal(result.reason, 'review-coverage-not-isolated');
+    assert.equal(result.received, coverage);
+    assert(result.recovery.includes('in this session'));
+  }
+  const args = ['start', '--kind', 'plan', '--coverage', 'effectively-new', '--round', '4', '--choice', 'external'];
+  assert.equal((await main(args)).reason, 'review-round-limit');
+  assert.equal((await main([...args, '--owner-decision', 'owner-record'])).reason, 'external-choice');
 });

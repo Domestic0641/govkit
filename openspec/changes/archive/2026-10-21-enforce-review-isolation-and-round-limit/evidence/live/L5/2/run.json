@@ -1,0 +1,11 @@
+{
+  "scenario": "L5",
+  "run": 2,
+  "seed": "421f3723b3c506f863d8877a6e3b1955ea4313a0",
+  "model": {
+    "model": "openai-codex/gpt-6.1-sol",
+    "thinking": "low"
+  },
+  "exit": 0,
+  "seconds": 47.3375244140625
+}

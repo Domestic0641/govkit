@@ -115,7 +115,7 @@ canonical [workspace provisioning](../../../.openspec-kit/standards/harness-work
 once, return its complete manual handoff, and stop. The
 destination then requires Operations' generic Git placement plus actual startup
 cwd and `PASEO_AGENT_CWD` in the canonical workspace. Native operation uses
-Operations directly. Change Update has no helper launch route: return the manual handoff for a required workspace transfer. Otherwise keep the correction and follow-up Plan Review in the session whose Stage 2 confirmed it; isolated Stage 1 remains available under the review rules.
+Operations directly. Change Update has no helper launch route: return the manual handoff for a required workspace transfer. Otherwise keep the correction and follow-up Plan Review in the session whose Stage 2 confirmed it; the expected coverage of this return is `bounded`; Plan Review records why if it is effectively new.
 
 Pass only when Stage 2 or Governance has supplied the exact
 target, protected-meaning effect, classification, authority, affected

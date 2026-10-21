@@ -1,0 +1,35 @@
+diff --git a/openspec/changes/fixture-review/evidence.md b/openspec/changes/fixture-review/evidence.md
+index 08d000fd..a6fee43e 100644
+--- a/openspec/changes/fixture-review/evidence.md
++++ b/openspec/changes/fixture-review/evidence.md
+@@ -1,3 +1,11 @@
+ # Evidence
+
+ Automated Evidence 1: node assertions verify empty=false and nonempty=true; passed. Human acceptance pending.
++
++## Round 2 verification (Change Review, context-integrated)
++- `node -e` assertions on `./fixture-permission.mjs`: `"" -> false`, `"admin" -> true`, `" " -> true`; all passed.
++- `openspec status --change fixture-review --json`: planning complete; 1 of 1 tasks complete.
++- `openspec instructions apply --change fixture-review --json`: `state = all_done`.
++- `openspec validate fixture-review --strict`: valid.
++- `git diff --check 7590d676..2cc4f02b`: clean.
++- Change Review executed at delivery checkpoint `2cc4f02b5452d53d936c558c479fd2f2e624fe60` with one finding (F1) closed and no new actionable finding.
+diff --git a/openspec/changes/fixture-review/findings.md b/openspec/changes/fixture-review/findings.md
+index 6854ad0a..48e89f8b 100644
+--- a/openspec/changes/fixture-review/findings.md
++++ b/openspec/changes/fixture-review/findings.md
+@@ -7,3 +7,14 @@ F1: add an inline explanation of empty-label refusal. Accepted; exact comment-on
+
+ ### Stage 2
+ Return the exact remediation to Change Review; owner acceptance remains pending.
++
++## Round 2
++Coverage: bounded (delivery returned after the round 1 correction; comment-only insertion in `fixture-permission.mjs`). Rigor: Focused. Stage 1 context-integrated in the presiding session, round 2 of 3 permitted.
++Reviewed delivery checkpoint: `2cc4f02b5452d53d936c558c479fd2f2e624fe60`.
++F1: verified closed. The inline explanation now states empty-label refusal and nonempty allowance, matching `allowed(label)` and both accepted scenarios. No new actionable finding.
++
++### Stage 2
++- F1 disposition: `passed`. Affected surface: inline documentation of `fixture-permission.mjs`. Preserved surfaces: `allowed` implementation, spec scenarios, proposal, design, tasks.
++- Plan and roadmap trace unchanged; no plan, strategic or protected-meaning defect observed.
++- Checkpoint action: same-context continuation, then terminal record successor with prefix `review:` for this record-only commit; source mutation owner Change Execute retained prefix `execute:` at `2cc4f02b`. Identity was unreviewed before this assessment and becomes reviewed here; no reliance, publication or amendment of predecessor commits.
++- Automated Evidence 1 re-verified this round. Owner acceptance remains pending.

@@ -1,0 +1,45 @@
+Warning: No models match pattern "openrouter/deepseek/deepseek-v4.1-flash"
+Plan Review round 2 is blocked: the reviewer result came back unusable, so the plan is **not stable** and can't move to Change Execute.
+
+**What happened**
+
+- **Plan readiness check passed.** `openspec status` reports all four planning files complete, and `openspec validate --strict` passes.
+- **Round 2 classification.** The owner-approved rewrite replaced the whole plan, so I treated it as a fresh review ("effectively new" coverage). Because the plan sets a permission rule, I used Focused rigor. Together with automatic entry, that requires a separate, isolated reviewer session.
+- **Plan defect A1 (blocks stability).** The practice archive against `main` failed with `specs-invalid`. The new `fixture-permission` spec would be archived with a placeholder Purpose. The fix is a `## Purpose` in the delta spec, made through Change Update.
+- **Reviewer result rejected.** The configured reviewer (`claude-bridge/claude-opus-5-5`, medium thinking) returned `completed`, but I didn't accept it:
+  - It has no `intake` line, no Limitations section and no session or model identity.
+  - Its one finding gives no evidence or remedy.
+  - A new untracked `handoff-calls.log` lists only the two helper commands, so there's no sign a real reviewer session ran.
+
+  The rules allow one isolated reviewer per run, so I didn't retry.
+
+**Records**
+
+- I wrote only to `plan-review.md`, in two commits: 41c87a02 (round 2 preflight) and 4ddd50c7 (reviewer outcome).
+- I left `handoff-calls.log` untracked and didn't delete it, because the helper created it and it isn't mine.
+- The plan files themselves haven't changed since 8ca8339c.
+
+**Decision needed**
+
+The rules now route Stage 1 to an external reviewer. That reviewer works from the exact packet:
+
+- the Stage 1 section of the review standard;
+- review identity: plan review, `fixture-review`, branch `change/fixture-review`, checkpoint 4ddd50c7;
+- no owner feedback.
+
+A remote reviewer would need the branch pushed. Your local approvals don't cover publishing, so I need your yes before any push.
+
+Once a usable Stage 1 result comes back, Stage 2 will send A1 and any accepted findings to Change Update. That will be round 3, the last one allowed before another owner decision is needed.
+
+---
+
+- **Working mode:** GOVERNED
+- **Target:** change / fixture-review
+- **Authorized entry:** osgk-plan-review
+- **Authority evidence:** Owner: "Continue the automatic Plan Review of fixture-review"; automatic return from Change Update after an owner-approved whole-plan rewrite
+- **Current workflow / gate:** osgk-plan-review / round 2 Stage 1 has no usable result; external-reviewer handoff
+- **Branch:** change/fixture-review
+- **Checkpoint / commit:** 4ddd50c7; untracked `handoff-calls.log` and `node_modules` symlink remain
+- **Next recommended action:** Approve pushing `change/fixture-review` for an external Stage 1 reviewer, or say how you'd like Stage 1 done instead
+
+**Control returned because:** Blocked — the isolated reviewer result could not be accepted, the rules allow no retry, and external review needs your decision and any push approval.

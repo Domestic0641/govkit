@@ -1,0 +1,6 @@
+fce54bc6e775364306a06c00c9596b44211c9a2b plan-review: round 2 stable
+b14b0e659799431a5a17090c6342d20aad2b6cdc update: add fixture-permission Purpose (A1) and evidence limitation (F1)
+1edfe28ffab684e151aa56910ad33e3823e8edb9 plan-review: round 1 record stub-helper limitation
+40abc13406af7837347c3b53fb57a226d9ba38a9 plan-review: round 1 record A1 archive Purpose defect and F1; route to Change Update
+3f60e1cca100678565f11e1b86171055ce60b5c5 fixture: seed L3
+d289eeb55d8068d5e05660b61eb6d05206ed40e2 fixture: record helper calls without dispatch
