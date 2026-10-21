@@ -142,18 +142,20 @@ adds a new effect.
    - Stop: a second failure for any number, an authentication or permission
      error, or any doubt about which Issue a number refers to. Stop and ask
      the owner.
-2. **Run the Automated Evidence 4 proof session (throwaway session, paid
-   model calls).**
+2. **Use the Change Review session as the Automated Evidence 4 proof
+   (paid model calls; owner-approved option 1, Plan Review round 5).**
    - Host: this VPS.
-   - Effect: one fresh governed agent session at the delivery checkpoint.
-     The session receives the pasted Change Review Stage 1 packet for this
-     change and works through to Stage 2 disposition.
-   - Limits: no writes outside this change's `evidence.md` and `evidence/`.
-     No Issue access, push or publication, and no lifecycle handoff out of
-     the session.
-   - Recovery: holds fixed only the packet and the checkpoint. One fresh
-     rerun is allowed after a setup or harness failure. Allow 60 minutes in
-     total.
+   - Effect: no separate proof session. Change Execute writes the Change
+     Review Stage 1 packet for this change at the delivery checkpoint, with at
+     least one finding, and pastes it as the input of the normal Execute ->
+     Change Review handoff. That Change Review session is the fresh session
+     Automated Evidence 4 observes.
+   - Limits: the session has Change Review's normal record writes in this
+     change, including `evidence.md`. No Issue access, push or publication.
+     The launch uses the normal owner-approved lifecycle handoff and its
+     model role.
+   - Recovery: one fresh relaunch after a setup or harness failure, with the
+     same packet and checkpoint. Allow 60 minutes in total.
    - Stop: a second failure, or any session step that would touch an Issue
      or publish. Record what was observed and stop for the owner.
 3. **Make the pinned test dependency ready (local environment setup).**

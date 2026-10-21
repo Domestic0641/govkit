@@ -168,4 +168,17 @@ not started.
 Preserved: all 30 deletions (AE2), the full-suite and rehearsal evidence
 (AE3, checkpoint `9a2f348d`), AE1 and the HA1 preview. None is repeated.
 
-**Result:** not stable until the owner chooses. No Change Update has started.
+**Owner decision:** "approve option 1".
+
+**Change Update (this session):** proposal AE4 now names the Change Review
+session started by the normal handoff as the observing session, pending at
+handoff. Design envelope entry 2 is replaced by the option 1 terms: no separate
+session; Change Review's normal record writes; no Issue access, push or
+publication; one relaunch; 60 minutes; same stops. Task 5.3 now writes and
+saves the packet, pastes it into the handoff, and records AE4 as pending.
+Specs, other evidence, HA1 and deletions are unchanged.
+
+**Plan Review re-entry:** `bounded` / Verification. Minimum-sufficiency check:
+this removes one paid session and one launch approval, and keeps the same
+evidence obligation. No added complexity. Strict validation and
+`git diff --check` pass.

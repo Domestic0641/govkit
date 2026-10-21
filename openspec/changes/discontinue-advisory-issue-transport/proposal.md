@@ -135,13 +135,15 @@ None.
   two Operations anchors are removed), the full `node --test tests/` suite,
   the practice archive and `git diff --check` pass.
 - **Automated Evidence 4: A pasted packet is received completely without an
-  Issue.** A fresh governed session at the delivery checkpoint receives a
-  pasted External Governed Work Packet written for a current eligible target:
-  a Change Review Stage 1 packet for this change at that checkpoint, with at
+  Issue.** The Change Review session for this change, started by the normal
+  Change Execute handoff at the delivery checkpoint, receives a pasted
+  External Governed Work Packet written for a current eligible target: a
+  Change Review Stage 1 packet for this change at that checkpoint, with at
   least one finding. Complete receipt means the session qualifies its
   workflow, checks the packet's applicability, reaches Stage 2 disposition of
-  each finding, and takes no Issue retrieval, comment or closure step. The
-  session ID and the observed steps are recorded in `evidence.md`.
+  each finding, and takes no Issue retrieval, comment or closure step. That
+  session records its session ID and the observed steps in `evidence.md`.
+  This evidence stays pending at handoff until that session observes it.
 - **Human Acceptance 1: The pasted-packet journey matches the owner's use.**
   At Change Review the owner reads the Automated Evidence 4 record and
   confirms that pasting a return into a session is the route they want, with
