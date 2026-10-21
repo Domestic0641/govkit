@@ -467,7 +467,7 @@ creation and holds exact teardown authority may use the qualified public harness
 teardown after the test. Recheck ownership, integration, cleanliness, recovery,
 occupancy, services, locks and Git operations; verify release and retained history.
 This exception is not an ordinary cleanup-command bypass. Never delete a
-Paseo-owned directory directly. Existing Issue transport is unchanged.
+Paseo-owned directory directly.
 
 ## Supported observations and limits
 

@@ -87,9 +87,10 @@ findings, say so plainly and give the result, material limits, and next step
 without empty finding blocks. Keep detailed evidence, rationale, exact edits,
 host mechanics, and validation in the complete packet. Use as few words as
 fidelity permits; no word-count quota applies.
-Packet composition enters [External Advisory's ordered return procedure](external-advisory.md#return-advisory-work); it does not itself finish an eligible formal-review interaction. That procedure shows the complete summary, exact packet, and destination, asks the direct publication question, selects a concrete manual branch or delegates authorized Issue transport to Operations, and ends verified publication with the receiver handoff. Keep the owner summary and negotiation outside the Issue response. The receiver records sufficient local source
-preservation before treating incorporation as complete; any conditional Issue
-close waits for the authorized work's stable terminal gate.
+Return the Executive Summary followed by the complete packet manually under
+[External Advisory's return procedure](external-advisory.md#return-advisory-work).
+Do not duplicate the owner briefing in the packet. The receiver records sufficient
+local source preservation before treating incorporation as complete.
 The summary is presentation only: it adds no finding,
 packet field, Stage 2 decision, or authority. Preserve Roadmap Review's
 existing response composition. A Plan Review finding should identify affected

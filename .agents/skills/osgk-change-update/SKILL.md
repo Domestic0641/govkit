@@ -62,8 +62,8 @@ external-advisory standard; it does not use this local runtime.
   Acceptance Plan changes, boundaries, and proof obligations into their owning
   proposal, design, specifications, tasks, plans, or change-local support.
   Reconcile `tasks.md` under Planning's [settled-realization task rule](../../../.openspec-kit/standards/planning-and-exploration.md#preserve-settled-realization-in-delivery-tasks).
-  Precise review/support references may carry detail; a finding label, remote
-  Issue, or generic correction instruction alone may not. Check that a fresh
+  Precise review/support references may carry detail; a finding label, external
+  return or conversation locator, or generic correction instruction alone may not. Check that a fresh
   executor can work from repository-local sources.
 
 ## Consult when applicable

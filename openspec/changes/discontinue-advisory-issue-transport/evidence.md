@@ -1,0 +1,64 @@
+# Execution evidence
+
+## Baseline and admission
+
+- Reviewed base: `aeb17c6a24646cfefb176bc9d70e71f9a77f8598`; canonical change branch and registered worktree match; clean at admission. Actual Paseo startup cwd and `PASEO_AGENT_CWD` match. OpenSpec 1.14.1 preflight and Doctor passed; Apply reports 10 tasks. No competing active change or overlapping dirt was found.
+- Execution authority: approved Plan Review round 3 handoff. No acceptance, archive or publication is inferred.
+
+## Task 2.1
+
+Implemented the design realization in `external-advisory.md`: manual summary/packet return, link-only refusal, removal of Issue receipt and closure, preservation wording and authority boundary. Compared the diff against D1, D2 and D4: receiving steps 1–5 and outbound checkpoint publication and delimiters are unchanged. No executable mechanism was added.
+
+Writing reconciliation: invoked same-context rewrite for the changed outbound paragraph, Return, Receive, preservation and authority passages. Readers are advisors and governed receivers; their path is prepare → return → qualify → preserve. Replaced the eleven transport steps with three manual-return steps, keeping packet content and the multiple-packet exception. Retained precise authority and applicability terms because simplifying them would weaken the boundaries. Reviewed candidate text against the source and realization table; no unresolved meaning.
+
+## Task 2.2
+
+Removed both Operations Issue sections and the obsolete GitHub-only intake sentence. Diff inspection confirms generic checkpoint, publication, transfer and recovery procedures remain unchanged. Same-context rewrite compared the retained introduction with “Operations supplies checkpoint, publication, exact-state transfer and recovery mechanics”; retained the original introduction because it already names those exact owners and reuse boundary. Deleted procedures need no replacement mechanics.
+
+## Task 2.3
+
+Reconciled Review & Response, Improvement Proposals, Harness Workspaces and Documentation against the design table. The review response now returns summary then packet manually without duplicating the owner briefing; preservation remains a receiver duty. Removed the three obsolete transport allowances and renamed the draft source.
+
+Writing reconciliation: same-context rewrite covered those changed passages for advisors, receivers and document planners. Simplified the review sequence to the canonical return link and local preservation boundary; removed obsolete allowances without replacement. Retained the no-Issue capture sentence and draft-preservation procedure because they still state unchanged safeguards precisely. Diff comparison found no new mechanics or unrelated change.
+
+## Task 3.1
+
+Deleted the Issue-backed locator field from the packet template and the transport allowance from the capture guide. Compared the remaining receiving fields and capture approval instructions with the source: unchanged. Same-context rewrite considered both deleted passages for packet authors and capture users; removal is the faithful simplification because manual return needs no replacement field or allowance.
+
+## Task 3.2
+
+Updated the five receiving skills and Change Update exactly as listed in the design. Removed Issue retrieval instructions and transport exceptions; external review assignments now end with manual summary/packet return. Kept workflow admission, applicability, Stage 2 and local fidelity duties.
+
+Writing reconciliation: same-context rewrite covered the outbound review paragraphs, removed receipt/exception lines, and three fidelity passages. Readers are lifecycle agents; their next action is now linked directly to the shared return procedure. Simplified the two outbound sequences and removed obsolete allowances. Retained the precise local-source and Stage 2 requirements, changing only the source naming. Compared all six skill diffs with the design table; no unresolved ambiguity or new behavior.
+
+Plan-relative simplification: baseline was the reviewed realization table; challenge was whether any new mechanism was necessary. Reconciliation: documentation removal and canonical links fully satisfy the local procedure change; no code, tests, helper or replacement transport was added.
+
+## Automated Evidence 1: No live advisory-return Issue wording remains
+
+Search: `grep -rnE "Issue|publication|publish|return surface|receiver handoff|Receiver Handoff|closure|comment"` over the proposal's live roots. The equivalent Python regular-expression scan records every matched line and its disposition in [wording-audit.txt](evidence/wording-audit.txt) (1051 hits). Accepted-spec hits are interpreted together with the reviewed delta, not edited during execution. Remaining hits concern generic feedback/comments, Git or release publication, capture's Issue prohibition, the new link-only refusal, or generic lifecycle authority/closure.
+
+The sweep exposed stale return-completion wording in the approved packet template. Replaced it with summary-then-packet manual return and no duplicated briefing; this preserves D1 and adds no effect or requirement. Same-context rewrite simplified that actual template paragraph for packet authors, compared it with the original and D1, and retained the packet-format exception unchanged. Also repaired the dangling semicolon left by deleting Operations' obsolete sentence. No live Issue transport procedure remains. This is source inspection, not proof of agent compliance.
+
+## Automated Evidence 3: The plan and kit stay valid — partial
+
+- `openspec validate discontinue-advisory-issue-transport --strict`: passed on OpenSpec 1.14.1.
+- `node --test tests/documentation-target-review.test.mjs`: 2 passed; [output](evidence/anchors.log).
+- The planned `node --test tests/` is not supported by this Node 22 invocation: it tries to load the directory as a module. Replaced with `node --test tests/*.test.mjs`, preserving the suite obligation: 310 tests, 307 passed, 2 skipped, 1 failed. [Output](evidence/full-tests.log).
+- The failure is a load-time `ERR_MODULE_NOT_FOUND` for the package `@earendil-works/pi-coding-agent`, required by `agent-action-runtime.test.mjs`. `package.json` pins 0.84.4, but it is not installed in this worktree. No installation attempted: setup effects have no envelope grant. The globally installed running Pi is not a substitute for the pinned test prerequisite.
+- Practice archive initially refused untracked `evidence.md`; this is an apparatus precondition, not a spec failure. Re-run from the recovery checkpoint below.
+- `git diff --check`: passed before checkpoint.
+
+## Task 5.4 / Human Acceptance 1 preview
+
+At Change Review, show the owner Automated Evidence 4's eventual session ID and receipt/disposition record. Ask whether pasting the complete return into a qualified session, with no Issue step, matches their intended use. Automated Evidence 4 is pending; the preview is prepared, not presented as successful proof. No owner answer or acceptance is recorded.
+
+## Execute escalation to Plan Review Stage 2
+
+Execution remains incomplete. No Issue was read or deleted, no fresh proof session was started, no dependency installed, and no publication performed.
+
+1. **Missing effect envelope (new blocker, zero correction cycles).** The design has no `## Effect envelope`. Execute's authority gate says a plan without it grants local delivery only, and prose outside it is not an effect grant. D3 and the owner record explicitly approve deletion of the 30 named Issues, including irreversible loss, but are outside an envelope. Task 4.1 therefore cannot run. Task 5.3's fresh proof session likewise lacks a delivery-session entry. Recommendation: Plan Review reconcile the existing exact owner deletion approval with the required envelope through Change Update, and obtain any genuinely missing protected-meaning approval for the session grant. Preserve the exact D3 list, no-review direction and irreversible-loss disclosure; do not ask for the same deletion confirmation again merely because its record placement was deficient.
+2. **Missing pinned test prerequisite (new blocker, zero correction cycles).** The suite reaches the real test boundary, then cannot resolve the pinned Pi SDK. Fast check: test load failure plus `package.json` pin. No installation tried without a setup grant. Recommendation: include bounded project-local dependency readiness in the envelope, then run the failed suite with the pinned package. Retain the 307 passing and 2 skipped results with their scope; they do not make the full suite pass.
+
+Independent safe work completed: tasks 2.1, 2.2, 2.3, 3.1, 3.2, 5.1 and 5.4. Remaining tasks: 4.1, 5.2 and 5.3. No safe implementation work remains before resolving these grants/prerequisites; local checkpoint and archive rehearsal only remain. The manual-only procedure is locally delivered, but the confirmed complete outcome is not yet achieved.
+
+Handoff scope: immutable reviewed base `aeb17c6a24646cfefb176bc9d70e71f9a77f8598`; exact paths are the fourteen design-listed implementation files plus this change's tasks, evidence record and evidence directory. No accepted specs, planning meaning, roadmap or review dispositions changed. This is a partial recovery checkpoint, not Change Review delivery. Source session: `01a15fb4-27e1-7333-ba1c-bcbbf8d3624a`; run: Execute for `discontinue-advisory-issue-transport`. Evidence audit and test logs are observations, not proof of model judgment or Human Acceptance. Rewriting this record kept the owner direction, failure results and missing grants explicit; no unresolved finding is represented as passed.
