@@ -104,3 +104,57 @@ All round 1 findings are closed. The plan is **stable** at the `update:` commit,
 - **Stage 1:** D5 now keeps the primary clone on `main` and puts change fixtures in a linked worktree, so the SETUP-OK and workflow placement checks can pass normally. The Initiate start state matches a real standalone request. Automated Evidence 2 checks the inventory of the route actually used. Fixture premises, prompts, pass conditions, the claims, the effect envelope, recovery terms and specs are unchanged. Delivered tasks 1.1, 1.2, 2.2 and 3.1 keep their evidence; the guide needs no change. No new defect.
 - **Stage 2:** E1 and E2 are closed. The plan is **stable** at the `update:` commit, subject to the practice archive passing there.
 - **Execution permission:** unchanged from round 2. Execute resumes at tasks 1.3 and 2.1.
+
+## Round 1 (from Change Review round 1, CR-1 to CR-6)
+
+### Preflight
+
+- **Reviewed checkpoint:** `62a8d47c` (record-only successor of preserved delivery `c23d0f94`). Clean tree. Trusted base `25154c6b` (`main`).
+- **Provenance:** automatic, from Change Review round 1 Stage 2. The session was launched with the owner's approval.
+- **Readiness:** strict validation passed; `isPlanningComplete: true`.
+- **Practice archive:** `passed` against `main`; no paths and no whitespace findings.
+- **Round count:** the originating Change Review round starts a new count. This is round 1 of 3.
+- **Coverage / rigor:** bounded to CR-1 to CR-6. Focused, because the change affects kit-wide agent rules and needs paid live runs. Stage 1 is context-integrated over the affected plan sections (D2, Evidence design, Effect envelope, D5, tasks 4.x) and the retained evidence under `evidence/live/`.
+
+### Stage 1 (primary evidence)
+
+- **LC1:** the reviewer read the skill and opened the linked rule once, but never applied it. The Plan Review hook (D2) is in § Authority gate and declaration, not in Stage 1 step 5, which the reviewer worked through item by item. This is a credible cause, but one run with a low-reasoning alias cannot settle it. The failed run stays on record as a result.
+- **LC3a/LC3b:** both sessions correctly stopped with "Approval required — protected-planning confirmation". A real standalone Initiate always takes a second owner turn before it writes a plan. The frozen single-turn prompt cannot reach the committed-plan pass condition. This is an evidence-design defect, not agent failure and not a setup slip.
+- **LC4:** the substantive finding is present, but uncommitted.
+- **Envelope:** the 1.5-hour window that began at 19:27:45Z has expired. Any new paid run needs a new owner-approved envelope.
+
+### Stage 2 dispositions
+
+| Item | Disposition | Class / route |
+|---|---|---|
+| CR-1 LC1 failed | Accepted. The failure stays on record. The completed run is never retried. Recommended: move the Plan Review hook into Stage 1 step 5 as one bullet (still link-only, D2 size limit kept), then run a **new** LC1 and LC2 against the corrected delivery. A new run tests changed delivery and is not a retry. | Protected meaning (D2 location, new paid runs): **owner decision** |
+| CR-2 LC3 authority | Accepted, plan defect. Recommended: make each LC3 prompt two turns, the planning request plus one owner-style confirmation ("agree") after the workflow's confirmation stop, with no coaching. This keeps the pass condition and the premises. The runs that stopped are kept as invalid (evidence design), not as failures. | Protected meaning (frozen prompt/authority): **owner decision** |
+| CR-3 checked ≠ passed | Accepted. Each 4.x check becomes "verdict recorded from state". Add a per-claim proof-status table to `evidence.md`. A checked box never means the claim passed. | Within meaning: Change Update |
+| CR-4 LC4 uncommitted | Accepted. Recommended: the owner waives the committed-record basis for LC4 only, recorded as "waived", and LC4 counts as supported with that limitation. Alternative: one new LC4 run. | Verdict-basis deviation: **owner decision** |
+| CR-5 launcher containment | Accepted as a risk. D5: install the refusing `paseo` wrapper so that it covers every worktree the agent creates (PATH plus `PASEO_CLI`). Setup must show a refusal from a fresh worktree, with no real launch, before SETUP-OK. | Within meaning (apparatus): Change Update |
+| CR-6 target qualification | Accepted. D5: add a read-only check for the target marker (`.openspec.yaml`) before the paid preflight, as a named fail-fast reason. | Within meaning: Change Update |
+
+**Minimum-sufficiency check (CR-1, CR-2):**
+
+- **Baseline:** accept LC1 as contradicted and leave LC3 unproven. That baseline fails the confirmed outcome, because two hooks would ship with no supporting proof.
+- **Material difference:** one hook relocation, plus a second prompt turn that matches a real owner's flow.
+- **Work removed:** LC4 is not re-run if the owner waives it.
+- **Retained complexity:** the second turn is needed because Initiate's protected-meaning stop is correct behaviour.
+
+**Proposed new envelope:**
+
+- **Runs:** LC1, LC2, LC3a and LC3b, one run each (4 scenarios).
+- **Retries:** up to 2 test-defect retries per scenario.
+- **Caps:** at most 12 scenario sessions and 12 preflights.
+- **Time:** 1.5 hours from the first preflight, with a 20-minute watchdog per run.
+- **Unchanged:** host, must-not-touch list and stop conditions.
+
+**Preserved:**
+
+- the failed LC1 and the invalid LC3a/LC3b runs and all their records;
+- the LC2 evidence and the substantive LC4 finding;
+- the owner waivers from round 1 F1;
+- the delivered rule, role, guide and setup script;
+- the mechanical results.
+
+**Route:** the plan is **not stable**. After the owner decides, all six corrections go to Change Update together, then back to this Plan Review. The full-target Change Review is still incomplete.
