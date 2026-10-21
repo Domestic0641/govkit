@@ -561,3 +561,9 @@ as a linked successor to relied-upon `9d9562ef`, preserving its exact identity.
 Hand off the frozen scope to Change Review Preflight in this session.
 Writing reconciliation: condensed the packet into actual effects, preserved
 proof, limitations and receiving action; retained exact authority boundaries.
+
+Checkpoint correction: the staged whitespace check reported two EOF blank
+lines in batch 3 `worktrees.txt` summaries, but the shell continued to commit
+`405cb207`. That check was not passed for that commit. Trimmed only those
+executor-authored summaries; raw sessions and historical records are unchanged.
+Create one corrective successor, preserving the relied-on evidence checkpoint.
