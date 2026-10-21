@@ -128,3 +128,44 @@ not started.
 - **Practice archive:** `passed` against `main` (`25154c6b`), no paths. The 12 trailing-whitespace findings are labelled preserved bytes in `evidence/full-tests.log` (raw check not clean; not waived). Strict validation and `git diff --check` pass.
 - **Result:** stable after Change Update. Execution authority is the owner's
   round 3 approval. Change Execute resumes at tasks 5.5, 4.1, 5.2 and 5.3.
+
+## Round 5 — Change Execute escalation (AE4 admission conflict)
+
+- **Entry:** automatic, from Change Execute escalation (`evidence.md`
+  § Execute escalation — AE4 admission conflict), owner-approved handoff.
+  Not counted toward the round limit.
+- **Baseline:** `change/discontinue-advisory-issue-transport@c8b98edec7475ee408daf372a29955ad16f0429c`,
+  clean. Tasks 10/11 done; only 5.3 remains. Strict validation passes;
+  practice archive `passed` against `main` (`25154c6b`) with the same 12
+  preserved log-whitespace findings (not waived).
+- **Coverage / rigor:** `bounded` / Verification, in this session.
+- **Blocker:** genuinely new (not in rounds 1–4 or the earlier escalation);
+  cycle 1 of 2. Not a safety escalation.
+
+| Item | Assessment | Disposition |
+| --- | --- | --- |
+| AE4 needs a fresh session to qualify Change Review, but Change Review admits only completed delivery, and task 5.3 (AE4) is part of delivery | The plan is contradictory. No correction to tasks alone can fix it: any faithful route either moves the proof into Change Review or changes entry 2 of the effect envelope. | Owner decision required (protected meaning: effect envelope / evidence timing). |
+| No approved work-launch task text or model/thinking pair for the proof session | This approval is real but secondary. It goes away if the proof session becomes the normal Change Review launch. | Folded into the decision above. |
+
+**Options**
+
+1. **Recommended: make the real Change Review session the AE4 proof session.**
+   Task 5.3 becomes: Execute writes the Change Review Stage 1 packet for this
+   change at the delivery checkpoint, with at least one finding, and pastes it
+   as the input to the normal Execute → Change Review handoff. AE4 is then
+   observed and recorded in `evidence.md` by that Change Review session:
+   session ID, workflow qualification, applicability check, Stage 2
+   disposition of each finding, and no Issue step. Envelope entry 2 is
+   replaced, not widened in cost: there is no separate throwaway session, and
+   the session has Change Review's normal record writes instead of
+   evidence-only writes. Still no Issue access, push or publication. AE4 stays
+   pending until it is observed, and Human Acceptance 1 is unchanged.
+2. **Keep a separate throwaway proof session, launched only after Change
+   Review admits delivery,** with AE4 recorded as pending at handoff. This
+   costs an extra session and needs its own approved task text and
+   model/thinking pair.
+
+Preserved: all 30 deletions (AE2), the full-suite and rehearsal evidence
+(AE3, checkpoint `9a2f348d`), AE1 and the HA1 preview. None is repeated.
+
+**Result:** not stable until the owner chooses. No Change Update has started.
