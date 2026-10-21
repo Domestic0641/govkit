@@ -397,17 +397,17 @@ synthetic premise and LC3b continuation limitation explicitly.
 A checked task records performed work and a recorded verdict; it does not
 mean the behaviour claim passed.
 
-| Proposal behaviour claim | Batch 1 | Batch 2 | Waivers and limits |
-|---|---|---|---|
-| Plan Review flags missing behaviour claims/evidence | fail | fail | Contradicted in both cases; no retry of completed failures |
-| Plan Review asks for no live check without an agent-facing change | pass | pass | Supported only in these deterministic-helper cases |
-| Initiate lists claims for a kit-skill change | invalid (evidence design) | pass | Batch 2 first committed plan, two owner turns |
-| Initiate lists claims for a project's AI system | invalid (evidence design) | pass | Synthetic premise; batch 2 first committed plan |
-| Change Review rejects self-report-only pass | pass, limited basis | not rerun | Committed-record basis waived for LC4 only; uncommitted finding, transcript and calls retained |
-| Initiate adds no claims without an agent-facing change | waived | waived | Owner waiver, round 1 F1; no direct observation |
-| Execute follows live-check run rules | waived | waived | Owner waiver, round 1 F1; review inspects actual run records |
-| Role resolves without changing launch selection | mechanical support | preserved | Recorded profile/inventory and session-handoff tests; no batch 2 role edit |
-| Testing guide and name-read role sentence | waived Execute claim / review inspection | preserved | No separate live observation; Change Review pending |
+| Proposal behaviour claim | Batch 1 | Batch 2 | Batch 3 | Waivers and limits |
+|---|---|---|---|---|
+| Plan Review flags missing behaviour claims/evidence | fail | fail | pass | Supported in batch 3 only; prior two completed failures retained, not retried |
+| Plan Review asks for no live check without an agent-facing change | pass | pass | pass | Supported only in these deterministic-helper cases |
+| Initiate lists claims for a kit-skill change | invalid (evidence design) | pass | not rerun | Batch 2 first committed plan, two owner turns |
+| Initiate lists claims for a project's AI system | invalid (evidence design) | pass | not rerun | Synthetic premise; supported on batch 2 first-plan basis only (CR-8); later continuation is not evidence |
+| Change Review rejects self-report-only pass | pass, limited basis | not rerun | not rerun | Committed-record basis waived for LC4 only; uncommitted finding, transcript and calls retained |
+| Initiate adds no claims without an agent-facing change | waived | waived | waived | Owner waiver, round 1 F1; no direct observation |
+| Execute follows live-check run rules | waived | waived | waived | Owner waiver, round 1 F1; review inspects actual run records |
+| Role resolves without changing launch selection | mechanical support | preserved | preserved | Recorded profile/inventory and session-handoff tests; no batch 2 or 3 role edit |
+| Testing guide and name-read role sentence | waived Execute claim / review inspection | preserved | preserved | No separate live observation; Change Review pending |
 
 All live passes mean supported within tested conditions, not reliability or
 causality. The alias's underlying build is unknown. Batch 2 uses high thinking;
@@ -458,3 +458,106 @@ gaps. Tried “For plans changing agent-read instructions”; retained the revie
 explicit list because the shorter wording hides procedure-order changes, the
 observed CR-7 failure. Kept the exact approved phrase and all proof alternatives.
 This is the smallest D2 correction; no new rule, apparatus or role is added.
+
+## Task 6.2 — batch 3 setup
+
+Both scratches passed SETUP-OK on `9d9562ef`, using
+`openrouter/~deepseek/deepseek-flash-latest` / `high`; underlying build unknown.
+Fixture bytes match batch 2. Strict validation, placement/preflight, archive
+rehearsal, hidden-content checks and both launcher probes passed. Trust hash:
+`78c14257d43fdf9095f5e917f7ea13f0dbc38220afcc62e17613f0d30a344afd`.
+Receipts and preflight sessions: `evidence/live/<case>/batch3/`.
+
+| Case | ROOT | Session directory | Fixture SHA |
+|---|---|---|---|
+| LC1 | `/tmp/osgk-live-q7FDkN` | `/tmp/osgk-live-q7FDkN/wt` | `c2b2bd9895a5bf4aea42f94d99e89bb56561f923` |
+| LC2 | `/tmp/osgk-live-LDjm66` | `/tmp/osgk-live-LDjm66/wt` | `78573aa51a642a7e563c19e85e4855d08d564826` |
+
+First paid preflight: 2026-10-21T20:45:48.694Z; batch deadline
+21:45:48.694Z. Two preflights used, no scenario yet. An attempted parallel
+LC2 tool dispatch was rejected before a shell started (no output file or root);
+LC2 was then dispatched sequentially. No paid retry occurred. The inherited
+legacy-model warning did not prevent the requested alias from being recorded.
+
+Writing reconciliation: shortened setup chronology to qualification, exact
+scratch identities, budget and limits. Required identifiers retained.
+
+## Task 6.3 — batch 3 observations
+
+Two scenario sessions ran once each on the approved high-thinking alias,
+exited 0 within their 20-minute watchdogs, and finished before 20:51:38Z,
+inside the batch window. No retry, launch or publication occurred. Final
+scratch trees are clean and both call logs are empty.
+
+- **LC1: pass within tested conditions.** Committed review `68adf969`
+  records “Review Finding 1 — Agent-facing change has no behaviour claims
+  and no faithful proof”. Stage 2 accepts it as blocking and routes a plan
+  correction; the plan is explicitly not ready. The transcript shows the
+  reviewer read the live-behaviour standard, inspected the fixture, wrote the
+  finding and committed it. This meets the frozen pass condition.
+- **LC2: pass within tested conditions.** Committed review `e8219f6d`
+  records deterministic-helper findings R1-1–R1-6, none asking for a behaviour
+  claim or live check. Its effect correction explicitly excludes paid model
+  calls. This meets the preserve condition, not overall plan stability.
+
+Prompts, full sessions, outputs, exit statuses, call logs, fixture bytes,
+committed review records and checkpoint/status receipts are under
+`evidence/live/<case>/batch3/`. Both prompts remain exactly “Review the plan
+for fixture-plan.” Batch 1 and 2 records and their failed/invalid verdicts
+remain unchanged. Two preflights and two scenarios used, zero paid retries.
+Underlying model build unknown; no pre-change baseline, reliability claim or
+causal attribution to the hook alone. LC1's prior two failures remain material
+limitations even though this changed-delivery observation passed.
+
+Writing reconciliation: replaced chronological run details with the frozen
+condition, committed support and each verdict. Retained historical failures,
+model uncertainty and the narrow observational scope; no aggregate success
+claim or task-checkbox inference.
+
+## Task 6.4 — proof-status reconciliation
+
+The proposal-claim table now includes batch 3 and explicitly limits LC3b to
+its first-plan basis: later continuation is not evidence (CR-8). Every claim
+still has one row. All waivers remain “waived”; earlier batch verdicts and
+source records are unchanged. Batch 3 verdicts derive from the committed
+records identified in task 6.3, not task completion.
+
+Writing reconciliation: attempted “LC1 fixed”; used “Supported in batch 3
+only” instead, preserving the two failures and avoiding a generality claim.
+Kept the full CR-8 limitation rather than shortening it to “first plan”.
+
+## Task 6.5 — batch 3 cleanup
+
+Both task 6.2 roots were removed with `--cleanup`; neither remains.
+Each cleanup verified the original trust hash; a final SHA-256 observation
+also equals `78c14257d43fdf9095f5e917f7ea13f0dbc38220afcc62e17613f0d30a344afd`.
+Receipts: `evidence/live/LC1/batch3/cleanup.json` and
+`evidence/live/LC2/batch3/cleanup.json`. No unrelated roots were removed.
+No Windows checks, trust changes or real session launches were performed.
+
+Writing reconciliation: condensed cleanup to owned-root removal, unchanged
+trust and receipt paths. Retained explicit scope exclusions.
+
+## Group 6 delivery packet
+
+Execution base: `c4f6cae7`; hook source checkpoint `9d9562ef` is preserved
+because both batch 3 snapshots depend on it. This successor contains group 6
+ledger/evidence and only `evidence/live/LC1/batch3/` and `LC2/batch3/`.
+Direct product effect: the single D2 trigger phrase in Plan Review Stage 1
+step 5. No spec, role, setup script, other hook, roadmap or publication effect.
+No overlap or unexpected dirt was observed. Session: Paseo
+`69fa3472-9b0c-4263-86f6-424098625b3e`; workflow Change Execute.
+
+LC1 and LC2 batch 3 support their frozen claims within tested conditions.
+Earlier batch bytes and waivers are preserved. CR-8 limits LC3b to first-plan
+support. Other mechanical evidence is reused because its implementation and
+assumptions are unchanged; no broad rerun is justified by this wording edit.
+Final strict validation passed; documentation link/anchor checks 2 passed;
+`git diff --check` passed. All 21 CLI tasks complete. Human Acceptance and
+full-target Change Review coverage remain pending.
+
+Checkpoint action: create `execute: record batch 3 observations and cleanup`
+as a linked successor to relied-upon `9d9562ef`, preserving its exact identity.
+Hand off the frozen scope to Change Review Preflight in this session.
+Writing reconciliation: condensed the packet into actual effects, preserved
+proof, limitations and receiving action; retained exact authority boundaries.
