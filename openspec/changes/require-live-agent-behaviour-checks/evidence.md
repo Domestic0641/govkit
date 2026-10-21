@@ -293,3 +293,12 @@ real Paseo session effect was performed by the executor.
 
 Writing reconciliation: cleanup report condensed to owned roots, unchanged
 trust and explicit exclusion of unrelated paths. Exact hash retained.
+
+## Change Review round 1
+
+Authoritative assessment and routing: `findings.md`. Isolated Stage 1 returned
+six material items and explicit limited coverage; Stage 2 routes possible plan
+changes to Plan Review. Delivery is not acceptance-ready. Final local checks:
+strict validation passed, documentation link tests 2 passed, script syntax and
+`git diff --check` passed. Earlier full-inventory and role results remain
+bounded to their recorded basis; they do not prove live behaviour.
