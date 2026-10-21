@@ -164,3 +164,44 @@ proof and two cause/options/recommendation entries; retained exact commands,
 results, limits and incomplete statuses. Compared with observations above;
 no omitted failure or unresolved factual claim. All observations here are
 local source/config/test results, not model behaviour or causal evidence.
+
+## Resumed Execute — task 1.3 completed
+
+Admission at `df6e4848`: clean canonical linked worktree; actual Paseo session
+placement verified; OpenSpec 1.14.1 preflight ready and Doctor healthy. E1/E2
+are closed by the stable reviewed correction. Other worktrees do not overlap
+this pinned delivery or its evidence dependencies.
+
+Automated Evidence 2: production `loadProfiles` returned the empty workflow
+mapping and `openrouter/~deepseek/deepseek-flash-latest` / `low`.
+`pi --list-models deepseek-flash` listed that exact alias; its warning about a
+different configured pattern does not remove the listed alias. No model was
+substituted. `node --test tests/session-handoff.test.mjs`: 40 passed.
+This proves configuration and inventory, not successful paid model execution;
+the underlying model build remains unknown.
+
+Writing reconciliation: this resumed evidence entry is for reviewers and the
+next executor. Replaced chronological command narration with admission, claim,
+result and limitation; retained exact identifiers and warning context. No
+protected meaning changed or unresolved wording remains.
+
+## Task 2.1 — scratch setup apparatus
+
+Implemented D5 in `scripts/live-check-setup.mjs`: primary main clone, linked
+change worktree, separate auxiliary files and local bare push remote; fixture
+commit, drop/forbid checks, launcher refusal, strict validation, preflight and
+conditional archive rehearsal, inherited trust/hash checks, exact-route Pi
+SETUP-OK and guarded cleanup. No scenario dispatch or scoring is included.
+The script is not distributed and has no added dependency.
+
+`node --check scripts/live-check-setup.mjs`: passed. `--help` lists all D5
+inputs and cleanup. Invocation without `--commit`: exit 1, `commit-required`.
+`git diff --check`: passed. Real fixture/setup proof remains task 4.1, not
+claimed by these interface checks.
+
+Plan-relative challenge: retained only the nine reviewed preparation steps;
+reused production profile and trust readers, Git and the existing archive
+rehearsal rather than introducing a fixture framework or tests of Git itself.
+Help/error writing target: maintainers preparing a scratch. Rewrote the draft
+help into inputs, layout, responsibility and retained-failure guidance; kept
+exact CLI tokens and named failures. No unresolved meaning.

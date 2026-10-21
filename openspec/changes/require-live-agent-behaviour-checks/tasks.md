@@ -4,11 +4,11 @@
 
 - [x] 1.1 Add `## Check agent behaviour live` to `.openspec-kit/standards/testing-and-evidence.md`, between `## Keep tests and verification proportionate over time` and `## Automated checks`, with the ten subsections and meaning in design D1. Edit wording only under the documentation rules. Link to `recovery.md`, the Proof Method Gate and Model roles; do not copy them. Check: every D1 rule (1–10) is present with unchanged meaning, and the link and anchor tests pass.
 - [x] 1.2 Add the three hooks in design D2 to `osgk-change-initiate`, `osgk-plan-review` and `osgk-change-review`, each linking to `testing-and-evidence.md#check-agent-behaviour-live` and copying no rule. Check: each hook sits at its D2 location; `git diff` on each skill adds at most one short paragraph or bullet; links resolve.
-- [ ] 1.3 Add the `live-check` role in design D3 to `.openspec-kit/config/model-roles.yaml`, and the D3 sentence to `.openspec-kit/standards/harness-workspaces.md` § Model roles. Check: proposal § Automated Evidence 2 (the role resolves to `openrouter/~deepseek/deepseek-flash-latest` / `low`, there is no workflow mapping, the session-handoff tests pass, and the model is listed by `pi --list-models deepseek-flash`).
+- [x] 1.3 Add the `live-check` role in design D3 to `.openspec-kit/config/model-roles.yaml`, and the D3 sentence to `.openspec-kit/standards/harness-workspaces.md` § Model roles. Check: proposal § Automated Evidence 2 (the role resolves to `openrouter/~deepseek/deepseek-flash-latest` / `low`, there is no workflow mapping, the session-handoff tests pass, and the model is listed by `pi --list-models deepseek-flash`).
 
 ## 2. Repository apparatus
 
-- [ ] 2.1 Write `scripts/live-check-setup.mjs` per design D5 (layout with `repo/` on `main` and the `wt/` linked worktree for change fixtures, steps 1–9, named fail-fast reasons, `--cleanup`). Do not add it to `.openspec-kit/distribution.txt`. Check: `node scripts/live-check-setup.mjs --help` lists the D5 inputs, and a run with no `--commit` fails fast with a named reason.
+- [x] 2.1 Write `scripts/live-check-setup.mjs` per design D5 (layout with `repo/` on `main` and the `wt/` linked worktree for change fixtures, steps 1–9, named fail-fast reasons, `--cleanup`). Do not add it to `.openspec-kit/distribution.txt`. Check: `node scripts/live-check-setup.mjs --help` lists the D5 inputs, and a run with no `--commit` fails fast with a named reason.
 - [x] 2.2 Add `## Live agent-behaviour checks` to `docs/testing.md` per design D4, and the linking sentence in § Oversight boundaries. Check: the section covers scratch setup, the Oversight relationship, the Pi specifics, the surface list, script use, limits and the reconsideration condition, and its links resolve.
 
 ## 3. Automated evidence
