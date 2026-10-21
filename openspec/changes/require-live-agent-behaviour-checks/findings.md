@@ -295,3 +295,47 @@ No Windows checks or publication.
 Checkpoint action: preserve relied-upon `882a9c6d`; create one `execute:`
 record-only successor for this automatic review and evidence, then hand off
 through session-handoff to fresh Plan Review Stage 2 under plan-confirmation.
+
+
+## Round 4 — owner-decided LC1 waiver record only
+
+### Preflight
+
+Reviewed checkpoint: `bc93b98f1c05d36ef59fd6d66e5efa91bc9c6375`;
+comparison base `18a2e1e6`. Human provenance: approved launch handoff and
+Plan Review's recorded owner decision "B" after CR-9. That decision permits
+this waiver-record return past round 3, not another delivery correction or
+paid experiment. Coverage bounded; rigor Verification; Stage 1
+context-integrated. No reviewer dispatched. Exact-version 1.14.1 preflight,
+Doctor and generic/actual-session placement passed; clean tree and 21/21
+CLI tasks. No remaining or blocked execution tasks. Review writes only
+this file and `evidence.md`; unrelated worktrees cannot affect the four
+changed change-local documents or their pinned evidence.
+
+### Stage 1 and Stage 2
+
+Inspected the complete four-file waiver diff against the recorded B decision
+and round 3 CR-9. Proposal, design and current proof table consistently say
+LC1 is waived; batch 3 is invalid (setup). The historical executor pass is
+explicitly superseded, not erased. Two failed runs, recognition evidence,
+CR-8's first-plan limitation and all earlier waivers remain. No delivered
+instruction, apparatus, task, delta or raw run record changed. Prior round 3
+full-target source/scenario mapping and archive applicability remain usable
+on their unchanged basis; this review does not claim new live support.
+Strict OpenSpec validation and `git diff --check` passed.
+
+CR-9's acceptance blocker is resolved by the exact owner waiver, not by
+successful proof. No new finding. The waiver removes the LC1 proof
+requirement; it does not make LC1 pass. No further correction cycle or paid
+run is authorized. The setup-script test-marker defect remains outside this
+change, as the approved plan records; no repair is performed here.
+
+Change Review is stable for Human Acceptance 1. Its owner decision remains
+pending: review the standard, three hooks, role, setup script and LC1–LC4
+records and decide whether the rule matches the confirmed meaning and is
+usable in practice. The LC1 waiver is not Human Acceptance of the whole
+change. Completion, archive, publication and Windows actions are not granted.
+
+Checkpoint: preserve relied-upon `bc93b98f`; one `execute:` record-only
+successor holds this review and its evidence pointer. No execution task
+remains and no safe independent implementation work remains.

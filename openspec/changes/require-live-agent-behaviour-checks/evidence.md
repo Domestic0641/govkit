@@ -584,3 +584,25 @@ matching finding and valid proof, earlier failures, all waivers, cycle limit,
 no-retry boundary and pending owner decision. No protected-meaning correction
 was made. The historical executor verdict is explicitly superseded rather than
 silently erased. No unresolved wording or expanded effect.
+
+
+## LC1 waiver-record Change Review
+
+Authoritative result: `findings.md`, round 4, reviewed `bc93b98f` against
+`18a2e1e6` under owner decision B. Stable for Human Acceptance 1; acceptance
+pending. LC1 is waived, not passed; batch 3 remains invalid (setup).
+No paid run, correction, publication or Windows action occurred.
+
+Checks: fresh OpenSpec 1.14.1 preflight ready; CLI Apply 21/21 complete;
+`openspec validate require-live-agent-behaviour-checks --strict` passed;
+`git diff --check` passed. Git comparison confirms delivery files, deltas
+and raw live evidence unchanged by the waiver update. Round 3 coverage is
+reused only on that unchanged basis.
+
+Writing reconciliation: targets were this review result, evidence pointer
+and owner-facing acceptance request, for the owner and receiving lifecycle
+agent. Replaced "claim disposition resolves the acceptance blocker" with
+"the waiver removes the LC1 proof requirement; it does not make LC1 pass".
+Separated pending Human Acceptance from the exact LC1 waiver. Preserved all
+labels, checkpoints, failures, invalidity, limitations and effect restrictions;
+no unresolved meaning or protected-plan edit.
