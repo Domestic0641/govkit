@@ -34,7 +34,7 @@
   envelope entry 3 (`npm install --no-save` in this worktree). Check that
   `node_modules/@earendil-works/pi-coding-agent/package.json` reports
   0.84.4 and that `git status` shows no tracked change.
-- [ ] 5.2 Run Automated Evidence 3 and record the results.
+- [x] 5.2 Run Automated Evidence 3 and record the results.
 - [ ] 5.3 Run Automated Evidence 4: write the Change Review Stage 1 packet for
   this change at the delivery checkpoint, paste it into a fresh governed
   session, and record the session ID and observed steps.

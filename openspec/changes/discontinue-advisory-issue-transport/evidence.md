@@ -90,3 +90,23 @@ At `0cb54803` plus the task 5.5 environment setup, strict OpenSpec 1.14.1 valida
 Practice archive requires the new deletion evidence file to be tracked at HEAD. Its first attempt stopped on that apparatus prerequisite, before proving applicability; checkpointing the evidence supplies it. This is a resumed Execute recovery checkpoint, not completed delivery. Source session `bec4969d-60a0-497c-8310-caa83da72e4e`; immutable reviewed base `0cb54803ce49e8cefa755eafbf2ff3f2f64eafed`. Exact checkpoint paths: this evidence record, tasks.md and evidence/issue-deletion.json. No overlap or unrelated dirt. Selected action: first `execute:` working successor, preserving the reviewed predecessor.
 
 Writing reconciliation: simplified the validation account to commands, observed counts, retained evidence and the rehearsal prerequisite. No pass is claimed for pending rehearsal or AE4.
+
+## Automated Evidence 3: The plan and kit stay valid — passed
+
+Practice archive at recovery checkpoint `9a2f348da873ac88aff30934acfff7f1d530491a` passed against `main` (`25154c6b`). Synchronized specs and combined delta expectations passed. The same twelve raw-log whitespace findings remain classified as preserved evidence, not waived or raw-check passed. Alongside the passing strict validation, anchor tests, full suite and current diff check recorded above, this completes task 5.2. The rehearsal relies on `9a2f348d`; preserve that commit.
+
+Writing reconciliation: shortened the result to the checkpoint, observed pass and unchanged raw-log limitation.
+
+## Execute escalation — AE4 admission conflict
+
+Remaining task: 5.3 only (10/11 complete). No proof session has started, no packet has been presented as completed external review, and no acceptance is inferred. Tasks 5.5, 4.1 and 5.2 are complete; earlier valid evidence is preserved. No independent safe delivery task remains.
+
+Required result: a fresh governed session receives a Change Review Stage 1 packet for this change at the delivery checkpoint, qualifies its workflow and reaches Stage 2 disposition of every finding without Issue steps. Current `osgk-change-review` Eligibility and Authority gate require completed delivery; Execute steps 9 and 11 require every task and its evidence complete before Change Review. Task 5.3 therefore depends on admission that completing task 5.3 is required to obtain. The plan's effect grant permits the session cost but does not waive workflow admission. This is a plan-level prerequisite contradiction, not a failed model run; zero corrections or live attempts.
+
+A second launch prerequisite also needs resolution: Harness Workspaces' same-stage work route requires owner-approved exact task text and a model/thinking choice for every work launch. The confirmed envelope describes the proof purpose and effects but supplies neither a verbatim work-session task approval nor that pair. A normal lifecycle handoff cannot silently replace the bounded proof: it would transfer lifecycle ownership and allow routing that envelope entry 2 prohibits. No launch was attempted.
+
+Recommendation to Plan Review Stage 2: resolve the sequencing/admission conflict explicitly while preserving AE4's actual receipt and per-finding Stage 2 obligation, exact checkpoint, no-Issue boundary and bounded evidence-only writes. Options include a qualified bounded receipt-proof route under Execute, or an explicitly staged delivery/review proof that leaves AE4 pending until its observation exists; assess whether either changes protected meaning before Update. Resolve the appropriate work-launch approval/pair through the canonical launch route, without treating this session's launch approval as reusable. Do not waive or mark AE4 passed, invent a finding, or substitute a link-only test. Preserve completed deletion and test evidence; neither needs repeating for an evidence-strategy-only correction.
+
+Checkpoint action: the rehearsal substantively relied on `9a2f348da873ac88aff30934acfff7f1d530491a`; preserve it. Create one linked `execute:` successor for task 5.2 completion and this escalation record, exact paths evidence.md and tasks.md. Source owner remains Execute; recipient is Plan Review Stage 2 under the existing plan-confirmation authority. No publication or remote host action.
+
+Writing reconciliation: rewrote the escalation for the receiving planner around the required result, exact admission conflict, launch prerequisite, options and preserved evidence. Retained both canonical gates and all effect limits; no missing proof is described as successful.
