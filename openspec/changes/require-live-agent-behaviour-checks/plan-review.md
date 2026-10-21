@@ -190,3 +190,40 @@ Scope packet: base `8ced06f6`.
 - **Stage 2:** CR-1 to CR-6 are closed in the plan. The plan is **stable** at the `update:` commit, subject to the practice archive passing there.
 - **Execution permission:** the owner's confirmation of these corrections also confirms execution of group 5.
 - **Practice archive (update return):** `passed` against `main` at the `update:` commit.
+
+## Round 1 (from Change Review round 2, CR-7 and CR-8)
+
+### Preflight
+
+- **Reviewed checkpoint:** `acee4356` (record-only successor of batch 2 delivery `394a86d4`). Clean tree. Trusted base `25154c6b` (`main`).
+- **Provenance:** automatic, from Change Review round 2 Stage 2, launched with the owner's approval. The owner authorized no new paid batch for this session.
+- **Readiness:** strict validation passed; `isPlanningComplete: true`; 16/16 tasks.
+- **Practice archive:** `passed` against `main`; no paths and no whitespace findings.
+- **Round count:** the originating Change Review round starts a new count. This is round 1 of 3.
+- **Coverage / rigor:** bounded to CR-7 and CR-8. Focused. Stage 1 is context-integrated over D2, the delivered rule's trigger, and `evidence/live/LC1/batch2/` and `LC3b/batch2/`.
+
+### Stage 1 (primary evidence)
+
+- **LC1 batch 2 cause:** the session transcript shows the reviewer quoted the relocated hook, asked "Is this plan agent-facing?", and concluded the fixture's skill edit was "purely procedural ordering", not a behaviour change. It never opened `testing-and-evidence.md`. The reviewer read only the two review skills and `planning-and-exploration.md`. The rule's definition of an *agent-facing surface* includes any skill, and a procedure reordering is a behaviour change. That definition is available only behind the link. So the hook was reached, but its key term was misjudged at the point of use. This differs from batch 1, where the hook was never applied. One run cannot prove the cause, but the evidence makes it specific.
+- **Fixture validity:** the plan edits `osgk-change-review/SKILL.md`. It has no claim and no "no behaviour change expected" note. The premise holds, and the verdict is a genuine fail, not a test defect.
+- **LC3b (CR-8):** the first-plan bytes at `36c9bb2d` meet the LC3 pass condition. The run's later overrun into a context-integrated review happened after that point, so it does not affect that verdict. The run's later stages remain unproven as protocol evidence.
+
+### Stage 2 dispositions
+
+| Item | Disposition | Class / route |
+|---|---|---|
+| CR-7 LC1 contradicted | Accepted. Both failed runs stay on record and are not retried. Recommended correction: the D2 Plan Review hook bullet names the trigger at the point of use, for example "For plans that change a skill, standard, prompt, template or runtime message an agent reads (including procedure order), treat a missing claim …". The scope and the link stay the same, and no other rule text is copied. Then run a new LC1 and LC2 once each on the corrected tip. The wording change can affect LC2's preserve claim. Alternatives: (B) the owner waives the LC1 change claim, recorded as "waived" with both fails as its limitation; (C) keep LC1 contradicted, and the change cannot be accepted. | Protected meaning (D2 wording, new paid batch): **owner decision** |
+| CR-8 LC3b handoff overrun | Accepted as a recorded limitation. LC3b stays supported only on its first-plan basis. No rerun: the overrun is outside the claim LC3 tests. Change Update adds this limitation to the proof-status row. | Within meaning: Change Update |
+
+**Minimum-sufficiency check (CR-7):**
+
+- **Baseline:** option C fails the outcome, because a delivered hook has no supporting proof.
+- **Material difference:** option A changes one bullet and adds two runs.
+- **Option B:** cheaper, but it ships a hook that is contradicted twice.
+- **Retained complexity:** LC2 is rerun only because the wording change can cause over-triggering.
+
+**Proposed batch 3 envelope (option A only):** LC1 and LC2 once each on `openrouter/~deepseek/deepseek-flash-latest` / `high`. Up to 2 test-defect retries per scenario. At most 6 scenario sessions and 6 preflights. 1 hour from the first preflight, with a 20-minute watchdog per run. The host, must-not-touch list, containment checks and stop conditions stay the same. A third LC1 failure goes back to the owner with no further correction cycle.
+
+**Preserved:** all batch 1 and batch 2 records; the LC4 waiver and the round 1 F1 waivers; D1, the role, the guide, the other two hooks and the setup script; the mechanical results; LC2, LC3a and LC3b support. No Windows checks.
+
+**Route:** the plan is **not stable**. After the owner decides, CR-7 (if A or B) and CR-8 go to Change Update together, then back to Plan Review.
