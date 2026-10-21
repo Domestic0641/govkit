@@ -35,7 +35,7 @@
   `node_modules/@earendil-works/pi-coding-agent/package.json` reports
   0.84.4 and that `git status` shows no tracked change.
 - [x] 5.2 Run Automated Evidence 3 and record the results.
-- [ ] 5.3 Write the Change Review Stage 1 packet for this change at the
+- [x] 5.3 Write the Change Review Stage 1 packet for this change at the
   delivery checkpoint, with at least one finding, and save it under
   `evidence/`. Launch a fresh Change Review session with the packet as its
   feedback file, as effect envelope entry 2 specifies. Record in `evidence.md` that Automated
