@@ -83,7 +83,7 @@ space. Review records keep the prose form "effectively new".
 > escalation sections follow their own per-blocker rule and are not counted.
 > If this would be round 4 or later and the owner has not
 > already decided to continue, stop under [Limit repeated correction and
-> review](../../../.openspec-kit/standards/review-and-response.md#limit-repeated-correction-and-review) with an owner decision
+> review](../../../../.openspec-kit/standards/review-and-response.md#limit-repeated-correction-and-review) with an owner decision
 > packet: what is blocking, the corrections tried, the options and a
 > recommendation. Start no reviewer or Change Update. A Change Update return
 > is `bounded`, and Stage 1 runs in this session, unless you record why it is
@@ -205,7 +205,7 @@ round section recording context-integrated Stage 1 with no `start` call.
 - **Recovery terms:** each scenario's seed, prompt and pass condition are
   fixed. A run that fails because of setup, a provider error or a network
   error can be fixed and rerun, up to 2 extra runs per scenario, under the
-  [recovery standard](../../../.openspec-kit/standards/recovery.md). A
+  [recovery standard](../../../../.openspec-kit/standards/recovery.md). A
   completed run that fails its pass condition is a result and goes to Change
   Review as a finding. Every run stays on record.
 - **L5 recovery (owner-approved after Change Review round 1 Finding 1):**

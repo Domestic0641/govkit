@@ -129,3 +129,100 @@ Authoritative assessment and dispositions: findings.md, Round 3, delivery `e2699
 Owner instruction: “complete,” following the stable review and explicit acceptance request. Record acceptance, preserve all relied-upon checkpoints, then launch osgk-change-complete using the configured worker/default pair. The receiver independently qualifies archive, exact integration/publication effects under balanced policy, and retained workspace safeguards; this handoff itself performs no archive or publication.
 
 Rewrite reconciliation: for the completion receiver, replaced a generic acceptance statement with its exact owner source, reviewed checkpoints and preserved limitations. Acceptance is distinguished from the receiver’s independent completion guards.
+
+## Completion guards and archive
+
+Accepted checkpoint A: `6c919a8560580493460a7fb34c3e81251711979a`; reviewed substantive delivery `e2699fb274c210649dee02b3119a2edb7b93ff52`, stable Change Review round 3 and Human Acceptance 1 above. Successors changed records only. All 14 tracked tasks complete; exact OpenSpec 1.14.1 preflight, Doctor, Status, Apply instructions and strict change validation passed. Automated Evidence 1–2 and Manual Check 1 have terminal reviewed results; original inconclusive L5 observations and inventory's two skips remain disclosed, not waived or converted to passes. No dependency remains open.
+
+Planning base B and integration target T: `a66bf102ddad27fcb26af0996de7fd372d0797c9`, verified against origin/main. Canonical repository: `Domestic0641/openspec-governance-kit`; matching sole fetch/push remote origin. Balanced policy and owner completion direction qualify exact no-fast-forward integration, publication and safe cleanup. GitHub effective policy: direct-eligible, merge commits compatible, unprotected default, zero active rules. An initial query with an incorrect repository name returned HTTP 404; corrected qualification used the canonical origin identity, not that failed query.
+
+The exact registered non-primary change worktree, startup cwd and PASEO_AGENT_CWD match. Workspace `wks_248a4d923547e9ca` is retained; no workspace archival or deletion is authorized. No concurrent registered topic worktree or active Git operation was found. Primary checkout has unrelated untracked `.osgk/` and `dist/`; leave them intact, with cleanup independently retaining unsafe state. Completion writes do not overlap them.
+
+No roadmap or improvement path occurs in B..A's first-parent history or net diff. Planning used no improvement packets, so used-packet drift is not applicable. Origin is explicitly standalone: roadmap Done-status preparation is a no-op. Latest published strategy at T retains indefinitely deferred 3b, whose bounded Deep/Adversarial routing would need to accommodate this guard if resumed. This is material boundary reconciliation input, not authority to resume 3b or write strategy in Completion. Continue separately to Roadmap Develop after integration with accepted archive/evidence, T, this exact difference and unchanged deferral; protected strategy confirmation and publication approval remain required.
+
+No incoming repository Markdown links or executable dependencies to the retiring active path were found outside this change. Outbound inventory found nine Markdown destinations: seven change-local links retain their relative destinations; two design links require one additional parent segment after archival. Their fragments and text are preserved. No affected reference-style/image/unsupported syntax was found. No recovery checkpoint exists in this completion journey.
+
+Six ADDED requirements are noncolliding with accepted requirements. Archive has no replacement, removal, retirement, migration or skip-specs policy. Rehearsal passed strict validation, synchronized-spec whitespace (raw status 0), prospective-integration whitespace (raw status 0), and specCombination for change-review, governed-review and plan-review. No warnings, whitespace correction, evidence exemption or mechanical merge was needed. Full passing rehearsal JSON follows.
+
+```json
+{
+  "status": "passed",
+  "paths": [],
+  "detail": null,
+  "whitespace": {
+    "source": "6c919a8560580493460a7fb34c3e81251711979a",
+    "target": "a66bf102ddad27fcb26af0996de7fd372d0797c9",
+    "tree": "6bb665bc595a749cf3c55b3fa40172694ba434a2",
+    "checks": [
+      {
+        "name": "synchronized-specs",
+        "status": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "name": "prospective-integration",
+        "status": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    ],
+    "findings": [],
+    "proofs": []
+  },
+  "syncedSpecs": {
+    "openspec/specs/agent-action-runtime/spec.md": "6ea9d8be38c9d781ca5d1efbda25eeb50bea2f11c41b62e0cfe2b6328ee6b46b",
+    "openspec/specs/change-completion/spec.md": "f6180f93ca040915af571a826549863a7739064d15e5207d6ee70ebdba39e4df",
+    "openspec/specs/change-execution/spec.md": "0a85643ba43e3917220c32081b08936b0634fb520acf56cb587608985b7c75dd",
+    "openspec/specs/change-initiation/spec.md": "1e8c882d3e27238004945b4ec135ebd50e695cf2125faa26e6edb3143c308061",
+    "openspec/specs/change-review/spec.md": "2c1f3df2fa13d2e298d99db2f59ae9aca0c9b5183098bee53875cebcf162920e",
+    "openspec/specs/change-update/spec.md": "8291a93b748eb63d7f7d5ab806de65cfddfd9d6df4f49d79286230fe254ffb6b",
+    "openspec/specs/default-branch-integration/spec.md": "e8965923894425e7ca43a1746a375db9792a9b0e25d18da27232ad92080d71d8",
+    "openspec/specs/distribution-boundary/spec.md": "35a07304d7bac1e08c05843745bab01521b267455f74da6a5f49535e95f61841",
+    "openspec/specs/documentation-management/spec.md": "9a84bcc3ee938ae715c7aef52e4bd0f4aad929c41b430e8c1d86c3ac2ee73e28",
+    "openspec/specs/evidence-driven-exploration/spec.md": "3f5ce90be22dbacfb6d00ed0754a381191763d3072092f31347bf8432b4d0495",
+    "openspec/specs/experiment-readiness/spec.md": "454ecfa85efe7875af6006edcb8b68b034279f0499ed2c87f9a9e37403189c82",
+    "openspec/specs/governance-action-qualification/spec.md": "cf364cb87f527e83794c7501836b7c5cc766d26a23c737e75b50bea6c6b701b0",
+    "openspec/specs/governed-review/spec.md": "9d65371d5555ba10ac0baf7c0a145e7398684838f2265e508f19d5ba7130f1d8",
+    "openspec/specs/governed-work/spec.md": "ede2d90ba843cb61e835fe42f034645ef348674a195a0b57489d1481ef510b72",
+    "openspec/specs/improvement-reporting/spec.md": "07f7e28b16ce86c48f470af2288657ecf0d53228002f063b9b9419777a655d22",
+    "openspec/specs/openspec-runtime-integration/spec.md": "c50cb0686858fc9427299caa5ed135c0e5d919a0a4b314d37052110c0bfa816b",
+    "openspec/specs/plan-review/spec.md": "ef014d041ef97e0154cb012fdd1f12f49bcd0a1572add8e75a3d02ef69dd790c",
+    "openspec/specs/private-release-acquisition/spec.md": "61cde3de1894a7bcc23d24dade97649d73ec2e0812f1129ee3497cfee4c90f8a",
+    "openspec/specs/project-runtime-selection/spec.md": "c2c5398b25105399ca95df26fc395bcb3f6b18b627b95a008ba006787edec5b2",
+    "openspec/specs/release-readiness/spec.md": "6a3cea0bcda033d16eb18212314771bd16a31f826f8102803d66219d290ebc6d",
+    "openspec/specs/roadmap-development/spec.md": "5e543708b9309d2bae4a63e161ab0a944feac8207c4d7c3482695086d487319d",
+    "openspec/specs/same-context-rewrite/spec.md": "a2a25a277b56eff24ff4ec6c13c87b904e1b6865af800069c7ea4aec4846393c",
+    "openspec/specs/toolkit-installation/spec.md": "7d017eb6719b07705c7b82a1bfdee341baa5be00392b3b5ee96e3ae7e2c64ef7",
+    "openspec/specs/toolkit-upgrade/spec.md": "2e01cd4bdacda5495246b666e5a50ac8a3aa2e656aa8131fa2f3c6dab262c3c0"
+  },
+  "specCombination": {
+    "status": "passed",
+    "comparisons": [
+      {
+        "path": "openspec/specs/change-review/spec.md",
+        "merged": "2e1a35b6161bfe92cdb3febb8a20450c0895de2711c365ea0639595bfece86ea",
+        "expected": "2e1a35b6161bfe92cdb3febb8a20450c0895de2711c365ea0639595bfece86ea"
+      },
+      {
+        "path": "openspec/specs/governed-review/spec.md",
+        "merged": "2ba0a7889fbe868ff15bde47ededf38bf343de466c9463dcd860357913db3aa0",
+        "expected": "2ba0a7889fbe868ff15bde47ededf38bf343de466c9463dcd860357913db3aa0"
+      },
+      {
+        "path": "openspec/specs/plan-review/spec.md",
+        "merged": "29e44a2715301088655e19961ea7e3f35fb176a6731d5575c4b9c678c4f8effc",
+        "expected": "29e44a2715301088655e19961ea7e3f35fb176a6731d5575c4b9c678c4f8effc"
+      }
+    ]
+  }
+}
+```
+
+Archive transaction ran once and succeeded: `openspec/changes/archive/2026-10-21-enforce-review-isolation-and-round-limit/`; six requirements added, zero modified/removed/renamed. Immediate compare-synced passed before any rewrite or evidence write. Three accepted specs changed; all other spec bytes match rehearsal. Active working copy is absent and exactly one archived destination exists. Both precomputed design links were rewritten and all nine archived destinations resolve. Strict accepted-spec validation: 24 passed, zero failed. Ordinary completion diff whitespace passed. No archive warnings or recovery limitations.
+
+Checkpoint selection: one new `complete:` successor to unchanged A, containing only accepted-spec additions, selected archive, two precomputed links and this evidence append. Pre-integration final-tree policy and exact target/policy/lineage rechecks follow; integration command results are reported to the owner without a post-merge evidence successor.
+
+Rewrite reconciliation: for future maintainers, replaced a chronological completion narrative with guard facts, exact effects and retained limitations. Required commands, identities, raw rehearsal diagnostics, strategy boundary and cleanup restrictions remain unchanged.
+
+Final pre-integration check: exported `checkTree` against unchanged A/T passed; synchronized-specs and prospective-integration raw status 0, no findings or evidence exceptions. A..C contains one completion commit only; roadmap/improvement history and prospective differences remain empty. Incoming reference scan remains clear; no recovery tips remain. Rechecked origin/main is unchanged T and canonical GitHub policy remains direct-eligible. `integrate-paths` initially refused symbolic HEAD (exact commit required); rerun with the exact C succeeded and reported 491 lineage paths, including retired source paths. This provisional unpublished completion commit has no external reliance and is finalized in place with this record; final-tree and path derivation are repeated for its final identity.
