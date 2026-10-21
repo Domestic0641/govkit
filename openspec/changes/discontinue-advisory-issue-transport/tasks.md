@@ -22,7 +22,7 @@
 
 ## 4. Delete the legacy return Issues
 
-- [ ] 4.1 After tasks 2–3 are committed, delete each Issue listed in the
+- [x] 4.1 After tasks 2–3 are committed, delete each Issue listed in the
   design's D3 with `gh issue delete <n> --yes`, under D3's failure rule.
   Touch no other Issue. Record Automated Evidence 2.
 
@@ -30,7 +30,7 @@
 
 - [x] 5.1 Run Automated Evidence 1 and fix or explain each hit in
   `evidence.md`.
-- [ ] 5.5 Before task 5.2, prepare the pinned test dependency under effect
+- [x] 5.5 Before task 5.2, prepare the pinned test dependency under effect
   envelope entry 3 (`npm install --no-save` in this worktree). Check that
   `node_modules/@earendil-works/pi-coding-agent/package.json` reports
   0.84.4 and that `git status` shows no tracked change.

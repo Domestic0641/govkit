@@ -68,3 +68,25 @@ Handoff scope: immutable reviewed base `aeb17c6a24646cfefb176bc9d70e71f9a77f8598
 Partial recovery checkpoint: `d52439875918d2219eefd927c215a10ba319dc27`, successor of the reviewed base. The staged whitespace check exposed trailing spaces emitted by Git in the captured test log. The ordinary check therefore did not pass for those raw bytes; its earlier result applied only to tracked implementation edits. Preserve the captured output unchanged rather than silently normalize evidence.
 
 Rehearsal first reported those twelve log-whitespace findings. Re-ran `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change discontinue-advisory-issue-transport --target-ref main --preserved-evidence openspec/changes/discontinue-advisory-issue-transport/evidence/full-tests.log --json`: **passed**, no paths, exact captured-log bytes preserved. Synchronized specs and prospective integration passed under the bounded evidence policy. This resolves the rehearsal apparatus failure, not the missing test prerequisite or full-suite obligation. The checkpoint is retained because this observation relies on its exact bytes; the current record update is its linked evidence-only successor. No further implementation or external effect is performed before Plan Review.
+
+## Task 5.5 — pinned dependency readiness
+
+At resumed checkpoint `0cb54803ce49e8cefa755eafbf2ff3f2f64eafed`, `npm install --no-save --package-lock=false` completed successfully under envelope entry 3. The installed package reports 0.84.4. `git status --short` was empty after installation: no tracked files or lockfile changed. No global install was performed.
+
+Writing reconciliation: simplified this readiness entry to command, observed version and scope checks; retained the exact version and checkpoint for reproducibility.
+
+## Automated Evidence 2: The listed Issues are deleted
+
+Task 4.1 passed: all 30 D3 numbers were deleted from `Domestic0641/openspec-governance-kit` using `gh issue delete <n> --yes --repo Domestic0641/openspec-governance-kit`. Every deletion exited 0; no retry was needed. No Issue content was reviewed. Each subsequent `gh issue view <n> --json number,state` reported that the Issue could not be resolved. `gh issue list --state open --limit 1000 --json number` returned `[]`. The per-number results are in [issue-deletion.json](evidence/issue-deletion.json). Deletion is irreversible; no other Issue was touched.
+
+The initial verification checker expected different capitalization and wording from gh's actual not-found message. Corrected the checker to match the observed message case-insensitively and repeated read-only verification; no deletion was repeated.
+
+Writing reconciliation: simplified the result to exact scope, commands, outcomes and limitation; retained the irreversible-loss boundary and checker correction.
+
+## Resumed Automated Evidence 3 — validation results
+
+At `0cb54803` plus the task 5.5 environment setup, strict OpenSpec 1.14.1 validation passed. `node --test tests/documentation-target-review.test.mjs` passed. `node --test tests/*.test.mjs` passed: 423 tests, 421 passed, 2 skipped, 0 failed (152.4 seconds). The expanded count reflects successful loading of the previously missing SDK-dependent tests. Existing tasks 2.1–3.2, Automated Evidence 1 and Human Acceptance 1 preview remain valid and are reused. `git diff --check` passed.
+
+Practice archive requires the new deletion evidence file to be tracked at HEAD. Its first attempt stopped on that apparatus prerequisite, before proving applicability; checkpointing the evidence supplies it. This is a resumed Execute recovery checkpoint, not completed delivery. Source session `bec4969d-60a0-497c-8310-caa83da72e4e`; immutable reviewed base `0cb54803ce49e8cefa755eafbf2ff3f2f64eafed`. Exact checkpoint paths: this evidence record, tasks.md and evidence/issue-deletion.json. No overlap or unrelated dirt. Selected action: first `execute:` working successor, preserving the reviewed predecessor.
+
+Writing reconciliation: simplified the validation account to commands, observed counts, retained evidence and the rehearsal prerequisite. No pass is claimed for pending rehearsal or AE4.
