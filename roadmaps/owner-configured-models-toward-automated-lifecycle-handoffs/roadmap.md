@@ -142,6 +142,13 @@ Stronger-model escalation, plan-named profiles and 3b's replacement review
 routing were not delivered. Those future items must build on the accepted
 recovery and launch rules rather than reintroduce routine approvals.
 
+[Review isolation and round-limit enforcement](../../openspec/changes/archive/2026-10-21-enforce-review-isolation-and-round-limit/)
+was accepted and integrated at `main@5fcccfc5`. This standalone change enforces
+current review routing: the helper refuses isolated review for bounded
+coverage and requires an owner decision for rounds above 3. It does not
+complete item 3b. Live observations support the tested scenarios, not reliable
+compliance across other models or production conditions.
+
 ## Items
 
 ### 1. Configurable model selection
@@ -236,6 +243,11 @@ recovery and launch rules rather than reintroduce routine approvals.
     outcome; they do not describe current Kit behavior or authorize execution.
     Helper flags, reviewer retirement, model-key migration and test design
     belong to that change's plan, not a new roadmap commitment.
+    If resumed, 3b must reconcile its bounded Deep/Adversarial fresh-session
+    routing with the accepted isolation guard, which currently refuses
+    `bounded` coverage regardless of rigor. The retained chart and scenarios
+    below remain future intent, not current behavior. This compatibility
+    condition neither resumes 3b nor changes its intended outcome or sequencing.
 
     Replaces the earlier "isolated
     first reviews" wording, which said only that the first Plan Review and
