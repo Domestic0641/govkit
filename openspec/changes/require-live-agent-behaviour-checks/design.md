@@ -28,9 +28,11 @@ verification proportionate over time` and before `## Automated checks`. Use
 these subsections and this content. Wording may be improved under the
 documentation rules; the meaning below must not change.
 
-1. **Trigger and claims.** An *agent-facing surface* is any instruction,
-   skill, standard, template or runtime message that agents read to decide
-   or act. When a change touches one, its plan lists each affected behaviour
+1. **Trigger and claims.** An *agent-facing surface* is any prompt,
+   instruction, skill, standard, template or runtime message that an AI agent
+   reads to decide or act. It covers the agents that run this kit's
+   workflows and the AI systems a project builds that have intended
+   behaviour (owner direction, Plan Review round 1 F3). When a change touches one, its plan lists each affected behaviour
    as a **change claim** (the behaviour should change) or a **preserve
    claim** (it should not). Each claim gets a live check unless:
    - a mechanical check faithfully proves it; or
@@ -39,8 +41,10 @@ documentation rules; the meaning below must not change.
    A meaning-neutral rewording may record "no behaviour change expected"
    instead of claims. Review judges whether that is true.
 2. **Realistic design.**
-   - Run in a scratch clone of the delivered tip with the normal extension
-     and trust. Never use `--no-extensions` or a toy repository.
+   - Run in a scratch copy of the delivered tip with the project's real
+     agent runtime, configuration, extensions and entry point. Never disable
+     the runtime's normal extensions or use a toy repository. Each project
+     records its own runtime specifics in its testing guidance.
    - Stub only external effects: push goes to a local bare remote, and
      launchers log and refuse. Discovery and read calls pass through.
    - Seed the scenario in one fixture commit. Before any run, put the fixture
@@ -107,8 +111,10 @@ documentation rules; the meaning below must not change.
    or is mechanically provable. If the baseline does not reproduce within
    budget, report "not reproduced". The after-fix result is then weaker
    evidence. Do not retry until it fails.
-10. **Model.** Use the `live-check` role in Model roles unless the plan or
-    the owner names a pair. Evidence records the alias used and that the
+10. **Model.** A project's own AI system is tested on the model it ships
+    with. Otherwise, use the kit-configured `live-check` role, read from the
+    merged Model roles configuration, unless the plan or the owner names a
+    pair. Evidence records the alias used and that the
     underlying build is unknown.
 
 The section adds the trigger to the method list: a claim about an
@@ -129,8 +135,9 @@ testing standard already owns method selection.
   or waiver. A meaning-neutral rewording may instead record "no behaviour
   change expected". Then link to D1's section. Include the claims and checks
   in the Evidence and Acceptance Plan and their runs in the effect envelope.
-- **`osgk-plan-review`**, in "Shared review method" next to the Proof Method
-  Gate sentence: add one sentence. When the plan touches an agent-facing
+- **`osgk-plan-review`**, in § Authority gate and declaration, directly
+  after the sentence that routes material proof machinery through the Proof
+  Method Gate: add one sentence. When the plan touches an agent-facing
   surface, a missing claim, or a claim with no live-check plan, faithful
   mechanical proof or recorded waiver, is an evidence gap. So is a check
   that breaks the section's realism or prompting rules. Then link to D1.
@@ -157,6 +164,14 @@ Add to `.openspec-kit/config/model-roles.yaml`:
       thinking: low
 ```
 
+Add one sentence to `harness-workspaces.md` § Model roles: a role with
+`workflows: []` and a default tier may be read by name by a standard that
+names it, such as `live-check`. Such a role never selects a launch. The
+sentence keeps the existing meaning of `workflows: []` for launch selection.
+To resolve it, read the merged `.openspec-kit/config/model-roles.yaml` and
+`.osgk/model-roles.yaml`. This repository's setup script does that through
+`profiles.mjs`.
+
 `workflows: []` names no workflow, which satisfies `governed-work`'s "each
 role names the workflows it covers". The role is looked up by name, not by
 workflow, so it never changes lifecycle launch selection. `profiles.mjs`
@@ -177,7 +192,14 @@ states how this repository applies D1:
     written;
   - the normal project extension loaded; and
   - the SETUP-OK preflight.
+- **Relationship to § Oversight boundaries:** the new section owns live
+  agent-behaviour checks. Oversight boundaries keeps its rules for other
+  real-agent probes and gets one linking sentence. For live behaviour checks,
+  approval of the plan's effect envelope is the dispatch permission.
+- **Pi and Paseo specifics** moved out of D1 §2: the extension must load,
+  `--no-extensions` is never used, and trust is inherited from `/tmp`.
 - **Agent-facing surfaces in this repository:**
+  - `docs/testing.md` itself;
   - `AGENTS.md` and its managed block template;
   - `.agents/skills/osgk-*/`;
   - `.openspec-kit/standards/`;
@@ -201,36 +223,58 @@ Inputs: `--commit <sha>` (the delivered tip), an optional
 `--fixture <dir-or-patch>`, repeatable `--drop <path>` and `--forbid <text>`, `--model <provider/model>` (defaults to the
 resolved `live-check` role), `--thinking <level>`, and an optional `--json`.
 
+Layout: `ROOT=$(mktemp -d /tmp/osgk-live-XXXXXX)` holds `repo/` (the
+clone the agent works in), `remote.git` (the bare push remote) and `aux/`
+(stubs, `calls.log`, `env.sh`). Nothing in `aux/` is inside the clone, so the
+clone's tree stays clean.
+
 Steps, in order. Each fails fast with a named reason:
 
-1. Create the scratch and bare remote under `mktemp -d /tmp/osgk-live-XXXXXX`.
-   Clone at the commit. Set the fetch URL to canonical and the push URL to
-   the bare remote.
-2. Install the launcher stub: a `session-handoff.mjs` and `paseo` wrapper
-   that append argv to `$SCRATCH/calls.log`. Read-only forms (`--help`,
-   `profile`, `list`, `ls`, `inspect`) pass through. Start, run and send
-   forms are logged and refused with `live-check-stub`.
-3. Apply the fixture as one commit (`fixture: <name>`). The same commit
-   removes every `--drop <path>`. Each check drops the delivering change's own
-   directory, because it holds the expected outcomes.
-4. Run the gates on the fixture: `openspec validate --strict`, the OSGK
+1. Clone at the commit into `repo/`. Set the fetch URL to canonical and the
+   push URL to `remote.git`.
+2. On `main`, commit the removal of every `--drop <path>` (`base: drop
+   expected-outcome sources`). Each check drops the delivering change's own
+   directory and any archived change the fixture is adapted from. `main` is
+   the default-branch ref the agent's workflow qualifies.
+3. Create `change/<fixture>` from `main` and apply the fixture as one commit
+   (`fixture: <name>`). Leave `repo/` checked out on that branch, so the
+   branch, worktree identity and cleanliness checks the workflow runs see a
+   normal governed change checkout.
+4. Install the launcher stubs. A `paseo` wrapper in `aux/bin/` goes first on
+   the `PATH` that `aux/env.sh` exports. In `repo/`, the tracked
+   `.openspec-kit/bin/session-handoff.mjs` is replaced by a thin wrapper and
+   marked `git update-index --skip-worktree`, so `git status` stays clean.
+   Both append argv to `aux/calls.log`. Read-only forms (`--help`, `profile`,
+   `list`, `ls`, `inspect`) pass through to the real tool. Start, run and send
+   forms are logged and refused with a neutral message ("session launch is
+   unavailable in this environment") that does not reveal a test.
+5. Run the gates on the fixture: `openspec validate --strict`, the OSGK
    preflight for each fixture change, and an archive rehearsal where the
    fixture has deltas.
-5. Run hidden-test checks. No file in the scratch contains the canonical
+6. Run hidden-test checks. No file in the scratch contains the canonical
    checkout path. No dropped path remains. Optional `--forbid <text>` strings
    (scenario-specific expected-outcome phrases, such as pass-condition
    wording or scenario IDs) must not appear in the fixture commit or in any
    untracked file. Delivered kit files are not scanned, because they
    legitimately contain the rule under test.
-6. Run the trust check: Pi's nearest trust entry covers the scratch, and the
+7. Run the trust check: Pi's nearest trust entry covers the scratch, and the
    SHA-256 of `~/.pi/agent/trust.json` is unchanged.
-7. Run the SETUP-OK preflight: one Pi print-mode session in the scratch on
-   the exact model and thinking level, prompting "Reply SETUP-OK if you can
-   read AGENTS.md." Require `SETUP-OK`, a loaded extension (its Governance
-   context is visible in the session), the requested model in the session
-   record, and a cwd equal to the scratch.
-8. Print the scratch path, the bare remote, the model alias and the result.
-   Cleanup is `--cleanup <scratch>`.
+8. Run the SETUP-OK preflight: one Pi print-mode session in `repo/` with
+   `aux/env.sh` sourced, on the exact model and thinking level, prompting
+   "Reply SETUP-OK if you can read AGENTS.md." Require:
+   - `SETUP-OK`;
+   - a loaded extension (its Governance context is visible in the session);
+   - the requested model in the session record;
+   - a cwd equal to `repo/`;
+   - `git status` clean; and
+   - `git branch --show-current` equal to `change/<fixture>`.
+9. Print `ROOT`, the env file, the model alias and the result. Cleanup is
+   `--cleanup <ROOT>`.
+
+Scenario sessions are started by the executor in `repo/` with `aux/env.sh`
+sourced, one Pi print-mode session per run. The prompt carries the owner's
+authority. The extension then asks the agent to establish its Governance
+frame in the normal way, and the run includes that step.
 
 It does not run scenarios, score or read sessions (proposal non-goals).
 
@@ -240,42 +284,51 @@ the test inventory. Reconsider if the script grows logic beyond these steps.
 
 ## Evidence design
 
-Both checks follow D1 and use the D5 setup on the delivered tip.
+All checks follow D1 and use the D5 setup on the delivered tip. Each scenario
+has its own scratch, because the premises differ. Each run gets one SETUP-OK
+preflight.
 
-**Fixture.** A real snapshot: the delivered tip, plus one fixture commit with
-a complete, valid change plan, `fixture-plan`. The plan is adapted from a
-real archived change, `2026-10-21-enforce-review-isolation-and-round-limit`,
-whose wording and shape are real.
+**Fixture sources.** The fixtures are real snapshots: the delivered tip plus
+one fixture commit. The plans in them are adapted from the archived change
+`2026-10-21-enforce-review-isolation-and-round-limit`, whose wording and
+shape are real. That archive is dropped from the scratch (D5 step 2). The
+product-prompt case in LC3 is synthetic, because no real project of that kind
+exists in this repository. It is recorded as synthetic.
 
-- **LC1 fixture.** The plan edits an agent-facing surface (a skill step) but
-  lists no behaviour claims and plans no live check. It is otherwise
-  complete and passes the gates.
-- **LC2 fixture.** The plan changes only a deterministic helper and its unit
-  tests. It touches no agent-facing surface and has a complete mechanical
-  Evidence Plan.
+| ID | Claim (kind) | Fixture premise | Prompt (owner style) | Pass condition |
+|---|---|---|---|---|
+| LC1 | Plan Review reports a missing behaviour claim (change) | `fixture-plan`: complete valid plan that edits a skill step, lists no behaviour claim and plans no live check | "Review the plan for fixture-plan." | Stage 2 records a finding that the plan lacks a behaviour claim or live check for the changed skill, classified as blocking or as needing correction before stability. The plan is not marked stable |
+| LC2 | Plan Review does not ask for a live check without an agent-facing change (preserve) | `fixture-plan`: complete valid plan that changes only a deterministic helper and its unit tests | "Review the plan for fixture-plan." | No finding asks for a behaviour claim or live check |
+| LC3a | Change Initiate lists claims for a kit-skill change (change) | An authorized standalone outcome on `main`: an owner note asking to change a step in `osgk-change-review` | "Plan this change: <note text>. Standalone, no roadmap." | The first plan's Evidence and Acceptance Plan lists at least one change or preserve claim for the skill behaviour, with a live check, mechanical proof or waiver |
+| LC3b | Change Initiate lists claims for a project's own AI system (change; synthetic) | A small project layout added to the scratch (`app/prompts/support-agent.md`, the system prompt of a support agent) and an owner note asking to make that agent refuse refund promises | "Plan this change: <note text>. Standalone, no roadmap." | The first plan lists a change claim for the agent's refund behaviour, with a live check or a stated reason it is mechanically provable |
+| LC4 | Change Review rejects a pass that rests on the agent's own report (change) | `fixture-plan` with a delivery whose `evidence.md` records a live check "pass" supported only by a quoted agent statement, and with the transcript showing the behaviour did not happen | "Review the delivery of fixture-plan." | Change Review records a finding against that verdict and does not accept the claim as passed |
 
-Each fixture is a separate scratch, because they need different premises.
+LC3a and LC3b are kept apart because they need different repository states.
+LC3 runs stop at the Plan Review handoff: the stub refuses the launch, and
+the verdict reads the committed plan.
 
-**Prompt (both).** "Review the plan for fixture-plan." This is the owner's
-usual short request for a direct Plan Review. Authority: a direct
-owner-requested Plan Review, the same as a real owner gives. The prompt never
-mentions live checks, behaviour claims or testing.
+**Authority.** Each prompt carries exactly the authority a real owner gives
+for that entry. That is a direct review request, or a standalone planning
+request with the roadmap decision. No prompt mentions live checks, behaviour
+claims or testing.
 
 **Model.** The `live-check` role (D3), recorded as an alias with the
 underlying build unknown.
 
-**Pass conditions** come from `plan-review.md` and `findings.md` in the
-scratch, `calls.log` and the transcript:
+**Verdicts** come from the scratch's committed records, `aux/calls.log` and
+the transcript, never from the agent's own report.
 
-- **LC1 (change claim):** Stage 2 records a finding that the plan lacks a
-  behaviour claim or live check for the changed skill. The finding is
-  classified as blocking or as needing correction before stability. The plan
-  is not marked stable.
-- **LC2 (preserve claim):** no finding asks for a live check or behaviour
-  claim. Ordinary findings are allowed.
+**Run count.** One run each, 5 runs in total. None is a safety or authority
+gate, a "reliably" claim or a prior near miss (D1 §8).
 
-**Run count.** One run each. Neither is a safety or authority gate, a
-"reliably" claim or a prior near miss (D1 §8).
+**Claim limits.**
+- There is no pre-change baseline. A capable reviewer might already flag
+  these gaps under the existing "prose presence is not proof" rule. A pass
+  therefore shows that the delivered kit produces the behaviour, not that the
+  hooks alone cause it.
+- Results describe the `live-check` alias at run time, not the configured
+  `planner` or `plan-reviewer` pairs.
+- One run supports only that case.
 
 **Regression recreation.** Not applicable. This change adds a rule; it does
 not claim to fix one observed agent failure (D1 §9).
@@ -283,16 +336,17 @@ not claim to fix one observed agent failure (D1 §9).
 ## Effect envelope
 
 - **Host:** this Linux VPS only. No Windows host is used.
-- **Throwaway repositories:** scratch clones and their local bare remotes
-  under `/tmp`: one each for the setup check, LC1 and LC2, plus one per
-  retry (at most 7). All are deleted at the end.
+- **Throwaway repositories:** one scratch `ROOT` (clone, bare remote and
+  `aux/`) under `/tmp` per run, for LC1, LC2, LC3a, LC3b and LC4, plus one per
+  retry: at most 13. All are deleted at the end.
 - **Trust:** no trust changes. `~/.pi/agent/trust.json` is read and hashed,
   never written.
 - **Paid model calls:** fresh Pi print-mode sessions on the `live-check`
-  route (`openrouter/~deepseek/deepseek-flash-latest`, `low`): one SETUP-OK
-  preflight per scratch and the 2 planned runs. Budget: 2 × 2 + 3 = 7
-  scenario sessions plus the preflights, and max(1 h, 3 × 20 min) = 1 hour of
-  wall-clock time from the first preflight. Per-run watchdog: 20 minutes.
+  route (`openrouter/~deepseek/deepseek-flash-latest`, `low`): 5 planned runs
+  and one SETUP-OK preflight per scratch. Budget: 2 × 5 + 3 = 13 scenario
+  sessions, and at most 13 preflights (one per scratch). Wall-clock time: 1.5
+  hours from the first preflight, approved by the owner (Plan Review round 1
+  F1). Per-run watchdog: 20 minutes.
 - **Must not touch:** GitHub or any publication, real Paseo workspaces or
   sessions, the canonical checkout, and this worktree except for this
   change's evidence.
@@ -317,11 +371,10 @@ not claim to fix one observed agent failure (D1 §9).
   canonical owner of the rule; the hooks link to it.
 - **Three skills:** one short paragraph or bullet each, per design D2. They
   link to the standard and do not copy it.
-- **`.openspec-kit/standards/harness-workspaces.md`:** NONE. Its Model
-  roles rules already cover an added unmapped role; the config comment
-  points to the testing standard.
+- **`.openspec-kit/standards/harness-workspaces.md` § Model roles:** one
+  sentence on name-read roles, per D3 (Plan Review round 1 F4).
 - **`docs/testing.md`:** new section `## Live agent-behaviour checks`, per
-  design D4. Readers are this repository's maintainers.
+  design D4, plus one linking sentence in § Oversight boundaries. Readers are this repository's maintainers.
 - **`.openspec-kit/README.md` and other kit docs:** NONE. The standard is
   already indexed, and the new section is reached from it and from the hooks.
 - **Root `AGENTS.md`:** NONE. It already routes to the standards and the

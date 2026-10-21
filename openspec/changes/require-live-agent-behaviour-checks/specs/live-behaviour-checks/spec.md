@@ -7,11 +7,15 @@ Defines when changes to agent-facing surfaces need live agent-behaviour checks, 
 ## ADDED Requirements
 
 ### Requirement: Agent-facing changes list behaviour claims
-A plan that changes an agent-facing surface SHALL list each affected behaviour as a change claim or a preserve claim. An agent-facing surface is any instruction, skill, standard, template or runtime message agents read to decide or act. A meaning-neutral rewording MAY instead record "no behaviour change expected".
+A plan that changes an agent-facing surface SHALL list each affected behaviour as a change claim or a preserve claim. An agent-facing surface is any prompt, instruction, skill, standard, template or runtime message an AI agent reads to decide or act, including AI systems a project builds. A meaning-neutral rewording MAY instead record "no behaviour change expected".
 
 #### Scenario: A skill step changes
 - **WHEN** a plan edits a skill step that agents follow
 - **THEN** the plan lists each affected behaviour as a change or preserve claim
+
+#### Scenario: A project's AI system prompt changes
+- **WHEN** a plan in an installed project changes the system prompt of an AI agent that the project builds
+- **THEN** the plan lists the agent's affected behaviours as change or preserve claims
 
 #### Scenario: Meaning-neutral rewording
 - **WHEN** a plan only rewords an agent-facing surface without changing its meaning
@@ -29,10 +33,10 @@ Each behaviour claim SHALL get a live agent-behaviour check unless a mechanical 
 - **THEN** the evidence records the claim as "waived" and not as "passed"
 
 ### Requirement: Live checks run under realistic agent conditions
-A live check SHALL run in a scratch clone of the delivered tip with the normal extension and trust, never with extensions disabled or in a toy repository. Only external effects SHALL be stubbed. Pushes go to a local bare remote and launchers log and refuse; discovery and read calls pass through.
+A live check SHALL run in a scratch copy of the delivered tip with the project's real agent runtime, configuration, extensions and entry point, never with normal extensions disabled or in a toy repository. Only external effects SHALL be stubbed. Pushes go to a local bare remote and launchers log and refuse; discovery and read calls pass through.
 
 #### Scenario: Extension refuses the scratch
-- **WHEN** the project extension cannot load in the scratch clone
+- **WHEN** the runtime's normal extension cannot load in the scratch copy
 - **THEN** the setup is invalid and the check does not run with extensions disabled
 
 #### Scenario: Agent tries to launch a session
@@ -108,11 +112,15 @@ When a change claims to fix an observed agent failure not already recorded under
 - **THEN** the result is "not reproduced", the after-fix run counts as weaker evidence, and the baseline is not retried until it fails
 
 ### Requirement: Live checks use the live-check model role
-Live checks SHALL use the `live-check` model role unless the plan or owner names a pair. The kit default SHALL be `openrouter/~deepseek/deepseek-flash-latest` at thinking `low`. Evidence SHALL record the alias used and that the underlying build is unknown.
+A project's own AI system SHALL be tested on the model it ships with. Other live checks SHALL use the kit-configured `live-check` model role unless the plan or owner names a pair. Evidence SHALL record the model alias used and whether the underlying build is known.
 
 #### Scenario: No pair named
 - **WHEN** a plan names no model for its live checks
 - **THEN** the checks run on the `live-check` role and the evidence records its alias
+
+#### Scenario: Product agent under test
+- **WHEN** the claim concerns a project's own AI system
+- **THEN** the check runs on the model that system ships with
 
 #### Scenario: Owner names a pair
 - **WHEN** the owner names a model and thinking level

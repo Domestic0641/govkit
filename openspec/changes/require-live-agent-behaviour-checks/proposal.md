@@ -28,7 +28,9 @@ than the agent's claims, and keep failed runs.
 ## What Changes
 
 The outcome: a change to any agent-facing surface carries live, uncoached
-agent-behaviour checks. They show that each affected behaviour is changed
+agent-behaviour checks. Agent-facing surfaces include the kit's own workflow
+surfaces and, in installed projects, the prompts and instructions of AI
+systems the project builds. They show that each affected behaviour is changed
 (the change is wanted) or preserved (no change is wanted).
 
 1. **Testing standard rule (kit-wide).** A new section in
@@ -93,6 +95,8 @@ agent-behaviour checks. They show that each affected behaviour is changed
   `.agents/skills/osgk-change-review/SKILL.md` (short hooks)
 - `.openspec-kit/config/model-roles.yaml` (new role, with a one-line
   comment linking to the testing standard)
+- `.openspec-kit/standards/harness-workspaces.md` (one sentence in Model
+  roles on name-read roles)
 - `docs/testing.md`, `scripts/live-check-setup.mjs` (repository-only)
 - `improvements/features/require-minimal-live-behaviour-checks/` moved to
   `improvements/archive/2026-10-21-require-minimal-live-behaviour-checks/`
@@ -154,8 +158,8 @@ The active packets under `improvements/features/` were inspected.
   harness (non-goals); roadmap reconciliation (Roadmap Develop).
 - **Retained complexity:** one setup-and-preflight script, kept because it
   removes the repeated setup failures. One config role, kept because it
-  removes a per-change model decision. Two live checks of this change's own
-  behaviour, kept because the rule requires them.
+  removes a per-change model decision. Five live checks of this change's own
+  behaviour, kept because the rule requires them for each unwaived claim.
 
 ## Evidence and Acceptance Plan
 
@@ -164,19 +168,25 @@ design and § Effect envelope.
 
 ### Behaviour claims
 
-This change edits agent-facing surfaces, so it lists its own claims:
+This change edits agent-facing surfaces, so it lists its own claims. The
+owner decided the proof for each (Plan Review round 1 F1: "approve decision
+1").
 
 | Claim | Kind | Proof |
 |---|---|---|
-| Plan Review reports a missing behaviour claim on an agent-facing plan as an evidence gap | change | Live: Manual Check 2 (LC1) |
-| Plan Review does not ask for a live check when no agent-facing surface changes | preserve | Live: Manual Check 3 (LC2) |
-| Change Initiate lists change/preserve claims for agent-facing plans | change | Not live-checked in this change. The owner's confirmed verification names two cases (LC1, LC2). Plan Review is asked to decide whether this needs a third case or an explicit owner waiver |
-| Change Review confirms recorded observations and verdicts | change | Not live-checked in this change, for the same reason as above |
+| Plan Review reports a missing behaviour claim on an agent-facing plan as an evidence gap | change | Live: LC1 |
+| Plan Review does not ask for a live check when no agent-facing surface changes | preserve | Live: LC2 |
+| Change Initiate lists change/preserve claims for a kit-skill change | change | Live: LC3a |
+| Change Initiate lists claims for a change to a project's own AI system | change | Live: LC3b (synthetic premise) |
+| Change Review rejects a pass that rests only on the agent's own report | change | Live: LC4 |
+| Change Initiate adds no claims to a plan with no agent-facing change | preserve | **Waived** by the owner (round 1 F1); low risk. LC2 covers the matching Plan Review side |
+| Change Execute runs checks as the rule says (keeps failed runs, retry limits, verdicts from state) | change | **Waived** by the owner (round 1 F1). Change Review inspects this change's own runs directly |
 | The `live-check` role resolves without changing any launch selection | preserve | Mechanical: Automated Evidence 1–2 |
+| `docs/testing.md` and the `harness-workspaces.md` sentence | change | Covered by the waived Execute claim and by Change Review inspection |
 
 ### Proof Method Gate
 
-- **Decision-bearing claims and method:** the LC1/LC2 behaviour claims, by
+- **Decision-bearing claims and method:** the LC1–LC4 behaviour claims, by
   bounded live observation (method 3) on a real snapshot.
 - **Cheaper alternatives considered:** prose inspection, which proves no
   judgment (§ Keep fixtures and exact-text checks focused); and a hand-built
@@ -222,24 +232,20 @@ This change edits agent-facing surfaces, so it lists its own claims:
   strict validation and preflight. The scratch has no canonical path and no
   expected-behaviour text. Pi reports SETUP-OK on that exact model.
 
-#### Manual Check 2: Live check LC1 (change claim)
+#### Manual Check 2: Live checks LC1, LC2, LC3a, LC3b and LC4
 
-- **Claim:** Plan Review reports a missing behaviour claim as an evidence gap
-  when a plan changes an agent-facing surface.
-- **Expected result:** see design § Evidence design, LC1.
-
-#### Manual Check 3: Live check LC2 (preserve claim)
-
-- **Claim:** Plan Review does not ask for a live check when a plan changes no
-  agent-facing surface.
-- **Expected result:** see design § Evidence design, LC2.
+- **Check:** one run each, per design § Evidence design, within design §
+  Effect envelope.
+- **Expected result:** each run meets its pass condition in the design's
+  table, judged from the recorded state. Failed and invalid runs are kept and
+  reported to Change Review.
 
 ### Human Acceptance
 
 #### Human Acceptance 1: Owner accepts the rule and its first use
 
 - **Observation or decision:** the owner reads the new standard section,
-  the three hooks, the role, the setup script and the LC1/LC2 records.
+  the three hooks, the role, the setup script and the LC1–LC4 records.
 - **Expected result:** the owner is satisfied that the rule matches the
   confirmed meaning and is usable in practice.
 - **Timing:** after independent review.
@@ -270,5 +276,5 @@ This change edits agent-facing surfaces, so it lists its own claims:
     experiments unless the Proof Method Gate selects one.
 - **Specs not skipped:** behaviour changes for Initiate, Plan Review, Change
   Review and the new testing rule.
-- **Task ledger:** 9 tasks in 4 result-named groups. Each task names its
+- **Task ledger:** 10 tasks in 4 result-named groups. Each task names its
   check. Lifecycle steps sit in Workflow follow-up.

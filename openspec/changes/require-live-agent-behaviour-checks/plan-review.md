@@ -27,3 +27,46 @@
 | F7: understated claim limits and envelope inconsistencies | Accepted | State the attribution limit (no pre-change baseline) and the model limit. Drop the source archive from the fixture. Reconcile the scratch count with task 4.1 and bound the preflights. |
 
 **Route:** F2 and F4–F7 are corrections within the confirmed protected meaning. They go to Change Update together with the owner's F1 and F3 answers, then to a bounded Plan Review round 2. The plan is **not stable** while F1, F2 and F3 remain.
+
+### Owner decisions
+
+- **F3:** the kit-wide placement the owner confirmed stands. Kit-wide covers projects that build AI systems with intended behaviour to test ("If it includes hosted projects, then it should cover projects that themselves are building AI systems…"; "you asked me at the beginning and I chose kit-wide").
+- **F1:** "approve decision 1. agree". Add LC3 (Change Initiate: a kit-skill case and a product-prompt case) and LC4 (Change Review). Waive the Change Execute run-behaviour claim and the Change Initiate preserve claim. Envelope: 13 sessions, 1.5 hours.
+
+### Change Update applied
+
+Scope packet: base `40a1dd49`. Changed files:
+
+- `proposal.md`: What Changes outcome, Impact, Behaviour claims table, Manual Check 2, retained complexity, readiness count.
+- `design.md`: D1 §1, §2 and §10 (F3, F4); D2 Plan Review location (F6); D3 name-read role sentence (F4); D4 Oversight relationship, Pi specifics and surface list (F5); D5 layout and steps 1–9 (F2, F7); Evidence design rewritten for LC1–LC4 with claim limits (F1, F7); Effect envelope (F1, F7); Documentation Plan (F4, F5).
+- `specs/live-behaviour-checks/spec.md`: surface definition, realism, model requirement and new scenarios (F3, F4).
+- `tasks.md`: 1.3, 2.1, 2.2, group 4.
+
+Strict validation passed and `git diff --check` is clean. No other surface is affected.
+
+## Round 2
+
+### Preflight
+
+- **Reviewed checkpoint:** the `update:` commit that follows `40a1dd49`. Baseline `40a1dd49`.
+- **Provenance:** automatic, from Change Update in the same session.
+- **Round count:** round 2 of 3.
+- **Coverage:** bounded. Every changed surface is listed in the scope packet above, and each traces to a round 1 finding or owner decision.
+- **Rigor:** Focused.
+- **Stage 1 mode:** context-integrated. No reviewer is started.
+
+### Stage 1
+
+- **F1:** every claim now has a live check, mechanical proof or recorded owner waiver ("waived"). LC3a, LC3b and LC4 are in the design table, tasks 4.3 and the envelope (2 × 5 + 3 = 13).
+- **F2:** D5 gives the layout (`repo/`, `remote.git`, `aux/`), `main` as the default-branch ref, the `change/<fixture>` checkout, skip-worktree and `PATH` stubs that keep the tree clean with a neutral refusal message, and the frame step. The SETUP-OK preflight checks branch and cleanliness.
+- **F3:** D1 §1–2 and the spec cover a project's AI systems and are runtime-neutral. The Pi specifics are in D4.
+- **F4:** the Model roles sentence is planned and the spec no longer pins the ID. Products use their shipped model.
+- **F5:** the Oversight relationship and `docs/testing.md` are in the surface list and the Documentation Plan.
+- **F6:** the location is corrected.
+- **F7:** the claim limits are stated, the source archive is dropped, and the scratch and preflight counts are consistent.
+
+Nothing contradicts the confirmed meaning as decided by the owner, and no new defect was found.
+
+### Stage 2
+
+All round 1 findings are closed. The plan is **stable** at the `update:` commit, subject to the practice archive passing there (recorded below).
