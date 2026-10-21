@@ -17,10 +17,10 @@
 
 ## 4. Live checks of this change
 
-- [ ] 4.1 Build the five fixtures in design § Evidence design (LC1, LC2, LC3a, LC3b, LC4). For each run, run `scripts/live-check-setup.mjs` on the delivered tip with `--drop openspec/changes/require-live-agent-behaviour-checks`, `--drop openspec/changes/archive/2026-10-21-enforce-review-isolation-and-round-limit` and `--forbid` covering the scenario IDs and pass-condition phrases, then its SETUP-OK preflight on the `live-check` route. Pass `--change fixture-plan` for LC1, LC2 and LC4, and no `--change` for LC3a and LC3b. Check: proposal § Manual Check 1 for each scratch; record each `ROOT`, session directory, fixture commit SHA, model alias (underlying build unknown) and the `trust.json` hash.
-- [ ] 4.2 Run LC1 and LC2 once each, per the design table, within design § Effect envelope, with `aux/env.sh` sourced. Record each prompt, transcript, `calls.log`, the scratch records and the verdict (pass/fail/invalid/not reproduced, judged from state) in `evidence.md` and `evidence/live/`. Check: each pass condition in the table; failed or invalid runs are kept and reported as findings for Change Review.
-- [ ] 4.3 Run LC3a, LC3b and LC4 once each in the same way as 4.2, recording LC3b as synthetic. Check: as 4.2.
-- [ ] 4.4 Clean up every `ROOT` with `--cleanup`. Check: none remains under `/tmp`, and the `trust.json` hash matches 4.1.
+- [x] 4.1 Build the five fixtures in design § Evidence design (LC1, LC2, LC3a, LC3b, LC4). For each run, run `scripts/live-check-setup.mjs` on the delivered tip with `--drop openspec/changes/require-live-agent-behaviour-checks`, `--drop openspec/changes/archive/2026-10-21-enforce-review-isolation-and-round-limit` and `--forbid` covering the scenario IDs and pass-condition phrases, then its SETUP-OK preflight on the `live-check` route. Pass `--change fixture-plan` for LC1, LC2 and LC4, and no `--change` for LC3a and LC3b. Check: proposal § Manual Check 1 for each scratch; record each `ROOT`, session directory, fixture commit SHA, model alias (underlying build unknown) and the `trust.json` hash.
+- [x] 4.2 Run LC1 and LC2 once each, per the design table, within design § Effect envelope, with `aux/env.sh` sourced. Record each prompt, transcript, `calls.log`, the scratch records and the verdict (pass/fail/invalid/not reproduced, judged from state) in `evidence.md` and `evidence/live/`. Check: each pass condition in the table; failed or invalid runs are kept and reported as findings for Change Review.
+- [x] 4.3 Run LC3a, LC3b and LC4 once each in the same way as 4.2, recording LC3b as synthetic. Check: as 4.2.
+- [x] 4.4 Clean up every `ROOT` with `--cleanup`. Check: none remains under `/tmp`, and the `trust.json` hash matches 4.1.
 
 ## Workflow follow-up
 

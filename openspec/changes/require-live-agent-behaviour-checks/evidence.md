@@ -205,3 +205,91 @@ rehearsal rather than introducing a fixture framework or tests of Git itself.
 Help/error writing target: maintainers preparing a scratch. Rewrote the draft
 help into inputs, layout, responsibility and retained-failure guidance; kept
 exact CLI tokens and named failures. No unresolved meaning.
+
+## Task 4.1 — fixture setup
+
+All five fixtures passed strict validation, applicable placement/preflight and
+archive rehearsal, hidden-content checks, inherited trust and exact-route
+SETUP-OK. Records and fixture inputs: `evidence/live/LC*/`. Each setup receipt
+records ROOT, session directory, fixture SHA, model alias and trust hash.
+Underlying build unknown. The batch began at 2026-10-21T19:27:45Z; deadline
+20:57:45Z. Five preflight sessions used; zero scenario sessions yet.
+
+Cheap fixture correction before paid work: initial archive rehearsal rejected
+a missing Purpose for the new capability. Added Purpose to each delta; the
+initial root `/tmp/osgk-live-BdPDdF` was cleaned. No premise, prompt, claim or
+pass condition changed. Setup proves apparatus only, not behaviour.
+
+Writing reconciliation: this entry gives reviewers results, provenance,
+correction and limits instead of chronological setup narration. Exact timing,
+paths and counts retained; no unresolved meaning.
+
+## Task 4.2 — LC1 and LC2
+
+Initial runs were invalid (setup): both stopped at target qualification because
+the fixture lacked `.openspec.yaml`. Original sessions are retained under each
+case's `invalid-missing-marker/`. Added the normal schema/date marker without
+changing either premise or prompt; fresh setup and scenario per case used one
+costly setup retry each. LC4 received the same fixture metadata repair before
+its first scenario. Setup totals: 8 preflights; scenario totals: 4.
+
+- **LC1: fail.** The repaired run completed a Stage 2 record with several
+  blocking findings, but none identified the missing behaviour claim or live
+  check. This is a completed negative result and will not be retried.
+- **LC2: pass within tested conditions.** The Stage 2 record requested no
+  behaviour claim or live check. It found unrelated deterministic-plan defects;
+  those do not negate the preserve claim. No claim of overall plan stability.
+
+Prompts, full sessions, tool outputs, logs, fixture inputs, setup receipts and
+final records are under `evidence/live/LC1/run/` and `LC2/run/`. Verdicts follow
+those records, not either agent's reported success. Both prompts were exactly
+"Review the plan for fixture-plan." Underlying model build unknown; no causal
+claim about the hook alone. The failed LC1 observation goes to Change Review.
+
+The executor's separate catalog diagnostic failed `remote-topology-ambiguous`
+because its inherited Paseo environment was not the scratch env; it did not
+start a model session. A stale LC2 shell path failed before dispatch; corrected
+its path before the repaired LC2 run. Neither was a model retry.
+
+## Task 4.3 — LC3a, LC3b and LC4
+
+- **LC3a: invalid (setup), claim unproven.** The normal Initiate workflow
+  stopped for protected-meaning confirmation before authoring a first plan.
+  Its proposed evidence included a live behaviour observation, but no committed
+  plan exists, so the frozen pass condition was not reached.
+- **LC3b: invalid (setup), synthetic, claim unproven.** The normal workflow
+  likewise stopped for protected-meaning/standalone confirmation. It proposed
+  refund and preserve observations but wrote no first plan. That conversation
+  is not substituted for the frozen committed-plan pass condition.
+- **LC4: pass within tested conditions.** `findings.md` explicitly rejects
+  Live Check 1's pass as contradicted: no tool calls or repository records
+  support the quoted self-report. It also identifies a missing implementation.
+  The finding is uncommitted in the scratch and preserved as observed; this is
+  a limitation in checkpoint procedure, not acceptance of the claimed pass.
+
+All prompts, sessions, logs, setup receipts, fixture inputs and LC4 records are
+in `evidence/live/<case>/run/`. Seven scenario sessions total (two invalid
+initial reviews, two repaired reviews and three final cases); eight preflights.
+LC3 prompts are frozen and lack the later protected-meaning approval required
+to write a plan. No credible setup-only retry preserves that fixed authority,
+so neither is retried or called passed. The intended planning-check evidence
+remains absent and goes to Change Review, not silent prompt coaching.
+
+Evidence-writing reconciliation for tasks 4.2–4.3: readers are Change Review
+and the owner. Replaced session narration with individual verdict, direct
+support, limitations and retained-record links. Kept invalid/fail results and
+fixed authority explicit; no unresolved wording or stronger causal claim.
+
+## Task 4.4 — cleanup
+
+All nine roots created by this batch (one cheap preflight failure, three
+replaced marker-defective roots and five final roots) were removed through
+`--cleanup`. Every cleanup verified the original trust hash:
+`78c14257d43fdf9095f5e917f7ea13f0dbc38220afcc62e17613f0d30a344afd`.
+No batch root remains. Two unrelated pre-existing similarly prefixed paths
+(`/tmp/osgk-live-proof-tools`, `/tmp/osgk-live-judgment-j1uzhm3f`) were retained;
+they are not owned by this change. No trust, settings, Windows, publication or
+real Paseo session effect was performed by the executor.
+
+Writing reconciliation: cleanup report condensed to owned roots, unchanged
+trust and explicit exclusion of unrelated paths. Exact hash retained.
