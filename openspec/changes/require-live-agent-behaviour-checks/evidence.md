@@ -444,3 +444,17 @@ support, limitations and receiving action. Kept exact labels, commits, claim
 basis, no-retry stop, pending acceptance and approval boundaries. The handoff
 leads with the unresolved claim rather than task completion. No unresolved
 wording change or protected-meaning edit was applied.
+
+## Task 6.1 — inline Plan Review trigger
+
+Added the exact D2 trigger phrase to the existing Stage 1 step 5 bullet;
+it still occurs once and retains the remainder and canonical link. No other
+D1 rule was copied. `node --test tests/documentation-target-review.test.mjs`:
+2 passed. `git diff --check`: passed. Admission archive rehearsal at
+`c4f6cae7` against `main`: passed, no paths or whitespace findings.
+
+Same-context rewrite target: the hook, for reviewers identifying evidence
+gaps. Tried “For plans changing agent-read instructions”; retained the reviewed
+explicit list because the shorter wording hides procedure-order changes, the
+observed CR-7 failure. Kept the exact approved phrase and all proof alternatives.
+This is the smallest D2 correction; no new rule, apparatus or role is added.
