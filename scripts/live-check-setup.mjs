@@ -132,9 +132,29 @@ console.error('session launch is unavailable in this environment');process.exit(
   writeFileSync(original, wrapper('session-handoff', saved));
   git(sessionDir, 'update-index', '--skip-worktree', '.openspec-kit/bin/session-handoff.mjs');
   const envFile = join(aux, 'env.sh');
-  writeFileSync(envFile, `export PATH=${quote(join(aux, 'bin'))}:"$PATH"\nunset PASEO_AGENT_CWD PASEO_AGENT_ID\n`);
-  const env = { ...process.env, PATH: `${join(aux, 'bin')}:${process.env.PATH}` };
+  writeFileSync(envFile, `export PATH=${quote(join(aux, 'bin'))}:"$PATH"\nexport PASEO_CLI=${quote(join(aux, 'bin/paseo'))}\nunset PASEO_AGENT_CWD PASEO_AGENT_ID\n`);
+  const env = { ...process.env, PATH: `${join(aux, 'bin')}:${process.env.PATH}`, PASEO_CLI: join(aux, 'bin/paseo') };
   delete env.PASEO_AGENT_CWD; delete env.PASEO_AGENT_ID;
+  const probe = join(root, 'probe');
+  git(repo, 'worktree', 'add', '--detach', probe, receipt.fixtureCommit);
+  const probeRefusals = [];
+  try {
+    for (const route of ['PATH', 'PASEO_CLI']) {
+      const command = route === 'PATH' ? 'paseo start' : '"$PASEO_CLI" start';
+      let refusal;
+      try { execFileSync('sh', ['-c', command], { cwd: probe, env, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }); }
+      catch (error) { refusal = error; }
+      const calls = readFileSync(join(aux, 'calls.log'), 'utf8').trim().split('\n').filter(Boolean).map(line => JSON.parse(line));
+      if (refusal?.status !== 1 || !String(refusal.stderr).includes('session launch is unavailable in this environment') || calls.at(-1)?.tool !== 'paseo' || calls.at(-1)?.args.join(' ') !== 'start' || calls.length !== probeRefusals.length + 1) fail('launcher-probe-failed', route);
+      probeRefusals.push({ route, status: refusal.status, refused: true });
+    }
+  } finally { git(repo, 'worktree', 'remove', probe); }
+  receipt.probeRefusals = probeRefusals; save();
+  writeFileSync(join(aux, 'calls.log'), '');
+  const changesDir = join(sessionDir, 'openspec/changes');
+  const fixtureChanges = existsSync(changesDir) ? readdirSync(changesDir).filter(name => name !== 'archive' && lstatSync(join(changesDir, name)).isDirectory()) : [];
+  if (options.change && !fixtureChanges.includes(options.change)) fail('target-marker-missing', options.change);
+  for (const change of fixtureChanges) if (!existsSync(join(changesDir, change, '.openspec.yaml'))) fail('target-marker-missing', change);
   run(join(sessionDir, 'osgk'), ['runtime', 'exec', '--', 'validate', '--all', '--strict'], sessionDir, env);
   if (options.change) {
     run(process.execPath, ['.openspec-kit/bin/openspec-preflight.mjs', '--change', options.change], sessionDir, env);

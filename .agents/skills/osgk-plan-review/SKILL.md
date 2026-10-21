@@ -170,9 +170,6 @@ through the canonical [evidence-method selection and Proof Method Gate](../../..
 including its value for the decision it supports and a simpler complete alternative. Only if
 controlled scoring is selected, apply the shared
 [experiment-readiness method](../../../.openspec-kit/standards/testing-and-evidence.md#prepare-a-worthwhile-experiment).
-For agent-facing plans, treat a missing claim, a claim without a live-check
-plan, faithful mechanical proof or recorded waiver, or a check that violates
-the [live-check realism or prompting rules](../../../.openspec-kit/standards/testing-and-evidence.md#check-agent-behaviour-live) as an evidence gap.
 Keep Plan Review's text to this review timing and consequence; the linked
 standard owns the specialist checks.
 
@@ -277,7 +274,12 @@ with these exact values:
 
 ## Stage 1 — inspect and challenge
 
-5. Apply the shared Stage 1 inspection checklist. Independently challenge the
+5. Apply the shared Stage 1 inspection checklist.
+   - For agent-facing plans, treat a missing claim, a claim without a live-check
+     plan, faithful mechanical proof or recorded waiver, or a check that violates
+     the [live-check realism or prompting rules](../../../.openspec-kit/standards/testing-and-evidence.md#check-agent-behaviour-live) as an evidence gap.
+
+   Independently challenge the
    producer's OBJECTIVE -> BASELINE -> CHALLENGE -> RECONCILE result for both
    the proposed outcome and complete plan. Reject objective drift, a bare
    minimality conclusion, alternatives that are all incomplete or obviously

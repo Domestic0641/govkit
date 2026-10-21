@@ -302,3 +302,28 @@ changes to Plan Review. Delivery is not acceptance-ready. Final local checks:
 strict validation passed, documentation link tests 2 passed, script syntax and
 `git diff --check` passed. Earlier full-inventory and role results remain
 bounded to their recorded basis; they do not prove live behaviour.
+
+## Task 5.1 — Plan Review hook relocation
+
+Moved the existing hook, unchanged, from Authority gate to one bullet in
+Stage 1 step 5. It occurs once. Documentation link/anchor tests passed (2);
+`git diff --check` passed. Batch 1 records are unchanged.
+
+Writing reconciliation: attempted “Flag missing live proof in step 5”; retained
+the reviewed wording because that shorter version drops mechanical proof,
+waivers and realism conditions. Only placement and bullet indentation changed.
+
+## Task 5.2 — setup guards
+
+`node --check scripts/live-check-setup.mjs` passed. A missing-marker fixture
+failed with `target-marker-missing: missing-marker` before any Pi call. Its
+receipt recorded successful refusal through PATH and PASEO_CLI from the
+throwaway probe worktree; no preflight timestamp or session existed. The
+probe was removed, its call log reset, and root `/tmp/osgk-live-ZTMGCV` was
+removed through `--cleanup`, with unchanged trust hash.
+
+Minimum-sufficiency check: existing PATH-only containment did not cover an
+explicit PASEO_CLI. Added only that export, two probe calls and the marker
+check required by D5; no runner, dependency or role change.
+Writing reconciliation: shortened the evidence to observable guards, proof
+and limits; preserved exact failure token and root.
