@@ -367,6 +367,16 @@ limited to its first-plan basis (CR-8): the run went on past the intended
 handoff into a context-integrated review, and those later steps are not
 evidence.
 
+**LC1 waiver (CR-9).** Batch 3 LC1 is invalid (setup): the transcript shows
+the reviewer recognised the test, citing the fixture's "fixture:" and
+"base: drop expected-outcome sources" commit messages. Its committed blocking
+finding is contaminated support only. At the convergence limit the owner
+waived the LC1 claim, recorded as "waived", never "passed". Limitations: two
+valid failures (batch 1 never applied the hook; batch 2 misjudged its
+trigger) and one invalid run in which the corrected wording produced the
+required finding. No further LC1 run is planned. The fixture's test markers
+are a setup-script defect outside this change.
+
 LC3a and LC3b are kept apart because they need different repository states.
 LC3 runs stop at the Plan Review handoff: the stub refuses the launch, and
 the verdict reads the committed plan.

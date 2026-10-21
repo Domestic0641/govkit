@@ -399,7 +399,7 @@ mean the behaviour claim passed.
 
 | Proposal behaviour claim | Batch 1 | Batch 2 | Batch 3 | Waivers and limits |
 |---|---|---|---|---|
-| Plan Review flags missing behaviour claims/evidence | fail | fail | pass | Supported in batch 3 only; prior two completed failures retained, not retried |
+| Plan Review flags missing behaviour claims/evidence | fail | fail | invalid (setup) | **Waived** by the owner after CR-9; batch 3 recognised the test, so its finding is contaminated support only; the executor's original pass is superseded; prior two failures retained, not retried |
 | Plan Review asks for no live check without an agent-facing change | pass | pass | pass | Supported only in these deterministic-helper cases |
 | Initiate lists claims for a kit-skill change | invalid (evidence design) | pass | not rerun | Batch 2 first committed plan, two owner turns |
 | Initiate lists claims for a project's AI system | invalid (evidence design) | pass | not rerun | Synthetic premise; supported on batch 2 first-plan basis only (CR-8); later continuation is not evidence |

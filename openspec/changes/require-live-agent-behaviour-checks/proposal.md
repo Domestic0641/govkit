@@ -174,7 +174,7 @@ owner decided the proof for each (Plan Review round 1 F1: "approve decision
 
 | Claim | Kind | Proof |
 |---|---|---|
-| Plan Review reports a missing behaviour claim on an agent-facing plan as an evidence gap | change | Live: LC1 |
+| Plan Review reports a missing behaviour claim on an agent-facing plan as an evidence gap | change | Live: LC1 (**waived** by the owner after Change Review round 3 CR-9: batches 1 and 2 failed; batch 3 recognised the test and is invalid (setup)) |
 | Plan Review does not ask for a live check when no agent-facing surface changes | preserve | Live: LC2 |
 | Change Initiate lists change/preserve claims for a kit-skill change | change | Live: LC3a |
 | Change Initiate lists claims for a change to a project's own AI system | change | Live: LC3b (synthetic premise) |

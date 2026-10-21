@@ -291,3 +291,22 @@ Scope packet: base `339b7a44`.
 **Preserved:** all batch 1–3 records, including the superseded executor verdict as audit trail; the LC4 and round 1 F1 waivers; the CR-8 limitation; LC2, LC3a and LC3b support; all delivered code and cleanup. No Windows checks.
 
 **Route:** the plan is **not stable** until the owner chooses. If B, CR-9 goes to Change Update (waiver record and proof table only), then back to Plan Review.
+
+### Owner decisions
+
+- "B". The owner waives the LC1 claim, recorded as "waived" with the limitations above. No paid run or further correction cycle.
+
+### Change Update applied
+
+Scope packet: base `18a2e1e6`.
+
+- `proposal.md`: the LC1 claim row records the waiver.
+- `design.md`: an "LC1 waiver (CR-9)" paragraph after batch 3.
+- `evidence.md`: the LC1 proof-status row shows batch 3 invalid (setup) and the waiver; the executor's original pass stays superseded.
+- Specs, tasks, delivered code and all run records are unchanged; `skip_specs` is unaffected.
+
+### Change Update return — Preflight and Stage 1
+
+- **Coverage / rigor:** bounded, Verification, context-integrated. Round 2 of this count.
+- **Stage 1:** the edits record the waiver with its limitations in every place the claim's status appears. Nothing is recorded as passed. No new defect.
+- **Stage 2:** CR-9 is closed. Every proposal claim is now supported, waived or limited; no task remains. The plan is **stable**. Delivery is complete, so the next step is Change Review of this correction, not Change Execute.
