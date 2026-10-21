@@ -10,7 +10,7 @@ Implementation comparison: three direct guards are the smallest complete impleme
 
 ## Human Acceptance 1: Owner accepts the guard and live results
 
-Pending independent Change Review and owner acceptance.
+**Passed.** After Change Review round 3 declared delivery stable, the owner received explanations of the implementation, evidence, limitations, session routing and round/reset rules. The owner confirmed the current behavior is intended and then instructed “complete.” In that context, this is acceptance of the reviewed guard, instructions and live results, and approval to enter Change Complete. Reviewed delivery: `e2699fb274c210649dee02b3119a2edb7b93ff52`; review-record checkpoint: `2240cde74b5cac9cc46c53f4025c38a94eefaf23`. Synthetic-fixture/latest-alias limitations and earlier inventory skips remain disclosed; no waiver or broader reliability claim is inferred.
 
 Tasks 1.2 and 1.3: `node --test tests/session-handoff.test.mjs`: 40/40 passed. Refusal cases cover missing/bounded/unbounded/unknown coverage, missing and malformed rounds, and round 4, on both local and external routes. Each checks received/accepted/recovery, no command and no packet or external flag. Positive cases cover both isolated coverage values in rounds 1–3 and an owner-approved round 4. CLI cases exercise bounded and unknown coverage, round 4 refusal and owner-decision forwarding. Scope: deterministic dispatch behavior, not agent classification (live checks remain pending).
 
@@ -123,3 +123,9 @@ Retained Git diff projections normalize trailing whitespace on context-only blan
 ## Change Review round 3 evidence
 
 Authoritative assessment and dispositions: findings.md, Round 3, delivery `e2699fb274c210649dee02b3119a2edb7b93ff52`. Rechecked `node --test tests/session-handoff.test.mjs`: 40/40 passed; strict validation passed; full-change whitespace passed. Direct delta applicability comparison found six noncolliding ADDED requirements and no accepted-scenario replacement. CLI reports 14/14 tasks complete. Native sessions and record/call-log evidence support L5 in 3/3 corrected-seed runs; cleanup and unchanged trust verified. Earlier inventory's 2 skips remain limitations, not passes; unchanged implementation permits reuse of that proof. Human Acceptance 1 remains pending in its original entry above.
+
+## Completion handoff authority
+
+Owner instruction: “complete,” following the stable review and explicit acceptance request. Record acceptance, preserve all relied-upon checkpoints, then launch osgk-change-complete using the configured worker/default pair. The receiver independently qualifies archive, exact integration/publication effects under balanced policy, and retained workspace safeguards; this handoff itself performs no archive or publication.
+
+Rewrite reconciliation: for the completion receiver, replaced a generic acceptance statement with its exact owner source, reviewed checkpoints and preserved limitations. Acceptance is distinguished from the receiver’s independent completion guards.
