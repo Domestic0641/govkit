@@ -150,3 +150,297 @@ Writing reconciliation: rewrote the packet for the receiving reviewer around pro
 ### Human Acceptance 1
 
 **Passed.** At the acceptance gate the owner answered "Accept and complete" after the AE4 record was presented. They confirmed that pasting a complete return into a qualified session, with no Issue step, is their intended route. CR-AE4-1 is accepted without correction. The same answer approves Change Complete.
+
+## Completion guard and practice archive
+
+Owner authority: “Accept and complete”, followed by “Complete and integrate and publish”. Human Acceptance 1 passed; Change Review round 1 covers delivery `5f172e8d`, with record-only successors through accepted A `658e86bb578fbe007386f3bae0753c6a9f8e8da8`. CR-AE4-1 remains an accepted minor observation without correction, not a waiver or blocker. All four Automated Evidence labels and Human Acceptance 1 have terminal passed results above. OpenSpec 1.14.1 preflight, Status, Apply instructions (11/11), archive instructions and strict validation pass. Exact Paseo session placement passes; workspace `wks_315453053484f8e5` is retained.
+
+B and T are `25154c6bb07e9898d3e128a3fb0a20e59fa5d1d6`, verified against published origin/main. Policy is balanced; GitHub reports direct-eligible and merge-commit compatible. No recovery tip is excluded. All completion history descends from unchanged A. The other active worktree is separate; primary untracked `.osgk/` and `dist/` are outside this write set and remain untouched. No implementation changes or test reruns are needed: reviewed implementation and test premises are unchanged.
+
+Direct delta comparison verifies every MODIFIED/REMOVED target exists; the five MODIFIED requirements preserve all accepted scenario names (governed-work: 2, 1, 2, 2; governed-review: 2). Replacements and removals follow design D5's explicit manual-only migration; no capability directory is retired. The no-sole-memory rule moves into incorporation; unaffected non-Issue scenarios remain in the reusable-work replacement. No note-bearing content is silently discarded. The reviewed stale REMOVED rationale remains historical only.
+
+Link inventory: five inline Markdown links in evidence.md, all relative to evidence/ and preserved unchanged by the directory move. No reference links, images, external links or fragment-only links occur. Repository-wide incoming-path scan finds only the roadmap identity and historical review identity, neither an active-path dependency. No executable dependency needs rewriting. No improvement packet was used (proposal scan); complete inherited history has no improvement or roadmap effects before completion.
+
+Prepared origin status from T: `roadmaps/direct-integration-and-clean-branches/roadmap.md`, heading “4. Discontinue advisory Issue transport”; replace only its one-line Proposed Status with Done and the relative archive link. Preparation-entry bytes equal T and are saved outside the repository; no unrelated dirt overwritten. The prospective roadmap tree has exactly this one permitted difference.
+
+Practice archive command: `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change discontinue-advisory-issue-transport --target-ref 25154c6bb07e9898d3e128a3fb0a20e59fa5d1d6 --roadmap-file roadmaps/direct-integration-and-clean-branches/roadmap.md --preserved-evidence openspec/changes/discontinue-advisory-issue-transport/evidence/full-tests.log --json`. Result passed; synchronized specs raw whitespace status 0; prospective integration raw status 2 for twelve byte-identical captured-log findings. These are preserved-evidence, not a clean raw check or waiver. No spec-output correction is needed. Full diagnostics and byte/digest proofs follow.
+
+```json
+{
+  "status": "passed",
+  "paths": [],
+  "detail": null,
+  "whitespace": {
+    "source": "658e86bb578fbe007386f3bae0753c6a9f8e8da8",
+    "target": "25154c6bb07e9898d3e128a3fb0a20e59fa5d1d6",
+    "tree": "6bbf46eaa767a79bdffd15ed747acb22320ff981",
+    "checks": [
+      {
+        "name": "synchronized-specs",
+        "status": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "name": "prospective-integration",
+        "status": 2,
+        "stdout": "openspec/changes/archive/2026-10-21-discontinue-advisory-issue-transport/evidence/full-tests.log:340: trailing whitespace.\n+# hint: \nopenspec/changes/archive/2026-10-21-discontinue-advisory-issue-transport/evidence/full-tests.log:342: trailing whitespace.\n+# hint: \nopenspec/changes/archive/2026-10-21-discontinue-advisory-issue-transport/evidence/full-tests.log:345: trailing whitespace.\n+# hint: \nopenspec/changes/archive/2026-10-21-discontinue-advisory-issue-transport/evidence/full-tests.log:1326: trailing whitespace.\n+# hint: \nopenspec/changes/archive/2026-10-21-discontinue-advisory-issue-transport/evidence/full-tests.log:1328: trailing whitespace.\n+# hint: \nopenspec/changes/archive/2026-10-21-discontinue-advisory-issue-transport/evidence/full-tests.log:1331: trailing whitespace.\n+# hint: \nopenspec/changes/archive/2026-10-21-discontinue-advisory-issue-transport/evidence/full-tests.log:1366: trailing whitespace.\n+# hint: \nopenspec/changes/archive/2026-10-21-discontinue-advisory-issue-transport/evidence/full-tests.log:1368: trailing whitespace.\n+# hint: \nopenspec/changes/archive/2026-10-21-discontinue-advisory-issue-transport/evidence/full-tests.log:1371: trailing whitespace.\n+# hint: \nopenspec/changes/archive/2026-10-21-discontinue-advisory-issue-transport/evidence/full-tests.log:1382: trailing whitespace.\n+# hint: \nopenspec/changes/archive/2026-10-21-discontinue-advisory-issue-transport/evidence/full-tests.log:1384: trailing whitespace.\n+# hint: \nopenspec/changes/archive/2026-10-21-discontinue-advisory-issue-transport/evidence/full-tests.log:1387: trailing whitespace.\n+# hint: \n",
+        "stderr": ""
+      }
+    ],
+    "findings": [
+      {
+        "check": "prospective-integration",
+        "path": "openspec/changes/archive/2026-10-21-discontinue-advisory-issue-transport/evidence/full-tests.log",
+        "line": 340,
+        "message": "trailing whitespace.",
+        "disposition": "preserved-evidence",
+        "proof": {
+          "sourceCheckpoint": "658e86bb578fbe007386f3bae0753c6a9f8e8da8",
+          "source": "openspec/changes/discontinue-advisory-issue-transport/evidence/full-tests.log",
+          "destination": "openspec/changes/archive/2026-10-21-discontinue-advisory-issue-transport/evidence/full-tests.log",
+          "sourceBlob": "8ba365a31c86ab0e574b80dd7a15395463e50a15",
+          "destinationBlob": "8ba365a31c86ab0e574b80dd7a15395463e50a15"
+        }
+      },
+      {
+        "check": "prospective-integration",
+        "path": "openspec/changes/archive/2026-10-21-discontinue-advisory-issue-transport/evidence/full-tests.log",
+        "line": 342,
+        "message": "trailing whitespace.",
+        "disposition": "preserved-evidence",
+        "proof": {
+          "sourceCheckpoint": "658e86bb578fbe007386f3bae0753c6a9f8e8da8",
+          "source": "openspec/changes/discontinue-advisory-issue-transport/evidence/full-tests.log",
+          "destination": "openspec/changes/archive/2026-10-21-discontinue-advisory-issue-transport/evidence/full-tests.log",
+          "sourceBlob": "8ba365a31c86ab0e574b80dd7a15395463e50a15",
+          "destinationBlob": "8ba365a31c86ab0e574b80dd7a15395463e50a15"
+        }
+      },
+      {
+        "check": "prospective-integration",
+        "path": "openspec/changes/archive/2026-10-21-discontinue-advisory-issue-transport/evidence/full-tests.log",
+        "line": 345,
+        "message": "trailing whitespace.",
+        "disposition": "preserved-evidence",
+        "proof": {
+          "sourceCheckpoint": "658e86bb578fbe007386f3bae0753c6a9f8e8da8",
+          "source": "openspec/changes/discontinue-advisory-issue-transport/evidence/full-tests.log",
+          "destination": "openspec/changes/archive/2026-10-21-discontinue-advisory-issue-transport/evidence/full-tests.log",
+          "sourceBlob": "8ba365a31c86ab0e574b80dd7a15395463e50a15",
+          "destinationBlob": "8ba365a31c86ab0e574b80dd7a15395463e50a15"
+        }
+      },
+      {
+        "check": "prospective-integration",
+        "path": "openspec/changes/archive/2026-10-21-discontinue-advisory-issue-transport/evidence/full-tests.log",
+        "line": 1326,
+        "message": "trailing whitespace.",
+        "disposition": "preserved-evidence",
+        "proof": {
+          "sourceCheckpoint": "658e86bb578fbe007386f3bae0753c6a9f8e8da8",
+          "source": "openspec/changes/discontinue-advisory-issue-transport/evidence/full-tests.log",
+          "destination": "openspec/changes/archive/2026-10-21-discontinue-advisory-issue-transport/evidence/full-tests.log",
+          "sourceBlob": "8ba365a31c86ab0e574b80dd7a15395463e50a15",
+          "destinationBlob": "8ba365a31c86ab0e574b80dd7a15395463e50a15"
+        }
+      },
+      {
+        "check": "prospective-integration",
+        "path": "openspec/changes/archive/2026-10-21-discontinue-advisory-issue-transport/evidence/full-tests.log",
+        "line": 1328,
+        "message": "trailing whitespace.",
+        "disposition": "preserved-evidence",
+        "proof": {
+          "sourceCheckpoint": "658e86bb578fbe007386f3bae0753c6a9f8e8da8",
+          "source": "openspec/changes/discontinue-advisory-issue-transport/evidence/full-tests.log",
+          "destination": "openspec/changes/archive/2026-10-21-discontinue-advisory-issue-transport/evidence/full-tests.log",
+          "sourceBlob": "8ba365a31c86ab0e574b80dd7a15395463e50a15",
+          "destinationBlob": "8ba365a31c86ab0e574b80dd7a15395463e50a15"
+        }
+      },
+      {
+        "check": "prospective-integration",
+        "path": "openspec/changes/archive/2026-10-21-discontinue-advisory-issue-transport/evidence/full-tests.log",
+        "line": 1331,
+        "message": "trailing whitespace.",
+        "disposition": "preserved-evidence",
+        "proof": {
+          "sourceCheckpoint": "658e86bb578fbe007386f3bae0753c6a9f8e8da8",
+          "source": "openspec/changes/discontinue-advisory-issue-transport/evidence/full-tests.log",
+          "destination": "openspec/changes/archive/2026-10-21-discontinue-advisory-issue-transport/evidence/full-tests.log",
+          "sourceBlob": "8ba365a31c86ab0e574b80dd7a15395463e50a15",
+          "destinationBlob": "8ba365a31c86ab0e574b80dd7a15395463e50a15"
+        }
+      },
+      {
+        "check": "prospective-integration",
+        "path": "openspec/changes/archive/2026-10-21-discontinue-advisory-issue-transport/evidence/full-tests.log",
+        "line": 1366,
+        "message": "trailing whitespace.",
+        "disposition": "preserved-evidence",
+        "proof": {
+          "sourceCheckpoint": "658e86bb578fbe007386f3bae0753c6a9f8e8da8",
+          "source": "openspec/changes/discontinue-advisory-issue-transport/evidence/full-tests.log",
+          "destination": "openspec/changes/archive/2026-10-21-discontinue-advisory-issue-transport/evidence/full-tests.log",
+          "sourceBlob": "8ba365a31c86ab0e574b80dd7a15395463e50a15",
+          "destinationBlob": "8ba365a31c86ab0e574b80dd7a15395463e50a15"
+        }
+      },
+      {
+        "check": "prospective-integration",
+        "path": "openspec/changes/archive/2026-10-21-discontinue-advisory-issue-transport/evidence/full-tests.log",
+        "line": 1368,
+        "message": "trailing whitespace.",
+        "disposition": "preserved-evidence",
+        "proof": {
+          "sourceCheckpoint": "658e86bb578fbe007386f3bae0753c6a9f8e8da8",
+          "source": "openspec/changes/discontinue-advisory-issue-transport/evidence/full-tests.log",
+          "destination": "openspec/changes/archive/2026-10-21-discontinue-advisory-issue-transport/evidence/full-tests.log",
+          "sourceBlob": "8ba365a31c86ab0e574b80dd7a15395463e50a15",
+          "destinationBlob": "8ba365a31c86ab0e574b80dd7a15395463e50a15"
+        }
+      },
+      {
+        "check": "prospective-integration",
+        "path": "openspec/changes/archive/2026-10-21-discontinue-advisory-issue-transport/evidence/full-tests.log",
+        "line": 1371,
+        "message": "trailing whitespace.",
+        "disposition": "preserved-evidence",
+        "proof": {
+          "sourceCheckpoint": "658e86bb578fbe007386f3bae0753c6a9f8e8da8",
+          "source": "openspec/changes/discontinue-advisory-issue-transport/evidence/full-tests.log",
+          "destination": "openspec/changes/archive/2026-10-21-discontinue-advisory-issue-transport/evidence/full-tests.log",
+          "sourceBlob": "8ba365a31c86ab0e574b80dd7a15395463e50a15",
+          "destinationBlob": "8ba365a31c86ab0e574b80dd7a15395463e50a15"
+        }
+      },
+      {
+        "check": "prospective-integration",
+        "path": "openspec/changes/archive/2026-10-21-discontinue-advisory-issue-transport/evidence/full-tests.log",
+        "line": 1382,
+        "message": "trailing whitespace.",
+        "disposition": "preserved-evidence",
+        "proof": {
+          "sourceCheckpoint": "658e86bb578fbe007386f3bae0753c6a9f8e8da8",
+          "source": "openspec/changes/discontinue-advisory-issue-transport/evidence/full-tests.log",
+          "destination": "openspec/changes/archive/2026-10-21-discontinue-advisory-issue-transport/evidence/full-tests.log",
+          "sourceBlob": "8ba365a31c86ab0e574b80dd7a15395463e50a15",
+          "destinationBlob": "8ba365a31c86ab0e574b80dd7a15395463e50a15"
+        }
+      },
+      {
+        "check": "prospective-integration",
+        "path": "openspec/changes/archive/2026-10-21-discontinue-advisory-issue-transport/evidence/full-tests.log",
+        "line": 1384,
+        "message": "trailing whitespace.",
+        "disposition": "preserved-evidence",
+        "proof": {
+          "sourceCheckpoint": "658e86bb578fbe007386f3bae0753c6a9f8e8da8",
+          "source": "openspec/changes/discontinue-advisory-issue-transport/evidence/full-tests.log",
+          "destination": "openspec/changes/archive/2026-10-21-discontinue-advisory-issue-transport/evidence/full-tests.log",
+          "sourceBlob": "8ba365a31c86ab0e574b80dd7a15395463e50a15",
+          "destinationBlob": "8ba365a31c86ab0e574b80dd7a15395463e50a15"
+        }
+      },
+      {
+        "check": "prospective-integration",
+        "path": "openspec/changes/archive/2026-10-21-discontinue-advisory-issue-transport/evidence/full-tests.log",
+        "line": 1387,
+        "message": "trailing whitespace.",
+        "disposition": "preserved-evidence",
+        "proof": {
+          "sourceCheckpoint": "658e86bb578fbe007386f3bae0753c6a9f8e8da8",
+          "source": "openspec/changes/discontinue-advisory-issue-transport/evidence/full-tests.log",
+          "destination": "openspec/changes/archive/2026-10-21-discontinue-advisory-issue-transport/evidence/full-tests.log",
+          "sourceBlob": "8ba365a31c86ab0e574b80dd7a15395463e50a15",
+          "destinationBlob": "8ba365a31c86ab0e574b80dd7a15395463e50a15"
+        }
+      }
+    ],
+    "proofs": [
+      {
+        "sourceCheckpoint": "658e86bb578fbe007386f3bae0753c6a9f8e8da8",
+        "source": "openspec/changes/discontinue-advisory-issue-transport/evidence/full-tests.log",
+        "destination": "openspec/changes/archive/2026-10-21-discontinue-advisory-issue-transport/evidence/full-tests.log",
+        "sourceBlob": "8ba365a31c86ab0e574b80dd7a15395463e50a15",
+        "destinationBlob": "8ba365a31c86ab0e574b80dd7a15395463e50a15"
+      }
+    ]
+  },
+  "syncedSpecs": {
+    "openspec/specs/agent-action-runtime/spec.md": "6ea9d8be38c9d781ca5d1efbda25eeb50bea2f11c41b62e0cfe2b6328ee6b46b",
+    "openspec/specs/change-completion/spec.md": "f6180f93ca040915af571a826549863a7739064d15e5207d6ee70ebdba39e4df",
+    "openspec/specs/change-execution/spec.md": "0a85643ba43e3917220c32081b08936b0634fb520acf56cb587608985b7c75dd",
+    "openspec/specs/change-initiation/spec.md": "1e8c882d3e27238004945b4ec135ebd50e695cf2125faa26e6edb3143c308061",
+    "openspec/specs/change-review/spec.md": "2c1f3df2fa13d2e298d99db2f59ae9aca0c9b5183098bee53875cebcf162920e",
+    "openspec/specs/change-update/spec.md": "8291a93b748eb63d7f7d5ab806de65cfddfd9d6df4f49d79286230fe254ffb6b",
+    "openspec/specs/default-branch-integration/spec.md": "e8965923894425e7ca43a1746a375db9792a9b0e25d18da27232ad92080d71d8",
+    "openspec/specs/distribution-boundary/spec.md": "35a07304d7bac1e08c05843745bab01521b267455f74da6a5f49535e95f61841",
+    "openspec/specs/documentation-management/spec.md": "9a84bcc3ee938ae715c7aef52e4bd0f4aad929c41b430e8c1d86c3ac2ee73e28",
+    "openspec/specs/evidence-driven-exploration/spec.md": "3f5ce90be22dbacfb6d00ed0754a381191763d3072092f31347bf8432b4d0495",
+    "openspec/specs/experiment-readiness/spec.md": "454ecfa85efe7875af6006edcb8b68b034279f0499ed2c87f9a9e37403189c82",
+    "openspec/specs/governance-action-qualification/spec.md": "cf364cb87f527e83794c7501836b7c5cc766d26a23c737e75b50bea6c6b701b0",
+    "openspec/specs/governed-review/spec.md": "b0737a97c9d4be43519a9fb8b1872df74c07e45b49b6d36da5e03a0594c95cf1",
+    "openspec/specs/governed-work/spec.md": "4a74d0e5547b26db92de51209591d1686136bd00ee7bb78d2acd40f49ab32bdd",
+    "openspec/specs/improvement-reporting/spec.md": "07f7e28b16ce86c48f470af2288657ecf0d53228002f063b9b9419777a655d22",
+    "openspec/specs/openspec-runtime-integration/spec.md": "c50cb0686858fc9427299caa5ed135c0e5d919a0a4b314d37052110c0bfa816b",
+    "openspec/specs/plan-review/spec.md": "ef014d041ef97e0154cb012fdd1f12f49bcd0a1572add8e75a3d02ef69dd790c",
+    "openspec/specs/private-release-acquisition/spec.md": "61cde3de1894a7bcc23d24dade97649d73ec2e0812f1129ee3497cfee4c90f8a",
+    "openspec/specs/project-runtime-selection/spec.md": "c2c5398b25105399ca95df26fc395bcb3f6b18b627b95a008ba006787edec5b2",
+    "openspec/specs/release-readiness/spec.md": "6a3cea0bcda033d16eb18212314771bd16a31f826f8102803d66219d290ebc6d",
+    "openspec/specs/roadmap-development/spec.md": "5e543708b9309d2bae4a63e161ab0a944feac8207c4d7c3482695086d487319d",
+    "openspec/specs/same-context-rewrite/spec.md": "a2a25a277b56eff24ff4ec6c13c87b904e1b6865af800069c7ea4aec4846393c",
+    "openspec/specs/toolkit-installation/spec.md": "7d017eb6719b07705c7b82a1bfdee341baa5be00392b3b5ee96e3ae7e2c64ef7",
+    "openspec/specs/toolkit-upgrade/spec.md": "2e01cd4bdacda5495246b666e5a50ac8a3aa2e656aa8131fa2f3c6dab262c3c0"
+  },
+  "specCombination": {
+    "status": "passed",
+    "comparisons": [
+      {
+        "path": "openspec/specs/governed-review/spec.md",
+        "merged": "6273f4abdf7fcd76a2b0e913f9452602aa2d52413b3a0ea2566d78cb508e6651",
+        "expected": "6273f4abdf7fcd76a2b0e913f9452602aa2d52413b3a0ea2566d78cb508e6651"
+      },
+      {
+        "path": "openspec/specs/governed-work/spec.md",
+        "merged": "5f1f578cfccdc2c24b228ed64dd10c810cb287c2ab4d55963afc9779411af7d0",
+        "expected": "5f1f578cfccdc2c24b228ed64dd10c810cb287c2ab4d55963afc9779411af7d0"
+      }
+    ]
+  }
+}
+```
+
+## Actual archive and pre-integration result
+
+The pinned archive transaction ran once and succeeded without warnings: archive `openspec/changes/archive/2026-10-21-discontinue-advisory-issue-transport`; 4 requirements added, 5 modified, 21 removed, none renamed. Both governed-work and governed-review were synchronized. Immediate compare-synced against the saved passing rehearsal returned passed, with no differing paths; no correction was applied. Every other spec retains rehearsal bytes. Active change absent; exactly one archive exists. All five original relative links resolve from the archived evidence record; no rewrite was necessary. Strict canonical validation: 24 passed, 0 failed. Ordinary completion-owned diff whitespace check passed.
+
+Latest published roadmap was consulted at T `25154c6b`: item 4 matches the accepted result, but all five items are now Done. This is material reconciliation input under Roadmaps' one-time rule. After integration and cleanup, continue separately into Roadmap Develop for `direct-integration-and-clean-branches`, with this accepted archive, T, the qualified single Status edit, and the question whether to archive the completed objective. No objective archive, strategic text or additional roadmap edit enters C. Protected-strategy confirmation and separate publication approval remain required.
+
+Checkpoint choice: this is the first completion-owned checkpoint, a `complete:` descendant of accepted A; preserve A and all earlier review/recovery identities. Exact staged scope is the selected active-to-archive directory, the two synchronized spec files, and the single origin Status entry. No implementation, packet, other roadmap or unrelated dirt is included. Integration will bind B=T `25154c6b`, C to this completion tip, and use integrate-paths unchanged with the balanced publication policy and the owner's explicit publication approval. No release grant is supplied for historical residue; current/Paseo-held branches and workspaces remain retained. The shared integrate command owns M, non-force publication, read-back and embedded cleanup; no second publication or post-merge evidence commit is planned.
+
+Writing reconciliation: simplified the completion account to authority, exact effects, observed proof and remaining strategy decision. Preserved raw diagnostics, identifiers, review limitation and publication/cleanup boundaries.
+
+Actual archive result:
+
+```json
+{
+  "archive": {
+    "change": "discontinue-advisory-issue-transport",
+    "archivedAs": "2026-10-21-discontinue-advisory-issue-transport",
+    "path": "/home/ubuntu/.paseo/worktrees/2zzjpg1o/discontinue-advisory-issue-transport/openspec/changes/archive/2026-10-21-discontinue-advisory-issue-transport",
+    "specsUpdated": true,
+    "totals": {
+      "added": 4,
+      "modified": 5,
+      "removed": 21,
+      "renamed": 0
+    }
+  },
+  "root": {
+    "path": "/home/ubuntu/.paseo/worktrees/2zzjpg1o/discontinue-advisory-issue-transport",
+    "source": "nearest"
+  }
+}
+```
