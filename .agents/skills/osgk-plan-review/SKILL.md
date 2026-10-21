@@ -72,19 +72,15 @@ workflow or owner.
 Supply the exact plan target/checkpoint, bounded review focus and prior findings
 when relevant, and owner decisions. Point to this section and the [shared
 assignment](../../../.openspec-kit/standards/external-advisory.md#establish-the-advisory-assignment);
-do not copy the review checklist. The remote owner briefing, full packet,
-destination, and direct publication question still follow the shared return
-rule.
+do not copy the review checklist.
 
 Compose the Executive Summary using [Review & Response's shared scan-first
 rule](../../../.openspec-kit/standards/review-and-response.md#compose-owner-operated-external-stage-1-work),
-including Plan Review's preserved plan content and likely correction. After
-composing it and the complete packet, invoke [External
-Advisory's return-completion procedure](../../../.openspec-kit/standards/external-advisory.md#return-advisory-work). Packet completion is terminal only if that procedure selects manual return or reaches its verified receiver handoff. Keep Issue mechanics with Operations.
+including Plan Review's preserved plan content and likely correction.
+Return the Executive Summary and complete packet manually under [External
+Advisory's return procedure](../../../.openspec-kit/standards/external-advisory.md#return-advisory-work).
 
 ### Receiving returned advice
-
-For an Issue locator, follow [complete Issue-backed receipt](../../../.openspec-kit/standards/external-advisory.md#receive-returned-advisory-work), including body and all comments, before Stage 2 disposition.
 
 After local Preflight, admit applicable findings and correction realization to
 `## Stage 2`. Perform current-host and independent local checks, disposition
@@ -103,7 +99,7 @@ finding` is insufficient.
 
 Finding coverage is not realization fidelity. Block plan stability when an
 accepted advisory or review finding appears by label but its decision-bearing
-detail is unavailable to Execute under Planning's [settled-realization task rule](../../../.openspec-kit/standards/planning-and-exploration.md#preserve-settled-realization-in-delivery-tasks): vague tasks, chat- or Issue-only realization,
+detail is unavailable to Execute under Planning's [settled-realization task rule](../../../.openspec-kit/standards/planning-and-exploration.md#preserve-settled-realization-in-delivery-tasks): vague tasks, chat- or external-return-only realization,
 missing substantial-draft locators, lost Stage 2 task edits, omitted evidence
 obligations, or consequential redesign left to execution. Check the actual plan,
 local support, and task references with repository-only access.

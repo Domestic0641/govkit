@@ -63,7 +63,6 @@ proposed canonical path and inspected checkpoint to a qualified local actor.
 They create no repository object, ref, commit or PR. The local receiver performs
 repository/identity qualification, privacy/fidelity review and the approved
 sequence above. A candidate or handoff supplies no capture/effect authority.
-Existing separately authorized advisory Issue transport is unchanged.
 
 To correct a misroute, integrate the canonical packet first under its exact
 approval. Only then may separately approved history-preserving cleanup remove
@@ -235,8 +234,7 @@ inside its disclosed grant. Independently read back the default ref, exact merge
 and approved packet contents. Record performed effects, publication verification,
 retained cleanup and unresolved conditions. A partial result is not successful
 intake and never justifies blind retry. Return the verified canonical locator
-and the remaining governed adoption decision. Capture creates no GitHub Issue;
-separately authorized advisory transport Issues remain return channels only.
+and the remaining governed adoption decision. Capture creates no GitHub Issue.
 
 ## Adopt or disposition a packet intact
 

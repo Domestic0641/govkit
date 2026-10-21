@@ -74,8 +74,6 @@ do not duplicate the Initiate procedure.
 
 ### Receiving returned advice
 
-For an Issue locator, follow [complete Issue-backed receipt](../../../.openspec-kit/standards/external-advisory.md#receive-returned-advisory-work), including body and all comments, before protected-plan decisions.
-
 Consume applicable prior work in `## Develop the intended planning meaning`;
 perform host checks and present recommended protected meaning through `##
 Confirm the protected planning meaning`. After confirmation and host/OpenSpec
@@ -99,7 +97,7 @@ plan or support location before finalizing tasks. Record its exact locator and
 full-document, section, or supporting scope in the Documentation Plan. Each
 implementing task names its target, draft locator and governing portion,
 protected content and boundaries, permitted mechanical or editorial changes,
-return-to-planning conditions, and delivery proof. An Issue or conversation
+return-to-planning conditions, and delivery proof. An external return or conversation
 locator does not satisfy this requirement.
 ## Consult when applicable
 

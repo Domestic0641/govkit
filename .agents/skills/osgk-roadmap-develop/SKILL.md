@@ -56,8 +56,6 @@ without copying strategy or review procedure.
 
 ### Receiving returned advice
 
-For an Issue locator, follow [complete Issue-backed receipt](../../../.openspec-kit/standards/external-advisory.md#receive-returned-advisory-work), including body and all comments, before roadmap decisions.
-
 For Authoring, receive the recommendation before step 5, verify applicability
 and host facts, then present protected strategy for confirmation. For Review,
 local Preflight admits applicable Stage 1 findings to `### Stage 2 — assess,

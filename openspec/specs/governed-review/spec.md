@@ -1869,7 +1869,8 @@ SHALL present `# Executive Summary` immediately before the complete `#
 External Governed Work Packet`. The summary SHALL faithfully convey the same
 material findings and practical implications and SHALL NOT be a packet field,
 second finding set, review stage, Stage 2 disposition, durable canonical
-record, or authority grant.
+record, or authority grant. The packet SHALL NOT duplicate the owner
+briefing.
 
 #### Scenario: Owner summary reflects the full result
 - **WHEN** external Plan Review or Change Review Stage 1 returns a substantial result
@@ -1887,31 +1888,6 @@ Review.
 #### Scenario: Roadmap Review keeps its return contract
 - **WHEN** external Roadmap Review returns Stage 1 work
 - **THEN** it follows its existing review composition without inheriting the Plan/Change-specific mandatory Executive Summary envelope
-
-### Requirement: Published external review shows the full packet without owner negotiation
-When that external review result is considered for remote publication, the
-owner-visible preview SHALL show a faithful Executive Summary and the entire
-exact agent-facing packet proposed for publication. The Issue's substantive
-response SHALL contain the complete packet with minimal assignment and
-provenance framing, without duplicating the owner briefing or including
-owner-only publication negotiation and state-dependent preview text.
-
-#### Scenario: External review result is considered for publication
-- **WHEN** an external review result is considered for remote publication
-- **THEN** the owner preview shows a faithful Executive Summary and the entire proposed packet, and the Issue response contains the complete packet with minimal framing and no owner-only negotiation text
-
-### Requirement: Summary and packet share one finding set and publication grants no authority
-Summary and packet SHALL derive from one finding set. Publication SHALL NOT
-grant Stage 2 disposition or correction authority; the shared External
-Advisory and Operations rules own the publication effect.
-
-#### Scenario: Summary and packet agree
-- **WHEN** a material finding appears in the complete external Plan or Change Review packet
-- **THEN** its practical meaning appears in the preceding Executive Summary without changing disposition or evidence
-
-#### Scenario: Stage 2 authority remains local
-- **WHEN** the external result contains findings and owner discussion
-- **THEN** the presiding workflow retains current impact assessment, disposition, authority, routing, record, and acceptance responsibilities
 
 ### Requirement: Review skills expose a stable substantive Stage 1 section
 Review skills SHALL expose a stable substantive `Stage 1 — inspect and
@@ -2366,3 +2342,15 @@ The review helper SHALL require a positive round number and refuse a missing or 
 #### Scenario: Owner approved another round
 - **WHEN** the helper is asked to start a review for round 4 with coverage `effectively-new` and an owner-decision reference
 - **THEN** the round and coverage checks pass and the ordinary review checks follow
+
+### Requirement: Summary and packet share one finding set and the return grants no authority
+Summary and packet SHALL derive from one finding set. Returning them SHALL
+NOT grant Stage 2 disposition or correction authority.
+
+#### Scenario: Summary and packet agree
+- **WHEN** a material finding appears in the complete external Plan or Change Review packet
+- **THEN** its practical meaning appears in the preceding Executive Summary without changing disposition or evidence
+
+#### Scenario: Stage 2 authority remains local
+- **WHEN** the external result contains findings and owner discussion
+- **THEN** the presiding workflow retains current impact assessment, disposition, authority, routing, record, and acceptance responsibilities

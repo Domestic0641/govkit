@@ -1039,237 +1039,6 @@ change the cited claim.
 - **WHEN** directly linked records have conflicting ownership, chronology, or terminal meaning
 - **THEN** Change Initiate stops with an explicit limitation or blocker instead of selecting a favorable record or searching unrelated history
 
-### Requirement: Owner-operated external advisory work is reusable prior work
-OSGK SHALL support equal governed-agent-first and
-external-advisory-agent-first entry for eligible read-only cognitive work
-named by Improvement Capture, Roadmap Develop, Change Initiate, Plan Review
-Stage 1, or Change Review Stage 1. No other workflow SHALL be eligible under
-this requirement.
-
-#### Scenario: Presiding governed agent prepares a transferable handoff
-- **WHEN** the owner gives a clear, qualified Direction to the presiding governed agent to use an external owner-operated advisory agent for an eligible workflow and the qualified checkpoint can be safely published
-- **THEN** the presiding governed agent non-force pushes and verifies the exact checkpoint at the qualified remote ref before returning a final response intended only for the external advisory agent and containing the brief canonical handoff; only higher-priority-required transient progress updates may precede it
-
-#### Scenario: Every eligible outbound assignment identifies both jobs
-- **WHEN** the presiding governed agent prepares an external outbound assignment for Improvement Capture, Roadmap Develop, Change Initiate, Plan Review Stage 1, or Change Review Stage 1
-- **THEN** the concise handoff names the exact lifecycle work and its canonical skill and applicable shared procedure, names External Advisory as an additional read-only cognitive extension, directs the advisor to complete both before return without copying those procedures, and grants no write authority; external Improvement Capture returns its candidate manually and grants no repository-write exception
-
-#### Scenario: External advisor has remote access only
-- **WHEN** ChatGPT or another chatbot or agent serves as external advisor through either entry source
-- **THEN** it inspects an exact remotely accessible repository checkpoint and receives no direct local-checkout path as its source
-
-#### Scenario: Manual return does not grant local inspection
-- **WHEN** Issue transport is unavailable or unsafe and the external advisor returns the complete packet manually
-- **THEN** the packet may be consumed under normal qualification without treating manual transport as authority to inspect a local checkout
-
-#### Scenario: Outbound checkpoint cannot be published safely
-- **WHEN** the publishing destination is absent or ambiguous, the remote update is unsafe, unintended committed history would be exposed, authentication or push fails, or the exact remote result cannot be verified
-- **THEN** the presiding governed agent returns no external-agent handoff and reports the exact blocking publication condition to the owner
-
-#### Scenario: Advisory direction is unclear
-- **WHEN** the owner requests an external advisory handoff or packet without making clear whether work is outbound to an external advisory agent or inbound to a governed agent
-- **THEN** the presiding governed agent asks the owner to confirm the direction before producing or consuming a packet
-
-#### Scenario: Advisory direction is explicit
-- **WHEN** the request or supplied External Governed Work Packet unambiguously establishes outbound or inbound direction
-- **THEN** the presiding governed agent follows that route without asking the owner to repeat the direction
-
-#### Scenario: Owner starts with the external agent
-- **WHEN** the owner directly asks an external advisory agent to perform one eligible OSGK external-advisory workflow
-- **THEN** the agent discovers the shared route through root `AGENTS.md`, follows the actual skill, self-checks, and returns the packet without a prior governed-agent session or automatic push
-
-#### Scenario: External-first idea has no target artifact
-- **WHEN** external-first Improvement Capture, Roadmap Develop, or Change Initiate begins from a new idea absent from the repository
-- **THEN** the packet binds the developed result to its context checkpoint and proposed target without requiring a pre-existing artifact
-
-#### Scenario: Local qualification selects another eligible route
-- **WHEN** current repository facts show that the packet's proposed route should be another of the five eligible workflows
-- **THEN** the presiding governed agent corrects affected routing or content and preserves unaffected external analysis
-
-#### Scenario: Applicable packet returns from either route
-- **WHEN** the owner supplies a complete packet for the repository, target or proposed target, and still-applicable checkpoint and directs continuation
-- **THEN** the presiding governed agent checks observable admissibility and material current or local gaps, preserves applicable decisions, and continues without reconstructing completed cognitive work
-
-#### Scenario: One packet element is defective
-- **WHEN** one required element is missing or contradicts current evidence in an otherwise applicable packet
-- **THEN** the presiding governed agent reopens only that element and preserves unaffected work
-
-#### Scenario: Concise incorporation would lose substantial source reasoning
-- **WHEN** a durable canonical result cannot retain substantial useful packet reasoning without becoming difficult to use
-- **THEN** the presiding governed agent puts current constraints in their canonical owner, retains the missing useful reasoning in an existing local support or reference boundary with attribution and checkpoint, records the preservation result and locator, and only then completes durable incorporation
-
-#### Scenario: Normal records fully preserve a simple result
-- **WHEN** the useful content of a routine external result is fully represented in its owning records
-- **THEN** the presiding governed agent records that normal owning records are sufficient and only then completes incorporation without creating a redundant permanent packet
-
-#### Scenario: Preservation decision is absent
-- **WHEN** an eligible consumer reaches its durable incorporation boundary without a recorded preservation result
-- **THEN** the workflow remains incomplete until it records either that repository-local owning records are sufficient or the local support locator that supplies the missing useful reasoning
-
-#### Scenario: Remote Issue is the only source of needed reasoning
-- **WHEN** a receiving workflow plans to close the return Issue but a later agent would need it to recover material rationale, detailed work, or proof
-- **THEN** the workflow preserves that substance locally and withholds closure-ready preservation status until the local record is sufficient
-
-#### Scenario: Current evidence changes one external conclusion
-- **WHEN** current evidence, Governance, or an owner decision changes one conclusion in an otherwise useful packet
-- **THEN** the presiding governed agent makes that divergence visible and preserves unaffected reasoning
-
-#### Scenario: Packet claims unavailable authority
-- **WHEN** the packet claims Stage 2, lifecycle, mutation, acceptance, publication, or another authority the external role does not have
-- **THEN** the presiding governed agent rejects that claim while preserving separable advisory work and obtains any required authority through its normal owner
-
-#### Scenario: Review target is not externally inspectable
-- **WHEN** formal review requires repository state that the external advisory agent cannot inspect and the qualified checkpoint cannot be published safely to the selected remote ref
-- **THEN** the presiding governed agent stops before returning the handoff and reports the publication blocker without versioning or publishing the outbound prompt
-
-#### Scenario: Unlisted workflow is proposed
-- **WHEN** external advisory execution is requested for a workflow outside the five named workflows
-- **THEN** this requirement grants no eligibility
-
-#### Scenario: External work reaches the host-validation boundary
-- **WHEN** repository-visible and proportionate external evidence supports a material conclusion without a current host fact
-- **THEN** the external advisory agent completes that reasoning and its applicable realization rather than delegating it to the receiving agent
-
-#### Scenario: Artifact realization is locally applicable
-- **WHEN** an external packet supplies applicable native-artifact or correction realization and current qualification finds no substantive contradiction
-- **THEN** the receiving agent treats that realization as completed prior work and faithfully materializes it without independently redesigning it
-
-#### Scenario: Mechanical host fact differs
-- **WHEN** a current schema path, supported syntax, accepted-spec operation, file location, command, test invocation, or required formatting differs from the packet's assumption
-- **THEN** the receiving agent adapts that mechanic and preserves unaffected substantive advisory meaning
-
-#### Scenario: Substantive host fact contradicts one advisory assumption
-- **WHEN** a current host fact contradicts one substantive assumption in an otherwise applicable external result
-- **THEN** the receiving agent reopens only the dependent conclusion, preserves unaffected realization, and routes any new consequential choice through the owning workflow
-
-#### Scenario: Consequential host check identifies dependent conclusion
-- **WHEN** an external conclusion depends on a host-only fact whose result could change the realization
-- **THEN** the packet identifies the fact, local check, dependent conclusion, expected result when supportable, preserved meaning, and contradiction consequence in ordinary workflow-native language
-
-#### Scenario: Behavioral compatibility requires host observation
-- **WHEN** a current behavioral or compatibility fact can materially change otherwise applicable realization
-- **THEN** the receiving governed agent performs the least elaborate faithful fact, command, smoke, integration, generated-artifact, runtime, or visual observation and reopens only material affected by its result
-
-#### Scenario: Concise confirmation precedes canonical writing
-- **WHEN** the owner confirms protected meaning through a concise presentation after detailed advisory realization was validated
-- **THEN** the writer materializes from the confirmed meaning, validated realization, host results, and explicit divergences together rather than reconstructing detail from the confirmation alone
-
-#### Scenario: Prospective work precedes a local authority gate
-- **WHEN** the external advisor has enough evidence for detailed realization but the local workflow awaits protected-meaning confirmation, capture approval, or Stage 2
-- **THEN** the advisor may develop conditional prescriptions read-only and the local gate retains all authority
-
-#### Scenario: Accepted realization survives
-- **WHEN** the owner or Stage 2 accepts the underlying result and host checks preserve its assumptions
-- **THEN** the downstream writer consumes applicable realization as prior work rather than redesigning it
-
-#### Scenario: Rejected or narrowed result
-- **WHEN** the authority decision rejects or narrows the candidate result
-- **THEN** dependent realization is not materialized or is limited to the accepted portion
-
-#### Scenario: Remote credential is transport-only
-- **WHEN** an advisor can technically update a GitHub advisory return surface
-- **THEN** that credential grants no authority to edit governed files, branches, lifecycle records, or release state
-
-#### Scenario: Issue-backed receiver has later owner comments
-- **WHEN** a governed receiver is given an advisory return Issue locator whose body contains the published packet and whose comment pages contain later owner addenda
-- **THEN** it retrieves the complete body and all comments with identities, authors, timestamps, and order, qualifies addenda separately, and records the exact source set consumed before dependent disposition
-
-#### Scenario: Issue comment retrieval is incomplete
-- **WHEN** one comment page, identity, or retrieval-completeness result is missing or uncertain
-- **THEN** the receiver reports the gap and withholds any dependent disposition or closure-ready claim
-
-#### Scenario: Owner comment arrives before disposition write
-- **WHEN** the pre-write comment-set recheck finds a new material comment
-- **THEN** the receiver qualifies that comment before the first disposition write and records the updated consumed set
-
-#### Scenario: Outbound advisory routing without an Issue
-- **WHEN** the governed agent prepares a qualified outbound assignment and the remote return is not yet ready
-- **THEN** the handoff may proceed through its ordinary exact-state transfer without creating an Issue
-
-#### Scenario: Displayed return awaits publication Direction
-- **WHEN** the advisor shows a complete return but the owner has not authorized the disclosed repository and Issue effect
-- **THEN** the advisor asks directly whether to publish the exact displayed payload to that destination, and no GitHub Issue is created or changed without subsequent qualified Direction
-
-#### Scenario: Complete review packet still awaits publication decision
-- **WHEN** an external Plan or Change Review has completed its summary and packet for an eligible remote return but has not surfaced the exact destination and direct publication question
-- **THEN** the owner interaction remains incomplete until the advisor shows that destination and asks the question without publishing before Direction
-
-#### Scenario: Owner briefing stays out of published packet
-- **WHEN** an external Plan or Change Review return is previewed for publication
-- **THEN** the owner sees a faithful Executive Summary and the entire exact packet payload, while the Issue response contains the complete packet and minimal provenance without owner-only negotiation or stale preview-state text
-
-#### Scenario: Dedicated return Issue is created after preview
-- **WHEN** the owner authorizes the displayed return and creation of one dedicated Issue in a named repository
-- **THEN** the advisor may create that Issue, verify its identity and response boundary, publish the authorized return, and verify its full content
-
-#### Scenario: Dedicated Issue creation excludes incidental effects
-- **WHEN** the owner authorizes one dedicated return Issue with a disclosed title and initial body
-- **THEN** the advisor creates that object without optional labels, assignees, milestone, PR, or other effects unless separately authorized
-
-#### Scenario: Designated return Issue is reused
-- **WHEN** the owner authorizes the displayed return to one existing identified Issue
-- **THEN** the advisor verifies that exact Issue and its safe response boundary before publication
-
-#### Scenario: Changed preview requires renewed direction
-- **WHEN** the substantive return changes after the owner authorized an earlier displayed version
-- **THEN** the changed version is displayed and qualified publication Direction is renewed before any write of that version
-
-#### Scenario: Published response differs from preview
-- **WHEN** post-write read-back is truncated, altered, or fails whole-response comparison with the authorized preview
-- **THEN** the advisor reports the exact observed state, does not claim successful delivery, and retains the complete manual return
-
-#### Scenario: Creation or update result is ambiguous
-- **WHEN** a transport action returns without a reliable result
-- **THEN** the advisor inspects the exact intended object before considering a separately authorized retry and does not blindly create another Issue or overwrite unexpected text
-
-#### Scenario: Partial transport effect remains visible
-- **WHEN** Issue creation or update partly succeeds or leaves an uncertain residual state
-- **THEN** the advisor reports and preserves that object and state without unauthorized closing, deletion, replacement, or duplicate creation
-
-#### Scenario: Concurrent body editing is credible
-- **WHEN** coordinated single-writer ownership cannot be established for whole-body replacement
-- **THEN** the advisor stops before replacement and uses manual return or another separately supported non-overwriting method
-
-#### Scenario: Production return remains open
-- **WHEN** the advisor has published and verified the complete authorized response
-- **THEN** the advisor automatically supplies a compact receiver handoff with the exact locator, inspected checkpoint, owning workflow, and canonical placement direction, while leaving the complete packet in the open production Issue
-
-#### Scenario: Qualified receiver closes consumed transport
-- **WHEN** the receiver has qualified the workflow, recorded consumption and necessary source preservation, and has separate authority to close that Issue
-- **THEN** it may perform a state-only closure, read back retained content, and report the closure without treating it as acceptance
-
-#### Scenario: Disclosed conditional close follows stable governed work
-- **WHEN** the exact publication approval disclosed later state-only closure of that Issue and the receiver has recorded consumption, sufficient local preservation, and the applicable stable terminal gate for authorized resulting work
-- **THEN** the receiver verifies the exact Issue and retained content, closes only its state, reads back closed state and content, and records the result without treating closure as acceptance or completion
-
-#### Scenario: No resulting mutation has no automatic close event
-- **WHEN** advice is rejected, superseded, or partly adopted without authorized resulting mutation
-- **THEN** the Issue remains subject to separate qualified closure authority after disposition and sufficient local preservation
-
-#### Scenario: Closure result is ambiguous or fails
-- **WHEN** a state-only close or its read-back cannot verify the exact Issue and retained content
-- **THEN** the receiver reports the actual observed state without a blind retry or a claim of verified closure
-
-#### Scenario: Rejected advice completes transport consumption
-- **WHEN** the qualified receiver assesses an applicable packet, records a rejected or superseded result, and completes required source preservation
-- **THEN** the packet can be consumed for transport purposes and the Issue can be separately closed without implying that its advice was accepted
-
-#### Scenario: Missing GitHub capability uses manual return
-- **WHEN** the required Issue operation, permission, safe ownership, or complete read-back is unavailable
-- **THEN** the advisor returns the complete packet manually and states that no verified remote publication occurred
-
-#### Scenario: Packet does not create workflow entry
-- **WHEN** an external packet names an OSGK workflow
-- **THEN** the receiving agent applies that workflow's ordinary qualification and admission before consuming the packet as prior work
-
-#### Scenario: Packet names an ineligible review target
-- **WHEN** a packet contains Plan Review advice but the current target is not a complete review-eligible plan
-- **THEN** the agent does not enter Plan Review because of the packet and returns reusable advice to the qualified lifecycle owner
-
-#### Scenario: Qualified wrapper admits the packet
-- **WHEN** normal qualification admits the named workflow and packet applicability succeeds
-- **THEN** the wrapper consumes the external result as prior advisory work without repeating it
-
 ### Requirement: Substantial communication uses the simplest faithful expression
 Agents SHALL write responses and authored prose in plain, direct language,
 including brief messages. This general duty SHALL NOT expand the existing
@@ -4137,7 +3906,9 @@ Every current governing constraint SHALL remain in its canonical owning
 artifact. Separately, before completing durable incorporation, the presiding
 governed agent SHALL decide and record whether repository-local lifecycle
 records carry enough useful source reasoning for a later governed agent to
-continue without the return Issue.
+continue without the external return or its source conversation. The
+external return or conversation SHALL NOT be the sole operational memory for
+material downstream work.
 
 #### Scenario: Preservation decision is absent
 - **WHEN** an eligible consumer reaches its durable incorporation boundary without a recorded preservation result
@@ -4162,16 +3933,6 @@ support or reference boundary with attribution and inspected checkpoint.
 #### Scenario: Normal records fully preserve a simple result
 - **WHEN** the useful content of a routine external result is fully represented in its owning records
 - **THEN** the presiding governed agent records that normal owning records are sufficient and only then completes incorporation without creating a redundant permanent packet
-
-### Requirement: The remote Issue is not the sole operational memory
-The remote Issue MAY remain historical source evidence but SHALL NOT be the
-sole operational memory for material downstream work after closure. The
-applicable consumer workflow SHALL NOT report durable incorporation or
-closure-ready preservation complete until one valid local result is recorded.
-
-#### Scenario: Remote Issue is the only source of needed reasoning
-- **WHEN** a receiving workflow plans to close the return Issue but a later agent would need it to recover material rationale, detailed work, or proof
-- **THEN** the workflow preserves that substance locally and withholds closure-ready preservation status until the local record is sufficient
 
 ### Requirement: Source preservation needs no packet archive or registry
 The source-preservation decision SHALL NOT require verbatim packet archival or
@@ -4375,234 +4136,20 @@ credentials SHALL NOT grant governed repository mutation authority.
 - **THEN** it inspects an exact remotely accessible repository checkpoint and receives no direct local-checkout path as its source
 
 #### Scenario: Remote credential is transport-only
-- **WHEN** an advisor can technically update a GitHub advisory return surface
+- **WHEN** an advisor holds GitHub or other remote repository credentials
 - **THEN** that credential grants no authority to edit governed files, branches, lifecycle records, or release state
 
 ### Requirement: Native operation stays complete and manual return is transport only
 Native Codex operation SHALL remain complete without an external packet, and
 Operations' generic local workspace transfer SHALL remain available
-independently of external advice. Manual packet return SHALL remain a
-transport fallback, not a local-inspection profile. A certified governed frame
+independently of external advice. Manual packet return SHALL be the only
+advisory return route and SHALL NOT act as a local-inspection profile. A certified governed frame
 SHALL be consumed as assignment input unless a concrete contradiction requires
 requalification.
 
 #### Scenario: Manual return does not grant local inspection
-- **WHEN** Issue transport is unavailable or unsafe and the external advisor returns the complete packet manually
+- **WHEN** the external advisor returns the complete packet manually
 - **THEN** the packet may be consumed under normal qualification without treating manual transport as authority to inspect a local checkout
-
-### Requirement: External Advisory needs no Issue for outbound assignments
-Selecting External Advisory SHALL NOT itself require a GitHub Issue. The
-ordinary outbound assignment SHALL remain a transient qualified handoff, with
-exact-checkpoint transfer only where separately required and authorized.
-
-#### Scenario: Outbound advisory routing without an Issue
-- **WHEN** the governed agent prepares a qualified outbound assignment and the remote return is not yet ready
-- **THEN** the handoff may proceed through its ordinary exact-state transfer without creating an Issue
-
-### Requirement: Remote advisory returns are previewed completely before publication
-Before any remote advisory-return effect, the advisor SHALL display the entire
-exact agent-facing payload proposed for publication and disclose the
-destination repository and either an existing designated Issue or proposed
-creation of one dedicated return Issue. For external Plan Review and Change
-Review, the owner SHALL also see a faithful Executive Summary immediately
-before that complete packet preview; the summary and owner-only negotiation
-SHALL stay outside the agent payload.
-
-#### Scenario: Displayed return awaits publication Direction
-- **WHEN** the advisor shows a complete return but the owner has not authorized the disclosed repository and Issue effect
-- **THEN** the advisor asks directly whether to publish the exact displayed payload to that destination, and no GitHub Issue is created or changed without subsequent qualified Direction
-
-#### Scenario: Owner briefing stays out of published packet
-- **WHEN** an external Plan or Change Review return is previewed for publication
-- **THEN** the owner sees a faithful Executive Summary and the entire exact packet payload, while the Issue response contains the complete packet and minimal provenance without owner-only negotiation or stale preview-state text
-
-### Requirement: Advisors ask directly for exact publication Direction
-After the complete final preview and destination, the advisor SHALL ask a
-short direct question requesting Direction for that exact publication. A
-request to explore, prepare, or review advice, or the question itself, SHALL
-NOT authorize remote publication.
-
-#### Scenario: Displayed return awaits publication Direction
-- **WHEN** the advisor shows a complete return but the owner has not authorized the disclosed repository and Issue effect
-- **THEN** the advisor asks directly whether to publish the exact displayed payload to that destination, and no GitHub Issue is created or changed without subsequent qualified Direction
-
-#### Scenario: Complete review packet still awaits publication decision
-- **WHEN** an external Plan or Change Review has completed its summary and packet for an eligible remote return but has not surfaced the exact destination and direct publication question
-- **THEN** the owner interaction remains incomplete until the advisor shows that destination and asks the question without publishing before Direction
-
-### Requirement: Publication requires Direction for the exact displayed payload
-Publication SHALL require qualified owner Direction covering that displayed
-payload and the exact disclosed Issue effect. Any material or editorial change
-to the displayed payload SHALL require a new preview and Direction.
-
-#### Scenario: Changed preview requires renewed direction
-- **WHEN** the substantive return changes after the owner authorized an earlier displayed version
-- **THEN** the changed version is displayed and qualified publication Direction is renewed before any write of that version
-
-### Requirement: Transport authority covers only the dedicated Issue workflow
-Separately qualified transport authority MAY cover creation of one dedicated
-Issue in the named repository, reading it, publishing the authorized return
-into a designated response section, and verifying the result. The advisory
-role and credentials alone SHALL grant no governed-file, branch, lifecycle,
-Stage 2, acceptance, merge, or release authority.
-
-#### Scenario: Dedicated return Issue is created after preview
-- **WHEN** the owner authorizes the displayed return and creation of one dedicated Issue in a named repository
-- **THEN** the advisor may create that Issue, verify its identity and response boundary, publish the authorized return, and verify its full content
-
-#### Scenario: Remote credential is transport-only
-- **WHEN** an advisor can technically update a GitHub advisory return surface
-- **THEN** that credential grants no authority to edit governed files, branches, lifecycle records, or release state
-
-### Requirement: Advisors keep manual return when publication cannot be established
-The advisor SHALL retain manual return when content, destination, capability,
-authority, single-writer ownership, or verification cannot be established.
-
-#### Scenario: Missing GitHub capability uses manual return
-- **WHEN** the required Issue operation, permission, safe ownership, or complete read-back is unavailable
-- **THEN** the advisor returns the complete packet manually and states that no verified remote publication occurred
-
-### Requirement: Body replacement stops when concurrent editing is credible
-A body-replacement path SHALL state that pre-write reading, coordinated
-single-writer ownership, and post-write read-back do not provide atomic
-concurrent-edit protection; when concurrent body editing is credible, the
-advisor SHALL stop before replacement.
-
-#### Scenario: Concurrent body editing is credible
-- **WHEN** coordinated single-writer ownership cannot be established for whole-body replacement
-- **THEN** the advisor stops before replacement and uses manual return or another separately supported non-overwriting method
-
-### Requirement: Dedicated Issue authority covers only its title and body and partial effects stay visible
-Authority to create one dedicated return Issue SHALL cover only the disclosed
-title and initial body. Labels, assignees, milestones, a pull request, and
-other metadata or GitHub effects SHALL require separate disclosure and
-authority. An ambiguous or partially successful creation or update SHALL leave
-its actual object and state visible for inspection and reporting; the advisor
-SHALL NOT automatically close, delete, replace, or duplicate it as cleanup
-without authority for that exact effect.
-
-#### Scenario: Dedicated Issue creation excludes incidental effects
-- **WHEN** the owner authorizes one dedicated return Issue with a disclosed title and initial body
-- **THEN** the advisor creates that object without optional labels, assignees, milestone, PR, or other effects unless separately authorized
-
-#### Scenario: Creation or update result is ambiguous
-- **WHEN** a transport action returns without a reliable result
-- **THEN** the advisor inspects the exact intended object before considering a separately authorized retry and does not blindly create another Issue or overwrite unexpected text
-
-#### Scenario: Partial transport effect remains visible
-- **WHEN** Issue creation or update partly succeeds or leaves an uncertain residual state
-- **THEN** the advisor reports and preserves that object and state without unauthorized closing, deletion, replacement, or duplicate creation
-
-### Requirement: Verified publication returns a compact receiving-agent handoff
-After verified publication, the advisor SHALL automatically return a compact
-receiving-agent handoff naming the target, workflow, exact Issue locator and
-inspected checkpoint, root `AGENTS.md`, and owning procedure. It SHALL direct
-the receiver to qualify the canonical branch and worktree and, when
-Paseo-bound, actual startup-session placement before mutation, with canonical
-transfer or provisioning when placement fails.
-
-#### Scenario: Production return remains open
-- **WHEN** the advisor has published and verified the complete authorized response
-- **THEN** the advisor automatically supplies a compact receiver handoff with the exact locator, inspected checkpoint, owning workflow, and canonical placement direction, while leaving the complete packet in the open production Issue
-
-### Requirement: The receiving handoff leaves detail in the Issue and grants no entry
-The receiving-agent handoff SHALL leave the detailed packet in the Issue and
-SHALL NOT claim a successful handoff after failed or unverified publication.
-Publication or receipt of an Issue SHALL NOT establish lifecycle entry or
-adoption. The receiver SHALL apply normal workflow qualification, packet
-applicability, host validation, and governing decision gates before consuming
-advice as prior work.
-
-#### Scenario: Production return remains open
-- **WHEN** the advisor has published and verified the complete authorized response
-- **THEN** the advisor automatically supplies a compact receiver handoff with the exact locator, inspected checkpoint, owning workflow, and canonical placement direction, while leaving the complete packet in the open production Issue
-
-#### Scenario: Packet does not create workflow entry
-- **WHEN** an external packet names an OSGK workflow
-- **THEN** the receiving agent applies that workflow's ordinary qualification and admission before consuming the packet as prior work
-
-### Requirement: Return Issues stay open until separately authorized closure
-A production return Issue SHALL remain open after publication. Exact
-publication Direction MAY also cover later state-only closure of that same
-Issue, disclosed as conditional on recorded consumption, sufficient
-repository-local source preservation, and the applicable stable terminal gate
-of authorized resulting governed work. Otherwise later closure SHALL require
-separate qualified transport authority.
-
-#### Scenario: Production return remains open
-- **WHEN** the advisor has published and verified the complete authorized response
-- **THEN** the advisor automatically supplies a compact receiver handoff with the exact locator, inspected checkpoint, owning workflow, and canonical placement direction, while leaving the complete packet in the open production Issue
-
-#### Scenario: Disclosed conditional close follows stable governed work
-- **WHEN** the exact publication approval disclosed later state-only closure of that Issue and the receiver has recorded consumption, sufficient local preservation, and the applicable stable terminal gate for authorized resulting work
-- **THEN** the receiver verifies the exact Issue and retained content, closes only its state, reads back closed state and content, and records the result without treating closure as acceptance or completion
-
-#### Scenario: No resulting mutation has no automatic close event
-- **WHEN** advice is rejected, superseded, or partly adopted without authorized resulting mutation
-- **THEN** the Issue remains subject to separate qualified closure authority after disposition and sufficient local preservation
-
-### Requirement: Issue closure is verified and never establishes acceptance
-The receiver SHALL verify exact Issue identity and retained content before
-closure and independently read back the closed state and retained content;
-ambiguous or failed closure SHALL be reported without blind retry. Closure
-SHALL NOT establish plan stability, Human Acceptance, or lifecycle completion.
-
-#### Scenario: Qualified receiver closes consumed transport
-- **WHEN** the receiver has qualified the workflow, recorded consumption and necessary source preservation, and has separate authority to close that Issue
-- **THEN** it may perform a state-only closure, read back retained content, and report the closure without treating it as acceptance
-
-#### Scenario: Closure result is ambiguous or fails
-- **WHEN** a state-only close or its read-back cannot verify the exact Issue and retained content
-- **THEN** the receiver reports the actual observed state without a blind retry or a claim of verified closure
-
-### Requirement: Transport consumption requires qualified disposition and preservation
-For transport purposes, consumption SHALL require qualified retrieval,
-applicability and material host checks, the governing assessment or
-confirmation, the recorded applicable accepted, narrowed, rejected,
-superseded, or other disposition, and the required source-preservation
-decision. Download alone SHALL NOT count as consumption. Acceptance or
-implementation of every recommendation SHALL NOT be required for separately
-authorized Issue closure.
-
-#### Scenario: Rejected advice completes transport consumption
-- **WHEN** the qualified receiver assesses an applicable packet, records a rejected or superseded result, and completes required source preservation
-- **THEN** the packet can be consumed for transport purposes and the Issue can be separately closed without implying that its advice was accepted
-
-### Requirement: Issue-backed receipt retrieves the body and every comment
-For Issue-backed receipt, Operations SHALL bind the exact Issue and retrieve
-the current body and every paginated comment with comment identity, author,
-timestamp, order, and a completeness result. External Advisory SHALL require
-the receiver to distinguish the original published packet from conversation
-and to qualify each material addendum by source, authority, applicability, and
-consequence. A comment SHALL NOT amend the approved packet or supersede a
-finding solely by recency.
-
-#### Scenario: Issue-backed receiver has later owner comments
-- **WHEN** a governed receiver is given an advisory return Issue locator whose body contains the published packet and whose comment pages contain later owner addenda
-- **THEN** it retrieves the complete body and all comments with identities, authors, timestamps, and order, qualifies addenda separately, and records the exact source set consumed before dependent disposition
-
-### Requirement: Incomplete retrieval blocks disposition and new comments are rechecked
-Incomplete or uncertain retrieval SHALL block dependent disposition and
-closure-ready claims. Immediately before the first disposition write, the
-receiver SHALL recheck the comment set and qualify newly arrived material. The
-local record SHALL identify the body and comment set actually consumed.
-
-#### Scenario: Issue comment retrieval is incomplete
-- **WHEN** one comment page, identity, or retrieval-completeness result is missing or uncertain
-- **THEN** the receiver reports the gap and withholds any dependent disposition or closure-ready claim
-
-#### Scenario: Owner comment arrives before disposition write
-- **WHEN** the pre-write comment-set recheck finds a new material comment
-- **THEN** the receiver qualifies that comment before the first disposition write and records the updated consumed set
-
-### Requirement: Receiving points link the shared Issue retrieval rule
-The receiver handoff, packet template, and all five eligible skill receiving
-points SHALL direct the reader to this shared rule without copying Operations'
-read mechanics.
-
-#### Scenario: Issue-backed receiver has later owner comments
-- **WHEN** a governed receiver is given an advisory return Issue locator whose body contains the published packet and whose comment pages contain later owner addenda
-- **THEN** it retrieves the complete body and all comments with identities, authors, timestamps, and order, qualifies addenda separately, and records the exact source set consumed before dependent disposition
 
 ### Requirement: Packet receipt establishes no lifecycle entry or authority
 Receipt, discovery, or accessibility of an External Governed Work Packet SHALL
@@ -4643,10 +4190,10 @@ first-class `## External Advisory` section.
 - **THEN** the concise handoff names the exact lifecycle work and its canonical skill and applicable shared procedure, names External Advisory as an additional read-only cognitive extension, directs the advisor to complete both before return without copying those procedures, and grants no write authority; external Improvement Capture returns its candidate manually and grants no repository-write exception
 
 ### Requirement: Operations owns transport and realization is preserved in local records
-Operations alone SHALL own Git and Issue transport mechanics. The packet SHALL
+Operations alone SHALL own Git exact-state transfer mechanics. The packet SHALL
 state explicit receiving-agent requirements. Applicable realization SHALL be
 preserved in repository-local lifecycle records, including detailed decisions
-and substantial drafts needed for later execution; a remote Issue,
+and substantial drafts needed for later execution; an external return,
 conversation, or finding label alone SHALL NOT be an execution source.
 
 #### Scenario: Concise incorporation would lose substantial source reasoning
@@ -6912,17 +6459,6 @@ OSGK SHALL report and preserve human-managed Paseo workspaces and their backing 
 - **WHEN** its creator recorded it as temporary at creation and exact safety/teardown authority passes
 - **THEN** the creator performs only that test teardown through the public harness route
 
-### Requirement: External Capture has no repository-write exception
-External Capture SHALL return complete candidate substance by manual handoff without packet, Git-object, branch, commit or PR effects. The local receiver SHALL qualify its own admission and approval. Existing separately authorized advisory Issue transport, whole-return verification and manual fallback SHALL remain unchanged.
-
-#### Scenario: External capture approval arrives
-- **WHEN** a GitHub-only advisor receives approval of candidate substance
-- **THEN** it returns the complete manual packet without creating canonical repository state
-
-#### Scenario: Published advisory response differs
-- **WHEN** an independently authorized Issue response fails whole-response read-back
-- **THEN** the existing transport failure rule preserves observed state and the complete manual return
-
 ### Requirement: Shared cleanup protects canonical identity and active callers
 Workflows SHALL bind release to canonical repository/common-directory and exact current operation/candidate facts. Original caller and primary paths SHALL remain protected through neutral cleanup. Native release SHALL use the reliable absence rule; provider uncertainty or contradictions SHALL retain state.
 
@@ -7159,3 +6695,167 @@ Change Review SHALL run in the Execute session after its checkpoint. When Prefli
 #### Scenario: Finding has a planning consequence
 - **WHEN** Stage 2 in the Execute session finds a possible plan change
 - **THEN** the review records are checkpointed and a fresh planner session starts to preside over Plan Review Stage 2, run Change Update and Plan Review, and then start a fresh Change Execute session
+
+### Requirement: External advisory returns use manual handoff only
+An external advisor SHALL return its complete packet only by manual handoff,
+and that return SHALL complete its work. OSGK SHALL define no GitHub Issue
+publication, receipt, or closure procedure for advisory work. A receiver SHALL
+consume only a complete manually supplied packet.
+
+#### Scenario: External review returns as a pasted packet
+- **WHEN** an external advisor finishes a Plan Review or Change Review Stage 1 assignment
+- **THEN** it returns the Executive Summary and the complete packet in its response, asks no publication question, creates or changes no Issue, and its return is complete
+
+#### Scenario: Pasted packet is received without an Issue
+- **WHEN** the owner pastes a complete External Governed Work Packet into a qualified governed session
+- **THEN** the receiver qualifies its workflow and the packet's applicability and consumes the packet as prior work without any Issue retrieval, comment check, or closure step
+
+#### Scenario: Receiver is given only an Issue locator
+- **WHEN** a receiver is given a legacy advisory Issue link instead of the packet
+- **THEN** it asks the owner for the complete packet as a manual handoff and performs no Issue read, comment traversal, or closure
+
+#### Scenario: Former return Issues carry no obligation
+- **WHEN** advisory return Issues created under the former transport exist
+- **THEN** OSGK creates no obligation to read, consume, or close them
+
+### Requirement: External advisory work is reusable prior work
+OSGK SHALL support equal governed-agent-first and
+external-advisory-agent-first entry for eligible read-only cognitive work
+named by Improvement Capture, Roadmap Develop, Change Initiate, Plan Review
+Stage 1, or Change Review Stage 1. No other workflow SHALL be eligible under
+this requirement.
+
+#### Scenario: Presiding governed agent prepares a transferable handoff
+- **WHEN** the owner gives a clear, qualified Direction to the presiding governed agent to use an external owner-operated advisory agent for an eligible workflow and the qualified checkpoint can be safely published
+- **THEN** the presiding governed agent non-force pushes and verifies the exact checkpoint at the qualified remote ref before returning a final response intended only for the external advisory agent and containing the brief canonical handoff; only higher-priority-required transient progress updates may precede it
+
+#### Scenario: Every eligible outbound assignment identifies both jobs
+- **WHEN** the presiding governed agent prepares an external outbound assignment for Improvement Capture, Roadmap Develop, Change Initiate, Plan Review Stage 1, or Change Review Stage 1
+- **THEN** the concise handoff names the exact lifecycle work and its canonical skill and applicable shared procedure, names External Advisory as an additional read-only cognitive extension, directs the advisor to complete both before return without copying those procedures, and grants no write authority; external Improvement Capture returns its candidate manually and grants no repository-write exception
+
+#### Scenario: External advisor has remote access only
+- **WHEN** ChatGPT or another chatbot or agent serves as external advisor through either entry source
+- **THEN** it inspects an exact remotely accessible repository checkpoint and receives no direct local-checkout path as its source
+
+#### Scenario: Manual return does not grant local inspection
+- **WHEN** the external advisor returns the complete packet manually
+- **THEN** the packet may be consumed under normal qualification without treating manual transport as authority to inspect a local checkout
+
+#### Scenario: Outbound checkpoint cannot be published safely
+- **WHEN** the publishing destination is absent or ambiguous, the remote update is unsafe, unintended committed history would be exposed, authentication or push fails, or the exact remote result cannot be verified
+- **THEN** the presiding governed agent returns no external-agent handoff and reports the exact blocking publication condition to the owner
+
+#### Scenario: Advisory direction is unclear
+- **WHEN** the owner requests an external advisory handoff or packet without making clear whether work is outbound to an external advisory agent or inbound to a governed agent
+- **THEN** the presiding governed agent asks the owner to confirm the direction before producing or consuming a packet
+
+#### Scenario: Advisory direction is explicit
+- **WHEN** the request or supplied External Governed Work Packet unambiguously establishes outbound or inbound direction
+- **THEN** the presiding governed agent follows that route without asking the owner to repeat the direction
+
+#### Scenario: Owner starts with the external agent
+- **WHEN** the owner directly asks an external advisory agent to perform one eligible OSGK external-advisory workflow
+- **THEN** the agent discovers the shared route through root `AGENTS.md`, follows the actual skill, self-checks, and returns the packet without a prior governed-agent session or automatic push
+
+#### Scenario: External-first idea has no target artifact
+- **WHEN** external-first Improvement Capture, Roadmap Develop, or Change Initiate begins from a new idea absent from the repository
+- **THEN** the packet binds the developed result to its context checkpoint and proposed target without requiring a pre-existing artifact
+
+#### Scenario: Local qualification selects another eligible route
+- **WHEN** current repository facts show that the packet's proposed route should be another of the five eligible workflows
+- **THEN** the presiding governed agent corrects affected routing or content and preserves unaffected external analysis
+
+#### Scenario: Applicable packet returns from either route
+- **WHEN** the owner supplies a complete packet for the repository, target or proposed target, and still-applicable checkpoint and directs continuation
+- **THEN** the presiding governed agent checks observable admissibility and material current or local gaps, preserves applicable decisions, and continues without reconstructing completed cognitive work
+
+#### Scenario: One packet element is defective
+- **WHEN** one required element is missing or contradicts current evidence in an otherwise applicable packet
+- **THEN** the presiding governed agent reopens only that element and preserves unaffected work
+
+#### Scenario: Concise incorporation would lose substantial source reasoning
+- **WHEN** a durable canonical result cannot retain substantial useful packet reasoning without becoming difficult to use
+- **THEN** the presiding governed agent puts current constraints in their canonical owner, retains the missing useful reasoning in an existing local support or reference boundary with attribution and checkpoint, records the preservation result and locator, and only then completes durable incorporation
+
+#### Scenario: Normal records fully preserve a simple result
+- **WHEN** the useful content of a routine external result is fully represented in its owning records
+- **THEN** the presiding governed agent records that normal owning records are sufficient and only then completes incorporation without creating a redundant permanent packet
+
+#### Scenario: Preservation decision is absent
+- **WHEN** an eligible consumer reaches its durable incorporation boundary without a recorded preservation result
+- **THEN** the workflow remains incomplete until it records either that repository-local owning records are sufficient or the local support locator that supplies the missing useful reasoning
+
+#### Scenario: Current evidence changes one external conclusion
+- **WHEN** current evidence, Governance, or an owner decision changes one conclusion in an otherwise useful packet
+- **THEN** the presiding governed agent makes that divergence visible and preserves unaffected reasoning
+
+#### Scenario: Packet claims unavailable authority
+- **WHEN** the packet claims Stage 2, lifecycle, mutation, acceptance, publication, or another authority the external role does not have
+- **THEN** the presiding governed agent rejects that claim while preserving separable advisory work and obtains any required authority through its normal owner
+
+#### Scenario: Review target is not externally inspectable
+- **WHEN** formal review requires repository state that the external advisory agent cannot inspect and the qualified checkpoint cannot be published safely to the selected remote ref
+- **THEN** the presiding governed agent stops before returning the handoff and reports the publication blocker without versioning or publishing the outbound prompt
+
+#### Scenario: Unlisted workflow is proposed
+- **WHEN** external advisory execution is requested for a workflow outside the five named workflows
+- **THEN** this requirement grants no eligibility
+
+#### Scenario: External work reaches the host-validation boundary
+- **WHEN** repository-visible and proportionate external evidence supports a material conclusion without a current host fact
+- **THEN** the external advisory agent completes that reasoning and its applicable realization rather than delegating it to the receiving agent
+
+#### Scenario: Artifact realization is locally applicable
+- **WHEN** an external packet supplies applicable native-artifact or correction realization and current qualification finds no substantive contradiction
+- **THEN** the receiving agent treats that realization as completed prior work and faithfully materializes it without independently redesigning it
+
+#### Scenario: Mechanical host fact differs
+- **WHEN** a current schema path, supported syntax, accepted-spec operation, file location, command, test invocation, or required formatting differs from the packet's assumption
+- **THEN** the receiving agent adapts that mechanic and preserves unaffected substantive advisory meaning
+
+#### Scenario: Substantive host fact contradicts one advisory assumption
+- **WHEN** a current host fact contradicts one substantive assumption in an otherwise applicable external result
+- **THEN** the receiving agent reopens only the dependent conclusion, preserves unaffected realization, and routes any new consequential choice through the owning workflow
+
+#### Scenario: Consequential host check identifies dependent conclusion
+- **WHEN** an external conclusion depends on a host-only fact whose result could change the realization
+- **THEN** the packet identifies the fact, local check, dependent conclusion, expected result when supportable, preserved meaning, and contradiction consequence in ordinary workflow-native language
+
+#### Scenario: Behavioral compatibility requires host observation
+- **WHEN** a current behavioral or compatibility fact can materially change otherwise applicable realization
+- **THEN** the receiving governed agent performs the least elaborate faithful fact, command, smoke, integration, generated-artifact, runtime, or visual observation and reopens only material affected by its result
+
+#### Scenario: Concise confirmation precedes canonical writing
+- **WHEN** the owner confirms protected meaning through a concise presentation after detailed advisory realization was validated
+- **THEN** the writer materializes from the confirmed meaning, validated realization, host results, and explicit divergences together rather than reconstructing detail from the confirmation alone
+
+#### Scenario: Prospective work precedes a local authority gate
+- **WHEN** the external advisor has enough evidence for detailed realization but the local workflow awaits protected-meaning confirmation, capture approval, or Stage 2
+- **THEN** the advisor may develop conditional prescriptions read-only and the local gate retains all authority
+
+#### Scenario: Accepted realization survives
+- **WHEN** the owner or Stage 2 accepts the underlying result and host checks preserve its assumptions
+- **THEN** the downstream writer consumes applicable realization as prior work rather than redesigning it
+
+#### Scenario: Rejected or narrowed result
+- **WHEN** the authority decision rejects or narrows the candidate result
+- **THEN** dependent realization is not materialized or is limited to the accepted portion
+
+#### Scenario: Packet does not create workflow entry
+- **WHEN** an external packet names an OSGK workflow
+- **THEN** the receiving agent applies that workflow's ordinary qualification and admission before consuming the packet as prior work
+
+#### Scenario: Packet names an ineligible review target
+- **WHEN** a packet contains Plan Review advice but the current target is not a complete review-eligible plan
+- **THEN** the agent does not enter Plan Review because of the packet and returns reusable advice to the qualified lifecycle owner
+
+#### Scenario: Qualified wrapper admits the packet
+- **WHEN** normal qualification admits the named workflow and packet applicability succeeds
+- **THEN** the wrapper consumes the external result as prior advisory work without repeating it
+
+### Requirement: External Capture returns candidates without repository writes
+External Capture SHALL return complete candidate substance by manual handoff without packet, Git-object, branch, commit or PR effects. The local receiver SHALL qualify its own admission and approval.
+
+#### Scenario: External capture approval arrives
+- **WHEN** a GitHub-only advisor receives approval of candidate substance
+- **THEN** it returns the complete manual packet without creating canonical repository state

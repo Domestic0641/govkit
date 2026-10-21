@@ -197,7 +197,7 @@ The target is the smallest complete document that does not require the reader to
 
 ## Preserve substantial drafts through delivery
 
-When planning, review, or advisory work produces an accepted substantial document draft, treat it as decision-bearing realization. Preserve it locally in a canonical planning or review record or existing appropriate support. Record its exact locator in the Documentation Plan and state whether it is a complete replacement, section replacement, or supporting draft. If it exists only in chat or a remote Issue when tasks are finalized, preserve the required draft locally before declaring the plan complete.
+When planning, review, or advisory work produces an accepted substantial document draft, treat it as decision-bearing realization. Preserve it locally in a canonical planning or review record or existing appropriate support. Record its exact locator in the Documentation Plan and state whether it is a complete replacement, section replacement, or supporting draft. If it exists only in chat or an external return when tasks are finalized, preserve the required draft locally before declaring the plan complete.
 
 Every implementing task must identify the target document, draft locator, governing portion, protected content and boundaries, permitted mechanical or editorial adaptation, conditions requiring a return to planning or review, and delivery proof. Compare the delivered document with the draft and record material divergences. After delivery, the canonical document owns the result.
 

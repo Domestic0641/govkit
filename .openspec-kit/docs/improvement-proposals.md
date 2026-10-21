@@ -44,8 +44,7 @@ to revisit is not approval, and changed scope requires a new decision.
 An external GitHub-only or fork-only advisor returns the complete sanitized
 candidate manually to a qualified local agent. It creates no repository object,
 branch, commit or PR. The receiver checks privacy, fidelity and canonical
-identity before requesting capture approval. Separately authorized advisory
-Issue transport remains available as a return channel, not canonical intake.
+identity before requesting capture approval.
 
 ## What capture creates
 

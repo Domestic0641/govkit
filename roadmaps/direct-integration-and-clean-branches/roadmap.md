@@ -147,7 +147,7 @@ evidence and acceptance.
 ### 4. Discontinue advisory Issue transport
 
 - **Identity:** `discontinue-advisory-issue-transport`
-- **Status:** Proposed.
+- **Status:** Done; [discontinue-advisory-issue-transport](../../openspec/changes/archive/2026-10-21-discontinue-advisory-issue-transport).
 - **Outcome:** External advisors return work only by manual handoff. Issue
   return, complete-Issue read and closure requirements, procedures and
   receiving rules are removed.
