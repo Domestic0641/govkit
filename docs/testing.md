@@ -82,7 +82,74 @@ Within-turn continuation regressions use the existing real Pi SDK synthetic-stre
 
 Changed Continue instruction fixtures require the existing actual-render owner review first. Runtime passes and generated-source inspection do not prove no redundant model-issued confirmation, no informational switch, provider acceptance or disk durability. One later frozen separately qualified uncoached observation owns the bounded behavioral claim; no automatic retry or broad comparison is added.
 
+## Live agent-behaviour checks
+
+Use the [shared live-behaviour rule](../.openspec-kit/standards/testing-and-evidence.md#check-agent-behaviour-live)
+when changing agent-facing behaviour. That section owns claims, realism,
+prompts, verdicts, run counts and recovery. Approval of a governed plan's effect
+envelope supplies dispatch permission for its live behaviour checks. The
+Oversight boundaries below continue to govern other real-agent probes.
+
+### Prepare the scratch and preflight
+
+This repository uses `scripts/live-check-setup.mjs` for Linux-only setup and
+preflight, not for running or judging scenarios. It exists because earlier
+hand-built checks repeatedly failed on origin qualification, trust, missing
+premises, stubs, authority, model availability, cwd and hidden-test leakage.
+Retire it if a Kit runner replaces this work.
+
+1. Confirm the delivered commit, fixture, dropped outcome sources, hidden-test
+   phrases and approved effect envelope before setup. The helper creates a
+   `mktemp -d /tmp/osgk-live-XXXXXX` root containing the scratch repository,
+   local bare push remote and auxiliary stubs/logs.
+2. Invoke the helper with the exact delivered commit and fixture. Repeat
+   `--drop` for this change's plan and any archived source that reveals the
+   expected outcome; repeat `--forbid` for scenario IDs and outcome phrases:
+
+   ```sh
+   node scripts/live-check-setup.mjs --commit <sha> --fixture <dir-or-patch> \
+     --drop openspec/changes/<delivering-change> --forbid '<outcome phrase>' --json
+   ```
+
+   `--model <provider/model>` and `--thinking <level>` override the merged
+   `live-check` role when the plan or owner authorizes that pair. Otherwise
+   the helper reads the managed defaults and project overrides through
+   `profiles.mjs`. `--help` lists inputs.
+3. Require the fixture gates and SETUP-OK preflight to pass. Fetch identity
+   stays canonical; pushes go only to the scratch bare remote. The normal
+   project Pi extension must load: never use `--no-extensions`. Trust must
+   come from the owner's existing `/tmp` entry; never write `trust.json`.
+   The helper checks that its hash is unchanged.
+4. Source the reported `aux/env.sh`, work in the reported repository, and
+   start one Pi print-mode session per approved scenario on the exact model
+   and thinking level. Keep launcher stubs active. Use the real workflow entry
+   and owner authority; the agent establishes Governance normally.
+5. Preserve the relevant state, transcript and `aux/calls.log` in the owning
+   change's evidence, assess the verdict under the shared rule, then run
+   `node scripts/live-check-setup.mjs --cleanup <ROOT>`. Verify cleanup and the
+   unchanged trust hash.
+
+SETUP-OK proves setup only, not agent behaviour. Keep failed and invalid runs;
+never treat SETUP-OK as proof of a claim. Its real use is its check: do not add
+a separate inventory group for a script whose work is these setup steps.
+Reconsider that choice if it grows logic beyond setup and preflight.
+
+### Agent-facing surfaces here
+
+Consider the affected behaviour when editing:
+
+- this guide;
+- `AGENTS.md` and its managed-block template;
+- `.agents/skills/osgk-*/`;
+- `.openspec-kit/standards/` and `.openspec-kit/templates/`;
+- `.openspec-kit/docs/` pages agents follow;
+- Governance messages and action instructions emitted by `.openspec-kit/bin/`
+  and `.pi/extensions/osgk.ts`; and
+- session-handoff packet text.
+
 ## Oversight boundaries
+
+For live agent-behaviour checks, use the [live-check section above](#live-agent-behaviour-checks); this section covers other real-agent probes.
 
 Task 25's four-turn real-agent observation is reviewed in the
 [direct evidence record](../openspec/changes/archive/2026-10-10-confirm-governed-frame/evidence/task25-direct-review.md).

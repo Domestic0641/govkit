@@ -287,6 +287,12 @@ it with the executable inventory. Prefer existing tests when they faithfully cov
 risk, reject redundant cases justified only by belonging to a group, and plan a
 guide update only when a group's purpose, risk, shared setup, or trigger changes.
 
+When a plan touches agent-facing surfaces, classify them and list each change
+or preserve claim with its live check, faithful mechanical proof or owner
+waiver in the Evidence and Acceptance Plan; include runs in the effect envelope.
+Meaning-neutral rewording may record “no behaviour change expected”. Apply
+[live behaviour checks](../../../.openspec-kit/standards/testing-and-evidence.md#check-agent-behaviour-live).
+
 Pass only when target/outcome, roadmap relationship, boundaries, dependencies,
 planning paths, evidence, overlap, and planning authority are exact. Planning
 authority never authorizes implementation. Before mutation emit the shared

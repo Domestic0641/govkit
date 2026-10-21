@@ -37,3 +37,9 @@ roles:
       thinking: low
     extraordinary:
       role: planner
+  # Live agent-behaviour checks: ../standards/testing-and-evidence.md#check-agent-behaviour-live
+  live-check:
+    workflows: []
+    default:
+      model: openrouter/~deepseek/deepseek-flash-latest
+      thinking: low
