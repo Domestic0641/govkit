@@ -182,3 +182,7 @@ Specs, other evidence, HA1 and deletions are unchanged.
 this removes one paid session and one launch approval, and keeps the same
 evidence obligation. No added complexity. Strict validation and
 `git diff --check` pass.
+
+**Practice archive:** `passed` at `8e5a32c2` against `main`; the 12 preserved log-whitespace findings are unchanged.
+
+**Result:** stable. Execution authority: the round 3 approval plus "approve option 1". Change Execute resumes at task 5.3 only.
