@@ -149,4 +149,4 @@ Writing reconciliation: rewrote the packet for the receiving reviewer around pro
 
 ### Human Acceptance 1
 
-Pending. The owner's answer is requested at the acceptance gate and is not inferred.
+**Passed.** At the acceptance gate the owner answered "Accept and complete" after the AE4 record was presented. They confirmed that pasting a complete return into a qualified session, with no Issue step, is their intended route. CR-AE4-1 is accepted without correction. The same answer approves Change Complete.
