@@ -152,8 +152,11 @@ adds a new effect.
      Automated Evidence 4 observes.
    - Limits: the session has Change Review's normal record writes in this
      change, including `evidence.md`. No Issue access, push or publication.
-     The launch uses the normal owner-approved lifecycle handoff and its
-     model role.
+     Change Review normally stays in the Execute session; here the owner's
+     option 1 approval is the explicit fresh-session request. Launch it with
+     `session-handoff.mjs start --entry osgk-change-review
+     --approval-source owner-request --owner-words "approve option 1"
+     --feedback-file <saved packet>` and the configured model role.
    - Recovery: one fresh relaunch after a setup or harness failure, with the
      same packet and checkpoint. Allow 60 minutes in total.
    - Stop: a second failure, or any session step that would touch an Issue

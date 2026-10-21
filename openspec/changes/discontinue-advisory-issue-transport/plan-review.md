@@ -185,4 +185,8 @@ evidence obligation. No added complexity. Strict validation and
 
 **Practice archive:** `passed` at `8e5a32c2` against `main`; the 12 preserved log-whitespace findings are unchanged.
 
+**Launch fix (same cycle):** Change Review normally stays in the Execute
+session, so design entry 2 and task 5.3 now name the explicit fresh-session
+launch the owner approved, with the packet as its feedback file.
+
 **Result:** stable. Execution authority: the round 3 approval plus "approve option 1". Change Execute resumes at task 5.3 only.

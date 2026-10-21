@@ -37,8 +37,8 @@
 - [x] 5.2 Run Automated Evidence 3 and record the results.
 - [ ] 5.3 Write the Change Review Stage 1 packet for this change at the
   delivery checkpoint, with at least one finding, and save it under
-  `evidence/`. Paste it as the input of the Execute -> Change Review handoff
-  under effect envelope entry 2. Record in `evidence.md` that Automated
+  `evidence/`. Launch a fresh Change Review session with the packet as its
+  feedback file, as effect envelope entry 2 specifies. Record in `evidence.md` that Automated
   Evidence 4 is pending and will be observed and recorded by that Change
   Review session (session ID, workflow qualification, applicability check,
   Stage 2 disposition of each finding, no Issue step). Do not mark it passed.
