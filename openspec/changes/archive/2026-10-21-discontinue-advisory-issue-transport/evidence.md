@@ -444,3 +444,15 @@ Actual archive result:
   }
 }
 ```
+
+## Post-archive stop — invalid final-tree invocation
+
+The first final-tree check mistakenly supplied the staged tree object instead of the required completion commit. Raw result: `{"status":"merge-conflict","paths":[],"detail":"","resolution":[],"mechanical":false}`. This is an apparatus-input failure, not evidence of a repository conflict; no affected path or protected-meaning difference was identified. Archive and spec comparison remain successful. No integration or publication was attempted.
+
+Recovery checkpoint `09d622736d45ef671e40080a7b451b4e62c457ea` preserves the actual archive and descends directly from unchanged accepted A `658e86bb578fbe007386f3bae0753c6a9f8e8da8`. Repeating the read-only check with that commit, the same T, A, archive path and preserved-evidence argument returned passed. The synchronized-spec raw check is 0; prospective integration raw check remains 2 solely for the same twelve proven captured-log whitespace findings. No files were corrected or merge performed. This does not erase the original failed invocation.
+
+Judgment: no protected meaning is affected. Recommended resolution is to resume Completion from this committed archived recovery state, using the passing commit-bound final-tree proof and fresh integration guards, then integrate and publish under the owner's existing publication approval. Alternative: leave the accepted archive checkpoint local and defer integration. The workflow requires an exact owner grant for the non-serious post-archive stop resolution before proceeding. No implementation, spec meaning, acceptance or review correction is proposed. All later integration and roadmap follow-up remain pending.
+
+Recovery location: repository `/home/ubuntu/Dev/openspec-governance-kit`; worktree `/home/ubuntu/.paseo/worktrees/2zzjpg1o/discontinue-advisory-issue-transport`; branch `change/discontinue-advisory-issue-transport`; exactly one archive and no active change. Route: osgk-change-complete “Resume after the real archive”. Retain this checkpoint and its evidence successor; do not archive again. No push, integration, cleanup or strategy write occurred.
+
+Writing reconciliation: simplified the stop report to the wrong input, observed recovery proof, unchanged accepted meaning and exact resumption decision. Retained the failed raw result and no-publication boundary.
