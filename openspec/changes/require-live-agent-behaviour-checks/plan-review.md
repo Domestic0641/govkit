@@ -73,3 +73,34 @@ All round 1 findings are closed. The plan is **stable** at the `update:` commit,
 
 - **Practice archive (round 2):** `passed` against `main` at `39805d0b`.
 - **Execution permission:** the owner's first-plan confirmation, together with the round 1 decisions, approves Change Execute of this stable plan and its effect envelope.
+
+## Change Execute escalation — E1 and E2 (not counted as a round)
+
+### Preflight
+
+- **Reviewed checkpoint:** `5069d8fa` (`execute:` partial delivery, tasks 1.1, 1.2, 2.2 and 3.1 done). Clean tree, strict validation passed.
+- **Provenance:** automatic Execute escalation, launched with owner approval.
+- **Practice archive:** `passed` against `main` at `25154c6b`; no paths, no whitespace findings.
+- **Cycle count:** E1 and E2 are both new blockers; this is correction cycle 1 of 2 for each. Neither recurs an earlier finding (F1–F7).
+- **Coverage / rigor:** bounded, Focused, context-integrated.
+
+### Stage 2 dispositions
+
+- **E1 — scratch layout contradicts placement.** Confirmed: `evaluateGitPlacement` returns `primary-checkout-mutation-refused` when the target is the primary checkout (`.openspec-kit/lib/governed-workspace.mjs:157`), and D5 put `change/<fixture>` in the primary clone `repo/`. Cause: a plan defect in D5, not the agent or the fixture. Accepted. Correction (setup only, protected meaning kept): `repo/` stays the primary clone on `main`; for a change fixture (LC1, LC2, LC4) the setup adds a linked worktree `ROOT/wt` on `change/<fixture>` and the session runs there. For an Initiate fixture (LC3a, LC3b) the fixture commit lands on `main` and the session runs in `repo/` on `main`, which is where a real owner starts a standalone plan; any worktree the agent creates is part of the run. The `paseo` `PATH` stub covers launches from any worktree. Fixture premises, prompts, pass conditions, the five claims, the effect envelope (one `ROOT` per scratch, all under `/tmp`) and normal placement are unchanged. Placement is not bypassed or stubbed.
+- **E2 — exact inventory command unsupported.** Confirmed: `paseo provider models openrouter` fails with `Unknown provider: openrouter`, and `pi --list-models deepseek-flash` lists `openrouter` / `~deepseek/deepseek-flash-latest`. Cause: the plan named the wrong inventory. The live checks run in Pi print mode, so Pi's inventory proves the same obligation (the route's model is available). Accepted. Correction: Automated Evidence 2 and task 1.3 use `pi --list-models deepseek-flash`.
+- **Owner question:** none. Both corrections are setup and test-method changes within protected meaning.
+- **Route:** Change Update in this session, then back to Plan Review Preflight.
+
+### Correction packet
+
+- `design.md` D5: inputs (add `--change <fixture>`), layout (`wt/`), steps 2–4 and 8 (session directory and branch per fixture kind).
+- `proposal.md` Automated Evidence 2: Pi inventory command.
+- `tasks.md` 1.3 check, 2.1 description, 4.1 record of the session directory.
+- `docs/testing.md` does not describe the layout; no guide change needed. Specs unchanged; `skip_specs` unaffected.
+
+### Change Update return — Preflight and Stage 1
+
+- **Coverage / rigor:** bounded, Focused, context-integrated. Every edit is in the correction packet above.
+- **Stage 1:** D5 now keeps the primary clone on `main` and puts change fixtures in a linked worktree, so the SETUP-OK and workflow placement checks can pass normally. The Initiate start state matches a real standalone request. Automated Evidence 2 checks the inventory of the route actually used. Fixture premises, prompts, pass conditions, the claims, the effect envelope, recovery terms and specs are unchanged. Delivered tasks 1.1, 1.2, 2.2 and 3.1 keep their evidence; the guide needs no change. No new defect.
+- **Stage 2:** E1 and E2 are closed. The plan is **stable** at the `update:` commit, subject to the practice archive passing there.
+- **Execution permission:** unchanged from round 2. Execute resumes at tasks 1.3 and 2.1.

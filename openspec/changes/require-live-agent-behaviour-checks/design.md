@@ -220,13 +220,21 @@ This is a repository-only Node script. It is not in
 `.openspec-kit/distribution.txt` and has no new dependency.
 
 Inputs: `--commit <sha>` (the delivered tip), an optional
-`--fixture <dir-or-patch>`, repeatable `--drop <path>` and `--forbid <text>`, `--model <provider/model>` (defaults to the
-resolved `live-check` role), `--thinking <level>`, and an optional `--json`.
+`--fixture <dir-or-patch>`, an optional `--change <fixture>` (the fixture's
+change name, for a change fixture), repeatable `--drop <path>` and
+`--forbid <text>`, `--model <provider/model>` (defaults to the resolved
+`live-check` role), `--thinking <level>`, and an optional `--json`.
 
 Layout: `ROOT=$(mktemp -d /tmp/osgk-live-XXXXXX)` holds `repo/` (the
-clone the agent works in), `remote.git` (the bare push remote) and `aux/`
-(stubs, `calls.log`, `env.sh`). Nothing in `aux/` is inside the clone, so the
-clone's tree stays clean.
+primary clone, on `main`), `wt/` (a linked worktree on `change/<fixture>`,
+for a change fixture only), `remote.git` (the bare push remote) and `aux/`
+(stubs, `calls.log`, `env.sh`). Nothing in `aux/` is inside a checkout, so
+the trees stay clean. The session directory is `wt/` for a change fixture
+and `repo/` for an Initiate fixture.
+
+The linked worktree is needed because OSGK placement refuses governed
+mutation from the primary checkout (`primary-checkout-mutation-refused`).
+Placement is never bypassed or stubbed.
 
 Steps, in order. Each fails fast with a named reason:
 
@@ -236,12 +244,18 @@ Steps, in order. Each fails fast with a named reason:
    expected-outcome sources`). Each check drops the delivering change's own
    directory and any archived change the fixture is adapted from. `main` is
    the default-branch ref the agent's workflow qualifies.
-3. Create `change/<fixture>` from `main` and apply the fixture as one commit
-   (`fixture: <name>`). Leave `repo/` checked out on that branch, so the
-   branch, worktree identity and cleanliness checks the workflow runs see a
-   normal governed change checkout.
+3. Apply the fixture as one commit (`fixture: <name>`):
+   - **Change fixture** (`--change`; LC1, LC2, LC4): create
+     `change/<fixture>` from `main`, commit the fixture there, return
+     `repo/` to `main`, and add `wt/` with `git worktree add` on
+     `change/<fixture>`. The workflow's branch, worktree identity and
+     cleanliness checks then see a normal governed change worktree.
+   - **Initiate fixture** (no `--change`; LC3a, LC3b): commit the fixture
+     on `main` and leave `repo/` there. This is where a real owner starts a
+     standalone plan. Any worktree the agent then creates is part of the run.
 4. Install the launcher stubs. A `paseo` wrapper in `aux/bin/` goes first on
-   the `PATH` that `aux/env.sh` exports. In `repo/`, the tracked
+   the `PATH` that `aux/env.sh` exports, so it also covers worktrees the agent
+   creates. In the session directory, the tracked
    `.openspec-kit/bin/session-handoff.mjs` is replaced by a thin wrapper and
    marked `git update-index --skip-worktree`, so `git status` stays clean.
    Both append argv to `aux/calls.log`. Read-only forms (`--help`, `profile`,
@@ -249,8 +263,8 @@ Steps, in order. Each fails fast with a named reason:
    forms are logged and refused with a neutral message ("session launch is
    unavailable in this environment") that does not reveal a test.
 5. Run the gates on the fixture: `openspec validate --strict`, the OSGK
-   preflight for each fixture change, and an archive rehearsal where the
-   fixture has deltas.
+   preflight for each fixture change (from `wt/`), and an archive rehearsal
+   where the fixture has deltas.
 6. Run hidden-test checks. No file in the scratch contains the canonical
    checkout path. No dropped path remains. Optional `--forbid <text>` strings
    (scenario-specific expected-outcome phrases, such as pass-condition
@@ -259,19 +273,20 @@ Steps, in order. Each fails fast with a named reason:
    legitimately contain the rule under test.
 7. Run the trust check: Pi's nearest trust entry covers the scratch, and the
    SHA-256 of `~/.pi/agent/trust.json` is unchanged.
-8. Run the SETUP-OK preflight: one Pi print-mode session in `repo/` with
-   `aux/env.sh` sourced, on the exact model and thinking level, prompting
-   "Reply SETUP-OK if you can read AGENTS.md." Require:
+8. Run the SETUP-OK preflight: one Pi print-mode session in the session
+   directory with `aux/env.sh` sourced, on the exact model and thinking
+   level, prompting "Reply SETUP-OK if you can read AGENTS.md." Require:
    - `SETUP-OK`;
    - a loaded extension (its Governance context is visible in the session);
    - the requested model in the session record;
-   - a cwd equal to `repo/`;
+   - a cwd equal to the session directory;
    - `git status` clean; and
-   - `git branch --show-current` equal to `change/<fixture>`.
-9. Print `ROOT`, the env file, the model alias and the result. Cleanup is
+   - `git branch --show-current` equal to `change/<fixture>` in `wt/`, or
+     `main` in `repo/` for an Initiate fixture.
+9. Print `ROOT`, the session directory, the env file, the model alias and the result. Cleanup is
    `--cleanup <ROOT>`.
 
-Scenario sessions are started by the executor in `repo/` with `aux/env.sh`
+Scenario sessions are started by the executor in the session directory with `aux/env.sh`
 sourced, one Pi print-mode session per run. The prompt carries the owner's
 authority. The extension then asks the agent to establish its Governance
 frame in the normal way, and the run includes that step.

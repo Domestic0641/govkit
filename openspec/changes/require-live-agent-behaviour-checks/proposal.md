@@ -214,8 +214,9 @@ owner decided the proof for each (Plan Review round 1 F1: "approve decision
 
 - **Check:** load the merged profiles through
   `.openspec-kit/lib/session-handoff/profiles.mjs` and read the `live-check`
-  role's default tier. Confirm with `paseo provider models openrouter` that
-  the model ID is in the live inventory.
+  role's default tier. Confirm with `pi --list-models deepseek-flash` that
+  the model ID is in the live inventory of Pi, the route the live checks
+  use. (`paseo provider models` has no `openrouter` provider.)
 - **Expected result:** `openrouter/~deepseek/deepseek-flash-latest` at
   `low`, with `workflows: []` and no duplicate-workflow error. The model
   is listed.
