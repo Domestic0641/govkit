@@ -70,3 +70,6 @@ Nothing contradicts the confirmed meaning as decided by the owner, and no new de
 ### Stage 2
 
 All round 1 findings are closed. The plan is **stable** at the `update:` commit, subject to the practice archive passing there (recorded below).
+
+- **Practice archive (round 2):** `passed` against `main` at `39805d0b`.
+- **Execution permission:** the owner's first-plan confirmation, together with the round 1 decisions, approves Change Execute of this stable plan and its effect envelope.
