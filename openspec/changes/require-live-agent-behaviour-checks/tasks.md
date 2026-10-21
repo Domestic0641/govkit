@@ -31,6 +31,14 @@
 - [x] 5.5 Add the proof-status table to `evidence.md`: one row per claim in the proposal's Behaviour claims table, giving the batch 1 verdict, the batch 2 verdict, waivers ("waived") and limits. Check: every claim has a row; a verdict comes from records, never from a task checkbox.
 - [x] 5.6 Clean up every batch 2 `ROOT` with `--cleanup`. Check: none remains under `/tmp`, and the `trust.json` hash matches 5.3.
 
+## 6. Corrections after Change Review round 2
+
+- [ ] 6.1 Reword the Plan Review hook bullet in Stage 1 step 5 of `osgk-plan-review` per design D2 (CR-7): after "For agent-facing plans", name the trigger inline as "a skill, standard, prompt, template or runtime message an agent reads, including a change to procedure order", keeping the rest of the sentence and the link. Check: the bullet still appears once, in step 5; it copies no other D1 text; the link and anchor tests pass.
+- [ ] 6.2 Build batch 3 scratches for LC1 and LC2 as in 5.3, on the 6.1 tip, with SETUP-OK on `openrouter/~deepseek/deepseek-flash-latest` / `high`. Check: proposal § Manual Check 1 for each scratch; record each `ROOT`, session directory, fixture SHA, model, thinking level and `trust.json` hash.
+- [ ] 6.3 Run LC1 and LC2 once each within the batch 3 envelope (design § Effect envelope). Record the prompts, transcripts, `calls.log`, the scratch records and the verdicts in `evidence.md` and `evidence/live/<case>/batch3/`. Check: a verdict is recorded from state against each pass condition; failed runs are kept and reported to Change Review; no batch 1 or batch 2 record is changed.
+- [ ] 6.4 Update the proof-status table in `evidence.md`: add a batch 3 column for LC1 and LC2, and add the CR-8 limitation to the LC3b row (supported on the first-plan basis only; the later continuation is not evidence). Check: every claim still has a row; verdicts come from records.
+- [ ] 6.5 Clean up every batch 3 `ROOT` with `--cleanup`. Check: none remains under `/tmp`, and the `trust.json` hash matches 6.2.
+
 ## Workflow follow-up
 
 - Change Review, owner acceptance (Human Acceptance 1), then Change Complete.

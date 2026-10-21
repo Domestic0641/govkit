@@ -237,7 +237,8 @@ owner decided the proof for each (Plan Review round 1 F1: "approve decision
 
 - **Check:** one run each, per design § Evidence design, within design §
   Effect envelope. After Change Review round 1, batch 2 re-runs LC1, LC2,
-  LC3a and LC3b on the corrected delivery.
+  LC3a and LC3b on the corrected delivery. After Change Review round 2,
+  batch 3 re-runs LC1 and LC2 on the CR-7 hook wording.
 - **Expected result:** each run meets its pass condition in the design's
   table, judged from the recorded state. Failed and invalid runs are kept and
   reported to Change Review. `evidence.md` keeps one proof-status table with

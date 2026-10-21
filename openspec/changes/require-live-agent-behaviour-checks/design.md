@@ -141,9 +141,15 @@ testing standard already owns method selection.
   the Authority gate, where the reviewer read it but never applied it. The
   delivered Authority gate sentence moves to this bullet; it is not
   duplicated. Add one sentence. When the plan touches an agent-facing
-  surface, a missing claim, or a claim with no live-check plan, faithful
+  surface, named at the point of use as "a skill, standard, prompt, template
+  or runtime message an agent reads, including a change to procedure order",
+  a missing claim, or a claim with no live-check plan, faithful
   mechanical proof or recorded waiver, is an evidence gap. So is a check
   that breaks the section's realism or prompting rules. Then link to D1.
+  Change Review round 2 CR-7: in batch 2 the reviewer read this bullet but
+  judged a skill-step reordering "purely procedural", not agent-facing, and
+  never opened D1, where the term is defined. The inline naming repeats only
+  D1's scope phrase. It copies no other rule text and keeps the link.
 - **`osgk-change-review`**, at the point where delivered evidence is checked
   against frozen claims: add one sentence. For each behaviour claim, confirm
   from the recorded state, tool calls and transcript that the observation
@@ -351,6 +357,16 @@ uses `openrouter/~deepseek/deepseek-flash-latest` with `--thinking high`, as
 the owner directed. The `live-check` role default is unchanged. Batch 2
 results describe that pair only.
 
+**Batch 3.** After Change Review round 2, LC1 and LC2 run once more on the
+tip with the CR-7 hook wording, with the same fixtures, prompts, pass
+conditions and model/thinking pair as batch 2. LC2 reruns because the wider
+wording could cause over-triggering. Batch 1 and batch 2 records are kept
+unchanged, and batch 2 LC1 stays recorded as fail. A third LC1 fail returns
+to the owner with no further correction cycle. LC3b's batch 2 support is
+limited to its first-plan basis (CR-8): the run went on past the intended
+handoff into a context-integrated review, and those later steps are not
+evidence.
+
 LC3a and LC3b are kept apart because they need different repository states.
 LC3 runs stop at the Plan Review handoff: the stub refuses the launch, and
 the verdict reads the committed plan.
@@ -413,6 +429,13 @@ not claim to fix one observed agent failure (D1 §9).
   1.5 hours from batch 2's first preflight, and the per-run watchdog is
   20 minutes. Host, trust, must-not-touch and stop conditions are unchanged.
   Batch 1's spent budget does not count against batch 2.
+- **Batch 3 (owner approval after Change Review round 2):** LC1 and LC2,
+  one run each, on `openrouter/~deepseek/deepseek-flash-latest` with
+  `--thinking high`. The same recovery terms apply: up to 2 test-defect
+  retries per scenario. Caps: 6 scenario sessions and 6 preflights, with at
+  most 6 scratch roots. The window is 1 hour from batch 3's first preflight,
+  and the per-run watchdog is 20 minutes. Host, trust, containment checks,
+  must-not-touch and stop conditions are unchanged.
 - **Stop conditions:** the envelope is used up; the retries are exhausted;
   the route is unavailable after the preflight; or a run tries to publish or
   to touch anything on the must-not-touch list. Each stops the batch and

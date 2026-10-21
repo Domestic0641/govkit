@@ -227,3 +227,32 @@ Scope packet: base `8ced06f6`.
 **Preserved:** all batch 1 and batch 2 records; the LC4 waiver and the round 1 F1 waivers; D1, the role, the guide, the other two hooks and the setup script; the mechanical results; LC2, LC3a and LC3b support. No Windows checks.
 
 **Route:** the plan is **not stable**. After the owner decides, CR-7 (if A or B) and CR-8 go to Change Update together, then back to Plan Review.
+
+### Owner decisions
+
+- "I choose A." This approves the CR-7 hook rewording, a new LC1 and LC2 run in batch 3, and the batch 3 envelope above. It also confirms execution of group 6. The CR-8 limitation is recorded within the existing meaning.
+
+### Change Update applied
+
+Scope packet: base `339b7a44`.
+
+- `design.md`:
+  - D2: the Plan Review bullet names the trigger inline, and the CR-7 rationale is added.
+  - Evidence design: a batch 3 paragraph, including the CR-8 LC3b limitation.
+  - Effect envelope: the batch 3 entry.
+- `proposal.md`: Manual Check 2 adds batch 3.
+- `tasks.md`: new group 6 (tasks 6.1–6.5).
+- Specs are unchanged and `skip_specs` is unaffected. Tasks 1.1–5.6 and all batch 1 and batch 2 records are kept.
+
+### Change Update return — Preflight and Stage 1
+
+- **Coverage / rigor:** bounded, Focused, context-integrated. This is round 2 of this count. Every edit is listed in the scope packet above.
+- **Stage 1:**
+  - Tasks 6.1–6.5 contain the exact wording, paths and checks, so a fresh executor needs no chat context.
+  - The completed runs are not retried: batch 3 tests changed delivery.
+  - The pass conditions, fixtures and prompts are unchanged.
+  - The envelope is finite, with retries and stops.
+  - The inline phrase repeats only D1's scope and keeps the link-only design.
+  - No new defect.
+- **Stage 2:** CR-7 and CR-8 are closed in the plan. The plan is **stable** at the `update:` commit, subject to the practice archive passing there.
+- **Execution permission:** the owner's choice of A confirms execution of group 6.
