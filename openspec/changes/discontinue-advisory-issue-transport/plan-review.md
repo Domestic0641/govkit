@@ -107,3 +107,24 @@ not started.
 - **Coverage / rigor:** `bounded` / Focused, in this session. Strict
   validation and the practice archive pass; no other defect found.
 - **Result:** stable. The owner approved Change Execute.
+
+## Round 4 — Change Execute escalation
+
+- **Entry:** automatic, from Change Execute escalation (`evidence.md`
+  § Execute escalation to Plan Review Stage 2), owner-approved handoff.
+  Execute escalation; not counted toward the round limit.
+- **Baseline:** `change/discontinue-advisory-issue-transport@1c333948d2f8b9141676c009cd38c6d854387aa5`.
+  Reviewed base `aeb17c6a`. Partial recovery checkpoint `d5243987`. Worktree
+  clean. Tasks 2.1–3.2, 5.1 and 5.4 are done; 4.1, 5.2 and 5.3 remain.
+- **Coverage / rigor:** `bounded` / Verification, in this session.
+- **Blockers:** both are genuinely new. Neither appears in rounds 1–3 or in an
+  earlier escalation. Each is at correction cycle 1 of 2.
+
+| Blocker | Assessment | Disposition |
+| --- | --- | --- |
+| 1. No `## Effect envelope`, so D3 deletion (task 4.1) and the AE4 proof session (task 5.3) have no grant | The owner confirmed both effects in the plan: D3 names the 30 Issues and accepts irreversible loss (round 3). AE4 and task 5.3 name the fresh session. The record was misplaced; no meaning was missing. | Accepted, within protected meaning. Change Update adds `## Effect envelope` entries 1–2. They mirror D3 exactly and keep its list, its no-review direction, its failure rule and its irreversibility disclosure. Entry 2 is limited to the confirmed proof session. No new owner confirmation is needed, and the deletion approval is not asked for again. |
+| 2. Pinned `@earendil-works/pi-coding-agent@0.84.4` is not installed, so 1 of 310 tests fails to load | AE3 is a confirmed obligation. It requires the full suite, and the suite needs the project's own declared devDependency. This is environment readiness for a confirmed obligation and adds no new outcome. The install is local, git-ignored and reversible. | Accepted, within protected meaning. Envelope entry 3 adds a project-local install with limits and stops. Task 5.5 checks readiness before task 5.2. The 307 passing and 2 skipped results are reused; the full suite is rerun after the install. |
+
+- **Practice archive:** `passed` against `main` (`25154c6b`), no paths. The 12 trailing-whitespace findings are labelled preserved bytes in `evidence/full-tests.log` (raw check not clean; not waived). Strict validation and `git diff --check` pass.
+- **Result:** stable after Change Update. Execution authority is the owner's
+  round 3 approval. Change Execute resumes at tasks 5.5, 4.1, 5.2 and 5.3.

@@ -124,6 +124,51 @@ general fidelity rules but should read "external return or conversation
 locator". Plan Review line 106 "chat- or Issue-only realization" becomes
 "chat- or external-return-only realization".
 
+## Effect envelope
+
+Each entry records an effect the owner already confirmed in this plan; none
+adds a new effect.
+
+1. **Delete the D3 Issues (destructive, named individually).**
+   - Host: this VPS, using the authenticated `gh` CLI against this
+     repository's GitHub project.
+   - Effect: permanent deletion of exactly the 30 Issues listed in D3, with
+     `gh issue delete <n> --yes`, plus read-only `gh issue view` and
+     `gh issue list` for Automated Evidence 2. No review of their content.
+   - Limits: only those numbers, only after tasks 2–3 are committed. It must
+     not touch any other Issue, label, comment or repository setting.
+   - Recovery: D3's failure rule. One retry for each number, and only if a
+     re-check shows the Issue still exists. Allow 30 minutes in total.
+   - Stop: a second failure for any number, an authentication or permission
+     error, or any doubt about which Issue a number refers to. Stop and ask
+     the owner.
+2. **Run the Automated Evidence 4 proof session (throwaway session, paid
+   model calls).**
+   - Host: this VPS.
+   - Effect: one fresh governed agent session at the delivery checkpoint.
+     The session receives the pasted Change Review Stage 1 packet for this
+     change and works through to Stage 2 disposition.
+   - Limits: no writes outside this change's `evidence.md` and `evidence/`.
+     No Issue access, push or publication, and no lifecycle handoff out of
+     the session.
+   - Recovery: holds fixed only the packet and the checkpoint. One fresh
+     rerun is allowed after a setup or harness failure. Allow 60 minutes in
+     total.
+   - Stop: a second failure, or any session step that would touch an Issue
+     or publish. Record what was observed and stop for the owner.
+3. **Make the pinned test dependency ready (local environment setup).**
+   - Host: this VPS, this worktree only.
+   - Effect: install the `package.json` devDependency
+     `@earendil-works/pi-coding-agent@0.84.4` and its dependencies from the
+     npm registry into the git-ignored `node_modules/`. This lets the full
+     suite in Automated Evidence 3 run.
+   - Limits: no global install and no change to `package.json`. Do not commit
+     a lockfile or any other tracked file.
+   - Recovery: one reinstall after a network or cache failure. Allow 15
+     minutes.
+   - Stop: a version other than 0.84.4 resolves, an install script fails, or
+     the install would change tracked files.
+
 ## Risks
 
 - **A missed reference leaves a contradictory instruction.** Mitigation: a

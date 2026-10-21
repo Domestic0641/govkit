@@ -30,6 +30,10 @@
 
 - [x] 5.1 Run Automated Evidence 1 and fix or explain each hit in
   `evidence.md`.
+- [ ] 5.5 Before task 5.2, prepare the pinned test dependency under effect
+  envelope entry 3 (`npm install --no-save` in this worktree). Check that
+  `node_modules/@earendil-works/pi-coding-agent/package.json` reports
+  0.84.4 and that `git status` shows no tracked change.
 - [ ] 5.2 Run Automated Evidence 3 and record the results.
 - [ ] 5.3 Run Automated Evidence 4: write the Change Review Stage 1 packet for
   this change at the delivery checkpoint, paste it into a fresh governed
