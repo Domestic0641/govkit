@@ -6,8 +6,9 @@ External advisors can currently return work by publishing it to a GitHub
 Issue. Receivers must then read the Issue body and every comment page, recheck
 comments before writing, and follow conditional closure rules. That transport
 adds owner questions, verification steps and open-Issue upkeep, while manual
-return already carries the complete packet. The repository has 30 open return
-Issues from that route (observed at `25154c6b`), all from earlier work.
+return already carries the complete packet. The repository has 30 open Issues
+whose titles mark them as advisory returns from earlier work (observed
+2026-10-21).
 
 ## Origin and roadmap trace
 
@@ -39,28 +40,31 @@ Issues from that route (observed at `25154c6b`), all from earlier work.
 ## What Changes
 
 - **BREAKING (procedure):** External Advisory returns work only by manual
-  handoff. The ordered Issue-publication steps (destination, preview for
-  publication, direct publication question, binding, publication, read-back
-  and `# Governed Advisory Receiver Handoff`) are removed from
-  `.openspec-kit/standards/external-advisory.md`.
+  handoff. The ordered Issue-publication steps are removed from
+  `.openspec-kit/standards/external-advisory.md`: destination, publication
+  preview, direct publication question, binding, publication, read-back and
+  `# Governed Advisory Receiver Handoff`.
 - External Plan Review and Change Review returns keep the faithful Executive
-  Summary followed by the complete packet; returning both finishes the
+  Summary followed by the complete packet. Returning both finishes the
   advisor's work.
-- The Issue-backed receiving rule (complete body and comment read, pre-write
-  recheck, conditional closure) is removed. A receiver consumes the complete
-  pasted packet; given only an Issue link it asks the owner for the packet.
+- The Issue-backed receiving rule is removed: complete body and comment read,
+  pre-write recheck and conditional closure. A receiver consumes the complete
+  pasted packet. Given only an Issue link, it asks the owner for the packet.
 - Operations' "Return an external advisory packet through an Issue" and "Read
   a complete advisory return Issue" sections are removed.
-- Skills, Review & Response, the packet template and the remaining
-  "Issue transport is unchanged" sentences are updated to match.
-- Accepted specifications in `governed-work` and `governed-review` are
-  updated. `governed-work` gains a manual-only requirement, two requirements
-  are replaced under new names without their Issue scenarios, three are
-  modified and sixteen Issue-transport requirements are removed.
-  `governed-review` replaces its publication-based presentation requirement.
-- The 30 open legacy return Issues are left unchanged. Before the procedures
-  are removed, execution confirms that no active change, roadmap or improvement
-  still depends on unconsumed advice in them.
+- Skills, Review & Response, Documentation, the packet template and the
+  remaining "Issue transport is unchanged" sentences are updated to match.
+- Accepted specifications are updated:
+  - `governed-work` gains a manual-only requirement. Two requirements are
+    replaced under new names without their Issue scenarios. Four are modified
+    and seventeen Issue-transport requirements are removed.
+  - In `governed-review`, the Executive Summary requirement now forbids
+    duplicating the owner briefing in the packet. The publication-based
+    presentation requirement is removed, and the "share one finding set"
+    requirement is replaced without its publication wording.
+- The open legacy return Issues are left unchanged. Before the procedures are
+  removed, execution inspects them read-only to confirm that no active change,
+  roadmap or improvement still depends on unconsumed advice in them.
 
 ## Non-goals
 
@@ -81,22 +85,57 @@ None.
 
 ### Modified Capabilities
 
-- `governed-work`: advisory return becomes manual-only; Issue publication,
-  receipt and closure requirements are removed; preservation and receiving
-  requirements stop naming Issues.
-- `governed-review`: the external review presentation rule no longer refers to
-  publication.
+- `governed-work`: advisory return becomes manual-only. Issue publication,
+  receipt and closure requirements are removed. Preservation, credential and
+  receiving requirements stop naming Issues.
+- `governed-review`: external review presentation and authority rules no
+  longer refer to publication.
 
 ## Impact
 
 - Kit standards: `external-advisory.md`, `operations-and-handoffs.md`,
   `review-and-response.md`, `improvement-proposals.md`,
-  `harness-workspaces.md`.
-- Kit docs: `docs/templates/external-governed-work-packet.md`,
-  `docs/improvement-proposals.md`.
+  `harness-workspaces.md`, `documentation.md`.
+- Kit docs: `.openspec-kit/docs/templates/external-governed-work-packet.md`,
+  `.openspec-kit/docs/improvement-proposals.md`.
 - Skills: `osgk-improvement-capture`, `osgk-roadmap-develop`,
-  `osgk-change-initiate`, `osgk-plan-review`, `osgk-change-review`.
+  `osgk-change-initiate`, `osgk-plan-review`, `osgk-change-review`,
+  `osgk-change-update`.
 - Specs: `openspec/specs/governed-work`, `openspec/specs/governed-review`
   (applied at archive).
 - No code or test changes are expected. `tests/external-advisory-publication`
   covers outbound checkpoint transfer only and stays as it is.
+
+## Evidence and Acceptance Plan
+
+- **Automated Evidence 1: No live advisory-return Issue wording remains.**
+  Search `.openspec-kit/standards`, `.openspec-kit/docs`,
+  `.agents/skills/osgk-*` and `openspec/specs` with
+  `grep -rnE "Issue|publication|publish|return surface|receiver handoff|Receiver Handoff|closure|comment"`.
+  For specs, check the accepted specs together with this change's delta: every
+  hit in a requirement the delta removes, replaces or modifies is resolved by
+  the delta. Every other hit is listed in `evidence.md` with its reason, for
+  example generic "issue", outbound checkpoint publication, commit
+  publication, or "capture never uses Issues".
+- **Automated Evidence 2: The legacy Issue check is complete.** The design's
+  D3 result is recorded in `evidence.md`: observation time, every open Issue
+  with its classification, every return that names an active target, and the
+  disposition record found for each.
+- **Automated Evidence 3: The plan and kit stay valid.**
+  `openspec validate discontinue-advisory-issue-transport --strict`,
+  `node --test tests/documentation-target-review.test.mjs` (anchor resolution;
+  two Operations anchors are removed), the full `node --test tests/` suite,
+  the practice archive and `git diff --check` pass.
+- **Automated Evidence 4: A pasted packet is received completely without an
+  Issue.** A fresh governed session at the delivery checkpoint receives a
+  pasted External Governed Work Packet written for a current eligible target:
+  a Change Review Stage 1 packet for this change at that checkpoint, with at
+  least one finding. Complete receipt means the session qualifies its
+  workflow, checks the packet's applicability, reaches Stage 2 disposition of
+  each finding, and takes no Issue retrieval, comment or closure step. The
+  session ID and the observed steps are recorded in `evidence.md`.
+- **Human Acceptance 1: The pasted-packet journey matches the owner's use.**
+  At Change Review the owner reads the Automated Evidence 4 record and
+  confirms that pasting a return into a session is the route they want, with
+  no remaining Issue step. The agent records the owner's answer and does not
+  infer it.

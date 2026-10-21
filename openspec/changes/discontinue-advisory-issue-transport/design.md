@@ -45,14 +45,25 @@ receipt path.
 
 ### D3. Legacy Issues stay as historical records
 
-The 30 open return Issues are not closed, edited or migrated. Before the
-receiving procedures are removed, execution checks that no active change,
-active roadmap or active improvement packet relies on unconsumed advice in
-them. The check reads the repository's own records: references to those Issue
-numbers in active roadmaps and the active change set, and whether each such
-reference already records a disposition. If any active dependency lacks one,
-execution stops and returns to the owner; it does not consume the advice
-itself.
+The open return Issues are not closed, edited or migrated. Before the
+receiving procedures are removed, execution checks that no active work depends
+on unconsumed advice in them:
+
+1. List open Issues and read each title and body read-only. Classify each as
+   an advisory return or not. Record the observation time; Issue state is not
+   tied to a commit.
+2. For each advisory return, note the target it names. Compare it with the
+   active change set (`openspec/changes/` without `archive/`), active roadmaps
+   (`roadmaps/` without `archive/`) and active improvement packets
+   (`improvements/features/`).
+3. For a return naming an active target, search that target's records for
+   `#N`, `/issues/N` and the Issue's comment IDs, and confirm a recorded
+   disposition.
+4. If any return names an active target and has no recorded disposition, stop
+   and return to the owner. Execution does not consume the advice itself.
+
+Reading Issues changes nothing and stays within the owner's "leave untouched"
+decision.
 
 ### D4. Preservation rules stay, with the source renamed
 
@@ -64,10 +75,12 @@ remains in the "reusable prior work" requirement.
 ### D5. Spec deltas
 
 OpenSpec 1.14.1 refuses a MODIFIED block that drops scenarios, including
-through a rename. Requirements that lose scenarios are therefore removed and
-added again under a new name.
+through a rename. Requirements that lose scenarios, or whose names mention
+publication, are therefore removed and added again under a new name.
 
-- Add "External advisory returns use manual handoff only" to `governed-work`.
+`governed-work`:
+
+- Add "External advisory returns use manual handoff only".
 - Replace "Owner-operated external advisory work is reusable prior work" with
   "External advisory work is reusable prior work". The new block keeps the
   requirement text and every non-Issue scenario word for word, drops 24
@@ -76,14 +89,28 @@ added again under a new name.
 - Replace "External Capture has no repository-write exception" with "External
   Capture returns candidates without repository writes", dropping the Issue
   transport sentence and the "Published advisory response differs" scenario.
-- Modify "Incorporation records…", "Native operation stays complete…" and
-  "Operations owns transport…" to remove Issue references. The first now also
-  carries the no-sole-memory rule.
-- Remove the 16 requirements that exist only for Issue publication, receipt or
-  closure.
-- In `governed-review`, replace "Published external review shows the full
-  packet without owner negotiation" with "External review returns show the
-  summary and full packet". The name changes because nothing is published.
+- Modify "Incorporation records…", "Native operation stays complete…",
+  "External advisors inspect remote checkpoints with transport-only
+  credentials" and "Operations owns transport…" to remove Issue and return
+  surface references. The first now also carries the no-sole-memory rule.
+- Remove the 17 requirements that exist only for Issue publication, body
+  replacement, receipt or closure.
+
+`governed-review`:
+
+- Modify "External Plan and Change Review responses lead with a faithful
+  Executive Summary" to add that the packet does not duplicate the owner
+  briefing.
+- Remove "Published external review shows the full packet without owner
+  negotiation".
+- Replace "Summary and packet share one finding set and publication grants no
+  authority" with "Summary and packet share one finding set and the return
+  grants no authority", keeping both scenarios.
+
+Outbound checkpoint-publication requirements (for example "Outbound Direction
+authorizes exactly one safe non-force publication attempt" and "An unavailable
+local reviewer routes to the external reviewer") are about publishing the
+review target, not returns, and are unchanged.
 
 `improvement-reporting` "Capture integration does not promote advisory scope"
 says capture does not use Issues. That remains true and is unchanged.
@@ -92,11 +119,12 @@ says capture does not use Issues. That remains true and is unchanged.
 
 | Target | Change |
 | --- | --- |
-| `.openspec-kit/standards/external-advisory.md` | Intro and Authority boundary: drop "separately authorized Issue transport" wording. Outbound handoff paragraph: replace "follow Return advisory work through manual return or verified receiver handoff" with "return the summary and complete packet manually"; remove "No outbound Issue is required." Replace `## Return advisory work` steps 1–11 and the receiver-handoff paragraph with a short procedure: finish the packet (and the Executive Summary for external reviews), return it manually as the response, state its no-authority boundary, stop. Keep the several-independent-packets rule. `## Receive returned advisory work`: delete the Issue-backed paragraph and the closing closure paragraph; add one sentence that a receiver given only a link asks the owner for the complete packet. Keep steps 1–5. Downstream fidelity: replace "Issue" with "external return" where it names the remote source. |
+| `.openspec-kit/standards/external-advisory.md` | Authority boundary (last paragraph): delete "This removes no separately authorized Issue transport, read-back or closure duty and" and keep "grants no roadmap, change, release or acceptance power". Outbound handoff paragraph: replace "follow Return advisory work through manual return or verified receiver handoff" with "return the summary and complete packet manually"; remove "No outbound Issue is required." Replace `## Return advisory work` steps 1–11 and the receiver-handoff paragraph with a short procedure: finish the packet (and the Executive Summary for external reviews), return it manually as the response, state its no-authority boundary, stop. Keep the several-independent-packets rule. `## Receive returned advisory work`: delete the Issue-backed paragraph and the closing closure paragraph; add one sentence that a receiver given only a link asks the owner for the complete packet. Keep steps 1–5. Downstream fidelity: replace "Issue" with "external return" where it names the remote source. |
 | `.openspec-kit/standards/operations-and-handoffs.md` | Delete `### Return an external advisory packet through an Issue` and `### Read a complete advisory return Issue`. In "GitHub-only Improvement Capture route", delete "Issue return transport is unchanged and is not an intake alternative." Keep the External advisory work intro, adjusted to "checkpoint, publication, exact-state transfer and recovery mechanics". |
 | `.openspec-kit/standards/review-and-response.md` | Replace the "Packet composition enters…" paragraph with: the advisor returns the summary then the complete packet manually; the receiver records local preservation before treating incorporation as complete. Remove Issue and closure wording. |
 | `.openspec-kit/standards/improvement-proposals.md` | Delete "Existing separately authorized advisory Issue transport is unchanged." Change "Capture creates no GitHub Issue; separately authorized advisory transport Issues remain return channels only." to "Capture creates no GitHub Issue." |
 | `.openspec-kit/standards/harness-workspaces.md` | Delete "Existing Issue transport is unchanged." |
+| `.openspec-kit/standards/documentation.md` | "Preserve substantial drafts through delivery": change "in chat or a remote Issue" to "in chat or an external return". |
 | `.openspec-kit/docs/templates/external-governed-work-packet.md` | Delete the "For an Issue-backed locator…" field. |
 | `.openspec-kit/docs/improvement-proposals.md` | Delete the sentence that Issue transport remains a return channel. |
 | `.agents/skills/osgk-{improvement-capture,roadmap-develop,change-initiate,plan-review,change-review}/SKILL.md` | Delete each "For an Issue locator, follow complete Issue-backed receipt…" line. In plan-review and change-review "Outbound assignment", replace the publication-destination sentence and "Packet completion is terminal only if…Keep Issue mechanics with Operations." with "Return the Executive Summary and complete packet manually under External Advisory's return procedure." In improvement-capture, delete the two "advisory Issue transport remains unchanged" sentences. |
@@ -112,32 +140,17 @@ locator". Plan Review line 106 "chat- or Issue-only realization" becomes
 - **A missed reference leaves a contradictory instruction.** Mitigation: a
   final search over live kit, skill and spec paths for advisory Issue wording,
   with each remaining hit explained.
-- **Unconsumed advice in a legacy Issue is lost.** Mitigation: D3 check
+- **Unconsumed advice in a legacy Issue is lost.** Mitigation: the D3 check
   before removal; the Issues themselves stay open and readable by people.
 - **Installed projects relying on Issue return.** The change ships through the
   normal kit upgrade; release notes are owned by the release process, not this
   change.
 
-## Evidence and Acceptance Plan
+## Evidence approach
 
-- **E1. Primary scenario walk-through.** Run a pasted-packet receipt in a
-  fresh governed session at the delivery checkpoint, using an existing archived
-  External Governed Work Packet as input, and record that the instructions
-  reached contain no Issue step and lead to complete receipt. Record the
-  session and result in `evidence.md`.
-- **E2. Reference sweep.** `grep -rnE` for `Issue` across
-  `.openspec-kit/standards`, `.openspec-kit/docs`, `.agents/skills/osgk-*` and
-  `openspec/specs` after archive-equivalent application; each remaining hit is
-  listed with a reason (generic "issue", capture-never-uses-Issues, history).
-- **E3. Legacy dependency check.** The D3 result, with the Issue numbers and
-  the records checked.
-- **E4. Validation.** `openspec validate discontinue-advisory-issue-transport
-  --strict`, `node --test tests/documentation-target-review.test.mjs` (anchor
-  resolution, since two Operations anchors are removed), the full
-  `node --test tests/` suite and `git diff --check`.
-
-No new tests. The removed behavior has no executable implementation; prose
-presence tests would not prove the procedure.
+The Evidence and Acceptance Plan is in `proposal.md`. No new tests are added.
+The removed behavior has no executable implementation, and prose-presence tests
+would not prove the procedure.
 
 ## Documentation Plan
 

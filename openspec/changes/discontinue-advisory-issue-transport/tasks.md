@@ -2,23 +2,22 @@
 
 ## 1. Check legacy return Issues
 
-- [ ] 1.1 List open advisory return Issues (`gh issue list --state open`) and
-  search active roadmaps, `openspec/changes/` (excluding `archive/`) and
-  `improvements/features/` for references to those numbers. For each
-  reference, confirm a recorded disposition. Record the result as E3 in
-  `evidence.md`. If an active dependency has no disposition, stop and return
-  to the owner. Do not read, edit or close any Issue beyond listing.
+- [ ] 1.1 Perform the design's D3 check (list, read-only classification,
+  active-target comparison, disposition search for `#N`, `/issues/N` and
+  comment IDs). Record the result as Automated Evidence 2 in `evidence.md`.
+  If a return naming an active target has no recorded disposition, stop and
+  return to the owner. Do not edit, comment on or close any Issue.
 
 ## 2. Update standards
 
 - [ ] 2.1 Edit `.openspec-kit/standards/external-advisory.md` as described in
-  the design's realization table (Return, Receive, intro, authority boundary,
-  downstream fidelity). Keep packet content rules, the outbound handoff
-  envelope and outbound checkpoint publication unchanged.
+  the design's realization table (outbound handoff paragraph, Return, Receive,
+  Authority boundary, downstream fidelity). Keep packet content rules, the
+  outbound handoff envelope and outbound checkpoint publication unchanged.
 - [ ] 2.2 Edit `.openspec-kit/standards/operations-and-handoffs.md`: delete the
   two Issue sections and the "Issue return transport is unchanged" sentence.
-- [ ] 2.3 Edit `review-and-response.md`, `improvement-proposals.md` and
-  `harness-workspaces.md` as in the realization table.
+- [ ] 2.3 Edit `review-and-response.md`, `improvement-proposals.md`,
+  `harness-workspaces.md` and `documentation.md` as in the realization table.
 
 ## 3. Update docs, template and skills
 
@@ -31,7 +30,11 @@
 
 ## 4. Verify
 
-- [ ] 4.1 Run E2 (reference sweep) and fix or explain each hit in
+- [ ] 4.1 Run Automated Evidence 1 and fix or explain each hit in
   `evidence.md`.
-- [ ] 4.2 Run E1 (pasted-packet receipt walk-through) and record it.
-- [ ] 4.3 Run E4 validation and record results.
+- [ ] 4.2 Run Automated Evidence 3 and record the results.
+- [ ] 4.3 Run Automated Evidence 4: write the Change Review Stage 1 packet for
+  this change at the delivery checkpoint, paste it into a fresh governed
+  session, and record the session ID and observed steps.
+- [ ] 4.4 Prepare the Human Acceptance 1 preview for Change Review. Do not
+  record an owner answer.

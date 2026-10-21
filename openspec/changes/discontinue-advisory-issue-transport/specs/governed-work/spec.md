@@ -195,6 +195,21 @@ requalification.
 - **WHEN** the external advisor returns the complete packet manually
 - **THEN** the packet may be consumed under normal qualification without treating manual transport as authority to inspect a local checkout
 
+### Requirement: External advisors inspect remote checkpoints with transport-only credentials
+An external advisor SHALL inspect an exact remotely accessible repository
+checkpoint and SHALL NOT use direct access to the local checkout as an
+external advisory pathway. The role MAY be performed by ChatGPT or another
+chatbot or agent; no particular provider SHALL be required. Remote transport
+credentials SHALL NOT grant governed repository mutation authority.
+
+#### Scenario: External advisor has remote access only
+- **WHEN** ChatGPT or another chatbot or agent serves as external advisor through either entry source
+- **THEN** it inspects an exact remotely accessible repository checkpoint and receives no direct local-checkout path as its source
+
+#### Scenario: Remote credential is transport-only
+- **WHEN** an advisor holds GitHub or other remote repository credentials
+- **THEN** that credential grants no authority to edit governed files, branches, lifecycle records, or release state
+
 ### Requirement: Operations owns transport and realization is preserved in local records
 Operations alone SHALL own Git exact-state transfer mechanics. The packet SHALL
 state explicit receiving-agent requirements. Applicable realization SHALL be
@@ -257,7 +272,7 @@ conversation, or finding label alone SHALL NOT be an execution source.
 **Migration**: Return and receive advisory packets by manual handoff under "External advisory returns use manual handoff only".
 
 ### Requirement: The receiving handoff leaves detail in the Issue and grants no entry
-**Reason**: No Issue holds the packet. The rule that a packet grants no workflow entry stays in "Owner-operated external advisory work is reusable prior work".
+**Reason**: No Issue holds the packet. The rule that a packet grants no workflow entry stays in "External advisory work is reusable prior work" and the accepted "Packet receipt establishes no lifecycle entry or authority".
 **Migration**: Return and receive advisory packets by manual handoff under "External advisory returns use manual handoff only".
 
 ### Requirement: Return Issues stay open until separately authorized closure
@@ -278,6 +293,10 @@ conversation, or finding label alone SHALL NOT be an execution source.
 
 ### Requirement: Incomplete retrieval blocks disposition and new comments are rechecked
 **Reason**: Receivers no longer read Issue comments.
+**Migration**: Return and receive advisory packets by manual handoff under "External advisory returns use manual handoff only".
+
+### Requirement: Body replacement stops when concurrent editing is credible
+**Reason**: It governed whole-body replacement of an Issue response section; advisors no longer write to Issues.
 **Migration**: Return and receive advisory packets by manual handoff under "External advisory returns use manual handoff only".
 
 ### Requirement: Receiving points link the shared Issue retrieval rule
