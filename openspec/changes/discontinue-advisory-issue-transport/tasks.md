@@ -1,13 +1,5 @@
 # Tasks
 
-## 1. Check legacy return Issues
-
-- [ ] 1.1 Perform the design's D3 check (list, read-only classification,
-  active-target comparison, disposition search for `#N`, `/issues/N` and
-  comment IDs). Record the result as Automated Evidence 2 in `evidence.md`.
-  If a return naming an active target has no recorded disposition, stop and
-  return to the owner. Do not edit, comment on or close any Issue.
-
 ## 2. Update standards
 
 - [ ] 2.1 Edit `.openspec-kit/standards/external-advisory.md` as described in
@@ -28,13 +20,19 @@
   fidelity wording in `osgk-change-initiate`, `osgk-change-update` and
   `osgk-plan-review`.
 
-## 4. Verify
+## 4. Delete the legacy return Issues
 
-- [ ] 4.1 Run Automated Evidence 1 and fix or explain each hit in
+- [ ] 4.1 After tasks 2–3 are committed, delete each Issue listed in the
+  design's D3 with `gh issue delete <n> --yes`, under D3's failure rule.
+  Touch no other Issue. Record Automated Evidence 2.
+
+## 5. Verify
+
+- [ ] 5.1 Run Automated Evidence 1 and fix or explain each hit in
   `evidence.md`.
-- [ ] 4.2 Run Automated Evidence 3 and record the results.
-- [ ] 4.3 Run Automated Evidence 4: write the Change Review Stage 1 packet for
+- [ ] 5.2 Run Automated Evidence 3 and record the results.
+- [ ] 5.3 Run Automated Evidence 4: write the Change Review Stage 1 packet for
   this change at the delivery checkpoint, paste it into a fresh governed
   session, and record the session ID and observed steps.
-- [ ] 4.4 Prepare the Human Acceptance 1 preview for Change Review. Do not
+- [ ] 5.4 Prepare the Human Acceptance 1 preview for Change Review. Do not
   record an owner answer.

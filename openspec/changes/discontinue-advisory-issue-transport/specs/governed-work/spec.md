@@ -18,9 +18,9 @@ consume only a complete manually supplied packet.
 - **WHEN** a receiver is given a legacy advisory Issue link instead of the packet
 - **THEN** it asks the owner for the complete packet as a manual handoff and performs no Issue read, comment traversal, or closure
 
-#### Scenario: Legacy return Issues are left unchanged
-- **WHEN** open advisory return Issues created under the former transport exist
-- **THEN** OSGK creates no obligation to read, consume, or close them and makes no change to them
+#### Scenario: Former return Issues carry no obligation
+- **WHEN** advisory return Issues created under the former transport exist
+- **THEN** OSGK creates no obligation to read, consume, or close them
 
 ### Requirement: External advisory work is reusable prior work
 OSGK SHALL support equal governed-agent-first and

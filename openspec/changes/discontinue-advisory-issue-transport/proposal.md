@@ -29,6 +29,12 @@ whose titles mark them as advisory returns from earlier work (observed
   Issue changes, acceptance, archival and integration were excluded from that
   approval. The confirmed sequence is: qualify an isolated change workspace,
   write and validate the plan, checkpoint it, then continue into Plan Review.
+- **Owner decision after Plan Review (this session, 2026-10-21):** the owner
+  replaced the "leave Issues untouched" decision: "just remove all the issues.
+  dont bother rveivewing htem. approve." Asked to choose between closing and
+  deleting, the owner answered "delete them." This authorizes permanent
+  deletion of the 30 open advisory return Issues without reviewing them, and
+  approves Change Execute.
 - **Improvement packet scan:** the active packets under
   `improvements/features/` (require-minimal-live-behaviour-checks,
   cross-platform-line-endings, documentation-family-authoring-in-planning,
@@ -62,13 +68,15 @@ whose titles mark them as advisory returns from earlier work (observed
     duplicating the owner briefing in the packet. The publication-based
     presentation requirement is removed, and the "share one finding set"
     requirement is replaced without its publication wording.
-- The open legacy return Issues are left unchanged. Before the procedures are
-  removed, execution inspects them read-only to confirm that no active change,
-  roadmap or improvement still depends on unconsumed advice in them.
+- **Irreversible:** the 30 open advisory return Issues are deleted without
+  review, at the owner's direction: #69, #70, #72, #74, #75, #76, #77, #78, #79, #80, #81, #82, #83, #84, #85, #86, #87, #88, #89, #90, #91, #92, #95, #96, #97, #98, #99, #100, #101, #102. Any unconsumed advice in them
+  is lost.
 
 ## Non-goals
 
-- No replacement transport, migration tool, Issue closure or Issue edit.
+- No replacement transport or migration tool. No Issue is reviewed, closed or
+  edited; the only Issue effect is deleting the 30 listed open Issues.
+- No effect on closed Issues or on Issues opened after 2026-10-21.
 - No change to packet content rules, the outbound handoff envelope (including
   its Passio Mobile start/end delimiters) or outbound exact-checkpoint
   publication.
@@ -117,10 +125,10 @@ None.
   the delta. Every other hit is listed in `evidence.md` with its reason, for
   example generic "issue", outbound checkpoint publication, commit
   publication, or "capture never uses Issues".
-- **Automated Evidence 2: The legacy Issue check is complete.** The design's
-  D3 result is recorded in `evidence.md`: observation time, every open Issue
-  with its classification, every return that names an active target, and the
-  disposition record found for each.
+- **Automated Evidence 2: The listed Issues are deleted.** For each of the
+  30 numbers, `gh issue view <n>` reports that the Issue cannot be found, and
+  `gh issue list --state open` lists none of them. The result is recorded in
+  `evidence.md`.
 - **Automated Evidence 3: The plan and kit stay valid.**
   `openspec validate discontinue-advisory-issue-transport --strict`,
   `node --test tests/documentation-target-review.test.mjs` (anchor resolution;

@@ -43,27 +43,16 @@ read the Issue or its comments.
 needs the same completeness and comment rules being removed and keeps a second
 receipt path.
 
-### D3. Legacy Issues stay as historical records
+### D3. Delete the open legacy return Issues
 
-The open return Issues are not closed, edited or migrated. Before the
-receiving procedures are removed, execution checks that no active work depends
-on unconsumed advice in them:
-
-1. List open Issues and read each title and body read-only. Classify each as
-   an advisory return or not. Record the observation time; Issue state is not
-   tied to a commit.
-2. For each advisory return, note the target it names. Compare it with the
-   active change set (`openspec/changes/` without `archive/`), active roadmaps
-   (`roadmaps/` without `archive/`) and active improvement packets
-   (`improvements/features/`).
-3. For a return naming an active target, search that target's records for
-   `#N`, `/issues/N` and the Issue's comment IDs, and confirm a recorded
-   disposition.
-4. If any return names an active target and has no recorded disposition, stop
-   and return to the owner. Execution does not consume the advice itself.
-
-Reading Issues changes nothing and stays within the owner's "leave untouched"
-decision.
+At the owner's direction, execution permanently deletes the 30 open advisory
+return Issues without reviewing them:
+#69, #70, #72, #74, #75, #76, #77, #78, #79, #80, #81, #82, #83, #84, #85, #86, #87, #88, #89, #90, #91, #92, #95, #96, #97, #98, #99, #100, #101, #102. Deletion uses `gh issue delete <n> --yes`, once per number, after
+the procedure edits are committed. The list is fixed: an Issue not on it,
+closed or opened later, is untouched. If a deletion fails, execution records
+the failure, re-checks that Issue's state, and retries only if it still
+exists; a second failure stops for the owner. Deletion cannot be undone and
+any unconsumed advice in these Issues is lost; the owner accepted that.
 
 ### D4. Preservation rules stay, with the source renamed
 
@@ -140,8 +129,8 @@ locator". Plan Review line 106 "chat- or Issue-only realization" becomes
 - **A missed reference leaves a contradictory instruction.** Mitigation: a
   final search over live kit, skill and spec paths for advisory Issue wording,
   with each remaining hit explained.
-- **Unconsumed advice in a legacy Issue is lost.** Mitigation: the D3 check
-  before removal; the Issues themselves stay open and readable by people.
+- **Unconsumed advice in a legacy Issue is lost.** Accepted by the owner;
+  the Issues are deleted without review.
 - **Installed projects relying on Issue return.** The change ships through the
   normal kit upgrade; release notes are owned by the release process, not this
   change.

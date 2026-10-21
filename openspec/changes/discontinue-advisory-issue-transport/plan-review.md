@@ -89,3 +89,21 @@ this session.
 
 **Result:** stable. The owner's approval was plan-only, so Change Execute is
 not started.
+
+## Round 3
+
+- **Entry:** owner direction on the stable plan: "just remove all the issues.
+  dont bother rveivewing htem. approve." then "delete them." when asked to
+  choose between closing and deleting.
+- **Stage 2:** this changes protected meaning (Issues were to be left
+  untouched and reviewed read-only), and the owner confirmed it directly,
+  including irreversibility. Accepted. Routed to Change Update in this
+  session: D3 now deletes the 30 listed open Issues without review; the
+  read-only check, its task and its evidence are replaced by a deletion task
+  and Automated Evidence 2; non-goals and risks updated; the spec scenario
+  "Legacy return Issues are left unchanged" becomes "Former return Issues
+  carry no obligation". Viewer permission on the repository is `ADMIN`, so
+  deletion is possible.
+- **Coverage / rigor:** `bounded` / Focused, in this session. Strict
+  validation and the practice archive pass; no other defect found.
+- **Result:** stable. The owner approved Change Execute.
