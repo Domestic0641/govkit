@@ -118,3 +118,35 @@ Saved [the complete Stage 1 input packet](evidence/change-review-stage1-packet.m
 Automated Evidence 4 remains **pending**. Under round 5 option 1 and envelope entry 2, the fresh Change Review session must qualify its workflow, verify packet applicability, disposition every finding and record its actual session ID and no-Issue receipt steps. Human Acceptance remains pending. Preserve completed evidence: no deletion, test suite or rehearsal was repeated.
 
 Writing reconciliation: rewrote the packet for the receiving reviewer around provenance, applicability, the exact observed sentence, proposed bounded response and preserved proof. Replaced an ambiguous “review complete” framing with explicit execution-produced input and independent-review limitations. Simplified this entry to saved source, remaining observation and unchanged evidence. No authority or pass claim was added.
+
+## Change Review round 1 — first delivery
+
+- **Session:** Pi session `01a15fc7-7414-72af-a215-c8cbcb2692b4`, Paseo agent `69d8fc90-e35b-45eb-996d-3838a891ee4d`. This is a fresh session started by the owner-approved handoff ("approve option 1", envelope entry 2) with the saved Stage 1 packet as its feedback.
+- **Provenance / coverage:** `human` (an owner-approved launch) / `new` (first complete delivery). Stage 1 runs context-integrated in this session, as required for human entry. Round 1 of the review limit.
+- **Baseline:** `change/discontinue-advisory-issue-transport@5f172e8ddfdf9466911ab0a928dc4f5f600f2dfe`, clean. The branch and Paseo cwd match the canonical worktree.
+- **Workflow qualification:** the GOVERNED frame was established for target `discontinue-advisory-issue-transport` with entry `osgk-change-review` and placement `matched`. `openspec status` and Apply instructions resolved; the CLI reports 11/11 tasks complete. `openspec validate --strict` passes.
+
+### Automated Evidence 4 — observed receipt
+
+- **Applicability check:** `git diff --stat 6d3e7a6e 5f172e8d` shows exactly the three declared task-5.3 paths: the packet, `evidence.md` and `tasks.md`. The repository, target and branch match the packet. The packet was accepted as execution-produced input. It was not treated as an independent review.
+- **Stage 2 disposition of each finding:** the packet contains one finding, CR-AE4-1. Its disposition is recorded below.
+- **Issue steps:** none. This session ran no Issue retrieval, comment, closure or `gh` command, and needed none.
+- **Result:** **passed**. The pasted packet was received completely, the workflow was qualified, applicability was checked and the finding reached a Stage 2 disposition, all without any Issue step.
+
+### Stage 1 — delivery inspection
+
+- Every live kit path was searched for advisory Issue-transport wording (`issue-backed`, `return issue`, `issue locator`, `receiver handoff`, `issue transport`, `advisory issue`). The only hit is the intended "no … receiver handoff follows" sentence in `external-advisory.md:78`. Receive step 82 carries the link-only refusal (D2). This is consistent with the AE1 audit.
+- The implementation diff is limited to the 14 files in the realization table, with 31 insertions and 169 deletions. The change removes procedure and adds no mechanism, test or helper. There is no overbuild.
+- **Reused evidence:** AE1 and AE2 (30 deletions; `issue-deletion.json`); AE3 (full suite 421 passed / 2 skipped / 0 failed; strict validation; anchors; diff check; practice archive passed at `9a2f348d` and again at `8e5a32c2`). Since those runs, the delta specs and implementation are unchanged; later commits touched only records and plan records. No assumption is invalidated, so nothing was rerun. The 12 raw-log whitespace findings remain classified as preserved evidence, not as passed.
+- **Archive applicability:** the delta specs have not changed since the passing rehearsal at `8e5a32c2`, so that result is reused.
+- **Outcome:** manual return is now the only advisory return route, receivers refuse link-only returns, and the legacy Issues are deleted. The confirmed outcome is achieved within the tested conditions. No system-owned work moves to the user.
+
+### Stage 2 — CR-AE4-1
+
+- **Finding:** the `**Reason**` line on the REMOVED requirement "Return Issues stay open until separately authorized closure" (`specs/governed-work/spec.md:279`) says legacy Issues "are left unchanged". D3 and AE2 record that they were deleted.
+- **Assessment:** the finding is confirmed. The statement is stale rationale text. It is not a requirement, scenario or migration instruction. OpenSpec archive removes the requirement, and the Reason text does not enter the canonical specs. The authoritative records of the deletion are D3, the proposal and AE2, and all three are correct. The stale clause changes no accepted behaviour, task or evidence obligation.
+- **Disposition:** **accepted as a minor observation, no correction required.** It is nonblocking for acceptance and creates no plan-change route. The owner may still ask for the suggested one-line wording fix through Change Update before Change Complete. This review does not edit plan artifacts.
+
+### Human Acceptance 1
+
+Pending. The owner's answer is requested at the acceptance gate and is not inferred.
