@@ -429,3 +429,18 @@ publication, real session launch or trust-setting change was performed.
 
 Writing reconciliation: retained the exact ownership boundary and proof
 locations while removing repeated root listings.
+
+## Change Review round 2 reconciliation
+
+Authoritative assessment and routing: `findings.md` round 2. Delivery checkpoint
+`394a86d4` is preserved. Bounded review confirms group 5 records and retains
+LC1 as contradicted; acceptance is not opened. Earlier full-target coverage
+remains incomplete. No extra paid call is authorized or attempted.
+
+Same-context rewrite targets: round 2 assessment, CR-7/CR-8 receiving scope and
+owner-facing handoff. Replaced “remediation-dependent adverse terminal claim”
+with “LC1 remains contradicted”; organized the record as checkpoint, observed
+support, limitations and receiving action. Kept exact labels, commits, claim
+basis, no-retry stop, pending acceptance and approval boundaries. The handoff
+leads with the unresolved claim rather than task completion. No unresolved
+wording change or protected-meaning edit was applied.

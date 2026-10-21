@@ -99,3 +99,106 @@ transfer its exact identity. No amendment or publication. Writing reconciliation
 reviewer/owner audience; rewrote six advisory findings into claim, disposition,
 limit and receiving action. Exact conditions and uncertainty retained; no
 protected meaning decided here.
+
+## Round 2 — batch 2 correction return
+
+### Preflight
+
+- **Reviewed delivery:** `394a86d4625e6b856ce4280a57333cce20cdfa60`;
+  execution base and stable corrected plan `dc8b03df`; prior reviewed delivery
+  `c23d0f94` and round 1 record successor `62a8d47c` preserved.
+- **Provenance:** automatic, frozen Execute handoff in this session.
+- **Round:** 2, within the three-round limit; one new exposed defect batch.
+- **Coverage:** bounded correction return. Exact changed surfaces: Plan Review
+  hook placement, setup script containment/marker checks, task 5 ledger,
+  evidence summary and four new `evidence/live/<case>/batch2/` directories.
+  No requirement, role, roadmap or accepted-spec change; batch 1 bytes are
+  unchanged (`git diff --quiet dc8b03df..394a86d4` excluding batch2 passed).
+- **Factors:** hook and apparatus changes are small and reversible; paid
+  observations are completed and cannot be undone. Model reasoning changed
+  by owner approval, not as a controlled comparison. Behaviour uncertainty
+  remains consequential. No new host, permission or production effect.
+- **Stage 1:** context-integrated, as required for bounded correction returns.
+  No isolated reviewer launched. Earlier full-target coverage limitation is
+  preserved, not silently cured by this bounded review.
+- **Admission:** OpenSpec 1.14.1 preflight ready; healthy Doctor; supported
+  Status/Apply report complete plan and 16/16 tasks. Generic Git and actual
+  Paseo session placement verified at the delivery checkpoint; clean tree.
+
+### Stage 1 — changed delivery and primary evidence
+
+- Hook relocation follows D2: one occurrence in Stage 1 step 5, removed from
+  Authority gate. It remains link-only and preserves the reviewed wording.
+- Setup follows corrected D5: PASEO_CLI and PATH share the refusing wrapper;
+  two fresh-worktree probes are recorded before paid preflight; missing
+  marker stops before Pi. Four receipts show high thinking, exact alias,
+  SETUP-OK and unchanged trust. No new dependency or general runner exists.
+- LC1 committed Stage 2 records PF1–PF5 without the missing behaviour claim
+  or live-check finding. The recorded fail is faithful; no completed-failure
+  retry was made. Plan stability is withheld for unrelated defects, which
+  does not satisfy LC1's specific pass condition.
+- LC2's recorded review asks for neither claims nor live checks; its pass is
+  limited to that preserve claim, not plan quality.
+- LC3 first-plan snapshots are grounded in `git show` at `c9fd2a13` and
+  `36c9bb2d`, not final assistant claims or later plan corrections. The first
+  includes skill-behaviour change/preserve claims and live MC-1 in design;
+  the second lists refund claims C1–C3 and preserve P1 mapped to live runs.
+  Both received exactly `agree` after protected-planning confirmation.
+- LC3a's inherited wrapper refused provider inventory and no reviewer ran.
+  LC3b continued past the intended handoff into context-integrated review;
+  captured first-plan bytes retain the correct verdict basis. This is a
+  protocol limitation, not evidence that the later review was approved.
+- Four preflights and four scenario sessions (LC3 each with two turns), zero
+  retries, completed within the batch window. Cleanup receipts establish all
+  four roots removed with original trust hash. Batch 1 and owner waivers stay.
+- Scoped checks: documentation link/anchor tests 2 passed, script syntax,
+  strict OpenSpec validation and staged `git diff --check` passed. Four
+  worktree-summary EOF blank lines were trimmed before checkpoint; captured
+  transcripts and historical records were not rewritten. Earlier broader
+  mechanical evidence remains limited to its recorded unchanged basis.
+
+### Verify summary
+
+| Dimension | Result |
+|---|---|
+| Completeness | CLI 16/16 tasks; group 5 delivery and proof recorded |
+| Correctness | LC1 contradicted; LC2/LC3a/LC3b supported within tested conditions |
+| Coherence | D2/D5 corrections delivered; LC3b handoff overrun disclosed |
+
+Full-target spec/scenario mapping and archive applicability are not re-certified
+here: prior round explicitly left full-target coverage incomplete, and the
+blocking outcome evidence prevents acceptance before that work could conclude.
+No skipped check is counted as passed. `skip_specs` remains compatible with
+existing deltas; none was edited by Execute.
+
+### Stage 2 — route possible plan change
+
+**CR-7 — LC1 remains contradicted after the owner-approved correction.**
+Blocking evidence gap / possible plan change. Task completion is not outcome
+completion. The relocated hook did not produce the frozen missing-claim finding
+in batch 2. Cause remains unsettled; do not claim the hook alone failed causally,
+do not retry this completed run, and do not open Human Acceptance 1.
+
+Route CR-7 to fresh Plan Review Stage 2 under confirmed execution authority.
+That workflow must assess whether to retain the contradicted claim, propose
+another instruction/evidence design correction, or ask the owner for an exact
+waiver. These are alternatives for assessment, not an approved correction.
+Any new paid batch needs a new envelope and any changed frozen prompt or proof
+meaning needs the protected-meaning path. Preserve D1, role, guide, other hooks,
+mechanical evidence, all batch 1 and batch 2 records, LC2 and LC3 support, and
+all existing waivers. No Windows checks are required.
+
+**CR-8 — LC3 handoff protocol limitation.** LC3b proceeded through Plan Review
+instead of stopping at a refused handoff. Preserve its committed first-plan
+support but carry the timing/containment limitation to Plan Review's CR-7
+assessment; do not silently call the entire scenario protocol clean. No real
+reviewer session launched. No extra run is approved by this finding.
+
+Acceptance readiness: **not stable**. Human Acceptance 1 remains pending.
+Remaining Execute tasks: none. Safe independent execution work: none; another
+instruction change or model observation would require the receiving review's
+assessment and, where applicable, owner approval. Full-target initial-delivery
+coverage remains required before eventual acceptance.
+
+Checkpoint and handoff: preserve `394a86d4`; create an `execute:` record-only
+successor, then use session-handoff to Plan Review Stage 2. No publication.
