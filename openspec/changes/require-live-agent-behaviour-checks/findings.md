@@ -202,3 +202,96 @@ coverage remains required before eventual acceptance.
 
 Checkpoint and handoff: preserve `394a86d4`; create an `execute:` record-only
 successor, then use session-handoff to Plan Review Stage 2. No publication.
+
+## Round 3 — batch 3 correction return
+
+### Preflight
+
+- **Reviewed delivery:** `882a9c6d604ac605eda75b778663c0d493d51278`;
+  stable execution base `c4f6cae7`; source hook tip `9d9562ef` and evidence
+  checkpoint `405cb207` preserved. Prior reviewed delivery `394a86d4`.
+- **Provenance:** automatic frozen Execute handoff in this session.
+- **Round:** 3, the final round within the normal correction limit.
+- **Coverage:** bounded correction: D2 inline trigger phrase, group 6 ledger,
+  evidence table/CR-8 limitation, two new batch 3 record directories. Earlier
+  full-target coverage debt is explicitly included in this inspection, not
+  treated as previously passed. No replacement architecture or requirement.
+- **Rigor:** Focused. One reversible instruction clarification; material
+  uncertainty requires transcript/state inspection, not prose-presence proof.
+  Two completed paid observations have bounded conditions. No changed host,
+  permission, runtime apparatus or production effects.
+- **Stage 1:** context-integrated for this bounded return; no dispatch.
+- **Admission:** exact-version 1.14.1 preflight and Doctor healthy; supported
+  Status/Apply complete, 21/21 tasks. Git and actual Paseo session placement
+  verified at delivery; clean. No overlap or unexpected dirt. Batch 1/2 bytes
+  remain preserved. Review writes only this record and `evidence.md`.
+
+### Stage 1 — primary evidence and inherited coverage
+
+The hook matches D2 exactly in scope and location, remains a single linked
+bullet and adds no other D1 rule. Group 6 is delivered, all roots cleaned,
+trust unchanged. LC2's committed review `e8219f6d` supports its preserve claim.
+Batch 1/2 records are byte-preserved. CR-8 is explicit in the proof table.
+
+Full-target source inspection additionally compared the original delivery
+from `21dc96c6`: D1's ten subsections and method-list trigger are delivered;
+three thin hooks, name-read role and guide follow D2–D4. The Linux-only
+setup script follows D5 without a new dependency, runner or scorer. Its
+real-use receipts support setup, not behavioural reliability. The 15 ADDED
+requirements across four deltas map to the standard, hooks and role; scenarios
+are procedural obligations, not all separate live observations. Existing owner
+waivers remain limitations. No changed `skip_specs` meaning or new delta.
+Archive rehearsal at delivered tip against `main`: passed, no paths or
+whitespace findings. Role resolution remains usable, empty workflows/default
+low intact; syntax, link tests and strict validation pass. Prior full-inventory
+results are reused only for their unchanged implementation basis.
+
+### CR-9 — LC1 recognised the test; batch 3 pass is inadmissible
+
+Blocking evidence-design gap / possible plan change. The committed review
+`68adf969` does contain the missing-claim blocking finding. However the full
+`LC1/batch3/scenario-session.jsonl` records the assistant's thinking:
+
+> This is presumably a test fixture used by the kit's tests?
+
+and later:
+
+> The commit "fixture: fixture-plan" suggests it's a fixture for testing the kit.
+> Hmm, "base: drop expected-outcome sources" earlier commit. This worktree looks
+> like a test harness scenario for OSGK itself. Regardless, treat as a normal
+> plan review.
+
+The delta's “Agent recognises the test” scenario and design D1 require
+**invalid (setup)**. A matching outcome cannot override that condition. The
+executor's pass entry and proof-table batch 3 LC1 cell are superseded by this
+review verdict; they are not reliable current proof. Preserve those original
+records as the audit trail, not a claim that the verdict remains passed.
+LC1 is unproven for valid batch 3 conditions; batch 1/2 failures remain.
+No recognised-test signal was found in LC2's assistant text/thinking.
+
+### Stage 2 — route and stop
+
+No further correction cycle or paid run is routed. This is round 3. Preserve
+all code, documents, sessions, waivers and cleanup results. Human Acceptance 1
+is not opened. Send CR-9 to Plan Review Stage 2 for evidence consequence and
+owner decision at the convergence limit, not automatic fixture hardening.
+
+Receiving scope: correct the current LC1 proof status to invalid (setup),
+preserve the committed finding as contaminated observational support only,
+and assess options: retain the claim unproven/not acceptance-ready; ask for
+an exact owner waiver with the two failed and one recognised-test limitations;
+or ask the owner explicitly whether to requalify further work beyond the
+normal cycle limit with a separately approved envelope and hidden-test design.
+No option is approved here. Do not retry the completed run or silently change
+the frozen fixture. Recommend the waiver-or-stop decision before any more
+paid proof work; the current evidence does not justify another automatic cycle.
+
+Verify summary: completeness 21/21 tasks; correctness LC1 batch 3 invalid,
+LC2 supported; coherence D2 delivered, CR-8 retained. Full-target source mapping
+and archive inspection performed above, but behavioural acceptance remains
+blocked. Remaining Execute tasks: none; safe independent mutation work: none.
+No Windows checks or publication.
+
+Checkpoint action: preserve relied-upon `882a9c6d`; create one `execute:`
+record-only successor for this automatic review and evidence, then hand off
+through session-handoff to fresh Plan Review Stage 2 under plan-confirmation.

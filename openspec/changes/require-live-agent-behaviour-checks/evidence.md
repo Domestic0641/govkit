@@ -567,3 +567,20 @@ lines in batch 3 `worktrees.txt` summaries, but the shell continued to commit
 `405cb207`. That check was not passed for that commit. Trimmed only those
 executor-authored summaries; raw sessions and historical records are unchanged.
 Create one corrective successor, preserving the relied-on evidence checkpoint.
+
+## Change Review round 3 reconciliation
+
+Authoritative verdict and routing: `findings.md`, round 3, CR-9.
+**The task 6.3 LC1 pass and table's batch 3 LC1 pass are superseded: the run
+is invalid (setup), because the transcript recognises the test.** Its committed
+blocking finding is preserved but is not admissible hidden-test proof.
+LC2 remains supported within tested conditions. No retry or new paid call.
+All group 6 work and cleanup remain complete; acceptance is blocked.
+
+Same-context rewrite targets: round 3 review, CR-9 and receiving handoff.
+Replaced “outcome-positive but protocol-contaminated evidence” with “the run
+recognised the test and is invalid”. Kept quoted evidence, distinction between
+matching finding and valid proof, earlier failures, all waivers, cycle limit,
+no-retry boundary and pending owner decision. No protected-meaning correction
+was made. The historical executor verdict is explicitly superseded rather than
+silently erased. No unresolved wording or expanded effect.
