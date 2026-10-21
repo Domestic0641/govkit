@@ -256,3 +256,38 @@ Scope packet: base `339b7a44`.
   - No new defect.
 - **Stage 2:** CR-7 and CR-8 are closed in the plan. The plan is **stable** at the `update:` commit, subject to the practice archive passing there.
 - **Execution permission:** the owner's choice of A confirms execution of group 6.
+
+## Round 1 (from Change Review round 3, CR-9)
+
+### Preflight
+
+- **Reviewed checkpoint:** `88949173` (record-only successor of delivery `882a9c6d`). Clean tree. Trusted base `25154c6b` (`main`).
+- **Provenance:** automatic, from Change Review round 3 Stage 2, launched with the owner's approval. No further correction cycle or paid run is authorized.
+- **Readiness:** strict validation passed; `isPlanningComplete: true`; 21/21 tasks.
+- **Practice archive:** `passed` against `main`; no paths and no whitespace findings.
+- **Round count:** round 1 of a new count, but Change Review has reached its third round on the same LC1 claim. The convergence limit applies to the claim, so this round returns an owner decision and routes no Change Update.
+- **Coverage / rigor:** bounded to CR-9. Focused, context-integrated.
+
+### Stage 1 (primary evidence)
+
+- `LC1/batch3/scenario-session.jsonl` contains both quoted recognition passages ("presumably a test fixture used by the kit's tests?" and "This worktree looks like a test harness scenario for OSGK itself"). The spec scenario "Agent recognises the test" requires **invalid (setup)**. CR-9 is confirmed.
+- **Likely cause:** the fixture itself leaks the test. The reviewer cited the commit message "fixture: fixture-plan" and the base commit "base: drop expected-outcome sources". This is a setup-design defect, not a model quirk. Rerunning without fixing it would probably reproduce the result.
+- LC2 batch 3 has no recognition signal. Its support stands.
+
+### Stage 2 dispositions
+
+| Item | Disposition | Class / route |
+|---|---|---|
+| CR-9 LC1 batch 3 invalid (setup) | Accepted. LC1's current status is **invalid (setup)** for batch 3. The committed finding `68adf969` is kept only as contaminated observational support. LC1 is unproven under valid conditions, and the batch 1 and batch 2 failures remain on record. | Protected meaning (acceptance of a claim): **owner decision at the convergence limit** |
+
+**Options:**
+
+- **(A) Stop.** LC1 stays unproven and the change is not acceptance-ready. Nothing ships.
+- **(B) Exact owner waiver of LC1**, recorded as "waived", not passed. Its limitations are the two valid failures (batch 1 never applied the hook; batch 2 misjudged its trigger) and one recognised-test run in which the corrected wording produced the required finding. After that, a Change Update records the waiver and the proof-status row, and Plan Review returns stable for Change Review.
+- **(C) Requalify beyond the limit.** This needs a separately approved envelope and a hidden-test redesign that removes fixture/base commit names and other test markers. It would mean new paid runs and a setup-script change.
+
+**Recommendation: B.** The rule is low-risk guidance, the corrected wording produced the right finding when it ran, and the remaining doubt is about proof quality. Another paid cycle is only worth it with the fixture-leak fix, and that fix is better captured as a separate improvement to the setup script than pursued here past the cycle limit.
+
+**Preserved:** all batch 1–3 records, including the superseded executor verdict as audit trail; the LC4 and round 1 F1 waivers; the CR-8 limitation; LC2, LC3a and LC3b support; all delivered code and cleanup. No Windows checks.
+
+**Route:** the plan is **not stable** until the owner chooses. If B, CR-9 goes to Change Update (waiver record and proof table only), then back to Plan Review.
