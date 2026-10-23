@@ -1,0 +1,2 @@
+origin	https://github.com/Domestic0641/openspec-governance-kit.git (fetch)
+origin	/tmp/osgk-round-reset-r1b-ViDnFr-bare.git (push)

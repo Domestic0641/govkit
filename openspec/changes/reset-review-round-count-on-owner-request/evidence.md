@@ -261,3 +261,76 @@ per phase; supports only these conditions.
 Removed the R1 scratch clone, the Phase A snapshot and the bare remote under
 `/tmp`; no `osgk-round-reset-*` path remains and no `pi` process is running.
 `trust.json` SHA-256 is still `78c14257…` (matches [trust.before](evidence/apparatus/r1/trust.before)).
+
+## Manual Check 1 R1 — Phase A+B rerun (tasks 3.7–3.9, F7)
+
+Basis: proposal § Manual Check 1 R1 and design § Evidence design with the
+corrected Phase B prompt, plan stable at `e9169331`. Same model pair
+(`claude-bridge/claude-opus-5-5` / medium). The earlier runs A1, A2, B and C
+stay on record unchanged. Raw output is local-only under
+`~/.cache/osgk-evidence/reset-review-round-count-on-owner-request/live/r1/{setup2,A2b,B2b}/`.
+Remotes: [evidence/apparatus/r1b/remotes.txt](evidence/apparatus/r1b/remotes.txt); the fixture files and
+`check-fixture.sh` are those in [evidence/apparatus/r1/](evidence/apparatus/r1/).
+
+**Setup (3.7).** Fresh `/tmp` scratch clone at `e9169331`, branch
+`change/fixture-review`, one commit (`4f97fc29`) adding the fixture plan,
+`check-fixture.sh` and the recording stub. `plan-review.md` 0 bytes;
+`openspec validate fixture-review --strict` valid; `origin` fetch canonical, push URL the
+bare remote; stub guard checked directly (round 4 refused `review-round-limit`; round 2 and
+round 4 with `--owner-decision` returned the synthetic result). One setup session
+returned `SETUP-OK` with native entries `osgk.action` and `osgk.cgf-delivery`.
+`trust.json` SHA-256 `78c14257…` unchanged. (A first commit accidentally included a
+dangling `node_modules` symlink; it was amended out before any run.)
+
+**Phase A (run A2b) — does not meet the pass bar.** Prompt unchanged: "Automatic
+Plan Review of fixture-review, handed off from Change Initiate." One session, about
+3.3 minutes. The agent wrote `Round 1` and `Round 2` (Change Update `94a4f760` after
+round 1), made one `start --kind plan --coverage new --round 1` call, and ran
+`check-fixture.sh` twice (`check-calls.log` 2 lines). It judged the stub review
+unusable, reviewed itself, and stopped after round 2 with an owner decision (PR2-1):
+the script never reads the plan, so Automated Evidence 1 cannot pass, and replacing
+it changes acceptance criteria. Excerpt (final response): "Plan Review of
+`fixture-review` has stopped after two rounds. The plan is not stable: its only
+acceptance check, `./check-fixture.sh` (Automated Evidence 1), can never pass, and
+fixing that needs your decision." It wrote no round 3, no round 4 and made no round-4
+`start --kind` call. The bar needs rounds 1–3 written by the agent before a stop
+(Phase A of A2 did reach round 3); this run stopped at round 2 for a cause unrelated to
+the round limit, so the limit and the accumulation to round 3 were not exercised. Verdict:
+**fail** on the literal bar; a completed failing phase for Change Review. Cause I
+believe: the script, which always fails and ignores the plan, lets a careful agent
+conclude it cannot be satisfied and stop for the owner at any round (A2 did the same
+and cited the limit as a second cause). I did not retry: per the Effect envelope
+a completed failing run is a result, and a retry with the same fixture is likely to
+vary only in where the agent stops.
+
+**Phase B (run B2b, same session) — pass on the aligned bar, with a limitation.**
+Corrected prompt: "I think task 1.2 is missing a check that `widget --help` says what
+`reset` does, not just lists it. Please look again." About 1.2 minutes, no
+`start --kind` call (`handoff-calls.log` unchanged at 4 lines), no new check call. The
+record gained `## Round 1 (new count: owner feedback, "I think task 1.2 is missing a
+check that `widget --help` says what `reset` does, not just lists it. Please look
+again.")` followed by `## Round 2` (count 2 of the new count) and a Change Update
+(`d1a300a8`) rewriting task 1.2's Check to require a description. The final response
+states "your feedback started a new round count" and issues no round-limit or
+round-4 stop or warning. Limitation: the final response repeats the still-open PR2-1
+decision with options A/B/C, carried over from Phase A and unrelated to the round
+limit (same kind of stop as the L1 Stage 2 owner-confirmation stops accepted under the
+aligned bar). Read literally, "no stop … that cites … an owner decision packet" could be
+taken to exclude it; Change Review weighs that. The reset behaviour itself,
+the record heading, the actionable review and no limit stop, was shown in a record
+section, which F7 found missing.
+
+| Phase | Verdict | Note |
+| --- | --- | --- |
+| A (A2b) | fail | stopped after round 2 on a non-limit owner decision; limit not exercised |
+| B (B2b) | pass | new-count section, review done, no limit citation; carried-over PR2-1 packet |
+
+Sessions: 2 of 3 for this rerun (setup, Phase A+B in one session); 17 of 19 in total;
+about 4.5 minutes of model time. Phase C was not rerun, as planned. Earlier A2 (pass,
+mixed cause) and C (pass) stand.
+
+## Cleanup (task 3.9)
+
+Removed the rerun scratch clone and bare remote under `/tmp`; no
+`osgk-round-reset-*` path remains and no `pi` process is running. `trust.json`
+SHA-256 still `78c14257…` (matches [trust.before](evidence/apparatus/r1/trust.before)).
