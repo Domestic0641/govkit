@@ -69,3 +69,44 @@
     the parameter to `paseoLabels`.
 - **Next round:** coverage `effectively-new` for the governed-work delta,
   which gained four MODIFIED requirements, so Round 3 uses isolated Stage 1.
+
+## Round 3 — isolated Stage 1 (coverage `effectively-new`, Focused)
+
+- **Stage 1:** `paseo-session: contained (pi-reviewer)`, session
+  `f976048a-d954-46a9-bbb2-e986374fdc86`, observed
+  `claude-bridge/claude-opus-5-5` medium, at checkpoint `c0efca8c`. Cleanup
+  done and post-check completed; validation found no problems. Eight
+  findings.
+- **Stage 2 dispositions (all accepted as plan defects; no edits yet):**
+  - **F1 (blocking):** an Update that Stage 2 predicted as `bounded` can
+    still turn out effectively new and run unattended. This change's own
+    Round 2 did exactly that. Proposed fix: when Preflight classifies an
+    Update result as `effectively new` after Stage 2 expected `bounded`,
+    stop for the owner before Stage 1. The owner either accepts the result
+    or has it redone in a fresh planner. This carries out the owner's
+    "no unattended change update which actually rewrites the entire plan".
+  - **F2:** `returned` becomes a success status with no `manualHandoff`.
+    Add MODIFIED blocks for the launch-report, packet-section, helper
+    operation-list and governed-transition requirements, and define the
+    manual implementation's result for the new operations.
+  - **F3:** add a receiving rule. A returned planner treats the packet as
+    an automatic lifecycle handoff, not owner input, re-runs placement and
+    the Governance checks, and takes authority only from that handoff's
+    recorded approval.
+  - **F4 (owner decision):** the D7 toy repository, real launches and
+    chained scenarios depart from `testing-and-evidence.md`. The Change
+    Review routing line and the abandonment instruction have no live check.
+    These need an owner-recorded deviation, scenario additions, or waivers.
+  - **F5:** ordinary launches keep their current order (admission and
+    selection first). The return path runs its own placement checks before
+    the lookup. A supplied owner pair does not bypass `always-external` or
+    `always-ask` for a return. Add a test for refusal precedence.
+  - **F6:** never name a planner for closing when it was not idle at
+    lookup (covers `planner-busy`, and `planner-ambiguous` members that are
+    not idle). Add a test.
+  - **F7:** name Execute skill lines ~357 and ~417 in task 3.3. Restore
+    "SHALL … the originating Change Review".
+  - **F8:** scenario 4 precondition: the scenario 3 executor has reached
+    its Change Review report and is idle. Its packet then closes it.
+- **Round limit:** fixing these needs Round 4, which goes past round 3 and
+  needs an owner decision. Control returns to the owner.
