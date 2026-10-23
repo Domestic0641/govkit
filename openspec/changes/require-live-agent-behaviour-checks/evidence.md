@@ -807,3 +807,66 @@ PR5-1 waived, 2026-10-23). Base `078aeb74`.
   rule and bullet, `docs/testing.md` step and lead-in, run records) was
   reread for meaning against D6 and the delta specs: wording only, no changed
   rule, verdict or limitation.
+
+### 7.6 — History rewrite, lease push and commit map
+
+- **Backup.** `refs/backup/pre-cr12-rewrite` = `f9edd5692f8de6843511c8cb171982b12ca99c73`
+  (the pre-rewrite tip, which includes the 7.1–7.5 commit). It is local only and
+  kept until Change Review round 6 completes; restore with
+  `git reset --hard refs/backup/pre-cr12-rewrite`.
+- **Rewrite.** `git filter-repo` is not installed, so the D6 fallback was used:
+  `git filter-branch --index-filter 'git rm -r -q --cached --ignore-unmatch
+  openspec/changes/require-live-agent-behaviour-checks/evidence/live' -- main..HEAD`
+  in this worktree. 28 commits in `main..HEAD`; 5 of them contained the path.
+- **Verification (D6).** `git log main..HEAD -- <dir>` is empty and no object in
+  `git rev-list --objects main..HEAD` names `evidence/live`. The old tip tree
+  and the new tip tree are both `bca41f634ca58724149763eea767e8f5a6345eec`.
+  Every out-of-range parent of a rewritten commit is a `main` commit that still
+  exists unchanged (`25154c6b`, `e09c164b`); `main` itself was not touched.
+  Author, author date and subject match for all 28 old/new pairs.
+- **Push.** `git push --force-with-lease=change/require-live-agent-behaviour-checks:8f283267384b7c14bec76d33bb7454532a866303 origin change/require-live-agent-behaviour-checks`
+  succeeded (`8f283267...4bae18da`, forced update). Remote tip equals local
+  `4bae18dac80ff65f6664ee1f0634e63f44cc2fcd`. Old origin SHA was the lease value.
+- **Relied-upon-checkpoint override: waived.** The rewrite replaced commits that
+  earlier records and reviews relied upon (the owner's approval (b),
+  2026-10-23). This is recorded as **waived**, not passed. Commit IDs cited in
+  earlier records stay as written and resolve through this map.
+- **Consequence.** The old objects, including the raw `evidence/live/` files,
+  stay reachable locally only through the backup ref until it is removed, and
+  on the remote only until the host garbage-collects the replaced commits.
+
+Old → new commit map (`main..HEAD`, oldest first; the 28th row is the 7.1–7.5
+commit, which did not exist when earlier records were written):
+
+| # | Old | New |
+|---|---|---|
+| 1 | `c032003d` | `c032003d` |
+| 2 | `40a1dd49` | `40a1dd49` |
+| 3 | `39805d0b` | `39805d0b` |
+| 4 | `21dc96c6` | `21dc96c6` |
+| 5 | `5069d8fa` | `5069d8fa` |
+| 6 | `df6e4848` | `df6e4848` |
+| 7 | `3aed417a` | `3aed417a` |
+| 8 | `c23d0f94` | `71559ad2` |
+| 9 | `62a8d47c` | `d2d04ce0` |
+| 10 | `8ced06f6` | `13a208eb` |
+| 11 | `dc8b03df` | `403a8da9` |
+| 12 | `809b0624` | `63d9bf75` |
+| 13 | `394a86d4` | `e719a633` |
+| 14 | `acee4356` | `67c38798` |
+| 15 | `339b7a44` | `fb85b759` |
+| 16 | `c4f6cae7` | `b102dc0f` |
+| 17 | `9d9562ef` | `425b1873` |
+| 18 | `405cb207` | `190eca5e` |
+| 19 | `882a9c6d` | `199a332d` |
+| 20 | `88949173` | `04f08032` |
+| 21 | `18a2e1e6` | `c481f6ac` |
+| 22 | `bc93b98f` | `7802ff57` |
+| 23 | `7372c67c` | `8561aeb5` |
+| 24 | `8f283267` | `e9ec0464` |
+| 25 | `1e7c8974` | `06adb79d` |
+| 26 | `10e14089` | `4c51d478` |
+| 27 | `078aeb74` | `eb2f1f8c` |
+| 28 | `f9edd569` | `4bae18da` |
+
+Rows 1–7 are unchanged because they precede the first commit that added the path. Full IDs resolve with `git rev-parse <prefix>` (new side) and, while the backup ref exists, `git rev-parse refs/backup/pre-cr12-rewrite` ancestry (old side).
