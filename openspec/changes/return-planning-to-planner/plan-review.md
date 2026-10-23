@@ -176,3 +176,9 @@
 - **In-context Stage 1:** each place that asks for the owner's yes before an
   isolated review now accepts the earlier Stage 2 yes. No other approval
   changed. Validation and the practice archive were run after this record.
+
+## Round 6 owner answer — abandonment waiver
+
+- **Owner:** "Ok waive abandonment". The live check for the abandonment
+  command is recorded as **waived**, not passed. The owner asked for an
+  explanation before deciding on the proof deviations.

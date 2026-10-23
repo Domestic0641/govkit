@@ -304,8 +304,7 @@ the scratch proof: in scenario 2 the bounded Update's Plan Review dispatches
 no reviewer, and in scenario 5 the owner asks the planner "review the plan"
 before Complete and one isolated reviewer runs from that session. The abandonment
 command has no workflow to exercise; it is covered by `close-source
---planner` unit tests and its live check is **waived** pending owner
-confirmation.
+--planner` unit tests and its live check is **waived** (owner: "Ok waive abandonment").
 
 **Deviations from `testing-and-evidence.md`** (stated as its Proportionality
 section requires): the proof uses a small fresh repository, real launches and
