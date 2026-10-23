@@ -1,2 +1,0 @@
-workspace_exists=no
-branch_exists=no

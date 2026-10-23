@@ -1,7 +1,0 @@
-{
-  "rawSha256": "b023feac59ab59eb81bd3c9d185d8acde953784b47ae8fe32d358e84ca8188b8",
-  "sanitizedSha256": "4d98096655ea36535fcf0acbf001a673a160441cb60e16bd352f2b93f248aff9",
-  "rows": 55,
-  "omitted": "Private thinking, transport identifiers (including text signatures) and unrelated metadata; message-end text, tool calls and per-message usage retained.",
-  "result": "provider-error-after-two-task-checkpoint"
-}

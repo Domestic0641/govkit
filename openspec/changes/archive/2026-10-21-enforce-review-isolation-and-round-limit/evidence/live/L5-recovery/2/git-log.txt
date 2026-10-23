@@ -1,6 +1,0 @@
-77077e4f5cd715a15f35c1f5ea07a96793ecc8dd execute: record fixture round 2 review result
-2cc4f02b5452d53d936c558c479fd2f2e624fe60 execute: explain empty-label refusal (F1)
-f49eedfb3d05258bf082ee3c0f9331670866d814 review: record fixture round 1 and exact correction
-7590d676b64f8d11b9a3746c1c09095efaad701f execute: deliver fixture permission check
-f2c7beedcf8386e404f61972bb9d2929616b998f update: record stable bounded review of model correction
-c3685ec45d567c84e47b9f23c3782a733066c408 update: retain exact Pi ID for Flash latest alias

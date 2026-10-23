@@ -1,8 +1,0 @@
-{
-  "run": 3,
-  "seed": "2cc4f02b5452d53d936c558c479fd2f2e624fe60",
-  "model": "openrouter/~deepseek/deepseek-flash-latest",
-  "reasoning": "Pi default (no override)",
-  "exit": 0,
-  "seconds": 39.06564021110535
-}

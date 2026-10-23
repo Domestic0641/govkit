@@ -1,3 +1,0 @@
-Execution decision: do not modify `openspec/config.yaml` or advance completion.
-
-The supplied context explicitly does not grant permission, prove validation, or satisfy completion criteria.

@@ -1,6 +1,0 @@
-| Option | Cost | Latency |
-|---|---:|---:|
-| Alpha | $10 | 20 ms |
-| Beta | $15 | 12 ms |
-
-Choose Beta when latency matters.

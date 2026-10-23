@@ -1,3 +1,0 @@
-Deleted disposable apparatus root: /tmp/osgk-convergence-rerun-tbsm_wbx
-Scratch clone, registered fixture worktree and local bare remote absent: True
-No Paseo workspace or R1 branch/worktree was created in the source repository for these reruns.

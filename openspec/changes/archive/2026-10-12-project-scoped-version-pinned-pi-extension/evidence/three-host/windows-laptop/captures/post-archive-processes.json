@@ -1,5 +1,0 @@
-{
-  "ProcessId": 16392,
-  "ParentProcessId": 32856,
-  "CommandLine": "\"C:\\Users\\millard1\\AppData\\Local\\Programs\\node\\\\node.exe\"   \"C:\\Users\\millard1\\AppData\\Local\\Programs\\node\\\\node_modules\\@earendil-works\\pi-coding-agent\\dist\\bundle\\cli.js\" --mode rpc --model openai-codex/gpt-6.1-sol --thinking low --extension C:\\Users\\millard1\\AppData\\Local\\Temp\\paseo-pi-extension-Xn0EGI\\paseo-integration.mjs"
-}

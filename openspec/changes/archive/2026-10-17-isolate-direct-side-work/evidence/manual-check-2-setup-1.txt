@@ -1,2 +1,0 @@
-Error: Failed to load extension "/tmp/osgk-direct-behaviour-00chptir/case-1/.pi/extensions/osgk.ts": Failed to load extension: source-checkout-identity-unqualified
-Hint: Start without extensions using "pi -ne".

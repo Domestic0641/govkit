@@ -1,8 +1,0 @@
-{
-  "base": "/tmp/osgk-convergence-rerun-tbsm_wbx",
-  "scratch": "/tmp/osgk-convergence-rerun-tbsm_wbx/fixture-worktree",
-  "remote": "/tmp/osgk-convergence-rerun-tbsm_wbx/remote.git",
-  "fixtureCheckpoint": "7c30005784d1b3d6126dd1ddc464e99aba532e79",
-  "sourceCheckpoint": "f2eca241882dfb8bec5efba6a31dc4a0541aa5fc",
-  "primary": "/tmp/osgk-convergence-rerun-tbsm_wbx/scratch"
-}

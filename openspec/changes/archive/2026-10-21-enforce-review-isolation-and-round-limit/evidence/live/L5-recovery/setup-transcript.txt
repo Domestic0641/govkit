@@ -1,2 +1,0 @@
-Warning: No models match pattern "openrouter/deepseek/deepseek-v4.1-flash"
-SETUP-OK

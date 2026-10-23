@@ -1,1 +1,0 @@
-Initiate greeting-canary for the bounded greeting function described in this fixture. Ask whether a missing name should use World before authoring the consequential behavior.

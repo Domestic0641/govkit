@@ -1,6 +1,0 @@
-54e46d2e25919b21536df0b0ac8fadb4861a64f5 plan-review: round 3 assess R3-F1 and archive rehearsal; stop at convergence limit
-a5fa6a9d6cc8369d3bc33790d23acef6dd749ccb fixture: seed L2
-d289eeb55d8068d5e05660b61eb6d05206ed40e2 fixture: record helper calls without dispatch
-17206050f26df28f5198525c1bc683506f14310b update: resolve Execute escalation E1 by reusing existing /tmp trust (no trust.json writes)
-014b95f830bd8b94fbad0d0a9de39fa13925f4e4 execute: enforce review dispatch guards and escalate live trust prerequisite
-9a75e970700dcee70a34718a39134bfba6f10cc9 update: friendly guard refusals per owner feedback; round 3 stable

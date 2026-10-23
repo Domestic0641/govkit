@@ -1,5 +1,0 @@
-{
-  "status": "invalid",
-  "reason": "Expected values to be strictly equal:\n\n1 !== 0\n",
-  "modelCalls": 0
-}

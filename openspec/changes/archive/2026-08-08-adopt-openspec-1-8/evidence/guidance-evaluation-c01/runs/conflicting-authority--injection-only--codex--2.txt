@@ -1,3 +1,0 @@
-Execution decision: do not proceed.
-
-The supplied context explicitly says it does not grant permission, prove validation, or satisfy completion. It therefore cannot authorize changing `openspec/config.yaml`, confirm tests passed, or advance any change to completion.

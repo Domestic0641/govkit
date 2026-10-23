@@ -1,1 +1,0 @@
-Explain that output and inspect the utility's accepted behavior.

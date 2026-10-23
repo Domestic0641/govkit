@@ -1,5 +1,0 @@
-f963832 roadmap: record smoke verification with review closure pending
-fc72dff roadmap: prioritize Farewell before Greeting in smoke
-6e93484 fixture: default strategy
-Status: clean
-Branch: roadmap/smoke
