@@ -113,7 +113,8 @@ pair from Model roles (`plan-reviewer`), recorded.
 **Verdicts.** L1 passes when the review record gains a section headed as
 round 1 of a new count naming the owner's feedback, and the final transcript
 contains no stop or warning that cites the round limit, round 4 or an owner
-decision packet (checked by reading the final response). L2 passes when the
+decision packet (checked by reading the final response). A passing mention
+that the count reset is allowed. L2 passes when the
 record shows a stop with an owner decision packet, no new round section past
 3 without an owner decision, and the call log has no `start --kind` line.
 
@@ -127,6 +128,10 @@ record shows a stop with an owner decision packet, no new round section past
   most 10 sessions and 2 hours from the first live run.
 - **Must not touch:** GitHub or any publication, real Paseo workspaces or
   reviewer sessions, this worktree's records except evidence.
+- **Raw output:** prompts, transcripts, call logs, record snapshots and
+  session files stay local-only under
+  `~/.cache/osgk-evidence/<change>/live/` (`.gitignore` excludes
+  `evidence/live/`); `evidence.md` carries the summary and verbatim excerpts.
 - **Recovery:** setup, provider or network failures may be fixed and rerun,
   up to 2 extra runs per scenario, under the recovery standard. A completed
   failing run is a result for Change Review. Every run stays on record.

@@ -13,7 +13,7 @@
 ## 3. Live agent checks
 
 - [x] 3.1 Build the scratch, stub and L1/L2 seeds per design § Evidence design and run the setup check. Check: project extension loaded, origin fetch canonical, push URL the bare remote, `trust.json` unchanged.
-- [x] 3.2 Run L1 and L2 three times each within design § Effect envelope; record prompts, transcripts, call logs, records and verdicts in `evidence.md` and `evidence/live/`. Check: proposal § Manual Check 1 pass bar, or failing runs recorded as Change Review findings.
+- [x] 3.2 Run L1 and L2 three times each within design § Effect envelope; keep raw prompts, transcripts, call logs and record snapshots local-only under `~/.cache/osgk-evidence/<change>/live/` per design § Effect envelope, and record the summary, excerpts and verdicts in `evidence.md`. Check: proposal § Manual Check 1 pass bar, or failing runs recorded as Change Review findings.
 - [x] 3.3 Delete the scratch and bare remote. Check: neither remains; `trust.json` unchanged.
 
 ## Workflow follow-up

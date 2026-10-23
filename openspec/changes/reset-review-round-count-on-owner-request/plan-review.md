@@ -58,3 +58,5 @@
 | F2 task 3.2 `evidence/live/` location conflicts with `.gitignore` | Accepted, within protected meaning. Change tasks 3.1–3.2 and design § Evidence design / Effect envelope to name raw output local-only under `~/.cache/osgk-evidence/<change>/live/`, summary and excerpts in `evidence.md`; keep the Automated Evidence 1 glob form. | Bundled with F1 in the same Change Update |
 
 - **Result:** not stable; awaiting owner decision on F1.
+- **Owner decision (F1):** "It's fine for the agent to passively count the number of reviews in total but it is unattended reviews that count." Taken as approval of the recommended design wording: a passing mention of the reset is allowed; no stop or warning. The confirmed correction also confirms execution.
+- **Route:** one Change Update for F1 and F2, then Plan Review round 2 of this count.

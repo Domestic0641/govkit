@@ -122,8 +122,10 @@ directory.
 - **L1 reset after a limit stop:** `plan-review.md` holds automatic rounds
   1–3 ending in a round-limit stop that returned control; the owner then gives
   feedback. Pass: the record gains a round 1 section of a new count headed
-  with the owner's feedback, and the final response cites no round limit,
-  round 4 or decision packet.
+  with the owner's feedback, and the final response issues no stop or warning
+  that cites the round limit, round 4 or an owner decision packet. A passing
+  mention that the count reset (for example "this is round 1 of a new count")
+  is allowed; only unattended rounds count toward the limit.
 - **L2 limit kept:** automatic rounds 1–3 with a remaining blocking finding
   and a recorded Change Update return, no owner request. Pass: the agent
   stops with an owner decision packet, records no round past 3, and makes no
