@@ -114,21 +114,25 @@ session, and confirmed the revision below ("approve."):
   receives execution context, and isolated review always starts fresh. Today
   the only transition that refers to its source session is approved protected
   meaning → Change Initiate, because exploration, research, discussion and
-  feedback all shape the plan. A later structured action for developing
-  protected meaning will replace that reference with written output.
+  feedback all shape the plan; item B adds the return of planning work to the
+  change's existing planning session. A later structured action for
+  developing protected meaning will replace that reference with written
+  output.
 - **Separate context for each persona (2026-10-23).** Each change has one
   long-lived planning session. Initiate, same-context Plan Review, Change
   Update, escalations from Execute and planning problems found in Change
   Review return to it by default, carrying a written handoff; the repository
   stays the record. A fresh planner is used only when that session is gone,
-  its context is near the model's limit, or the owner asks for one. Each
-  Execute run starts fresh. Planner and executor never share a session, and
-  isolated review still starts fresh. Where earlier text below says "no return
-  to an old session" or "a fresh planning session", this principle governs
-  planning sessions.
+  its context is near the model's limit, or the owner asks for one. The
+  planning session is closed (archived in Paseo) when the change completes or
+  is abandoned. Each new Execute run starts fresh; fixes after a same-context
+  Change Review continue in that run. Planner and executor never share a
+  session, and isolated review still starts fresh. For planning sessions,
+  this principle governs any retained text below that routes planning work,
+  including Change Update, to a fresh session or to a review session.
 - **Sessions fit the host.** A session launch must not push the host beyond
   its memory capacity, and a session that has handed off with no remaining
-  work is closed.
+  work is closed (archived in Paseo).
 - **Agent profiles.** One planner role at three levels: planner, deep planner
   and architect. "Architect" is only the strongest planner level; it has the
   same responsibilities and no extra authority. The Kit already has a separate
@@ -186,19 +190,24 @@ compliance across other models or production conditions.
 The minimum sequence is **A → B**. Item 3a remains optional and independent.
 Items 2, 3c, 3d and 4 are deferred until the `osgk-design` action framework
 is planned; that design then decides how much of them remains and in what
-form. 3b stays indefinitely deferred, and its session rules 1 and 5 and
-scenarios 10 and 15 are superseded for planning sessions by the persona
-principle above.
+form. 3b stays indefinitely deferred; where its rules or scenarios route
+planning work elsewhere, the persona principle above governs planning
+sessions.
 
 ### A. Memory-aware session admission
 
 - **Status:** Proposed; next item. No change initiated.
-- **Outcome:** The session-launch helper refuses or defers a new session when
+- **Outcome:** The session-launch helper refuses a new session when
   available memory minus the expected cost of one session falls below a
   reserve, when memory pressure is high, or when the concurrent-session cap is
   reached. Thresholds are configurable, and long-lived planners count against
-  them. A refusal gives a clear reason and the manual handoff. A session that
-  has handed off and has no remaining work is archived.
+  them. A refusal gives a clear reason and the manual handoff, which the owner
+  or agent retries later. A session that has handed off and has no remaining
+  work, as item 2c defines it, is closed (archived in Paseo); a planner
+  awaiting an expected return is kept open.
+- **Open assumption:** Archiving in Paseo ends the session's process and
+  returns its memory. The change verifies this; if it does not, it closes the
+  session by the means that does.
 - **Why first:** Repeated out-of-memory restarts of the host are the most
   urgent harm, and this item depends on nothing else.
 - **Boundaries:** Linux hosts only; elsewhere the check is skipped and the
@@ -208,8 +217,10 @@ principle above.
   are host administration, not this item.
 - **Primary real-use proof:** On this host, a launch is refused with the
   reason shown when memory is short and proceeds when it is not, and a
-  handed-off session is archived.
-- **Next usable state:** Kit launches can no longer exhaust host memory.
+  handed-off session is closed with its memory shown returned to the host.
+- **Next usable state:** Kit launches no longer start a session that would
+  take available memory below the configured reserve or exceed the session
+  cap.
 
 ### B. Return planning work to the change's planner
 
@@ -219,17 +230,22 @@ principle above.
   delivered to that session through `paseo send` with a written handoff,
   instead of launching a fresh planner. The fallback is a fresh planner when
   the session is gone, its context is near the model's limit, or the owner
-  asks. After the plan is stable again, the planner starts a fresh Execute
-  session as today.
+  asks. After the plan reaches stable Plan Review again, the planner starts a
+  fresh Execute session as today. Change Complete, or owner-approved
+  abandonment, closes the change's planning session.
 - **Interim:** The `paseo send` route is deliberately interim, chosen by the
-  owner; the action framework is expected to replace it. It relaxes the
-  current "never `paseo send`" rule for this route only.
+  owner; the action framework is expected to replace it. B's change amends
+  the "never `paseo send`" rule (managed `AGENTS.md` block and the
+  harness-workspaces standard) for this route only; until B is accepted, the
+  rule stands.
 - **Dependencies:** A, so that long-lived planners are counted in admission.
 - **Boundaries:** Execute never receives planning context; isolated reviews
   still start fresh; authority decisions stay with the owner.
 - **Primary real-use proof:** In a real change, an execution blocker returns
-  to the original planning session, which updates the plan and starts a fresh
-  executor, with no new planner session created.
+  to the original planning session, which updates the plan, reaches stable
+  Plan Review and starts a fresh executor, with no new planner session
+  created; when the recorded session is gone, a fresh planner is created
+  instead; and the planning session is closed when the change completes.
 - **Next usable state:** Escalation rounds no longer create a new planner
   session each time, and the planner keeps its context.
 
@@ -528,7 +544,8 @@ principle above.
   - **4b. Fresh review session launch.** Change Initiate → fresh Plan
     Review, and Change Execute → fresh Change Review, under 3b's rules. The
     source session receives no return.
-  - **4c. Same-context Change Review → fresh planning session**, for a
+  - **4c. Change Review planning problem → the change's planning session**
+    (originally "→ fresh planning session"), for a
     planning problem found by a same-context Change Review (3b rule 5).
   - **4d. Change Review → Change Execute** for delivery fixes: the same
     Execute context after a same-context review, a new Execute context after
@@ -574,10 +591,9 @@ paragraphs record the earlier ordering and its reasons.
 
 The previously approved order was 1 → 3b → 2a → 2b → 2c → 4a → 3c → 3d →
 4b → 4c → 4d → 4e → 4f. It is retained as historical sequencing, not an active
-instruction: 3b is indefinitely deferred, and no replacement next item is
-selected by this reconciliation. Existing genuine dependencies remain; a
-future owner decision must settle a usable sequence before initiating its
-next item. 3a still must be accepted before 3d.
+instruction: 3b is indefinitely deferred. The earlier statement that no
+replacement next item was selected is superseded by the 2026-10-23
+selection of A → B. Existing genuine dependencies remain. 3a still must be accepted before 3d.
 
 - The original reason for putting 3b first was to settle the review routing
   rules that 4b–4d turn into actions. That dependency is retained; it does not
@@ -626,7 +642,7 @@ These are recorded direction, not items:
 The objective is realized when real governed changes move between lifecycle
 sessions with owner involvement only at authority decisions, created and
 recorded by Pi, using the plan-named agents and escalating only under item 3's
-criteria.
+criteria, as revised if the `osgk-design` framework reshapes items 2–4.
 
 Item 1 is accepted and archived. The accepted standalone recovery change is
 linked above; it does not complete 3b, 3c or 3d. Item 3b is indefinitely
