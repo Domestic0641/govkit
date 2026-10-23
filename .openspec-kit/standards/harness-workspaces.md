@@ -295,7 +295,8 @@ node .openspec-kit/bin/session-handoff.mjs profile --kind plan
 The shared helper validates exact provider/model/thinking inventory, then uses
 a short title, `#<n> <workflow> [<marker>]`, capped at 200 characters. `<n>`
 is the number of sessions, archived included, listed for the workspace's
-cwd before the launch, plus 1; if the listing fails the title is
+cwd before the launch, plus 1. Sessions whose cwd can't be resolved are not
+counted. If the listing fails or can't be read, the title is
 `<workflow> [<marker>]`. The marker is eight hex characters. Neither the
 change name nor handoff prose enters the title; handoff prose stays in the
 packet. After a start failure or

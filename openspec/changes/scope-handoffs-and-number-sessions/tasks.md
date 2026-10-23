@@ -18,7 +18,7 @@
   `#<number> <label> [<marker>]`, or `<label> [<marker>]` without a number.
   Remove the `OSGK ` prefix, any leading `osgk-` in the label and the change
   component. Keep the cap, the marker check and `title-cannot-fit`.
-- [ ] 2.2 In `launchSession`, before the first start, list sessions once with
+- [x] 2.2 In `launchSession`, before the first start, list sessions once with
   `run(['ls', '--all', '--json'])`. Count entries whose `~/`-expanded `cwd`
   realpath equals the workspace `cwd` realpath, and pass `count + 1` as
   `number`. Resolve each entry separately; an entry whose `cwd` is missing or
@@ -28,7 +28,7 @@
   title-rejection retry to truncate the label to 40 characters with the same
   number and marker, and record the correction as `shorten-label`. Leave
   recovery, adoption and the `change` argument otherwise unchanged.
-- [ ] 2.3 Update `tests/session-handoff.test.mjs`. Replace the title test with
+- [x] 2.3 Update `tests/session-handoff.test.mjs`. Replace the title test with
   cases for: number counting (two matching sessions, one archived, plus one
   other cwd gives `#3`); no change name or handoff text in the title; the
   label `osgk-` prefix removed; the cap with the marker intact; and listing
@@ -40,7 +40,7 @@
 
 ## 3. Documentation
 
-- [ ] 3.1 In `harness-workspaces.md`, Bounded launch recovery, describe the
+- [x] 3.1 In `harness-workspaces.md`, Bounded launch recovery, describe the
   `#<n> <workflow> [<marker>]` title and its counting rule, and change "a
   strictly shorter change component" to "a strictly shorter label", per the
   design's Documentation Plan. State that sessions whose cwd can't be
@@ -49,7 +49,7 @@
 
 ## 4. Verify
 
-- [ ] 4.1 Run Automated Evidence 1–3 from the proposal and record the results
+- [x] 4.1 Run Automated Evidence 1–3 from the proposal and record the results
   in `evidence.md`. After the Change Review round 1 correction, rerun them;
   Automated Evidence 4 and the Human Acceptance 1 preview are reused.
 - [x] 4.2 At the delivery checkpoint, launch Change Review through the helper

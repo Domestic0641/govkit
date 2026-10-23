@@ -79,3 +79,31 @@ here.
 - Automated Evidence 4 confirmed: `paseo ls --all --json` lists
   `#2 change-review [0df3527e]`, and the later helper-launched reviewer
   `#3 review change [13c3177e]` in the same workspace.
+
+## Change Review round 1 correction (tasks 2.2, 2.3, 3.1, 4.1)
+
+- **Change:** `nextSessionNumber` in `launch.mjs` resolves each entry's `cwd`
+  separately; an entry whose `cwd` is missing, null or unresolvable is not
+  counted. Only a failed listing or non-array output removes the number.
+  `harness-workspaces.md` Bounded launch recovery now says unresolvable
+  sessions are not counted and that the title is `<workflow> [<marker>]` when
+  the listing fails or can't be read. The "strictly shorter" sentence already
+  read "shorter label", so it needed no edit.
+- **Automated Evidence 1 (rerun):** `node --test tests/session-handoff.test.mjs`
+  passes 43 of 43. The listing-failure test now covers throw and non-array
+  only. New test "an entry with a missing or unresolvable cwd is not counted
+  and does not remove the number" (one matching entry, a nonexistent path, a
+  missing `cwd` and a null `cwd`) gives `#2`.
+- **Automated Evidence 2 (rerun):** the D1 phrases are still present:
+  `harness-workspaces.md:380`, `osgk-change-complete/SKILL.md:98` and `:496`.
+- **Automated Evidence 3 (rerun):** `openspec validate
+  scope-handoffs-and-number-sessions --strict` valid;
+  `node --test tests/documentation-target-review.test.mjs` 2 of 2;
+  `git diff --check` clean; `node --test tests/*.test.mjs` 314 tests, 311
+  pass, 2 skipped, 1 fail. The failure is again
+  `tests/agent-action-runtime.test.mjs` with `ERR_MODULE_NOT_FOUND:
+  @earendil-works/pi-coding-agent`, unrelated to this change.
+- **Reused:** Automated Evidence 4 and the Human Acceptance 1 preview. Neither
+  depends on the fallback condition.
+- **Writing rewrite reconciliation:** the revised Bounded launch recovery
+  sentence keeps the plan's meaning; wording only for flow.

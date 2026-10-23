@@ -71,7 +71,9 @@ async function nextSessionNumber(run, cwd) {
     const entries = JSON.parse(await run(['ls', '--all', '--json']));
     if (!Array.isArray(entries)) return null;
     const here = await realpath(cwd); let count = 0;
-    for (const entry of entries) if (await realpath(expandHome(entry.cwd)) === here) count++;
+    for (const entry of entries) {
+      try { if (await realpath(expandHome(entry.cwd)) === here) count++; } catch { /* missing or unresolvable cwd: not a match */ }
+    }
     return count + 1;
   } catch { return null; }
 }

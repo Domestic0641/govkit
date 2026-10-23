@@ -600,14 +600,20 @@ test('launch numbers the title from sessions listed for the workspace cwd, archi
   assert(calls.findIndex(a => a[0] === 'ls') < calls.findIndex(a => a[0] === 'run'));
 });
 
-test('launch proceeds with an unnumbered title when the listing fails or is unreadable', async () => {
+test('launch proceeds with an unnumbered title when the listing fails or is not an array', async () => {
   const failed = await launchCase({ listFailure: true, failure: null });
   assert.equal(failed.result.status, 'launched'); assert.equal(failed.result.titleNumber, null);
   assert.equal((r => r[r.indexOf('--title') + 1])(failed.calls.find(a => a[0] === 'run')), 'Plan Review [1234abcd]');
-  for (const entries of [{ not: 'an array' }, [{ id: 'x', name: 'x', cwd: '/nonexistent/path' }]]) {
-    const r = await launchCase({ entries, failure: null });
-    assert.equal(r.result.status, 'launched'); assert.equal(r.result.titleNumber, null);
-  }
+  const r = await launchCase({ entries: { not: 'an array' }, failure: null });
+  assert.equal(r.result.status, 'launched'); assert.equal(r.result.titleNumber, null);
+});
+
+test('an entry with a missing or unresolvable cwd is not counted and does not remove the number', async () => {
+  const { result, calls } = await launchCase({ failure: null, entries: [{ id: 'a', name: 'a', cwd: process.cwd() },
+    { id: 'gone', name: 'gone', cwd: '/nonexistent/path' }, { id: 'none', name: 'none' }, { id: 'null', name: 'null', cwd: null }] });
+  assert.equal(result.status, 'launched'); assert.equal(result.titleNumber, 2);
+  const start = calls.find(a => a[0] === 'run');
+  assert.equal(start[start.indexOf('--title') + 1], '#2 Plan Review [1234abcd]');
 });
 
 test('uncertain launch reconciles and inspects before adoption without relying on listing model', async () => {
