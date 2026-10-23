@@ -43,3 +43,50 @@
 ### Result
 
 Not acceptance ready. Human Acceptance 1 is held until the delivery is stable.
+
+## Round 2 — correction delivered at e42462d2
+
+- **Entry provenance:** automatic. Execute-to-Review in the Execute session,
+  after the Plan Review round 2 stable result at `1da2a1b1`. Owner approval:
+  "I'm gonna confirm the meaning and standalone route, and then you can
+  please route this to Opus 5 Low."
+- **Placement:** branch `change/scope-handoffs-and-number-sessions`, clean at
+  `e42462d2`. Review baseline `1da2a1b1`; merge base with `main` `dcd9b07b`.
+- **Coverage / rigor:** `bounded` (returned after a review correction; no
+  reason to treat it as effectively new). Stage 1 context-integrated, in the
+  Execute session. No security, data or publication factor.
+- **Readiness:** tasks 9/9 (CLI, no nested task incomplete); `openspec validate
+  --strict` valid; `git diff --check` clean.
+- **Practice archive:** `merge-conflict` against `main` (`262e77af`) on
+  `openspec/specs/governed-work/spec.md` only, as in Plan Review round 2.
+  This is reported only. It is caused by `main` moving, not by this delivery,
+  and Change Complete still stops on it.
+
+### Stage 1
+
+- **Review Finding 1 (resolved):** `nextSessionNumber` now resolves each
+  entry's `cwd` in its own `try`; a missing, null or unresolvable `cwd` is a
+  non-match. Only a failed or non-array listing returns no number. This
+  matches D3 and task 2.2 word for word.
+- **Review Finding 2 (resolved):** Bounded launch recovery states that
+  sessions whose cwd can't be resolved are not counted and that the title is
+  `<workflow> [<marker>]` when the listing fails or can't be read.
+- **Independent checks at `e42462d2`:** `node --test
+  tests/session-handoff.test.mjs` 43/43, including the new test (matching,
+  nonexistent, missing and null `cwd` give `#2`). Full suite: 311 pass, 2
+  skipped, 1 fail (`agent-action-runtime.test.mjs`, a missing
+  `@earendil-works/pi-coding-agent` package unrelated to this change).
+- **Scope:** the diff since `1da2a1b1` touches `launch.mjs`, the test file,
+  one `harness-workspaces.md` sentence, `tasks.md` and `evidence.md` only.
+  Unchanged paths keep their Round 1 verdict: the D1 sentences, the title
+  format and `shorten-label`, and Automated Evidence 4.
+- **Minimum sufficiency:** one inner `try`/`catch` in the existing loop and
+  one test; no added state or generality.
+- **`skip_specs` / archive applicability:** the delivered behaviour is within
+  the accepted spec text, and the spec is unchanged.
+
+### Stage 2
+
+- **No new findings.** No possible plan change.
+- **Result:** acceptance ready. Automated Evidence 1–4 are verified. Human
+  Acceptance 1 is pending the owner's answer and is not inferred.
