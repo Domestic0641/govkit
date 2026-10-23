@@ -56,3 +56,36 @@ approval.
   (design D4).
 
 Live Check 1 and the Documentation Plan are unchanged.
+
+## Round 2
+
+### Preflight
+
+- **Entry:** automatic, after Change Update `c13b20a9`. This is round 2 of the
+  current count.
+- **Coverage:** bounded. The changed surfaces are design D1/D2/D4, a new
+  § Evidence design, proposal What Changes items 1, 2 and 4, Automated
+  Evidence 1, tasks sections 1–2 and this record. Each direct effect is known.
+  The protected outcome is unchanged.
+- **Rigor:** Verification. Each correction maps directly to a verified finding.
+- **Stage 1 mode:** context-integrated.
+- **Archive rehearsal** (`--target-ref origin/main`): `passed`. Strict
+  validation passes.
+
+### Stage 1 and Stage 2
+
+- RF1–RF4 are each realized in the plan with exact locations: design D1–D4
+  and § Evidence design, Automated Evidence 1 cases 1–4, and tasks 1.1–1.5 and
+  2.1–2.2. No stale text remains: "Manual Check", "every existing branch" and
+  the deferred D2 projection check were all removed.
+- `createOsgkExtension` calls `registerActionBash(pi)` with one argument, so
+  an optional second parameter does not change production behaviour.
+- Live Check 1 still covers the D3 runtime message under the live-behaviour
+  rule. The preserve claim is proved mechanically by the existing standalone
+  cases and case 4.
+- No new findings.
+
+### Result
+
+**Stable.** The plan is ready for Change Execute under the owner's confirmed
+execution authority ("approve.").
