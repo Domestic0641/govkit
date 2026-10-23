@@ -118,3 +118,28 @@
 - **Dispositions:** no open findings. **Result:** plan stable at `4ae3aada`.
 - **Execution authority:** the owner's approval of R1 and its routing, and "approve standalone".
 - **Route:** Change Execute in a fresh session: tasks 3.4–3.6 only, then Change Review.
+
+## Round 1 (new count: Change Review round 2 of the owner-requested count, findings F7, F8)
+
+- **Reviewed checkpoint:** `192134db` (`execute:`), clean. `main` (`74e19918`) has moved past the branch base; the archive rehearsal `--target-ref main` `passed`
+- **Provenance:** automatic, from Change Review (`findings.md` round 2, F7 and F8)
+- **Round count:** a section for an originating Change Review round starts a new count; round 1
+- **Coverage / rigor:** `bounded`; Focused. Only design § Evidence design (R1 Phase B), § Effect envelope and task group 3 are affected
+- **Stage 1 mode:** context-integrated
+- **Readiness:** `isPlanningComplete: true`; strict validation valid
+
+### Stage 2 dispositions
+
+| Finding | Disposition | Route |
+| --- | --- | --- |
+| F7 Phase B prompt names "task 2" and "X"; the fixture has no task 2, so the agent asked for clarification and wrote no section | Accepted: this is a test-method defect. A concrete prompt proves the same obligation: "I think task 1.2 is missing a check that `widget --help` says what `reset` does, not just lists it. Please look again." But a rerun cannot fit the envelope. The scratch and snapshot were deleted (task 3.6), and the A2 state cannot be restored exactly, so the rerun needs a new setup check plus one Phase A+B session. Only 1 of 16 sessions remains, which leaves no setup run and no retry. The recovery rule blocks a plan with no retry allowance. Raising the budget changes the effect envelope, which is protected meaning. | Owner decision (below) → Change Update → Plan Review → Change Execute → Change Review |
+| F8 Phase A2 read `check-fixture.sh` without running it; its stop cited two causes | Non-blocking. The Phase A+B rerun produces a second Phase A run at no extra cost; record it next to A2 and keep A2's verdict. No separate rerun. | Carried with F7 |
+
+**Owner decision needed.** Options:
+1. **Raise the budget to 19 sessions (recommended).** Rerun one R1 setup check plus one Phase A+B session with the concrete Phase B prompt, and allow one retry. Phase C is not rerun. The 2-hour limit counts from the first rerun session. Everything else in the envelope stays the same.
+2. **Keep 16 sessions.** One Phase A+B run with no setup check and no retry; any setup slip ends R1 with Phase B unmet.
+3. **Accept Phase B as is.** The agent stated the reset and issued no limit stop, but no record section exists. This lowers the R1 pass bar, which is an acceptance change.
+
+**Change Update packet (option 1):** design § Evidence design: replace the Phase B prompt with the concrete one above, keeping "same session as Phase A". § Effect envelope: total budget 19 (16 used or allotted + 3 for the rerun: setup, A+B, one retry). Recovery and the stop list stay the same. tasks.md: add 3.7 (rebuild the R1 scratch and run the setup check), 3.8 (run Phase A+B with the new prompt; record verdicts in `evidence.md` next to A2/B, all runs kept) and 3.9 (clean up; `trust.json` unchanged). Preserved: D1/D2, spec deltas, Automated Evidence 1, L1/L2, R1 A2/C verdicts and Human Acceptance 1.
+
+- **Result:** not stable; the owner must choose before Change Update.
