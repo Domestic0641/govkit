@@ -363,3 +363,8 @@ Scope packet: base `1e7c8974`.
 - **Coverage / rigor:** bounded, Focused, context-integrated. Round 2 of this count.
 - **Stage 1:** every CR-10 site has a task and a replacement. CR-12's ordering (records before deletion, deletion committed before the rewrite) protects the evidence. Tasks 7.4 and 7.6 carry the change-review re-check and the map/waiver obligations. Recovery is defined: the backup ref restores the branch, and a lease rejection stops for the owner. No new defect.
 - **Stage 2:** CR-10, CR-11 and CR-12 are closed in the plan. **The plan is not stable until the owner decides PR5-1.** If A, the proof cell becomes **waived** (a record-only edit), the plan is stable, and Change Execute starts group 7 under the existing approval.
+
+### Owner decisions
+
+- PR5-1: "wave it" (2026-10-23). The compact-record claim's live check is **waived**, with the limitation recorded in the proposal's claims table.
+- **Stage 2:** PR5-1 is closed. The plan is **stable** at this commit. Execution authority: the owner's 2026-10-23 approval (a) and (b) covers Change Execute of group 7, including the history rewrite and the lease push.

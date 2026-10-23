@@ -185,7 +185,7 @@ owner decided the proof for each (Plan Review round 1 F1: "approve decision
 | Change Initiate lists claims for a change to a project's own AI system | change | Live: LC3b (synthetic premise) |
 | Change Review rejects a pass that rests only on the agent's own report | change | Live: LC4 (committed-record basis **waived** by the owner after Change Review round 1) |
 | Reworded triggers and role sentence (design D6, CR-10 and CR-11) | preserve | No behaviour change expected: meaning-neutral rewording that keeps the inline examples and links |
-| An executor records a live run as a compact per-run record and commits no raw output (design D6, CR-12) | change | **Pending owner decision** (Plan Review, Change Review round 5 entry): live check, or waiver |
+| An executor records a live run as a compact per-run record and commits no raw output (design D6, CR-12) | change | **Waived** by the owner (PR5-1, 2026-10-23). Limitation: uncoached executor compliance is not observed; each Change Review inspects the records directly |
 | Change Initiate adds no claims to a plan with no agent-facing change | preserve | **Waived** by the owner (round 1 F1); low risk. LC2 covers the matching Plan Review side |
 | Change Execute runs checks as the rule says (keeps failed runs, retry limits, verdicts from state) | change | **Waived** by the owner (round 1 F1). Change Review inspects this change's own runs directly |
 | The `live-check` role resolves without changing any launch selection | preserve | Mechanical: Automated Evidence 1–2 |
