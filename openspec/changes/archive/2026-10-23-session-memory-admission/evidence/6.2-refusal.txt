@@ -1,0 +1,23 @@
+{
+  "attempts": [],
+  "admission": {
+    "status": "refused",
+    "reason": "host-memory-insufficient",
+    "failed": [
+      "memory"
+    ],
+    "measured": {
+      "memAvailableMib": 15845,
+      "pressure": 0
+    },
+    "thresholds": {
+      "sessionCostMib": 1536,
+      "reserveMib": 999999,
+      "pressureLimitPercent": 20
+    }
+  },
+  "implementation": "paseo",
+  "status": "refused",
+  "reason": "host-memory-insufficient",
+  "manualHandoff": "Work session approval: 6.2 scratch proof (\"design Effect envelope: 6.2 admission launch\") at 6.2 scratch, for change session-memory-admission at change/session-memory-admission@ca2a02fd492963e31349240d3602f412c2ff4f59 in workspace the change workspace.\nProvider/model/reasoning requested: pi, claude-bridge/claude-sonnet-5-5 / low.\nThis is a work session, not a lifecycle handoff: it does not change the lifecycle stage. Verify your placement matches, establish your own Governance frame, and ask the owner if anything disagrees.\n\n## Owner-approved task\n\nReply only ready.\n\n\n## Source session\n\nPaseo agent 7f984387-140b-47fa-9d7f-4f411382ca53; Pi session 01a169ca-ab7e-75b1-8d5f-e4d9118f721b, file /home/ubuntu/.pi/agent/sessions/--home-ubuntu-.paseo-worktrees-2zzjpg1o-session-memory-admission--/2026-10-23T17-24-12-287Z_01a169ca-ab7e-75b1-8d5f-e4d9118f721b.jsonl."
+}

@@ -196,7 +196,7 @@ sessions.
 
 ### A. Memory-aware session admission
 
-- **Status:** Proposed; next item. No change initiated.
+- **Status:** Done; [session-memory-admission](../../openspec/changes/archive/2026-10-23-session-memory-admission/).
 - **Outcome:** The session-launch helper refuses a new session when
   available memory minus the expected cost of one session falls below a
   reserve, when memory pressure is high, or when the concurrent-session cap is

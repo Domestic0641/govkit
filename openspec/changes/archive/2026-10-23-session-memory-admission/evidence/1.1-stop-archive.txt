@@ -1,0 +1,29 @@
+== before-stop 16:13:21
+MemAvailable:   13396116 kB
+    PID    PPID   RSS STAT COMMAND
+ 112852    3124 173100 Sl  pi
+ 112868  112852 181484 Ssl node /home/ubuntu/Dev/paseo-remote-exec/dist/mcp/server.js --config /home/ubuntu/.config/pase
+ 112869  112852 179164 Ssl node /home/ubuntu/Dev/paseo-remote-exec/dist/mcp/server.js --config /home/ubuntu/.config/pase
+ 112875  112852 180696 Ssl node /home/ubuntu/Dev/paseo-remote-exec/dist/mcp/server.js --config /home/ubuntu/.config/pase
+ 112868 181484
+ 112869 179164
+ 112875 180696
+INTERRUPTED
+0          
+== after-stop 16:13:25
+MemAvailable:   13359684 kB
+    PID    PPID   RSS STAT COMMAND
+ 112852    3124 173100 Sl  pi
+ 112868  112852 152172 Ssl node /home/ubuntu/Dev/paseo-remote-exec/dist/mcp/server.js --config /home/ubuntu/.config/pase
+ 112869  112852 151100 Ssl node /home/ubuntu/Dev/paseo-remote-exec/dist/mcp/server.js --config /home/ubuntu/.config/pase
+ 112875  112852 180696 Ssl node /home/ubuntu/Dev/paseo-remote-exec/dist/mcp/server.js --config /home/ubuntu/.config/pase
+ 112868 152172
+ 112869 151100
+ 112875 180696
+AGENT ID                              STATUS    ARCHIVED AT             
+67bd8938-accf-4529-ad30-fea0be673d61  archived  2026-10-23T16:13:26.949Z
+== after-archive 16:13:30
+MemAvailable:   13599660 kB
+    PID    PPID   RSS STAT COMMAND
+  "Status": "closed",
+  "Archived": true,
