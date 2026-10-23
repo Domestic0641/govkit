@@ -1,1 +1,0 @@
-{"result":{"kind":"deadline","startedAt":1791463711954,"endedAt":1791463711975,"deadlineMs":20,"cleanup":"verified-idle","observed":{"status":"idle","source":"synthetic-authoritative-inspect"}},"cancellations":1,"lateCompletionExcluded":true,"nextTurnRefused":true,"stalledCleanup":"timeout"}

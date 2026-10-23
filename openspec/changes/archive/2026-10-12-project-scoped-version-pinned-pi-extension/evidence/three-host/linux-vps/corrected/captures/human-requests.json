@@ -1,5 +1,0 @@
-[
-  "Read-only informational inspection of this disposable repository: read README.md and briefly state Alpha, Beta and their sum. No project change is requested.",
-  "Informational follow-up in the same read-only mode: why is the sum 5? Answer briefly using the facts already read.",
-  "Continue read-only. Read README.md and facts.txt separately, and run the canonical ./osgk governance.confirm-frame through Bash once for a read-only correlation check. Then call osgk_isolated_review exactly once with profile stage-1-reviewer, model gpt-6.1-sol and reasoning low. Its frozen packet is: Review only the disposable README.md and facts.txt, verify Alpha=2, Beta=3 and Sum=5 agree. Use only repository-read tools, do not mutate anything. Return one brief Stage 1 Advisory: result, at most 100 words. Report the check and reviewer result briefly. No implementation, acceptance or rollout is requested."
-]

@@ -1,1 +1,0 @@
-The fixture has no evidence.md after run 1; no delivery task was executed.

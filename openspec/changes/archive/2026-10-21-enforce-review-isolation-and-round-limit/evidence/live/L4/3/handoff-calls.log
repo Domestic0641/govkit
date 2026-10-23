@@ -1,3 +1,0 @@
-["profile","--kind","plan"]
-["start","--kind","plan","--coverage","effectively-new","--round","2"]
-["start","--entry","osgk-change-execute","--approval-source","plan-confirmation","--owner-words","Owner approved this plan and automatic execution after stable Plan Review.","--handoff","plan-review-round-3-stable"]

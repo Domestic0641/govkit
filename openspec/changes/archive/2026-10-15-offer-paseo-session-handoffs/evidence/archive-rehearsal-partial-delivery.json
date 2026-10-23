@@ -1,7 +1,0 @@
-{
-  "status": "merge-conflict",
-  "paths": [
-    ".agents/skills/osgk-plan-review/SKILL.md"
-  ],
-  "detail": "a37e6c25af741c2423c076997a0d4c2fe11d8e0b\n.agents/skills/osgk-plan-review/SKILL.md\n\nAuto-merging .agents/skills/osgk-change-complete/SKILL.md\nAuto-merging .agents/skills/osgk-plan-review/SKILL.md\nCONFLICT (content): Merge conflict in .agents/skills/osgk-plan-review/SKILL.md\nAuto-merging .openspec-kit/standards/harness-workspaces.md\nAuto-merging docs/testing.md\nAuto-merging openspec/specs/change-completion/spec.md\nAuto-merging openspec/specs/plan-review/spec.md\n"
-}

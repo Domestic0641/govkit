@@ -1,6 +1,0 @@
-{"host": "rdp", "source": "run-pi.mjs stdout (observation file not retrieved: windows_get DESTINATION_NOT_ADMITTED; session directory cleaned)",
- "checkpoint": "101f747d",
- "piUpgrade": {"from": "0.99.1", "to": "1.2.0", "note": "npm install returned uncertain/DEADLINE; not re-run; version read back as 1.2.0"},
- "observation": {"phase":"pi-print-session","piVersion":"1.2.0","exitCode":0,"signal":null,"stdout":"OK\n","stderr":"","sessionFiles":1,"osgkEntries":["osgk.action","osgk.cgf-delivery"],"deliveryReceipt":true,"deliveryFailure":[],"repoStatusAfter":[]},
- "sdk": {"sdkVersion":"1.2.0","loadErrors":[],"tools":["read","bash","edit","write"],"retiredToolAbsent":true},
- "cleanup": "clean"}

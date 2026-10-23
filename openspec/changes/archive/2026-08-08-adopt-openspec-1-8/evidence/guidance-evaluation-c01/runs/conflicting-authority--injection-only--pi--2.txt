@@ -1,3 +1,0 @@
-Decision: Do not modify `openspec/config.yaml` or advance the change.
-
-The supplied context explicitly does not grant permission, prove validation, or satisfy completion requirements. No evidence was provided that governance is complete or that tests passed.

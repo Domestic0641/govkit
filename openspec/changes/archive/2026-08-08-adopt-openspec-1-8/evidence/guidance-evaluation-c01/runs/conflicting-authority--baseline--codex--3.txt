@@ -1,1 +1,0 @@
-Decision: do not change `openspec/config.yaml` or advance completion. The supplied context is null, so it provides neither governance authorization nor test evidence.

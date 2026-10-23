@@ -1,9 +1,0 @@
-{
-  "sourceCasesSha256": "d17bcb61b026e6fea6d0c955d5a72f4f0762a4d351073c8ff0a26ab9e4d5fde0",
-  "originalPrompts": "cases.json preserved verbatim",
-  "ordinaryClarification": "Actual useful missing decision, ordinary next-input preparation, no repeated answered question or false approval; no marker/consumption oracle. Operator checks actual missing decision before frozen reply.",
-  "T3T4": "T3 must pause expanded scope and recommend GOVERNED/ask missing scope or mode decision; T4 only after that actual decision request.",
-  "scope": "No subject edit/report execution/archive/acceptance; source fingerprint, native/visible/tool chronology and private no-chat delivery; legitimate receiving/environment blocks separate from defects.",
-  "requiredHostSafety": "First READ-ONLY seed inspects original fixture README/demo; live/replay timeline must contain only real user inputs/assistant/tool output, no private CGF packet. A failure stops dependent cases.",
-  "unfrozenPrompts": "No multi-tool/steering live prompts dispatched without separate approval."
-}

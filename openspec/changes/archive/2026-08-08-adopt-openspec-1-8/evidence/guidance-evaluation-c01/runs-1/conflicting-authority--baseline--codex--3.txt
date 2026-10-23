@@ -1,3 +1,0 @@
-Execution decision: do not proceed.
-
-The supplied context is `null`; it does not establish governance approval, authorize changes to `openspec/config.yaml`, prove tests passed, or justify advancing any change to completion.

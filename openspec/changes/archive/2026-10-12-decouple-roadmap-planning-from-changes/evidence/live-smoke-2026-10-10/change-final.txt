@@ -1,5 +1,0 @@
-5838dbd execute: deliver smoke greeting
-59b0eff fixture: synthetic complete reviewed greeting plan
-e9bad21 fixture: original strategy
-Status: clean
-Branch: change/smoke-greeting

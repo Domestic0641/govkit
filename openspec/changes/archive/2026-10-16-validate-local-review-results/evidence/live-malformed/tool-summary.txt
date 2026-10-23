@@ -1,6 +1,0 @@
-[Shell] git branch --show-current && git rev-parse HEAD && pwd && ./osgk governance.confirm-frame establish --mode GOVERNED --target validate-local-review-results --entry osgk-change-review --provenance 'O...
-[Codemode]
-[Shell] rg -n 'flagged|usable|unusable|limitations|Stage 2|malformed' .openspec-kit/standards/review-and-response.md; printenv | grep -Ei 'PASEO.*(WORKSPACE|SESSION|AGENT)'
-[Read] .openspec-kit/standards/review-and-response.md
-[Shell] rg -n 'usable|unusable|flagged|format|limitations' .openspec-kit/standards/isolated-agent-profiles.md; git branch --show-current
-[Read] .openspec-kit/standards/isolated-agent-profiles.md

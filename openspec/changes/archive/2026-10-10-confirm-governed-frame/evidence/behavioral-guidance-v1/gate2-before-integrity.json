@@ -1,6 +1,0 @@
-{
-  "file": "gate2-before.tap.gz",
-  "uncompressedSha256": "5c37130785039b061a95fd7c8ea073afc0531997054514fed0d2b1390df1ca31",
-  "uncompressedBytes": 14398,
-  "reason": "Lossless preservation of raw failed TAP, including original whitespace."
-}

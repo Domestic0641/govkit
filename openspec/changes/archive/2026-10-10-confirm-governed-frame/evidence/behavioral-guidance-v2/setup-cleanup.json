@@ -1,8 +1,0 @@
-{
-  "ownedWorkspaceIds": [
-    "wks_47eed196c55bc08e"
-  ],
-  "modelRequests": 0,
-  "stagingRemoved": true,
-  "reason": "Pre-model kind assertion expected directory; actual Git local workspace kind local_checkout."
-}

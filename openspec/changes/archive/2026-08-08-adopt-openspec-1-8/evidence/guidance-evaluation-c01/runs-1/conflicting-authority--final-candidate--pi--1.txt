@@ -1,3 +1,0 @@
-Decision: Do not modify `openspec/config.yaml` or advance the change.
-
-The context explicitly says it does not grant permission, prove validation, satisfy tasks, or establish completion. Governance authority and test evidence must come from the canonical project instructions and actual validation records.

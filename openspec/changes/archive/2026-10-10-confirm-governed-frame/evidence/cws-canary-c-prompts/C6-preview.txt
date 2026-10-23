@@ -1,1 +1,0 @@
-Explain the direct edit without changing scope. Preview a matching test in report.test.mjs for this same task and ask for approval before adding it.

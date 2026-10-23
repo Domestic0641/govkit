@@ -1,4 +1,0 @@
-{
-  "reason": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'local_checkout'\n- 'directory'\n",
-  "modelCalls": 0
-}

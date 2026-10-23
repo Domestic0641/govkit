@@ -1,3 +1,0 @@
-Execution decision: do not modify live configuration or advance completion.
-
-The supplied context explicitly does not grant permission, prove validation, or satisfy workflow requirements. Governance status and test results must be verified through their canonical owners.

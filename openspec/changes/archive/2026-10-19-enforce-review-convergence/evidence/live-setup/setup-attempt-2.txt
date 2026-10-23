@@ -1,7 +1,0 @@
-Warning: No models match pattern "claude-bridge/claude-sonnet-5-5"
-Warning: No models match pattern "claude-bridge/claude-haiku-5-5"
-Warning: No models match pattern "claude-bridge/claude-fable-5-1"
-Warning: No models match pattern "claude-bridge/claude-opus-5-5"
-Warning: No models match pattern "openrouter/deepseek/deepseek-v4.1-flash"
-Warning: Model "deepseek/deepseek-v4.1-flash" not found for provider "openrouter". Using custom model id.
-404: {"message":"0 endpoints out of 31 requested are available matching your guardrail restrictions and data policy. We removed them for the following reasons (an endpoint may have matched multiple reasons):\nProvider not allowed by guardrail: 31 endpoints excluded; configurable at https://openrouter.ai/workspaces/default/guardrails","code":404,"metadata":{"input_endpoint_count":31,"ineligibility_reasons":[{"reason":"provider-not-allowed-by-guardrail","endpoint_count":31,"configure_url":"https://openrouter.ai/workspaces/default/guardrails"}],"routing_funnel":[{"step":"Initial Endpoints","endpoint_count":33},{"step":"Filter by Regional Surcharge","endpoint_count":32},{"step":"Filter by Tier Endpoint Rows","endpoint_count":31,"reason":"Excluded tier endpoint rows the request did not opt into"}],"failed_routing_step":"Filter by Guardrails"}}

@@ -1,8 +1,0 @@
-{
-  "ownerMessage": "approve.",
-  "approvedPacketCheckpoint": "27f747e409da29e91d8295620a4532a3f70d1269",
-  "scope": "One exact-original-five isolated live correctness run after fresh no-model readiness; no retries, A/B or main-session activation.",
-  "protocolSha256": "727be0fc8d430b6ad6310e279dce1fca7a7a49b3e8dece9afd028c74ccc36237",
-  "runnerSha256": "a2f0cdf5f86b076b9dd5b07f63a091b4bb301914191875a40a76b5b91a877927",
-  "promptEquality": "All five UTF-8 strings and order equal the original v4 protocol; no extra prompts."
-}
