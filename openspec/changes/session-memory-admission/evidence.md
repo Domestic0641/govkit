@@ -77,3 +77,11 @@
 - **Options:** (1) remove entirely [owner chose this]; (2) keep it optional and off by default.
 - **Recommendation:** option 1, as chosen. After Update, task 6.1 needs no archiving, and delivered code, tests and docs for the cap must be removed in Execute.
 - **Delivered work to revisit:** `admission.mjs` (cap setting, trigger, `openAgents` count, `ls --json`), `session-admission.yaml`, the harness-workspaces table and trigger list, and the cap and open-agent cases in `tests/session-handoff.test.mjs`. Task 6.1's evidence is not yet recorded.
+
+## Change Review round 1 — Preflight
+
+- **Provenance:** automatic (Execute frozen result at `048994d0`, all 12 tasks done).
+- **Review baseline:** none independently reviewed for delivery; plan base `fe979660` (last stable plan before delivery). Round 1 of at most 3.
+- **Coverage:** new. Factors: scope (new module, two launch paths, new operation with a destructive-adjacent stop/archive, standard edits); risk (stops and archives live agents, so a wrong match would end a planner); complexity moderate; reversibility good for code, none for an archived session; invalidated claims none; directly provable (unit cases plus real use in 6.2 and 6.3).
+- **Stage 1 mode:** isolated, read-only, through the session-handoff helper.
+- **Scope packet:** paths are exactly the design § Effect envelope writes (`admission.mjs`, `index.mjs`, `paseo.mjs`, `review.mjs`, `bin/session-handoff.mjs`, `session-admission.yaml`, `harness-workspaces.md`, `tests/session-handoff.test.mjs`, this change's `tasks.md`, `evidence.md`, `evidence/**`). Completed labels 1.1, 2.1–2.4, 3.1, 3.2, 4.1, 5.1, 6.1 (withdrawn), 6.2, 6.3. Known limitation: `tests/agent-action-runtime.test.mjs` fails to load without `node_modules`, identically on the plan base.
