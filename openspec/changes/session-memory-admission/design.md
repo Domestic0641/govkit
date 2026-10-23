@@ -58,27 +58,29 @@ one of:
   | Expected cost of one session | `session-cost-mib` | `OSGK_SESSION_COST_MIB` | 1536 |
   | Reserve | `reserve-mib` | `OSGK_SESSION_RESERVE_MIB` | 3072 |
   | Pressure limit | `pressure-limit-percent` | `OSGK_SESSION_PRESSURE_LIMIT` | 20 |
-  | Session cap | `session-cap` | `OSGK_SESSION_CAP` | 10 |
 
   The "Default" column is simply the content of the shipped file. Every key
   is required in the file, and environment overrides are optional. Every
-  value must be a non-negative integer, and the cap must be at least 1. A
+  value must be a non-negative integer. A
   missing file, a missing key, or any other value from either source is
   refused as `session-admission-config-invalid`.
 - **Measurements.** It reads `MemAvailable` from `/proc/meminfo` and
   `some avg10` from `/proc/pressure/memory`. If the pressure file is missing,
   for a kernel without PSI, it records `pressure: 'unavailable'` and applies
-  the other two checks. It counts open agents with `run(['ls', '--json'])`.
-  That command excludes archived agents by default and is host-wide, because
-  no `--cwd` is passed.
-- **Refusal.** It refuses when any of these is true:
+  the reserve check. It does not count or list agents; admission depends on
+  memory capacity only, not on the number of sessions.
+- **Refusal.** It refuses when either of these is true:
   - `MemAvailable − cost < reserve`
   - `avg10 > limit`
-  - `open ≥ cap`
 
   `failed` lists every trigger that fired. A failure to read `/proc/meminfo`
-  or to list the agents is a refusal with the same reason and
-  `measured.<field>: 'unreadable'`. Admission is never assumed.
+  is a refusal with the same reason and `measured.memAvailableMib:
+  'unreadable'`. Admission is never assumed.
+
+  An earlier version of this plan also refused when the open-agent count
+  reached a cap (`session-cap`, `OSGK_SESSION_CAP`, default 10). The owner
+  removed that trigger during Execute; delivered cap code, config, tests and
+  documentation are removed (task 2.4).
 
 The check is called in two places:
 
@@ -197,11 +199,11 @@ In `.openspec-kit/standards/harness-workspaces.md`:
   later or close idle sessions; there is no queue."
 - **New subsection `### Host memory admission`,** before "Work transitions
   inside a stage". It contains:
-  - the three triggers;
+  - the two triggers (reserve and pressure), and that there is no limit on
+    the number of sessions: admission depends on memory capacity only;
   - the settings table from D1;
   - a statement that the variables are per host and override the Kit file;
-  - "Linux only; elsewhere skipped and reported";
-  - the count covers every open agent, including long-lived planners.
+  - "Linux only; elsewhere skipped and reported".
 - **Same subsection, a receiver paragraph:** a lifecycle packet with a
   "Source session close" section means that the source was this change's
   executor and that its work ended at the handoff. After its placement check,
@@ -227,10 +229,10 @@ link to the subsection and a list of the environment variables.
   beginning with `run` (session start). Proposal § Automated evidence 1 lists
   the cases.
 - **Real use.**
-  - D4 assumption check.
+  - D4 assumption check. (Recorded.)
   - Refusal: run `OSGK_SESSION_RESERVE_MIB=999999 node .openspec-kit/bin/session-handoff.mjs start --work ...` with a trivial owner-approved task. Expect a refusal; no agent is created.
-  - Admission: run the same launch without the override (and with enough
-    agents archived, see Risks). Expect it to be admitted. Close it afterwards
+  - Admission: run the same launch without the override. Expect it to be
+    admitted, regardless of how many agents are open. Close it afterwards
     with the D4 means, not `close-source`.
   - `close-source` on a real agent: start one scratch agent with an approved
     direct `paseo run --workspace <this change's workspace> --title "OSGK osgk-change-execute session-memory-admission [5c7a7c40]"`,
@@ -273,11 +275,10 @@ link to the subsection and a list of the environment variables.
 
 ## Risks / Trade-offs
 
-- **The default cap (10) is below today's open count (20).** Every Kit launch
-  on this host is refused until idle agents are archived or
-  `OSGK_SESSION_CAP` is raised. This is intended. The refusal lists the count,
-  and the standard says what to do. The executor reports it to the owner
-  rather than archiving foreign agents.
+- **No count limit.** Many small idle sessions are admitted while memory
+  allows. This is intended: memory, not session count, is the constraint, and
+  `close-source` returns executors' memory. The reserve still protects the
+  host.
 - **The 1.5 GiB cost is an estimate.** It can be overridden. D4 records one
   measured value.
 - **A race between simultaneous launches.** Accepted (D1).
@@ -296,7 +297,8 @@ use the defaults.
 The `governed-work` behavior changes, so delta specs are included:
 
 - **ADDED:**
-  - host admission (three requirements);
+  - host admission (three requirements; memory reserve and pressure
+    triggers only, no session cap);
   - executor-only packet marking;
   - the close-source step.
 - **RENAMED and MODIFIED:** "The Paseo implementation exposes only start"

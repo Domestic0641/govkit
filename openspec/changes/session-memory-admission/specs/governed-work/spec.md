@@ -1,15 +1,15 @@
 ## ADDED Requirements
 
 ### Requirement: Kit launches pass host memory admission
-Before starting any session, on both the lifecycle/work path and the isolated-review path, the helper's Paseo implementation SHALL refuse with `host-memory-insufficient` when available memory minus the expected cost of one session is below the reserve, when memory-pressure `some avg10` is above the limit, or when the open, non-archived Paseo agents on the host have reached the cap. A refusal SHALL start no session.
+Before starting any session, on both the lifecycle/work path and the isolated-review path, the helper's Paseo implementation SHALL refuse with `host-memory-insufficient` when available memory minus the expected cost of one session is below the reserve, when or when memory-pressure `some avg10` is above the limit. Admission SHALL depend on memory capacity only; the helper SHALL NOT limit or count the number of sessions. A refusal SHALL start no session.
 
 #### Scenario: Reserve would be breached
 - **WHEN** available memory minus the session cost is below the reserve
 - **THEN** the helper refuses with `host-memory-insufficient`, reports the measured values and thresholds with the manual handoff, and starts no session
 
-#### Scenario: Session cap reached
-- **WHEN** the number of open Paseo agents on the host, including long-lived planners, equals the cap
-- **THEN** the helper refuses with `host-memory-insufficient` naming the cap trigger and starts no session
+#### Scenario: Many sessions open but memory sufficient
+- **WHEN** many Paseo agents are open on the host but available memory minus the session cost is at or above the reserve and pressure is at or below the limit
+- **THEN** the helper admits the launch without counting agents
 
 #### Scenario: Memory pressure high
 - **WHEN** the memory-pressure `some avg10` value is above the limit
@@ -22,9 +22,9 @@ Before starting any session, on both the lifecycle/work path and the isolated-re
 ### Requirement: Admission refusals are explained and not queued
 An admission refusal SHALL report every failed trigger, the measured values and the thresholds, and SHALL return the manual handoff. An unreadable measurement SHALL be refused rather than assumed admissible. The helper SHALL add no queue, lock or retry.
 
-#### Scenario: Agent list unreadable
-- **WHEN** the open-agent count cannot be read
-- **THEN** the helper refuses with `host-memory-insufficient`, reports the count as unreadable with the manual handoff, and starts no session
+#### Scenario: Available memory unreadable
+- **WHEN** `MemAvailable` cannot be read
+- **THEN** the helper refuses with `host-memory-insufficient`, reports the value as unreadable with the manual handoff, and starts no session
 
 ### Requirement: Admission thresholds are configurable per host
 The admission thresholds SHALL come from the Kit file `.openspec-kit/config/session-admission.yaml`, overridden per host by `OSGK_SESSION_*` environment variables. A malformed or missing value SHALL be refused, never ignored. On a platform other than Linux the check SHALL be skipped and the result SHALL say so.

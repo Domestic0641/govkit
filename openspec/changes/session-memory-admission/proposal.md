@@ -43,13 +43,14 @@ gives its memory back.
 1. **Admission check** in `.openspec-kit/lib/session-handoff/`. It runs before
    both Paseo launch paths, lifecycle and work sessions (`startLifecycle`) and
    isolated reviewers (`startReview`), and before any session starts. It
-   refuses when any of these is true:
+   refuses when either of these is true:
    - `MemAvailable` minus the expected cost of one session is below the
      reserve;
    - memory pressure is high: the `some avg10` value in
-     `/proc/pressure/memory` is above the limit;
-   - the number of open (non-archived) Paseo agents, counted across the whole
-     host, has reached the cap. Long-lived planners count.
+     `/proc/pressure/memory` is above the limit.
+
+   Admission depends on memory capacity only. There is no cap on the number
+   of sessions (owner decision during Execute: "approve removing the cap").
 
    A refusal returns status `refused`, reason `host-memory-insufficient`, the
    measured values, the thresholds and the existing manual handoff. There is
@@ -57,7 +58,7 @@ gives its memory back.
    On any other platform it is skipped and the result says so.
 2. **Configuration.** Kit defaults live in
    `.openspec-kit/config/session-admission.yaml`: session cost 1.5 GiB,
-   reserve 3 GiB, pressure limit 20 %, cap 10. Host environment variables
+   reserve 3 GiB, pressure limit 20 %. Host environment variables
    (`OSGK_SESSION_*`) override them, because memory belongs to the host, not
    the repository.
 3. **Closing handed-off sessions.** A source session can't safely archive
@@ -84,7 +85,11 @@ gives its memory back.
 ## Credible alternatives (from confirmation)
 
 - **Admission check only, no closing.** Smaller, but idle sessions keep about
-  1 GB each and soon fill the cap. Rejected.
+  1 GB each and soon exhaust the memory reserve. Rejected.
+- **A session-count cap as a third trigger.** Considered and first planned.
+  Removed during Execute: a fixed count refused every launch on this host
+  even though memory was available, and memory is the actual constraint.
+  Rejected by the owner.
 - **Hard-coded thresholds.** No configuration work, but this host and the
   owner's laptops differ. Rejected.
 
@@ -120,8 +125,7 @@ None.
   Kit because `distribution.txt` includes `.openspec-kit/`.
 - Docs: `.openspec-kit/standards/harness-workspaces.md`.
 - Tests: `tests/session-handoff.test.mjs`.
-- Rollout: with the default cap of 10, launches on this host are refused until
-  enough idle agents are archived. The refusal says so. See design § Risks.
+- Rollout: no rollout step. Launches are refused only when memory is short.
 
 ## Evidence and Acceptance Plan
 
@@ -129,8 +133,11 @@ None.
 
 1. Unit tests in `tests/session-handoff.test.mjs` with injected readings and
    agent lists. Each refusal case makes no `run` call that starts a session.
-   - Refusal for each trigger: memory reserve, pressure, cap. Admission when
-     all three pass. Skip on a non-Linux platform, with the skip reported.
+   - Refusal for each trigger: memory reserve, pressure. Admission when both
+     pass, whatever the number of open agents. No `ls` call is made for
+     admission. Skip on a non-Linux platform, with the skip reported.
+   - A `session-cap` key or `OSGK_SESSION_CAP` variable is not read; the
+     shipped config has no such key.
    - Environment overrides beat the config file. A malformed value is refused
      with a clear reason; it is never silently ignored.
    - The check runs before session start on both the `startLifecycle` and
@@ -171,7 +178,7 @@ None.
 
 - `.openspec-kit/standards/harness-workspaces.md`:
   - a new `### Host memory admission` subsection under "Owner-approved session
-    launch", which is the configuration reference for the four settings and
+    launch", which is the configuration reference for the three settings and
     their environment overrides;
   - an added step in the numbered launch procedure for the admission refusal;
   - a receiver step describing `close-source`;

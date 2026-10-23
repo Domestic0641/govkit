@@ -69,3 +69,26 @@ All findings are accepted. Every correction stays inside the confirmed meaning: 
 - **Human acceptance 1:** the owner accepts the real-use proof. It is not inferred.
 
 **Execution authority:** the owner's plan confirmation ("i approve.", Pi session `01a1694d`) also confirmed Change Execute after a stable Plan Review.
+
+## Round 3 — Change Execute escalation: remove the session-cap trigger
+
+- **Entry:** automatic, from Change Execute (`1e435cf5`, `evidence.md` § "Escalation to Plan Review Stage 2: remove the session-cap trigger"). Delivered work at `a716c55f`. This escalation round is not counted toward the review-round limit. The blocker is new; it does not recur from an earlier one.
+- **Blocker:** with 22 open agents and a default cap of 10, every launch was refused even though memory was sufficient. Tasks 6.1 and 6.2 could not run.
+- **Assessment:** the cap is protected meaning (proposal items 1–2, D1, D5, risks, spec requirement and scenario, task 6.1). Removing it is a protected-meaning correction. The owner confirmed it: "approve removing the cap. update the plan." That confirmation also confirms execution.
+- **Minimum sufficiency:** the corrected baseline keeps two memory triggers, reserve and pressure. It removes the cap setting, the environment variable, the agent count (`ls --json`), the cap scenario and its tests, and the 10-vs-20 rollout risk. `close-source` stays: it frees memory, which the reserve trigger measures. Nothing new is added except the removal task 2.4.
+- **Change Update (same session):**
+  - Proposal: two triggers, memory-only statement, cap added as a rejected alternative, automated-evidence cases, rollout and Documentation Plan settings count.
+  - Design: D1 settings table, validation, measurements and refusal; D5 subsection content; evidence design admission step; risks; specification impact.
+  - Delta spec: the admission requirement drops the cap and adds "SHALL NOT limit or count the number of sessions". "Session cap reached" is replaced by "Many sessions open but memory sufficient", and "Agent list unreadable" by "Available memory unreadable".
+  - Tasks: new 2.4 removes the delivered cap code, config, tests and docs and reruns 5.1. 6.1 is withdrawn.
+- **Preflight on the corrected plan:** `isPlanningComplete: true`; strict validation passes. Archive rehearsal (`--target-ref main`): `passed` with `--preserved-evidence` for the immutable captured outputs `evidence/1.1-run.txt`, `1.1-stop-archive.txt`, `5.1-full-tests.txt` and `6.3-run.txt` (raw command output with trailing whitespace from table columns). Without those flags the raw result is `whitespace-failed`, and only those four captured outputs are flagged.
+- **Stage 1 (bounded, this session):** a `grep` shows no remaining cap wording except the rejected alternative and the history note. The effect envelope is unchanged: 2.4 writes only paths already listed.
+- **Result: stable.**
+
+### Acceptance preview (changes from round 2)
+
+- **Automated evidence 1:** admission cases are now reserve, pressure, admit with many agents open and no `ls` call, `MemAvailable` unreadable, and no cap key read. The other cases are unchanged.
+- **Real-use 2:** the normal admission launch proceeds without archiving agents.
+- The other labels are unchanged. Human acceptance is not inferred.
+
+**Execution authority:** the owner's confirmation of this correction ("approve removing the cap. update the plan.") and the original "i approve." confirmation.
