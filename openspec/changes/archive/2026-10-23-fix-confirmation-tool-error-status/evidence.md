@@ -102,3 +102,8 @@ The owner accepted Automated Evidence 1 (chained failure on the thrown and retur
 - **Protected meaning:** not affected. Only a generated digest in `.openspec-kit/docs/generated/` is stale.
 - **Recommended resolution (needs the owner's exact grant):** regenerate with `node .openspec-kit/bin/generate-agent-action-catalog.mjs`, require `--check` to pass, commit only that path, then resume completion at step 9 onward. Alternative: route to Change Execute, then Review.
 - **State:** real archive done and verified, no spec change, no roadmap write, not integrated, nothing pushed.
+
+### Resolution of the judged stop
+
+- **Owner grant:** "ok" to the recommended option: regenerate only `.openspec-kit/docs/generated/governance-actions.html`.
+- **Applied:** `node .openspec-kit/bin/generate-agent-action-catalog.mjs`; `--check` passes. Only the four `sourceIdentity` lines changed. Recovery checkpoint `d1caa9f4` is retained in the completion lineage.
