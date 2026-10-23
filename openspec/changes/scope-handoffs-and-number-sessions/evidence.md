@@ -117,3 +117,31 @@ here.
   (`#2 change-review [0df3527e]`, `#3 review change [13c3177e]`); the
   round 1 correction was covered by unit tests, not a new live launch.
 - **Next:** the owner also directed Change Complete.
+
+## Change Complete: practice archive stop (judged stop, change left active)
+
+- **Qualified refs:** accepted checkpoint **A** `620552267c115877f67a6630a61f790a84876b47`;
+  target **T** `origin/main` = `262e77afaccba3ad24d0eae9634c91f5a1d076b2`
+  (merge base `dcd9b07b`). Policy `balanced`.
+- **Command:** `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change scope-handoffs-and-number-sessions --target-ref origin/main --json`
+- **Result:** `merge-conflict`, `mechanical: false`. Path
+  `openspec/specs/governed-work/spec.md`, class `judgment`.
+- **Cause:** `main` gained commit `d1eafaf7` (archive of `session-memory-admission`),
+  which edits `governed-work/spec.md` in the same file this change's archive
+  edits. Both sides append requirements at the end of the file, plus `main`
+  modifies other requirements. This change's archive has not run; no
+  specification, archive, link or roadmap write was made.
+- **Judgment of protected meaning:** not affected by the textual conflict.
+  This change's delta only adds two requirements and modifies one
+  ("Session titles are helper-built and capped"), which `main`'s commit did
+  not touch. The conflict is positional. It still needs a grant, because the
+  classifier calls it `judgment`, not `whitespace` or `generated`.
+- **Recommended resolution:** the owner grants one merge of `origin/main` into
+  `change/scope-handoffs-and-number-sessions` before archive. This change's
+  branch does not edit `openspec/specs/` directly, so the merge is expected to
+  be clean and then the rehearsal can rerun against the new base. If the merge
+  conflicts or the rehearsal still fails, stop again. Alternatives: (1) keep
+  the default branch's version of the spec, or (2) keep the change's version
+  for that path; neither fits an append-append conflict. (3) Route to Change
+  Execute, Update and Review; not needed unless accepted meaning is affected.
+- **Archive, Done Status, integration, cleanup:** not performed.
