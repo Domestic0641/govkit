@@ -230,3 +230,16 @@ Correcting this changes protected meaning: the D1/D2 wording, the `governed-revi
 
 - **Result:** not stable. An owner decision on the proposed correction is needed before Change Update.
 - **Owner decision:** "Approve". The correction goes to Change Update and then back to Plan Review. Confirming the correction also confirms its execution.
+
+## Round 2 (count from the owner-rejection round 1)
+
+- **Reviewed checkpoint:** `fcdaedf8` (`update:`), after `fd61eb95`
+- **Provenance:** automatic, Change Update return for PR-F1–PR-F3
+- **Coverage / rigor:** `bounded`; Verification. Stage 1 context-integrated
+- **Recheck:** D1/D2 now reset on any owner direction on the review, across both records; only a sole continue-past-limit decision keeps the count. The governed-review and change-review deltas gained the cross-record and decision-packet scenarios. Proposal § What Changes and the L3 pass bar match. Tasks 4.1–4.6 carry the realization (re-edit the standard and skills, rerun Automated Evidence 1, run L3 3× within the 25-session envelope, clean up). L1/L2/R1 evidence is kept; their trigger is unchanged. Strict validation valid; archive rehearsal `--target-ref main` `passed`; `git diff --check` clean.
+- **Acceptance preview:** Automated Evidence 1 rerun; Manual Check 1 L1/L2/R1 as accepted; L3 3/3; Human Acceptance 1 at Change Review.
+
+### Stage 2
+
+- **Result:** plan stable. **Execution authority:** the owner's "Approve" of the correction.
+- **Route:** Change Execute in a fresh session (tasks 4.1–4.6), then Change Review. That Change Review starts round 1 of a new count, citing this owner decision.
