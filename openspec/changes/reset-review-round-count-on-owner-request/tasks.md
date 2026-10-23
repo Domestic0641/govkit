@@ -1,0 +1,21 @@
+# Tasks
+
+## 1. Reset rule in the standard and skills
+
+- [ ] 1.1 Apply design D1 to `.openspec-kit/standards/review-and-response.md` § Limit repeated correction and review. Check: `git diff` on that file replaces only the one sentence with the D1 text.
+- [ ] 1.2 Apply design D2 to `.agents/skills/osgk-plan-review/SKILL.md` step 3. Check: only the D2 clause is added; links resolve.
+- [ ] 1.3 Apply design D2 to `.agents/skills/osgk-change-review/SKILL.md` step 1. Check: as 1.2.
+
+## 2. Automated evidence
+
+- [ ] 2.1 Run proposal § Automated Evidence 1 (strict validation, `node --test tests/`, link/anchor checks, `git diff --check`, diff-stat path check) and record results in `evidence.md`. Check: all pass, with no edit to `review.mjs` or its tests.
+
+## 3. Live agent checks
+
+- [ ] 3.1 Build the scratch, stub and L1/L2 seeds per design § Evidence design and run the setup check. Check: project extension loaded, origin fetch canonical, push URL the bare remote, `trust.json` unchanged.
+- [ ] 3.2 Run L1 and L2 three times each within design § Effect envelope; record prompts, transcripts, call logs, records and verdicts in `evidence.md` and `evidence/live/`. Check: proposal § Manual Check 1 pass bar, or failing runs recorded as Change Review findings.
+- [ ] 3.3 Delete the scratch and bare remote. Check: neither remains; `trust.json` unchanged.
+
+## Workflow follow-up
+
+- Change Review, owner acceptance (Human Acceptance 1), then Change Complete.
