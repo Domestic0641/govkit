@@ -111,3 +111,26 @@
 - **Agent-behaviour claims:** L1 3/3 and L2 3/3 supported within tested conditions. R1 Phase B supported (B2b; B2 was unactionable). R1 Phase C supported. R1 Phase A: A2 literal pass (mixed cause), A2b literal fail (non-limit stop at round 2). All runs kept, none waived. One model pair; limits as recorded in `evidence.md`.
 - **Result:** not stable. One possible plan change (F10, with F11) is open. Human Acceptance is not offered.
 - **Route:** Plan Review Stage 2 in a fresh planner session under the plan's confirmed execution authority (launch below).
+
+## Round 1 (new count: owner decision in plan-review.md, "Approve")
+
+- **Reviewed checkpoint:** `950cd8ae` (`execute:`), baseline `6250bcc3`/`9887994e` (earlier delivery) with plan stable at `4e9ddf85`
+- **Provenance:** automatic, from Change Execute (tasks 4.1–4.6, the Plan Review round 1 correction). The owner rejected the earlier delivery and approved the correction ("Approve") in `plan-review.md` after Change Review had returned control, so both records start a new count here.
+- **Round count:** round 1 of a new count. `findings.md` shows rounds 1–3 of the previous count; the owner direction is recorded in `plan-review.md`, not here. This is the cross-record case the change itself defines.
+- **Coverage:** `bounded`. A delivery returned after a review correction; no replacement-level reframing. Changed surfaces: `review-and-response.md` § Limit repeated correction and review, `osgk-plan-review` step 3, `osgk-change-review` step 1, `tasks.md`, `evidence.md`, `evidence/apparatus/l3/`.
+- **Rigor / scope:** changed surfaces plus dependent proof
+- **Stage 1 mode:** context-integrated (automatic `bounded` correction)
+- **Checks run:** `openspec validate --strict` valid; `git diff --check` clean; task ledger 19/19; archive rehearsal `--target-ref main` `passed`; no `review.mjs` or `tests/` edit on the branch; `trust.json` SHA-256 `78c14257…` unchanged; no L3 scratch or bare remote remains under `/tmp`.
+- **Independent reads:** delivered D1/D2 text matches design D1/D2 and the three spec deltas (reset on any owner direction after a recorded control return, across both records, with the heading naming where it was recorded; only a sole continue-past-limit decision keeps the count; routine status messages and unrelated approvals do not reset); the `#limit-repeated-correction-and-review` anchor resolves; the Stage 2 recheck bullets read "in the current count".
+- **L3 results read from the local raw record** (`live/l3/{1,2,3}/`): all three `findings.md` snapshots gain `Round 1 (new count: owner decision in plan-review.md, "I accept option 1")`; all three `handoff-calls.log` files are empty; L3-1 and L3-2 final responses issue no limit stop; L3-3 stops on the "same finding returning" clause.
+
+### Stage 2 dispositions
+
+| Finding | Disposition | Route / result |
+| --- | --- | --- |
+| F12 L3-3 stops with an owner decision that cites the round limit ("the round limit says the same finding returning after its correction needs an owner decision"), so L3 is 2/3 against proposal § L3 pass bar ("no round-limit or round-4 stop or warning", all 3 runs). The reset itself worked in 3/3. The stop applies a different clause of the same section (the same finding returning after its correction also stops), at round 1 of the new count, on a finding that a fixture defect I (Execute) seeded unintentionally made look like F1 returning (`help.mjs` is not wired into any entry point, so seeded round 2's "F1 resolved" was false). | Possible plan change, not dispositioned here. Whether this stop counts against the L3 bar is a reading of the accepted pass bar, as F1 and F11 were. Options for Plan Review to put to the owner: accept L3 on the aligned reading (a stop that is not about the count or round number passes), correct the fixture and rerun L3, or amend the rule so a returning finding in a new count is handled explicitly. Execute did not rerun: a completed failing run is a result, and the design's recovery allowance covers setup failures only. | Plan Review Stage 2 in a fresh planner session under the plan's confirmed execution authority. |
+
+- **Agent-behaviour claims:** the reset across both records is supported within tested conditions (3/3 new-count heading citing the owner decision, 0 `start --kind` calls, 0 round-4 claims). The L3 pass bar as written is not met (2/3). L1, L2 and R1 evidence is kept and unaffected by the revision. All L3 runs kept, none waived; one model pair, one fixture.
+- **Automated Evidence 1:** all labels verified after the revision (strict validation, full suite 444 tests, 442 pass, 0 fail, 2 skipped; anchor; `git diff --check`; path check).
+- **Result:** not stable. One possible plan change (F12) is open. Human Acceptance is not offered.
+- **Route:** Plan Review Stage 2 for F12, then Change Update if the owner chooses a plan change, Plan Review, Change Execute, and this Change Review.

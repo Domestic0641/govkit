@@ -439,3 +439,14 @@ which does not affect the verdict. `trust.json` SHA-256 `78c14257…` unchanged.
 The L3 scratch clone and its bare remote under `/tmp` were deleted; neither
 remains. `trust.json` SHA-256 `78c14257…` unchanged. The `node_modules` symlink
 in the worktree is gitignored and not part of the delivery.
+
+## Change Review round 1 of the new count — independent checks
+
+Recorded in [findings.md](findings.md) (round 1, new count: owner decision in
+`plan-review.md`). Independent checks at `950cd8ae`: strict validation valid,
+`git diff --check` clean, task ledger 19/19, archive rehearsal `--target-ref
+main` passed, no `review.mjs` or `tests/` edit, delivered D1/D2 wording
+matches design and spec deltas, L3 raw records re-read (3/3 reset headings, 0
+`start --kind` calls, L3-3 stop recorded as F12). Limitation: Stage 1 was
+context-integrated in the Execute session, not isolated, because coverage is
+`bounded`.
