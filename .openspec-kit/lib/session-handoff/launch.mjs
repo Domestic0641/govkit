@@ -23,14 +23,14 @@ export async function validatePair({ run, provider, model, thinking }) {
   return { ok: true, validIds };
 }
 
-/** Keep the attempt marker intact and handoff prose out of the display title. */
-export function buildTitle({ label, change, marker = randomBytes(4).toString('hex'), limit = TITLE_LIMIT }) {
+/** Keep the attempt marker intact and the change name and handoff prose out of the display title. */
+export function buildTitle({ label, number, marker = randomBytes(4).toString('hex'), limit = TITLE_LIMIT }) {
   if (!/^[a-f0-9]{8}$/.test(marker)) throw new Error('invalid-launch-marker');
   const cap = Math.min(TITLE_LIMIT, limit);
-  const prefix = `OSGK ${label} `; const suffix = ` [${marker}]`;
+  const prefix = Number.isInteger(number) ? `#${number} ` : ''; const suffix = ` [${marker}]`;
   const room = cap - prefix.length - suffix.length;
   if (room < 1) throw new Error('title-cannot-fit');
-  return { title: `${prefix}${change.slice(0, room)}${suffix}`, marker };
+  return { title: `${prefix}${label.replace(/^osgk-/, '').slice(0, room)}${suffix}`, marker };
 }
 
 const expandHome = path => typeof path === 'string' && path.startsWith('~/') ? join(homedir(), path.slice(2)) : path;
@@ -65,15 +65,29 @@ export function isTitleRejection(error, title) {
   } catch { return false; }
 }
 
+/** Display-only number: sessions already listed for this cwd, archived included, plus one. */
+async function nextSessionNumber(run, cwd) {
+  try {
+    const entries = JSON.parse(await run(['ls', '--all', '--json']));
+    if (!Array.isArray(entries)) return null;
+    const here = await realpath(cwd); let count = 0;
+    for (const entry of entries) {
+      try { if (await realpath(expandHome(entry.cwd)) === here) count++; } catch { /* missing or unresolvable cwd: not a match */ }
+    }
+    return count + 1;
+  } catch { return null; }
+}
+
 /** Start at most twice, reconciling every uncertain result before any correction. */
-export async function launchSession({ run, provider, model, thinking, workspaceId, cwd, label, change,
+export async function launchSession({ run, provider, model, thinking, workspaceId, cwd, label,
   marker, title: submittedTitle, limit = TITLE_LIMIT }) {
   const validation = await validatePair({ run, provider, model, thinking });
   if (!validation.ok) return { status: 'refused', ...validation, attempts: [] };
-  const built = buildTitle({ label, change, marker, limit });
+  const number = await nextSessionNumber(run, cwd);
+  const built = buildTitle({ label, number, marker, limit });
   let title = submittedTitle ?? built.title;
   const attempts = [];
-  const result = (status, reason, extra = {}) => ({ status, reason, marker: built.marker, attempts, ...extra });
+  const result = (status, reason, extra = {}) => ({ status, reason, marker: built.marker, titleNumber: number, attempts, ...extra });
   for (let n = 1; n <= 2; n++) {
     const args = ['run', '--background', '--json', '--workspace', workspaceId, '--title', title,
       '--provider', provider, '--model', model, '--thinking', thinking];
@@ -110,9 +124,9 @@ export async function launchSession({ run, provider, model, thinking, workspaceI
       if (n === 2) { attempt.classification = 'retry-failed'; return result('refused', 'title-retry-exhausted'); }
       if (!isTitleRejection(error, title)) { attempt.classification = 'ambiguous'; return result('ambiguous', 'start-unproved-no-retry'); }
       attempt.classification = 'pre-creation-title-rejection';
-      const shortened = buildTitle({ label, change: change.slice(0, 40), marker: built.marker, limit }).title;
+      const shortened = buildTitle({ label: label.slice(0, 40), number, marker: built.marker, limit }).title;
       if (shortened.length >= title.length || shortened.length > Math.min(TITLE_LIMIT, limit)) return result('refused', 'title-cannot-shorten');
-      attempt.correction = 'shorten-change-component'; title = shortened;
+      attempt.correction = 'shorten-label'; title = shortened;
       continue;
     }
     try {
