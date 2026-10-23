@@ -64,10 +64,10 @@ policy facts alone never supply effect permission.
 
 ## Origin and planning authority
 
-Origin: [direct integration roadmap, item 1](../../../../roadmaps/direct-integration-and-clean-branches/roadmap.md#1-direct-integration-and-required-cleanup),
+Origin: [direct integration roadmap, item 1](../../../../roadmaps/archive/2026-10-21-direct-integration-and-clean-branches/roadmap.md#1-direct-integration-and-required-cleanup),
 read from verified published `main` at
 `af1f49c2f947c05d7b0ee2a3dba1d4828ea92e4e` on 2026-10-15. Its
-[review](../../../../roadmaps/direct-integration-and-clean-branches/review.md)
+[review](../../../../roadmaps/archive/2026-10-21-direct-integration-and-clean-branches/review.md)
 records stable strategy; item status is informational and dependencies are none.
 The archived [advisory packet](../../../../improvements/archive/2026-10-15-merge-approved-changes-without-pull-requests/improvement.md)
 is already adopted by that roadmap. Its opt-in, PR fallback and shared Completion

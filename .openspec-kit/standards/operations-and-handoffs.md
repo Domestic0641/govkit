@@ -109,8 +109,7 @@ GitHub-only and fork-only Capture advisors return complete sanitized candidate
 substance manually. They create no repository object, ref, commit or PR. The
 qualified local receiver runs the applicable creation observation and [canonical
 capture procedure](improvement-proposals.md#choose-the-repository-before-capture).
-Read-only historical PR discovery remains part of collision/ownership safety;
-Issue return transport is unchanged and is not an intake alternative.
+Read-only historical PR discovery remains part of collision/ownership safety.
 
 ## Keep one governed Git lineage
 
@@ -617,111 +616,6 @@ remains human managed; ordinary cleanup does not archive or release it.
 ## External advisory work
 
 External advisory semantics are owned by [External advisory work](external-advisory.md). Operations owns the generic checkpoint, publication, exact-state transfer, and recovery mechanics that external advisory and other agent handoffs reuse.
-
-### Return an external advisory packet through an Issue
-
-Substantive advisory reasoning is read-only. The advisory role and transport
-credentials grant no governed-file, branch, review, lifecycle, merge, release,
-or Issue-write authority by themselves. An exact owner-authorized external Improvement Capture intake follows the existing [improvement-proposal procedure](improvement-proposals.md#choose-the-repository-before-capture), not this Issue-return procedure. An outbound assignment requires no Issue. Issue return
-is a separately authorized transport effect, not an Improvement Capture packet,
-roadmap decision, or change approval. Use the steps below for one exact return.
-
-1. **Qualify the proposed effect.** Show the owner the repository, complete exact
-   agent-facing payload, and designated existing Issue or proposed creation of
-   one dedicated return Issue. Disclose whether the same Direction would also
-   cover later conditional state-only closure of that Issue. Obtain Direction
-   for the exact publication before writing. External Advisory owns the direct
-   owner question after the preview. A changed preview needs renewed Direction.
-   Verify private access and the connector's actual read and write operations.
-2. **Choose a supported return surface.** Prefer an ordinary Issue comment only
-   when that exact operation and independent comment read-back are available; a
-   PR conversation comment does not prove Issue-comment support. Otherwise use
-   a designated `## Advisory response` body section only when whole-body
-   replacement and independent read-back are safe. Otherwise return the
-   complete packet manually and state the limit. The approved response is one
-   complete payload. For external Plan or Change Review, include the full packet
-   with minimal assignment and provenance framing; keep the Executive Summary
-   and owner-only negotiation outside it. Convert chat-only formatting to
-   portable Markdown before preview. Keep a new Issue number in transport
-   framing, not in previously approved substantive text.
-3. **Bind the destination.** For a new Issue, create only the disclosed title and
-   initial body: short assignment and checkpoint provenance followed by one
-   empty final `## Advisory response` section. Verify repository, number, title,
-   assignment, and response boundary. For an existing Issue, bind authority to
-   its exact number and verify the same facts. Labels, assignees, milestones,
-   PRs, other objects, and cleanup need separate disclosure and authority. On
-   ambiguous creation, inspect exact remote state before any retry; do not
-   choose the newest similar Issue or create a duplicate. Preserve and report
-   any visible partial object.
-4. **Check immediately before a body write.** Coordinate single-writer ownership,
-   reread the Issue, and verify repository, number, assignment, expected body,
-   and one unambiguous response boundary. Preserve the request and unrelated
-   body text exactly. The current connector has no conditional-version update
-   argument: pre-read and later read-back cannot prevent an intervening edit.
-   When concurrent editing is credible, stop and use manual return or a
-   separately proven method that cannot overwrite another writer. Do not
-   induce a race to test this rule.
-5. **Publish the exact approved payload.** On a proven comment path, post the
-   authorized comment. On the body path, replace only the authorized response
-   section. Do not shorten the return, add owner-only negotiation, or overwrite
-   unrelated text. A revision needs a new preview and Direction. Preserve a
-   relied-on earlier response in full or at a recoverable locator; a successor
-   Issue needs its own exact authority.
-6. **Read back the whole result.** Independently fetch and compare repository,
-   number, assignment, workflow, target, checkpoint, unrelated text, and the
-   entire extracted response with the approved preview. Define line-ending
-   normalization before comparing; do not silently trim or edit. A substring,
-   token, or write receipt is insufficient. On mismatch, truncation, missing
-   markers, wrong identity, unexpected body, or ambiguous update, report the
-   residual state and keep manual return available. Read before any retry and
-   retry only when the original authority still covers the exact action.
-7. **Hand off verified work.** After full read-back, use External Advisory's
-   [receiver handoff presentation](external-advisory.md#return-advisory-work) and
-   leave a production Issue open. The receiver first qualifies its
-   workflow, then packet applicability and material host facts, performs local
-   confirmation or Stage 2, records the accepted, narrowed, rejected, or
-   superseded disposition, and preserves useful source reasoning. Retrieval
-   alone is not consumption; adopting every recommendation is not required.
-8. **Close only when eligible.** Require separate qualified authority or the
-   exact publication Direction that disclosed conditional closure. For that
-   route, require the caller's recorded disposition, sufficient repository-local
-   preservation, and the stable terminal gate for authorized resulting work.
-   The calling workflow judges semantic preservation. Rejected, superseded, or
-   no-mutation outcomes need separate closure authority; older Issue approvals
-   gain none retroactively. Before closing, verify exact repository, Issue
-   number, assignment, and retained complete response. Close only Issue state,
-   then independently read back identity, closed state, and unchanged content.
-   Changed content, missing evidence, failure, or ambiguity stops without blind
-   retry and leaves the observed residual state visible.
-
-Manual return remains available whenever capability, permission, destination,
-single-writer ownership, or verification is missing. No automatic close,
-deletion, replacement, or duplicate is authorized as cleanup. Closure is
-transport housekeeping, not acceptance or lifecycle completion; failure to
-close does not undo substantive use. A disposable test Issue may be closed only
-within its explicit test authority.
-
-### Read a complete advisory return Issue
-
-When an advisory receiver has an Issue locator, bind the exact repository and
-Issue number before interpreting content. Retrieve the current Issue body and
-every comment page. Preserve the body as published, and identify each comment
-by ID, author, creation and update timestamps, and returned order. Check the
-pagination to completion using the available next-page signal or exhaustive
-page traversal, and compare a reported comment count when available. A default first page, selected comment, or Issue
-body alone is not complete receipt. Report an unavailable page, failed read,
-identity mismatch, or uncertain order as incomplete rather than silently
-dropping it. Do not claim consumption, disposition, or closure readiness from
-an incomplete source set.
-
-Immediately before the receiver's first disposition write, retrieve the
-comment set again and compare IDs, timestamps, and order with the earlier read.
-Return newly arrived or changed material to the receiver for semantic
-qualification before that write. Record the exact body identity and comment
-set the receiver actually used. [External Advisory](external-advisory.md#receive-returned-advisory-work)
-owns packet-versus-conversation interpretation, owner authority, applicability,
-and lifecycle consequences; this read procedure grants no such authority and
-creates no watcher, polling loop, or transcript store.
 
 ## Apply bounded completion whitespace checks
 

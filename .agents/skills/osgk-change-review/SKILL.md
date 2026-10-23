@@ -71,19 +71,15 @@ and publication decisions remain with the presiding workflow or owner.
 Supply delivery target/checkpoint, frozen scope packet, applicable plan/evidence
 baseline, and bounded review focus. Point to this section and the [shared
 assignment](../../../.openspec-kit/standards/external-advisory.md#establish-the-advisory-assignment);
-do not copy the Change Review procedure. The owner briefing, complete packet,
-destination, and direct publication question still follow the shared return
-rule.
+do not copy the Change Review procedure.
 
 Compose the Executive Summary using [Review & Response's shared scan-first
 rule](../../../.openspec-kit/standards/review-and-response.md#compose-owner-operated-external-stage-1-work),
 including Change Review's defect class, preserved delivery, and likely route.
-After composing it and the complete packet, invoke [External
-Advisory's return-completion procedure](../../../.openspec-kit/standards/external-advisory.md#return-advisory-work). Packet completion is terminal only if that procedure selects manual return or reaches its verified receiver handoff. Keep Issue mechanics with Operations.
+Return the Executive Summary and complete packet manually under [External
+Advisory's return procedure](../../../.openspec-kit/standards/external-advisory.md#return-advisory-work).
 
 ### Receiving returned advice
-
-For an Issue locator, follow [complete Issue-backed receipt](../../../.openspec-kit/standards/external-advisory.md#receive-returned-advisory-work), including body and all comments, before Stage 2 disposition.
 
 After local Preflight, admit applicable findings and remediation realization to
 `## Stage 2 and corrections`. Perform current-host and independent review

@@ -1,6 +1,6 @@
 # Direct integration and clean branches: item 2 completion reconciliation
 
-Previous review: [completion reconciliation revision](review-history/2026-10-17-completion-reconciliation-review.md),
+Previous review: [completion reconciliation revision](2026-10-17-completion-reconciliation-review.md),
 closed at `bd39e94308f120f200f57f801f0e1f12ad713caa`.
 The previous review text is preserved; only its initial-review link was
 adjusted for the history subdirectory.
@@ -25,7 +25,7 @@ and the completed change remain untouched.”
 - **Authorized sequence:** Isolated authoring, checkpoint, review, conditional
   publication to main and safe cleanup of this operation's temporary worktree.
 
-The accepted change is [archived](../../openspec/changes/archive/2026-10-17-isolate-direct-side-work)
+The accepted change is [archived](../../../../openspec/changes/archive/2026-10-17-isolate-direct-side-work)
 and published at `95b0d6ef`. Its instruction and two bounded agent observations
 replace the rejected lane. The overall objective, item identities, dependency
 and sequencing decisions remain unchanged. Marking the whole roadmap complete

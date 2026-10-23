@@ -30,8 +30,8 @@ roles:
       - osgk-change-execute
       - osgk-change-complete
     default:
-      model: openai-codex/gpt-6.1-sol
-      thinking: low
+      model: claude-bridge/claude-sonnet-5-5
+      thinking: medium
     first-line:
       model: claude-bridge/claude-opus-5-5
       thinking: low

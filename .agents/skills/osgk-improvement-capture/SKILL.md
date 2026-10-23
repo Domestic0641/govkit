@@ -36,8 +36,7 @@ significant document drafts where supportable. The default return stops before
 writes, checkpoint and effects remain with the qualified local receiver. External
 advisors return the complete sanitized candidate manually under the shared
 [repository rule](../../../.openspec-kit/standards/improvement-proposals.md#choose-the-repository-before-capture).
-They make no repository-object, ref, commit or PR effect. Existing separately
-authorized advisory Issue transport remains unchanged.
+They make no repository-object, ref, commit or PR effect.
 
 ### Outbound assignment
 
@@ -48,8 +47,6 @@ assignment](../../../.openspec-kit/standards/external-advisory.md#establish-the-
 do not copy the Capture procedure into the handoff.
 
 ### Receiving returned advice
-
-For an Issue locator, follow [complete Issue-backed receipt](../../../.openspec-kit/standards/external-advisory.md#receive-returned-advisory-work), including body and all comments, before packet decisions.
 
 Check applicability and host-only dependencies under the [shared
 receipt](../../../.openspec-kit/standards/external-advisory.md#receive-returned-advisory-work).
@@ -290,5 +287,4 @@ Local-only or declined publication leaves the exact checkpoint retained. Direct
 policy restrictions, drift or ambiguity stop without a PR fallback or retry.
 Report independently verified packet publication separately from safe retained
 cleanup. Capture remains advisory: no roadmap/change promotion, implementation,
-acceptance, release or deployment is authorized. Existing advisory Issue
-transport is unchanged and never substitutes for a canonical improvement packet.
+acceptance, release or deployment is authorized.
