@@ -151,3 +151,45 @@ The plan is **not stable**. A decision packet has gone to the owner.
   - RF5 is applied: `./osgk-test` and `./osgk-test --integration`.
   - AE1 now checks the deletion commit only.
 - The plan returns to Plan Review round 3.
+
+## Round 3 (Change Update return)
+
+### Preflight
+
+- **Checkpoint:** `0cfda6a4`, clean. Strict validation passes. Practice
+  archive `passed`, with no paths.
+- **Coverage:** `bounded`. The return applies exact owner decisions to D3
+  and D4 plus RF5. **Rigor:** Verification. **Mode:** context-integrated
+  Stage 1 in the presiding session.
+
+### Stage 1 and Stage 2
+
+- **R3-1:** proposal Non-goals ("rebases it when it resumes") and the
+  Smallest-outcome chosen row still said "rebase". Corrected mechanically to
+  the approved merge, skip and delete meaning. Meaning is unchanged.
+- Checked:
+  - What Changes, D3, D4, tasks and the Evidence and Documentation Plans are
+    coherent;
+  - AE1 targets the deletion commit only;
+  - the docs edit is owner-approved (2a) and scoped to one sentence, with a
+    no-behaviour-change classification;
+  - no existing commit is rewritten;
+  - `skip_specs: true` still holds, because no accepted behaviour changes.
+- Planning readiness: `isPlanningComplete: true`. All tasks are trackable
+  and carry their settled realization.
+
+### Acceptance preview
+
+- **AE1:** exact deletion.
+- **AE2:** `./osgk-test`, `./osgk-test --integration`, strict validation and
+  `git diff --check`, compared with the baseline.
+- **AE3:** branch alignment per D3.
+- **Human Acceptance 1:** the owner accepts after Change Review.
+
+None is inferred.
+
+### Result
+
+**Stable.** Execution authority: the owner's confirmed meaning ("approve
+all."), as corrected by "option 1." and "the roadmap branch can be deleted.
+otherise approve." (2026-10-23). Next: Change Execute in a fresh session.

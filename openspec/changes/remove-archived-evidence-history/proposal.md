@@ -60,7 +60,7 @@ The owner chose to clean the tree instead, with no rewrite.
   can still accumulate. Prevention, if wanted, is a separate improvement.
 - Rebasing or pushing the published
   `change/proportional-fresh-context-review-routing`. Its owning lifecycle
-  rebases it when it resumes.
+  updates it when it resumes.
 
 ## Capabilities
 
@@ -144,7 +144,7 @@ changed.
 | Baseline | Result | Verdict |
 |---|---|---|
 | Rewrite all history | Blocked by immutable releases. Kept tags retain the evidence. Breaks release builds. | Rejected (Plan Review round 1) |
-| Delete scope A in one commit and rebase the four branches | Clean tree, nothing breaks | **Chosen** |
+| Delete scope A in one commit; merge `main` into the behind branches, skip the completing one, delete the roadmap branch | Clean tree, no commit rewritten | **Chosen** |
 | Do nothing | Evidence stays in the tree | Rejected: owner wants it gone |
 
 Retained complexity and its reason:
