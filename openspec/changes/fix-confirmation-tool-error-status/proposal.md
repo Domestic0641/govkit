@@ -28,14 +28,16 @@ infer success from raw exit status. This change restores that behaviour.
 
 ## What Changes
 
-1. The extension treats a returned bash result with `isError: true` the same
-   as a thrown error, so it goes through the existing native-failure path.
-2. On that path a confirmation's new state is not adopted, so no later
-   `state-result-mismatch` fires (design D2).
+1. When a confirmation attempt ran, the extension treats a returned bash
+   result with `isError: true` the same as a thrown error (design D1).
+   Ordinary bash calls are unchanged.
+2. On that path a confirmation's new state is not adopted and any earlier
+   frame is retired, so no later `state-result-mismatch` fires and the next
+   confirmation starts fresh (design D2, D4).
 3. The native-failure fix text tells the agent to run `governance.confirm-frame`
    as its own bash call (design D3).
-4. A regression test covers a chained confirmation whose last command exits
-   non-zero, and confirms a standalone confirmation still succeeds.
+4. Regression tests cover both Pi failure behaviours (thrown and returned),
+   with and without an earlier frame, plus an ordinary returned failure.
 
 ## Non-goals
 
@@ -107,19 +109,27 @@ bash failure handling.
 
 ## Evidence and Acceptance Plan
 
-### Automated Evidence 1: Regression test
+### Automated Evidence 1: Regression tests
 
-A new case in `tests/agent-action-runtime.test.mjs` runs a confirmation
-`establish` chained with `; false` through the real native bash tool in the
-existing fixture harness. Pass when:
+In `tests/agent-action-runtime.test.mjs`, per design § Evidence design:
 
-- the call is a native failure (thrown error with the native-failure fix text,
-  or a result the harness records as `isError: true`), not success text;
-- the working state is not adopted: the next plain confirmation selects
-  `governance.establish-frame`; and
-- the next `context` projection raises no `osgk-context-binding-changed`.
+1. `nativeFailureOf` unit cases: returned `isError` gives an `Error`; success
+   gives `undefined`; a thrown error passes through.
+2. A confirmation `establish` chained with `; false`, run in a fresh session,
+   once with the real Pi 0.84.4 tool (thrown branch) and once with the wrapped
+   tool (returned branch). Each must give a native failure carrying the D3 fix
+   text, not success text. The next plain confirmation must select
+   `governance.establish-frame` with `state: null`, and the next `context`
+   projection must raise no `osgk-context-binding-changed`.
+3. The same chained case after a frame was already established (both
+   branches). The next confirmation must select `governance.establish-frame`
+   with `state: null`, in the retained and the reopened adapter.
+4. An ordinary failing command with no confirmation, on the wrapped tool: the
+   returned result comes back unchanged (`isError: true`, original `details`),
+   and an earlier frame is preserved.
 
-The existing standalone `establish` cases keep passing.
+Each case fails on the base commit `e09c164b` where it targets new behaviour.
+Existing standalone `establish` and unrelated-failure cases keep passing.
 
 ### Automated Evidence 2: No regressions
 

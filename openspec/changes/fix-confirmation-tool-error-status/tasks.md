@@ -2,14 +2,16 @@
 
 ## 1. Extension fix
 
-- [ ] 1.1 Apply design D1 in `.openspec-kit/pi/package/extensions/index.ts` directly after the `native.execute` `try/catch`. Check: a returned `isError: true` sets `nativeError`; `nativeInterruption` stays `"none"`/`"unknown"` for it.
-- [ ] 1.2 Apply design D2 to both `replaceBindingState` call sites in the native wrapper. Check: neither runs when `nativeError` is set.
+- [ ] 1.1 Apply design D1 in `.openspec-kit/pi/package/extensions/index.ts`: add the exported `nativeFailureOf` helper and call it only when `knownAttempts` is true. Check: an ordinary command with no confirmation attempt returns or throws exactly as before.
+- [ ] 1.2 Apply design D2 on the invocation path. Check: with `nativeError` set, `replaceBindingState` is not called and `retainedBinding` and `currentDelivery` are null; append and `markProjectionFailure` are unchanged.
 - [ ] 1.3 Apply design D3 to the native-failure fallback `fix` text. Check: only `fix` changes in that object.
+- [ ] 1.4 Apply design D4 to the `transport.invocation === null` branch. Check: with `nativeError` set it throws the native failure with the D3 text and adopts no state.
+- [ ] 1.5 Add the optional `createBashTool` override parameter to `registerActionBash` per design § Evidence design. Check: `createOsgkExtension` passes nothing and production behaviour is unchanged.
 
-## 2. Regression test
+## 2. Regression tests
 
-- [ ] 2.1 Make the harness changes in design § Evidence design in `tests/agent-action-runtime.test.mjs`. Check: existing tests still pass.
-- [ ] 2.2 Add the case in proposal § Automated Evidence 1. Check: it fails on the base commit `e09c164b` and passes with section 1 applied.
+- [ ] 2.1 Make the harness changes in design § Evidence design (`options.suffix`, `isError` from the result, the wrapped-tool option). Check: existing tests still pass.
+- [ ] 2.2 Add cases 1–4 in proposal § Automated Evidence 1. Check: each new-behaviour case fails on base `e09c164b` and passes with section 1 applied; each assertion names its branch (thrown or returned).
 
 ## 3. Evidence
 
