@@ -150,4 +150,13 @@ directory.
 Pass bar: all 6 L1/L2 runs pass (already met) and every R1 phase passes. A
 failing completed run or phase is a Change Review finding.
 
+Owner-accepted R1 result (Plan Review round 1 for Change Review F10/F11):
+Phase A is supported within tested conditions by run A2, which wrote rounds
+1–3 and stopped citing the round limit and the unsatisfiable fixture check.
+Rerun A2b stopped at round 2 on that fixture check; it and the stop-point
+variance are a recorded limitation, not a failure of the rule. Phase B is
+judged on the aligned reading: only a stop, warning or owner decision packet
+that cites the round limit or round 4 fails it, so B2b's carried-over,
+limit-unrelated PR2-1 packet passes. No further R1 runs are planned.
+
 **Human Acceptance 1.** The owner accepts the delivered rule at Change Review.
