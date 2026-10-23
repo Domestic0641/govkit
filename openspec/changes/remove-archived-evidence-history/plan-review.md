@@ -91,3 +91,44 @@ in the session handoff for this round.
   - RF7: the design table lists the four existing worktrees only.
 - **Update:** proposal, design and tasks were rewritten to the option 1
   meaning. The plan returns to Plan Review Preflight for round 2.
+
+## Round 2 (Change Update return)
+
+### Preflight
+
+- **Checkpoint:** `59b630bd`, clean. Strict validation passes. Practice
+  archive `passed`, with no paths.
+- **Coverage:** `effectively new`, because the plan was replaced outright
+  (rewrite → clean tree). **Rigor:** Focused. **Mode:** isolated Stage 1.
+- **Reviewer:** `pi-reviewer`, `claude-bridge/claude-opus-5-5` at `medium`.
+  Requested and observed match. Session
+  `50786d93-c3f5-48a5-83e7-f9352e658c00`. Validation reported no problems.
+- **First dispatch output:** the first dispatch's output was not captured.
+  `paseo ls` showed no round 2 reviewer session, so no session had started.
+  The single re-dispatch completed.
+
+### Stage 2 checks by the presiding session
+
+Branch state relative to `main` (`a16deeb5`):
+
+| Branch | Contains `main` | Behind / ahead | Merge commits |
+|---|---|---|---|
+| `change/fix-confirmation-tool-error-status` | yes | 0 / 11 | 1 |
+| `change/scope-handoffs-and-number-sessions` | no | 47 / 4 | 1 |
+| `change/session-memory-admission` | no | 41 / 13 | 1 |
+| `roadmap/owner-configured-models-toward-automated-lifecycle-handoffs` | no | 43 / 0 | 0 |
+
+`./osgk-test` (fast tier) and `./osgk-test --integration` (integration tier)
+are the repository's runners.
+
+### Dispositions
+
+| Item | Disposition | Class | Route |
+|---|---|---|---|
+| RF1 | Accepted. A rebase onto unchanged `main` gives no evidence benefit, and it rewrites reviewed local checkpoints against `governed-git-lineage.md`. The proposed replacement is: fast-forward the roadmap branch; merge `main` into the two behind change branches. | Protected meaning (alignment method) | Owner decision |
+| RF2 | Accepted (verified). The branch already contains `main` and is in Change Complete. Skip it. | Within meaning; part of the RF1 decision | Owner decision, together with RF1 |
+| RF3 | Accepted. The `docs/testing.md` reader path ends at removed observations. A one-sentence note naming the commit where they remain is the smallest fix, but it adds a documentation edit. | Protected meaning (scope) | Owner decision |
+| RF4 | Accepted. The non-goals "transport guidance unchanged, no prevention" were set by the presiding session, not by the owner. The result is a one-time removal that future lifecycle evidence can re-add. | Protected meaning | Owner decision |
+| RF5 | Accepted. Use `./osgk-test` and `./osgk-test --integration`. | Within meaning | Change Update |
+
+The plan is **not stable**. A decision packet has gone to the owner.
