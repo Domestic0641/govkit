@@ -26,3 +26,26 @@
 - **Agent-behaviour claims (live checks):** L2 supported within tested conditions (3/3). L1 reset behaviour supported within tested conditions (3/3 new-count heading, 3/3 no limit stop); literal proposal wording met 1/3 (F1). All six runs kept; none waived.
 - **Result:** not stable. One possible plan change (F1/F2) is open. Human Acceptance is not offered.
 - **Route:** Plan Review Stage 2 for F1/F2 (launch below), then Change Update, Plan Review and Change Execute back to this Change Review.
+
+## Round 2
+
+- **Reviewed checkpoint:** `18860c12` (`execute:`), baseline `a94a35b3`/`ac4a26e0` delivery (round 1), plan stable at `6d0d445e`
+- **Provenance:** automatic, from Change Execute (one Change Update → Plan Review → Execute return for round 1 F1/F2)
+- **Round count:** round 2 of the count from round 1; within the limit
+- **Coverage:** `bounded`. The kit instruction texts are unchanged since round 1. Changed surfaces are `proposal.md` and `design.md` (aligned L1 pass bar and local-only raw-output location), `tasks.md` 3.2 and `evidence.md` (L1 re-verdict).
+- **Rigor / scope:** changed surfaces plus dependent proof
+- **Stage 1 mode:** context-integrated (automatic `bounded` correction)
+- **Checks run:** `openspec validate --strict` valid; `git diff --check` clean; task ledger 7/7; diff since `ac4a26e0` touches no `review.mjs` or `tests/`; delivered D1/D2 wording and `#limit-repeated-correction-and-review` anchor unchanged and intact.
+
+### Stage 2 dispositions
+
+| Finding | Disposition | Result |
+| --- | --- | --- |
+| F1 L1 pass bar | Resolved. The three recorded L1 final responses and empty call logs were re-read in the local raw record. All three add a new-count round headed with the owner's feedback and issue no round-limit stop, round-4 refusal or decision packet; L1/1 and L1/3 carry only a passing reset mention, which the aligned bar allows. L1 3/3 pass. | Closed |
+| F2 task 3.2 location | Resolved. Raw output is local-only under `~/.cache/osgk-evidence/…/live/`; summary and excerpts are in `evidence.md`. | Closed |
+| F3, F4, F5 | Unchanged from round 1 (limitation recorded; full suite 444 tests, 0 fail; rewrap done). | Closed |
+
+- **Agent-behaviour claims:** L1 and L2 each supported within tested conditions (3/3), one model pair; all six runs kept, none waived.
+- **Automated Evidence 1:** all labels verified; unchanged by this round.
+- **New findings:** none.
+- **Result:** stable. Human Acceptance 1 is offered: the owner accepts the delivered rule (reset on a recorded control return followed by an owner review request or feedback; only the agent's own unattended rounds count toward the limit).
