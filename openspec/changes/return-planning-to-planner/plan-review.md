@@ -182,3 +182,24 @@
 - **Owner:** "Ok waive abandonment". The live check for the abandonment
   command is recorded as **waived**, not passed. The owner asked for an
   explanation before deciding on the proof deviations.
+
+## Round 7 — owner decision on proof deviations; stability
+
+- **Owner:** "I approve all of those. Thanks." The owner accepts deviation
+  1 (real launches and sends) and deviation 2 (chained scenarios), and
+  approves replacing the toy repository with a scratch copy of the delivered
+  tip, with this change's directory removed to hide the test. Design D7 was
+  updated as a `bounded` Change Update and checked in context.
+- **Evidence and acceptance preview:** Automated Evidence 1–4 are previewed
+  as planned (unit tests, live scratch proof D7 with scenarios 1–5 and 4b,
+  the D8 review checks, archive validation). The abandonment live check is
+  **waived**. Human Acceptance 1 (the owner judges whether the planner kept
+  its context) is previewed for Change Review; no acceptance is recorded.
+- **Execution authority:** the owner confirmed the protected-meaning
+  corrections in Rounds 5–7 ("I do agree with your recommendations", the
+  streamlining direction, "I approve all of those") and withheld nothing.
+  Under Plan Review's rule, confirming a protected-meaning correction also
+  confirms execution.
+- **Result:** stable. `openspec validate --strict` and the practice archive
+  results are recorded in this commit's check. Next: Change Execute in a
+  fresh session through the helper.

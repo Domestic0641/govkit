@@ -198,8 +198,10 @@ change have no label and are not closed; that is accepted.
 
 Owner-approved. Runs during Change Execute on this host.
 
-- **Setup:** `mktemp -d /tmp/osgk-b-proof.XXXXXX`; `git init` a repository
-  with one commit; install the Kit from this worktree with `./osgk`; register
+- **Setup:** `mktemp -d /tmp/osgk-b-proof.XXXXXX`; clone a scratch copy of this
+  repository at the delivered tip into it, remove
+  `openspec/changes/return-planning-to-planner/` and any path back to the
+  canonical checkout (hide the test), and commit that as the scratch base; register
   it as a Paseo project and provision one change workspace for a trial change
   ("add `hello.txt` with a greeting"). Before the first session, ask the
   owner for a cheap model pair and write a scratch-only
@@ -307,11 +309,13 @@ command has no workflow to exercise; it is covered by `close-source
 --planner` unit tests and its live check is **waived** (owner: "Ok waive abandonment").
 
 **Deviations from `testing-and-evidence.md`** (stated as its Proportionality
-section requires): the proof uses a small fresh repository, real launches and
-chained scenarios. The behaviour under test is real session handoff between
-live sessions, which stubbed launchers cannot show and which needs state
-carried from one scenario to the next; a small repository keeps cost and
-memory low. The Kit itself is installed from the delivered tip.
+section requires): the proof uses real launches and sends, and chained scenarios. The
+behaviour under test is real session handoff between live sessions, which
+stubbed launchers cannot show, and scenarios 2–5 need a live planner and its
+context carried from earlier steps, which a fixture commit cannot hold.
+Effects stay inside one scratch repository and Paseo project, torn down at
+the end. The repository is a real snapshot (the delivered tip), as the
+standard requires. Owner accepted both deviations: "I approve all of those."
 
 ## Evidence approach
 
