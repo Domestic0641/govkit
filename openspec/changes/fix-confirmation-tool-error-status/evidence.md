@@ -76,3 +76,7 @@
 - **Live Check 1 note (RF4):** the plan reads "one run", the envelope allows 5
   sessions. All five ran because none chained a failing command; no run was
   discarded or selected.
+
+## Owner decision on Live Check 1
+
+The owner accepted Automated Evidence 1 (chained failure on the thrown and returned branches, including the oversize branch) as the proof that the observed failure cannot recur, and did not require a reproduced live run. Result stays **not reproduced**; it is not a pass and not a waiver.

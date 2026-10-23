@@ -22,7 +22,7 @@
 | RF1 | D4 branch (`invocation === null`) had no test; task 1.4's check rested on the checkbox | Yes: no case reached the branch | accept | local correction | Execute |
 | RF2 | Case 4 could not detect a change to `details`/`structuredContent`: the wrapper set `details: undefined` itself | Yes | accept | local correction | Execute |
 | RF3 | `evidence.md` cited `4d9b7a6e` where the plan names `e09c164b` | Yes. `git diff e09c164b 4d9b7a6e` shows the extension and test files are identical, so the base run is equivalent | accept | local correction (record) | Execute |
-| RF4 | Live Check 1 was not reproduced in five sessions; it gives no evidence on D3's text | Yes | pending owner decision | n/a | Owner |
+| RF4 | Live Check 1 was not reproduced in five sessions; it gives no evidence on D3's text | Yes | accept as not reproduced (owner decision, see below) | no change | none |
 | RF5 | New constant and helper separated the "Public Pi delivery…" comment from `registerActionBash` | Yes | accept | local correction | Execute |
 
 - RF1–RF3 and RF5 preserve protected meaning and add no effect, so they ran as
@@ -59,5 +59,10 @@
 
 ### Result
 
-Delivery is stable except **RF4 (pending owner decision)**: Live Check 1 is
-recorded as not reproduced. Human Acceptance 1 is still pending.
+Delivery is stable. **RF4 owner decision:** the owner accepted the mechanical
+proof in place of a reproduced Live Check 1, because the original incident
+already records the failure and the fix is proven to prevent it. Live Check 1
+stays recorded as **not reproduced**, neither passed nor waived. Limitation:
+the Pi 1.x returned-failure behaviour is proven through a wrapper that
+converts 0.84.4's thrown error into the returned shape, not on Pi 1.x itself.
+Human Acceptance 1 is still pending.
