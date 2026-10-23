@@ -99,7 +99,17 @@ function finiteVerifierCause(error: any, phase: string) {
 
 // Public Pi delivery and tool bridge. Shared CGF assembly owns observations
 // and validation; Pi owns native ancestry. No semantic routing or pending store.
-export function registerActionBash(pi: ExtensionAPI) {
+const NATIVE_FAILURE_FIX = "The bash command failed, so the working state is not confirmed. Run `./osgk governance.confirm-frame` as its own bash call, then run other commands separately; do not replay effects.";
+
+// Pi 1.x returns a non-zero bash exit as `isError: true`; Pi 0.84.4 throws it.
+export function nativeFailureOf(toolResult: any, thrown: any) {
+  if (thrown) return thrown;
+  if (toolResult?.isError !== true) return undefined;
+  const text = (Array.isArray(toolResult.content) ? toolResult.content : []).map((part: any) => part?.type === "text" ? part.text : "").join("\n");
+  return new Error(text || "Native bash reported a failure.");
+}
+
+export function registerActionBash(pi: ExtensionAPI, createBash: typeof createBashTool = createBashTool) {
   const version = VERSION;
   let forceFresh = true;
   let eventReason = "startup";
@@ -467,7 +477,7 @@ export function registerActionBash(pi: ExtensionAPI) {
           const kind = settingsError.error instanceof SyntaxError ? "parse" : "read";
           throw new Error(`osgk-bash-settings-unreadable: ${scope} settings ${kind} error. ` + recoveryLine("osgk-bash-settings-unreadable"));
         }
-        const native = createBashTool(ctx.cwd, {shellPath: settings.getShellPath(), spawnHook: spawn => {
+        const native = createBash(ctx.cwd, {shellPath: settings.getShellPath(), spawnHook: spawn => {
           const env = {...spawn.env};
           delete env.OSGK_PI_ACTION_CONTEXT;
           delete env.OSGK_PI_CONFIRMATION_TRANSPORT;
@@ -506,6 +516,7 @@ export function registerActionBash(pi: ExtensionAPI) {
             if (!attempts.length) { diagnostic.completionPresent = false; diagnostic.semanticValidated = false; }
             if (attempts.length) {
               knownAttempts = true;
+              nativeError = nativeFailureOf(toolResult, nativeError);
               if (attempts.length !== 1) throw Error("multiple-attempts");
               if (!/^[a-f0-9-]{36}$/.test(attempts[0])) throw Error("invalid-attempt");
               diagnostic.phase = "attempt";
@@ -572,6 +583,14 @@ export function registerActionBash(pi: ExtensionAPI) {
             const {validateWorkingResult} = await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/contracts.mjs")).href);
             const result = validateWorkingResult(transport.result);
             diagnostic.semanticValidated = Boolean(result.determination);
+            if (nativeError) {
+              // A failed native command confirms nothing: adopt no state and retire any earlier frame.
+              retainedBinding = null;
+              currentDelivery = null;
+              markProjectionFailure(ctx, "osgk-confirmation-attempt-unresolved");
+              const failure = {...(transport.failure ?? {status:"error",code:result.code??"native-tool-error",diagnostic:"Native bash reported a failure.",knownOutcome:"Use only the visible recorded result; do not infer successful delivery.",fix:NATIVE_FAILURE_FIX}),nativeDiagnostic:confirmationFailureDetails({...diagnostic,cause:"verification-unavailable"}).diagnostic};
+              throw Object.assign(new Error(JSON.stringify(failure)),{osgk:failure});
+            }
             if (result.determination) {
               currentDelivery = null; // Valid state, even without reusable recording.
               await replaceBindingState(ctx, result.state, toolCallId, qualifiedSourceIdentity ?? '');
@@ -595,7 +614,11 @@ export function registerActionBash(pi: ExtensionAPI) {
           }
           // Validated state supersedes current confirmation context.
           // Retire it before append: recording uncertainty does not undo validity.
-          if (record.result.determination) {
+          if (nativeError) {
+            // A failed native command confirms nothing: adopt no state and retire any earlier frame.
+            retainedBinding = null;
+            currentDelivery = null;
+          } else if (record.result.determination) {
             currentDelivery = null;
             await replaceBindingState(ctx, record.result.state, toolCallId, record.sourceIdentity);
           }
@@ -627,7 +650,7 @@ export function registerActionBash(pi: ExtensionAPI) {
           if (historyRecorded !== true) rendered += "\n\nNative verification diagnostic:\n" + JSON.stringify(confirmationFailureDetails({...diagnostic, cause: "append-uncertain"}).diagnostic);
           if (nativeError) {
             const nativeDiagnostic = confirmationFailureDetails({...diagnostic,cause:["abort","timeout"].includes(diagnostic.nativeInterruption)?"native-interruption":"verification-unavailable"}).diagnostic;
-            const failure = {...(transport.failure ?? {status:"error",code:record.result.code??"native-tool-error",diagnostic:"Native bash reported a failure.",knownOutcome:"Use only the visible recorded result; do not infer successful delivery.",fix:"Report the native failure and stop dependent work; do not replay effects."}),nativeDiagnostic,effects,historyRecorded,historyReason:reason,historyDurability:"unknown"};
+            const failure = {...(transport.failure ?? {status:"error",code:record.result.code??"native-tool-error",diagnostic:"Native bash reported a failure.",knownOutcome:"Use only the visible recorded result; do not infer successful delivery.",fix:NATIVE_FAILURE_FIX}),nativeDiagnostic,effects,historyRecorded,historyReason:reason,historyDurability:"unknown"};
             throw Object.assign(new Error(JSON.stringify(failure)),{osgk:{...record.result,effects,nativeDiagnostic,historyRecorded,historyReason:reason,historyDurability:"unknown",invocationId:record.invocationId}});
           }
           if (currentDelivery?.failed && record.result.kind === "instructions-served") {

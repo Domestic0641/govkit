@@ -86,16 +86,24 @@ mock.method(fs,'readdirSync',function(path,...args) {
 });
 syncBuiltinESMExports();
 after(()=>{mock.restoreAll();syncBuiltinESMExports();});
-const {registerActionBash,confirmationFailureDetails}=await createJiti(import.meta.url).import(join(fixture,'.openspec-kit/pi/package/extensions/index.ts'));
+const {registerActionBash,confirmationFailureDetails,nativeFailureOf}=await createJiti(import.meta.url).import(join(fixture,'.openspec-kit/pi/package/extensions/index.ts'));
 const {SessionManager,SettingsManager,createBashTool,getAgentDir}=await import(pathToFileURL(join(piRoot,'dist/index.js')).href);
 const loadedSystemPrompt=await readFile(join(fixture,'AGENTS.md'),'utf8');
 let serial=0;
 const semantic=mode=>mode==='governed'?{workingMode:mode,frame:{target:{kind:'change',identity:'confirm-governed-frame'},authority:{authorizedEntry:'osgk-change-execute',provenance:['Synthetic fixture owner direction; not authentic approval.']}}}:{workingMode:mode};
-function harness({appendFailure=false,ephemeral=false,existingManager=null,projectTrusted=true}={}) {
+// Converts Pi 0.84.4's thrown non-zero exit into Pi 1.x's returned `isError` result.
+const returnedFailureBash=(cwd,options)=>{
+ const native=createBashTool(cwd,options);
+ return {...native,async execute(...args) {
+  try {return await native.execute(...args);}
+  catch(error) {if(/Command exited with code \d+$/.test(error.message))return {content:[{type:'text',text:error.message}],isError:true,details:undefined};throw error;}
+ }};
+};
+function harness({appendFailure=false,ephemeral=false,existingManager=null,projectTrusted=true,returnedFailure=false}={}) {
  const manager=existingManager??(ephemeral?SessionManager.inMemory(fixture):SessionManager.create(fixture,join(fixture,'sessions-'+(++serial))));
  if(!ephemeral) manager.appendMessage({role:'assistant',content:[{type:'text',text:'Synthetic persistence fixture; no model.'}],api:'openai-responses',provider:'fixture',model:'fixture',usage:{input:0,output:0,cacheRead:0,cacheWrite:0,totalTokens:0,cost:{input:0,output:0,cacheRead:0,cacheWrite:0,total:0}},stopReason:'stop',timestamp:Date.now()});
  const events=new Map(),tools=new Map();
- registerActionBash({on:(name,fn)=>events.set(name,fn),registerTool:tool=>tools.set(tool.name,tool),appendEntry:(type,data)=>{const failure=typeof appendFailure==='function'?appendFailure(type):appendFailure;if(failure===true)throw Error('Synthetic refused native append');manager.appendCustomEntry(type,data);if(failure==='after')throw Error('Synthetic listener failure after append');}});
+ registerActionBash({on:(name,fn)=>events.set(name,fn),registerTool:tool=>tools.set(tool.name,tool),appendEntry:(type,data)=>{const failure=typeof appendFailure==='function'?appendFailure(type):appendFailure;if(failure===true)throw Error('Synthetic refused native append');manager.appendCustomEntry(type,data);if(failure==='after')throw Error('Synthetic listener failure after append');}},returnedFailure?returnedFailureBash:undefined);
  const ctx={cwd:fixture,sessionManager:manager,getSystemPrompt:()=>loadedSystemPrompt,isProjectTrusted:()=>projectTrusted};
  return {manager,events,tool:tools.get('bash'),ctx,async call(operation='',value,options={}) {
    const id='native-fixture-call-'+(++serial);
@@ -105,12 +113,12 @@ function harness({appendFailure=false,ephemeral=false,existingManager=null,proje
     flags.push('--target',value.frame.target.identity,'--entry',value.frame.authority.authorizedEntry,'--provenance',value.frame.authority.provenance.join('\n'));
     if(value.frame.target.roadmap)flags.push('--roadmap',value.frame.target.roadmap);
    }
-   const command=`./osgk governance.confirm-frame ${operation} ${flags.map(quote).join(' ')}`;
+   const command=`./osgk governance.confirm-frame ${operation} ${flags.map(quote).join(' ')}${options.suffix??''}`;
    let result,error;
    try {result=await this.tool.execute(id,{command,timeout:process.platform==='win32'?30:10},undefined,undefined,ctx);}catch(e){error=e;}
    let terminalPersistenceFailure=null;
    if(!options.lostResult) {
-     try {manager.appendMessage({role:'toolResult',toolCallId:id,toolName:'bash',content:[{type:'text',text:result?.content?.[0]?.text??error?.message??''}],isError:Boolean(error),timestamp:Date.now()});}
+     try {manager.appendMessage({role:'toolResult',toolCallId:id,toolName:'bash',content:[{type:'text',text:result?.content?.[0]?.text??error?.message??''}],isError:Boolean(error)||result?.isError===true,timestamp:Date.now()});}
      catch(failure) {terminalPersistenceFailure=failure.code??failure.message;}
    }
    capturedCalls.push({toolCallId:id,operation:operation||'retrieve',authoredInput:value??null,syntheticAppendFailure:appendFailure,terminalPersistenceFailure,syntheticSourceDrift:Boolean(options.sourceDrift),invocationRecord:manager.getBranch().filter(e=>e.type==='custom'&&e.customType==='osgk.action'&&e.data?.native?.toolCallId===id).at(-1)?.data??null,terminalResultOmitted:Boolean(options.lostResult),stdout:result?.content?.[0]?.text??'',error:error?.message??null,structuredResult:result?.details?.osgk??error?.osgk??null});
@@ -1358,7 +1366,7 @@ async function continuityCommand(h, command, signal, onUpdate) {
  const id='continuity-fixture-'+(++serial);
  let result,error;
  try {result=await h.tool.execute(id,{command,timeout:10},signal,onUpdate,h.ctx);}catch(e){error=e;}
- h.manager.appendMessage({role:'toolResult',toolCallId:id,toolName:'bash',content:[{type:'text',text:result?.content?.[0]?.text??error?.message??''}],isError:Boolean(error),timestamp:Date.now()});
+ h.manager.appendMessage({role:'toolResult',toolCallId:id,toolName:'bash',content:[{type:'text',text:result?.content?.[0]?.text??error?.message??''}],isError:Boolean(error)||result?.isError===true,timestamp:Date.now()});
  const actions=h.manager.getBranch().filter(e=>e.customType==='osgk.action'&&e.data?.native?.toolCallId===id);
  return {id,result,error,actions};
 }
@@ -1514,6 +1522,40 @@ test('confirmation continuity: unrelated errors preserve exact state in retained
   const reopened=harness({existingManager:SessionManager.open(h.manager.getSessionFile())});reopened.events.get('session_start')({reason:'startup'},reopened.ctx);
   for(const adapter of [h,reopened]) {const next=await adapter.call();assert.ifError(next.error);assert.equal(next.record.action,'governance.continue-frame');assert.deepEqual(next.record.result.state,first.record.result.state);}
  });
+});
+test('nativeFailureOf: returned isError becomes an error, success and thrown failures are unchanged',()=>{
+ const thrown=new Error('thrown');
+ assert.equal(nativeFailureOf({content:[{type:'text',text:'Command exited with code 1'}],isError:true},undefined).message,'Command exited with code 1');
+ assert.equal(nativeFailureOf({content:[{type:'text',text:'ok'}]},undefined),undefined);
+ assert.equal(nativeFailureOf({content:[],isError:false},undefined),undefined);
+ assert.equal(nativeFailureOf({content:[{type:'text',text:'ignored'}],isError:true},thrown),thrown);
+});
+test('confirmation continuity: chained failing command is a native failure and adopts no state',async(t)=>{
+ const branches=[['thrown (Pi 0.84.4)',false],['returned (Pi 1.x)',true]];
+ for(const [branch,returnedFailure] of branches) for(const prior of [false,true]) await t.test(`${branch}, ${prior?'with':'without'} an earlier frame`,async()=>{
+  const h=harness({returnedFailure});
+  if(prior)assert.ifError((await h.call('establish',semantic('direct'))).error);
+  const failed=await h.call('establish',semantic('read-only'),{suffix:'; false'});
+  assert.ok(failed.error,branch+': the chained failure must surface as a thrown tool error');
+  assert.match(failed.error.message,/The bash command failed, so the working state is not confirmed/,branch);
+  assert.match(failed.error.message,/as its own bash call/,branch);
+  assert.doesNotMatch(failed.error.message,/Working mode/,branch+': no success text');
+  const reopened=harness({existingManager:SessionManager.open(h.manager.getSessionFile())});reopened.events.get('session_start')({reason:'startup'},reopened.ctx);
+  for(const adapter of [h,reopened]) {
+   const next=await adapter.call();assert.ifError(next.error);
+   assert.equal(next.record.action,'governance.establish-frame',branch);assert.equal(next.record.result.state,null,branch);
+  }
+  // The following turn must not raise a binding mismatch for the failed result.
+  await assert.doesNotReject(beforeTurn(h),branch+': no osgk-context-binding-changed');
+ });
+});
+test('confirmation continuity: ordinary returned failure is unchanged and preserves the frame',async()=>{
+ const h=harness({returnedFailure:true});
+ const first=await h.call('establish',semantic('direct'));assert.ifError(first.error);
+ const failed=await continuityCommand(h,'exit 7');
+ assert.ifError(failed.error);assert.equal(failed.result.isError,true,'returned branch');assert.match(failed.result.content[0].text,/Command exited with code 7/);
+ assert.equal(failed.result.details,undefined);assert.equal(failed.actions.length,0);
+ const next=await h.call();assert.ifError(next.error);assert.equal(next.record.action,'governance.continue-frame');assert.deepEqual(next.record.result.state,first.record.result.state);
 });
 test('confirmation continuity: tee cannot turn qualified parser refusal into success',async()=>{
  const h=harness();await h.call('establish',semantic('direct'));
