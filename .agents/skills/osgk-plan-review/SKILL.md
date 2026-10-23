@@ -243,10 +243,11 @@ with these exact values:
    defines it: a section headed for an originating Change Review round starts
    a new count, a section headed with an owner review request or owner
    feedback after control returned starts a new count, and Change Execute
-   escalation sections follow their own per-blocker rule and are not counted. If this would be round 4 or later
-   and the owner has not already decided to continue, stop under that rule
-   with an owner decision packet: what is blocking, the corrections tried,
-   the options and a recommendation. Start no reviewer or Change Update.
+   escalation sections follow their own per-blocker rule and are not counted.
+   If this would be round 4 or later and the owner has not already decided to
+   continue, stop under that rule with an owner decision packet: what is
+   blocking, the corrections tried, the options and a recommendation. Start no
+   reviewer or Change Update.
    A Change Update return is `bounded`, and Stage 1 runs in this session,
    unless you record why it is effectively new (replacement-level reframing,
    extensive interacting modifications or cumulative effects). Security,

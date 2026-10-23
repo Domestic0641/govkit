@@ -124,3 +124,15 @@ pass found no meaning change: the reset conditions (recorded stop or control
 return footer, then owner review request or feedback), the heading example, the
 exclusion of routine messages and unrelated approvals, the unchanged
 `--owner-decision` meaning and the "current count" recheck wording all match D1/D2.
+
+## Change Review round 1 — independent checks and limitations
+
+- **F4 resolved.** One full run in this environment (gitignored `node_modules`
+  symlinked and removed again): `node --test 'tests/**/*.test.mjs'` 444 tests,
+  442 pass, 0 fail, 2 skipped (raw log local). This supersedes the combined
+  inference recorded under Automated Evidence 1.
+- **F3 limitation.** `evidence/apparatus/` records what ran. It holds host-specific
+  paths (`/tmp` scratch and bare remote, `~/.pi/agent/trust.json`) and the stub
+  needs an uncommitted copy of the real helper, so it is a record, not a
+  reproducible tool.
+- **F1/F2** are open for the plan route; see `findings.md` round 1.
