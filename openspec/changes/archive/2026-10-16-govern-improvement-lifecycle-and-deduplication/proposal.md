@@ -7,7 +7,7 @@ overlapping packets get created, and an enhancement can just append to an old
 packet that no longer matches the repository. Packets that a roadmap or change
 has used stay active unless the owner makes a separate adoption decision, so
 the active portfolio stops reflecting real candidates. Roadmap item 3 of
-[direct integration and clean branches](../../../../roadmaps/direct-integration-and-clean-branches/roadmap.md#3-improvement-lifecycle-and-deduplication)
+[direct integration and clean branches](../../../../roadmaps/archive/2026-10-21-direct-integration-and-clean-branches/roadmap.md#3-improvement-lifecycle-and-deduplication)
 asks for this change, now that item 1 has delivered direct integration and
 required cleanup.
 
@@ -87,7 +87,7 @@ None.
 
 ## Origin and planning authority
 
-Origin: [roadmap item 3](../../../../roadmaps/direct-integration-and-clean-branches/roadmap.md#3-improvement-lifecycle-and-deduplication),
+Origin: [roadmap item 3](../../../../roadmaps/archive/2026-10-21-direct-integration-and-clean-branches/roadmap.md#3-improvement-lifecycle-and-deduplication),
 read on `main` at `4aa43e9e` and again at the planning base `ad73c748` (the
 intervening commits only added other improvement packets). Item status is
 informational. Its only dependency, item 1

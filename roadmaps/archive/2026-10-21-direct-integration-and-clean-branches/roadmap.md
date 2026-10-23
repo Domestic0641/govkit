@@ -1,5 +1,17 @@
 # Direct integration and clean branches roadmap
 
+## Closure
+
+**Closed as completed on 2026-10-21**, at the owner's direction. All five
+items have accepted archived deliveries. The final item was integrated and
+published at `da8ed0e52058ccea714efb4d26afd8e13df73664`.
+
+The delivered scope is complete. Human-managed Paseo workspaces and unrelated
+historical residue remain intentionally retained; closure does not claim they
+were removed or establish universal agent reliability. Item descriptions below
+preserve the strategy and its historical rationale; each linked accepted
+change owns its exact delivered behavior and evidence.
+
 ## Objective
 
 - **Audience or user:** The owner of personal OSGK projects, and the agents
@@ -51,14 +63,14 @@ evidence and acceptance.
   generated HTML (kept at `main`'s bytes, so the catalog may be stale), and
   the archive kept `main`'s spec and added the change's two requirements.
   The detour cost an Execute merge, a bounded review and a repeated rehearsal
-  ([evidence](../../openspec/changes/archive/2026-10-17-fix-governance-command-worktree-checkout-mismatch/evidence.md#completion-rehearsal-blocked-by-current-default)).
+  ([evidence](../../../openspec/changes/archive/2026-10-17-fix-governance-command-worktree-checkout-mismatch/evidence.md#completion-rehearsal-blocked-by-current-default)).
 
 ## Minimum viable sequence
 
 ### 1. Direct integration and required cleanup
 
 - **Identity:** `merge-approved-changes-without-pull-requests`
-- **Status:** Done; [merge-approved-changes-without-pull-requests](../../openspec/changes/archive/2026-10-16-merge-approved-changes-without-pull-requests).
+- **Status:** Done; [merge-approved-changes-without-pull-requests](../../../openspec/changes/archive/2026-10-16-merge-approved-changes-without-pull-requests).
 - **Outcome:**
   - `./osgk integrate` brings one approved branch tip into the default branch.
     It fetches and verifies the default tip, requires a `direct-eligible`
@@ -108,12 +120,12 @@ evidence and acceptance.
   push. Change Complete keeps its own merge procedure and gains only the
   cleanup step. No DIRECT-mode rules, Issue changes or deletion of existing
   leftovers.
-- **Source:** [adopted improvement packet](../../improvements/archive/2026-10-15-merge-approved-changes-without-pull-requests/improvement.md).
+- **Source:** [adopted improvement packet](../../../improvements/archive/2026-10-15-merge-approved-changes-without-pull-requests/improvement.md).
 
 ### 2. DIRECT side work during governed changes
 
 - **Identity:** `isolate-direct-side-work`
-- **Status:** Done; [isolate-direct-side-work](../../openspec/changes/archive/2026-10-17-isolate-direct-side-work).
+- **Status:** Done; [isolate-direct-side-work](../../../openspec/changes/archive/2026-10-17-isolate-direct-side-work).
 - **Outcome:** DIRECT never edits or commits in a governed change worktree or
   on its branch. It works on the default branch or in a non-governed checkout
   or worktree the owner directs. Work on a change's own content belongs to
@@ -134,20 +146,20 @@ evidence and acceptance.
 ### 3. Improvement lifecycle and deduplication
 
 - **Identity:** `govern-improvement-lifecycle-and-deduplication`
-- **Status:** Done; [govern-improvement-lifecycle-and-deduplication](../../openspec/changes/archive/2026-10-16-govern-improvement-lifecycle-and-deduplication/proposal.md).
+- **Status:** Done; [govern-improvement-lifecycle-and-deduplication](../../../openspec/changes/archive/2026-10-16-govern-improvement-lifecycle-and-deduplication/proposal.md).
 - **Outcome:** As defined by its own initiation, using item 1's integration
   rule and cleanup command rather than its own.
 - **Primary real use scenario:** Defined at initiation.
 - **Dependencies:** Item 1 complete.
 - **Why now:** The owner planned it to follow item 1.
-- **Boundaries:** Its [packet](../../improvements/archive/2026-10-16-govern-improvement-lifecycle-and-deduplication/improvement.md)
+- **Boundaries:** Its [packet](../../../improvements/archive/2026-10-16-govern-improvement-lifecycle-and-deduplication/improvement.md)
   stays unchanged here; its initiation adopts it. Shares files with item 2;
   whichever is delivered second reconciles them.
 
 ### 4. Discontinue advisory Issue transport
 
 - **Identity:** `discontinue-advisory-issue-transport`
-- **Status:** Done; [discontinue-advisory-issue-transport](../../openspec/changes/archive/2026-10-21-discontinue-advisory-issue-transport).
+- **Status:** Done; [discontinue-advisory-issue-transport](../../../openspec/changes/archive/2026-10-21-discontinue-advisory-issue-transport).
 - **Outcome:** External advisors return work only by manual handoff. Issue
   return, complete-Issue read and closure requirements, procedures and
   receiving rules are removed.
@@ -161,7 +173,7 @@ evidence and acceptance.
 ### 5. Change Complete reconciles with the default branch and uses `./osgk integrate`
 
 - **Identity:** `complete-changes-through-integrate`
-- **Status:** Done; [complete-changes-through-integrate](../../openspec/changes/archive/2026-10-20-complete-changes-through-integrate).
+- **Status:** Done; [complete-changes-through-integrate](../../../openspec/changes/archive/2026-10-20-complete-changes-through-integrate).
 - **Outcome:** Change Complete brings the change up to date with the latest
   default branch itself and escalates only conflicts that need a decision.
   - Before archiving, it merges the current default branch into the change
