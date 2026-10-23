@@ -60,3 +60,10 @@ After owner-approved `npm install`, the full inventory (`ALL_TEST_FILES`, one
 `tests/agent-action-runtime.test.mjs` now loads and passes. Automated
 Evidence 2 is therefore met without limitation. The two skips are existing
 conditional skips in the suite.
+
+## Human Acceptance 1
+
+`passed`. Source: owner reply "ha pass and complete." after Change Review
+round 1 was stable at `b2a2139a`. The owner also approved Change Complete.
+Limitation: acceptance rests on the recorded evidence above; the owner did not
+separately report rerunning the rehearsal command.
