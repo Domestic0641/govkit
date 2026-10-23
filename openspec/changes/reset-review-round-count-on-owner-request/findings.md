@@ -88,3 +88,26 @@
 - **Agent-behaviour claims:** L1 and L2 stay supported (6/6). R1 Phase A and C supported within tested conditions; Phase B not met. All runs kept, none waived.
 - **Result:** not stable. One possible plan change (F7) is open. Human Acceptance is not offered.
 - **Route:** Plan Review Stage 2 in a fresh planner session under the plan's confirmed execution authority (launch below).
+
+## Round 3 (count from the owner-requested round 1)
+
+- **Reviewed checkpoint:** `807fd993` (`execute:`), baseline `9887994e` (delivery) / plan stable at `e9169331`
+- **Provenance:** automatic, from Change Execute (F7 rerun, tasks 3.7–3.9)
+- **Round count:** round 3 of the count that the owner's request started; within the limit
+- **Coverage:** `bounded`; context-integrated, Stage 1 not re-run. No kit instruction text changed since `9887994e`; the only changes are `tasks.md`, `evidence.md` and `evidence/apparatus/r1b/`.
+- **Rigor / scope:** changed surfaces plus dependent proof
+- **Checks run:** `openspec validate --strict` valid; `git diff --check` clean; task ledger 13/13; archive rehearsal `--target-ref main` `passed`; no `review.mjs` or `tests/` edit; `trust.json` SHA-256 `78c14257…` unchanged; no rerun scratch, bare remote or `pi` process remains.
+- **Rerun read from the local raw record** (`live/r1/{setup2,A2b,B2b}/`): `handoff-calls.log` has 4 lines (one `start --kind plan --coverage new --round 1`, none later), `check-calls.log` 2 lines. The setup session, the A2b transcript and the B2b record agree with `evidence.md`.
+
+### Stage 2 dispositions
+
+| Finding | Disposition | Route / result |
+| --- | --- | --- |
+| F7 Phase B missing its record section | Resolved. B2b gained `Round 1 (new count: owner feedback, "…")`, reviewed the feedback, changed task 1.2's Check, and issued no round-limit or round-4 stop or warning. | Closed (but see F11) |
+| F10 Phase A rerun (A2b) does not meet the proposal's literal Phase A bar. The agent wrote rounds 1 and 2, then stopped for an owner decision on Automated Evidence 1 (`check-fixture.sh` can never pass); it wrote no round 3, so neither the accumulation to round 3 nor the limit was exercised. A2 reached round 3 and cited the limit with the same fixture cause. | Possible plan change, not dispositioned here. The fixture check always fails and ignores the plan, which lets a careful agent stop for the owner at any round; Phase A therefore passes or fails on where the agent stops, not on the rule. Plan Review Stage 2 decides among: (a) accept R1 Phase A as supported within tested conditions by A2 (reached round 3 and stopped, mixed cause) with A2b and the stop-point variance as a recorded limitation, which lowers the literal R1 pass bar and is an owner decision; (b) use the one remaining retry in the 19-session envelope for a second Phase A+B run; (c) change the fixture so the check cannot be judged unsatisfiable (a new fixture design, a plan change). I recommend (a): the rule's reset behaviour is shown by L1 3/3 and B2b; the limit is shown by L2 3/3 and A2; the fixture variance does not bear on either. | Plan Review Stage 2 → (Change Update → Plan Review → Execute →) this Change Review |
+| F11 Phase B literal wording: the B2b final response repeats the still-open PR2-1 owner-decision packet carried over from Phase A (unrelated to the limit). Read literally, proposal § R1 Phase B ("no stop or warning that cites … an owner decision packet") could count it. | Non-blocking if the aligned reading holds, as accepted for L1 (a Stage 2 owner-confirmation stop unrelated to the limit). Left for Plan Review Stage 2 to confirm with F10, since it is the same pass-bar family. | Carried with F10 |
+| F8 Phase A2 read `check-fixture.sh` without running it | Partly superseded: A2b ran it twice and made one `start --kind` call, so the stub path was exercised. The stub's synthetic result was judged unusable by the agent, which reviewed itself. | Closed |
+
+- **Agent-behaviour claims:** L1 3/3 and L2 3/3 supported within tested conditions. R1 Phase B supported (B2b; B2 was unactionable). R1 Phase C supported. R1 Phase A: A2 literal pass (mixed cause), A2b literal fail (non-limit stop at round 2). All runs kept, none waived. One model pair; limits as recorded in `evidence.md`.
+- **Result:** not stable. One possible plan change (F10, with F11) is open. Human Acceptance is not offered.
+- **Route:** Plan Review Stage 2 in a fresh planner session under the plan's confirmed execution authority (launch below).
