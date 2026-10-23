@@ -41,15 +41,19 @@ The admission thresholds SHALL come from the Kit file `.openspec-kit/config/sess
 - **WHEN** the helper runs on a platform other than Linux
 - **THEN** the admission check is skipped and the result reports the skip
 
-### Requirement: Lifecycle packets mark a source session that has finished
-A lifecycle launch packet SHALL include a "Source session close" section naming the source Paseo agent when the source's work ended at that handoff and the agent is known. Work and review packets SHALL NOT include it, nor SHALL a launch whose source still owes work, such as a planner awaiting a return.
+### Requirement: Lifecycle packets mark only a finished executor for closing
+A lifecycle launch packet SHALL include a "Source session close" section only when the source agent is known, inspectable and non-archived, carries the helper's Change Execute title for this change, and runs in this change's worktree. The change's planner, Initiate sources, hand-started sessions, and work and review packets SHALL NOT get the section, so a planner stays open until the change completes.
 
-#### Scenario: Planner awaiting a return
-- **WHEN** a launch packet has no "Source session close" section
-- **THEN** the receiving session closes no session
+#### Scenario: Executor hands off
+- **WHEN** this change's helper-launched executor launches a fresh planner or Change Complete
+- **THEN** the packet includes the "Source session close" section naming that executor
+
+#### Scenario: Planner launches Execute
+- **WHEN** the change's planner launches Change Execute
+- **THEN** the packet has no "Source session close" section and the receiving session closes no session
 
 ### Requirement: A receiving session closes a handed-off source session
-After its placement check passes, a receiving session whose packet has a "Source session close" section SHALL run the helper's `close-source` operation once for that agent. `close-source` SHALL refuse the calling agent, an unknown or archived agent, and an agent not idle within a bounded wait; otherwise it SHALL stop, archive and verify that one agent. It SHALL never send to or delete a session or persist state. A refusal SHALL NOT stop the receiving workflow.
+After its placement check passes, a receiving session whose packet has a "Source session close" section SHALL run the helper's `close-source` operation once for that agent. `close-source` SHALL itself refuse the calling agent, an unknown or archived agent, a non-executor of this change and worktree, and an agent not idle within a bounded wait; otherwise it SHALL stop, archive and verify that one agent. It SHALL never send, delete or persist state; a refusal SHALL NOT stop the workflow.
 
 #### Scenario: Source finished its work
 - **WHEN** a receiving session's packet has a "Source session close" section and its placement check passes
@@ -59,14 +63,30 @@ After its placement check passes, a receiving session whose packet has a "Source
 - **WHEN** the named source does not become idle within the bounded wait
 - **THEN** `close-source` refuses with `close-source-still-running`, the source stays open, and the receiving workflow continues
 
+#### Scenario: Target is not an executor
+- **WHEN** `close-source` names a planner, an agent of another change, or an agent in another working directory
+- **THEN** it refuses with `close-source-not-executor` and runs no stop or archive
+
 #### Scenario: Agent names itself
 - **WHEN** `close-source` is asked to close the calling agent
 - **THEN** it refuses with `close-source-self` and runs no stop or archive
 
+## RENAMED Requirements
+
+- FROM: `### Requirement: The Paseo implementation exposes only start`
+- TO: `### Requirement: The Paseo implementation exposes only start and close-source`
+
 ## MODIFIED Requirements
 
-### Requirement: The Paseo implementation exposes only start
-The helper's Paseo implementation SHALL expose only start and `close-source`, composing the other operations for the session that call started: a review start waits, collects and ends; a lifecycle start detaches. Separate Paseo wait, collect, end and detach calls SHALL be refused. Only `close-source` MAY address a session the helper did not start: the one source agent named by a received packet. The read-only `profile` operation SHALL be allowed.
+### Requirement: One harness-neutral session-handoff helper performs launches
+Launches SHALL go through the single supported session-handoff helper named in `harness-workspaces.md`. It SHALL be harness-neutral, with the operations start (a new session in the resolved workspace, then delivery of a packet), wait, collect, end, detach and close-source, plus the read-only `profile` operation. Its manual implementation SHALL be the copyable handoff.
+
+#### Scenario: Manual implementation returns the handoff
+- **WHEN** the helper runs with its manual implementation
+- **THEN** it returns the complete copyable handoff and runs no Paseo command
+
+### Requirement: The Paseo implementation exposes only start and close-source
+The helper's Paseo implementation SHALL expose only start and `close-source`, composing the other operations for the session that call started: a review start waits, collects and ends; a lifecycle start detaches. Separate Paseo wait, collect, end and detach calls SHALL be refused. Only `close-source` MAY address a session the helper did not start: the one executor named by a received packet. The read-only `profile` operation, which reads only the provider inventory, SHALL be allowed.
 
 #### Scenario: Separate Paseo operation is requested
 - **WHEN** the helper receives a Paseo wait, collect, end or detach call
@@ -83,6 +103,6 @@ The helper SHALL compose every lifecycle launch packet from structured fields: t
 - **WHEN** a lifecycle launch request carries free packet text
 - **THEN** the helper refuses before any Paseo command and launches nothing
 
-#### Scenario: Source agent is known
-- **WHEN** a lifecycle launch runs in a source session whose Paseo agent ID is known
-- **THEN** the packet adds only the "Source session close" section with that agent ID and the one close-source command
+#### Scenario: Source is this change's executor
+- **WHEN** a lifecycle launch runs in this change's helper-launched executor
+- **THEN** the packet adds the "Source session close" section, with that agent ID and the one close-source command, to its other structured parts and restates no plan content

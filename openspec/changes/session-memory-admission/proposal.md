@@ -64,9 +64,14 @@ gives its memory back.
    itself while it is still running. Instead, the destination session runs a
    new `session-handoff.mjs close-source` step after its existing placement
    check. That step stops and archives the source agent named in its launch
-   packet. It acts only when the packet records that the source's work ended
-   at this handoff, which is item 2c's "no remaining work" rule. A planner
-   awaiting a return is never closed.
+   packet. The packet names a source only when the source is this change's
+   **executor**: a session the helper launched for Change Execute. An
+   executor's work ends when it hands off, which is item 2c's "no remaining
+   work" rule. The change's planner stays open until the change completes, as
+   the roadmap's persona principle requires. A planner, an Initiate source or
+   a hand-started session is never closed. `close-source` re-checks the
+   executor title and the workspace itself, so a mistyped or stale ID can't
+   close the wrong session.
 4. **Verify the open assumption first.** Check that `paseo stop` plus
    `paseo archive` actually ends the Pi process and frees its memory. If it
    doesn't, close sessions by whatever means does.
@@ -103,9 +108,9 @@ None.
 ### Modified Capabilities
 
 - `governed-work`: Kit launches pass a host memory admission check; a
-  receiving session closes a handed-off source session; the Paseo
-  implementation and launch-packet requirements are amended to allow the
-  close-source step and its packet line.
+  receiving session closes a handed-off executor session; the helper,
+  Paseo-implementation and launch-packet requirements are amended to allow
+  the close-source step and its packet section.
 
 ## Impact
 
@@ -130,13 +135,16 @@ None.
      with a clear reason; it is never silently ignored.
    - The check runs before session start on both the `startLifecycle` and
      `startReview` paths.
-   - `close-source`: it closes a source whose packet marks it closable. It
-     refuses when the closable line is absent (a planner awaiting a return),
-     when the target is the current agent, when the target is already
-     archived or unknown, and when the source doesn't go idle within the
-     bounded wait. On the Paseo path it never calls `send` or `delete`.
-   - The lifecycle packet carries the closing line; work and review packets do
-     not.
+   - `close-source`: it closes an idle executor of this change. It refuses
+     a target that isn't an executor (a planner or foreign title, or another
+     working directory: `close-source-not-executor`), the current agent, an
+     archived or unknown agent, and a source that doesn't go idle within the
+     bounded wait. It never calls `send` or `delete`.
+   - The lifecycle packet carries the close section only when the source is
+     an executor of this change. Planner, Initiate, work and review packets do
+     not, and neither does a launch whose source can't be inspected.
+   - The updated existing test "Paseo exposes only start …" accepts
+     `close-source`.
 2. Strict `openspec validate`, the full `node --test tests/` inventory,
    `git diff --check`, and a diff-stat path check against design § Effect
    envelope.
@@ -150,8 +158,10 @@ None.
    (`OSGK_SESSION_RESERVE_MIB` above `MemAvailable`) is refused with
    `host-memory-insufficient` and the measured values shown. A normal launch
    proceeds.
-3. A real handed-off source session is closed by `close-source`. Its process
-   has ended, and `MemAvailable` before and after is recorded.
+3. `close-source` closes a real scratch agent that has this change's executor
+   title (design § Evidence design). Its process has ended, and
+   `MemAvailable` before and after is recorded. `close-source` refuses a
+   planner-titled agent and leaves it running.
 
 ### Human acceptance
 
@@ -165,7 +175,8 @@ None.
     their environment overrides;
   - an added step in the numbered launch procedure for the admission refusal;
   - a receiver step describing `close-source`;
-  - an amended helper-operations paragraph.
+  - the step 4 packet description;
+  - both helper-operations sentences.
 
   The exact content is in design D5.
 - `.openspec-kit/config/session-admission.yaml`: a header comment linking to
