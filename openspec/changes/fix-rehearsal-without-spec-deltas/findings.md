@@ -44,3 +44,11 @@
   (`b69660b8` at that time) is a run against base. Between `940d8dc8` (where
   Automated Evidence 3 ran) and `036bae8a`, only `evidence.md` changed, so the
   rehearsal result applies to the reviewed head.
+
+### RF-1 resolution
+
+The owner approved installing the dependency ("install the depedneny fine i
+dont care"). `npm install` added 128 packages (`node_modules` is gitignored;
+the generated `package-lock.json` was removed because it is outside this
+change). The full inventory then passed with no failures (see `evidence.md`).
+RF-1 is closed; the limitation no longer applies.

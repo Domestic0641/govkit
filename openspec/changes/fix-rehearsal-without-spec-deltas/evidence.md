@@ -52,3 +52,11 @@ artifacts beyond removing `specs/` and writing `skip_specs: true`.
 - Automated Evidence 1 and 3: supported within tested conditions. Automated
   Evidence 2: supported except for that one unloadable file (RF-1).
 - Human Acceptance 1: pending. It is not inferred.
+
+## Task 3.1 rerun with dependencies installed (closes RF-1)
+
+After owner-approved `npm install`, the full inventory (`ALL_TEST_FILES`, one
+`node --test` run) at `229e742a`: 421 tests, 419 pass, 0 fail, 2 skipped.
+`tests/agent-action-runtime.test.mjs` now loads and passes. Automated
+Evidence 2 is therefore met without limitation. The two skips are existing
+conditional skips in the suite.
