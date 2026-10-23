@@ -70,3 +70,12 @@ session list: the Review session shows `#2 change-review [0df3527e]`, and any
 later helper-launched session will show a higher number. The owner confirms
 whether the latest session is identifiable at a glance. No answer is recorded
 here.
+
+## Change Review Round 1 verification
+
+- Recorded once in `findings.md` (Round 1). Independent reruns at `0e342d2b`:
+  `node --test tests/session-handoff.test.mjs` 42/42, `openspec validate
+  --strict` valid, `git diff --check f7a4393d..HEAD` clean.
+- Automated Evidence 4 confirmed: `paseo ls --all --json` lists
+  `#2 change-review [0df3527e]`, and the later helper-launched reviewer
+  `#3 review change [13c3177e]` in the same workspace.
