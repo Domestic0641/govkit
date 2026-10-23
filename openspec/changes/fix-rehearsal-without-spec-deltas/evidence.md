@@ -36,3 +36,19 @@ artifacts beyond removing `specs/` and writing `skip_specs: true`.
   `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change fix-rehearsal-without-spec-deltas --target-ref main --json`
   → `status: passed`. At Plan Review round 1 the same command returned
   `setup-failed` (`ENOENT … specs`).
+
+## Review round 1 (Change Review)
+
+- Delivery checkpoint reviewed: `036bae8a`; result recorded in `findings.md`.
+- Commit clarifications (RF-2): the failing-test run in task 2.1 used the tool
+  restored from `HEAD` = `b69660b8`, which is byte-identical to base
+  `e09c164b` for the tool and test (`git diff e09c164b b69660b8 --` on both is
+  empty). `git diff --stat 940d8dc8 036bae8a` shows only `evidence.md`
+  changed, so Automated Evidence 3 (`passed` at `940d8dc8`) holds for the
+  reviewed head.
+- Limitation (RF-1): `tests/agent-action-runtime.test.mjs` also fails
+  identically on an extracted copy of base `e09c164b` (missing
+  `@earendil-works/pi-coding-agent`), so it is independent of this change.
+- Automated Evidence 1 and 3: supported within tested conditions. Automated
+  Evidence 2: supported except for that one unloadable file (RF-1).
+- Human Acceptance 1: pending. It is not inferred.
