@@ -241,8 +241,9 @@ with these exact values:
 3. Before classifying coverage, count the rounds in the current count, as
    [Limit repeated correction and review](../../../.openspec-kit/standards/review-and-response.md#limit-repeated-correction-and-review)
    defines it: a section headed for an originating Change Review round starts
-   a new count, and Change Execute escalation sections follow their own
-   per-blocker rule and are not counted. If this would be round 4 or later
+   a new count, a section headed with an owner review request or owner
+   feedback after control returned starts a new count, and Change Execute
+   escalation sections follow their own per-blocker rule and are not counted. If this would be round 4 or later
    and the owner has not already decided to continue, stop under that rule
    with an owner decision packet: what is blocking, the corrections tried,
    the options and a recommendation. Start no reviewer or Change Update.
@@ -442,8 +443,8 @@ with these exact values:
   `bounded`, `effectively new`, or
   `unbounded` coverage and selects context-integrated Stage 1, isolated Stage
   1, or Governance current-state confirmation under the target-specific mode rules.
-- Read the earlier round sections in the review record. Allow one newly
-  introduced or exposed defect batch; at the limit, stop under
+- Read the earlier round sections in the current count of the review record.
+  Allow one newly introduced or exposed defect batch; at the limit, stop under
   [Limit repeated correction and review](../../../.openspec-kit/standards/review-and-response.md#limit-repeated-correction-and-review).
 - Before stable return, assess and preview every Automated Evidence and Human
   Acceptance label. Never infer acceptance.

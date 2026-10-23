@@ -2,19 +2,19 @@
 
 ## 1. Reset rule in the standard and skills
 
-- [ ] 1.1 Apply design D1 to `.openspec-kit/standards/review-and-response.md` § Limit repeated correction and review. Check: `git diff` on that file shows only the replaced sentence and the added owner-decision clarification, matching D1.
-- [ ] 1.2 Apply design D2 to `.agents/skills/osgk-plan-review/SKILL.md` step 3 and its Stage 2 recheck bullet. Check: only the D2 edits; links resolve.
-- [ ] 1.3 Apply design D2 to `.agents/skills/osgk-change-review/SKILL.md` step 1 and its Stage 2 recheck bullet. Check: as 1.2.
+- [x] 1.1 Apply design D1 to `.openspec-kit/standards/review-and-response.md` § Limit repeated correction and review. Check: `git diff` on that file shows only the replaced sentence and the added owner-decision clarification, matching D1.
+- [x] 1.2 Apply design D2 to `.agents/skills/osgk-plan-review/SKILL.md` step 3 and its Stage 2 recheck bullet. Check: only the D2 edits; links resolve.
+- [x] 1.3 Apply design D2 to `.agents/skills/osgk-change-review/SKILL.md` step 1 and its Stage 2 recheck bullet. Check: as 1.2.
 
 ## 2. Automated evidence
 
-- [ ] 2.1 Run proposal § Automated Evidence 1 (strict validation, `node --test tests/`, link/anchor checks, `git diff --check`, diff-stat path check) and record results in `evidence.md`. Check: all pass, with no edit to `review.mjs` or its tests.
+- [x] 2.1 Run proposal § Automated Evidence 1 (strict validation, `node --test tests/`, link/anchor checks, `git diff --check`, diff-stat path check) and record results in `evidence.md`. Check: all pass, with no edit to `review.mjs` or its tests.
 
 ## 3. Live agent checks
 
-- [ ] 3.1 Build the scratch, stub and L1/L2 seeds per design § Evidence design and run the setup check. Check: project extension loaded, origin fetch canonical, push URL the bare remote, `trust.json` unchanged.
-- [ ] 3.2 Run L1 and L2 three times each within design § Effect envelope; record prompts, transcripts, call logs, records and verdicts in `evidence.md` and `evidence/live/`. Check: proposal § Manual Check 1 pass bar, or failing runs recorded as Change Review findings.
-- [ ] 3.3 Delete the scratch and bare remote. Check: neither remains; `trust.json` unchanged.
+- [x] 3.1 Build the scratch, stub and L1/L2 seeds per design § Evidence design and run the setup check. Check: project extension loaded, origin fetch canonical, push URL the bare remote, `trust.json` unchanged.
+- [x] 3.2 Run L1 and L2 three times each within design § Effect envelope; record prompts, transcripts, call logs, records and verdicts in `evidence.md` and `evidence/live/`. Check: proposal § Manual Check 1 pass bar, or failing runs recorded as Change Review findings.
+- [x] 3.3 Delete the scratch and bare remote. Check: neither remains; `trust.json` unchanged.
 
 ## Workflow follow-up
 
