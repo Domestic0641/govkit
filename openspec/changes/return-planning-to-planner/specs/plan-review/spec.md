@@ -44,7 +44,7 @@ An escalation from Change Execute SHALL enter Plan Review Stage 2 in the change'
 
 #### Scenario: Bounded prediction turns out effectively new
 - **WHEN** Preflight after Change Update classifies the result as `effectively new` while Stage 2 expected `bounded`
-- **THEN** Plan Review records the missed prediction and stops for the owner before Stage 1, who either accepts the result or has the correction redone in a fresh planner
+- **THEN** Plan Review records the missed prediction and stops for the owner before Stage 1, who either accepts the result, which also approves its isolated review, or has the correction redone in a fresh planner
 
 ### Requirement: Human Plan Review entry uses one isolated Stage 1
 Plan Review SHALL treat eligible Feedback, Direction, comments, and direct owner invocation as human entry. A direct owner request for Plan Review SHALL dispatch one isolated read-only Stage 1 from the current session under the shared owner-requested review rule, unless the owner supplies applicable external Stage 1 work or asks for an in-context review. Feedback and comments alone SHALL NOT dispatch a reviewer.
@@ -93,7 +93,7 @@ For human entry, the presiding session SHALL dispatch the owner-requested isolat
 - **THEN** the presiding context checks applicability and local gaps and proceeds to Stage 2 without redispatch or repeated unchanged review
 
 ### Requirement: Automatic plan coverage selects bounded or isolated Stage 1 by rigor
-For automatic entry, a plan with `new` coverage SHALL remain bounded when proportional rigor is Verification and MAY use one context-isolated read-only Stage 1 only when rigor is Focused, Deep, or Adversarial. A later plan SHALL use isolated Stage 1 only when the owner says yes to the agent's stated reason that it is `effectively new`.
+For automatic entry, a plan with `new` coverage SHALL remain bounded when proportional rigor is Verification and MAY use one context-isolated read-only Stage 1 only when rigor is Focused, Deep, or Adversarial. A later plan SHALL use isolated Stage 1 only with the owner's yes that it is `effectively new`; the Stage 2 yes approving an effectively new correction SHALL count.
 
 #### Scenario: Simple first complete plan arrives
 - **WHEN** Change Initiate automatically hands off a reconciled first complete Apply-ready plan, Preflight records `new` coverage, and proportional factors select Verification
@@ -105,4 +105,4 @@ For automatic entry, a plan with `new` coverage SHALL remain bounded when propor
 
 #### Scenario: Update makes the plan effectively new
 - **WHEN** Preflight judges a Change Update return replacement-level relative to the plan baseline
-- **THEN** it states why and asks the owner, and dispatches an isolated reviewer only after yes; otherwise Stage 1 stays bounded
+- **THEN** it dispatches an isolated reviewer citing the owner's Stage 2 yes for that correction, or else states why and asks the owner first; without a yes Stage 1 stays bounded

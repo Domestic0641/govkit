@@ -56,7 +56,7 @@ Preflight for human entry SHALL still establish the complete inspection scope, l
 - **THEN** that session dispatches one isolated reviewer and does not send the owner to a fresh session
 
 ### Requirement: Automatic Roadmap and Plan Review isolate only a first result above Verification
-Automatic Roadmap or Plan Review SHALL use one isolated read-only Stage 1 only for `new` coverage with recorded Focused, Deep or Adversarial rigor. Every automatic correction return SHALL be reviewed context-integrated. An `effectively new` return SHALL use isolated Stage 1 only after the owner's yes to the agent's stated reason; without it, Stage 1 stays context-integrated.
+Automatic Roadmap or Plan Review SHALL use one isolated read-only Stage 1 only for `new` coverage with recorded Focused, Deep or Adversarial rigor. Every automatic correction return SHALL be reviewed context-integrated. An `effectively new` return SHALL use isolated Stage 1 only with the owner's yes; the Stage 2 yes that approved the effectively new correction SHALL count, so no second question is asked.
 
 #### Scenario: Simple first planning result reaches review automatically
 - **WHEN** a first Roadmap or Plan result is automatically handed off and the accepted rigor rule classifies it as verification-dominant
@@ -70,9 +70,13 @@ Automatic Roadmap or Plan Review SHALL use one isolated read-only Stage 1 only f
 - **WHEN** Change Update returns a correction to Plan Review automatically
 - **THEN** Stage 1 runs in the presiding context and dispatches no reviewer
 
+#### Scenario: Correction was approved as effectively new
+- **WHEN** Change Update returns a correction the owner approved in Stage 2 as effectively new
+- **THEN** Preflight records `effectively new`, cites that approval and dispatches one isolated reviewer without asking again
+
 #### Scenario: Agent judges a return effectively new
 - **WHEN** Preflight judges an automatic return `effectively new`
-- **THEN** it states why and asks the owner, and dispatches an isolated reviewer only after yes
+- **THEN** for a return the owner did not already approve as effectively new, it states why and asks the owner, and dispatches an isolated reviewer only after yes
 
 ### Requirement: Automatic Change Review isolates only the first delivery
 Automatic Change Review SHALL use one isolated read-only Stage 1 for the first complete delivery of a change and SHALL review every later delivery correction or revision context-integrated. An `effectively new` later delivery SHALL use isolated Stage 1 only after the owner's yes to the agent's stated reason. `Unbounded` coverage SHALL stop for requalification, and missing or untrusted baseline facts SHALL fail closed.
@@ -90,7 +94,7 @@ Automatic Change Review SHALL use one isolated read-only Stage 1 for the first c
 - **THEN** the workflow stops for requalification rather than dispatching an isolated reviewer
 
 ### Requirement: Correction coverage follows extent
-A correction SHALL be `bounded` unless it replaces the result or its framing; size, the number of edited requirements and protected-meaning changes approved by the owner SHALL NOT make it `effectively new`. The agent MAY only propose `effectively new`, with its reason; it SHALL take effect only after the owner's yes.
+A correction SHALL be `bounded` unless it replaces the result or its framing; size, the number of edited requirements and protected-meaning changes approved by the owner SHALL NOT make it `effectively new`. The agent MAY only propose `effectively new`, with its reason; it SHALL take effect only after the owner's yes, which also approves the isolated review that follows.
 
 #### Scenario: Small meaning correction returns
 - **WHEN** Change Update returns an owner-approved correction that changed one requirement and its direct effects are known

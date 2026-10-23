@@ -243,13 +243,18 @@ Owner-approved scope added in Plan Review (see proposal item 7).
   its framing. Size, requirement count and owner-approved meaning changes do
   not count. The agent may only *propose* `effectively new` with a reason;
   the owner's yes makes it so, and only then does a reviewer start.
+  **One approval:** the Stage 2 yes to an effectively new correction (D3)
+  also approves the fresh planner for Change Update and the isolated Plan
+  Review of the corrected plan. Stage 2 records it once; Preflight cites it
+  as `--owner-decision <ref>` and asks nothing more. The same holds when the
+  owner accepts a missed prediction.
 - **Owner request:** a direct owner request for Plan or Change Review
   dispatches one isolated reviewer from the current session (no fresh-session
   instruction). "Review this here" or supplied external work keeps it in
   context. Feedback and comments alone dispatch nothing. Roadmap Review keeps
   its manual or External Advisory packet.
 - **Helper:** `start --kind plan|change` accepts `--coverage new`,
-  `--coverage effectively-new --owner-decision <ref>` (refused without it:
+  `--coverage effectively-new --owner-decision <ref>`, where `<ref>` may be the Stage 2 approval record (refused without it:
   `review-effectively-new-needs-owner`), or `--owner-request "<words>"` for an
   owner-requested review at any coverage. Other values stay refused
   (`review-coverage-not-isolated`). The round limit is unchanged.

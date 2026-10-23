@@ -61,6 +61,10 @@ When Plan Review Stage 2 routes a correction to Change Update, it SHALL record t
 - **WHEN** the owner approves a fresh planner for an effectively new correction
 - **THEN** Stage 2 records the decision, checkpoints and starts `--entry osgk-change-update --fresh-planner effectively-new`
 
+#### Scenario: One yes covers the review after the correction
+- **WHEN** the owner says yes to an effectively new correction in Stage 2
+- **THEN** that yes also approves the isolated Plan Review of the corrected plan, recorded once and referenced as its owner decision, and no second question is asked
+
 #### Scenario: Effectively new correction without a meaning change
 - **WHEN** Stage 2 expects a correction to be effectively new and protected meaning does not change
 - **THEN** it asks the owner whether to start a fresh planner for Change Update and starts nothing before yes

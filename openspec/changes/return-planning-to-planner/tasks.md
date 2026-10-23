@@ -103,7 +103,9 @@
   per D8.
 - [ ] 3.8 Update Stage 1 selection text in `osgk-plan-review` (step 3, and
   every "fresh session"/"never dispatch" human-entry line) and
-  `osgk-change-review` the same way.
+  `osgk-change-review` the same way. In `osgk-plan-review` Stage 2, the
+  effectively-new question states that a yes covers the fresh planner and
+  the isolated review after it; Preflight cites that record.
 
 ## 4. Verify
 

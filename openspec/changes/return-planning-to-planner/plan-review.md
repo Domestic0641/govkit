@@ -160,3 +160,19 @@
   `openspec validate --strict` passed.
 - **Still open:** the F4 abandonment live-check waiver and the stated proof
   deviations.
+
+## Round 6 — owner direction: one approval for an effectively new correction (coverage `bounded`, context-integrated)
+
+- **Owner direction:** "Once the agent proposes in stage 2 effectively new
+  correction and that gets approved by the owner (effectively new corrections
+  must always be approved) that should serve also as approval for isolated
+  plan review following that correction. Can we streamline approvals like
+  this please."
+- **Change Update:** the Stage 2 yes covers the correction, the fresh
+  planner and the isolated Plan Review after it, recorded once and cited as
+  the `--owner-decision`. Accepting a missed prediction works the same way.
+  Edited the governed-work, governed-review and plan-review deltas, design
+  D8 and task 3.8.
+- **In-context Stage 1:** each place that asks for the owner's yes before an
+  isolated review now accepts the earlier Stage 2 yes. No other approval
+  changed. Validation and the practice archive were run after this record.
