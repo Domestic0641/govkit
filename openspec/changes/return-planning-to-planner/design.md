@@ -232,6 +232,30 @@ Owner-approved. Runs during Change Execute on this host.
 - **Limits:** about 7–9 short sequential sessions; memory admission applies
   to each. A refused launch is retried later, not forced.
 
+### D8. Isolated-review criteria
+
+Owner-approved scope added in Plan Review (see proposal item 7).
+
+- **Automatic:** isolated Stage 1 runs for `new` coverage only: the first
+  complete plan when rigor is above Verification, and the first complete
+  delivery. Every correction return is reviewed in context.
+- **Coverage:** a correction is `bounded` unless it replaces the result or
+  its framing. Size, requirement count and owner-approved meaning changes do
+  not count. The agent may only *propose* `effectively new` with a reason;
+  the owner's yes makes it so, and only then does a reviewer start.
+- **Owner request:** a direct owner request for Plan or Change Review
+  dispatches one isolated reviewer from the current session (no fresh-session
+  instruction). "Review this here" or supplied external work keeps it in
+  context. Feedback and comments alone dispatch nothing. Roadmap Review keeps
+  its manual or External Advisory packet.
+- **Helper:** `start --kind plan|change` accepts `--coverage new`,
+  `--coverage effectively-new --owner-decision <ref>` (refused without it:
+  `review-effectively-new-needs-owner`), or `--owner-request "<words>"` for an
+  owner-requested review at any coverage. Other values stay refused
+  (`review-coverage-not-isolated`). The round limit is unchanged.
+- **Unchanged:** at most one isolated Stage 1 per target and baseline; the
+  reviewer packet contract; the reviewer profile and model-role selection.
+
 ## Effect envelope
 
 - Repository writes only to the files in the proposal's Impact section and
@@ -270,7 +294,10 @@ in the proposal. Each claim is checked live by D7: scenario 1 (Initiate's
 `mark-planner`), 2 (Execute and Plan Review return route, bounded Update in
 the same planner), 3 (fallback), 4 (`effectively new` question and fresh
 Change Update), 5 (Completion closes the planner). The context-management
-sentence is meaning-only documentation: no behaviour change expected. Change Review routing is checked live by scenario 4b. The abandonment
+sentence is meaning-only documentation: no behaviour change expected. Change Review routing is checked live by scenario 4b. D8 is checked live in
+the scratch proof: in scenario 2 the bounded Update's Plan Review dispatches
+no reviewer, and in scenario 5 the owner asks the planner "review the plan"
+before Complete and one isolated reviewer runs from that session. The abandonment
 command has no workflow to exercise; it is covered by `close-source
 --planner` unit tests and its live check is **waived** pending owner
 confirmation.

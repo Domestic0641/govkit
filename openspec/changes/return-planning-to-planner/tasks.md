@@ -88,9 +88,26 @@
   615), change "in a fresh planner session" to the change's planner session
   per D2.
 
+## 3b. Isolated-review criteria (D8)
+
+- [ ] 3.5 In `.openspec-kit/lib/session-handoff/review.mjs` and
+  `bin/session-handoff.mjs`, implement D8's helper rules
+  (`--owner-request`, `effectively-new` needs `--owner-decision`), update the
+  usage text and refusal recovery text.
+- [ ] 3.6 Add tests: `new` dispatches; `effectively-new` without
+  `--owner-decision` refuses `review-effectively-new-needs-owner`; with it
+  dispatches; `--owner-request` dispatches at any coverage; `bounded` without
+  `--owner-request` stays refused.
+- [ ] 3.7 Rewrite `review-and-response.md` "Classify the review scope and
+  choose Stage 1" and the fresh-session line in "Freeze a contained packet"
+  per D8.
+- [ ] 3.8 Update Stage 1 selection text in `osgk-plan-review` (step 3, and
+  every "fresh session"/"never dispatch" human-entry line) and
+  `osgk-change-review` the same way.
+
 ## 4. Verify
 
-- [ ] 4.1 Run Automated Evidence 1–3 and record the results in
+- [ ] 4.1 Run Automated Evidence 1–3 and the 3.6 tests and record the results in
   `evidence.md`.
 - [ ] 4.2 Run the D7 scratch proof: ask the owner for the cheap model pair,
   write the scratch overlay, start Initiate by the approved direct

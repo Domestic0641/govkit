@@ -116,11 +116,30 @@ title.
    short routing lines. `harness-workspaces.md` states that planner context is
    managed by the host harness settings, not by the Kit.
 
+7. **Tighter isolated-review criteria.** Returning work to the planner only
+   helps if the planner is not constantly sending the plan to fresh isolated
+   reviewers. Owner direction (this session): "Returning plan review to the
+   planning context only works for me if we are Not constantly invoking
+   isolated reviewers"; "if I ask for a review in the planning session, it
+   should be isolated"; "I do agree with your recommendations." So:
+   - an isolated reviewer runs automatically once per plan (the first
+     complete plan, above Verification) and once per delivery (the first
+     Change Review);
+   - every later correction is `bounded` and reviewed in context; edit size,
+     the number of requirements touched and owner-approved meaning changes do
+     not make it `effectively new`;
+   - the agent may only propose `effectively new`, with its reason; a second
+     isolated review needs the owner's yes;
+   - an owner's request for Plan or Change Review dispatches one isolated
+     reviewer from the session where it was asked, unless the owner asks for
+     an in-context review or supplies external work. Nobody is sent to open a
+     fresh session for isolation. Roadmap Review is unchanged.
+
 ## Non-goals
 
 - No context-size check, threshold or override.
 - No committed or file-based planner record, registry, queue or daemon.
-- Execute never receives planning context; isolated reviews still start fresh;
+- Execute never receives planning context; isolated reviewers are still fresh contained sessions;
   a stable Plan Review still starts a fresh executor.
 - No `paseo send` outside the helper's return route.
 - No roadmap writes; no Windows host work; no Pi-native session reuse.
@@ -149,6 +168,11 @@ None.
 - Code: `.openspec-kit/lib/session-handoff/paseo.mjs`, `launch.mjs`,
   `index.mjs`, `.openspec-kit/bin/session-handoff.mjs`.
 - Config: `.openspec-kit/config/model-roles.yaml` (planner role workflows).
+- Review rules: `.openspec-kit/standards/review-and-response.md` (Classify
+  the review scope and choose Stage 1; Freeze a contained packet),
+  `.openspec-kit/lib/session-handoff/review.mjs` and its CLI usage, and the
+  Stage 1 selection text in the Plan Review and Change Review skills.
+- Specs: `governed-review` joins the modified capabilities.
 - Tests: `tests/session-handoff.test.mjs`.
 - Kit standards: `.openspec-kit/standards/harness-workspaces.md` and the
   Change Review routing line in `.openspec-kit/standards/review-and-response.md`.

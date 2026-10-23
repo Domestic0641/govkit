@@ -1,3 +1,11 @@
+## RENAMED Requirements
+
+- FROM: `### Requirement: Human Plan Review entry is always bounded`
+- TO: `### Requirement: Human Plan Review entry uses one isolated Stage 1`
+
+- FROM: `### Requirement: Human plan entry runs Stage 1 in the presiding context unless external work is supplied`
+- TO: `### Requirement: Human plan entry dispatches from the presiding session unless external work is supplied`
+
 ## MODIFIED Requirements
 
 ### Requirement: Plan Review Stage 2 dispositions possible plan changes from Change Review
@@ -37,3 +45,64 @@ An escalation from Change Execute SHALL enter Plan Review Stage 2 in the change'
 #### Scenario: Bounded prediction turns out effectively new
 - **WHEN** Preflight after Change Update classifies the result as `effectively new` while Stage 2 expected `bounded`
 - **THEN** Plan Review records the missed prediction and stops for the owner before Stage 1, who either accepts the result or has the correction redone in a fresh planner
+
+### Requirement: Human Plan Review entry uses one isolated Stage 1
+Plan Review SHALL treat eligible Feedback, Direction, comments, and direct owner invocation as human entry. A direct owner request for Plan Review SHALL dispatch one isolated read-only Stage 1 from the current session under the shared owner-requested review rule, unless the owner supplies applicable external Stage 1 work or asks for an in-context review. Feedback and comments alone SHALL NOT dispatch a reviewer.
+
+#### Scenario: Owner invokes Plan Review directly
+- **WHEN** the owner invokes Plan Review for an existing complete plan without applicable external Stage 1 work
+- **THEN** the current session dispatches one isolated Stage 1 and separately records the applicable coverage
+
+#### Scenario: Owner supplies external Plan Review Stage 1
+- **WHEN** human entry includes an applicable external packet for the exact complete-plan checkpoint
+- **THEN** the presiding context checks applicability and local gaps and proceeds to Stage 2 without redispatch or repeated unchanged review
+
+#### Scenario: Owner requests independence in the active session
+- **WHEN** the owner asks the active Plan Review session to dispatch an independent reviewer
+- **THEN** that session dispatches one isolated reviewer and does not send the owner to a fresh session
+
+#### Scenario: Owner opens a fresh Plan Review session
+- **WHEN** the owner opens a fresh session and invokes Plan Review without applicable external prior work
+- **THEN** that session dispatches one isolated Stage 1 and records coverage separately
+
+#### Scenario: Owner directly requests first-plan review
+- **WHEN** the owner directly invokes Plan Review for an existing first plan
+- **THEN** coverage is recorded as `new` and the current session dispatches one isolated Stage 1 or consumes applicable external prior work
+
+#### Scenario: Human input concerns an effectively new plan
+- **WHEN** direct human input asks to review an existing effectively new plan
+- **THEN** the active session records `effectively new` coverage, dispatches one isolated Stage 1, and stops if target facts cannot be established
+
+#### Scenario: Initiation hands off the first plan automatically
+- **WHEN** Change Initiate automatically hands a complete first plan to Plan Review
+- **THEN** the proportional automatic complete-pass routing rules apply
+
+#### Scenario: Owner explicitly requests fresh plan review
+- **WHEN** the owner asks the active Plan Review session for fresh independent review without supplying external prior work
+- **THEN** it dispatches one isolated Stage 1 from that session
+
+### Requirement: Human plan entry dispatches from the presiding session unless external work is supplied
+For human entry, the presiding session SHALL dispatch the owner-requested isolated Stage 1 itself, or run Stage 1 in context when the owner asks, unless the owner supplies applicable owner-operated external Stage 1 work. In every case the presiding context SHALL retain Preflight, local-gap inspection, stability, Stage 2 and records, and SHALL consume external work without redispatch or repeated unchanged semantic review.
+
+#### Scenario: Owner invokes Plan Review directly
+- **WHEN** the owner invokes Plan Review for an existing complete plan without applicable external Stage 1 work
+- **THEN** the presiding session dispatches one isolated Stage 1 and separately records the applicable coverage
+
+#### Scenario: Owner supplies external Plan Review Stage 1
+- **WHEN** human entry includes an applicable external packet for the exact complete-plan checkpoint
+- **THEN** the presiding context checks applicability and local gaps and proceeds to Stage 2 without redispatch or repeated unchanged review
+
+### Requirement: Automatic plan coverage selects bounded or isolated Stage 1 by rigor
+For automatic entry, a plan with `new` coverage SHALL remain bounded when proportional rigor is Verification and MAY use one context-isolated read-only Stage 1 only when rigor is Focused, Deep, or Adversarial. A later plan SHALL use isolated Stage 1 only when the owner says yes to the agent's stated reason that it is `effectively new`.
+
+#### Scenario: Simple first complete plan arrives
+- **WHEN** Change Initiate automatically hands off a reconciled first complete Apply-ready plan, Preflight records `new` coverage, and proportional factors select Verification
+- **THEN** Plan Review Preflight selects bounded Stage 1 and dispatches no reviewer
+
+#### Scenario: Higher-rigor first complete plan arrives
+- **WHEN** Change Initiate automatically hands off a reconciled first plan with `new` coverage and proportional factors select Focused, Deep, or Adversarial rigor
+- **THEN** Plan Review Preflight selects isolated read-only Stage 1 and records proportional rigor
+
+#### Scenario: Update makes the plan effectively new
+- **WHEN** Preflight judges a Change Update return replacement-level relative to the plan baseline
+- **THEN** it states why and asks the owner, and dispatches an isolated reviewer only after yes; otherwise Stage 1 stays bounded

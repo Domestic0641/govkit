@@ -134,3 +134,29 @@
   --strict` passed and the practice archive `passed`.
 - **Open owner item:** confirm the abandonment live-check waiver and the
   stated proof deviations (F4).
+
+## Round 5 — owner-approved scope addition: isolated-review criteria (coverage `bounded`, context-integrated)
+
+- **Owner direction:** "Returning plan review to the planning context only
+  works for me if we are Not constantly invoking isolated reviewers … let's
+  really clarify what the criteria for an isolated review should be." "If I
+  ask for a review in the planning session, it should be isolated … I'm
+  going to be asking in the current session for the review." "All right, I do
+  agree with your recommendations." This approves option 1 (fold the criteria
+  into this change) and the proposed criteria, plus owner-requested review
+  being isolated from the current session.
+- **Change Update:** proposal item 7, design D8, tasks 3.5–3.8, a new
+  `governed-review` delta (four renamed requirements, five modified), plus
+  modified human-entry and automatic-coverage requirements in `plan-review`
+  and `change-review`. Coverage is `bounded`: every changed surface is known,
+  and the meaning change has the owner's approval.
+- **In-context Stage 1:** checked the accepted specs for every requirement
+  that says human entry is presided or bounded, that sends the owner to a
+  fresh session, or that isolates `effectively new` automatically. Each is
+  now modified: governed-review 745, 857, 905, 938, 974 and 2302;
+  plan-review "Human Plan Review entry…", "Human plan entry…" and "Automatic
+  plan coverage…"; change-review 656, 900, 963, 1242, "Human Change Review
+  entry…" and "Human delivery entry…".
+  `openspec validate --strict` passed.
+- **Still open:** the F4 abandonment live-check waiver and the stated proof
+  deviations.
