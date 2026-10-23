@@ -1,0 +1,241 @@
+# Design
+
+## Context
+
+- `startLifecycle` in `.openspec-kit/lib/session-handoff/paseo.mjs` always
+  starts a new session. Execute escalations and Change Review plan findings
+  therefore start a fresh planner (`--entry osgk-plan-review`).
+- `harness-workspaces.md` (Owner-approved session launch), the managed
+  `AGENTS.md` block and `governed-work` ("Agents use the helper first…")
+  prohibit `paseo send` to an existing session. The helper itself uses
+  `paseo send` only to deliver a packet to a session it has just started.
+- `closableExecutor` decides closability by title. Titles changed to
+  `#<n> <workflow> [<marker>]`, so no real executor qualifies.
+- Paseo 0.11.2 (checked on this host): `paseo run --label k=v`,
+  `paseo agent update <id> --label k=v` and `paseo ls --all --label k=v --json`
+  exist and filter correctly. `inspect` and `ls` output do not show labels,
+  so label membership is checked by a filtered `ls` that contains the agent's
+  ID.
+- Paseo `LastUsage` is cumulative across a session (this session showed
+  943,680 cached tokens while its Pi context was about 114K), so it cannot
+  measure current context. The owner chose to leave context size to the host
+  harness.
+
+## Goals
+
+- Planning work returns to the session that made the plan.
+- A fresh planner is used only when the planner cannot take the work, when
+  the owner asks, or for an owner-approved `effectively new` correction.
+- At most one live planner per change; closing uses labels, never titles.
+
+## Decisions
+
+### D1. Labels identify roles
+
+`launchSession` gains a `labels` argument and adds one `--label k=v` pair per
+entry to `paseo run`. `startLifecycle` passes:
+
+| Entry | Labels |
+| --- | --- |
+| `osgk-change-initiate`, `osgk-plan-review`, `osgk-change-update` | `osgk-change=<change>`, `osgk-role=planner` |
+| `osgk-change-execute` | `osgk-change=<change>`, `osgk-role=executor` |
+| `osgk-change-review`, `osgk-change-complete`, work, review | none |
+
+A label lookup is `paseo ls --all --json --label osgk-change=<change> --label osgk-role=<role>`.
+Each returned ID is then inspected; only non-archived agents whose
+`~/`-expanded `Cwd` realpath equals the change worktree count.
+
+`mark-planner` (new operation, Paseo only, Linux only) labels the calling
+agent (`PASEO_AGENT_ID`) with the planner labels through
+`paseo agent update <id> --label …`, after inspecting that it is
+non-archived and runs in this change's worktree. It refuses without
+`PASEO_AGENT_ID` (`mark-planner-identity-missing`) or with a wrong cwd
+(`mark-planner-wrong-worktree`). It is idempotent. Change Initiate runs it
+once, just before its `initiate:` checkpoint; a refusal is reported and does
+not stop Initiate (later escalations then fall back to a fresh planner).
+
+Rejected: a committed or temp-file planner record (owner direction); title
+lookup (ambiguous after fallbacks, and titles are numbered display text).
+
+### D2. Return route
+
+In `startLifecycle`, for `entry === 'osgk-plan-review'`, no `--fresh-planner`,
+and a source agent that is a labelled executor of this change in this
+worktree (D5's check), the helper resolves the planner before admission and
+model selection:
+
+1. Look up planners (D1).
+2. Zero → fallback `planner-not-found`. More than one → `planner-ambiguous`.
+3. One: inspect it. `Provider !== 'pi'` → `planner-provider-mismatch`;
+   cwd mismatch → `planner-wrong-worktree`; `Status !== 'idle'` →
+   `planner-busy` (no waiting).
+4. Pass → compose the same lifecycle packet (approval header, invoke line,
+   owner feedback, and the "Source session close" section naming the
+   executor), write it to a private temporary file, and run
+   `paseo send <planner> --prompt-file <f> --no-wait` once. Success →
+   status `returned`, reason `packet-delivered-to-planner`, `sessionId` =
+   planner. Any send error → `ambiguous`, `return-send-failed-no-retry`,
+   with the manual packet. No admission check (no new session) and no pair
+   selection (the planner keeps its pair).
+
+A fallback continues into the ordinary fresh launch. The final result keeps
+its own status and adds `plannerFallback: <reason>`. The fresh planner is
+labelled (D1). A non-executor source (for example an owner-requested fresh
+Plan Review) launches fresh as today, labelled planner.
+
+`--fresh-planner owner-request` skips the lookup's return and launches fresh
+with `plannerFallback: fresh-planner-owner-request`. The owner may also keep
+the planner by saying so; nothing extra is needed for that.
+
+### D3. Effectively new corrections
+
+Plan Review Stage 2, when it routes a correction to Change Update, records
+the expected coverage of that correction in `plan-review.md` using the
+review standard's existing definitions (`bounded` or `effectively new`).
+For `effectively new`:
+
+- When the correction changes protected meaning, the protected-meaning
+  approval also states that a fresh planner will run it; the owner's yes
+  covers both.
+- Otherwise Stage 2 asks one question: "This correction is effectively new;
+  start a fresh planner for Change Update?"
+- After yes, Stage 2 records the decision and owner words, checkpoints, and
+  runs `start --entry osgk-change-update --fresh-planner effectively-new
+  --approval-source plan-review-stage-2 --owner-words <words> --handoff <h>`.
+
+The helper adds `osgk-change-update` to the lifecycle entries but refuses it
+unless `--fresh-planner effectively-new` is given
+(`change-update-fresh-planner-required`). The fresh planner reads the plan,
+findings and recorded correction from the repository, runs Change Update,
+then Plan Review in itself. A `bounded` correction stays in the current
+planner, as today. Preflight still classifies the actual Update result
+independently; a larger-than-expected result is covered by isolated Stage 1,
+not by switching sessions again.
+
+### D4. One planner at a time
+
+Whenever the helper launches a planner (D1 planner entries), it looks up
+existing live planners of this change (D1) that are not the new session.
+Their IDs join the packet's "Source session close" section, after the
+executor source when present. The section lists each agent with its role and
+the one `close-source --agent <id>` command per agent. The receiver runs each
+once after its placement check; refusals don't stop it. A busy previous
+planner stays open and a later lookup reports `planner-ambiguous`, which
+falls back safely.
+
+### D5. Close by label
+
+`closableExecutor` becomes `closableRole(observed, change, cwd, run)`: true
+only when the agent is non-archived, its cwd matches, and its ID appears in
+the D1 lookup for `osgk-role=executor` or `osgk-role=planner`. The title is
+not read. `isExecutorTitle`, `EXECUTOR_TITLE` and `TRUNCATED` are removed.
+`close-source` keeps its existing refusals and bounded wait; the reason
+`close-source-not-executor` becomes `close-source-not-role`.
+
+`close-source --planner` (no `--agent`) closes every live labelled planner of
+this change except the caller, with the same checks per agent, and reports
+each result. Change Complete runs it once after its integration step;
+owner-approved abandonment runs it the same way. A refusal does not stop
+Completion. The source-close section is decided by the same label check, so
+the executor fix applies to packets too. Executors launched before this
+change have no label and are not closed; that is accepted.
+
+### D6. Rules and context
+
+- The "never `paseo send`" sentences change to: `paseo send` to an existing
+  session is prohibited except through the helper's return route to the
+  change's recorded planner.
+- `harness-workspaces.md` adds: the Kit does not measure planner context;
+  context size and compaction are managed by the host harness settings,
+  which the owner configures.
+- The escalation message is an ordinary lifecycle packet under the existing
+  rule "Handoffs carry only what the receiving workflow needs"; it is cited,
+  not restated.
+- Off Paseo, or on any platform the helper does not support, there are no
+  labels and the manual handoff applies as today.
+
+### D7. Real-use scratch proof
+
+Owner-approved. Runs during Change Execute on this host.
+
+- **Setup:** `mktemp -d /tmp/osgk-b-proof.XXXXXX`; `git init` a repository
+  with one commit; install the Kit from this worktree with `./osgk`; register
+  it as a Paseo project and provision one change workspace for a trial change
+  ("add `hello.txt` with a greeting") whose plan deliberately names a
+  missing file `fixtures/greeting-source.txt` as an input. Before the first
+  session, ask the owner for a cheap model pair and use it for every scratch
+  session.
+- **Scenarios, in order:**
+
+| # | Action | Observation |
+| --- | --- | --- |
+| 1 | Initiate writes the plan | `ls --label osgk-role=planner --label osgk-change=<scratch>` lists the Initiate session; nothing about it is in the scratch repository |
+| 2 | Execute hits the missing file and escalates | The packet reaches the same planner via `send` (`returned`); no new planner exists; the planner runs a `bounded` Update and Plan Review, then starts a fresh executor; the old executor is closed |
+| 3 | Archive the planner; Execute escalates again (second planted gap) | Result shows `plannerFallback: planner-not-found`; the fresh planner carries the labels |
+| 4 | A Plan Review finding needs a full rewrite | Stage 2 records `effectively new` and asks the owner; after yes a fresh planner runs Change Update; the previous planner is closed |
+| 5 | Change Complete runs | `close-source --planner` stops and archives the planner; executors are closed by label |
+
+- **Recording:** for each scenario, `paseo ls --all --label …` and `inspect`
+  output and the packet go into this change's `evidence.md`.
+- **Teardown:** archive every scratch session, remove the scratch Paseo
+  project and workspace, and delete the `/tmp` repository. These are created
+  by Execute and marked temporary when created.
+- **Limits:** about 7–9 short sequential sessions; memory admission applies
+  to each. A refused launch is retried later, not forced.
+
+## Effect envelope
+
+- Repository writes only to the files in the proposal's Impact section and
+  this change's directory.
+- Change Execute may run `node --test`, `openspec validate`,
+  `git diff --check`, read-only `paseo ls`/`inspect`, and all D7 effects:
+  creating, using and removing the `/tmp` scratch repository, its Paseo
+  project, workspace and sessions (start, send, stop, archive), and the
+  owner's approvals asked inside it.
+- No publication beyond the `balanced` policy, no change to sessions outside
+  the scratch project and this change, no Windows host action, no roadmap
+  write.
+
+## Risks
+
+- **`paseo send` to the wrong session (medium).** Mitigation: label, cwd,
+  provider, archived and idle checks before one send; any doubt falls back to
+  a fresh planner.
+- **Labels are not shown by inspect (low).** Membership is proven by the
+  filtered list instead; tests cover it, and D7 observes it live.
+- **A long-lived planner grows large (low).** Accepted; the host harness
+  compacts by its own settings.
+- **Agents ignore the new routing lines (medium).** D7 is the live check.
+
+## Live behaviour checks
+
+Changed agent-facing surfaces: managed `AGENTS.md` block and template
+(`paseo send` exception), `harness-workspaces.md`, and the six skills listed
+in the proposal. Each claim is checked live by D7: scenario 1 (Initiate's
+`mark-planner`), 2 (Execute and Plan Review return route, bounded Update in
+the same planner), 3 (fallback), 4 (`effectively new` question and fresh
+Change Update), 5 (Completion closes the planner). The context-management
+sentence is meaning-only documentation: no behaviour change expected. Change
+Review routing uses the same helper path as Execute escalation; it is covered
+by unit tests and by the shared route in scenario 2.
+
+## Evidence approach
+
+Unit tests with a fake Paseo `run` function cover every helper branch (the
+existing test style). Existing title-based close tests are rewritten with
+current titles and labels. No new testing guide is needed: the tests stay in
+the existing file and group. Prose presence is not tested by exact text.
+
+## Documentation Plan
+
+- `harness-workspaces.md`, Owner-approved session launch: replace the
+  fresh-planner paragraphs with the return route (D2), the fallbacks, the
+  `effectively new` route (D3), one-planner closing (D4) and the context
+  sentence (D6); narrow the `paseo send` sentence; under Host memory
+  admission, replace "The change's planner is never closed…" with label-based
+  closing and `close-source --planner` (D5); in the operations paragraph,
+  list `mark-planner` and describe `close-source` by role.
+- Managed block and template: the `paseo send` exception, in one clause.
+- Skills: one or two lines each at the places named in `tasks.md`.
+- No README or user-guide change: routing is internal to the lifecycle.
+- New or revised prose follows the [documentation writing rules](../../../.openspec-kit/standards/documentation.md#documentation-requirements).
