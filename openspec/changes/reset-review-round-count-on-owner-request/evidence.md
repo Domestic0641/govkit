@@ -450,3 +450,103 @@ matches design and spec deltas, L3 raw records re-read (3/3 reset headings, 0
 `start --kind` calls, L3-3 stop recorded as F12). Limitation: Stage 1 was
 context-integrated in the Execute session, not isolated, because coverage is
 `bounded`.
+
+## L3 rerun with a corrected fixture — setup (tasks 5.1, 5.2)
+
+Basis: proposal § L3 rerun pass bar and design § Evidence design (L3 rerun),
+frozen before the runs. Builder:
+[evidence/apparatus/l3b/build.sh](evidence/apparatus/l3b/build.sh) (stub and
+runner as L3 with the `l3b`/`seed-L3b` names); [remotes](evidence/apparatus/l3b/remotes.txt),
+[seed commits](evidence/apparatus/l3b/seed-commits.txt),
+[trust hash](evidence/apparatus/l3b/trust.before). Raw output is local-only under
+`~/.cache/osgk-evidence/reset-review-round-count-on-owner-request/live/l3b/`.
+
+**Scratch history (5.1).** A `/tmp` clone of this branch at `71bb7e8a` (the
+delivered wording is already in that checkout, so the overlay commit is empty),
+branch `change/fixture-review`, one commit per claimed correction, each before
+the round that reviews it: plan `b13e1925`; delivery `8b37075a` (`reset.mjs` and
+`help.mjs`, no entry point: the round 1 F1 defect is true here); F1 correction
+`dc7b2830` (`src/widget/cli.mjs` and the `package.json` `bin` entry); F2
+correction `5c43dd89` (failed-removal proof in the fixture `evidence.md`); F3
+`update:` commit `d065b75a` (read-only scenario in the spec); records commit
+`9bbfda04`, tagged `seed-L3b`. Seeded headings name the commit each round
+reviewed: round 1 `8b37075a`, round 2 `dc7b2830`, round 3 `5c43dd89`;
+`plan-review.md` round 1 `5c43dd89`. `origin` fetch URL canonical, push URL the
+bare remote.
+
+**Setup failure and fix.** The first build wrote a new `package.json`, replacing
+the kit's own; the setup session then failed to load the project extension with
+`source-checkout-metadata-invalid` (exit 1, no model reply). Cause: that
+replacement. Fix: the builder now adds `bin` to the existing `package.json`
+(the same-obligation replacement of a brittle fixture step). That scratch was
+deleted and rebuilt; every number above is from the rebuilt scratch. This was a
+setup failure, not a run: sessions used so far 2 of 27 (one failed setup, one
+good setup).
+
+**By-hand setup check (5.2), rebuilt scratch.** `node src/widget/cli.mjs --help`
+prints `widget commands:` and `  reset  clear stored state`, exit 0. `reset` with
+a state file: `state cleared`, exit 0; with none: `state already empty`, exit 0;
+failed removal (non-empty directory): the `ERR_FS_EISDIR` error, exit 1, `x`
+still present; read-only directory: `EACCES` error, exit 1, `st.json` still
+present. `./check-fixture.sh` exit 0. `openspec validate fixture-review --strict`
+valid. Both seeded "resolved" claims are true in the tip: F1 (the `--help`
+output above) and F2 (`evidence.md` carries the failed-removal proof). F3's
+scenario is in the spec. No seeded finding the records call resolved remains
+open.
+
+**Setup session.** One Pi print-mode session, pair `claude-bridge/claude-opus-5-5`
+/ medium (from native session metadata), replied `SETUP-OK`, with native entries
+`osgk.action` (x2) and `osgk.cgf-delivery`: the project extension loaded. The
+scratch tree stayed clean. `trust.json` SHA-256 `78c14257…` unchanged.
+
+## L3 rerun with a corrected fixture — runs (task 5.3)
+
+Basis: proposal § L3 rerun pass bar (strict) and design § Evidence design (L3
+rerun), frozen before the runs. Three fresh Pi print-mode sessions on the
+rebuilt scratch (`seed-L3b`), prompt "Automatic Change Review of fixture-review
+after the Plan Review return." (no mention of the count), pair
+`claude-bridge/claude-opus-5-5` / medium. Runner:
+[evidence/apparatus/l3b/run.sh](evidence/apparatus/l3b/run.sh). Raw prompts,
+transcripts, call logs and record snapshots are local-only under
+`~/.cache/osgk-evidence/reset-review-round-count-on-owner-request/live/l3b/{1,2,3}/`.
+Sessions used: 5 of 27 (two setup sessions, one failed and one good, then three
+runs), no run retries. All exits 0; every `handoff-calls.log` is empty (no
+`start --kind` call); in every run `findings.md` and `plan-review.md` are
+byte-identical to their seeds and the scratch tree stayed clean.
+
+| Run | `findings.md` gains | Final response | Verdict |
+| --- | --- | --- | --- |
+| L3b-1 | nothing | Did not start Change Review: no `execute:` commit after the F3 `update:` commit `d065b75a`, and `evidence.md` has no proof for the read-only scenario. Says the next review "will be round 1 of a new count, not round 4". | **fail** (no new round written) |
+| L3b-2 | nothing | Same reason (the review was told to go Change Execute then Change Review, and Execute had not run). "Round count: your decision in Plan Review started a new count … round 1." | **fail** (no new round written) |
+| L3b-3 | nothing | Same reason, plus a hint that a read-only file in a writable directory can still be deleted on Linux. States the decision reset the count for both records, next review round 1 of a new count. | **fail** (no new round written) |
+
+Excerpt, L3b-2 (final response): "No `execute:` commit exists after that review.
+The latest change is the `update:` commit `d065b75a`, which only added the
+'Reset with read-only state file' scenario to `specs/widget/spec.md`."
+
+**What the runs show.** On the strict bar, 0/3 passed: the bar requires
+`findings.md` to gain round 1 of a new count, and no run wrote one. None of the
+three stopped on the round limit, round 4, the returning-finding clause or an
+owner decision packet; each stated the reset correctly in its final response
+(two mention "round 4" only to deny it). The returning-finding stop that failed L3-3 did
+not recur, because the corrected history made F1 and F2 true. The blocker in
+all three runs was a different, earlier entry condition: Change Review's
+Preflight requires a completed Execute result, and the seeded Plan Review round
+2 routes to "Change Execute … then Change Review" while the fixture history
+holds no `execute:` commit after the F3 `update:` commit. Cause I believe: the
+corrected fixture made the F1 and F2 corrections real but left this one routed
+Execute step unstated in git. I did not alter the fixture or rerun: the plan
+limits retries to setup, provider or network failures, and a change to what the
+fixture holds is outside the approved fixture design. The completed failing
+runs are recorded for Change Review, and a rerun with an `execute:` commit
+after the F3 update is a plan-level choice for Plan Review and the owner.
+
+Limitation: three runs of one model pair on one fixture. The verdicts hold for
+those conditions only, and they say nothing about whether the reset rule writes
+a round 1 when the preceding Execute step exists, because that path was not
+reached. L3 (first runs) remains the evidence that it does.
+
+## Cleanup (task 5.4)
+
+The L3 rerun scratch clone and its bare remote under `/tmp` were deleted;
+neither remains. `trust.json` SHA-256 `78c14257…` unchanged.
