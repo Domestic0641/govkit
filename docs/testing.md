@@ -85,7 +85,8 @@ Changed Continue instruction fixtures require the existing actual-render owner r
 ## Live agent-behaviour checks
 
 Use the [shared live-behaviour rule](../.openspec-kit/standards/testing-and-evidence.md#check-agent-behaviour-live)
-when changing agent-facing behaviour. That section owns claims, realism,
+when changing instructions or documentation that could influence agent
+behaviour. That section owns claims, realism,
 prompts, verdicts, run counts and recovery. Approval of a governed plan's effect
 envelope supplies dispatch permission for its live behaviour checks. The
 Oversight boundaries below continue to govern other real-agent probes.
@@ -124,8 +125,8 @@ Retire it if a Kit runner replaces this work.
    start one Pi print-mode session per approved scenario on the exact model
    and thinking level. Keep launcher stubs active. Use the real workflow entry
    and owner authority; the agent establishes Governance normally.
-5. Preserve the relevant state, transcript and `aux/calls.log` in the owning
-   change's evidence, assess the verdict under the shared rule, then run
+5. Write the [compact per-run record](../.openspec-kit/standards/testing-and-evidence.md#verdicts)
+   into the owning change's `evidence.md`, assess the verdict under the shared rule, then run
    `node scripts/live-check-setup.mjs --cleanup <ROOT>`. Verify cleanup and the
    unchanged trust hash.
 
@@ -135,6 +136,8 @@ a separate inventory group for a script whose work is these setup steps.
 Reconsider that choice if it grows logic beyond setup and preflight.
 
 ### Agent-facing surfaces here
+
+These are the repository's [agent-facing surfaces](../.openspec-kit/standards/testing-and-evidence.md#check-agent-behaviour-live), as the shared rule defines the term.
 
 Consider the affected behaviour when editing:
 

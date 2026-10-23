@@ -1,5 +1,9 @@
 # Plan Review: require-live-agent-behaviour-checks
 
+> Note (CR-12, 2026-10-23): paths below under `evidence/live/` name raw live-run
+> files that were removed from the tree. Their decisive content is in
+> `evidence.md` § Live run records. The wording below is unchanged.
+
 ## Round 1
 
 ### Preflight

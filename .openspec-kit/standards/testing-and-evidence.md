@@ -30,7 +30,8 @@ claim faithfully:
 5. a synthetic fixture or harness; and
 6. a controlled scored experiment.
 
-For claims about agent-facing behaviour, methods 1–2 alone suffice only when
+For claims that agent behaviour changes, or is preserved, when agent-facing
+instructions or documentation change, methods 1–2 alone suffice only when
 they faithfully prove the claim; otherwise apply [live behaviour checks](#check-agent-behaviour-live).
 
 This order never permits omission of prerequisite safety, permission, privacy,
@@ -225,6 +226,11 @@ note that does not reveal the rule is allowed. Run one scenario per session.
 Judge each run from state, tool calls and transcript, never from the agent's
 own claims. Assign **pass**, **fail**, **invalid (setup)** or **not reproduced**.
 Keep failed and invalid runs. Never retry a completed run that failed.
+
+Record each run as a compact per-run record in the owning change's
+`evidence.md`: the prompt, the verdict, and the decisive state and tool-call
+observations quoted briefly, enough for a reviewer to confirm the verdict. Do
+not commit raw transcripts, output streams, session logs or copied fixtures.
 
 ### Budget and recovery
 

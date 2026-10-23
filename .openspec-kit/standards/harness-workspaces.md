@@ -241,9 +241,10 @@ Merge and validate as follows:
   and each named tier in full. Nothing deeper merges.
 - An added role needs only its default tier. `workflows: []` removes a
   mapping and restores the ordinary question.
-  A standard may read a role such as `live-check` by name from the merged
-  configuration when it has `workflows: []` and a default tier; that role
-  never selects a launch.
+  A standard can name a role to choose the model for its own procedure, as
+  the testing standard does with `live-check`. Such a role has
+  `workflows: []` and a default tier, is read from the merged configuration,
+  and never selects a session-launch model.
 - Duplicate workflow mappings are malformed, including duplicates introduced
   by a Kit upgrade.
 - A missing or malformed default, malformed overlay, incomplete pair, unknown

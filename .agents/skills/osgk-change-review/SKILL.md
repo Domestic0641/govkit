@@ -357,7 +357,7 @@ with these exact values:
   and limits. Record `supported within tested conditions`, `contradicted`,
   `inconclusive`, or `superseded` separately from implementation correctness;
   never promote external support or working apparatus into local value proof.
-- For each behaviour claim, confirm from recorded state, tool calls and
+- For each agent-behaviour claim, confirm from recorded state, tool calls and
   transcript that the observation ran as planned and supports its verdict,
   that failed and invalid runs are kept, and that waivers say “waived”, under
   [live behaviour checks](../../../.openspec-kit/standards/testing-and-evidence.md#check-agent-behaviour-live).

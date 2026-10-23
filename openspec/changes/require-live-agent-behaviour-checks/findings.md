@@ -1,5 +1,9 @@
 # Change Review
 
+> Note (CR-12, 2026-10-23): paths below under `evidence/live/` name raw live-run
+> files that were removed from the tree. Their decisive content is in
+> `evidence.md` § Live run records. The wording below is unchanged.
+
 ## Round 1
 
 - Reviewed delivery: `c23d0f94`; stable plan `df6e4848`; full initial delivery

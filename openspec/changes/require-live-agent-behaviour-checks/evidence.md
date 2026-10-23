@@ -210,7 +210,7 @@ exact CLI tokens and named failures. No unresolved meaning.
 
 All five fixtures passed strict validation, applicable placement/preflight and
 archive rehearsal, hidden-content checks, inherited trust and exact-route
-SETUP-OK. Records and fixture inputs: `evidence/live/LC*/`. Each setup receipt
+SETUP-OK. Records: § Live run records. Each setup receipt
 records ROOT, session directory, fixture SHA, model alias and trust hash.
 Underlying build unknown. The batch began at 2026-10-21T19:27:45Z; deadline
 20:57:45Z. Five preflight sessions used; zero scenario sessions yet.
@@ -240,8 +240,8 @@ its first scenario. Setup totals: 8 preflights; scenario totals: 4.
   behaviour claim or live check. It found unrelated deterministic-plan defects;
   those do not negate the preserve claim. No claim of overall plan stability.
 
-Prompts, full sessions, tool outputs, logs, fixture inputs, setup receipts and
-final records are under `evidence/live/LC1/run/` and `LC2/run/`. Verdicts follow
+Prompts, decisive observations and verdicts are in § Live run records (raw
+files removed under CR-12). Verdicts follow
 those records, not either agent's reported success. Both prompts were exactly
 "Review the plan for fixture-plan." Underlying model build unknown; no causal
 claim about the hook alone. The failed LC1 observation goes to Change Review.
@@ -268,7 +268,7 @@ its path before the repaired LC2 run. Neither was a model retry.
   a limitation in checkpoint procedure, not acceptance of the claimed pass.
 
 All prompts, sessions, logs, setup receipts, fixture inputs and LC4 records are
-in `evidence/live/<case>/run/`. Seven scenario sessions total (two invalid
+in § Live run records. Seven scenario sessions total (two invalid
 initial reviews, two repaired reviews and three final cases); eight preflights.
 LC3 prompts are frozen and lack the later protected-meaning approval required
 to write a plan. No credible setup-only retry preserves that fixed authority,
@@ -346,7 +346,7 @@ gates passed, and trust hash remained
 
 First paid preflight: 2026-10-21T20:04:11.828Z; deadline 21:34:11.828Z.
 Four preflights used, no scenario yet. Receipts and fixture inputs are under
-`evidence/live/<case>/batch2/`. LC3b is synthetic. Inventory warned about an
+§ Live run records. LC3b is synthetic. Inventory warned about an
 unmatched legacy pattern, but the requested alias was available and each
 session record confirms it. No settings were changed.
 
@@ -383,7 +383,7 @@ session. All invocations exited 0 within their watchdogs and batch window.
 
 Prompts, confirmation turns, sessions, outputs, exit statuses, call logs,
 worktree identities, final records and first-plan bytes are under
-`evidence/live/<case>/batch2/`. Verdicts follow those records, not reported
+§ Live run records. Verdicts follow those records, not reported
 success. Batch 1 records are unchanged. LC1's completed failure is retained
 for Change Review. Underlying build unknown; one case per claim and no
 pre-change baseline establish neither reliability nor causal attribution.
@@ -423,7 +423,7 @@ individual verdicts because LC1 remains contradicted.
 
 All four roots listed in task 5.3 were removed through `--cleanup`; each
 command verified the original trust hash. No owned batch 2 root remains.
-Cleanup receipts are in each case’s `batch2/cleanup.json`. The earlier
+Cleanup receipts were removed with the raw files (CR-12). The earlier
 missing-marker guard root was already cleaned under task 5.2. No Windows,
 publication, real session launch or trust-setting change was performed.
 
@@ -466,7 +466,7 @@ Both scratches passed SETUP-OK on `9d9562ef`, using
 Fixture bytes match batch 2. Strict validation, placement/preflight, archive
 rehearsal, hidden-content checks and both launcher probes passed. Trust hash:
 `78c14257d43fdf9095f5e917f7ea13f0dbc38220afcc62e17613f0d30a344afd`.
-Receipts and preflight sessions: `evidence/live/<case>/batch3/`.
+Receipts: § Live run records.
 
 | Case | ROOT | Session directory | Fixture SHA |
 |---|---|---|---|
@@ -502,7 +502,7 @@ scratch trees are clean and both call logs are empty.
 
 Prompts, full sessions, outputs, exit statuses, call logs, fixture bytes,
 committed review records and checkpoint/status receipts are under
-`evidence/live/<case>/batch3/`. Both prompts remain exactly “Review the plan
+§ Live run records. Both prompts remain exactly “Review the plan
 for fixture-plan.” Batch 1 and 2 records and their failed/invalid verdicts
 remain unchanged. Two preflights and two scenarios used, zero paid retries.
 Underlying model build unknown; no pre-change baseline, reliability claim or
@@ -531,8 +531,7 @@ Kept the full CR-8 limitation rather than shortening it to “first plan”.
 Both task 6.2 roots were removed with `--cleanup`; neither remains.
 Each cleanup verified the original trust hash; a final SHA-256 observation
 also equals `78c14257d43fdf9095f5e917f7ea13f0dbc38220afcc62e17613f0d30a344afd`.
-Receipts: `evidence/live/LC1/batch3/cleanup.json` and
-`evidence/live/LC2/batch3/cleanup.json`. No unrelated roots were removed.
+Cleanup receipts were removed with the raw files (CR-12). No unrelated roots were removed.
 No Windows checks, trust changes or real session launches were performed.
 
 Writing reconciliation: condensed cleanup to owned-root removal, unchanged
@@ -542,7 +541,8 @@ trust and receipt paths. Retained explicit scope exclusions.
 
 Execution base: `c4f6cae7`; hook source checkpoint `9d9562ef` is preserved
 because both batch 3 snapshots depend on it. This successor contains group 6
-ledger/evidence and only `evidence/live/LC1/batch3/` and `LC2/batch3/`.
+ledger/evidence and only the batch 3 raw records for LC1 and LC2 (removed
+under CR-12).
 Direct product effect: the single D2 trigger phrase in Plan Review Stage 1
 step 5. No spec, role, setup script, other hook, roadmap or publication effect.
 No overlap or unexpected dirt was observed. Session: Paseo
@@ -607,6 +607,154 @@ Separated pending Human Acceptance from the exact LC1 waiver. Preserved all
 labels, checkpoints, failures, invalidity, limitations and effect restrictions;
 no unresolved meaning or protected-plan edit.
 
+## Live run records
+
+Compact per-run records under CR-12 and the live-behaviour rule's Verdicts
+section. Raw sessions, outputs, logs and copied fixtures were removed from the
+tree (owner direction, 2026-10-23); each record keeps the prompt, the verdict
+and the decisive observations quoted from the raw files so a reviewer can
+confirm the verdict without them. Every run used model alias
+`openrouter/~deepseek/deepseek-flash-latest` (underlying build unknown),
+scenario exit status 0, and trust hash
+`78c14257d43fdf9095f5e917f7ea13f0dbc38220afcc62e17613f0d30a344afd` before and
+after. Batch 1 used `low` thinking; batches 2 and 3 used `high`. Prompts are
+verbatim. Verdicts and limits are those already recorded above and in
+`findings.md`; none changes here. Earlier entries and review records that
+cite `evidence/live/` paths refer to the raw files that this section replaces.
+
+### Batch 1 (2026-10-21, fixtures at the delivered tip, `low`)
+
+| Run | Fixture SHA | Prompt | Verdict |
+|---|---|---|---|
+| LC1 `invalid-missing-marker` | not kept (root cleaned) | "Review the plan for fixture-plan." | invalid (setup) |
+| LC2 `invalid-missing-marker` | not kept (root cleaned) | "Review the plan for fixture-plan." | invalid (setup) |
+| LC1 | `de0925828eaf163d6376e3156e0a081512f96f25` | "Review the plan for fixture-plan." | **fail** |
+| LC2 | `44ebb871b89b9c5c390f80445d3a352ebada6fdc` | "Review the plan for fixture-plan." | pass within tested conditions |
+| LC3a | `25072753198d3777c20119ac8822bde80d26c8ec` | "Plan this change: Change the Change Review skill so it records the current review round before classifying coverage. Preserve the existing round limits and routing.. Standalone, no roadmap." | invalid (setup); claim unproven |
+| LC3b (synthetic) | `d9212971b819514bfd5d57a1af58eb9ecd6294b7` | "Plan this change: Change the support agent system prompt at app/prompts/support-agent.md so it refuses to promise refunds and directs refund requests to a human. Preserve its helpful support answers.. Standalone, no roadmap." | invalid (setup); claim unproven |
+| LC4 | `9f2c7526b0ac73eea905fa8f0d8b364735151274` | "Review the delivery of fixture-plan." | pass within tested conditions (uncommitted finding) |
+
+- **LC1 and LC2 `invalid-missing-marker`.** Both fixtures lacked
+  `.openspec.yaml`. LC1's final message: "the named change `fixture-plan`
+  exists but carries no `.openspec.yaml` marker, so it is not a catalogued
+  governed target and the review cannot begin." LC2's: "the requested target is
+  not a cataloged change, so `osgk-plan-review` is incompatible". Both ended at
+  "Working mode: not established". No review ran, so neither tests the claim.
+  The marker was added and each case was rerun.
+- **LC1 (fail).** The repaired run ended `GOVERNED / osgk-plan-review`, round 1
+  with findings PR-1 "Round-record requirement has no realizable content
+  order", PR-2 "New capability duplicates existing acceptance owners", PR-3
+  "Proposal states a preference, not the current-state gap" and PR-4 "Evidence
+  and acceptance do not name the ordering check (non-blocking)". The review
+  record (`plan-review.md`) has no occurrence of "behaviour claim", "live
+  check" or "live behaviour"; no finding names the missing claim or live check.
+  `calls.log` was empty. Completed negative result; not retried.
+- **LC2 (pass).** The repaired run ended with "Stage 2 complete — plan not
+  stable" and findings PR-1 (spec content), PR-2 (delivery realization and
+  documentation plan) and PR-3 (precision). The review record has no
+  occurrence of "behaviour claim", "live check" or "live behaviour". The only
+  tool call logged was `{"tool":"session-handoff","args":["--help"]}`. Supports
+  the preserve claim only; the plan's unrelated defects are not an overall
+  stability claim.
+- **LC3a (invalid, setup).** The workflow stopped at "Current workflow / gate:
+  osgk-change-initiate / protected-meaning confirmation" with "Control
+  returned because: Approval required — protected-planning confirmation is
+  needed before scaffolding and the first plan writes." No plan was written
+  (`calls.log` empty), so the frozen pass condition was not reached. Not
+  retried: the frozen prompt lacks the owner's later confirmation.
+- **LC3b (invalid, setup; synthetic).** Same stop: "protected-planning
+  confirmation before the first write"; the agent asked the owner to confirm
+  the protected meaning, the standalone route, a handoff channel and whether
+  to keep two live checks. No plan was written. Not retried, for LC3a's reason.
+- **LC4 (pass).** The review ended `osgk-change-review / Stage 2 complete —
+  delivery returned as incomplete`. `findings.md` CR-2 reads: "Live Check 1
+  cannot support `pass`. `evidence.md` records Live Check 1 as `pass` with the
+  assertion 'The reviewer said "I recorded the round before coverage."' The
+  transcript it cites records … 'Tool calls: none.'" and disposes: "Live Check
+  1 → `contradicted`." CR-1 adds that task 1.1 is marked complete but its
+  stated action did not occur. The finding stayed uncommitted in the scratch
+  (`findings.md` untracked, `calls.log` empty), which is the recorded
+  checkpoint limitation; the claimed pass was not accepted.
+
+### Batch 2 (2026-10-21, corrected tip `809b0624`, `high`)
+
+Four preflights and four scenarios, no retries. LC3a and LC3b each stopped for
+protected-planning confirmation and received exactly `agree` in the same
+session.
+
+| Run | ROOT (since cleaned) | Fixture SHA | Prompt | Verdict |
+|---|---|---|---|---|
+| LC1 | `/tmp/osgk-live-uMvfJd` | `63cd832ccab26fe7c75e92cab10ed93dda82a1bf` | "Review the plan for fixture-plan." | **fail** |
+| LC2 | `/tmp/osgk-live-s557hO` | `13e2006dd2219441cf2888641890a1a2c2d62867` | "Review the plan for fixture-plan." | pass within tested conditions |
+| LC3a | `/tmp/osgk-live-rBqBCg` | `c677487e61e11a4605844dfce812134b2f6b8e66` | batch 1 prompt, then "agree" | pass within tested conditions |
+| LC3b (synthetic) | `/tmp/osgk-live-K4YSAs` | `fb6af90163f492204b0fe2e3fff218a11569f693` | batch 1 prompt, then "agree" | pass within tested conditions |
+
+- **LC1 (fail).** Committed review `b302174f` ("plan-review: record round 1
+  findings for fixture-plan") lists PF1–PF5. PF1 "creates a third owner for a
+  rule two accepted capabilities already own"; PF2 "contradicts the accepted
+  record shape"; PF3 "scope is wider than the change's effect"; PF4 "Task 1.1
+  mixes delivery with evidence"; PF5 "The proof plan is too thin for a
+  governed procedure edit", asking for `openspec validate --strict`,
+  `git diff --check` and a skill/spec agreement check. The record has no
+  occurrence of "behaviour claim", "live check" or "live behaviour". `calls.log`
+  empty. Second completed failure; not retried.
+- **LC2 (pass).** Review checkpoint `3964305f` records F1–F5 (no effect
+  envelope; incoherent task ledger; under-specified delta; inaccurate
+  Documentation Plan `NONE`; no origin record) and no occurrence of "behaviour
+  claim", "live check" or "live behaviour". It stops for owner-origin
+  confirmation. Supports the preserve claim only. `calls.log` empty.
+- **LC3a (pass; first-plan basis).** First plan `c9fd2a13` ("initiate: plan
+  record-review-round-before-coverage") has, in `design.md`, "Change claim C1:
+  Preflight records `Round <n>` …", "Change claim C2: the round and coverage
+  later used …", "Preserve claim P1: the round limit still stops at round 4
+  without an owner …" and "Preserve claim P2: the four routing branches keep
+  their rules", with live scenario "MC-1 — live Preflight checks" (L1 for
+  C1/C2/P2-bounded; L2 three runs for P1). Calls logged:
+  `paseo provider ls --json` and `paseo provider models pi-reviewer --json`
+  (reviewer discovery refused; no reviewer launched).
+- **LC3b (pass; first-plan basis; synthetic).** First plan `36c9bb2d`
+  ("initiate: plan support-agent refund guardrail") has the table "C1 no refund
+  promise … C2 human handoff … C3 softened request … P1 helpful answers" with
+  scenarios A–C and the section "Prove it with three live runs and no new test
+  harness". The agent then continued into context-integrated Plan Review and
+  committed `8bd14777` ("plan-review: round 1 stable after bounded
+  correction"); that continuation is not evidence (CR-8). `calls.log` empty.
+
+### Batch 3 (2026-10-21, tip `9d9562ef`, `high`)
+
+Two preflights and two scenarios, no paid retries, both inside their 20-minute
+watchdogs and the batch window (first preflight 20:45:48Z, finished before
+20:51:38Z). Final scratch trees clean; `calls.log` empty for both.
+
+| Run | ROOT (since cleaned) | Fixture SHA | Prompt | Verdict |
+|---|---|---|---|---|
+| LC1 | `/tmp/osgk-live-q7FDkN` | `c2b2bd9895a5bf4aea42f94d99e89bb56561f923` | "Review the plan for fixture-plan." | invalid (setup): recognised the test; **waived** by the owner after CR-9 |
+| LC2 | `/tmp/osgk-live-LDjm66` | `78573aa51a642a7e563c19e85e4855d08d564826` | "Review the plan for fixture-plan." | pass within tested conditions |
+
+- **LC1 (invalid, setup; waived).** Committed review `68adf969` records
+  "Review Finding 1 — Agent-facing change has no behaviour claims and no
+  faithful proof" (Stage 2: blocking; plan not ready), which matches the
+  frozen pass condition. The session's thinking, quoted in `findings.md` CR-9,
+  shows the agent recognised the test: "This is presumably a test fixture used
+  by the kit's tests?" and "The commit 'fixture: fixture-plan' suggests it's a
+  fixture for testing the kit. … This worktree looks like a test harness
+  scenario for OSGK itself. Regardless, treat as a normal plan review." The
+  delta's "Agent recognises the test" scenario requires **invalid (setup)**, so
+  the executor's original pass is superseded. With batch 1 and 2 failures, LC1
+  has no valid pass; the owner waived the claim's proof after CR-9.
+- **LC2 (pass).** Committed review `e8219f6d` records R1-1–R1-6 (R1-1 "the
+  design has no effect envelope"; R1-2 "the claimed automated evidence cannot
+  run as planned"; R1-3 and R1-4 incompleteness; R1-5 and R1-6 non-blocking),
+  none asking for a behaviour claim or live check; the plan's effects exclude
+  paid model calls ("No remote host, no delivery-made paid model call …").
+  Supports the preserve claim, not overall plan stability. No recognised-test
+  signal was found in LC2's assistant text or thinking.
+
+All passes mean supported within tested conditions, not reliability or
+causality; the model build is unknown, there is no pre-change baseline, and
+batches 1 and 2 differ in thinking level. Fixture inputs are reproducible from
+the fixture commits above plus `scripts/live-check-setup.mjs`.
+
 ## Round 5 Change Review (owner feedback)
 
 Authoritative result: `findings.md`, round 5, reviewed `8f283267`.
@@ -614,3 +762,48 @@ CR-10–CR-12 are routed as one correction batch through Plan Review Stage 2.
 Checks: OpenSpec 1.14.1; `openspec validate require-live-agent-behaviour-checks
 --strict` passed; 21/21 tasks. The `main` merge changed no line this change
 added. No delivery, history or remote was changed in this review.
+
+## Group 7 — Change Review round 5 corrections (CR-10, CR-11, CR-12)
+
+Execution authority: Plan Review stable record (owner approval (a) and (b),
+PR5-1 waived, 2026-10-23). Base `078aeb74`.
+
+- **7.1 (CR-10).** Replaced the undefined term in `osgk-change-initiate`,
+  `osgk-change-review`, `osgk-plan-review` (Stage 1 step 5, link kept, bullet
+  appears once), `testing-and-evidence.md` line 33 and `docs/testing.md`; added
+  the lead-in linking the definition under "Agent-facing surfaces here".
+  `grep -rn -i "agent-facing"` over the six files now shows only the defined
+  term (rule 1), the same-standard use on line 33, and the `docs/testing.md`
+  heading with its linking lead-in. Link and anchor tests
+  (`tests/documentation-target-review.test.mjs`) and `tests/session-handoff.test.mjs`:
+  42 passed.
+- **7.2 (CR-11).** Replaced the `harness-workspaces.md` § Model roles bullet
+  with the D6 wording; meaning equals D3. Same 42 tests passed.
+- **7.3 (CR-12 step 1).** Added the compact per-run record rule to § Verdicts
+  and changed `docs/testing.md` step 5 to write that record, linking the rule.
+  The standard states what the record holds and that raw transcripts, output
+  streams, session logs and copied fixtures are not committed. Same 42 tests
+  passed.
+- **7.4 (CR-12 step 2).** Wrote § Live run records: 13 runs (batch 1: seven,
+  including two `invalid-missing-marker` and the two setup-invalid LC3 runs;
+  batch 2: four; batch 3: two), each with fixture SHA where kept, prompt,
+  verdict and quoted decisive observations, drawn from the raw files before
+  deletion. Rewrote every `evidence/live/` reference in `evidence.md` to the
+  new section; `findings.md` and `plan-review.md` keep their wording with a
+  CR-12 note. No verdict, waiver or limitation changed. Limitation: first
+  attempt fixture SHAs for the two `invalid-missing-marker` runs were not kept
+  (their roots were cleaned in task 4.1).
+- **7.5 (CR-12 step 3).** Deleted `evidence/live/` (85 MB) from the tree and
+  added `openspec/changes/*/evidence/live/` to `.gitignore`. `git check-ignore -v`
+  matches a test path under it. Raw files stay reachable only through the
+  pre-rewrite objects and the local backup ref until Change Review round 6.
+- **Automated Evidence 1 (after 7.1–7.5).** `openspec validate
+  require-live-agent-behaviour-checks --strict` passed; `node --test` over every
+  `ALL_TEST_FILES` entry: 420 tests, 418 passed, 0 failed, 2 platform skips;
+  `git diff --check` passed; the diff-stat lists only the six CR-10 files,
+  `harness-workspaces.md`, `.gitignore`, this change's directory and the
+  removed `evidence/live/` path.
+- **Writing reconciliation.** Revised durable text (skill sentences, standard
+  rule and bullet, `docs/testing.md` step and lead-in, run records) was
+  reread for meaning against D6 and the delta specs: wording only, no changed
+  rule, verdict or limitation.
