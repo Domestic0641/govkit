@@ -193,3 +193,39 @@
 
 - **Result:** plan stable. No execution work remains; all tasks are checked.
 - **Route:** Change Review in a fresh session to resolve F10/F11 and offer Human Acceptance 1.
+
+## Round 1 (new count: owner feedback, "this fails. I don't accept it. Go back to plan review")
+
+- **Reviewed checkpoint:** `6250bcc3`, clean. Archive rehearsal `--target-ref main` `passed`; strict validation valid; `isPlanningComplete: true`
+- **Provenance:** human. The owner rejected the delivery after the Change Review Preflight stopped at round 4 and returned control.
+- **Round count:** round 1 of a new count (owner feedback after control returned)
+- **Coverage / rigor:** `new` for the reset trigger; Focused. Stage 1 context-integrated (human entry)
+
+### What happened
+
+1. Change Review `findings.md` started a count at its owner-requested round 1 (the owner approved R1).
+2. Change Review rounds 2 and 3 followed automatically. Each sent findings (F7; F10/F11) to Plan Review.
+3. In Plan Review the owner approved those corrections: "I will accept R1 as it stands". Change Update and Plan Review then returned the plan as stable.
+4. The next Change Review counted only the `findings.md` headings. It found no owner-headed section after round 3, so it called itself round 4 and stopped at the limit.
+
+None of rounds 2–4 was an unattended retry. Each came after the owner had seen the problem and approved what to do next.
+
+### Root cause (defects in the delivered rule)
+
+| Label | Defect |
+| --- | --- |
+| PR-F1 | D1 resets the count only when the owner "asks for a review or gives feedback for review to assess". An owner decision that approves a correction or accepts a result after control returned does not count. D1's added sentence goes further and says an owner decision continues the same count. |
+| PR-F2 | The count is kept separately in each record. An owner decision recorded in `plan-review.md` does not reset the `findings.md` count, even though Change Review starts again because of it. |
+| PR-F3 | Manual Check 1 (L1/L2/R1) tested only owner feedback within a single record. It did not test an owner approval relayed through Plan Review, so the failure was not caught. |
+
+### Stage 2 disposition
+
+Correcting this changes protected meaning: the D1/D2 wording, the `governed-review`, `plan-review` and `change-review` spec deltas, and the evidence plan. The owner must confirm it before Change Update.
+
+**Proposed correction:**
+- **Rule:** the limit counts only rounds the agent enters without owner involvement after the last return of control. Any owner direction given after control returned starts a new count in every review record of the change. This covers a review request, feedback, approving a correction, a decision on an owner packet, or accepting a result. Only the explicit `--owner-decision` to "keep correcting past round 3" continues the same count. Routine status messages still do not reset.
+- **Record:** the new count's first section in each record cites the owner direction. When that direction was recorded elsewhere (for example, the decision in `plan-review.md`), the next `findings.md` round heading references it.
+- **Specs:** add scenarios for "owner approves a correction in Plan Review, so the next Change Review is round 1" and "decision packet answered, so a new count starts". Replace the "owner lets the agent keep correcting" scenario so it applies only to an explicit continue-past-limit decision.
+- **Evidence:** add a live check L3 that follows this change's own sequence. `findings.md` rounds 1–3, plus a `plan-review.md` owner approval, lead into Change Review. Pass: round 1 of a new count, with no limit stop. L1/L2/R1 evidence is kept but not rerun, because the reset trigger they rely on is unchanged.
+
+- **Result:** not stable. An owner decision on the proposed correction is needed before Change Update.
