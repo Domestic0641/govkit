@@ -1,7 +1,7 @@
 ## MODIFIED Requirements
 
 ### Requirement: Plan Review Stage 2 dispositions possible plan changes from Change Review
-A possible plan change from Change Review SHALL enter Plan Review Stage 2 in the change's planner through the helper's return route, or in a fresh planner when the route falls back. Stage 2 SHALL decide whether the plan needs an update and whether it changes protected meaning. A protected-meaning change SHALL go to the owner before Change Update; a correction within it SHALL go to Change Update directly. The route continues through Plan Review, Change Execute and Change Review.
+A possible plan change from Change Review SHALL enter Plan Review Stage 2 in the change's planner, returned to or fresh. Stage 2 SHALL decide whether the plan needs an update and whether it changes protected meaning. A protected-meaning change SHALL go to the owner before Change Update; a correction within it SHALL go to Change Update directly. The route SHALL continue through Plan Review, Change Execute and the originating Change Review.
 
 #### Scenario: Meaning-changing plan correction from Change Review
 - **WHEN** Plan Review Stage 2 in the planner session accepts a correction that changes protected meaning
@@ -33,3 +33,7 @@ An escalation from Change Execute SHALL enter Plan Review Stage 2 in the change'
 #### Scenario: Escalation needs protected meaning to change
 - **WHEN** the only credible fix changes a requirement, boundary, acceptance criterion or the envelope
 - **THEN** Plan Review proposes that change to the owner with the escalation evidence
+
+#### Scenario: Bounded prediction turns out effectively new
+- **WHEN** Preflight after Change Update classifies the result as `effectively new` while Stage 2 expected `bounded`
+- **THEN** Plan Review records the missed prediction and stops for the owner before Stage 1, who either accepts the result or has the correction redone in a fresh planner

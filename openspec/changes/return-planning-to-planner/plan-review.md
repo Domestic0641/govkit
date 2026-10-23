@@ -110,3 +110,27 @@
     its Change Review report and is idle. Its packet then closes it.
 - **Round limit:** fixing these needs Round 4, which goes past round 3 and
   needs an owner decision. Control returns to the owner.
+
+## Round 4 — Change Update for the Round 3 findings (coverage `bounded`, context-integrated)
+
+- **Owner decision (continuing past round 3):** "Are these independent
+  reviewers again happening over and over? Because these should be bounded
+  corrections." … "Like fixing a spec that's too long, that's not … effectively
+  new." The owner classifies these corrections as `bounded`. Round 2's
+  `effectively-new` classification is corrected: every changed surface was
+  known and protected meaning stayed stable. Stage 1 stays in this session
+  and no reviewer is dispatched.
+- **Change Update applied:** F1 (missed-prediction stop, design D3, scenarios
+  in governed-work and plan-review); F2 (four MODIFIED requirements,
+  `returned` with no manual handoff, manual `manual-unsupported`); F3
+  (receiving rule, ADDED requirement); F4 (stated deviations, scenario 4b
+  for Change Review routing, abandonment live check marked waived pending
+  owner confirmation); F5 (step order and pair rule); F6 (only idle planners
+  named); F7 (Execute lines 357/417; "SHALL … originating Change Review"
+  restored); F8 (scenario 4 precondition). Also shortened one plan-review
+  body to stay under 500 characters.
+- **In-context Stage 1 check:** every Round 3 finding has a matching edit;
+  no new surfaces outside the recorded envelope. `openspec validate
+  --strict` passed and the practice archive `passed`.
+- **Open owner item:** confirm the abandonment live-check waiver and the
+  stated proof deviations (F4).

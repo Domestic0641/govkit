@@ -46,7 +46,11 @@
   label match in another cwd), send-failure, `always-external`,
   `always-ask` with and without `launch-statement-yes`, a worktree mismatch
   refused before any lookup, Change Update entry, label and
-  previous-planner-close cases from Automated Evidence 1. Adjust
+  previous-planner-close cases from Automated Evidence 1, plus: `returned`
+  carries no `manualHandoff`; a non-idle previous planner is not named;
+  ordinary launches keep their refusal precedence; an owner pair does not
+  bypass `always-external`/`always-ask` on a return; manual
+  `mark-planner`/`close-source` report `manual-unsupported`. Adjust
   existing launch mocks for the label lookups.
 
 ## 3. Rules and documentation
@@ -63,7 +67,11 @@
     checkpoint (D1).
   - `osgk-change-execute`: around line 230, the escalation start returns to
     the planner; a `returned` result ends the session like a launch report.
+    Update the fresh-planner wording around lines 357 and 417 the same way.
   - `osgk-change-review`: a possible plan change uses the same route.
+  - `osgk-plan-review`: a returned packet is an automatic handoff (re-run
+    placement and Governance, no owner input); after a `bounded` Update
+    whose Preflight finds `effectively new`, stop for the owner.
   - `osgk-plan-review`: replace "in the fresh planner session" (around line
     405) with the planner session; add D3's expected-coverage record, owner
     question and `--fresh-planner effectively-new` start where Stage 2 routes

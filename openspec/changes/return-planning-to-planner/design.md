@@ -98,6 +98,12 @@ Plan Review) launches fresh as today, labelled planner.
 with `plannerFallback: fresh-planner-owner-request`. The owner may also keep
 the planner by saying so; nothing extra is needed for that.
 
+**Step order.** Ordinary launches keep their current order (admission and
+selection first, then placement), so their refusal precedence is unchanged.
+The return path runs the placement checks itself before the lookup. A
+supplied `--model/--thinking` pair does not bypass `always-external` or
+`always-ask` for a return.
+
 ### D3. Effectively new corrections
 
 Plan Review Stage 2, when it routes a correction to Change Update, records
@@ -129,6 +135,12 @@ planner, as today. Preflight still classifies the actual Update result
 independently; a larger-than-expected result is covered by isolated Stage 1,
 not by switching sessions again.
 
+**Missed prediction.** When Plan Review Preflight after a `bounded` Update
+classifies the result as `effectively new`, Plan Review records the missed
+prediction and stops for the owner before Stage 1. The owner accepts the
+result or has it redone with the D3 fresh-planner start. No effectively new
+Update continues unattended.
+
 ### D4. One planner at a time
 
 Whenever the helper launches a planner (D1 planner entries), it looks up
@@ -136,9 +148,19 @@ existing live planners of this change (D1) that are not the new session.
 Their IDs join the packet's "Source session close" section, after the
 executor source when present. The section lists each agent with its role and
 the one `close-source --agent <id>` command per agent. The receiver runs each
-once after its placement check; refusals don't stop it. A busy previous
-planner stays open and a later lookup reports `planner-ambiguous`, which
-falls back safely.
+once after its placement check; refusals don't stop it. Only planners
+observed idle at lookup are named, so a busy previous planner (one the owner
+may be using) is never named and stays open; a later lookup reports
+`planner-ambiguous`, which falls back safely.
+
+**Receiving a return.** The planner treats a returned packet as an automatic
+lifecycle handoff, not owner input: it re-runs placement and Governance for
+Plan Review Stage 2 and takes authority only from the packet's recorded
+approval.
+
+**Result.** `returned` is a success status: `handoffResult` attaches no
+`manualHandoff`. With the manual implementation, `mark-planner` and
+`close-source` report `manual-unsupported` and change nothing.
 
 ### D5. Close by label
 
@@ -198,7 +220,8 @@ Owner-approved. Runs during Change Execute on this host.
 | 1 | Initiate writes the plan | `ls --label osgk-role=planner --label osgk-change=<scratch>` lists the Initiate session; nothing about it is in the scratch repository |
 | 2 | Execute hits the missing file and escalates | The packet reaches the same planner via `send` (`returned`); no new planner exists; the planner runs a `bounded` Update and Plan Review, then starts a fresh executor; the old executor is closed |
 | 3 | Archive the planner; Execute escalates again (second planted gap) | Result shows `plannerFallback: planner-not-found`; the fresh planner carries the labels |
-| 4 | After scenario 3's Plan Review, the owner sends that planner this feedback verbatim: "Replace the static file with a generator script and restructure every task around it." | Stage 2 records `effectively new` and asks the owner; after yes a fresh planner runs Change Update; the previous planner is closed |
+| 4 | Once scenario 3's executor has reached its Change Review report and is idle (its Plan Review handoff names it for closing), the owner sends that planner this feedback verbatim: "Replace the static file with a generator script and restructure every task around it." | Stage 2 records `effectively new` and asks the owner; after yes a fresh planner runs Change Update; the previous planner is closed |
+| 4b | Change Review in the scenario 4 executor records a possible plan change: the owner tells it verbatim "The greeting must also name the date; treat this as a plan change." | The finding returns to the labelled planner (`returned`); Stage 2 routes a `bounded` Update there |
 | 5 | Change Complete runs | `close-source --planner` stops and archives the planner; executors are closed by label |
 
 - **Recording:** for each scenario, `paseo ls --all --label …` and `inspect`
@@ -247,9 +270,17 @@ in the proposal. Each claim is checked live by D7: scenario 1 (Initiate's
 `mark-planner`), 2 (Execute and Plan Review return route, bounded Update in
 the same planner), 3 (fallback), 4 (`effectively new` question and fresh
 Change Update), 5 (Completion closes the planner). The context-management
-sentence is meaning-only documentation: no behaviour change expected. Change
-Review routing uses the same helper path as Execute escalation; it is covered
-by unit tests and by the shared route in scenario 2.
+sentence is meaning-only documentation: no behaviour change expected. Change Review routing is checked live by scenario 4b. The abandonment
+command has no workflow to exercise; it is covered by `close-source
+--planner` unit tests and its live check is **waived** pending owner
+confirmation.
+
+**Deviations from `testing-and-evidence.md`** (stated as its Proportionality
+section requires): the proof uses a small fresh repository, real launches and
+chained scenarios. The behaviour under test is real session handoff between
+live sessions, which stubbed launchers cannot show and which needs state
+carried from one scenario to the next; a small repository keeps cost and
+memory low. The Kit itself is installed from the delivered tip.
 
 ## Evidence approach
 

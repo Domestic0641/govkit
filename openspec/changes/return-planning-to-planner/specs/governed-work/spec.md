@@ -69,9 +69,20 @@ When Plan Review Stage 2 routes a correction to Change Update, it SHALL record t
 - **WHEN** Stage 2 records a correction as `bounded`
 - **THEN** Change Update and the follow-up Plan Review run in the current planner
 
+#### Scenario: Prediction missed
+- **WHEN** a correction recorded as `bounded` is classified `effectively new` by the following Preflight
+- **THEN** Plan Review stops for the owner before Stage 1 and does not continue unattended
+
 #### Scenario: Change Update entry without the flag
 - **WHEN** a start names `--entry osgk-change-update` without `--fresh-planner effectively-new`
 - **THEN** the helper refuses with `change-update-fresh-planner-required`
+
+### Requirement: A returned planner treats the packet as an automatic handoff
+A planner that receives a packet through the return route SHALL treat it as an automatic lifecycle handoff, not as owner input. It SHALL run the same placement and Governance checks as a launched receiver before acting, and SHALL take authority only from that handoff's recorded approval, not from its earlier frame or conversation.
+
+#### Scenario: Packet arrives in an existing planner
+- **WHEN** a returned packet arrives as a turn in the planner's conversation
+- **THEN** the planner qualifies placement and Governance for Plan Review Stage 2 under automatic provenance and does not record the packet as owner feedback or direction
 
 ## RENAMED Requirements
 
@@ -127,7 +138,7 @@ The helper SHALL NOT use Paseo MCP agent tools, launch without approval, schedul
 - **THEN** no second start is attempted before reconciliation against the session list; a found session is adopted, a retry follows only the bounded reconciliation rules, and any observed session identity is reported with the manual handoff when the helper stops
 
 ### Requirement: Lifecycle packets mark only finished role sessions for closing
-A lifecycle launch or return packet SHALL include a "Source session close" section only for non-archived agents labelled as this change's executor or planner and running in this change's worktree. It SHALL name the executor source, and, when the packet starts a planner, every other live planner of the change. Titles SHALL NOT decide closability. Unlabelled sessions and work and review packets SHALL NOT get the section.
+A lifecycle launch or return packet SHALL include a "Source session close" section only for non-archived agents labelled as this change's executor or planner and running in this change's worktree. It SHALL name the executor source, and, when the packet starts a planner, every other planner of the change that was idle at lookup. Titles SHALL NOT decide closability. Unlabelled sessions and work and review packets SHALL NOT get the section.
 
 #### Scenario: Executor hands off
 - **WHEN** this change's labelled executor launches or returns to a planner, or launches Change Complete
@@ -136,6 +147,10 @@ A lifecycle launch or return packet SHALL include a "Source session close" secti
 #### Scenario: Planner launches Execute
 - **WHEN** the change's planner launches Change Execute
 - **THEN** the packet has no "Source session close" section and the receiving session closes no session
+
+#### Scenario: Previous planner is not idle
+- **WHEN** a previous planner of the change was not idle at lookup
+- **THEN** the packet does not name it for closing and it stays open
 
 #### Scenario: A fresh planner replaces a live one
 - **WHEN** the helper launches a new planner while another live labelled planner of the change exists
@@ -219,3 +234,47 @@ Change Review SHALL run in the Execute session after its checkpoint. When Prefli
 #### Scenario: Finding has a planning consequence
 - **WHEN** Stage 2 in the Execute session finds a possible plan change
 - **THEN** the review records are checkpointed and the finding goes to the change's planner, which presides over Plan Review Stage 2, runs Change Update and Plan Review, and then starts a fresh Change Execute session
+
+### Requirement: A launched handoff ends with a short launch report
+After a successful launch or `returned` result the source session SHALL end with a short report (session, workspace, status) and SHALL NOT also return the copyable continuation, including Change Initiate's whole-response continuation, or restate the meaning. The copyable continuation SHALL be returned only when no session was launched or returned to.
+
+#### Scenario: Initiate launch succeeds
+- **WHEN** an approved Change Initiate launch reports `launched`
+- **THEN** the source session ends with the launch report only
+
+#### Scenario: Escalation returned to the planner
+- **WHEN** the helper reports `returned`
+- **THEN** the result carries no manual handoff and the source session ends with the short report
+
+#### Scenario: No launch
+- **WHEN** the launch is declined, unavailable or falls back without a launch
+- **THEN** the complete copyable continuation is returned as before
+
+### Requirement: A launch packet only routes the session
+The helper SHALL compose every lifecycle launch or return packet from structured fields: the `Launch approval:` or `Return approval:` header, one line naming the skill and target, and, when applicable, the "Source session close" section listing each named agent with its role and one close-source command. The packet SHALL NOT restate scope, files, tasks, procedure or plan content. Free caller text SHALL be refused. The manual handoff SHALL carry the same packet.
+
+#### Scenario: Caller supplies extra instructions
+- **WHEN** a lifecycle launch request carries free packet text
+- **THEN** the helper refuses before any Paseo command and launches nothing
+
+#### Scenario: Source is this change's executor
+- **WHEN** a lifecycle launch or return runs in this change's labelled executor
+- **THEN** the packet adds the "Source session close" section, with that agent ID, its role and its close-source command, and restates no plan content
+
+### Requirement: One harness-neutral session-handoff helper performs launches
+Launches SHALL go through the single supported session-handoff helper named in `harness-workspaces.md`. It SHALL be harness-neutral, with the operations start (a new session in the resolved workspace, or the return route, then delivery of a packet), wait, collect, end, detach, close-source and mark-planner, plus the read-only `profile` operation. Its manual implementation SHALL be the copyable handoff.
+
+#### Scenario: Manual implementation returns the handoff
+- **WHEN** the helper runs with its manual implementation
+- **THEN** it returns the complete copyable handoff and runs no Paseo command
+
+#### Scenario: Manual implementation and role operations
+- **WHEN** `mark-planner` or `close-source` runs with the manual implementation
+- **THEN** it reports `manual-unsupported`, labels or closes nothing, and the workflow continues
+
+### Requirement: A governed session transition is not a control return
+Continuing an automatic handoff without stopping SHALL NOT require staying in the same session. Moving to a fresh session or returning to the change's planner through the session-handoff helper SHALL count as a governed transition, not a control return. When `launch-approval` requires a yes, the agent SHALL ask only for that launch or return and SHALL NOT treat the question as completion or a stop; a declined or unavailable handoff SHALL return the manual handoff.
+
+#### Scenario: Launch yes is required at a transition
+- **WHEN** an automatic handoff moves to a fresh session or returns to the planner under `always-ask`
+- **THEN** the agent asks only for that yes, does not report the work as complete or stopped, and on no or silence returns the manual handoff
