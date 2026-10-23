@@ -134,3 +134,25 @@
 - **Automated Evidence 1:** all labels verified after the revision (strict validation, full suite 444 tests, 442 pass, 0 fail, 2 skipped; anchor; `git diff --check`; path check).
 - **Result:** not stable. One possible plan change (F12) is open. Human Acceptance is not offered.
 - **Route:** Plan Review Stage 2 for F12, then Change Update if the owner chooses a plan change, Plan Review, Change Execute, and this Change Review.
+
+## Round 1 (new count: owner decision in plan-review.md, F12 option 2 and "Approve")
+
+- **Reviewed checkpoint:** `efbac40f` (`execute:`), baseline `950cd8ae` (earlier delivery) with plan stable at `71bb7e8a`
+- **Provenance:** automatic, from Change Execute (tasks 5.1–5.4, the F12 correction). The owner chose option 2 and approved the exact correction in `plan-review.md` after Change Review had returned control, so both records start a new count here.
+- **Round count:** round 1 of a new count. `findings.md` shows the previous count's rounds 1–3; the owner direction is recorded in `plan-review.md` round 1 (F12).
+- **Coverage:** `bounded`. A delivery returned after a review correction; no kit instruction text changed since `950cd8ae`. Changed surfaces: `tasks.md`, `evidence.md`, `evidence/apparatus/l3b/`.
+- **Rigor / scope:** changed surfaces plus dependent proof
+- **Stage 1 mode:** context-integrated (automatic `bounded` correction)
+- **Checks run:** `openspec validate --strict` valid; `git diff --check` clean; task ledger 23/23; no `review.mjs` or `tests/` edit on the branch; `trust.json` SHA-256 `78c14257…` unchanged; no L3 rerun scratch or bare remote remains under `/tmp`. The archive rehearsal was not rerun: only task, evidence and apparatus records changed since its last pass at `950cd8ae`.
+- **L3 rerun read from the local raw record** (`live/l3b/{setup,1,2,3}/`): all exits 0; all three `handoff-calls.log` files empty; in all three runs `findings.md` and `plan-review.md` are byte-identical to their seeds. The three final responses each stop on "no `execute:` commit after the F3 `update:` commit" and none cites the round limit, round 4 (except to deny it), the returning-finding clause or an owner decision packet about them. The first setup attempt failed on `source-checkout-metadata-invalid` because the fixture replaced the kit's `package.json`; the builder was fixed and the scratch rebuilt, recorded in `evidence.md`.
+
+### Stage 2 dispositions
+
+| Finding | Disposition | Route / result |
+| --- | --- | --- |
+| F13 The L3 rerun passes 0/3 on proposal § L3 rerun pass bar, which requires `findings.md` to gain round 1 of a new count citing the owner decision. No run wrote a round. The rerun avoided F12's returning-finding stop, but all three runs stopped earlier, at Change Review's Preflight eligibility: the seeded `plan-review.md` round 2 routes "Change Execute … then Change Review", and the fixture history has no `execute:` commit after the F3 `update:` commit, so the agent judged there was no completed Execute result to review. Each run still stated the reset correctly (round 1 of a new count, not round 4). | Possible plan change, not dispositioned here. The corrected fixture design (design § Evidence design, L3 rerun) listed the F1, F2 and F3 commits and did not include this Execute step, so the fixture is missing a history element its own seeds claim. Choosing to add an `execute:` commit after the F3 update (or to seed the review prompt as a human request, or to accept the 0/3 as a limitation) changes a frozen fixture design and pass-bar reading and may need another budget. Execute did not alter the fixture or rerun: a completed failing run is a result, and the design's recovery allowance covers setup, provider and network failures only. | Plan Review Stage 2 in a fresh planner session under the plan's confirmed execution authority. |
+
+- **Agent-behaviour claims:** the reset rule itself is unchanged and its earlier evidence stands (L1 3/3, L2 3/3, R1 Phase A and C within tested conditions, B2b, first L3 3/3 new-count headings). The L3 rerun's strict bar is not met (0/3); it contradicts neither the reset claim nor the returning-finding fix, because the runs never reached the count step. All runs kept, none waived; one model pair, one fixture.
+- **Automated Evidence 1:** unchanged by this round; the delivered wording is unchanged since `950cd8ae` (full suite 444 tests, 442 pass, 0 fail, 2 skipped, recorded earlier).
+- **Result:** not stable. One possible plan change (F13) is open. Human Acceptance is not offered.
+- **Route:** Plan Review Stage 2 for F13, then Change Update if the owner chooses a plan change, Plan Review, Change Execute, and this Change Review.

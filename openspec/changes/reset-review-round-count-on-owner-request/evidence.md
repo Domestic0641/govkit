@@ -550,3 +550,15 @@ reached. L3 (first runs) remains the evidence that it does.
 
 The L3 rerun scratch clone and its bare remote under `/tmp` were deleted;
 neither remains. `trust.json` SHA-256 `78c14257…` unchanged.
+
+## Change Review round 1 of the new count (F12 correction) — independent checks
+
+Recorded in [findings.md](findings.md) (round 1, new count: owner decision in
+`plan-review.md`, F12 option 2 and "Approve"). Independent checks at `efbac40f`:
+strict validation valid, `git diff --check` clean, task ledger 23/23, no
+`review.mjs` or `tests/` edit, `trust.json` SHA-256 `78c14257…` unchanged, no
+scratch or bare remote left. L3 rerun raw records re-read: 0/3 on the strict
+bar, all three stopping at Change Review's Execute-result entry condition
+(F13). The archive rehearsal was not rerun (records-only changes since its
+last pass). Limitation: Stage 1 was context-integrated in the Execute session,
+not isolated, because coverage is `bounded`.
