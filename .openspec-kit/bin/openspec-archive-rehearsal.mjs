@@ -2,7 +2,7 @@
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { cp, mkdtemp, mkdir, readdir, rm, lstat, realpath, readFile, writeFile } from 'node:fs/promises';
-import { mkdtempSync, mkdirSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, mkdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { isAbsolute, join, resolve, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -388,8 +388,10 @@ export async function rehearse(repo, change, targetRef, roadmapFile = null, opti
       catch { return failedComparison(result('archive-blocked', [], { stdout: comparison.stdout, stderr: comparison.stderr, error: comparison.error?.message })); }
       if (comparison.error || comparison.status !== 0 || !comparisonArchive.archive?.path) return failedComparison(result('archive-blocked', [], comparisonArchive));
       if (comparisonArchive.archive.warnings?.length) return failedComparison(result('archive-warning', [], comparisonArchive));
-      const touched = (await files(join(repo, 'openspec/changes', change, 'specs')))
-        .map(path => `openspec/specs/${path}`);
+      const changeSpecs = join(repo, 'openspec/changes', change, 'specs');
+      const touched = existsSync(changeSpecs)
+        ? (await files(changeSpecs)).map(path => `openspec/specs/${path}`)
+        : [];
       const comparisons = [];
       for (const path of touched) {
         const merged = git(repo, ['show', `${output.whitespace.tree}:${path}`], env);

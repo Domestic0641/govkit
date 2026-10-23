@@ -71,6 +71,20 @@ test('clean practice archive passes without changing specs, active change, refs,
   assert.deepEqual(await snapshot(root), before);
 });
 
+test('skip_specs change without a specs folder rehearses to passed', async t => {
+  const root = await fixture(t);
+  const change = join(root, 'openspec/changes/canary-change');
+  await rm(join(change, 'specs'), { recursive: true });
+  await writeFile(join(change, '.openspec.yaml'), 'schema: spec-driven\nskip_specs: true\n');
+  git(root, ['add', '.']);
+  git(root, ['commit', '-qm', 'No-spec change']);
+  const before = await snapshot(root);
+  const output = await rehearse(root, 'canary-change', 'HEAD');
+  assert.equal(output.status, 'passed', JSON.stringify(output));
+  assert.deepEqual(output.specCombination.comparisons, []);
+  assert.deepEqual(await snapshot(root), before);
+});
+
 test('synced spec conflict with T stops without changing the real repository', async t => {
   const root = await fixture(t);
   const base = git(root, ['rev-parse', 'HEAD']);
