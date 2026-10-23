@@ -270,7 +270,15 @@ with these exact values:
 
 ## Stage 1 — inspect and challenge
 
-5. Apply the shared Stage 1 inspection checklist. Independently challenge the
+5. Apply the shared Stage 1 inspection checklist.
+   - For every planned modification to instructions or documentation that could
+     influence agent behaviour (a skill, standard, prompt, template or runtime
+     message an agent reads, including a change to procedure order), treat a
+     missing claim, a claim without a live-check
+     plan, faithful mechanical proof or recorded waiver, or a check that violates
+     the [live-check realism or prompting rules](../../../.openspec-kit/standards/testing-and-evidence.md#check-agent-behaviour-live) as an evidence gap.
+
+   Independently challenge the
    producer's OBJECTIVE -> BASELINE -> CHALLENGE -> RECONCILE result for both
    the proposed outcome and complete plan. Reject objective drift, a bare
    minimality conclusion, alternatives that are all incomplete or obviously

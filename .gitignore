@@ -5,3 +5,6 @@ dist/osgk-release.tar.gz
 .openspec-kit/.phase-session.json
 .codex-log/
 .codex/config.toml
+
+# Raw live-run output is summarised in evidence.md, never committed
+openspec/changes/*/evidence/live/
