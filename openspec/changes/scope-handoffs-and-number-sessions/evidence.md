@@ -107,3 +107,13 @@ here.
   depends on the fallback condition.
 - **Writing rewrite reconciliation:** the revised Bounded launch recovery
   sentence keeps the plan's meaning; wording only for flow.
+
+## Human Acceptance 1: Session order is visible — passed
+
+- **Result:** `passed`. The owner's answer: "HA passes. complete." Recorded at
+  checkpoint `b61c07b0` after Change Review round 2 (stable, no findings).
+- **Source:** the owner's message in the Execute/Review session; not inferred.
+- **Limitation:** judged on the numbered titles observed in Paseo
+  (`#2 change-review [0df3527e]`, `#3 review change [13c3177e]`); the
+  round 1 correction was covered by unit tests, not a new live launch.
+- **Next:** the owner also directed Change Complete.
