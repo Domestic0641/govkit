@@ -91,3 +91,7 @@
 - CR-1 to CR-3 corrected in Execute (see `findings.md`). `node --test tests/session-handoff.test.mjs`: 50 pass, 0 fail. Strict `openspec validate` valid; `git diff --check` clean. The `session-cap|OSGK_SESSION_CAP|openAgents` grep is still empty. The full suite was not rerun: the change touches only the admission module, the two callers (which the session-handoff tests exercise) and a spec word.
 - Preserved: all earlier real-use proof (1.1, 6.2, 6.3), which does not depend on the changed lines except that the 6.2 launch passed `run`, now unused.
 - Human Acceptance 1 (owner reviews the real-use proof) is pending.
+
+## Human Acceptance
+
+- **HA 1 (owner reviews the real-use proof and accepts it): passed.** Source: owner, "pass ha and complete." after the evidence summary and the stated limitations (CR-4 `node_modules` failure, trivial scratch turns, simultaneous-launch race). The same words approve the transition to Change Complete.
