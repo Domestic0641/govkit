@@ -14,9 +14,9 @@
 - `paseo ls --all --json` returns entries with `id`, `name`, `cwd` (may start
   with `~/`) and `status`, and no workspace ID. `launch.mjs` already expands
   `~/` and compares realpaths during recovery.
-- Completion's [Mechanical resolution and judged stops](../../../.agents/skills/osgk-change-complete/SKILL.md#mechanical-resolution-and-judged-stops)
+- Completion's [Mechanical resolution and judged stops](../../../../.agents/skills/osgk-change-complete/SKILL.md#mechanical-resolution-and-judged-stops)
   sends "anything else" to a judged stop.
-  [Recover proportionately](../../../.openspec-kit/standards/workflow-rules.md#recover-proportionately)
+  [Recover proportionately](../../../../.openspec-kit/standards/workflow-rules.md#recover-proportionately)
   already defines bounded correction, but `recovery.md` does not override a
   workflow-specific stop.
 
@@ -51,7 +51,7 @@ links; the meaning must not change.
 3. `osgk-change-complete/SKILL.md`, Mechanical resolution and judged stops,
    immediately before the paragraph that begins "For anything else":
    > A failure caused by Completion's own invocation (wrong ref, argument or
-   > path) is not a judged stop. Correct it under [Recover proportionately](../../../.openspec-kit/standards/workflow-rules.md#recover-proportionately)
+   > path) is not a judged stop. Correct it under [Recover proportionately](../../../../.openspec-kit/standards/workflow-rules.md#recover-proportionately)
    > when the cause is known and the correction stays within existing scope
    > and authority. Record both results in evidence. Use the judged-stop
    > procedure only if recovery fails or the result is substantive.
@@ -146,4 +146,4 @@ judges visibility in Paseo.
 - `osgk-change-complete/SKILL.md` gains sentences 2 and 3.
 - No README or user-guide change: titles are visible, and no installed-user
   procedure changes.
-- New or revised prose follows the [documentation writing rules](../../../.openspec-kit/standards/documentation.md#documentation-requirements).
+- New or revised prose follows the [documentation writing rules](../../../../.openspec-kit/standards/documentation.md#documentation-requirements).

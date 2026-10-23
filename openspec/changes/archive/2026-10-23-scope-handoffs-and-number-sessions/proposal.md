@@ -16,7 +16,7 @@ control when they did not need to:
   the completion commit. The helper reported `merge-conflict` with no paths.
   The rerun with the right commit passed, but Completion's rule that every
   unproven failure is a judged stop meant it still needed the owner's grant.
-  The kit's existing [Recover proportionately](../../../.openspec-kit/standards/workflow-rules.md#recover-proportionately)
+  The kit's existing [Recover proportionately](../../../../.openspec-kit/standards/workflow-rules.md#recover-proportionately)
   rule would have allowed the correction. Its standard does not override a
   workflow-specific stop, though, and Completion has no exception.
 

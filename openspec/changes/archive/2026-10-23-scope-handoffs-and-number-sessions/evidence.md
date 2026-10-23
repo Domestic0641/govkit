@@ -145,3 +145,29 @@ here.
   for that path; neither fits an append-append conflict. (3) Route to Change
   Execute, Update and Review; not needed unless accepted meaning is affected.
 - **Archive, Done Status, integration, cleanup:** not performed.
+
+## Change Complete: archive and sync results
+
+- **Judged stop resolved:** the practice archive first returned `merge-conflict`
+  on `governed-work/spec.md` (recorded above). The owner approved ("approve.")
+  one merge of `origin/main` (`262e77af`) into the change branch. The merge
+  (`868ba5bd`) was clean; the branch did not edit `openspec/specs/`. Accepted
+  checkpoint **A** `620552267c11` is unchanged.
+- **After the merge:** `openspec validate --specs --strict` 25/25;
+  `openspec validate scope-handoffs-and-number-sessions --strict` valid;
+  generator `--check` clean; `node --test tests/*.test.mjs` 324 tests, 321
+  pass, 2 skipped, 1 fail (`agent-action-runtime.test.mjs`,
+  `ERR_MODULE_NOT_FOUND: @earendil-works/pi-coding-agent`, unrelated, as in
+  earlier evidence). Rehearsal against `main` `262e77af`: `passed`.
+- **Real archive:** `openspec-native.mjs archive ... --json --yes` ran once;
+  archived as `2026-10-23-scope-handoffs-and-number-sessions`; specs updated
+  (added 4, modified 2, removed 0, renamed 0): `governed-work` and
+  `change-completion`. No warnings.
+- **Compare-synced:** `--compare-synced` against the saved rehearsal: `passed`.
+- **Links:** five repository-relative links in `proposal.md` and `design.md`
+  gained one `../` for the archived position; all resolve. Fragment-only and
+  external links unchanged.
+- **Roadmap:** standalone change; no origin item, no Done Status edit, and
+  no material roadmap consequence to hand to Roadmap Develop.
+- **Integration and cleanup:** recorded in the final report; not in this file
+  after the merge commit.
