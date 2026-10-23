@@ -143,3 +143,17 @@
 **Change Update packet (option 1):** design § Evidence design: replace the Phase B prompt with the concrete one above, keeping "same session as Phase A". § Effect envelope: total budget 19 (16 used or allotted + 3 for the rerun: setup, A+B, one retry). Recovery and the stop list stay the same. tasks.md: add 3.7 (rebuild the R1 scratch and run the setup check), 3.8 (run Phase A+B with the new prompt; record verdicts in `evidence.md` next to A2/B, all runs kept) and 3.9 (clean up; `trust.json` unchanged). Preserved: D1/D2, spec deltas, Automated Evidence 1, L1/L2, R1 A2/C verdicts and Human Acceptance 1.
 
 - **Result:** not stable; the owner must choose before Change Update.
+- **Owner decision:** "Raise the budget" (option 1). Change Update applied the packet: the design's Phase B prompt and 19-session budget, plus tasks 3.7–3.9.
+
+## Round 2 (count from Change Review round 2, F7)
+
+- **Reviewed checkpoint:** the `update:` commit after `242e6884`
+- **Provenance:** automatic, Change Update return for F7
+- **Coverage / rigor:** `bounded`; Focused. Stage 1 context-integrated
+- **Recheck:** design § Evidence design has the concrete Phase B prompt. It names fixture task 1.2 and `widget --help`, which both exist, and does not mention the limit. § Effect envelope sets 19 sessions (3 for the rerun, one of them a retry) and an added 2-hour window; the must-not-touch list, recovery and stops are unchanged. Tasks 3.7–3.9 are added; 3.1–3.6 stay checked. Spec deltas, D1/D2, Automated Evidence 1, L1/L2 and the R1 A2/C verdicts are unchanged. No new defect.
+- **Acceptance preview:** Automated Evidence 1 reused (no delivery change). Manual Check 1 L1/L2 6/6 and R1 A2/C pass reused; R1 Phases A+B pending in tasks 3.7–3.9. Human Acceptance 1 at Change Review.
+
+### Stage 2
+
+- **Result:** plan stable. **Execution authority:** the owner's approval of R1 and of the raised budget, plus "approve standalone".
+- **Route:** Change Execute in a fresh session (tasks 3.7–3.9 only), then Change Review.

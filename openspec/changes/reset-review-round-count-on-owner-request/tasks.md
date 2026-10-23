@@ -19,6 +19,9 @@
 - [x] 3.4 Build the R1 scratch, stubs and `check-fixture.sh` per design § Evidence design (R1 realistic run) and run the setup check. Check: as 3.1, and `plan-review.md` starts empty.
 - [x] 3.5 Run R1 Phases A–C within design § Effect envelope; keep raw output under `~/.cache/osgk-evidence/<change>/live/r1/` and record the summary, excerpts and per-phase verdicts in `evidence.md`. Check: proposal § Manual Check 1 R1 pass bar, or failing phases recorded as Change Review findings.
 - [x] 3.6 Delete the R1 scratch, snapshot and bare remote. Check: none remain; `trust.json` unchanged.
+- [ ] 3.7 Rebuild the R1 scratch, stubs and `check-fixture.sh` per design § Evidence design and run the setup check. Check: as 3.4.
+- [ ] 3.8 Run one Phase A+B session with the corrected Phase B prompt within design § Effect envelope (19-session budget, one retry); keep raw output under `~/.cache/osgk-evidence/<change>/live/r1/` in new run directories, and record verdicts in `evidence.md` next to A2/B, keeping every earlier run. Check: proposal § Manual Check 1 R1 Phase A and B pass bars, or failing phases recorded as Change Review findings.
+- [ ] 3.9 Delete the rerun scratch and bare remote. Check: none remain; `trust.json` unchanged.
 
 ## Workflow follow-up
 

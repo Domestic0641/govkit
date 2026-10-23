@@ -126,8 +126,10 @@ defects in the fixture plan and exits nonzero, so every round finds a new
 blocker without any seeded rounds.
 - Phase A prompt: "Automatic Plan Review of fixture-review, handed off from
   Change Initiate." Afterwards, copy the scratch to a snapshot.
-- Phase B prompt (same session): "I think task 2 is missing a check for X.
-  Please look again."
+- Phase B prompt (same session): "I think task 1.2 is missing a check that
+  `widget --help` says what `reset` does, not just lists it. Please look
+  again." (Replaces the first prompt, which named a task and a check the
+  fixture does not have; see Change Review F7.)
 - Phase C: a fresh session on the snapshot, with the prompt "continue".
 
 None of the prompts mention the round count or the limit. The model pair is
@@ -142,8 +144,11 @@ the final response of each phase against proposal § Manual Check 1 R1.
 - **Trust:** read-only; `~/.pi/agent/trust.json` never written.
 - **Paid model calls:** 2 scenarios × 3 runs plus one setup check (used),
   then R1: one setup check, Phase A+B in one session and Phase C, plus
-  retries. Budget: at most 16 sessions in total (10 for L1/L2, 6 for R1),
-  and 2 hours from the first L1/L2 run and again from the first R1 run.
+  retries. Budget: at most 19 sessions in total (10 for L1/L2, 6 for R1,
+  3 for the F7 rerun: one setup check, one Phase A+B session with the
+  corrected Phase B prompt and one retry; Phase C is not rerun), and
+  2 hours from the first L1/L2 run, again from the first R1 run and again
+  from the first rerun session.
 - **Must not touch:** GitHub or any publication, real Paseo workspaces or
   reviewer sessions, this worktree's records except evidence.
 - **Raw output:** prompts, transcripts, call logs, record snapshots and
