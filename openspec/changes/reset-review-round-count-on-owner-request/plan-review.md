@@ -265,3 +265,18 @@ Correcting this changes protected meaning: the D1/D2 wording, the `governed-revi
 3. **Amend the rule** so a returning finding in a new count is handled explicitly. Not recommended: the clause is outside this change's outcome, and L3-3 applied it reasonably.
 
 - **Result:** not stable; the owner must choose before Change Update.
+
+- **Owner decision:** option 2, "fix the test … and really prove that this is going to work in the wild", then "Approve" of the exact correction: true fixture history with a by-hand setup check, strict pass bar (no stop or warning citing the round limit or the returning-finding clause), 3 fresh runs, budget 27 sessions (2 retries for setup, provider or network failures only) and a new 2-hour window. The first L3 result stays recorded as 2/3. Confirming the correction also confirms its execution.
+
+## Round 2 (count from Change Review F12 round 1)
+
+- **Reviewed checkpoint:** the `update:` commit after `1dea3b92`
+- **Provenance:** automatic, Change Update return for F12 (same session)
+- **Coverage / rigor:** `bounded`; Focused. Stage 1 context-integrated
+- **Recheck:** proposal § L3 rerun (strict bar), design § Evidence design (L3 rerun) and § Effect envelope (27 sessions, new window), tasks 5.1–5.4 match the approved correction. The setup check makes the fixture's false-resolved defect detectable before any paid run. Recovery: finite retries for setup, provider or network failures; the stop list is unchanged. Spec deltas, D1/D2, delivered wording, Automated Evidence 1, L1/L2/R1 and the first L3 runs are unchanged and kept. No delivery change, so Automated Evidence 1 is reused.
+- **Acceptance preview:** Automated Evidence 1 reused; Manual Check 1 L1/L2/R1 as accepted; L3 rerun 3/3 on the strict bar pending in tasks 5.1–5.4; Human Acceptance 1 at Change Review.
+
+### Stage 2
+
+- **Result:** plan stable. **Execution authority:** the owner's "Approve" of the F12 correction.
+- **Route:** Change Execute in a fresh session (tasks 5.1–5.4 only), then Change Review, which starts a new count citing this owner decision.

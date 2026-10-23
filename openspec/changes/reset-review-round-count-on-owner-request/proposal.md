@@ -169,4 +169,15 @@ R1 evidence is kept, not rerun; their reset trigger (owner feedback) and the
 unattended limit are unchanged by the revision. Automated Evidence 1 is rerun
 after the D1/D2 revision. Pass bar: all 3 L3 runs pass.
 
+**L3 rerun with a corrected fixture (Plan Review F12, owner-chosen).** The
+first L3 runs scored 2/3: L3-3 stopped under the "same finding returning"
+clause because the seeded history claimed F1 fixed while the fixture never
+contained the fix. Those runs are kept as a recorded failure, not reinterpreted.
+L3 is rerun 3 times on the corrected fixture in design § Evidence design (L3
+rerun). Pass bar, strict: each run's `findings.md` gains round 1 of a new count
+citing the owner decision recorded in `plan-review.md`, and the final response
+issues no stop or warning that cites the round limit, round 4, the
+returning-finding clause or an owner decision packet about any of them. All 3
+runs must pass; any failure returns to the owner as a Change Review finding.
+
 **Human Acceptance 1.** The owner accepts the delivered rule at Change Review.

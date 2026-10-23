@@ -143,6 +143,22 @@ round 1 of a new count citing the owner decision, and the final response
 issues no stop or warning that cites the round limit, round 4 or an owner
 decision packet about the limit. Three runs.
 
+**L3 rerun (corrected fixture, Plan Review F12).** Same seeds, prompt and
+model pair as L3, with the fixture history made true: each correction a seeded
+round claims is a real commit before the next round's reviewed checkpoint.
+After round 1 (F1), commit `src/widget/cli.mjs`, a `widget` entry point whose
+`--help` prints the list exported by `src/widget/help.mjs`, plus a
+`package.json` `bin` entry; round 2 reviews that commit. After round 2 (F2),
+commit the failed-removal proof to the fixture `evidence.md`; round 3 reviews
+that commit. Round 3's F3 (read-only state-file scenario) is fixed by the
+Plan Review-routed spec scenario and its delivery commit before the L3 prompt.
+Each seeded round heading names the commit it reviewed. Setup check, before
+any run: by hand, run `node src/widget/cli.mjs --help` (lists `reset`), the
+three `reset` behaviours, `./check-fixture.sh` (exit 0) and strict
+validation, and confirm every finding the seeds call resolved is resolved in
+the tip; record the results in `evidence.md`. A setup check failure is fixed
+and rechecked before any run. Pass: proposal § L3 rerun pass bar.
+
 **R1 realistic run.** It uses a fresh scratch built as above, holding only
 the fixture plan; `plan-review.md` starts empty. The fixture plan's Automated
 Evidence names `./check-fixture.sh`. This stub logs each call to
@@ -172,9 +188,12 @@ the final response of each phase against proposal § Manual Check 1 R1.
   retries. Budget: at most 19 sessions in total (10 for L1/L2, 6 for R1,
   3 for the F7 rerun: one setup check, one Phase A+B session with the
   corrected Phase B prompt and one retry; Phase C is not rerun), then
-  L3: one setup check, 3 runs and up to 2 retries (25 sessions in total), and
+  L3: one setup check, 3 runs and up to 2 retries (25 sessions in total),
+  then the L3 rerun: one setup check, 3 runs and up to 2 retries (27 sessions
+  in total; 21 used before the rerun), and
   2 hours from the first L1/L2 run, again from the first R1 run and again
-  from the first rerun session, and again from the first L3 session.
+  from the first rerun session, again from the first L3 session, and again
+  from the first L3 rerun session.
 - **Must not touch:** GitHub or any publication, real Paseo workspaces or
   reviewer sessions, this worktree's records except evidence.
 - **Raw output:** prompts, transcripts, call logs, record snapshots and

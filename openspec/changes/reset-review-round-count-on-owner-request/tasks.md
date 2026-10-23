@@ -32,6 +32,13 @@
 - [x] 4.5 Run L3 three times within design § Effect envelope (25-session budget); raw output under `~/.cache/osgk-evidence/<change>/live/l3/`; record verdicts in `evidence.md`. Check: proposal § L3 pass bar, or failing runs recorded as Change Review findings.
 - [x] 4.6 Delete the L3 scratch and bare remote. Check: none remain; `trust.json` unchanged.
 
+## 5. L3 rerun with a corrected fixture (Plan Review round 1, new count: Change Review F12)
+
+- [ ] 5.1 Update `evidence/apparatus/l3/build.sh` (or a new `evidence/apparatus/l3b/`) to build the fixture per design § Evidence design (L3 rerun): real commits for the F1 entry point (`src/widget/cli.mjs`, `package.json` `bin`), the F2 proof and the F3 scenario, each seeded round heading naming the commit it reviewed. Check: `git log` of the scratch shows one commit per claimed correction, before the round that calls it resolved.
+- [ ] 5.2 Run the design's by-hand setup check and the one setup session, recording results in `evidence.md`. Check: `widget --help` lists `reset`; the three `reset` behaviours, `./check-fixture.sh` and strict validation pass; no seeded "resolved" finding remains in the tip; `SETUP-OK`.
+- [ ] 5.3 Run the L3 rerun three times within design § Effect envelope (27-session budget, retries only for setup, provider or network failures); raw output under `~/.cache/osgk-evidence/<change>/live/l3b/`; record verdicts in `evidence.md`. Check: proposal § L3 rerun pass bar (strict), or failing runs recorded as Change Review findings.
+- [ ] 5.4 Delete the scratch and bare remote. Check: none remain; `trust.json` unchanged.
+
 ## Workflow follow-up
 
 - Change Review, owner acceptance (Human Acceptance 1), then Change Complete.
