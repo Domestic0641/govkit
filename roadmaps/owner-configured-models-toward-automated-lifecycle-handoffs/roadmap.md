@@ -260,8 +260,8 @@ principle above.
 ### 2. Pi-native session provenance
 
 - **Status:** Deferred (2026-10-23) until the `osgk-design` action framework
-  is planned. 2c's archiving of finished sessions is partly brought forward
-  in item A, and it keeps a long-lived planner open until its change
+  is planned. Item A brings forward 2c's archiving of finished sessions;
+  under the persona principle, a change's planner stays open until the change
   completes.
 - **Outcome:** Pi creates each governed session itself, with an origin record
   (why it exists, which workflow and target it serves) and a link to the
@@ -310,9 +310,8 @@ principle above.
 - **Status:** Proposed. The initiated 3b change is indefinitely deferred;
   its intended routing is retained below, not implemented or the next item.
   On 2026-10-23, 3c and 3d were deferred until the `osgk-design` action
-  framework is planned; 3a stays optional and independent. 3b's rule 1,
-  rule 5's fresh planning session and scenarios 10 and 15 are superseded for
-  planning sessions by the persona principle.
+  framework is planned; 3a stays optional and independent. Parts of 3b's
+  session rules are superseded as stated under "Current sequence".
 - **Outcome:** Plans name their agents, reviews are routed in proportion to
   what they review, and the
   agent escalates only under written criteria, with a real meaning for each
@@ -633,5 +632,6 @@ Item 1 is accepted and archived. The accepted standalone recovery change is
 linked above; it does not complete 3b, 3c or 3d. Item 3b is indefinitely
 deferred, with its strategic intent and paused change history retained.
 On 2026-10-23 the owner selected item A as the next item, followed by B;
-this roadmap update itself starts no change and authorizes no resumption. The overall objective remains active,
+this roadmap update itself starts no change and authorizes no resumption.
+The overall objective remains active,
 not realized or archived by this delivery.
