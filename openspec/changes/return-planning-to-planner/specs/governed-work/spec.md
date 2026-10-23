@@ -89,7 +89,11 @@ An agent SHALL use the helper whenever a lifecycle or work launch fits and SHALL
 - **THEN** the agent does not use `paseo send`; only the helper's return route sends to the change's planner
 
 ### Requirement: The Paseo implementation exposes only start and close-source
-The helper's Paseo implementation SHALL expose only start, `close-source` and `mark-planner`, composing the other operations for the session that call started: a review start waits, collects and ends; a lifecycle start detaches. Separate Paseo wait, collect, end and detach calls SHALL be refused. Only `close-source`, `mark-planner` and the return route MAY address a session the helper did not start: `close-source` addresses labelled executors and planners of this change, `mark-planner` the calling agent, and the return route the change's labelled planner. The read-only `profile` operation, which reads only the provider inventory, SHALL be allowed.
+The helper's Paseo implementation SHALL expose only start, `close-source` and `mark-planner`; a review start waits, collects and ends, and a lifecycle start detaches. Separate Paseo wait, collect, end and detach calls SHALL be refused. Only `close-source`, `mark-planner` and the return route MAY address a session the helper did not start. The read-only `profile` operation SHALL be allowed.
+
+#### Scenario: Helper addresses a session it did not start
+- **WHEN** the helper acts on a session it did not start
+- **THEN** it is a labelled executor or planner of this change for `close-source`, the calling agent for `mark-planner`, or the change's labelled planner for the return route
 
 #### Scenario: Separate Paseo operation is requested
 - **WHEN** the helper receives a Paseo wait, collect, end or detach call
@@ -107,7 +111,7 @@ The helper SHALL NOT use Paseo MCP agent tools, launch without approval, schedul
 - **THEN** no second start is attempted before reconciliation against the session list; a found session is adopted, a retry follows only the bounded reconciliation rules, and any observed session identity is reported with the manual handoff when the helper stops
 
 ### Requirement: Lifecycle packets mark only a finished executor for closing
-A lifecycle launch or return packet SHALL include a "Source session close" section only for agents that are known, inspectable, non-archived, labelled as this change's executor or planner, and running in this change's worktree. It SHALL name the executor source when the sender is one, and, when the packet starts a new planner, every other live planner of the change. Titles SHALL NOT decide closability. Initiate sources, unlabelled sessions, and work and review packets SHALL NOT get the section; a planner stays open until a newer planner replaces it or the change completes.
+A lifecycle launch or return packet SHALL include a "Source session close" section only for non-archived agents labelled as this change's executor or planner and running in this change's worktree. It SHALL name the executor source, and, when the packet starts a planner, every other live planner of the change. Titles SHALL NOT decide closability. Unlabelled sessions and work and review packets SHALL NOT get the section.
 
 #### Scenario: Executor hands off
 - **WHEN** this change's labelled executor launches or returns to a planner, or launches Change Complete
@@ -122,7 +126,11 @@ A lifecycle launch or return packet SHALL include a "Source session close" secti
 - **THEN** the packet names that previous planner for closing
 
 ### Requirement: A receiving session closes a handed-off source session
-After its placement check passes, a receiving session whose packet has a "Source session close" section SHALL run the helper's `close-source` operation once for each agent named there. `close-source` SHALL itself refuse the calling agent, an unknown or archived agent, an agent not labelled as this change's executor or planner in this worktree, and an agent not idle within a bounded wait; otherwise it SHALL stop, archive and verify that one agent. `close-source --planner` SHALL apply the same checks to every live labelled planner of the change except the caller. It SHALL never send, delete or persist state; a refusal SHALL NOT stop the workflow.
+After its placement check passes, a receiving session SHALL run `close-source` once for each agent named in its packet's "Source session close" section. `close-source` SHALL refuse the caller, an unknown or archived agent, an agent not labelled as this change's executor or planner in this worktree, and an agent not idle within a bounded wait; otherwise it SHALL stop, archive and verify that agent. It SHALL never send, delete or persist state, and a refusal SHALL NOT stop the workflow.
+
+#### Scenario: Close the change's planner
+- **WHEN** `close-source --planner` runs
+- **THEN** it applies the same checks to every live labelled planner of the change except the caller and reports each result
 
 #### Scenario: Source finished its work
 - **WHEN** a receiving session's packet has a "Source session close" section and its placement check passes

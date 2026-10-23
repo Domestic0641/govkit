@@ -1,7 +1,7 @@
 ## MODIFIED Requirements
 
 ### Requirement: Plan Review Stage 2 dispositions possible plan changes from Change Review
-A finding that Change Review passes as a possible plan change SHALL enter Plan Review Stage 2 in the change's planner session through the helper's return route, or in a fresh planner when that route falls back, which SHALL decide whether the plan needs an update and whether it changes protected meaning. A change to protected meaning SHALL be proposed to the owner before Change Update; a correction within it SHALL route to Change Update directly. The route SHALL continue through Plan Review, Change Execute and the originating Change Review.
+A possible plan change from Change Review SHALL enter Plan Review Stage 2 in the change's planner through the helper's return route, or in a fresh planner when the route falls back. Stage 2 SHALL decide whether the plan needs an update and whether it changes protected meaning. A protected-meaning change SHALL go to the owner before Change Update; a correction within it SHALL go to Change Update directly. The route continues through Plan Review, Change Execute and Change Review.
 
 #### Scenario: Meaning-changing plan correction from Change Review
 - **WHEN** Plan Review Stage 2 in the planner session accepts a correction that changes protected meaning
@@ -12,16 +12,11 @@ A finding that Change Review passes as a possible plan change SHALL enter Plan R
 - **THEN** Plan Review Stage 2 routes Change Update without an owner question
 
 ### Requirement: Plan Review receives Execute escalations in Stage 2
-An escalation from Change Execute SHALL enter Plan Review Stage 2 in the
-change's planner session through the helper's return route, or in a fresh
-planner when that route falls back. Stage 2 SHALL read the escalation record,
-add a round section to `plan-review.md` naming it, and disposition it like any
-Plan Review item. A `bounded` correction SHALL run Change Update and Plan
-Review in the same planner; an `effectively new` correction SHALL use a fresh
-planner only after the owner's yes. Plan Review SHALL be the only workflow
-that returns an execution problem to the owner, and only when the fix would
-change protected meaning or a true blocker remains after its correction
-cycles.
+An escalation from Change Execute SHALL enter Plan Review Stage 2 in the change's planner through the helper's return route, or in a fresh planner when the route falls back. Stage 2 SHALL read the escalation record, add a round section to `plan-review.md` naming it, and disposition it like any Plan Review item. Plan Review SHALL be the only workflow that returns an execution problem to the owner, and only when the fix would change protected meaning or a true blocker remains.
+
+#### Scenario: Correction size decides the session
+- **WHEN** Stage 2 routes the escalation's correction to Change Update
+- **THEN** a `bounded` correction runs in the same planner, and an `effectively new` one uses a fresh planner only after the owner's yes
 
 #### Scenario: Escalation is fixable within protected meaning
 - **WHEN** Execute escalates a failure whose fix is a task or setup correction inside the envelope

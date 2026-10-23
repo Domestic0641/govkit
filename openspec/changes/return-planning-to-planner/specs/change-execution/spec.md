@@ -1,15 +1,11 @@
 ## MODIFIED Requirements
 
 ### Requirement: Execute escalates only to Plan Review Stage 2
-When recovery stops, or a fix would go outside the plan or its envelope,
-execution SHALL record what failed, each correction and its result, the best
-explanation, the options and a recommendation in `evidence.md`, checkpoint,
-and start Plan Review Stage 2 through the session-handoff helper under the
-plan's confirmed execution authority, without asking the owner. The helper
-returns the escalation to the change's planner, or launches a fresh planner
-when that route falls back. Execution SHALL NOT return a decision to the
-owner directly; only a handoff that cannot be delivered returns its manual
-packet.
+When recovery stops, or a fix would go outside the plan or its envelope, execution SHALL record what failed, each correction and its result, the best explanation, the options and a recommendation in `evidence.md`, checkpoint, and start Plan Review Stage 2 through the session-handoff helper under the plan's confirmed execution authority, without asking the owner. Only a handoff that cannot be delivered SHALL return its manual packet to the owner.
+
+#### Scenario: The planner takes the escalation
+- **WHEN** the change's labelled planner is available
+- **THEN** the helper returns the escalation to it; otherwise it launches a fresh planner
 
 #### Scenario: Recovery is exhausted
 - **WHEN** two justified corrections leave the failure at the same point
