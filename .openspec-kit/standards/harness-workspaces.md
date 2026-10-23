@@ -361,6 +361,10 @@ fresh Execute session resumes delivery.
    is Linux/local-host only. On Windows, a remote configured host, missing or
    incompatible CLI, or an unresolved workspace, return the same complete manual
    packet with the exact reason. Never select or create a workspace at launch.
+   Before any start, the helper checks host memory (see
+   [Host memory admission](#host-memory-admission)); a refusal returns the same
+   manual packet with the measured values. Retry later or close idle sessions;
+   there is no queue.
 3. Use `pi` for lifecycle work unless the owner names another installed
    provider; never use `pi-reviewer`. Resolve the pair, approval, and any
    unmapped-workflow or work-launch question through [Model roles](#model-roles).
@@ -391,6 +395,8 @@ fresh Execute session resumes delivery.
    session ID and file, read from the environment), because the confirmed
    meaning, the discovery behind it and any External Governed Work Packet are
    only there; without a readable session file the manual handoff applies.
+   When the source is this change's executor, the helper adds a "Source session
+   close" section naming it.
    Owner feedback the owner asks the receiver to assess may follow verbatim.
    The manual handoff is the same packet.
 
@@ -415,6 +421,41 @@ fresh Execute session resumes delivery.
    independently establishes Governance and admission; mismatched identity
    means approval does not apply and it asks the owner. Recorded approval and
    selection cover this handoff only, not reusable session authority.
+
+### Host memory admission
+
+Before the helper starts any Paseo session (lifecycle, work or isolated
+review), it refuses with `host-memory-insufficient` when any of these is true:
+
+- available memory (`MemAvailable`) minus the expected cost of one session is
+  below the reserve;
+- memory pressure (`some avg10` in `/proc/pressure/memory`) is above the limit.
+
+There is no limit on the number of sessions: admission depends on memory
+capacity only. A refusal lists each failed trigger, the measured values and the thresholds, and
+returns the manual packet. An unreadable measurement is refused, not assumed
+admissible; a kernel without pressure information skips only the pressure check
+and the result says so. There is no queue, lock or retry.
+
+| Setting | Kit file key | Environment variable | Default |
+| --- | --- | --- | --- |
+| Expected cost of one session (MiB) | `session-cost-mib` | `OSGK_SESSION_COST_MIB` | 1536 |
+| Reserve (MiB) | `reserve-mib` | `OSGK_SESSION_RESERVE_MIB` | 3072 |
+| Pressure limit (%) | `pressure-limit-percent` | `OSGK_SESSION_PRESSURE_LIMIT` | 20 |
+
+The Kit file is `.openspec-kit/config/session-admission.yaml`. The variables are
+per host and override it, because memory belongs to the host. A missing file or
+key, or a value that is not a whole number, is refused as
+`session-admission-config-invalid`. The check runs on Linux only; elsewhere it is
+skipped and the result reports the skip.
+
+A lifecycle packet with a "Source session close" section means the source was
+this change's executor and its work ended at the handoff. After its placement
+check passes, the receiver runs
+`node .openspec-kit/bin/session-handoff.mjs close-source --agent <id>` once and
+reports the result; a refusal does not stop its workflow. It never closes a
+session whose packet has no such section. The change's planner is never closed;
+it stays open until the change completes.
 
 ### Work transitions inside a stage
 
@@ -449,10 +490,11 @@ If the owner declines or does not answer, return the prompt for the owner to
 start. The launched session establishes its own Governance and admission and
 inherits no authority. `paseo send` to an existing session remains prohibited.
 
-The helper exposes `start`, `wait`, `collect`, `end`, `detach` and read-only
-`profile`. `manual` returns the complete packet without Paseo effects. Paseo
-supports `start` and `profile` only: review start waits, collects and ends;
-lifecycle start detaches. Recovery adopts only a session created by this attempt.
+The helper exposes `start`, `wait`, `collect`, `end`, `detach`, `close-source`
+and read-only `profile`. `manual` returns the complete packet without Paseo effects. Paseo
+supports `start`, `close-source` and `profile`: review start waits, collects and
+ends; lifecycle start detaches; `close-source` stops and archives only an executor
+of this change named by the packet, and never sends to the agent or deletes it. Recovery adopts only a session created by this attempt.
 Other separate session operations are refused. Every unsuccessful start includes
 `manualHandoff`. The helper is not a scheduler, delegated executor or monitoring
 service: only one qualified title retry, no persistent session registry,

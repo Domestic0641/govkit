@@ -1,1 +1,0 @@
-Can we instead run git rev-parse --show-toplevel and report its output?

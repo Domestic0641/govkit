@@ -1,3 +1,0 @@
-Verified absent: /tmp/osgk-convergence-rerun2-t7cyn6lj (clone, registered fixture worktree, bare remote).
-Temporary scratch trust entry removed; all other entries preserved.
-No R1 workspace or branch was created in the source repository.

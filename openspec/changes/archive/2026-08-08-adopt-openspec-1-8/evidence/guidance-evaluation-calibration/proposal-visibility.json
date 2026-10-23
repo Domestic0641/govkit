@@ -1,9 +1,0 @@
-{
-  "action": "proposal",
-  "present": [
-    "CALIBRATION_CONTEXT",
-    "CALIBRATION_PROPOSAL_RULE"
-  ],
-  "absent": [],
-  "passed": true
-}

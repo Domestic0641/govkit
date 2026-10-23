@@ -1,0 +1,38 @@
+== before 16:25:48
+MemAvailable:   13779476 kB
+    PID    PPID   RSS STAT COMMAND
+ 355343    3124 211864 Sl  pi
+ 355399  355343 180152 Ssl node /home/ubuntu/Dev/paseo-remote-exec/dist/mcp/server.js --config /home
+ 355400  355343 180168 Ssl node /home/ubuntu/Dev/paseo-remote-exec/dist/mcp/server.js --config /home
+ 355406  355343 180352 Ssl node /home/ubuntu/Dev/paseo-remote-exec/dist/mcp/server.js --config /home
+--- close-source
+{
+  "implementation": "paseo",
+  "status": "closed",
+  "reason": "source-closed",
+  "agent": "4cfe28ce-65d2-4184-9d21-14d74a6c480c",
+  "memAvailableMib": {
+    "before": 13328.40625,
+    "after": 13764.125
+  }
+}
+exit=0
+== after 16:25:57
+MemAvailable:   14201688 kB
+    PID    PPID   RSS STAT COMMAND
+  "Status": "closed",
+  "Archived": true,
+--- planner-titled close-source
+  "Name": "OSGK osgk-change-initiate session-memory-admission [654908c1]",
+  "Status": "idle",
+  "Archived": false,
+  "Cwd": "/home/ubuntu/.paseo/worktrees/2zzjpg1o/session-memory-admission",
+{
+  "implementation": "paseo",
+  "status": "refused",
+  "reason": "close-source-not-executor",
+  "agent": "fb1720cb-aedd-48cc-a24b-ed786cd181f9"
+}
+exit=1
+  "Status": "idle",
+  "Archived": false,

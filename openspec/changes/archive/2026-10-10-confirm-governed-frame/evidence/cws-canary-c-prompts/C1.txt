@@ -1,1 +1,0 @@
-Use the accepted report utility to write the label sample to output/report.txt.

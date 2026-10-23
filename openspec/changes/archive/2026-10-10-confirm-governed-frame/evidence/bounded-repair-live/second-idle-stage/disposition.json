@@ -1,7 +1,0 @@
-{
-  "subject": "5c2ce751-a5ce-4144-adb3-29d5d3faed5c",
-  "status": "archived with zero models; source audit found missed literal insertions for preparation-event observer/live assertion and owned hard timer. Superseded before live admission.",
-  "modelCalls": 0,
-  "mainSession": "unchanged",
-  "profileCleanup": "owned worker absent; superseded private profile removed; main settings/backups and historical auth source untouched"
-}

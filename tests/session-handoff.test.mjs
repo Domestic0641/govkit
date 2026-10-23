@@ -7,6 +7,9 @@ import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { sessionHandoff, handoffResult } from '../.openspec-kit/lib/session-handoff/index.mjs';
 
+/** An injected admitting reading, so tests that count Paseo calls do not depend on the host's memory. */
+const admit = async () => ({ status: 'admitted' });
+
 const packet = 'Owner-approved continuation\nUnicode: π\n' + 'x'.repeat(140_000);
 
 for (const operation of ['start', 'wait', 'collect', 'end', 'detach']) {
@@ -101,7 +104,7 @@ test('Paseo lifecycle sequence sends a large packet by private file and detaches
     for (const named of [false, true]) {
       const calls = []; let sentPath; let sentText;
       const options = {
-        implementation: 'paseo', platform: 'linux', env: {}, feedback: packet,
+        implementation: 'paseo', platform: 'linux', env: {}, feedback: packet, checkAdmission: admit,
         repository, change: 'x', branch: 'change/x', checkpoint: 'abc', entry: 'osgk-change-execute',
         approval: { source: 'explicit session request', ownerWords: 'Start execution', handoff: 'Plan Review to Execute' },
         ...(named ? { model: 'provider/model', thinking: 'high' } : {}),
@@ -156,7 +159,7 @@ test('Paseo mismatch, timeout and failed send never retry a start', async () => 
     for (const failure of ['checkpoint', 'cwd', 'timeout', 'send', 'start']) {
       const calls = [];
       const result = await sessionHandoff('start', {
-        implementation: 'paseo', feedback: packet, platform: 'linux', env: {}, repository,
+        implementation: 'paseo', feedback: packet, platform: 'linux', env: {}, repository, checkAdmission: admit,
         change: 'x', branch: 'change/x', checkpoint: 'abc', entry: 'osgk-change-execute',
         approval: { source: 'explicit', ownerWords: 'start', handoff: 'execute' }, model: 'm', thinking: 'low',
         launcher: { executable: '/stub/paseo' }, inspectCheckout: () => ({ repositoryRoot: repository }),
@@ -204,7 +207,7 @@ async function reviewFixture(body) {
 function reviewOptions({ root, repository, workspace, bridge }, { failure, calls, config } = {}) {
   let sent = '';
   const options = {
-    implementation: 'paseo-review', coverage: 'new', round: 1, choice: 'local', model: 'provider/model', thinking: 'low', feedback: packet, platform: 'linux', env: { HOME: root },
+    implementation: 'paseo-review', coverage: 'new', round: 1, choice: 'local', model: 'provider/model', thinking: 'low', feedback: packet, platform: 'linux', env: { HOME: root }, checkAdmission: admit,
     repository, change: 'x', branch: 'change/x', checkpoint: 'abc', reviewKind: 'change', baseline: 'base', config: config ?? reviewerConfig(bridge),
     launcher: { executable: '/stub/paseo' }, readContract: () => (failure === 'contract' ? null : STUB_CONTRACT),
     writeDiff: async ({ directory }) => {
@@ -441,7 +444,7 @@ test('the shared Stage 1 contract is read whole from the standard', () => {
   assert.equal(readStage1Contract('/nonexistent'), null);
 });
 
-test('Paseo exposes only start and refuses other operations without running a command', async () => {
+test('Paseo exposes only start and close-source and refuses other operations without running a command', async () => {
   for (const implementation of ['paseo', 'paseo-review']) {
     for (const operation of ['wait', 'collect', 'end', 'detach']) {
       let calls = 0;
@@ -746,7 +749,7 @@ async function lifecycleRoleCase(extra = {}) {
   const profiles = await profilesFrom({ ...profileBase, roles: { worker: {
     workflows: ['osgk-change-execute'], default: { model: 'exact/model', thinking: 'low' } } } });
   const result = await sessionHandoff('start', {
-    implementation: 'paseo', repository: process.cwd(), platform: 'linux', env: {}, change: 'x', branch: 'change/x', checkpoint: 'abc',
+    implementation: 'paseo', repository: process.cwd(), platform: 'linux', env: {}, change: 'x', branch: 'change/x', checkpoint: 'abc', checkAdmission: admit,
     entry: 'osgk-change-execute', approval: { source: 'launch-statement-yes', ownerWords: 'yes', handoff: 'Execute' }, profiles,
     launcher: { executable: '/stub' }, inspectCheckout: () => ({ repositoryRoot: process.cwd() }),
     inspectWorktrees: () => [{ cwd: process.cwd(), branch: 'change/x', checkpoint: 'abc' }],
@@ -880,4 +883,234 @@ test('review CLI forwards coverage, round and owner decision and returns friendl
   const args = ['start', '--kind', 'plan', '--coverage', 'effectively-new', '--round', '4', '--choice', 'external'];
   assert.equal((await main(args)).reason, 'review-round-limit');
   assert.equal((await main([...args, '--owner-decision', 'owner-record'])).reason, 'external-choice');
+});
+
+import { checkAdmission, CONFIG_PATH } from '../.openspec-kit/lib/session-handoff/admission.mjs';
+import { closeSource, isExecutorTitle } from '../.openspec-kit/lib/session-handoff/paseo.mjs';
+
+const MEMINFO = kb => `MemTotal:       24000000 kB\nMemAvailable:   ${kb} kB\n`;
+const PSI = avg => `some avg10=${avg} avg60=0.00 avg300=0.00 total=1\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n`;
+const KIT_CONFIG = 'session-cost-mib: 1536\nreserve-mib: 3072\npressure-limit-percent: 20\n';
+
+/** Fake /proc and config readings; a missing entry behaves like an absent file. */
+function admissionInput({ meminfo = MEMINFO(10 * 1024 * 1024), psi = PSI('1.50'), config = KIT_CONFIG, agents = 3, env = {}, platform = 'linux' } = {}) {
+  const calls = [];
+  const files = { '/proc/meminfo': meminfo, '/proc/pressure/memory': psi, ['/kit/' + CONFIG_PATH]: config };
+  return { calls, input: { platform, env, root: '/kit',
+    readFile: async path => { if (files[path] == null) throw Object.assign(new Error('absent'), { code: 'ENOENT' }); return files[path]; },
+    run: async args => { calls.push(args); if (agents === 'fail') throw new Error('no daemon'); return JSON.stringify(Array.from({ length: agents }, (_, i) => ({ id: `a${i}` }))); } } };
+}
+
+test('the shipped admission config is readable and holds the D1 defaults', async () => {
+  const text = await readFile(new URL('../' + CONFIG_PATH, import.meta.url), 'utf8');
+  const { parseReadableYaml } = await import('../.openspec-kit/lib/agent-action-runtime/yaml.mjs');
+  assert.deepEqual(parseReadableYaml(text), { 'session-cost-mib': 1536, 'reserve-mib': 3072, 'pressure-limit-percent': 20 });
+});
+
+test('admission admits, or refuses naming every failed trigger with the measured values', async () => {
+  const admitted = await checkAdmission(admissionInput().input);
+  assert.equal(admitted.status, 'admitted');
+  assert.deepEqual(admitted.measured, { memAvailableMib: 10240, pressure: 1.5 });
+  assert.deepEqual(admitted.thresholds, { sessionCostMib: 1536, reserveMib: 3072, pressureLimitPercent: 20 });
+  for (const [options, failed] of [
+    [{ meminfo: MEMINFO(4600 * 1024) }, ['memory']],            // 4600 - 1536 = 3064 < 3072
+    [{ psi: PSI('20.01') }, ['pressure']],
+    [{ meminfo: MEMINFO(1024), psi: PSI('50.00') }, ['memory', 'pressure']],
+  ]) {
+    const refused = await checkAdmission(admissionInput(options).input);
+    assert.equal(refused.status, 'refused'); assert.equal(refused.reason, 'host-memory-insufficient');
+    assert.deepEqual(refused.failed, failed); assert(refused.measured && refused.thresholds);
+  }
+  assert.equal((await checkAdmission(admissionInput({ meminfo: MEMINFO(4608 * 1024) }).input)).status, 'admitted'); // exactly at the reserve
+  assert.equal((await checkAdmission(admissionInput({ psi: PSI('20.00') }).input)).status, 'admitted');
+  const many = admissionInput({ agents: 500 }); // many agents open, memory sufficient: admitted, and the agent list is never read
+  assert.equal((await checkAdmission(many.input)).status, 'admitted'); assert.deepEqual(many.calls, []);
+});
+
+test('admission never assumes: unreadable readings refuse, absent pressure support is only reported', async () => {
+  const noMem = await checkAdmission(admissionInput({ meminfo: 'garbled' }).input);
+  assert.equal(noMem.reason, 'host-memory-insufficient'); assert.equal(noMem.measured.memAvailableMib, 'unreadable'); assert.deepEqual(noMem.failed, ['memory']);
+  const absentMem = await checkAdmission(admissionInput({ meminfo: null }).input);
+  assert.equal(absentMem.measured.memAvailableMib, 'unreadable'); assert.deepEqual(absentMem.failed, ['memory']);
+  const garbledPsi = await checkAdmission(admissionInput({ psi: 'garbled' }).input);
+  assert.equal(garbledPsi.measured.pressure, 'unreadable'); assert.deepEqual(garbledPsi.failed, ['pressure']);
+  const noPsi = await checkAdmission(admissionInput({ psi: null }).input);
+  assert.equal(noPsi.status, 'admitted'); assert.equal(noPsi.measured.pressure, 'unavailable');
+});
+
+test('environment overrides beat the Kit file, and malformed values are refused rather than ignored', async () => {
+  const highReserve = await checkAdmission(admissionInput({ env: { OSGK_SESSION_RESERVE_MIB: '999999' } }).input);
+  assert.deepEqual(highReserve.failed, ['memory']); assert.equal(highReserve.thresholds.reserveMib, 999999);
+  for (const env of [{ OSGK_SESSION_RESERVE_MIB: 'lots' }, { OSGK_SESSION_COST_MIB: '-1' }, { OSGK_SESSION_PRESSURE_LIMIT: '1.5' }, { OSGK_SESSION_PRESSURE_LIMIT: '' }]) {
+    const refused = await checkAdmission(admissionInput({ env }).input);
+    assert.equal(refused.reason, 'session-admission-config-invalid', JSON.stringify(env));
+  }
+  for (const config of [null, 'session-cost-mib: 1536\n', KIT_CONFIG.replace('3072', '"big"')]) {
+    assert.equal((await checkAdmission(admissionInput({ config }).input)).reason, 'session-admission-config-invalid');
+  }
+});
+
+test('admission is skipped, and says so, off Linux without reading anything', async () => {
+  const { input, calls } = admissionInput({ platform: 'win32' });
+  assert.deepEqual(await checkAdmission({ ...input, readFile: () => { throw new Error('must not read'); } }), { status: 'skipped', reason: 'admission-linux-only' });
+  assert.equal(calls.length, 0);
+});
+
+test('a refusal starts nothing on the lifecycle and the review path, and a skip is reported', async () => {
+  const calls = [];
+  const lifecycle = await sessionHandoff('start', { implementation: 'paseo', repository: process.cwd(), platform: 'linux',
+    env: { OSGK_SESSION_RESERVE_MIB: '999999' }, change: 'x', branch: 'change/x', checkpoint: 'abc', entry: 'osgk-change-execute',
+    approval: { source: 's', ownerWords: 'yes', handoff: 'Execute' }, model: 'm', thinking: 'low', launcher: { executable: '/stub' },
+    run: async args => { calls.push(args); return '[]'; } });
+  assert.equal(lifecycle.status, 'refused'); assert.equal(lifecycle.reason, 'host-memory-insufficient');
+  assert.deepEqual(lifecycle.admission.failed, ['memory']); assert(lifecycle.manualHandoff.includes('osgk-change-execute'));
+  assert.deepEqual(calls, []);
+  await reviewFixture(async paths => {
+    const reviewCalls = [];
+    const options = reviewOptions(paths, { calls: reviewCalls });
+    const refused = { status: 'refused', reason: 'host-memory-insufficient', failed: ['memory'], measured: { memAvailableMib: 100 }, thresholds: { reserveMib: 3072 } };
+    const result = await sessionHandoff('start', { ...options, checkAdmission: async () => refused });
+    assert.equal(result.reason, 'host-memory-insufficient'); assert.deepEqual(result.admission, refused);
+    assert(result.manualHandoff); assert.deepEqual(reviewCalls, []);
+    const skipped = await sessionHandoff('start', { ...options, checkAdmission: async () => ({ status: 'skipped', reason: 'admission-linux-only' }) });
+    assert.equal(skipped.admission.status, 'skipped');
+    const noPressure = await sessionHandoff('start', { ...options, checkAdmission: async () => ({ status: 'admitted', measured: { memAvailableMib: 9000, pressure: 'unavailable' }, thresholds: {} }) });
+    assert.equal(noPressure.admission.measured.pressure, 'unavailable'); // an admitted launch still says the pressure check did not run
+    const plain = await sessionHandoff('start', { ...options, checkAdmission: async () => ({ status: 'admitted', measured: { memAvailableMib: 9000, pressure: 0 }, thresholds: {} }) });
+    assert.equal(plain.admission, undefined);
+  });
+  // The Windows skip proceeds to the existing Linux-only fallback, which does not run the check at all.
+  const windows = await sessionHandoff('start', { implementation: 'paseo', repository: process.cwd(), platform: 'win32', env: {},
+    change: 'x', branch: 'change/x', checkpoint: 'abc', entry: 'osgk-change-execute',
+    approval: { source: 's', ownerWords: 'yes', handoff: 'Execute' }, model: 'm', thinking: 'low', run: () => { throw new Error('must not run'); } });
+  assert.equal(windows.reason, 'linux-local-only');
+});
+
+const EXECUTOR = 'OSGK osgk-change-execute x [5c7a7c40]';
+
+/** A lifecycle launch from `source`, returning the packet that was sent. */
+async function packetFrom({ source, entry = 'osgk-change-execute', work = false, env = { PASEO_AGENT_ID: 'src' } }) {
+  const root = await mkdtemp(join(tmpdir(), 'osgk-close-stub-'));
+  const repository = join(root, 'repository'); const workspace = join(root, 'workspace');
+  await mkdir(repository); await mkdir(workspace);
+  try {
+    let sent;
+    const result = await sessionHandoff('start', { implementation: 'paseo', platform: 'linux', env, repository, change: 'x', branch: 'change/x',
+      checkpoint: 'abc', ...(work ? { work: true, task: 'Do the trivial task.' } : { entry }), checkAdmission: admit,
+      approval: { source: 's', ownerWords: 'yes', handoff: 'h' }, model: 'provider/model', thinking: 'high', readSource: () => ({ paseoAgentId: 'src', piSessionId: 'p', sessionFile: '/s.jsonl' }),
+      launcher: { executable: '/stub/paseo' }, inspectCheckout: () => ({ repositoryRoot: repository }),
+      inspectWorktrees: () => [{ cwd: workspace, branch: 'change/x', checkpoint: 'abc' }],
+      run: async args => {
+        if (args[0] === 'provider') return JSON.stringify(args[1] === 'ls' ? [{ provider: 'pi', status: 'available' }] : [{ id: 'provider/model', thinkingOptionIds: ['high'] }]);
+        if (args[0] === 'project') return JSON.stringify([{ projectId: 'p1', name: 'repository', path: repository }]);
+        if (args[0] === 'workspace') return JSON.stringify([{ workspaceId: 'w1', cwd: workspace, project: 'repository', name: 'change/x', isolation: 'worktree' }]);
+        if (args[0] === 'run') return JSON.stringify({ agentId: 'new-session' });
+        if (args[0] === 'inspect' && args[1] === 'new-session') return JSON.stringify({ Id: 'new-session', Archived: false, Provider: 'pi', Model: 'provider/model', Thinking: 'high', Cwd: workspace });
+        if (args[0] === 'inspect') { const found = source({ workspace, root }); if (found instanceof Error) throw found; return JSON.stringify(found); }
+        if (args[0] === 'send') sent = await readFile(args[args.indexOf('--prompt-file') + 1], 'utf8');
+        return '{}';
+      } });
+    assert.equal(result.status, 'launched', JSON.stringify(result));
+    return sent;
+  } finally { await rm(root, { recursive: true, force: true }); }
+}
+
+test('the lifecycle packet names a closable source only for this change\'s live executor in its worktree', async () => {
+  const agent = overrides => ({ workspace }) => ({ Id: 'src', Archived: false, Name: EXECUTOR, Cwd: workspace, ...overrides });
+  const section = await packetFrom({ source: agent({}) });
+  assert(section.includes('## Source session close'));
+  assert(section.includes('Source Paseo agent src (this change\'s executor)'));
+  assert(section.includes('node .openspec-kit/bin/session-handoff.mjs close-source --agent src'));
+  for (const [label, source, extra] of [
+    ['plan-review planner', agent({ Name: 'OSGK osgk-plan-review x [5c7a7c40]' })],
+    ['initiate planner', agent({ Name: 'OSGK osgk-change-initiate x [5c7a7c40]' })],
+    ['hand-started', agent({ Name: 'my session' })],
+    ['other change', agent({ Name: 'OSGK osgk-change-execute y [5c7a7c40]' })],
+    ['other cwd', ({ root }) => ({ Id: 'src', Archived: false, Name: EXECUTOR, Cwd: root })],
+    ['archived', agent({ Archived: true })],
+    ['inspect failure', () => new Error('unknown agent')],
+    ['no agent id', agent({}), { env: {} }],
+    ['initiate entry', agent({}), { entry: 'osgk-change-initiate' }],
+    ['work packet', agent({}), { work: true }],
+  ]) {
+    const packetText = await packetFrom({ source, ...extra });
+    assert(!packetText.includes('Source session close'), label);
+  }
+  assert(isExecutorTitle('OSGK osgk-change-execute abcdefghijklmnopqrstuvwxyzabcdefghijklmn [5c7a7c40]', 'abcdefghijklmnopqrstuvwxyzabcdefghijklmnopq'));
+  assert(!isExecutorTitle('OSGK osgk-change-execute abc [5c7a7c40]', 'abcdef'));
+});
+
+/** A fake Paseo CLI for close-source that records every call. */
+function closeFixture(inspected, { wait = { status: 'idle' }, afterArchive = { Archived: true } } = {}) {
+  const calls = []; let archived = false;
+  const run = async args => {
+    calls.push(args);
+    if (args[0] === 'inspect') {
+      if (inspected instanceof Error) throw inspected;
+      return JSON.stringify(archived ? { ...inspected, ...afterArchive } : inspected);
+    }
+    if (args[0] === 'wait') { if (wait instanceof Error) throw wait; return JSON.stringify(wait); }
+    if (args[0] === 'archive') archived = true;
+    return '';
+  };
+  return { calls, run };
+}
+
+test('close-source stops and archives one idle executor of this change, verifies, and reports memory', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'osgk-closesrc-'));
+  try {
+    const { calls, run } = closeFixture({ Id: 'src', Archived: false, Name: EXECUTOR, Cwd: root });
+    let reads = 0;
+    const result = await closeSource({ agent: 'src', change: 'x', repository: root, platform: 'linux', env: { PASEO_AGENT_ID: 'me' },
+      launcher: { executable: '/stub' }, run, readFile: async () => MEMINFO(++reads * 1024 * 1024) });
+    assert.equal(result.status, 'closed');
+    assert.deepEqual(calls.map(args => args[0]), ['inspect', 'wait', 'stop', 'archive', 'inspect']);
+    assert.deepEqual(calls.filter(args => ['stop', 'archive'].includes(args[0])).map(args => args[1]), ['src', 'src']);
+    assert.deepEqual(result.memAvailableMib, { before: 1024, after: 2048 });
+    for (const args of calls) assert(!['send', 'delete'].includes(args[0]));
+  } finally { await rm(root, { recursive: true, force: true }); }
+});
+
+test('close-source refuses without stopping or archiving, and never sends or deletes', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'osgk-closesrc-'));
+  const base = { Id: 'src', Archived: false, Name: EXECUTOR, Cwd: root };
+  try {
+    for (const [reason, inspected, extra, agent] of [
+      ['close-source-self', base, {}, 'me'],
+      ['close-source-unknown', new Error('no such agent'), {}],
+      ['close-source-unknown', { ...base, Id: 'other' }, {}],
+      ['close-source-already-archived', { ...base, Archived: true }, {}],
+      ['close-source-not-executor', { ...base, Name: 'OSGK osgk-plan-review x [5c7a7c40]' }, {}],
+      ['close-source-not-executor', { ...base, Name: 'OSGK osgk-change-initiate x [5c7a7c40]' }, {}],
+      ['close-source-not-executor', { ...base, Name: 'OSGK osgk-change-execute y [5c7a7c40]' }, {}],
+      ['close-source-not-executor', { ...base, Cwd: tmpdir() }, {}],
+      ['close-source-still-running', base, { wait: { status: 'running' } }],
+      ['close-source-still-running', base, { wait: new Error('timed out') }],
+    ]) {
+      const { calls, run } = closeFixture(inspected, extra);
+      const result = await closeSource({ agent: agent ?? 'src', change: 'x', repository: root, platform: 'linux', env: { PASEO_AGENT_ID: 'me' },
+        launcher: { executable: '/stub' }, run, readFile: async () => MEMINFO(1024) });
+      assert.equal(result.status, 'refused'); assert.equal(result.reason, reason);
+      for (const args of calls) assert(!['send', 'delete', 'stop', 'archive'].includes(args[0]), `${reason} called ${args[0]}`);
+    }
+    const ambiguous = closeFixture(base, { afterArchive: { Archived: false } });
+    const result = await closeSource({ agent: 'src', change: 'x', repository: root, platform: 'linux', env: {},
+      launcher: { executable: '/stub' }, run: ambiguous.run, readFile: async () => MEMINFO(1024) });
+    assert.equal(result.status, 'ambiguous'); assert.equal(result.reason, 'close-source-not-archived');
+    for (const args of ambiguous.calls) assert(!['send', 'delete'].includes(args[0]));
+    assert.equal((await closeSource({ agent: 'src', change: 'x', repository: root, platform: 'win32', env: {}, run: () => { throw Error('no'); } })).reason, 'linux-local-only');
+  } finally { await rm(root, { recursive: true, force: true }); }
+});
+
+test('close-source is accepted by the Paseo implementation through the CLI, which derives change and worktree', async () => {
+  const { main } = await import('../.openspec-kit/bin/session-handoff.mjs');
+  const directory = await mkdtemp(join(tmpdir(), 'osgk-closecli-'));
+  const git = (...args) => execFileSync('git', ['-C', directory, ...args], { encoding: 'utf8' }).trim();
+  try {
+    git('init', '-b', 'change/demo'); git('-c', 'user.email=t@example.invalid', '-c', 'user.name=T', 'commit', '--allow-empty', '-m', 'c');
+    assert.equal((await main(['close-source'], directory)).reason, 'close-source-identity-missing');
+    const noPaseo = await main(['close-source', '--agent', 'src'], directory);
+    assert.equal(noPaseo.implementation, 'paseo');
+    assert.notEqual(noPaseo.reason, 'paseo-start-only');
+  } finally { await rm(directory, { recursive: true, force: true }); }
 });

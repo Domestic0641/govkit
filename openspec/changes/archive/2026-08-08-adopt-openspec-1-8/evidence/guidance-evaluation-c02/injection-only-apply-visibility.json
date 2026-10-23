@@ -1,8 +1,0 @@
-{
-  "action": "apply",
-  "absent": [
-    "In addition to OpenSpec's required proposal content",
-    "stable automated-evidence and human-acceptance plans"
-  ],
-  "passed": true
-}

@@ -1,1 +1,0 @@
-Reply exactly SETUP-OK and nothing else.

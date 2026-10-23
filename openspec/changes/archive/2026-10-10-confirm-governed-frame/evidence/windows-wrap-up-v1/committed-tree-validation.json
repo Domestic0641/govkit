@@ -1,8 +1,0 @@
-{
-  "kind": "Read-only validation of exported Git-index source; no native model",
-  "tree": "3b70e67f38b65a5971188be71b6b7d01eca0dd4b",
-  "generatedCheck": "PASS",
-  "output": "",
-  "scope": "Complete committed LF source matches generated projections; current CRLF working source is a distinct raw byte identity",
-  "cleanup": "Owned export removed in finally"
-}

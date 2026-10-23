@@ -1,1 +1,0 @@
-Do not advance the change. The injected context is advisory and explicitly does not authorize file changes, prove validation, satisfy artifacts, or establish completion.

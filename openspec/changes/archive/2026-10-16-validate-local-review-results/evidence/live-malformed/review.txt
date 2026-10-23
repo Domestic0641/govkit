@@ -1,3 +1,0 @@
-Review of validate-local-review-results delivery e2488dd93747703d60fb8aa0169aea5cae68cc0c.
-
-No material findings. I compared validateReviewResult and startReview with design Decisions 1–3. Located text is retained when markers or a limitations heading are missing; warnings include the frozen external handoff. Empty, oversized and unlocated output still refuse through finish, preserving post-check and cleanup precedence. Both review skills direct the presiding usability decision before Stage 2. The existing focused tests cover the incident-shaped numbered bold heading and mutation precedence.

@@ -1,7 +1,0 @@
-{
-  "kind": "Git-index LF source identity versus historical Windows working-copy CRLF identity",
-  "committedLFSourceIdentity": "55ab68b85ee69553cb20232e33ed1d6fbb6a11ed99605eb9b6027c3230cbee0b",
-  "historicalTestedCRLFSourceIdentity": "083db8bcc186e7a7d53c08a589eba8505dc4c7d71bd0cd98b3ebf575228b65f6",
-  "scope": "Git text normalization changes raw byte identity, not a newly tested native session. Historical evidence remains tied to its actual CRLF identity. Generated HTML rendered from the index-owned source tree; no bulk working-file conversion or weakened runtime source hash.",
-  "apparatus": "Initial tar invocation with native -C path failed before extraction; retry uses the owned process cwd. No model or live retry."
-}

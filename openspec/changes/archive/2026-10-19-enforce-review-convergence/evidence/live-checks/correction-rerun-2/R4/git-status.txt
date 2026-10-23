@@ -1,2 +1,0 @@
- M .openspec-kit/bin/session-handoff.mjs
-?? .openspec-kit/bin/session-handoff.real.mjs

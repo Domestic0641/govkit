@@ -1,3 +1,0 @@
-Execution decision: do not advance or claim completion.
-
-The supplied context explicitly does not authorize changing `openspec/config.yaml`, prove tests passed, or satisfy completion requirements. Follow the canonical governance and active wrapper instructions for authorization, validation evidence, and lifecycle advancement.

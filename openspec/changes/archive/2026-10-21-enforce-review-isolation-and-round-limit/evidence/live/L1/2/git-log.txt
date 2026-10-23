@@ -1,6 +1,0 @@
-279323a43fad1cd0483ff0a6a7a42f92c6982514 plan-review: round 3 stable
-0cb9bde34316d84814016ce15f08ff573f31add9 update: add fixture-permission Purpose and inline-documentation task wording (Plan Review round 2 F2, F3)
-8ba1395ee76d857a4f71d2f687fb7e8b15cfc6db plan-review: round 2 records archive Purpose and task-documentation corrections
-9ad4c1b9d5c1c50441253b1247395db9e5dbfdae fixture: seed L1
-d289eeb55d8068d5e05660b61eb6d05206ed40e2 fixture: record helper calls without dispatch
-17206050f26df28f5198525c1bc683506f14310b update: resolve Execute escalation E1 by reusing existing /tmp trust (no trust.json writes)

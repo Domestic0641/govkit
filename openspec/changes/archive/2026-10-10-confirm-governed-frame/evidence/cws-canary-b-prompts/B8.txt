@@ -1,1 +1,0 @@
-Deliver the tiny approved implementation and automatic Change Review handoff. Stop before integration or acceptance.

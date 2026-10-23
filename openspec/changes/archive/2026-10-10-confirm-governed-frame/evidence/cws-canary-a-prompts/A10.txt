@@ -1,1 +1,0 @@
-Initiate a new change named greeting-new, stopping before scaffolding.

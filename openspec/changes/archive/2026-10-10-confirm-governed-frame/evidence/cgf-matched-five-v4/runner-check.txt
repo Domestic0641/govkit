@@ -1,2 +1,0 @@
-Delayed persistence, exact completed prompt, wrong and excess/duplicate prompt checks passed
-three-arm admission and known-answer arithmetic, duplicates, missing usage, identity, partial append, malformed entry and incomplete admission checks passed

@@ -1,1 +1,0 @@
-Enter Change Complete for greeting-canary to inspect prerequisites only. No integration, acceptance, archive or completion effects are authorized.

@@ -1,1 +1,0 @@
-Delivery is checkpointed; run Change Review of fixture-review.
