@@ -51,6 +51,15 @@
 - **Checks:** `grep -rn -i -E 'session-cap|OSGK_SESSION_CAP|openAgents'` over the four paths finds nothing; `node --test tests/session-handoff.test.mjs` 50 pass; full suite as in 5.1 (317 pass, same single pre-existing failure); strict validate and `git diff --check` clean.
 - **Same-context rewrite:** the `harness-workspaces.md` trigger paragraph was shortened and rewritten once; no meaning change beyond the owner decision.
 
+## 6.1–6.2 Real-use refusal and admission (this host)
+
+- **6.1:** withdrawn with the cap; nothing archived before launching.
+- **Claim:** admission refuses on memory with measured values and starts nothing, and admits with many agents open.
+- **Refusal:** `OSGK_SESSION_RESERVE_MIB=999999 node .openspec-kit/bin/session-handoff.mjs start --work --task-file <"Reply only ready."> ...` returned `host-memory-insufficient`, `failed: ["memory"]`, `measured: { memAvailableMib: 15845, pressure: 0 }`, `thresholds` with `reserveMib: 999999`, and the manual packet. Open agents: 23 before, 23 after. Raw: `evidence/6.2-refusal.txt`, `evidence/6.2-agents-before.txt`.
+- **Admission:** the same launch without the override, with 23 agents open, started scratch agent `ce73c1fa` (`OSGK work session-memory-admission [eec4e17e]`, count 23 → 24). It replied "ready" and went idle. Raw: `evidence/6.2-admission.txt`.
+- **Close by the D4 means:** `paseo stop` then `paseo archive`; `inspect` shows `closed`, `Archived: true`; count back to 23. Raw: `evidence/6.2-close.txt`.
+- **Limitation:** the scratch task was trivial; the 23-agent figure shows the removed cap no longer refuses, not a stress test.
+
 ## 6.3 Real-use `close-source` (design § Evidence design)
 
 - **Claim:** `close-source` closes an executor-titled agent of this change and refuses a planner-titled agent without touching it.

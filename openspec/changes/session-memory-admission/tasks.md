@@ -28,7 +28,7 @@
 ## 6. Real-use proof (this host)
 
 - [x] 6.1 Withdrawn: the owner removed the session cap, so no open-agent count report or archiving is needed before launching. Check: none (recorded in `evidence.md` escalation).
-- [ ] 6.2 Run the refusal and admission launches from design § Evidence design with an owner-approved trivial work task, and close the admitted scratch session by the D4 means (not `close-source`). Check: refusal shows `host-memory-insufficient` with measured values and no new agent; admission starts one agent; outputs recorded.
+- [x] 6.2 Run the refusal and admission launches from design § Evidence design with an owner-approved trivial work task, and close the admitted scratch session by the D4 means (not `close-source`). Check: refusal shows `host-memory-insufficient` with measured values and no new agent; admission starts one agent; outputs recorded.
 - [x] 6.3 Start the executor-titled scratch agent from design § Evidence design (approved direct `paseo run`, title marker `5c7a7c40`, prompt "Reply only ready."), then run `close-source --agent <id>` from the Execute session, recording process state and `MemAvailable` before and after; also run `close-source` against one planner-titled agent and record the refusal. Check: the scratch agent is archived and its process has ended, memory returned is recorded, and the planner-titled agent is refused with `close-source-not-executor` and still open.
 
 ## Workflow follow-up
