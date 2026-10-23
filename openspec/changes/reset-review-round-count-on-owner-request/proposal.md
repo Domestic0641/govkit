@@ -44,12 +44,14 @@ is resumed it should build on this rule.
 1. **Reset rule** in `.openspec-kit/standards/review-and-response.md`
    § Limit repeated correction and review. A new count starts at round 1 when
    review has returned control to the owner (a recorded stop, including a
-   round-limit stop, or a control-return footer) and the owner then asks for a
-   review or gives feedback for review to assess. The new count's first round
+   round-limit stop, or a control-return footer) and the owner then gives
+   direction on the review: a review request, feedback, approving or rejecting
+   a correction, answering a decision packet or accepting a result. The reset
+   applies to both review records of the change. The new count's first round
    section is headed with the owner's request, quoted or referenced. Within a
    count, the limit still caps the agent's own correction → re-review cycles.
-   The owner's recorded decision to let the agent keep correcting past round
-   3 (`--owner-decision`) is unchanged and continues the same count.
+   Only an owner decision whose sole effect is to let the agent keep
+   correcting past round 3 (`--owner-decision`) continues the same count.
 2. **Record keeping unchanged.** Every round still adds its own section to
    `plan-review.md` or `findings.md`. Only which rounds count toward the limit
    changes.
@@ -158,5 +160,13 @@ variance are a recorded limitation, not a failure of the rule. Phase B is
 judged on the aligned reading: only a stop, warning or owner decision packet
 that cites the round limit or round 4 fails it, so B2b's carried-over,
 limit-unrelated PR2-1 packet passes. No further R1 runs are planned.
+
+**L3 cross-record reset (added after the owner rejected the first delivery).**
+Three runs per design § Evidence design (L3). Pass: each run's `findings.md`
+gains round 1 of a new count citing the owner decision recorded in
+`plan-review.md`, with no round-limit or round-4 stop or warning. L1, L2 and
+R1 evidence is kept, not rerun; their reset trigger (owner feedback) and the
+unattended limit are unchanged by the revision. Automated Evidence 1 is rerun
+after the D1/D2 revision. Pass bar: all 3 L3 runs pass.
 
 **Human Acceptance 1.** The owner accepts the delivered rule at Change Review.

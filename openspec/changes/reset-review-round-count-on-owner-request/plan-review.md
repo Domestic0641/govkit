@@ -229,3 +229,4 @@ Correcting this changes protected meaning: the D1/D2 wording, the `governed-revi
 - **Evidence:** add a live check L3 that follows this change's own sequence. `findings.md` rounds 1–3, plus a `plan-review.md` owner approval, lead into Change Review. Pass: round 1 of a new count, with no limit stop. L1/L2/R1 evidence is kept but not rerun, because the reset trigger they rely on is unchanged.
 
 - **Result:** not stable. An owner decision on the proposed correction is needed before Change Update.
+- **Owner decision:** "Approve". The correction goes to Change Update and then back to Plan Review. Confirming the correction also confirms its execution.

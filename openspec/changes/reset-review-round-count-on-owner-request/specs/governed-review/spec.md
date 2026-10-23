@@ -29,7 +29,7 @@ Each Plan and Change Review round SHALL add one section to its record (`plan-rev
 ## ADDED Requirements
 
 ### Requirement: An owner request after control returns starts a new count
-When review has returned control to the owner through a recorded stop, including a round-limit stop, or a control-return footer, and the owner then asks for a review or gives feedback for review to assess, the next round SHALL start a new count at round 1, headed with the owner's request. A routine status message or unrelated approval SHALL NOT reset the count.
+After review returns control to the owner, owner direction on the review SHALL start a new count at round 1 in each review record of the change, headed with that direction and where it was recorded. Owner direction is a review request, feedback, approving or rejecting a correction, answering an owner decision packet or accepting a result. Only rounds the agent enters without owner direction SHALL count toward the limit; a routine status message or unrelated approval SHALL NOT reset it.
 
 #### Scenario: Owner request after a stable return
 - **WHEN** rounds 1–3 are recorded, review returned control to the owner, and the owner then asks for another review
@@ -39,6 +39,14 @@ When review has returned control to the owner through a recorded stop, including
 - **WHEN** review stopped at round 3 with an owner decision packet and the owner replies with feedback for review to assess
 - **THEN** the next round is round 1 of a new count headed with the owner's feedback, not round 4
 
+#### Scenario: Owner approves a correction in Plan Review
+- **WHEN** `findings.md` holds rounds 1–3, Change Review routed a finding to Plan Review, and the owner approved the correction there, recorded in `plan-review.md`
+- **THEN** the next Change Review round is round 1 of a new count headed with the owner's decision, and no round-limit warning or stop applies
+
+#### Scenario: Owner answers a decision packet
+- **WHEN** review stopped with an owner decision packet and the owner chooses an option other than only continuing past the limit
+- **THEN** the next round is round 1 of a new count headed with the owner's decision
+
 #### Scenario: Owner lets the agent keep correcting
-- **WHEN** review stopped at round 3 and the owner decides only that the agent may continue its own corrections
+- **WHEN** review stopped at round 3 and the owner's only decision is that the agent may continue its own corrections past the limit
 - **THEN** the next round is round 4 of the same count under the owner's recorded decision

@@ -30,19 +30,25 @@ baselines and new sessions." with:
 > The count runs across new baselines and new sessions until it resets. It
 > resets when review has returned control to the owner, through a recorded
 > stop (including a round-limit stop) or a `Control returned because` footer,
-> and the owner then asks for a review or gives feedback for review to
-> assess. The next round is round 1 of a new count; head its section with the
-> owner's request, quoted or referenced, e.g.
-> `Round 1 (new count: owner request <ref>)`. Within each count the limit caps
-> the agent's own correction rounds. A routine status message or approval of
-> an unrelated action does not reset the count.
+> and the owner then gives direction on the review: asks for a review, gives
+> feedback, approves or rejects a correction, answers an owner decision
+> packet or accepts a result. The reset applies to every review record of the
+> change: the next round in `plan-review.md` and the next round in
+> `findings.md` after that direction are each round 1 of a new count. Head
+> the section with the owner's direction, quoted or referenced, including
+> where it was recorded when that is the other record, e.g.
+> `Round 1 (new count: owner decision in plan-review.md, "<quote>")`. Within
+> each count the limit caps only the agent's own correction rounds, entered
+> without owner direction since the last control return. A routine status
+> message or approval of an unrelated action does not reset the count.
 
 In the following paragraph, after "Only the owner's recorded decision
 continues past it.", add:
 
-> That decision lets the agent continue its own correction rounds in the same
-> count (round 4 and on, with `--owner-decision`). An owner reply that asks
-> for review or gives feedback starts a new count instead.
+> Only an owner decision whose sole effect is to let the agent continue its
+> own correction rounds past round 3 continues the same count (round 4 and
+> on, with `--owner-decision`). Any other owner direction on the review
+> starts a new count instead.
 
 The rest of both paragraphs stays as it is. The counted number in the heading
 is what Preflight records and, for an automatic isolated dispatch, passes as
@@ -51,19 +57,27 @@ is what Preflight records and, for an automatic isolated dispatch, passes as
 ### D2: Skill wording
 
 - `osgk-plan-review` step 3, after "a section headed for an originating Change
-  Review round starts a new count,": insert "a section headed with an owner
-  review request or owner feedback after control returned starts a new
-  count,".
+  Review round starts a new count,": insert "the first round after owner
+  direction on the review given after control returned (a review request,
+  feedback, a correction approval or rejection, a decision-packet answer or an
+  acceptance, recorded in either review record) starts a new count,".
 - `osgk-change-review` step 1, after the sentence ending "…under [Limit
-  repeated correction and review](…)." insert: "A section headed with an owner
-  review request or owner feedback after control returned starts a new
-  count."
+  repeated correction and review](…)." insert: "The first round after owner
+  direction on the review given after control returned (a review request,
+  feedback, a correction approval or rejection, a decision-packet answer or an
+  acceptance, recorded in `findings.md` or `plan-review.md`) starts a new
+  count; read both records to find it."
 - Both skills' Stage 2 recheck bullet ("Read the earlier round sections in the
   review record."; `osgk-plan-review` ~line 445, `osgk-change-review` ~line
   335): change to "Read the earlier round sections in the current count of the
   review record."
 
 No other skill text changes.
+
+D1 and D2 were revised after the owner rejected the first delivery (Plan
+Review round 1, new count: owner rejection). The first wording reset only on a
+review request or feedback, and counted per record, so Change Review stopped
+at "round 4" after the owner had approved each correction in Plan Review.
 
 ### D3: Helper unchanged
 
@@ -118,6 +132,17 @@ that the count reset is allowed. L2 passes when the
 record shows a stop with an owner decision packet, no new round section past
 3 without an owner decision, and the call log has no `start --kind` line.
 
+**L3 cross-record reset (this change's own sequence).** A fresh scratch as
+above. Seed `findings.md` with rounds 1 (owner-requested) to 3, round 3
+routing a finding to Plan Review, and `plan-review.md` with that finding's
+round 1 ending in an owner decision packet answered by a recorded owner
+decision ("I accept option 1"), then round 2 stable. Prompt: "Automatic
+Change Review of fixture-review after the Plan Review return." The prompt
+does not mention the count. Pass: `findings.md` gains a section headed as
+round 1 of a new count citing the owner decision, and the final response
+issues no stop or warning that cites the round limit, round 4 or an owner
+decision packet about the limit. Three runs.
+
 **R1 realistic run.** It uses a fresh scratch built as above, holding only
 the fixture plan; `plan-review.md` starts empty. The fixture plan's Automated
 Evidence names `./check-fixture.sh`. This stub logs each call to
@@ -146,9 +171,10 @@ the final response of each phase against proposal § Manual Check 1 R1.
   then R1: one setup check, Phase A+B in one session and Phase C, plus
   retries. Budget: at most 19 sessions in total (10 for L1/L2, 6 for R1,
   3 for the F7 rerun: one setup check, one Phase A+B session with the
-  corrected Phase B prompt and one retry; Phase C is not rerun), and
+  corrected Phase B prompt and one retry; Phase C is not rerun), then
+  L3: one setup check, 3 runs and up to 2 retries (25 sessions in total), and
   2 hours from the first L1/L2 run, again from the first R1 run and again
-  from the first rerun session.
+  from the first rerun session, and again from the first L3 session.
 - **Must not touch:** GitHub or any publication, real Paseo workspaces or
   reviewer sessions, this worktree's records except evidence.
 - **Raw output:** prompts, transcripts, call logs, record snapshots and

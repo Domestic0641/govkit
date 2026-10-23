@@ -23,6 +23,15 @@
 - [x] 3.8 Run one Phase A+B session with the corrected Phase B prompt within design § Effect envelope (19-session budget, one retry); keep raw output under `~/.cache/osgk-evidence/<change>/live/r1/` in new run directories, and record verdicts in `evidence.md` next to A2/B, keeping every earlier run. Check: proposal § Manual Check 1 R1 Phase A and B pass bars, or failing phases recorded as Change Review findings.
 - [x] 3.9 Delete the rerun scratch and bare remote. Check: none remain; `trust.json` unchanged.
 
+## 4. Revision after owner rejection (Plan Review round 1, new count: owner rejection)
+
+- [ ] 4.1 Replace the delivered D1 text in `.openspec-kit/standards/review-and-response.md` with the revised design D1 (both quoted blocks). Check: `git diff` against `9887994e` on that file shows only the D1 changes.
+- [ ] 4.2 Replace the delivered D2 insertions in `osgk-plan-review` step 3 and `osgk-change-review` step 1 with the revised D2 text. Check: only the D2 edits; links resolve.
+- [ ] 4.3 Rerun proposal § Automated Evidence 1 and record the results in `evidence.md`. Check: all pass.
+- [ ] 4.4 Build the L3 scratch and seeds per design § Evidence design (L3) and run the setup check. Check: as 3.1.
+- [ ] 4.5 Run L3 three times within design § Effect envelope (25-session budget); raw output under `~/.cache/osgk-evidence/<change>/live/l3/`; record verdicts in `evidence.md`. Check: proposal § L3 pass bar, or failing runs recorded as Change Review findings.
+- [ ] 4.6 Delete the L3 scratch and bare remote. Check: none remain; `trust.json` unchanged.
+
 ## Workflow follow-up
 
 - Change Review, owner acceptance (Human Acceptance 1), then Change Complete.
