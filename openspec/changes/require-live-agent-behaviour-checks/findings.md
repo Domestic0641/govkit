@@ -339,3 +339,71 @@ change. Completion, archive, publication and Windows actions are not granted.
 Checkpoint: preserve relied-upon `bc93b98f`; one `execute:` record-only
 successor holds this review and its evidence pointer. No execution task
 remains and no safe independent implementation work remains.
+
+## Round 5 — owner delivery feedback (human entry)
+
+### Preflight
+
+Reviewed checkpoint: `8f283267384b7c14bec76d33bb7454532a866303`;
+comparison base `7372c67c` (round 4 record). Human provenance: owner
+feedback on 2026-10-23 during Human Acceptance 1, with explicit approval to
+assess it in Change Review and a separate approval to rewrite this branch's
+history and force-push it to remove `evidence/live/`. That approval is the
+owner's decision to continue past round 3. Coverage bounded; rigor
+Verification; Stage 1 context-integrated. Exact-version 1.14.1; strict
+validation passed; 21/21 tasks; clean tree.
+
+The `main` merge `8f283267` changed three delivered skills, `model-roles.yaml`
+and `harness-workspaces.md`, but only in main's own lines (Issue-transport
+removal, worker default model). No line this change added was altered.
+
+### Stage 2 — owner feedback
+
+- **CR-10 (plan defect: wording).** "Agent-facing" is used without its
+  definition outside the testing standard. Every repository file is visible
+  to an agent, but not every file shapes agent behaviour, so the bare term
+  is unclear. Owner direction: keep the defined term in
+  `testing-and-evidence.md` (line 165) and replace the undefined uses:
+  - `osgk-change-initiate`: "When a plan touches agent-facing surfaces" →
+    documentation or instructions that influence or affect agent behaviour;
+  - `osgk-change-review`: "For each agent-behaviour claim";
+  - `osgk-plan-review`: "For agent-facing plans (…)" → for every planned
+    modification to instructions or documentation that could influence
+    agent behaviour;
+  - `testing-and-evidence.md` line 33: "For claims about agent-facing
+    behaviour" → for claims that agent behaviour changes, or is preserved,
+    when agent-facing instructions or documentation change;
+  - check `docs/testing.md` line 88 and the `change-initiation` delta
+    requirement, which use the same undefined phrase.
+  The deltas carry the wording, so this is a plan change.
+- **CR-11 (implementation clarity).** `harness-workspaces.md` "A standard
+  may read a role such as `live-check` by name" is unclear. Reword so it
+  says a standard can name a role to choose the model for its own
+  procedure; such a role has `workflows: []` and a default tier and never
+  selects a session-launch model.
+- **CR-12 (plan defect: evidence strategy).** About 85 MB of raw live-run
+  material (session JSONL, output streams, copied fixtures) is committed
+  under `evidence/live/`. It contradicts the delivered rule at
+  `testing-and-evidence.md:436` against keeping raw transcripts and logs.
+  Tasks 4.2, 5.4 and 6.3 and the evidence design require storing
+  transcripts in `evidence/live/`. Owner direction: remove it permanently.
+  Replace it with a compact per-run record in `evidence.md`: prompt,
+  verdict, and the decisive state and tool-call observations quoted
+  briefly. Failed and invalid runs stay recorded in that form. Add an
+  ignore rule so raw live output cannot be committed again. Then rewrite
+  this branch's history to drop `evidence/live/` from every commit and
+  force-push with `--force-with-lease` (owner approved). Rewriting replaces
+  the commit IDs cited in these records. The rewrite must record an
+  old→new ID map in `evidence.md`, and the owner's override of the
+  relied-upon-checkpoint rule is recorded as **waived**, not passed.
+  Re-check: the compact records must still let a reviewer confirm each
+  LC verdict under the change-review requirement.
+
+### Route
+
+CR-10 and CR-12 change protected plan meaning (delta wording, tasks and
+evidence design). CR-11 joins them so the correction is one batch. Route:
+Plan Review Stage 2 → Change Update → Plan Review → Change Execute → this
+Change Review (round 6). No delivery was mutated in this review. The history
+rewrite and force-push are done in Change Execute after the summaries land,
+under the owner's approval (b). Human Acceptance 1 stays pending.

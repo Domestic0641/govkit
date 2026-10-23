@@ -606,3 +606,11 @@ agent. Replaced "claim disposition resolves the acceptance blocker" with
 Separated pending Human Acceptance from the exact LC1 waiver. Preserved all
 labels, checkpoints, failures, invalidity, limitations and effect restrictions;
 no unresolved meaning or protected-plan edit.
+
+## Round 5 Change Review (owner feedback)
+
+Authoritative result: `findings.md`, round 5, reviewed `8f283267`.
+CR-10–CR-12 are routed as one correction batch through Plan Review Stage 2.
+Checks: OpenSpec 1.14.1; `openspec validate require-live-agent-behaviour-checks
+--strict` passed; 21/21 tasks. The `main` merge changed no line this change
+added. No delivery, history or remote was changed in this review.
