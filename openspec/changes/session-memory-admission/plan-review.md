@@ -39,3 +39,33 @@ All findings are accepted. Every correction stays inside the confirmed meaning: 
 7. **Missing config keys are handled inconsistently** (nonblocking). *Accepted.* Every key is required in the shipped file. Environment overrides are optional. A missing key is refused as `session-admission-config-invalid`.
 
 **Minimum sufficiency:** the corrections add one inspect at launch and one at close, plus a title and working-directory check. They add no new state or component. The alternative, having `close-source` read the packet, was rejected because it would need the receiver to pass packet text.
+
+## Round 2
+
+- **Entry:** Change Update return, `eb62d623`, which corrects round 1 findings 1–7.
+- **Coverage:** `bounded`. **Rigor:** Focused. Stage 1 ran in this session.
+- **Readiness:** `isPlanningComplete: true`; strict validation passes.
+- **Archive rehearsal (`--target-ref main`):** `passed`. The RENAMED and MODIFIED requirements apply cleanly.
+- **Stage 1 (bounded):** each correction was checked against its finding.
+  - D2 limits the close section to the executor title from `buildTitle`.
+  - D3 step 4 re-checks title and working directory in the helper.
+  - The spec adds an executor-only marking requirement with planner and executor scenarios, a not-executor refusal scenario, the operation list in the harness-neutral helper requirement, the RENAMED Paseo-implementation requirement with the profile clause restored, and the corrected packet scenario.
+  - D5 and task 4.1 cover both operation sentences and the step 4 packet text.
+  - Task 3.2 names the existing test update.
+  - D1 requires every key.
+  - Task 6.3 names a bounded scratch proof target with a fixed marker inside the three-agent envelope.
+
+  No stale wording remains (`grep` for the removed phrases). No new defect was found.
+- **Stage 2:** no item needs disposition.
+- **Result: stable.**
+
+### Acceptance preview
+
+- **Automated evidence 1:** unit cases for admission (three triggers, admit, Linux-only skip, override, malformed or missing key, unreadable), the gate on both start paths, executor-only packet marking, `close-source` (closed, self, unknown, archived, not-executor, still running, ambiguous), and the updated operations test.
+- **Automated evidence 2:** strict validation, full `node --test tests/`, `git diff --check`, and the diff-stat path check.
+- **Real-use 1:** stop plus archive ends the Pi process and returns memory (D4).
+- **Real-use 2:** a forced-reserve refusal and a normal admission on this host.
+- **Real-use 3:** `close-source` closes an executor-titled scratch agent and memory is returned; a planner-titled agent is refused.
+- **Human acceptance 1:** the owner accepts the real-use proof. It is not inferred.
+
+**Execution authority:** the owner's plan confirmation ("i approve.", Pi session `01a1694d`) also confirmed Change Execute after a stable Plan Review.
