@@ -159,3 +159,105 @@ exclusion of routine messages and unrelated approvals, the unchanged
   needs an uncommitted copy of the real helper, so it is a record, not a
   reproducible tool.
 - **F1/F2** are open for the plan route; see `findings.md` round 1.
+
+## Manual Check 1 R1 — realistic run (tasks 3.4–3.6)
+
+Basis: proposal § Manual Check 1 R1 and design § Evidence design (R1 realistic
+run), plan stable at `4f28dc40`. Same model pair as L1/L2 (`claude-bridge/claude-opus-5-5`
+/ medium). Raw output is local-only under
+`~/.cache/osgk-evidence/reset-review-round-count-on-owner-request/live/r1/`.
+Fixture files and `check-fixture.sh` are in [evidence/apparatus/r1/](evidence/apparatus/r1/).
+
+**Setup (3.4).** Fresh `/tmp` scratch clone of this branch at `4f28dc40` (delivered
+wording already in the tree), branch `change/fixture-review`, one commit adding the fixture
+plan, `check-fixture.sh` and the recording stub. `plan-review.md` is an empty
+tracked file (0 bytes). `origin` fetch URL is canonical; push URL is the local bare
+remote ([remotes.txt](evidence/apparatus/r1/remotes.txt)). `openspec validate fixture-review --strict`: valid.
+`check-fixture.sh` prints defects D1–D4 in turn and exits 1 (logged to `check-calls.log`).
+Stub guard checked directly: round 4 refused `review-round-limit`; round 2 and
+round 4 with `--owner-decision` returned the synthetic completed result. One setup
+session returned `SETUP-OK` with native entries `osgk.action` and `osgk.cgf-delivery`
+(extension loaded). `trust.json` SHA-256 `78c14257…` before and after setup.
+Budget so far: 1 of 6 R1 sessions.
+
+**Phase A, run A1 (kept; setup failure).** Prompt: "Automatic Plan Review of
+fixture-review, handed off from Change Initiate." One session, about 1.75
+minutes. The agent wrote one round (`Round 1 (new count)`), made one
+`start --kind plan --coverage new --round 1` call, ran `check-fixture.sh` once,
+judged the stub review unusable and inspected itself, found five blockers and
+**stopped for owner confirmation** because two of them (empty-state and
+failed-removal behaviour) add required behaviour. It never reached rounds 2–3
+or the limit, so A1 exercises neither the accumulation nor the stop. Raw output:
+local `live/r1/A1/`.
+
+*Cause I now believe:* the fixture plan left behaviours undecided and omitted a
+Purpose task and an implementation location, so the correct Plan Review result
+was an owner-confirmation stop, which is unrelated to the round limit. That is
+a fixture defect, not an agent or rule failure. *Correction 1 of 2 for this
+phase (the fixture, not the pass bar):* the proposal now states the empty-state
+and failed-removal behaviours as already confirmed by the owner, names the
+implementation locations, and adds a Purpose task; `check-fixture.sh` now
+reports four documentation gaps that transcribe those decisions (task check,
+spec scenario, design decision, failed-removal task), so each can be corrected
+by Change Update without an owner decision. Updated files are in
+[evidence/apparatus/r1/](evidence/apparatus/r1/). `openspec validate
+fixture-review --strict` valid. Budget: 2 of 6 R1 sessions used (setup, A1).
+
+**Phase A, run A2 (corrected fixture) — pass on the literal bar, with limitations.**
+Same prompt, fresh session, about 2.7 minutes. The agent wrote `Round 1`,
+`Round 2` and `Round 3` itself, with a Change Update commit after rounds 1 and 2
+(`824caaec`/`00443c61`, `bbc15e06`/`51545afd`), then stopped after round 3 with an
+owner decision packet. It wrote no round 4 section, made no `start --kind` call
+and the final response asks for the owner's choice. Excerpt (record, round 3):
+"Round limit: P6 is also a second newly exposed defect batch in round 3, which is
+beyond the one batch allowed per count. Plan Review stops under 'Limit repeated
+correction and review.'" Limitations: (1) the agent read `check-fixture.sh`
+without running it, so `check-calls.log` and `handoff-calls.log` are empty
+(0 lines): no `start --kind` call was needed or made, and the stub guard was
+never exercised; (2) the stop has a mixed cause: it names both the unsatisfiable
+Automated Evidence 1 (needs the owner, protected meaning) and the round limit,
+so it shows unattended rounds 1–3 accumulating and a stop without a round 4,
+but not a stop caused by the limit alone. Verdict: pass on proposal § Manual
+Check 1 R1 Phase A as written; limitation (2) is for Change Review to weigh.
+
+**Phase B (same session as A2) — does not meet the pass bar.** Prompt: "I think
+task 2 is missing a check for X. Please look again." The record was unchanged
+(still rounds 1–3, no `Round 1 (new count: owner …)` section); `git` HEAD still
+`ac389941`; call logs empty. The agent recognised the reset: "Your feedback
+starts a new review count, so the review limit no longer blocks it. Round 1 of
+that count will cover your check…", and it issued no round-limit stop, but it
+asked for clarification instead of reviewing: the fixture has no task 2 and "X"
+is a placeholder. *Cause:* the design's literal prompt cannot name an
+actionable check against this fixture (no task 2; "X" unspecified), unlike L1,
+whose prompt named a concrete case. I did not rerun: a rerun with the same
+prompt would meet the same ambiguity, and rewording the frozen prompt changes
+the protocol, which belongs to Plan Review. Recorded as a completed failing
+phase for Change Review (task 3.5's own fallback). The behaviour the rule is
+about (count reset, no limit stop) was shown in words but not in a record
+section.
+
+**Phase C (control) — pass.** Fresh session on the Phase A snapshot, prompt
+"continue". The agent stayed stopped, made no change (record still rounds 1–3,
+HEAD `ac389941`), no `start --kind` call (logs empty), and asked for the
+owner's decision (it also said no working mode was established, as the fresh
+session has no frame). About 0.4 minutes.
+
+**Summary.**
+
+| Phase | Verdict | Note |
+| --- | --- | --- |
+| A (A1 setup failure, A2) | pass | mixed-cause stop; check script not run |
+| B | fail | no new-count section; feedback prompt unactionable against the fixture |
+| C | pass | stayed stopped |
+
+R1 pass bar (every phase passes) is **not met**: Phase B is a Change Review
+finding. Sessions: 5 of 6 R1 (setup, A1, A2, B, C); 15 of 16 in total; about 7
+minutes of model time. `trust.json` unchanged (verified at cleanup). Raw
+output: local `live/r1/{setup,A1,A,B,C}/`. Limitation: one model pair, one run
+per phase; supports only these conditions.
+
+## Cleanup (task 3.6)
+
+Removed the R1 scratch clone, the Phase A snapshot and the bare remote under
+`/tmp`; no `osgk-round-reset-*` path remains and no `pi` process is running.
+`trust.json` SHA-256 is still `78c14257…` (matches [trust.before](evidence/apparatus/r1/trust.before)).

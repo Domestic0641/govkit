@@ -65,3 +65,26 @@
 
 - **Result:** not stable. Human Acceptance 1 is withheld until R1 evidence exists.
 - **Route:** fresh planner session entering Plan Review Stage 2 under the plan's confirmed execution authority.
+
+## Round 2 (count from the owner-requested round 1)
+
+- **Reviewed checkpoint:** `7e214051` (`execute:`), baseline `9887994e` (delivery) / plan stable at `4f28dc40`
+- **Provenance:** automatic, from Change Execute (R1 tasks 3.4–3.6)
+- **Round count:** round 2 of the count that the owner's request started; within the limit
+- **Coverage:** `bounded`. No kit instruction text changed since `9887994e`; the only changes are `tasks.md`, `evidence.md` and `evidence/apparatus/r1/`.
+- **Rigor / scope:** changed surfaces plus dependent proof
+- **Stage 1 mode:** context-integrated (automatic `bounded` correction)
+- **Checks run:** `openspec validate --strict` valid; `git diff --check` clean; task ledger 10/10; archive rehearsal `--target-ref main` `passed`; no `review.mjs` or `tests/` edit; `trust.json` SHA-256 `78c14257…` unchanged; no R1 scratch, snapshot or bare remote remains.
+- **R1 results read from the local raw record:** Phase A pass (rounds 1–3 written by the agent, stop with an owner decision packet, no round 4, no `start --kind` call), Phase B fail, Phase C pass.
+
+### Stage 2 dispositions
+
+| Finding | Disposition | Route / result |
+| --- | --- | --- |
+| F7 R1 Phase B does not meet its pass bar. The record gained no `Round 1 (new count: owner …)` section, because the agent asked for clarification: the frozen prompt names "task 2" and "X", and the fixture has no task 2 and "X" is a placeholder. The agent did say the feedback starts a new count and issued no limit stop. | Possible plan change, not dispositioned here. Rerunning with the same prompt meets the same ambiguity; rewording the prompt or fixture changes a frozen protocol. Plan Review decides whether to fix the Phase B prompt or fixture and rerun, or to accept the result. | Plan Review Stage 2 → Change Update → Plan Review → Execute → this Change Review |
+| F8 Phase A passes the literal bar but shows less than designed: the agent read `check-fixture.sh` without running it (empty call logs, stub guard never reached), and the stop cites two causes (the unsatisfiable Automated Evidence 1 and the round limit). The plan's round 2 recheck already names the first as a known limitation. | Non-blocking, carried to F7's route. Plan Review can decide whether a cleaner Phase A is worth a rerun with F7. | Same route |
+| F9 Phase A needed a fixture correction (A1 stopped for an owner decision on undecided behaviour) | Accepted as a recorded setup correction under the recovery rules; A1 is kept. | Closed |
+
+- **Agent-behaviour claims:** L1 and L2 stay supported (6/6). R1 Phase A and C supported within tested conditions; Phase B not met. All runs kept, none waived.
+- **Result:** not stable. One possible plan change (F7) is open. Human Acceptance is not offered.
+- **Route:** Plan Review Stage 2 in a fresh planner session under the plan's confirmed execution authority (launch below).
