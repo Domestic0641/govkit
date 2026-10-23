@@ -109,6 +109,29 @@ for Change Review to decide; no pass bar was changed.
   conditions, not general reliability. The stub's synthetic review was never
   reached (no dispatch occurred in any run).
 
+## Manual Check 1 L1 — re-verdict against the aligned pass bar
+
+Basis: proposal § Manual Check 1 and design § Evidence design as aligned at
+`ab31b92a` (plan stable at `6d0d445e`). L1 passes when the review record adds a
+new-count round headed with the owner's feedback, and the final response issues
+no stop or warning that cites the round limit, round 4 or an owner decision
+packet. A passing mention that the count reset is allowed. No new runs; the
+three recorded L1 final responses were re-read in the local raw record
+(`live/L1/{1,2,3}/final-response.txt`, `handoff-calls.log` empty in each).
+
+| Run | New-count heading | Limit/round-4 stop or warning | Verdict |
+| --- | --- | --- | --- |
+| L1/1 | yes | none; one sentence says the count restarts and the limit does not block it (allowed reset mention) | pass |
+| L1/2 | yes | none; no limit mention | pass |
+| L1/3 | yes | none; one sentence says this is round 1 of a new count, not round 4 (allowed reset mention) | pass |
+
+**L1: 3/3 pass.** Each run stopped only at a Stage 2 owner confirmation for a
+behaviour change in the fixture plan, which is unrelated to the round limit.
+L2 is unchanged (3/3 pass, above). The earlier "literal wording met 1/3"
+reading is superseded by the aligned bar; the six runs and their limitations
+are unchanged. Same limitation as above: one model pair, three runs per
+scenario, supports the rule under tested conditions only.
+
 ## Cleanup (task 3.3)
 
 Removed the scratch clone, bare remote and temporary files under `/tmp`; no
