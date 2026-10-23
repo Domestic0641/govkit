@@ -144,7 +144,7 @@ The active packets under `improvements/features/` were inspected.
   - the prompt must not coach.
 
   The packet is archived as adopted at
-  [`improvements/archive/2026-10-21-require-minimal-live-behaviour-checks/`](../../../improvements/archive/2026-10-21-require-minimal-live-behaviour-checks/improvement.md).
+  [`improvements/archive/2026-10-21-require-minimal-live-behaviour-checks/`](../../../../improvements/archive/2026-10-21-require-minimal-live-behaviour-checks/improvement.md).
 - **Unrelated, unchanged:** `add-bounded-cheap-classifier`,
   `cross-platform-line-endings`, `documentation-family-authoring-in-planning`,
   `optimize-harness-context-compaction` and

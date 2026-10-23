@@ -888,3 +888,36 @@ passed; 27/27 tasks; full inventory 418 passed, 0 failed, 2 platform skips;
   delivered. It does not turn the recorded waivers (LC1, LC4 basis, CR-8
   continuation, round 1 F1, PR5-1) into passes, and it does not remove the
   limitations recorded above.
+
+## Change Complete
+
+- **Authority:** owner, 2026-10-23, "ha pass and complete" after Human Acceptance 1
+  (accepted checkpoint **A** = `d0502713fa025c191cfa91b45cb56b9f4c928d78`).
+- **Review record:** `findings.md` round 6 (reviewed `3ac5b1a4`); no open
+  finding. Waivers (LC1, LC4 basis, CR-8 continuation, round 1 F1, PR5-1) stay
+  **waived**, not passed. No review blocker needed a completion waiver.
+- **Target T:** `origin/main` `37bb6004985cbc8e20b4d603403de10cf3b90b69`
+  (fetched; local `main` is ahead by an unpublished merge and is not T).
+  `github-repository-policy.mjs`: `direct-eligible`, merge commits compatible.
+- **Roadmap effect:** none. The change is standalone, so the origin-item Done
+  Status edit is a no-op and no roadmap file is written. No other strategic
+  consequence found; no Roadmap Develop handoff.
+- **Practice archive:** `openspec-archive-rehearsal.mjs --target-ref origin/main`
+  returned `passed` (whitespace checks clean, `specCombination` passed for the
+  four touched specs; digests matched).
+- **Real archive:** `openspec-native.mjs archive ... --json --yes` once;
+  archived as `2026-10-23-require-live-agent-behaviour-checks`; 16 requirements
+  added, 0 modified/removed/renamed; no warnings. Specs updated:
+  `change-initiation`, `change-review`, `plan-review` (additions) and new
+  `live-behaviour-checks`.
+- **Post-archive comparison:** `--compare-synced` against the saved rehearsal
+  returned `passed`; no archive divergence.
+- **Link rewrites:** `proposal.md` line 147 and `design.md` line 515 gained one
+  `../` for the deeper location; the incoming link in
+  `improvements/archive/2026-10-21-require-minimal-live-behaviour-checks/disposition.md`
+  line 7 now points at the archive path. `design.md` line 92 `recovery.md` was
+  already unresolved in the active change and is left unchanged (not a
+  completion regression).
+- **Validation:** `validate --specs --strict` 25 passed, 0 failed; `node --test
+  tests/*.test.mjs` 423 tests, 421 pass, 0 fail, 2 platform skips; generator
+  `--check` clean; `git diff --check` clean.

@@ -512,7 +512,7 @@ not claim to fix one observed agent failure (D1 §9).
   condition are fixed. A test defect (setup, fixture, stub, prompt wiring)
   gets up to 2 retries per scenario within the envelope, each with a new,
   specific fix, under the [recovery
-  standard](../../../.openspec-kit/standards/recovery.md). Cheap fail-fast
+  standard](../../../../.openspec-kit/standards/recovery.md). Cheap fail-fast
   setup errors do not count against that allowance. A completed run that
   fails is a result, never retried, and goes to Change Review as a finding.
   Every run stays on record.
