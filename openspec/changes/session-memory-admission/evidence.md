@@ -50,3 +50,13 @@
 - **Result (executor):** status `closed`, reason `source-closed`. The Pi process 355343 and its three MCP children (RSS 212 MiB plus about 180 MiB each) were running before and gone after; `inspect` shows `closed`, `Archived: true`. The helper's own `MemAvailable` reading went from 13,328 MiB to 13,764 MiB (+436 MiB); an outside reading went from 13,779,476 kB to 14,201,688 kB (+412 MiB). Both are consistent with the roughly 750 MiB of resident memory freed, allowing for shared pages and other host activity.
 - **Result (planner):** `close-source --agent fb1720cb` (this change's Initiate planner, title `OSGK osgk-change-initiate session-memory-admission [654908c1]`, same worktree) was refused with `close-source-not-executor`, exit 1. It was still `idle` and `Archived: false` afterwards.
 - **Limitation:** the scratch agent had run one trivial turn, so its footprint is smaller than a long working session's.
+
+## Escalation to Plan Review Stage 2: remove the session-cap trigger
+
+- **Source:** the owner, after the 6.1 report that 22 open agents exceed the default cap of 10: "why is there a default cap. the cap should be memory capacity based on absolute number of sessions" and then "approve removing the cap. update the plan."
+- **Blocker:** tasks 6.1 and 6.2 cannot run, because the cap trigger refuses every launch on this host while the memory check alone would admit.
+- **Finding:** the cap is protected plan meaning (proposal item 1 and 2, D1 table and triggers, D5, spec scenario "Session cap reached", tests, config, standard, the 10-vs-20 risk, task 6.1). Removing it is a plan change, not an Execute correction.
+- **Owner decision:** remove the cap trigger and its `session-cap` setting and `OSGK_SESSION_CAP` variable entirely. Admission is by memory capacity only: reserve and pressure.
+- **Options:** (1) remove entirely [owner chose this]; (2) keep it optional and off by default.
+- **Recommendation:** option 1, as chosen. After Update, task 6.1 needs no archiving, and delivered code, tests and docs for the cap must be removed in Execute.
+- **Delivered work to revisit:** `admission.mjs` (cap setting, trigger, `openAgents` count, `ls --json`), `session-admission.yaml`, the harness-workspaces table and trigger list, and the cap and open-agent cases in `tests/session-handoff.test.mjs`. Task 6.1's evidence is not yet recorded.
