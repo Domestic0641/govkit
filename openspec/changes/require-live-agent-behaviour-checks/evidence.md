@@ -877,3 +877,14 @@ Authoritative result: `findings.md`, round 6, reviewed `3ac5b1a4`. CR-10 to
 CR-12 closed; no new finding. Checks: OpenSpec 1.14.1; strict validation
 passed; 27/27 tasks; full inventory 418 passed, 0 failed, 2 platform skips;
 `git diff --check` passed. Human Acceptance 1 pending.
+
+## Human Acceptance 1 (authoritative entry)
+
+- **Result: passed.** Owner, 2026-10-23, after Change Review round 6
+  (`findings.md`, reviewed `3ac5b1a4`): "ha pass and complete". The owner
+  also approved starting Change Complete.
+- **Scope and limits:** acceptance covers the standard section, the three
+  hooks, the `live-check` role, the setup script and the LC1–LC4 records as
+  delivered. It does not turn the recorded waivers (LC1, LC4 basis, CR-8
+  continuation, round 1 F1, PR5-1) into passes, and it does not remove the
+  limitations recorded above.
