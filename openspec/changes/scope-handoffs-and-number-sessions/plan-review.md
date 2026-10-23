@@ -67,3 +67,56 @@
 - **No new findings.** PR1-N1 stays recorded as nonblocking.
 - **Result: stable.** The proposal records the owner's confirmation of Change
   Execute after a stable Plan Review.
+
+## Round 1 — from Change Review round 1 at c7f06ae9
+
+- **Entry provenance:** automatic. Change Review handed off Review Findings
+  1–2 from `findings.md`. The owner approved the launch: "approve."
+- **Placement:** branch `change/scope-handoffs-and-number-sessions`, tip
+  `c7f06ae9ce879cd278725789fbdab3bcc6864ed8`, clean. Merge base with `main`
+  is `dcd9b07b`. `main` is now at `262e77af`.
+- **Readiness:** planning complete; `openspec validate --strict` passes.
+- **Coverage / rigor:** `bounded` (one fallback condition in D3, task 2.2,
+  one test case and one documentation sentence). Verification,
+  context-integrated. No security, data or publication factor.
+- **Practice archive:** `merge-conflict` against `main` (`262e77af`). Path:
+  `openspec/specs/governed-work/spec.md`. This is reported only; the outcome
+  depends on when other work lands, and Change Complete still stops on it.
+
+### Findings
+
+- **Review Finding 1 (accepted, plan defect within protected meaning):** D3
+  and task 2.2 treat an entry that can't be resolved as a listing failure.
+  One stale cwd would then remove numbering for every later launch. The
+  accepted requirement counts sessions "listed for the target workspace's
+  cwd" and falls back only when "the session listing fails or cannot be
+  read". An entry whose cwd no longer exists can't match an existing
+  workspace cwd, so counting it as a non-match is what the spec already
+  says. The spec, proposal and evidence plan don't change.
+  - **Route:** Change Update, then Plan Review.
+  - **Correction packet:**
+    - `design.md` D3: replace "If the listing fails, isn't an array or an
+      entry can't be resolved, the launch proceeds without a number." with
+      "An entry whose `cwd` is missing or can't be resolved is not counted.
+      If the listing fails or isn't an array, the launch proceeds without a
+      number."
+    - `tasks.md` 2.2: replace "On any listing or resolution failure, pass no
+      number and continue." with "Resolve each entry separately; an entry
+      whose `cwd` is missing or can't be resolved doesn't match. If the
+      listing fails or isn't an array, pass no number and continue." Reopen
+      2.2.
+    - `tasks.md` 2.3: in the listing-failure case, keep throw and non-array
+      as unnumbered cases. Add a case where one entry has an unresolvable cwd
+      and still gives the correct count. Reopen 2.3.
+    - `tasks.md` 4.1: reopen it to rerun Automated Evidence 1–3. Evidence 4
+      and the Human Acceptance 1 preview can be reused, because neither
+      depends on the fallback condition.
+- **Review Finding 2 (accepted, with Finding 1):** `harness-workspaces.md`
+  Bounded launch recovery gives "if the listing fails" as the only fallback.
+  - **Correction packet:** `tasks.md` 3.1, reopened. Change the sentence to
+    say that sessions whose cwd can't be resolved are not counted, and that
+    the title is `<workflow> [<marker>]` when the listing fails or can't be
+    read. The design's Documentation Plan stays as it is.
+- **Minimum sufficiency:** this is a narrower fallback inside an unchanged
+  requirement. No work is added beyond one test case, and no complexity is
+  kept.
