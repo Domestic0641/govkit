@@ -49,3 +49,19 @@
 - **Automated Evidence 1:** all labels verified; unchanged by this round.
 - **New findings:** none.
 - **Result:** stable. Human Acceptance 1 is offered: the owner accepts the delivered rule (reset on a recorded control return followed by an owner review request or feedback; only the agent's own unattended rounds count toward the limit).
+
+## Round 1 (new count: owner request, "Let's do a realistic run. I think it's worth it." and "I approve this.")
+
+- **Reviewed checkpoint:** `9887994e` (`execute:`); delivery unchanged since round 2
+- **Provenance:** human (owner feedback after Change Review round 2 returned control at Human Acceptance 1)
+- **Round count:** the owner asked a question about the evidence, then requested more proof after control returned, so this starts a new count
+- **Coverage:** `bounded`; context-integrated, Stage 1 not re-run (no delivery change)
+
+### Stage 2 dispositions
+
+| Finding | Disposition | Route / result |
+| --- | --- | --- |
+| F6 Manual Check 1 L1/L2 use seeded review records and scripted owner prompts, so they show the agent applies the reset wording but not that unattended rounds accumulate to the limit on their own (owner question) | Possible plan change, not dispositioned here. The owner approved a realistic run: no seeded rounds; Phase A unattended (agent logs rounds 1–3 itself via a recording stub, stops at round 4 with a decision packet, starts no reviewer); Phase B (real owner feedback in the same session, expect `Round 1 (new count: owner …)` and no limit stop); Phase C control (fresh session, follow-up only "continue", expect to stay stopped). About 6 more sessions, 16 in total, same model pair, local-only raw output, same stub guard. This adds a proof obligation and exceeds the 10-session envelope, both protected planning meaning. | Plan Review Stage 2 → Change Update → Plan Review → Change Execute → this Change Review. Owner approved the design, the budget and this routing. |
+
+- **Result:** not stable. Human Acceptance 1 is withheld until R1 evidence exists.
+- **Route:** fresh planner session entering Plan Review Stage 2 under the plan's confirmed execution authority.
