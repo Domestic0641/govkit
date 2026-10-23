@@ -120,3 +120,22 @@
 - **Minimum sufficiency:** this is a narrower fallback inside an unchanged
   requirement. No work is added beyond one test case, and no complexity is
   kept.
+
+## Round 2 — after Change Update at 240a157f
+
+- **Coverage / rigor:** `bounded`, Verification, context-integrated.
+- **Placement:** same branch, clean. Trusted base unchanged.
+- **Readiness:** planning complete; `openspec validate --strict` passes;
+  `git diff --check` clean.
+- **Practice archive:** `merge-conflict` again, on
+  `openspec/specs/governed-work/spec.md` only. Reported, not a plan defect.
+- **Review Findings 1–2:** resolved. D3 and tasks 2.2, 2.3 and 3.1 now carry
+  the fallback conditions word for word. Tasks 2.2, 2.3, 3.1 and 4.1 are
+  reopened for Change Execute. A fresh executor can work from the repository
+  alone.
+- **No new findings.**
+- **Acceptance preview:** Automated Evidence 1–3 must be rerun. Automated
+  Evidence 4 and the Human Acceptance 1 preview are reused. Human Acceptance 1
+  is still decided by the owner at Change Review.
+- **Result: stable.** The correction keeps protected meaning, so the owner's
+  recorded confirmation of Change Execute still applies.
