@@ -80,3 +80,7 @@
 ## Owner decision on Live Check 1
 
 The owner accepted Automated Evidence 1 (chained failure on the thrown and returned branches, including the oversize branch) as the proof that the observed failure cannot recur, and did not require a reproduced live run. Result stays **not reproduced**; it is not a pass and not a waiver.
+
+## Human Acceptance 1
+
+**passed.** The owner accepted the fix after Change Review ("pass HA and complete") at `be034233`, and approved Change Complete. Limitation: Live Check 1 was not reproduced, and the owner accepted the mechanical proof in its place (see "Owner decision on Live Check 1"). The Pi 1.x returned branch is proven through a wrapper, not on Pi 1.x.
