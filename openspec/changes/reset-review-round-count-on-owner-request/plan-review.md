@@ -60,3 +60,19 @@
 - **Result:** not stable; awaiting owner decision on F1.
 - **Owner decision (F1):** "It's fine for the agent to passively count the number of reviews in total but it is unattended reviews that count." Taken as approval of the recommended design wording: a passing mention of the reset is allowed; no stop or warning. The confirmed correction also confirms execution.
 - **Route:** one Change Update for F1 and F2, then Plan Review round 2 of this count.
+
+## Round 2 (count from Change Review round 1)
+
+- **Reviewed checkpoint:** `ab31b92a` (`update:`), baseline `197ade17`
+- **Provenance:** automatic, Change Update return for round 1 F1/F2
+- **Coverage / rigor:** `bounded`; Verification
+- **Stage 1 mode:** context-integrated
+- **Archive rehearsal (`--target-ref main`):** `passed`; strict validation valid; `git diff --check` clean
+- **Recheck:** F1 resolved. Proposal § Manual Check 1 L1 and design § Evidence design now agree: no stop or warning, and a passing mention of the reset is allowed. F2 resolved. Task 3.2 and design § Effect envelope name the local-only raw-output location. No spec delta changes; no new defect.
+- **Acceptance preview:** Automated Evidence 1 unchanged and already verified. Manual Check 1 L1 needs only a re-verdict of the recorded runs against the aligned bar (expected 3/3); L2 unchanged (3/3). Human Acceptance 1 at Change Review.
+
+### Stage 2
+
+- **Dispositions:** no open findings. **Result:** plan stable at `ab31b92a`.
+- **Execution authority:** owner's F1 decision in round 1 above, plus "approve standalone".
+- **Route:** Change Execute in a fresh session: re-verdict L1 in `evidence.md`, then Change Review.
