@@ -310,3 +310,56 @@ Scope packet: base `18a2e1e6`.
 - **Coverage / rigor:** bounded, Verification, context-integrated. Round 2 of this count.
 - **Stage 1:** the edits record the waiver with its limitations in every place the claim's status appears. Nothing is recorded as passed. No new defect.
 - **Stage 2:** CR-9 is closed. Every proposal claim is now supported, waived or limited; no task remains. The plan is **stable**. Delivery is complete, so the next step is Change Review of this correction, not Change Execute.
+
+## Round 1 (from Change Review round 5, CR-10 to CR-12)
+
+### Preflight
+
+- **Reviewed checkpoint:** `1e7c8974`. The tree is clean. Trusted base: local `main` `482dea2e`.
+- **Provenance:** human. The owner approved on 2026-10-23 ("approve both a and b"): (a) route the round 5 feedback through Plan Review → Change Update → Plan Review → Change Execute; (b) rewrite this branch's history to remove `evidence/live/` and force-push with `--force-with-lease`. This approval is also the owner's decision to continue past round 3.
+- **Readiness:** OpenSpec 1.14.1. Strict validation passed. `isPlanningComplete: true`; 21/21 tasks.
+- **Practice archive:** `passed` against `main`, with no paths and no whitespace findings.
+- **Round count:** round 1 of a new count, because the source is Change Review round 5.
+- **Coverage / rigor:** bounded. Focused, context-integrated (human entry).
+
+### Stage 1 (primary evidence)
+
+- **CR-10:** confirmed. The bare term appears in `osgk-change-initiate:288`, `osgk-plan-review:274`, `testing-and-evidence.md:33`, `docs/testing.md:88`, and in the `change-initiation` and `plan-review` deltas. The `live-behaviour-checks` delta and standard rule 1 define the term, so they keep it.
+- **CR-11:** confirmed. `harness-workspaces.md:244` says "read a role … by name" but does not say what the role is for.
+- **CR-12:** confirmed. `evidence/live/` is 85 MB, first added in `405cb207`'s ancestors (batch 1 at `c23d0f94`). Two more surfaces conflict with the owner's direction and are corrected under it: `docs/testing.md:127` ("Preserve the relevant state, transcript and `aux/calls.log`") and the `change-review` delta ("from recorded state, tool calls and transcript").
+- **Rewrite range:** the branch is 25 commits ahead of `main` and includes merges from `main`. Only `main..HEAD` is rewritten. `origin` holds the branch, so the push uses a lease.
+- **Own-rule check (new):** the compact-record rule is a new instruction in a standard that agents follow, so this change's own rule requires a behaviour claim with a live check, faithful mechanical proof, or a recorded waiver. The CR-10/CR-11 rewording is meaning-neutral and can record "no behaviour change expected".
+
+### Stage 2 dispositions
+
+| Item | Disposition | Class / route |
+|---|---|---|
+| CR-10 undefined "agent-facing" | Accepted as owner-directed. Replacement wording in design D6 table; deltas updated | Protected meaning (delta wording), owner-confirmed → Change Update |
+| CR-11 name-read role sentence | Accepted as owner-directed. D6 wording; meaning unchanged from D3 | Implementation clarity → Change Update (same batch) |
+| CR-12 raw evidence | Accepted as owner-directed. Compact-record rule (new `live-behaviour-checks` requirement; `change-review` delta now confirms from the compact record), `docs/testing.md` step 5, per-run records, `.gitignore`, and the history rewrite under approval (b) with an old→new map and a **waived** relied-upon-checkpoint override | Protected meaning (requirement, evidence design, tasks), owner-confirmed → Change Update |
+| PR5-1 own-rule proof for the compact-record claim | Open. Needs an owner choice | Protected meaning (acceptance of a claim) → owner decision |
+
+**Minimum sufficiency:** the baseline is the delivered rule, with raw evidence in the tree. The correction adds one requirement and six tasks and removes 85 MB. The added complexity (per-run records, rewrite verification, commit map) is what the owner directed or what it needs: verdicts stay checkable after the raw files are removed, and IDs cited before the rewrite still resolve. No new live run is planned.
+
+**PR5-1 options:**
+
+- **(A) Waive** the live check for the compact-record claim, recorded as "waived". The risk is low: the rule is a recording format, and every Change Review checks the record directly. Its limitation: whether an uncoached executor follows the rule is unobserved.
+- **(B) One live run** (LC5): an executor completes a live run in a fixture and the result is judged by what it commits. This needs a new effect envelope and paid runs.
+
+**Recommendation: A.** Change Review's direct inspection of each record proves the outcome that matters, so the paid run would add little.
+
+### Change Update applied
+
+Scope packet: base `1e7c8974`.
+
+- `design.md`: new § D6 with the CR-10 replacement table, the CR-11 sentence, and CR-12 steps 1–4 (record rule, per-run records, ignore rule, history rewrite with backup ref, verification, lease push, commit map and waiver). The Documentation Plan adds D6.
+- Deltas: `change-initiation` and `plan-review` replacement wording; `change-review` confirms from the compact record; `live-behaviour-checks` adds "Live runs are recorded compactly".
+- `proposal.md`: Impact adds `.gitignore`, a CR-12 note, and two claims rows (one pending PR5-1).
+- `tasks.md`: group 7 (7.1–7.6).
+- Strict validation and `git diff --check` passed.
+
+### Change Update return — Preflight and Stage 1
+
+- **Coverage / rigor:** bounded, Focused, context-integrated. Round 2 of this count.
+- **Stage 1:** every CR-10 site has a task and a replacement. CR-12's ordering (records before deletion, deletion committed before the rewrite) protects the evidence. Tasks 7.4 and 7.6 carry the change-review re-check and the map/waiver obligations. Recovery is defined: the backup ref restores the branch, and a lease rejection stops for the owner. No new defect.
+- **Stage 2:** CR-10, CR-11 and CR-12 are closed in the plan. **The plan is not stable until the owner decides PR5-1.** If A, the proof cell becomes **waived** (a record-only edit), the plan is stable, and Change Execute starts group 7 under the existing approval.

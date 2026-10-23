@@ -98,10 +98,15 @@ systems the project builds. They show that each affected behaviour is changed
 - `.openspec-kit/standards/harness-workspaces.md` (one sentence in Model
   roles on name-read roles)
 - `docs/testing.md`, `scripts/live-check-setup.mjs` (repository-only)
+- `.gitignore` (ignore raw live-run output; design D6, CR-12)
 - `improvements/features/require-minimal-live-behaviour-checks/` moved to
   `improvements/archive/2026-10-21-require-minimal-live-behaviour-checks/`
   with `disposition.md` (planning checkpoint)
 - this change's directory
+
+After Change Review round 5 (design D6), raw live-run output under this
+change's `evidence/live/` is replaced by compact per-run records and removed
+from this branch's history with the owner's approval.
 
 Installed projects receive the standard, hooks and role on their next kit
 upgrade. No existing rule is removed.
@@ -179,6 +184,8 @@ owner decided the proof for each (Plan Review round 1 F1: "approve decision
 | Change Initiate lists change/preserve claims for a kit-skill change | change | Live: LC3a |
 | Change Initiate lists claims for a change to a project's own AI system | change | Live: LC3b (synthetic premise) |
 | Change Review rejects a pass that rests only on the agent's own report | change | Live: LC4 (committed-record basis **waived** by the owner after Change Review round 1) |
+| Reworded triggers and role sentence (design D6, CR-10 and CR-11) | preserve | No behaviour change expected: meaning-neutral rewording that keeps the inline examples and links |
+| An executor records a live run as a compact per-run record and commits no raw output (design D6, CR-12) | change | **Pending owner decision** (Plan Review, Change Review round 5 entry): live check, or waiver |
 | Change Initiate adds no claims to a plan with no agent-facing change | preserve | **Waived** by the owner (round 1 F1); low risk. LC2 covers the matching Plan Review side |
 | Change Execute runs checks as the rule says (keeps failed runs, retry limits, verdicts from state) | change | **Waived** by the owner (round 1 F1). Change Review inspects this change's own runs directly |
 | The `live-check` role resolves without changing any launch selection | preserve | Mechanical: Automated Evidence 1–2 |

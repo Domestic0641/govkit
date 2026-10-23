@@ -86,6 +86,13 @@ Each run SHALL receive one verdict: pass, fail, invalid (setup) or not reproduce
 - **WHEN** the agent reports success but the recorded state does not show the expected behaviour
 - **THEN** the verdict is fail
 
+### Requirement: Live runs are recorded compactly
+Each run SHALL be recorded as a compact per-run record: the prompt, the verdict, and the decisive state and tool-call observations quoted briefly, enough for a reviewer to confirm the verdict. Raw transcripts, output streams, session logs and copied fixtures SHALL NOT be committed.
+
+#### Scenario: Raw run output
+- **WHEN** a live run produces a session transcript, output stream or log
+- **THEN** only the compact per-run record is committed, and the raw output is not
+
 ### Requirement: Live-check batches have a stated envelope and bounded recovery
 Each batch SHALL first pass one SETUP-OK preflight on the exact route. The plan SHALL state a generous envelope; by default 2 × planned runs + 3 sessions, max(1 h, 3 × expected run time), and a 20-minute per-run watchdog, scaled by proportionality. A test defect SHALL get at most 2 retries, each with a new specific fix; cheap fail-fast setup errors do not count.
 

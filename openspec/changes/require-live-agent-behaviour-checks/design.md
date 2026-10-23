@@ -314,6 +314,90 @@ It does not run scenarios, score or read sessions (proposal non-goals).
 separate unit test would mostly test `git` and `mktemp`. It is not added to
 the test inventory. Reconsider if the script grows logic beyond these steps.
 
+### D6: Change Review round 5 corrections (CR-10, CR-11, CR-12)
+
+Owner feedback during Human Acceptance 1 (Change Review round 5, recorded in
+`findings.md`). This section takes precedence over the earlier D1–D4 wording
+and the evidence-recording text where they differ.
+
+**CR-10: replace the undefined term "agent-facing".** Keep the defined term
+*agent-facing surface* in `testing-and-evidence.md` § Check agent behaviour
+live (rule 1, "An *agent-facing surface* is …"). Replace every use that
+appears without that definition:
+
+| File | Current | Replacement meaning (wording may be polished) |
+|---|---|---|
+| `.agents/skills/osgk-change-initiate/SKILL.md` | "When a plan touches agent-facing surfaces, classify them" | "When a plan modifies documentation or instructions that influence or affect agent behaviour, classify the affected surfaces" |
+| `.agents/skills/osgk-change-review/SKILL.md` | "For each behaviour claim, confirm …" | "For each agent-behaviour claim, confirm …" |
+| `.agents/skills/osgk-plan-review/SKILL.md` Stage 1 step 5 bullet | "For agent-facing plans (a skill, standard, prompt, template or runtime message an agent reads, including a change to procedure order), treat …" | "For every planned modification to instructions or documentation that could influence agent behaviour (a skill, standard, prompt, template or runtime message an agent reads, including a change to procedure order), treat …". Keep the inline examples, the rest of the sentence and the link (CR-7) |
+| `.openspec-kit/standards/testing-and-evidence.md` line 33 | "For claims about agent-facing behaviour, methods 1–2 alone suffice only when …" | "For claims that agent behaviour changes, or is preserved, when agent-facing instructions or documentation change, methods 1–2 alone suffice only when …" (the term is defined in the same file) |
+| `docs/testing.md` § Live agent-behaviour checks | "when changing agent-facing behaviour" | "when changing instructions or documentation that could influence agent behaviour" |
+
+`docs/testing.md` § "Agent-facing surfaces here" keeps its heading and adds
+a lead-in that links to the standard's definition. The `change-initiation`
+and `plan-review` deltas carry the replacement wording. The
+`live-behaviour-checks` delta keeps the term because it defines it.
+
+**CR-11: clarify the name-read role sentence.** Replace the
+`harness-workspaces.md` § Model roles bullet "A standard may read a role
+such as `live-check` by name …; that role never selects a launch" with:
+"A standard can name a role to choose the model for its own procedure, as
+the testing standard does with `live-check`. Such a role has
+`workflows: []` and a default tier, is read from the merged configuration,
+and never selects a session-launch model." Meaning is unchanged from D3.
+
+**CR-12: compact per-run records instead of raw evidence.** About 85 MB of
+raw live-run material under `evidence/live/` contradicts the delivered rule
+in `testing-and-evidence.md` (keep no raw transcripts or logs merely to show
+where a result came from). Replace it as follows:
+
+1. **Record format (rule change).** D1 rule 6 adds: record each run as a
+   compact per-run record (the prompt, the verdict, and the decisive state
+   and tool-call observations quoted briefly, enough for a reviewer to
+   confirm the verdict). Do not commit raw transcripts, output streams,
+   session logs or copied fixtures. The verdict is still judged from the
+   full state, tool calls and transcript at run time. D2's Change Review
+   hook confirms the verdict from that compact record. `docs/testing.md`
+   step 5 changes from "Preserve the relevant state, transcript and
+   `aux/calls.log`" to "Write the compact per-run record into the owning
+   change's `evidence.md`", linking to the rule.
+2. **This change's records.** Before deleting anything, write one compact
+   record per run in `evidence.md` § Live run records, for every run in
+   batches 1–3 and the setup-invalid runs (LC1–LC4, including
+   `invalid-missing-marker`): case and batch, fixture SHA, model and
+   thinking level, the prompt, the verdict, and the decisive observations
+   quoted briefly from the raw files (for example the CR-9 recognition
+   passages, the LC4 `findings.md` lines, the LC3 `calls.log` lines). Failed
+   and invalid runs are recorded in the same form. Each record must let a
+   reviewer confirm its verdict without the raw files, as the
+   `change-review` delta requires. Rewrite links that point into
+   `evidence/live/` so that none dangle. Historical review records keep
+   their wording, with a note that raw files were removed under CR-12.
+3. **Ignore rule.** Add `openspec/changes/*/evidence/live/` to the root
+   `.gitignore` so raw live output cannot be committed again.
+4. **History rewrite (owner approval (b), 2026-10-23).** After steps 1–3 are
+   committed, rewrite only this branch's own commits (`main..HEAD`, so main's
+   commits brought in by merges are untouched) to drop
+   `openspec/changes/require-live-agent-behaviour-checks/evidence/live/` from
+   every commit. Use `git filter-repo --invert-paths --path <dir> --refs
+   <branch> --partial` limited to that range, or `git filter-branch
+   --index-filter 'git rm -r --cached --ignore-unmatch <dir>' -- main..HEAD`
+   if filter-repo is unavailable. Do this in this worktree only, with a
+   backup ref `refs/backup/pre-cr12-rewrite` kept locally until Change
+   Review round 6 completes. Then verify: `git log main..HEAD -- <dir>` is empty;
+   the new tip's tree equals the old tip's tree (the path was already
+   deleted there); and every parent that is a `main` commit is unchanged. Push with `git push --force-with-lease=<branch>:<old
+   origin sha>`. Record in `evidence.md` an old→new commit ID map for every
+   rewritten commit, and record the owner's override of the relied-upon
+   checkpoint rule as **waived**, not passed. Commit IDs cited in earlier
+   records stay as written and are resolved through the map.
+
+Preserved: every verdict, waiver and limitation (LC1 waived; LC4 basis
+waived; CR-8 limitation; round 1 F1 waiver); all delivered behaviour; no
+new live run. Recovery: if the rewrite or push fails, the backup ref
+restores the branch; a lease rejection stops and returns to the owner
+rather than retrying with a plain force.
+
 ## Evidence design
 
 All checks follow D1 and use the D5 setup on the delivered tip. Each scenario
@@ -465,6 +549,10 @@ not claim to fix one observed agent failure (D1 §9).
   design D4, plus one linking sentence in § Oversight boundaries. Readers are this repository's maintainers.
 - **`.openspec-kit/README.md` and other kit docs:** NONE. The standard is
   already indexed, and the new section is reached from it and from the hooks.
+- **D6 (Change Review round 5):** wording corrections in the three skills,
+  `testing-and-evidence.md`, `harness-workspaces.md` and `docs/testing.md`
+  as tabulated there; the compact-record rule in the standard and
+  `docs/testing.md` step 5; `.gitignore`.
 - **Root `AGENTS.md`:** NONE. It already routes to the standards and the
   skills.
 
