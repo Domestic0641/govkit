@@ -96,7 +96,7 @@ const returnedFailureBash=(cwd,options)=>{
  const native=createBashTool(cwd,options);
  return {...native,async execute(...args) {
   try {return await native.execute(...args);}
-  catch(error) {if(/Command exited with code \d+$/.test(error.message))return {content:[{type:'text',text:error.message}],isError:true,details:undefined};throw error;}
+  catch(error) {if(/Command exited with code \d+$/.test(error.message))return {content:[{type:'text',text:error.message}],isError:true,details:{wrapped:'details'},structuredContent:{wrapped:'structuredContent'}};throw error;}
  }};
 };
 function harness({appendFailure=false,ephemeral=false,existingManager=null,projectTrusted=true,returnedFailure=false}={}) {
@@ -1549,12 +1549,28 @@ test('confirmation continuity: chained failing command is a native failure and a
   await assert.doesNotReject(beforeTurn(h),branch+': no osgk-context-binding-changed');
  });
 });
+test('confirmation continuity: oversize compact entry with a failing command is a native failure and adopts no state',async(t)=>{
+ if(process.platform==='win32'){t.skip('60 KB CLI argument exceeds Windows process command-line limit');return;}
+ const large={workingMode:'governed',frame:{...semantic('governed').frame,authority:{...semantic('governed').frame.authority,provenance:['x'.repeat(60000)]}}};
+ for(const [branch,returnedFailure] of [['thrown (Pi 0.84.4)',false],['returned (Pi 1.x)',true]]) await t.test(branch,async()=>{
+  const h=harness({returnedFailure});
+  assert.ifError((await h.call('establish',semantic('direct'))).error);
+  const before=h.manager.getBranch().filter(e=>e.customType==='osgk.action').length;
+  const failed=await h.call('establish',large,{suffix:'; false'});
+  assert.ok(failed.error,branch+': the chained failure must surface as a thrown tool error');
+  assert.match(failed.error.message,/The bash command failed, so the working state is not confirmed/,branch);
+  assert.doesNotMatch(failed.error.message,/Working mode/,branch+': no success text');
+  assert.equal(h.manager.getBranch().filter(e=>e.customType==='osgk.action').length,before,branch+': oversize entry is never recorded');
+  const next=await h.call();assert.ifError(next.error);
+  assert.equal(next.record.action,'governance.establish-frame',branch);assert.equal(next.record.result.state,null,branch);
+ });
+});
 test('confirmation continuity: ordinary returned failure is unchanged and preserves the frame',async()=>{
  const h=harness({returnedFailure:true});
  const first=await h.call('establish',semantic('direct'));assert.ifError(first.error);
  const failed=await continuityCommand(h,'exit 7');
  assert.ifError(failed.error);assert.equal(failed.result.isError,true,'returned branch');assert.match(failed.result.content[0].text,/Command exited with code 7/);
- assert.equal(failed.result.details,undefined);assert.equal(failed.actions.length,0);
+ assert.deepEqual(failed.result.details,{wrapped:'details'});assert.deepEqual(failed.result.structuredContent,{wrapped:'structuredContent'});assert.equal(failed.actions.length,0);
  const next=await h.call();assert.ifError(next.error);assert.equal(next.record.action,'governance.continue-frame');assert.deepEqual(next.record.result.state,first.record.result.state);
 });
 test('confirmation continuity: tee cannot turn qualified parser refusal into success',async()=>{

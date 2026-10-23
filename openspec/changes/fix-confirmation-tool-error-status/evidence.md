@@ -10,7 +10,9 @@
 - **Command:** `node --test tests/agent-action-runtime.test.mjs`
 - **Result with the fix:** 121 tests, 121 pass.
 - **Result on base extension** (`.openspec-kit/pi/package/extensions/index.ts`
-  at `4d9b7a6e`, new tests kept): 7 new cases fail, 114 pass.
+  as at `4d9b7a6e`, which is byte-identical to `e09c164b` for the extension
+  and test files; `e09c164b` is the plan's named base, `4d9b7a6e` the
+  Plan Review checkpoint after the `origin/main` merge; new tests kept): 7 new cases fail, 114 pass.
   - `nativeFailureOf` unit case: fails (export absent).
   - Chained failure, 4 subtests (thrown/returned × with/without earlier frame):
     fail (base returns success text, or lacks the D3 fix text).
@@ -54,3 +56,23 @@
 - **Cleanup:** the scratch was removed with `--cleanup`; `~/.pi/agent/trust.json`
   checksum matched the setup receipt (the cleanup tool verifies it). Session
   transcripts were not kept in the repository.
+
+## Round 1 corrections (Change Review RF1–RF5)
+
+- **RF1 (D4 proof):** added a case that sends a 60000-byte provenance with
+  `; false` on both branches (thrown and returned). It asserts the D3 text, no
+  success text, no new `osgk.action` entry, and that the next confirmation
+  selects `governance.establish-frame` with `state: null`. Mutation check:
+  with the D4 `nativeError` block disabled, the case fails (3 failures); with
+  it restored, it passes. Skipped on Windows (60 KB argument limit), as the
+  existing oversize test is.
+- **RF2:** the wrapper now returns non-empty `details` and `structuredContent`;
+  case 4 asserts both survive the extension unchanged.
+- **RF3:** base-commit explanation added to Automated Evidence 1 above.
+- **RF5:** the "Public Pi delivery and tool bridge" comment sits directly above
+  `registerActionBash` again.
+- **Re-run:** `node --test tests/agent-action-runtime.test.mjs` 124/124;
+  `./osgk-test` 92/92; strict validation valid; `git diff --check` clean.
+- **Live Check 1 note (RF4):** the plan reads "one run", the envelope allows 5
+  sessions. All five ran because none chained a failing command; no run was
+  discarded or selected.

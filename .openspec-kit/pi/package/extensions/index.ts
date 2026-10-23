@@ -97,8 +97,6 @@ function finiteVerifierCause(error: any, phase: string) {
   return known.includes(error?.message) ? error.message : phase === "discovery" ? "discovery-unavailable" : phase === "source" ? "source-load-unavailable" : "verification-unavailable";
 }
 
-// Public Pi delivery and tool bridge. Shared CGF assembly owns observations
-// and validation; Pi owns native ancestry. No semantic routing or pending store.
 const NATIVE_FAILURE_FIX = "The bash command failed, so the working state is not confirmed. Run `./osgk governance.confirm-frame` as its own bash call, then run other commands separately; do not replay effects.";
 
 // Pi 1.x returns a non-zero bash exit as `isError: true`; Pi 0.84.4 throws it.
@@ -109,6 +107,8 @@ export function nativeFailureOf(toolResult: any, thrown: any) {
   return new Error(text || "Native bash reported a failure.");
 }
 
+// Public Pi delivery and tool bridge. Shared CGF assembly owns observations
+// and validation; Pi owns native ancestry. No semantic routing or pending store.
 export function registerActionBash(pi: ExtensionAPI, createBash: typeof createBashTool = createBashTool) {
   const version = VERSION;
   let forceFresh = true;
