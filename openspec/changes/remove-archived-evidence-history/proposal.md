@@ -2,50 +2,55 @@
 
 ## Why
 
-The repository pack is 53 MiB. Most of it is bulky run output kept in
-archived change records: raw transcripts, captures, JSON dumps and logs. The
-tip tree alone holds about 3,267 such files (about 114 MB). The largest is
+Archived change records keep bulky run output: raw transcripts, captures,
+JSON dumps and logs. The `main` tree at `a16deeb5` holds about 3,267 such
+files (about 114 MB). The largest set is
 `openspec/changes/archive/2026-10-10-confirm-governed-frame/` (about 1,700
-files). Older versions in history add more. The owner does not want this
-evidence history. Deleting the files in a new commit would leave every old
-version in history, so the repository would not get smaller. Only a history
-rewrite removes them.
+files). The owner does not want them in the repository.
+
+A history rewrite was planned first, then dropped (see Origin). Plan Review
+found three problems with it:
+
+- 34 GitHub releases (`v1.9.9` to `v2.3.5`) are immutable, so their tags
+  cannot be moved or deleted.
+- Those tags would keep the old history, evidence included, reachable.
+- The release builder and accepted upgrade specs depend on the old tags and
+  commit IDs.
+
+The owner chose to clean the tree instead, with no rewrite.
 
 ## What Changes
 
-1. **Remove scope A from every commit.** A filter rewrite of `main` and every
-   other branch removes the bulky evidence files (scope A, defined exactly in
-   design D1). The compact Markdown records (`evidence.md`, `findings.md`,
-   `plan-review.md` and any other `.md`) stay, so archived changes still read.
-   Commit history, authors, dates and messages stay. Commit IDs change.
-2. **Tags: start fresh.** Delete the 63 `v*` release tags older than
-   `v2.3.5`. Recreate only `v2.3.5`, on the rewritten equivalent of its
-   current commit, because `scripts/release.mjs` uses the highest remote
-   `vX.Y.Z` tag as its release baseline and fails with no tag at all.
-3. **Push gate.** The force-push of the rewritten branches and the tag
-   deletion and recreation on origin run only after a separate owner go-ahead,
-   given after the owner has seen the verified result.
-4. **Align every checkout.** After the push, every local checkout and branch
-   is brought up to date with the new `main`. A backup ref is made first for
-   each branch touched. The four unpushed branches are rebased onto the new
-   `main`, and any rebase conflict that needs judgment stops for the owner.
+1. **Remove scope A from the tree.** One ordinary commit on this change's
+   branch deletes every scope-A file (design D1) from the tree. The compact
+   Markdown records in archived changes (`evidence.md`, `findings.md`,
+   `plan-review.md` and other `.md` files) stay, so archived changes still
+   read. History, commit IDs, tags and releases are unchanged. The repository
+   does not get smaller: old versions of the files stay in history.
+2. **Align the in-flight branches with `main`.** The four unpushed local
+   branches are rebased onto `main`, each with a backup ref first:
+   - `change/fix-confirmation-tool-error-status`;
+   - `change/scope-handoffs-and-number-sessions`;
+   - `change/session-memory-admission`;
+   - `roadmap/owner-configured-models-toward-automated-lifecycle-handoffs`.
+
+   A rebase conflict stops that branch for the owner. The main clone is
+   already aligned (`main` = `origin/main`).
 
 ## Non-goals
 
-- Removing the `.md` summaries (scope B was declined).
-- Removing evidence from **active** (unarchived) changes on in-flight
-  branches. Their evidence is still in use by pending reviews.
-- Editing archived records, packets or roadmaps that cite removed paths or
-  old commit IDs. Those citations are left dangling as accepted.
-- Recreating any release tag other than `v2.3.5`, or keeping historical
-  release compatibility.
-- Adding new ignore rules or tooling to prevent future bulky evidence. The
-  accepted `live-behaviour-checks` rule already forbids committing raw run
-  output.
-- Installing software. `git filter-repo` is not installed, so the rewrite
-  uses `git filter-branch`, which is already available.
-- Garbage collection on GitHub, and other clones on other machines (see
-  Risks).
+- Rewriting history, or deleting, moving or recreating tags or GitHub
+  releases.
+- Reducing repository or clone size.
+- Removing `.md` records from archived changes (scope B was declined).
+- Removing evidence from active, unarchived changes on in-flight branches.
+- Editing records, packets or roadmaps that cite removed paths. Those paths
+  remain in history at their cited commits.
+- Changing the `docs/testing.md` "Agent session evidence transport" guidance,
+  or adding ignore rules or tooling to prevent future bulky evidence.
+- Rebasing or pushing the published
+  `change/proportional-fresh-context-review-routing`. Its owning lifecycle
+  rebases it when it resumes.
 
 ## Capabilities
 
@@ -55,168 +60,117 @@ None.
 
 ### Modified Capabilities
 
-None. `skip_specs: true`. This is a one-time repository maintenance operation
-and changes no capability or behaviour contract. No accepted spec requires
-keeping raw run output. `live-behaviour-checks` "compact per-run record" and
-`experiment-readiness` provenance retention already say raw transcripts are
-not retained. The operations standard's "Preserve relied-upon checkpoints"
-rule is not changed: the owner **waives** it for this operation only (see
-Origin), and that waiver is recorded as waived, not passed.
+None (`skip_specs: true`). Deleting archived run output from the current
+tree changes no capability or accepted behaviour:
+
+- No test, script or kit code reads the scope-A files. This was checked with
+  `git grep` over code, tests and scripts.
+- Release builds and upgrades read tags and commits, which are unchanged.
+  `release-readiness` and `toolkit-upgrade` are therefore unchanged and
+  compatible.
+- `experiment-readiness` requires keeping the smallest authoritative
+  observation for a decision-critical value. Archived experiments'
+  observations stay retrievable at the commits their records cite, because
+  history is unchanged.
+- `live-behaviour-checks` already forbids committing raw run output.
+
+No relied-upon checkpoint is rewritten, so nothing is waived.
 
 ## Impact
 
-- Every commit ID in `main` and all branches from the first commit touching
-  scope A onward. That is nearly all of `main`, since the oldest evidence is
-  from August.
-- Origin refs `main`, `change/proportional-fresh-context-review-routing`,
-  `change/require-live-agent-behaviour-checks`,
-  `archive/change/collect-agent-session-telemetry`, this change's branch if
-  published, and all 64 tags.
-- The local main clone `/home/ubuntu/Dev/openspec-governance-kit`, its six
-  linked worktrees and all its local branches.
-- Commit IDs and paths cited in archived records, packets and roadmaps stop
-  resolving. Example: `improvements/features/windows-paseo-workspaces-and-session-handoffs/evidence.md`
-  line 49 names a removed `.json.gz` capture.
-- `v2.3.5` points at a new commit with the same files minus scope A. Anyone
-  holding the old commit ID for it keeps a stale ID.
-
-## Risks
-
-- **Stale clones.** Any clone not in the alignment list, such as one on a
-  Windows host, still holds old history. Pulling or pushing from it without
-  a reset would merge old history back in. The evidence records a reset
-  runbook for the owner. This change runs nothing on Windows hosts.
-- **Old objects on GitHub** stay reachable by ID until GitHub garbage-collects
-  them. That is outside this change's control.
-- **Branch protection** on `main` could reject the force-push. That stops the
-  push for an owner decision; there is no workaround.
-- **This change's own branch is rewritten too.** Its planning commits contain
-  no scope-A paths, so their trees are unchanged, but their IDs change. The
-  executor continues on the rewritten branch.
+- Deletes scope-A paths under `openspec/changes/archive/**` and the whole
+  `evaluation/` directory, including its `.md` files
+  (`control-agents-block.md` and three `README.md`). These are the
+  owner-confirmed scope A.
+- Current-tree citations to removed paths stop resolving in the working tree.
+  They still resolve in history. Examples:
+  - `roadmaps/cli-agent-actions/architecture-brief.md` line 325
+    (`evaluation/confirm-governed-frame/`);
+  - `improvements/features/windows-paseo-workspaces-and-session-handoffs/evidence.md`
+    line 49.
+- The four in-flight branches get new commit IDs for their own unpushed
+  commits. Their next lifecycle phase requalifies against the rebased tip.
+  None of these branches is published, so no relied-upon checkpoint changes.
+- After this change merges, those branches are one commit behind `main`
+  again. They pick that commit up through their normal rebase.
 
 ## Origin and planning authority
 
-- **Owner direction.** After the accepted `require-live-agent-behaviour-checks`
-  removed its own live evidence, the owner asked "what other test evidence
-  should be cleansed from git", then said "lets drop ALL the evidence history
-  from the repo. its not wanted." Worried about breaking checkouts and
-  branches, the owner moved from DIRECT to a governed change ("approve.").
-  The owner then answered the protected-meaning questions:
-  - scope **A**;
-  - "i dont need historical release comptability we can start fresh", refined
-    to option **(a)**: filter, drop the old tags;
-  - recreate only the immediate past tag `v2.3.5`;
-  - push gate "ok";
-  - "i want everything up to date and aligend with main once we hve cleaned up
-    the extraneous evidence", with rebasing of the four unpushed branches.
-
-  The owner confirmed all of this with "approve all." on 2026-10-23, then said
-  "ok" to backing up and resetting local `main` to `origin/main` (backup
+- **Owner direction.** After `require-live-agent-behaviour-checks`, the owner
+  asked what other test evidence should be cleansed. The owner said "lets drop
+  ALL the evidence history from the repo. its not wanted.", moved from DIRECT
+  to a governed change ("approve."), and confirmed the original rewrite meaning
+  with "approve all." on 2026-10-23. That meaning was scope A, option (a),
+  recreate `v2.3.5`, push gate, and rebase and align. The owner then said "ok"
+  to backing up and resetting local `main` (backup
   `refs/backup/pre-align-local-main` at `482dea2e`). Source: Pi session
   `01a1698a-3ef1-706c-9739-535f627bb6d4`.
-- **Relied-upon-checkpoint waiver.** By confirming the rewrite of `main` and
-  all branches, the owner waived the operations standard's relied-upon
-  checkpoint rule for this operation. It is recorded as **waived**.
-- **Roadmap relationship: standalone.** No active roadmap covers repository
-  history or size. `cli-agent-actions` and
-  `owner-configured-models-toward-automated-lifecycle-handoffs` are unrelated.
-  No roadmap status, link or sequencing is written.
-- **Dependency.** Change Complete for `require-live-agent-behaviour-checks`
-  has merged. `origin/main` is `a16deeb5`.
+- **Correction.** Plan Review round 1 found the immutable-release and release
+  dependency blockers (`plan-review.md` round 1). Presented with three options,
+  the owner chose "option 1." on 2026-10-23: clean the tree without a rewrite,
+  keep the branch alignment. This replaces the rewrite, tag and push-gate
+  meaning. The scope-A definition and the branch-alignment instruction carry
+  over unchanged.
+- **Roadmap relationship: standalone.** No active roadmap covers archived
+  evidence. No roadmap status, link or sequencing is written.
 - **Placement.** Branch `change/remove-archived-evidence-history` from `main`
   at `a16deeb5ba447ad93e958d01704a51b8cce9a0af`, Paseo workspace
-  `wks_7c7c55bdc0140b03`, worktree
-  `/home/ubuntu/.paseo/worktrees/2zzjpg1o/remove-archived-evidence-history`.
-  Publication policy is `balanced` (recorded in `AGENTS.md`).
+  `wks_7c7c55bdc0140b03`. Publication policy is `balanced`.
 
 ### Improvement packet scan
 
 All active packets under `improvements/` were inspected. None is used or
-changed. None proposes removing evidence history.
-`windows-paseo-workspaces-and-session-handoffs/evidence.md` cites a removed
-path and is left as a dangling citation (Impact).
+changed.
 
 ## Smallest complete outcome
 
 | Baseline | Result | Verdict |
 |---|---|---|
-| Delete commit, no rewrite | Clean tree, IDs kept, repository still ~53 MiB with evidence in history | Rejected: the owner wants the history gone |
-| Rewrite `main` only | Other branches keep the objects and reintroduce them on merge | Rejected: incomplete |
-| New single-root history | Smallest, but loses all log and blame | Rejected: owner chose (a) |
-| Filter `main` and all branches, drop old tags, keep `v2.3.5`, align checkouts | Meets the goal | **Chosen** |
+| Rewrite all history | Blocked by immutable releases. Kept tags retain the evidence. Breaks release builds. | Rejected (Plan Review round 1) |
+| Delete scope A in one commit and rebase the four branches | Clean tree, nothing breaks | **Chosen** |
+| Do nothing | Evidence stays in the tree | Rejected: owner wants it gone |
 
-- **Removed:** retagging all 64 releases (owner declined), scope B, installing
-  `git filter-repo`, and prevention tooling.
-- **Retained complexity and its reason:**
-  - recreating `v2.3.5`, because the release command needs a baseline tag;
-  - rebasing the four branches, because the owner asked for every checkout
-    aligned with `main`;
-  - keeping a backup mirror, because the rewrite is otherwise irreversible;
-  - the push gate, which the owner chose.
+Retained complexity: the branch rebases, because the owner asked for every
+checkout aligned with `main`.
 
 ## Evidence and Acceptance Plan
 
 All records go in `evidence.md` in this change.
 
-### Automated Evidence 1: Dry-run inventory
+### Automated Evidence 1: Exact deletion
 
-Before rewriting, list every distinct scope-A path across all refs in scope,
-with blob count and total bytes, grouped by top directory. The list must also
-confirm that no path outside D1 matches, especially
-`.openspec-kit/docs/generated/governance-actions.html` and any active change's
-evidence. Record the summary and the full list's location.
+The D1 script is checked against the named cases in task 2.1. The deleting
+commit's `git diff --name-status --no-renames a16deeb5..HEAD`, excluding this
+change's own directory, lists only `D` entries. Every listed path is selected
+by D1, and every D1-selected path in `a16deeb5`'s tree is listed. The record
+includes the count and bytes.
 
-### Automated Evidence 2: Rewrite verification
+### Automated Evidence 2: Nothing depends on the files
 
-For every rewritten ref:
+On the change tip:
+- the full test inventory (`node --test` over `scripts/test-inventory.mjs`);
+- `openspec validate --all --strict`;
+- `git diff --check`.
 
-- the commit count is unchanged;
-- authors, committers, dates and messages are unchanged;
-- `git diff --name-only <old> <new>` lists only scope-A paths.
+All pass. The results are compared with the same run on `a16deeb5`, and any
+difference is explained.
 
-Across the scratch repository, `git rev-list --objects --all` lists no
-scope-A path. The old→new map covers every rewritten commit. The repository
-size before and after `gc` is recorded.
+### Automated Evidence 3: Branch alignment
 
-### Automated Evidence 3: New main still works
-
-On the rewritten `main` tip, the full test inventory (`node --test` over
-`scripts/test-inventory.mjs` as in `docs/testing.md`), strict OpenSpec
-validation (`openspec validate --all --strict`) pass. The before and after results are compared, and any difference is
-explained.
-
-### Automated Evidence 4: Release baseline
-
-After the push, `git ls-remote --tags origin` lists exactly one `v*` tag,
-`v2.3.5`. It points at the mapped commit, whose tree equals the old `v2.3.5`
-tree minus scope A. `suggestReleaseTags()` from `scripts/release.mjs` returns
-base `v2.3.5`.
-
-### Automated Evidence 5: Alignment
-
-For every checkout in D6, record before and after state:
+For each of the four branches, record:
 - the backup ref;
-- the branch tip;
-- the relationship to the new `main` (`git merge-base --is-ancestor`);
-- a clean status.
+- the old and new tips;
+- `git merge-base --is-ancestor main <branch>`;
+- clean worktree status.
 
-Also record that no local ref outside `refs/backup/` and the stash still
-reaches a scope-A blob.
-
-### Owner Gate 1: Push go-ahead
-
-Before any push, the owner sees AE1 and AE2 and gives an explicit go-ahead.
-Without it, nothing is pushed and nothing is aligned.
+Or record the stopped conflict.
 
 ### Human Acceptance 1
 
-After Change Review, the owner accepts the result. Deleting the backup mirror
-and backup refs, and the final local `gc`, need a separate owner instruction
-at or after acceptance.
+After Change Review, the owner accepts the result.
 
 ## Documentation Plan
 
-No documentation change. The operation changes no capability, procedure or
+No documentation change. The change alters no capability, procedure or
 documented behaviour. It modifies no documentation or instructions that
-influence agent behaviour, so no live behaviour check applies. The reset
-runbook for other clones is an evidence record, not project documentation.
+influence agent behaviour, so no live behaviour check applies.

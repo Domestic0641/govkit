@@ -73,3 +73,21 @@ below.
 The confirmed protected meaning cannot be delivered as confirmed. The plan
 is **not stable**. No Change Update has been made. The decision packet is
 in the session handoff for this round.
+
+### Owner decision and Change Update
+
+- **Owner:** "option 1." on 2026-10-23. This means cleaning the tree without
+  a rewrite and keeping the branch alignment. The owner confirmed the
+  protected-meaning correction in reply to the round 1 decision packet.
+- **Effect on the findings:**
+  - RF1 and RF2 are resolved by the new outcome: no tag, release or history
+    effect.
+  - RF3 and RF4 are moot, because there is no rewrite.
+  - RF5: no relied-upon checkpoint is rewritten. The in-flight branches
+    requalify on their next phase. The published
+    `proportional-fresh-context-review-routing` is excluded.
+  - RF6: Impact lists the citations and the `evaluation/*.md` files. The
+    proposal records the experiment-readiness and docs decisions.
+  - RF7: the design table lists the four existing worktrees only.
+- **Update:** proposal, design and tasks were rewritten to the option 1
+  meaning. The plan returns to Plan Review Preflight for round 2.
