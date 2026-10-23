@@ -101,3 +101,20 @@
 
 - **Result:** not stable; Change Update required.
 - **Execution authority:** the owner's approval of R1 and its routing, together with the plan's confirmed execution authority ("approve standalone").
+
+## Round 2 (count from Change Review owner-requested round 1)
+
+- **Reviewed checkpoint:** `4ae3aada` (`update:`), baseline `12d0ed91`
+- **Provenance:** automatic, Change Update return for F6
+- **Coverage / rigor:** `bounded`; Focused
+- **Stage 1 mode:** context-integrated
+- **Readiness:** `isPlanningComplete: true`; strict validation valid; archive rehearsal (`--target-ref main`) `passed`; `git diff --check` clean
+- **Recheck:** F6 is realized as the packet describes. Proposal § Manual Check 1 R1 has phase pass bars, design § Evidence design has the R1 setup, prompts and `check-fixture.sh` blocker source, the § Effect envelope sets 16 sessions with per-phase recovery and local-only `live/r1/`, and tasks 3.4–3.6 are added. Prompts do not mention the limit. Spec deltas, D1/D2 and L1/L2 evidence are unchanged. No new defect.
+- **Known limitation (not blocking):** Phase A depends on the agent running the fixture plan's named check during review. If it finds the plan stable without running the check, Phase A fails. That is a truthful result for Change Review, not a setup failure.
+- **Acceptance preview:** Automated Evidence 1 verified, with no rerun needed (no delivery file changes). Manual Check 1 L1/L2 6/6 reused. R1 Phases A–C are pending in Change Execute. Human Acceptance 1 is at Change Review after R1.
+
+### Stage 2
+
+- **Dispositions:** no open findings. **Result:** plan stable at `4ae3aada`.
+- **Execution authority:** the owner's approval of R1 and its routing, and "approve standalone".
+- **Route:** Change Execute in a fresh session: tasks 3.4–3.6 only, then Change Review.
