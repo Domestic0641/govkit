@@ -95,3 +95,14 @@
 ## Human Acceptance
 
 - **HA 1 (owner reviews the real-use proof and accepts it): passed.** Source: owner, "pass ha and complete." after the evidence summary and the stated limitations (CR-4 `node_modules` failure, trivial scratch turns, simultaneous-launch race). The same words approve the transition to Change Complete.
+
+## Change Complete
+
+- **Guards:** all 12 tasks done; Human Acceptance 1 passed; Change Review round 1 findings CR-1 to CR-3 corrected, CR-4 disclosed (see `findings.md`); no recorded review blockers, so no waiver. **A** = `e733572b`; **T** = `dcd9b07b` (`main` = `origin/main`); policy balanced.
+- **Origin item:** roadmap `owner-configured-models-toward-automated-lifecycle-handoffs`, item A. Status edit prepared from **T** (file identical on **T** and the branch): `- **Status:** Done; [session-memory-admission](../../openspec/changes/archive/2026-10-23-session-memory-admission/).` Preparation-entry bytes: unmodified file at **T**.
+- **Rehearsal 1:** `whitespace-failed` on five raw captured outputs (`evidence/1.1-run.txt`, `1.1-stop-archive.txt`, `5.1-full-tests.txt`, `6.2-close.txt`, `6.3-run.txt`: trailing whitespace from CLI table and test-runner output). The Done edit was left in place; it is the identical edit from the same **T**.
+- **Rehearsal 2:** same arguments plus `--preserved-evidence` for those five files; `passed`. Each finding has disposition `preserved-evidence` with equal source and destination blobs. The raw whitespace is retained, not cleaned.
+- **Archive:** `openspec-native.mjs archive session-memory-admission --json --yes` once: archived as `2026-10-23-session-memory-admission`; `governed-work` spec updated (added 5, modified 3, removed 0, renamed 1).
+- **Compare-synced:** `passed` against rehearsal 2's JSON; no archive divergence.
+- **Links:** no repository-relative Markdown links in the archived change outside evidence text, and no incoming references to the active path; no rewrites.
+- **Strategy reconciliation:** the Done edit only; no priority, sequence, dependency or boundary change. Item B ("after A") is unaffected. No Roadmap Develop input.
