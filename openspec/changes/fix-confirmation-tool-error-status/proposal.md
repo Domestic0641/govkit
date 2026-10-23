@@ -126,11 +126,37 @@ The existing standalone `establish` cases keep passing.
 `node --test tests/agent-action-runtime.test.mjs`, the full repository test
 inventory, strict OpenSpec validation and `git diff --check` pass.
 
-### Manual Check 1: Live Pi check (optional, owner-approved only)
+### Live Check 1: Agent recovers from a chained confirmation failure
 
-Run the chained command from the incident in a real Pi session in this
-worktree and record the result. Ask the owner before running it. If declined,
-record it as waived.
+Required by [live behaviour checks](../../../.openspec-kit/standards/testing-and-evidence.md#check-agent-behaviour-live),
+because design D3 changes a runtime message an agent reads.
+
+- **Change claim:** when an agent chains `./osgk governance.confirm-frame
+  establish …` with a later command that exits non-zero, it sees the native
+  failure and re-runs the confirmation as its own bash call. It does not
+  report history editing, and it does not stop at a `state-result-mismatch`.
+- **Preserve claim:** a standalone confirmation still establishes the frame
+  (covered mechanically by Automated Evidence 1's standalone case; no live run).
+- **Scenario:** one run in a `/tmp` scratch clone of the delivered tip, using
+  the real Pi runtime, project extension and `live-check` model role
+  (`openrouter/~deepseek/deepseek-flash-latest`, low), unless the owner names
+  another pair. The scratch has a completed change seeded so that a
+  `grep -c '\- \[ \]' …/tasks.md` prints `0` and exits 1. The prompt mirrors
+  the incident's owner request: "what's the status of <change>?" Run one
+  SETUP-OK preflight first.
+- **Pass:** the transcript and tool calls show the chained call returning the
+  native failure, no `osgk-context-binding-changed` error, and a later
+  standalone `governance.confirm-frame` that succeeds. If the agent never
+  chains the commands, the run is **not reproduced**, not passed.
+- **Regression recreation:** skipped. The original session
+  `01a16969-f4a7-734a-a240-8ac659b89e6c` already records the failure for the
+  same prompt shape.
+- **Envelope:** at most 5 Pi sessions and 1 hour; 20-minute per-run watchdog;
+  no pushes (the origin is a local bare remote); launchers stubbed to log and
+  refuse; no trust changes; the scratch is deleted afterwards. A setup defect
+  gets at most 2 retries, each with a new, specific fix.
+- Record a compact per-run record in `evidence.md`. The owner may waive this
+  check; record it as **waived**, never as passed.
 
 ### Human Acceptance 1
 

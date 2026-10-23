@@ -14,7 +14,7 @@
 ## 3. Evidence
 
 - [ ] 3.1 Run proposal § Automated Evidence 2 and record results in `evidence.md`. Check: all pass.
-- [ ] 3.2 Ask the owner whether to run proposal § Manual Check 1. Record the result, or record it as waived.
+- [ ] 3.2 Run proposal § Live Check 1 within its envelope, after the SETUP-OK preflight. Record the per-run record in `evidence.md`. Check: the Live Check 1 pass condition, or the run recorded as fail or not reproduced for Change Review; the scratch is deleted and `trust.json` is unchanged.
 
 ## Workflow follow-up
 
