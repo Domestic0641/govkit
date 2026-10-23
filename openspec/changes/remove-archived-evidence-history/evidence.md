@@ -123,6 +123,6 @@ Backup refs remain until the owner says they can go.
 
 ### Human Acceptance 1
 
-Pending. Requested observation: confirm the tree no longer holds the bulky archived evidence and the compact `.md`
+**Result: passed** (owner words "approve and complete.", 2026-10-23, after review round 1; same checkpoint `50cbab4d`, with the isolated Stage 1 waiver and the limitations above disclosed). Requested observation: confirm the tree no longer holds the bulky archived evidence and the compact `.md`
 records remain. Expected: `git ls-files | node ~/.cache/osgk-remove-archived-evidence/scope-a.mjs` prints nothing, and
 `git show --name-status --no-renames --format= 06069b87` shows only `D`. Alternatives: accept, or request changes.
