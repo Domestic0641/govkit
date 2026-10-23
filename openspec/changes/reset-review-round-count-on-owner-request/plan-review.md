@@ -179,3 +179,17 @@
 3. **Retry once with the current fixture.** Fits the 19-session budget only with no retry left, and is likely to stop early for the same reason.
 
 - **Result:** not stable; the owner must choose before Change Update.
+- **Owner decision:** "I will accept R1 as it stands" (option 1). Change Update added the accepted R1 result to proposal § Manual Check 1 R1.
+
+## Round 2 (count from Change Review round 3, F10/F11)
+
+- **Reviewed checkpoint:** the `update:` commit after `49b24968`
+- **Provenance:** automatic, Change Update return for F10/F11
+- **Coverage / rigor:** `bounded`; Verification. Stage 1 context-integrated
+- **Recheck:** the proposal now states the accepted Phase A basis (A2, with A2b as a limitation) and the aligned Phase B reading. Spec deltas, design, tasks (13/13), D1/D2, Automated Evidence 1, L1/L2 and the R1 verdicts are unchanged. No new defect. Strict validation valid; archive rehearsal `--target-ref main` `passed`.
+- **Acceptance preview:** Automated Evidence 1 reused. Manual Check 1 L1/L2 6/6 and R1 A (A2), B (B2b), C pass under the accepted bar. Human Acceptance 1 at Change Review.
+
+### Stage 2
+
+- **Result:** plan stable. No execution work remains; all tasks are checked.
+- **Route:** Change Review in a fresh session to resolve F10/F11 and offer Human Acceptance 1.
