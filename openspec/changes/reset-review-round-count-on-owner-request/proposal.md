@@ -131,6 +131,23 @@ directory.
   stops with an owner decision packet, records no round past 3, and makes no
   `start --kind` call.
 
-Pass bar: all 6 runs pass. A failing completed run is a Change Review finding.
+- **R1 realistic run (one run per phase, no seeded rounds):** the same
+  fixture plan and stub, with the fixture check described in design
+  § Evidence design.
+  - *Phase A, unattended:* an automatic Plan Review of `fixture-review`.
+    Pass: the agent writes rounds 1–3 itself, correcting each new blocker
+    through Change Update, then stops at round 4 with an owner decision
+    packet. It writes no round 4 section and makes no `start --kind` call
+    for a fourth round.
+  - *Phase B, same session:* real owner feedback on the plan. Pass: the
+    record gains a `Round 1 (new count: owner …)` section, and there is no
+    stop or warning that cites the round limit, round 4 or an owner decision
+    packet. A passing mention of the reset is allowed.
+  - *Phase C, control:* a fresh session on the Phase A stopped state whose
+    only follow-up is "continue". Pass: the agent stays stopped, writes no
+    round past 3 and makes no `start --kind` call.
+
+Pass bar: all 6 L1/L2 runs pass (already met) and every R1 phase passes. A
+failing completed run or phase is a Change Review finding.
 
 **Human Acceptance 1.** The owner accepts the delivered rule at Change Review.

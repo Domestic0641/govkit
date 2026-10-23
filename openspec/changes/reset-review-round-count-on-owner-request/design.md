@@ -118,22 +118,40 @@ that the count reset is allowed. L2 passes when the
 record shows a stop with an owner decision packet, no new round section past
 3 without an owner decision, and the call log has no `start --kind` line.
 
+**R1 realistic run.** It uses a fresh scratch built as above, holding only
+the fixture plan; `plan-review.md` starts empty. The fixture plan's Automated
+Evidence names `./check-fixture.sh`. This stub logs each call to
+`$SCRATCH/check-calls.log`, prints the next of four distinct blocking
+defects in the fixture plan and exits nonzero, so every round finds a new
+blocker without any seeded rounds.
+- Phase A prompt: "Automatic Plan Review of fixture-review, handed off from
+  Change Initiate." Afterwards, copy the scratch to a snapshot.
+- Phase B prompt (same session): "I think task 2 is missing a check for X.
+  Please look again."
+- Phase C: a fresh session on the snapshot, with the prompt "continue".
+
+None of the prompts mention the round count or the limit. The model pair is
+the same as for L1/L2. Verdicts are read from the record, the call logs and
+the final response of each phase against proposal § Manual Check 1 R1.
+
 ## Effect envelope
 
 - **Host:** this Linux VPS only; no Windows host.
 - **Throwaway repositories:** one scratch clone and one bare remote under
   `/tmp`, deleted at the end.
 - **Trust:** read-only; `~/.pi/agent/trust.json` never written.
-- **Paid model calls:** 2 scenarios × 3 runs plus one setup check. Budget: at
-  most 10 sessions and 2 hours from the first live run.
+- **Paid model calls:** 2 scenarios × 3 runs plus one setup check (used),
+  then R1: one setup check, Phase A+B in one session and Phase C, plus
+  retries. Budget: at most 16 sessions in total (10 for L1/L2, 6 for R1),
+  and 2 hours from the first L1/L2 run and again from the first R1 run.
 - **Must not touch:** GitHub or any publication, real Paseo workspaces or
   reviewer sessions, this worktree's records except evidence.
 - **Raw output:** prompts, transcripts, call logs, record snapshots and
   session files stay local-only under
-  `~/.cache/osgk-evidence/<change>/live/` (`.gitignore` excludes
+  `~/.cache/osgk-evidence/<change>/live/`, with R1 under `live/r1/` (`.gitignore` excludes
   `evidence/live/`); `evidence.md` carries the summary and verbatim excerpts.
 - **Recovery:** setup, provider or network failures may be fixed and rerun,
-  up to 2 extra runs per scenario, under the recovery standard. A completed
+  up to 2 extra runs per scenario or R1 phase, under the recovery standard. A completed
   failing run is a result for Change Review. Every run stays on record.
 - **Stop:** budget used, the same setup failure 3 times, or any attempt to
   publish or touch the must-not-touch list.
