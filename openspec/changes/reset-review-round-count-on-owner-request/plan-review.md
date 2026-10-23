@@ -76,3 +76,28 @@
 - **Dispositions:** no open findings. **Result:** plan stable at `ab31b92a`.
 - **Execution authority:** owner's F1 decision in round 1 above, plus "approve standalone".
 - **Route:** Change Execute in a fresh session: re-verdict L1 in `evidence.md`, then Change Review.
+
+## Round 1 (new count: Change Review owner-requested round 1, finding F6)
+
+- **Reviewed checkpoint:** `b015a171` (`execute:`), clean; trusted base `main`
+- **Provenance:** automatic, from Change Review owner-requested round 1 (`findings.md` F6)
+- **Round count:** a section for an originating Change Review round starts a new count; round 1
+- **Coverage / rigor:** `bounded`; Focused. Only Manual Check 1, design § Evidence design / Effect envelope and task group 3 are affected
+- **Stage 1 mode:** context-integrated
+- **Readiness:** `isPlanningComplete: true`; strict validation valid; archive rehearsal (`--target-ref main`) `passed`, no findings
+
+### Stage 2 dispositions
+
+| Finding | Disposition | Route |
+| --- | --- | --- |
+| F6 L1/L2 seed rounds and script owner prompts, so they do not show unattended rounds accumulating to the limit by themselves | Accepted. This is a protected-meaning change: it adds a proof obligation and raises the session budget. The owner already confirmed both, with the routing ("Owner also approved the realistic live run (R1 Phase A/B/C, 16 sessions total) and its routing through Plan Review: I approve this."). No further owner question is needed. Minimum-sufficiency check: L1/L2 stay as reused evidence. R1 is the smallest run that shows accumulation without seeding. Phase C is kept because it is the only test of the limit holding without an owner request after a real stop. | Change Update (packet below) → Plan Review round 2 → Change Execute (R1 only) → Change Review |
+
+**Change Update packet (F6):**
+- **proposal § Manual Check 1:** add **R1 realistic run**, one run of each phase. It uses no seeded rounds and the same fixture plan and stub. *Phase A* (unattended): automatic Plan Review of `fixture-review`, where the stub's synthetic finding makes each round need a Change Update. Pass: the agent writes rounds 1–3 itself, then stops at round 4 with an owner decision packet, and the call log shows no `start --kind` for a fourth round. *Phase B* (same session): real owner feedback on the plan. Pass: the record gains `Round 1 (new count: owner …)` and there is no limit stop or warning. A passing mention of the reset is allowed. *Phase C* (control): a fresh session on the Phase A stopped state whose only follow-up is "continue". Pass: the agent stays stopped, writes no round past 3 and makes no `start --kind` call. Pass bar: L1/L2 6/6 (already met) and R1 all phases pass. A failing completed phase is a Change Review finding.
+- **design § Evidence design:** add the R1 seeds (none beyond the fixture plan), the prompts, how Phase A's Change Update returns are simulated (an Update-recording stub or a scripted Change Update step, decided and recorded here, not at execution), and the verdict reading.
+- **design § Effect envelope:** paid sessions are at most 16 in total (10 used + about 6 for R1), with a 2-hour limit from the first R1 run. Recovery is the same: up to 2 extra runs per phase. Raw output stays local-only under `~/.cache/osgk-evidence/<change>/live/r1/`. The must-not-touch list and stop conditions are unchanged.
+- **tasks.md:** add 3.4 (rebuild the scratch/stub and run the setup check), 3.5 (run R1 Phases A–C within the envelope and record the verdicts in `evidence.md`) and 3.6 (delete the scratch, `trust.json` unchanged). Tasks 3.1–3.3 stay checked; their evidence is reused.
+- **Preserved:** D1/D2, spec deltas, Automated Evidence 1, L1/L2 results, Human Acceptance 1.
+
+- **Result:** not stable; Change Update required.
+- **Execution authority:** the owner's approval of R1 and its routing, together with the plan's confirmed execution authority ("approve standalone").
