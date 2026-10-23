@@ -22,3 +22,21 @@
 | F5 recheck step not count-aware | Accepted | "in the current count" added to the recheck step in both review skills |
 
 - **Route:** one consolidated bounded Change Update (automatic; protected meaning and effect envelope unchanged), then Plan Review round 2.
+
+## Round 2
+
+- **Reviewed checkpoint:** `97ea8d1b` (`update:`), baseline `c2190d09`
+- **Provenance:** automatic, Change Update return for round 1 findings
+- **Coverage:** `bounded` — one consolidated correction to this change's planning files; impact limited to the corrected requirements, D1–D3, evidence design and tasks
+- **Rigor:** Focused
+- **Stage 1 mode:** context-integrated (bounded correction)
+- **Archive rehearsal (`--target-ref main`):** `passed`
+- **Validation:** `openspec validate --strict` valid; `git diff --check` clean; `isPlanningComplete: true`
+- **Recheck:** F1 resolved — reset is its own ADDED requirement, both long requirements are back under 500 characters. F2 resolved — a limit stop counts as a control return; owner feedback or a review request starts a new count; `--owner-decision` continues the same count for the agent's own corrections; standard (D1), `governed-review` scenarios and proposal agree. F3 resolved — no `--round 1` dispatch claim; L1/L2 verdicts are record- and call-log-based, L2 seeded automatic. F4 resolved — D1 ties control return to a recorded stop or footer. F5 resolved — both recheck bullets read the current count. No new defect; effect envelope and confirmed meaning unchanged.
+
+### Stage 2
+
+- **Dispositions:** no open findings.
+- **Result:** plan stable at `97ea8d1b`.
+- **Execution authority:** the owner's "approve standalone" (source session `01a16a92-93c0-75b0-ac40-6895a31ca398`) confirmed a plan that stated "Your confirmation also approves Change Execute once Plan Review finds the plan stable."
+- **Route:** launch Change Execute in a fresh session.
