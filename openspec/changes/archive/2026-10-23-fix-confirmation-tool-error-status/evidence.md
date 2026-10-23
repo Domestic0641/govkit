@@ -84,3 +84,21 @@ The owner accepted Automated Evidence 1 (chained failure on the thrown and retur
 ## Human Acceptance 1
 
 **passed.** The owner accepted the fix after Change Review ("pass HA and complete") at `be034233`, and approved Change Complete. Limitation: Live Check 1 was not reproduced, and the owner accepted the mechanical proof in its place (see "Owner decision on Live Check 1"). The Pi 1.x returned branch is proven through a wrapper, not on Pi 1.x.
+
+## Change Complete
+
+- **Accepted checkpoint A:** `5b5fb00b392206a4b52f25e0c17a58c4fd25a792`. **Target T:** `main` at `a16deeb5ba447ad93e958d01704a51b8cce9a0af` (equal to the merge base). Publication policy: `balanced`.
+- **Review and acceptance:** Change Review round 2 stable; RF4 (Live Check 1 not reproduced) owner-accepted, so it stays not reproduced and no waiver was recorded. Human Acceptance 1 passed. No review blocker waived.
+- **Spec effect:** none. `skip_specs: true`; the archive reported `specsUpdated: false`. No roadmap write (standalone change).
+- **Practice archive:** `openspec-archive-rehearsal.mjs --change … --target-ref a16deeb5… --json` passed, whitespace checks clean.
+- **Real archive:** `openspec-native.mjs archive … --json --yes` archived as `openspec/changes/archive/2026-10-23-fix-confirmation-tool-error-status`. `--compare-synced` against the saved rehearsal passed.
+- **Links:** the one repository-relative link in `proposal.md` uses `../../../`, which resolves to the repository root from both the active and archived location; no rewrite needed. No incoming links to the active path.
+- **Paseo workspace** `wks_d9561aa2dfa4e699` retained by default.
+
+### Judged stop: stale generated catalog after real archive
+
+- **Result:** `node --test tests/*.test.mjs` gave 431 pass, 1 fail: `generated catalog is stable and check mode detects drift` (`tests/governance-fact-catalog.test.mjs:25`). `node .openspec-kit/bin/generate-agent-action-catalog.mjs --check` reports `.openspec-kit/docs/generated/governance-actions.html drift`. `main` passes the same check.
+- **Cause:** the action source identity (`actionSourceIdentity`) hashes `.openspec-kit/pi/package/extensions/index.ts`, which this change edited. The committed HTML still carries the old `sourceIdentity` (`2553d846…`); regeneration gives `36a41e8b…`. The only difference is four `sourceIdentity` lines. This is independent of the archive; the same defect exists at accepted checkpoint A. The fast inventory (`./osgk-test`, 92 tests) used in delivery and review does not include this test.
+- **Protected meaning:** not affected. Only a generated digest in `.openspec-kit/docs/generated/` is stale.
+- **Recommended resolution (needs the owner's exact grant):** regenerate with `node .openspec-kit/bin/generate-agent-action-catalog.mjs`, require `--check` to pass, commit only that path, then resume completion at step 9 onward. Alternative: route to Change Execute, then Review.
+- **State:** real archive done and verified, no spec change, no roadmap write, not integrated, nothing pushed.
