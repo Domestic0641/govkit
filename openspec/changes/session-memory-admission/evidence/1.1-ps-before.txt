@@ -1,0 +1,2 @@
+   2901    2365  7276 Ssl  Fri Oct 23 13:55:41 2026 /usr/libexec/at-spi-bus-launcher
+ 111936  111794 270084 Sl  Fri Oct 23 16:11:58 2026 /home/ubuntu/.pi/agent/npm/node_modules/@anthropic-ai/claude-agent-sdk-linux-arm64/claude --output-format stream-json --verbose --input-format stream-json --effort=medi

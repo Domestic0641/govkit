@@ -1,0 +1,2 @@
+AGENT ID                              STATUS      PROVIDER    CWD                                                              TITLE                                                       
+4cfe28ce-65d2-4184-9d21-14d74a6c480c  running     pi          /home/ubuntu/.paseo/worktrees/2zzjpg1o/session-memory-admission  OSGK osgk-change-execute session-memory-admission [5c7a7c40]

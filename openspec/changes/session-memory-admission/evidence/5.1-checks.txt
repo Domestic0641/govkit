@@ -1,0 +1,16 @@
+Change 'session-memory-admission' is valid
+--- git diff --check
+clean
+--- diff stat
+ M .openspec-kit/bin/session-handoff.mjs
+ M .openspec-kit/lib/session-handoff/index.mjs
+ M .openspec-kit/lib/session-handoff/launch.mjs
+ M .openspec-kit/lib/session-handoff/paseo.mjs
+ M .openspec-kit/lib/session-handoff/review.mjs
+ M .openspec-kit/standards/harness-workspaces.md
+ M openspec/changes/session-memory-admission/tasks.md
+ M tests/session-handoff.test.mjs
+?? .openspec-kit/config/session-admission.yaml
+?? .openspec-kit/lib/session-handoff/admission.mjs
+?? openspec/changes/session-memory-admission/evidence.md
+?? openspec/changes/session-memory-admission/evidence/

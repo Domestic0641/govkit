@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { inspectGitCheckout, inspectRegisteredWorktrees, parseProjectInventory, parseWorkspaceInventory,
   resolveProjectWorkspace, resolvePaseoLauncher } from '../governed-workspace.mjs';
 import { handoffResult } from './index.mjs';
+import { checkAdmission } from './admission.mjs';
 import { snapshotRepository, compareSnapshots } from './snapshot.mjs';
 
 import { launchSession } from './launch.mjs';
@@ -126,8 +127,9 @@ export async function startReview(options) {
   let diffDirectory = null;
   // The external fallback carries the same packet as the local route.
   let packet = composeReviewPacket(contract, identity, feedback);
+  let skipped = null;
   const result = (status, reason, details = {}) => handoffResult('paseo-review', status, reason, packet,
-    { selection, attempts, ...details, ...(status === 'completed' && reason !== 'review-collected-with-warnings' ? {} : { externalReviewer: true, stage1ContractIncluded: Boolean(contract),
+    { selection, attempts, ...(skipped ? { admission: skipped } : {}), ...details, ...(status === 'completed' && reason !== 'review-collected-with-warnings' ? {} : { externalReviewer: true, stage1ContractIncluded: Boolean(contract),
       askBeforePublication: Boolean(needsPublication) }) });
   if (choice === 'external') return result('fallback', 'external-choice');
   if (choice !== 'local' || (model && !thinking) || (thinking && !model)) return result('refused', 'local-choice-and-pair-required');
@@ -150,6 +152,9 @@ export async function startReview(options) {
   if (!launcher.executable) return result('fallback', launcher.error ?? 'launcher-unavailable');
   const run = options.run ?? ((args, timeout = 30_000) => execFileSync(launcher.executable, args,
     { encoding: 'utf8', env, timeout, maxBuffer: 4 * 1024 * 1024 }));
+  const admission = await (options.checkAdmission ?? checkAdmission)({ platform, env, root: repository, run });
+  if (admission.status === 'refused') return result('refused', admission.reason, { admission });
+  if (admission.status === 'skipped') skipped = admission;
   const snapshot = options.snapshot ?? snapshotRepository;
   let id; let workspace; let before; let deadline;
   const remaining = () => Math.max(1, Math.ceil((deadline - Date.now()) / 1000));

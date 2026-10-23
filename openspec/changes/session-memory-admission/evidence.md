@@ -1,0 +1,52 @@
+# Evidence
+
+## 1.1 Archive assumption (design D4)
+
+- **Claim:** `paseo stop` plus `paseo archive` ends a Pi agent's process and returns its memory.
+- **Method:** scratch agent `67bd8938` (title `OSGK scratch D4 archive check`, started with `paseo run -d`, prompt "Reply only ready.", idle after one turn). Pi process 112852 (RSS 173 MiB at stop time) with three MCP child servers, 112868/112869/112875 (RSS about 150–180 MiB each). Raw output: `evidence/1.1-run.txt`, `evidence/1.1-stop-archive.txt`.
+- **Result:**
+  - Before stop: all four processes alive; `MemAvailable` 13,396,116 kB.
+  - After `paseo stop`: all four still alive (the MCP children had shrunk to about 150 MiB); agent status `INTERRUPTED`; `MemAvailable` 13,359,684 kB.
+  - After `paseo archive`: no process remained (Pi and all three children gone); status `closed`, `Archived: true`; `MemAvailable` 13,599,660 kB.
+- **Conclusion:** the D4 pass condition holds for the process. `stop` alone does not end the process; `archive` does. Stop then archive is therefore the used means for task 3.
+- **Limitation:** `MemAvailable` rose by about 240 MB, less than the roughly 700 MB summed RSS of the four processes. The host was also running other sessions, so the reading is noisy and shared pages are counted once. The rise is directionally consistent but not exact. Total RSS here is lower than the 1–1.5 GiB estimate because the session had run only one turn.
+
+## 2.1–2.3 Admission check (D1)
+
+- **Claim:** the shipped config holds the D1 defaults and `parseReadableYaml` reads it; `checkAdmission` admits or refuses per D1; both launch paths call it before any start.
+- **Command:** `node --test tests/session-handoff.test.mjs` (50 pass, 0 fail). New cases: shipped config, trigger table with boundaries, unreadable/PSI-unavailable, env overrides and malformed values, non-Linux skip, refusal-starts-nothing on `startLifecycle` (real check, `OSGK_SESSION_RESERVE_MIB=999999`; the only call is `ls --json`) and `startReview` (injected refusal; zero calls), skip reported in the result.
+- **Existing cases:** the tests that count Paseo calls take an injected admitting reading (`checkAdmission: admit`), so they do not depend on the host's memory.
+- **Limitation:** the lifecycle refusal case reads the host's real `/proc` under the forced reserve; it refuses on any host with less than about 1 TiB available.
+
+## 3.1–3.2 Source close (D2, D3)
+
+- **Claim:** the lifecycle packet carries "Source session close" only for this change's live executor in its worktree; `close-source` follows D3 and never sends, deletes, or stops/archives on a refusal.
+- **Command:** same test file. Packet cases cover an executor (section present) and absence for plan-review and initiate planners, a hand-started session, another change, another cwd, an archived agent, a failed inspect, no agent ID, an Initiate entry and a work packet. `close-source` cases cover closed, self, unknown (failed inspect and mismatched ID), already archived, not-executor (planner, initiate, other change, other cwd), still running (not idle and wait failure), ambiguous, non-Linux, and the CLI route. The updated "exposes only start and close-source" test still refuses wait, collect, end and detach.
+- **Design note:** the CLI uses the existing `paseo-start-only` reason for refused operations, so that reason's name is unchanged.
+- **Means used:** `stop` then `archive`, as task 1.1 verified.
+
+## 4.1 Documentation (D5)
+
+- **Edits:** `.openspec-kit/standards/harness-workspaces.md`: launch step 2 sentence, step 4 packet sentence, new `### Host memory admission` subsection (triggers, settings table, per-host overrides, Linux-only, receiver paragraph), and both helper-operations sentences. `.openspec-kit/config/session-admission.yaml` header links to `#host-memory-admission` and lists the variables. No rule outside D5 changed.
+- **Same-context rewrite (execution-owned reconciliation):**
+  - *Host memory admission subsection:* rewritten once. The opening sentence ("Before any Paseo start, lifecycle, work or isolated review …") was hard to read, so it became "Before the helper starts any Paseo session (lifecycle, work or isolated review), it refuses …". Otherwise materially simplified from the D5 outline into a bullet list, a table and two short paragraphs.
+  - *Step 2, step 4 and operations sentences:* substantially retained. Each is one sentence from D5, and the command names, reason names and anchors must stay exact.
+  - *Config header comment:* substantially retained. It is a link plus the variable list, which are identifiers.
+  - No meaning change found, so nothing returns to Update.
+- **Anchor check:** `#host-memory-admission` is the heading `### Host memory admission` added in the same file. The existing anchors used are unchanged.
+
+## 5.1 Automated evidence 2
+
+- `openspec validate session-memory-admission --strict`: valid.
+- `git diff --check`: clean.
+- Diff-stat paths (`git status --short`): every changed path is in design § Effect envelope (`bin/session-handoff.mjs`, `lib/session-handoff/{admission,index,paseo,review}.mjs`, `config/session-admission.yaml`, `harness-workspaces.md`, `tests/session-handoff.test.mjs`, this change's `tasks.md`, `evidence.md`, `evidence/**`). A first draft also exported a helper from `launch.mjs`, which is outside the envelope; it was reverted and the helper is local to `paseo.mjs`.
+- Full suite: `node --test "tests/*.test.mjs"` (Node 22 does not accept the bare directory form `tests/`): 320 tests, 317 pass, 2 skipped, 1 fail. Raw output: `evidence/5.1-full-tests.txt`; checks: `evidence/5.1-checks.txt`.
+- **Limitation, not met literally:** the one failure is `tests/agent-action-runtime.test.mjs`, which cannot load because this worktree has no `node_modules` and the file imports `@earendil-works/pi-coding-agent`. It fails identically on the plan base `fe979660` (extracted with `git archive` into a temporary directory: `ERR_MODULE_NOT_FOUND`, 0 pass), and it does not touch session-handoff code. I did not install the package, because installing is outside the envelope. Change Review should judge whether this pre-existing environmental failure satisfies "all pass".
+
+## 6.3 Real-use `close-source` (design § Evidence design)
+
+- **Claim:** `close-source` closes an executor-titled agent of this change and refuses a planner-titled agent without touching it.
+- **Method:** scratch agent `4cfe28ce` started with `paseo run -d` in this change's workspace, title `OSGK osgk-change-execute session-memory-admission [5c7a7c40]`, prompt "Reply only ready."; idle after one turn. Then `node .openspec-kit/bin/session-handoff.mjs close-source --agent <id>` from this Execute session. Raw output: `evidence/6.3-run.txt`, `evidence/6.3-close-source.txt`.
+- **Result (executor):** status `closed`, reason `source-closed`. The Pi process 355343 and its three MCP children (RSS 212 MiB plus about 180 MiB each) were running before and gone after; `inspect` shows `closed`, `Archived: true`. The helper's own `MemAvailable` reading went from 13,328 MiB to 13,764 MiB (+436 MiB); an outside reading went from 13,779,476 kB to 14,201,688 kB (+412 MiB). Both are consistent with the roughly 750 MiB of resident memory freed, allowing for shared pages and other host activity.
+- **Result (planner):** `close-source --agent fb1720cb` (this change's Initiate planner, title `OSGK osgk-change-initiate session-memory-admission [654908c1]`, same worktree) was refused with `close-source-not-executor`, exit 1. It was still `idle` and `Archived: false` afterwards.
+- **Limitation:** the scratch agent had run one trivial turn, so its footprint is smaller than a long working session's.
