@@ -16,6 +16,7 @@
 - **Claim:** the shipped config holds the D1 defaults and `parseReadableYaml` reads it; `checkAdmission` admits or refuses per D1; both launch paths call it before any start.
 - **Command:** `node --test tests/session-handoff.test.mjs` (50 pass, 0 fail). New cases: shipped config, trigger table with boundaries, unreadable/PSI-unavailable, env overrides and malformed values, non-Linux skip, refusal-starts-nothing on `startLifecycle` (real check, `OSGK_SESSION_RESERVE_MIB=999999`; the only call is `ls --json`) and `startReview` (injected refusal; zero calls), skip reported in the result.
 - **Existing cases:** the tests that count Paseo calls take an injected admitting reading (`checkAdmission: admit`), so they do not depend on the host's memory.
+- **Superseded in part by 2.4:** the session-cap cases and the `ls --json` call counted here were removed; see "2.4 Remove the session cap".
 - **Limitation:** the lifecycle refusal case reads the host's real `/proc` under the forced reserve; it refuses on any host with less than about 1 TiB available.
 
 ## 3.1–3.2 Source close (D2, D3)
@@ -40,8 +41,15 @@
 - `openspec validate session-memory-admission --strict`: valid.
 - `git diff --check`: clean.
 - Diff-stat paths (`git status --short`): every changed path is in design § Effect envelope (`bin/session-handoff.mjs`, `lib/session-handoff/{admission,index,paseo,review}.mjs`, `config/session-admission.yaml`, `harness-workspaces.md`, `tests/session-handoff.test.mjs`, this change's `tasks.md`, `evidence.md`, `evidence/**`). A first draft also exported a helper from `launch.mjs`, which is outside the envelope; it was reverted and the helper is local to `paseo.mjs`.
-- Full suite: `node --test "tests/*.test.mjs"` (Node 22 does not accept the bare directory form `tests/`): 320 tests, 317 pass, 2 skipped, 1 fail. Raw output: `evidence/5.1-full-tests.txt`; checks: `evidence/5.1-checks.txt`.
+- Full suite (rerun after 2.4, same result as the first run): `node --test "tests/*.test.mjs"` (Node 22 does not accept the bare directory form `tests/`): 320 tests, 317 pass, 2 skipped, 1 fail. Raw output: `evidence/5.1-full-tests.txt`; checks: `evidence/5.1-checks.txt`.
 - **Limitation, not met literally:** the one failure is `tests/agent-action-runtime.test.mjs`, which cannot load because this worktree has no `node_modules` and the file imports `@earendil-works/pi-coding-agent`. It fails identically on the plan base `fe979660` (extracted with `git archive` into a temporary directory: `ERR_MODULE_NOT_FOUND`, 0 pass), and it does not touch session-handoff code. I did not install the package, because installing is outside the envelope. Change Review should judge whether this pre-existing environmental failure satisfies "all pass".
+
+## 2.4 Remove the session cap
+
+- **Claim:** the delivered work has no session cap, open-agent count or `ls --json` call; admission is by reserve and pressure only.
+- **Changes:** `admission.mjs` (no `session-cap` setting, `OSGK_SESSION_CAP`, `openAgents`, `ls --json`, cap trigger, or `run` parameter), `session-admission.yaml` (key and header line), `harness-workspaces.md` (cap trigger, table row, cap-at-least-1 clause; added "no limit on the number of sessions"), and the cap cases in `tests/session-handoff.test.mjs`. Added: "500 agents open, memory sufficient → admitted, no call made" and "`MemAvailable` unreadable or absent → refused". The lifecycle refusal case now expects zero Paseo calls.
+- **Checks:** `grep -rn -i -E 'session-cap|OSGK_SESSION_CAP|openAgents'` over the four paths finds nothing; `node --test tests/session-handoff.test.mjs` 50 pass; full suite as in 5.1 (317 pass, same single pre-existing failure); strict validate and `git diff --check` clean.
+- **Same-context rewrite:** the `harness-workspaces.md` trigger paragraph was shortened and rewritten once; no meaning change beyond the owner decision.
 
 ## 6.3 Real-use `close-source` (design § Evidence design)
 

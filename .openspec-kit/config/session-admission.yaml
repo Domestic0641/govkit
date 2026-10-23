@@ -4,8 +4,6 @@
 #   session-cost-mib         OSGK_SESSION_COST_MIB
 #   reserve-mib              OSGK_SESSION_RESERVE_MIB
 #   pressure-limit-percent   OSGK_SESSION_PRESSURE_LIMIT
-#   session-cap              OSGK_SESSION_CAP
 session-cost-mib: 1536
 reserve-mib: 3072
 pressure-limit-percent: 20
-session-cap: 10

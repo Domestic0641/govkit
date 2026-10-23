@@ -413,11 +413,10 @@ review), it refuses with `host-memory-insufficient` when any of these is true:
 
 - available memory (`MemAvailable`) minus the expected cost of one session is
   below the reserve;
-- memory pressure (`some avg10` in `/proc/pressure/memory`) is above the limit;
-- the open, non-archived Paseo agents on the host have reached the cap.
+- memory pressure (`some avg10` in `/proc/pressure/memory`) is above the limit.
 
-The count covers every open agent on the host, including long-lived planners.
-A refusal lists each failed trigger, the measured values and the thresholds, and
+There is no limit on the number of sessions: admission depends on memory
+capacity only. A refusal lists each failed trigger, the measured values and the thresholds, and
 returns the manual packet. An unreadable measurement is refused, not assumed
 admissible; a kernel without pressure information skips only the pressure check
 and the result says so. There is no queue, lock or retry.
@@ -427,11 +426,10 @@ and the result says so. There is no queue, lock or retry.
 | Expected cost of one session (MiB) | `session-cost-mib` | `OSGK_SESSION_COST_MIB` | 1536 |
 | Reserve (MiB) | `reserve-mib` | `OSGK_SESSION_RESERVE_MIB` | 3072 |
 | Pressure limit (%) | `pressure-limit-percent` | `OSGK_SESSION_PRESSURE_LIMIT` | 20 |
-| Session cap | `session-cap` | `OSGK_SESSION_CAP` | 10 |
 
 The Kit file is `.openspec-kit/config/session-admission.yaml`. The variables are
 per host and override it, because memory belongs to the host. A missing file or
-key, or a value that is not a whole number (the cap at least 1), is refused as
+key, or a value that is not a whole number, is refused as
 `session-admission-config-invalid`. The check runs on Linux only; elsewhere it is
 skipped and the result reports the skip.
 

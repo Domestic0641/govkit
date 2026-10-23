@@ -862,7 +862,7 @@ import { closeSource, isExecutorTitle } from '../.openspec-kit/lib/session-hando
 
 const MEMINFO = kb => `MemTotal:       24000000 kB\nMemAvailable:   ${kb} kB\n`;
 const PSI = avg => `some avg10=${avg} avg60=0.00 avg300=0.00 total=1\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n`;
-const KIT_CONFIG = 'session-cost-mib: 1536\nreserve-mib: 3072\npressure-limit-percent: 20\nsession-cap: 10\n';
+const KIT_CONFIG = 'session-cost-mib: 1536\nreserve-mib: 3072\npressure-limit-percent: 20\n';
 
 /** Fake /proc and config readings; a missing entry behaves like an absent file. */
 function admissionInput({ meminfo = MEMINFO(10 * 1024 * 1024), psi = PSI('1.50'), config = KIT_CONFIG, agents = 3, env = {}, platform = 'linux' } = {}) {
@@ -876,19 +876,18 @@ function admissionInput({ meminfo = MEMINFO(10 * 1024 * 1024), psi = PSI('1.50')
 test('the shipped admission config is readable and holds the D1 defaults', async () => {
   const text = await readFile(new URL('../' + CONFIG_PATH, import.meta.url), 'utf8');
   const { parseReadableYaml } = await import('../.openspec-kit/lib/agent-action-runtime/yaml.mjs');
-  assert.deepEqual(parseReadableYaml(text), { 'session-cost-mib': 1536, 'reserve-mib': 3072, 'pressure-limit-percent': 20, 'session-cap': 10 });
+  assert.deepEqual(parseReadableYaml(text), { 'session-cost-mib': 1536, 'reserve-mib': 3072, 'pressure-limit-percent': 20 });
 });
 
 test('admission admits, or refuses naming every failed trigger with the measured values', async () => {
   const admitted = await checkAdmission(admissionInput().input);
   assert.equal(admitted.status, 'admitted');
-  assert.deepEqual(admitted.measured, { memAvailableMib: 10240, pressure: 1.5, openAgents: 3 });
-  assert.deepEqual(admitted.thresholds, { sessionCostMib: 1536, reserveMib: 3072, pressureLimitPercent: 20, sessionCap: 10 });
+  assert.deepEqual(admitted.measured, { memAvailableMib: 10240, pressure: 1.5 });
+  assert.deepEqual(admitted.thresholds, { sessionCostMib: 1536, reserveMib: 3072, pressureLimitPercent: 20 });
   for (const [options, failed] of [
     [{ meminfo: MEMINFO(4600 * 1024) }, ['memory']],            // 4600 - 1536 = 3064 < 3072
     [{ psi: PSI('20.01') }, ['pressure']],
-    [{ agents: 10 }, ['open-agents']],
-    [{ meminfo: MEMINFO(1024), psi: PSI('50.00'), agents: 12 }, ['memory', 'pressure', 'open-agents']],
+    [{ meminfo: MEMINFO(1024), psi: PSI('50.00') }, ['memory', 'pressure']],
   ]) {
     const refused = await checkAdmission(admissionInput(options).input);
     assert.equal(refused.status, 'refused'); assert.equal(refused.reason, 'host-memory-insufficient');
@@ -896,15 +895,15 @@ test('admission admits, or refuses naming every failed trigger with the measured
   }
   assert.equal((await checkAdmission(admissionInput({ meminfo: MEMINFO(4608 * 1024) }).input)).status, 'admitted'); // exactly at the reserve
   assert.equal((await checkAdmission(admissionInput({ psi: PSI('20.00') }).input)).status, 'admitted');
-  assert.equal((await checkAdmission(admissionInput({ agents: 9 }).input)).status, 'admitted');
+  const many = admissionInput({ agents: 500 }); // many agents open, memory sufficient: admitted, and the agent list is never read
+  assert.equal((await checkAdmission(many.input)).status, 'admitted'); assert.deepEqual(many.calls, []);
 });
 
 test('admission never assumes: unreadable readings refuse, absent pressure support is only reported', async () => {
-  const unreadable = await checkAdmission(admissionInput({ agents: 'fail' }).input);
-  assert.equal(unreadable.reason, 'host-memory-insufficient'); assert.equal(unreadable.measured.openAgents, 'unreadable');
-  assert.deepEqual(unreadable.failed, ['open-agents']);
   const noMem = await checkAdmission(admissionInput({ meminfo: 'garbled' }).input);
-  assert.equal(noMem.measured.memAvailableMib, 'unreadable'); assert.deepEqual(noMem.failed, ['memory']);
+  assert.equal(noMem.reason, 'host-memory-insufficient'); assert.equal(noMem.measured.memAvailableMib, 'unreadable'); assert.deepEqual(noMem.failed, ['memory']);
+  const absentMem = await checkAdmission(admissionInput({ meminfo: null }).input);
+  assert.equal(absentMem.measured.memAvailableMib, 'unreadable'); assert.deepEqual(absentMem.failed, ['memory']);
   const garbledPsi = await checkAdmission(admissionInput({ psi: 'garbled' }).input);
   assert.equal(garbledPsi.measured.pressure, 'unreadable'); assert.deepEqual(garbledPsi.failed, ['pressure']);
   const noPsi = await checkAdmission(admissionInput({ psi: null }).input);
@@ -912,16 +911,13 @@ test('admission never assumes: unreadable readings refuse, absent pressure suppo
 });
 
 test('environment overrides beat the Kit file, and malformed values are refused rather than ignored', async () => {
-  const lowCap = await checkAdmission(admissionInput({ agents: 3, env: { OSGK_SESSION_CAP: '3' } }).input);
-  assert.equal(lowCap.reason, 'host-memory-insufficient'); assert.equal(lowCap.thresholds.sessionCap, 3);
   const highReserve = await checkAdmission(admissionInput({ env: { OSGK_SESSION_RESERVE_MIB: '999999' } }).input);
   assert.deepEqual(highReserve.failed, ['memory']); assert.equal(highReserve.thresholds.reserveMib, 999999);
-  for (const env of [{ OSGK_SESSION_RESERVE_MIB: 'lots' }, { OSGK_SESSION_COST_MIB: '-1' }, { OSGK_SESSION_PRESSURE_LIMIT: '1.5' },
-    { OSGK_SESSION_CAP: '0' }, { OSGK_SESSION_CAP: '' }]) {
+  for (const env of [{ OSGK_SESSION_RESERVE_MIB: 'lots' }, { OSGK_SESSION_COST_MIB: '-1' }, { OSGK_SESSION_PRESSURE_LIMIT: '1.5' }, { OSGK_SESSION_PRESSURE_LIMIT: '' }]) {
     const refused = await checkAdmission(admissionInput({ env }).input);
     assert.equal(refused.reason, 'session-admission-config-invalid', JSON.stringify(env));
   }
-  for (const config of [null, 'session-cost-mib: 1536\n', KIT_CONFIG.replace('3072', '"big"'), KIT_CONFIG.replace('session-cap: 10', 'session-cap: 0')]) {
+  for (const config of [null, 'session-cost-mib: 1536\n', KIT_CONFIG.replace('3072', '"big"')]) {
     assert.equal((await checkAdmission(admissionInput({ config }).input)).reason, 'session-admission-config-invalid');
   }
 });
@@ -940,11 +936,11 @@ test('a refusal starts nothing on the lifecycle and the review path, and a skip 
     run: async args => { calls.push(args); return '[]'; } });
   assert.equal(lifecycle.status, 'refused'); assert.equal(lifecycle.reason, 'host-memory-insufficient');
   assert.deepEqual(lifecycle.admission.failed, ['memory']); assert(lifecycle.manualHandoff.includes('osgk-change-execute'));
-  assert.deepEqual(calls, [['ls', '--json']]);
+  assert.deepEqual(calls, []);
   await reviewFixture(async paths => {
     const reviewCalls = [];
     const options = reviewOptions(paths, { calls: reviewCalls });
-    const refused = { status: 'refused', reason: 'host-memory-insufficient', failed: ['open-agents'], measured: { openAgents: 10 }, thresholds: { sessionCap: 10 } };
+    const refused = { status: 'refused', reason: 'host-memory-insufficient', failed: ['memory'], measured: { memAvailableMib: 100 }, thresholds: { reserveMib: 3072 } };
     const result = await sessionHandoff('start', { ...options, checkAdmission: async () => refused });
     assert.equal(result.reason, 'host-memory-insufficient'); assert.deepEqual(result.admission, refused);
     assert(result.manualHandoff); assert.deepEqual(reviewCalls, []);
