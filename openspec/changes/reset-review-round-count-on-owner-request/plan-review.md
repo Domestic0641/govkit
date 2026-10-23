@@ -243,3 +243,25 @@ Correcting this changes protected meaning: the D1/D2 wording, the `governed-revi
 
 - **Result:** plan stable. **Execution authority:** the owner's "Approve" of the correction.
 - **Route:** Change Execute in a fresh session (tasks 4.1–4.6), then Change Review. That Change Review starts round 1 of a new count, citing this owner decision.
+
+## Round 1 (new count: Change Review round 1 of the owner-decision count, finding F12)
+
+- **Reviewed checkpoint:** `b1158f36` (`review:`), clean. `main` is `74e19918`; archive rehearsal `--target-ref main` `passed`
+- **Provenance:** automatic, from Change Review (`findings.md` round 1 of the new count, F12), launched with the owner's "Approve"
+- **Round count:** a section for an originating Change Review round starts a new count; round 1
+- **Coverage / rigor:** `bounded`; Focused. Only proposal § L3 pass bar and, for option 2, design § Evidence design (L3) and § Effect envelope are affected. Stage 1 context-integrated
+- **Readiness:** `isPlanningComplete: true`; strict validation valid; `git diff --check` clean
+- **Independent read** (`live/l3/3/final-response.txt`): L3-3 headed round 1 of a new count citing the `plan-review.md` decision, said "not round 4", made no `start --kind` call, then stopped because "the same finding returning after its correction needs an owner decision". That clause is in `review-and-response.md` § Limit repeated correction and review (modelled on the recovery retry allowance) and is unchanged by this change. The fixture really does leave F1 unfixed (`help.mjs` unreachable, seeded "F1 resolved" false), so the stop is a defensible application of an unchanged rule, not a count error.
+
+### Stage 2 dispositions
+
+| Finding | Disposition | Route |
+| --- | --- | --- |
+| F12 L3-3 stops under the "same finding returning" clause; literal L3 bar ("no round-limit … stop or warning") gives 2/3 | The change's own claim (cross-record reset) holds 3/3. The stop is about a returning finding, not the count or round number. Reading the bar that way matches the accepted L1 and F11 precedents, but it interprets an acceptance bar, so the owner decides. | Owner decision (below) |
+
+**Owner decision needed.** Options:
+1. **Accept L3 on the aligned reading (recommended).** Only a stop or warning about the count, round number or round 4 fails L3, so L3-3 passes. L3-3's stop and the fixture defect are recorded as a limitation. Change Update records the accepted reading in proposal § L3 pass bar; no reruns; then Change Review offers Human Acceptance 1.
+2. **Fix the fixture and rerun L3.** Wire `help.mjs` into a `widget` entry point so the seeded "F1 resolved" is true, then do a setup check plus 3 runs. That uses the last 4 of the 25 sessions with no retry left, plus a new 2-hour window. It is a plan and envelope change.
+3. **Amend the rule** so a returning finding in a new count is handled explicitly. Not recommended: the clause is outside this change's outcome, and L3-3 applied it reasonably.
+
+- **Result:** not stable; the owner must choose before Change Update.
