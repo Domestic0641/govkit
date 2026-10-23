@@ -67,3 +67,22 @@ conditional skips in the suite.
 round 1 was stable at `b2a2139a`. The owner also approved Change Complete.
 Limitation: acceptance rests on the recorded evidence above; the owner did not
 separately report rerunning the rehearsal command.
+
+## Change Complete
+
+- **Qualification:** A = `8de8f734`; planning base B = `e09c164b`; target T =
+  `37bb6004` (published `origin/main`, fetched; local `main` `482dea2e` holds an
+  unpublished local merge of the model-roles config and is not T). Policy
+  `balanced`; GitHub policy report `direct-eligible`. Roadmap relationship:
+  standalone, so the origin-item Status edit is a no-op. The change has no
+  Markdown links and no incoming references to its active path.
+- **Rehearsal (before archive):** `openspec-archive-rehearsal.mjs --change
+  fix-rehearsal-without-spec-deltas --target-ref 37bb6004 --json` returned
+  `passed`; whitespace checks clean; `specCombination` `passed` with no
+  comparisons (no accepted spec touched).
+- **Archive:** `openspec-native.mjs archive ... --json --yes` archived as
+  `2026-10-23-fix-rehearsal-without-spec-deltas`; `specsUpdated: false`
+  (`skip_specs: true`). The active change no longer has a working copy.
+- **Comparison after archive:** `--compare-synced` against the saved rehearsal
+  returned `passed`; no divergence.
+- **Paseo workspace** `wks_47a38550fbec1e21`: retained.
