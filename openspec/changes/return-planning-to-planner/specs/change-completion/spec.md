@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Completion closes the change's planner
-After integration, Change Complete SHALL run the session-handoff helper's `close-source --planner` once on Paseo hosts and report each result. Owner-approved abandonment SHALL do the same. A refusal or an unsupported platform SHALL NOT stop Completion.
+After integration, Change Complete SHALL run the session-handoff helper's `close-source --planner` once on Paseo hosts and report each result. A refusal or an unsupported platform SHALL NOT stop Completion.
 
 #### Scenario: Planner is idle at completion
 - **WHEN** Completion reaches the close step and the change has one idle labelled planner other than itself
@@ -10,3 +10,7 @@ After integration, Change Complete SHALL run the session-handoff helper's `close
 #### Scenario: No planner is found
 - **WHEN** no labelled planner of the change exists
 - **THEN** Completion reports that no planner was closed and continues
+
+#### Scenario: Owner abandons the change
+- **WHEN** the owner directs that the change be abandoned rather than completed
+- **THEN** the agent acting on that direction runs `close-source --planner` once, as the harness standard documents, and reports the result

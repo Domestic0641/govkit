@@ -82,7 +82,8 @@ title.
 1. **Planner and executor labels.** The helper labels every session it
    launches for a change role: `osgk-change=<change>` plus
    `osgk-role=planner` (Change Initiate, Plan Review, Change Update entries) or
-   `osgk-role=executor` (Change Execute). A new `mark-planner` operation lets
+   `osgk-role=executor` (Change Execute). `osgk-change-update` joins the
+   planner role in the managed model-roles config. A new `mark-planner` operation lets
    the session that writes the first plan label itself when it was not
    launched by the helper. Labels live only in the local Paseo daemon; nothing
    is written to the repository, `.git` or a temporary file.
@@ -105,8 +106,9 @@ title.
 5. **Close by label.** `close-source` closes an agent only when it carries this
    change's `osgk-role=executor` or `osgk-role=planner` label and runs in this
    worktree. Titles become display-only. This fixes executor closing.
-   `close-source --planner` closes the change's planner at Change Complete or
-   owner-approved abandonment.
+   `close-source --planner` closes the change's planner at Change Complete.
+   There is no abandonment workflow, so the harness standard documents the
+   same command for an agent acting on the owner's direction to abandon.
 6. **Rule amendments.** The "never `paseo send`" rule gains this one
    helper-only exception in the managed `AGENTS.md` block, its template,
    `harness-workspaces.md` and the `governed-work` spec. The Execute, Change
@@ -146,6 +148,7 @@ None.
 
 - Code: `.openspec-kit/lib/session-handoff/paseo.mjs`, `launch.mjs`,
   `index.mjs`, `.openspec-kit/bin/session-handoff.mjs`.
+- Config: `.openspec-kit/config/model-roles.yaml` (planner role workflows).
 - Tests: `tests/session-handoff.test.mjs`.
 - Kit standards: `.openspec-kit/standards/harness-workspaces.md` and the
   Change Review routing line in `.openspec-kit/standards/review-and-response.md`.
@@ -172,6 +175,9 @@ None.
     `planner-not-found`, `planner-ambiguous`, `planner-busy`,
     `planner-wrong-worktree`, `planner-provider-mismatch`,
     `fresh-planner-owner-request`;
+  - a return passes the checkpoint, worktree and workspace checks first;
+    `always-external` never returns; `always-ask` returns only with
+    `launch-statement-yes`;
   - a failed send reports `ambiguous`, is not retried, and returns the manual
     packet;
   - `--entry osgk-change-update` is refused without

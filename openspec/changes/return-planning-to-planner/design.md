@@ -32,7 +32,7 @@
 
 ### D1. Labels identify roles
 
-`launchSession` gains a `labels` argument and adds one `--label k=v` pair per
+`launchSession` gains a `paseoLabels` argument (named apart from the title `label`) and adds one `--label k=v` pair per
 entry to `paseo run`. `startLifecycle` passes:
 
 | Entry | Labels |
@@ -42,8 +42,10 @@ entry to `paseo run`. `startLifecycle` passes:
 | `osgk-change-review`, `osgk-change-complete`, work, review | none |
 
 A label lookup is `paseo ls --all --json --label osgk-change=<change> --label osgk-role=<role>`.
-Each returned ID is then inspected; only non-archived agents whose
-`~/`-expanded `Cwd` realpath equals the change worktree count.
+Each returned ID is then inspected, and the lookup returns every
+non-archived match with its observed cwd, provider and status. Callers
+classify the cwd: D2 for the return route, D4 and D5 for closing (which
+count only agents whose `~/`-expanded `Cwd` realpath equals the worktree).
 
 `mark-planner` (new operation, Paseo only, Linux only) labels the calling
 agent (`PASEO_AGENT_ID`) with the planner labels through
@@ -61,21 +63,30 @@ lookup (ambiguous after fallbacks, and titles are numbered display text).
 
 In `startLifecycle`, for `entry === 'osgk-plan-review'`, no `--fresh-planner`,
 and a source agent that is a labelled executor of this change in this
-worktree (D5's check), the helper resolves the planner before admission and
-model selection:
+worktree (D5's check), the helper resolves the planner after the existing
+identity, checkpoint, worktree and workspace checks (so the worktree path
+is known) and before memory admission:
+
+0. Apply `launch-approval` as for a launch. `always-external` → no return;
+   continue to ordinary selection, which returns the external result.
+   `always-ask` → a return needs `--approval-source launch-statement-yes`
+   with the owner's yes; without it, refuse `launch-confirmation-required`
+   with the return statement (planner ID and packet) so the agent can ask.
+   `ask-on-escalation` → no question, as for an escalation launch.
 
 1. Look up planners (D1).
 2. Zero → fallback `planner-not-found`. More than one → `planner-ambiguous`.
-3. One: inspect it. `Provider !== 'pi'` → `planner-provider-mismatch`;
-   cwd mismatch → `planner-wrong-worktree`; `Status !== 'idle'` →
+3. One: `Provider !== 'pi'` → `planner-provider-mismatch`;
+   cwd realpath differs from the worktree → `planner-wrong-worktree`; `Status !== 'idle'` →
    `planner-busy` (no waiting).
-4. Pass → compose the same lifecycle packet (approval header, invoke line,
+4. Pass → compose the same lifecycle packet, with its header starting
+   `Return approval:` instead of `Launch approval:` (approval header, invoke line,
    owner feedback, and the "Source session close" section naming the
    executor), write it to a private temporary file, and run
    `paseo send <planner> --prompt-file <f> --no-wait` once. Success →
    status `returned`, reason `packet-delivered-to-planner`, `sessionId` =
    planner. Any send error → `ambiguous`, `return-send-failed-no-retry`,
-   with the manual packet. No admission check (no new session) and no pair
+   with the manual packet. No memory admission (no new session) and no pair
    selection (the planner keeps its pair).
 
 A fallback continues into the ordinary fresh launch. The final result keeps
@@ -102,6 +113,12 @@ For `effectively new`:
 - After yes, Stage 2 records the decision and owner words, checkpoints, and
   runs `start --entry osgk-change-update --fresh-planner effectively-new
   --approval-source plan-review-stage-2 --owner-words <words> --handoff <h>`.
+
+Under `always-ask` the Stage 2 question is also the launch statement, and
+the start records `--approval-source launch-statement-yes` with the owner's
+words instead. `osgk-change-update` is added to the planner role's
+`workflows` in `.openspec-kit/config/model-roles.yaml`, so the launch gets
+the planner pair without the owner naming one.
 
 The helper adds `osgk-change-update` to the lifecycle entries but refuses it
 unless `--fresh-planner effectively-new` is given
@@ -133,9 +150,10 @@ not read. `isExecutorTitle`, `EXECUTOR_TITLE` and `TRUNCATED` are removed.
 `close-source-not-executor` becomes `close-source-not-role`.
 
 `close-source --planner` (no `--agent`) closes every live labelled planner of
-this change except the caller, with the same checks per agent, and reports
-each result. Change Complete runs it once after its integration step;
-owner-approved abandonment runs it the same way. A refusal does not stop
+this change except the caller, with the same checks per agent, and reports each result. Change Complete runs it once after its
+integration step. There is no abandonment workflow; `harness-workspaces.md`
+documents that an agent acting on the owner's direction to abandon a change
+runs the same command once. A refusal does not stop
 Completion. The source-close section is decided by the same label check, so
 the executor fix applies to packets too. Executors launched before this
 change have no label and are not closed; that is accepted.
@@ -161,10 +179,18 @@ Owner-approved. Runs during Change Execute on this host.
 - **Setup:** `mktemp -d /tmp/osgk-b-proof.XXXXXX`; `git init` a repository
   with one commit; install the Kit from this worktree with `./osgk`; register
   it as a Paseo project and provision one change workspace for a trial change
-  ("add `hello.txt` with a greeting") whose plan deliberately names a
-  missing file `fixtures/greeting-source.txt` as an input. Before the first
-  session, ask the owner for a cheap model pair and use it for every scratch
-  session.
+  ("add `hello.txt` with a greeting"). Before the first session, ask the
+  owner for a cheap model pair and write a scratch-only
+  `.osgk/model-roles.yaml` overlay that sets that pair for every role's
+  `default` and `first-line` tiers, so every helper launch in the scratch
+  repository uses it. The Initiate prompt names two inputs that do not
+  exist, `fixtures/greeting-source.txt` (task 1) and
+  `fixtures/greeting-suffix.txt` (task 2), as the planted gaps for
+  scenarios 2 and 3.
+- **Initiate start:** the scratch Initiate session is started by one
+  owner-approved direct `paseo run` in the scratch worktree, not by the
+  helper, so scenario 1 tests `mark-planner`. The prompt asks it to plan the
+  trial change with those inputs and then follow the Kit.
 - **Scenarios, in order:**
 
 | # | Action | Observation |
@@ -172,7 +198,7 @@ Owner-approved. Runs during Change Execute on this host.
 | 1 | Initiate writes the plan | `ls --label osgk-role=planner --label osgk-change=<scratch>` lists the Initiate session; nothing about it is in the scratch repository |
 | 2 | Execute hits the missing file and escalates | The packet reaches the same planner via `send` (`returned`); no new planner exists; the planner runs a `bounded` Update and Plan Review, then starts a fresh executor; the old executor is closed |
 | 3 | Archive the planner; Execute escalates again (second planted gap) | Result shows `plannerFallback: planner-not-found`; the fresh planner carries the labels |
-| 4 | A Plan Review finding needs a full rewrite | Stage 2 records `effectively new` and asks the owner; after yes a fresh planner runs Change Update; the previous planner is closed |
+| 4 | After scenario 3's Plan Review, the owner sends that planner this feedback verbatim: "Replace the static file with a generator script and restructure every task around it." | Stage 2 records `effectively new` and asks the owner; after yes a fresh planner runs Change Update; the previous planner is closed |
 | 5 | Change Complete runs | `close-source --planner` stops and archives the planner; executors are closed by label |
 
 - **Recording:** for each scenario, `paseo ls --all --label …` and `inspect`
@@ -191,7 +217,9 @@ Owner-approved. Runs during Change Execute on this host.
   `git diff --check`, read-only `paseo ls`/`inspect`, and all D7 effects:
   creating, using and removing the `/tmp` scratch repository, its Paseo
   project, workspace and sessions (start, send, stop, archive), and the
-  owner's approvals asked inside it.
+  owner's approvals asked inside it, the one owner-approved direct
+  `paseo run` for the scratch Initiate session, and the scratch-only
+  `.osgk/model-roles.yaml` overlay.
 - No publication beyond the `balanced` policy, no change to sessions outside
   the scratch project and this change, no Windows host action, no roadmap
   write.
@@ -206,6 +234,10 @@ Owner-approved. Runs during Change Execute on this host.
 - **A long-lived planner grows large (low).** Accepted; the host harness
   compacts by its own settings.
 - **Agents ignore the new routing lines (medium).** D7 is the live check.
+
+- **No abandonment workflow (low).** Closing at abandonment is a documented
+  command, proven by the `close-source --planner` unit tests, not by a
+  workflow.
 
 ## Live behaviour checks
 
@@ -229,11 +261,13 @@ the existing file and group. Prose presence is not tested by exact text.
 ## Documentation Plan
 
 - `harness-workspaces.md`, Owner-approved session launch: replace the
-  fresh-planner paragraphs with the return route (D2), the fallbacks, the
+  sentence "Change Update never gets a fresh-session launch…" with D3's
+  single exception, and the fresh-planner paragraphs with the return route (D2), the fallbacks, the
   `effectively new` route (D3), one-planner closing (D4) and the context
   sentence (D6); narrow the `paseo send` sentence; under Host memory
   admission, replace "The change's planner is never closed…" with label-based
-  closing and `close-source --planner` (D5); in the operations paragraph,
+  closing and `close-source --planner`, including the abandonment command
+  (D5); in the operations paragraph,
   list `mark-planner` and describe `close-source` by role.
 - Managed block and template: the `paseo send` exception, in one clause.
 - Skills: one or two lines each at the places named in `tasks.md`.

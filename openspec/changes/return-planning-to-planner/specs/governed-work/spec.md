@@ -22,6 +22,14 @@ The helper SHALL label each lifecycle session it launches with `osgk-change=<cha
 ### Requirement: Escalations return to the change's planner
 When this change's labelled executor starts Plan Review without `--fresh-planner`, and exactly one non-archived, idle, labelled planner of this change runs in this worktree under provider `pi`, the helper SHALL send the composed lifecycle packet to it once, start no session, and report `returned`. Otherwise it SHALL launch a fresh labelled planner and report the fallback reason. A failed send SHALL NOT be retried.
 
+#### Scenario: Return is checked like a launch
+- **WHEN** the helper considers a return
+- **THEN** it first passes the same identity, checkpoint, worktree and workspace checks as a launch; under `always-external` it does not return, and under `always-ask` the return needs the owner's launch-statement yes
+
+#### Scenario: Planner in another worktree
+- **WHEN** the only labelled planner of the change runs in a different worktree
+- **THEN** the helper launches a fresh planner and reports `planner-wrong-worktree`
+
 #### Scenario: Context size is not checked
 - **WHEN** the helper evaluates the planner
 - **THEN** it does not measure context size; context is managed by the host harness settings
@@ -65,6 +73,14 @@ When Plan Review Stage 2 routes a correction to Change Update, it SHALL record t
 - **WHEN** a start names `--entry osgk-change-update` without `--fresh-planner effectively-new`
 - **THEN** the helper refuses with `change-update-fresh-planner-required`
 
+## RENAMED Requirements
+
+- FROM: `### Requirement: The Paseo implementation exposes only start and close-source`
+- TO: `### Requirement: The Paseo implementation exposes only start, close-source and mark-planner`
+
+- FROM: `### Requirement: Lifecycle packets mark only a finished executor for closing`
+- TO: `### Requirement: Lifecycle packets mark only finished role sessions for closing`
+
 ## MODIFIED Requirements
 
 ### Requirement: Agents use the helper first and offer approved direct launches
@@ -88,7 +104,7 @@ An agent SHALL use the helper whenever a lifecycle or work launch fits and SHALL
 - **WHEN** work would require messaging an existing session
 - **THEN** the agent does not use `paseo send`; only the helper's return route sends to the change's planner
 
-### Requirement: The Paseo implementation exposes only start and close-source
+### Requirement: The Paseo implementation exposes only start, close-source and mark-planner
 The helper's Paseo implementation SHALL expose only start, `close-source` and `mark-planner`; a review start waits, collects and ends, and a lifecycle start detaches. Separate Paseo wait, collect, end and detach calls SHALL be refused. Only `close-source`, `mark-planner` and the return route MAY address a session the helper did not start. The read-only `profile` operation SHALL be allowed.
 
 #### Scenario: Helper addresses a session it did not start
@@ -110,7 +126,7 @@ The helper SHALL NOT use Paseo MCP agent tools, launch without approval, schedul
 - **WHEN** the start call times out or returns an ambiguous result
 - **THEN** no second start is attempted before reconciliation against the session list; a found session is adopted, a retry follows only the bounded reconciliation rules, and any observed session identity is reported with the manual handoff when the helper stops
 
-### Requirement: Lifecycle packets mark only a finished executor for closing
+### Requirement: Lifecycle packets mark only finished role sessions for closing
 A lifecycle launch or return packet SHALL include a "Source session close" section only for non-archived agents labelled as this change's executor or planner and running in this change's worktree. It SHALL name the executor source, and, when the packet starts a planner, every other live planner of the change. Titles SHALL NOT decide closability. Unlabelled sessions and work and review packets SHALL NOT get the section.
 
 #### Scenario: Executor hands off
@@ -147,3 +163,59 @@ After its placement check passes, a receiving session SHALL run `close-source` o
 #### Scenario: Agent names itself
 - **WHEN** `close-source` is asked to close the calling agent
 - **THEN** it refuses with `close-source-self` and runs no stop or archive
+
+### Requirement: Fresh sessions are offered only at workflow entries that benefit
+The agent SHALL apply the `launch-approval` policy first and SHALL use a fresh session on entry into Change Initiate, Change Execute, and Change Complete from Change Review. Plan Review from Change Execute SHALL go to the change's planner, returned or fresh, and the resumed Change Execute SHALL start fresh, both under the plan's confirmed execution authority without an offer. Plan Review after Change Initiate SHALL continue in the planning session; only an isolated Stage 1 SHALL leave it.
+
+#### Scenario: Initiate hands the plan to Plan Review
+- **WHEN** Change Initiate checkpoints the first complete plan
+- **THEN** Plan Review runs in the same session without a fresh-session offer, and only an isolated Stage 1 that Preflight selects leaves it
+
+#### Scenario: Accepted change hands off to Change Complete
+- **WHEN** the owner approves Change Complete for accepted work and `launch-approval` is `ask-on-escalation`
+- **THEN** the agent starts a fresh session with the configured worker-role pair without asking a separate launch question
+
+#### Scenario: Acceptance without a completion direction
+- **WHEN** the owner accepts the work but does not approve Change Complete
+- **THEN** the agent offers the Change Complete session and does not launch it
+
+#### Scenario: Plan-changing feedback during Change Execute
+- **WHEN** feedback or an escalation during Change Execute needs a plan correction
+- **THEN** the escalation returns to the change's planner, or a fresh planner when the return falls back, its Stage 2 runs Change Update and the follow-up Plan Review there, and a fresh Change Execute session starts to resume
+
+#### Scenario: The project always asks
+- **WHEN** the project's `launch-approval` setting is `always-ask`
+- **THEN** each of these starts or returns asks its launch question instead
+
+### Requirement: A planner session continues the recorded review
+Before a Change Review in the Execute session hands a possible plan change to the change's planner, the Execute session SHALL checkpoint the review records durably. The planner, whether returned to or freshly launched, SHALL preside over Plan Review Stage 2 for the recorded possible plan change, continue the automatic provenance, and SHALL NOT treat the handoff as human entry.
+
+#### Scenario: Planner session receives an isolated review
+- **WHEN** the change's planner receives a Change Review whose isolated Stage 1 findings include a possible plan change
+- **THEN** it presides over Plan Review Stage 2 for that finding, dispatches no reviewer, and does not reclassify the handoff as human entry
+
+### Requirement: Change Update stays in the confirming session
+Change Update SHALL run in the Plan Review session whose Stage 2 confirmed the correction. The helper SHALL refuse `osgk-change-update` as a launch entry except with `--fresh-planner effectively-new` for an owner-approved effectively new correction. Plan Review after Change Update SHALL continue in the session that ran it unless Plan Review Preflight selects isolated Stage 1, which SHALL use the isolated Stage 1 route.
+
+#### Scenario: Change Review sends a correction to Change Update
+- **WHEN** a bounded plan correction passed from Change Review is confirmed by Plan Review Stage 2 in the planner session
+- **THEN** Change Update and the following Plan Review run in that planner session and no further fresh-session offer is made
+
+#### Scenario: Change Update launch is requested
+- **WHEN** the helper receives `osgk-change-update` as a lifecycle entry without `--fresh-planner effectively-new`
+- **THEN** it refuses with the manual handoff and runs no Paseo command
+
+### Requirement: Change Review after Execute moves to a planner session only for plan changes
+Change Review SHALL run in the Execute session after its checkpoint. When Preflight selects isolated Stage 1, that session SHALL dispatch it and receive the findings for Stage 2. Corrections within existing protected meaning SHALL stay there for Change Execute. Only a possible plan change, never isolation, SHALL go to the change's planner, under the plan's confirmed execution authority, through the helper's return route or a fresh planner when it falls back.
+
+#### Scenario: Bounded review stays with the executor
+- **WHEN** Preflight keeps Stage 1 in context and Stage 2 finds only delivery defects
+- **THEN** review and the delivery corrections stay in the Execute session and no fresh session starts
+
+#### Scenario: Isolated Stage 1 after Execute
+- **WHEN** Preflight in the Execute session selects isolated Stage 1
+- **THEN** that session dispatches one contained or external reviewer, receives its findings and presides over Stage 2
+
+#### Scenario: Finding has a planning consequence
+- **WHEN** Stage 2 in the Execute session finds a possible plan change
+- **THEN** the review records are checkpointed and the finding goes to the change's planner, which presides over Plan Review Stage 2, runs Change Update and Plan Review, and then starts a fresh Change Execute session

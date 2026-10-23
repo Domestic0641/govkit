@@ -14,6 +14,10 @@ A possible plan change from Change Review SHALL enter Plan Review Stage 2 in the
 ### Requirement: Plan Review receives Execute escalations in Stage 2
 An escalation from Change Execute SHALL enter Plan Review Stage 2 in the change's planner through the helper's return route, or in a fresh planner when the route falls back. Stage 2 SHALL read the escalation record, add a round section to `plan-review.md` naming it, and disposition it like any Plan Review item. Plan Review SHALL be the only workflow that returns an execution problem to the owner, and only when the fix would change protected meaning or a true blocker remains.
 
+#### Scenario: Owner is asked only after correction cycles
+- **WHEN** an escalation's blocker cannot be fixed within protected meaning
+- **THEN** Plan Review returns it to the owner only after its correction cycles leave a true blocker
+
 #### Scenario: Correction size decides the session
 - **WHEN** Stage 2 routes the escalation's correction to Change Update
 - **THEN** a `bounded` correction runs in the same planner, and an `effectively new` one uses a fresh planner only after the owner's yes
