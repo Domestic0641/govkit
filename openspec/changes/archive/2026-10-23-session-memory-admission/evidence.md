@@ -106,3 +106,12 @@
 - **Compare-synced:** `passed` against rehearsal 2's JSON; no archive divergence.
 - **Links:** no repository-relative Markdown links in the archived change outside evidence text, and no incoming references to the active path; no rewrites.
 - **Strategy reconciliation:** the Done edit only; no priority, sequence, dependency or boundary change. Item B ("after A") is unaffected. No Roadmap Develop input.
+
+## Completion stop: integration helper reports an ambiguous merge base
+
+- **State:** archive, spec sync and Done status are committed as **C** = `d1eafaf7e5e70d819c9c1a6c8546f88d1ea0e938`, a first-parent descendant of unchanged **A** = `e733572b`. **T** = `dcd9b07b8edc0459cf406fc99fca9a3417975cbd`. Strict spec validation passed, the session-handoff tests pass (50), and `git diff --check` is clean outside preserved evidence.
+- **Failure:** `./osgk integrate-paths --tip <C> --expected-default <T> --json` returned `status: stopped`, reason `ambiguous source/default merge base`, for each candidate base (full SHAs `482dea2e…`, `37bb6004…`, `e09c164b…`). `git merge-base --all C T` returns two bases, `37bb6004` and `e09c164b`. Cause: the branch's planning base `482dea2e` merged `origin/main` `37bb6004` with the local commit `e09c164b`, and `main` took the same content by a different merge; `482dea2e` is not an ancestor of `main`.
+- **Not run:** `./osgk integrate`, any merge, push or cleanup. No state outside this worktree changed.
+- **Judgment:** protected meaning is not affected; this is a history-shape problem. The skill permits one merge of **T** only for a conflict proven mechanical, and none exists, so completion cannot add that merge without the owner's grant.
+- **Options:** (1) merge **T** into this branch as a single owner-granted reconciliation merge, then rerun `integrate-paths` and `integrate` (recommended: it makes **T** an ancestor, so the base is unambiguous, and it is the only content-neutral route; the prospective merge already passed rehearsal with the T-side `harness-workspaces.md` changes); (2) integrate by hand outside the helper; (3) leave **C** as is.
+- **Resumption:** Change Complete "Resume after the real archive", from this checkpoint.
