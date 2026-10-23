@@ -132,3 +132,22 @@ are the repository's runners.
 | RF5 | Accepted. Use `./osgk-test` and `./osgk-test --integration`. | Within meaning | Change Update |
 
 The plan is **not stable**. A decision packet has gone to the owner.
+
+### Owner decision and Change Update
+
+- **Owner:** "the roadmap branch can be deleted. otherise approve." on
+  2026-10-23. This answers the round 2 questions:
+  - RF1 and RF2 approved: merge `main` into the two behind branches and skip
+    the completing branch;
+  - the roadmap fast-forward is replaced by deleting the branch and its
+    worktree;
+  - RF3 option 2a: the docs note;
+  - RF4 option 3a: one-time cleanup, no prevention.
+- **Update:**
+  - Proposal: What Changes, Non-goals, Impact, Origin, Evidence and
+    Documentation Plan.
+  - Design D3 and the new D4.
+  - Tasks 1.1, 2.4, 2.5 and 3.1.
+  - RF5 is applied: `./osgk-test` and `./osgk-test --integration`.
+  - AE1 now checks the deletion commit only.
+- The plan returns to Plan Review round 3.

@@ -27,15 +27,22 @@ The owner chose to clean the tree instead, with no rewrite.
    `plan-review.md` and other `.md` files) stay, so archived changes still
    read. History, commit IDs, tags and releases are unchanged. The repository
    does not get smaller: old versions of the files stay in history.
-2. **Align the in-flight branches with `main`.** The four unpushed local
-   branches are rebased onto `main`, each with a backup ref first:
-   - `change/fix-confirmation-tool-error-status`;
-   - `change/scope-handoffs-and-number-sessions`;
-   - `change/session-memory-admission`;
-   - `roadmap/owner-configured-models-toward-automated-lifecycle-handoffs`.
+2. **Bring the in-flight branches up to date with `main`, without rewriting
+   anything** (design D3):
+   - Leave `change/fix-confirmation-tool-error-status` unchanged. It already
+     contains `main` and is in Change Complete.
+   - Merge `main` into `change/scope-handoffs-and-number-sessions`. Stop for
+     the owner on conflict.
+   - Merge `main` into `change/session-memory-admission`. Stop for the owner on
+     conflict.
+   - Delete `roadmap/owner-configured-models-toward-automated-lifecycle-handoffs`
+     and remove its worktree. It has no commits of its own.
 
-   A rebase conflict stops that branch for the owner. The main clone is
-   already aligned (`main` = `origin/main`).
+   The main clone is already aligned (`main` = `origin/main`).
+3. **One documentation note.** Add one sentence to `docs/testing.md`, next to
+   its link to `…/2026-10-10-confirm-governed-frame/evidence/task25-direct-review.md`,
+   saying that the linked `evaluation/` observations were removed from the
+   tree and remain in git history at commit `a16deeb5`.
 
 ## Non-goals
 
@@ -46,8 +53,11 @@ The owner chose to clean the tree instead, with no rewrite.
 - Removing evidence from active, unarchived changes on in-flight branches.
 - Editing records, packets or roadmaps that cite removed paths. Those paths
   remain in history at their cited commits.
-- Changing the `docs/testing.md` "Agent session evidence transport" guidance,
-  or adding ignore rules or tooling to prevent future bulky evidence.
+- Preventing future bulky evidence. This means no change to the
+  `docs/testing.md` "Agent session evidence transport" guidance, and no ignore
+  rules or tooling. The owner accepted this as a one-time cleanup: evidence
+  from in-flight work, such as `session-memory-admission`'s `evidence/*.txt`,
+  can still accumulate. Prevention, if wanted, is a separate improvement.
 - Rebasing or pushing the published
   `change/proportional-fresh-context-review-routing`. Its owning lifecycle
   rebases it when it resumes.
@@ -88,11 +98,11 @@ No relied-upon checkpoint is rewritten, so nothing is waived.
     (`evaluation/confirm-governed-frame/`);
   - `improvements/features/windows-paseo-workspaces-and-session-handoffs/evidence.md`
     line 49.
-- The four in-flight branches get new commit IDs for their own unpushed
-  commits. Their next lifecycle phase requalifies against the rebased tip.
-  None of these branches is published, so no relied-upon checkpoint changes.
-- After this change merges, those branches are one commit behind `main`
-  again. They pick that commit up through their normal rebase.
+- `docs/testing.md` gets one added sentence.
+- Two change branches get one merge commit each. No existing commit is
+  rewritten. After this change merges, they are behind `main` by this change
+  and pick it up through their normal lifecycle.
+- The roadmap branch and its worktree are deleted.
 
 ## Origin and planning authority
 
@@ -111,6 +121,13 @@ No relied-upon checkpoint is rewritten, so nothing is waived.
   keep the branch alignment. This replaces the rewrite, tag and push-gate
   meaning. The scope-A definition and the branch-alignment instruction carry
   over unchanged.
+- **Round 2 decisions.** Plan Review round 2 presented three questions:
+  merge instead of rebase and skip the completing branch; a docs note; and
+  one-time cleanup with no prevention. The owner replied "the roadmap branch
+  can be deleted. otherise approve." on 2026-10-23. That approves the merges,
+  the skip, option 2a (the docs note) and option 3a (one-time cleanup). It
+  replaces the roadmap fast-forward with deletion of that branch and its
+  worktree.
 - **Roadmap relationship: standalone.** No active roadmap covers archived
   evidence. No roadmap status, link or sequencing is written.
 - **Placement.** Branch `change/remove-archived-evidence-history` from `main`
@@ -130,8 +147,11 @@ changed.
 | Delete scope A in one commit and rebase the four branches | Clean tree, nothing breaks | **Chosen** |
 | Do nothing | Evidence stays in the tree | Rejected: owner wants it gone |
 
-Retained complexity: the branch rebases, because the owner asked for every
-checkout aligned with `main`.
+Retained complexity and its reason:
+- the merges and the branch deletion, because the owner asked for every
+  checkout aligned with `main`;
+- the docs sentence, so a current guide does not lead readers to missing
+  files.
 
 ## Evidence and Acceptance Plan
 
@@ -139,16 +159,16 @@ All records go in `evidence.md` in this change.
 
 ### Automated Evidence 1: Exact deletion
 
-The D1 script is checked against the named cases in task 2.1. The deleting
-commit's `git diff --name-status --no-renames a16deeb5..HEAD`, excluding this
-change's own directory, lists only `D` entries. Every listed path is selected
-by D1, and every D1-selected path in `a16deeb5`'s tree is listed. The record
-includes the count and bytes.
+The D1 script is checked against the named cases in task 2.1. The D2
+deletion commit's `git show --name-status --no-renames --format= <commit>`
+lists only `D` entries. Every listed path is selected by D1, and every
+D1-selected path in `a16deeb5`'s tree is listed. The record includes the
+count and bytes.
 
 ### Automated Evidence 2: Nothing depends on the files
 
 On the change tip:
-- the full test inventory (`node --test` over `scripts/test-inventory.mjs`);
+- `./osgk-test` and `./osgk-test --integration`;
 - `openspec validate --all --strict`;
 - `git diff --check`.
 
@@ -157,11 +177,13 @@ difference is explained.
 
 ### Automated Evidence 3: Branch alignment
 
-For each of the four branches, record:
+Per D3, record for each branch:
+- the skip reason, the merge result or the deletion;
 - the backup ref;
 - the old and new tips;
-- `git merge-base --is-ancestor main <branch>`;
-- clean worktree status.
+- `git merge-base --is-ancestor main <branch>`, or `git worktree list`
+  showing the roadmap worktree is gone;
+- clean status.
 
 Or record the stopped conflict.
 
@@ -171,6 +193,17 @@ After Change Review, the owner accepts the result.
 
 ## Documentation Plan
 
-No documentation change. The change alters no capability, procedure or
-documented behaviour. It modifies no documentation or instructions that
-influence agent behaviour, so no live behaviour check applies.
+- **Target:** `docs/testing.md`, the "Oversight boundaries" paragraph that
+  links to `task25-direct-review.md` (around line 158).
+- **Change:** add one sentence saying that the record's linked
+  `evaluation/confirm-governed-frame/` observations were removed from the
+  working tree by this change and remain in git history at commit
+  `a16deeb5`.
+- **Audience:** maintainers reading the testing guide.
+- **Proof:** the sentence is present, its link targets resolve, and the
+  section is otherwise unchanged.
+- **Not changed:** the session evidence transport guidance (owner decision
+  3a).
+- **Agent behaviour:** `docs/testing.md` is read by agents. The sentence is a
+  factual pointer that changes no procedure. No behaviour change is expected,
+  so no live check runs.

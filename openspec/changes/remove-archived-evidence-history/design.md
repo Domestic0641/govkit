@@ -55,30 +55,43 @@ execute: remove archived bulky evidence (scope A)
 The evidence records go in a separate commit. Directories that become empty
 disappear automatically.
 
-### D3. Branch alignment
+### D3. Branch alignment (no rewrite)
 
-For each branch in the Context table, in order:
+First re-fetch, and require local `main` = `origin/main`. Then, in each
+branch's worktree:
 
-1. Require a clean status in its worktree. If it is dirty, stop that branch
-   and report it.
-2. Create `refs/backup/pre-align/<branch>` at the current tip.
-3. In its worktree, run `git rebase main`, where local `main` equals
-   `origin/main`. Re-fetch first, and record the tip if origin moved.
-4. On conflict, run `git rebase --abort`, leave the branch at its original
-   tip, report it and continue with the next branch. Resolving conflicts
-   needs the owner.
+1. **`change/fix-confirmation-tool-error-status`:** skip it, and record
+   `git merge-base --is-ancestor main <branch>` = true. If that check is
+   false, stop and report; do not act.
+2. **`change/scope-handoffs-and-number-sessions`**, then
+   **`change/session-memory-admission`:**
+   - Require a clean status. If dirty, stop that branch.
+   - Create `refs/backup/pre-align/<branch>`.
+   - Run `git merge --no-ff main -m "Merge main into <branch>"`.
+   - On conflict, run `git merge --abort`, report it and continue with the
+     next branch.
+   - Do not push.
+3. **`roadmap/owner-configured-models-toward-automated-lifecycle-handoffs`:**
+   - Require `git rev-list --count main..<branch>` = 0.
+   - Require a clean worktree, with no untracked files.
+   - If either check fails, stop and report.
+   - Otherwise create `refs/backup/pre-align/<branch>`, run `git worktree
+     remove <path>` and then `git branch -d <branch>`.
 
-Branches are not pushed. The backup refs stay until the owner says they can
-go.
+The backup refs stay until the owner says they can go.
 
-Rebasing onto `main`, not onto this change's tip, keeps the in-flight
-branches independent of this unmerged change. After this change merges they
-are one commit behind, which their normal rebase handles.
+### D4. Documentation note
+
+Add one sentence to `docs/testing.md` after the `task25-direct-review.md`
+link (around line 158). It says the record's linked
+`evaluation/confirm-governed-frame/` observations were removed from the
+working tree and remain in git history at commit `a16deeb5`. No other edit
+to the file.
 
 ## Risks
 
-- **Rebase conflicts** in the 41–47-commit-behind branches. Mitigation:
-  abort and leave the branch unchanged, with a backup ref and an owner report.
+- **Merge conflicts** in the branches that are 41–47 commits behind.
+  Mitigation: abort, leave the branch unchanged, report to the owner.
 - **Another session working in one of those worktrees.** Mitigation: the
-  clean-status check. A rebase also changes that branch's unpushed commit
-  IDs; its lifecycle requalifies on its next phase.
+  clean-status check.
+- No existing commit is rewritten, so no reviewed checkpoint changes.
