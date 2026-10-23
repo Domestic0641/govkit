@@ -8,7 +8,7 @@ import { inspectGitCheckout, inspectRegisteredWorktrees, parseProjectInventory, 
   resolveProjectWorkspace, resolvePaseoLauncher } from '../governed-workspace.mjs';
 import { handoffResult } from './index.mjs';
 
-import { checkAdmission } from './admission.mjs';
+import { checkAdmission, reportsAdmission } from './admission.mjs';
 import { launchSession } from './launch.mjs';
 import { loadProfiles, selectPair } from './profiles.mjs';
 
@@ -68,7 +68,7 @@ export function composeWorkPacket({ approval, change, branch, checkpoint, worksp
   return parts.join('\n\n');
 }
 
-/** Lifecycle or work launch. Review dispatch must add its own admission before using start. */
+/** Lifecycle or work launch, after host memory admission. */
 export async function startLifecycle(options) {
   const { repository, change, branch, checkpoint, entry, approval,
     provider = 'pi', platform = process.platform, env = process.env } = options;
@@ -80,7 +80,7 @@ export async function startLifecycle(options) {
   const compose = extra => (work ? composeWorkPacket : composeLifecyclePacket)({ ...options, provider, model, thinking, sourceSession, selection, closeAgent, ...extra });
   let packet = compose({});
   const result = (status, reason, details = {}) => handoffResult('paseo', status, reason, packet,
-    { selection, attempts, ...(admission?.status === 'skipped' ? { admission } : {}), ...details });
+    { selection, attempts, ...(admission && reportsAdmission(admission) ? { admission } : {}), ...details });
   if (work && (entry || typeof options.task !== 'string' || !options.task.trim())) return result('refused', 'work-task-required-without-entry');
   if (!work && !ENTRIES.has(entry)) return result('refused', 'lifecycle-entry-unknown');
   if (entry === 'osgk-change-initiate' && !sourceSession) return result('fallback', 'source-session-unavailable');
@@ -96,7 +96,7 @@ export async function startLifecycle(options) {
   if (!launcher.executable) return result('fallback', launcher.error ?? 'launcher-unavailable');
   const run = options.run ?? ((args, timeout = 30_000) => execFileSync(launcher.executable, args,
     { encoding: 'utf8', env, timeout, maxBuffer: 2 * 1024 * 1024 }));
-  admission = await (options.checkAdmission ?? checkAdmission)({ platform, env, root: repository, run });
+  admission = await (options.checkAdmission ?? checkAdmission)({ platform, env, root: repository });
   if (admission.status === 'refused') return result('refused', admission.reason, { admission });
   if (!work) {
     selection = selectPair({ profiles: options.profiles ?? await loadProfiles({ root: repository }), workflow: entry,

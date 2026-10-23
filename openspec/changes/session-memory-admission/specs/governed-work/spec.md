@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Kit launches pass host memory admission
-Before starting any session, on both the lifecycle/work path and the isolated-review path, the helper's Paseo implementation SHALL refuse with `host-memory-insufficient` when available memory minus the expected cost of one session is below the reserve, when or when memory-pressure `some avg10` is above the limit. Admission SHALL depend on memory capacity only; the helper SHALL NOT limit or count the number of sessions. A refusal SHALL start no session.
+Before starting any session, on both the lifecycle/work path and the isolated-review path, the helper's Paseo implementation SHALL refuse with `host-memory-insufficient` when available memory minus the expected cost of one session is below the reserve, or when memory-pressure `some avg10` is above the limit. Admission SHALL depend on memory capacity only; the helper SHALL NOT limit or count the number of sessions. A refusal SHALL start no session.
 
 #### Scenario: Reserve would be breached
 - **WHEN** available memory minus the session cost is below the reserve

@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { inspectGitCheckout, inspectRegisteredWorktrees, parseProjectInventory, parseWorkspaceInventory,
   resolveProjectWorkspace, resolvePaseoLauncher } from '../governed-workspace.mjs';
 import { handoffResult } from './index.mjs';
-import { checkAdmission } from './admission.mjs';
+import { checkAdmission, reportsAdmission } from './admission.mjs';
 import { snapshotRepository, compareSnapshots } from './snapshot.mjs';
 
 import { launchSession } from './launch.mjs';
@@ -152,9 +152,9 @@ export async function startReview(options) {
   if (!launcher.executable) return result('fallback', launcher.error ?? 'launcher-unavailable');
   const run = options.run ?? ((args, timeout = 30_000) => execFileSync(launcher.executable, args,
     { encoding: 'utf8', env, timeout, maxBuffer: 4 * 1024 * 1024 }));
-  const admission = await (options.checkAdmission ?? checkAdmission)({ platform, env, root: repository, run });
+  const admission = await (options.checkAdmission ?? checkAdmission)({ platform, env, root: repository });
   if (admission.status === 'refused') return result('refused', admission.reason, { admission });
-  if (admission.status === 'skipped') skipped = admission;
+  if (reportsAdmission(admission)) skipped = admission;
   const snapshot = options.snapshot ?? snapshotRepository;
   let id; let workspace; let before; let deadline;
   const remaining = () => Math.max(1, Math.ceil((deadline - Date.now()) / 1000));

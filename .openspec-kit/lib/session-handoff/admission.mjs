@@ -24,6 +24,9 @@ function readThresholds(file, env) {
   return { thresholds };
 }
 
+/** An admitted launch still reports the check when part of it did not run: a skipped platform or a kernel without pressure information. */
+export const reportsAdmission = admission => admission.status === 'skipped' || admission.measured?.pressure === 'unavailable';
+
 const refusal = (reason, details) => ({ status: 'refused', reason, ...details });
 
 /**

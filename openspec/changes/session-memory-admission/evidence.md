@@ -85,3 +85,9 @@
 - **Coverage:** new. Factors: scope (new module, two launch paths, new operation with a destructive-adjacent stop/archive, standard edits); risk (stops and archives live agents, so a wrong match would end a planner); complexity moderate; reversibility good for code, none for an archived session; invalidated claims none; directly provable (unit cases plus real use in 6.2 and 6.3).
 - **Stage 1 mode:** isolated, read-only, through the session-handoff helper.
 - **Scope packet:** paths are exactly the design § Effect envelope writes (`admission.mjs`, `index.mjs`, `paseo.mjs`, `review.mjs`, `bin/session-handoff.mjs`, `session-admission.yaml`, `harness-workspaces.md`, `tests/session-handoff.test.mjs`, this change's `tasks.md`, `evidence.md`, `evidence/**`). Completed labels 1.1, 2.1–2.4, 3.1, 3.2, 4.1, 5.1, 6.1 (withdrawn), 6.2, 6.3. Known limitation: `tests/agent-action-runtime.test.mjs` fails to load without `node_modules`, identically on the plan base.
+
+## Change Review round 1 — Stage 2 corrections
+
+- CR-1 to CR-3 corrected in Execute (see `findings.md`). `node --test tests/session-handoff.test.mjs`: 50 pass, 0 fail. Strict `openspec validate` valid; `git diff --check` clean. The `session-cap|OSGK_SESSION_CAP|openAgents` grep is still empty. The full suite was not rerun: the change touches only the admission module, the two callers (which the session-handoff tests exercise) and a spec word.
+- Preserved: all earlier real-use proof (1.1, 6.2, 6.3), which does not depend on the changed lines except that the 6.2 launch passed `run`, now unused.
+- Human Acceptance 1 (owner reviews the real-use proof) is pending.

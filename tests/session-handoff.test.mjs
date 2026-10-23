@@ -946,6 +946,10 @@ test('a refusal starts nothing on the lifecycle and the review path, and a skip 
     assert(result.manualHandoff); assert.deepEqual(reviewCalls, []);
     const skipped = await sessionHandoff('start', { ...options, checkAdmission: async () => ({ status: 'skipped', reason: 'admission-linux-only' }) });
     assert.equal(skipped.admission.status, 'skipped');
+    const noPressure = await sessionHandoff('start', { ...options, checkAdmission: async () => ({ status: 'admitted', measured: { memAvailableMib: 9000, pressure: 'unavailable' }, thresholds: {} }) });
+    assert.equal(noPressure.admission.measured.pressure, 'unavailable'); // an admitted launch still says the pressure check did not run
+    const plain = await sessionHandoff('start', { ...options, checkAdmission: async () => ({ status: 'admitted', measured: { memAvailableMib: 9000, pressure: 0 }, thresholds: {} }) });
+    assert.equal(plain.admission, undefined);
   });
   // The Windows skip proceeds to the existing Linux-only fallback, which does not run the check at all.
   const windows = await sessionHandoff('start', { implementation: 'paseo', repository: process.cwd(), platform: 'win32', env: {},
