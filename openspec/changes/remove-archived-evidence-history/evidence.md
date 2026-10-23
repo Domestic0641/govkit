@@ -100,3 +100,29 @@ Backup refs remain until the owner says they can go.
 
 - No history, tag or release was changed; the repository is not smaller.
 - Branch alignment is a point-in-time result and `main` keeps moving as other lifecycles complete.
+
+## Change Review round 1
+
+- **Checkpoint reviewed:** `bf787586` (baseline `36c9de26`). Entry: automatic from Change Execute. Coverage: `new`.
+- **Stage 1 mode: waived isolated route.** The helper refused the isolated dispatch with `review-diff-unavailable`: the
+  delivery diff is about 103 MB (899,519 deleted lines, 3,269 files). The owner replied "1" to run a context-integrated
+  Stage 1 here instead. This is recorded as **waived**, not passed: no independent reviewer saw the delivery. Risk: shared
+  context with the producer; mitigated because the deletion is mechanical and AE1 proves it exactly.
+- **Stage 1 checks (no material finding):**
+  - Non-deletion changes since the baseline are only `docs/testing.md`, this `evidence.md` and `tasks.md`.
+  - The deletion is `D`-only, 3,266 paths, identical to D1 applied to the parent tree and to `a16deeb5` (AE1).
+  - No code, test or script references the removed paths (`git grep` over `scripts`, `tests`, `.openspec-kit`). The
+    only current-tree mention of `evaluation/confirm-governed-frame/` is the new docs sentence.
+  - The `task25-direct-review.md` link still resolves; all 1,974 archived `.md` files, including 339 under `evidence/`, remain.
+  - `skip_specs: true` still holds: no accepted behaviour changed and there are no deltas, so archive-applicability has nothing to check.
+  - The one integration failure matches the baseline and is environmental.
+  - Complexity: no added mechanism beyond the plan's script (kept outside the repo) and one docs sentence.
+- **Stage 2:** no item to disposition. Delivery is acceptance-ready.
+- **Noted for the owner (not defects):** `fix-confirmation-tool-error-status` was not merged (D3 step 1 stop rule: `main` is not
+  its ancestor), and `scope-handoffs-and-number-sessions` is behind `main` again because `main` kept moving.
+
+### Human Acceptance 1
+
+Pending. Requested observation: confirm the tree no longer holds the bulky archived evidence and the compact `.md`
+records remain. Expected: `git ls-files | node ~/.cache/osgk-remove-archived-evidence/scope-a.mjs` prints nothing, and
+`git show --name-status --no-renames --format= 06069b87` shows only `D`. Alternatives: accept, or request changes.
