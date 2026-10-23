@@ -66,7 +66,7 @@ After its placement check passes, a receiving session whose packet has a "Source
 ## MODIFIED Requirements
 
 ### Requirement: The Paseo implementation exposes only start
-The helper's Paseo implementation SHALL expose only start and `close-source`, composing the other operations for the session that call started: a review start waits, collects and ends; a lifecycle start detaches. Separate Paseo wait, collect, end and detach calls SHALL be refused, so the helper never addresses a session it did not start, except that `close-source` MAY stop and archive the one source agent named by a received launch packet's "Source session close" section. The read-only `profile` operation, which reads only the provider inventory, SHALL be allowed.
+The helper's Paseo implementation SHALL expose only start and `close-source`, composing the other operations for the session that call started: a review start waits, collects and ends; a lifecycle start detaches. Separate Paseo wait, collect, end and detach calls SHALL be refused. Only `close-source` MAY address a session the helper did not start: the one source agent named by a received packet. The read-only `profile` operation SHALL be allowed.
 
 #### Scenario: Separate Paseo operation is requested
 - **WHEN** the helper receives a Paseo wait, collect, end or detach call
