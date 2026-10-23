@@ -1,27 +1,68 @@
-# Review isolation completion reconciliation
+# Persona contexts and memory-aware sessions revision
 
-Previous closed review: [Recovery completion reconciliation](review-history/2026-10-21-pre-isolation-guard-reconciliation-review.md), preserved from `review.md` at published base `5fcccfc570191e17d2748a4a06a31019b5eaa610`. Only its one relative link destination was adjusted for the history directory; all other bytes and historical meaning are preserved.
+Previous closed review record: [Review isolation completion reconciliation](review-history/2026-10-23-pre-session-memory-revision-review.md), preserved from `review.md` at published base `773609176ebe005634d91a2f9976d636f6d0d76f`. Only its relative links were adjusted for the history directory.
 
 ## Authority and exact scope
 
-Change Complete continued material consequences of accepted standalone change `enforce-review-isolation-and-round-limit`, archived at `openspec/changes/archive/2026-10-21-enforce-review-isolation-and-round-limit/`, published at `main@5fcccfc570191e17d2748a4a06a31019b5eaa610`. Completion A `6c919a85`, C `d0db3205`, T `a66bf102`, M `5fcccfc5`; publication verified. Its clean Paseo-held source workspace and branch remain retained and untouched. No completion successor is created.
+On 2026-10-23 the host repeatedly ran out of memory. The owner first asked for Change Initiate of planner-session reuse and memory-aware admission. That change, `session-reuse-and-memory-admission`, was stopped before any write, because it contradicted this roadmap's accepted "no returning to old sessions" rule. The owner then chose to revise this roadmap first ("ok proceed with option 1") and chose an interim `paseo send` return route ("i choose option b"). They asked for "the minimum necessary sequence", with Pi-native session work deferred until the `osgk-design` action framework is planned. They approved the presented revision with "approve.".
 
-Owner confirmed the narrow reconciliation with “ok”: link the accepted delivery and record the compatibility condition for deferred item 3b; preserve its indefinite deferral, intended outcome, chart, scenarios and sequencing. Approved sequence: qualify isolated placement → update → review → publish if stable → safe cleanup. No 3b resumption, implementation, packet change or objective archive. Exact write set: this collection's `roadmap.md`, `review.md` and `review-history/2026-10-21-pre-isolation-guard-reconciliation-review.md`.
+Approved strategy:
 
-Published base B is `5fcccfc570191e17d2748a4a06a31019b5eaa610`, freshly matched against origin/main. Destination is the unique registered `roadmap/owner-configured-models-toward-automated-lifecycle-handoffs` worktree at `/home/ubuntu/Dev/osgk-roadmap-owner-configured-models-toward-automated-lifecycle-handoffs`, created from B with no prior branch or path collision. Root/common directory are the canonical repository's. No dirt or active operation in this destination; source is clean at C. A separately observed detached `/tmp/osgk-release-source-arFDpD/source` worktree at B is outside the exact roadmap write and evidence sets; it supplies neither overlap nor cleanup authority. Preserve it and unrelated primary `.osgk/` and `dist/` state. Cleanup inventory grants no historical release or deletion.
+- the persona principle: one long-lived planner per change and a fresh executor every time;
+- new item A, memory-aware session admission, next;
+- new item B, return planning work to the change's planner through interim `paseo send`, after A;
+- 3a optional;
+- 2, 3c, 3d and 4 deferred until the `osgk-design` action framework is planned;
+- 3b's session rules superseded for planning sessions.
+
+Exact write set: this collection's `roadmap.md`, `review.md` and `review-history/2026-10-23-pre-session-memory-revision-review.md`. Approved sequence: isolated placement → Authoring → Review. No change, packet, other-roadmap or `osgk-design` edit. Publication was not requested in this approval.
+
+Published base B is `773609176ebe005634d91a2f9976d636f6d0d76f` (origin/main). Local `main` is one unpublished commit ahead (`e09c164b`, model-role default), which is outside this scope. The existing registered roadmap worktree had no commits of its own, was clean, and sat at `e09c164b`; it was reset to B before writing.
 
 ## Evidence, alternatives and portfolio
 
-The accepted archive's proposal, findings and evidence establish the guard's current behavior, stable Change Review round 3 and passed Human Acceptance 1. The published roadmap retains a future bounded Deep/Adversarial fresh-session chart in deferred 3b. The narrow difference is therefore a resumption compatibility condition, not evidence that 3b is delivered, cancelled or should resume. No priority, dependency, next-item choice or sequence changes. The simplest alternative is no roadmap write; it leaves that condition only in the archive. A replacement chart or resumed plan exceeds approval. Local repository evidence resolves the choice; external research or another live test cannot change this factual reconciliation.
+Evidence:
 
-Six active improvement packet openings were scanned: live-behaviour checks are related evidence-method context, documentation-family authoring is related writing-method context, and Windows support is an existing excluded platform direction; none is used. Cheap classifier, cross-platform line endings and harness compaction are unrelated to this scoped correction. No packet is adopted, dispositioned or changed; existing roadmap adoptions and other roadmap boundaries remain intact.
+- The previous boot of the host had 39 kernel OOM kills.
+- Each Pi session costs about 0.7–1 GB at rest, including three per-session MCP servers.
+- Recent changes show repeated Execute → Plan Review rounds, each in a fresh planner session.
+- Accepted standalone deliveries already provide plan-scoped recovery and enforced review isolation.
+- `~/Dev/osgk-design` (non-normative; `framework.md`, 2026-10-21 to 2026-10-23) designs agent profiles, context-transition decisions, worker delegation and routing per action, overlapping items 2, 3c, 3d and 4.
 
-## Writing reconciliation and frozen Authoring return
+Alternatives:
 
-Targets: new accepted-delivery paragraph, 3b compatibility qualifier, this review explanation and owner-facing result. For maintainers, replaced candidate “3b must loosen the guard” with “3b must reconcile its routing with the guard”: the former incorrectly chose a future implementation. Replaced “review isolation is delivered” with the exact current helper refusals and explicit standalone/non-3b boundary. Kept the model/fixture limitation and preserved all existing chart/scenario bytes. Review explanation leads with authority and effects instead of repeating the completion chronology. Historical review content is unchanged except for the one mechanically relocated link. No unresolved meaning remains in the approved correction.
+- A only: smaller, but every escalation round keeps creating a new planner until the framework lands.
+- Waiting for Pi-native return (option a): rejected by the owner in favour of an earlier interim route.
+- Keeping the earlier full sequence: rejected as not minimal, and liable to be redone under the framework.
 
-First working checkpoint for this roadmap run: prefix `roadmap:`, message `roadmap: reconcile accepted review isolation guard`. Base B remains unchanged. Frozen scope is exactly the three collection paths above. Direct effects: accepted-delivery attribution, explicit 3b compatibility condition and review-history preservation with one relocated link. Invalidated claim: the prior accepted-delivery section alone is a sufficient resumption baseline. Preserved claims: roadmap objective, audience, item status, deferred 3b intent, chart/scenarios, sequence, dependencies, model profiles and transitions. Review must inspect those boundaries, all changed content, archive claims, relative links and exact historical bytes. No OpenSpec mutation occurs; compatibility preflight is not triggered by roadmap-only edits.
+Packet scan, six active packets:
 
-## Closed review and current baseline
+- Harness context compaction is related to keeping a planner's long context affordable, but is not used.
+- Live-behaviour checks are related evidence-method context.
+- Windows support remains excluded.
+- Cheap classifier, line endings and documentation-family authoring are unrelated.
 
-[Accepted isolation guard reconciliation review](review-history/2026-10-21-isolation-guard-reconciliation-review.md) preserves the complete closed episode. Reviewed Authoring checkpoint: `fd10e9cb765c51d759ea4da1fdd7fcda95be89d7`; published base: `5fcccfc570191e17d2748a4a06a31019b5eaa610`. Result stable; conditional publication remains approved, pending fresh integration guards. No implementation or 3b resumption is authorized.
+No packet is adopted or changed. The sibling `paseo-remote-exec` change `lazy-windows-mcp-connect` (per-session MCP cost) is separate repository work, not an item here.
+
+## Authoring return for Review
+
+Changed content in `roadmap.md`:
+
+- a new 2026-10-23 source-direction block;
+- two new principles;
+- a new "Current sequence" section with items A and B;
+- status notes on items 2, 3 and 4;
+- a pointer from the historical sequence;
+- the completion paragraph's next-item sentence.
+
+Preserved: objective, audience, item 1, 3a–3d substance, the 3b chart and scenarios (as historical intent with the stated supersession), the item 4 shape, later direction and exclusions.
+
+Review should check:
+
+- that the supersession is stated exactly once and is confined to planning sessions;
+- that A and B match the owner's approved wording and boundaries;
+- that the deferral wording does not cancel items;
+- links;
+- historical bytes.
+
+Working checkpoint message: `roadmap: persona contexts and memory-aware session sequence`.
