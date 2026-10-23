@@ -48,3 +48,25 @@
 - **Limitation:** that file's behaviour was not exercised here.
   `node --test tests/` (a bare directory) is not a valid invocation on this
   Node version, so the glob was used.
+
+## Automated Evidence 4: A real handoff shows a numbered title
+
+- **Command:** `node .openspec-kit/bin/session-handoff.mjs start --entry osgk-change-review --approval-source plan-confirmation …`
+  from this worktree at `execute:` commit `647723d8`, then
+  `paseo ls --all --json`.
+- **Result:** the helper reported `title: "#2 change-review [0df3527e]"` and
+  `launched`. `paseo ls --all --json` lists session
+  `f8319453-185e-499d-be63-1f2386d31560` as `#2 change-review [0df3527e]`,
+  alongside the one earlier session for this workspace (the Execute session,
+  named `execute this change.`). `n` is 2, one more than the one earlier
+  session. The title has no change name.
+- **Limitation:** the Execute session was not helper-launched, so its own name
+  is unnumbered; only the helper's count matters here.
+
+## Human Acceptance 1 preview (owner answer pending)
+
+At Change Review, open Paseo on this change's workspace and look at the
+session list: the Review session shows `#2 change-review [0df3527e]`, and any
+later helper-launched session will show a higher number. The owner confirms
+whether the latest session is identifiable at a glance. No answer is recorded
+here.

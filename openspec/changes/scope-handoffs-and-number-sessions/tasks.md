@@ -45,8 +45,8 @@
 
 - [x] 4.1 Run Automated Evidence 1–3 from the proposal and record the results
   in `evidence.md`.
-- [ ] 4.2 At the delivery checkpoint, launch Change Review through the helper
+- [x] 4.2 At the delivery checkpoint, launch Change Review through the helper
   from this worktree. Record the observed `paseo ls --all --json` name of the
   new session as Automated Evidence 4.
-- [ ] 4.3 Prepare the Human Acceptance 1 preview for Change Review. Do not
+- [x] 4.3 Prepare the Human Acceptance 1 preview for Change Review. Do not
   record an owner answer.
