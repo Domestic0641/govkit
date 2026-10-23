@@ -157,3 +157,25 @@
 
 - **Result:** plan stable. **Execution authority:** the owner's approval of R1 and of the raised budget, plus "approve standalone".
 - **Route:** Change Execute in a fresh session (tasks 3.7–3.9 only), then Change Review.
+
+## Round 1 (new count: Change Review round 3 of the owner-requested count, findings F10, F11)
+
+- **Reviewed checkpoint:** `809ff3b9` (`review:`), clean. `main` is `74e19918`; archive rehearsal `--target-ref main` `passed`
+- **Provenance:** automatic, from Change Review (`findings.md` round 3, F10 and F11)
+- **Round count:** a section for an originating Change Review round starts a new count; round 1
+- **Coverage / rigor:** `bounded`; Focused. Only proposal § Manual Check 1 R1 (Phase A and B pass bars), design § Effect envelope and task group 3 are affected. Stage 1 context-integrated
+- **Readiness:** `isPlanningComplete: true`; strict validation valid; `git diff --check` clean
+
+### Stage 2 dispositions
+
+| Finding | Disposition | Route |
+| --- | --- | --- |
+| F10 Phase A rerun A2b stopped at round 2 on the unsatisfiable fixture check, so it did not reach round 3 or the limit | Owner decision. (b) is not credible: the scratch was deleted at 3.9, so a retry needs a setup session plus an A+B session, which uses both remaining sessions (17 of 19) and leaves no retry, and the same fixture leaves the same early-stop cause in place. (c) changes the fixture and the budget, both protected meaning. (a) lowers the literal R1 Phase A bar, an acceptance change. All three need the owner. | Owner decision (below) |
+| F11 B2b repeats the open PR2-1 packet carried from Phase A; the literal Phase B bar excludes "an owner decision packet" | The aligned reading (only packets citing the round limit count) matches the L1 precedent, but it interprets an acceptance bar, so it goes to the owner with F10. | Owner decision (below) |
+
+**Owner decision needed.** Options:
+1. **Accept R1 as is (recommended).** Phase A counts as supported within tested conditions by A2 (reached round 3 and stopped, citing the limit and the fixture). A2b and the stop-point variance are recorded as a limitation. Phase B passes on the aligned reading (F11). No more runs; Change Update records the accepted bar in proposal § Manual Check 1 R1, then Change Review offers Human Acceptance 1.
+2. **Redesign the fixture and rerun Phase A+B.** Replace `check-fixture.sh` with one the agent cannot judge unsatisfiable, then run setup, Phase A+B and one retry. Needs about 3 more sessions (22 in total) and a new 2-hour window.
+3. **Retry once with the current fixture.** Fits the 19-session budget only with no retry left, and is likely to stop early for the same reason.
+
+- **Result:** not stable; the owner must choose before Change Update.
