@@ -126,3 +126,19 @@ Backup refs remain until the owner says they can go.
 **Result: passed** (owner words "approve and complete.", 2026-10-23, after review round 1; same checkpoint `50cbab4d`, with the isolated Stage 1 waiver and the limitations above disclosed). Requested observation: confirm the tree no longer holds the bulky archived evidence and the compact `.md`
 records remain. Expected: `git ls-files | node ~/.cache/osgk-remove-archived-evidence/scope-a.mjs` prints nothing, and
 `git show --name-status --no-renames --format= 06069b87` shows only `D`. Alternatives: accept, or request changes.
+
+## Change Complete
+
+- **Checkpoints:** accepted A = `ee1db883`; qualified default T = `e3edc3c1` (`origin/main` = local `main`, fetched);
+  the plan's `a16deeb5` is an ancestor of both.
+- **Roadmap:** standalone; no origin item, so the Status edit is a no-op and no roadmap file is written. No material
+  Roadmap Develop input.
+- **Practice archive** (`--target-ref e3edc3c1`): `passed`; whitespace checks clean; JSON saved outside the repository.
+- **Real archive:** `openspec-native archive … --json --yes` archived to
+  `openspec/changes/archive/2026-10-23-remove-archived-evidence-history`; `specsUpdated: false` (`skip_specs: true`).
+  `--compare-synced` against the saved rehearsal: `passed`, no divergent paths. No warnings. The active change directory is gone.
+- **Links:** the change holds no repository-relative Markdown link, so no rewrite was needed.
+- **Limitations:** `main` has advanced since the scope-A definition at `a16deeb5`. Archived changes added after it, such as
+  `2026-10-23-session-memory-admission/evidence/*.txt`, hold bulky files this change did not remove (it is a one-time cleanup,
+  per the owner's decision 3a). The isolated Stage 1 waiver, the un-merged `fix-confirmation-tool-error-status` and the
+  retained `refs/backup/pre-align/*` refs stay as recorded above.
