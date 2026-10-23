@@ -85,8 +85,9 @@ is truncated if needed and the marker is never cut.
 `launchSession` calls `run(['ls', '--all', '--json'])` once before the first
 start. It counts entries whose expanded `cwd` realpath equals the workspace
 `cwd` realpath, and sets `number = count + 1`. Archived sessions count, so
-numbers do not repeat after archiving. If the listing fails, isn't an array or
-an entry can't be resolved, the launch proceeds without a number. This is a
+numbers do not repeat after archiving. An entry whose `cwd` is missing or
+can't be resolved is not counted. If the listing fails or isn't an array, the
+launch proceeds without a number. This is a
 display value and must not block a handoff. The result records `titleNumber`
 (number or `null`).
 
