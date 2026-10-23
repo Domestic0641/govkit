@@ -870,3 +870,10 @@ commit, which did not exist when earlier records were written):
 | 28 | `f9edd569` | `4bae18da` |
 
 Rows 1–7 are unchanged because they precede the first commit that added the path. Full IDs resolve with `git rev-parse <prefix>` (new side) and, while the backup ref exists, `git rev-parse refs/backup/pre-cr12-rewrite` ancestry (old side).
+
+## Change Review round 6
+
+Authoritative result: `findings.md`, round 6, reviewed `3ac5b1a4`. CR-10 to
+CR-12 closed; no new finding. Checks: OpenSpec 1.14.1; strict validation
+passed; 27/27 tasks; full inventory 418 passed, 0 failed, 2 platform skips;
+`git diff --check` passed. Human Acceptance 1 pending.

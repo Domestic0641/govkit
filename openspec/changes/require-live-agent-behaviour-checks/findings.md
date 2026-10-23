@@ -411,3 +411,66 @@ Plan Review Stage 2 → Change Update → Plan Review → Change Execute → thi
 Change Review (round 6). No delivery was mutated in this review. The history
 rewrite and force-push are done in Change Execute after the summaries land,
 under the owner's approval (b). Human Acceptance 1 stays pending.
+
+## Round 6 — group 7 correction return
+
+### Preflight
+
+Reviewed checkpoint: `3ac5b1a476e35a66ee14271e9ed6b65541aa3f06` (delivery
+`4bae18da` plus the 7.6 record); comparison base: round 5's reviewed
+`8f283267`, now `e9ec0464` after the CR-12 rewrite (`evidence.md` § 7.6 map).
+Provenance: automatic, frozen Execute handoff in the same session. Round 6 is
+past round 3, and the owner's 2026-10-23 approval is the recorded decision to
+continue. Coverage: **bounded** correction return for CR-10 to CR-12; rigor
+Verification; Stage 1 context-integrated. Exact version OpenSpec 1.14.1;
+strict validation passed; 27/27 tasks; clean tree. Placement: bound branch and
+worktree unchanged; remote tip equals local.
+
+### Stage 1 — inspect and challenge
+
+- **CR-10 closed.** `grep -rn -i "agent-facing"` over the three skills, the
+  standard and `docs/testing.md` shows only the defined term (rule 1), its use
+  on line 33 with the definition in the same file, and the `docs/testing.md`
+  heading with a lead-in linking the definition. The `change-initiation` and
+  `plan-review` deltas already carry the replacement wording; the
+  `live-behaviour-checks` delta keeps the term because it defines it. The Plan
+  Review hook bullet appears once in step 5 with its link. Link and anchor tests
+  pass.
+- **CR-11 closed.** The `harness-workspaces.md` bullet now reads as D6 and
+  keeps D3's meaning; session-handoff tests pass (42/42).
+- **CR-12 closed.** `testing-and-evidence.md` § Verdicts and `docs/testing.md`
+  step 5 state the compact-record rule. `evidence.md` § Live run records holds
+  13 runs, each with fixture SHA where kept, prompt, verdict and quoted
+  decisive observations. I confirmed each verdict from those records alone
+  and cross-checked them against round 1–5 findings: LC1 batch 1 and 2 fail
+  (no occurrence of a behaviour-claim finding), LC1 batch 3 invalid for
+  recognising the test and **waived**, LC2 passes, LC3a/LC3b pass on the
+  first-plan basis only, LC4 passes on the uncommitted-finding basis, setup
+  failures kept. No verdict, waiver or limitation changed. No link into
+  `evidence/live/` remains; the two historical records keep their wording
+  with a CR-12 note. `.gitignore` carries `openspec/changes/*/evidence/live/`
+  and matches a test path. The raw directory is gone from every commit in
+  `main..HEAD`.
+- **History rewrite.** 28 commits rewritten, main's commits unchanged, tip tree
+  equal before and after (`bca41f63`), push used `--force-with-lease` against
+  the recorded old origin SHA, map covers all 28 commits, and the
+  relied-upon-checkpoint override is recorded **waived**. Backup ref
+  `refs/backup/pre-cr12-rewrite` exists locally.
+- **Smallest complete baseline.** The delivery adds one rule sentence group,
+  one wording replacement per file, the records and the ignore rule. No
+  overbuild or plan defect found.
+- **Archive applicability.** All delta requirements are `ADDED` (OpenSpec
+  1.14.1 `show --deltas-only`); strict validation passed; no accepted
+  requirement is replaced. `skip_specs` classification is unaffected.
+- **Checks.** `openspec validate --strict` passed; `node --test` over the full
+  inventory: 420 tests, 418 pass, 0 fail, 2 platform skips; `git diff --check`
+  passed.
+
+### Stage 2
+
+No new finding. CR-10, CR-11 and CR-12 are closed. Limitations stand: records
+are observations within tested conditions, the model build is unknown, and the
+waivers (LC1, LC4 basis, CR-8 continuation, round 1 F1, PR5-1) stay waived.
+The backup ref and any host copy of the replaced commits still hold the raw
+files until removed. Readiness: **stable for Human Acceptance 1**. Human
+Acceptance 1 is pending and not inferred.
