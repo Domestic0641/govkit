@@ -241,8 +241,10 @@ with these exact values:
 3. Before classifying coverage, count the rounds in the current count, as
    [Limit repeated correction and review](../../../.openspec-kit/standards/review-and-response.md#limit-repeated-correction-and-review)
    defines it: a section headed for an originating Change Review round starts
-   a new count, a section headed with an owner review request or owner
-   feedback after control returned starts a new count, and Change Execute
+   a new count, the first round after owner direction on the review given
+   after control returned (a review request, feedback, a correction approval or
+   rejection, a decision-packet answer or an acceptance, recorded in either
+   review record) starts a new count, and Change Execute
    escalation sections follow their own per-blocker rule and are not counted.
    If this would be round 4 or later and the owner has not already decided to
    continue, stop under that rule with an owner decision packet: what is

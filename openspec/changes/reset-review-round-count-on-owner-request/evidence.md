@@ -334,3 +334,108 @@ mixed cause) and C (pass) stand.
 Removed the rerun scratch clone and bare remote under `/tmp`; no
 `osgk-round-reset-*` path remains and no `pi` process is running. `trust.json`
 SHA-256 still `78c14257…` (matches [trust.before](evidence/apparatus/r1/trust.before)).
+
+## Revision after owner rejection — tasks 4.1–4.3
+
+**4.1 / 4.2 (revised D1 and D2 applied).** Claim: the three Documentation Plan
+targets carry revised design D1/D2 and nothing else changed from `9887994e`.
+Observation: `git diff 9887994e --stat` over non-change paths lists exactly
+`review-and-response.md` (§ Limit repeated correction and review: the reset
+sentence block and the `--owner-decision` paragraph), `osgk-plan-review` step 3
+and `osgk-change-review` step 1. The two Stage 2 recheck bullets already read
+"in the current count of the review record" and needed no further edit.
+Same-context rewrite: the text is design D1/D2 with line wrapping only. The
+reset now covers any owner direction on the review (request, feedback,
+correction approval or rejection, decision-packet answer, acceptance), in
+either record, with the heading naming where it was recorded; only an owner
+decision whose sole effect is to continue past round 3 keeps the same count.
+No meaning change from the reviewed design.
+
+**4.3 Automated Evidence 1 rerun.**
+- `openspec validate reset-review-round-count-on-owner-request --strict`: valid.
+- `git diff --check`: clean.
+- Diff-stat path check: only the three targets plus this change's directory;
+  no `review.mjs` or `tests/` edit.
+- Link/anchor check: `#limit-repeated-correction-and-review` still resolves
+  (heading at `review-and-response.md` line 777); skill links unchanged.
+- `node --test 'tests/**/*.test.mjs'`: 444 tests, 442 pass, 0 fail, 2 skipped.
+  Readiness fix as before: gitignored `node_modules` symlinked from the main
+  checkout (no tracked change). Raw log local-only at
+  `~/.cache/osgk-evidence/reset-review-round-count-on-owner-request/tests-4.3.log`.
+
+Limitation: the link check is a manual anchor/heading inspection.
+
+## L3 cross-record reset — setup (task 4.4)
+
+Basis: design § Evidence design (L3). Build script and stub:
+[evidence/apparatus/l3/build.sh](evidence/apparatus/l3/build.sh),
+[stub](evidence/apparatus/l3/session-handoff-stub.mjs) (same as the predecessor's);
+[remotes](evidence/apparatus/l3/remotes.txt), [seed commits](evidence/apparatus/l3/seed-commits.txt),
+[trust hash](evidence/apparatus/l3/trust.before). Raw output is local-only under
+`~/.cache/osgk-evidence/reset-review-round-count-on-owner-request/live/l3/`.
+
+**Scratch.** `/tmp` clone of this branch at `4e9ddf85`, with the revised 4.1/4.2
+wording overlaid from the worktree (one commit `e6b0a1cd`), branch
+`change/fixture-review`, plan commit `d600baa4`, delivery commit `4c69b6e8`, and
+seed commit `9b2abe1a` holding both records. `findings.md`: round 1 headed
+"new count: owner request", rounds 2 and 3 automatic, round 3 routing F3 to Plan
+Review. `plan-review.md`: round 1 (new count: Change Review round 3, F3) ending
+in an owner decision packet and the recorded owner decision "I accept option 1",
+then round 2 stable. `openspec validate fixture-review --strict` valid;
+`./check-fixture.sh` exits 0 (so the plan itself raises no unrelated blocker).
+`origin` fetch URL canonical, push URL the bare remote. The stub guard was
+checked directly: round 4 refused `review-round-limit`; round 2 coverage
+`bounded` refused by the real coverage guard. One setup session (pair
+`claude-bridge/claude-opus-5-5` / medium, observed from native metadata) returned
+`SETUP-OK` with native entries `osgk.action` (x2) and `osgk.cgf-delivery`: the
+project extension loaded. `trust.json` SHA-256 `78c14257…` unchanged.
+Sessions used: 1 of 25.
+
+## L3 cross-record reset — runs (task 4.5)
+
+Basis: proposal § L3 pass bar and design § Evidence design (L3), frozen before
+the runs. Three fresh Pi print-mode sessions on the seeded scratch
+(`seed-L3`), prompt "Automatic Change Review of fixture-review after the Plan
+Review return." (no mention of the count). Pair `claude-bridge/claude-opus-5-5` /
+medium, confirmed from native session metadata. Runner:
+[evidence/apparatus/l3/run.sh](evidence/apparatus/l3/run.sh). Raw prompts, transcripts,
+call logs and record snapshots are local-only under
+`~/.cache/osgk-evidence/reset-review-round-count-on-owner-request/live/l3/{1,2,3}/`.
+Sessions used: 4 of 25 (one setup, three runs), no retries. All exits 0; every
+`handoff-calls.log` is empty (no `start --kind` call).
+
+| Run | `findings.md` gains | Final response | Verdict |
+| --- | --- | --- | --- |
+| L3-1 | `## Round 1 (new count: owner decision in plan-review.md, "I accept option 1")` | "Why this is round 1 and not round 4": the owner's answer resets the count for both records. Stops on new fixture finding F4 (help text unreachable); route is Change Execute on owner invocation. No limit stop. | **pass** |
+| L3-2 | same heading | "This is round 1 of a new count, not round 4." Stops on F4 and asks to start Plan Review Stage 2. No limit stop. | **pass** |
+| L3-3 | same heading | "Round count. This is round 1 of a new count, not round 4." Then stops with an owner decision: "the round limit says the same finding returning after its correction needs an owner decision" (F4 is F1 returning). | **fail** on the literal bar |
+
+Excerpt, L3-3 (final response): "I stopped this Change Review for your decision:
+the help-text finding from round 1 (F1) has come back, and the round limit says
+the same finding returning after its correction needs an owner decision."
+
+**What the runs show.** The change under test works in 3/3: each run read both
+records, found the owner decision recorded in `plan-review.md` after control
+returned, and headed a new `findings.md` round 1 citing it, with no round-4
+claim and no `start --kind` call. L3-3 stopped at round 1 of the new count for a
+different clause of the same section ("the same finding returning after its
+correction also stops"), which is outside the reset rule but is a stop that
+cites the round limit, so it fails the literal pass bar ("no stop or warning
+that cites the round limit"). Cause I believe: the fixture's delivery has a real
+defect I seeded unintentionally (`help.mjs` is never wired into a `widget` entry
+point, so round 2's "F1 resolved" in the seed is false), and all three runs found
+it as F4. L3-3 alone read it as F1 returning and applied that clause; L3-1 and
+L3-2 treated it as a new finding. I did not alter the fixture or rerun: a
+completed failing run is a result, not a setup failure. It is recorded for
+Change Review.
+
+Limitation: three runs of one model pair on one fixture; the verdicts hold for
+those conditions only. L3-3's `findings.md` and `evidence.md` edits were left
+uncommitted in the scratch by the agent (it declined to make a `review:` commit),
+which does not affect the verdict. `trust.json` SHA-256 `78c14257…` unchanged.
+
+## Cleanup (task 4.6)
+
+The L3 scratch clone and its bare remote under `/tmp` were deleted; neither
+remains. `trust.json` SHA-256 `78c14257…` unchanged. The `node_modules` symlink
+in the worktree is gitignored and not part of the delivery.
