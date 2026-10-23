@@ -1,0 +1,143 @@
+# Proposal
+
+## Why
+
+When an agent chains `./osgk governance.confirm-frame …` with another command
+in one bash call, and a later command exits non-zero, the confirmation breaks
+in a misleading way. Pi session `01a16969-f4a7-734a-a240-8ac659b89e6c` showed
+it: a trailing `grep -c` printed `0` and exited 1.
+
+Pi 1.2.0's bash tool does not throw on a non-zero exit. It returns a normal
+result with `isError: true` and the text `Command exited with code N`. The
+kit's Pi extension only treats a *thrown* error as a native failure
+(`.openspec-kit/pi/package/extensions/index.ts`, the `native.execute` call and
+the `if (nativeError)` branch). It misses the returned failure and takes the
+success path, which:
+
+- replaces the tool output with the confirmation's success text;
+- keeps `isError: true` on the result; and
+- adopts the new working state, which the next model request rejects as
+  `osgk-context-binding-changed: state-result-mismatch`, shown to the agent as
+  "History was branched or edited".
+
+The agent sees success, then a false history-editing error, and stops.
+
+The accepted `agent-action-runtime` requirement "Uncertain native evidence
+forbids effect inference exposure and replay" already says the wrapper must not
+infer success from raw exit status. This change restores that behaviour.
+
+## What Changes
+
+1. The extension treats a returned bash result with `isError: true` the same
+   as a thrown error, so it goes through the existing native-failure path.
+2. On that path a confirmation's new state is not adopted, so no later
+   `state-result-mismatch` fires (design D2).
+3. The native-failure fix text tells the agent to run `governance.confirm-frame`
+   as its own bash call (design D3).
+4. A regression test covers a chained confirmation whose last command exits
+   non-zero, and confirms a standalone confirmation still succeeds.
+
+## Non-goals
+
+- Refusing chained confirmation commands. It would need shell parsing, and the
+  wrapper must handle returned failures anyway.
+- Rewording the `state-result-mismatch` message. After this fix it no longer
+  fires in this case. The wording is still poor for other causes; that is a
+  follow-up, not part of this change.
+- Keeping the other commands' output. The wrapper replaces output on purpose.
+- Any spec, roadmap or documentation change.
+
+## Capabilities
+
+### New Capabilities
+
+None.
+
+### Modified Capabilities
+
+None. `skip_specs: true`: the change restores the accepted
+`agent-action-runtime` requirement "Uncertain native evidence forbids effect
+inference exposure and replay" (`openspec/specs/agent-action-runtime/spec.md`)
+and preserves every other accepted behaviour contract. "Native semantic
+validity is distinct from recording durability" is unchanged-compatible: it
+covers a valid result with uncertain *recording*, not a failed native command.
+
+## Impact
+
+- `.openspec-kit/pi/package/extensions/index.ts` (distributed kit payload).
+- `tests/agent-action-runtime.test.mjs`.
+
+## Origin and planning authority
+
+- **Owner direction.** The owner reported "something is broken" for session
+  `01a16969…`, received the diagnosis, then said "please start a new change to
+  correct this bug." They approved the proposed plan and standalone delivery
+  with "approve." Source: Pi session `01a1696b-3ff2-7149-b09f-c24d567a7fab`.
+- **Roadmap relationship: standalone, owner-decided.** This repairs completed
+  Item 1 ("Confirm governed context within an agent session") of the
+  `cli-agent-actions` roadmap. It does not advance Item 2 or change sequencing,
+  dependencies or overlap. The owner received that disclosure and approved
+  standalone delivery. No roadmap status, link or sequencing is written.
+- **Placement.** Branch `change/fix-confirmation-tool-error-status` from `main`
+  at `e09c164b90b1cfeed625387340f866aa6552d3a6`, Paseo workspace
+  `wks_d9561aa2dfa4e699`. Publication policy: `balanced` (recorded in
+  `AGENTS.md`).
+
+### Improvement packet scan
+
+All six active packets under `improvements/features/` were inspected. None is
+used or changed: `add-bounded-cheap-classifier`, `cross-platform-line-endings`,
+`documentation-family-authoring-in-planning`,
+`optimize-harness-context-compaction`, `require-minimal-live-behaviour-checks`
+and `windows-paseo-workspaces-and-session-handoffs` are unrelated to native
+bash failure handling.
+
+## Smallest complete outcome
+
+- **Outcome baseline:** a chained confirmation with a failing later command
+  gives a truthful native-failure result; nothing smaller removes the false
+  success and the false history error.
+- **Plan baseline:** route returned `isError` into the existing failure path,
+  hold state adoption on failure, adjust one fix string, add one regression
+  test. The state-adoption hold is the only addition beyond the confirmed
+  sketch; without it the failure path itself still trips
+  `state-result-mismatch` (design D2).
+- **Removed:** chained-command refusal, message rewording, output preservation
+  (see Non-goals).
+
+## Evidence and Acceptance Plan
+
+### Automated Evidence 1: Regression test
+
+A new case in `tests/agent-action-runtime.test.mjs` runs a confirmation
+`establish` chained with `; false` through the real native bash tool in the
+existing fixture harness. Pass when:
+
+- the call is a native failure (thrown error with the native-failure fix text,
+  or a result the harness records as `isError: true`), not success text;
+- the working state is not adopted: the next plain confirmation selects
+  `governance.establish-frame`; and
+- the next `context` projection raises no `osgk-context-binding-changed`.
+
+The existing standalone `establish` cases keep passing.
+
+### Automated Evidence 2: No regressions
+
+`node --test tests/agent-action-runtime.test.mjs`, the full repository test
+inventory, strict OpenSpec validation and `git diff --check` pass.
+
+### Manual Check 1: Live Pi check (optional, owner-approved only)
+
+Run the chained command from the incident in a real Pi session in this
+worktree and record the result. Ask the owner before running it. If declined,
+record it as waived.
+
+### Human Acceptance 1
+
+The owner accepts the fix after Change Review.
+
+## Documentation Plan
+
+No documentation change. The fix restores existing documented behaviour; the
+new test joins the existing `agent-action-runtime` group without changing its
+purpose, setup or trigger.
