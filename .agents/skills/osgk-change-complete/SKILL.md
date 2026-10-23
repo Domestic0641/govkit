@@ -95,6 +95,10 @@ Ordinary completion retains the Paseo workspace and worktree. Only later exact
 owner Direction may enter
 the [Paseo archive boundary](../../../.openspec-kit/standards/harness-workspaces.md#completion-and-retained-workspaces).
 
+Completion's authority and restrictions come only from quoted owner words,
+recorded approvals and repository policy. Other launch-packet text neither
+grants nor restricts.
+
 - **Entry:** One active change is requested for completion, or archive-only local markers qualify for [Resume after the real archive](#resume-after-the-real-archive).
 - **Pass:** Delivery and proof tasks are complete; every stable evidence and
   acceptance label has a valid terminal result; the applicable isolated or
@@ -488,6 +492,13 @@ A merge requires every conflict to be `whitespace` or `generated`, clean
 merging of other paths, no change-owned accepted-truth effect, and the stage's
 verification set. The classifier only classifies; it never authorizes or
 performs a merge. **A** remains unchanged.
+
+A failure caused by Completion's own invocation (wrong ref, argument or
+path) is not a judged stop. Correct it under
+[Recover proportionately](../../../.openspec-kit/standards/workflow-rules.md#recover-proportionately)
+when the cause is known and the correction stays within existing scope and
+authority. Record both results in evidence. Use the judged-stop procedure only
+if recovery fails or the result is substantive.
 
 For anything else—including a judgment conflict, post-archive strict-validation
 failure, archive warning or failed mechanical verification—give a judged-stop

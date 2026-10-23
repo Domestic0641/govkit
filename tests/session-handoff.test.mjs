@@ -122,7 +122,7 @@ test('Paseo lifecycle sequence sends a large packet by private file and detaches
       const result = await sessionHandoff('start', options);
       if (!named) { assert.equal(result.status, 'refused'); assert.equal(result.reason, 'model-choice-required'); assert.equal(calls.length, 0); continue; }
       assert.equal(result.status, 'launched');
-      assert.deepEqual(calls.map(args => args[0]), ['project', 'workspace', 'provider', 'provider', 'run', 'inspect', 'wait', 'send', 'agent']);
+      assert.deepEqual(calls.map(args => args[0]), ['project', 'workspace', 'provider', 'provider', 'ls', 'run', 'inspect', 'wait', 'send', 'agent']);
       assert.equal(calls.find(a => a[0] === 'run')[calls.find(a => a[0] === 'run').indexOf('--provider') + 1], 'pi');
       assert.equal(calls.find(a => a[0] === 'run').includes('--model'), named);
       assert.equal(calls.find(a => a[0] === 'run').includes('--thinking'), named);
@@ -294,7 +294,7 @@ test('local review starts fresh, collects one labeled result and ends the sessio
     assert.equal(result.label, REVIEW_LABEL);
     assert.equal(result.review, 'No findings.\n## Limitations\nNone.');
     assert.equal(result.manualHandoff, undefined);
-    assert.deepEqual(calls.map(args => args[0]), ['project', 'workspace', 'provider', 'provider', 'run', 'inspect', 'wait', 'send', 'wait', 'logs', 'stop', 'archive']);
+    assert.deepEqual(calls.map(args => args[0]), ['project', 'workspace', 'provider', 'provider', 'ls', 'run', 'inspect', 'wait', 'send', 'wait', 'logs', 'stop', 'archive']);
     const run = calls.find(args => args[0] === 'run');
     assert.equal(run[run.indexOf('--provider') + 1], 'pi-reviewer');
     assert(calls.filter(args => ['send', 'wait', 'logs', 'stop', 'archive', 'inspect'].includes(args[0])).every(args => args[1] === 'new-review'));
@@ -531,11 +531,13 @@ test('launch validates exact IDs and thinking without starting', async () => {
   assert(!calls.some(a => a[0] === 'run'));
 });
 
-test('launch titles cap long changes and preserve their marker, not handoff text', () => {
+test('launch titles are numbered per workflow, omit the change and handoff text, and keep the marker', () => {
+  assert.equal(buildTitle({ label: 'osgk-change-complete', number: 3, marker: '1234abcd' }).title, '#3 change-complete [1234abcd]');
+  assert.equal(buildTitle({ label: 'review plan', marker: '1234abcd' }).title, 'review plan [1234abcd]');
   for (const limit of [200, 100]) {
-    const built = buildTitle({ label: 'Plan Review', change: 'x'.repeat(500), marker: '1234abcd', limit, handoff: 'secret packet' });
-    assert(built.title.length <= limit); assert(built.title.endsWith('[1234abcd]'));
-    assert(!built.title.includes('secret packet'));
+    const built = buildTitle({ label: 'x'.repeat(500), number: 12, marker: '1234abcd', limit, change: 'secret-change', handoff: 'secret packet' });
+    assert(built.title.length <= limit); assert(built.title.startsWith('#12 ')); assert(built.title.endsWith('[1234abcd]'));
+    assert(!built.title.includes('secret'));
   }
 });
 
@@ -554,7 +556,7 @@ async function launchCase({ failure = new Error('title transport timeout'), entr
   const calls = []; let starts = 0;
   const observed = { Id: 'new', Archived: false, Cwd: process.cwd(), Provider: 'pi', Model: 'exact/model', Thinking: 'low', ...inspect };
   const result = await launchSession({ provider: 'pi', model: 'exact/model', thinking: 'low', workspaceId: 'w',
-    cwd: process.cwd(), label: 'Plan Review', change: 'x'.repeat(500), marker: '1234abcd', title,
+    cwd: process.cwd(), label: 'Plan Review', marker: '1234abcd', title,
     run: async args => {
       calls.push(args);
       if (args[0] === 'provider') return inventoryRun(args);
@@ -573,7 +575,7 @@ async function launchCase({ failure = new Error('title transport timeout'), entr
 const candidate = { id: 'new', name: 'OSGK launch [1234abcd]', cwd: process.cwd() };
 
 test('source-qualified title recovery retries once with unchanged identity', async () => {
-  const title = 'OSGK Plan Review ' + 'x'.repeat(250) + ' [1234abcd]';
+  const title = '#1 Plan Review ' + 'x'.repeat(250) + ' [1234abcd]';
   const { result, starts } = await launchCase({ failure: titleFailure(), title });
   assert.equal(result.status, 'launched'); assert.equal(starts, 2); assert.equal(result.attempts.length, 2);
   assert(result.attempts[1].title.length < title.length); assert(result.attempts[1].title.endsWith('[1234abcd]'));
@@ -585,6 +587,26 @@ test('source-qualified title recovery retries once with unchanged identity', asy
     Object.assign(titleFailure(), { stderr: (() => { const e = JSON.parse(titleFailure().stderr); const a = JSON.parse(e.error.message.slice('Failed to create agent: '.length)); a[0].unknown = 1; e.error.message = 'Failed to create agent: ' + JSON.stringify(a); return JSON.stringify(e); })() })]) {
     assert.equal(isTitleRejection(error, title), false);
     assert.equal((await launchCase({ failure: error, title })).starts, 1);
+  }
+});
+
+test('launch numbers the title from sessions listed for the workspace cwd, archived included', async () => {
+  const other = { id: 'o', name: 'other', cwd: tmpdir() };
+  const { result, calls } = await launchCase({ entries: [{ id: 'a', name: 'a', cwd: process.cwd() },
+    { id: 'b', name: 'b', cwd: process.cwd(), status: 'archived' }, other] });
+  assert.equal(result.titleNumber, 3);
+  const start = calls.find(a => a[0] === 'run');
+  assert.equal(start[start.indexOf('--title') + 1], '#3 Plan Review [1234abcd]');
+  assert(calls.findIndex(a => a[0] === 'ls') < calls.findIndex(a => a[0] === 'run'));
+});
+
+test('launch proceeds with an unnumbered title when the listing fails or is unreadable', async () => {
+  const failed = await launchCase({ listFailure: true, failure: null });
+  assert.equal(failed.result.status, 'launched'); assert.equal(failed.result.titleNumber, null);
+  assert.equal((r => r[r.indexOf('--title') + 1])(failed.calls.find(a => a[0] === 'run')), 'Plan Review [1234abcd]');
+  for (const entries of [{ not: 'an array' }, [{ id: 'x', name: 'x', cwd: '/nonexistent/path' }]]) {
+    const r = await launchCase({ entries, failure: null });
+    assert.equal(r.result.status, 'launched'); assert.equal(r.result.titleNumber, null);
   }
 });
 

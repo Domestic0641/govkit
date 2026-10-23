@@ -293,8 +293,12 @@ node .openspec-kit/bin/session-handoff.mjs profile --kind plan
 ### Bounded launch recovery
 
 The shared helper validates exact provider/model/thinking inventory, then uses
-a short title with an eight-hex attempt marker, capped at 200 characters.
-Handoff prose stays in the packet, never the title. After a start failure or
+a short title, `#<n> <workflow> [<marker>]`, capped at 200 characters. `<n>`
+is the number of sessions, archived included, listed for the workspace's
+cwd before the launch, plus 1; if the listing fails the title is
+`<workflow> [<marker>]`. The marker is eight hex characters. Neither the
+change name nor handoff prose enters the title; handoff prose stays in the
+packet. After a start failure or
 unreadable result, it lists all sessions and matches marker plus canonical cwd.
 It adopts one candidate only after inspection proves its ID, explicit
 non-archived state, provider, model, thinking and canonical cwd match. Missing
@@ -302,7 +306,7 @@ fields, inspection/list failure or multiple candidates stop recovery.
 
 No candidate alone proves that creation failed. Only the source-qualified
 local pre-send title-validation signature permits one retry with a strictly
-shorter change component and the same marker. The normal capped title cannot
+shorter label and the same marker. The normal capped title cannot
 reach that rejection; unknown signatures, source drift, timeouts, transport
 errors and delayed creation never permit retry. No recovery changes provider,
 model, thinking, workspace, task, packet or approval. Packet sends never retry.
@@ -369,6 +373,13 @@ fresh Execute session resumes delivery.
      --owner-words <words> --handoff <handoff> [--feedback-file <f>] \
      [--tier first-line|extraordinary] [--escalation-approval <words>]
    ```
+
+   Supply only what the receiving workflow needs: the owner's actual words,
+   the handoff point and, where the receiver accepts them, specific
+   questions, issues or initial ideas for it. Don't carry forward the
+   sending workflow's own limits, gates or disclaimers. The receiver takes
+   its authority and restrictions from its own skill, recorded approvals and
+   repository policy.
 
    The helper composes the packet from these fields; it refuses free caller
    text. The packet only routes the session: this approval header, then
