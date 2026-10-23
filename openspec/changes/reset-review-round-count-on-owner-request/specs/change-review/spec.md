@@ -1,7 +1,7 @@
 ## MODIFIED Requirements
 
 ### Requirement: Change Review Preflight stops at the round limit
-Before classifying coverage, Change Review Preflight SHALL count the round sections in the current count in `findings.md`, where an owner review request or owner feedback received after control returned starts a new count. When the new round would be round 4 or later and the owner has not decided to continue, it SHALL stop with an owner decision packet and start no reviewer or correction.
+Before classifying coverage, Change Review Preflight SHALL count the round sections in the current count in `findings.md`, as the review standard defines it, including its resets. When the new round would be round 4 or later and the owner has not decided to continue, it SHALL stop with an owner decision packet and start no reviewer or correction.
 
 #### Scenario: Round 4 would begin
 - **WHEN** `findings.md` already holds rounds 1–3 and another blocking finding remains

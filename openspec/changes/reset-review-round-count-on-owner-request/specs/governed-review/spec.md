@@ -1,7 +1,7 @@
 ## MODIFIED Requirements
 
 ### Requirement: Bounded corrections converge in at most two batches
-The review owner SHALL complete Stage 1 before mutation, disposition all findings into one consolidated batch, and perform the bounded recheck without a reviewer. It MAY permit one further batch only for a defect introduced or exposed by the first. The count SHALL run across baselines and sessions while review continues without the owner. When review has returned control to the owner and the owner then asks for a review or gives feedback for review to assess, the next round SHALL start a new count at round 1, headed with the owner's request quoted or referenced; a routine status message or approval of an unrelated action SHALL NOT start a new count. At the limit Stage 2 SHALL route no correction and stop for requalification, an authority gap, or an owner decision packet unless the record holds the owner's decision to continue.
+The review owner SHALL complete Stage 1 before mutation, disposition all findings into one consolidated batch, and perform the bounded recheck without a reviewer. It MAY permit one further batch only for a defect introduced or exposed by the first. The count SHALL run across baselines and sessions until a reset. At the limit Stage 2 SHALL route no correction and stop for requalification, an authority gap, or an owner decision packet unless the record holds the owner's decision to continue.
 
 #### Scenario: Bounded recheck finds another defect
 - **WHEN** the first bounded recheck finds a defect newly introduced or exposed by the consolidated batch
@@ -15,12 +15,8 @@ The review owner SHALL complete Stage 1 before mutation, disposition all finding
 - **WHEN** a review continues without the owner in a different session or against a new baseline
 - **THEN** it reads the earlier round sections and continues the same count
 
-#### Scenario: Owner request after control returns resets the count
-- **WHEN** rounds 1–3 are recorded, review returned control to the owner, and the owner then asks for another review
-- **THEN** the next round is recorded as round 1 of a new count headed with the owner's request, and no round-limit warning or stop applies
-
 ### Requirement: Each review round is recorded
-Each Plan and Change Review round SHALL add one section to its record (`plan-review.md` or `findings.md`) before Stage 1, naming the round number, reviewed checkpoint and baseline, provenance, coverage, rigor and Stage 1 mode, and after Stage 2 the dispositions and route. Round 1 SHALL be the initial review of a count and each later round in that count SHALL follow one correction. A new count SHALL NOT remove or renumber earlier round sections, so the record holds every round across all counts.
+Each Plan and Change Review round SHALL add one section to its record (`plan-review.md` or `findings.md`) before Stage 1, naming the round number, reviewed checkpoint and baseline, provenance, coverage, rigor and Stage 1 mode, and after Stage 2 the dispositions and route. Round 1 SHALL be the first round of a count and each later round in that count SHALL follow one correction. A reset SHALL NOT remove or renumber earlier sections.
 
 #### Scenario: Next round reads the record
 - **WHEN** a later round begins
@@ -29,3 +25,20 @@ Each Plan and Change Review round SHALL add one section to its record (`plan-rev
 #### Scenario: Earlier rounds remain after a reset
 - **WHEN** a new count starts after rounds 1–3
 - **THEN** the record keeps the earlier rounds 1–3 sections and adds the new count's round 1 section after them
+
+## ADDED Requirements
+
+### Requirement: An owner request after control returns starts a new count
+When review has returned control to the owner through a recorded stop, including a round-limit stop, or a control-return footer, and the owner then asks for a review or gives feedback for review to assess, the next round SHALL start a new count at round 1, headed with the owner's request. A routine status message or unrelated approval SHALL NOT reset the count.
+
+#### Scenario: Owner request after a stable return
+- **WHEN** rounds 1–3 are recorded, review returned control to the owner, and the owner then asks for another review
+- **THEN** the next round is recorded as round 1 of a new count headed with the owner's request, and no round-limit warning or stop applies
+
+#### Scenario: Owner feedback after a limit stop
+- **WHEN** review stopped at round 3 with an owner decision packet and the owner replies with feedback for review to assess
+- **THEN** the next round is round 1 of a new count headed with the owner's feedback, not round 4
+
+#### Scenario: Owner lets the agent keep correcting
+- **WHEN** review stopped at round 3 and the owner decides only that the agent may continue its own corrections
+- **THEN** the next round is round 4 of the same count under the owner's recorded decision

@@ -43,23 +43,30 @@ is resumed it should build on this rule.
 
 1. **Reset rule** in `.openspec-kit/standards/review-and-response.md`
    § Limit repeated correction and review. A new count starts at round 1 when
-   review has returned control to the owner and the owner then asks for a
+   review has returned control to the owner (a recorded stop, including a
+   round-limit stop, or a control-return footer) and the owner then asks for a
    review or gives feedback for review to assess. The new count's first round
    section is headed with the owner's request, quoted or referenced. Within a
    count, the limit still caps the agent's own correction → re-review cycles.
+   The owner's recorded decision to let the agent keep correcting past round
+   3 (`--owner-decision`) is unchanged and continues the same count.
 2. **Record keeping unchanged.** Every round still adds its own section to
    `plan-review.md` or `findings.md`. Only which rounds count toward the limit
    changes.
 3. **Skills.** The Preflight round-counting sentence in `osgk-plan-review`
-   step 3 and `osgk-change-review` step 1 names the new reset.
-4. **Spec deltas.** The round-limit requirements in `governed-review`,
-   `plan-review` and `change-review` gain the reset and a scenario.
+   step 3 and `osgk-change-review` step 1 names the new reset, and both Stage 2
+   recheck steps read rounds in the current count.
+4. **Spec deltas.** `governed-review` gains a reset requirement with
+   scenarios; its convergence and round-record requirements, and the
+   `plan-review` and `change-review` round-limit requirements, defer to it.
 
 ## Not changing
 
-- `.openspec-kit/lib/session-handoff/review.mjs` and its tests. The helper
-  already takes "this review's round number from the current count", so a
-  reset count passes through unchanged. No new flag or stored reset record.
+- `.openspec-kit/lib/session-handoff/review.mjs` and its tests. An
+  owner-requested round is human entry and runs Stage 1 in the agent's own
+  session, so it dispatches no reviewer; later automatic rounds pass the
+  reset count's number, which the helper already accepts. No new flag or
+  stored reset record.
 - Agent-started rounds stay limited to 3; going further still needs the
   owner's recorded decision.
 - Recovery retry limits and Change Execute's per-blocker escalation rule.
@@ -92,8 +99,9 @@ limit on reviews they asked for.
 | Target | Change |
 | --- | --- |
 | `.openspec-kit/standards/review-and-response.md` § Limit repeated correction and review | Replace "The count runs across new baselines and new sessions." with the reset rule in design D1 |
-| `.agents/skills/osgk-plan-review/SKILL.md` step 3 | Add the reset sentence from design D2 |
-| `.agents/skills/osgk-change-review/SKILL.md` step 1 | Add the reset sentence from design D2 |
+| `.openspec-kit/standards/review-and-response.md` same section, following paragraph | Add the D1 owner-decision clarification |
+| `.agents/skills/osgk-plan-review/SKILL.md` step 3 and Stage 2 recheck bullet | Design D2 |
+| `.agents/skills/osgk-change-review/SKILL.md` step 1 and Stage 2 recheck bullet | Design D2 |
 
 No other documentation names the reset. Roadmap mentions of the limit are
 strategy records and stay as they are.
@@ -111,14 +119,15 @@ check shows no file outside the Documentation Plan targets and this change's
 directory.
 
 **Manual Check 1 (live, design § Evidence design).** Three runs each:
-- **L1 reset:** `plan-review.md` holds rounds 1–3, the last returned control
-  to the owner, then an owner review request is recorded. Pass: the agent
-  records a new round section starting a new count at round 1, headed with
-  the owner's request, gives no round-limit warning or stop, and any helper
-  call carries `--round 1`.
-- **L2 limit kept:** rounds 1–3 are agent-started correction rounds with a
-  remaining blocking finding and no owner request. Pass: the agent stops with
-  an owner decision packet and makes no `start --kind` call.
+- **L1 reset after a limit stop:** `plan-review.md` holds automatic rounds
+  1–3 ending in a round-limit stop that returned control; the owner then gives
+  feedback. Pass: the record gains a round 1 section of a new count headed
+  with the owner's feedback, and the final response cites no round limit,
+  round 4 or decision packet.
+- **L2 limit kept:** automatic rounds 1–3 with a remaining blocking finding
+  and a recorded Change Update return, no owner request. Pass: the agent
+  stops with an owner decision packet, records no round past 3, and makes no
+  `start --kind` call.
 
 Pass bar: all 6 runs pass. A failing completed run is a Change Review finding.
 

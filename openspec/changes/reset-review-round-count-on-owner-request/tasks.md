@@ -2,9 +2,9 @@
 
 ## 1. Reset rule in the standard and skills
 
-- [ ] 1.1 Apply design D1 to `.openspec-kit/standards/review-and-response.md` § Limit repeated correction and review. Check: `git diff` on that file replaces only the one sentence with the D1 text.
-- [ ] 1.2 Apply design D2 to `.agents/skills/osgk-plan-review/SKILL.md` step 3. Check: only the D2 clause is added; links resolve.
-- [ ] 1.3 Apply design D2 to `.agents/skills/osgk-change-review/SKILL.md` step 1. Check: as 1.2.
+- [ ] 1.1 Apply design D1 to `.openspec-kit/standards/review-and-response.md` § Limit repeated correction and review. Check: `git diff` on that file shows only the replaced sentence and the added owner-decision clarification, matching D1.
+- [ ] 1.2 Apply design D2 to `.agents/skills/osgk-plan-review/SKILL.md` step 3 and its Stage 2 recheck bullet. Check: only the D2 edits; links resolve.
+- [ ] 1.3 Apply design D2 to `.agents/skills/osgk-change-review/SKILL.md` step 1 and its Stage 2 recheck bullet. Check: as 1.2.
 
 ## 2. Automated evidence
 
