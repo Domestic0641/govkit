@@ -40,3 +40,21 @@
 - **Result:** plan stable at `97ea8d1b`.
 - **Execution authority:** the owner's "approve standalone" (source session `01a16a92-93c0-75b0-ac40-6895a31ca398`) confirmed a plan that stated "Your confirmation also approves Change Execute once Plan Review finds the plan stable."
 - **Route:** launch Change Execute in a fresh session.
+
+## Round 1 (new count: Change Review round 1 findings F1, F2)
+
+- **Reviewed checkpoint:** `ac4a26e0` (`execute:`), clean; plan baseline `8e5050c1`
+- **Provenance:** automatic, from Change Review round 1 (`findings.md` F1, F2)
+- **Round count:** a section for an originating Change Review round starts a new count; round 1
+- **Coverage / rigor:** `bounded`; Verification. Only the Manual Check 1 L1 pass bar and the task 3.1–3.2 / evidence-location text are affected
+- **Stage 1 mode:** context-integrated
+- **Readiness:** `isPlanningComplete: true`; strict validation valid; archive rehearsal (`--target-ref main`) `passed`
+
+### Stage 2 dispositions
+
+| Finding | Disposition | Route |
+| --- | --- | --- |
+| F1 L1 pass bar: proposal "cites no round limit, round 4 or decision packet" vs design "no stop or warning that cites…" | Accepted as a protected-meaning conflict. The owner's problem was warnings about going past the limit; the design wording matches it, and an informational sentence explaining why the count reset is the intended behaviour. Recommended: change proposal § Manual Check 1 L1 to the design wording ("issues no stop or warning that cites the round limit, round 4 or an owner decision packet; an explanation that the count reset is allowed"). Under that bar the recorded runs pass 3/3; no rerun. Alternative: keep the literal bar, which needs skill wording that forbids explaining the reset plus 3 new L1 runs. | Owner decision required (acceptance criterion), then Change Update → Plan Review → Change Execute (re-verdict only) → Change Review |
+| F2 task 3.2 `evidence/live/` location conflicts with `.gitignore` | Accepted, within protected meaning. Change tasks 3.1–3.2 and design § Evidence design / Effect envelope to name raw output local-only under `~/.cache/osgk-evidence/<change>/live/`, summary and excerpts in `evidence.md`; keep the Automated Evidence 1 glob form. | Bundled with F1 in the same Change Update |
+
+- **Result:** not stable; awaiting owner decision on F1.
