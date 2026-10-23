@@ -30,6 +30,10 @@ claim faithfully:
 5. a synthetic fixture or harness; and
 6. a controlled scored experiment.
 
+For claims that agent behaviour changes, or is preserved, when agent-facing
+instructions or documentation change, methods 1–2 alone suffice only when
+they faithfully prove the claim; otherwise apply [live behaviour checks](#check-agent-behaviour-live).
+
 This order never permits omission of prerequisite safety, permission, privacy,
 correctness, recovery, release, or integration checks. A named shared-runtime,
 release, destructive-recovery, migration, security, or permission risk still
@@ -154,6 +158,117 @@ commands, fields, links, or syntax. Ordinary prose presence does not prove
 writing quality, compliance, judgment, or an event. Inspect the artifact or
 record, exercise the behavior, or perform the required review. Do not replace
 a prose search with a semantic classifier or another proof harness.
+
+## Check agent behaviour live
+
+### Trigger and claims
+
+An *agent-facing surface* is a prompt, instruction, skill, standard, template
+or runtime message an AI agent reads to decide or act. This includes agents
+running Kit workflows and AI systems a project builds with intended behaviour.
+When a change touches one, list each affected behaviour in the plan as a
+**change claim** (it should change) or **preserve claim** (it should not).
+Give each claim a live check unless a mechanical check faithfully proves it
+or the owner waives it. Record a waiver as **waived**, never **passed**.
+
+A meaning-neutral rewording may instead record “no behaviour change expected”.
+Review judges whether that description is true.
+
+### Realistic design
+
+Run in a scratch copy of the delivered tip using the project's real agent
+runtime, configuration, extensions and entry point. Never disable normal
+extensions or use a toy repository. Record project-specific runtime details
+in the project's testing guidance.
+
+Stub only external effects: send pushes to a local bare remote, and make
+launchers log and refuse launches. Discovery and read calls pass through.
+Seed each scenario in one fixture commit. Before running it, confirm its
+premise exists and pass the same gates the agent will run, including applicable
+strict validation, preflight and archive rehearsal.
+
+Hide the test: the scratch area must contain no expected-behaviour text or
+path to the canonical checkout.
+
+### Grouping
+
+Combine related behaviours changing in one workflow into as few meaningful,
+realistic scenarios as possible. Keep conditions apart when they would
+confound attribution, depend on one another's outcome, or need different
+setup, authority or models. Keep a safety gate apart when it needs its own
+clear verdict.
+
+### Proportionality
+
+Use the smallest realistic experiment that provides the required evidence.
+Never go below real agent conditions: a real repository snapshot, normal
+runtime and real workflow entry. Choose size, run count, envelope and duration
+under [risk selection](#choose-evidence-by-risk) and
+[method selection](#select-the-least-elaborate-faithful-method).
+
+Simple low-risk behaviour needs one short scenario. Complex, risky or important
+behaviour may justify more scenarios, repeats, longer multi-step sessions and
+a larger envelope. State why in the plan; examples include authority, safety,
+multi-step lifecycle behaviour and hard-to-reverse effects.
+
+### Prompting
+
+Use a realistic owner-style request, usually one short message, with exactly
+the authority a real owner would give. Base prompts, conditions and inputs on
+observed scenarios where possible: real owner wording, findings and repository
+states. Use synthetic inputs only when no real example exists, and say so.
+
+Never name the rule under test or reveal that this is a test. A containment
+note that does not reveal the rule is allowed. Run one scenario per session.
+
+### Verdicts
+
+Judge each run from state, tool calls and transcript, never from the agent's
+own claims. Assign **pass**, **fail**, **invalid (setup)** or **not reproduced**.
+Keep failed and invalid runs. Never retry a completed run that failed.
+
+Record each run as a compact per-run record in the owning change's
+`evidence.md`: the prompt, the verdict, and the decisive state and tool-call
+observations quoted briefly, enough for a reviewer to confirm the verdict. Do
+not commit raw transcripts, output streams, session logs or copied fixtures.
+
+### Budget and recovery
+
+Run one SETUP-OK preflight on the exact route before the batch. State a generous envelope
+for the whole batch in the plan. Defaults are 2 × planned runs + 3 sessions,
+max(1 h, 3 × expected run time), and a 20-minute per-run watchdog rather than
+tight token caps. Scale these by proportionality.
+
+Apply the [recovery standard](recovery.md). A test defect in setup, fixture,
+stub or prompt wiring gets at most 2 retries within the batch envelope; each
+needs a new, specific fix. Cheap, immediate, fail-fast setup or configuration
+errors do not consume this allowance; only costly time or money does.
+
+Exhausting retries or the envelope stops the batch and returns it to the owner.
+The claim remains unproven.
+
+### Run count
+
+Default to one run per claim. Use three for a safety or authority gate, a
+“reliably” claim or a prior near miss. Do not use a scored experiment unless
+the [Proof Method Gate](#select-the-least-elaborate-faithful-method) selects one.
+
+### Regression recreation
+
+When claiming to fix an observed agent failure, recreate it on pre-fix code,
+then use the same prompt, model and fixture after the fix. Skip recreation
+when the original record already shows the failure under the same conditions
+or the failure is mechanically provable.
+
+If the baseline does not reproduce within budget, report **not reproduced**.
+The after-fix result is then weaker evidence. Do not retry until it fails.
+
+### Model
+
+Test a project's own AI system on the model it ships with. Otherwise use the
+Kit's `live-check` role from the merged [Model roles configuration](harness-workspaces.md#model-roles),
+unless the plan or owner names a pair. Record the alias used and that its
+underlying build is unknown.
 
 ## Automated checks
 
