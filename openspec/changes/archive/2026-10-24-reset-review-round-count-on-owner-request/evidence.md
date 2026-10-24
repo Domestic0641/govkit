@@ -696,3 +696,14 @@ direction given after control returned, across both review records, while a
 limit stop still holds without it. Limitations as recorded above: one model
 pair and small fixtures, with all failed and partial runs kept. The same reply
 approves Change Complete.
+
+## Change Complete
+
+- **Accepted checkpoint A:** `aebef17e6b59bb976984d5b6265151a06d874950`. **Target T:** `main` at `74e199188af8b5742f9e0a2ed1d76c42c84b92ee`. Policy: balanced.
+- **Review record:** Change Review round 1 of the F13-decision count, stable and acceptance ready at `da371fa4`; only records changed afterwards. Human Acceptance 1 passed. No review blockers, so no waiver.
+- **Roadmap:** standalone, so the Done Status edit is a no-op and no roadmap file is written. Nothing material for Roadmap Develop.
+- **Archive rehearsal against T:** passed, no whitespace findings, saved outside the repository.
+- **Real archive:** `openspec-native.mjs archive --json --yes` archived as `2026-10-24-reset-review-round-count-on-owner-request`. Specs updated: 1 added, 4 modified, 0 removed, 0 renamed. No warnings.
+- **Synced-spec comparison** against the saved rehearsal: passed.
+- **Links:** no incoming links to the active change path and no repository-relative outbound links needing rewrite.
+- **Workspace:** the Paseo workspace and worktree are retained.
