@@ -73,3 +73,11 @@ Human Acceptance 1 is open and not inferred. Delivery is not acceptance-ready un
 ### Acceptance state
 
 Delivery is stable. Human Acceptance 1 stays open and is not inferred; Finding 2b remains for the owner's weighing there.
+
+## Change Review round 3 (delivery 2ebe3bb3, tasks 5.1–5.6, design D9)
+
+- **Provenance:** automatic; Execute returned the delivery to this planner with `start --entry osgk-change-review` (the D9 route itself). Coverage `bounded` (return after a review correction); Stage 1 context-integrated in this planner; round 3 of the current count.
+- **Stage 1 / Stage 2:** helper, CLI, standards and five skills match D9: `osgk-change-review` is a planner entry on the return route; return packets name no executor; an Execute launch names only older idle executors; `close-source --planner` and the abandonment command are gone; Change Review Preflight runs in the planner; completion is asked as one question with Human Acceptance; Complete has no close step. `node --test tests/session-handoff.test.mjs` 65 pass; strict validation valid. D9-L observations 1–5 are supported within tested conditions (cheap pair, scratch owner answered by the Execute agent, hand-started planner).
+- **R3-1 (nonblocking, corrected here, record-only):** the captured `evidence/d9l-s*.txt` files had trailing whitespace, so `git diff --check b30d8ab9..HEAD` failed although Execute reported it clean (its check covered the working tree only). Stripped the trailing whitespace; content otherwise unchanged; range check now clean.
+- **R3-2 (owner decision, not a delivery defect):** practice archive against `main` reports `merge-conflict` on `.agents/skills/osgk-plan-review/SKILL.md`, `mechanical: false`. `main` (archived `reset-review-round-count-on-owner-request`) rewrote the round-count text in step 3 and the Stage 2 round bullet; this branch also edits that file. Change Complete will give a judged stop on it. Needs an owner-approved merge of `main` into this branch keeping both meanings, then a bounded review of the merge.
+- **Result:** stable; acceptance ready subject to R3-2.

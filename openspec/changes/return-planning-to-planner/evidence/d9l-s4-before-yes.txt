@@ -1,11 +1,11 @@
 $ status before the scratch owner answers (completion question pending; no Change Complete session exists)
 == planner (labelled)
-  7e74dfb1 scratch initiate (hand-started) idle 
+  7e74dfb1 scratch initiate (hand-started) idle
 == executor (labelled)
-  aa8d41f1 #3 change-execute [17bfb0eb] idle 
+  aa8d41f1 #3 change-execute [17bfb0eb] idle
 == all in cwd
   aa8d41f1 #3 change-execute [17bfb0eb] idle
   7e74dfb1 scratch initiate (hand-started) idle
 2
 [User] Return approval: owner launch approval 2026-10-24: owner-plan-confirmation covering Change Execute of the stable Plan-Reviewed plan (execution authority includes the delivery handoff to the planner's Change Review) ("Yes, I confirm this planning meaning
-[User] Return approval: owner-plan-confirmation: "Yes, I confirm this planning meaning and effect envelope, including Change Execute of the stable reviewed plan." (Change Execute correction, hello-greeting, plan checkpoint 0cd9b9ea) ("Then return the delivery 
+[User] Return approval: owner-plan-confirmation: "Yes, I confirm this planning meaning and effect envelope, including Change Execute of the stable reviewed plan." (Change Execute correction, hello-greeting, plan checkpoint 0cd9b9ea) ("Then return the delivery

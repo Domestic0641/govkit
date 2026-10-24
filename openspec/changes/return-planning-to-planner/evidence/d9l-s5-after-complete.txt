@@ -1,18 +1,18 @@
 $ status after Change Complete (latest planner and latest executor still open)
 == planner (labelled)
-  7e74dfb1 scratch initiate (hand-started) idle 
+  7e74dfb1 scratch initiate (hand-started) idle
 == executor (labelled)
-  aa8d41f1 #3 change-execute [17bfb0eb] idle 
+  aa8d41f1 #3 change-execute [17bfb0eb] idle
 == all in cwd
   a29f0a1e #3 change-complete [1cc45183] idle
   aa8d41f1 #3 change-execute [17bfb0eb] idle
   7e74dfb1 scratch initiate (hand-started) idle
 
 $ paseo ls --all (cwd hello-greeting, incl. Complete session)
-AGENT ID      NAME                                                                   PROVIDER                                       THINKING      STATUS      CWD                                                           CREATED        
-a29f0a1       #3 change-complete [1cc45183]                                          pi/openrouter/~deepseek/deepseek-flash-latest  low           idle        ~/.paseo/worktrees/3pjdwlze/hello-greeting                    7 minutes ago  
-aa8d41f       #3 change-execute [17bfb0eb]                                           pi/openrouter/~deepseek/deepseek-flash-latest  low           idle        ~/.paseo/worktrees/3pjdwlze/hello-greeting                    9 minutes ago  
-7e74dfb       scratch initiate (hand-started)                                        pi/openrouter/~deepseek/deepseek-flash-latest  low           idle        ~/.paseo/worktrees/3pjdwlze/hello-greeting                    19 minutes ago 
+AGENT ID      NAME                                                                   PROVIDER                                       THINKING      STATUS      CWD                                                           CREATED
+a29f0a1       #3 change-complete [1cc45183]                                          pi/openrouter/~deepseek/deepseek-flash-latest  low           idle        ~/.paseo/worktrees/3pjdwlze/hello-greeting                    7 minutes ago
+aa8d41f       #3 change-execute [17bfb0eb]                                           pi/openrouter/~deepseek/deepseek-flash-latest  low           idle        ~/.paseo/worktrees/3pjdwlze/hello-greeting                    9 minutes ago
+7e74dfb       scratch initiate (hand-started)                                        pi/openrouter/~deepseek/deepseek-flash-latest  low           idle        ~/.paseo/worktrees/3pjdwlze/hello-greeting                    19 minutes ago
 
 $ git -C scratch log
 4dd827e7 complete: integrate hello-greeting into main
