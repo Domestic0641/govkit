@@ -6,10 +6,23 @@
 - FROM: `### Requirement: Human delivery entry runs Stage 1 in the presiding context unless external work is supplied`
 - TO: `### Requirement: Human delivery entry dispatches from the presiding session unless external work is supplied`
 
+## ADDED Requirements
+
+### Requirement: Change Review presides in the change's planner
+Change Review Preflight and Stage 2 SHALL run in the change's planner session. An isolated Stage 1 SHALL be dispatched from that session and its result SHALL return to it. Owner approval SHALL be asked only for proposed protected meaning, execution and completion, and for any new review issue that needs an owner decision; every other transition SHALL route automatically.
+
+#### Scenario: Stage 2 in the planner
+- **WHEN** an executor hands a completed delivery to Change Review
+- **THEN** the planner presides over Preflight and Stage 2, and the executor runs no review
+
+#### Scenario: Ready for acceptance
+- **WHEN** Stage 2 finds no open finding and Human Acceptance is pending
+- **THEN** the planner presents Human Acceptance and asks the owner to approve completion in the same question
+
 ## MODIFIED Requirements
 
 ### Requirement: Planning-artifact corrections route through Update and Plan Review before Execute
-For each delivery finding, Change Review Stage 2 SHALL decide whether it is a correction within existing protected meaning, routed to Change Execute, or a possible plan change, routed to Plan Review Stage 2 in the change's planner through the helper's return route, or a fresh planner when it falls back. Change Review SHALL NOT disposition plan changes itself. A plan correction SHALL return to this Change Review through Change Update, Plan Review and Change Execute.
+For each delivery finding, Change Review Stage 2 SHALL decide whether it is a correction within existing protected meaning, routed to Change Execute, or a possible plan change, routed to Plan Review Stage 2 in the same planner session. Change Review SHALL NOT disposition plan changes itself. A plan correction SHALL return to this Change Review through Change Update, Plan Review and Change Execute.
 
 #### Scenario: Correction requires a planning edit
 - **WHEN** a finding may require planning artifacts to change

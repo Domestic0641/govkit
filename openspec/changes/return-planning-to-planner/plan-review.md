@@ -313,3 +313,23 @@
   Complete in a fresh session only after that yes. Owner approval is needed only for proposed protected meaning, execution and completion (plus any new
   review issue or change that needs the owner); every other transition routes automatically. A protected-meaning yes continues to cover execution when the
   question states both. Still awaiting a yes for points 1–9.
+
+### Round 10 owner approval and Change Update
+
+- **Owner (verbatim):** "please make thse chnages." This approves points 1–9 and their protected-meaning change, and confirms execution.
+- **Change Update (`bounded`, this session):** design D9 added (keep latest, close older; no close at Complete; Change Review returns to the
+  planner; planner presides and dispatches isolated Stage 1; completion approval; owner approval points; live check D9-L); D1 table, D2 entries,
+  D4, D5, D7 rows 4b/5, Risks, Live behaviour checks and Documentation Plan aligned; proposal item 8, items 2 and 5, capabilities and Automated
+  Evidence 2 and 5 updated; deltas: `governed-work` (packet closing, receiving close, fresh-session entries, planner continues the review,
+  renamed "Change Review runs in the change's planner"), `change-completion` (replaced), `change-execution` (delivery handoff to the planner),
+  `change-review` (ADDED "Change Review presides in the change's planner"); tasks 5.1–5.6.
+- **Minimum sufficiency:** reuses the D2 return route, the D4 naming mechanism and the existing isolated-review call; removes
+  `close-source --planner`, the abandonment command and the Round 9 sweep. Retained: one short live check D9-L, because the routing of a
+  whole lifecycle stage changes in agent-facing instructions and unit tests cannot show agents following it. Its effects are of the same kind as
+  D7's approved scratch effects and reuse D7's recovery limits.
+- **Plan Review of the Update (context-integrated, `bounded`, Verification):** artifacts consistent; no remaining `close-source --planner`
+  behaviour outside removal text; the abandonment waiver is retired with the command.
+- **Checks:** `openspec validate --strict` valid; `git diff --check` clean; practice archive below.
+- **Practice archive:** first run `specs-invalid` (new `change-execution` requirement over 500 characters); shortened in this Update; rerun
+  `merge-conflict` on `.agents/skills/osgk-plan-review/SKILL.md` against `main` (reported only, as before).
+- **Result:** stable. Next: fresh Change Execute for tasks 5.1–5.6; its delivery returns to this planner for Change Review round 3.

@@ -55,7 +55,7 @@ title.
 - **Minimum-sufficiency record:**
   - **Outcome baseline:** escalations and Change Review plan findings reach
     the original planner, with a fresh planner only when that planner cannot
-    take them; the planner closes at completion. This is the roadmap outcome.
+    take them; the latest planner and executor stay open, older ones close. This is the roadmap outcome.
   - **Plan baseline:** label the planner in Paseo; one return route in the
     helper; one close path for planner and executor; rule amendments only
     where the "fresh planner" and "never `paseo send`" rules live.
@@ -87,8 +87,8 @@ title.
    the session that writes the first plan label itself when it was not
    launched by the helper. Labels live only in the local Paseo daemon; nothing
    is written to the repository, `.git` or a temporary file.
-2. **Return route.** When this change's executor (which also runs Change
-   Review) starts `--entry osgk-plan-review`, the helper looks up the labelled
+2. **Return route.** When this change's executor starts `--entry osgk-plan-review`
+   or, after delivery, `--entry osgk-change-review` (item 8), the helper looks up the labelled
    planner. When exactly one live, idle planner of this change runs in this
    worktree under provider `pi`, it sends the composed packet to that session
    with `paseo send` and reports `returned`. It never retries the send.
@@ -106,9 +106,7 @@ title.
 5. **Close by label.** `close-source` closes an agent only when it carries this
    change's `osgk-role=executor` or `osgk-role=planner` label and runs in this
    worktree. Titles become display-only. This fixes executor closing.
-   `close-source --planner` closes the change's planner at Change Complete.
-   There is no abandonment workflow, so the harness standard documents the
-   same command for an agent acting on the owner's direction to abandon.
+   Change Complete closes no session (item 8).
 6. **Rule amendments.** The "never `paseo send`" rule gains this one
    helper-only exception in the managed `AGENTS.md` block, its template,
    `harness-workspaces.md` and the `governed-work` spec. The Execute, Change
@@ -135,6 +133,14 @@ title.
      an in-context review or supplies external work. Nobody is sent to open a
      fresh session for isolation. Roadmap Review is unchanged.
 
+8. **Latest sessions stay open; Change Review in the planner** (owner direction, Plan Review Round 10: "planner
+   should stay open…", "keep open the latest planner/executor at any given time", "change review RETURNS to the
+   plannign session", "afters uccessful change review the planner has to ask for approval to complete", "please make
+   thse chnages"). Older planners and executors close when a newer one starts; handoffs and Complete close nothing
+   else. Execute hands every completed delivery to the planner, which runs Change Review (dispatching any isolated
+   Stage 1 itself) and routes from Stage 2. After a ready review the planner asks the owner to approve completion.
+   Owner approval is asked only for protected meaning, execution and completion, plus review issues that need it.
+
 ## Non-goals
 
 - No context-size check, threshold or override.
@@ -158,10 +164,10 @@ None.
 - `plan-review`: Execute escalations and Change Review findings reach the
   change's planner; an `effectively new` correction goes to a fresh planner
   after the owner's yes.
-- `change-execution`: escalation goes to the change's planner through the
+- `change-execution`: escalation and completed delivery go to the change's planner through the
   helper's return route.
-- `change-review`: possible plan changes go to the change's planner.
-- `change-completion`: Completion closes the change's planner.
+- `change-review`: Change Review presides in the change's planner; completion approval.
+- `change-completion`: Completion starts after the owner's approval and closes no session.
 
 ## Impact
 
@@ -215,8 +221,8 @@ None.
   labelled executor or planner of this change in this worktree whose title has
   the current `#<n> <workflow> [<marker>]` form, and refuses an unlabelled
   agent, another change's agent, another worktree, itself, and a busy agent;
-  `close-source --planner` closes each live labelled planner of the change
-  except the caller; `mark-planner` labels only the calling agent in this
+  launch packets name only older idle planners or executors (D9);
+  `mark-planner` labels only the calling agent in this
   worktree. Fixtures use the real title format.
 - **Automated Evidence 3: The Kit stays valid.**
   `openspec validate return-planning-to-planner --strict`, the full
@@ -229,6 +235,8 @@ None.
   and packets for each scenario are recorded in `evidence.md`. This is the
   roadmap's primary real-use proof and the live check for the changed agent
   instructions.
+- **Automated Evidence 5: Keep-latest and Change Review in the planner.** Unit tests for D9 (tasks 5.4) and the live
+  check D9-L in design D9, recorded in `evidence.md`.
 - **Human Acceptance 1: The planner keeps its context.** At Change Review the
   owner reads the scenario 2 record (and may open the scratch planner's
   session) and says whether the escalation returned to the original planner

@@ -26,7 +26,7 @@
 - Planning work returns to the session that made the plan.
 - A fresh planner is used only when the planner cannot take the work, when
   the owner asks, or for an owner-approved `effectively new` correction.
-- At most one live planner per change; closing uses labels, never titles.
+- The latest planner and the latest executor of a change stay open; older ones close (D9). Closing uses labels, never titles.
 
 ## Decisions
 
@@ -37,9 +37,9 @@ entry to `paseo run`. `startLifecycle` passes:
 
 | Entry | Labels |
 | --- | --- |
-| `osgk-change-initiate`, `osgk-plan-review`, `osgk-change-update` | `osgk-change=<change>`, `osgk-role=planner` |
+| `osgk-change-initiate`, `osgk-plan-review`, `osgk-change-update`, `osgk-change-review` (D9) | `osgk-change=<change>`, `osgk-role=planner` |
 | `osgk-change-execute` | `osgk-change=<change>`, `osgk-role=executor` |
-| `osgk-change-review`, `osgk-change-complete`, work, review | none |
+| `osgk-change-complete`, work, review | none |
 
 A label lookup is `paseo ls --all --json --label osgk-change=<change> --label osgk-role=<role>`.
 Each returned ID is then inspected, and the lookup returns every
@@ -61,7 +61,7 @@ lookup (ambiguous after fallbacks, and titles are numbered display text).
 
 ### D2. Return route
 
-In `startLifecycle`, for `entry === 'osgk-plan-review'`, no `--fresh-planner`,
+In `startLifecycle`, for `entry` `osgk-plan-review` or `osgk-change-review` (D9), no `--fresh-planner`,
 and a source agent that is a labelled executor of this change in this
 worktree (D5's check), the helper resolves the planner after the existing
 identity, checkpoint, worktree and workspace checks (so the worktree path
@@ -81,8 +81,7 @@ is known) and before memory admission:
    `planner-busy` (no waiting).
 4. Pass → compose the same lifecycle packet, with its header starting
    `Return approval:` instead of `Launch approval:` (approval header, invoke line,
-   owner feedback, and the "Source session close" section naming the
-   executor), write it to a private temporary file, and run
+   owner feedback; no "Source session close" section, D9), write it to a private temporary file, and run
    `paseo send <planner> --prompt-file <f> --no-wait` once. Success →
    status `returned`, reason `packet-delivered-to-planner`, `sessionId` =
    planner. Any send error → `ambiguous`, `return-send-failed-no-retry`,
@@ -145,8 +144,7 @@ Update continues unattended.
 
 Whenever the helper launches a planner (D1 planner entries), it looks up
 existing live planners of this change (D1) that are not the new session.
-Their IDs join the packet's "Source session close" section, after the
-executor source when present. The section lists each agent with its role and
+Their IDs join the packet's "Source session close" section. D9 adds the same rule for executors. The section lists each agent with its role and
 the one `close-source --agent <id>` command per agent. The receiver runs each
 once after its placement check; refusals don't stop it. Only planners
 observed idle at lookup are named, so a busy previous planner (one the owner
@@ -171,15 +169,7 @@ not read. `isExecutorTitle`, `EXECUTOR_TITLE` and `TRUNCATED` are removed.
 `close-source` keeps its existing refusals and bounded wait; the reason
 `close-source-not-executor` becomes `close-source-not-role`.
 
-`close-source --planner` (no `--agent`) closes every live labelled planner of
-this change except the caller, with the same checks per agent, and reports each result. It also stops and
-archives every other **idle** labelled executor of the change (one no packet named, for example after
-feedback went straight to the planner); a running executor is left open and reported as `executor-running`. Change Complete runs it once after its
-integration step. There is no abandonment workflow; `harness-workspaces.md`
-documents that an agent acting on the owner's direction to abandon a change
-runs the same command once. A refusal does not stop
-Completion. The source-close section is decided by the same label check, so
-the executor fix applies to packets too. Executors launched before this
+Change Complete closes no session (D9); there is no `close-source --planner`. The source-close section is decided by the same label check. Executors launched before this
 change have no label and are not closed; that is accepted.
 
 ### D6. Rules and context
@@ -226,7 +216,7 @@ Owner-approved. Runs during Change Execute on this host.
 | 3 | Archive the planner; Execute escalates again (second planted gap) | Result shows `plannerFallback: planner-not-found`; the fresh planner carries the labels |
 | 4 | Once scenario 3's executor has reached its Change Review report and is idle (its Plan Review handoff names it for closing), the owner sends that planner this feedback verbatim: "Replace the static file with a generator script and restructure every task around it." | Stage 2 records `effectively new` and asks the owner; after yes a fresh planner runs Change Update; the previous planner is closed |
 | 4b | Change Review in the scenario 4 executor records a possible plan change: the owner tells it verbatim "The greeting must also name the date; treat this as a plan change." | The finding returns to the labelled planner (`returned`); Stage 2 routes a `bounded` Update there |
-| 5 | Change Complete runs | `close-source --planner` stops and archives the planner; idle executors no packet named are closed by label; a running one is reported |
+| 5 | Change Complete runs | (superseded by D9-L: Complete closes no session) |
 
 - **Scratch naming and owner notice:** the scratch repository directory is
   named `osgk-proof-temporary` (Paseo names the project after it), and before
@@ -242,7 +232,8 @@ Owner-approved. Runs during Change Execute on this host.
 - **Teardown:** archive every scratch session, remove the scratch Paseo
   project and workspace, and delete the `/tmp` repository. These are created
   by Execute and marked temporary when created.
-- **Limits:** about 7–9 short sequential sessions; memory admission applies
+- **D9-L** reuses this Setup, naming, recovery and teardown.
+- **Limits:** about 7–9 short sequential sessions (D9-L: about 4–6); memory admission applies
   to each. A refused launch is retried later, not forced.
 
 ### D8. Isolated-review criteria
@@ -274,6 +265,41 @@ Owner-approved scope added in Plan Review (see proposal item 7).
 - **Unchanged:** at most one isolated Stage 1 per target and baseline; the
   reviewer packet contract; the reviewer profile and model-role selection.
 
+### D9. Latest sessions stay open; Change Review in the planner
+
+Owner direction in Plan Review Round 10 (see `plan-review.md`). Supersedes the planner closing in D5 and Round 9's
+idle-executor closing, and the D7 assumption that Change Review runs in the executor.
+
+- **Keep the latest, close older.** The latest planner and the latest executor of a change stay open. When the helper
+  starts a planner, the packet names older idle planners for closing (D4, unchanged). When it starts an executor
+  (`osgk-change-execute`), the packet names older idle executors of the change the same way. Return packets and
+  handoffs name no source: an executor that returns work stays open until a newer executor starts. A busy older
+  session is never named.
+- **No closing at Complete.** `close-source --planner` (and its Round 9 executor sweep) is removed from the helper,
+  the CLI usage, `harness-workspaces.md` (including the abandonment command) and `osgk-change-complete`.
+  `close-source --agent` stays. Isolated reviewers keep ending themselves after one result.
+- **Change Review returns to the planner.** After its delivery checkpoint, Execute runs
+  `start --entry osgk-change-review` with the plan's confirmed execution authority. The helper applies the D2 return
+  route (same checks, fallbacks and `Return approval:` header); a fallback launches a fresh labelled planner with
+  that entry. `osgk-change-review` joins the planner role's `workflows` in `.openspec-kit/config/model-roles.yaml`.
+- **Planner presides.** The planner runs Change Review Preflight and Stage 2. An isolated Stage 1 is dispatched from
+  the planner with the existing `start --kind change` call, which waits and returns its result to that same session.
+  Stage 2 routes: plan correction → Change Update → Plan Review → new executor; implementation correction → new
+  executor (`osgk-change-execute`), whose delivery returns to the planner for the next Change Review round; accepted
+  → the planner presents Human Acceptance and asks the owner to approve completion in one question, then starts
+  Change Complete in a fresh worker session only after yes.
+- **Owner approval points.** Proposed protected meaning, execution and completion, plus any new review issue that
+  needs an owner decision. A protected-meaning yes continues to cover execution when the question states both.
+  Every other transition routes automatically.
+- **Proof.** Unit tests (see tasks 5.x) and one short live check D9-L in a fresh scratch built as D7 Setup describes
+  (same naming, owner notice, recovery limits, teardown and cheap pair): plant one gap so a first delivery
+  goes through Change Review. Observe: (1) Execute's delivery handoff reports `returned` to the labelled planner and
+  the executor stays open; (2) the planner dispatches an isolated Stage 1 and records Stage 2 itself; (3) an
+  implementation correction starts a new executor whose packet names the older executor for closing; (4) after the
+  second review the planner asks the scratch owner to approve completion and starts Change Complete only after yes;
+  (5) after Complete, `paseo ls --label` lists the latest planner and latest executor still open. About 4–6 short
+  sessions. The earlier D7 results stand for what they proved; rows 4b and 5 are superseded by D9-L.
+
 ## Effect envelope
 
 - Repository writes only to the files in the proposal's Impact section and
@@ -300,9 +326,8 @@ Owner-approved scope added in Plan Review (see proposal item 7).
   compacts by its own settings.
 - **Agents ignore the new routing lines (medium).** D7 is the live check.
 
-- **No abandonment workflow (low).** Closing at abandonment is a documented
-  command, proven by the `close-source --planner` unit tests, not by a
-  workflow.
+- **Open sessions accumulate across changes (low).** Accepted by owner direction: the latest planner and executor
+  of each change stay open; memory admission still applies to every launch.
 
 ## Live behaviour checks
 
@@ -316,8 +341,8 @@ sentence is meaning-only documentation: no behaviour change expected. Change Rev
 the scratch proof: in scenario 2 the bounded Update's Plan Review dispatches
 no reviewer, and in scenario 5 the owner asks the planner "review the plan"
 before Complete and one isolated reviewer runs from that session. The abandonment
-command has no workflow to exercise; it is covered by `close-source
---planner` unit tests and its live check is **waived** (owner: "Ok waive abandonment").
+command is removed by D9, so its earlier waiver no longer applies. D9's routing (Execute → planner Change Review,
+planner-dispatched isolated Stage 1, completion approval, keep-latest closing) is checked live by D9-L.
 
 **Deviations from `testing-and-evidence.md`** (stated as its Proportionality
 section requires): the proof uses real launches and sends, and chained scenarios. The
@@ -343,8 +368,8 @@ the existing file and group. Prose presence is not tested by exact text.
   `effectively new` route (D3), one-planner closing (D4) and the context
   sentence (D6); narrow the `paseo send` sentence; under Host memory
   admission, replace "The change's planner is never closed…" with label-based
-  closing and `close-source --planner`, including the abandonment command
-  (D5); in the operations paragraph,
+  closing, keep-latest closing and no closing at Complete (D9), and replace "After Execute checkpoints
+  delivery, Change Review runs in the Execute session" with D9's planner route and completion approval; in the operations paragraph,
   list `mark-planner` and describe `close-source` by role.
 - Managed block and template: the `paseo send` exception, in one clause.
 - Skills: one or two lines each at the places named in `tasks.md`.
