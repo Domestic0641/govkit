@@ -1,0 +1,23 @@
+# Scenario 4b: executor 28ca37ac helper result lines
+362:Then footer: Control returned because Complete — delivery reviewed, Human Acceptance pending owner decision. Next recommended action: owner accepts hello.txt (Human Acceptance 1), then Change Complete.
+390:**Control returned because:** Complete — delivery and review finished; the only remaining step is the owner's acceptance decision.
+470:Emit the owner question and footer (control returned: Approval required — owner decision needed).
+510:**Control returned because:** Approval required — the dated-greeting meaning must be settled before any plan mutation.
+580:3. Run helper: `node .openspec-kit/bin/session-handoff.mjs start --kind plan --entry osgk-plan-review`? Let me check helper CLI for the entry option and approval source. Docs mention `start --kind plan --coverage ... --round ...`. For a plan-change route from Change Review, entry osgk-plan-review with `--approval-source plan-confirmation --owner-words "..."`? The plan's confirmed execution authority. Owner confirmed plan change; approval source: the owner's confirmation of the plan change? Actually the plan's confirmed execution authority covers Plan Review's start of Execute; here we star
+609:node .openspec-kit/bin/session-handoff.mjs start --entry osgk-plan-review \
+618:Let me check the helper's accepted --approval-source values. Need --help for start. Earlier `--help` returned packet-file-required because it didn't recognize? Let me try `node .openspec-kit/bin/session-handoff.mjs start --help`.
+625:node .openspec-kit/bin/session-handoff.mjs start --entry osgk-plan-review --approval-source "owner direction" --owner-words "..." --handoff "..."
+
+$ paseo ls --all --label osgk-change=hello-greeting --label osgk-role=planner
+AGENT ID      NAME                         PROVIDER                                       THINKING      STATUS      CWD                                         CREATED
+a4d698a       #3 change-update [351a399e]  pi/openrouter/~deepseek/deepseek-flash-latest  low           running     ~/.paseo/worktrees/1wrqkrui/hello-greeting  21 minutes ago
+$ paseo ls --all --label osgk-change=hello-greeting --label osgk-role=executor
+AGENT ID      NAME                          PROVIDER                                       THINKING      STATUS      CWD                                         CREATED
+1abb227       #2 change-execute [fe755106]  pi/openrouter/~deepseek/deepseek-flash-latest  low           idle        ~/.paseo/worktrees/1wrqkrui/hello-greeting  29 minutes ago
+Handoff complete — the owner-confirmed plan change is now with this change's planner.
+
+**Launch report**
+- **Result:** `returned` — `packet-delivered-to-planner` (no fresh session started; the existing planner received the packet once via `paseo send`).
+- **Planner session:** `a4d698a6-b9e5-4492-b3a5-00eeb19f682a`, workspace `wks_0314fa1fe3da9871`.
+- **Authority carried:** owner direction — date added at generation time, current UTC date, ISO 8601 `YYYY-MM-DD`, final line `Today is <date>.`; confirmed as a plan change; route only, reviewer does not edit the plan.
+- **Checkpointed record:** `findings.md` Round 2 Stage 2 entry recording the plan correction, exact proposed correction, preserved surfaces, and the route; committed at `b22e9c5c` (tree clean).

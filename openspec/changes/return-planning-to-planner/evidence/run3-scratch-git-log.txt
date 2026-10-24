@@ -1,0 +1,28 @@
+07abf5ee complete: archive accepted hello-greeting dated delivery
+d513e803 review: record accepted dated delivery for hello-greeting
+170ebb88 execute: deliver dated hello-greeting (generation-time UTC date)
+1d84cf71 review: record bounded Plan Review of dated greeting, stable at d719756b
+d719756b update: add generation-time UTC dated line to hello-greeting plan
+b22e9c5c review: record owner-confirmed dated-greeting plan change and route to planner
+306b3218 review: record Round 2 bounded delivery review for hello-greeting generator
+86014fd6 execute: deliver hello-greeting generator plan
+1b8cf7e9 review: record waived isolated Stage 1, context-integrated findings and stable plan
+e7e169df update: fix hello-greeting generator checks and failure-path proof
+04576c43 review: record second unusable isolated Plan Review Stage 1 and owner stop
+6c7948ce review: record isolated Plan Review Stage 1 unusable for hello-greeting
+02d834f6 update: restructure hello-greeting around scripts/greet.mjs generator
+346e5e75 plan-review: record owner option A correction and effectively-new decision for hello-greeting
+1af5d8d5 review: record hello-greeting Stage 1 result and Stage 2 dispositions
+a286ddc9 execute: complete hello-greeting suffix append at task 2.1
+cec12825 plan-review: record owner suffix decision and stable plan for hello-greeting
+4cc7449e owner: supply external suffix fixture (scratch owner)
+0a25f550 plan-review: record suffix prerequisite escalation for hello-greeting
+10e3f510 execute: deliver greeting-source fixture and hello.txt, blocked at task 2.1
+84adb66c update: record stable plan review for hello-greeting correction
+6088dab3 update: create greeting source fixture in hello-greeting task 1
+5c912318 initiate: record plan review escalation for hello-greeting
+0e130d6e execute: record missing fixture prerequisite for hello-greeting
+4fb59f9f initiate: record stable plan review for hello-greeting
+2da557c3 initiate: record plan review blocker for hello-greeting
+ee9bbea1 initiate: plan hello-greeting fixture-driven delivery
+1b894387 scratch base (squashed delivered tip bfc35954)

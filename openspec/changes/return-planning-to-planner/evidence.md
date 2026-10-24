@@ -163,3 +163,78 @@ Scratch: `/tmp/osgk-b-proof.kt6lDV`, project `prj_c55a8f6eb7b5ce4e`, workspace `
 - **Recommendation:** diagnose first; then (a) or (c).
 - **Other facts for the planner:** the cheap model started Change Execute twice from Initiate (unrelated to this change); the scratch worktree and
   `/tmp/osgk-b-proof.kt6lDV` remain; delivered tip `159dc95b`; remaining tasks 4.2 and 4.3.
+
+## Task 4.2 — scratch run 3 (corrected D7; delivered tip `bfc35954`, squashed one-commit clone) — in progress
+
+Rebuild count: 0 of 2 (run 2's removal happened before the corrected D7; its leftover directories and worktree were deleted first).
+
+- **Setup (temporary):** `/tmp/osgk-b-proof.T2O6h9/osgk-proof-temporary` (squashed base `1b894387`; this change's directory removed), project
+  `prj_2feee715493f357c` named `osgk-proof-temporary`, workspace `wks_0314fa1fe3da9871` (`change/hello-greeting`, cwd
+  `/home/ubuntu/.paseo/worktrees/1wrqkrui/hello-greeting`), same overlay and pair as before (`openrouter/~deepseek/deepseek-flash-latest`, low;
+  owner's earlier answer reused). The owner was told the project name and that removing it ends the run before the first session.
+- **Initiate start:** one direct `paseo run`, agent `2513347c-e987-4e5b-b2b8-0e5d9a2ce8b2`.
+
+### Run 3 observations so far (scratch change `hello-greeting`; full lists in `evidence/run3-*.txt`)
+
+- **Scenario 1 (passed):** hand-started Initiate `2513347c…` finished planning; `paseo ls --all --label osgk-change=hello-greeting --label osgk-role=planner`
+  listed it (idle, not closed) and the executor list showed the new executor (`evidence/run3-s1-labels.txt`). The scratch repository stayed clean (no
+  planner record in it). Scratch-owner notes: Plan Review in the planner stopped on the missing fixtures before Execute; I answered as scratch owner
+  that they are external prerequisites and to carry on (my first prompt also kept one `hello-note` name by a substitution slip; the agent noticed it and used the right branch).
+- **Scenario 2 (passed):** executor `838ef2cd…` hit the missing `fixtures/greeting-source.txt` and escalated; the packet reached the same planner `2513347c…`
+  (no new planner), the executor was closed (gone from the labelled list), the planner recorded the escalation in its own Plan Review, and after my scratch-owner
+  decision (create the source fixture in task 1 only) it ran a bounded Update and Plan Review in the same session (commits `6088dab3`, `84adb66c`) and started
+  fresh executor `d783af96…` (`evidence/run3-s2-state.txt`).
+- **Scenario 3 (passed):** after I archived the planner (`paseo archive 2513347c`, 02:43:02Z), executor `d783af96…` hit the second planted gap
+  (`fixtures/greeting-suffix.txt`) and its helper call reported `launched` with fallback `planner-not-found`; fresh planner `99bfb444…` appeared in the
+  labelled planner list and the executor was closed (`evidence/run3-s3.txt`).
+- **Scenario 4 precondition and first half (passed):** I supplied the suffix as scratch owner (commit `4cc7449e`); the planner handed off to fresh executor `1abb227f…`, which
+  ran an isolated Change Review reviewer and stopped idle at Human Acceptance. I then sent the planner the verbatim feedback. Stage 2 judged it
+  `effectively new`, did not mutate, and asked the scratch owner; after my yes, the helper started fresh planner `a4d698a6…` (change-update) and the
+  previous planner `99bfb444…` disappeared from the labelled list (closed).
+- **Reviewer failure (cause: cheap model, not the route):** the isolated Plan Review reviewers (`08cbaa10…`, `e46b21c8…`, provider `pi-reviewer`, the cheap pair) both
+  finished without emitting a usable result; the planner stopped as the Kit requires, and I (scratch owner) authorized one retry, which failed the same way.
+  A third identical attempt would repeat an approach already tried, so I waived the isolated Stage 1 for this correction (scratch owner, waived not passed).
+  This does not touch the return route under test, and it is a limitation: this run does not show an isolated plan review succeeding on the cheap model.
+- **Scenario 4b (passed):** executor `28ca37ac…` (Change Review idle) received the verbatim sentence, asked the scratch owner for the date meaning (I chose UTC ISO date line),
+  and its helper call reported `returned` / `packet-delivered-to-planner` to the labelled planner `a4d698a6…`; no new planner started and the executor was closed
+  (`evidence/run3-s4b.txt`). The same planner ran a `bounded` Update and a context-integrated Plan Review (Round 8; scratch commits `d719756b`, `1d84cf71`) and started
+  fresh executor `b95af7d1…`.
+- **Scenario 5 (passed, with one limitation):** I accepted Human Acceptance 1 and approved the Change Complete launch as scratch owner. Change Complete `b078be35…` archived
+  and integrated locally (no push), then reported `source-closed` and `planners-closed`; the planner list is empty and `b95af7d1…` and the planners are archived
+  (`evidence/run3-s5.txt`; scratch history in `evidence/run3-scratch-git-log.txt`).
+- **Limitation for Review (not a plan contradiction):** scenario 3's executor `1abb227f…` stayed open and idle through completion. No packet named it, because in scenario 4 the
+  scratch owner sent the feedback straight to the planner rather than the executor handing off. This matches the delivered spec (close-source only closes agents a packet names,
+  plus planners at completion) but is wider than the design's scenario 5 row wording "executors are closed by label". I archived it during teardown.
+- **Other limitations:** model-failure and waiver as above (isolated Plan Review not shown working on the cheap pair); the scratch Initiate session was hand-started
+  with `mark-planner` self-labelling as D7 requires; every scratch owner answer came from me, the Execute agent, not a person.
+- **Rebuilds used:** 0 of 2. No outside interruption occurred in run 3.
+
+### Task 4.2 teardown (run 3)
+
+Archived all scratch sessions (`b078be35…`, `1abb227f…`, earlier ones were closed by the Kit), archived workspace `wks_0314fa1fe3da9871`, deleted project
+`prj_2feee715493f357c` (`osgk-proof-temporary`, `paseo project delete`), and deleted `/tmp/osgk-b-proof.T2O6h9`, `/tmp/osgk-b-proof.path` and
+`/home/ubuntu/.paseo/worktrees/1wrqkrui`. Afterwards `paseo project ls` shows no `proof` project and `paseo ls --all` shows no live agent in that cwd. Run 2's leftover
+directories and worktree were deleted before run 3. Nothing outside the scratch project was touched.
+
+## Task 4.3 — Human Acceptance 1 preview (no owner answer recorded)
+
+**Question for the owner:** did the escalation return to the original planner with its earlier context? The scratch project is deleted, so the planner's session
+cannot be opened; the record to read is the transcript excerpt in [evidence/run3-s2-planner-transcript.txt](evidence/run3-s2-planner-transcript.txt) (scenario 2, original
+planner `2513347c…`), with the labelled lists in `evidence/run3-s2-state.txt` and `evidence/run3-s1-labels.txt`.
+
+What the excerpt shows, for the owner to weigh:
+
+- The packet arrived in the original planner's own session ("This is a return to this change's planner session, not a new session"), with the executor named for
+  closing; the planner closed it, then ran Stage 2 itself and answered the scratch owner. No second planner existed (labelled list: one planner).
+- The planner's reply refers to "the earlier owner limit" (the scratch owner's instruction, given in that same session before Execute started) when it said it could not
+  create the fixtures. That is the context a fresh planner would not have had without the packet.
+- Later rounds in the same session (scenarios 2 and 4b) ran the bounded Updates and Plan Reviews there; scenario 3 shows the fresh-planner fallback
+  (`planner-not-found`) when the original was archived.
+
+Points the owner should know before answering:
+
+- **What the cheap model could not do:** isolated plan reviews failed twice on the cheap pair and I waived that check in the scratch (not part of the return route).
+- **Idle executor left open:** `1abb227f…` stayed idle after completion because no packet named it (spec-consistent; see the scenario 5 limitation above).
+- **Everything came from the Execute agent playing the scratch owner and the scratch agents:** the observation proves the routing and the instructions work; it does not prove
+  a person would judge the planner's context as "kept". That judgement is exactly Human Acceptance 1.
+- Automated Evidence 1–3 passed (task 4.1); Automated Evidence 4 (this live proof) is recorded above for scenarios 1–5 and 4b with the limitations stated.

@@ -1,0 +1,8 @@
+$ paseo ls --all (agents in hello-greeting cwd, incl. archived flag)
+  d783af96 #2 change-execute [3d0e379f] running None None
+  2513347c scratch initiate (hand-started) idle None None
+Usage: paseo archive [options] <id>
+
+Archive an agent (soft-delete)
+
+Arguments:

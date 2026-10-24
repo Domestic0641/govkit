@@ -111,10 +111,10 @@
 
 - [x] 4.1 Run Automated Evidence 1–3 and the 3.6 tests and record the results in
   `evidence.md`.
-- [ ] 4.2 Run the D7 scratch proof: ask the owner for the cheap model pair,
+- [x] 4.2 Run the D7 scratch proof: ask the owner for the cheap model pair,
   write the scratch overlay, start Initiate by the approved direct
   `paseo run`, run scenarios 1–5 and 4b, record each observation in `evidence.md`, then tear
   down as D7 describes and record the teardown. Follow D7's scratch naming,
   owner notice and recovery from outside interruption (at most two rebuilds).
-- [ ] 4.3 Prepare the Human Acceptance 1 preview for Change Review. Do not
+- [x] 4.3 Prepare the Human Acceptance 1 preview for Change Review. Do not
   record an owner answer.
