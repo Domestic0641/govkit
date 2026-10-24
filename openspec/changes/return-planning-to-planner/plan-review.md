@@ -288,3 +288,19 @@
   (4) Change Complete closes no planner or executor; `close-source --planner`, its abandonment use, the Round 9 idle-executor closing and their delta
   scenarios are removed. (5) Isolated reviewers keep archiving themselves. Unit tests replace the affected close tests; no live rerun.
 - **Expected coverage:** `bounded`. **Status:** awaiting the owner's yes.
+
+### Round 10 owner addition — Change Review moves to the planner
+
+- **Owner (verbatim):** "the execution session launched the isolated change review. and then disposed the findings in the execution session itself.
+  change review should happen in planning agent . stage 1 may or may not be isolated, but stage 2 should be in a planning agent, which then may edit the
+  plan or dispatch a new execution agent." (cited session `01a16bc6…`).
+- **Assessment:** the executor followed current Kit rules: `harness-workspaces.md` ("After Execute checkpoints delivery, Change Review runs in the
+  Execute session") and this plan's D7 rows 4/4b assume it. Not a delivery defect; a new owner direction that fits this change's outcome (planning
+  decisions belong to the planner).
+- **Proposed addition (protected meaning):** (6) When Execute checkpoints delivery, it hands off to the change's planner through the helper's return route
+  with entry `osgk-change-review` (fallback: fresh planner, as for escalations). (7) The planner runs Change Review Preflight and Stage 2; Stage 1 is isolated
+  or in context under the existing selection rules. (8) From Stage 2 the planner routes: plan correction → Change Update → Plan Review → new executor;
+  implementation correction → new executor (Change Execute); accepted → Change Complete in a fresh session. Executors never run Change Review.
+  Affects `harness-workspaces.md`, `osgk-change-execute`, `osgk-change-review`, the helper's entry→role map (Change Review becomes a planner entry),
+  the `change-review`/`change-execution` deltas, D4/D7 (rows 4, 4b) and tests.
+- **Expected coverage:** `bounded` (extends the same return-to-planner result). **Status:** awaiting the owner's yes for points 1–8.
