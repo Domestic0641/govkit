@@ -742,20 +742,28 @@ SHALL enter Stage 2 directly under its original source.
 - **WHEN** the owner requests review of an eligible stable roadmap, complete plan, or completed delivery
 - **THEN** the owning wrapper performs context-integrated review and records findings and recommendations even though no automatic mutation handoff occurred
 
-### Requirement: Human-entry Stage 1 is presided unless external work or explicit isolation applies
-Stage 1 SHALL inspect the complete necessary target in the presiding context
-without calling the result independent, unless the owner supplies applicable
-owner-operated external Stage 1 work under the shared external-advisory
-procedure or that same invocation explicitly requests isolated, fresh, or
-sub-agent review.
+### Requirement: Owner-requested review uses one isolated Stage 1
+When the owner asks for Plan or Change Review, Stage 1 SHALL be one isolated read-only reviewer for the current target and checkpoint, dispatched from the session where the owner asked, unless the owner supplies applicable external Stage 1 work or asks for an in-context review. The request SHALL NOT need the words isolated, fresh or sub-agent. Roadmap Review SHALL return its manual or External Advisory packet as before.
 
 #### Scenario: Owner requests review without a preceding mutation
-- **WHEN** the owner requests review of an eligible stable roadmap, complete plan, or completed delivery
-- **THEN** the owning wrapper performs context-integrated review and records findings and recommendations even though no automatic mutation handoff occurred
+- **WHEN** the owner requests review of an eligible stable plan or completed delivery with no automatic handoff
+- **THEN** the owning wrapper dispatches one isolated Stage 1 and records findings and recommendations
 
 #### Scenario: Human explicitly requests isolated review
-- **WHEN** the same eligible human invocation requests isolated, fresh, or sub-agent review without supplying applicable external Stage 1 work
-- **THEN** one isolated read-only Stage 1 may run without gaining mutation authority
+- **WHEN** the owner's request says isolated, fresh or sub-agent
+- **THEN** one isolated read-only Stage 1 runs without gaining mutation authority
+
+#### Scenario: Owner asks for review in the planning session
+- **WHEN** the owner asks the change's planner to review the plan
+- **THEN** that session dispatches one isolated read-only Stage 1 and presides over Stage 2
+
+#### Scenario: Owner asks for an in-context review
+- **WHEN** the owner asks for review and says to keep it in this session
+- **THEN** Stage 1 runs context-integrated and dispatches no reviewer
+
+#### Scenario: Owner supplies external Stage 1 work
+- **WHEN** a review request includes applicable owner-operated external Stage 1 work for the exact target and checkpoint
+- **THEN** the presiding context checks applicability and local gaps and dispatches no reviewer
 
 ### Requirement: External Stage 1 is prior work and explicit isolation runs once without mutation authority
 Applicable external Stage 1 SHALL enter as prior work: the presiding context
@@ -854,29 +862,20 @@ File count, capability count, document length, or first-result identity SHALL NO
 - **WHEN** Preflight classifies a returned plan and selects Stage 1
 - **THEN** file/capability counts, document length and first-result identity do not replace the factor assessment, and Stage 1 consumes the recorded classification without independently reclassifying
 
-### Requirement: Human entry always uses presided Stage 1 with complete scope
-Every human entry SHALL use context-integrated Stage 1 in the presiding
-context and SHALL NOT dispatch an isolated reviewer, even when coverage is
-`new` or `effectively new` and even when the invocation asks for isolated,
-fresh, or sub-agent review. Preflight SHALL still establish the complete
-inspection scope, limitations, and proportional rigor required for the target.
-Human entry SHALL NOT be represented as independent or reduced automatically
-to a narrow review.
+### Requirement: Human entry keeps complete scope and dispatches from the current session
+Preflight for human entry SHALL still establish the complete inspection scope, limitations and proportional rigor. An owner-requested isolated Stage 1 SHALL run from the current session; the agent SHALL NOT tell the owner to open a fresh session to obtain isolation. Human entry SHALL NOT be reduced automatically to a narrow review, and an isolated Stage 1 SHALL grant no mutation authority.
 
 #### Scenario: Human entry targets a first result
-- **WHEN** a human directly invokes review for an existing first result
-- **THEN** coverage remains `new` while Stage 1 runs in that presiding context
+- **WHEN** the owner asks for review of an existing first result
+- **THEN** coverage remains `new` and the current session dispatches the isolated Stage 1
 
 #### Scenario: Human entry targets an effectively new result
-- **WHEN** a human directly invokes review for an existing effectively new
-  result
-- **THEN** coverage remains `effectively new` while Stage 1 runs in that
-  presiding context; unreliable provenance stops
+- **WHEN** the owner asks for review of an existing effectively new result
+- **THEN** coverage remains `effectively new`, the current session dispatches the isolated Stage 1, and unreliable provenance stops
 
 #### Scenario: Human invocation explicitly requests isolated review
-- **WHEN** a human asks the active bounded-review session to isolate Stage 1
-- **THEN** it refuses internal dispatch and explains the manual fresh-session
-  route
+- **WHEN** the owner asks the active session to isolate Stage 1
+- **THEN** that session dispatches one isolated reviewer and does not send the owner to a fresh session
 
 ### Requirement: Fresh-context review requires a manually opened session
 If the owner wants a fresh context, the workflow SHALL instruct the owner to
@@ -902,23 +901,28 @@ fresh session becomes the presiding context and SHALL NOT redispatch Stage
 - **WHEN** the owner asks the agent to start a new session for the review
 - **THEN** the agent launches one lifecycle session through the helper, and that session presides over the review rather than acting as an isolated Stage 1
 
-### Requirement: Automatic Roadmap and Plan Review isolate only above Verification
-For automatic Roadmap or Plan Review, a `new` or `effectively new` roadmap or
-complete plan SHALL use context-integrated Stage 1 when the recorded
-classification selects Verification because the result is simple, low risk,
-low complexity, reversible, low uncertainty, and directly provable. It SHALL
-use one isolated read-only Stage 1 only when `new` or `effectively new`
-coverage combines with recorded Focused, Deep, or Adversarial rigor.
+### Requirement: Automatic Roadmap and Plan Review isolate only a first result above Verification
+Automatic Roadmap or Plan Review SHALL use one isolated read-only Stage 1 only for `new` coverage with recorded Focused, Deep or Adversarial rigor. Every automatic correction return SHALL be reviewed context-integrated. An `effectively new` return SHALL use isolated Stage 1 only with the owner's yes; the Stage 2 yes that approved the effectively new correction SHALL count, so no second question is asked.
 
 #### Scenario: Simple first planning result reaches review automatically
-- **WHEN** a first Roadmap or Plan result is automatically handed off and the
-  accepted rigor rule classifies it as verification-dominant
+- **WHEN** a first Roadmap or Plan result is automatically handed off and the accepted rigor rule classifies it as verification-dominant
 - **THEN** Stage 1 runs context-integrated with `new` coverage recorded
 
 #### Scenario: Higher-rigor first planning result reaches review automatically
-- **WHEN** a first Roadmap or Plan result is automatically handed off and its
-  rigor requires independent judgment
+- **WHEN** a first complete plan is handed off automatically and its rigor is above Verification
 - **THEN** Stage 1 uses one isolated reviewer
+
+#### Scenario: Correction returns automatically
+- **WHEN** Change Update returns a correction to Plan Review automatically
+- **THEN** Stage 1 runs in the presiding context and dispatches no reviewer
+
+#### Scenario: Correction was approved as effectively new
+- **WHEN** Change Update returns a correction the owner approved in Stage 2 as effectively new
+- **THEN** Preflight records `effectively new`, cites that approval and dispatches one isolated reviewer without asking again
+
+#### Scenario: Agent judges a return effectively new
+- **WHEN** Preflight judges an automatic return `effectively new`
+- **THEN** for a return the owner did not already approve as effectively new, it states why and asks the owner, and dispatches an isolated reviewer only after yes
 
 ### Requirement: Later automatic planning review stays presided unless effectively new above Verification
 A later automatic Roadmap or Plan Review SHALL use context-integrated Stage 1
@@ -935,28 +939,20 @@ rigor above Verification.
 - **THEN** it is classified complete/effectively new and proportional
   complete-pass routing applies
 
-### Requirement: Automatic Change Review isolation follows delivery coverage
-Automatic Change Review SHALL use one isolated read-only Stage 1 when the
-recorded coverage is `new` or `effectively new` and SHALL use
-context-integrated Stage 1 for a reliably `bounded` execution correction or
-revision. `Unbounded` coverage SHALL stop for requalification. Roadmap, plan,
-and delivery SHALL be distinct targets. Missing, stale, conflicting, or
-untrusted baseline or packet facts SHALL fail closed to requalification.
+### Requirement: Automatic Change Review isolates only the first delivery
+Automatic Change Review SHALL use one isolated read-only Stage 1 for the first complete delivery of a change and SHALL review every later delivery correction or revision context-integrated. An `effectively new` later delivery SHALL use isolated Stage 1 only after the owner's yes to the agent's stated reason. `Unbounded` coverage SHALL stop for requalification, and missing or untrusted baseline facts SHALL fail closed.
 
 #### Scenario: Delivery reaches review automatically
 - **WHEN** Change Execute automatically hands off a complete first delivery
 - **THEN** Change Review uses one isolated Stage 1 reviewer
 
 #### Scenario: Bounded delivery correction reaches review automatically
-- **WHEN** a reliable bounded delivery correction returns automatically
-- **THEN** Stage 1 remains context-integrated and rechecks only the correction
+- **WHEN** a delivery correction or revision returns automatically
+- **THEN** Stage 1 stays context-integrated and rechecks the changed surfaces and their direct effects
 
 #### Scenario: Bounded coverage is unreliable
-- **WHEN** the correction scope or retained prior baseline cannot be established
-  reliably
-- **THEN** the workflow stops or requalifies the pass as `new` or `effectively
-  new` rather than
-  using isolated review as a bounded-review escape hatch
+- **WHEN** the correction scope or retained prior baseline cannot be established reliably
+- **THEN** the workflow stops for requalification rather than dispatching an isolated reviewer
 
 ### Requirement: Producer configuration resolves only after automatic isolation is selected
 Only after automatic Preflight selects isolated Stage 1 SHALL the presiding
@@ -971,14 +967,8 @@ shared profile mapping and freezing the packet.
 - **WHEN** automatic Preflight selects isolated Stage 1
 - **THEN** the presiding workflow resolves its current harness, model, and reasoning as the Producer of the preceding mutation handoff immediately before applying the profile mapping and freezing the packet
 
-### Requirement: Unusable producer configuration asks one owner question and human entry performs no lookup
-Human entry and every context-integrated Stage 1 SHALL NOT perform this
-Producer lookup for reviewer selection. Missing, unsupported, or internally
-ambiguous current configuration SHALL stop automatic dispatch and require one
-owner decision: the exact supported model and reasoning row to use. The
-workflow SHALL record that answer as owner-provided, selected-only, and
-non-actual, and SHALL resume mapping only after receiving one unambiguous
-supported row.
+### Requirement: Unusable producer configuration asks one owner question
+Context-integrated Stage 1 SHALL NOT perform the Producer lookup for reviewer selection. An owner-requested isolated Stage 1 SHALL select its reviewer from model roles like an automatic one. Missing, unsupported, or internally ambiguous configuration SHALL stop dispatch and require one owner decision: the exact supported model and reasoning row to use, recorded as owner-provided, selected-only, and non-actual.
 
 #### Scenario: Producer configuration is unusable
 - **WHEN** current configuration is missing, unsupported, or internally ambiguous for automatic dispatch
@@ -2300,11 +2290,15 @@ Pre-launch validation, the 200-character helper-built title, bounded correction 
 - **THEN** the helper adopts that session, starts no second reviewer, and continues within the same ten-minute ceiling
 
 ### Requirement: Correction coverage follows extent
-A correction that changes protected meaning SHALL NOT be classified `effectively new` for that reason alone. A correction return SHALL be `bounded` when every changed surface and direct effect is known, including protected meaning changed with owner approval, and `effectively new` only for replacement-level reframing, extensive interacting modifications or cumulative effects.
+A correction SHALL be `bounded` unless it replaces the result or its framing; size, the number of edited requirements and protected-meaning changes approved by the owner SHALL NOT make it `effectively new`. The agent MAY only propose `effectively new`, with its reason; it SHALL take effect only after the owner's yes, which also approves the isolated review that follows.
 
 #### Scenario: Small meaning correction returns
 - **WHEN** Change Update returns an owner-approved correction that changed one requirement and its direct effects are known
 - **THEN** Preflight records `bounded` coverage and Stage 1 stays in the presiding context
+
+#### Scenario: Several requirements are aligned with an approved decision
+- **WHEN** a correction edits several requirements only to match behaviour the plan already decided
+- **THEN** Preflight records `bounded` and does not propose `effectively new`
 
 ### Requirement: Each review round is recorded
 Each Plan and Change Review round SHALL add one section to its record (`plan-review.md` or `findings.md`) before Stage 1, naming the round number, reviewed checkpoint and baseline, provenance, coverage, rigor and Stage 1 mode, and after Stage 2 the dispositions and route. Round 1 SHALL be the first round of a count and each later round in that count SHALL follow one correction. A reset SHALL NOT remove or renumber earlier sections.

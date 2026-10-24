@@ -9,6 +9,7 @@ roles:
     workflows:
       - osgk-change-initiate
       - osgk-plan-review
+      - osgk-change-update
       - osgk-change-review
       - stage-1-change-review
     default:

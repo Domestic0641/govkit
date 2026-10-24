@@ -5,15 +5,17 @@ import { pathToFileURL } from 'node:url';
 import { sessionHandoff, handoffResult } from '../lib/session-handoff/index.mjs';
 
 const USAGE = 'Usage: session-handoff.mjs profile (--entry <e> | --kind plan|change)'
-  + ' | start --kind plan|change --coverage new|effectively-new --round <n> [--owner-decision <ref>] [--model <m> --thinking <t>] [--baseline <sha>] [--feedback-file <f>] [--choice local|external]'
+  + ' | start --kind plan|change --coverage new|effectively-new --round <n> [--owner-decision <ref> | --owner-request <words>] [--model <m> --thinking <t>] [--baseline <sha>] [--feedback-file <f>] [--choice local|external]'
   + ' | start --entry <osgk-skill> [--model <m> --thinking <t>] --approval-source <s> --owner-words <w> --handoff <h> [--feedback-file <f>]'
   + ' | start --work --task-file <f> --model <m> --thinking <t> --approval-source <s> --owner-words <w> --handoff <h>'
   + ' | close-source --agent <id>'
+  + ' | mark-planner'
   + ' | <operation> --implementation manual --packet-file <f>; start also accepts --tier <tier> --escalation-approval <words>';
-const FLAGS = { '--coverage': 'coverage', '--round': 'round', '--owner-decision': 'ownerDecision', '--implementation': 'implementation', '--packet-file': 'packetFile', '--request-file': 'requestFile',
+const FLAGS = { '--coverage': 'coverage', '--round': 'round', '--owner-decision': 'ownerDecision', '--owner-request': 'ownerRequest', '--implementation': 'implementation', '--packet-file': 'packetFile', '--request-file': 'requestFile',
   '--kind': 'reviewKind', '--entry': 'entry', '--model': 'model', '--thinking': 'thinking', '--provider': 'provider',
   '--baseline': 'baseline', '--feedback-file': 'feedbackFile', '--choice': 'choice', '--approval-source': 'approvalSource',
-  '--owner-words': 'ownerWords', '--handoff': 'handoff', '--task-file': 'taskFile', '--tier': 'tier', '--agent': 'agent', '--escalation-approval': 'escalationApproval' };
+  '--owner-words': 'ownerWords', '--handoff': 'handoff', '--task-file': 'taskFile', '--tier': 'tier', '--agent': 'agent', '--escalation-approval': 'escalationApproval',
+  '--fresh-planner': 'freshPlanner' };
 
 /** Repository, branch, change and checkpoint come from the current worktree, never from the caller. */
 export function deriveTarget(cwd = process.cwd()) {
@@ -40,13 +42,13 @@ export async function main(args = process.argv.slice(2), cwd = process.cwd()) {
     if (operation === 'profile') {
       return await sessionHandoff('profile', { ...deriveTarget(cwd), entry: flags.entry, reviewKind: flags.reviewKind });
     }
-    implementation = flags.implementation ?? (flags.reviewKind ? 'paseo-review' : flags.entry || work || operation === 'close-source' ? 'paseo' : 'manual');
+    implementation = flags.implementation ?? (flags.reviewKind ? 'paseo-review' : flags.entry || work || ['close-source', 'mark-planner'].includes(operation) ? 'paseo' : 'manual');
     // Paseo packets are composed from fields; only manual takes a free packet.
     if (implementation === 'manual' && !flags.packetFile) throw new Error('packet-file-required');
     if (flags.packetFile) packet = await readFile(flags.packetFile, 'utf8');
     const request = flags.requestFile ? JSON.parse(await readFile(flags.requestFile, 'utf8')) : {};
     const derived = implementation === 'manual' ? {} : deriveTarget(cwd);
-    const fields = Object.fromEntries(['coverage', 'round', 'ownerDecision', 'reviewKind', 'entry', 'model', 'thinking', 'provider', 'baseline', 'choice', 'tier', 'escalationApproval', 'agent']
+    const fields = Object.fromEntries(['coverage', 'round', 'ownerDecision', 'ownerRequest', 'reviewKind', 'entry', 'model', 'thinking', 'provider', 'baseline', 'choice', 'tier', 'escalationApproval', 'agent', 'freshPlanner']
       .filter(key => flags[key]).map(key => [key, flags[key]]));
     if (work) { fields.work = true; fields.task = flags.taskFile ? await readFile(flags.taskFile, 'utf8') : ''; }
     if (flags.feedbackFile) fields.feedback = await readFile(flags.feedbackFile, 'utf8');

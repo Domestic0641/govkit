@@ -334,35 +334,32 @@ proof gap SHALL enter Stage 2 for impact assessment and disposition.
 - **THEN** Change Review preserves the limitation and routes the existing stop
   or owner decision without expanding delivery scope
 
-### Requirement: Human Change Review entry is always bounded
-In this retained requirement title, `bounded` describes context ownership for
-human entry; it does not replace the separately recorded coverage result.
-Change Review SHALL treat eligible Feedback, Direction, comments, and direct
-owner invocation as human entry.
+### Requirement: Human Change Review entry uses one isolated Stage 1
+Change Review SHALL treat eligible Feedback, Direction, comments, and direct owner invocation as human entry. A direct owner request for Change Review SHALL dispatch one isolated read-only Stage 1 from the current session under the shared owner-requested review rule, unless the owner supplies applicable external Stage 1 work or asks for an in-context review. Feedback and comments alone SHALL NOT dispatch a reviewer.
 
 #### Scenario: Owner invokes Change Review directly
 - **WHEN** the owner invokes Change Review for an existing completed delivery without applicable external Stage 1 work
-- **THEN** the workflow uses context-integrated Stage 1 and separately records the applicable coverage
+- **THEN** the current session dispatches one isolated Stage 1 and separately records the applicable coverage
 
 #### Scenario: Owner supplies external Change Review Stage 1
 - **WHEN** human entry includes an applicable external packet for the exact completed-delivery checkpoint
 - **THEN** the presiding context checks applicability and local gaps and proceeds to Stage 2 without redispatch or repeated unchanged review
 
 #### Scenario: Owner requests independence in the active session
-- **WHEN** the owner asks the directly invoked Change Review session to dispatch an independent reviewer
-- **THEN** the workflow does not dispatch one and provides the fresh-session instruction
+- **WHEN** the owner asks the active Change Review session to dispatch an independent reviewer
+- **THEN** that session dispatches one isolated reviewer and does not send the owner to a fresh session
 
 #### Scenario: Owner opens a fresh Change Review session
-- **WHEN** the owner manually opens a fresh session and invokes Change Review without applicable external prior work
-- **THEN** that session performs context-integrated Stage 1 itself without isolated dispatch and records coverage separately
+- **WHEN** the owner opens a fresh session and invokes Change Review without applicable external prior work
+- **THEN** that session dispatches one isolated Stage 1 and records coverage separately
 
 #### Scenario: Owner directly requests first-delivery review
 - **WHEN** the owner directly invokes Change Review for an existing first delivery
-- **THEN** coverage is recorded as `new` and Stage 1 is context-integrated or consumes applicable external prior work under the shared rule
+- **THEN** coverage is recorded as `new` and the current session dispatches one isolated Stage 1 or consumes applicable external prior work
 
 #### Scenario: Human input concerns an effectively new delivery
 - **WHEN** direct human input asks to review an existing effectively new delivery
-- **THEN** the active session records `effectively new` coverage, applies the human-entry composition rule, and stops if target facts cannot be established
+- **THEN** the active session records `effectively new` coverage, dispatches one isolated Stage 1, and stops if target facts cannot be established
 
 #### Scenario: Execute hands off first delivery automatically
 - **WHEN** Change Execute automatically hands off a complete first delivery
@@ -370,7 +367,7 @@ owner invocation as human entry.
 
 #### Scenario: Owner explicitly requests fresh delivery review
 - **WHEN** the owner asks the active Change Review session for fresh independent review without supplying external prior work
-- **THEN** it does not dispatch and directs the owner to invoke Change Review in a manually opened fresh session
+- **THEN** it dispatches one isolated Stage 1 from that session
 
 ### Requirement: Change Review assesses delivered evidence against frozen claims
 Change Review SHALL compare delivered observations with the plan's frozen
@@ -654,23 +651,19 @@ roadmap status, pointer or freshness gates.
 - **THEN** review presents the actual owner choice and stops the affected effect
 
 ### Requirement: Automatic delivery coverage selects the Stage 1 mode
-Automatic entry from Change Execute SHALL use one isolated read-only Stage 1
-when Preflight records `new` or `effectively new` delivery coverage. Automatic
-entry SHALL use context-integrated Stage 1 when Preflight records a reliably
-`bounded` execution correction or revision. `Unbounded` coverage SHALL stop
-for requalification.
+Automatic entry from Change Execute SHALL use one isolated read-only Stage 1 for `new` delivery coverage. It SHALL use context-integrated Stage 1 for every later execution correction or revision, and for an `effectively new` one unless the owner said yes to isolating it. `Unbounded` coverage SHALL stop for requalification.
 
 #### Scenario: First delivery enters automatic review
 - **WHEN** Change Execute automatically hands off first delivery
 - **THEN** isolated Stage 1 reconstructs the result independently and declares read-only authority while Stage 2 retains record and checkpoint ownership
 
 #### Scenario: Bounded remediation enters automatic review
-- **WHEN** Change Execute returns complete mutation facts and Preflight classifies them as bounded
+- **WHEN** Change Execute returns complete mutation facts for a correction
 - **THEN** Change Review keeps Stage 1 context-integrated over every changed surface plus dependent context and evidence and dispatches no reviewer
 
 #### Scenario: Correction identity is unreliable
 - **WHEN** the checkpoint or affected-surface set cannot support bounded review
-- **THEN** Change Review refuses a bounded pass and routes requalification or isolated Stage 1 as the qualified Preflight result requires
+- **THEN** Change Review stops for requalification and dispatches no reviewer
 
 ### Requirement: Human delivery entry follows its own rule and review inherits no mutation authority
 Human entry SHALL follow the explicit human-entry rule and exception.
@@ -853,13 +846,7 @@ For each warranted correction, Change Review SHALL classify protected-plan effec
 - **THEN** Change Review routes Change Execute without asking for redundant authority
 
 ### Requirement: Planning-artifact corrections route through Update and Plan Review before Execute
-For each delivery finding, Change Review Stage 2 SHALL decide whether it is a
-correction within existing protected meaning, routed to Change Execute, or a
-possible plan change, routed to Plan Review Stage 2 in a fresh planner session
-for disposition. Change Review SHALL NOT disposition plan changes itself. A
-plan correction SHALL return to this originating Change Review through Change
-Update, Plan Review and Change Execute after a stable plan and applicable
-execution authority.
+For each delivery finding, Change Review Stage 2 SHALL decide whether it is a correction within existing protected meaning, routed to Change Execute, or a possible plan change, routed to Plan Review Stage 2 in the same planner session. Change Review SHALL NOT disposition plan changes itself. A plan correction SHALL return to this Change Review through Change Update, Plan Review and Change Execute.
 
 #### Scenario: Correction requires a planning edit
 - **WHEN** a finding may require planning artifacts to change
@@ -898,20 +885,15 @@ before defining the remediation batch.
 - **THEN** Stage 2 includes those obligations and replacement proof in the correction route
 
 ### Requirement: First and effectively new deliveries receive isolated Stage 1
-A first completed delivery or a later result made effectively new by
-replacement-level reframing, extensive interacting modifications, or
-cumulative unbounded effects SHALL receive one context-isolated read-only
-Stage 1 selected through the shared `stage-1-reviewer` profile. Change Review
-SHALL record the profile, harness, requested and actual model and reasoning
-when known, fallback, and limitations.
+A first completed delivery SHALL receive one context-isolated read-only Stage 1 selected through the shared reviewer profile. A later delivery SHALL receive one only when the owner says yes to the agent's stated reason that it is effectively new. Change Review SHALL record the profile, harness, requested and actual model and reasoning when known, fallback, and limitations.
 
 #### Scenario: First completed delivery arrives
 - **WHEN** Change Execute checkpoints first completed delivery
 - **THEN** Change Review Preflight begins one isolated read-only Stage 1 automatically and retains Stage 2 with the presiding review owner
 
 #### Scenario: Delivery is effectively new
-- **WHEN** Change Execute returns replacement-level, extensively interacting, or cumulatively unbounded changes relative to the delivery baseline
-- **THEN** the next Change Review Preflight records invalidated coverage and selects isolated Stage 1 from the contained packet
+- **WHEN** Preflight judges a later delivery effectively new
+- **THEN** it states why and asks the owner, and selects isolated Stage 1 only after yes
 
 ### Requirement: Bounded corrections may use bounded Stage 1 and volume alone is not effectively new
 A reliable bounded correction MAY use bounded Stage 1. Effectively-new
@@ -961,12 +943,10 @@ every bounded Change Review recheck without dispatching a reviewer.
 - **THEN** Change Review assesses changed and directly affected context without calling that review independent
 
 ### Requirement: Only an explicit isolation instruction selects isolated delivery Stage 1
-Only an isolated/fresh/sub-agent instruction in that same invocation SHALL
-select one isolated read-only Stage 1, and it SHALL grant no planning,
-implementation, acceptance, or completion mutation authority.
+An owner request for Change Review SHALL select one isolated read-only Stage 1 unless the owner asks for an in-context review, and it SHALL grant no planning, implementation, acceptance, or completion mutation authority.
 
 #### Scenario: Owner explicitly requests isolated delivery review
-- **WHEN** the eligible human invocation requests isolated, fresh, or sub-agent review
+- **WHEN** the owner asks for Change Review of a completed delivery
 - **THEN** Change Review dispatches one isolated read-only Stage 1 without gaining mutation authority
 
 ### Requirement: Owner-requested delivery review produces review records and stops before correction routing
@@ -1192,17 +1172,12 @@ obligations previewed by Plan Review.
 - **WHEN** remediation does not change a claim, behavior, evidence, risk, or owner-visible consequence
 - **THEN** Change Review preserves that result and repeats only invalidated Human Acceptance
 
-### Requirement: Human delivery entry runs Stage 1 in the presiding context unless external work is supplied
-Human entry SHALL run Stage 1 in the presiding context and SHALL NOT dispatch
-`stage-1-reviewer`, regardless of coverage, unless the owner supplies
-applicable owner-operated external Stage 1 work. In that case, the presiding
-context SHALL retain Preflight, local and runtime evidence, Stage 2, records,
-and acceptance while consuming the external substantive work without
-redispatch or repeated unchanged semantic review.
+### Requirement: Human delivery entry dispatches from the presiding session unless external work is supplied
+For human entry, the presiding session SHALL dispatch the owner-requested isolated Stage 1 itself, or run Stage 1 in context when the owner asks, unless the owner supplies applicable owner-operated external Stage 1 work. In every case the presiding context SHALL retain Preflight, local and runtime evidence, acceptance, Stage 2 and records, and SHALL consume external work without redispatch or repeated unchanged semantic review.
 
 #### Scenario: Owner invokes Change Review directly
 - **WHEN** the owner invokes Change Review for an existing completed delivery without applicable external Stage 1 work
-- **THEN** the workflow uses context-integrated Stage 1 and separately records the applicable coverage
+- **THEN** the presiding session dispatches one isolated Stage 1 and separately records the applicable coverage
 
 #### Scenario: Owner supplies external Change Review Stage 1
 - **WHEN** human entry includes an applicable external packet for the exact completed-delivery checkpoint
@@ -1240,9 +1215,7 @@ itself and MUST NOT internally redispatch the review.
 - **THEN** it does not dispatch and directs the owner to invoke Change Review in a manually opened fresh session
 
 ### Requirement: Only automatic Execute handoff may select isolated delivery Stage 1
-Automatic entry from a frozen Change Execute mutation handoff SHALL select
-isolated read-only Stage 1 only for `new` or `effectively new` delivery and
-SHALL keep reliably `bounded` correction or revision context-integrated.
+Without an owner request or yes, only automatic entry from Change Execute's first complete delivery SHALL select isolated read-only Stage 1; corrections and revisions SHALL stay context-integrated.
 
 #### Scenario: Execute hands off first delivery automatically
 - **WHEN** Change Execute automatically hands off a complete first delivery
@@ -1707,3 +1680,14 @@ For each planned behaviour claim, Change Review SHALL confirm from the compact p
 #### Scenario: Failed run omitted
 - **WHEN** the evidence omits a run that failed or was invalid
 - **THEN** Change Review records a finding
+
+### Requirement: Change Review presides in the change's planner
+Change Review Preflight and Stage 2 SHALL run in the change's planner session. An isolated Stage 1 SHALL be dispatched from that session and its result SHALL return to it. Owner approval SHALL be asked only for proposed protected meaning, execution and completion, and for any new review issue that needs an owner decision; every other transition SHALL route automatically.
+
+#### Scenario: Stage 2 in the planner
+- **WHEN** an executor hands a completed delivery to Change Review
+- **THEN** the planner presides over Preflight and Stage 2, and the executor runs no review
+
+#### Scenario: Ready for acceptance
+- **WHEN** Stage 2 finds no open finding and Human Acceptance is pending
+- **THEN** the planner presents Human Acceptance and asks the owner to approve completion in the same question

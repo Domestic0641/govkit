@@ -9,11 +9,14 @@ import { inspectGitCheckout, inspectRegisteredWorktrees, parseProjectInventory, 
 import { handoffResult } from './index.mjs';
 
 import { checkAdmission, reportsAdmission } from './admission.mjs';
-import { launchSession } from './launch.mjs';
+import { launchSession, kindForEntry } from './launch.mjs';
 import { loadProfiles, selectPair } from './profiles.mjs';
 
-const ENTRIES = new Set(['osgk-change-initiate', 'osgk-plan-review', 'osgk-change-execute', 'osgk-change-review',
+const ENTRIES = new Set(['osgk-change-initiate', 'osgk-plan-review', 'osgk-change-update', 'osgk-change-execute', 'osgk-change-review',
   'osgk-change-complete']);
+const FRESH_PLANNER = new Set(['owner-request', 'effectively-new']);
+const ENTRY_ROLE = { 'osgk-change-initiate': 'planner', 'osgk-plan-review': 'planner', 'osgk-change-update': 'planner', 'osgk-change-review': 'planner', 'osgk-change-execute': 'executor' };
+const roleLabels = (change, role) => [`osgk-change=${change}`, `osgk-role=${role}`];
 
 /** The calling session's own identity, from its environment; null when no readable session file is known. */
 export function readSourceSession(env = process.env) {
@@ -24,40 +27,53 @@ export function readSourceSession(env = process.env) {
   } catch { return null; }
 }
 
-/** The whole lifecycle packet: approval header, one routing line, Initiate's source-session reference, and owner feedback verbatim. */
+/** The whole lifecycle packet: approval header, one routing line, Initiate's source-session reference, owner feedback verbatim, and the agents to close. */
 export function composeLifecyclePacket({ approval, change, entry, branch, checkpoint, workspaceId, provider = 'pi', model, thinking,
-  sourceSession, feedback, selection, closeAgent }) {
-  const parts = [`Launch approval: ${approval?.source} (${JSON.stringify(approval?.ownerWords)}) at ${approval?.handoff}, for change ${change} (submit --target ${change}) / ${entry} at ${branch}@${checkpoint} in workspace ${workspaceId ?? 'the change workspace'}.\nProvider/model/reasoning requested: ${provider}, ${model ?? 'unspecified'} / ${thinking ?? 'unspecified'}.\nThis approval covers this handoff only. Verify your placement matches, then run your own Governance and admission checks; if anything disagrees, ask the owner.`,
+  sourceSession, feedback, selection, closeAgents = [], returning = false }) {
+  const identity = `for change ${change} (submit --target ${change}) / ${entry} at ${branch}@${checkpoint}`;
+  const parts = [returning
+    ? `Return approval: ${approval?.source} (${JSON.stringify(approval?.ownerWords)}) at ${approval?.handoff}, ${identity}.\nThis is a return to this change's planner session, not a new session. This approval covers this handoff only. Verify your placement matches, then run your own Governance checks; if anything disagrees, ask the owner.`
+    : `Launch approval: ${approval?.source} (${JSON.stringify(approval?.ownerWords)}) at ${approval?.handoff}, ${identity} in workspace ${workspaceId ?? 'the change workspace'}.\nProvider/model/reasoning requested: ${provider}, ${model ?? 'unspecified'} / ${thinking ?? 'unspecified'}.\nThis approval covers this handoff only. Verify your placement matches, then run your own Governance and admission checks; if anything disagrees, ask the owner.`,
     `Invoke the ${entry} skill (.agents/skills/${entry}/SKILL.md) for target ${change}.`];
   if (selection) parts[0] += `\nSelection: ${selection.source}; role ${selection.role ?? 'none'}; tier ${selection.tier ?? 'default'}.`;
   if (sourceSession) {
     parts.push(`## Source session\n\nPaseo agent ${sourceSession.paseoAgentId ?? 'unknown'}; Pi session ${sourceSession.piSessionId ?? 'unknown'}, file ${sourceSession.sessionFile}. The owner's confirmed planning meaning, the discovery behind it and any External Governed Work Packet are in that session.`);
   }
   if (feedback) parts.push(`## Owner feedback\n\n${feedback}`);
-  if (closeAgent) {
-    parts.push(`## Source session close\n\nSource Paseo agent ${closeAgent} (this change's executor) ended its work at this handoff. After your placement check passes, run \`node .openspec-kit/bin/session-handoff.mjs close-source --agent ${closeAgent}\` once and report its result; a refusal does not stop your workflow.`);
+  if (closeAgents.length) {
+    const lines = closeAgents.map(({ id, role }) => `- Paseo agent ${id} (this change's ${role}, an older session): \`node .openspec-kit/bin/session-handoff.mjs close-source --agent ${id}\``);
+    parts.push(`## Source session close\n\nAfter your placement check passes, run each command once and report its result; a refusal does not stop your workflow.\n${lines.join('\n')}`);
   }
   return parts.join('\n\n');
 }
 
 const expandHome = path => (typeof path === 'string' && path.startsWith('~/') ? join(homedir(), path.slice(2)) : path);
+const sameDirectory = async (a, b) => { try { return await realpath(expandHome(a)) === await realpath(b); } catch { return false; } };
 
-const EXECUTOR_TITLE = /^OSGK osgk-change-execute (.+) \[[a-f0-9]{8}\]$/;
-// buildTitle cuts a long change name to the title's remaining room (164), or to 40 on its one retry.
-const TRUNCATED = new Set([40, 164]);
-
-/** Only the helper's own Change Execute title for this change qualifies; the change name may be cut as buildTitle cuts it. */
-export function isExecutorTitle(title, change) {
-  const named = EXECUTOR_TITLE.exec(typeof title === 'string' ? title : '')?.[1];
-  return Boolean(named) && (named === change || (TRUNCATED.has(named.length) && change.startsWith(named)));
+/** Label-filtered listing: the IDs of agents carrying this change's role label. Membership is proven only here, since inspect shows no labels. */
+async function labelledIds(run, change, role) {
+  const listed = JSON.parse(await run(['ls', '--all', '--json', ...roleLabels(change, role).flatMap(pair => ['--label', pair])]));
+  if (!Array.isArray(listed)) throw new Error('invalid-session-inventory');
+  return listed.map(entry => entry?.id).filter(id => typeof id === 'string' && id);
 }
 
-/** A closable source is a live executor of this change running in this change's worktree. Any doubt is "no". */
-async function closableExecutor(observed, change, cwd) {
+/** Every non-archived agent with this change's role label, as inspected. Callers classify its cwd. */
+export async function findRoleAgents(run, change, role) {
+  const found = [];
+  for (const id of await labelledIds(run, change, role)) {
+    const observed = JSON.parse(await run(['inspect', id, '--json']));
+    if (observed?.Id === id && observed.Archived === false) found.push({ id, cwd: observed.Cwd, provider: observed.Provider, status: observed.Status });
+  }
+  return found;
+}
+
+/** A closable agent is a live labelled executor or planner of this change running in this change's worktree; returns its role. Any doubt is null. */
+async function closableRole(observed, change, cwd, run) {
   try {
-    return observed.Archived === false && isExecutorTitle(observed.Name, change) && typeof observed.Cwd === 'string'
-      && await realpath(expandHome(observed.Cwd)) === await realpath(cwd);
-  } catch { return false; }
+    if (observed.Archived !== false || typeof observed.Cwd !== 'string' || !await sameDirectory(observed.Cwd, cwd)) return null;
+    for (const role of ['executor', 'planner']) if ((await labelledIds(run, change, role)).includes(observed.Id)) return role;
+    return null;
+  } catch { return null; }
 }
 
 /** A work session inside a stage: header, the owner-approved task verbatim, and the source session. */
@@ -68,21 +84,33 @@ export function composeWorkPacket({ approval, change, branch, checkpoint, worksp
   return parts.join('\n\n');
 }
 
-/** Lifecycle or work launch, after host memory admission. */
+/** Send one packet through a private temporary file; the file never outlives the call. */
+async function sendPacket(run, id, packet) {
+  const directory = await mkdtemp(join(tmpdir(), 'osgk-handoff-'));
+  try {
+    const path = join(directory, 'packet.txt');
+    await writeFile(path, packet, { mode: 0o600 });
+    await run(['send', id, '--prompt-file', path, '--no-wait']);
+  } finally { await rm(directory, { recursive: true, force: true }); }
+}
+
+/** Lifecycle or work launch, after host memory admission; a Plan Review or Change Review from this change's executor first tries the change's planner. */
 export async function startLifecycle(options) {
-  const { repository, change, branch, checkpoint, entry, approval,
+  const { repository, change, branch, checkpoint, entry, approval, freshPlanner,
     provider = 'pi', platform = process.platform, env = process.env } = options;
   let { model, thinking } = options;
   let selection; let attempts = [];
   const work = options.work === true;
-  let admission = null; let closeAgent = null;
+  let admission = null; let closeAgents = []; let plannerFallback = null;
   const sourceSession = work || entry === 'osgk-change-initiate' ? (options.readSource ?? readSourceSession)(env) : null;
-  const compose = extra => (work ? composeWorkPacket : composeLifecyclePacket)({ ...options, provider, model, thinking, sourceSession, selection, closeAgent, ...extra });
+  const compose = extra => (work ? composeWorkPacket : composeLifecyclePacket)({ ...options, provider, model, thinking, sourceSession, selection, closeAgents, ...extra });
   let packet = compose({});
   const result = (status, reason, details = {}) => handoffResult('paseo', status, reason, packet,
-    { selection, attempts, ...(admission && reportsAdmission(admission) ? { admission } : {}), ...details });
+    { selection, attempts, ...(admission && reportsAdmission(admission) ? { admission } : {}), ...(plannerFallback ? { plannerFallback } : {}), ...details });
   if (work && (entry || typeof options.task !== 'string' || !options.task.trim())) return result('refused', 'work-task-required-without-entry');
   if (!work && !ENTRIES.has(entry)) return result('refused', 'lifecycle-entry-unknown');
+  if (freshPlanner !== undefined && !FRESH_PLANNER.has(freshPlanner)) return result('refused', 'fresh-planner-reason-unknown');
+  if (entry === 'osgk-change-update' && freshPlanner !== 'effectively-new') return result('refused', 'change-update-fresh-planner-required');
   if (entry === 'osgk-change-initiate' && !sourceSession) return result('fallback', 'source-session-unavailable');
   if (platform !== 'linux') return result('fallback', 'linux-local-only');
   if (env.PASEO_HOST || options.host) return result('refused', 'remote-or-explicit-host-unsupported');
@@ -96,38 +124,95 @@ export async function startLifecycle(options) {
   if (!launcher.executable) return result('fallback', launcher.error ?? 'launcher-unavailable');
   const run = options.run ?? ((args, timeout = 30_000) => execFileSync(launcher.executable, args,
     { encoding: 'utf8', env, timeout, maxBuffer: 2 * 1024 * 1024 }));
-  admission = await (options.checkAdmission ?? checkAdmission)({ platform, env, root: repository });
-  if (admission.status === 'refused') return result('refused', admission.reason, { admission });
-  if (!work) {
-    selection = selectPair({ profiles: options.profiles ?? await loadProfiles({ root: repository }), workflow: entry,
-      ownerPair: model && thinking ? { model, thinking } : undefined, tier: options.tier,
-      choice: options.choice, approval, escalationApproval: options.escalationApproval });
-    if (selection.status !== 'selected') return result(selection.status === 'external' ? 'fallback' : 'refused', selection.reason,
-      { diagnostic: selection.diagnostic });
-    ({ model, thinking } = selection.pair); packet = compose({});
-  } else selection = { source: 'owner-named', pair: { model, thinking }, tier: 'default' };
-  let id;
-  try {
+  let placed = null;
+  /** The checkpoint, worktree and workspace checks; a failure is a ready result to return. */
+  const place = async () => {
     const checkout = (options.inspectCheckout ?? inspectGitCheckout)(repository);
     const trees = (options.inspectWorktrees ?? inspectRegisteredWorktrees)(checkout.repositoryRoot);
     const targets = trees.filter(tree => tree.branch === branch);
-    if (targets.length !== 1 || targets[0].checkpoint !== checkpoint) return result('refused', 'packet-checkpoint-or-worktree-mismatch');
+    if (targets.length !== 1 || targets[0].checkpoint !== checkpoint) return { failure: result('refused', 'packet-checkpoint-or-worktree-mismatch') };
     const resolved = resolveProjectWorkspace({
       projects: parseProjectInventory(await run(['project', 'ls', '--json'])),
       inventory: parseWorkspaceInventory(await run(['workspace', 'ls', '--json'])),
       repositoryRoot: checkout.repositoryRoot, worktreeRoot: targets[0].cwd,
     });
-    if (resolved.status !== 'ready') return result('refused', resolved.reason, { placement: resolved });
+    if (resolved.status !== 'ready') return { failure: result('refused', resolved.reason, { placement: resolved }) };
     const workspace = resolved.workspace;
-    if (workspace.title !== branch || workspace.isolation !== 'worktree') return result('refused', 'workspace-identity-mismatch');
-    if (!work && entry !== 'osgk-change-initiate' && env.PASEO_AGENT_ID) {
+    if (workspace.title !== branch || workspace.isolation !== 'worktree') return { failure: result('refused', 'workspace-identity-mismatch') };
+    return { cwd: targets[0].cwd, workspace };
+  };
+  let loaded;
+  const profilesOf = async () => options.profiles ?? (loaded ??= await loadProfiles({ root: repository }));
+  /** Send the packet to this change's planner when exactly one idle planner can take it; otherwise name why not. */
+  const returnToPlanner = async () => {
+    let planners;
+    try { planners = await findRoleAgents(run, change, 'planner'); }
+    catch { return { fallback: 'planner-lookup-failed' }; }
+    if (planners.length === 0) return { fallback: 'planner-not-found' };
+    if (planners.length > 1) return { fallback: 'planner-ambiguous' };
+    const [planner] = planners;
+    if (planner.provider !== 'pi') return { fallback: 'planner-provider-mismatch' };
+    if (!await sameDirectory(planner.cwd, placed.cwd)) return { fallback: 'planner-wrong-worktree' };
+    if (planner.status !== 'idle') return { fallback: 'planner-busy' };
+    packet = compose({ returning: true });
+    if ((await profilesOf()).launchApproval === 'always-ask' && (approval.source !== 'launch-statement-yes' || !approval.ownerWords)) {
+      return { finished: result('refused', 'launch-confirmation-required', { plannerId: planner.id }) };
+    }
+    try { await sendPacket(run, planner.id, packet); }
+    catch { return { finished: result('ambiguous', 'return-send-failed-no-retry', { sessionId: planner.id }) }; }
+    return { finished: result('returned', 'packet-delivered-to-planner', { sessionId: planner.id }) };
+  };
+  let id;
+  try {
+    const returnable = entry === 'osgk-plan-review' || entry === 'osgk-change-review';
+    if (!work && returnable && freshPlanner) plannerFallback = `fresh-planner-${freshPlanner}`;
+    else if (!work && returnable && env.PASEO_AGENT_ID && (await profilesOf()).launchApproval !== 'always-external') {
+      placed = await place();
+      if (placed.failure) return placed.failure;
+      let fromExecutor = false;
       try {
         const source = JSON.parse(await run(['inspect', env.PASEO_AGENT_ID, '--json']));
-        if (await closableExecutor(source, change, targets[0].cwd)) closeAgent = env.PASEO_AGENT_ID;
+        fromExecutor = await closableRole(source, change, placed.cwd, run) === 'executor';
+      } catch { /* an uninspectable source is not this change's executor */ }
+      if (fromExecutor) {
+        const outcome = await returnToPlanner();
+        if (outcome.finished) return outcome.finished;
+        plannerFallback = outcome.fallback;
+      }
+    }
+    admission = await (options.checkAdmission ?? checkAdmission)({ platform, env, root: repository });
+    if (admission.status === 'refused') return result('refused', admission.reason, { admission });
+    if (!work) {
+      selection = selectPair({ profiles: await profilesOf(), workflow: entry,
+        ownerPair: model && thinking ? { model, thinking } : undefined, tier: options.tier,
+        choice: options.choice, approval, escalationApproval: options.escalationApproval });
+      if (selection.status !== 'selected') return result(selection.status === 'external' ? 'fallback' : 'refused', selection.reason,
+        { diagnostic: selection.diagnostic });
+      ({ model, thinking } = selection.pair); packet = compose({});
+    } else selection = { source: 'owner-named', pair: { model, thinking }, tier: 'default' };
+    placed ??= await place();
+    if (placed.failure) return placed.failure;
+    const { workspace } = placed;
+    const startsRole = !work && ENTRY_ROLE[entry];
+    if (startsRole && entry !== 'osgk-change-initiate' && env.PASEO_AGENT_ID) {
+      try {
+        const source = JSON.parse(await run(['inspect', env.PASEO_AGENT_ID, '--json']));
+        // The latest planner and executor stay open (D9): a source closes only when a session of its own role replaces it.
+        if (await closableRole(source, change, placed.cwd, run) === startsRole) closeAgents.push({ id: env.PASEO_AGENT_ID, role: startsRole });
       } catch { /* an uninspectable source is simply not closable */ }
     }
+    if (startsRole) {
+      try {
+        for (const previous of await findRoleAgents(run, change, startsRole)) {
+          // Only a session of the role idle now is named, except the caller, which is still running its own handoff.
+          if (closeAgents.some(agent => agent.id === previous.id) || !await sameDirectory(previous.cwd, placed.cwd)) continue;
+          if (previous.status === 'idle') closeAgents.push({ id: previous.id, role: startsRole });
+        }
+      } catch { /* an unreadable listing names no previous session */ }
+    }
+    packet = compose({});
     const launched = await launchSession({ run, provider, model, thinking, workspaceId: workspace.workspaceId,
-      cwd: workspace.cwd, label: entry ?? 'work', change });
+      cwd: workspace.cwd, kind: work ? 'Work' : kindForEntry(entry), change, paseoLabels: ENTRY_ROLE[entry] ? roleLabels(change, ENTRY_ROLE[entry]) : [] });
     attempts = launched.attempts; id = launched.sessionId;
     if (launched.status !== 'launched') return result(launched.status, launched.reason, { sessionId: id, observed: launched.observed, marker: launched.marker, validIds: launched.validIds,
       thinkingOptionIds: launched.thinkingOptionIds, observedSessions: launched.observedSessions, requested: { provider, model, thinking } });
@@ -136,12 +221,7 @@ export async function startLifecycle(options) {
     const observed = launched.observed;
     packet = compose({ workspaceId: workspace.workspaceId });
     if (options.deps?.withholdPacket) return result('launched', 'packet-withheld', { sessionId: id, workspaceId: workspace.workspaceId, requested: { provider, model, thinking }, observed });
-    const directory = await mkdtemp(join(tmpdir(), 'osgk-handoff-'));
-    try {
-      const path = join(directory, 'packet.txt');
-      await writeFile(path, packet, { mode: 0o600 });
-      await run(['send', id, '--prompt-file', path, '--no-wait']);
-    } finally { await rm(directory, { recursive: true, force: true }); }
+    await sendPacket(run, id, packet);
     if (observed.ParentAgentId) await run(['agent', 'detach', id, '--json']);
     return result('launched', 'packet-delivered', { sessionId: id, workspaceId: workspace.workspaceId,
       requested: { provider, model: model ?? null, thinking: thinking ?? null } });
@@ -155,28 +235,42 @@ const memAvailable = async readFile => {
   try { return Number(/^MemAvailable:\s+(\d+) kB$/m.exec(await readFile('/proc/meminfo', 'utf8'))?.[1]) / 1024 || null; } catch { return null; }
 };
 
-/**
- * Stop and archive the one named executor of this change, from the receiving session. Never sends, deletes or stores
- * anything, and never addresses another agent: the checks below run before the first stop.
- */
-export async function closeSource(options) {
-  const { agent, change, repository, platform = process.platform, env = process.env } = options;
-  const result = (status, reason, details = {}) => ({ implementation: 'paseo', status, reason, agent: agent ?? null, ...details });
-  if (platform !== 'linux') return result('fallback', 'linux-local-only');
-  if (env.PASEO_HOST || options.host) return result('refused', 'remote-or-explicit-host-unsupported');
-  if (typeof agent !== 'string' || !agent || !change || !repository) return result('refused', 'close-source-identity-missing');
-  if (agent === env.PASEO_AGENT_ID) return result('refused', 'close-source-self');
+/** The Paseo command runner, checks and result shape shared by the operations below. */
+function operation(options, name) {
+  const { change, repository, platform = process.platform, env = process.env } = options;
+  const result = (status, reason, details = {}) => ({ implementation: 'paseo', status, reason, ...details });
   const launcher = options.launcher ?? resolvePaseoLauncher({ env });
-  if (!launcher.executable) return result('fallback', launcher.error ?? 'launcher-unavailable');
   const run = options.run ?? ((args, timeout = 30_000) => execFileSync(launcher.executable, args,
     { encoding: 'utf8', env, timeout, maxBuffer: 2 * 1024 * 1024 }));
+  const guard = () => {
+    if (platform !== 'linux') return result('fallback', 'linux-local-only');
+    if (env.PASEO_HOST || options.host) return result('refused', 'remote-or-explicit-host-unsupported');
+    if (!change || !repository) return result('refused', `${name}-identity-missing`);
+    return null;
+  };
+  return { result, run, launcher, guard, env };
+}
+
+/**
+ * Stop and archive one named executor or planner of this change, from the receiving session. Never sends or deletes
+ * anything, and never addresses another agent: the checks run before the first stop.
+ */
+export async function closeSource(options) {
+  const { agent, change, repository } = options;
+  const { result: base, run, launcher, guard, env } = operation(options, 'close-source');
+  const result = (status, reason, details = {}) => base(status, reason, { agent: agent ?? null, ...details });
+  const refusal = guard();
+  if (refusal) return { ...refusal, agent: agent ?? null };
+  if (typeof agent !== 'string' || !agent) return result('refused', 'close-source-identity-missing');
+  if (agent === env.PASEO_AGENT_ID) return result('refused', 'close-source-self');
+  if (!launcher.executable && !options.run) return result('fallback', launcher.error ?? 'launcher-unavailable');
   const readFile = options.readFile ?? readText;
   let observed;
   try { observed = JSON.parse(await run(['inspect', agent, '--json'])); }
   catch { return result('refused', 'close-source-unknown'); }
   if (!observed || observed.Id !== agent) return result('refused', 'close-source-unknown');
   if (observed.Archived === true) return result('refused', 'close-source-already-archived');
-  if (!await closableExecutor(observed, change, repository)) return result('refused', 'close-source-not-executor');
+  if (!await closableRole(observed, change, repository, run)) return result('refused', 'close-source-not-role');
   try {
     const waited = JSON.parse(await run(['wait', agent, '--timeout', '120', '--json'], 125_000));
     if (waited.status !== 'idle') return result('refused', 'close-source-still-running');
@@ -189,4 +283,26 @@ export async function closeSource(options) {
     if (after.Archived !== true) return result('ambiguous', 'close-source-not-archived');
   } catch { return result('ambiguous', 'close-source-outcome-unknown'); }
   return result('closed', 'source-closed', { memAvailableMib: { before, after: await memAvailable(readFile) } });
+}
+
+/** Label the calling agent as this change's planner, when it runs in this change's worktree. Idempotent. */
+export async function markPlanner(options) {
+  const { change, repository } = options;
+  const { result: base, run, launcher, guard, env } = operation(options, 'mark-planner');
+  const agent = env.PASEO_AGENT_ID ?? null;
+  const result = (status, reason, details = {}) => base(status, reason, { agent, ...details });
+  const refusal = guard();
+  if (refusal) return { ...refusal, agent };
+  if (!agent) return result('refused', 'mark-planner-identity-missing');
+  if (!launcher.executable && !options.run) return result('fallback', launcher.error ?? 'launcher-unavailable');
+  let observed;
+  try { observed = JSON.parse(await run(['inspect', agent, '--json'])); }
+  catch { return result('refused', 'mark-planner-unknown'); }
+  if (observed?.Id !== agent || observed.Archived !== false) return result('refused', 'mark-planner-unknown');
+  if (typeof observed.Cwd !== 'string' || !await sameDirectory(observed.Cwd, repository)) return result('refused', 'mark-planner-wrong-worktree');
+  try {
+    await run(['agent', 'update', agent, '--json', ...roleLabels(change, 'planner').flatMap(pair => ['--label', pair])]);
+    if (!(await labelledIds(run, change, 'planner')).includes(agent)) return result('ambiguous', 'mark-planner-not-confirmed');
+  } catch { return result('ambiguous', 'mark-planner-outcome-unknown'); }
+  return result('marked', 'planner-marked');
 }

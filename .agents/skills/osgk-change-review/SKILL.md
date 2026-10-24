@@ -186,11 +186,17 @@ with these exact values:
 
 ## Preflight
 
-1. After Execute, run Preflight in the Execute session. An in-context Stage 1,
-   Stage 2 and delivery-only fixes stay there. If Preflight selects isolated
-   Stage 1, dispatch it from this session under step 2; its findings return here
-   for Stage 2. Offer no fresh session for isolation. Outside the Execute
-   handoff, run Preflight in the presiding context. Invoke Operations to verify and use
+1. After Execute, Change Review runs in the change's planner: Execute's
+   `start --entry osgk-change-review` returns the delivery packet there, or
+   starts a fresh labelled planner when none can take it
+   ([Return to the planner](../../../.openspec-kit/standards/harness-workspaces.md#return-to-the-planner)).
+   Run Preflight in that planner. An in-context Stage 1 and Stage 2 stay there. If
+   Preflight selects isolated Stage 1, dispatch it from the planner under step 2;
+   its findings return to it for Stage 2. Stage 2 routes: a possible plan change
+   continues in Plan Review Stage 2 in this same planner; an implementation
+   correction starts a new executor (`osgk-change-execute`), whose delivery
+   returns here for the next round. Offer no fresh session for isolation. Outside
+   the Execute handoff, run Preflight in the presiding context. Invoke Operations to verify and use
    the same bound branch, worktree, trusted base, and delivered tip before
    fixing the review baseline; repeat those facts before final handoff and stop
    rather than create or move a reviewer workspace when they conflict. Verify the target-specific baseline
@@ -205,21 +211,26 @@ with these exact values:
    to continue, stop under that rule with an owner decision packet: what is
    blocking, the corrections tried, the options and a recommendation. Start
    no reviewer or correction. A delivery returned after a review correction
-   is `bounded`, and Stage 1 runs in this session, unless you record why it
-   is effectively new (replacement-level reframing, extensive interacting
-   modifications or cumulative effects). Security, permission or other
+   is `bounded`, and Stage 1 runs in this session. A correction is `bounded`
+   unless it replaces the result or its framing; size and owner-approved
+   meaning changes do not change that. You may only propose `effectively new`,
+   with your reason, and the owner's yes makes it so. Security, permission or other
    high-rigor factors raise rigor, not coverage. Record factor evidence and
    `new`, `bounded`, `effectively new`, or `unbounded`
-   coverage. Human entry always stays context-integrated; direct a user seeking
-   fresh context to open a fresh session and invoke Change Review there without
-   redispatch. Automatic `new` or
-   `effectively new` delivery uses isolated read-only Stage 1; automatic
+   coverage. When the owner asks for Change Review, dispatch one isolated
+   read-only Stage 1 from this session at any coverage (`--owner-request`),
+   unless they ask to keep it in this session or supply external Stage 1 work;
+   never tell them to open a fresh session. Automatic `new` delivery (the first
+   complete delivery) uses isolated read-only Stage 1, as does an
+   `effectively new` one the owner approved; automatic
    `bounded` correction or revision stays context-integrated. Unreliable
    provenance or `unbounded` coverage stops without dispatch. Add this round's
    section to the review record.
 2. For automatic isolation follow [Freeze a contained packet](../../../.openspec-kit/standards/review-and-response.md#freeze-a-contained-packet) for the local/external route under [Model roles](../../../.openspec-kit/standards/harness-workspaces.md#model-roles), validation, fallback and one-shot read-only return; record the usability decision for a flagged result before Stage 2. Pass
    `--coverage new|effectively-new` and `--round <n>` as recorded, and
-   `--owner-decision <ref>` only when the owner decided to continue past round 3.
+   `--owner-decision <ref>` for an `effectively-new` coverage (cite the owner's
+   recorded yes) or when the owner decided to continue past round 3. For an
+   owner-requested review pass `--owner-request "<their words>"`.
    A helper refusal for coverage or round is not a setup failure: correct the
    classification or stop for the owner. Never change the recorded values to
    get past it.
@@ -383,8 +394,9 @@ with these exact values:
   with evidence, requested observation/decision, expected result, and safe
   alternatives. Preserve unaffected results, repeat only invalidated
   observations, and never infer acceptance.
-- After Human Acceptance, when the owner has approved Change Complete, start
-  it through
+- When the review is ready, present Human Acceptance and ask the owner one
+  question to approve completion. Start Change Complete only after yes:
+  start it through
   [Owner-approved session launch](../../../.openspec-kit/standards/harness-workspaces.md#owner-approved-session-launch)
   with the worker role. That approval is the launch provenance; ask a
   separate launch question only when the configured `launch-approval`

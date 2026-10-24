@@ -32,7 +32,11 @@ external-advisory standard; it does not use this local runtime.
   pre-execution complete plan or plan-changing input preserved by active
   Change Execute, or Change Review when completed delivery exposes a plan
   defect. Change Update is an internal successor under the applicable
-  originating frame; it is not a persisted owner-facing entry.
+  originating frame; it is not a persisted owner-facing entry. A fresh planner
+  session started under the harness standard's
+  [effectively new route](../../../.openspec-kit/standards/harness-workspaces.md#return-to-the-planner)
+  is that internal successor: it establishes the same originating frame and takes
+  the Stage 2 correction, expected coverage and owner words from `plan-review.md`.
 - Change Update applies the qualified mutation and checks its work. It does not
   own Stage 2 assessment, disposition, review, delivery, or the decision that
   the corrected plan is stable.
@@ -115,7 +119,7 @@ canonical [workspace provisioning](../../../.openspec-kit/standards/harness-work
 once, return its complete manual handoff, and stop. The
 destination then requires Operations' generic Git placement plus actual startup
 cwd and `PASEO_AGENT_CWD` in the canonical workspace. Native operation uses
-Operations directly. Change Update has no helper launch route: return the manual handoff for a required workspace transfer. Otherwise keep the correction and follow-up Plan Review in the session whose Stage 2 confirmed it; the expected coverage of this return is `bounded`; Plan Review records why if it is effectively new.
+Operations directly. Change Update has one helper launch route: a fresh planner for a correction that Stage 2 expected to be `effectively new` and the owner approved. For a required workspace transfer, return the manual handoff. Otherwise keep the correction and follow-up Plan Review in the session whose Stage 2 confirmed it; the expected coverage of this return is `bounded`; Plan Review records why if it is effectively new.
 
 Pass only when Stage 2 or Governance has supplied the exact
 target, protected-meaning effect, classification, authority, affected

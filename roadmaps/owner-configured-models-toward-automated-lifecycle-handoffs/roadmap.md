@@ -224,7 +224,7 @@ sessions.
 
 ### B. Return planning work to the change's planner
 
-- **Status:** Proposed; after A. No change initiated.
+- **Status:** Done; [return-planning-to-planner](../../openspec/changes/archive/2026-10-24-return-planning-to-planner/).
 - **Outcome:** Change Initiate records the change's planning session. An
   escalation from Execute, or a planning problem found in Change Review, is
   delivered to that session through `paseo send` with a written handoff,

@@ -1,0 +1,16 @@
+[User] OSGK session-handoff launch. Take no action and reply only ready; your task arrives in the next message.
+Ready.
+[User] Launch approval: plan-confirmation ("You may plan and hand off through Plan Review, Change Execute, Change Review and Change Complete using the Kit's helper without asking again, and you may treat the plan as confirmed for execution when Plan Review returns it stable.") at Plan Review returned the complete plan stable at checkpoint c01f8d5e; proceed with Change Execute under the plan's confirmed execution authority., for change hello-greeting (submit --target hello-greeting) / osgk-change-execute at change/hello-greeting@c01f8d5e6044fcd4f982fbfbaf6874a80069ba8f in workspace wks_62b06f4046b4dc61.
+Provider/model/reasoning requested: pi, openrouter/~deepseek/deepseek-flash-latest / low.
+This approval covers this handoff only. Verify your placement matches, then run your own Governance and admission checks; if anything disagrees, ask the owner.
+Selection: owner-named; role none; tier default.
+
+Invoke the osgk-change-execute skill (.agents/skills/osgk-change-execute/SKILL.md) for target hello-greeting.
+
+## Source session close
+
+After your placement check passes, run each command once and report its result; a refusal does not stop your workflow.
+- Paseo agent 8b4cac36-793a-44c0-9e92-606afdc413b8 (this change's planner): `node .openspec-kit/bin/session-handoff.mjs close-source --agent 8b4cac36-793a-44c0-9e92-606afdc413b8`
+I'll verify placement and run the Governance checks before starting the execute workflow.
+[Shell] cd /home/ubuntu/.paseo/worktrees/1g6gsq2f/hello-greeting && pwd && git branch --show-current && git log --oneline -1 && git status --porcelain
+[Read] /home/ubuntu/.paseo/worktrees/1g6gsq2f/hello-greeting/.agents/skills/osgk-change-execute/SKILL.md

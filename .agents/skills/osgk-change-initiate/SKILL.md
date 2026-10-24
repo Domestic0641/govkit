@@ -464,7 +464,10 @@ with these exact values:
 5. When the plan reuses evidence from an earlier change, apply the testing
    standard's [evidence-reuse rule](../../../.openspec-kit/standards/testing-and-evidence.md#reuse-earlier-governed-evidence-truthfully).
    Stop when the authoritative result cannot be reconstructed safely.
-6. Validate completeness/coherence and create one `initiate:` working commit
+6. On Paseo, run `node .openspec-kit/bin/session-handoff.mjs mark-planner` once,
+   so later escalations return to this session (see
+   [Return to the planner](../../../.openspec-kit/standards/harness-workspaces.md#return-to-the-planner));
+   a refusal is reported and does not stop Initiate. Validate completeness/coherence and create one `initiate:` working commit
    through Operations with only the authorized change planning/support paths;
    no roadmap phase effect belongs in that checkpoint.
 7. Checkpoint the complete plan and hand it automatically to Plan Review under
