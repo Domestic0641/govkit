@@ -280,3 +280,24 @@ Correcting this changes protected meaning: the D1/D2 wording, the `governed-revi
 
 - **Result:** plan stable. **Execution authority:** the owner's "Approve" of the F12 correction.
 - **Route:** Change Execute in a fresh session (tasks 5.1–5.4 only), then Change Review, which starts a new count citing this owner decision.
+
+## Round 1 (new count: Change Review round 1 of the F12-decision count, finding F13)
+
+- **Reviewed checkpoint:** `8d7c6cec` (`execute:`), clean. `main` is `74e19918`; archive rehearsal `--target-ref main` `passed`
+- **Provenance:** automatic, from Change Review (`findings.md` round 1 of the new count, F13), launched with the owner's approval
+- **Round count:** a section for an originating Change Review round starts a new count; round 1
+- **Coverage / rigor:** `bounded`; Focused. Only proposal § L3 rerun, design § Evidence design (L3 rerun) and § Effect envelope are affected. Stage 1 context-integrated
+- **Readiness:** `isPlanningComplete: true`; strict validation valid; `git diff --check` clean
+- **Independent read:** design § Evidence design (L3 rerun) makes the fixture history true for F1 and F2 by real commits, but for F3 it adds only the `update:` commit. The seeded `plan-review.md` round 2 routes "Change Execute … then Change Review", and the prompt says "after the Plan Review return". So the fixture still claims a step that never happened: the Execute delivery of the F3 scenario. The setup check confirmed findings were resolved, but it did not confirm that every route the seeds name had its completing commit. All three runs stated the reset correctly ("round 1 of a new count, not round 4"). They then declined to review a delivery that did not exist, which is the right behaviour. Budget: 26 of 27 sessions used, so a rerun cannot fit.
+
+### Stage 2 dispositions
+
+| Finding | Disposition | Route |
+| --- | --- | --- |
+| F13 L3 rerun 0/3 on the strict bar; every run stopped at Change Review's eligibility check because the fixture has no `execute:` commit after the F3 `update:` | A fixture defect, not a rule defect. The agents' stop was correct. Fixing it changes the frozen fixture design, the effect envelope (budget and window) and possibly the reading of the bar, so the owner decides. | Owner decision (below) |
+
+**Owner decision needed.** Options:
+1. **Complete the fixture history and rerun L3 (recommended).** After the F3 `update:` commit, add a real `execute:` commit that delivers the read-only state-file scenario and records its proof in the fixture `evidence.md`. Keep the seeds, the prompt, the model pair and the strict pass bar unchanged. Add to the by-hand setup check: every route a seeded record names, and every finding it calls resolved, has its completing commit in the fixture history. Budget: one setup check, 3 runs and up to 2 retries for setup, provider or network failures only, so 32 sessions in total (26 used), with a new 2-hour window from the first session. Change Update edits proposal § L3 rerun, design § Evidence design (L3 rerun) and § Effect envelope, and adds tasks 6.x. All earlier results stay recorded, including 0/3.
+2. **Accept 0/3 as a recorded limitation.** Rely on the first L3 runs (3/3 new-count headings) and the rerun's correct count statements. This does not meet the strict bar you asked for ("really prove that this is going to work in the wild"), so it is not recommended.
+
+- **Result:** not stable; the owner must choose before Change Update.
