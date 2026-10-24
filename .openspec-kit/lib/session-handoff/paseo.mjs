@@ -254,7 +254,8 @@ function operation(options, name) {
 /**
  * Stop and archive one named executor or planner of this change, from the receiving session. Never sends or deletes
  * anything, and never addresses another agent: the checks below run before the first stop. With `planner`, every
- * other live labelled planner of this change is closed the same way.
+ * other live labelled planner of this change is closed the same way, then every other idle labelled executor; a
+ * running executor is reported `executor-running` and left open.
  */
 export async function closeSource(options) {
   const { agent, change, repository, planner } = options;
@@ -264,12 +265,19 @@ export async function closeSource(options) {
   if (planner) {
     if (agent) return result('refused', 'close-source-agent-or-planner', { agent });
     if (!launcher.executable && !options.run) return result('fallback', launcher.error ?? 'launcher-unavailable');
-    let ids;
-    try { ids = (await labelledIds(run, change, 'planner')).filter(id => id !== env.PASEO_AGENT_ID); }
-    catch { return result('refused', 'close-source-unknown'); }
-    if (!ids.length) return result('refused', 'close-source-no-planner');
+    let planners; let executors;
+    try {
+      planners = (await labelledIds(run, change, 'planner')).filter(id => id !== env.PASEO_AGENT_ID);
+      executors = (await labelledIds(run, change, 'executor')).filter(id => id !== env.PASEO_AGENT_ID);
+    } catch { return result('refused', 'close-source-unknown'); }
+    if (!planners.length && !executors.length) return result('refused', 'close-source-no-planner');
     const agents = [];
-    for (const id of ids) agents.push(await closeOne({ ...options, agent: id, planner: false }));
+    for (const id of planners) agents.push(await closeOne({ ...options, agent: id, planner: false }));
+    for (const id of executors) {
+      let status;
+      try { status = JSON.parse(await run(['inspect', id, '--json']))?.Status; } catch { status = null; }
+      agents.push(status === 'running' ? { ...result('refused', 'executor-running', { agent: id }) } : await closeOne({ ...options, agent: id, planner: false }));
+    }
     const status = agents.every(a => a.status === 'closed') ? 'closed' : agents.some(a => a.status === 'ambiguous') ? 'ambiguous' : 'refused';
     return result(status, status === 'closed' ? 'planners-closed' : 'close-source-planners-incomplete', { agent: null, agents });
   }

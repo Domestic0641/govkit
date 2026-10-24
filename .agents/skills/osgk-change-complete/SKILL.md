@@ -467,7 +467,7 @@ with these exact values:
     Preserve current/Paseo-held/unsafe state and report every actual effect.
     Local-only cleanup performs no remote mutation or publication claim.
     After integration, run `node .openspec-kit/bin/session-handoff.mjs close-source --planner`
-    once to close the change's other live planner sessions, as described in
+    once to close the change's other live planner sessions and idle executor sessions (a running executor is reported, not stopped), as described in
     [Return to the planner](../../../.openspec-kit/standards/harness-workspaces.md#return-to-the-planner);
     a refusal is reported and does not stop Completion.
     Report **A**, **C**, **T**, **M**, integration, cleanup, remote state and every

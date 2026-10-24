@@ -1291,11 +1291,11 @@ test('close-source --planner closes each live labelled planner except the caller
     { planner: true });
   try {
     assert.equal(result.status, 'closed', JSON.stringify(result)); assert.equal(result.reason, 'planners-closed');
-    assert.deepEqual(result.agents.map(a => a.agent).sort(), ['p1', 'p2']);
-    for (const id of ['p1', 'p2']) assert.equal(w.agents.get(id).Archived, true);
-    for (const id of ['me', 'other', 'exec']) assert.equal(w.agents.get(id).Archived, false, id);
+    assert.deepEqual(result.agents.map(a => a.agent).sort(), ['exec', 'p1', 'p2']);
+    for (const id of ['p1', 'p2', 'exec']) assert.equal(w.agents.get(id).Archived, true);
+    for (const id of ['me', 'other']) assert.equal(w.agents.get(id).Archived, false, id);
   } finally { await w.clean(); }
-  const none = await closing(() => ({ exec: executor() }), { planner: true });
+  const none = await closing(() => ({ me: planner() }), { planner: true });
   try { assert.equal(none.result.reason, 'close-source-no-planner'); assert.equal(none.result.status, 'refused'); } finally { await none.w.clean(); }
   const mixed = await closing(() => ({ p1: planner(), p2: planner({ Status: 'running' }) }), { planner: true });
   try {
@@ -1304,6 +1304,21 @@ test('close-source --planner closes each live labelled planner except the caller
   } finally { await mixed.w.clean(); }
   const both = await closing(() => ({ p1: planner() }), { planner: true, agent: 'p1' });
   try { assert.equal(both.result.reason, 'close-source-agent-or-planner'); } finally { await both.w.clean(); }
+});
+
+test('close-source --planner reports a running executor without stopping it, and skips the calling executor', async () => {
+  const busy = await closing(() => ({ me: planner({ Status: 'idle' }), p1: planner(), run: executor({ Status: 'running' }), idle: executor({ Status: 'idle' }) }), { planner: true });
+  try {
+    assert.equal(busy.result.status, 'refused'); assert.equal(busy.result.reason, 'close-source-planners-incomplete');
+    assert.equal(busy.result.agents.find(a => a.agent === 'run').reason, 'executor-running');
+    assert.equal(busy.w.agents.get('run').Archived, false); assert.equal(busy.w.agents.get('idle').Archived, true); assert.equal(busy.w.agents.get('p1').Archived, true);
+    assert(!busy.w.calls.some(args => ['stop', 'archive'].includes(args[0]) && args[1] === 'run'));
+  } finally { await busy.w.clean(); }
+  const caller = await closing(() => ({ me: executor({ Status: 'idle' }), p1: planner() }), { planner: true });
+  try {
+    assert.equal(caller.result.status, 'closed'); assert.deepEqual(caller.result.agents.map(a => a.agent), ['p1']);
+    assert.equal(caller.w.agents.get('me').Archived, false);
+  } finally { await caller.w.clean(); }
 });
 
 test('mark-planner labels only the calling agent in this worktree, and is idempotent', async () => {

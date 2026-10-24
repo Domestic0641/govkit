@@ -243,3 +243,10 @@ Points the owner should know before answering:
 
 Change Review round 1 is recorded in `findings.md`; its Stage 1 result is in `evidence/change-review-r1-stage1-result.txt`. After teardown I found and removed
 `/tmp/osgk-complete-hello` (rehearsal and archive JSON left by the scratch Change Complete run); nothing else from the scratch remained in `/tmp`.
+
+## Tasks 3.9–3.11 and 4.4 — idle executors closed at Complete (Plan Review round 9, option A)
+
+- **3.9:** `closeSource --planner` in `.openspec-kit/lib/session-handoff/paseo.mjs` now lists live `osgk-role=executor` agents of the change after the planners, skips the caller, reports a running one as `executor-running` without stopping it, and closes each idle one through the existing `closeOne` checks. It refuses `close-source-no-planner` only when neither planners nor executors exist. The usage text names only the syntax, so it is unchanged.
+- **3.10:** tests in `tests/session-handoff.test.mjs`: the planner test now also closes an idle executor; a new test shows a running executor reported and not stopped (no `stop`/`archive` call for it), the idle one and planner closed, and the calling executor skipped. The former "no planner" case now uses a world with only the caller.
+- **3.11:** `harness-workspaces.md` and `osgk-change-complete` step 13 now say idle executors are closed too and a running one is reported.
+- **4.4:** `node --test tests/session-handoff.test.mjs`: 66 pass, 0 fail. `openspec validate return-planning-to-planner --strict`: valid. `git diff --check`: clean. Limitation: not re-run live (per the task); the unit tests prove the new branch.

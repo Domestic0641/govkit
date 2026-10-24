@@ -467,7 +467,9 @@ change's worktree and carries this change's `osgk-role=executor` or
 `osgk-role=planner` label; titles are display text and are never read. Executors
 started before labels existed carry none and are not closed. Change Complete runs
 `close-source --planner` once after integration to close every live labelled
-planner of the change except the caller. There is no abandonment workflow: an
+planner of the change except the caller, then every other idle labelled
+executor (one no packet named); a running executor is left open and reported
+as `executor-running`. There is no abandonment workflow: an
 agent acting on the owner's direction to abandon a change runs the same command
 once.
 
