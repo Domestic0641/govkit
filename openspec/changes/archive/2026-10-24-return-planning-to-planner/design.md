@@ -390,4 +390,4 @@ the existing file and group. Prose presence is not tested by exact text.
 - Managed block and template: the `paseo send` exception, in one clause.
 - Skills: one or two lines each at the places named in `tasks.md`.
 - No README or user-guide change: routing is internal to the lifecycle.
-- New or revised prose follows the [documentation writing rules](../../../.openspec-kit/standards/documentation.md#documentation-requirements).
+- New or revised prose follows the [documentation writing rules](../../../../.openspec-kit/standards/documentation.md#documentation-requirements).

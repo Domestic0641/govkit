@@ -6289,7 +6289,7 @@ Launches SHALL go through the single supported session-handoff helper named in `
 - **WHEN** the helper runs with its manual implementation
 - **THEN** it returns the complete copyable handoff and runs no Paseo command
 
-### Requirement: The Paseo implementation exposes only start and close-source
+### Requirement: The Paseo implementation exposes only start, close-source and mark-planner
 The helper's Paseo implementation SHALL expose only start and `close-source`, composing the other operations for the session that call started: a review start waits, collects and ends; a lifecycle start detaches. Separate Paseo wait, collect, end and detach calls SHALL be refused. Only `close-source` MAY address a session the helper did not start: the one executor named by a received packet. The read-only `profile` operation, which reads only the provider inventory, SHALL be allowed.
 
 #### Scenario: Separate Paseo operation is requested
@@ -6909,7 +6909,7 @@ The admission thresholds SHALL come from the Kit file `.openspec-kit/config/sess
 - **WHEN** the helper runs on a platform other than Linux
 - **THEN** the admission check is skipped and the result reports the skip
 
-### Requirement: Lifecycle packets mark only a finished executor for closing
+### Requirement: Lifecycle packets mark only finished role sessions for closing
 A lifecycle launch packet SHALL include a "Source session close" section only when the source agent is known, inspectable and non-archived, carries the helper's Change Execute title for this change, and runs in this change's worktree. The change's planner, Initiate sources, hand-started sessions, and work and review packets SHALL NOT get the section, so a planner stays open until the change completes.
 
 #### Scenario: Executor hands off
@@ -6960,3 +6960,91 @@ The title number `<n>` SHALL be the number of sessions, including archived ones,
 #### Scenario: Session listing fails
 - **WHEN** the pre-launch session listing fails or returns unreadable output
 - **THEN** the helper launches with the unnumbered title `<workflow> [<marker>]` and records that no number was assigned
+
+### Requirement: Helper launches label planners and executors
+The helper SHALL label each lifecycle session it launches with `osgk-change=<change>` and a role: `osgk-role=planner` for Change Initiate, Plan Review and Change Update entries, and `osgk-role=executor` for Change Execute. Other lifecycle, work and review sessions SHALL get no role label. A `mark-planner` operation SHALL label only the calling agent, and only when it runs non-archived in this change's worktree.
+
+#### Scenario: Planner identity is not stored
+- **WHEN** a planner is labelled
+- **THEN** its identity lives only in the local Paseo daemon's labels and nothing is written to the repository, `.git` or a file
+
+#### Scenario: Execute is launched
+- **WHEN** the helper launches Change Execute for a change
+- **THEN** the new session carries `osgk-change=<change>` and `osgk-role=executor`
+
+#### Scenario: Hand-started Initiate session writes the first plan
+- **WHEN** a Change Initiate session not launched by the helper reaches its `initiate:` checkpoint
+- **THEN** it runs `mark-planner` once, which labels that session as the change's planner and writes nothing to the repository
+
+#### Scenario: Mark-planner from another worktree
+- **WHEN** `mark-planner` runs in an agent whose cwd is not this change's worktree
+- **THEN** it refuses with `mark-planner-wrong-worktree` and labels nothing
+
+### Requirement: Escalations return to the change's planner
+When this change's labelled executor starts Plan Review without `--fresh-planner`, and exactly one non-archived, idle, labelled planner of this change runs in this worktree under provider `pi`, the helper SHALL send the composed lifecycle packet to it once, start no session, and report `returned`. Otherwise it SHALL launch a fresh labelled planner and report the fallback reason. A failed send SHALL NOT be retried.
+
+#### Scenario: Return is checked like a launch
+- **WHEN** the helper considers a return
+- **THEN** it first passes the same identity, checkpoint, worktree and workspace checks as a launch; under `always-external` it does not return, and under `always-ask` the return needs the owner's launch-statement yes
+
+#### Scenario: Planner in another worktree
+- **WHEN** the only labelled planner of the change runs in a different worktree
+- **THEN** the helper launches a fresh planner and reports `planner-wrong-worktree`
+
+#### Scenario: Context size is not checked
+- **WHEN** the helper evaluates the planner
+- **THEN** it does not measure context size; context is managed by the host harness settings
+
+#### Scenario: Planner is available
+- **WHEN** an executor escalates and the change has one idle labelled planner in this worktree
+- **THEN** the packet is sent to that planner, no session starts, and the result is `returned`
+
+#### Scenario: Planner is gone
+- **WHEN** no live labelled planner of the change exists
+- **THEN** the helper launches a fresh labelled planner and reports `planner-not-found`
+
+#### Scenario: Planner is busy
+- **WHEN** the labelled planner is not idle
+- **THEN** the helper launches a fresh planner and reports `planner-busy` without waiting
+
+#### Scenario: Owner asks for a fresh planner
+- **WHEN** the start includes `--fresh-planner owner-request`
+- **THEN** the helper launches a fresh planner and reports `fresh-planner-owner-request`
+
+#### Scenario: Send fails
+- **WHEN** the `paseo send` to the planner fails
+- **THEN** the result is `ambiguous` with the manual packet and no second send or launch is attempted
+
+### Requirement: An effectively new correction runs in a fresh planner after the owner's yes
+When Plan Review Stage 2 routes a correction to Change Update, it SHALL record the expected coverage, `bounded` or `effectively new`, under the review standard's definitions. A `bounded` correction SHALL stay in the current planner. An `effectively new` one SHALL need the owner's yes before a fresh planner starts; a protected-meaning approval serves as that yes. After yes it SHALL record the decision, checkpoint and start the fresh planner for Change Update.
+
+#### Scenario: Owner says yes
+- **WHEN** the owner approves a fresh planner for an effectively new correction
+- **THEN** Stage 2 records the decision, checkpoints and starts `--entry osgk-change-update --fresh-planner effectively-new`
+
+#### Scenario: One yes covers the review after the correction
+- **WHEN** the owner says yes to an effectively new correction in Stage 2
+- **THEN** that yes also approves the isolated Plan Review of the corrected plan, recorded once and referenced as its owner decision, and no second question is asked
+
+#### Scenario: Effectively new correction without a meaning change
+- **WHEN** Stage 2 expects a correction to be effectively new and protected meaning does not change
+- **THEN** it asks the owner whether to start a fresh planner for Change Update and starts nothing before yes
+
+#### Scenario: Bounded correction
+- **WHEN** Stage 2 records a correction as `bounded`
+- **THEN** Change Update and the follow-up Plan Review run in the current planner
+
+#### Scenario: Prediction missed
+- **WHEN** a correction recorded as `bounded` is classified `effectively new` by the following Preflight
+- **THEN** Plan Review stops for the owner before Stage 1 and does not continue unattended
+
+#### Scenario: Change Update entry without the flag
+- **WHEN** a start names `--entry osgk-change-update` without `--fresh-planner effectively-new`
+- **THEN** the helper refuses with `change-update-fresh-planner-required`
+
+### Requirement: A returned planner treats the packet as an automatic handoff
+A planner that receives a packet through the return route SHALL treat it as an automatic lifecycle handoff, not as owner input. It SHALL run the same placement and Governance checks as a launched receiver before acting, and SHALL take authority only from that handoff's recorded approval, not from its earlier frame or conversation.
+
+#### Scenario: Packet arrives in an existing planner
+- **WHEN** a returned packet arrives as a turn in the planner's conversation
+- **THEN** the planner qualifies placement and Governance for Plan Review Stage 2 under automatic provenance and does not record the packet as owner feedback or direction

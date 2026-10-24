@@ -262,35 +262,32 @@ location and exactly one Evidence and Acceptance Plan in the proposal.
 - **WHEN** the owner confirms that the planned acceptance approach is understandable and appropriate
 - **THEN** Plan Review may record that feedback but records no acceptance result
 
-### Requirement: Human Plan Review entry is always bounded
-In this retained requirement title, `bounded` describes context ownership for
-human entry; it does not replace the separately recorded coverage result. Plan
-Review SHALL treat eligible Feedback, Direction, comments, and direct owner
-invocation as human entry.
+### Requirement: Human Plan Review entry uses one isolated Stage 1
+Plan Review SHALL treat eligible Feedback, Direction, comments, and direct owner invocation as human entry. A direct owner request for Plan Review SHALL dispatch one isolated read-only Stage 1 from the current session under the shared owner-requested review rule, unless the owner supplies applicable external Stage 1 work or asks for an in-context review. Feedback and comments alone SHALL NOT dispatch a reviewer.
 
 #### Scenario: Owner invokes Plan Review directly
 - **WHEN** the owner invokes Plan Review for an existing complete plan without applicable external Stage 1 work
-- **THEN** the workflow uses context-integrated Stage 1 and separately records the applicable coverage
+- **THEN** the current session dispatches one isolated Stage 1 and separately records the applicable coverage
 
 #### Scenario: Owner supplies external Plan Review Stage 1
 - **WHEN** human entry includes an applicable external packet for the exact complete-plan checkpoint
 - **THEN** the presiding context checks applicability and local gaps and proceeds to Stage 2 without redispatch or repeated unchanged review
 
 #### Scenario: Owner requests independence in the active session
-- **WHEN** the owner asks the directly invoked Plan Review session to dispatch an independent reviewer
-- **THEN** the workflow does not dispatch one and provides the fresh-session instruction
+- **WHEN** the owner asks the active Plan Review session to dispatch an independent reviewer
+- **THEN** that session dispatches one isolated reviewer and does not send the owner to a fresh session
 
 #### Scenario: Owner opens a fresh Plan Review session
-- **WHEN** the owner manually opens a fresh session and invokes Plan Review without applicable external prior work
-- **THEN** that session performs context-integrated Stage 1 itself without isolated dispatch and records coverage separately
+- **WHEN** the owner opens a fresh session and invokes Plan Review without applicable external prior work
+- **THEN** that session dispatches one isolated Stage 1 and records coverage separately
 
 #### Scenario: Owner directly requests first-plan review
 - **WHEN** the owner directly invokes Plan Review for an existing first plan
-- **THEN** coverage is recorded as `new` and Stage 1 is context-integrated or consumes applicable external prior work under the shared rule
+- **THEN** coverage is recorded as `new` and the current session dispatches one isolated Stage 1 or consumes applicable external prior work
 
 #### Scenario: Human input concerns an effectively new plan
 - **WHEN** direct human input asks to review an existing effectively new plan
-- **THEN** the active session records `effectively new` coverage, applies the human-entry composition rule, and stops if target facts cannot be established
+- **THEN** the active session records `effectively new` coverage, dispatches one isolated Stage 1, and stops if target facts cannot be established
 
 #### Scenario: Initiation hands off the first plan automatically
 - **WHEN** Change Initiate automatically hands a complete first plan to Plan Review
@@ -298,7 +295,7 @@ invocation as human entry.
 
 #### Scenario: Owner explicitly requests fresh plan review
 - **WHEN** the owner asks the active Plan Review session for fresh independent review without supplying external prior work
-- **THEN** it does not dispatch and directs the owner to invoke Plan Review in a manually opened fresh session
+- **THEN** it dispatches one isolated Stage 1 from that session
 
 ### Requirement: Plan Review independently challenges minimum sufficiency and simpler alternatives
 Plan Review SHALL independently verify that the proposed change outcome is the
@@ -797,23 +794,19 @@ directly after Preflight preserves its source and authority.
 - **THEN** it is an explicit Plan Review entry that enters Stage 2 directly after Preflight preserves its source and authority
 
 ### Requirement: Automatic plan coverage selects bounded or isolated Stage 1 by rigor
-For automatic entry, a plan with `new` coverage and every later plan
-classified `effectively new` by replacement-level reframing, extensive
-interacting modifications, or cumulative effects SHALL remain bounded when
-proportional rigor is Verification and MAY use one context-isolated read-only
-Stage 1 only when rigor is Focused, Deep, or Adversarial.
+For automatic entry, a plan with `new` coverage SHALL remain bounded when proportional rigor is Verification and MAY use one context-isolated read-only Stage 1 only when rigor is Focused, Deep, or Adversarial. A later plan SHALL use isolated Stage 1 only with the owner's yes that it is `effectively new`; the Stage 2 yes approving an effectively new correction SHALL count.
 
 #### Scenario: Simple first complete plan arrives
 - **WHEN** Change Initiate automatically hands off a reconciled first complete Apply-ready plan, Preflight records `new` coverage, and proportional factors select Verification
 - **THEN** Plan Review Preflight selects bounded Stage 1 and dispatches no reviewer
 
 #### Scenario: Higher-rigor first complete plan arrives
-- **WHEN** Change Initiate or Change Update automatically hands off a reconciled plan with `new` or `effectively new` coverage and proportional factors select Focused, Deep, or Adversarial rigor
+- **WHEN** Change Initiate automatically hands off a reconciled first plan with `new` coverage and proportional factors select Focused, Deep, or Adversarial rigor
 - **THEN** Plan Review Preflight selects isolated read-only Stage 1 and records proportional rigor
 
 #### Scenario: Update makes the plan effectively new
-- **WHEN** Change Update returns replacement-level, extensively interacting, or cumulative changes relative to the plan baseline
-- **THEN** Plan Review calibrates rigor and selects bounded Verification or isolated higher-rigor Stage 1
+- **WHEN** Preflight judges a Change Update return replacement-level relative to the plan baseline
+- **THEN** it dispatches an isolated reviewer citing the owner's Stage 2 yes for that correction, or else states why and asks the owner first; without a yes Stage 1 stays bounded
 
 ### Requirement: Plan Stage 2 owns dispositions and later corrections use bounded Stage 1
 Stage 2 SHALL own dispositions and `plan-review.md`. A reliable later
@@ -1070,17 +1063,12 @@ Acceptance before delivery.
 - **WHEN** the owner confirms that the planned acceptance approach is understandable and appropriate
 - **THEN** Plan Review may record that feedback but records no acceptance result
 
-### Requirement: Human plan entry runs Stage 1 in the presiding context unless external work is supplied
-Human entry SHALL run Stage 1 in the presiding context and SHALL NOT dispatch
-`stage-1-reviewer`, regardless of coverage, unless the owner supplies
-applicable owner-operated external Stage 1 work. In that case, the presiding
-context SHALL retain Preflight, local-gap inspection, Stage 2, records, and
-stability while consuming the external substantive work without redispatch or
-repeated unchanged semantic review.
+### Requirement: Human plan entry dispatches from the presiding session unless external work is supplied
+For human entry, the presiding session SHALL dispatch the owner-requested isolated Stage 1 itself, or run Stage 1 in context when the owner asks, unless the owner supplies applicable owner-operated external Stage 1 work. In every case the presiding context SHALL retain Preflight, local-gap inspection, stability, Stage 2 and records, and SHALL consume external work without redispatch or repeated unchanged semantic review.
 
 #### Scenario: Owner invokes Plan Review directly
 - **WHEN** the owner invokes Plan Review for an existing complete plan without applicable external Stage 1 work
-- **THEN** the workflow uses context-integrated Stage 1 and separately records the applicable coverage
+- **THEN** the presiding session dispatches one isolated Stage 1 and separately records the applicable coverage
 
 #### Scenario: Owner supplies external Plan Review Stage 1
 - **WHEN** human entry includes an applicable external packet for the exact complete-plan checkpoint
@@ -1738,7 +1726,7 @@ In every Preflight round, Plan Review SHALL rehearse archive against the qualifi
 - **THEN** Plan Review records the labelled findings and continues without a plan defect, qualifying any captured evidence with `--preserved-evidence` and never trimming it
 
 ### Requirement: Plan Review Stage 2 dispositions possible plan changes from Change Review
-A finding that Change Review passes as a possible plan change SHALL enter Plan Review Stage 2 in a fresh planner session, which SHALL decide whether the plan needs an update and whether it changes protected meaning. A change to protected meaning SHALL be proposed to the owner before Change Update; a correction within it SHALL route to Change Update directly. The route SHALL continue through Plan Review, Change Execute and the originating Change Review.
+A possible plan change from Change Review SHALL enter Plan Review Stage 2 in the change's planner, returned to or fresh. Stage 2 SHALL decide whether the plan needs an update and whether it changes protected meaning. A protected-meaning change SHALL go to the owner before Change Update; a correction within it SHALL go to Change Update directly. The route SHALL continue through Plan Review, Change Execute and the originating Change Review.
 
 #### Scenario: Meaning-changing plan correction from Change Review
 - **WHEN** Plan Review Stage 2 in the planner session accepts a correction that changes protected meaning
@@ -1749,16 +1737,19 @@ A finding that Change Review passes as a possible plan change SHALL enter Plan R
 - **THEN** Plan Review Stage 2 routes Change Update without an owner question
 
 ### Requirement: Plan Review receives Execute escalations in Stage 2
-An escalation from Change Execute SHALL enter Plan Review Stage 2 in a fresh
-session. Stage 2 SHALL read the escalation record, add a round section to
-`plan-review.md` naming it, and disposition it like any Plan Review item. Plan
-Review SHALL be the only workflow that returns an execution problem to the
-owner, and only when the fix would change protected meaning or a true blocker
-remains after its correction cycles.
+An escalation from Change Execute SHALL enter Plan Review Stage 2 in the change's planner through the helper's return route, or in a fresh planner when the route falls back. Stage 2 SHALL read the escalation record, add a round section to `plan-review.md` naming it, and disposition it like any Plan Review item. Plan Review SHALL be the only workflow that returns an execution problem to the owner, and only when the fix would change protected meaning or a true blocker remains.
+
+#### Scenario: Owner is asked only after correction cycles
+- **WHEN** an escalation's blocker cannot be fixed within protected meaning
+- **THEN** Plan Review returns it to the owner only after its correction cycles leave a true blocker
+
+#### Scenario: Correction size decides the session
+- **WHEN** Stage 2 routes the escalation's correction to Change Update
+- **THEN** a `bounded` correction runs in the same planner, and an `effectively new` one uses a fresh planner only after the owner's yes
 
 #### Scenario: Escalation is fixable within protected meaning
 - **WHEN** Execute escalates a failure whose fix is a task or setup correction inside the envelope
-- **THEN** Plan Review corrects through Change Update and bounded Plan Review, then starts Change Execute, without asking the owner
+- **THEN** Plan Review corrects through Change Update and bounded Plan Review in the same planner, then starts Change Execute, without asking the owner
 
 #### Scenario: A safety escalation arrives
 - **WHEN** Execute escalates a privacy, safety, containment or permission failure
@@ -1767,6 +1758,10 @@ remains after its correction cycles.
 #### Scenario: Escalation needs protected meaning to change
 - **WHEN** the only credible fix changes a requirement, boundary, acceptance criterion or the envelope
 - **THEN** Plan Review proposes that change to the owner with the escalation evidence
+
+#### Scenario: Bounded prediction turns out effectively new
+- **WHEN** Preflight after Change Update classifies the result as `effectively new` while Stage 2 expected `bounded`
+- **THEN** Plan Review records the missed prediction and stops for the owner before Stage 1, who either accepts the result, which also approves its isolated review, or has the correction redone in a fresh planner
 
 ### Requirement: Plan Review checks the effect envelope and environment readiness
 Stage 1 SHALL block a plan whose delivery needs an effect no envelope entry

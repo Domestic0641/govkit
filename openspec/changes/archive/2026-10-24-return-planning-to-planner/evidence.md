@@ -305,3 +305,13 @@ Setup as D7: squashed one-commit clone of delivered tip `f73874c4` (this change'
 - `node --test tests/*.test.mjs`: 334 pass, 1 file fails to load (`agent-action-runtime.test.mjs`, missing `@earendil-works/pi-coding-agent`, known environment limit). `openspec validate --strict` valid; `git diff --check ec67ac96..HEAD` clean; generator `--check` clean; practice archive against `main`: `passed` (R3-2 resolved).
 - All Human Acceptance obligations: Human Acceptance 1 passed (owner, recorded above). No other open label.
 - **Read-only check on the real Paseo list (owner question, no launch):** this worktree lists `#2 plan-review [c54ecf36]` (this planner, labelled), `#4 change-execute [aa110799]` (latest executor, labelled) and `#2 change-execute [26d83444]` (unlabelled, started before labels existed, so correctly never named for closing). Executor `#3 [a927f4fd]` is gone, closed when `#4` started (keep-latest closing on a real launch). Per-kind counting over this list gives `#1` for every kind, because only old-form titles exist; `buildTitle` returns `Plan #1 […]`, `Execute #1 […]`, `Complete #1 […]`, `Review #1 […]`, `Work #1 […]` and `Execute […]` without a number. Limitation: no session has yet been launched with a new title; the first will be Change Complete.
+
+## Completion (osgk-change-complete)
+
+- **Authority:** owner "ok complete." at Change Review stable `a27ecce1` (record `aa4b7c13`); Human Acceptance 1 passed; local integration only, no push, no planner or executor closed.
+- **A:** `aa4b7c13`. **T:** `main` `890306f1`, equal to the merge base. Route: local-only.
+- **Roadmap:** item B in `roadmaps/owner-configured-models-toward-automated-lifecycle-handoffs/roadmap.md` read at T; its single Status line (`Proposed; after A. No change initiated.`) replaced with `Done; [return-planning-to-planner](../../openspec/changes/archive/2026-10-24-return-planning-to-planner/).` The file was unchanged from T and not dirty before the edit. No other roadmap field changed, so there is no material Roadmap Develop input.
+- **Practice archive** (`--target-ref 890306f1 --roadmap-file …`): `passed`, no paths, no whitespace findings.
+- **Real archive:** `archivedAs 2026-10-24-return-planning-to-planner`; specs updated: added 6, modified 20, removed 0, renamed 11. `--compare-synced` against the saved rehearsal: `passed`.
+- **Link rewrite:** `design.md` line 393 `../../../.openspec-kit/…` became `../../../../.openspec-kit/…`; the five `evidence/…` links are relative within the change and unchanged. No incoming links to the active path existed.
+- **Retained:** the Paseo workspace and worktree `wks_d5539cbf8c66030a`; no session closed.
