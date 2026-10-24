@@ -1,0 +1,51 @@
+I found two material issues in this change and no blockers. The routing code and tests match the plan.
+
+<<<OSGK-REVIEW-RESULT
+## Change Review Stage 1 — return-planning-to-planner @ 2bd39269 (baseline 74e19918)
+
+**Overall:** The delivery does what the plan says in the parts I checked:
+- **Code:** labels, the return route and its fallback order, the `always-ask` and `always-external` handling, close-by-label, `mark-planner`, `close-source --planner` and the D8 coverage rules in the helper.
+- **Rule text:** the matching wording in the rules and skills.
+- **Evidence:** `evidence.md` records the run-1 defect (the planner was closed at the Execute handoff). It was fixed inside the plan, with a test that fails if the fix is undone. It also records why runs 1 and 2 were stopped and the run-3 teardown.
+
+Two material findings:
+
+### Review Finding 1 — An idle executor can stay open, against design D7 row 5 and the reason for the change
+- **Source:** Stage 1 (my own review). **Target:** delivered tip 2bd39269.
+- **Claim:** The design's scenario 5 row says "`close-source --planner` stops and archives the planner; executors are closed by label" (`design.md:227`). What was delivered closes an executor only when a packet names it as the source. Change Complete closes only planners. In run 3, executor `1abb227f…` stayed open and idle through completion. Execute had to archive it by hand (`evidence.md`, scenario 5 limitation).
+- **Why it matters:** The proposal says idle executors that are never closed "keep using memory". The evidence calls this "a limitation, not a plan contradiction". In fact the delivery does less than the design row, and the gap shows up whenever the owner gives Change Review feedback straight to the planner.
+- **Affected surface:** `paseo.mjs` (the `closeAgents` assembly and the Complete path), `osgk-change-complete` SKILL, `harness-workspaces.md`, and the `change-completion`/`governed-work` spec deltas.
+- **Evidence:** `design.md:227`, `evidence.md` scenario 5 and the Human Acceptance preview, `paseo.mjs` lines 197–211.
+- **Confidence:** high that the gap is real. Whether to fix it in code or narrow the design row is for Stage 2 to decide.
+- **Suggested remedy:** Stage 2 picks one of two:
+  - an implementation correction: at Complete, close every live labelled executor of the change except the caller (and possibly also when a planner launch names previous planners); or
+  - a plan correction that narrows the D7 row 5 wording and records the leak as accepted.
+- **Permission:** none supplied. This is advisory only.
+
+### Review Finding 2 — The live proof ran on an earlier tip, and part of D7 was waived
+- **Source:** Stage 1. **Target:** Automated Evidence 4.
+- **Claim:**
+  - Run 3 used delivered tip `bfc35954`, but the review target is `2bd39269`. Nothing in the evidence says that the commits after `bfc35954` leave helper, skill and rule behaviour unchanged, or that the unit suite was rerun at the final tip. The last recorded counts are 64 and then 65 tests passing in `session-handoff.test.mjs`.
+  - The isolated Plan Review in scenario 4 failed twice on the cheap pair. Execute, acting as scratch owner, then waived it.
+  - Every scratch-owner answer came from the Execute agent, not a person.
+- **Why it matters:** Evidence 4 is the roadmap's main real-use proof. The fresh planner followed by an isolated review (the D3/D8 path) was never shown working end to end. A waiver given by the agent playing the owner is not owner authority for the real change, even though it was inside the scratch run.
+- **Evidence:** the run 3 header, "Reviewer failure", and the 4.1 counts in `evidence.md`.
+- **Confidence:** medium. The later commits may touch only records, but I could not confirm that.
+- **Suggested remedy:**
+  - Record the diff from `bfc35954` to `2bd39269`, or rerun Evidence 1–3 at the final tip.
+  - Show the owner the D3/D8 isolated-review gap clearly at Human Acceptance, or rerun that one scenario with a working reviewer pair.
+- **Permission:** none.
+
+### Non-findings, noted
+- A busy planner at return time leads to a fresh planner, then `planner-ambiguous`, until a later planner launch closes the idle one. D4 designs this deliberately, so it is not a defect.
+- Adding `governance-actions.html` to Impact during execution was a proper in-plan text correction.
+- `agent-action-runtime.test.mjs` fails to load because a dependency is missing from the environment. This is unrelated to the change.
+- Human Acceptance 1 is still open and correctly has no recorded answer. I am not inferring one.
+
+## Limitations
+- I could not run git, tests, `openspec validate` or Paseo, so all test and validation results come from `evidence.md`. I did not check the diff between `bfc35954` and `2bd39269`.
+- I read the delivery diff only through its stat summary, because the full diff was over the size limit. In the worktree I read `paseo.mjs` (`startLifecycle`, `closableRole`, the lookups), the proposal, tasks, evidence and part of the design.
+- I did not read in full: `launch.mjs`, `index.mjs`, `review.mjs`, `bin/session-handoff.mjs`, the tests, the spec deltas, `plan-review.md`, the six skills, `harness-workspaces.md`, `review-and-response.md`, the `AGENTS.md` block, the template or the generated HTML. So I did not apply the documentation-quality requirements to those surfaces, and I did not check that the template and the managed block are identical.
+- I did not check the scratch evidence transcripts under `evidence/` against the summaries in `evidence.md`.
+- I did not assess the roadmap.
+OSGK-REVIEW-RESULT>>>

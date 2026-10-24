@@ -238,3 +238,8 @@ Points the owner should know before answering:
 - **Everything came from the Execute agent playing the scratch owner and the scratch agents:** the observation proves the routing and the instructions work; it does not prove
   a person would judge the planner's context as "kept". That judgement is exactly Human Acceptance 1.
 - Automated Evidence 1–3 passed (task 4.1); Automated Evidence 4 (this live proof) is recorded above for scenarios 1–5 and 4b with the limitations stated.
+
+### Review round 1 note (Execute session)
+
+Change Review round 1 is recorded in `findings.md`; its Stage 1 result is in `evidence/change-review-r1-stage1-result.txt`. After teardown I found and removed
+`/tmp/osgk-complete-hello` (rehearsal and archive JSON left by the scratch Change Complete run); nothing else from the scratch remained in `/tmp`.
