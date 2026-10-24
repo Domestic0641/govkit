@@ -81,3 +81,9 @@ Delivery is stable. Human Acceptance 1 stays open and is not inferred; Finding 2
 - **R3-1 (nonblocking, corrected here, record-only):** the captured `evidence/d9l-s*.txt` files had trailing whitespace, so `git diff --check b30d8ab9..HEAD` failed although Execute reported it clean (its check covered the working tree only). Stripped the trailing whitespace; content otherwise unchanged; range check now clean.
 - **R3-2 (owner decision, not a delivery defect):** practice archive against `main` reports `merge-conflict` on `.agents/skills/osgk-plan-review/SKILL.md`, `mechanical: false`. `main` (archived `reset-review-round-count-on-owner-request`) rewrote the round-count text in step 3 and the Stage 2 round bullet; this branch also edits that file. Change Complete will give a judged stop on it. Needs an owner-approved merge of `main` into this branch keeping both meanings, then a bounded review of the merge.
 - **Result:** stable; acceptance ready subject to R3-2.
+
+## Change Review round 1 of a new count (after owner direction; delivery 16208b77, tasks 6.1–6.4, design D10–D11)
+
+- **Provenance:** automatic return to this planner via `start --entry osgk-change-review`. Coverage `bounded`; Stage 1 context-integrated.
+- **Stage 1 / Stage 2:** `buildTitle` produces `<Kind> #<n> [<marker>]` with kinds Plan/Execute/Complete/Review/Work; planner entries map to Plan; `review.mjs` passes Review; numbering counts only same-kind titles in the cwd; unreadable listing drops the number. The `main` merge (262630d7) keeps `main`'s round-count text and this branch's planner-return sentence in `osgk-plan-review/SKILL.md`. No findings.
+- **Result:** stable; acceptance ready.
