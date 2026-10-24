@@ -304,3 +304,6 @@
   Affects `harness-workspaces.md`, `osgk-change-execute`, `osgk-change-review`, the helper's entry→role map (Change Review becomes a planner entry),
   the `change-review`/`change-execution` deltas, D4/D7 (rows 4, 4b) and tests.
 - **Expected coverage:** `bounded` (extends the same return-to-planner result). **Status:** awaiting the owner's yes for points 1–8.
+- **Owner clarification (verbatim):** "now change review RETURNS to the plannign session . if change review stage 1 is isolated, then it opens an isolated
+  change review stage 1 session, but the stage 2 return is back to the continuous planning session." Point 7 now reads: the planner dispatches any isolated
+  Stage 1 itself, and that one-shot result returns to the same planner for Stage 2. Still awaiting a yes for points 1–8.
