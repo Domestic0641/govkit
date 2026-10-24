@@ -303,3 +303,16 @@ Correcting this changes protected meaning: the D1/D2 wording, the `governed-revi
 - **Result:** not stable; the owner must choose before Change Update.
 
 - **Owner decision:** option 1, "Ok approve". Complete the fixture history with a real `execute:` commit after the F3 `update:`, extend the setup check, keep seeds, prompt, model pair and strict bar, 32-session budget and a new 2-hour window. The 0/3 result stays recorded. Confirming the correction also confirms its execution.
+
+## Round 2 (count from Change Review F13 round 1)
+
+- **Reviewed checkpoint:** `10847819` (`update:`), after `94a99c62`
+- **Provenance:** automatic, Change Update return for F13 (same session)
+- **Coverage / rigor:** `bounded`; Verification. Stage 1 context-integrated
+- **Recheck:** proposal § L3 rerun, design § Evidence design (L3 second rerun) and § Effect envelope (32 sessions, new window), and tasks 6.1–6.4 match the approved correction. The extended setup check makes a missing workflow step detectable before any paid run. Recovery and the stop list are unchanged. Spec deltas, D1/D2, delivered wording and Automated Evidence 1 are unchanged; L1, L2, R1, L3 and the first rerun stay recorded. Strict validation valid; `isPlanningComplete: true`; archive rehearsal `--target-ref main` `passed`; `git diff --check` clean.
+- **Acceptance preview:** Automated Evidence 1 reused; Manual Check 1 L1/L2/R1 as accepted; L3 second rerun 3/3 on the strict bar pending in tasks 6.1–6.4; Human Acceptance 1 at Change Review.
+
+### Stage 2
+
+- **Result:** plan stable. **Execution authority:** the owner's "Ok approve" of the F13 correction.
+- **Route:** Change Execute in a fresh session (tasks 6.1–6.4 only), then Change Review, which starts a new count citing this owner decision.
