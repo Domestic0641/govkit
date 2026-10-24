@@ -301,3 +301,5 @@ Correcting this changes protected meaning: the D1/D2 wording, the `governed-revi
 2. **Accept 0/3 as a recorded limitation.** Rely on the first L3 runs (3/3 new-count headings) and the rerun's correct count statements. This does not meet the strict bar you asked for ("really prove that this is going to work in the wild"), so it is not recommended.
 
 - **Result:** not stable; the owner must choose before Change Update.
+
+- **Owner decision:** option 1, "Ok approve". Complete the fixture history with a real `execute:` commit after the F3 `update:`, extend the setup check, keep seeds, prompt, model pair and strict bar, 32-session budget and a new 2-hour window. The 0/3 result stays recorded. Confirming the correction also confirms its execution.

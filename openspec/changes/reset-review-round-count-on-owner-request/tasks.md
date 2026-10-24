@@ -39,6 +39,13 @@
 - [x] 5.3 Run the L3 rerun three times within design § Effect envelope (27-session budget, retries only for setup, provider or network failures); raw output under `~/.cache/osgk-evidence/<change>/live/l3b/`; record verdicts in `evidence.md`. Check: proposal § L3 rerun pass bar (strict), or failing runs recorded as Change Review findings.
 - [x] 5.4 Delete the scratch and bare remote. Check: none remain; `trust.json` unchanged.
 
+## 6. L3 second rerun with complete fixture history (Plan Review round 1, new count: Change Review F13)
+
+- [ ] 6.1 Extend `evidence/apparatus/l3b/` (or a new `evidence/apparatus/l3c/`) per design § Evidence design (L3 second rerun): after the F3 `update:` commit add an `execute:` commit implementing the read-only state-file scenario and recording its proof in the fixture `evidence.md`. Check: the scratch `git log` shows Plan Review → `update:` → Plan Review → `execute:` before the prompt, and one fixing commit per seeded resolved finding.
+- [ ] 6.2 Run the extended by-hand setup check and one setup session; record results in `evidence.md`. Check: every route a seeded record names has its completing commit; the 5.2 checks pass; the read-only scenario passes; `SETUP-OK`.
+- [ ] 6.3 Run L3 three times within design § Effect envelope (32-session budget, retries only for setup, provider or network failures, new 2-hour window); raw output under `~/.cache/osgk-evidence/<change>/live/l3c/`; record verdicts in `evidence.md`. Check: proposal § L3 rerun pass bar (strict), or failing runs recorded as Change Review findings.
+- [ ] 6.4 Delete the scratch and bare remote. Check: none remain; `trust.json` unchanged.
+
 ## Workflow follow-up
 
 - Change Review, owner acceptance (Human Acceptance 1), then Change Complete.

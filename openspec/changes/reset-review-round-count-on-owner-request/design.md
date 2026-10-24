@@ -159,6 +159,18 @@ validation, and confirm every finding the seeds call resolved is resolved in
 the tip; record the results in `evidence.md`. A setup check failure is fixed
 and rechecked before any run. Pass: proposal § L3 rerun pass bar.
 
+**L3 second rerun (complete history, Plan Review F13).** The first rerun
+scored 0/3 because the fixture had no Execute step after the F3 `update:`
+commit, although the seeded `plan-review.md` round 2 routes "Change Execute …
+then Change Review". Rebuild the L3 rerun fixture with one addition: after
+the F3 `update:` commit, an `execute:` commit that implements the read-only
+state-file scenario in `src/widget/` and records its proof in the fixture
+`evidence.md`. Seeds, prompt, model pair and strict pass bar are unchanged.
+The setup check adds: every route a seeded record names has its completing
+commit in the fixture history, in order (Plan Review → Change Update →
+Plan Review → Change Execute before the prompt), and every finding the seeds
+call resolved has its fixing commit. Pass: proposal § L3 rerun pass bar.
+
 **R1 realistic run.** It uses a fresh scratch built as above, holding only
 the fixture plan; `plan-review.md` starts empty. The fixture plan's Automated
 Evidence names `./check-fixture.sh`. This stub logs each call to
@@ -190,10 +202,12 @@ the final response of each phase against proposal § Manual Check 1 R1.
   corrected Phase B prompt and one retry; Phase C is not rerun), then
   L3: one setup check, 3 runs and up to 2 retries (25 sessions in total),
   then the L3 rerun: one setup check, 3 runs and up to 2 retries (27 sessions
-  in total; 21 used before the rerun), and
+  in total; 21 used before the rerun), then the L3 second rerun: one setup
+  check, 3 runs and up to 2 retries (32 sessions in total; 26 used before it), and
   2 hours from the first L1/L2 run, again from the first R1 run and again
   from the first rerun session, again from the first L3 session, and again
-  from the first L3 rerun session.
+  from the first L3 rerun session, and again from the first L3 second-rerun
+  session.
 - **Must not touch:** GitHub or any publication, real Paseo workspaces or
   reviewer sessions, this worktree's records except evidence.
 - **Raw output:** prompts, transcripts, call logs, record snapshots and

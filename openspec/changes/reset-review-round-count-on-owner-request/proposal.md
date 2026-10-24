@@ -179,5 +179,9 @@ citing the owner decision recorded in `plan-review.md`, and the final response
 issues no stop or warning that cites the round limit, round 4, the
 returning-finding clause or an owner decision packet about any of them. All 3
 runs must pass; any failure returns to the owner as a Change Review finding.
+The first rerun scored 0/3 because the fixture lacked the Execute step its
+seeds claim (Plan Review F13); that result stays recorded. L3 is rerun a
+second time on the completed history in design § Evidence design (L3 second
+rerun) against the same strict bar.
 
 **Human Acceptance 1.** The owner accepts the delivered rule at Change Review.
