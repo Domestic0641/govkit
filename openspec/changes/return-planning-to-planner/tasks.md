@@ -154,6 +154,6 @@
 - [x] 5.4 Tests in `tests/session-handoff.test.mjs`: an executor's `--entry osgk-change-review` returns to the planner
   and falls back like Plan Review; return packets name no executor; an Execute launch names an older idle executor
   and not a busy one; `close-source --planner` is refused as unknown; remove the Round 9 sweep tests.
-- [ ] 5.5 Run D9-L as design D9 describes (fresh scratch per D7 Setup, owner notice, cheap pair, recovery limits,
+- [x] 5.5 Run D9-L as design D9 describes (fresh scratch per D7 Setup, owner notice, cheap pair, recovery limits,
   teardown) and record each observation in `evidence.md`.
-- [ ] 5.6 Rerun Automated Evidence 3 and record it; update the Human Acceptance 1 preview.
+- [x] 5.6 Rerun Automated Evidence 3 and record it; update the Human Acceptance 1 preview.

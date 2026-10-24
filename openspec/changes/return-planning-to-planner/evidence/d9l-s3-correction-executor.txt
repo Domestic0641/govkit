@@ -1,0 +1,10 @@
+$ status after planner started the correction executor
+== planner (labelled)
+  7e74dfb1 scratch initiate (hand-started) idle 
+== executor (labelled)
+  aa8d41f1 #3 change-execute [17bfb0eb] running 
+  16993f54 #2 change-execute [817907e2] idle 
+== all in cwd
+  aa8d41f1 #3 change-execute [17bfb0eb] running
+  16993f54 #2 change-execute [817907e2] idle
+  7e74dfb1 scratch initiate (hand-started) idle

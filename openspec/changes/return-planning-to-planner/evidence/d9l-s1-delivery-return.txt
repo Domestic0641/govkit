@@ -1,0 +1,11 @@
+$ /tmp/d9l-status.sh (after delivery)
+== planner (labelled)
+  7e74dfb1 scratch initiate (hand-started) running 
+== executor (labelled)
+  16993f54 #2 change-execute [817907e2] idle 
+== all in cwd
+  1db18f62 #3 review change [64742a49] running
+  7e74dfb1 scratch initiate (hand-started) running
+  16993f54 #2 change-execute [817907e2] idle
+
+437:[User] Return approval: owner launch approval 2026-10-24: owner-plan-confirmation covering Change Execute of the stable Plan-Reviewed plan (execution authority includes the delivery handoff to the planner's Change Review) ("Yes, I confirm this planning meaning and effect envelope, including Change Execute of the stable reviewed plan.") at Delivery packet for change hello-greeting at execute checkpoint 606a4ae5: delivered hello.txt (one friendly greeting line, single trailing newline); evidence.md records cat/wc -l/git diff --check outputs; tasks.md 1.1 checked; openspec status isComplete true, progress 1/1; validate --strict valid; skip_specs true unchanged; scope: hello.txt, evidence.md, tasks.md only., for change hello-greeting (submit --target hello-greeting) / osgk-change-review at change/hello-greeting@606a4ae59090b4ff1250617d7bfbd3c79aedbcf0.
