@@ -257,3 +257,22 @@
 - **Checks:** `openspec validate --strict` valid; `git diff --check` clean; practice archive `merge-conflict` on
   `.agents/skills/osgk-plan-review/SKILL.md` against `main` (reported only, as in Round 8).
 - **Result:** stable. Next: fresh Change Execute for tasks 3.9–3.11 and 4.4, then Change Review round 2.
+
+## Round 10 — Change Review round 2, Finding 3 (owner: planners stay open)
+
+- **Entry:** helper return route from Change Review round 2 (`d0f64ad0`); round count 2 of the count started in Round 9. Source close for executor
+  `14c7b2d3…`: `closed`.
+- **Owner direction (verbatim):** "planner should stay open. isolated sessoins can be auto archived. complete can be a separte frehs ession if we tink
+  that is more effiecnt than adding it to planner. but only exeucttion and isolated revie ssessions sshould get cleaned up"
+- **Assessment:** accepted. The Kit closes planners in three places: Complete's `close-source --planner`, the "Source session close" naming of a previous
+  idle planner when a new planner starts (D4), and the abandonment command. Isolated reviewers already archive themselves after one result (helper `end`;
+  observed in Change Review round 1). Complete already runs as a fresh worker session, so that part needs no change.
+- **Consequence found:** if an earlier planner stays open with its label, the return lookup sees two planners and falls back (`planner-ambiguous`), starting
+  a fresh planner every time. The fix that keeps the route working: when a new planner starts, the helper relabels the earlier one
+  `osgk-role=former-planner` (existing `paseo agent update --label`) instead of naming it for closing.
+- **Proposed correction (protected meaning):** (1) Complete's close command closes idle executors only and is renamed `close-source --executors`; the
+  `--planner` form, its abandonment use, and the planner scenarios in the `change-completion` delta are removed. (2) D4: the previous planner is
+  relabelled `former-planner`, not closed. (3) Executors and isolated reviewers are the only sessions the Kit closes. Unit tests replace the planner-close
+  tests; no live rerun (same close code, one label call already live-proven by `mark-planner`).
+- **Expected coverage:** `bounded`. Route: Change Update here → Plan Review → fresh Change Execute.
+- **Status:** awaiting the owner's yes.
