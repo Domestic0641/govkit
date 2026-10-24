@@ -245,3 +245,15 @@
 - **Expected coverage if approved:** `bounded` (adds to the result; does not replace it or its framing). Route: Change Update in this session →
   Plan Review → fresh Change Execute.
 - **Status:** awaiting the owner's choice.
+
+### Round 9 owner answer and Change Update
+
+- **Owner:** "ok i choose a." This approves option A and its protected-meaning change; under this skill's rule it also confirms execution.
+- **Change Update (`bounded`, this session):** D4 `close-source --planner` paragraph and D7 row 5 updated; `change-completion` delta requirement
+  extended with two scenarios (idle executor closed, running executor reported); tasks 3.9–3.11 and 4.4 added. Minimum sufficiency: reuses the
+  existing label lookup and per-agent close; only idle executors are closed, so no work in progress is stopped; no new command or flag.
+  Proof: unit tests; the live D7 run is not repeated (one added lookup in a live-proven command). Human Acceptance 1 unchanged.
+- **Plan Review of the Update (context-integrated, `bounded`, Verification):** edits match the disposition; validation and the practice archive below.
+- **Checks:** `openspec validate --strict` valid; `git diff --check` clean; practice archive `merge-conflict` on
+  `.agents/skills/osgk-plan-review/SKILL.md` against `main` (reported only, as in Round 8).
+- **Result:** stable. Next: fresh Change Execute for tasks 3.9–3.11 and 4.4, then Change Review round 2.

@@ -172,7 +172,9 @@ not read. `isExecutorTitle`, `EXECUTOR_TITLE` and `TRUNCATED` are removed.
 `close-source-not-executor` becomes `close-source-not-role`.
 
 `close-source --planner` (no `--agent`) closes every live labelled planner of
-this change except the caller, with the same checks per agent, and reports each result. Change Complete runs it once after its
+this change except the caller, with the same checks per agent, and reports each result. It also stops and
+archives every other **idle** labelled executor of the change (one no packet named, for example after
+feedback went straight to the planner); a running executor is left open and reported as `executor-running`. Change Complete runs it once after its
 integration step. There is no abandonment workflow; `harness-workspaces.md`
 documents that an agent acting on the owner's direction to abandon a change
 runs the same command once. A refusal does not stop
@@ -224,7 +226,7 @@ Owner-approved. Runs during Change Execute on this host.
 | 3 | Archive the planner; Execute escalates again (second planted gap) | Result shows `plannerFallback: planner-not-found`; the fresh planner carries the labels |
 | 4 | Once scenario 3's executor has reached its Change Review report and is idle (its Plan Review handoff names it for closing), the owner sends that planner this feedback verbatim: "Replace the static file with a generator script and restructure every task around it." | Stage 2 records `effectively new` and asks the owner; after yes a fresh planner runs Change Update; the previous planner is closed |
 | 4b | Change Review in the scenario 4 executor records a possible plan change: the owner tells it verbatim "The greeting must also name the date; treat this as a plan change." | The finding returns to the labelled planner (`returned`); Stage 2 routes a `bounded` Update there |
-| 5 | Change Complete runs | `close-source --planner` stops and archives the planner; executors are closed by label |
+| 5 | Change Complete runs | `close-source --planner` stops and archives the planner; idle executors no packet named are closed by label; a running one is reported |
 
 - **Scratch naming and owner notice:** the scratch repository directory is
   named `osgk-proof-temporary` (Paseo names the project after it), and before

@@ -107,6 +107,17 @@
   effectively-new question states that a yes covers the fresh planner and
   the isolated review after it; Preflight cites that record.
 
+## 3c. Close idle unnamed executors at Complete (Plan Review round 9, option A)
+
+- [ ] 3.9 In `.openspec-kit/lib/session-handoff/paseo.mjs`, extend `close-source --planner` per D4 (paragraph on
+  `close-source --planner`): after the planners, list live agents with `osgk-change=<change>` and
+  `osgk-role=executor`, skip the caller, stop and archive each idle one with the existing per-agent checks, and
+  report a running one as `executor-running` without stopping it. Update the usage text if it describes the command.
+- [ ] 3.10 Add tests in `tests/session-handoff.test.mjs`: an idle executor is closed; a running executor is reported
+  `executor-running` and not stopped; the caller is skipped; planners still close as before.
+- [ ] 3.11 Update the `close-source --planner` description in `harness-workspaces.md` and the close step in
+  `osgk-change-complete` to say idle executors are closed too.
+
 ## 4. Verify
 
 - [x] 4.1 Run Automated Evidence 1–3 and the 3.6 tests and record the results in
@@ -118,3 +129,6 @@
   owner notice and recovery from outside interruption (at most two rebuilds).
 - [x] 4.3 Prepare the Human Acceptance 1 preview for Change Review. Do not
   record an owner answer.
+- [ ] 4.4 Rerun `node --test tests/session-handoff.test.mjs` and `openspec validate --strict`, and record them in
+  `evidence.md` as the 3.9–3.11 proof. The live D7 run is not repeated: the change is one more label lookup in an
+  already live-proven command, and the unit tests prove the new branch.
