@@ -794,13 +794,29 @@ baseline; provenance; coverage; rigor; Stage 1 mode (isolated, with its route,
 or context-integrated); and, after Stage 2, the dispositions and route. Round 1
 is the initial review; each later round follows one correction, so round 3 is
 the last round within the limit. The count runs across new baselines and new
-sessions. A Plan Review entered for a Change Review finding starts its own
-count under a heading naming the originating Change Review round; one Change
-Update -> Plan Review -> Change Execute return is one Change Review correction.
+sessions until it resets. It resets when review has returned control to the
+owner, through a recorded stop (including a round-limit stop) or a `Control
+returned because` footer, and the owner then gives direction on the review:
+asks for a review, gives feedback, approves or rejects a correction, answers an
+owner decision packet or accepts a result. The reset applies to every review
+record of the change: the next round in `plan-review.md` and the next round in
+`findings.md` after that direction are each round 1 of a new count. Head the
+section with the owner's direction, quoted or referenced, including where it
+was recorded when that is the other record, e.g. `Round 1 (new count: owner
+decision in plan-review.md, "<quote>")`. Within each count the limit caps only
+the agent's own correction rounds, entered without owner direction since the
+last control return. A routine status message or approval of an unrelated
+action does not reset the count. A Plan Review entered for a Change Review
+finding starts its own count under a heading naming the originating Change
+Review round; one Change Update -> Plan Review -> Change Execute return is one
+Change Review correction.
 
 The limit is modelled on the [recovery standard's](recovery.md) retry allowance:
 the same finding returning after its correction also stops. At the limit, Stage
 2 routes no further correction and stops for requalification, an authority gap,
 or an owner decision packet: what is still blocking, the corrections tried, the
 options and a recommendation. Only the owner's recorded decision continues
-past it.
+past it. Only an owner decision whose sole effect is to let the agent continue
+its own correction rounds past round 3 continues the same count (round 4 and
+on, with `--owner-decision`). Any other owner direction on the review starts a
+new count instead.
