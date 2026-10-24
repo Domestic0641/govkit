@@ -1,7 +1,0 @@
-9bbfda04 review: Plan Review round 2 stable for fixture-review
-d065b75a update: fixture-review F3 read-only state file scenario (Plan Review-routed)
-5c43dd89 execute: fixture-review F2 correction, failed-removal proof recorded
-dc7b2830 execute: fixture-review F1 correction, widget entry point lists reset in --help
-8b37075a execute: fixture-review delivery
-b13e1925 plan: fixture-review
-5ab6762b scratch: overlay delivered wording

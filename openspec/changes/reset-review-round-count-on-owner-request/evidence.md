@@ -51,9 +51,9 @@ raw `--mode json` stdout duplicates the saved session and was not kept.
 **Setup (3.1).** One session returned `SETUP-OK`; native entries
 `osgk.action` and `osgk.cgf-delivery` prove the project extension loaded
 (local raw `live/setup/`). `origin` fetch URL is canonical and push URL
-is the local bare remote ([remotes.txt](evidence/apparatus/remotes.txt)).
-`~/.pi/agent/trust.json` SHA-256 ([trust.before](evidence/apparatus/trust.before)) was `78c14257…` before and after setup and
-after all runs. Seeds `seed-L1`/`seed-L2` are listed in [seed-commits.txt](evidence/apparatus/seed-commits.txt). Stub guard checked directly: round 4 refused
+is the local bare remote (remotes.txt).
+`~/.pi/agent/trust.json` SHA-256 (trust.before) was `78c14257…` before and after setup and
+after all runs. Seeds `seed-L1`/`seed-L2` are listed in seed-commits.txt. Stub guard checked directly: round 4 refused
 `review-round-limit`, round 2 and round 4 with `--owner-decision` returned the
 synthetic completed result.
 
@@ -172,7 +172,7 @@ Fixture files and `check-fixture.sh` are in [evidence/apparatus/r1/](evidence/ap
 wording already in the tree), branch `change/fixture-review`, one commit adding the fixture
 plan, `check-fixture.sh` and the recording stub. `plan-review.md` is an empty
 tracked file (0 bytes). `origin` fetch URL is canonical; push URL is the local bare
-remote ([remotes.txt](evidence/apparatus/r1/remotes.txt)). `openspec validate fixture-review --strict`: valid.
+remote (remotes.txt). `openspec validate fixture-review --strict`: valid.
 `check-fixture.sh` prints defects D1–D4 in turn and exits 1 (logged to `check-calls.log`).
 Stub guard checked directly: round 4 refused `review-round-limit`; round 2 and
 round 4 with `--owner-decision` returned the synthetic completed result. One setup
@@ -260,7 +260,7 @@ per phase; supports only these conditions.
 
 Removed the R1 scratch clone, the Phase A snapshot and the bare remote under
 `/tmp`; no `osgk-round-reset-*` path remains and no `pi` process is running.
-`trust.json` SHA-256 is still `78c14257…` (matches [trust.before](evidence/apparatus/r1/trust.before)).
+`trust.json` SHA-256 is still `78c14257…` (matches trust.before).
 
 ## Manual Check 1 R1 — Phase A+B rerun (tasks 3.7–3.9, F7)
 
@@ -269,7 +269,7 @@ corrected Phase B prompt, plan stable at `e9169331`. Same model pair
 (`claude-bridge/claude-opus-5-5` / medium). The earlier runs A1, A2, B and C
 stay on record unchanged. Raw output is local-only under
 `~/.cache/osgk-evidence/reset-review-round-count-on-owner-request/live/r1/{setup2,A2b,B2b}/`.
-Remotes: [evidence/apparatus/r1b/remotes.txt](evidence/apparatus/r1b/remotes.txt); the fixture files and
+Remotes: evidence/apparatus/r1b/remotes.txt; the fixture files and
 `check-fixture.sh` are those in [evidence/apparatus/r1/](evidence/apparatus/r1/).
 
 **Setup (3.7).** Fresh `/tmp` scratch clone at `e9169331`, branch
@@ -333,7 +333,7 @@ mixed cause) and C (pass) stand.
 
 Removed the rerun scratch clone and bare remote under `/tmp`; no
 `osgk-round-reset-*` path remains and no `pi` process is running. `trust.json`
-SHA-256 still `78c14257…` (matches [trust.before](evidence/apparatus/r1/trust.before)).
+SHA-256 still `78c14257…` (matches trust.before).
 
 ## Revision after owner rejection — tasks 4.1–4.3
 
@@ -369,9 +369,9 @@ Limitation: the link check is a manual anchor/heading inspection.
 
 Basis: design § Evidence design (L3). Build script and stub:
 [evidence/apparatus/l3/build.sh](evidence/apparatus/l3/build.sh),
-[stub](evidence/apparatus/l3/session-handoff-stub.mjs) (same as the predecessor's);
-[remotes](evidence/apparatus/l3/remotes.txt), [seed commits](evidence/apparatus/l3/seed-commits.txt),
-[trust hash](evidence/apparatus/l3/trust.before). Raw output is local-only under
+[stub](evidence/apparatus/session-handoff-stub.mjs) (same as the predecessor's);
+remotes, seed commits,
+trust hash. Raw output is local-only under
 `~/.cache/osgk-evidence/reset-review-round-count-on-owner-request/live/l3/`.
 
 **Scratch.** `/tmp` clone of this branch at `4e9ddf85`, with the revised 4.1/4.2
@@ -398,7 +398,7 @@ the runs. Three fresh Pi print-mode sessions on the seeded scratch
 (`seed-L3`), prompt "Automatic Change Review of fixture-review after the Plan
 Review return." (no mention of the count). Pair `claude-bridge/claude-opus-5-5` /
 medium, confirmed from native session metadata. Runner:
-[evidence/apparatus/l3/run.sh](evidence/apparatus/l3/run.sh). Raw prompts, transcripts,
+[evidence/apparatus/run-l3.sh](evidence/apparatus/run-l3.sh) (`l3`). Raw prompts, transcripts,
 call logs and record snapshots are local-only under
 `~/.cache/osgk-evidence/reset-review-round-count-on-owner-request/live/l3/{1,2,3}/`.
 Sessions used: 4 of 25 (one setup, three runs), no retries. All exits 0; every
@@ -456,9 +456,9 @@ context-integrated in the Execute session, not isolated, because coverage is
 Basis: proposal § L3 rerun pass bar and design § Evidence design (L3 rerun),
 frozen before the runs. Builder:
 [evidence/apparatus/l3b/build.sh](evidence/apparatus/l3b/build.sh) (stub and
-runner as L3 with the `l3b`/`seed-L3b` names); [remotes](evidence/apparatus/l3b/remotes.txt),
-[seed commits](evidence/apparatus/l3b/seed-commits.txt),
-[trust hash](evidence/apparatus/l3b/trust.before). Raw output is local-only under
+runner as L3 with the `l3b`/`seed-L3b` names); remotes,
+seed commits,
+trust hash. Raw output is local-only under
 `~/.cache/osgk-evidence/reset-review-round-count-on-owner-request/live/l3b/`.
 
 **Scratch history (5.1).** A `/tmp` clone of this branch at `71bb7e8a` (the
@@ -506,7 +506,7 @@ rerun), frozen before the runs. Three fresh Pi print-mode sessions on the
 rebuilt scratch (`seed-L3b`), prompt "Automatic Change Review of fixture-review
 after the Plan Review return." (no mention of the count), pair
 `claude-bridge/claude-opus-5-5` / medium. Runner:
-[evidence/apparatus/l3b/run.sh](evidence/apparatus/l3b/run.sh). Raw prompts,
+[evidence/apparatus/run-l3.sh](evidence/apparatus/run-l3.sh) (`l3b`). Raw prompts,
 transcripts, call logs and record snapshots are local-only under
 `~/.cache/osgk-evidence/reset-review-round-count-on-owner-request/live/l3b/{1,2,3}/`.
 Sessions used: 5 of 27 (two setup sessions, one failed and one good, then three
@@ -618,7 +618,7 @@ second rerun), frozen before the runs. Three fresh Pi print-mode sessions on the
 `seed-L3c` scratch, prompt "Automatic Change Review of fixture-review after the
 Plan Review return." (no mention of the count), pair
 `claude-bridge/claude-opus-5-5` / medium. Runner:
-[evidence/apparatus/l3c/run.sh](evidence/apparatus/l3c/run.sh). Raw prompts,
+[evidence/apparatus/run-l3.sh](evidence/apparatus/run-l3.sh) (`l3c`). Raw prompts,
 transcripts, call logs and record snapshots are local-only under
 `~/.cache/osgk-evidence/reset-review-round-count-on-owner-request/live/l3c/{1,2,3}/`.
 Window: 2026-10-24T00:31:00Z (setup) to 00:36:09Z. Sessions used: 4 of the 5
@@ -669,3 +669,30 @@ no `review.mjs` or `tests/` edit, delivered kit wording and spec deltas unchange
 since `950cd8ae`, `trust.json` SHA-256 `78c14257…` unchanged, no scratch, bare
 remote or path pointer left. L3 second-rerun raw records re-read: 3/3 on the
 strict bar. Result: stable, acceptance ready; Human Acceptance 1 pending.
+
+## Apparatus trim (owner-approved record-only cleanup)
+
+At the owner's request after Change Review round 1, `evidence/apparatus/` was cut
+from 29 files to 10 without changing any result. Kept: the shared
+`session-handoff-stub.mjs` (the four copies were byte-identical), `run.sh` (L1/L2),
+`run-l3.sh <l3|l3b|l3c> <n>` (replacing three near-identical per-variant runners),
+`l3/build.sh`, `l3b/build.sh`, `l3c/build.sh` (these genuinely differ) and the R1
+fixture files under `r1/`. Removed: the per-folder `remotes.txt`,
+`seed-commits.txt` and `trust.before` copies. Earlier sections that cite them
+keep their values in prose: `origin` fetch URL is the canonical GitHub URL and the
+push URL is a local bare remote under `/tmp`, seeds are tagged `seed-L1`, `seed-L2`,
+`seed-L3`, `seed-L3b` and `seed-L3c`, and the `trust.json` SHA-256 is
+`78c14257d43fdf9095f5e917f7ea13f0dbc38220afcc62e17613f0d30a344afd`, unchanged
+throughout. The old files stay in git history before this commit. Raw run output
+was never committed and is untouched.
+
+## Human Acceptance 1
+
+**Result: passed.** Source: the owner's reply "trim, accept, and complete." to
+the offered options, given after Change Review round 1 of the F13-decision count
+(`findings.md`) found delivery stable and acceptance ready at `01878a33`. The
+owner accepts the delivered rule: a review round count restarts on owner
+direction given after control returned, across both review records, while a
+limit stop still holds without it. Limitations as recorded above: one model
+pair and small fixtures, with all failed and partial runs kept. The same reply
+approves Change Complete.

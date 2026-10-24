@@ -1,2 +1,0 @@
-origin	https://github.com/Domestic0641/openspec-governance-kit.git (fetch)
-origin	/tmp/osgk-round-reset-live-pH1aau-bare.git (push)

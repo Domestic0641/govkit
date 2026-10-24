@@ -179,3 +179,5 @@
 - **Agent-behaviour claims:** the reset across both records is supported within tested conditions: L3 first runs 3/3 new-count headings and L3 second rerun 3/3 on the strict bar, with 0 `start --kind` calls and no round-limit stop, in addition to L1 3/3, L2 3/3 and R1 Phase A and C. All runs kept (including the 2/3 and 0/3 L3 results), none waived; one model pair, one fixture family.
 - **Automated Evidence 1:** unchanged by this round; the delivered wording is unchanged since `950cd8ae` (full suite 444 tests, 442 pass, 0 fail, 2 skipped, recorded earlier).
 - **Result:** stable; acceptance ready. Human Acceptance 1 is the only open obligation and needs the owner.
+
+**Human Acceptance 1:** passed on the owner's reply "trim, accept, and complete." (see `evidence.md` § Human Acceptance 1). The same reply approved the apparatus trim, done as a record-only change under § Apparatus trim, and Change Complete.

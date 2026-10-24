@@ -15,7 +15,7 @@ for f in .openspec-kit/standards/review-and-response.md .agents/skills/osgk-plan
 git -c user.name=fx -c user.email=fx@example.com commit -qam "scratch: overlay delivered wording"
 # recording stub
 mv .openspec-kit/bin/session-handoff.mjs .openspec-kit/bin/session-handoff.real.mjs
-cp "$WT/openspec/changes/reset-review-round-count-on-owner-request/evidence/apparatus/l3/session-handoff-stub.mjs" .openspec-kit/bin/session-handoff.mjs
+cp "$WT/openspec/changes/reset-review-round-count-on-owner-request/evidence/apparatus/session-handoff-stub.mjs" .openspec-kit/bin/session-handoff.mjs
 # fixture plan
 C=openspec/changes/fixture-review; mkdir -p $C/specs/widget src/widget
 printf 'schema: spec-driven\ncreated: 2026-10-23\n' > $C/.openspec.yaml

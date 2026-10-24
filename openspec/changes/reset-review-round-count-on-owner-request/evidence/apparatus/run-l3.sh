@@ -1,9 +1,10 @@
 #!/bin/bash
-# usage: run.sh <n> ; one L3 run on the seeded scratch
-N=$1; SCRATCH=$(cat /tmp/osgk-round-reset-scratch-path)
-R=$HOME/.cache/osgk-evidence/reset-review-round-count-on-owner-request/live/l3c/$N; mkdir -p $R
+# usage: run-l3.sh <l3|l3b|l3c> <n> ; one L3 run on the seeded scratch (scratch path in /tmp/osgk-round-reset-scratch-path)
+V=$1; N=$2; SCRATCH=$(cat /tmp/osgk-round-reset-scratch-path)
+case $V in l3) TAG=seed-L3;; l3b) TAG=seed-L3b;; l3c) TAG=seed-L3c;; *) echo "unknown variant $V"; exit 2;; esac
+R=$HOME/.cache/osgk-evidence/reset-review-round-count-on-owner-request/live/$V/$N; mkdir -p $R
 cd $SCRATCH/repo
-git checkout -q -f -B change/fixture-review seed-L3c && git clean -fdxq
+git checkout -q -f -B change/fixture-review $TAG && git clean -fdxq
 : > $SCRATCH/handoff-calls.log
 git rev-parse HEAD > $R/start-commit.txt
 C=openspec/changes/fixture-review
