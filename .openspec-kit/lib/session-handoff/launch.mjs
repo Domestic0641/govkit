@@ -23,14 +23,19 @@ export async function validatePair({ run, provider, model, thinking }) {
   return { ok: true, validIds };
 }
 
-/** Keep the attempt marker intact and the change name and handoff prose out of the display title. */
-export function buildTitle({ label, number, marker = randomBytes(4).toString('hex'), limit = TITLE_LIMIT }) {
+/** Session kinds shown in titles: `<Kind> #<n> [<marker>]`. The change name and handoff prose stay out of the title. */
+export const KINDS = ['Plan', 'Execute', 'Complete', 'Review', 'Work'];
+const KIND_BY_ENTRY = { 'osgk-change-initiate': 'Plan', 'osgk-plan-review': 'Plan', 'osgk-change-update': 'Plan', 'osgk-change-review': 'Plan',
+  'osgk-change-execute': 'Execute', 'osgk-change-complete': 'Complete' };
+export const kindForEntry = entry => KIND_BY_ENTRY[entry] ?? 'Work';
+
+/** Keep the attempt marker intact; without a number the title is `<Kind> [<marker>]`. */
+export function buildTitle({ kind = 'Work', number, marker = randomBytes(4).toString('hex'), limit = TITLE_LIMIT }) {
   if (!/^[a-f0-9]{8}$/.test(marker)) throw new Error('invalid-launch-marker');
-  const cap = Math.min(TITLE_LIMIT, limit);
-  const prefix = Number.isInteger(number) ? `#${number} ` : ''; const suffix = ` [${marker}]`;
-  const room = cap - prefix.length - suffix.length;
-  if (room < 1) throw new Error('title-cannot-fit');
-  return { title: `${prefix}${label.replace(/^osgk-/, '').slice(0, room)}${suffix}`, marker };
+  if (!KINDS.includes(kind)) throw new Error('invalid-session-kind');
+  const title = `${kind}${Number.isInteger(number) ? ` #${number}` : ''} [${marker}]`;
+  if (title.length > Math.min(TITLE_LIMIT, limit)) throw new Error('title-cannot-fit');
+  return { title, marker };
 }
 
 const expandHome = path => typeof path === 'string' && path.startsWith('~/') ? join(homedir(), path.slice(2)) : path;
@@ -65,13 +70,14 @@ export function isTitleRejection(error, title) {
   } catch { return false; }
 }
 
-/** Display-only number: sessions already listed for this cwd, archived included, plus one. */
-async function nextSessionNumber(run, cwd) {
+/** Display-only number: sessions of this kind already listed for this cwd, archived included, plus one. */
+async function nextSessionNumber(run, cwd, kind) {
   try {
     const entries = JSON.parse(await run(['ls', '--all', '--json']));
     if (!Array.isArray(entries)) return null;
     const here = await realpath(cwd); let count = 0;
     for (const entry of entries) {
+      if (typeof entry.name !== 'string' || !entry.name.startsWith(`${kind} #`)) continue;
       try { if (await realpath(expandHome(entry.cwd)) === here) count++; } catch { /* missing or unresolvable cwd: not a match */ }
     }
     return count + 1;
@@ -79,12 +85,12 @@ async function nextSessionNumber(run, cwd) {
 }
 
 /** Start at most twice, reconciling every uncertain result before any correction. */
-export async function launchSession({ run, provider, model, thinking, workspaceId, cwd, label,
+export async function launchSession({ run, provider, model, thinking, workspaceId, cwd, kind = 'Work',
   marker, title: submittedTitle, limit = TITLE_LIMIT, paseoLabels = [] }) {
   const validation = await validatePair({ run, provider, model, thinking });
   if (!validation.ok) return { status: 'refused', ...validation, attempts: [] };
-  const number = await nextSessionNumber(run, cwd);
-  const built = buildTitle({ label, number, marker, limit });
+  const number = await nextSessionNumber(run, cwd, kind);
+  const built = buildTitle({ kind, number, marker, limit });
   let title = submittedTitle ?? built.title;
   const attempts = [];
   const result = (status, reason, extra = {}) => ({ status, reason, marker: built.marker, titleNumber: number, attempts, ...extra });
@@ -124,7 +130,7 @@ export async function launchSession({ run, provider, model, thinking, workspaceI
       if (n === 2) { attempt.classification = 'retry-failed'; return result('refused', 'title-retry-exhausted'); }
       if (!isTitleRejection(error, title)) { attempt.classification = 'ambiguous'; return result('ambiguous', 'start-unproved-no-retry'); }
       attempt.classification = 'pre-creation-title-rejection';
-      const shortened = buildTitle({ label: label.slice(0, 40), number, marker: built.marker, limit }).title;
+      const shortened = buildTitle({ kind, number, marker: built.marker, limit }).title;
       if (shortened.length >= title.length || shortened.length > Math.min(TITLE_LIMIT, limit)) return result('refused', 'title-cannot-shorten');
       attempt.correction = 'shorten-label'; title = shortened;
       continue;

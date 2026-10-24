@@ -9,7 +9,7 @@ import { inspectGitCheckout, inspectRegisteredWorktrees, parseProjectInventory, 
 import { handoffResult } from './index.mjs';
 
 import { checkAdmission, reportsAdmission } from './admission.mjs';
-import { launchSession } from './launch.mjs';
+import { launchSession, kindForEntry } from './launch.mjs';
 import { loadProfiles, selectPair } from './profiles.mjs';
 
 const ENTRIES = new Set(['osgk-change-initiate', 'osgk-plan-review', 'osgk-change-update', 'osgk-change-execute', 'osgk-change-review',
@@ -212,7 +212,7 @@ export async function startLifecycle(options) {
     }
     packet = compose({});
     const launched = await launchSession({ run, provider, model, thinking, workspaceId: workspace.workspaceId,
-      cwd: workspace.cwd, label: entry ?? 'work', change, paseoLabels: ENTRY_ROLE[entry] ? roleLabels(change, ENTRY_ROLE[entry]) : [] });
+      cwd: workspace.cwd, kind: work ? 'Work' : kindForEntry(entry), change, paseoLabels: ENTRY_ROLE[entry] ? roleLabels(change, ENTRY_ROLE[entry]) : [] });
     attempts = launched.attempts; id = launched.sessionId;
     if (launched.status !== 'launched') return result(launched.status, launched.reason, { sessionId: id, observed: launched.observed, marker: launched.marker, validIds: launched.validIds,
       thinkingOptionIds: launched.thinkingOptionIds, observedSessions: launched.observedSessions, requested: { provider, model, thinking } });

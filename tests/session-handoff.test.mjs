@@ -534,17 +534,18 @@ test('launch validates exact IDs and thinking without starting', async () => {
   assert(!calls.some(a => a[0] === 'run'));
 });
 
-test('launch titles are numbered per workflow, omit the change and handoff text, and keep the marker', () => {
-  assert.equal(buildTitle({ label: 'osgk-change-complete', number: 3, marker: '1234abcd' }).title, '#3 change-complete [1234abcd]');
-  assert.equal(buildTitle({ label: 'review plan', marker: '1234abcd' }).title, 'review plan [1234abcd]');
-  for (const limit of [200, 100]) {
-    const built = buildTitle({ label: 'x'.repeat(500), number: 12, marker: '1234abcd', limit, change: 'secret-change', handoff: 'secret packet' });
-    assert(built.title.length <= limit); assert(built.title.startsWith('#12 ')); assert(built.title.endsWith('[1234abcd]'));
-    assert(!built.title.includes('secret'));
-  }
+test('launch titles show the session kind, omit the change and handoff text, and keep the marker', () => {
+  for (const [entry, title] of [['osgk-change-initiate', 'Plan #3'], ['osgk-plan-review', 'Plan #3'], ['osgk-change-update', 'Plan #3'],
+    ['osgk-change-review', 'Plan #3'], ['osgk-change-execute', 'Execute #3'], ['osgk-change-complete', 'Complete #3'], [undefined, 'Work #3']])
+    assert.equal(buildTitle({ kind: kindForEntry(entry), number: 3, marker: '1234abcd' }).title, `${title} [1234abcd]`);
+  assert.equal(buildTitle({ kind: 'Review', number: 2, marker: '1234abcd' }).title, 'Review #2 [1234abcd]');
+  assert.equal(buildTitle({ kind: 'Plan', marker: '1234abcd' }).title, 'Plan [1234abcd]');
+  assert.throws(() => buildTitle({ kind: 'secret-change', number: 1, marker: '1234abcd' }), /invalid-session-kind/);
+  assert.throws(() => buildTitle({ kind: 'Execute', number: 12, marker: '1234abcd', limit: 10 }), /title-cannot-fit/);
 });
 
-import { launchSession, isTitleRejection } from '../.openspec-kit/lib/session-handoff/launch.mjs';
+
+import { launchSession, isTitleRejection, kindForEntry } from '../.openspec-kit/lib/session-handoff/launch.mjs';
 
 function titleFailure() {
   return Object.assign(new Error('validation failed'), { status: 1, stderr: JSON.stringify({ error: {
@@ -559,7 +560,7 @@ async function launchCase({ failure = new Error('title transport timeout'), entr
   const calls = []; let starts = 0;
   const observed = { Id: 'new', Archived: false, Cwd: process.cwd(), Provider: 'pi', Model: 'exact/model', Thinking: 'low', ...inspect };
   const result = await launchSession({ provider: 'pi', model: 'exact/model', thinking: 'low', workspaceId: 'w',
-    cwd: process.cwd(), label: 'Plan Review', marker: '1234abcd', title,
+    cwd: process.cwd(), kind: 'Plan', marker: '1234abcd', title,
     run: async args => {
       calls.push(args);
       if (args[0] === 'provider') return inventoryRun(args);
@@ -578,7 +579,7 @@ async function launchCase({ failure = new Error('title transport timeout'), entr
 const candidate = { id: 'new', name: 'OSGK launch [1234abcd]', cwd: process.cwd() };
 
 test('source-qualified title recovery retries once with unchanged identity', async () => {
-  const title = '#1 Plan Review ' + 'x'.repeat(250) + ' [1234abcd]';
+  const title = 'Plan #1 ' + 'x'.repeat(250) + ' [1234abcd]';
   const { result, starts } = await launchCase({ failure: titleFailure(), title });
   assert.equal(result.status, 'launched'); assert.equal(starts, 2); assert.equal(result.attempts.length, 2);
   assert(result.attempts[1].title.length < title.length); assert(result.attempts[1].title.endsWith('[1234abcd]'));
@@ -593,30 +594,31 @@ test('source-qualified title recovery retries once with unchanged identity', asy
   }
 });
 
-test('launch numbers the title from sessions listed for the workspace cwd, archived included', async () => {
-  const other = { id: 'o', name: 'other', cwd: tmpdir() };
-  const { result, calls } = await launchCase({ entries: [{ id: 'a', name: 'a', cwd: process.cwd() },
-    { id: 'b', name: 'b', cwd: process.cwd(), status: 'archived' }, other] });
+test('launch numbers the title per kind from sessions listed for the workspace cwd, archived included', async () => {
+  const other = { id: 'o', name: 'Plan #9 [aaaaaaaa]', cwd: tmpdir() };
+  const { result, calls } = await launchCase({ entries: [{ id: 'a', name: 'Plan #1 [aaaaaaaa]', cwd: process.cwd() },
+    { id: 'b', name: 'Plan #2 [bbbbbbbb]', cwd: process.cwd(), status: 'archived' }, { id: 'e', name: 'Execute #1 [cccccccc]', cwd: process.cwd() },
+    { id: 'old', name: '#7 plan-review [dddddddd]', cwd: process.cwd() }, { id: 'noname', cwd: process.cwd() }, other] });
   assert.equal(result.titleNumber, 3);
   const start = calls.find(a => a[0] === 'run');
-  assert.equal(start[start.indexOf('--title') + 1], '#3 Plan Review [1234abcd]');
+  assert.equal(start[start.indexOf('--title') + 1], 'Plan #3 [1234abcd]');
   assert(calls.findIndex(a => a[0] === 'ls') < calls.findIndex(a => a[0] === 'run'));
 });
 
 test('launch proceeds with an unnumbered title when the listing fails or is not an array', async () => {
   const failed = await launchCase({ listFailure: true, failure: null });
   assert.equal(failed.result.status, 'launched'); assert.equal(failed.result.titleNumber, null);
-  assert.equal((r => r[r.indexOf('--title') + 1])(failed.calls.find(a => a[0] === 'run')), 'Plan Review [1234abcd]');
+  assert.equal((r => r[r.indexOf('--title') + 1])(failed.calls.find(a => a[0] === 'run')), 'Plan [1234abcd]');
   const r = await launchCase({ entries: { not: 'an array' }, failure: null });
   assert.equal(r.result.status, 'launched'); assert.equal(r.result.titleNumber, null);
 });
 
 test('an entry with a missing or unresolvable cwd is not counted and does not remove the number', async () => {
-  const { result, calls } = await launchCase({ failure: null, entries: [{ id: 'a', name: 'a', cwd: process.cwd() },
-    { id: 'gone', name: 'gone', cwd: '/nonexistent/path' }, { id: 'none', name: 'none' }, { id: 'null', name: 'null', cwd: null }] });
+  const { result, calls } = await launchCase({ failure: null, entries: [{ id: 'a', name: 'Plan #1 [aaaaaaaa]', cwd: process.cwd() },
+    { id: 'gone', name: 'Plan #2 [bbbbbbbb]', cwd: '/nonexistent/path' }, { id: 'none', name: 'Plan #3 [cccccccc]' }, { id: 'null', name: 'Plan #4 [dddddddd]', cwd: null }] });
   assert.equal(result.status, 'launched'); assert.equal(result.titleNumber, 2);
   const start = calls.find(a => a[0] === 'run');
-  assert.equal(start[start.indexOf('--title') + 1], '#2 Plan Review [1234abcd]');
+  assert.equal(start[start.indexOf('--title') + 1], 'Plan #2 [1234abcd]');
 });
 
 test('uncertain launch reconciles and inspects before adoption without relying on listing model', async () => {
@@ -1357,4 +1359,16 @@ test('the CLI forwards the fresh-planner reason and mark-planner, and has no pla
     const unknown = await main(['start', '--entry', 'osgk-change-update', '--fresh-planner', 'now', '--approval-source', 's', '--owner-words', 'w', '--handoff', 'h'], directory);
     assert.equal(unknown.reason, 'fresh-planner-reason-unknown');
   } finally { await rm(directory, { recursive: true, force: true }); }
+});
+
+test('a lifecycle launch passes its kind through to a numbered title and does not count old-form titles', async () => {
+  const w = await world(({ workspace }) => ({ exec: { Name: 'Execute #1 [5c7a7c40]', Status: 'running' },
+    older: { Name: 'Execute #2 [6d8b8d51]', Status: 'idle' }, old: { Name: '#9 change-execute [7e9c9e62]', Status: 'idle' } }),
+  { entry: 'osgk-change-execute' });
+  try {
+    const result = await w.start({});
+    assert.equal(result.status, 'launched');
+    const run = w.calls.find(a => a[0] === 'run');
+    assert.match(run[run.indexOf('--title') + 1], /^Execute #3 \[[a-f0-9]{8}\]$/);
+  } finally { await w.clean(); }
 });

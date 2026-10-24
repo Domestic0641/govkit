@@ -286,3 +286,10 @@ Setup as D7: squashed one-commit clone of delivered tip `f73874c4` (this change'
 
 - **Result: passed.** Owner: "ok accept." after the evidence excerpts were shown in the conversation (run 3 scenario 2 transcript and D9-L
   list), with Finding 2b (isolated plan review waived on the cheap pair; Execute agent as scratch owner) presented as part of the question.
+
+## Tasks 6.1–6.3 — session titles by kind (design D10)
+
+- **6.1:** `launch.mjs` `buildTitle` takes a `kind` (`Plan`, `Execute`, `Complete`, `Review`, `Work`; others refused) and builds `<Kind> #<n> [<marker>]`, or `<Kind> [<marker>]` without a number. `nextSessionNumber` counts only listed sessions in the cwd, archived included, whose name starts with `<Kind> #`. New `kindForEntry` maps initiate, plan-review, change-update and change-review to `Plan`, execute to `Execute`, complete to `Complete`, anything else to `Work`. `paseo.mjs` passes the kind (`Work` for work launches) and `review.mjs` passes `Review`. `label` is no longer a `launchSession` parameter; the marker, 200-character cap, title-rejection shortening and label-based closing are unchanged.
+- **6.2:** the "Bounded launch recovery" paragraph in `harness-workspaces.md` now describes `<Kind> #<n> [<marker>]`, the kinds, per-kind counting, that old-form titles are not counted, and the unnumbered fallback. A search of `.openspec-kit`, `.agents`, `docs` and root docs found no other text showing the old form.
+- **6.3:** `tests/session-handoff.test.mjs`: kind titles for every entry, `Review`, unnumbered and invalid-kind/limit cases; per-kind counting (other kinds, archived, other cwd, old-form and nameless entries not counted or counted as stated); unreadable listing gives `<Kind> [<marker>]`; a lifecycle test shows the Execute launch gets `Execute #3` with an old-form title uncounted. `node --test tests/session-handoff.test.mjs`: 66 pass, 0 fail. Limitation: display-only change, unit tests only (as D10 states).
+- **Same-context rewrite:** the revised `harness-workspaces.md` paragraph was reread for plain wording; no meaning changed beyond D10.

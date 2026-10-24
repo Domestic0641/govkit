@@ -208,7 +208,7 @@ export async function startReview(options) {
       return run(args, Math.min(timeout, Math.max(1, deadline - Date.now())));
     };
     const launched = await launchSession({ run: boundedRun, provider: 'pi-reviewer', model, thinking,
-      workspaceId: workspace.workspaceId, cwd: workspace.cwd, label: `review ${reviewKind}`, change });
+      workspaceId: workspace.workspaceId, cwd: workspace.cwd, kind: 'Review', change });
     attempts = launched.attempts; id = launched.sessionId;
     if (launched.status !== 'launched') return await finish(launched.status, launched.reason, { observed: launched.observed, marker: launched.marker,
       validIds: launched.validIds, thinkingOptionIds: launched.thinkingOptionIds, observedSessions: launched.observedSessions,

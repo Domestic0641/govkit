@@ -160,7 +160,7 @@
 
 ## 6. Session titles by kind and `main` merge (design D10–D11)
 
-- [ ] 6.1 `launch.mjs`: kind-based titles and per-kind numbering (D10); pass the kind from `paseo.mjs` for lifecycle, review and work launches.
-- [ ] 6.2 `harness-workspaces.md` title paragraph (around line 296) describes `<Kind> #<n> [<marker>]`; update any skill or standard text that shows `#<n> <workflow>`.
-- [ ] 6.3 Tests in `tests/session-handoff.test.mjs`: each kind's title, per-kind counting, old titles not counted, unreadable listing; update fixtures expecting the old form where they assert titles.
+- [x] 6.1 `launch.mjs`: kind-based titles and per-kind numbering (D10); pass the kind from `paseo.mjs` for lifecycle, review and work launches.
+- [x] 6.2 `harness-workspaces.md` title paragraph (around line 296) describes `<Kind> #<n> [<marker>]`; update any skill or standard text that shows `#<n> <workflow>`.
+- [x] 6.3 Tests in `tests/session-handoff.test.mjs`: each kind's title, per-kind counting, old titles not counted, unreadable listing; update fixtures expecting the old form where they assert titles.
 - [ ] 6.4 Merge `main` into the branch per D11 and record the resolution and checks in `evidence.md`; practice archive no longer reports `merge-conflict`.
