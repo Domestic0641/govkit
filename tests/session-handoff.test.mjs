@@ -821,18 +821,6 @@ test('review role approval, recovery and identity cleanup preserve the contained
 });
 
 
-test('Change Update is refused with a manual handoff before any Paseo command', async () => {
-  const calls = [];
-  const result = await sessionHandoff('start', { implementation: 'paseo',
-    repository: process.cwd(), platform: 'linux', env: {}, change: 'x',
-    branch: 'change/x', checkpoint: 'abc', entry: 'osgk-change-update',
-    approval: { source: 'owner-request', ownerWords: 'start', handoff: 'Update' },
-    run: args => { calls.push(args); throw Error('must not run'); } });
-  assert.equal(result.reason, 'lifecycle-entry-unknown');
-  assert(result.manualHandoff); assert.deepEqual(calls, []);
-});
-
-
 test('review guard refuses invalid coverage and rounds without a packet or command', async () => {
   const { startReview } = await import('../.openspec-kit/lib/session-handoff/review.mjs');
   const cases = [
@@ -865,11 +853,30 @@ test('review guard admits isolated coverage in rounds 1–3 and owner-approved l
   const { startReview } = await import('../.openspec-kit/lib/session-handoff/review.mjs');
   for (const coverage of ['new', 'effectively-new']) {
     for (const round of [1, 2, 3, '3']) {
-      assert.equal((await startReview({ coverage, round, choice: 'external' })).reason, 'external-choice');
+      assert.equal((await startReview({ coverage, round, ownerDecision: 'owner decision in review record', choice: 'external' })).reason, 'external-choice');
     }
     assert.equal((await startReview({ coverage, round: 4, ownerDecision: 'owner decision in review record',
       choice: 'external' })).reason, 'external-choice');
   }
+  for (const round of [1, 2, 3, '3']) assert.equal((await startReview({ coverage: 'new', round, choice: 'external' })).reason, 'external-choice');
+});
+
+test('review starts: new dispatches, effectively new needs the owner, an owner request dispatches at any coverage', async () => {
+  const { startReview } = await import('../.openspec-kit/lib/session-handoff/review.mjs');
+  const start = fields => startReview({ round: 1, choice: 'external', ...fields });
+  assert.equal((await start({ coverage: 'new' })).reason, 'external-choice');
+  const needsOwner = await start({ coverage: 'effectively-new' });
+  assert.equal(needsOwner.status, 'refused'); assert.equal(needsOwner.reason, 'review-effectively-new-needs-owner'); assert(needsOwner.recovery.length > 0);
+  assert.equal(needsOwner.manualHandoff, '');
+  assert.equal((await start({ coverage: 'effectively-new', ownerDecision: 'plan-review.md Round 3 yes' })).reason, 'external-choice');
+  for (const coverage of ['new', 'bounded', 'effectively-new']) {
+    assert.equal((await start({ coverage, ownerRequest: 'please review the plan' })).reason, 'external-choice', coverage);
+  }
+  for (const fields of [{ coverage: 'bounded' }, { coverage: 'bounded', ownerRequest: '  ' }, { coverage: 'unbounded', ownerRequest: 'review it' }]) {
+    assert.equal((await start(fields)).reason, 'review-coverage-not-isolated', JSON.stringify(fields));
+  }
+  // The round limit is unchanged by an owner request.
+  assert.equal((await startReview({ coverage: 'bounded', round: 4, ownerRequest: 'review it', choice: 'external' })).reason, 'review-round-limit');
 });
 
 test('review CLI forwards coverage, round and owner decision and returns friendly guard refusals', async () => {
@@ -878,15 +885,17 @@ test('review CLI forwards coverage, round and owner decision and returns friendl
     const result = await main(['start', '--kind', 'plan', '--coverage', coverage, '--round', '2']);
     assert.equal(result.reason, 'review-coverage-not-isolated');
     assert.equal(result.received, coverage);
-    assert(result.recovery.includes('in this session'));
+    assert(result.recovery.includes('in this session') && result.recovery.includes('--owner-request'));
   }
+  assert.equal((await main(['start', '--kind', 'plan', '--coverage', 'bounded', '--round', '2', '--owner-request', 'review the plan', '--choice', 'external'])).reason, 'external-choice');
+  assert.equal((await main(['start', '--kind', 'plan', '--coverage', 'effectively-new', '--round', '2', '--choice', 'external'])).reason, 'review-effectively-new-needs-owner');
   const args = ['start', '--kind', 'plan', '--coverage', 'effectively-new', '--round', '4', '--choice', 'external'];
   assert.equal((await main(args)).reason, 'review-round-limit');
   assert.equal((await main([...args, '--owner-decision', 'owner-record'])).reason, 'external-choice');
 });
 
 import { checkAdmission, CONFIG_PATH } from '../.openspec-kit/lib/session-handoff/admission.mjs';
-import { closeSource, isExecutorTitle } from '../.openspec-kit/lib/session-handoff/paseo.mjs';
+import { closeSource, markPlanner, findRoleAgents } from '../.openspec-kit/lib/session-handoff/paseo.mjs';
 
 const MEMINFO = kb => `MemTotal:       24000000 kB\nMemAvailable:   ${kb} kB\n`;
 const PSI = avg => `some avg10=${avg} avg60=0.00 avg300=0.00 total=1\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n`;
@@ -986,131 +995,358 @@ test('a refusal starts nothing on the lifecycle and the review path, and a skip 
   assert.equal(windows.reason, 'linux-local-only');
 });
 
-const EXECUTOR = 'OSGK osgk-change-execute x [5c7a7c40]';
+// ---- Planner and executor labels, the return route and closing by label ----
 
-/** A lifecycle launch from `source`, returning the packet that was sent. */
-async function packetFrom({ source, entry = 'osgk-change-execute', work = false, env = { PASEO_AGENT_ID: 'src' } }) {
-  const root = await mkdtemp(join(tmpdir(), 'osgk-close-stub-'));
-  const repository = join(root, 'repository'); const workspace = join(root, 'workspace');
-  await mkdir(repository); await mkdir(workspace);
-  try {
-    let sent;
-    const result = await sessionHandoff('start', { implementation: 'paseo', platform: 'linux', env, repository, change: 'x', branch: 'change/x',
-      checkpoint: 'abc', ...(work ? { work: true, task: 'Do the trivial task.' } : { entry }), checkAdmission: admit,
-      approval: { source: 's', ownerWords: 'yes', handoff: 'h' }, model: 'provider/model', thinking: 'high', readSource: () => ({ paseoAgentId: 'src', piSessionId: 'p', sessionFile: '/s.jsonl' }),
-      launcher: { executable: '/stub/paseo' }, inspectCheckout: () => ({ repositoryRoot: repository }),
-      inspectWorktrees: () => [{ cwd: workspace, branch: 'change/x', checkpoint: 'abc' }],
-      run: async args => {
-        if (args[0] === 'provider') return JSON.stringify(args[1] === 'ls' ? [{ provider: 'pi', status: 'available' }] : [{ id: 'provider/model', thinkingOptionIds: ['high'] }]);
-        if (args[0] === 'project') return JSON.stringify([{ projectId: 'p1', name: 'repository', path: repository }]);
-        if (args[0] === 'workspace') return JSON.stringify([{ workspaceId: 'w1', cwd: workspace, project: 'repository', name: 'change/x', isolation: 'worktree' }]);
-        if (args[0] === 'run') return JSON.stringify({ agentId: 'new-session' });
-        if (args[0] === 'inspect' && args[1] === 'new-session') return JSON.stringify({ Id: 'new-session', Archived: false, Provider: 'pi', Model: 'provider/model', Thinking: 'high', Cwd: workspace });
-        if (args[0] === 'inspect') { const found = source({ workspace, root }); if (found instanceof Error) throw found; return JSON.stringify(found); }
-        if (args[0] === 'send') sent = await readFile(args[args.indexOf('--prompt-file') + 1], 'utf8');
-        return '{}';
-      } });
-    assert.equal(result.status, 'launched', JSON.stringify(result));
-    return sent;
-  } finally { await rm(root, { recursive: true, force: true }); }
-}
-
-test('the lifecycle packet names a closable source only for this change\'s live executor in its worktree', async () => {
-  const agent = overrides => ({ workspace }) => ({ Id: 'src', Archived: false, Name: EXECUTOR, Cwd: workspace, ...overrides });
-  const section = await packetFrom({ source: agent({}) });
-  assert(section.includes('## Source session close'));
-  assert(section.includes('Source Paseo agent src (this change\'s executor)'));
-  assert(section.includes('node .openspec-kit/bin/session-handoff.mjs close-source --agent src'));
-  for (const [label, source, extra] of [
-    ['plan-review planner', agent({ Name: 'OSGK osgk-plan-review x [5c7a7c40]' })],
-    ['initiate planner', agent({ Name: 'OSGK osgk-change-initiate x [5c7a7c40]' })],
-    ['hand-started', agent({ Name: 'my session' })],
-    ['other change', agent({ Name: 'OSGK osgk-change-execute y [5c7a7c40]' })],
-    ['other cwd', ({ root }) => ({ Id: 'src', Archived: false, Name: EXECUTOR, Cwd: root })],
-    ['archived', agent({ Archived: true })],
-    ['inspect failure', () => new Error('unknown agent')],
-    ['no agent id', agent({}), { env: {} }],
-    ['initiate entry', agent({}), { entry: 'osgk-change-initiate' }],
-    ['work packet', agent({}), { work: true }],
-  ]) {
-    const packetText = await packetFrom({ source, ...extra });
-    assert(!packetText.includes('Source session close'), label);
-  }
-  assert(isExecutorTitle('OSGK osgk-change-execute abcdefghijklmnopqrstuvwxyzabcdefghijklmn [5c7a7c40]', 'abcdefghijklmnopqrstuvwxyzabcdefghijklmnopq'));
-  assert(!isExecutorTitle('OSGK osgk-change-execute abc [5c7a7c40]', 'abcdef'));
-});
-
-/** A fake Paseo CLI for close-source that records every call. */
-function closeFixture(inspected, { wait = { status: 'idle' }, afterArchive = { Archived: true } } = {}) {
-  const calls = []; let archived = false;
+/**
+ * A fake Paseo daemon. Agents carry labels as `k=v` strings; `ls --label` filters by them and `inspect` never shows them,
+ * as the real CLI does. Every call is recorded.
+ */
+async function world(seed = {}, { change = 'x', sendFails = false, profile = 'ask-on-escalation', env = {}, entry = 'osgk-plan-review', approval, extra = {} } = {}) {
+  const root = await mkdtemp(join(tmpdir(), 'osgk-world-'));
+  const repository = join(root, 'repository'); const workspace = join(root, 'workspace'); const elsewhere = join(root, 'elsewhere');
+  await mkdir(repository); await mkdir(workspace); await mkdir(elsewhere);
+  const agents = new Map(); const calls = []; const sends = [];
+  const add = (Id, fields) => agents.set(Id, { Id, Name: `#1 change-execute [5c7a7c40]`, Cwd: workspace, Provider: 'pi', Model: 'provider/model',
+    Thinking: 'high', Status: 'idle', Archived: false, labels: [], ...fields });
+  for (const [id, fields] of Object.entries(typeof seed === 'function' ? seed({ workspace, elsewhere }) : seed)) add(id, fields);
+  const labelled = (role, owner = change) => [`osgk-change=${owner}`, `osgk-role=${role}`];
   const run = async args => {
     calls.push(args);
-    if (args[0] === 'inspect') {
-      if (inspected instanceof Error) throw inspected;
-      return JSON.stringify(archived ? { ...inspected, ...afterArchive } : inspected);
+    if (args[0] === 'provider') return JSON.stringify(args[1] === 'ls' ? [{ provider: 'pi', status: 'available' }] : [{ id: 'provider/model', thinkingOptionIds: ['high'] }]);
+    if (args[0] === 'project') return JSON.stringify([{ projectId: 'p1', name: 'repository', path: repository }]);
+    if (args[0] === 'workspace') return JSON.stringify([{ workspaceId: 'w1', cwd: workspace, project: 'repository', name: `change/${change}`, isolation: 'worktree' }]);
+    if (args[0] === 'ls') {
+      const wanted = args.flatMap((a, n) => (args[n - 1] === '--label' ? [a] : []));
+      return JSON.stringify([...agents.values()].filter(a => wanted.every(l => a.labels.includes(l))).map(a => ({ id: a.Id, name: a.Name, cwd: a.Cwd })));
     }
-    if (args[0] === 'wait') { if (wait instanceof Error) throw wait; return JSON.stringify(wait); }
-    if (args[0] === 'archive') archived = true;
-    return '';
+    if (args[0] === 'inspect') { const found = agents.get(args[1]); if (!found) throw Error('unknown agent'); const { labels, ...shown } = found; return JSON.stringify(shown); }
+    if (args[0] === 'run') {
+      add('new-session', { Name: args[args.indexOf('--title') + 1], Status: 'running', labels: args.flatMap((a, n) => (args[n - 1] === '--label' ? [a] : [])) });
+      return JSON.stringify({ agentId: 'new-session' });
+    }
+    if (args[0] === 'send') {
+      if (sendFails && args[1] !== 'new-session') throw Error('send failed');
+      sends.push({ id: args[1], text: await readFile(args[args.indexOf('--prompt-file') + 1], 'utf8') });
+      return '{}';
+    }
+    if (args[0] === 'wait') return JSON.stringify({ status: agents.get(args[1])?.Status === 'running' ? 'running' : 'idle' });
+    if (args[0] === 'archive') agents.get(args[1]).Archived = true;
+    if (args[0] === 'agent' && args[1] === 'update') agents.get(args[2]).labels.push(...args.flatMap((a, n) => (args[n - 1] === '--label' ? [a] : [])));
+    return '{}';
   };
-  return { calls, run };
+  const profiles = await profilesFrom({ version: 1, 'launch-approval': profile, roles: {
+    planner: { workflows: ['osgk-change-initiate', 'osgk-plan-review', 'osgk-change-update'], default: { model: 'provider/model', thinking: 'high' } },
+    worker: { workflows: ['osgk-change-execute', 'osgk-change-review', 'osgk-change-complete'], default: { model: 'provider/model', thinking: 'high' } } } });
+  const options = { implementation: 'paseo', platform: 'linux', env: { PASEO_AGENT_ID: 'exec', ...env }, repository, change, branch: `change/${change}`,
+    checkpoint: 'abc', entry, profiles, approval: approval ?? { source: 'plan-review-stage-2', ownerWords: 'yes', handoff: 'h' },
+    readSource: () => ({ paseoAgentId: 'src', piSessionId: 'p', sessionFile: '/s.jsonl' }),
+    checkAdmission: admit, launcher: { executable: '/stub/paseo' }, inspectCheckout: () => ({ repositoryRoot: repository }),
+    inspectWorktrees: () => [{ cwd: workspace, branch: `change/${change}`, checkpoint: 'abc' }], run, ...extra };
+  return { options, calls, sends, agents, workspace, elsewhere, labelled, start: more => sessionHandoff('start', { ...options, ...more }),
+    clean: () => rm(root, { recursive: true, force: true }) };
+}
+const labelsOf = args => args.flatMap((a, n) => (args[n - 1] === '--label' ? [a] : []));
+const executor = (extra = {}) => ({ labels: ['osgk-change=x', 'osgk-role=executor'], Name: '#2 change-execute [26d83444]', Status: 'running', ...extra });
+const planner = (extra = {}) => ({ labels: ['osgk-change=x', 'osgk-role=planner'], Name: '#1 change-initiate [5c7a7c40]', ...extra });
+
+test('launches label the role and change; other entries and work sessions carry no label', async () => {
+  for (const [entry, expected, more] of [
+    ['osgk-change-initiate', ['osgk-change=x', 'osgk-role=planner']],
+    ['osgk-plan-review', ['osgk-change=x', 'osgk-role=planner'], { env: { PASEO_AGENT_ID: undefined } }],
+    ['osgk-change-update', ['osgk-change=x', 'osgk-role=planner'], { freshPlanner: 'effectively-new' }],
+    ['osgk-change-execute', ['osgk-change=x', 'osgk-role=executor']],
+    ['osgk-change-review', []], ['osgk-change-complete', []],
+  ]) {
+    const w = await world({}, { entry });
+    try {
+      const result = await w.start({ entry, ...more });
+      assert.equal(result.status, 'launched', `${entry} ${JSON.stringify(result)}`);
+      const started = w.calls.find(args => args[0] === 'run');
+      assert.deepEqual(labelsOf(started), expected, entry);
+      assert(started.indexOf('--thinking') < started.lastIndexOf('--label') || !expected.length);
+      assert.equal(started.at(-1), 'OSGK session-handoff launch. Take no action and reply only ready; your task arrives in the next message.');
+    } finally { await w.clean(); }
+  }
+  const work = await world({}, {});
+  try {
+    const result = await work.start({ entry: undefined, work: true, task: 'Do it.', model: 'provider/model', thinking: 'high' });
+    assert.equal(result.status, 'launched', JSON.stringify(result));
+    assert.deepEqual(labelsOf(work.calls.find(args => args[0] === 'run')), []);
+  } finally { await work.clean(); }
+});
+
+test('the executor returns the packet to its one idle planner by send; no session, admission or pair', async () => {
+  const w = await world(() => ({ exec: executor(), plan: planner() }), { extra: { checkAdmission: async () => { throw Error('admission must not run'); } } });
+  try {
+    const result = await w.start({});
+    assert.equal(result.status, 'returned', JSON.stringify(result)); assert.equal(result.reason, 'packet-delivered-to-planner');
+    assert.equal(result.sessionId, 'plan'); assert.equal(Object.hasOwn(result, 'manualHandoff'), false);
+    assert.equal(result.plannerFallback, undefined); assert.equal(result.admission, undefined); assert.equal(result.selection, undefined);
+    assert(!w.calls.some(args => ['run', 'provider'].includes(args[0])));
+    assert.equal(w.sends.length, 1); assert.equal(w.sends[0].id, 'plan');
+    assert(w.sends[0].text.startsWith('Return approval: plan-review-stage-2 ("yes") at h, for change x (submit --target x) / osgk-change-plan-review'.replace('osgk-change-plan-review', 'osgk-plan-review')));
+    assert(!w.sends[0].text.includes('Launch approval'));
+    assert(w.sends[0].text.includes('close-source --agent exec') && w.sends[0].text.includes("this change's executor"));
+    assert(!w.sends[0].text.includes('close-source --agent plan'));
+    assert(w.calls.findIndex(args => args[0] === 'project') < w.calls.findIndex(args => args[0] === 'ls'));
+  } finally { await w.clean(); }
+});
+
+test('every fallback launches a labelled fresh planner and reports why; closing names only live planners here', async () => {
+  const cases = [
+    ['planner-not-found', () => ({ exec: executor() }), {}, []],
+    ['planner-ambiguous', () => ({ exec: executor(), p1: planner(), p2: planner() }), {}, ['p1', 'p2']],
+    ['planner-busy', () => ({ exec: executor(), plan: planner({ Status: 'running' }) }), {}, []],
+    ['planner-provider-mismatch', () => ({ exec: executor(), plan: planner({ Provider: 'codex' }) }), {}, ['plan']],
+    ['planner-wrong-worktree', ({ elsewhere }) => ({ exec: executor(), plan: planner({ Cwd: elsewhere }) }), {}, []],
+    ['fresh-planner-owner-request', () => ({ exec: executor(), plan: planner() }), { freshPlanner: 'owner-request' }, ['plan']],
+  ];
+  for (const [reason, seed, more, named] of cases) {
+    const w = await world(seed);
+    try {
+      const result = await w.start(more);
+      assert.equal(result.status, 'launched', `${reason} ${JSON.stringify(result)}`); assert.equal(result.plannerFallback, reason);
+      assert.deepEqual(labelsOf(w.calls.find(args => args[0] === 'run')), ['osgk-change=x', 'osgk-role=planner']);
+      assert(!w.sends.some(sent => sent.id !== 'new-session'), reason);
+      const text = w.sends.find(sent => sent.id === 'new-session').text;
+      assert(text.startsWith('Launch approval:')); assert(text.includes('close-source --agent exec'), reason);
+      for (const id of ['plan', 'p1', 'p2']) assert.equal(text.includes(`close-source --agent ${id}`), named.includes(id), `${reason} ${id}`);
+    } finally { await w.clean(); }
+  }
+});
+
+test('a return passes the placement checks first and follows the launch-approval setting', async () => {
+  const seed = () => ({ exec: executor(), plan: planner() });
+  const mismatch = await world(seed);
+  try {
+    const result = await mismatch.start({ inspectWorktrees: () => [{ cwd: mismatch.workspace, branch: 'change/x', checkpoint: 'other' }] });
+    assert.equal(result.reason, 'packet-checkpoint-or-worktree-mismatch');
+    assert(!mismatch.calls.some(args => ['ls', 'inspect', 'send'].includes(args[0])));
+  } finally { await mismatch.clean(); }
+  const external = await world(seed, { profile: 'always-external' });
+  try {
+    const result = await external.start({});
+    assert.equal(result.reason, 'always-external'); assert.equal(external.sends.length, 0);
+    assert(!external.calls.some(args => ['ls', 'send', 'run'].includes(args[0])));
+    const paired = await external.start({ model: 'provider/model', thinking: 'high' });
+    assert.equal(paired.status, 'launched'); assert.equal(paired.plannerFallback, undefined); // an owner pair is a launch, never a return
+    assert.equal(external.sends.every(sent => sent.id === 'new-session'), true);
+  } finally { await external.clean(); }
+  const ask = await world(seed, { profile: 'always-ask', approval: { source: 'plan-review-stage-2', ownerWords: 'go', handoff: 'h' } });
+  try {
+    const asked = await ask.start({});
+    assert.equal(asked.status, 'refused'); assert.equal(asked.reason, 'launch-confirmation-required'); assert.equal(asked.plannerId, 'plan');
+    assert(asked.manualHandoff.startsWith('Return approval:')); assert.equal(ask.sends.length, 0);
+    const pairedAsk = await ask.start({ model: 'provider/model', thinking: 'high' });
+    assert.equal(pairedAsk.reason, 'launch-confirmation-required'); assert.equal(ask.sends.length, 0); // an owner pair does not bypass always-ask
+    const yes = await ask.start({ approval: { source: 'launch-statement-yes', ownerWords: 'yes, return it', handoff: 'h' } });
+    assert.equal(yes.status, 'returned'); assert.equal(ask.sends.length, 1);
+  } finally { await ask.clean(); }
+  const escalation = await world(seed, { profile: 'ask-on-escalation' });
+  try { assert.equal((await escalation.start({})).status, 'returned'); } finally { await escalation.clean(); }
+});
+
+test('a failed return send reports ambiguous once, never retries, and keeps the manual packet', async () => {
+  const w = await world(() => ({ exec: executor(), plan: planner() }), { sendFails: true });
+  try {
+    const result = await w.start({});
+    assert.equal(result.status, 'ambiguous'); assert.equal(result.reason, 'return-send-failed-no-retry');
+    assert(result.manualHandoff.startsWith('Return approval:'));
+    assert.equal(w.calls.filter(args => args[0] === 'send').length, 1); assert(!w.calls.some(args => args[0] === 'run'));
+  } finally { await w.clean(); }
+});
+
+test('only this change\'s executor returns; other sources and entries launch as before', async () => {
+  const cases = [
+    ['no calling agent', () => ({ plan: planner() }), { env: { PASEO_AGENT_ID: undefined } }],
+    ['planner source', () => ({ exec: planner({ Name: '#3 plan-review [5c7a7c40]' }), old: planner() }), {}],
+    ['unlabelled source', () => ({ exec: executor({ labels: [] }), plan: planner() }), {}],
+    ['other change source', () => ({ exec: executor({ labels: ['osgk-change=y', 'osgk-role=executor'] }), plan: planner() }), {}],
+    ['uninspectable source', () => ({ plan: planner() }), {}],
+  ];
+  for (const [label, seed, more] of cases) {
+    const w = await world(seed);
+    try {
+      const result = await w.start(more);
+      assert.equal(result.status, 'launched', `${label} ${JSON.stringify(result)}`); assert.equal(result.plannerFallback, undefined, label);
+      assert(!w.sends.some(sent => sent.id !== 'new-session'), label);
+    } finally { await w.clean(); }
+  }
+  const review = await world(() => ({ exec: executor(), plan: planner() }), { entry: 'osgk-change-review' });
+  try {
+    assert.equal((await review.start({})).status, 'launched'); assert(!review.sends.some(sent => sent.id === 'plan'));
+  } finally { await review.clean(); }
+});
+
+test('Change Update starts only as an effectively new fresh planner and names the calling planner for closing', async () => {
+  const bare = await world({}, { entry: 'osgk-change-update' });
+  try {
+    assert.equal((await bare.start({})).reason, 'change-update-fresh-planner-required');
+    assert.equal((await bare.start({ freshPlanner: 'owner-request' })).reason, 'change-update-fresh-planner-required');
+    assert.equal((await bare.start({ freshPlanner: 'whenever' })).reason, 'fresh-planner-reason-unknown');
+    assert.deepEqual(bare.calls, []);
+  } finally { await bare.clean(); }
+  const w = await world(() => ({ exec: planner({ Name: '#3 plan-review [5c7a7c40]', Status: 'running' }), idle: planner(), busy: planner({ Status: 'running' }) }),
+    { entry: 'osgk-change-update' });
+  try {
+    const result = await w.start({ freshPlanner: 'effectively-new' });
+    assert.equal(result.status, 'launched', JSON.stringify(result));
+    assert.deepEqual(labelsOf(w.calls.find(args => args[0] === 'run')), ['osgk-change=x', 'osgk-role=planner']);
+    const text = w.sends.find(sent => sent.id === 'new-session').text;
+    assert(text.includes('close-source --agent exec') && text.includes("this change's planner"));
+    assert(text.includes('close-source --agent idle')); assert(!text.includes('close-source --agent busy'));
+    assert(text.includes('osgk-change-update'));
+  } finally { await w.clean(); }
+});
+
+test('the Source session close section names only live labelled agents of this change in this worktree', async () => {
+  const cases = [
+    ['executor', () => ({ exec: executor() }), {}, true],
+    ['unlabelled', () => ({ exec: executor({ labels: [] }) }), {}, false],
+    ['other change', () => ({ exec: executor({ labels: ['osgk-change=y', 'osgk-role=executor'] }) }), {}, false],
+    ['other cwd', ({ elsewhere }) => ({ exec: executor({ Cwd: elsewhere }) }), {}, false],
+    ['archived', () => ({ exec: executor({ Archived: true }) }), {}, false],
+    ['no agent id', () => ({ exec: executor() }), { env: { PASEO_AGENT_ID: undefined } }, false],
+    ['initiate entry', () => ({ exec: executor() }), { entry: 'osgk-change-initiate' }, false],
+    ['work packet', () => ({ exec: executor() }), { entry: undefined, work: true, task: 'Do it.', model: 'provider/model', thinking: 'high' }, false],
+  ];
+  for (const [label, seed, more, closable] of cases) {
+    const w = await world(seed, { entry: 'osgk-change-execute' });
+    try {
+      const result = await w.start(more);
+      assert.equal(result.status, 'launched', `${label} ${JSON.stringify(result)}`);
+      const text = w.sends.find(sent => sent.id === 'new-session').text;
+      assert.equal(text.includes('## Source session close'), closable, label);
+      if (closable) assert(text.includes("Paseo agent exec (this change's executor, ended its work at this handoff)"));
+    } finally { await w.clean(); }
+  }
+});
+
+test('a planner source is not named for closing when it hands off to Execute, Review or Complete', async () => {
+  for (const entry of ['osgk-change-execute', 'osgk-change-review', 'osgk-change-complete']) {
+    const w = await world(() => ({ exec: planner({ Name: '#3 plan-review [5c7a7c40]', Status: 'running' }) }), { entry });
+    try {
+      const result = await w.start({});
+      assert.equal(result.status, 'launched', `${entry} ${JSON.stringify(result)}`);
+      assert(!w.sends.find(sent => sent.id === 'new-session').text.includes('Source session close'), entry);
+    } finally { await w.clean(); }
+  }
+});
+
+test('ordinary launches keep their refusal order: admission and selection before placement', async () => {
+  const w = await world({}, { entry: 'osgk-change-execute' });
+  try {
+    const result = await w.start({ checkAdmission: async () => ({ status: 'refused', reason: 'host-memory-insufficient', failed: ['memory'] }),
+      inspectWorktrees: () => [] });
+    assert.equal(result.reason, 'host-memory-insufficient'); assert.equal(w.calls.length, 0);
+  } finally { await w.clean(); }
+});
+
+/** A close-source call from the receiving session `me` against a fake world. */
+async function closing(seed, more = {}, { change = 'x' } = {}) {
+  const w = await world(seed, { change });
+  const result = await closeSource({ change, repository: w.workspace, platform: 'linux', env: { PASEO_AGENT_ID: 'me' }, launcher: { executable: '/stub' },
+    run: w.run ?? w.options.run, readFile: async () => MEMINFO(1024), ...more });
+  return { w, result };
 }
 
-test('close-source stops and archives one idle executor of this change, verifies, and reports memory', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'osgk-closesrc-'));
-  try {
-    const { calls, run } = closeFixture({ Id: 'src', Archived: false, Name: EXECUTOR, Cwd: root });
-    let reads = 0;
-    const result = await closeSource({ agent: 'src', change: 'x', repository: root, platform: 'linux', env: { PASEO_AGENT_ID: 'me' },
-      launcher: { executable: '/stub' }, run, readFile: async () => MEMINFO(++reads * 1024 * 1024) });
-    assert.equal(result.status, 'closed');
-    assert.deepEqual(calls.map(args => args[0]), ['inspect', 'wait', 'stop', 'archive', 'inspect']);
-    assert.deepEqual(calls.filter(args => ['stop', 'archive'].includes(args[0])).map(args => args[1]), ['src', 'src']);
-    assert.deepEqual(result.memAvailableMib, { before: 1024, after: 2048 });
-    for (const args of calls) assert(!['send', 'delete'].includes(args[0]));
-  } finally { await rm(root, { recursive: true, force: true }); }
+test('close-source closes a labelled executor or planner with a current title, and reports memory', async () => {
+  for (const [id, fields] of [['exec', executor({ Status: 'idle' })], ['plan', planner()]]) {
+    const { w, result } = await closing(() => ({ [id]: fields }), { agent: id });
+    try {
+      assert.equal(result.status, 'closed', JSON.stringify(result));
+      assert(/^#\d+ [a-z-]+ \[[a-f0-9]{8}\]$/.test(w.agents.get(id).Name));
+      assert.equal(w.agents.get(id).Archived, true);
+      const names = w.calls.map(args => args[0]);
+      assert(names.includes('stop') && names.includes('archive') && !names.includes('send') && !names.includes('delete'));
+      assert.deepEqual(Object.keys(result.memAvailableMib), ['before', 'after']);
+    } finally { await w.clean(); }
+  }
 });
 
-test('close-source refuses without stopping or archiving, and never sends or deletes', async () => {
-  const root = await mkdtemp(join(tmpdir(), 'osgk-closesrc-'));
-  const base = { Id: 'src', Archived: false, Name: EXECUTOR, Cwd: root };
+test('close-source refuses unlabelled, foreign, misplaced, busy, self and archived agents without stopping anything', async () => {
+  const cases = [
+    ['close-source-not-role', () => ({ a: executor({ labels: [], Status: 'idle' }) }), {}],
+    ['close-source-not-role', () => ({ a: executor({ labels: ['osgk-change=y', 'osgk-role=executor'], Status: 'idle' }) }), {}],
+    ['close-source-not-role', ({ elsewhere }) => ({ a: executor({ Cwd: elsewhere, Status: 'idle' }) }), {}],
+    ['close-source-not-role', () => ({ a: executor({ labels: ['osgk-change=x', 'osgk-role=reviewer'], Status: 'idle' }) }), {}],
+    ['close-source-already-archived', () => ({ a: executor({ Archived: true }) }), {}],
+    ['close-source-unknown', () => ({}), {}],
+    ['close-source-still-running', () => ({ a: executor() }), {}],
+    ['close-source-self', () => ({ a: executor({ Status: 'idle' }) }), { env: { PASEO_AGENT_ID: 'a' } }],
+  ];
+  for (const [reason, seed, more] of cases) {
+    const { w, result } = await closing(seed, { agent: 'a', ...more });
+    try {
+      assert.equal(result.status, 'refused', reason); assert.equal(result.reason, reason);
+      for (const args of w.calls) assert(!['send', 'delete', 'stop', 'archive'].includes(args[0]), `${reason} called ${args[0]}`);
+    } finally { await w.clean(); }
+  }
+  assert.equal((await closeSource({ agent: 'a', change: 'x', repository: '/r', platform: 'win32', env: {}, run: () => { throw Error('no'); } })).reason, 'linux-local-only');
+  assert.equal((await closeSource({ change: 'x', repository: '/r', platform: 'linux', env: {}, launcher: { executable: '/stub' }, run: () => { throw Error('no'); } })).reason, 'close-source-identity-missing');
+});
+
+test('close-source --planner closes each live labelled planner except the caller', async () => {
+  const { w, result } = await closing(() => ({ me: planner({ Status: 'idle' }), p1: planner(), p2: planner(), other: planner({ labels: ['osgk-change=y', 'osgk-role=planner'] }), exec: executor({ Status: 'idle' }) }),
+    { planner: true });
   try {
-    for (const [reason, inspected, extra, agent] of [
-      ['close-source-self', base, {}, 'me'],
-      ['close-source-unknown', new Error('no such agent'), {}],
-      ['close-source-unknown', { ...base, Id: 'other' }, {}],
-      ['close-source-already-archived', { ...base, Archived: true }, {}],
-      ['close-source-not-executor', { ...base, Name: 'OSGK osgk-plan-review x [5c7a7c40]' }, {}],
-      ['close-source-not-executor', { ...base, Name: 'OSGK osgk-change-initiate x [5c7a7c40]' }, {}],
-      ['close-source-not-executor', { ...base, Name: 'OSGK osgk-change-execute y [5c7a7c40]' }, {}],
-      ['close-source-not-executor', { ...base, Cwd: tmpdir() }, {}],
-      ['close-source-still-running', base, { wait: { status: 'running' } }],
-      ['close-source-still-running', base, { wait: new Error('timed out') }],
-    ]) {
-      const { calls, run } = closeFixture(inspected, extra);
-      const result = await closeSource({ agent: agent ?? 'src', change: 'x', repository: root, platform: 'linux', env: { PASEO_AGENT_ID: 'me' },
-        launcher: { executable: '/stub' }, run, readFile: async () => MEMINFO(1024) });
-      assert.equal(result.status, 'refused'); assert.equal(result.reason, reason);
-      for (const args of calls) assert(!['send', 'delete', 'stop', 'archive'].includes(args[0]), `${reason} called ${args[0]}`);
+    assert.equal(result.status, 'closed', JSON.stringify(result)); assert.equal(result.reason, 'planners-closed');
+    assert.deepEqual(result.agents.map(a => a.agent).sort(), ['p1', 'p2']);
+    for (const id of ['p1', 'p2']) assert.equal(w.agents.get(id).Archived, true);
+    for (const id of ['me', 'other', 'exec']) assert.equal(w.agents.get(id).Archived, false, id);
+  } finally { await w.clean(); }
+  const none = await closing(() => ({ exec: executor() }), { planner: true });
+  try { assert.equal(none.result.reason, 'close-source-no-planner'); assert.equal(none.result.status, 'refused'); } finally { await none.w.clean(); }
+  const mixed = await closing(() => ({ p1: planner(), p2: planner({ Status: 'running' }) }), { planner: true });
+  try {
+    assert.equal(mixed.result.status, 'refused'); assert.equal(mixed.result.reason, 'close-source-planners-incomplete');
+    assert.equal(mixed.w.agents.get('p1').Archived, true); assert.equal(mixed.w.agents.get('p2').Archived, false);
+  } finally { await mixed.w.clean(); }
+  const both = await closing(() => ({ p1: planner() }), { planner: true, agent: 'p1' });
+  try { assert.equal(both.result.reason, 'close-source-agent-or-planner'); } finally { await both.w.clean(); }
+});
+
+test('mark-planner labels only the calling agent in this worktree, and is idempotent', async () => {
+  const w = await world(({ elsewhere }) => ({ me: { Name: '#1 change-initiate [5c7a7c40]', Status: 'running' }, away: { Cwd: elsewhere }, gone: { Archived: true }, other: {} }));
+  const mark = (id, more = {}) => markPlanner({ change: 'x', repository: w.workspace, platform: 'linux', env: id ? { PASEO_AGENT_ID: id } : {},
+    launcher: { executable: '/stub' }, run: w.options.run, ...more });
+  try {
+    for (let n = 0; n < 2; n++) {
+      const marked = await mark('me');
+      assert.equal(marked.status, 'marked', JSON.stringify(marked)); assert.deepEqual(w.agents.get('me').labels.filter((l, i, all) => all.indexOf(l) === i), w.labelled('planner'));
     }
-    const ambiguous = closeFixture(base, { afterArchive: { Archived: false } });
-    const result = await closeSource({ agent: 'src', change: 'x', repository: root, platform: 'linux', env: {},
-      launcher: { executable: '/stub' }, run: ambiguous.run, readFile: async () => MEMINFO(1024) });
-    assert.equal(result.status, 'ambiguous'); assert.equal(result.reason, 'close-source-not-archived');
-    for (const args of ambiguous.calls) assert(!['send', 'delete'].includes(args[0]));
-    assert.equal((await closeSource({ agent: 'src', change: 'x', repository: root, platform: 'win32', env: {}, run: () => { throw Error('no'); } })).reason, 'linux-local-only');
-  } finally { await rm(root, { recursive: true, force: true }); }
+    assert.deepEqual((await findRoleAgents(w.options.run, 'x', 'planner')).map(a => a.id), ['me']);
+    assert.equal((await mark(null)).reason, 'mark-planner-identity-missing');
+    assert.equal((await mark('away')).reason, 'mark-planner-wrong-worktree');
+    assert.equal((await mark('gone')).reason, 'mark-planner-unknown');
+    assert.equal((await mark('nobody')).reason, 'mark-planner-unknown');
+    for (const id of ['away', 'gone', 'other']) assert.deepEqual(w.agents.get(id).labels, [], id);
+    assert.equal((await mark('me', { platform: 'win32' })).reason, 'linux-local-only');
+    // Only the calling agent is ever updated.
+    assert(w.calls.filter(args => args[0] === 'agent').every(args => args[2] === 'me'));
+  } finally { await w.clean(); }
 });
 
-test('close-source is accepted by the Paseo implementation through the CLI, which derives change and worktree', async () => {
+test('without Paseo, mark-planner and close-source report manual-unsupported and change nothing', async () => {
+  for (const operation of ['mark-planner', 'close-source']) {
+    const result = await sessionHandoff(operation, { implementation: 'manual', packet: '', run: () => { throw Error('must not run'); } });
+    assert.equal(result.status, 'fallback'); assert.equal(result.reason, 'manual-unsupported');
+  }
+});
+
+test('the CLI forwards the fresh-planner reason, the planner switch and mark-planner', async () => {
   const { main } = await import('../.openspec-kit/bin/session-handoff.mjs');
-  const directory = await mkdtemp(join(tmpdir(), 'osgk-closecli-'));
+  const directory = await mkdtemp(join(tmpdir(), 'osgk-plannercli-'));
   const git = (...args) => execFileSync('git', ['-C', directory, ...args], { encoding: 'utf8' }).trim();
   try {
     git('init', '-b', 'change/demo'); git('-c', 'user.email=t@example.invalid', '-c', 'user.name=T', 'commit', '--allow-empty', '-m', 'c');
-    assert.equal((await main(['close-source'], directory)).reason, 'close-source-identity-missing');
-    const noPaseo = await main(['close-source', '--agent', 'src'], directory);
-    assert.equal(noPaseo.implementation, 'paseo');
-    assert.notEqual(noPaseo.reason, 'paseo-start-only');
+    const closed = await main(['close-source', '--planner'], directory);
+    assert.equal(closed.implementation, 'paseo'); assert.notEqual(closed.reason, 'paseo-start-only');
+    const marked = await main(['mark-planner'], directory);
+    assert.equal(marked.implementation, 'paseo'); assert.notEqual(marked.reason, 'paseo-start-only');
+    const update = await main(['start', '--entry', 'osgk-change-update', '--approval-source', 's', '--owner-words', 'w', '--handoff', 'h'], directory);
+    assert.equal(update.reason, 'change-update-fresh-planner-required');
+    const unknown = await main(['start', '--entry', 'osgk-change-update', '--fresh-planner', 'now', '--approval-source', 's', '--owner-words', 'w', '--handoff', 'h'], directory);
+    assert.equal(unknown.reason, 'fresh-planner-reason-unknown');
   } finally { await rm(directory, { recursive: true, force: true }); }
 });

@@ -80,7 +80,7 @@ async function nextSessionNumber(run, cwd) {
 
 /** Start at most twice, reconciling every uncertain result before any correction. */
 export async function launchSession({ run, provider, model, thinking, workspaceId, cwd, label,
-  marker, title: submittedTitle, limit = TITLE_LIMIT }) {
+  marker, title: submittedTitle, limit = TITLE_LIMIT, paseoLabels = [] }) {
   const validation = await validatePair({ run, provider, model, thinking });
   if (!validation.ok) return { status: 'refused', ...validation, attempts: [] };
   const number = await nextSessionNumber(run, cwd);
@@ -90,7 +90,7 @@ export async function launchSession({ run, provider, model, thinking, workspaceI
   const result = (status, reason, extra = {}) => ({ status, reason, marker: built.marker, titleNumber: number, attempts, ...extra });
   for (let n = 1; n <= 2; n++) {
     const args = ['run', '--background', '--json', '--workspace', workspaceId, '--title', title,
-      '--provider', provider, '--model', model, '--thinking', thinking];
+      '--provider', provider, '--model', model, '--thinking', thinking, ...paseoLabels.flatMap(pair => ['--label', pair])];
     const attempt = { n, title, args, error: null, classification: null, correction: null, adoptedSessionId: null };
     attempts.push(attempt);
     let error; let id;

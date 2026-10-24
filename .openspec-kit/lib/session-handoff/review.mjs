@@ -98,11 +98,12 @@ export function validateReviewResult(log, packetTail) {
 
 /** One fresh pi-reviewer session: check, start, deliver, wait, collect, end, post-check. */
 export async function startReview(options) {
-  const { coverage, round, ownerDecision } = options;
-  if (!['new', 'effectively-new'].includes(coverage)) {
+  const { coverage, round, ownerDecision, ownerRequest } = options;
+  const requested = typeof ownerRequest === 'string' && ownerRequest.trim().length > 0;
+  if (!(requested ? ['new', 'effectively-new', 'bounded'] : ['new', 'effectively-new']).includes(coverage)) {
     return handoffResult('paseo-review', 'refused', 'review-coverage-not-isolated', '', {
       received: coverage ?? null, accepted: ['new', 'effectively-new'],
-      recovery: 'A bounded return runs Stage 1 in this session with no reviewer. Pass effectively-new only if the review record says why the return is effectively new; never change the recorded coverage to get past this.',
+      recovery: 'A bounded return runs Stage 1 in this session with no reviewer. If the owner asked for this review, pass --owner-request with their words to dispatch one reviewer at any coverage. Never change the recorded coverage to get past this.',
     });
   }
   if (!/^[1-9]\d*$/.test(String(round ?? ''))) {
@@ -115,6 +116,12 @@ export async function startReview(options) {
     return handoffResult('paseo-review', 'refused', 'review-round-limit', '', {
       received: round, accepted: 'rounds 1–3, or a higher round with --owner-decision',
       recovery: 'Stop and give the owner a decision packet; pass --owner-decision <ref> only after the owner decides to continue.',
+    });
+  }
+  if (coverage === 'effectively-new' && !ownerDecision && !requested) {
+    return handoffResult('paseo-review', 'refused', 'review-effectively-new-needs-owner', '', {
+      received: coverage, accepted: 'effectively-new with --owner-decision',
+      recovery: 'The agent may only propose an effectively new review. Ask the owner, record their yes in the review record, and pass --owner-decision <ref>; the Stage 2 yes that approved an effectively new correction counts.',
     });
   }
   const { repository, change, branch, checkpoint, choice, needsPublication, feedback, reviewKind, baseline,

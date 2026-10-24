@@ -37,9 +37,11 @@ Preflight records one of those provenance values from the qualified route.
 Only a frozen mutation handoff is `automatic`; repository state, target
 freshness, an earlier mutation, or remembered session history cannot establish
 it. If provenance is missing or conflicts with the route, stop for Governance
-requalification and dispatch no reviewer. Human entry always performs Stage 1
-in its presiding context. A user who wants a fresh context opens a fresh session
-and invokes the eligible review there; that session does not redispatch Stage 1.
+requalification and dispatch no reviewer. A human entry takes its Stage 1 route
+from [Classify the review scope and choose Stage 1](#classify-the-review-scope-and-choose-stage-1):
+an owner's request for Plan or Change Review dispatches one isolated reviewer
+from the session where it was asked, and no one is sent to open a fresh session
+for isolation.
 
 ### Compose owner-operated external Stage 1 work
 
@@ -219,26 +221,34 @@ length, and target identity are not substitutes. Record one coverage result:
 - **Unbounded:** scope, authority, effects, or evidence dependencies cannot be
   established reliably; stop for Governance requalification.
 
-A correction that changes protected meaning is not effectively new for that
-reason alone. Classify a correction return by the extent and impact of what
-changed: it is `bounded` when every changed surface and direct effect is known,
-including protected meaning the correction changed with owner approval, and
-`effectively new` only for replacement-level reframing, extensive interacting
-modifications or cumulative effects.
+Classify a correction return by what it replaces, not by its size. A correction
+is `bounded` unless it replaces the result or its framing. Edit size, the number
+of requirements touched and owner-approved changes to protected meaning do not
+make it `effectively new`. The agent may only propose `effectively new`, with its
+reason; it takes effect only with the owner's yes. That yes also approves the
+fresh planner for Change Update and the isolated review after it, so no second
+question is asked.
 
 The recorded provenance, coverage, and rigor control Stage 1 mode:
 
-- Human entry uses context-integrated Stage 1 in the presiding context,
-  regardless of `new` or `effectively new` coverage and even when that
-  invocation asks for isolated, fresh, or sub-agent review. Direct the user to
-  open a fresh session manually when fresh context is desired; the fresh
-  session remains context-integrated and does not redispatch Stage 1.
-- Automatic Roadmap and Plan Review stays context-integrated for Verification.
-  For Focused, Deep, or Adversarial rigor it uses isolated Stage 1 only when
-  coverage is `new` or `effectively new`.
-- Automatic Change Review uses isolated Stage 1 for `new` or `effectively new`
-  delivery and context-integrated Stage 1 for a reliable `bounded` correction
-  or revision.
+- An owner's request for Plan or Change Review dispatches one isolated
+  read-only Stage 1 for the current target and checkpoint, from the session
+  where the owner asked, at any coverage (`--owner-request`). The request need
+  not say isolated, fresh or sub-agent, and no one is told to open a fresh
+  session. Stage 1 stays context-integrated instead when the owner asks to keep
+  the review in this session or supplies applicable external Stage 1 work.
+  Feedback or comments alone dispatch nothing. Roadmap Review is unchanged: a
+  human entry stays context-integrated, and its isolation returns only the
+  manual or External Advisory packet.
+- Automatic Roadmap and Plan Review uses isolated Stage 1 only for `new`
+  coverage (the first complete result) with Focused, Deep, or Adversarial
+  rigor; Verification stays context-integrated. Every later correction return is
+  reviewed context-integrated. An `effectively new` return uses isolated Stage 1
+  only with the owner's yes, and the Stage 2 yes that approved an effectively
+  new correction counts (cite it as `--owner-decision`).
+- Automatic Change Review uses isolated Stage 1 only for the first complete
+  delivery. Every later correction or revision is reviewed context-integrated;
+  an `effectively new` one needs the owner's yes to the agent's stated reason.
 - `unbounded` coverage stops for Governance requalification without dispatch.
 
 Context-integrated Stage 1 is still complete and proportionate. For a human
@@ -299,13 +309,17 @@ checkpoint:
 
 ```sh
 node .openspec-kit/bin/session-handoff.mjs start --kind plan|change \
-  --coverage new|effectively-new --round <n> [--owner-decision <ref>] \
+  --coverage new|effectively-new --round <n> \
+  [--owner-decision <ref> | --owner-request "<owner words>"] \
   [--model <model> --thinking <level>] [--baseline <sha>] [--feedback-file <f>] \
   [--approval-source launch-statement-yes --owner-words <yes>] \
   [--tier first-line|extraordinary] [--escalation-approval <words>]
 ```
 
-The helper refuses other coverage values and rounds above 3 without an owner decision.
+The helper refuses other coverage values (unless `--owner-request` carries the
+owner's words, which dispatches at any coverage of `new`, `bounded` or
+`effectively-new`), `effectively-new` without `--owner-decision`, and rounds
+above 3 without an owner decision.
 
 `--baseline` is required for Change Review. Resolve an omitted pair and its
 confirmation through [Model roles](harness-workspaces.md#model-roles). Do not read the helper source or
@@ -331,10 +345,9 @@ the ten-minute ceiling, then stops/archives; never resume it or send follow-up w
 Record `paseo-session: contained (pi-reviewer)`, requested/observed identity and the
 repository post-check, including its inability to detect pushes/external writes.
 Roadmap isolation returns only the manual or External Advisory frozen packet.
-Bounded Stage 1 stays in the presiding context and dispatches no reviewer.
-An owner-requested fresh Plan/Change Review session may be launched under
-[Owner-approved session launch](harness-workspaces.md#owner-approved-session-launch)
-and presides over that review; a request for review alone remains manual.
+Bounded Stage 1 stays in the presiding context and dispatches no reviewer unless
+the owner asked for the review. An owner's request dispatches from the current
+session; no fresh session is opened for isolation.
 
 ## Stage 1 — inspect and challenge
 
@@ -612,8 +625,9 @@ the checkpoint; the destination owner does not gain Review write authority.
 - Independent roadmap-layer effect -> separately qualified Roadmap Develop
   or pending strategic input. Neither deferral nor a later strategy revision
   automatically makes an initiated change standalone or blocks its own truth.
-- Possible plan change found by Change Review -> Plan Review Stage 2 in a
-  fresh planner session, which decides whether the plan needs an update and
+- Possible plan change found by Change Review -> Plan Review Stage 2 in the
+  change's planner session (see
+  [Return to the planner](harness-workspaces.md#return-to-the-planner)), which decides whether the plan needs an update and
   whether that update changes protected meaning or corrects within it. A
   change to protected meaning needs the owner's approval first. Then Change
   Update -> Plan Review -> Change Execute -> the originating Change Review,

@@ -227,10 +227,13 @@ Paseo entry behavior only through that shared procedure.
    escalate to Plan Review Stage 2, never to the owner. Record the
    escalation in `evidence.md` (the blocker, each correction and its result,
    the best explanation, the options and a recommendation), checkpoint
-   through Operations, and launch Plan Review in a fresh session through the
+   through Operations, and start Plan Review through the
    [session-handoff helper](../../../.openspec-kit/standards/harness-workspaces.md#owner-approved-session-launch)
    with `--entry osgk-plan-review`, using the plan's confirmed execution
-   authority as the approval source. Do not ask the owner first. Continue
+   authority as the approval source. The helper returns the packet to the
+   change's planner session when it can and otherwise starts a fresh planner
+   ([Return to the planner](../../../.openspec-kit/standards/harness-workspaces.md#return-to-the-planner)).
+   A `returned` result ends this session like a launch report. Do not ask the owner first. Continue
    independent work before the handoff when any remains. If the launch
    cannot start, or the project's `launch-approval` setting is
    `always-ask`, return its complete manual packet or launch question; that
@@ -354,8 +357,8 @@ Paseo entry behavior only through that shared procedure.
    delivery scope packet automatically to Change Review Preflight. End the
    Execute mutation phase, but do not return control or emit a terminal
    response at this boundary: the presiding agent immediately enters Change
-   Review Preflight in this session without another owner prompt. A fresh planner
-   session follows only when Change Review Stage 2 records a possible plan
+   Review Preflight in this session without another owner prompt. The change's
+   planner session follows only when Change Review Stage 2 records a possible plan
    change, under
    [Change Review's routing rule](../osgk-change-review/SKILL.md#preflight).
    Execute does not classify the
@@ -414,7 +417,7 @@ Paseo entry behavior only through that shared procedure.
 
 After every execution-owned task is complete, hand the frozen result to Change
 Review Preflight in this session and continue there before responding. Only
-Change Review's routing rule may move the review to a planner session. This boundary ends the
+Change Review's routing rule may move the review to the change's planner session. This boundary ends the
 Execute mutation phase but is not a control-return point.
 
 Before returning control, state the remaining authorized tasks, whether any

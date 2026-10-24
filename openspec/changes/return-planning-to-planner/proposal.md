@@ -177,7 +177,10 @@ None.
 - Kit standards: `.openspec-kit/standards/harness-workspaces.md` and the
   Change Review routing line in `.openspec-kit/standards/review-and-response.md`.
 - Managed instructions: root `AGENTS.md` managed block and
-  `.openspec-kit/templates/agents-block.md`.
+  `.openspec-kit/templates/agents-block.md`; and the generated
+  `.openspec-kit/docs/generated/governance-actions.html`, which embeds the
+  managed block and is regenerated with
+  `node .openspec-kit/bin/generate-agent-action-catalog.mjs`.
 - Skills: `osgk-change-initiate`, `osgk-change-execute`,
   `osgk-change-review`, `osgk-plan-review`, `osgk-change-update`,
   `osgk-change-complete`.

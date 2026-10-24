@@ -246,16 +246,21 @@ with these exact values:
    and the owner has not already decided to continue, stop under that rule
    with an owner decision packet: what is blocking, the corrections tried,
    the options and a recommendation. Start no reviewer or Change Update.
-   A Change Update return is `bounded`, and Stage 1 runs in this session,
-   unless you record why it is effectively new (replacement-level reframing,
-   extensive interacting modifications or cumulative effects). Security,
+   A Change Update return is `bounded`, and Stage 1 runs in this session. A
+   correction is `bounded` unless it replaces the result or its framing; edit
+   size, the number of requirements touched and owner-approved meaning changes do
+   not make it effectively new. You may only propose `effectively new`, with your
+   reason, and the owner's yes makes it so (the Stage 2 yes that approved an
+   effectively new correction counts; cite it as `--owner-decision`). Security,
    permission or other high-rigor factors raise rigor, not coverage.
    Record factor evidence, `new`, `bounded`, `effectively new`, or `unbounded`
-   coverage, and Verification, Focused, Deep, or Adversarial rigor. Human entry
-   always stays context-integrated; direct a user seeking fresh context to open
-   a fresh session and invoke Plan Review there without redispatch. Automatic Verification stays
-   context-integrated; automatic `new`/`effectively new` Focused, Deep, or
-   Adversarial review uses isolated read-only Stage 1. An automatic `bounded`
+   coverage, and Verification, Focused, Deep, or Adversarial rigor. When the owner
+   asks for Plan Review, dispatch one isolated read-only Stage 1 from this
+   session at any coverage (`--owner-request`), unless they ask to keep it in
+   this session or supply external Stage 1 work; never tell them to open a fresh
+   session. Automatic Verification stays context-integrated; automatic `new`
+   Focused, Deep, or Adversarial review uses isolated read-only Stage 1, as does
+   an `effectively new` return the owner approved. An automatic `bounded`
    correction or revision stays context-integrated. Add this round's section to
    the review record. For Deep and Adversarial review, load and follow the
    [installed `openspec-explore` skill](../openspec-explore/SKILL.md) through the
@@ -263,7 +268,9 @@ with these exact values:
    [read-only Explore composition](../../../.openspec-kit/standards/planning-and-exploration.md#compose-read-only-explore-for-deep-and-adversarial-review).
 4. For automatic isolation follow [Freeze a contained packet](../../../.openspec-kit/standards/review-and-response.md#freeze-a-contained-packet) for the local/external route under [Model roles](../../../.openspec-kit/standards/harness-workspaces.md#model-roles), validation, fallback and one-shot read-only return; record the usability decision for a flagged result before Stage 2. Pass
    `--coverage new|effectively-new` and `--round <n>` as recorded, and
-   `--owner-decision <ref>` only when the owner decided to continue past round 3.
+   `--owner-decision <ref>` for an `effectively-new` coverage (cite the Stage 2
+   record of the owner's yes) or when the owner decided to continue past round 3.
+   For an owner-requested review pass `--owner-request "<their words>"`.
    A helper refusal for coverage or round is not a setup failure: correct the
    classification or stop for the owner. Never change the recorded values to
    get past it.
@@ -402,8 +409,12 @@ with these exact values:
   around it within protected meaning if a safe fix exists; otherwise
   return it to the owner promptly with the evidence, without spending
   correction cycles on it.
-- A finding passed from Change Review enters here in the fresh planner
-  session. Read `findings.md` and the plan records, add a round section to
+- A finding passed from Change Review, or an Execute escalation, enters here in
+  the change's planner session, or in a fresh planner when the helper could not
+  return it. A packet delivered by the helper's return route is an automatic
+  lifecycle handoff, not owner input: re-run placement and Governance, take
+  authority only from its recorded approval, and ask the owner nothing to
+  accept it. Read `findings.md` and the plan records, add a round section to
   `plan-review.md` naming the originating Change Review round, and disposition
   the finding like any Plan Review item. A correction within protected meaning
   routes to Change Update; a change to protected meaning is proposed to the
@@ -427,6 +438,19 @@ with these exact values:
   [protected-planning extension](../../../.openspec-kit/standards/planning-and-exploration.md#add-requirements-for-protected-planning-meaning)
   through the shared Stage 2 confirmation route before Change Update. Plan Review's
   lifecycle-specific return route is Change Update -> Plan Review.
+  When Stage 2 routes a correction to Change Update, record its expected
+  coverage (`bounded` or `effectively new`) in `plan-review.md`. A `bounded`
+  correction stays in this session. For `effectively new`, ask the owner once
+  ("This correction is effectively new. Start a fresh planner for Change Update
+  and an isolated Plan Review of the result?"; the protected-meaning approval
+  serves when meaning changes and states the same coverage). A yes covers the
+  fresh planner and the isolated review after it, so Preflight cites this
+  record as `--owner-decision` and asks nothing more. Record the decision and
+  owner words, checkpoint, and start
+  `session-handoff.mjs start --entry osgk-change-update --fresh-planner effectively-new`
+  under [the harness standard](../../../.openspec-kit/standards/harness-workspaces.md#owner-approved-session-launch). If Preflight after a `bounded`
+  Update finds the result `effectively new`, record the missed prediction and
+  stop for the owner before Stage 1.
 - Apply the shared standard's complete Stage 2 impact, roadmap disposition,
   owner-choice, and routing procedure. Do not require detailed plan wording to
   be mirrored into the roadmap.
