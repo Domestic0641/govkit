@@ -230,3 +230,18 @@
 - **Preflight of the Update (context-integrated, `bounded`, Verification):** edits match the disposition;
   no other surfaces affected. Evidence and acceptance preview unchanged from Round 7.
 - **Result:** stable. Execution authority from Round 7 still covers it. Next: Change Execute resumes task 4.2.
+
+## Round 9 — Change Review round 1, Finding 1 (idle unnamed executor stays open)
+
+- **Entry:** helper return route from Change Review round 1 (checkpoint `def174ea`); authority from the recorded plan confirmation. Starts a new round count (1).
+  Source close for executor `bfa4d178…`: `closed`.
+- **Assessment:** confirmed (see `findings.md` Finding 1). Delivered: executors close only when a packet names them; Complete closes planners only.
+  This contradicts D7 row 5 and the proposal's motivation (idle executors keep using memory).
+- **Options:** (A) Complete's `close-source --planner` also stops and archives every other **idle** labelled executor of the change (running ones are left
+  and reported); adds one effect and one `change-completion` requirement. (B) Narrow D7 row 5 to "executors named by a packet are closed" and record the
+  leak as accepted. Both change protected meaning.
+- **Recommendation:** A. It delivers the stated motivation, reuses the existing label lookup and close code, and limiting it to idle executors avoids
+  stopping work in progress.
+- **Expected coverage if approved:** `bounded` (adds to the result; does not replace it or its framing). Route: Change Update in this session →
+  Plan Review → fresh Change Execute.
+- **Status:** awaiting the owner's choice.
