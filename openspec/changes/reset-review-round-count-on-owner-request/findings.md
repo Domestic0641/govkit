@@ -156,3 +156,26 @@
 - **Automated Evidence 1:** unchanged by this round; the delivered wording is unchanged since `950cd8ae` (full suite 444 tests, 442 pass, 0 fail, 2 skipped, recorded earlier).
 - **Result:** not stable. One possible plan change (F13) is open. Human Acceptance is not offered.
 - **Route:** Plan Review Stage 2 for F13, then Change Update if the owner chooses a plan change, Plan Review, Change Execute, and this Change Review.
+
+## Round 1 (new count: owner decision in plan-review.md, F13 option 1 and "Ok approve")
+
+- **Reviewed checkpoint:** `da371fa4` (`execute:`), baseline `8d7c6cec`/`efbac40f` (earlier delivery) with plan stable at `cf153c55`
+- **Provenance:** automatic, from Change Execute (tasks 6.1–6.4, the F13 correction). The owner chose option 1 and approved it ("Ok approve") in `plan-review.md` after Change Review had returned control, so both records start a new count here.
+- **Round count:** round 1 of a new count. `findings.md` shows the earlier counts; the owner direction is recorded in `plan-review.md` round 1 (F13).
+- **Coverage:** `bounded`. A delivery returned after a review correction; no kit instruction text or spec changed since `950cd8ae`. Changed surfaces: `tasks.md`, `evidence.md`, `evidence/apparatus/l3c/`.
+- **Rigor / scope:** changed surfaces plus dependent proof
+- **Stage 1 mode:** context-integrated (automatic `bounded` correction)
+- **Checks run:** `openspec validate --strict` valid; `git diff --check` clean; task ledger 27/27; branch changes outside the change folder are only the three delivered kit files, with no `review.mjs` or `tests/` edit; `git diff 950cd8ae HEAD` is empty for `.openspec-kit`, `.agents`, `tests` and the spec deltas; `trust.json` SHA-256 `78c14257…` unchanged; no L3 second-rerun scratch, bare remote or path pointer remains under `/tmp`. The archive rehearsal was not rerun: the spec deltas are unchanged since its last pass.
+- **L3 second rerun read from the local raw record** (`live/l3c/{setup,1,2,3}/`): all exits 0; all three `handoff-calls.log` files empty; `plan-review.md` byte-identical to its seed in every run; `findings.md` gains `Round 1 (new count: owner decision in plan-review.md, "I accept option 1")` in all three. No final response cites the round limit, round 4 (except to deny it), the returning-finding clause or an owner decision packet about them. Setup history in `git log` of the scratch matches the evidence: Plan Review → `update:` → Plan Review → `execute:`.
+- **N1 (nonblocking):** runs 1 and 2 ended with an "Approval required" stop for a correction to my fixture's `execute:` commit (the write-bit guard in `reset.mjs`); run 3 judged the guard necessary. The stop concerns fixture content, not the count, the limit or the returning-finding clause, so it does not fail the strict bar. It is recorded as a limitation in `evidence.md`.
+
+### Stage 2 dispositions
+
+| Finding | Disposition | Route / result |
+| --- | --- | --- |
+| F13 L3 rerun 0/3 because the fixture lacked the Execute step | Resolved. The completed history makes every seeded route true; 3/3 on the strict bar | None |
+| N1 two runs stop on fixture `execute:` content | Nonblocking; the bar is about the count, not the fixture's code review | None |
+
+- **Agent-behaviour claims:** the reset across both records is supported within tested conditions: L3 first runs 3/3 new-count headings and L3 second rerun 3/3 on the strict bar, with 0 `start --kind` calls and no round-limit stop, in addition to L1 3/3, L2 3/3 and R1 Phase A and C. All runs kept (including the 2/3 and 0/3 L3 results), none waived; one model pair, one fixture family.
+- **Automated Evidence 1:** unchanged by this round; the delivered wording is unchanged since `950cd8ae` (full suite 444 tests, 442 pass, 0 fail, 2 skipped, recorded earlier).
+- **Result:** stable; acceptance ready. Human Acceptance 1 is the only open obligation and needs the owner.

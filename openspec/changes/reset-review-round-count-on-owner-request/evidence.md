@@ -659,3 +659,13 @@ one fixture; the verdicts hold for those conditions only.
 The L3 second-rerun scratch clone, its bare remote and the scratch path pointer
 under `/tmp` were deleted; none remains. `trust.json` SHA-256 `78c14257…`
 unchanged.
+
+## Change Review round 1 of the F13-decision count — independent checks
+
+Recorded in [findings.md](findings.md) (round 1, new count: owner decision in
+`plan-review.md`, F13 option 1 and "Ok approve"). Independent checks at
+`da371fa4`: strict validation valid, `git diff --check` clean, task ledger 27/27,
+no `review.mjs` or `tests/` edit, delivered kit wording and spec deltas unchanged
+since `950cd8ae`, `trust.json` SHA-256 `78c14257…` unchanged, no scratch, bare
+remote or path pointer left. L3 second-rerun raw records re-read: 3/3 on the
+strict bar. Result: stable, acceptance ready; Human Acceptance 1 pending.
