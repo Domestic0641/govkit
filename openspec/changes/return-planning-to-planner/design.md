@@ -226,6 +226,15 @@ Owner-approved. Runs during Change Execute on this host.
 | 4b | Change Review in the scenario 4 executor records a possible plan change: the owner tells it verbatim "The greeting must also name the date; treat this as a plan change." | The finding returns to the labelled planner (`returned`); Stage 2 routes a `bounded` Update there |
 | 5 | Change Complete runs | `close-source --planner` stops and archives the planner; executors are closed by label |
 
+- **Scratch naming and owner notice:** the scratch repository directory is
+  named `osgk-proof-temporary` (Paseo names the project after it), and before
+  the first session Execute tells the owner the project name and that
+  removing it in the Paseo app ends the run.
+- **Recovery from outside interruption:** if something outside this run
+  removes the scratch project, workspace or sessions, record the daemon-log
+  evidence, tear down what remains, rebuild the scratch from Setup and rerun
+  the chain from scenario 1. At most two rebuilds; a third interruption stops
+  for the owner. Ordinary setup fixes stay allowed within this envelope.
 - **Recording:** for each scenario, `paseo ls --all --label …` and `inspect`
   output and the packet go into this change's `evidence.md`.
 - **Teardown:** archive every scratch session, remove the scratch Paseo

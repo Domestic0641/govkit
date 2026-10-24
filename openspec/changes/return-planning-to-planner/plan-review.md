@@ -203,3 +203,30 @@
 - **Result:** stable. `openspec validate --strict` and the practice archive
   results are recorded in this commit's check. Next: Change Execute in a
   fresh session through the helper.
+
+## Round 8 — Change Execute escalation: scratch project removed during D7 (blocker new, cycle 1)
+
+- **Entry:** owner-approved handoff "route to plan review for diagnosis"; escalation in `evidence.md`
+  § Escalation to Plan Review Stage 2. Not counted toward the round limit (per-blocker rule).
+- **Blocker:** genuinely new (no earlier escalation); correction cycle 1 of 2.
+- **Diagnosis (question 1):** `~/.paseo/daemon.log` line 5080 shows one `project.remove.request` for
+  `prj_c55a8f6eb7b5ce4e` over the `relay` transport from client `cid_ec7be219…` (app 0.11.4). In the minutes
+  before, the same client was polling `fetch_agent_timeline_request` every ~30 s, which is what an open app view
+  does. Kit and helper commands use the local loopback socket; run 1's own teardown removal (line 4714,
+  `prj_18c014…`) shows as `direct`/`loopback`. A different relay client also removed a project on 2026-10-22.
+  Conclusion: a person removed the project in the Paseo app, most likely while tidying the unfamiliar `repo`
+  project. Nothing in the Kit or the close capability caused it. Confidence high; not proven who acted.
+- **D7 still stands (question 2):** the cause was outside the run, not the chain design, so splitting
+  (option c) would undo the owner-approved chained deviation for no gain. Option (b) leaves Automated Evidence 2's
+  scenarios 3–5 and 4b unproven.
+- **Disposition:** accepted; correction within protected meaning (setup and retry limits inside the envelope).
+  `bounded` Change Update in this session: D7 gains *Scratch naming and owner notice* (directory and project
+  `osgk-proof-temporary`; tell the owner before the first session) and *Recovery from outside interruption*
+  (record, rebuild, rerun from scenario 1; at most two rebuilds; third stops for the owner). Task 4.2 points to
+  both and names scenario 4b. Outcome, requirements, specs, acceptance and effect envelope unchanged; the run 1
+  defect fix and its evidence are kept.
+- **Checks:** `openspec validate --strict` valid; practice archive `merge-conflict` on
+  `.agents/skills/osgk-plan-review/SKILL.md` against `main` (reported only; Change Complete stops on it).
+- **Preflight of the Update (context-integrated, `bounded`, Verification):** edits match the disposition;
+  no other surfaces affected. Evidence and acceptance preview unchanged from Round 7.
+- **Result:** stable. Execution authority from Round 7 still covers it. Next: Change Execute resumes task 4.2.
