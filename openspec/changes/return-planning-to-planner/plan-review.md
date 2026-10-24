@@ -307,3 +307,9 @@
 - **Owner clarification (verbatim):** "now change review RETURNS to the plannign session . if change review stage 1 is isolated, then it opens an isolated
   change review stage 1 session, but the stage 2 return is back to the continuous planning session." Point 7 now reads: the planner dispatches any isolated
   Stage 1 itself, and that one-shot result returns to the same planner for Stage 2. Still awaiting a yes for points 1–8.
+- **Owner addition (verbatim):** "afters uccessful change review the planner has to ask for approval to complete. the required points for opwnera pproval
+  are - proposed protected meaning; excute; and complete. thats assuming new review issues/changes etc."
+- **Point 9:** after a successful Change Review the planner asks the owner to approve completion (together with Human Acceptance), and starts Change
+  Complete in a fresh session only after that yes. Owner approval is needed only for proposed protected meaning, execution and completion (plus any new
+  review issue or change that needs the owner); every other transition routes automatically. A protected-meaning yes continues to cover execution when the
+  question states both. Still awaiting a yes for points 1–9.
