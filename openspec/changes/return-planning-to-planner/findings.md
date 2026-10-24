@@ -62,6 +62,14 @@ Human Acceptance 1 is open and not inferred. Delivery is not acceptance-ready un
 
 - **Review Finding 1 — resolved** by the delivered correction at `3819405a` (Plan Review chose option A). No new finding; no possible plan change.
 
+### Review Finding 3 — owner direction: planner sessions must stay open (possible plan change)
+
+- **Source:** owner feedback after round 2 (verbatim): "planner should stay open. isolated sessoins can be auto archived. complete can be a separte frehs ession if we tink that is more effiecnt than adding it to planner. but only exeucttion and isolated revie ssessions sshould get cleaned up"
+- **Assessment:** contradicts delivered and planned behaviour: `close-source --planner` at Change Complete (D4/D5, `change-completion` requirement "Completion closes the change's planner", `osgk-change-complete` step 13, `harness-workspaces.md`) closes planners; D4 also closes a previous idle planner whenever a new planner starts. Complete already launches as a fresh worker session
+  (`harness-workspaces.md` "Owner-approved session launch"), so the owner's Complete question needs no change. Isolated review sessions are already ended by the helper's `end`; whether any are left live is for Stage 2 to check.
+- **Disposition:** possible plan change, **not remediated here**. Questions for Stage 2: remove planner closing from Complete (keep idle-executor closing); whether D4's closing of the previous planner on a new planner start also goes; whether isolated review sessions are always archived.
+- **Route:** Plan Review Stage 2 via the helper's return route. **Status:** open. Delivery from round 2 is stable against the current plan but is superseded in part if the plan changes.
+
 ### Acceptance state
 
 Delivery is stable. Human Acceptance 1 stays open and is not inferred; Finding 2b remains for the owner's weighing there.
