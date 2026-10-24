@@ -25,7 +25,7 @@ match the plan, and found two material issues. It could not run git or tests and
   `1abb227f…` stayed idle because the scratch owner sent feedback straight to the planner, so no packet named it. The proposal's motivation lists idle executors that "keep using memory".
 - **Disposition:** possible plan change, **not remediated here**. The choices are an implementation correction (Complete also closes every other live labelled executor of the change, which adds an effect and a requirement) or
   a plan correction (narrow D7 row 5 and accept the leak as stated). Both change protected meaning, so Plan Review Stage 2 decides and owns any owner proposal.
-- **Route:** Plan Review Stage 2, through the helper's return route to this change's planner. **Status:** open.
+- **Route:** Plan Review Stage 2, through the helper's return route to this change's planner. **Status:** resolved in Round 2 (option A delivered at `3819405a`).
 
 ### Review Finding 2 — proof ran on an earlier tip; part of D7 waived
 
@@ -45,3 +45,23 @@ environment package.
 ### Acceptance state
 
 Human Acceptance 1 is open and not inferred. Delivery is not acceptance-ready until Finding 1 is dispositioned by Plan Review Stage 2 (and, if it corrects the plan, Change Update, Plan Review and Change Execute return here).
+
+## Round 2 — correction for Review Finding 1 (option A)
+
+### Preflight
+
+- **Baseline / tip:** plan `cbf77aaa` (Plan Review round 9 stable) → `3819405a` (`execute:` tasks 3.9–3.11, 4.4). **Provenance:** automatic. **Coverage:** `bounded` (a correction that adds one label lookup to an existing command and replaces nothing); Stage 1 context-integrated in the Execute session.
+- **Scope packet:** `.openspec-kit/lib/session-handoff/paseo.mjs` (`closeSource --planner`), `tests/session-handoff.test.mjs`, `.openspec-kit/standards/harness-workspaces.md`, `.agents/skills/osgk-change-complete/SKILL.md`, `tasks.md`, `evidence.md`. Preserved: planner closing, per-agent checks of `closeOne`, packet source-close section, all earlier live proof (no change to the launch path).
+
+### Stage 1 result
+
+- Behaviour matches the `change-completion` delta and D5: idle labelled executors other than the caller are stopped and archived through the existing checks; a running one is reported `executor-running` and not stopped (test asserts no `stop`/`archive` call); planners unchanged; no-planner refusal only when no planner or executor exists. Test run: 66/66; strict validation valid; `git diff --check` clean.
+- Smallest-implementation check: one extra label lookup and a status read; no new state. No overbuild found. Limitation: not re-run live, as the plan states.
+
+### Stage 2
+
+- **Review Finding 1 — resolved** by the delivered correction at `3819405a` (Plan Review chose option A). No new finding; no possible plan change.
+
+### Acceptance state
+
+Delivery is stable. Human Acceptance 1 stays open and is not inferred; Finding 2b remains for the owner's weighing there.
