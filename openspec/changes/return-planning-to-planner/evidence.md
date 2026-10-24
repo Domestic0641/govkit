@@ -281,3 +281,8 @@ Setup as D7: squashed one-commit clone of delivered tip `f73874c4` (this change'
 
 - `node --test tests/session-handoff.test.mjs`: 65 pass, 0 fail. `openspec validate return-planning-to-planner --strict`: valid. `git diff --check b30d8ab9..HEAD`: failed on trailing whitespace in `evidence/d9l-s*.txt`, then clean after R3-1's strip. Practice archive: `merge-conflict`, `.agents/skills/osgk-plan-review/SKILL.md`, `mechanical: false` (R3-2 in `findings.md`).
 - Automated Evidence 5 (D9 unit tests and D9-L): supported within tested conditions, limitations as recorded under task 5.5.
+
+## Human Acceptance 1 — owner result
+
+- **Result: passed.** Owner: "ok accept." after the evidence excerpts were shown in the conversation (run 3 scenario 2 transcript and D9-L
+  list), with Finding 2b (isolated plan review waived on the cheap pair; Execute agent as scratch owner) presented as part of the question.

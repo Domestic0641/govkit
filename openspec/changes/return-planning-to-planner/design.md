@@ -300,6 +300,22 @@ idle-executor closing, and the D7 assumption that Change Review runs in the exec
   (5) after Complete, `paseo ls --label` lists the latest planner and latest executor still open. About 4–6 short
   sessions. The earlier D7 results stand for what they proved; rows 4b and 5 are superseded by D9-L.
 
+### D10. Session titles by kind
+
+Owner direction after Change Review round 3: "better to have Plan #1 , Execute #3 , Complete #1 ...so i can easily see
+which is which". `buildTitle` in `launch.mjs` takes a kind (`Plan` for initiate, plan-review, change-update and
+change-review; `Execute`; `Complete`; `Review` for isolated reviewers; `Work`) and `nextSessionNumber` counts only
+listed sessions in the cwd, archived included, whose title starts with `<Kind> #`. Old `#<n> workflow` titles are
+not counted. Unreadable listing: `<Kind> [<marker>]`. The marker, the 200-character cap, title-rejection handling and
+label-based closing are unchanged. Proof: unit tests only (display-only change).
+
+### D11. Merge `main` before completion
+
+Owner approved ("i approve the merger") after Change Review round 3 R3-2. The executor merges `main` into this branch
+(never rebase), resolving `.agents/skills/osgk-plan-review/SKILL.md` by keeping `main`'s round-count text and this
+branch's planner-return sentence, then reruns strict validation, `node --test tests/*.test.mjs`, the generator
+`--check`, `git diff --check` and the practice archive, which must no longer report `merge-conflict`.
+
 ## Effect envelope
 
 - Repository writes only to the files in the proposal's Impact section and

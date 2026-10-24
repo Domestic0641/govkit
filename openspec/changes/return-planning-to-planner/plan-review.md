@@ -333,3 +333,12 @@
 - **Practice archive:** first run `specs-invalid` (new `change-execution` requirement over 500 characters); shortened in this Update; rerun
   `merge-conflict` on `.agents/skills/osgk-plan-review/SKILL.md` against `main` (reported only, as before).
 - **Result:** stable. Next: fresh Change Execute for tasks 5.1–5.6; its delivery returns to this planner for Change Review round 3.
+
+### Round 11 (from Change Review round 3): session titles and `main` merge
+
+- **Owner (verbatim):** "ok accept. and i approve the merger. plese update the plan w the latest feedback." Interpreted with the open questions:
+  Human Acceptance 1 including Finding 2b accepted; `main` merge approved; title change approved with its execution, as the question stated.
+- **Change Update (`bounded`):** design D10 (titles by kind) and D11 (merge `main`), `governed-work` ADDED "Helper session titles name the
+  session kind", tasks 6.1–6.4. Minimum sufficiency: unit tests only for titles; the merge is checked by the existing archive rehearsal.
+- **Plan Review (context-integrated, `bounded`):** consistent; labels still decide closing; no new effects beyond the approved merge.
+- **Result:** stable. Next: fresh Change Execute for tasks 6.1–6.4; its delivery returns here for Change Review round 4 of the old count (new count after owner direction: round 1).

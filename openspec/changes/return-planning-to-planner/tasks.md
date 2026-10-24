@@ -157,3 +157,10 @@
 - [x] 5.5 Run D9-L as design D9 describes (fresh scratch per D7 Setup, owner notice, cheap pair, recovery limits,
   teardown) and record each observation in `evidence.md`.
 - [x] 5.6 Rerun Automated Evidence 3 and record it; update the Human Acceptance 1 preview.
+
+## 6. Session titles by kind and `main` merge (design D10–D11)
+
+- [ ] 6.1 `launch.mjs`: kind-based titles and per-kind numbering (D10); pass the kind from `paseo.mjs` for lifecycle, review and work launches.
+- [ ] 6.2 `harness-workspaces.md` title paragraph (around line 296) describes `<Kind> #<n> [<marker>]`; update any skill or standard text that shows `#<n> <workflow>`.
+- [ ] 6.3 Tests in `tests/session-handoff.test.mjs`: each kind's title, per-kind counting, old titles not counted, unreadable listing; update fixtures expecting the old form where they assert titles.
+- [ ] 6.4 Merge `main` into the branch per D11 and record the resolution and checks in `evidence.md`; practice archive no longer reports `merge-conflict`.
