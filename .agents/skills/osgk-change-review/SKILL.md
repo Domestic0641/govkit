@@ -203,6 +203,10 @@ with these exact values:
    and full scope packet, and record `automatic` or `human` provenance in the review record. Before classifying coverage, count the rounds in
    `findings.md` under
    [Limit repeated correction and review](../../../.openspec-kit/standards/review-and-response.md#limit-repeated-correction-and-review).
+   The first round after owner direction on the review given after control
+   returned (a review request, feedback, a correction approval or rejection, a
+   decision-packet answer or an acceptance, recorded in `findings.md` or
+   `plan-review.md`) starts a new count; read both records to find it.
    If this would be round 4 or later and the owner has not already decided
    to continue, stop under that rule with an owner decision packet: what is
    blocking, the corrections tried, the options and a recommendation. Start
@@ -343,8 +347,8 @@ with these exact values:
   scope through Operations; use a durable intermediate checkpoint when exact
   state must transfer. Each correcting workflow returns a factual scope packet.
   Preflight classifies it and Stage 2 decides stability.
-  Read the earlier round sections in the review record. Allow one newly
-  introduced or exposed defect batch; at the limit, stop under
+  Read the earlier round sections in the current count of the review record.
+  Allow one newly introduced or exposed defect batch; at the limit, stop under
   [Limit repeated correction and review](../../../.openspec-kit/standards/review-and-response.md#limit-repeated-correction-and-review).
 
 ## Evidence and acceptance
