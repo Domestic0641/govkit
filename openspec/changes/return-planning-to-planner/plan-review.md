@@ -276,3 +276,15 @@
   tests; no live rerun (same close code, one label call already live-proven by `mark-planner`).
 - **Expected coverage:** `bounded`. Route: Change Update here → Plan Review → fresh Change Execute.
 - **Status:** awaiting the owner's yes.
+
+### Round 10 owner answer — rule restated; revised proposal
+
+- **Owner (verbatim):** "i think the current/latest planner should stay open. older planners can close. i think the rule is that we hsuold keep open the
+  latest planner/executor .at any given time."
+- **Revised proposal (replaces the relabel proposal above):** keep the latest planner and the latest executor of the change open; close older ones.
+  (1) New planner start: older idle planners are closed, as D4 already does; no relabel needed, so the return route stays unambiguous.
+  (2) New executor start: the helper names older idle executors of the change for closing (same "Source session close" mechanism).
+  (3) Handoffs no longer close the latest executor: an Execute/Change Review handoff to the planner keeps it open until a newer executor starts.
+  (4) Change Complete closes no planner or executor; `close-source --planner`, its abandonment use, the Round 9 idle-executor closing and their delta
+  scenarios are removed. (5) Isolated reviewers keep archiving themselves. Unit tests replace the affected close tests; no live rerun.
+- **Expected coverage:** `bounded`. **Status:** awaiting the owner's yes.
