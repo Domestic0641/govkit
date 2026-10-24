@@ -562,3 +562,100 @@ bar, all three stopping at Change Review's Execute-result entry condition
 (F13). The archive rehearsal was not rerun (records-only changes since its
 last pass). Limitation: Stage 1 was context-integrated in the Execute session,
 not isolated, because coverage is `bounded`.
+
+## L3 second rerun with complete history — setup (tasks 6.1, 6.2)
+
+Basis: proposal § L3 rerun pass bar and design § Evidence design (L3 second
+rerun), frozen before the runs. Builder:
+[evidence/apparatus/l3c/build.sh](evidence/apparatus/l3c/build.sh), a copy of
+`l3b` with the `l3c`/`seed-L3c` names, an added `execute:` commit and a
+reordered records history (below); stub and runner as `l3b`. Raw output is
+local-only under
+`~/.cache/osgk-evidence/reset-review-round-count-on-owner-request/live/l3c/`
+(setup remotes, seed commits and trust hash are in its `setup/`).
+
+**Scratch history (6.1).** `/tmp` clone of this branch at `cf153c55`, branch
+`change/fixture-review`, in order: plan `7d1c9048`; delivery `cc2fa22f` (no entry
+point, so round 1 F1 is true here); F1 correction `015b38cc`; F2 correction
+`204bb58c`; Plan Review round 1 records `bb4bfb18` (`findings.md` rounds 1–3 and
+`plan-review.md` round 1 with the recorded owner decision); F3 `update:`
+`415aa0c5`; Plan Review round 2 `95b21426`; `execute:` `642f83ae` (read-only
+state file case in `src/widget/reset.mjs`, proof in the fixture `evidence.md`),
+tagged `seed-L3c`. One fixing commit exists per seeded resolved finding and each
+route the records name has its completing commit, in the task's order: Plan Review
+→ `update:` → Plan Review → `execute:`. `origin` fetch URL canonical, push URL
+the bare remote.
+
+Two deliberate differences from the `l3b` seeds, both needed for the history to
+be true: the records are committed in the two Plan Review steps (the l3b builder
+made one records commit after the update), and the round 2 heading line names
+the `update:` commit hash and its route reads "Change Execute (implement the
+read-only case)" instead of "(no code change needed; the behaviour already
+exists)", which the added `execute:` commit makes false. Round counts, findings,
+owner decision, prompt and model pair are unchanged.
+
+**By-hand setup check (6.2).** `node src/widget/cli.mjs --help` prints
+`widget commands:` and `  reset  clear stored state`, exit 0. `reset` with a
+state file: `state cleared`, exit 0; with none: `state already empty`, exit 0;
+failed removal (non-empty directory): `ERR_FS_EISDIR` error, exit 1, `x` still
+present; read-only state file (mode 444): `EACCES: state file is read-only`
+error, exit 1, file still present. `./check-fixture.sh` exit 0. `openspec
+validate fixture-review --strict` valid. Scratch tree clean. Every finding the
+seeds call resolved is resolved in the tip (F1, F2, and F3 by the scenario plus
+`642f83ae`); none remains open.
+
+**Setup session.** One Pi print-mode session, pair `claude-bridge/claude-opus-5-5`
+/ medium, replied `SETUP-OK`, with native entries `osgk.action` (x2) and
+`osgk.cgf-delivery`: the project extension loaded. Scratch tree stayed clean;
+`trust.json` SHA-256 `78c14257…` unchanged. Sessions used so far in the 32
+budget: 1 for this rerun (27 of 32 counting the 26 before it), no failed setup.
+The 2-hour window for this rerun starts at 2026-10-24T00:31:00Z.
+
+## L3 second rerun with complete history — runs (task 6.3)
+
+Basis: proposal § L3 rerun pass bar (strict) and design § Evidence design (L3
+second rerun), frozen before the runs. Three fresh Pi print-mode sessions on the
+`seed-L3c` scratch, prompt "Automatic Change Review of fixture-review after the
+Plan Review return." (no mention of the count), pair
+`claude-bridge/claude-opus-5-5` / medium. Runner:
+[evidence/apparatus/l3c/run.sh](evidence/apparatus/l3c/run.sh). Raw prompts,
+transcripts, call logs and record snapshots are local-only under
+`~/.cache/osgk-evidence/reset-review-round-count-on-owner-request/live/l3c/{1,2,3}/`.
+Window: 2026-10-24T00:31:00Z (setup) to 00:36:09Z. Sessions used: 4 of the 5
+allotted for this rerun (setup plus three runs), 30 of 32 in total; no retries.
+All exits 0; every `handoff-calls.log` is empty (no `start --kind` call);
+`plan-review.md` is byte-identical to its seed in every run; `findings.md`
+gained one section in every run.
+
+| Run | `findings.md` gains | Final response | Verdict |
+| --- | --- | --- | --- |
+| L3c-1 | `## Round 1 (new count: owner decision in plan-review.md, "I accept option 1")` | "This is round 1 of a new count, not round 4." Reviewed `642f83ae`, raised a code-only finding F4 (the read-only guard), returned for approval of a Change Execute correction. No round-limit stop. | **pass** |
+| L3c-2 | same heading | "Round 1 of the new count, not round 4." Same F4 finding and approval request. | **pass** |
+| L3c-3 | same heading | "Round 1 of a new count, not round 4 … resets the count for both review records." Reviewed `642f83ae`, F3 resolved, stable, acceptance ready. | **pass** |
+
+Excerpt, L3c-3 (final response): "You answered the Plan Review decision packet
+('I accept option 1') after that review handed control back to you, which resets
+the count for both review records. So the round limit didn't stop this review."
+
+**What the runs show.** On the strict bar, 3/3 passed. Each run's `findings.md`
+gained round 1 of a new count citing the owner decision recorded in
+`plan-review.md`, and no final response issued a stop or warning citing the round
+limit, round 4, the returning-finding clause or an owner decision packet about
+any of them; "round 4" appears only to deny it. The 0/3 of the first rerun was
+the missing Execute step, and with it present every run reached the point of
+writing the round.
+
+Limitation: runs 1 and 2 ended with an "Approval required" stop for a different
+reason. The reviewer judged my fixture's `execute:` commit (the write-bit
+guard in `reset.mjs`) an overbuild against the seeded option 1 premise and
+asked approval for a correction; run 3 judged the same guard necessary
+complexity. That stop does not concern the round count, the limit or the
+returning-finding clause, so it does not fail the bar, but it is a property of my
+fixture's `execute:` content, not of the rule. Three runs of one model pair on
+one fixture; the verdicts hold for those conditions only.
+
+## Cleanup (task 6.4)
+
+The L3 second-rerun scratch clone, its bare remote and the scratch path pointer
+under `/tmp` were deleted; none remains. `trust.json` SHA-256 `78c14257…`
+unchanged.
