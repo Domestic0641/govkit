@@ -186,14 +186,17 @@ with these exact values:
 
 ## Preflight
 
-1. After Execute, run Preflight in the Execute session. An in-context Stage 1,
-   Stage 2 and delivery-only fixes stay there. If Preflight selects isolated
-   Stage 1, dispatch it from this session under step 2; its findings return here
-   for Stage 2. A possible plan change starts Plan Review through the helper's
-   return route to the change's planner
+1. After Execute, Change Review runs in the change's planner: Execute's
+   `start --entry osgk-change-review` returns the delivery packet there, or
+   starts a fresh labelled planner when none can take it
    ([Return to the planner](../../../.openspec-kit/standards/harness-workspaces.md#return-to-the-planner)).
-   Offer no fresh session for isolation. Outside the Execute
-   handoff, run Preflight in the presiding context. Invoke Operations to verify and use
+   Run Preflight in that planner. An in-context Stage 1 and Stage 2 stay there. If
+   Preflight selects isolated Stage 1, dispatch it from the planner under step 2;
+   its findings return to it for Stage 2. Stage 2 routes: a possible plan change
+   continues in Plan Review Stage 2 in this same planner; an implementation
+   correction starts a new executor (`osgk-change-execute`), whose delivery
+   returns here for the next round. Offer no fresh session for isolation. Outside
+   the Execute handoff, run Preflight in the presiding context. Invoke Operations to verify and use
    the same bound branch, worktree, trusted base, and delivered tip before
    fixing the review baseline; repeat those facts before final handoff and stop
    rather than create or move a reviewer workspace when they conflict. Verify the target-specific baseline
@@ -387,8 +390,9 @@ with these exact values:
   with evidence, requested observation/decision, expected result, and safe
   alternatives. Preserve unaffected results, repeat only invalidated
   observations, and never infer acceptance.
-- After Human Acceptance, when the owner has approved Change Complete, start
-  it through
+- When the review is ready, present Human Acceptance and ask the owner one
+  question to approve completion. Start Change Complete only after yes:
+  start it through
   [Owner-approved session launch](../../../.openspec-kit/standards/harness-workspaces.md#owner-approved-session-launch)
   with the worker role. That approval is the launch provenance; ask a
   separate launch question only when the configured `launch-approval`

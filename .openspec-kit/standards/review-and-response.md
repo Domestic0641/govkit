@@ -160,7 +160,10 @@ Automatic entry follows the mutation:
 This automatic entry is immediate lifecycle continuation, not a handoff that
 returns control. The mutation owner ends its mutation phase after freezing the
 working commit and scope packet; the presiding agent then enters the owning
-review's Preflight before any user-facing response. That packet is sufficient
+review's Preflight before any user-facing response. For completed delivery the
+presiding agent is the change's planner: Execute hands the packet to it through
+the helper's return route (a fresh planner if none can take it), not to its own
+session. That packet is sufficient
 review-entry authority and requires no additional owner invocation. The source
 mutation workflow does not choose isolated or context-integrated Stage 1, dispatch a
 reviewer, perform review, or decide that the result is stable; Preflight and

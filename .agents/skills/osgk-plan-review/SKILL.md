@@ -508,6 +508,8 @@ remaining after the correction cycles. When the plan is stable and its
 confirmed execution authority covers it (proposal or plan-review record),
 launch Change Execute in a fresh session through the [session-handoff
 helper](../../../.openspec-kit/standards/harness-workspaces.md#owner-approved-session-launch)
-without another owner question, and end with its short launch report. A
+without another owner question, and end with its short launch report. When
+this plan was corrected from a Change Review finding, the new executor's delivery
+returns to this planner for the next Change Review round. A
 recorded plan-only choice, an unmet recorded dependency or a declined
 launch returns the stable plan to the owner. End with the Governance footer.

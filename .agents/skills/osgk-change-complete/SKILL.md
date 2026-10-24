@@ -466,10 +466,6 @@ with these exact values:
     `--local-only --integration-tip <M> --default-branch <qualified-name>`.
     Preserve current/Paseo-held/unsafe state and report every actual effect.
     Local-only cleanup performs no remote mutation or publication claim.
-    After integration, run `node .openspec-kit/bin/session-handoff.mjs close-source --planner`
-    once to close the change's other live planner sessions and idle executor sessions (a running executor is reported, not stopped), as described in
-    [Return to the planner](../../../.openspec-kit/standards/harness-workspaces.md#return-to-the-planner);
-    a refusal is reported and does not stop Completion.
     Report **A**, **C**, **T**, **M**, integration, cleanup, remote state and every
     actual success, failure and limitation. Preserve the pre-integration record
     in `evidence.md`; report later command results without creating a post-merge

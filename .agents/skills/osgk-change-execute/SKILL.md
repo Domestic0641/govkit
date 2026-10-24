@@ -1,6 +1,6 @@
 ---
 name: osgk-change-execute
-description: Implement or resume one stable Plan-Reviewed OpenSpec change through complete delivery, evidence, checkpoint, and Change Review Preflight.
+description: Implement or resume one stable Plan-Reviewed OpenSpec change through complete delivery, evidence, checkpoint, and delivery handoff to the planner's Change Review.
 ---
 
 # Execute a change
@@ -278,8 +278,8 @@ Paseo entry behavior only through that shared procedure.
    Apply instructions, not from memory. Keep reports in the conversation, not
    in a separate status file. For example: `▶ 2.3 <task> — 7/15 done · 8
    remaining · blocked: 4.1 (<condition>)`. The final task's completion line is
-   informational; continue immediately into Change Review Preflight under step
-   11 without a terminal response or another owner prompt.
+   informational; continue immediately into the delivery handoff under step 11
+   without another owner prompt.
 7. For every materially new or revised durable writing target, invoke the
    [same-context rewrite](../osgk-same-context-rewrite/SKILL.md) over the actual
    authorized text before validation and record its execution-owned target
@@ -354,16 +354,15 @@ Paseo entry behavior only through that shared procedure.
    or phase-caused roadmap write is required. Independent strategy work remains
    separate; it cannot retroactively invalidate change-owned meaning.
 11. Create one `execute:` working commit through Operations and hand its exact
-   delivery scope packet automatically to Change Review Preflight. End the
-   Execute mutation phase, but do not return control or emit a terminal
-   response at this boundary: the presiding agent immediately enters Change
-   Review Preflight in this session without another owner prompt. The change's
-   planner session follows only when Change Review Stage 2 records a possible plan
-   change, under
-   [Change Review's routing rule](../osgk-change-review/SKILL.md#preflight).
-   Execute does not classify the
+   delivery scope packet to the change's planner with
+   `session-handoff.mjs start --entry osgk-change-review`, using the plan's
+   confirmed execution authority
+   ([Return to the planner](../../../.openspec-kit/standards/harness-workspaces.md#return-to-the-planner)).
+   A `returned` result, like a launch report, ends this session; no further owner
+   prompt is needed. Execute never runs Change Review: it does not classify the
    review scope, select Stage 1, launch a reviewer, perform review, or decide
-   that delivery is stable.
+   that delivery is stable. The planner enters Change Review Preflight
+   ([Change Review](../osgk-change-review/SKILL.md#preflight)).
 
 ## Correction boundary
 
@@ -415,10 +414,10 @@ Paseo entry behavior only through that shared procedure.
 
 ## Stop and return
 
-After every execution-owned task is complete, hand the frozen result to Change
-Review Preflight in this session and continue there before responding. Only
-Change Review's routing rule may move the review to the change's planner session. This boundary ends the
-Execute mutation phase but is not a control-return point.
+After every execution-owned task is complete, hand the frozen result to the
+change's planner under step 11 and end this session with the helper's report.
+This boundary ends the Execute mutation phase; the delivery handoff is not an
+owner control-return point.
 
 Before returning control, state the remaining authorized tasks, whether any
 safe in-scope work remains, and the exact completion, decision or blocker
@@ -430,5 +429,6 @@ Stop earlier only for a concrete safety, access, external-state or
 inseparable-overlap blocker, and escalate it to Plan Review Stage 2 under
 step 4. Execute never returns a decision to the owner directly; Plan Review
 decides whether the owner is needed. Emit the Governance footer only when
-the automatically entered Change Review later returns control, a launch
-falls back to its manual packet, or an earlier canonical stop applies.
+the delivery handoff falls back to its manual packet or an earlier canonical
+stop applies; a `returned` or launched result ends the session with the
+helper's report.

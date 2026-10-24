@@ -135,23 +135,23 @@
 
 ## 5. Latest sessions stay open; Change Review in the planner (design D9, Plan Review round 10)
 
-- [ ] 5.1 Helper (`paseo.mjs`, `index.mjs`, `bin/session-handoff.mjs`): remove `close-source --planner` and its Round 9
+- [x] 5.1 Helper (`paseo.mjs`, `index.mjs`, `bin/session-handoff.mjs`): remove `close-source --planner` and its Round 9
   executor sweep, with their usage text; apply the D2 return route to `osgk-change-review` too; label a fresh
   `osgk-change-review` planner (D1); drop the executor from return packets' "Source session close"; when starting
   `osgk-change-execute`, name older idle labelled executors of the change for closing (D9). Add
   `osgk-change-review` to the planner role's `workflows` in `.openspec-kit/config/model-roles.yaml`.
-- [ ] 5.2 `harness-workspaces.md`: replace "After Execute checkpoints delivery, Change Review runs in the Execute
+- [x] 5.2 `harness-workspaces.md`: replace "After Execute checkpoints delivery, Change Review runs in the Execute
   session" and the executor-runs-Change-Review sentence (around line 486) with D9's planner route; state keep-latest
   closing; remove `close-source --planner` and the abandonment command; state the owner approval points and
   completion approval.
-- [ ] 5.3 Skills: `osgk-change-execute` hands each completed delivery to the planner with
+- [x] 5.3 Skills: `osgk-change-execute` hands each completed delivery to the planner with
   `start --entry osgk-change-review` (a `returned` result ends the session like a launch report) and never runs
   Change Review; `osgk-change-review` presides in the planner, dispatches isolated Stage 1 from it, routes per D9, and
   after a ready review asks the owner to approve completion with Human Acceptance and starts Change Complete only
   after yes; `osgk-change-complete` removes its close step; `osgk-plan-review` Stop and return: after a stable plan
   from a Change Review finding, the new executor's delivery returns to this planner. Update
   `review-and-response.md` lines that place Change Review in the Execute session.
-- [ ] 5.4 Tests in `tests/session-handoff.test.mjs`: an executor's `--entry osgk-change-review` returns to the planner
+- [x] 5.4 Tests in `tests/session-handoff.test.mjs`: an executor's `--entry osgk-change-review` returns to the planner
   and falls back like Plan Review; return packets name no executor; an Execute launch names an older idle executor
   and not a busy one; `close-source --planner` is refused as unknown; remove the Round 9 sweep tests.
 - [ ] 5.5 Run D9-L as design D9 describes (fresh scratch per D7 Setup, owner notice, cheap pair, recovery limits,

@@ -15,7 +15,7 @@ import { loadProfiles, selectPair } from './profiles.mjs';
 const ENTRIES = new Set(['osgk-change-initiate', 'osgk-plan-review', 'osgk-change-update', 'osgk-change-execute', 'osgk-change-review',
   'osgk-change-complete']);
 const FRESH_PLANNER = new Set(['owner-request', 'effectively-new']);
-const ENTRY_ROLE = { 'osgk-change-initiate': 'planner', 'osgk-plan-review': 'planner', 'osgk-change-update': 'planner', 'osgk-change-execute': 'executor' };
+const ENTRY_ROLE = { 'osgk-change-initiate': 'planner', 'osgk-plan-review': 'planner', 'osgk-change-update': 'planner', 'osgk-change-review': 'planner', 'osgk-change-execute': 'executor' };
 const roleLabels = (change, role) => [`osgk-change=${change}`, `osgk-role=${role}`];
 
 /** The calling session's own identity, from its environment; null when no readable session file is known. */
@@ -41,7 +41,7 @@ export function composeLifecyclePacket({ approval, change, entry, branch, checkp
   }
   if (feedback) parts.push(`## Owner feedback\n\n${feedback}`);
   if (closeAgents.length) {
-    const lines = closeAgents.map(({ id, role }) => `- Paseo agent ${id} (this change's ${role}${role === 'executor' ? ', ended its work at this handoff' : ''}): \`node .openspec-kit/bin/session-handoff.mjs close-source --agent ${id}\``);
+    const lines = closeAgents.map(({ id, role }) => `- Paseo agent ${id} (this change's ${role}, an older session): \`node .openspec-kit/bin/session-handoff.mjs close-source --agent ${id}\``);
     parts.push(`## Source session close\n\nAfter your placement check passes, run each command once and report its result; a refusal does not stop your workflow.\n${lines.join('\n')}`);
   }
   return parts.join('\n\n');
@@ -94,7 +94,7 @@ async function sendPacket(run, id, packet) {
   } finally { await rm(directory, { recursive: true, force: true }); }
 }
 
-/** Lifecycle or work launch, after host memory admission; a Plan Review from this change's executor first tries the change's planner. */
+/** Lifecycle or work launch, after host memory admission; a Plan Review or Change Review from this change's executor first tries the change's planner. */
 export async function startLifecycle(options) {
   const { repository, change, branch, checkpoint, entry, approval, freshPlanner,
     provider = 'pi', platform = process.platform, env = process.env } = options;
@@ -154,7 +154,6 @@ export async function startLifecycle(options) {
     if (planner.provider !== 'pi') return { fallback: 'planner-provider-mismatch' };
     if (!await sameDirectory(planner.cwd, placed.cwd)) return { fallback: 'planner-wrong-worktree' };
     if (planner.status !== 'idle') return { fallback: 'planner-busy' };
-    closeAgents = [{ id: env.PASEO_AGENT_ID, role: 'executor' }];
     packet = compose({ returning: true });
     if ((await profilesOf()).launchApproval === 'always-ask' && (approval.source !== 'launch-statement-yes' || !approval.ownerWords)) {
       return { finished: result('refused', 'launch-confirmation-required', { plannerId: planner.id }) };
@@ -165,8 +164,9 @@ export async function startLifecycle(options) {
   };
   let id;
   try {
-    if (!work && entry === 'osgk-plan-review' && freshPlanner) plannerFallback = `fresh-planner-${freshPlanner}`;
-    else if (!work && entry === 'osgk-plan-review' && env.PASEO_AGENT_ID && (await profilesOf()).launchApproval !== 'always-external') {
+    const returnable = entry === 'osgk-plan-review' || entry === 'osgk-change-review';
+    if (!work && returnable && freshPlanner) plannerFallback = `fresh-planner-${freshPlanner}`;
+    else if (!work && returnable && env.PASEO_AGENT_ID && (await profilesOf()).launchApproval !== 'always-external') {
       placed = await place();
       if (placed.failure) return placed.failure;
       let fromExecutor = false;
@@ -193,22 +193,22 @@ export async function startLifecycle(options) {
     placed ??= await place();
     if (placed.failure) return placed.failure;
     const { workspace } = placed;
-    if (!work && entry !== 'osgk-change-initiate' && env.PASEO_AGENT_ID) {
+    const startsRole = !work && ENTRY_ROLE[entry];
+    if (startsRole && entry !== 'osgk-change-initiate' && env.PASEO_AGENT_ID) {
       try {
         const source = JSON.parse(await run(['inspect', env.PASEO_AGENT_ID, '--json']));
-        const role = await closableRole(source, change, placed.cwd, run);
-        // A planner source closes only when another planner replaces it; at the Execute and Complete handoffs it stays open.
-        if (role === 'executor' || (role === 'planner' && ENTRY_ROLE[entry] === 'planner')) closeAgents.push({ id: env.PASEO_AGENT_ID, role });
+        // The latest planner and executor stay open (D9): a source closes only when a session of its own role replaces it.
+        if (await closableRole(source, change, placed.cwd, run) === startsRole) closeAgents.push({ id: env.PASEO_AGENT_ID, role: startsRole });
       } catch { /* an uninspectable source is simply not closable */ }
     }
-    if (!work && ENTRY_ROLE[entry] === 'planner') {
+    if (startsRole) {
       try {
-        for (const previous of await findRoleAgents(run, change, 'planner')) {
-          // Only a planner idle now is named, except the caller, which is still running its own handoff.
+        for (const previous of await findRoleAgents(run, change, startsRole)) {
+          // Only a session of the role idle now is named, except the caller, which is still running its own handoff.
           if (closeAgents.some(agent => agent.id === previous.id) || !await sameDirectory(previous.cwd, placed.cwd)) continue;
-          if (previous.status === 'idle') closeAgents.push({ id: previous.id, role: 'planner' });
+          if (previous.status === 'idle') closeAgents.push({ id: previous.id, role: startsRole });
         }
-      } catch { /* an unreadable listing names no previous planner */ }
+      } catch { /* an unreadable listing names no previous session */ }
     }
     packet = compose({});
     const launched = await launchSession({ run, provider, model, thinking, workspaceId: workspace.workspaceId,
@@ -253,38 +253,9 @@ function operation(options, name) {
 
 /**
  * Stop and archive one named executor or planner of this change, from the receiving session. Never sends or deletes
- * anything, and never addresses another agent: the checks below run before the first stop. With `planner`, every
- * other live labelled planner of this change is closed the same way, then every other idle labelled executor; a
- * running executor is reported `executor-running` and left open.
+ * anything, and never addresses another agent: the checks run before the first stop.
  */
 export async function closeSource(options) {
-  const { agent, change, repository, planner } = options;
-  const { result, run, launcher, guard, env } = operation(options, 'close-source');
-  const refusal = guard();
-  if (refusal) return { ...refusal, agent: agent ?? null };
-  if (planner) {
-    if (agent) return result('refused', 'close-source-agent-or-planner', { agent });
-    if (!launcher.executable && !options.run) return result('fallback', launcher.error ?? 'launcher-unavailable');
-    let planners; let executors;
-    try {
-      planners = (await labelledIds(run, change, 'planner')).filter(id => id !== env.PASEO_AGENT_ID);
-      executors = (await labelledIds(run, change, 'executor')).filter(id => id !== env.PASEO_AGENT_ID);
-    } catch { return result('refused', 'close-source-unknown'); }
-    if (!planners.length && !executors.length) return result('refused', 'close-source-no-planner');
-    const agents = [];
-    for (const id of planners) agents.push(await closeOne({ ...options, agent: id, planner: false }));
-    for (const id of executors) {
-      let status;
-      try { status = JSON.parse(await run(['inspect', id, '--json']))?.Status; } catch { status = null; }
-      agents.push(status === 'running' ? { ...result('refused', 'executor-running', { agent: id }) } : await closeOne({ ...options, agent: id, planner: false }));
-    }
-    const status = agents.every(a => a.status === 'closed') ? 'closed' : agents.some(a => a.status === 'ambiguous') ? 'ambiguous' : 'refused';
-    return result(status, status === 'closed' ? 'planners-closed' : 'close-source-planners-incomplete', { agent: null, agents });
-  }
-  return closeOne(options);
-}
-
-async function closeOne(options) {
   const { agent, change, repository } = options;
   const { result: base, run, launcher, guard, env } = operation(options, 'close-source');
   const result = (status, reason, details = {}) => base(status, reason, { agent: agent ?? null, ...details });

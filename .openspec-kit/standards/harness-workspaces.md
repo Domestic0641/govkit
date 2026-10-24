@@ -336,17 +336,26 @@ one exception: a correction that Stage 2 expects to be `effectively new` runs in
 a fresh planner session after the owner says yes (see
 [Return to the planner](#return-to-the-planner)).
 
-After Execute checkpoints delivery, Change Review runs in the Execute session.
-When Preflight selects isolated Stage 1, that session dispatches it under
+After Execute checkpoints delivery, it starts `--entry osgk-change-review` under the plan's confirmed
+execution authority. The helper applies the planner return route (see
+[Return to the planner](#return-to-the-planner)), so Change Review runs in the
+change's planner; a fallback starts a fresh labelled planner with that entry.
+Execute never runs Change Review. The planner runs Preflight and Stage 2. When
+Preflight selects isolated Stage 1, the planner dispatches it under
 [Freeze a contained packet](review-and-response.md#freeze-a-contained-packet)
-and the findings return there for Stage 2. Corrections within existing protected
-meaning stay there for Change Execute. For a possible plan change, record it in
-`findings.md`, checkpoint the review records and start Plan Review through the
-helper under the plan's confirmed execution authority. The planner presides over
-Plan Review Stage 2, runs Change Update and Plan Review, then starts a fresh
-Change Execute session under the plan's confirmed execution authority. No fresh
-session is offered for isolation. Under `launch-approval: always-ask` each of
-these starts asks its launch question instead.
+and the findings return to it. Stage 2 routes automatically: a plan correction
+goes to Change Update, then Plan Review, then a new executor; an implementation
+correction goes to a new Change Execute session whose delivery returns to the
+planner for the next review round. When the review is ready, the planner
+presents Human Acceptance and asks the owner one question to approve
+completion, and starts Change Complete in a fresh worker session only after yes.
+No fresh session is offered for isolation. Under `launch-approval: always-ask`
+each of these starts asks its launch question instead.
+
+The owner approves proposed protected meaning, execution and completion, and any
+new review issue that needs an owner decision; a protected-meaning yes covers
+execution when the question states both. Every other transition routes
+automatically.
 
 For plan-changing feedback or an escalation during Execute, start Plan Review
 the same way. The planner runs Update and the follow-up Plan Review, then a
@@ -401,8 +410,8 @@ fresh Execute session resumes delivery.
    session ID and file, read from the environment), because the confirmed
    meaning, the discovery behind it and any External Governed Work Packet are
    only there; without a readable session file the manual handoff applies.
-   When the source is this change's executor, the helper adds a "Source session
-   close" section naming it.
+   When it starts a planner or an executor, the helper adds a "Source session
+   close" section naming older idle sessions of that role.
    Owner feedback the owner asks the receiver to assess may follow verbatim.
    The manual handoff is the same packet.
 
@@ -455,9 +464,10 @@ key, or a value that is not a whole number, is refused as
 `session-admission-config-invalid`. The check runs on Linux only; elsewhere it is
 skipped and the result reports the skip.
 
-A lifecycle packet with a "Source session close" section lists each agent to
-close with its role (this change's executor, whose work ended at the handoff, or
-a previous planner). After its placement check passes, the receiver runs
+The latest planner and the latest executor of a change stay open; older ones
+close. A lifecycle packet that starts a planner or an executor has a "Source
+session close" section listing each older idle session of that role, with its
+role. A return packet and a Change Complete packet have none. After its placement check passes, the receiver runs
 `node .openspec-kit/bin/session-handoff.mjs close-source --agent <id>` once per
 listed agent and reports the results; a refusal does not stop its workflow. It
 never closes a session whose packet has no such section.
@@ -465,26 +475,21 @@ never closes a session whose packet has no such section.
 `close-source` closes an agent only when it is not archived, runs in this
 change's worktree and carries this change's `osgk-role=executor` or
 `osgk-role=planner` label; titles are display text and are never read. Executors
-started before labels existed carry none and are not closed. Change Complete runs
-`close-source --planner` once after integration to close every live labelled
-planner of the change except the caller, then every other idle labelled
-executor (one no packet named); a running executor is left open and reported
-as `executor-running`. There is no abandonment workflow: an
-agent acting on the owner's direction to abandon a change runs the same command
-once.
+started before labels existed carry none and are not closed. A busy session is
+never named. Change Complete closes no session.
 
 ### Return to the planner
 
 The helper labels each session it starts for a change in the local Paseo daemon,
 and writes nothing to the repository: `osgk-change=<change>` plus
-`osgk-role=planner` (Change Initiate, Plan Review and Change Update) or
+`osgk-role=planner` (Change Initiate, Plan Review, Change Update and Change Review) or
 `osgk-role=executor` (Change Execute). A hand-started Initiate session labels
 itself by running `node .openspec-kit/bin/session-handoff.mjs mark-planner`
 once, before the `initiate:` checkpoint. A refusal does not stop Initiate; later
 work then falls back to a fresh planner.
 
-When this change's labelled executor (which also runs Change Review) starts
-`--entry osgk-plan-review`, the helper looks for the change's planner after the
+When this change's labelled executor starts `--entry osgk-plan-review` or
+`--entry osgk-change-review`, the helper looks for the change's planner after the
 checkpoint, worktree and workspace checks. If exactly one live, idle `pi`
 planner of this change runs in this worktree, the helper sends it the packet
 once with `paseo send` and reports `returned`. It starts no session, runs no
@@ -512,8 +517,9 @@ effectively-new`. The helper refuses Change Update without that option. The
 owner's yes covers the fresh planner and the isolated Plan Review after it.
 
 Whenever the helper starts a planner, the packet's "Source session close"
-section also names each other live, idle planner of this change in this worktree,
-so one planner stays live. The Kit does not measure planner context: context
+section also names each other live, idle planner of this change in this worktree;
+starting an executor names older idle executors the same way. The latest of each
+role stays open. The Kit does not measure planner context: context
 size and compaction are managed by the host harness settings, which the owner
 configures.
 

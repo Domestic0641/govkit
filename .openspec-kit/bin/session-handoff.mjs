@@ -8,7 +8,7 @@ const USAGE = 'Usage: session-handoff.mjs profile (--entry <e> | --kind plan|cha
   + ' | start --kind plan|change --coverage new|effectively-new --round <n> [--owner-decision <ref> | --owner-request <words>] [--model <m> --thinking <t>] [--baseline <sha>] [--feedback-file <f>] [--choice local|external]'
   + ' | start --entry <osgk-skill> [--model <m> --thinking <t>] --approval-source <s> --owner-words <w> --handoff <h> [--feedback-file <f>]'
   + ' | start --work --task-file <f> --model <m> --thinking <t> --approval-source <s> --owner-words <w> --handoff <h>'
-  + ' | close-source (--agent <id> | --planner)'
+  + ' | close-source --agent <id>'
   + ' | mark-planner'
   + ' | <operation> --implementation manual --packet-file <f>; start also accepts --tier <tier> --escalation-approval <words>';
 const FLAGS = { '--coverage': 'coverage', '--round': 'round', '--owner-decision': 'ownerDecision', '--owner-request': 'ownerRequest', '--implementation': 'implementation', '--packet-file': 'packetFile', '--request-file': 'requestFile',
@@ -33,8 +33,6 @@ export async function main(args = process.argv.slice(2), cwd = process.cwd()) {
   try {
     const work = rest.includes('--work');
     if (work) rest.splice(rest.indexOf('--work'), 1);
-    const planner = rest.includes('--planner');
-    if (planner) rest.splice(rest.indexOf('--planner'), 1);
     for (let i = 0; i < rest.length; i += 2) {
       const key = FLAGS[rest[i]];
       if (!key || !rest[i + 1]) throw new Error(USAGE);
@@ -52,7 +50,6 @@ export async function main(args = process.argv.slice(2), cwd = process.cwd()) {
     const derived = implementation === 'manual' ? {} : deriveTarget(cwd);
     const fields = Object.fromEntries(['coverage', 'round', 'ownerDecision', 'ownerRequest', 'reviewKind', 'entry', 'model', 'thinking', 'provider', 'baseline', 'choice', 'tier', 'escalationApproval', 'agent', 'freshPlanner']
       .filter(key => flags[key]).map(key => [key, flags[key]]));
-    if (planner) fields.planner = true;
     if (work) { fields.work = true; fields.task = flags.taskFile ? await readFile(flags.taskFile, 'utf8') : ''; }
     if (flags.feedbackFile) fields.feedback = await readFile(flags.feedbackFile, 'utf8');
     if (flags.approvalSource || flags.ownerWords || flags.handoff) {

@@ -125,7 +125,7 @@ test('Paseo lifecycle sequence sends a large packet by private file and detaches
       const result = await sessionHandoff('start', options);
       if (!named) { assert.equal(result.status, 'refused'); assert.equal(result.reason, 'model-choice-required'); assert.equal(calls.length, 0); continue; }
       assert.equal(result.status, 'launched');
-      assert.deepEqual(calls.map(args => args[0]), ['project', 'workspace', 'provider', 'provider', 'ls', 'run', 'inspect', 'wait', 'send', 'agent']);
+      assert.deepEqual(calls.map(args => args[0]), ['project', 'workspace', 'ls', 'provider', 'provider', 'ls', 'run', 'inspect', 'wait', 'send', 'agent']);
       assert.equal(calls.find(a => a[0] === 'run')[calls.find(a => a[0] === 'run').indexOf('--provider') + 1], 'pi');
       assert.equal(calls.find(a => a[0] === 'run').includes('--model'), named);
       assert.equal(calls.find(a => a[0] === 'run').includes('--thinking'), named);
@@ -1035,8 +1035,8 @@ async function world(seed = {}, { change = 'x', sendFails = false, profile = 'as
     return '{}';
   };
   const profiles = await profilesFrom({ version: 1, 'launch-approval': profile, roles: {
-    planner: { workflows: ['osgk-change-initiate', 'osgk-plan-review', 'osgk-change-update'], default: { model: 'provider/model', thinking: 'high' } },
-    worker: { workflows: ['osgk-change-execute', 'osgk-change-review', 'osgk-change-complete'], default: { model: 'provider/model', thinking: 'high' } } } });
+    planner: { workflows: ['osgk-change-initiate', 'osgk-plan-review', 'osgk-change-update', 'osgk-change-review'], default: { model: 'provider/model', thinking: 'high' } },
+    worker: { workflows: ['osgk-change-execute', 'osgk-change-complete'], default: { model: 'provider/model', thinking: 'high' } } } });
   const options = { implementation: 'paseo', platform: 'linux', env: { PASEO_AGENT_ID: 'exec', ...env }, repository, change, branch: `change/${change}`,
     checkpoint: 'abc', entry, profiles, approval: approval ?? { source: 'plan-review-stage-2', ownerWords: 'yes', handoff: 'h' },
     readSource: () => ({ paseoAgentId: 'src', piSessionId: 'p', sessionFile: '/s.jsonl' }),
@@ -1055,7 +1055,7 @@ test('launches label the role and change; other entries and work sessions carry 
     ['osgk-plan-review', ['osgk-change=x', 'osgk-role=planner'], { env: { PASEO_AGENT_ID: undefined } }],
     ['osgk-change-update', ['osgk-change=x', 'osgk-role=planner'], { freshPlanner: 'effectively-new' }],
     ['osgk-change-execute', ['osgk-change=x', 'osgk-role=executor']],
-    ['osgk-change-review', []], ['osgk-change-complete', []],
+    ['osgk-change-review', ['osgk-change=x', 'osgk-role=planner']], ['osgk-change-complete', []],
   ]) {
     const w = await world({}, { entry });
     try {
@@ -1086,10 +1086,35 @@ test('the executor returns the packet to its one idle planner by send; no sessio
     assert.equal(w.sends.length, 1); assert.equal(w.sends[0].id, 'plan');
     assert(w.sends[0].text.startsWith('Return approval: plan-review-stage-2 ("yes") at h, for change x (submit --target x) / osgk-change-plan-review'.replace('osgk-change-plan-review', 'osgk-plan-review')));
     assert(!w.sends[0].text.includes('Launch approval'));
-    assert(w.sends[0].text.includes('close-source --agent exec') && w.sends[0].text.includes("this change's executor"));
-    assert(!w.sends[0].text.includes('close-source --agent plan'));
+    assert(!w.sends[0].text.includes('close-source') && !w.sends[0].text.includes('Source session close'));
     assert(w.calls.findIndex(args => args[0] === 'project') < w.calls.findIndex(args => args[0] === 'ls'));
   } finally { await w.clean(); }
+});
+
+test('an executor\'s Change Review returns to the planner and falls back like Plan Review; return packets name no executor', async () => {
+  const w = await world(() => ({ exec: executor(), plan: planner() }), { entry: 'osgk-change-review', extra: { checkAdmission: async () => { throw Error('admission must not run'); } } });
+  try {
+    const result = await w.start({});
+    assert.equal(result.status, 'returned', JSON.stringify(result)); assert.equal(result.sessionId, 'plan');
+    assert.equal(w.sends.length, 1); assert(w.sends[0].text.startsWith('Return approval:')); assert(w.sends[0].text.includes('/ osgk-change-review at'));
+    assert(!w.sends[0].text.includes('close-source'));
+    assert.equal(w.agents.get('exec').Archived, false);
+  } finally { await w.clean(); }
+  for (const [reason, seed, named] of [
+    ['planner-not-found', () => ({ exec: executor() }), []],
+    ['planner-busy', () => ({ exec: executor(), plan: planner({ Status: 'running' }) }), []],
+    ['planner-ambiguous', () => ({ exec: executor(), p1: planner(), p2: planner() }), ['p1', 'p2']],
+  ]) {
+    const f = await world(seed, { entry: 'osgk-change-review' });
+    try {
+      const result = await f.start({});
+      assert.equal(result.status, 'launched', `${reason} ${JSON.stringify(result)}`); assert.equal(result.plannerFallback, reason);
+      assert.deepEqual(labelsOf(f.calls.find(args => args[0] === 'run')), ['osgk-change=x', 'osgk-role=planner']);
+      const text = f.sends.find(sent => sent.id === 'new-session').text;
+      assert(text.startsWith('Launch approval:')); assert(!text.includes('close-source --agent exec'), reason);
+      for (const id of ['p1', 'p2']) assert.equal(text.includes(`close-source --agent ${id}`), named.includes(id), `${reason} ${id}`);
+    } finally { await f.clean(); }
+  }
 });
 
 test('every fallback launches a labelled fresh planner and reports why; closing names only live planners here', async () => {
@@ -1109,7 +1134,7 @@ test('every fallback launches a labelled fresh planner and reports why; closing 
       assert.deepEqual(labelsOf(w.calls.find(args => args[0] === 'run')), ['osgk-change=x', 'osgk-role=planner']);
       assert(!w.sends.some(sent => sent.id !== 'new-session'), reason);
       const text = w.sends.find(sent => sent.id === 'new-session').text;
-      assert(text.startsWith('Launch approval:')); assert(text.includes('close-source --agent exec'), reason);
+      assert(text.startsWith('Launch approval:')); assert(!text.includes('close-source --agent exec'), reason);
       for (const id of ['plan', 'p1', 'p2']) assert.equal(text.includes(`close-source --agent ${id}`), named.includes(id), `${reason} ${id}`);
     } finally { await w.clean(); }
   }
@@ -1172,10 +1197,10 @@ test('only this change\'s executor returns; other sources and entries launch as 
       assert(!w.sends.some(sent => sent.id !== 'new-session'), label);
     } finally { await w.clean(); }
   }
-  const review = await world(() => ({ exec: executor(), plan: planner() }), { entry: 'osgk-change-review' });
+  const execute = await world(() => ({ exec: executor(), plan: planner() }), { entry: 'osgk-change-execute' });
   try {
-    assert.equal((await review.start({})).status, 'launched'); assert(!review.sends.some(sent => sent.id === 'plan'));
-  } finally { await review.clean(); }
+    assert.equal((await execute.start({})).status, 'launched'); assert(!execute.sends.some(sent => sent.id === 'plan'));
+  } finally { await execute.clean(); }
 });
 
 test('Change Update starts only as an effectively new fresh planner and names the calling planner for closing', async () => {
@@ -1199,31 +1224,34 @@ test('Change Update starts only as an effectively new fresh planner and names th
   } finally { await w.clean(); }
 });
 
-test('the Source session close section names only live labelled agents of this change in this worktree', async () => {
+test('an Execute launch names older idle executors of this change in this worktree, never a busy one or other roles', async () => {
   const cases = [
-    ['executor', () => ({ exec: executor() }), {}, true],
-    ['unlabelled', () => ({ exec: executor({ labels: [] }) }), {}, false],
-    ['other change', () => ({ exec: executor({ labels: ['osgk-change=y', 'osgk-role=executor'] }) }), {}, false],
-    ['other cwd', ({ elsewhere }) => ({ exec: executor({ Cwd: elsewhere }) }), {}, false],
-    ['archived', () => ({ exec: executor({ Archived: true }) }), {}, false],
-    ['no agent id', () => ({ exec: executor() }), { env: { PASEO_AGENT_ID: undefined } }, false],
-    ['initiate entry', () => ({ exec: executor() }), { entry: 'osgk-change-initiate' }, false],
-    ['work packet', () => ({ exec: executor() }), { entry: undefined, work: true, task: 'Do it.', model: 'provider/model', thinking: 'high' }, false],
+    ['older idle executor', () => ({ old: executor({ Status: 'idle' }) }), {}, ['old']],
+    ['busy executor', () => ({ old: executor() }), {}, []],
+    ['calling executor', () => ({ exec: executor(), old: executor({ Status: 'idle' }) }), {}, ['exec', 'old']],
+    ['planner is not an executor', () => ({ plan: planner() }), {}, []],
+    ['unlabelled', () => ({ old: executor({ labels: [], Status: 'idle' }) }), {}, []],
+    ['other change', () => ({ old: executor({ labels: ['osgk-change=y', 'osgk-role=executor'], Status: 'idle' }) }), {}, []],
+    ['other cwd', ({ elsewhere }) => ({ old: executor({ Cwd: elsewhere, Status: 'idle' }) }), {}, []],
+    ['archived', () => ({ old: executor({ Archived: true, Status: 'idle' }) }), {}, []],
+    ['no agent id', () => ({ old: executor({ Status: 'idle' }) }), { env: { PASEO_AGENT_ID: undefined } }, ['old']],
+    ['work packet', () => ({ old: executor({ Status: 'idle' }) }), { entry: undefined, work: true, task: 'Do it.', model: 'provider/model', thinking: 'high' }, []],
   ];
-  for (const [label, seed, more, closable] of cases) {
+  for (const [label, seed, more, named] of cases) {
     const w = await world(seed, { entry: 'osgk-change-execute' });
     try {
       const result = await w.start(more);
       assert.equal(result.status, 'launched', `${label} ${JSON.stringify(result)}`);
       const text = w.sends.find(sent => sent.id === 'new-session').text;
-      assert.equal(text.includes('## Source session close'), closable, label);
-      if (closable) assert(text.includes("Paseo agent exec (this change's executor, ended its work at this handoff)"));
+      assert.equal(text.includes('## Source session close'), named.length > 0, label);
+      for (const id of ['old', 'exec', 'plan']) assert.equal(text.includes(`close-source --agent ${id}`), named.includes(id), `${label} ${id}`);
+      if (named.length) assert(text.includes("this change's executor, an older session"));
     } finally { await w.clean(); }
   }
 });
 
-test('a planner source is not named for closing when it hands off to Execute, Review or Complete', async () => {
-  for (const entry of ['osgk-change-execute', 'osgk-change-review', 'osgk-change-complete']) {
+test('a planner source is not named for closing when it hands off to Execute or Complete', async () => {
+  for (const entry of ['osgk-change-execute', 'osgk-change-complete']) {
     const w = await world(() => ({ exec: planner({ Name: '#3 plan-review [5c7a7c40]', Status: 'running' }) }), { entry });
     try {
       const result = await w.start({});
@@ -1286,41 +1314,6 @@ test('close-source refuses unlabelled, foreign, misplaced, busy, self and archiv
   assert.equal((await closeSource({ change: 'x', repository: '/r', platform: 'linux', env: {}, launcher: { executable: '/stub' }, run: () => { throw Error('no'); } })).reason, 'close-source-identity-missing');
 });
 
-test('close-source --planner closes each live labelled planner except the caller', async () => {
-  const { w, result } = await closing(() => ({ me: planner({ Status: 'idle' }), p1: planner(), p2: planner(), other: planner({ labels: ['osgk-change=y', 'osgk-role=planner'] }), exec: executor({ Status: 'idle' }) }),
-    { planner: true });
-  try {
-    assert.equal(result.status, 'closed', JSON.stringify(result)); assert.equal(result.reason, 'planners-closed');
-    assert.deepEqual(result.agents.map(a => a.agent).sort(), ['exec', 'p1', 'p2']);
-    for (const id of ['p1', 'p2', 'exec']) assert.equal(w.agents.get(id).Archived, true);
-    for (const id of ['me', 'other']) assert.equal(w.agents.get(id).Archived, false, id);
-  } finally { await w.clean(); }
-  const none = await closing(() => ({ me: planner() }), { planner: true });
-  try { assert.equal(none.result.reason, 'close-source-no-planner'); assert.equal(none.result.status, 'refused'); } finally { await none.w.clean(); }
-  const mixed = await closing(() => ({ p1: planner(), p2: planner({ Status: 'running' }) }), { planner: true });
-  try {
-    assert.equal(mixed.result.status, 'refused'); assert.equal(mixed.result.reason, 'close-source-planners-incomplete');
-    assert.equal(mixed.w.agents.get('p1').Archived, true); assert.equal(mixed.w.agents.get('p2').Archived, false);
-  } finally { await mixed.w.clean(); }
-  const both = await closing(() => ({ p1: planner() }), { planner: true, agent: 'p1' });
-  try { assert.equal(both.result.reason, 'close-source-agent-or-planner'); } finally { await both.w.clean(); }
-});
-
-test('close-source --planner reports a running executor without stopping it, and skips the calling executor', async () => {
-  const busy = await closing(() => ({ me: planner({ Status: 'idle' }), p1: planner(), run: executor({ Status: 'running' }), idle: executor({ Status: 'idle' }) }), { planner: true });
-  try {
-    assert.equal(busy.result.status, 'refused'); assert.equal(busy.result.reason, 'close-source-planners-incomplete');
-    assert.equal(busy.result.agents.find(a => a.agent === 'run').reason, 'executor-running');
-    assert.equal(busy.w.agents.get('run').Archived, false); assert.equal(busy.w.agents.get('idle').Archived, true); assert.equal(busy.w.agents.get('p1').Archived, true);
-    assert(!busy.w.calls.some(args => ['stop', 'archive'].includes(args[0]) && args[1] === 'run'));
-  } finally { await busy.w.clean(); }
-  const caller = await closing(() => ({ me: executor({ Status: 'idle' }), p1: planner() }), { planner: true });
-  try {
-    assert.equal(caller.result.status, 'closed'); assert.deepEqual(caller.result.agents.map(a => a.agent), ['p1']);
-    assert.equal(caller.w.agents.get('me').Archived, false);
-  } finally { await caller.w.clean(); }
-});
-
 test('mark-planner labels only the calling agent in this worktree, and is idempotent', async () => {
   const w = await world(({ elsewhere }) => ({ me: { Name: '#1 change-initiate [5c7a7c40]', Status: 'running' }, away: { Cwd: elsewhere }, gone: { Archived: true }, other: {} }));
   const mark = (id, more = {}) => markPlanner({ change: 'x', repository: w.workspace, platform: 'linux', env: id ? { PASEO_AGENT_ID: id } : {},
@@ -1349,14 +1342,14 @@ test('without Paseo, mark-planner and close-source report manual-unsupported and
   }
 });
 
-test('the CLI forwards the fresh-planner reason, the planner switch and mark-planner', async () => {
+test('the CLI forwards the fresh-planner reason and mark-planner, and has no planner switch', async () => {
   const { main } = await import('../.openspec-kit/bin/session-handoff.mjs');
   const directory = await mkdtemp(join(tmpdir(), 'osgk-plannercli-'));
   const git = (...args) => execFileSync('git', ['-C', directory, ...args], { encoding: 'utf8' }).trim();
   try {
     git('init', '-b', 'change/demo'); git('-c', 'user.email=t@example.invalid', '-c', 'user.name=T', 'commit', '--allow-empty', '-m', 'c');
     const closed = await main(['close-source', '--planner'], directory);
-    assert.equal(closed.implementation, 'paseo'); assert.notEqual(closed.reason, 'paseo-start-only');
+    assert.equal(closed.status, 'refused'); assert(closed.reason.startsWith('Usage:') && !closed.reason.includes('--planner'));
     const marked = await main(['mark-planner'], directory);
     assert.equal(marked.implementation, 'paseo'); assert.notEqual(marked.reason, 'paseo-start-only');
     const update = await main(['start', '--entry', 'osgk-change-update', '--approval-source', 's', '--owner-words', 'w', '--handoff', 'h'], directory);
