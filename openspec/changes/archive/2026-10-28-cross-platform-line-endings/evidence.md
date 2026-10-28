@@ -115,3 +115,15 @@
 - **Human Acceptance:** the plan defines no Human Acceptance labels. Completion
   awaits the owner's explicit approval.
 - **Result:** stable; ready for acceptance.
+
+## Change Completion
+
+- **Authority:** the owner's "Yes" completion approval at Change Review round 1, stable at `343b03ac942ec5ba76726771da9d120229b1c11d` (accepted checkpoint **A**). Repository publication policy: `balanced`.
+- **Roadmap origin:** none (standalone change), so the origin-item Done Status edit is a no-op. No roadmap file is written.
+- **Target T:** `origin/main` at `37cc77d215955ad99fc45e66e7f1e4fdf3f9b558`. It moved from the planning base `55ff76c3` by the `guide-review-dispatch-refusals` completion. Its diff touches no path this change owns, no roadmap and no improvement packet.
+- **Practice archive** against T: `passed`, with whitespace checks `synchronized-specs` and `prospective-integration` both status 0 and no findings. The synchronized `line-ending-tolerance` spec digest is `c36601d3a4cbf1b9bbb74055ed8fc9ef1dec0641055ecb466b680b8aadd610a2`.
+- **Real archive:** `node .openspec-kit/bin/openspec-native.mjs archive cross-platform-line-endings --json --yes` ran once and archived as `2026-10-28-cross-platform-line-endings`. It added 3 requirements to the new accepted capability `line-ending-tolerance` and reported no warnings.
+- **Post-archive comparison:** `--compare-synced` against the saved practice-archive JSON returned `passed` with no divergent paths. The active change directory no longer exists.
+- **Links:** two repository-relative links in `proposal.md` (the action framework roadmap and the improvement packet) gained one `../` for the deeper archive path, and both targets resolve. The other links are in-document. No file outside the archive links to the retired active path.
+- **Packet effects:** the confirmed packet effects (reconciliation of `improvements/features/cross-platform-line-endings/improvement.md` and the renormalized archived support brief) are unchanged since T. T changed no improvement or roadmap path after the planning base.
+- **Limitations carried from Change Review:** RF1 (the recorded incident shape is not reproduced), RF2 (five Windows fixture failures from `tar` and `which` in untouched fixtures) and RF4 (design wording) stand as recorded.

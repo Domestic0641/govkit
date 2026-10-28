@@ -17,7 +17,7 @@ these problems "come up time and time again".
   Please go".
 - **Roadmap relationship:** standalone owner objective. No roadmap item
   covers line endings. The owner approved the standalone route after being
-  told this. The [action framework runtime roadmap](../../../roadmaps/action-framework/roadmap.md)
+  told this. The [action framework runtime roadmap](../../../../roadmaps/action-framework/roadmap.md)
   items C1 and C2 add new readers that should later use this change's shared
   helper. This change writes no roadmap files.
 - **Incident note:** the owner reported that line endings affected the
@@ -26,7 +26,7 @@ these problems "come up time and time again".
   bytes. The owner accepted the recommendation to treat that whitespace gap
   as a separate improvement, not part of this change.
 - **Improvement packet scan** (all active packets under `improvements/`):
-  - **Used, partly:** [`cross-platform-line-endings`](../../../improvements/features/cross-platform-line-endings/improvement.md).
+  - **Used, partly:** [`cross-platform-line-endings`](../../../../improvements/features/cross-platform-line-endings/improvement.md).
     This change takes on options B (shared tolerant reader) and C (mixed-ending
     check), the W2 working-tree recognition limitation, and the renormalization
     of the one CRLF file in this repository. Option A (an installed-project
