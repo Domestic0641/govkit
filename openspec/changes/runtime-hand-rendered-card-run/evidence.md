@@ -92,3 +92,7 @@ Checked mechanically by `/tmp/b1build/check2.mjs` (not delivered; whitespace-nor
 - Section order matches D2: run block, purpose, how to work, always-on rules, procedure, records and templates, routes, notes, facts, rules in full.
 - Card size: 80,472 bytes (under the 120 KB launch limit in D5 step 1).
 - Text written for the card: the opener, the run block, the how-to section, the always-on lines for the preamble topics and schema texts, the idea inventory's stand-in lines, the specs note, fact values and section headings. Nothing else.
+
+## 1.5 Owner card review, round 2: routed to Plan Review Stage 2
+
+The owner did not approve the card and asked for their comments to go to the planner for Stage 2 (words in [evidence/owner-card-review-2.md](evidence/owner-card-review-2.md)). The comments question how step types and `Ref`/`Of`/`Against`/`Produces` lines are explained to the agent, ask whether the schema can be served to the agent, and say the research report template renders as a very long code box. Card revision `a5bacf9c` is unchanged. The run has not started and no host effect beyond the scratch clone has occurred.
