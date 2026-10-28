@@ -111,3 +111,11 @@ Checked mechanically by `/tmp/b1build/check2.mjs` (not delivered): 74 checks, 0 
 - "How to read a step" is present with all four step types and all ten fields, including helpers.
 
 Card size: 82,246 bytes (under the 120 KB launch limit in D5 step 1). `sha256sum card.md`: `48f59bc1b97aa32e88e45118a9f75fb9873f0292fe8a51d3488732ecc50a1d81`.
+
+## 1.5 Owner card review, round 3: Notes decision (card not yet approved)
+
+At the round-3 stop the owner answered the Notes choice (D4 step 2): "I agree that the notes should not be included. ... I'm fine with the other recommendations." (twice, speech-to-text). The other recommendations are: linked rules pasted in full, each rule once under "Rules in full", the stand-in inventory and the absolute CLI path.
+
+Interpretation, to be confirmed with the owner: the recommendation was to drop the Context-contingency and drafting-history sentences and keep the behavioural notes. Applied: the Notes keep paragraphs 1 and 3 (the `review-objective`/`review-intent` behaviour; "revise" returns to `develop-objective`, no park, the escape route) and drop paragraph 2 (Context contingency) and paragraph 4 (drafting history). This is an owner-directed deviation from verbatim source text (D4 step 3) and feeds `report.md`. Paragraphs 1 and 3 still contain a few dated parentheticals, kept because dropping them would edit inside a sentence.
+
+Card regenerated with `/tmp/b1build/build5.mjs`; `check2.mjs` updated for the dropped paragraphs: 77 checks, 0 failures; fences close. Size 81,204 bytes. `sha256sum card.md`: `3ed3e34e096f9a7d7a714d94fa9fba8cc02a82878a474691df6120bfbe9cb4da`. No approval of the card has been given yet.
