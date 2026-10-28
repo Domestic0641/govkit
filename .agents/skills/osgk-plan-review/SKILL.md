@@ -251,11 +251,16 @@ with these exact values:
    blocking, the corrections tried, the options and a recommendation. Start no
    reviewer or Change Update.
    A Change Update return is `bounded`, and Stage 1 runs in this session. A
-   correction is `bounded` unless it replaces the result or its framing; edit
-   size, the number of requirements touched and owner-approved meaning changes do
-   not make it effectively new. You may only propose `effectively new`, with your
-   reason, and the owner's yes makes it so (the Stage 2 yes that approved an
-   effectively new correction counts; cite it as `--owner-decision`). Security,
+   correction is `bounded` unless it replaces the result or its framing;
+   edit size, the number of requirements touched and owner-approved meaning
+   changes do not make it effectively new. You may only propose `effectively
+   new` at Stage 2 routing, as an explicit owner question that names the
+   coverage, the fresh planner and what the correction replaces. Only a yes to
+   that question makes it so; a yes to corrections or other decisions does not.
+   Cite that recorded yes as `--owner-decision`. A correction made in this
+   session becomes `effectively new` only as described in Stage 2 (a bounded
+   correction found to replace the framing). A helper refusal, limitation or
+   usage text never changes coverage, and `revision` is not a coverage value. Security,
    permission or other high-rigor factors raise rigor, not coverage.
    Record factor evidence, `new`, `bounded`, `effectively new`, or `unbounded`
    coverage, and Verification, Focused, Deep, or Adversarial rigor. When the owner
@@ -264,8 +269,8 @@ with these exact values:
    this session or supply external Stage 1 work; never tell them to open a fresh
    session. Automatic Verification stays context-integrated; automatic `new`
    Focused, Deep, or Adversarial review uses isolated read-only Stage 1, as does
-   an `effectively new` return the owner approved. An automatic `bounded`
-   correction or revision stays context-integrated. Add this round's section to
+   an `effectively new` return the owner approved. A later automatic `bounded`
+   round stays context-integrated. Add this round's section to
    the review record. For Deep and Adversarial review, load and follow the
    [installed `openspec-explore` skill](../openspec-explore/SKILL.md) through the
    planning standard's
@@ -275,9 +280,10 @@ with these exact values:
    `--owner-decision <ref>` for an `effectively-new` coverage (cite the Stage 2
    record of the owner's yes) or when the owner decided to continue past round 3.
    For an owner-requested review pass `--owner-request "<their words>"`.
-   A helper refusal for coverage or round is not a setup failure: correct the
-   classification or stop for the owner. Never change the recorded values to
-   get past it.
+   A bounded round makes no helper call. A helper refusal is not a setup
+   failure: fix the command, or correct the classification from the review
+   record, or stop for the owner. Never change the recorded values to get past
+   it.
 
 ## Stage 1 — inspect and challenge
 
@@ -449,12 +455,15 @@ with these exact values:
   and an isolated Plan Review of the result?"; the protected-meaning approval
   serves when meaning changes and states the same coverage). A yes covers the
   fresh planner and the isolated review after it, so Preflight cites this
-  record as `--owner-decision` and asks nothing more. Record the decision and
+  record as `--owner-decision` and asks nothing more. A yes that does not
+  answer this question does not approve `effectively new`. Record the decision and
   owner words, checkpoint, and start
   `session-handoff.mjs start --entry osgk-change-update --fresh-planner effectively-new`
-  under [the harness standard](../../../.openspec-kit/standards/harness-workspaces.md#owner-approved-session-launch). If Preflight after a `bounded`
-  Update finds the result `effectively new`, record the missed prediction and
-  stop for the owner before Stage 1.
+  under [the harness standard](../../../.openspec-kit/standards/harness-workspaces.md#owner-approved-session-launch). If the next Preflight finds that a correction Stage 2 expected to be
+  bounded actually replaced the result or its framing, record that and stop
+  for the owner before Stage 1. The owner either accepts it as effectively
+  new, which approves the isolated review, or has the correction redone in a
+  fresh planner.
 - Apply the shared standard's complete Stage 2 impact, roadmap disposition,
   owner-choice, and routing procedure. Do not require detailed plan wording to
   be mirrored into the roadmap.

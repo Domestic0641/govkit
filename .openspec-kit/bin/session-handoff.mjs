@@ -3,9 +3,10 @@ import { readFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { sessionHandoff, handoffResult } from '../lib/session-handoff/index.mjs';
+import { coverageRefusal } from '../lib/session-handoff/review.mjs';
 
 const USAGE = 'Usage: session-handoff.mjs profile (--entry <e> | --kind plan|change)'
-  + ' | start --kind plan|change --coverage new|effectively-new --round <n> [--owner-decision <ref> | --owner-request <words>] [--model <m> --thinking <t>] [--baseline <sha>] [--feedback-file <f>] [--choice local|external]'
+  + ' | start --kind plan|change --coverage new|effectively-new (a bounded round is reviewed in the presiding session and is not dispatched) --round <n> [--owner-decision <ref> | --owner-request <words>] [--model <m> --thinking <t>] [--baseline <sha>] [--feedback-file <f>] [--choice local|external]'
   + ' | start --entry <osgk-skill> [--model <m> --thinking <t>] --approval-source <s> --owner-words <w> --handoff <h> [--feedback-file <f>]'
   + ' | start --work --task-file <f> --model <m> --thinking <t> --approval-source <s> --owner-words <w> --handoff <h>'
   + ' | close-source --agent <id>'
@@ -29,20 +30,32 @@ export async function main(args = process.argv.slice(2), cwd = process.cwd()) {
   const [operation, ...rest] = args;
   const flags = {};
   let packet = '';
+  const labelOf = (flagImplementation, kind, entry, work) => flagImplementation ?? (kind ? 'paseo-review' : entry || work || ['close-source', 'mark-planner'].includes(operation) ? 'paseo' : 'manual');
   let implementation = 'manual';
   try {
     const work = rest.includes('--work');
     if (work) rest.splice(rest.indexOf('--work'), 1);
+    // Parse leniently: keep the first problem so the coverage refusal can still come first.
+    let problem = null;
     for (let i = 0; i < rest.length; i += 2) {
       const key = FLAGS[rest[i]];
-      if (!key || !rest[i + 1]) throw new Error(USAGE);
+      if (!key) { problem ??= ['unknown-option', rest[i]]; if (Object.hasOwn(FLAGS, rest[i + 1])) i -= 1; continue; }
+      if (!rest[i + 1] || Object.hasOwn(FLAGS, rest[i + 1])) { problem ??= ['option-missing-value', rest[i]]; i -= 1; continue; }
       if (Object.hasOwn(flags, key)) throw new Error(`duplicate-option: ${rest[i]}`);
       flags[key] = rest[i + 1];
+    }
+    implementation = labelOf(flags.implementation, flags.reviewKind, flags.entry, work);
+    if (operation === 'start' && implementation === 'paseo-review') {
+      const refusal = coverageRefusal({ ...(flags.requestFile ? JSON.parse(await readFile(flags.requestFile, 'utf8')) : {}), ...flags });
+      if (refusal) return refusal;
+    }
+    if (problem) {
+      return handoffResult(implementation, 'refused', problem[0], packet, { option: problem[1], usage: USAGE,
+        recovery: `Fix or remove ${problem[1]}; supported options are in usage. Do not change --coverage or any recorded review value to get past this.` });
     }
     if (operation === 'profile') {
       return await sessionHandoff('profile', { ...deriveTarget(cwd), entry: flags.entry, reviewKind: flags.reviewKind });
     }
-    implementation = flags.implementation ?? (flags.reviewKind ? 'paseo-review' : flags.entry || work || ['close-source', 'mark-planner'].includes(operation) ? 'paseo' : 'manual');
     // Paseo packets are composed from fields; only manual takes a free packet.
     if (implementation === 'manual' && !flags.packetFile) throw new Error('packet-file-required');
     if (flags.packetFile) packet = await readFile(flags.packetFile, 'utf8');

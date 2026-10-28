@@ -1351,7 +1351,7 @@ test('the CLI forwards the fresh-planner reason and mark-planner, and has no pla
   try {
     git('init', '-b', 'change/demo'); git('-c', 'user.email=t@example.invalid', '-c', 'user.name=T', 'commit', '--allow-empty', '-m', 'c');
     const closed = await main(['close-source', '--planner'], directory);
-    assert.equal(closed.status, 'refused'); assert(closed.reason.startsWith('Usage:') && !closed.reason.includes('--planner'));
+    assert.equal(closed.status, 'refused'); assert.equal(closed.reason, 'unknown-option'); assert.equal(closed.option, '--planner'); assert(!closed.usage.includes('--planner'));
     const marked = await main(['mark-planner'], directory);
     assert.equal(marked.implementation, 'paseo'); assert.notEqual(marked.reason, 'paseo-start-only');
     const update = await main(['start', '--entry', 'osgk-change-update', '--approval-source', 's', '--owner-words', 'w', '--handoff', 'h'], directory);
@@ -1371,4 +1371,32 @@ test('a lifecycle launch passes its kind through to a numbered title and does no
     const run = w.calls.find(a => a[0] === 'run');
     assert.match(run[run.indexOf('--title') + 1], /^Execute #3 \[[a-f0-9]{8}\]$/);
   } finally { await w.clean(); }
+});
+
+test('the CLI returns the coverage refusal before option errors and names malformed options', async () => {
+  const { main } = await import('../.openspec-kit/bin/session-handoff.mjs');
+  const directory = await mkdtemp(join(tmpdir(), 'osgk-optioncli-'));
+  const git = (...args) => execFileSync('git', ['-C', directory, ...args], { encoding: 'utf8' }).trim();
+  try {
+    git('init', '-b', 'change/demo'); git('-c', 'user.email=t@example.invalid', '-c', 'user.name=T', 'commit', '--allow-empty', '-m', 'c');
+    for (const args of [['--coverage', 'revision', '--round', '2', '--reason', 'x'], ['--coverage', 'bounded', '--round']]) {
+      const result = await main(['start', '--kind', 'plan', ...args], directory);
+      assert.equal(result.status, 'refused'); assert.equal(result.reason, 'review-coverage-not-isolated');
+      assert(result.received && result.accepted && result.recovery);
+    }
+    const unknown = await main(['start', '--kind', 'plan', '--coverage', 'new', '--round', '1', '--reason', 'x'], directory);
+    assert.equal(unknown.reason, 'unknown-option'); assert.equal(unknown.option, '--reason');
+    assert(unknown.recovery && unknown.usage); assert.equal(unknown.implementation, 'paseo-review');
+    const missing = await main(['start', '--kind', 'plan', '--coverage', 'new', '--round'], directory);
+    assert.equal(missing.reason, 'option-missing-value'); assert.equal(missing.option, '--round');
+    const next = await main(['start', '--kind', 'plan', '--coverage', 'new', '--round', '--owner-decision', 'x'], directory);
+    assert.equal(next.reason, 'option-missing-value'); assert.equal(next.option, '--round');
+    const profile = await main(['profile', '--kind', 'plan'], directory);
+    assert.notEqual(profile.reason, 'review-coverage-not-isolated'); assert.notEqual(profile.reason, 'unknown-option');
+    const profileExtra = await main(['profile', '--kind', 'plan', '--bogus', 'x'], directory);
+    assert.equal(profileExtra.reason, 'unknown-option');
+    const owner = await main(['start', '--kind', 'plan', '--coverage', 'bounded', '--owner-request', 'words', '--bogus', 'x'], directory);
+    assert.equal(owner.reason, 'unknown-option');
+    assert(unknown.usage.includes('a bounded round is reviewed in the presiding session'));
+  } finally { await rm(directory, { recursive: true, force: true }); }
 });
