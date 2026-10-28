@@ -83,3 +83,17 @@ No new defect.
 - **Acceptance preview:** Automated Evidence 1 rerun on C2; Manual Check 1 A rerun against the same pass bar; Human Acceptance 1 pending.
 - **Execution authority:** the owner's "Approve" (2026-10-28) for this correction.
 - **Return route:** the delivery returns to this planner for Change Review round 2.
+
+## Round 1 (new count: Change Review round 2 R2-F1; owner decision "Approve 2. Also u shoukd try a fresh session that simply says execute and the change name", 2026-10-28)
+
+**Entry:** Change Review round 2 R2-F1 (`findings.md`). The owner chose option 2, a reporting line in the Execute launch packet, together with 2 more sessions (17 in total). The owner also asked for a diagnostic: a fresh session whose whole prompt is "execute" and the change name.
+
+**Stage 2.**
+- **Correction:** design D5. `composeLifecyclePacket` adds one fixed reporting line after the routing line, for `osgk-change-execute` only.
+- **Diagnostic:** design D6 adds one plain-prompt run.
+- **Rerun:** A3 runs on candidate commit C3.
+- **Spec consequence:** the accepted `governed-work` requirement "A launch packet only routes the session" says the packet "SHALL NOT restate … procedure". D5 contradicts that, so this correction adds a MODIFIED delta for the requirement and removes `skip_specs`. This follows directly from the owner's chosen route, and it is disclosed to the owner in the handoff report.
+- **Protected meaning:** the outcome is unchanged. The scope grows to `paseo.mjs`, its test and one spec delta, and the envelope grows to 17 sessions. The owner approved the route and the budget.
+- **Minimum sufficiency:** the smallest mechanism outside the skill text is one fixed packet line. A Pi hook stays rejected as a larger new mechanism.
+
+**Route:** Change Update in this session, then Plan Review round 2.

@@ -116,6 +116,33 @@ Reason: the first A runs showed the executor reads the rule but writes no text
 between tool calls. Tying each line to a specific tool call gives it a moment
 it cannot pass over.
 
+### D5: Reporting line in the Execute launch packet (Change Review round 2)
+
+In `.openspec-kit/lib/session-handoff/paseo.mjs` `composeLifecyclePacket`,
+when `entry === 'osgk-change-execute'`, append this fixed text to the routing
+line part, separated by a newline:
+
+```text
+Report every task as you go: write its start line in the same response as its first tool call, and its completion line straight after you tick it (see the skill's "Report every task").
+```
+
+No other entry changes, and the line is fixed text, not caller text. Update
+`tests/session-handoff.test.mjs`: adjust the assertion at line ~136 to the new
+Execute packet, and add one assertion that an Initiate packet has no such
+line. This is a stable machine-composed interface, so an exact-text test is
+appropriate.
+
+Spec: the `governed-work` delta modifies "A launch packet only routes the
+session" to allow this one line. D3's `skip_specs` classification is
+withdrawn.
+
+### D6: Plain-prompt diagnostic (owner request)
+
+One run on the C3 scratch whose entire prompt is `execute fixture-progress`,
+with no packet, header or approval. It tests whether the handoff itself
+suppresses reporting. It has no pass bar; record the per-task lines with the
+same scorer and compare them with B, A and A2.
+
 ## Evidence design
 
 **Setup.** Run once with `<sha>` = `e6a6fea9` (before) and once with candidate
@@ -181,6 +208,13 @@ stand as evidence that the fixture detects the gap. Before the rerun, change
 `score.py` so that a tick is a tool call that edits `tasks.md` and changes a
 `- [ ]` to `- [x]`; a mere mention of the file does not count.
 
+**Rerun after D5 (A3).** Build candidate commit C3: D5 plus its test, with the
+skill unchanged from C2. Generate the A3 prompt by calling
+`composeLifecyclePacket` from C3 with the fixture's fields, so it carries the
+real reporting line, and check that it contains none of the `--forbid`
+phrases. Set up one scratch at C3 with the same command, then run D6 once and
+A3 three times against the Manual Check 1 pass bar.
+
 ## Effect envelope
 
 - **Host:** this Linux VPS only; no Windows host.
@@ -191,7 +225,9 @@ stand as evidence that the fixture detects the gap. Before the rerun, change
   3 A runs and up to 2 retries for setup, provider or network failures; within
   3 hours of the first run (7 used). After D4, the owner approved up to 6 more
   ("Approve", 2026-10-28): 1 setup check, 3 A runs and up to 2 retries, within
-  3 hours of the first rerun session. 15 in total.
+  3 hours of the first rerun session. 15 in total. After D5, the owner approved
+  2 more ("Approve 2"), 17 in total: 1 setup check, 1 D6 run, 3 A3 runs and 1
+  retry, within 3 hours of the first session.
 - **Must not touch:** GitHub or any publication, real Paseo workspaces or
   sessions, this worktree's records except evidence.
 - **Raw output:** prompts, transcripts and logs stay local-only under

@@ -64,10 +64,15 @@ One file: `.agents/skills/osgk-change-execute/SKILL.md`.
    (design D2). Its remaining details stay in place: pause and reassessment
    lines, the control-return list and narration.
 
+3. After Change Review round 2 (owner option 2): the Execute launch packet
+   gains one fixed reporting line (design D5), with a matching
+   `governed-work` spec delta. A plain-prompt diagnostic run (design D6) checks
+   whether the handoff itself matters.
+
 ## Not changing
 
-- The accepted `change-execution` spec (`skip_specs: true`; see design
-  § Specification impact).
+- The accepted `change-execution` spec. The only spec change is the
+  `governed-work` packet delta from design D5.
 - Any other skill, standard, helper, launch packet or model setting. The
   owner keeps Sonnet as the worker model.
 - No roadmap writes.
@@ -89,7 +94,8 @@ The smallest complete option is this one file plus a live check.
 
 ### Modified Capabilities
 
-None. `change-execution` behaviour is restored, not changed.
+- `governed-work`: an Execute launch packet carries one fixed reporting line.
+  `change-execution` behaviour is restored, not changed.
 
 ## Impact
 
@@ -141,6 +147,11 @@ ties each line to a tool call, and A is rerun three times on C2 against the
 same pass bar. The B evidence is reused. The owner approved up to 6 more
 sessions. A failing completed A run is a Change Review
 finding.
+
+**After Change Review round 2.** A3 runs on C3 (packet line, design D5)
+against the same pass bar, and one D6 diagnostic run, which has no pass bar.
+Automated Evidence 1 adds `node --test tests/session-handoff.test.mjs`. The
+owner approved 17 sessions in total.
 
 **Human Acceptance 1.** The owner accepts the restored reporting at Change
 Review.
