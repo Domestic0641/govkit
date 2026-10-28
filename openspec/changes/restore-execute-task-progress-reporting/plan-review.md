@@ -26,3 +26,26 @@
 The reviewer also asked whether the fixture's `README.md` meant the kit's root README. It did not. Task 1.3 of the fixture now targets `docs/greet.md`, which removes the ambiguity.
 
 **Correction class:** `bounded`. None of the corrections changes the outcome, the edited file, the spec impact, the pass bar or the effect envelope. Protected meaning is unchanged. **Route:** Change Update in this session, then Plan Review round 2. **Expected coverage:** `bounded`.
+
+## Round 2 (automatic, Change Update return)
+
+**Preflight.**
+- **Placement:** reviewed checkpoint `279556cc` (successor of `331e63ef`), clean worktree.
+- **Readiness:** `isPlanningComplete: true`; strict validation passed.
+- **Practice archive:** `passed`, with no paths and whitespace checks 0/0.
+- **Coverage:** `bounded`, so Stage 1 ran context-integrated in the presiding session. **Rigor:** Focused. **Round:** 2 of the current count.
+
+**Stage 1 (context-integrated).** I read the `331e63ef..279556cc` diff against the round 1 dispositions:
+- **F1:** setup now passes `--drop` and `--forbid`. The helper checks forbidden phrases only in fixture and untracked files (`scripts/live-check-setup.mjs:168-173`), so phrases already present elsewhere in the base tree cannot cause a false setup failure. Tasks 3.2 and 3.3 check that the drop worked.
+- **F2:** task 1.3 creates candidate commit C, and C is not amended. The ticks for tasks 1.1–1.2 and their evidence stay outside C and go into the successor commit, which agrees with 1.3's check that C changes only the skill file.
+- **F3:** D2 now trims step 6's counts paragraph. The counts rule and the example appear only in D1, and pause and control-return lines link to D1.
+- No new defect. `skip_specs: true` still holds: the corrections add no behaviour change.
+
+**Stage 2.** No findings to disposition.
+
+**Acceptance preview:**
+- **Automated Evidence 1:** strict validation, `./osgk-test`, the anchor check, `git diff --check` and the diff-stat check. Planned, not yet run.
+- **Manual Check 1:** B runs (2) and A runs (3) on Sonnet 5.5 medium. Pass bar: all three A runs pass. A B result that does not separate the before and after behaviour is recorded for Change Review.
+- **Human Acceptance 1:** pending, with the owner at Change Review.
+
+**Result:** stable. Execution authority is the owner's plan confirmation "Approve" (2026-10-28, source session `01a17fa6`). That confirmation covers execution once Plan Review finds the plan stable.
