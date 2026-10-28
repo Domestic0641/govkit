@@ -3,6 +3,7 @@ import { readFile, writeFile, mkdir, lstat } from 'node:fs/promises';
 import { resolve, posix } from 'node:path';
 import process from 'node:process';
 import { parseReadableYaml } from '../lib/agent-action-runtime/yaml.mjs';
+import { toLf } from '../lib/line-endings.mjs';
 import {loadAction,actionSourceIdentity} from '../lib/agent-action-runtime/action.mjs';
 import {familyCatalog,renderAction} from '../lib/agent-action-runtime/governance-family.mjs';
 import {renderConfirmationInstructions} from '../config/agent-actions/governance/command.mjs';
@@ -213,7 +214,7 @@ export async function managedEntryOutputs(root) {
   const template = split(await readFile(resolve(root, templatePath), 'utf8'));
   if (template.prefix.trim() || template.suffix.trim()) throw Error('managed-template-outside-block');
   const agents = split(await readFile(resolve(root, 'AGENTS.md'), 'utf8'));
-  if (process.argv.includes('--check') && agents.block.replaceAll('\r\n', '\n') !== template.block.replaceAll('\r\n', '\n')) {
+  if (process.argv.includes('--check') && toLf(agents.block) !== toLf(template.block)) {
     throw Error('managed-entry-drift');
   }
   return {'AGENTS.md': agents.prefix + template.block + agents.suffix};
@@ -232,7 +233,7 @@ async function main() {
     // A checkout's CRLF policy does not constitute generated content drift.
     // Compare complete text, ignoring only CRLF versus LF, without rewriting it.
     const actual=await readFile(resolve(root,path),'utf8').catch(()=> '');
-    if(actual.replaceAll('\r\n','\n')!==expected.replaceAll('\r\n','\n')){process.stderr.write(path+' drift\n');process.exitCode=1;}
+    if(toLf(actual)!==toLf(expected)){process.stderr.write(path+' drift\n');process.exitCode=1;}
   }else {await mkdir(resolve(root,posix.dirname(path)),{recursive:true});await writeFile(resolve(root,path),expected);}
 }
 if(process.argv[1]?.endsWith('generate-agent-action-catalog.mjs'))await main();

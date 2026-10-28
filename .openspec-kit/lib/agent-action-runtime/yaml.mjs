@@ -1,3 +1,4 @@
+import { splitLines } from '../line-endings.mjs';
 function scalar(text) {
   const value = text.trim();
   if (value === 'null') return null;
@@ -28,7 +29,7 @@ function withoutInlineComment(raw) {
 
 export function parseReadableYaml(text) {
   const root = {}; const stack = [{ indent: -1, value: root }];
-  for (const [index, sourceLine] of text.split(/\r?\n/u).entries()) {
+  for (const [index, sourceLine] of splitLines(text).entries()) {
     const raw = withoutInlineComment(sourceLine);
     if (!raw.trim() || raw.trimStart().startsWith('#')) continue;
     const indent = raw.length - raw.trimStart().length;
@@ -49,7 +50,7 @@ export function parseReadableYaml(text) {
     if (pair[1] in parent) throw new Error(`duplicate-yaml-key:${pair[1]}`);
     if (pair[2] !== undefined) parent[pair[1]] = scalar(pair[2]);
     else {
-      const next = text.split(/\r?\n/u).slice(index + 1).find((candidate) => candidate.trim() && !candidate.trimStart().startsWith('#'));
+      const next = splitLines(text).slice(index + 1).find((candidate) => candidate.trim() && !candidate.trimStart().startsWith('#'));
       const child = next?.trimStart().startsWith('- ') ? [] : {};
       parent[pair[1]] = child; stack.push({ indent, value: child });
     }

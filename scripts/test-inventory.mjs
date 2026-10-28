@@ -1,4 +1,5 @@
 export const FAST_TEST_FILES = Object.freeze([
+  'tests/line-endings.test.mjs',
   'tests/session-handoff.test.mjs',
   'tests/local-residue.test.mjs',
   'tests/frame-cli-mode.test.mjs',

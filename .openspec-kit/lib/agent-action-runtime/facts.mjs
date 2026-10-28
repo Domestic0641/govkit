@@ -8,9 +8,10 @@ import { parseReadableYaml } from './yaml.mjs';
 import { nativeContext } from './session.mjs';
 import { targetCatalog, selectedTargetEvidence, branchTarget } from './targets.mjs';
 import { observeProduction } from '../governance-qualification/suppliers.mjs';
+import { splitLines, stripFinalNewline } from '../line-endings.mjs';
 
-function git(root, args) { return execFileSync('git', ['-C', root, ...args], { encoding: 'utf8' }).replace(/\r?\n$/u, ''); }
-function gitLines(root, args) { return execFileSync('git', ['-C', root, ...args], { encoding: 'utf8' }).replace(/\r?\n$/u, '').split(/\r?\n/u).filter(Boolean); }
+function git(root, args) { return stripFinalNewline(execFileSync('git', ['-C', root, ...args], { encoding: 'utf8' })); }
+function gitLines(root, args) { return splitLines(stripFinalNewline(execFileSync('git', ['-C', root, ...args], { encoding: 'utf8' }))).filter(Boolean); }
 function object(value) { return value !== null && typeof value === 'object' && !Array.isArray(value); }
 function text(value) { return typeof value === 'string' && value.length > 0; }
 function integer(value) { return Number.isInteger(value) && value >= 0; }

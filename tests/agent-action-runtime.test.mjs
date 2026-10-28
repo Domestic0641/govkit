@@ -18,6 +18,8 @@ import {familyCatalog,renderAction,renderWithinTurnReminder,withinTurnReminderSo
 import {projectHistory} from '../.openspec-kit/lib/agent-action-runtime/working-session.mjs';
 import {nativeContext} from '../.openspec-kit/lib/agent-action-runtime/session.mjs';
 import {parseReadableYaml,renderReadableYaml} from '../.openspec-kit/lib/agent-action-runtime/yaml.mjs';
+import {resolveRoute} from '../.openspec-kit/lib/agent-action-runtime/routes.mjs';
+import {collectSelectedFacts} from '../.openspec-kit/lib/agent-action-runtime/facts.mjs';
 import {renderControlReturnFooter,nestInstructionHeadings} from '../.openspec-kit/lib/agent-action-runtime/render.mjs';
 
 const capturedCalls=[];
@@ -2002,3 +2004,40 @@ for (const stop of ['archive divergence', 'post-archive whitespace', 'validation
   assert.deepEqual(qualifySelectedTarget(target,evidence,'osgk-change-complete'),{existing:true,requiredBranch:'change/resume-canary'});
  });
 }
+
+// Line-ending tolerance: each migrated reader gives the LF result for CR LF input.
+const crlf=text=>text.replaceAll('\n','\r\n');
+test('yaml and template readers give the same result for CR LF input',async()=>{
+ const yaml=await readFile(join(root,'.openspec-kit/config/agent-actions/facts.yaml'),'utf8');
+ assert.deepEqual(parseReadableYaml(crlf(yaml)),parseReadableYaml(yaml));
+ const rules=await readFile(join(root,'.openspec-kit/templates/agents-block.md'),'utf8');
+ assert.equal(instructionSection(crlf(rules),'frame-decision-rules',true),instructionSection(rules,'frame-decision-rules',true));
+ assert.ok(instructionPresent(crlf(rules),rules));
+});
+test('route resolution gives the same result for a CR LF checkout',async()=>{
+ const crlfRoot=await mkdtemp(join(tmpdir(),'cgf-crlf-route-'));
+ try{
+  for(const path of ['.openspec-kit/templates/agents-block.md','.agents/skills/osgk-change-execute/SKILL.md']){
+   await mkdir(dirname(join(crlfRoot,path)),{recursive:true});
+   await writeFile(join(crlfRoot,path),crlf(await readFile(join(root,path),'utf8')));
+  }
+  assert.deepEqual(await resolveRoute(crlfRoot,'osgk-change-execute'),await resolveRoute(root,'osgk-change-execute'));
+ }finally{await rm(crlfRoot,{recursive:true,force:true});}
+});
+test('Git-derived facts and targets give the same result when Git output ends lines with CR LF',async()=>{
+ const shim=await mkdtemp(join(tmpdir(),'cgf-crlf-git-'));
+ const realGit=execFileSync('which',['git'],{encoding:'utf8'}).trim();
+ const previousPath=process.env.PATH;
+ const observe=async()=>{
+  const facts=await collectSelectedFacts({root:fixture,ids:['git.branch','git.head','git.changes','repository.identity']});
+  return {facts:facts.map(({definition,value})=>({definition,value})),catalog:await targetCatalog(fixture)};
+ };
+ try{
+  const expected=await observe();
+  // The shim keeps Git's exit status so failing queries still fail.
+  // NUL-separated (-z) output is not line text and keeps its form.
+  await writeFile(join(shim,'git'),`#!/bin/sh\nfor a in "$@"; do [ "$a" = -z ] && exec '${realGit}' "$@"; done\nout=$('${realGit}' "$@"; s=$?; printf x; exit $s)\nstatus=$?\nprintf '%s' "\${out%x}" | sed 's/$/\r/'\nexit $status\n`,{mode:0o755});
+  process.env.PATH=shim+':'+previousPath;
+  assert.deepEqual(await observe(),expected);
+ }finally{process.env.PATH=previousPath;await rm(shim,{recursive:true,force:true});}
+});

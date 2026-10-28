@@ -3,6 +3,7 @@ import { join, resolve } from 'node:path';
 import { projectFile } from './safe-files.mjs';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
+import { splitLines, stripFinalNewline } from '../line-endings.mjs';
 
 export const SLUG = /^[a-z0-9][a-z0-9-]*$/u;
 const ENTRIES = Object.freeze({
@@ -39,7 +40,7 @@ export async function branchTarget(root, branch) {
 }
 
 function coded(code) { return Object.assign(new Error(code), { code }); }
-function git(root, args) { return execFileSync('git', ['-C', root, ...args], { encoding: 'utf8' }).replace(/\r?\n$/u, ''); }
+function git(root, args) { return stripFinalNewline(execFileSync('git', ['-C', root, ...args], { encoding: 'utf8' })); }
 function checkoutBranch(root) {
   try { return git(root, ['symbolic-ref', '--quiet', '--short', 'HEAD']); }
   catch (error) { if (error.status === 1) return null; throw coded('target-worktree-branch-unavailable'); }
@@ -53,7 +54,7 @@ function worktreeIdentity(root) {
     try { return {common: git(root, ['rev-parse', '--path-format=absolute', '--git-common-dir']), branch: checkoutBranch(root)}; }
     catch { throw coded('target-worktree-identity-unavailable'); }
   }
-  const fields = output.split(/\r?\n/u);
+  const fields = splitLines(output);
   if (fields.length !== 2 || !fields[0] || !fields[1] || fields[1] !== 'HEAD' && !fields[1].startsWith('refs/heads/')) {
     throw coded('target-worktree-identity-unavailable');
   }

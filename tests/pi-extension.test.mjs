@@ -112,6 +112,13 @@ test('bundled source separates source development from consumer integrity', asyn
   const statePath = join(root, '.openspec-kit/install-state.json');
   await writeFile(statePath, JSON.stringify(state));
   assert.equal((await inspectBundledSource(root)).kind, 'installed-consumer');
+  // A CR LF entry with its own recorded digest is the same bundled entry.
+  const crlfEntry = (await readFile(BUNDLED_ENTRY, 'utf8')).replaceAll('\n', '\r\n');
+  await writeFile(join(root, BUNDLED_ENTRY), crlfEntry);
+  await writeFile(statePath, JSON.stringify({ ...state, managedFiles: managedFiles.map((entry) => entry.path === BUNDLED_ENTRY ? { ...entry, sha256: digest(crlfEntry) } : entry) }));
+  assert.equal((await inspectBundledSource(root)).kind, 'installed-consumer');
+  await writeFile(join(root, BUNDLED_ENTRY), await readFile(BUNDLED_ENTRY));
+  await writeFile(statePath, JSON.stringify(state));
   // A different loaded implementation is not qualified by matching installed metadata.
   await assert.rejects(() => harness().beforeStart('prompt', root), /bundled-extension-source-mismatch/u);
   await writeFile(statePath, JSON.stringify({ ...state, managedFiles: managedFiles.filter((entry) => entry.path !== BUNDLED_ENTRY) }));

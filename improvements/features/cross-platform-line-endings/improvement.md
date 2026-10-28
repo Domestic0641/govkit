@@ -62,7 +62,7 @@ Current state on `main` (2026-10-15, at `73a756d9`):
   user's Git settings. This is a likely source of mixed endings, not a
   proven one.
 
-### Confirmed working-tree recognition limitation (W2)
+### Confirmed working-tree recognition limitation (W2, taken on by change `cross-platform-line-endings`)
 
 The reviewed `fix-windows-upgrade-recognition-line-endings` change fixes upgrade
 recognition by reading the exact committed base, without checking out files.
@@ -112,10 +112,10 @@ for this enhancement.
   need a one-time `git add --renormalize .` commit, which touches many files
   once, so it must be previewed and approved separately. Projects that
   already have a policy keep it; the Kit only reports conflicts.
-- **B. One shared tolerant reader.** Replace the scattered handling with one
+- **B. One shared tolerant reader** (taken on by change `cross-platform-line-endings`). Replace the scattered handling with one
   helper that normalizes CR LF to LF before parsing or comparing, and test
   every reader with both endings.
-- **C. Catch mixed endings early.** Check governed files, especially accepted
+- **C. Catch mixed endings early** (taken on by change `cross-platform-line-endings`). Check governed files, especially accepted
   specs and change artifacts, for mixed endings before validation, archive or
   completion, and report the exact files with the fix.
 - **D. Change users' global Git settings** (for example `core.autocrlf`).
@@ -124,27 +124,36 @@ for this enhancement.
 - **E. Documentation only.** Simple, but the recorded failures show the
   problem returns without a mechanism.
 
+## Taken on elsewhere
+
+- Change `cross-platform-line-endings` takes on option B (one shared
+  tolerant reader and its test), option C (a mixed-ending check before
+  validation, archive and completion), the W2 working-tree recognition
+  limitation above, and the renormalization of the one CRLF file in this
+  repository. It rejects options D and E.
+
+The rest of this packet describes option A and two related gaps that the
+change leaves open:
+
+- **Other LF-only readers.** Plan Review of that change found Kit modules that
+  split on LF alone and are outside its scope: `agent-action-runtime/render.mjs`,
+  `template.mjs` (lines 134 and 150), `governance-family.mjs`, `integrate.mjs`,
+  `branch-cleanup.mjs`, `session-handoff/snapshot.mjs` and
+  `github-repository-policy.mjs`. They could later use the same shared helper.
+- **Upgrade can write a mixed `AGENTS.md`.** Upgrade writes the LF managed block
+  into the working-tree `AGENTS.md`. In a CR LF checkout the result mixes
+  endings, and the change's tolerant recognition accepts it. Option A's policy
+  prevents the CR LF checkout; a writer that keeps the file's ending would
+  also fix it.
+
 ## Recommendation and likely value
 
-Do these in order:
-
-1. **B and C first.** They are inside the Kit, need no change to projects, and
-   stop the failures that broke validation and tests. Also renormalize the one
-   CRLF file in this repository.
-2. **Then A,** offered at install or upgrade with a preview and owner approval,
-   including the separate renormalize commit.
-
-Steps B and C can be a standalone change at any time; the owner is not using
-OSGK on Windows for now, so the priority is low.
-
-The action framework adds new readers: the checker and renderer, and the
-ledgers and record header (runtime roadmap items C1 and C2). They should
-accept either ending from the start, under the same rule as B, so the cutover
-does not reintroduce the problem.
-
-This removes a recurring source of Windows-only failures and makes results the
-same on every host. Real Windows runs, on `rdp` and `work-laptop`, belong in
-the future change plan, not in this capture.
+Offer option A at install or upgrade, with a preview and owner approval,
+including the separate renormalize commit. Projects that use the Kit would
+then get a predictable line-ending policy instead of one that depends on
+each user's Git settings. The priority is low while the owner is not using
+OSGK on Windows. A plan for A should include real Windows runs on `rdp` or
+`work-laptop`.
 
 ## Related proposals and roadmap fit
 

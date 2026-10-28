@@ -11,6 +11,7 @@ import { resolveExecutable, findExecutable, spawnPortableCommand, completePrefli
 import { resolveRuntime, runtimeMetadata, preparedRuntime, runRuntime } from '../lib/openspec-runtime/index.mjs';
 import {resolveIntegrationTopology,fetchDefault,integrate} from '../lib/integrate.mjs';
 import { inspectPiCompatibility, renderPiCompatibility } from './pi-compatibility-preflight.mjs';
+import { splitLines, toLf } from '../lib/line-endings.mjs';
 
 export const REPOSITORY = 'Domestic0641/openspec-governance-kit';
 export const STATE_SCHEMA = 'osgk-install-state/v3';
@@ -163,6 +164,7 @@ function committedTreeReader(targetRoot, base) {
     return { info: { mode: entry.mode === '100755' ? 0o755 : 0o644 }, bytes };
   }
   return {
+    exactBytes: true,
     readManaged,
     readAgents() {
       const entry = entryAt('AGENTS.md');
@@ -172,16 +174,27 @@ function committedTreeReader(targetRoot, base) {
   };
 }
 
+// Working-tree text may have been converted between LF and CR LF by Git; the
+// recorded digest matches either form of the same text. Binary or non-UTF-8
+// bytes are never converted.
+function matchesIgnoringLineEndings(bytes, digest) {
+  if (bytes.includes(0)) return false;
+  const text = Buffer.from(bytes).toString('utf8');
+  if (!Buffer.from(text, 'utf8').equals(bytes)) return false;
+  const lf = toLf(text);
+  return sha256(Buffer.from(lf, 'utf8')) === digest || sha256(Buffer.from(lf.replaceAll('\n', '\r\n'), 'utf8')) === digest;
+}
+
 export async function recognizeCurrentState(targetRoot, stateInput, readers = {
   readManaged: (path) => noFollowFile(targetRoot, path),
-  readAgents: () => readFile(resolve(targetRoot, 'AGENTS.md'), 'utf8'),
+  readAgents: async () => toLf(await readFile(resolve(targetRoot, 'AGENTS.md'), 'utf8')),
 }) {
   const state = validateInstalledState(stateInput ?? JSON.parse(await readFile(resolve(targetRoot, STATE_PATH), 'utf8')));
   const drift = [];
   for (const entry of state.managedFiles) {
     const actual = await readers.readManaged(entry.path);
     if (!actual) drift.push({ path: entry.path, reason: 'missing' });
-    else if (sha256(actual.bytes) !== entry.sha256) drift.push({ path: entry.path, reason: 'content' });
+    else if (sha256(actual.bytes) !== entry.sha256 && (readers.exactBytes || !matchesIgnoringLineEndings(actual.bytes, entry.sha256))) drift.push({ path: entry.path, reason: 'content' });
     else if (process.platform !== 'win32' && entry.executable !== undefined && Boolean(actual.info.mode & 0o111) !== entry.executable) drift.push({ path: entry.path, reason: 'mode' });
   }
   let agents;
@@ -346,11 +359,11 @@ function statusPaths(root) {
 }
 
 export function resolveGitHubTopology(targetRoot) {
-  const remotes = git(targetRoot, ['remote']).stdout.trim().split(/\r?\n/u).filter(Boolean);
+  const remotes = splitLines(git(targetRoot, ['remote']).stdout.trim()).filter(Boolean);
   if (remotes.length !== 1) throw coded('remote-topology-ambiguous');
   const remote = remotes[0];
-  const fetchUrls = git(targetRoot, ['remote', 'get-url', '--all', remote]).stdout.trim().split(/\r?\n/u).filter(Boolean);
-  const pushUrls = git(targetRoot, ['remote', 'get-url', '--push', '--all', remote]).stdout.trim().split(/\r?\n/u).filter(Boolean);
+  const fetchUrls = splitLines(git(targetRoot, ['remote', 'get-url', '--all', remote]).stdout.trim()).filter(Boolean);
+  const pushUrls = splitLines(git(targetRoot, ['remote', 'get-url', '--push', '--all', remote]).stdout.trim()).filter(Boolean);
   if (fetchUrls.length !== 1 || pushUrls.length !== 1 || fetchUrls[0] !== pushUrls[0]) throw coded('remote-topology-ambiguous');
   const match = fetchUrls[0].match(/^(?:https:\/\/github\.com\/|git@github\.com:)([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+?)(?:\.git)?$/u);
   if (!match) throw coded('remote-topology-ambiguous');
@@ -572,8 +585,8 @@ export function runTarAttempt(args, code, attempt = (commandArgs) => run('tar', 
 export async function extractBundle(archive, root, attempt) {
   const extracted = resolve(root, 'bundle');
   await mkdir(extracted);
-  const listing = runTarAttempt(['-tzf', archive], 'bundle-list-failed', attempt).stdout.split(/\r?\n/u).filter(Boolean);
-  const verbose = runTarAttempt(['-tvzf', archive], 'bundle-list-failed', attempt).stdout.split(/\r?\n/u).filter(Boolean);
+  const listing = splitLines(runTarAttempt(['-tzf', archive], 'bundle-list-failed', attempt).stdout).filter(Boolean);
+  const verbose = splitLines(runTarAttempt(['-tvzf', archive], 'bundle-list-failed', attempt).stdout).filter(Boolean);
   validateArchiveListing(listing, verbose);
   runTarAttempt(['-xzf', archive, '-C', extracted], 'bundle-extraction-failed', attempt);
   const manifestBytes = await readFile(resolve(extracted, 'release-manifest.json'));
