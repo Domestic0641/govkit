@@ -1398,5 +1398,9 @@ test('the CLI returns the coverage refusal before option errors and names malfor
     const owner = await main(['start', '--kind', 'plan', '--coverage', 'bounded', '--owner-request', 'words', '--bogus', 'x'], directory);
     assert.equal(owner.reason, 'unknown-option');
     assert(unknown.usage.includes('a bounded round is reviewed in the presiding session'));
+    const duplicate = await main(['start', '--kind', 'plan', '--coverage', 'bounded', '--coverage', 'bounded', '--round', '1'], directory);
+    assert.equal(duplicate.reason, 'review-coverage-not-isolated'); assert.equal(duplicate.implementation, 'paseo-review');
+    const duplicateOther = await main(['start', '--kind', 'plan', '--coverage', 'new', '--round', '1', '--round', '2'], directory);
+    assert.equal(duplicateOther.reason, 'duplicate-option'); assert.equal(duplicateOther.option, '--round'); assert.equal(duplicateOther.implementation, 'paseo-review');
   } finally { await rm(directory, { recursive: true, force: true }); }
 });

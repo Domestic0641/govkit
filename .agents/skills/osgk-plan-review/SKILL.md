@@ -260,8 +260,8 @@ with these exact values:
    Cite that recorded yes as `--owner-decision`. A correction made in this
    session becomes `effectively new` only as described in Stage 2 (a bounded
    correction found to replace the framing). A helper refusal, limitation or
-   usage text never changes coverage, and `revision` is not a coverage value. Security,
-   permission or other high-rigor factors raise rigor, not coverage.
+   usage text never changes coverage, and `revision` is not a coverage value.
+   Security, permission or other high-rigor factors raise rigor, not coverage.
    Record factor evidence, `new`, `bounded`, `effectively new`, or `unbounded`
    coverage, and Verification, Focused, Deep, or Adversarial rigor. When the owner
    asks for Plan Review, dispatch one isolated read-only Stage 1 from this
@@ -456,10 +456,11 @@ with these exact values:
   serves when meaning changes and states the same coverage). A yes covers the
   fresh planner and the isolated review after it, so Preflight cites this
   record as `--owner-decision` and asks nothing more. A yes that does not
-  answer this question does not approve `effectively new`. Record the decision and
-  owner words, checkpoint, and start
+  answer this question does not approve `effectively new`. Record the
+  decision and owner words, checkpoint, and start
   `session-handoff.mjs start --entry osgk-change-update --fresh-planner effectively-new`
-  under [the harness standard](../../../.openspec-kit/standards/harness-workspaces.md#owner-approved-session-launch). If the next Preflight finds that a correction Stage 2 expected to be
+  under [the harness standard](../../../.openspec-kit/standards/harness-workspaces.md#owner-approved-session-launch).
+  If the next Preflight finds that a correction Stage 2 expected to be
   bounded actually replaced the result or its framing, record that and stop
   for the owner before Stage 1. The owner either accepts it as effectively
   new, which approves the isolated review, or has the correction redone in a

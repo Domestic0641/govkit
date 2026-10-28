@@ -41,7 +41,7 @@ export async function main(args = process.argv.slice(2), cwd = process.cwd()) {
       const key = FLAGS[rest[i]];
       if (!key) { problem ??= ['unknown-option', rest[i]]; if (Object.hasOwn(FLAGS, rest[i + 1])) i -= 1; continue; }
       if (!rest[i + 1] || Object.hasOwn(FLAGS, rest[i + 1])) { problem ??= ['option-missing-value', rest[i]]; i -= 1; continue; }
-      if (Object.hasOwn(flags, key)) throw new Error(`duplicate-option: ${rest[i]}`);
+      if (Object.hasOwn(flags, key)) { problem ??= ['duplicate-option', rest[i]]; continue; }
       flags[key] = rest[i + 1];
     }
     implementation = labelOf(flags.implementation, flags.reviewKind, flags.entry, work);

@@ -227,14 +227,14 @@ length, and target identity are not substitutes. Record one coverage result:
 Classify a correction return by what it replaces, not by its size. A correction
 is `bounded` unless it replaces the result or its framing. Edit size, the number
 of requirements touched and owner-approved changes to protected meaning do not
-make it `effectively new`. The agent may only propose `effectively new`, as an explicit owner question
-naming that coverage and what the correction replaces; only a yes to that
-question makes it so. If a later Preflight finds that a correction expected to
-be bounded replaced the result or its framing, it stops for the owner instead
-of raising coverage. A review-helper refusal, limitation or usage text never
-changes coverage. The yes to that question also approves the
-fresh planner for Change Update and the isolated review after it, so no second
-question is asked.
+make it `effectively new`. The agent may only propose `effectively new`, as
+an explicit owner question naming that coverage and what the correction
+replaces; only a yes to that question makes it so. If a later Preflight finds
+that a correction expected to be bounded replaced the result or its framing, it
+stops for the owner instead of raising coverage. A review-helper refusal,
+limitation or usage text never changes coverage. The yes to that question also
+approves the fresh planner for Change Update and the isolated review after it,
+so no second question is asked.
 
 The recorded provenance, coverage, and rigor control Stage 1 mode:
 
@@ -254,9 +254,9 @@ The recorded provenance, coverage, and rigor control Stage 1 mode:
   only with the owner's yes, and the Stage 2 yes that approved an effectively
   new correction counts (cite it as `--owner-decision`).
 - Automatic Change Review uses isolated Stage 1 only for the first complete
-  delivery. Every later bounded round is reviewed context-integrated; an `effectively
-  new` one needs the owner's yes to an explicit question naming that coverage
-  and what the correction replaces.
+  delivery. Every later bounded round is reviewed context-integrated; an
+  `effectively new` one needs the owner's yes to an explicit question naming
+  that coverage and what the correction replaces.
 - `unbounded` coverage stops for Governance requalification without dispatch.
 
 Context-integrated Stage 1 is still complete and proportionate. For a human
