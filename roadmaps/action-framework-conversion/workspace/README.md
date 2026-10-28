@@ -13,6 +13,11 @@ Links to files that went elsewhere use the old paths; look them up in
 `migration-manifest.tsv` in the `imported/` folder of the change
 `bootstrap-openspec-kit2` (under `openspec/changes/archive/` once archived).
 
+Working-directory and path instructions inside the moved files (handoffs, launch
+prompts, `docs/mapping-brief.md`) refer to the former `~/Dev/osgk-design`
+repository. They now mean this folder, or `openspec-kit2/` for canonical files,
+through `imported/migration-manifest.tsv`.
+
 ## What is here
 
 | Path | What it is |
@@ -20,7 +25,7 @@ Links to files that went elsewhere use the old paths; look them up in
 | `conversion/<workflow>/` | One folder per workflow: its sources, ledger, candidates and the sheet for the owner. |
 | `drafts/`, `drafts.md` | The action and catalogue drafts and their mapping files. |
 | `docs/` | The mapping brief and method, the conversion brief, and the roadmap, task, routing and rule drafts. Handoffs are in `docs/handoffs/` and review prompts in `docs/review-prompts/`. |
-| `STATUS.md`, `HANDOFF.md` | The plan of record and the numbered handoff decisions. |
+| `STATUS.md`, `HANDOFF.md` | The former workspace's status log and numbered handoff decisions. They are history and context; the roadmap ([`../roadmap.md`](../roadmap.md)) is the plan of record. |
 | `bin/` | The mapping scripts (below). |
 
 ## Run the mapping scripts

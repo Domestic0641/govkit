@@ -134,6 +134,17 @@ One host operation under the owner's pre-authorization:
 4. In `~/Dev/vps-infra`: `./vps unexpose osgk-design/framework`, then `./vps expose --id openspec-governance-kit/framework --name "Action framework" --address framework --port 8765` (with `VPS_BY` set), then `./vps check`.
 5. Confirm `~/Dev/osgk-design` is clean and still at `88b464a`, then `rm -rf ~/Dev/osgk-design`. If either check fails, stop and ask the owner.
 
+## 5.1 Change Review round 1 corrections RF1 and RF2
+
+- **Edit:** `roadmaps/action-framework-conversion/workspace/README.md` only (a `modified` manifest row; no moved bytes touched).
+  - **RF1:** the `STATUS.md`, `HANDOFF.md` row now calls them the former workspace's status log and numbered handoff decisions (history and context) and names `../roadmap.md` as the plan of record.
+  - **RF2:** one paragraph says working-directory and path instructions inside moved files (handoffs, launch prompts, `docs/mapping-brief.md`) refer to the former `~/Dev/osgk-design` repository, and now mean this folder, or `openspec-kit2/` for canonical files, through `imported/migration-manifest.tsv`.
+- **Proof:**
+  - `node openspec/changes/bootstrap-openspec-kit2/imported/check-migration.mjs`: 220 of 220 rows, 0 problems.
+  - `git diff --check` over the README: clean.
+  - `openspec validate bootstrap-openspec-kit2 --strict`: valid.
+- **Rewrite reconciliation:** the two added statements were written in the README's existing plain style; no meaning is unresolved.
+
 ## Open items for Change Review and Change Complete
 
 - `check-ledger.mjs` cannot run natively in the workspace (cards are history); proven with cards supplied (see 2.4).
