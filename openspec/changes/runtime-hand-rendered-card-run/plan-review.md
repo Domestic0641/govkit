@@ -38,3 +38,108 @@
 - **Stage 1:** isolated read-only, on the pair the owner confirmed with the
   plan: `claude-bridge/claude-opus-5-5` at medium thinking (proposal,
   "Models").
+
+### Stage 1 (isolated)
+
+- **Reviewer:** Paseo session `c689e1c9-4c89-4c08-87e2-487f41333765`,
+  `paseo-session: contained (pi-reviewer)`. Requested and observed:
+  `pi-reviewer` / `claude-bridge/claude-opus-5-5` / medium. Pair source:
+  owner-named. Reviewed checkpoint `43cd3763`.
+- **Repository post-check:** completed. Limitation as the helper reports it:
+  it cannot detect pushes, writes outside the reviewed worktree, or changes
+  to other branches, worktrees or the stash.
+- **Usability:** usable. The result is complete, labelled and within the
+  reviewed target. Validation found no format problems.
+- **Findings:**
+  - RF1: D2 pastes `linked` rules in full without saying that this departs
+    from the schema and `renderAction`, which link them.
+  - RF2: the always-applying rule `records.privacy` is missing from the
+    card.
+  - RF3: the card's routes leave out the schema's default `findings` route.
+  - RF4: committing a full readable transcript conflicts with the testing
+    standard and is more than the minimum.
+  - RF5: the clone keeps the B1 item, `openspec-kit2/` and worked
+    `idea.intent` examples, which can stand in for the card.
+  - RF6 (minor): no task checks the session's first message, and Human
+    Acceptance 2's record location conflicts between proposal and design.
+- **Reviewer limitations, resolved here:**
+  - `be7f8e81` → `43cd3763` adds only `plan-review.md` (the Preflight
+    record), so the reviewed plan is the plan Preflight saw.
+  - `~/.cache/osgk-b1-run/` does not exist yet.
+  - `paseo run` 0.11.2 takes `-d` (background), `--thinking`, `--label` and
+    `--cwd`, as D5 uses them.
+  - The owner's confirmation was read in Pi session `01a18285`. The preview
+    said "The full run is kept as evidence" and did not specifically present
+    a committed full transcript.
+
+### Stage 2
+
+Each finding was checked against the sources it cites. All six are
+accepted as bounded corrections: each makes the card or the evidence more
+faithful, and none changes the outcome, the boundaries, the effect envelope
+or the owner's card review.
+
+- **RF1: accepted.**
+  - **Verified:** `drafts/rules.md` marks `planning.minimum-sufficiency`,
+    `research.sources-and-depth`, `evidence.validate-relative-to-claim` and
+    `owner.authority` `linked`. Schema §2 shows linked rules as links, while
+    `runtime.md` § Materialization says "rendered in full (not links)".
+  - **Correction:**
+    - D2 keeps pasting linked rules in full. A link to a distillation Kit
+      source would mean nothing to the run agent, and B1 asks whether a card
+      can be enough.
+    - D2 names this as a rendering choice that is shown at the D4 stop.
+    - D7 has the report record the schema/runtime conflict and the link
+      target problem as a C1 requirement.
+- **RF2: accepted.**
+  - **Verified:** `records.privacy` (`rules.md` l.266) and `owner.requests`
+    (l.881) are the two `Applies: always` rules.
+  - **Correction:** D2 item 5 adds the Statement of every `Applies: always`
+    rule. Automated Evidence 1 and task 1.4 check for them.
+- **RF3: accepted.**
+  - **Verified:** schema §6 gives every action a default `findings`
+    re-route to `review.dispose`, and §3's "Batches and interruption"
+    paragraph says where an open line stops the procedure. No drafted
+    preamble topic carries either.
+  - **Correction:** D2 adds both schema texts to the preamble section, as a
+    command would render them, marked as taken from the schema because the
+    drafts have no topic for them. D7 records that gap for C1 and the
+    conversion roadmap.
+- **RF4: accepted.**
+  - **Verified:** `.openspec-kit/standards/testing-and-evidence.md` § Judge
+    and record says to record "a compact per-run record" with brief quotes,
+    and "Do not commit raw transcripts, output streams, session logs".
+  - **Correction:** `run/transcript.md` becomes `run/run-record.md`, a
+    compact step-by-step trace with short quotes and tool-call
+    observations. Its paths are written with `~`. The Pi session file stays
+    on the host as the full evidence, and its path is recorded in
+    `evidence.md`. This keeps "the full run is kept as evidence" from the
+    owner's preview.
+- **RF5: accepted.**
+  - **Verified:** text naming `idea.intent` is found in `roadmaps/action-framework/`,
+    `roadmaps/action-framework-conversion/`,
+    `roadmaps/owner-configured-models-toward-automated-lifecycle-handoffs/`,
+    `openspec-kit2/` and two archived changes
+    (`2026-10-28-runtime-git-pi-spike`,
+    `2026-10-28-bootstrap-openspec-kit2`). No card fact reads any of them.
+  - **Correction:**
+    - D3 removes them in the clone's `b1-run` commit.
+    - Before launch, `grep -rl 'idea\.intent' .` in the clone must return
+      nothing.
+    - D7 adds a report check that lists every file the run agent opened
+      beyond the card's named inputs.
+- **RF6: accepted.**
+  - **Correction:** task 3.2 compares the session's first user message with
+    the approved card. Human Acceptance 2 is recorded in `evidence.md`, and
+    the report quotes it.
+- **Also corrected, from the reviewer's limitations:**
+  - D2's `session` value: the agent writes `$PASEO_AGENT_ID`. The executor
+    records the matching Pi session id beside it, because B3's trailers name
+    Pi session ids.
+  - D5: if the card exceeds 120 KB, it is too large to pass as one argument,
+    and Execute raises this at the D4 stop.
+- **Minimum sufficiency:** unchanged. The corrections add no files beyond
+  renaming the transcript to a smaller run record, no tooling and no host
+  effects.
+- **Route:** Change Update in this session, expected coverage `bounded`,
+  then Plan Review round 2.
