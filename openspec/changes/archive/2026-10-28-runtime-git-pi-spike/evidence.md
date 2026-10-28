@@ -274,3 +274,42 @@ Change Review.
   written by `paseo import` (effect 3). The note above under §3.5 is
   superseded on this point.
 - **Human Acceptance 1:** pending the owner (see `findings.md`).
+
+## Change Complete
+
+- **Frame:** GOVERNED, `osgk-change-complete`. Authority: owner chat
+  2026-10-28 (planner session), "Accept and complete"; Human Acceptance 1
+  passed. Repository policy `balanced`.
+- **Checkpoints:** accepted A = `38cba738`; planning base B = integration
+  target T = `origin/main` `37cc77d2`.
+- **Guards:** Change Review round 1 stable, no blockers, covers delivery
+  `81a27dc3`. Planning complete; 11 of 11 tasks done; `openspec validate
+  --strict` passes. `skip_specs: true` with no delta files, consistent with
+  delivery. Tree clean at A. No other active change; no improvement packet
+  used.
+- **Links:** five Markdown links, all in `evidence.md`, all to
+  `evidence/` files inside the change folder. They resolve unchanged at the
+  archive path, so no rewrite. No incoming references to the active path;
+  the spike scripts reference no repository path.
+- **Roadmap Status:** origin item B3 in `roadmaps/action-framework/roadmap.md`,
+  read at T. Edit unit: the single line `- **Status:** Proposed.`, replaced
+  with `- **Status:** Done; [runtime-git-pi-spike](../../openspec/changes/archive/2026-10-28-runtime-git-pi-spike).`
+  Preparation-entry state: file identical to T, sha256
+  `0e274a368ed3e2bad27c323c39899faeb91b4b039d32d38cef68875d3f37e6b1`.
+- **Practice archive:** `openspec-archive-rehearsal.mjs --target-ref 37cc77d2
+  --roadmap-file roadmaps/action-framework/roadmap.md`: `passed`.
+  Whitespace checks `synchronized-specs` and `prospective-integration` clean,
+  no findings; `specCombination` passed with no comparisons.
+- **Archive:** `openspec-native.mjs archive runtime-git-pi-spike --json
+  --yes` archived as `2026-10-28-runtime-git-pi-spike`, `specsUpdated:
+  false`. `--compare-synced` against the saved rehearsal: `passed`. The
+  active folder is gone; `openspec/specs/` is unchanged.
+- **Strategy reconciliation:** not material. B3 passed, so the roadmap's
+  existing conditionals apply as written: C2's storage follows B3's result
+  and R's launch backend is Pi-native creation. No priority, sequence,
+  dependency, boundary or objective changes, and other items remain open.
+  The report's open items for R (session continuation, model and thinking at
+  import, where the parent link and metadata are shown) and the provisional
+  record path and trailer names are inputs to C2 and R's own planning. No
+  Roadmap Develop follow-up.
+- **Paseo workspace:** retained (ordinary completion).

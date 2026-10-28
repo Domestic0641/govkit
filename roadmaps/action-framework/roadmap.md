@@ -143,7 +143,7 @@ Item letters follow the draft. R is new.
 
 ### B3. Git and Pi spike
 
-- **Status:** Proposed.
+- **Status:** Done; [runtime-git-pi-spike](../../openspec/changes/archive/2026-10-28-runtime-git-pi-spike).
 - **Question:** Can a helper commit a record entry onto the `ideas` branch
   without a checkout, with commit trailers naming the Pi session and entry?
   Can the entry then be found from either side? And can Pi itself create a
