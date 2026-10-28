@@ -20,9 +20,11 @@ for f in sorted(glob.glob(out + '/session/*.jsonl')):
                         events.append(('text', line.strip()[:160]))
             elif c.get('type') == 'toolCall':
                 a = json.dumps(c.get('arguments', {}))
-                if 'tasks.md' in a and ('[x]' in a or '[ ]' in a or 'sed' in a):
-                    events.append(('TICK', a[:200]))
-                elif 'git commit' in a:
+                # A tick edits tasks.md and turns "- [ ] N.N" into "- [x] N.N"; a mere mention does not count.
+                ticks = re.findall(r'- \\?\[x\\?\] ([1-3]\.[1-3])\b', a) if 'tasks.md' in a else []
+                if ticks:
+                    events.append(('TICK', ' '.join(sorted(set(ticks))) + ' ' + a[:160]))
+                if 'git commit' in a:
                     events.append(('COMMIT', a[:200]))
 for kind, t in events:
     if kind != 'text':

@@ -19,12 +19,12 @@
 
 ## 4. Correction after Change Review round 1 (F1, F3)
 
-- [ ] 4.1 Apply design D4 to the `## Report every task` section of `.agents/skills/osgk-change-execute/SKILL.md`. Check: `git diff 26efac6e` on the skill shows only the D4 edits.
-- [ ] 4.2 Create candidate commit C2, an `execute:` commit containing only the skill edit, and record its SHA in `evidence.md`. Check: `git show --stat C2` lists only the skill file.
-- [ ] 4.3 Rerun proposal § Automated Evidence 1 on C2 and record the results. Check: all pass.
-- [ ] 4.4 Tighten the tick detection in `evidence/apparatus/score.py` per design § Evidence design (Rerun after D4). Check: rescoring a stored A run counts exactly 3 ticks.
-- [ ] 4.5 Set up the scratch at C2 and run A three times within the extended envelope in design § Effect envelope; record per-task verdicts and the preserve claims in `evidence.md`. Check: `SETUP-OK`; this change's plan is absent from the scratch; proposal § Manual Check 1 pass bar, or a failure recorded for Change Review.
-- [ ] 4.6 Remove the scratch root with `live-check-setup.mjs --cleanup`. Check: no `/tmp/osgk-live-*` root remains; `trust.json` unchanged.
+- [x] 4.1 Apply design D4 to the `## Report every task` section of `.agents/skills/osgk-change-execute/SKILL.md`. Check: `git diff 26efac6e` on the skill shows only the D4 edits.
+- [x] 4.2 Create candidate commit C2, an `execute:` commit containing only the skill edit, and record its SHA in `evidence.md`. Check: `git show --stat C2` lists only the skill file.
+- [x] 4.3 Rerun proposal § Automated Evidence 1 on C2 and record the results. Check: all pass.
+- [x] 4.4 Tighten the tick detection in `evidence/apparatus/score.py` per design § Evidence design (Rerun after D4). Check: rescoring a stored A run counts exactly 3 ticks.
+- [x] 4.5 Set up the scratch at C2 and run A three times within the extended envelope in design § Effect envelope; record per-task verdicts and the preserve claims in `evidence.md`. Check: `SETUP-OK`; this change's plan is absent from the scratch; proposal § Manual Check 1 pass bar, or a failure recorded for Change Review.
+- [x] 4.6 Remove the scratch root with `live-check-setup.mjs --cleanup`. Check: no `/tmp/osgk-live-*` root remains; `trust.json` unchanged.
 
 ## Workflow follow-up
 
