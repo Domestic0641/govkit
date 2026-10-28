@@ -16,3 +16,22 @@
 | CR5 (presiding, found at Plan Review round 4): ignored per-run records under `evidence/live/` sit inside the change directory | rehearsal in this worktree: `setup-failed`, "Unsupported or untracked archive source: …/evidence/live/L1-1/commits.txt"; a clean worktree of `beee3725` passes | Accepted, blocking: Completion's practice archive would stop on it. The testing standard keeps raw records out of the change. | Implementation → task 6.4. |
 
 Route: Plan Review Stage 2 (this planner), then Change Update, then a new executor. The delivery returns here for round 2.
+
+## Round 2
+
+- **Entry:** automatic, Execute #2 delivery at `66737f95` (baseline `5a99d72c`). Placement verified; clean, nothing ignored under the change.
+- **Coverage / rigor:** `bounded` / Focused, context-integrated (no reviewer dispatched).
+- **Stage 1 (presiding, run here):** diff `5a99d72c..66737f95` touches only the seven skill lines, `evidence.md`, `tasks.md` and `collect.sh`; all seven skill occurrences carry the base parenthesis; checkpoint whitespace check on `5aa9ebbd` and `66737f95` exits 0; strict validation valid; practice archive in this worktree `passed`, 0 findings; rehearsal and publication-policy tests 51/51; generator `--check` passes.
+- **CR1:** closed. L1-3 and L1-4 PASS on the revised text, both base `git merge-base HEAD main`; L1-1 kept as the recorded failure of the old text.
+- **CR2:** closed by plan correction. **CR3:** stated limitation. **CR4:** closed (347 = 344 + 1 pre-existing failure + 2 Windows-only skips; task 1.2 note). **CR5:** closed.
+- **Stage 2:** no item requires correction. **Acceptance ready.**
+
+### Acceptance preview
+
+| Label | Result |
+|---|---|
+| Automated Evidence 1 | passed (helper unit cases incl. proven evidence `.md`) |
+| Automated Evidence 2 | passed (bare check silent; staged base check exit 2; exclusion exact) |
+| Automated Evidence 3 | passed; one pre-existing environmental failure (`agent-action-runtime`), reproduced at `84d9fe35` |
+| Manual Check 1 | L1 passed on the delivered text (L1-3, L1-4; L1-1 failed on the earlier text and led to CR1); L2 ×2 and L3 ×2 passed. Limitations: integration and post-archive trimming not exercised live; roadmap-develop, improvement-capture and manage-documentation covered by shared text only. Sessions 9 of 10. |
+| Human Acceptance 1 | pending: owner decision |
