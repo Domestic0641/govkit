@@ -42,25 +42,34 @@ from:
 
 ## Decisions
 
-### D1. Render the card by hand, in the rendered view's order, with source text verbatim
+### D1. Render the card by hand, in the owner's layout, with source text verbatim
 
 The card is one Markdown file, `card.md`, in this change folder. Each
-section's text is copied verbatim from its source in Context. Only
-headings, the run block (D2 item 2) and the pasted fact values are written
-for the card. The order follows `renderAction`, which is the nearest thing
-to C1's output that exists. The card also carries four things that view
-does not: the preamble, the fact values and the full template text, which
-an action command pastes, and the action's Notes (see below).
+source text is copied verbatim from its source in Context. The layout is
+the one the owner directed at the first card review (round 1 of task 1.5;
+the owner's words are in `evidence/owner-card-review-1.md`): what the agent
+acts on comes first, and reference material (facts and rules in full)
+comes last, each rule given once. B1 therefore tests the owner's layout,
+not `renderAction`'s order. The first card, in `renderAction` order, is
+kept at checkpoint `b8821362` for comparison, and the report records that
+the drafted layout was not run (D7).
+
+Text written for the card is kept to the list in D2 ("Text written for the
+card"). Everything else on the card is verbatim source text, a pasted fact
+value or a heading.
 
 Alternatives rejected:
-- **Summarizing the sources.** That would test the summary, not what a
-  renderer would produce.
+- **Running the drafted `renderAction` layout.** The owner judged it worse
+  at the card review. Running it would test a layout the owner has already
+  set aside.
+- **Summarizing the sources in place of their text.** That would test the
+  summary. The always-on summaries sit above the full text, which stays on
+  the card.
 - **Linking to the sources.** B1 asks whether the card alone is enough, and
   links would let the agent reach material the card does not carry.
 - **Leaving out the action's Notes.** They hold behaviour the agent needs,
-  for example that "revise" returns to `develop-objective`. B1's card holds
-  "the action", so the Notes are included. Whether C1 should render them is
-  a question for the report.
+  for example that "revise" returns to `develop-objective`. Which Notes
+  sentences stay is the owner's choice at the round-2 card stop (D4).
 
 ### D2. Card contents
 
@@ -91,64 +100,90 @@ In this order:
        supplied report;
    - the record header: there is no header helper, so the agent writes the
      header lines itself under rule `record-header`, using the values above;
+   - the open items addressed to this action: a first run, none, in the
+     form the `open-items` Statement describes;
    - do not commit. Route commands do not exist yet. To take a route, the
      agent names the route and what its commit would carry, then stops.
-3. **Action header:** id, title, profile `planner`, context `same`. The
-   card states why the context is `same` here: this is a first run, so the
-   Context field's contingency has no review line to read.
-4. **Purpose:** verbatim.
-5. **Preamble:**
-   - the full Statement of `blocked-route`, `context-rules`,
-     `record-header` and `open-items`;
+3. **Action heading and Purpose:** the action's id and title, then its
+   Purpose verbatim. Profile and Context are not shown: the owner directed
+   that the runtime keep them internal.
+4. **How to work this action** (written for the card): read the always-on
+   rules; follow the procedure step by step, checking the rules and facts
+   each step references; write each entry under its template, with the
+   header as `record-header` says; finish by naming the route the
+   procedure selects and what its commit would carry, then stop.
+5. **Always-on rules:** one line each, saying what the rule covers and
+   pointing to its full text in item 11. They cover:
+   - the preamble topics `blocked-route`, `context-rules`, `record-header`
+     and `open-items`;
    - the batching rule (schema §4's batching text);
-   - the Statement of every rule whose `Applies` field is `always`
-     (`owner.requests` and `records.privacy` in the drafts);
-   - the schema's default `findings` route (the "Default `findings` route"
-     paragraph of schema §6) and the "Batches and interruption" paragraph of
-     schema §3, which says where an open review line stops the procedure.
-     No drafted preamble topic carries these two, so the card marks them as
-     taken from the schema, and the report records the gap (D7).
-6. **Open items addressed to this action:** the header line "A first run:
-   no open items." and the empty other-lines list, in the form the
-   `open-items` Statement describes.
-7. **Facts**, each with its definition and its value:
-   - `project.inventory`: the clone's `openspec list` output (active changes
-     with task status) and `openspec list --specs` output, pasted;
-   - `project.context`: the clone's `openspec/config.yaml` context, pasted,
-     or "none" if it has none;
-   - `idea.summary`: "No idea has an intent entry yet." Below that, under a
-     heading that marks it as a stand-in, the title and one-sentence
-     observation of each active packet in `improvements/features/`. This
-     gives `review-objective`'s overlap check something real to compare.
-     The stand-in is recorded in the report;
-   - `project.spec-text` (selective): its definition, and the helper
-     command `node <absolute OpenSpec CLI path> show <spec-id> --type spec`
-     for reading a spec in full. The executor checks this command in the
-     clone before rendering.
-8. **Procedure:** the seven steps verbatim, in order, each with its type
-   and label. The full Statement of each rule a step cites follows that
-   step, as in `renderAction`. A rule cited by more than one step is pasted
-   in full at its first use, and later steps name it as "above". Stops,
-   options, asks, `Produces`, `Mutates`, `Of`, `Against` and `Blocked if`
-   lines are kept.
+   - every rule whose `Applies` field is `always` (`owner.requests` and
+     `records.privacy` in the drafts);
+   - the schema's default `findings` route (schema §6) and the "Batches
+     and interruption" paragraph (schema §3), marked as taken from the
+     schema because no drafted preamble topic carries them.
 
-   **Rendering choice: linked rules are pasted in full.** Four cited rules
-   are marked `linked` (`planning.minimum-sufficiency`,
-   `research.sources-and-depth`, `evidence.validate-relative-to-claim`,
-   `owner.authority`). Schema §2 and `renderAction` show such rules as a
-   link to their Kit source, which is a distillation reference the run
-   agent could not use. `runtime.md` § Materialization says rules are
-   rendered in full. The card follows `runtime.md` and pastes their
-   Statements. Execute shows this choice at the D4 stop, and the report
-   records the conflict for C1 (D7).
-9. **Records:** the action's Records lines, each followed by the full text
-   of its template (intent, idea-ledger review, research report), verbatim
-   including the templates' comment lines.
-10. **Routes:** `pursue now` → `idea.research`; `route elsewhere` →
-    `governance.routing`; and the defaults `blocked` → `review.dispose` and
-    `findings` → `review.dispose`, with their `Decided by` lines.
-11. **Notes:** the action's Notes, verbatim, including rule
-    `review.isolation`'s Statement, which the Notes cite.
+   A rule's line is its `Intent` field from `drafts/rules.md`, verbatim.
+   The preamble topics and schema texts have no such field, so their lines
+   are written for the card.
+6. **Procedure:** the seven steps verbatim, in order, each with its type
+   and label. Under each step, its rule, fact and helper ids only, as
+   references to items 10 and 11. Stops, options, asks, `Produces`,
+   `Mutates`, `Of`, `Against` and `Blocked if` lines are kept.
+7. **Records and templates:** the action's Records lines, each followed by
+   the full text of its template (intent, idea-ledger review, research
+   report), verbatim including the templates' comment lines.
+8. **Routes:** `pursue now` → `idea.research`; `route elsewhere` →
+   `governance.routing`; and the defaults `blocked` → `review.dispose` and
+   `findings` → `review.dispose`, with their `Decided by` lines.
+9. **Notes:** the action's Notes, verbatim, less any sentences the owner
+   drops at the round-2 card stop (D4).
+10. **Facts**, each with its definition and its value:
+    - `idea.summary`, as the idea inventory: "No idea has an intent entry
+      yet." Below that, under a heading that marks it as a stand-in, every
+      active packet in `improvements/features/` with its title, its status
+      (intent, sequence, changes: all none today) and the opening of its
+      observation, the run's own idea marked as such. The owner directed
+      this inventory shape. It gives `review-objective`'s overlap check
+      something real to compare;
+    - `project.inventory`, in two parts: active changes with task status
+      (the clone's `openspec list` output) and specs (the clone's
+      `openspec list --specs` output). A note written for the card says the
+      specs part is for whether the objective concerns a capability the
+      project already has, which agrees with step 3's verbatim text;
+    - `project.context`: the clone's `openspec/config.yaml` context, pasted,
+      or "none" if it has none;
+    - `project.spec-text` (selective): its definition, and the helper
+      command `node <absolute OpenSpec CLI path> show <spec-id> --type spec`
+      for reading a spec in full. The executor checks this command in the
+      clone before rendering.
+11. **Rules in full,** each given exactly once: the preamble topics, the
+    batching rule and the two schema texts, the always-apply rules, then
+    every rule a step or the Notes cite (including `review.isolation`), in
+    the order the procedure first cites them.
+
+**Rendering choice: linked rules are pasted in full.** Four cited rules
+are marked `linked` (`planning.minimum-sufficiency`,
+`research.sources-and-depth`, `evidence.validate-relative-to-claim`,
+`owner.authority`). Schema §2 and `renderAction` show such rules as a link
+to their Kit source, which is a distillation reference the run agent could
+not use. `runtime.md` § Materialization says rules are rendered in full.
+The card follows `runtime.md` and pastes their Statements. The report
+records the conflict for C1 (D7).
+
+**Text written for the card.** Only these, besides headings and pasted
+fact values:
+- the opener (item 1) and the run block (item 2);
+- the how-to section (item 4);
+- the always-on lines for the preamble topics and the two schema texts
+  (item 5);
+- the stand-in inventory lines (item 10) and the note on the specs part
+  (item 10);
+- the one-line headers that introduce sections (for example "Each rule is
+  given once").
+
+D7 lists each with the design owner it needs, because C1's and A4a's proofs
+expect a renderer to reproduce this card from adopted text.
 
 Automated Evidence 1 checks this list against the finished card.
 
@@ -194,11 +229,18 @@ Automated Evidence 1 checks this list against the finished card.
 
 ### D4. Owner card review before the run
 
+Round 1 of this review led to the owner's layout (D1) and to Plan Review
+round 3. The steps below apply to every round.
+
 1. Execute writes `card.md` per D1–D2 and records Automated Evidence 1.
 2. Execute stops and shows the owner:
    - the card's path and a short outline of its sections;
    - the exact launch command (D5), including provider, model and thinking;
-   - any place where rendering needed a choice D2 does not settle.
+   - any place where rendering needed a choice D2 does not settle;
+   - at round 2: whether the Notes keep or drop their Context-contingency
+     and drafting-history sentences. The executor recommends dropping
+     them, because they are runtime-internal, as the owner said of Profile
+     and Context, and keeping the behavioural notes.
    The owner may read `card.md` directly. The kit's front end (`/drafts`,
    "Rendered" view) shows the same action for comparison.
 3. On requested changes, Execute edits the card and asks again. A change to
@@ -271,12 +313,8 @@ Automated Evidence 1 checks this list against the finished card.
    material the agent needed and the card did not carry, from card content
    the agent did not use or that got in its way, or from a rendering choice
    D1 or D2 had to make. Each requirement states what C1 must do and the
-   evidence behind it. It always includes these, from planning:
-   - linked rules: the schema and `renderAction` link them, `runtime.md`
-     pastes them, and the link target is a distillation reference (D2
-     item 8);
-   - the default `findings` route and the open-line stop exist only in the
-     schema, with no drafted preamble topic (D2 item 5).
+   evidence behind it. The requirements known from planning are in
+   section 5 under C1.
 3. **Not tested by B1.**
    - **Re-entry (B2 case 2):** a routed correction reaching an idea that
      already has an intent entry, which the owner asked about at
@@ -288,12 +326,47 @@ Automated Evidence 1 checks this list against the finished card.
    - The draft text, not adopted text.
    - The scratch clone, not C3's test environment.
    - The host-wide `AGENTS.md` (D3 step 6).
-   - The `idea.summary` stand-in (D2 item 7).
+   - The `idea.summary` stand-in (D2 item 10).
    - The material removed from the clone (D3 step 3), and every file the
      agent opened beyond the card's inputs (from `run/run-record.md`).
    - One idea, one run and one model.
-   - The owner's knowledge of the plan.
-5. **Observations.** Anything else C1, C2 or B2 should know.
+   - The owner's knowledge of the plan, and that the owner co-designed
+     the card's layout before judging Human Acceptance 2.
+   - The drafted `renderAction` layout was not run; B1 ran the owner's
+     layout (D1).
+5. **Design questions for the conversion roadmap and other runtime
+   items.** Each entry names its item, the owner's words and B1's
+   evidence. The change writes no roadmap; Change Complete's roadmap
+   reconciliation routes them. From planning:
+   - **Conversion A3, then A4a:**
+     - the preamble topics lack the bold paragraph lead-ins the rules use,
+       and have no one-line summary field like the rules' `Intent`;
+     - the "How to work this action" text needs a design source;
+     - whether always-on rules and the preamble belong in `AGENTS.md`,
+       loaded once, rather than on every card (untested in B1: the clone
+       has no `AGENTS.md` by design);
+     - the inventory traces each idea to its sequence and changes
+       (`idea.summary`'s definition);
+     - whether `idea.intent` compares the objective with specs, or reads
+       specs only when one bears on the objective;
+     - whether the action's Notes are agent-facing;
+     - the default `findings` route and the open-line stop have no drafted
+       preamble topic.
+   - **C1:** the card's layout: Profile and Context kept internal; a fixed
+     how-to section; always-on rules summarized up front; step rules by
+     reference; each rule rendered once; what the agent acts on above
+     reference material; linked rules (D2).
+   - **C2:** the header comes from the record writer and the agent writes
+     only the body; the derived status of ideas, sequences and changes;
+     whether a helper pre-fills an entry with its template's headings.
+   - **C3:** what an action command pastes, and how content divides
+     between the card and `AGENTS.md`.
+   - **A6, then R:** the related-targets view that shows ideas and changes
+     together.
+   - **The card-only text** (D2, "Text written for the card"), each piece
+     with the item that must give it a design source, and whether C1's and
+     A4a's proof wording ("reproduces B1's card") must change.
+6. **Observations.** Anything else C1, C2 or B2 should know.
 
 ## Effect envelope
 

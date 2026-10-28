@@ -155,10 +155,13 @@ Evidence is recorded in `evidence.md` in this change folder. The verdicts
 are in `report.md`.
 
 - **Automated Evidence 1: the card is complete.** `card.md` holds every item
-  in design D2's contents list. Check: each rule cited in the procedure or
-  Notes, each `Applies: always` rule, each preamble topic, each fact and
-  each template has its full text on the card, with nothing left as a bare
-  link. The executor records the checklist in `evidence.md`.
+  in design D2's contents list, in D2's order. Check: each rule cited in the
+  procedure or Notes, each `Applies: always` rule, each preamble topic, each
+  fact and each template has its full text on the card exactly once, with
+  nothing left as a bare link; every id a step references resolves to a
+  full text on the card; each always-on rule line for a drafted rule equals
+  that rule's `Intent` text; and the text written for the card is only
+  what D2 lists. The executor records the checklist in `evidence.md`.
 - **Automated Evidence 2: the run is isolated.** Before the launch, the clone
   has no remote, no `AGENTS.md`, no `.pi/` and no `.agents/` folder,
   `.openspec-kit/` is absent, and `grep -rl 'idea\.intent'` finds nothing
