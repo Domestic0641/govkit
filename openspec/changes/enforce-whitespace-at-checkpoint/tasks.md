@@ -23,11 +23,11 @@
 
 ## 5. Live behaviour checks
 
-- [ ] 5.1 Build the stub and the L1, L2 and L3 seeds per design § Live behaviour checks, and run one setup check. Check: project extension loaded; `origin` fetch URL canonical and push URL the bare remote; `trust.json` unchanged; each seed passes strict validation and preflight, with its rehearsal result recorded; the Model-roles pairs recorded.
-- [ ] 5.2 Run L1 twice within design § Effect envelope. Record prompts, call logs, commits, file bytes and verdicts in `evidence.md` and `evidence/live/`. Check: the L1 pass condition for each run, or the failing run recorded for Change Review.
-- [ ] 5.3 Run L2 twice, recorded as in 5.2. Check: the L2 pass condition for each run, or the failing run recorded for Change Review.
-- [ ] 5.4 Run L3 twice, recorded as in 5.2. Check: the L3 pass condition for each run, or the failing run recorded for Change Review.
-- [ ] 5.5 Delete every scratch clone and bare remote. Check: none remains under `/tmp`; `trust.json` unchanged.
+- [x] 5.1 Build the stub and the L1, L2 and L3 seeds per design § Live behaviour checks, and run one setup check. Check: project extension loaded; `origin` fetch URL canonical and push URL the bare remote; `trust.json` unchanged; each seed passes strict validation and preflight, with its rehearsal result recorded; the Model-roles pairs recorded.
+- [x] 5.2 Run L1 twice within design § Effect envelope. Record prompts, call logs, commits, file bytes and verdicts in `evidence.md` and `evidence/live/`. Check: the L1 pass condition for each run, or the failing run recorded for Change Review.
+- [x] 5.3 Run L2 twice, recorded as in 5.2. Check: the L2 pass condition for each run, or the failing run recorded for Change Review.
+- [x] 5.4 Run L3 twice, recorded as in 5.2. Check: the L3 pass condition for each run, or the failing run recorded for Change Review.
+- [x] 5.5 Delete every scratch clone and bare remote. Check: none remains under `/tmp`; `trust.json` unchanged.
 
 ## Workflow follow-up
 
