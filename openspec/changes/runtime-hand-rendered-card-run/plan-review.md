@@ -227,3 +227,81 @@ or the owner's card review.
   `~/.cache/osgk-b1-review/round3-external-reviewer-handoff.md`.
 - **Next:** the owner chooses between the external handoff and keeping
   Stage 1 in this session. Stage 2 waits for an admitted Stage 1.
+
+### Stage 1 result admitted from the session record (owner direction)
+
+- **Owner direction:** "Wait, you just sent this to an independent
+  reviewer? And the reviewer disappeared? Just find the pie session a
+  record." The owner overrides the refusal for this result. This is
+  recorded as **waived**, not passed: the helper's own collection did not
+  admit it.
+- **Source:** the reviewer's Pi session `01a18412-377d-71ef-a1b9-4b28113182a5`
+  (Paseo agent `adb134a8`, archived). Its final assistant message is one
+  complete result between the `<<<OSGK-REVIEW-RESULT` and
+  `OSGK-REVIEW-RESULT>>>` markers (14,309 bytes), with findings and a
+  limitations section. Kept outside the repository at
+  `~/.cache/osgk-b1-review/round3-stage1-result.md`.
+- **Helper defect observed:** the helper reported `review-result-unlocated`
+  although the session's last message holds a complete, marked result.
+  The cause was not investigated. It is a candidate improvement for the
+  session-handoff helper, outside this change.
+- **Usability:** usable. In scope, labelled, read-only (the repository
+  post-check completed and the worktree was unchanged).
+- **Feedback items assessed by the reviewer:** each part of the owner's
+  three comments is divided into "now, in B1" and "later", by roadmap item.
+- **Findings:**
+  - RF1: the restructured card no longer matches design D1/D2, Automated
+    Evidence 1 or tasks 1.3–1.4; the plan does not say B1 now tests the
+    owner's layout.
+  - RF2: C1's and A4a's proofs ("reproduces B1's card") cannot be met
+    while card-only text has no design source. Rules already have an
+    `Intent` field that could source the one-liners.
+  - RF3: D7 sends findings only to C1, C2 and B2, but most of the
+    feedback belongs to the conversion roadmap (A3, A4a, A6) and to C3
+    and R.
+  - RF4: inconsistencies in the card: (a) the Notes still carry Context
+    and drafting-history text; (b) the added specs note contradicts the
+    verbatim step 3; (c) "two parts" where there are three.
+  - RF5: the owner co-designed the card, which weakens Human Acceptance 2.
+
+### Stage 2
+
+- **RF1: accepted. Bounded correction.** My earlier statement to the owner
+  that no plan update was needed was wrong. The owner's layout is now what
+  B1 tests, and the plan must say so.
+  - **Verified:** D1 requires renderAction order and verbatim text, D2
+    item 3 includes Profile and Context, task 1.3 checks "D2's order".
+  - **Correction:** D1 and D2 describe the owner-directed layout and list
+    every piece of text written for the card. Automated Evidence 1 and
+    tasks 1.3–1.4 check against it. D7's limitations say the drafted
+    layout was not run. The restructured card is kept.
+- **RF2: accepted.**
+  - **Verified:** every rule in `drafts/rules.md` has an `Intent` field
+    (for example `planning.explore-stance`, l.15–16).
+  - **Correction:** the always-on rule one-liners are built from each
+    rule's `Intent` text. Preamble topics and schema texts have no such
+    field, so their one-liners stay written for the card. D7 lists every
+    piece of card-only text and the design owner it needs. Whether the C1
+    and A4a proof wording must change is raised at Change Complete's
+    roadmap reconciliation.
+- **RF3: accepted.** D7 gains a section, "Design questions for the
+  conversion roadmap and other runtime items", with each entry naming its
+  item (A3, A4a, A6, C2, C3, R), the owner's words and B1's evidence. The
+  change still writes no roadmap. Routing happens at Change Complete.
+- **RF4: accepted.**
+  - (b) and (c): the specs note is reworded to agree with step 3 ("for
+    whether the objective concerns a capability the project already
+    has"), and "two parts" is corrected.
+  - (a): an owner choice. At the round-2 card stop Execute asks whether
+    the Notes keep or drop their Context-contingency and drafting-history
+    sentences, recommending drop (runtime-internal, as the owner said of
+    Profile and Context) and keeping the behavioural notes. The choice is
+    recorded as a deviation.
+- **RF5: accepted.** D7's limitations add that the owner co-designed the
+  card's layout before judging Human Acceptance 2.
+- **The owner's question, answered from this assessment:** "now" is the
+  card already restructured plus RF1, RF2, RF4 and RF5; "later" is the
+  D7 routing section from RF3.
+- **Route:** Change Update in this session, expected coverage `bounded`,
+  then Plan Review round 4 in this session, then a fresh Change Execute
+  launch that resumes at task 1.5.
