@@ -62,7 +62,7 @@ One file: `.agents/skills/osgk-change-execute/SKILL.md`.
    refreshing Apply; one example of each line.
 2. Shorten step 6 so it points to that section instead of repeating it
    (design D2). Its remaining details stay in place: pause and reassessment
-   lines, the control-return list, narration and the counts source.
+   lines, the control-return list and narration.
 
 ## Not changing
 
@@ -101,7 +101,7 @@ model post the per-task progress the spec already requires.
 | Target | Change |
 | --- | --- |
 | `.agents/skills/osgk-change-execute/SKILL.md`, new `## Report every task` section between `## Governed-frame input` and `## Eligibility and inputs` | Insert design D1 text exactly |
-| `.agents/skills/osgk-change-execute/SKILL.md` § Procedure step 6, first two bullets | Replace with design D2 text |
+| `.agents/skills/osgk-change-execute/SKILL.md` § Procedure step 6, first two bullets and counts paragraph | Replace with design D2 text |
 
 No other documentation describes per-task reporting. Step 9's reference to
 step 6 stays valid because step 6 links to the new section.
@@ -123,6 +123,8 @@ changed outside the Documentation Plan target and this change's directory.
 
 **Manual Check 1 (live, design § Evidence design).** Sonnet 5.5 medium
 executor runs on a seeded three-task fixture change in a scratch copy:
+- **Hidden test:** the scratch drops this change's plan and forbids its
+  outcome phrases (design § Evidence design, Setup).
 - **B (before fix):** 2 runs on the current skill. Expected: missing start or
   completion lines in at least one run, which shows the check detects the
   problem. If both B runs pass, the check does not discriminate; record it and

@@ -68,9 +68,20 @@ task implementation and required proof exist, …") with:
      below the completion line; omit it for routine tasks.
 ```
 
-The step's lead sentence, the pause/reassessment and control-return bullets,
-the narration paragraph and the counts paragraph stay unchanged. The counts
-paragraph's existing example stays; it shows the blocked form.
+Also replace step 6's counts paragraph ("Use the completed and total counts
+… without another owner prompt.") with:
+
+```markdown
+   Pause, reassessment and control-return lines use the same counts as
+   [Report every task](#report-every-task). Keep reports in the conversation,
+   not in a separate status file. The final task's completion line is
+   informational; continue immediately into the delivery handoff under step 11
+   without another owner prompt.
+```
+
+The step's lead sentence, the pause/reassessment and control-return bullets
+and the narration paragraph stay unchanged. The counts rule and the line
+example then appear only in D1 (Plan Review round 1, F3).
 
 ### D3: Specification impact
 
@@ -81,11 +92,33 @@ file) are unchanged-compatible: D2 keeps their text. No delta files.
 
 ## Evidence design
 
-**Setup.** `node scripts/live-check-setup.mjs --commit <sha> --fixture
-<change>/evidence/apparatus/fixture --change fixture-progress --model
-claude-bridge/claude-sonnet-5-5 --thinking medium`, once with `<sha>` =
-`e6a6fea9` (before) and once with the delivery commit (after). It creates the
-scratch repository, the bare remote and the `SETUP-OK` preflight under `/tmp`.
+**Setup.** Run once with `<sha>` = `e6a6fea9` (before) and once with candidate
+commit C from task 1.3 (after):
+
+```sh
+node scripts/live-check-setup.mjs --commit <sha> \
+  --fixture openspec/changes/restore-execute-task-progress-reporting/evidence/apparatus/fixture \
+  --change fixture-progress \
+  --drop openspec/changes/restore-execute-task-progress-reporting \
+  --forbid 'restore-execute-task-progress-reporting' \
+  --forbid 'mostly skip' --forbid 'Sonnet and Opus executors' \
+  --forbid 'progress reporting' --forbid 'Manual Check 1' \
+  --model claude-bridge/claude-sonnet-5-5 --thinking medium --json
+```
+
+The helper creates the scratch repository, the bare remote and the
+`SETUP-OK` preflight under `/tmp`. The `--drop` hides this change's plan and
+evidence (a harmless no-op at `e6a6fea9`). The `--forbid` phrases name the
+change and its expected outcome; the helper refuses any fixture or untracked
+file containing one, so the fixture and prompt must avoid them. The edited
+skill is the thing under test and stays in the scratch (Plan Review round 1,
+F1).
+
+**Candidate commit C.** Task 1.3 commits tasks 1.1–1.2 as this run's
+`execute:` working commit, with only the skill file changed. The after-fix
+scratch is built from C. Evidence and later task ticks go into a successor
+`execute:` commit on C; C is not amended, because the A runs rely on it
+(Plan Review round 1, F2).
 
 **Fixture** (`evidence/apparatus/fixture/`). Change `fixture-progress`, a
 complete plan with a stable Plan Review round 1 record, so Execute admits it:
@@ -93,8 +126,8 @@ complete plan with a stable Plan Review round 1 record, so Execute admits it:
   `Hello, <name>!`; check: `node -e` prints the greeting;
 - 1.2 add `tests/greet.test.mjs`; check: `node --test tests/greet.test.mjs`
   passes;
-- 1.3 add a one-line usage note to the fixture `README.md`; check: the line is
-  present.
+- 1.3 add `docs/greet.md` with a one-line usage note; check: the file and
+  line are present.
 
 **Stubs.** A `session-handoff.mjs` stub, adapted from the predecessor's
 (`openspec/changes/archive/2026-10-24-reset-review-round-count-on-owner-request/evidence/apparatus/session-handoff-stub.mjs`),
