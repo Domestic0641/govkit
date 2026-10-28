@@ -16,3 +16,25 @@
     local `evidence/live/` files (`.gitignore:10`).
   - Practice archive from a clean clone of `3d2d8a66`: `passed`, with no
     paths.
+
+### Stage 1 result
+
+- **Reviewer:** Paseo session `6aa0e67c`, `pi-reviewer`, isolated and
+  read-only. The post-check completed. Checkpoint reviewed: `70e96af4`.
+- **Findings:** 4 material, plus 2 minor observations.
+
+### Stage 2 assessment (presiding)
+
+| ID | Finding | Check | Decision and remedy |
+| --- | --- | --- | --- |
+| CR-1 | The live-check proof is missing from the delivered result | Confirmed. `testing-and-evidence.md` § Verdicts requires a compact per-run record in `evidence.md` and forbids committing raw logs; `evidence/live/` is ignored (`.gitignore:10`), so `evidence.md`'s links are dead | Accept. Add a compact record for each of the 3 L1 runs to `evidence.md`: the prompt, the verdict, the recorded round 2 coverage line, the call-log lines (or "no helper calls") and the decisive observations, quoted briefly. Remove the links into `evidence/live/`. Commit no raw files |
+| CR-2 | A duplicate option skips the coverage refusal and is labelled `manual` | Reproduced: `start --kind plan --coverage bounded --coverage bounded` gives `duplicate-option: --coverage`, `implementation: manual` | Accept. Record a duplicate as a parse problem rather than throwing. Compute the label from the raw tokens, as D2 specifies. Add a test: the duplicate-coverage case returns `review-coverage-not-isolated` labelled `paseo-review` |
+| CR-3 | The change-review step 1 text drops "at Stage 2 routing" | Confirmed at `osgk-change-review/SKILL.md:216` | Accept. Restore "at Stage 2 routing" as D3 specifies, and correct `evidence.md`'s reconciliation statement |
+| CR-4 | Task 3.1 is ticked although its check failed | Confirmed in `evidence.md` § 3.1 | Accept. Record the 11 `agent-action-runtime` failures as a proof limitation (they also fail at base `9c89b12d`; this change doesn't touch that file), not as a pass. Leave the tick only with that limitation stated. Confirm the link and anchor checks pass and record the result |
+| Minor | Overlong lines in the edited passages | Cosmetic | Rewrap to match the surrounding text while making CR-3 |
+| Minor | `--request-file` merge is untested | Not part of the plan's proof | Record only; no action |
+
+- **Outcome:** implementation and evidence corrections inside the reviewed
+  plan. No plan or protected-meaning change, and no owner decision needed.
+- **Route:** a new Change Execute session. Its delivery returns here for
+  round 2, which is `bounded` and context-integrated.
