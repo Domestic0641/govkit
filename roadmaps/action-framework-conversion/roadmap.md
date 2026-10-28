@@ -49,7 +49,7 @@ Roadmap Develop run.
   - Today's Paseo interaction, session management and Governance routing keep
     working; rebuilding them is not part of the minimum for cutover.
 
-The draft and handoff are local-only until A5 imports them; after A5 they are
+The draft and handoff were local-only until A5 imported them; they are now
 at `roadmaps/action-framework-conversion/workspace/docs/kit-roadmap-draft.md` and `roadmaps/action-framework-conversion/workspace/HANDOFF.md`.
 Open-item numbers below refer to `HANDOFF.md` §c.
 
@@ -147,22 +147,32 @@ where the two meet.
 ### A5. Bootstrap `openspec-kit2/`
 
 - **Status:** Done; [bootstrap-openspec-kit2](../../openspec/changes/archive/2026-10-28-bootstrap-openspec-kit2/).
-- **Outcome:** The kit holds the whole `osgk-design` workspace as
-  `openspec-kit2/`, with its README and pointers from `AGENTS.md` and
-  `docs/README.md`. The import includes the full provenance (ledgers, audits,
-  decision record), marked as not governing behaviour (item 37). The front
-  end runs from `openspec-kit2/`.
+- **Outcome:** The kit holds the `osgk-design` workspace, sorted by role,
+  with a README and pointers from `AGENTS.md`, `docs/README.md` and the
+  documentation map:
+  - `openspec-kit2/` holds the canonical items: the design source, the
+    schema, the settled design docs, the templates and the front-end scripts.
+    It is marked as not governing behaviour (item 37).
+  - `roadmaps/action-framework-conversion/workspace/` holds the active
+    conversion working files that later items edit.
+  - The superseded history is in the archived change
+    `bootstrap-openspec-kit2` (`imported/`), with a manifest that maps every
+    source file to its destination.
+
+  The front end runs from `openspec-kit2/` and is read-only.
 - **Why first:** Every later item, on both roadmaps, works on that text in
   the kit.
-- **Dependencies:** None. The preparation in `osgk-design` is done.
+- **Dependencies:** None.
 - **Boundaries:**
-  - The change decides whether the import keeps the workspace's history
-    (rewritten first) or is squashed.
-  - The release payload does not change.
-  - Repointing the owner's running service (`osgk-framework.service`, also
-    listed in `~/Dev/vps-infra/services.json`) is a host action. It must be
-    planned and approved in the change, following `vps-infra`'s `AGENTS.md`.
-  - `osgk-design` is archived read-only only after the import is accepted.
+  - The history was kept: the 259 commits were rewritten under
+    `openspec-kit2/` and pushed to `origin` as the branch
+    `archive/osgk-design`, with the original tag `osgk-design-final`.
+  - The release payload did not change.
+  - The owner's service `osgk-framework.service` now runs from
+    `openspec-kit2/` and is registered in `vps-infra` as
+    `openspec-governance-kit/framework`, at the same URL.
+  - `osgk-design` was deleted, not archived read-only, after every manifest
+    row passed.
 - **Primary real-use proof:**
   - The owner opens the served front end and sees the same views, now served
     from `openspec-kit2/`.
