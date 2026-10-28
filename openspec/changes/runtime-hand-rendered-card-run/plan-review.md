@@ -644,3 +644,17 @@ Packet amended:
   design and would be proposed as `effectively new`.
 - **Result: not stable.** Waiting for the owner's answers to RF1 and RF5.
   RF2–RF4, RF6 and RF7 are then applied together through Change Update.
+
+### Owner answer (round 8)
+
+- **RF1:** the owner answered "Okay option 1": keep A and B as planned,
+  with the question narrowed to whether the card-written guidance and
+  summaries help, and at what token cost. Coverage of the follow-up
+  correction: `bounded`.
+- **RF5:** not answered. Per RF5's remedy, the comparison uses the current
+  Notes reading (paragraphs 1 and 3 kept), and the owner confirms it at
+  the comparison stop (task 1.10), before the card review. If the owner
+  drops all Notes, both versions are regenerated and the change is
+  recorded as an owner-directed deviation.
+- **Packet for Change Update:** RF1 option 1 and RF2–RF7 as dispositioned
+  above.
