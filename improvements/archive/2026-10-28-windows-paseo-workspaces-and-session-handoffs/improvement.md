@@ -123,7 +123,7 @@ the same handoffs Linux has.
 ## Related proposals and roadmap fit
 
 - This packet consolidates the archived
-  [`preflight-windows-paseo-worktree-paths`](../../archive/2026-10-15-preflight-windows-paseo-worktree-paths/improvement.md)
+  [`preflight-windows-paseo-worktree-paths`](../2026-10-15-preflight-windows-paseo-worktree-paths/improvement.md)
   bug. Its evidence is carried forward here. Its global `core.longpaths`
   remedy is replaced by the repository-local setting above.
 - The accepted and archived [`offer-paseo-session-handoffs`](../../../openspec/changes/archive/2026-10-15-offer-paseo-session-handoffs/proposal.md)

@@ -228,6 +228,10 @@ where the two meet.
   - The review, execute and complete drafts stay drafts.
   - The front end shows every view; `/drafts` keeps working for the drafts
     that remain.
+- **Adopted improvement:** [documentation family authoring in
+  planning](../../improvements/archive/2026-10-28-documentation-family-authoring-in-planning/disposition.md).
+  Its rules, documentation step and tasks template land here; its
+  enforcement criteria land in A1a and A1b.
 - **Primary real-use proof:** The runtime's renderer (C1) renders
   `idea.intent` from the text adopted here and reproduces the card that B1
   ran on the draft. `framework.md`'s check is at zero, and `check-server`

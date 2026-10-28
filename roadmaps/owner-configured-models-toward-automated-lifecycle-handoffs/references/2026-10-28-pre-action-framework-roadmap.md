@@ -631,7 +631,7 @@ These are recorded direction, not items:
 ## Not included
 
 - **Windows support.** Deferred by the owner, who is not using OSGK on Windows
-  for now. The [Windows Paseo workspaces and session handoffs proposal](../../../improvements/features/windows-paseo-workspaces-and-session-handoffs/improvement.md)
+  for now. The [Windows Paseo workspaces and session handoffs proposal](../../../improvements/archive/2026-10-28-windows-paseo-workspaces-and-session-handoffs/improvement.md)
   stays active and unchanged for later.
 - Automatic difficulty detection, workers choosing their own model, and model
   routing outside the configured profiles.

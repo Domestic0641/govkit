@@ -69,14 +69,19 @@ contextTokens > contextWindow - reserveTokens
 
 Its default `reserveTokens` value is 16,384 and its default recent-message
 retention is 20,000 tokens. On a million-token-class model, this waits until
-near exhaustion. Setting an enormous reserve merely to simulate a 150,000-token
-threshold is unsuitable because Pi also uses `reserveTokens` when budgeting
-compaction output.
+near exhaustion.
 
-Pi instead exposes `ctx.getContextUsage()` and `ctx.compact()` to extensions,
-plus compaction lifecycle events and usage accounting. OSGK already distributes
-one separately installed Pi extension, so another package or controller is not
-needed.
+Pi now supports per-model overrides, `compaction.modelOverrides`, in
+`~/.pi/agent/settings.json` or the project's `.pi/settings.json`. Its
+documentation uses exactly this case as its example: a 400,000-token reserve
+on a 1-million-token model triggers compaction above 600,000 tokens, and
+other models keep the ordinary reserve. `reserveTokens` also influences the
+compaction summary's output limit, but that limit is capped by the model's
+maximum output tokens.
+
+Pi also exposes `ctx.getContextUsage()` and `ctx.compact()` to extensions,
+plus compaction lifecycle events and usage accounting. That route remains
+available if the settings route proves unsuitable.
 
 ### Why 150,000 is the first candidate
 
@@ -118,16 +123,28 @@ Do not pursue this option. Both harnesses already expose the required native
 mechanisms. A controller would add process coordination and another runtime
 surface merely to enforce one threshold.
 
-### Reinterpret Pi `reserveTokens` as the threshold
+### Set the Pi threshold through native per-model settings
 
-Do not pursue this option. `reserveTokens` also affects summarization output
-budgeting, so using approximately 900,000 reserved tokens on a 1.05-million-
-token model would couple unrelated concerns.
+This is the recommended Pi route (owner direction, 2026-10-28: "move things
+upstream"). A per-model `reserveTokens` override of the model's context window
+minus 150,000 sets the trigger without kit code. This packet first rejected
+the idea because the reserve also budgets the summary's output. Pi's
+documentation now presents the per-model override for this purpose and caps
+the output effect at the model's maximum output tokens. The coupling remains,
+so the proof checks summary quality.
+
+### Trigger compaction from the OSGK Pi extension
+
+The earlier recommendation: the extension reads `ctx.getContextUsage()` and
+calls `ctx.compact()` at 150,000 tokens. Keep it as the fallback if the
+settings route degrades summaries. The action framework's runtime item R is
+reworking the same extension, so any extension code waits until after
+cutover.
 
 ### Require a third-party Pi extension
 
-Do not require one initially. Keep native compaction through OSGK's existing
-extension as the smallest complete baseline. Consider `pi-blackhole` as an
+Do not require one initially. Keep native compaction, set through Pi's
+settings, as the smallest complete baseline. Consider `pi-blackhole` as an
 optional Pi comparison to determine whether its additional compression
 justifies another dependency.
 
@@ -158,7 +175,7 @@ compaction, cache effects, and repeated work. The
 source basis, comparison conditions, and limitations. This candidate changes
 no Codex behavior and grants no installation or experiment authority.
 
-### Use native Codex configuration and the existing OSGK Pi extension
+### Use native Codex configuration and native Pi settings
 
 This is the recommended minimum solution. It directly addresses the observed
 cost, keeps the harnesses responsible for compaction, and adds no new session
@@ -187,17 +204,25 @@ models.
 
 ### Pi
 
-Extend `.openspec-kit/pi/package/extensions/index.ts` rather than installing
-another extension:
+Use Pi's native settings rather than kit code:
 
-- retain the compatible-project check;
-- inspect `ctx.getContextUsage()` at a supported safe boundary;
-- call native `ctx.compact()` at or above 150,000 active tokens;
-- prevent duplicate or concurrent compactions;
-- apply only to qualified `openai-codex` models;
-- retain Pi's native 20,000-token recent-message setting initially; and
-- keep contained Stage 1 children free of ordinary extensions unless that path
-  is separately qualified.
+- add a `compaction.modelOverrides` entry for each qualified `openai-codex`
+  model, setting `reserveTokens` to its context window minus 150,000;
+- treat the project's `.pi/settings.json` as disclosed project-owned harness
+  configuration, prepared or checked with the same rules as Codex's file:
+  accept a compatible existing value and stop with an exact diagnostic on a
+  conflict;
+- keep Pi's native 20,000-token recent-message setting initially; and
+- leave other models and contained Stage 1 children unchanged.
+
+Fall back to triggering compaction from the OSGK Pi extension only if the
+proof shows the larger reserve degrades summaries.
+
+**Planning sessions keep long context.** The persona principle of the
+[owner-configured models roadmap](../../../roadmaps/owner-configured-models-toward-automated-lifecycle-handoffs/roadmap.md#principles)
+gives each change one long-lived planning session. Compaction must not erode
+what that session holds. The proof includes a long planning session, and the
+threshold may differ by role if it shows loss.
 
 The Pi compaction instruction should preserve the current objective, lifecycle
 position, branch and checkpoint when material, operative owner direction,
@@ -214,9 +239,11 @@ unpublished into published, or a local checkpoint into a remote checkpoint.
 The minimum validation should cover:
 
 - no proactive Pi compaction at 149,999 estimated tokens and one compaction at
-  150,000 or above;
-- successful context reduction, duplicate suppression, failure recovery,
-  compatible-project gating, supported-provider gating, and Stage 1 isolation;
+  150,000 or above, from the settings alone;
+- summary quality with the larger reserve, compared with the default reserve;
+- successful context reduction, failure recovery, supported-model gating, and
+  Stage 1 isolation;
+- continuity of a long planning session across compactions;
 - Codex project-setting recognition, precedence, compatible lower thresholds,
   exact conflict diagnostics, untrusted-project behavior, and preservation of
   unrelated settings;
@@ -254,10 +281,12 @@ session.
 concerns optional provenance and recovery. Compaction may interact with that
 evidence, but this proposal must not become an archive or provenance system.
 
-The active deterministic-governance-action-packets roadmap concerns a bounded
-CLI experiment around Plan Review. This proposal is adjacent harness
-optimization, not a prerequisite or current roadmap item. No roadmap
-relationship is asserted. Adoption requires a later authorized Roadmap Develop
+This proposal is adjacent harness optimization, not a prerequisite or current
+roadmap item, and it starts after the action framework's cutover. The
+[action framework runtime roadmap](../../../roadmaps/action-framework/roadmap.md)
+reworks the OSGK Pi extension in item R and gives sessions a metadata entry
+naming their action, which could later let the threshold differ by role. No
+roadmap relationship is asserted. Adoption requires a later authorized Roadmap Develop
 or Change Initiate decision.
 
 ## Optional supporting material
