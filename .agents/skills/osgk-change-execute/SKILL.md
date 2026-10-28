@@ -27,13 +27,16 @@ external-advisory standard; it does not use this local runtime.
 This rule applies throughout delivery, on every model. For each `tasks.md`
 task, post two lines in the conversation:
 
-- **Start line**, before any work on the task: the task's `tasks.md` label
-  (such as `2.3`, not the CLI's sequential `id`), its title and the counts.
-  Directly below it, write at least one plain sentence saying what the task
-  will do and why.
-- **Completion line**, immediately after you tick the task's checkbox and
-  refresh `openspec instructions apply --change <name> --json`, and before
-  starting the next task: the same label, title and refreshed counts.
+- **Start line**: write it as text in the same response as the task's first
+  tool call, before that call: the task's `tasks.md` label (such as `2.3`, not
+  the CLI's sequential `id`), its title and the counts. Directly below it,
+  write at least one plain sentence saying what the task will do and why. Never
+  begin a task's tool calls in a response that lacks its start line.
+- **Completion line**: after the tool call that ticks the task's checkbox and
+  refreshes `openspec instructions apply --change <name> --json` returns, write
+  the same label, title and refreshed counts as text in your next response,
+  before any tool call for the next task. That response may also carry the next
+  task's start line.
 
 Take counts from the `progress` field of the latest Apply instructions. Add
 `· blocked: <label> (<condition>)` when any task is blocked. For example:
@@ -44,6 +47,9 @@ Adds `--export` so task 2.4 can document it; the plan needs it before release.
 ...
 ✓ 2.3 Add the export flag — 8/15 done · 7 remaining
 ```
+
+Do not run several tasks as one unbroken chain of tool calls; every task
+boundary needs visible text.
 
 A ticked checkbox without its completion line is unfinished work. Post one
 line per task; never combine tasks into a range or a group summary. Step 6
