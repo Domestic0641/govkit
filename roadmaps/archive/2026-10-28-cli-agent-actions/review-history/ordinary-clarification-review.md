@@ -12,8 +12,8 @@ Preparation/history remain interaction evidence, not permission or completed wor
 
 Source: CGF-C194-07 external Stage 1 advice at
 `c194069debcb9a618c4c886e771da9339f60960b`, locally dispositioned in
-[CGF findings](../../../openspec/changes/archive/2026-10-10-confirm-governed-frame/findings.md#cgf-c194-external-advice--local-stage-2-disposition)
-and [evidence](../../../openspec/changes/archive/2026-10-10-confirm-governed-frame/evidence.md#cgf-c194-local-stage-2--independent-checks-and-current-claim-map)
+[CGF findings](../../../../openspec/changes/archive/2026-10-10-confirm-governed-frame/findings.md#cgf-c194-external-advice--local-stage-2-disposition)
+and [evidence](../../../../openspec/changes/archive/2026-10-10-confirm-governed-frame/evidence.md#cgf-c194-local-stage-2--independent-checks-and-current-claim-map)
 at `0bf65cc6dbc157d5ce22a87b572b9ebfdad9c51e`.
 
 The owner’s “yes” answers: “Approve updating only the roadmap’s retired

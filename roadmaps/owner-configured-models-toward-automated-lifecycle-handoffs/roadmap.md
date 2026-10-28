@@ -284,7 +284,7 @@ sessions.
   session that created it. Paseo only imports and displays these sessions.
 - **Adopted proposal:** [session provenance graph](../../improvements/archive/2026-10-16-session-provenance-graph/improvement.md),
   whole. Per-session metrics reuse the
-  [`cli-agent-actions` session reader](../cli-agent-actions/roadmap.md#evaluation-capability--native-session-reader-and-behaviour-evidence).
+  [`cli-agent-actions` session reader](../archive/2026-10-28-cli-agent-actions/roadmap.md#evaluation-capability--native-session-reader-and-behaviour-evidence).
   That reader doesn't provide the packet's graph queries, lineage views or
   review-loop views; they move to Later direction, with ownership undecided.
 - **Parts, each its own change:**
@@ -566,7 +566,7 @@ sessions.
 - **Dependencies:** Item 2 accepted. 4b–4d follow 3b's routing rules.
   4b–4f need 3c and 3d; 4f launches the plan-named agents that 3c introduces.
 - **Relationship to `cli-agent-actions`:** Transitions reuse the
-  [action runtime](../cli-agent-actions/roadmap.md) that roadmap has
+  [action runtime](../archive/2026-10-28-cli-agent-actions/roadmap.md) that roadmap has
   delivered. That roadmap's own boundary is no model router or orchestration
   framework; transitions use plan-named agents rather than a model router.
   Its post-review-routing exclusion applies only to its retained conditional
@@ -619,7 +619,7 @@ These are recorded direction, not items:
 - A supervisor dispatching work units to a cheaper worker, for example Luna or
   Haiku, while today's worker models become the supervisor. This follows
   measured evaluation in
-  [`cli-agent-actions` item 5](../cli-agent-actions/roadmap.md#5-deliver-reviewed-work-through-a-bounded-lower-cost-worker).
+  [`cli-agent-actions` item 5](../archive/2026-10-28-cli-agent-actions/roadmap.md#5-deliver-reviewed-work-through-a-bounded-lower-cost-worker).
 - Boards that only display state.
 - Session graph views: graph queries, lineage views and review-loop views
   from the [session provenance graph](../../improvements/archive/2026-10-16-session-provenance-graph/improvement.md)

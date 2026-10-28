@@ -3,7 +3,7 @@
 - **Date:** 2026-10-15
 - **Authority:** Owner direction in the 2026-10-15 improvement-proposal audit, confirmed through Roadmap Develop
 - **Result:** Adopted
-- **Destination:** [CLI Agent Actions roadmap](../../../roadmaps/cli-agent-actions/roadmap.md#evaluation-capability--native-session-reader-and-behaviour-evidence), evaluation capability delivered within Item 2
+- **Destination:** [CLI Agent Actions roadmap](../../../roadmaps/archive/2026-10-28-cli-agent-actions/roadmap.md#evaluation-capability--native-session-reader-and-behaviour-evidence), evaluation capability delivered within Item 2
 - **Source:** [`improvement.md`](improvement.md)
 
 The packet was moved intact from `improvements/features/establish-cross-agent-observability-and-provenance/`. The roadmap adopts only the part that serves its optimization loop: find an opportunity, set a baseline, change, observe again and judge behaviour and efficiency separately. The packet and its support brief remain advisory; the roadmap owns strategy.

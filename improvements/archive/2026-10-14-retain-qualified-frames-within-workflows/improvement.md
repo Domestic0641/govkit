@@ -137,7 +137,7 @@ consistent interpretation of unchanged qualified frame authority.
 - [Simplify cross-kit instruction ownership](../2026-10-15-simplify-cross-kit-instruction-ownership/improvement.md)
   concerns broader instruction architecture. This bug proposes only the
   directly implicated decision/consumer wording, not that whole deferred batch.
-- The [CLI agent actions roadmap](../../../roadmaps/cli-agent-actions/roadmap.md)
+- The [CLI agent actions roadmap](../../../roadmaps/archive/2026-10-28-cli-agent-actions/roadmap.md)
   is a credible fit for the owner's reduced-supervision objective. Recommend
   separate Roadmap Develop assessment if strategic adoption is desired; this
   packet does not reopen a completed item or adopt strategy.
