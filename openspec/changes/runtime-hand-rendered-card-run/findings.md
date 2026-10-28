@@ -52,3 +52,22 @@
 - **Result: not ready.** CF1 goes to a new executor; its delivery returns
   here as a `bounded` round 2. CF2 and CF4 are asked at Human
   Acceptance 3.
+
+## Round 2 (return from Change Execute, CF1)
+
+- **Entry provenance:** `automatic`. Execute #2 (`e16b80eb`) delivered CF1
+  at `dfcf809b` (parent `20d07894`): `report.md` and `evidence.md` only.
+- **Coverage:** `bounded`; Stage 1 context-integrated in the planner.
+- **Review:** CF1 is resolved. Section 2 adds requirements 10 (linked-rules
+  conflict), 11 (Profile and Context internal) and 12 (step rules by
+  reference, stating that the card did not do this); section 4 records the
+  owner-directed Notes deviation. No verdict, run record or other content
+  changed. Non-blocking wording: the Notes limitation says "against design
+  D4 step 3", where D4 step 3 requires recording the deviation rather than
+  forbidding it; the meaning is clear.
+- **Checks:** `openspec validate --strict` passes; practice archive at
+  `dfcf809b` returned `passed`.
+- **New findings:** none.
+- **Result: ready for Human Acceptance 3.** Owner questions: CF2 (accept
+  the changed Launch 2 command after the fact), CF4 (confirm the criterion
+  3 verdict), and completion approval.
