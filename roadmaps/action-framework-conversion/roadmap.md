@@ -146,7 +146,7 @@ where the two meet.
 
 ### A5. Bootstrap `openspec-kit2/`
 
-- **Status:** Proposed.
+- **Status:** Done; [bootstrap-openspec-kit2](../../openspec/changes/archive/2026-10-28-bootstrap-openspec-kit2/).
 - **Outcome:** The kit holds the whole `osgk-design` workspace as
   `openspec-kit2/`, with its README and pointers from `AGENTS.md` and
   `docs/README.md`. The import includes the full provenance (ledgers, audits,

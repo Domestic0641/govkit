@@ -165,3 +165,19 @@ One host operation under the owner's pre-authorization:
   1. **Exact waiver** of the bounded-whitespace prerequisite for exactly these three paths and lines, accepting the known limitation that raw `git diff --check` is not clean for byte-identical moved files. Completion then archives and integrates, recording `waived`, not `passed`.
   2. **Route to Change Execute** to make the moved bytes whitespace-clean (updating the manifest to `modified` rows and the check script), then Change Review, then Complete. This loses the byte-identity proof for those files.
   3. **Route to Change Execute** to place the files in an evidence-role location. This changes the migration layout the owner approved.
+
+## Change Complete attempt 2: waiver, archive and integration
+
+- **Owner waiver (exact):** after the judged stop above, the owner chose choice 1: "Waive the whitespace check for these three pa[ths]" (the reply was truncated after "pa"; it names the three paths in the stop report). **Waived, not passed:** the bounded-whitespace prerequisite for exactly these three paths and lines. Known limitation: raw `git diff --check` is not clean for them.
+  - `imported/bin/sketch-server.mjs:192` trailing whitespace;
+  - `imported/inbox/OSGK_Action_Architecture_Workshop_Handoff_v2.md:3-5` trailing whitespace;
+  - `roadmaps/action-framework-conversion/workspace/conversion/frame/template-proposals.md:44` blank line at EOF.
+  The files are manifest rows `identical`. The waiver covers no other finding.
+- **Practice archive (rerun, T = `e6a6fea9`, with the A5 Done edit):** `whitespace-failed`, with the same three paths and no others. The merge with T and synchronized-specs check passed. JSON saved outside the repository.
+- **Real archive:** `openspec-native.mjs archive bootstrap-openspec-kit2 --json --yes` exited 0, `archivedAs` `2026-10-28-bootstrap-openspec-kit2`, `specsUpdated: false` (`skip_specs`). No warnings. The active change is gone; it exists only at the archive path.
+- **`--compare-synced` against the saved JSON:** `passed`, no divergence. No accepted spec changed.
+- **Links:** the change holds no Markdown links; no incoming links to the active path; no rewrites.
+- **Roadmap effect:** A5 Status in `roadmaps/action-framework-conversion/roadmap.md` set to `Done; [bootstrap-openspec-kit2](../../openspec/changes/archive/2026-10-28-bootstrap-openspec-kit2/)`. Reconciliation carried forward as Roadmap Develop input, not written in this completion:
+  - A5's Outcome and Boundaries text (service switch, `osgk-design` removal instead of archiving, sorted import);
+  - roadmap prose naming `osgk-design` as a project (for example `owner-configured-models-toward-automated-lifecycle-handoffs/roadmap.md` line 108).
+- **Paseo workspace:** retained.
