@@ -76,7 +76,7 @@ The card was regenerated with `/tmp/b1build/build3.mjs` (a copy of `build2.mjs`,
 
 ## 1.4 Automated Evidence 1: the card is complete (revised card; supersedes the round-1 entries)
 
-Checked mechanically by `/tmp/b1build/check2.mjs` (not delivered; whitespace-normalized contiguous match, counting occurrences): 56 checks, 0 failures.
+Checked mechanically by `/tmp/b1build/check2.mjs` (not delivered; whitespace-normalized contiguous match, counting occurrences): 58 checks, 0 failures.
 
 - Each appears in full exactly once:
   - the Statements of the cited rules `planning.explore-stance`, `planning.minimum-sufficiency`, `planning.protected-meaning`, `research.sources-and-depth`, `review.rigor`, `owner.authority`, `owner.clear-communication`, `evidence.validate-relative-to-claim` and `review.isolation` (the four `linked` rules are included in full);
