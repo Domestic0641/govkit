@@ -33,7 +33,11 @@ Each says what C1 must do and the evidence behind it.
 8. **Close every code fence.** Planning requirement. Evidence: the fence defect found at round 5 (Automated Evidence 1); the final card renders templates in closed fences.
 9. **Tell the agent what the owner decides and what the agent decides, for objectives.** Evidence: the owner's guidance (Human Acceptance 2) and row 6 and 9: the card allowed two stops, and the owner wanted one. See hypothesis H1 for the proposed rule.
 
-Requirements 5 to 8 are the C1 layout items known from planning (D7 section 5); each is listed with the evidence B1 gives, and says where it gives little.
+10. **Decide how linked rules are rendered.** Evidence: the card pasted the Statements of the four `linked` rules (`planning.minimum-sufficiency`, `research.sources-and-depth`, `evidence.validate-relative-to-claim`, `owner.authority`) in full (D2). Schema section 2 and `renderAction` show a linked rule as a link to its Kit source, which the run agent could not use; `runtime.md` Materialization says rules are rendered in full. The two disagree, so C1 must choose one. B1 followed `runtime.md` and cannot say what a link would have cost the agent.
+11. **Keep Profile and Context internal.** Planning requirement (D7 section 5, C1). Evidence: the card showed no Profile or Context line (Automated Evidence 1), and the agent asked nothing about them. B1 did not test a card that shows them.
+12. **Render step rules by reference.** Planning requirement (D7 section 5, C1). Evidence: the card did not do this. It pasted each cited rule once, in full, under "Rules in full", after the always-on summary (item 6). So B1 does not show whether a step that only names its rules would have worked.
+
+Requirements 5 to 8 and 10 to 12 are the C1 layout items known from planning (D7 section 5) or from design D2; each is listed with the evidence B1 gives, and says where it gives little.
 
 ## 3. Not tested by B1
 
@@ -45,6 +49,7 @@ Requirements 5 to 8 are the C1 layout items known from planning (D7 section 5); 
 ## 4. Limitations
 
 - Draft text, not adopted text; scratch clone, not C3's test environment.
+- **Notes deviation (owner-directed):** the card does not hold the action's Notes verbatim, against design D4 step 3. At the round-3 stop the owner agreed the Notes should not be included in full (Human Acceptance 1 context in `evidence.md`). The card keeps Notes paragraphs 1 and 3 (the `review-objective` and `review-intent` behaviour; "revise" returns to `develop-objective`, no park, the escape route) and drops paragraph 2 (Context contingency) and paragraph 4 (drafting history). The few dated parentheticals left in kept paragraphs stay. So the run tested a trimmed Notes section, not the action's full Notes.
 - The host-wide `~/.pi/agent/AGENTS.md` still loaded (D3 step 6). It carries no OSGK workflow text.
 - `idea.summary` was a stand-in (D2 item 10).
 - The clone removed v1 entry points and the roadmaps and Pi extension the packet cites (D3). The agent could not check the cutover dependency and asked the owner about it (question 4 in `idea.md`).

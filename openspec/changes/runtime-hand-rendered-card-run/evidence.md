@@ -203,3 +203,7 @@ Reader: the owner at Change Review, who must act on each verdict and hypothesis.
 - `git diff 84d9fe35 --name-only`: 14 files, all under `openspec/changes/runtime-hand-rendered-card-run/`; none elsewhere.
 - `~/.cache/osgk-b1-run/`: gone (`ls` reports no such directory).
 - `paseo ls` (active agents): no "B1 card run" entry. The run agent `c207c1c0-…` and its workspace `wks_57e4a10edb0020bc` were archived at 22:41 UTC.
+
+## Change Review round 1 correction: CF1
+
+`report.md` now records the three omitted items: the linked-rules conflict (D2) and the Profile and Context and step-rules-by-reference layout items (D7 section 5, C1) as C1 requirements 10–12 in section 2, and the owner-directed Notes deviation (D4 step 3) in section 4 Limitations. Requirement 12 states that the card pasted each cited rule once rather than by reference. No other file changed. Checks below.
