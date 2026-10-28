@@ -313,3 +313,36 @@ Change Review.
   record path and trailer names are inputs to C2 and R's own planning. No
   Roadmap Develop follow-up.
 - **Paseo workspace:** retained (ordinary completion).
+
+## Change Complete: integration stop after the real archive
+
+- **Completion checkpoint:** C = `8a6032ed` (archive, B3 Done Status,
+  completion evidence above). `checkTree` against A and T passed.
+  `integrate-paths` returned `ok` with 37 paths.
+- **Integration attempt 1** (`--expected-default 37cc77d2`): `stopped`,
+  "default differs from caller-qualified expected tip". `main` had moved to
+  `5a993709` (completion of restore-execute-task-progress-reporting). No
+  merge and no push.
+- **Return to step 11 (the one allowed):** the new T changes only that
+  change's archive and `.agents/skills/osgk-change-execute/SKILL.md`; no
+  specs, roadmaps or improvements; no path this change touches. `git
+  merge-tree` was clean. `checkTree` against A and T `5a993709` passed;
+  policy `direct-eligible`; `integrate-paths` `ok` with the same 37 paths.
+- **Integration attempt 2** (`--expected-default 5a993709`): `partial`,
+  `publication: uncertain`, "push failed; publication not verified". Local
+  merge M = `3a498fdb` (parents `5a993709`, `8a6032ed`).
+  `recoverableWorktree`: `/tmp/osgk-integrate-63G6no/worktree`.
+- **Read-back:** `git ls-remote origin refs/heads/main` returns `4146fe99`,
+  the completion of cross-platform-line-endings, which was published during
+  this attempt. Neither `3a498fdb` nor C is an ancestor of it. Nothing from
+  this change is published, and the remote topic branch does not exist.
+  `cleanup` did not run.
+- **Stop:** an integration stop after the real archive. The moved-default
+  return was already used, and integration must not run again while the
+  recoverable worktree exists. No conflict was found and no protected
+  meaning is affected. The new T `4146fe99` changes
+  `openspec/specs/line-ending-tolerance/spec.md`, kit tooling and
+  improvement packets. None of them is a path this change touches.
+- **Resumption route:** release the recoverable worktree, then
+  [Resume after the real archive](../../../../.agents/skills/osgk-change-complete/SKILL.md#resume-after-the-real-archive)
+  at step 11 against the current default.
