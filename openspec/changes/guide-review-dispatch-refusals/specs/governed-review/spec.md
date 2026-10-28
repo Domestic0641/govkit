@@ -1,7 +1,7 @@
 ## MODIFIED Requirements
 
 ### Requirement: Correction coverage follows extent
-A correction SHALL be `bounded` unless it replaces the result or its framing; size, the number of edited requirements and protected-meaning changes approved by the owner SHALL NOT make it `effectively new`. Coverage SHALL be fixed when Stage 2 routes the correction, before it is made. The agent MAY only propose `effectively new`, with its reason; it SHALL take effect only after the owner's yes, which also approves the isolated review that follows.
+A correction SHALL be `bounded` unless it replaces the result or its framing; size, the number of edited requirements and protected-meaning changes approved by the owner SHALL NOT make it `effectively new`. The agent MAY only propose `effectively new`, with its reason; it SHALL take effect only after the owner's yes, which also approves the isolated review that follows.
 
 #### Scenario: Small meaning correction returns
 - **WHEN** Change Update returns an owner-approved correction that changed one requirement and its direct effects are known
@@ -11,9 +11,9 @@ A correction SHALL be `bounded` unless it replaces the result or its framing; si
 - **WHEN** a correction edits several requirements only to match behaviour the plan already decided
 - **THEN** Preflight records `bounded` and does not propose `effectively new`
 
-#### Scenario: Correction already made in the presiding session
-- **WHEN** Stage 2 routed a correction as bounded and the presiding session has made it
-- **THEN** the next round is `bounded`, and the agent does not reclassify it as `effectively new`
+#### Scenario: Bounded correction later found to replace the plan's framing
+- **WHEN** Stage 2 routed a correction as bounded, the presiding session made it, and the next Preflight finds it replaced the plan's framing
+- **THEN** Preflight records that the expected coverage was wrong and stops for the owner before Stage 1, and does not raise coverage on its own
 
 ### Requirement: The review helper starts a reviewer only for isolated coverage
 The review helper SHALL refuse to start any isolated reviewer, local or external, unless the request states coverage `new` or `effectively-new`. A missing, `bounded` or `unbounded` coverage SHALL be refused with `review-coverage-not-isolated` before any other review check or option error, and no session SHALL start. A guard refusal SHALL carry no reviewer packet and no external-reviewer fallback, and SHALL state the value received, the accepted values and the recovery step.
@@ -38,6 +38,21 @@ The review helper SHALL refuse to start any isolated reviewer, local or external
 - **WHEN** `start --kind plan` is given `--coverage revision` together with an unknown option or an option missing its value, and no owner request
 - **THEN** it refuses with `review-coverage-not-isolated` and its recovery step, not a usage error, and starts no session
 
+### Requirement: Automatic Change Review isolates only the first delivery
+Automatic Change Review SHALL use one isolated read-only Stage 1 for the first complete delivery of a change and SHALL review every later bounded round context-integrated. An `effectively new` later delivery SHALL use isolated Stage 1 only after the owner's yes to an explicit question naming that coverage and what the correction replaces. `Unbounded` coverage SHALL stop for requalification, and missing or untrusted baseline facts SHALL fail closed.
+
+#### Scenario: Delivery reaches review automatically
+- **WHEN** Change Execute automatically hands off a complete first delivery
+- **THEN** Change Review uses one isolated Stage 1 reviewer
+
+#### Scenario: Bounded delivery correction reaches review automatically
+- **WHEN** a bounded delivery correction returns automatically
+- **THEN** Stage 1 stays context-integrated and rechecks the changed surfaces and their direct effects
+
+#### Scenario: Bounded coverage is unreliable
+- **WHEN** the correction scope or retained prior baseline cannot be established reliably
+- **THEN** the workflow stops for requalification rather than dispatching an isolated reviewer
+
 ## ADDED Requirements
 
 ### Requirement: Effectively new coverage needs an explicit owner question
@@ -52,7 +67,7 @@ The agent SHALL propose `effectively new` only as an explicit owner question tha
 - **THEN** the agent records `effectively new` and cites that yes as the owner decision
 
 ### Requirement: Review-helper refusals never change coverage
-A review-helper refusal, limitation or usage text SHALL NOT change recorded or proposed coverage. Coverage SHALL be recorded only as `new`, `bounded`, `effectively new` or `unbounded`. A bounded round SHALL be reviewed in the presiding session without a helper call.
+A review-helper refusal, limitation or usage text, or an owner yes that did not answer an explicit `effectively new` question, SHALL NOT change recorded or proposed coverage. Coverage SHALL be recorded only as `new`, `bounded`, `effectively new` or `unbounded`. A bounded round SHALL be reviewed in the presiding session without a helper call.
 
 #### Scenario: Helper refuses a bounded round
 - **WHEN** the review helper refuses to start a reviewer for a bounded round

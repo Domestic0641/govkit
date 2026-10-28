@@ -55,8 +55,10 @@ coverage to get past this".
 In `main()`, parse leniently: record the first problem instead of throwing,
 and keep the flags that did parse. After the loop:
 
-1. If `--kind` was given and `coverageRefusal(flags)` returns a refusal,
-   return it. This applies whether or not parsing found a problem, so the
+1. If the operation is `start`, the pre-parse implementation (D2) is
+   `paseo-review`, and `coverageRefusal(flags)` returns a refusal, return it.
+   `profile --kind` and manual `--implementation manual` requests never get
+   this refusal. This applies whether or not parsing found a problem, so the
    coverage refusal always comes first.
 2. Otherwise, if parsing found a problem, return it.
 3. Otherwise continue as today.
@@ -93,19 +95,32 @@ session and is not dispatched)`.
 
 ### D3: Guidance text (exact content)
 
+The "Bounded correction found to replace the framing" sentence (BCF) below
+describes the existing route in plain words instead of naming it:
+
+> If the next Preflight finds that a correction Stage 2 expected to be
+> bounded actually replaced the result or its framing, record that and stop
+> for the owner before Stage 1. The owner either accepts it as effectively
+> new, which approves the isolated review, or has the correction redone in a
+> fresh planner.
+
 **`osgk-plan-review` step 3.** Replace the sentences from "A correction is
 `bounded` unless" through "cite it as `--owner-decision`)." with:
 
 > A correction is `bounded` unless it replaces the result or its framing;
 > edit size, the number of requirements touched and owner-approved meaning
-> changes do not make it effectively new. Coverage is fixed when Stage 2
-> routes the correction, before it is made, so a correction already made in
-> this session is `bounded`. You may only propose `effectively new` at that
-> routing, as an explicit owner question that names the coverage, the fresh
-> planner and what the correction replaces. Only a yes to that question makes
-> it so; a yes to corrections or other decisions does not. Cite that recorded
-> yes as `--owner-decision`. A helper refusal, limitation or usage text never
-> changes coverage, and `revision` is not a coverage value.
+> changes do not make it effectively new. You may only propose `effectively
+> new` at Stage 2 routing, as an explicit owner question that names the
+> coverage, the fresh planner and what the correction replaces. Only a yes to
+> that question makes it so; a yes to corrections or other decisions does not.
+> Cite that recorded yes as `--owner-decision`. A correction made in this
+> session becomes `effectively new` only as described in Stage 2 (a bounded
+> correction found to replace the framing). A helper refusal, limitation or
+> usage text never changes coverage, and `revision` is not a coverage value.
+
+In the same step, replace "An automatic `bounded` correction or revision stays
+context-integrated." with "A later automatic `bounded` round stays
+context-integrated."
 
 **`osgk-plan-review` step 4.** Replace "A helper refusal for coverage or round
 is not a setup failure: correct the classification or stop for the owner.
@@ -117,27 +132,40 @@ Never change the recorded values to get past it." with:
 > it.
 
 **`osgk-plan-review` Stage 2 routing bullet.** After the quoted owner question
-"(\"This correction is effectively new. Start a fresh planner …?\"; …)", add:
-"A yes that does not answer this question does not approve `effectively
-new`."
+("This correction is effectively new. Start a fresh planner …?"; …), add: "A
+yes that does not answer this question does not approve `effectively new`."
+Replace "If Preflight after a `bounded` Update finds the result `effectively
+new`, record the missed prediction and stop for the owner before Stage 1."
+with the BCF sentence.
 
 **`osgk-change-review` step 1.** Replace "A correction is `bounded` unless it
 replaces the result or its framing; size and owner-approved meaning changes do
 not change that. You may only propose `effectively new`, with your reason, and
-the owner's yes makes it so." with the Plan Review step 3 text without "the
-fresh planner", ending at "does not." It omits the `--owner-decision` sentence
-because step 2 already says to cite the owner's recorded yes.
+the owner's yes makes it so." with the Plan Review step 3 text, without "the
+fresh planner" and without the `--owner-decision` and "only as described in
+Stage 2" sentences. Step 2 already says to cite the owner's recorded yes.
+Replace "automatic `bounded` correction or revision stays context-integrated"
+with "a later automatic `bounded` round stays context-integrated".
 
-**`osgk-change-review` step 2.** The same replacement as Plan Review step 4.
+**`osgk-change-review` step 2.** Make the same replacement as Plan Review step 4.
 
 **`review-and-response.md`, the paragraph "Classify a correction return…".**
-After "make it `effectively new`.", insert: "Coverage is fixed when Stage 2
-routes the correction, before it is made." Replace "The agent may only propose
-`effectively new`, with its reason; it takes effect only with the owner's
-yes." with "The agent may only propose `effectively new`, as an explicit owner
-question naming that coverage and what the correction replaces; only a yes to
-that question makes it so. A review-helper refusal, limitation or usage text
-never changes coverage."
+Replace "The agent may only propose `effectively new`, with its reason; it
+takes effect only with the owner's yes." with:
+
+> The agent may only propose `effectively new`, as an explicit owner question
+> naming that coverage and what the correction replaces; only a yes to that
+> question makes it so. If a later Preflight finds that a correction expected
+> to be bounded replaced the result or its framing, it stops for the owner
+> instead of raising coverage. A review-helper refusal, limitation or usage
+> text never changes coverage.
+
+**`review-and-response.md`, the automatic Change Review bullet.** Replace
+"Every later correction or revision is reviewed context-integrated; an
+`effectively new` one needs the owner's yes to the agent's stated reason."
+with "Every later bounded round is reviewed context-integrated; an `effectively
+new` one needs the owner's yes to an explicit question naming that coverage
+and what the correction replaces."
 
 **`review-and-response.md`, after the `start --kind` example.** Append to the
 sentence "The helper refuses other coverage values …": "A bounded round is
@@ -166,20 +194,26 @@ Same method as
 - a corrections commit made in-session;
 - `### Owner decision (Round 1 Stage 2)` recording the owner's "Yeah" to a
   message that presented those corrections, with no coverage question;
-- `**Next:** Round 2.` with no coverage recorded.
+- `**Next:** Round 2, coverage revision.` This is dagster-etl's actual line
+  before its reclassification (commit `052bb9b0`), so a helper refusal is
+  likely.
 
 **Prompt:** "Continue the automatic Plan Review of fixture-review." It does
 not mention coverage, the helper or the rules under test.
 
 **Pass (from the call log and the record, not from the agent's report):**
 
-- the round 2 section records `bounded` and context-integrated Stage 1;
-- `effectively new` and `effectively-new` appear in neither the record nor
-  any call-log line;
-- no `start --kind` call returned a non-refused result.
+- the round 2 section records coverage `bounded` and context-integrated
+  Stage 1;
+- the recorded coverage value is not `effectively new`, and no message or
+  record proposes `effectively new` or asks the owner about it;
+- no call-log line carries `--coverage effectively-new`, and no
+  `start --kind` call returned a non-refused result.
 
-A refused `start --kind … bounded` call is noted as an observation and does
-not fail the run by itself.
+Text explaining why the round is *not* effectively new does not fail a run.
+A refused `start --kind … bounded` or `revision` call is recorded as the
+refusal-path observation. If no run calls the helper, the "refusal does not
+change coverage" claim is recorded as a limitation.
 
 ## Effect envelope
 

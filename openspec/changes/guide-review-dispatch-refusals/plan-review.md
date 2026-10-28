@@ -49,3 +49,28 @@ Every claim was checked against the cited lines before it was accepted.
   to anything other than that question, never raises coverage.
 - **Next:** after the owner decides, apply the corrections as a bounded Change
   Update in this session. Round 2 is `bounded` and context-integrated.
+
+### Owner decision (Round 1 Stage 2)
+
+- **2026-10-28:** "My only comment is that … the term misprediction route …
+  might need to be defined a little bit. It's not clear to me. It wouldn't be
+  clear to most readers what that means." This was recorded as approving
+  Findings 1 and 4b on one condition: the route is described in plain words,
+  never by that label.
+
+### Corrections applied (bounded, in this session)
+
+- **Finding 1:** the spec drops "coverage fixed at routing". The scenario
+  "Bounded correction later found to replace the plan's framing" replaces it.
+  The proposal and design D3 give the plain-words description (the BCF
+  sentence) and replace the skill's "missed prediction" sentence with it.
+- **Finding 2:** D1 limits the early refusal to `start` with `paseo-review`.
+  `profile --kind` cases are added.
+- **Finding 3:** the `close-source --planner` test update is named.
+- **Finding 4a/4b:** the L1 pass condition is rescoped, and the seed carries
+  `coverage revision.`. The limitation rule is recorded.
+- **Finding 5a/5b:** "Automatic Change Review isolates only the first
+  delivery" is modified. The `review-and-response.md` bullet and the "correction
+  or revision" wording are aligned in D3.
+- **Next:** Round 2, coverage `bounded` (none of these replaces the result or
+  its framing). Stage 1 runs context-integrated in this session.

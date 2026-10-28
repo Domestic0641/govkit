@@ -45,10 +45,12 @@ round. A bounded round is reviewed in the planner's session without a reviewer.
    bounded round is reviewed in this session and is not dispatched.
 3. **Guidance**, in `osgk-plan-review`, `osgk-change-review` and
    `review-and-response.md`:
-   - Coverage is fixed when Stage 2 routes a correction, before the
-     correction is made. In Plan Review, `effectively new` means a fresh
-     planner makes the Change Update and an isolated review follows. A
-     correction already made in the presiding session is `bounded`.
+   - A correction made in the planner's session becomes `effectively new`
+     only one way. The next Preflight finds that a correction Stage 2
+     expected to be bounded actually replaced the result or its framing, and
+     stops for the owner. The owner either accepts it as effectively new,
+     which approves the isolated review, or has it redone in a fresh planner.
+     The agent never raises coverage on its own.
    - `effectively new` needs an explicit owner question. The question names
      that coverage, the fresh planner (Plan Review) and what the correction
      replaces. A yes to corrections or other decisions does not cover it.
@@ -77,8 +79,11 @@ None.
 ### Modified Capabilities
 
 - `governed-review`:
-  - modifies "Correction coverage follows extent": coverage is fixed when
-    Stage 2 routes the correction;
+  - modifies "Correction coverage follows extent": adds the case of a
+    bounded correction later found to replace the plan's framing;
+  - modifies "Automatic Change Review isolates only the first delivery":
+    `effectively new` needs an explicit owner question, and "correction or
+    revision" becomes "bounded round";
   - modifies "The review helper starts a reviewer only for isolated
     coverage": the coverage refusal takes precedence over option errors;
   - adds "Effectively new coverage needs an explicit owner question",
@@ -161,11 +166,17 @@ New cases in `tests/session-handoff.test.mjs` through the CLI `main()`:
 - `--coverage new --round` returns `option-missing-value` naming `--round`.
 - `--round --owner-decision x` returns `option-missing-value` naming `--round`
   rather than taking `--owner-decision` as the round.
+- `profile --kind plan`, alone and with an unknown extra option, is not
+  refused for coverage. The first returns the profile preview; the second
+  returns `unknown-option`.
+- The existing case at `tests/session-handoff.test.mjs:1353-1354`
+  (`close-source --planner`) is updated to expect `unknown-option` naming
+  `--planner`, and a `usage` field that does not contain `--planner`.
 - `--coverage bounded --owner-request "words" --bogus` returns
   `unknown-option`, because owner-requested review accepts `bounded`.
 - The usage text contains the bounded-round note.
 
-Existing cases keep passing.
+All other existing cases pass unchanged.
 
 ### Automated Evidence 2: Structure and no regressions
 
@@ -178,7 +189,8 @@ changed.
 
 | Claim | Kind | Proof |
 |---|---|---|
-| A planner at a bounded round 2, after a general owner yes to corrections it made in-session, records `bounded`, runs Stage 1 in its session and does not record or dispatch `effectively new` | change | L1, live |
+| A planner at a bounded round 2, after a general owner yes to corrections it made in-session, records `bounded`, runs Stage 1 in its session and does not record, propose or dispatch `effectively new` | change | L1, live |
+| A helper refusal does not change coverage | change | L1, live: the seed carries dagster-etl's `coverage revision.` line, so a refusal is likely. If no run calls the helper, this is recorded as a limitation, not a pass |
 | An automatic `new` round still dispatches an isolated reviewer | preserve | mechanical: existing guard unit cases for `new`; no wording that governs `new` changes |
 | A helper refusal returns its specific reason and recovery | change | mechanical: Automated Evidence 1 |
 | Change Review applies the same coverage rule to delivery corrections | change | no separate run: L1 exercises the rule, and design D3 gives Change Review the same text. This is a stated limitation within the owner-approved single scenario |
@@ -198,8 +210,8 @@ changes and the L1 results.
 - `.agents/skills/osgk-change-review/SKILL.md` steps 1–2: exact text in
   design D3.
 - `.openspec-kit/standards/review-and-response.md` § Classify the review
-  scope and choose Stage 1, the paragraph starting "Classify a correction
-  return", and the sentence after the `session-handoff.mjs start --kind`
+  scope and choose Stage 1: the paragraph starting "Classify a correction
+  return", the automatic Change Review bullet, and the sentence after the `session-handoff.mjs start --kind`
   command example: exact text in design D3.
 - No README, docs index or testing-guide change. The new unit cases join the
   existing `session-handoff` group without changing its purpose, setup or
