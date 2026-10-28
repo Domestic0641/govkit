@@ -75,3 +75,36 @@ Minimum sufficiency after correction: the outcome is unchanged. The
 relocation replaces one check point with another existing one rather than
 adding machinery. It removes the preflight change and its effect on
 governance facts.
+
+## Round 2
+
+### Preflight
+
+- **Entry:** automatic return from the bounded Change Update at
+  `6218c1c9`. The tree was clean on `change/cross-platform-line-endings`.
+- **Readiness:** `isPlanningComplete: true`; strict validation passed.
+- **Practice archive:** `passed`, with no paths.
+- **Coverage / rigor:** `bounded` / Verification. Stage 1 ran in this session.
+
+### Stage 1 and Stage 2
+
+Each round 1 correction is present and consistent across the proposal,
+design, specification delta, tasks and packet:
+
+- RF1/RF3: D4, the spec requirement, E4 and tasks 4.1–4.2.
+- RF2: the narrowed requirement, D2 and the packet remainder.
+- RF4: Risks and the packet remainder.
+- RF5: E6, the effect envelope and task 6.2.
+- RF6: the envelope, task 1.2's fast tier, task 2.3 and D1's
+  `stripFinalNewline`.
+
+No leftover claim places the check in preflight. No new defect was found.
+
+### Result
+
+**Stable.** Acceptance preview: Automated Evidence E1–E7 as listed in the
+proposal. The owner decides Human Acceptance at Change Review; none is
+inferred here. Execution authority: the owner's confirmation of the
+protected planning meaning ("Approve all that. Please go"), which covers
+Change Execute of the stable reviewed plan, including the single approved
+`rdp` run in E6.
