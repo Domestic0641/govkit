@@ -305,3 +305,30 @@ or the owner's card review.
 - **Route:** Change Update in this session, expected coverage `bounded`,
   then Plan Review round 4 in this session, then a fresh Change Execute
   launch that resumes at task 1.5.
+
+## Round 4 (return from Change Update)
+
+- **Entry provenance:** `automatic`. Change Update applied the round 3
+  corrections in commit `de996e94`.
+- **Coverage:** `bounded`, reviewed in the planner session.
+- **Review:**
+  - **RF1:** D1 now names the owner's layout and keeps `b8821362` as the
+    drafted-layout comparison. D2 lists the eleven items in the card's
+    order and the text written for the card. Automated Evidence 1 checks
+    order, single full texts, resolving references, `Intent` lines and
+    card-only text. Tasks 1.3 and 1.4 are reopened so Execute revises the
+    card and re-records the evidence.
+  - **RF2:** D2 item 5 takes drafted rules' lines from `Intent`. D7
+    section 5 lists the card-only text and the proof-wording question.
+  - **RF3:** D7 section 5 routes each design question to A3/A4a, C1, C2,
+    C3 or A6/R, with no roadmap write.
+  - **RF4:** D2 item 10 sets the specs note's wording and the two-part
+    inventory. D4 step 2 and task 1.5 add the Notes choice at round 2.
+  - **RF5:** D7's limitations add the owner's co-design.
+  - **Cross-references:** D2 item numbers in the design and tasks were
+    updated (items 7 and 8 became 10 and the D2 rendering-choice note).
+- **Checks:** `openspec validate --strict` passes, `git diff --check` is
+  clean, and the practice archive at `de996e94` returned `passed`.
+- **New findings:** none.
+- **Result: stable.** Change Execute resumes at task 1.3 (card revision),
+  then the round-2 card stop.
