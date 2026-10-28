@@ -253,3 +253,24 @@ planners of C2 and R):
 
 Human Acceptance 1 is still pending: the owner reviews `report.md` at
 Change Review.
+
+## Change Review round 1 (planner session)
+
+- Delivery checkpoint `81a27dc3`, reviewed at `f9b96f72` against baseline
+  `ec8040a7`. Findings and dispositions are in `findings.md`, round 1.
+- **Automated Evidence 1–4:** verified against the recorded outputs in
+  `evidence/` by the isolated reviewer and in this session.
+  **Supported within tested conditions:** Pi 1.2.0, Paseo 0.11.2, one host.
+- **Automated Evidence 5:** checked again directly.
+  - `~/.cache/osgk-b3-spike/` does not exist.
+  - The session folder holds exactly the two files named in `report.md`.
+  - `paseo inspect cbf9b534` reports `closed`, `Archived: true`.
+  - `openspec validate --strict` passes.
+  - `git diff --check 37cc77d2` is clean.
+  - The diff touches only the change folder.
+- **CR-1 trailer value:** `fd0b0723` is the `message` entry
+  "B3 spike parent session" in the parent session file.
+- **CR-2:** the `thinking_level_change` entry in the child session was
+  written by `paseo import` (effect 3). The note above under §3.5 is
+  superseded on this point.
+- **Human Acceptance 1:** pending the owner (see `findings.md`).
