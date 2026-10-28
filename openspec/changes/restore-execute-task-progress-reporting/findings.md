@@ -40,3 +40,23 @@
 **Finding R2-F1 (blocking):** two attempts at skill wording (D1 and D4) did not make Sonnet 5.5 report per task. Lines went up slightly, from 3 to 4–5 across the runs, but no run met the pass bar.
 
 **Stage 2.** A third wording-only attempt is not recommended: two attempts have failed, and the executor's option (c) is the same kind of fix. Any of the remaining routes either changes the confirmed plan's rejected-options boundary or accepts an unmet requirement, so each needs the owner. Stopped for an owner decision.
+
+## Round 3 (automatic, delivery of D5 and D6; count started by owner "Approve 2")
+
+**Preflight.**
+- **Delivery:** C3 `bc32c597`, records `186ff2fa`. Clean worktree.
+- **Coverage:** `bounded`, so Stage 1 ran context-integrated. **Round:** 1 of the new count.
+
+**Stage 1.** I read `evidence.md` § 5.
+- Automated Evidence 1 passes, including session-handoff 66/66.
+- The diff stays within the approved files, and the preserve claims hold.
+- Budget: 12 of 17 sessions used.
+
+**Finding R3-F1 (blocking for the pass bar):** A3 passed 1 of 3 runs. D6, the plain prompt with no packet, posted 5 of 6 lines without the packet line. With one run per arm, the packet line shows no clear benefit over the D4 skill wording alone. The handoff text does not suppress reporting.
+
+**Stage 2.**
+- Across the after-fix arms, compliance improved from B (none) to A3 (1 of 3 full passes), but no arm is reliable.
+- The D5 packet line costs a spec exception with no demonstrated effect.
+- Any route needs the owner: accept the partial result, revert D5, or stop.
+
+Stopped for an owner decision.
