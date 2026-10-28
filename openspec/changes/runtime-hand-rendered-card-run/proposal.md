@@ -11,7 +11,10 @@ one real run of `idea.intent` from a card put together by hand.
 At Plan Review round 7 the owner widened the question (their words are in
 `plan-review.md`, round 7): which form of an action does an agent follow
 most reliably, consistently and accurately, at what token cost, and is the
-chosen form enough to run `idea.intent` properly? Before the live run, B1
+chosen form enough to run `idea.intent` properly? At round 8 the owner
+kept the comparison below knowing both versions carry the drafted schema
+text verbatim, so it tests whether the card-written guidance and summaries
+help, and at what token cost. Before the live run, B1
 compares two forms of the same card with read-only probe sessions, and the
 owner chooses the form the run uses. The original pass and fail criteria
 still apply to the live run.
@@ -195,6 +198,12 @@ are in `report.md`.
   full text on the card; each always-on rule line for a drafted rule equals
   that rule's `Intent` text; every code fence closes with a matching
   fence; and the text written for the card is only what D2 lists. The executor records the checklist in `evidence.md`.
+- **Automated Evidence 1b: version B is complete.** `card-b.md` holds
+  every item in design D8 step 1's contents list, in that order, each in
+  full exactly once; every `Ref` id resolves; every code fence closes; the
+  reading guide's schema text is verbatim from the action schema; and it
+  has no how-to, always-on or restating text. The executor records the
+  checklist in `evidence.md`.
 - **Automated Evidence 2: the run is isolated.** Before the launch, the clone
   has no remote, no `AGENTS.md`, no `.pi/` and no `.agents/` folder,
   `.openspec-kit/` is absent, and `grep -rl 'idea\.intent'` finds nothing
@@ -205,6 +214,12 @@ are in `report.md`.
   copied under `run/` has every header line and every heading its template
   in D2 names, in order. Check: compare each entry with its template line
   by line, and record the result in `evidence.md`.
+- **Automated Evidence 4: hygiene.**
+  - `openspec validate runtime-hand-rendered-card-run --strict` passes.
+  - `git diff --check` is clean.
+  - `git diff 84d9fe35 --stat` lists only paths in this change folder.
+  - `~/.cache/osgk-b1-run/` no longer exists.
+  - The run's and the probes' Paseo agents are archived.
 - **Automated Evidence 5: the format comparison is sound.** The answer key
   is committed before any probe launches (its commit precedes every probe's
   launch time). Each probe session's first user message equals its version
@@ -212,13 +227,9 @@ are in `report.md`.
   and the clone's `git status --porcelain` is unchanged after it. Each
   probe's answers, scoring against the key and token counts are in
   `comparison/`. Check: the commit order, launch outputs, first-message
-  comparisons and clone status in `evidence.md`.
-- **Automated Evidence 4: hygiene.**
-  - `openspec validate runtime-hand-rendered-card-run --strict` passes.
-  - `git diff --check` is clean.
-  - `git diff 84d9fe35 --stat` lists only paths in this change folder.
-  - `~/.cache/osgk-b1-run/` no longer exists.
-  - The run's and the probes' Paseo agents are archived.
+  comparisons, clone status and each probe's list of tool calls and
+  paths read or written (any read beyond the prompt is a recorded defect)
+  in `evidence.md`.
 - **Human Acceptance 0: the owner chooses the form.** At the comparison
   stop, the owner reads the comparison and its recommendations and chooses
   version A or B for the live run. The executor records the owner's words

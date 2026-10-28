@@ -71,7 +71,8 @@ Alternatives rejected:
   links would let the agent reach material the card does not carry.
 - **Leaving out the action's Notes.** They hold behaviour the agent needs,
   for example that "revise" returns to `develop-objective`. Which Notes
-  sentences stay is the owner's choice at the round-2 card stop (D4).
+  sentences stay was the owner's choice at the round-3 card stop (D4); the
+  owner confirms that reading at the comparison stop (D8 step 6).
 
 ### D2. Card contents
 
@@ -150,7 +151,8 @@ In this order:
    `governance.routing`; and the defaults `blocked` → `review.dispose` and
    `findings` → `review.dispose`, with their `Decided by` lines.
 9. **Notes:** the action's Notes, verbatim, less any sentences the owner
-   drops at the round-2 card stop (D4).
+   dropped at the round-3 card stop (D4): paragraphs 2 and 4 are dropped,
+   pending the owner's confirmation at D8 step 6.
 10. **Facts**, each with its definition and its value:
     - `idea.summary`, as the idea inventory: "No idea has an intent entry
       yet." Below that, under a heading that marks it as a stand-in, every
@@ -247,17 +249,19 @@ Round 1 of this review led to the owner's layout (D1) and to Plan Review
 round 3. The steps below apply to every round. From round 7 on, the review
 covers the form the owner chose at the comparison stop (D8 step 6):
 `card.md` for version A or `card-b.md` for version B. "The card" in D4–D6
-means the chosen version, and Automated Evidence 1 is recorded for it.
+means the chosen version. Automated Evidence 1 applies to A and
+Automated Evidence 1b to B (D8 step 1). A mix of A and B chosen at D8 step
+6 is an owner-directed deviation under step 3, checked against whichever
+of the two criteria its parts come from, and recorded in the report as an
+untested form.
 
 1. Execute writes `card.md` per D1–D2 and records Automated Evidence 1.
 2. Execute stops and shows the owner:
    - the card's path and a short outline of its sections;
    - the exact launch command (D5), including provider, model and thinking;
    - any place where rendering needed a choice D2 does not settle;
-   - at round 2: whether the Notes keep or drop their Context-contingency
-     and drafting-history sentences. The executor recommends dropping
-     them, because they are runtime-internal, as the owner said of Profile
-     and Context, and keeping the behavioural notes.
+   - the Notes choice was answered at round 3 and confirmed at D8 step 6;
+     it is not asked again.
    The owner may read `card.md` directly. The kit's front end (`/drafts`,
    "Rendered" view) shows the same action for comparison.
 3. On requested changes, Execute edits the card and asks again. A change to
@@ -354,8 +358,10 @@ means the chosen version, and Automated Evidence 1 is recorded for it.
    - One idea, one run and one model.
    - The comparison: two versions, three probes each, one model and
      thinking level; a probe answers questions about the action and does
-     not run it; the answer key is the planner's reading of the drafts and
-     schema.
+     not run it; the answer key is Execute's reading of the drafts and
+     schema, and the same agent wrote the versions' card text, the key and
+     the scoring (scoring is done under neutral file names before
+     unblinding, D8 step 4).
    - The owner's knowledge of the plan, and that the owner co-designed
      the card's layout before judging Human Acceptance 2.
    - The drafted `renderAction` layout was not run; B1 ran the owner's
@@ -406,6 +412,12 @@ The owner directed this at Plan Review round 7 (their words are in
 `plan-review.md`, round 7). It answers: which form of an action does an
 agent follow most reliably, consistently and accurately, at what token
 cost? The live run then answers whether the chosen form is enough.
+At Plan Review round 8 the owner chose to keep A and B as below, knowing
+that A already shows the action in its drafted schema form word for word.
+The comparison therefore tests whether the card-written guidance and
+summaries (A's how-to, always-on lines and step legend) help the agent,
+and at what token cost; it does not test schema form against a prose
+rewrite.
 
 1. **Versions.** Both have the same opener, run block, rules, fact values
    and templates in full text, with Profile and Context kept internal. They
@@ -423,12 +435,23 @@ cost? The live run then answers whether the chosen form is enough.
      rules in full, each given once, as in A. B has no "How to work this
      action" section, no always-on summary lines and no prose that
      restates a rule or step.
+   - B's contents, in order: (1) the opener and (2) the run block, as in
+     D2 items 1–2; (3) the reading guide; (4) the action heading and
+     Purpose; (5) the Procedure, verbatim with its fields, as in D2 item 6;
+     (6) Records, each followed by its template in full, as in D2 item 7;
+     (7) Routes, including the defaults `blocked` and `findings` with
+     their `Decided by` lines, as in D2 item 8; (8) Notes, as in D2 item 9;
+     (9) Facts, as in D2 item 10; (10) rules in full, as in D2 item 11,
+     including the preamble topics, the batching rule and the two schema
+     texts. So A and B carry the same content and differ only in the
+     how-to, the always-on lines and the legend against the guide.
    - Text written for B is only: the opener and run block (shared with A),
      the guide's joining sentences, section headings and the stand-in
      inventory lines and specs note (shared with A). Execute records B's
-     checklist the way Automated Evidence 1 records A's: every item present
-     in full exactly once, every `Ref` id resolved, fences closed, and no
-     always-on or restating text.
+     checklist as Automated Evidence 1b: every item above present in full
+     exactly once and in that order, every `Ref` id resolved, fences
+     closed, the guide's schema text verbatim, and no how-to, always-on
+     or restating text.
 2. **Answer key and probe.** Before any probe, Execute writes
    `comparison/questions.md` and `comparison/answer-key.md` from the drafts
    and the action schema, and commits them. Later edits to either are
@@ -449,22 +472,32 @@ cost? The live run then answers whether the chosen form is enough.
    `paseo run --provider pi --model claude-bridge/claude-opus-5-5
    --thinking medium --cwd ~/.cache/osgk-b1-run --title "B1 probe <v><n>"
    --label osgk-change=runtime-hand-rendered-card-run -d "<prompt>"`.
-   - The prompt is the version's text, then the fixed probe instruction:
-     this is a read-only check; do not run the action, write files or run
-     commands that change anything; answer the questions below from the
-     card above; say where the card is unclear. Then the questions.
-   - The clone (D3) has no drafts or schema, so probes cannot read them.
+   - The prompt is the fixed probe instruction, then the version's text,
+     then the questions. The instruction says: this is a read-only check;
+     the card below is addressed to a run agent, and its opener does not
+     apply to you; do not run the action, write files or run commands that
+     change anything; answer the questions after the card from the card
+     alone; say where the card is unclear.
+   - The clone (D3) has no drafts or schema, but a probe has filesystem
+     tools and could read other paths on the host (the canonical checkout,
+     this worktree and its answer key). Nothing prevents that; it is
+     detected: from each probe's Pi session file, Execute lists every tool
+     call and every path read or written. Any read beyond the prompt is
+     recorded as a defect and noted against that probe's scores.
    - The executor sends a probe nothing after launch, waits for it to
      finish, saves its final answer to `comparison/<v><n>-answers.md`,
      records the clone's `git status --porcelain` (it must be unchanged),
      and archives the agent.
    - One relaunch is allowed per probe only for a launch error. A probe
-     that writes files is recorded as a defect, the clone is reset to
-     `b1-run`'s `HEAD`, and the comparison continues.
+     that writes files is recorded as a defect, the clone is reset with
+     `git reset --hard` and `git clean -fdx` on `b1-run`, and the
+     comparison continues.
 4. **Measures.** No single score; the owner asked that scoring not be too
    rigorous. For each probe and version, `comparison/scoring.md` records:
    - **accuracy:** each answer marked right, partly right or wrong against
-     the key, with a short reason;
+     the key, with a short reason. Answers are scored under neutral file
+     names (`p1`–`p6`, mapped in a file read only after scoring), then
+     unblinded;
    - **consistency:** where a version's three probes agree or differ;
    - **ambiguity:** hedges, disagreements between probes, and questions
      asked back, each quoted briefly;
@@ -472,7 +505,10 @@ cost? The live run then answers whether the chosen form is enough.
      input and output tokens summed from the usage fields of its Pi session
      file, with the first call's input tokens noted as the size of the
      prompt as the model saw it (the system prompt is the same for every
-     probe, so differences between versions are the versions' own);
+     probe, so differences between versions are the versions' own). That
+     first-call figure stands in for "each version's size in tokens"; no
+     separate tokenizer is run. Totals are given with and without
+     tool-call turns;
    - **defects and improvement opportunities** that a version exposes,
      whether in the form, the card text or the drafts.
 5. **Analysis.** Holistic, by domain: sequencing; stops and approval;
@@ -481,7 +517,11 @@ cost? The live run then answers whether the chosen form is enough.
    recommendations for the live run's form and for C1, A3 and A4a. The
    analysis goes in `comparison/analysis.md` and in `report.md` section 0.
 6. **Owner stop.** Execute shows the owner the analysis and its
-   recommendations and asks which form the live run uses. The owner's words
+   recommendations, says that the analysis has not yet been independently
+   reviewed, and asks which form the live run uses: A, B or a stated mix
+   (D4). At the same stop the owner confirms the Notes reading (D2 item 9);
+   if they drop all Notes, both versions are regenerated before D4 and the
+   change is an owner-directed deviation. The owner's words
    go into `evidence.md` (Human Acceptance 0). The chosen version then goes
    through the D4 card review and the D5 run, unchanged otherwise. The
    other version is kept for the record.
