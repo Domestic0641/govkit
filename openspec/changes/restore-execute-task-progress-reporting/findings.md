@@ -24,3 +24,19 @@
 | F4: the setup wrapper replaced the separate stub. | Accepted as an equivalent, disclosed deviation. | None. |
 
 **Status:** stopped for an owner decision (see the Change Review response for this round).
+
+## Round 2 (automatic, delivery of the D4 correction; count started by owner "Approve" after round 1)
+
+**Preflight.**
+- **Delivery:** C2 `f3e93fbc`, records `7731bd78`. Clean worktree.
+- **Coverage:** `bounded`, so Stage 1 ran context-integrated. **Round:** 1 of the new count.
+
+**Stage 1.** I read `evidence.md` § 4 and the raw A2/1 transcript.
+- The executor wrote a few narration sentences ("Recording the proof…") but no start lines.
+- It ran tasks 1.1–1.3 in one chain of tool calls and posted only `✓ 1.3`. That confirms the 0/3 result.
+- Automated Evidence 1 and the preserve claims hold.
+- Budget: 11 of 15 sessions used.
+
+**Finding R2-F1 (blocking):** two attempts at skill wording (D1 and D4) did not make Sonnet 5.5 report per task. Lines went up slightly, from 3 to 4–5 across the runs, but no run met the pass bar.
+
+**Stage 2.** A third wording-only attempt is not recommended: two attempts have failed, and the executor's option (c) is the same kind of fix. Any of the remaining routes either changes the confirmed plan's rejected-options boundary or accepts an unmet requirement, so each needs the owner. Stopped for an owner decision.
