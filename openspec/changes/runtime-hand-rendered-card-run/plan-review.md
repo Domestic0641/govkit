@@ -500,3 +500,25 @@ To confirm with the owner.
   isolated Plan Review). Only the owner's yes makes it so.
 - **Execute:** the session revising the card continues; its card becomes
   version A. It stops at task 1.5 and nothing runs.
+
+### Owner answer to the outline (round 7)
+
+Verbatim: "In my opinion, it's really between A and B. The current card is
+very prose heavy. I don't imagine we would need to test an even more prose
+heavy version. And then for the schema version, are you saying this the The
+referenced rules and so on would not be the values wouldn't be provided. I
+think one of the things that's attractive is that we would want the rules to
+Be present in whatever the schematic version is in full text so that the
+agent doesn't have to do a ton of reading. So please measure token use."
+
+Packet amended:
+- **Versions:** A and B only; C is dropped.
+- **B's content:** every rule, fact value and template in full text, as in
+  A. Only the form differs: B has no always-on summaries and no prose
+  restating rules or steps.
+- **Measures:** token use is added: each version's size in tokens, and each
+  probe session's input and output tokens from its Pi session file.
+- **Probe sessions:** three per version, six in total.
+- The owner did not object to the reading of the scoring sentence ("not too
+  rigorous").
+- The coverage question (`effectively new`) is still open.
