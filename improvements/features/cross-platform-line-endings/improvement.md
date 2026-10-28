@@ -132,7 +132,19 @@ for this enhancement.
   limitation above, and the renormalization of the one CRLF file in this
   repository. It rejects options D and E.
 
-The rest of this packet describes only option A.
+The rest of this packet describes option A and two related gaps that the
+change leaves open:
+
+- **Other LF-only readers.** Plan Review of that change found Kit modules that
+  split on LF alone and are outside its scope: `agent-action-runtime/render.mjs`,
+  `template.mjs` (lines 134 and 150), `governance-family.mjs`, `integrate.mjs`,
+  `branch-cleanup.mjs`, `session-handoff/snapshot.mjs` and
+  `github-repository-policy.mjs`. They could later use the same shared helper.
+- **Upgrade can write a mixed `AGENTS.md`.** Upgrade writes the LF managed block
+  into the working-tree `AGENTS.md`. In a CR LF checkout the result mixes
+  endings, and the change's tolerant recognition accepts it. Option A's policy
+  prevents the CR LF checkout; a writer that keeps the file's ending would
+  also fix it.
 
 ## Recommendation and likely value
 

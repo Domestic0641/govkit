@@ -53,9 +53,13 @@ these problems "come up time and time again".
   `AGENTS.md` block that differs only in line endings as recognized. Any other
   difference is still reported as drift. Recognition from the exact committed
   base keeps comparing exact bytes.
-- Ordinary existing-change preflight fails, with the exact files and the fix,
-  when accepted specifications or the change's artifacts contain mixed line
-  endings. Preflight runs before validation, archive and completion.
+- The archive rehearsal reports mixed line endings, with the exact files and
+  the fix, in the change's artifacts before its practice archive, and in the
+  synchronized accepted specifications it produces before it validates them.
+  The rehearsal runs at every Plan Review round and before completion's
+  archive. It reports through its existing `archive-blocked` and
+  `specs-invalid` statuses, so the workflows that route those statuses need
+  no change.
 - Renormalize `improvements/archive/2026-08-17-documentation-architecture-management/support-brief.md`
   to LF.
 
@@ -66,29 +70,37 @@ these problems "come up time and time again".
 - Changing any machine or global Git setting.
 - Trailing-whitespace handling in moved files (separate improvement).
 - Changing the CR/LF rejection guards for command paths, or the byte-faithful
-  ending handling in `openspec-archive-rehearsal.mjs`.
+  ending handling that the archive rehearsal uses when it rewrites text.
+- Migrating Kit readers outside the ten modules named above. The other
+  LF-only readers found in Plan Review are recorded in the improvement
+  packet's remainder.
+- Changing how upgrade writes the managed block into `AGENTS.md` (see the
+  design's Risks).
 - Changing release-manifest hashes or how installation writes files.
 
 ## Capabilities
 
 ### New Capabilities
 
-- `line-ending-tolerance`: Kit text readers give the same result for LF and CR LF input. Filesystem managed-file recognition treats ending-only differences as equivalent. Mixed line endings in governed OpenSpec files are reported before validation, archive and completion.
+- `line-ending-tolerance`: the migrated Kit text readers give the same result for LF and CR LF input. Filesystem managed-file recognition treats ending-only differences as equivalent. The archive rehearsal reports mixed line endings in change artifacts and synchronized accepted specifications before validation, archive and completion.
 
 ### Modified Capabilities
 
 None. `toolkit-upgrade` recognition at the exact committed base keeps its
-exact-digest contract unchanged. `openspec-runtime-integration` preflight
-gains one admission check, which is owned by the new capability.
+exact-digest contract unchanged. `openspec-runtime-integration` preflight is
+unchanged. The archive rehearsal's statuses in `change-completion` and
+`plan-review` are unchanged; mixed line endings become one more reported cause
+of those statuses.
 
 ## Impact
 
 - Code: the new helper, the eight modules above, `osgk-updater.mjs`
-  (`recognizeCurrentState` filesystem path) and `openspec-preflight.mjs`
-  (mixed-ending check).
+  (`recognizeCurrentState` filesystem path) and
+  `openspec-archive-rehearsal.mjs` (mixed-ending check).
 - Tests: a new shared helper test, plus focused cases in
-  `tests/osgk-updater.test.mjs`, `tests/openspec-preflight.test.mjs`,
-  `tests/pi-extension.test.mjs` and `tests/agent-action-runtime.test.mjs`.
+  `tests/osgk-updater.test.mjs`, `tests/openspec-archive-rehearsal.test.mjs`,
+  `tests/pi-extension.test.mjs`, `tests/agent-action-runtime.test.mjs` and
+  the `tests/osgk-release-bundle.test.mjs` fixture list.
 - Distribution: the new helper lives under `.openspec-kit/lib/`, which is
   already in the release payload.
 - Windows: one approved focused run on `rdp` (see the Evidence and Acceptance
@@ -105,14 +117,22 @@ gains one admission check, which is owned by the new capability.
   command-local `GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.autocrlf
   GIT_CONFIG_VALUE_0=true`. A new test shows that a genuine content change in a
   CRLF checkout is still reported as `managed-drift`.
-- **E4 Mixed-ending check:** preflight tests show a pass for all-LF and all-CRLF
-  files, and a `mixed_line_endings` failure that names each file and the fix.
+- **E4 Mixed-ending check:** archive-rehearsal tests show:
+  - a pass for consistent LF and CR LF files;
+  - `archive-blocked` naming a mixed change artifact and giving the fix; and
+  - `specs-invalid` naming the accepted spec when a CR LF delta is merged into
+    an LF accepted spec, which reproduces the recorded
+    `streamline-governance-intake` incident.
 - **E5 Renormalization:** `git ls-files --eol` reports no `i/crlf` or
   `i/mixed` entries outside paths whose `.gitattributes` rules require CRLF.
-- **E6 Windows (approved, `rdp` only):** stage the affected test files through
-  `~/.cache/paseo-windows/rdp/in`, run `node --test` for those tests, collect
-  the log through `/out`, and finish with `windows_cleanup`. No other Windows
-  action is approved.
+- **E6 Windows (approved, `rdp` only):** stage a `git archive` of the tested
+  checkpoint through `~/.cache/paseo-windows/rdp/in`. In one run, extract it,
+  print the `node` and `git` versions, and run `node --test` on
+  `tests/line-endings.test.mjs` and `tests/osgk-updater.test.mjs`. Collect the
+  log through `/out` and finish with `windows_cleanup`. Tests that need the Pi
+  SDK or the pinned OpenSpec runtime are Linux-only, and this is recorded as a
+  limitation. If `node` or `git` is missing, stop and report; install
+  nothing. No other Windows action is approved.
 - **E7 Full suite:** `./osgk-test`, `./osgk-test --integration`, `openspec validate cross-platform-line-endings --strict`, and
   `git diff --check` pass.
 

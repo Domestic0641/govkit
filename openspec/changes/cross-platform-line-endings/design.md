@@ -18,7 +18,8 @@ See [proposal.md](proposal.md#why) for motivation. Current state at
   `pi-bundled-source.mjs` uses the default readers, so a CR LF checkout
   reports `bundled-managed-drift`.
 - `openspec-archive-rehearsal.mjs` deliberately keeps each file's own ending
-  when it rewrites text. It is out of scope.
+  when it rewrites text. That behaviour is unchanged; D4 adds a read-only
+  check to it.
 
 ## Goals / Non-Goals
 
@@ -38,6 +39,8 @@ Add `.openspec-kit/lib/line-endings.mjs` with three exports:
 - `toLf(text)`: replace every `\r\n` with `\n`. A lone `\r` is left as it is.
 - `splitLines(text)`: `toLf(text).split('\n')`. Callers that drop a final
   empty line keep doing that themselves.
+- `stripFinalNewline(text)`: remove one final `\n` or `\r\n`, as
+  `replace(/\r?\n$/u, '')` does today in `facts.mjs` and `targets.mjs`.
 - `lineEndingKind(text)`: returns `'none'`, `'lf'`, `'crlf'` or `'mixed'`.
 
 Alternatives: a text-reading wrapper around `readFile` (rejected: several
@@ -46,8 +49,15 @@ observed, and it would hide genuine content).
 
 ### D2. Migrate the eight readers, keep the two guards
 
-Replace each site listed in Context with `toLf` or `splitLines` without
-changing its result for LF input. `template.mjs:47` turns `\r` and `\n` into
+Replace each site listed in Context with `toLf`, `splitLines` or
+`stripFinalNewline` without changing its result for LF input. These eight
+modules, plus the `AGENTS.md` and bundled-entry reads in D3, are the readers
+that the `line-ending-tolerance` requirement covers. Other Kit modules that
+split on `\n` alone, which Plan Review round 1 found (`render.mjs`,
+`template.mjs:134,150`, `governance-family.mjs`, `integrate.mjs`,
+`branch-cleanup.mjs`, `session-handoff/snapshot.mjs`,
+`github-repository-policy.mjs`), are outside the confirmed scope. They are
+recorded in the improvement packet's remainder. `template.mjs:47` turns `\r` and `\n` into
 spaces inside one escaped value. It stays as it is, because it escapes a value
 rather than reading lines. The two command guards stay unchanged and are
 named in a code comment as deliberate.
@@ -75,20 +85,44 @@ integrity and changes recorded digests); record a second digest in the
 manifest (rejected: it changes the release format for a recognition-only
 problem).
 
-### D4. Mixed-ending check in ordinary preflight
+### D4. Mixed-ending check in the archive rehearsal
 
-After the existing change-dependent checks pass in `existing-change` mode,
-read every `*.md` file under `openspec/specs/`, and every `*.md`, `*.yaml`
-and `*.yml` file under `openspec/changes/<change>/`. Collect each file whose
-`lineEndingKind` is `'mixed'`. If any exist, call
-`fail('mixed_line_endings', { files, fix })`. `files` lists sorted
-repository-relative paths. `fix` says: "Convert each listed file to LF line
-endings (this repository's .gitattributes uses eol=lf), then rerun
-preflight." Bootstrap mode skips the check because no change exists yet.
+`openspec-archive-rehearsal.mjs` has two practice-archive paths: the
+ordinary copy at about line 280, and the `--source-ref` export at about line
+225. In both paths, and using `lineEndingKind`:
 
-Ordinary preflight is the existing admission before validation, archive
-and completion, so one check point covers all three. A separate archive or
-completion check would duplicate it.
+1. Before running the practice archive, scan every `*.md`, `*.yaml` and
+   `*.yml` file under the copied `openspec/changes/<change>/`. If any is
+   `'mixed'`, return `archive-blocked`.
+2. After the practice archive and before `validate --specs`, scan every
+   `*.md` file under the copied `openspec/specs/`. If any is `'mixed'`,
+   return `specs-invalid`.
+
+Each result uses the existing `result(status, paths, detail)` shape:
+`paths` holds the sorted repository-relative paths, and `detail` is
+`{ reason: 'mixed-line-endings', fix }`. `fix` says: "Convert each listed
+file to LF line endings (this repository's .gitattributes uses eol=lf), then
+rerun the rehearsal."
+
+Why here (Plan Review round 1, RF1 and RF3):
+
+- The recorded incident's mixed files were produced by the spec merge itself,
+  from a consistent CR LF delta and a consistent LF accepted spec. Only a check
+  after the practice archive sees that result.
+- Plan Review runs the rehearsal on every round, and Change Complete runs it
+  before its real archive. Both already route `archive-blocked` and
+  `specs-invalid`, so no skill or standard text changes.
+- Ordinary preflight feeds the governance runtime and health facts
+  (`governance-qualification/suppliers.mjs`, `agent-action-runtime/facts.mjs`).
+  A failure there would block every action for an unrelated file and would
+  appear as a runtime fault. The rehearsal is not a fact supplier.
+
+The rehearsal's byte-faithful rewriting is unchanged; the new check only
+reads.
+
+Alternatives: a hard failure in ordinary preflight (rejected for the reasons
+above); a new rehearsal status (rejected: every routing workflow's text would
+need to change).
 
 ### D5. Renormalize the one CRLF file
 
@@ -97,12 +131,17 @@ to LF, with no other byte change. Confirm the result with `git ls-files --eol`.
 
 ## Effect envelope
 
-- Writes: the helper, the eight modules, `osgk-updater.mjs`,
-  `openspec-preflight.mjs`, the listed tests, `scripts/test-inventory.mjs`
-  (to register the new test), any release-bundle fixture file list that
-  must include the new library file, and the renormalized support brief.
-- Windows: only the `rdp` run in Evidence E6: stage the tests in, run
-  `node --test`, collect the log, then `windows_cleanup`.
+- Writes: the helper; the eight modules; `osgk-updater.mjs`;
+  `openspec-archive-rehearsal.mjs`; comment-only lines in
+  `openspec-preflight.mjs` and `governed-workspace.mjs`; the listed tests;
+  `scripts/test-inventory.mjs` (fast tier); the
+  `tests/osgk-release-bundle.test.mjs` fixture list; the renormalized support
+  brief; and this change's `evidence.md`.
+- Windows: only the `rdp` run in Evidence E6. Stage a `git archive` of the
+  tested checkpoint. In one run, extract it, print the `node` and `git`
+  versions, and run the two self-contained tests. Collect the log, then run
+  `windows_cleanup`. Install nothing. Ordinary reruns of that same command
+  after a staging or setup slip are inside the envelope, up to two reruns.
 - No roadmap, packet (beyond this planning checkpoint), global Git setting
   or publication effects.
 
@@ -111,14 +150,19 @@ to LF, with no other byte change. Confirm the result with `git ls-files --eol`.
 - [The CR LF fallback could hide a real change made only to line endings] →
   This is intended: line endings are not governed content. Tests show that any
   other change still drifts.
-- [Upgrade writes an LF managed block into a CR LF `AGENTS.md`, creating mixed
-  endings] → No writer changes. Upgrade reads the committed base, where the
-  repository policy applies. The deferred option A addresses project policy.
-- [The new preflight failure blocks a session that already has mixed files] →
-  The message names each file and gives the fix. This is the intended early
-  stop.
-- [The new library file is missing from a release-bundle fixture] → Task 2.4
-  runs the release-bundle test.
+- [Upgrade writes the LF managed block into the working-tree `AGENTS.md`
+  (`osgk-updater.mjs:273-274`). In a CR LF checkout this produces a mixed file,
+  and the D3 recognition then accepts it] → This is accepted for this change
+  and recorded as left to option A. A project line-ending policy prevents the
+  CR LF checkout, and a writer change would widen the confirmed scope. The
+  improvement packet records it.
+- [The new rehearsal result stops a Plan Review or completion that has mixed
+  files] → The result names each file and gives the fix. This is the intended
+  early stop.
+- [The Windows run covers only two test files] → The other affected tests
+  need the Pi SDK or the pinned OpenSpec runtime, which the approved run does
+  not install. They run on Linux, and the limitation is recorded in
+  `evidence.md`.
 
 ## Documentation Plan
 

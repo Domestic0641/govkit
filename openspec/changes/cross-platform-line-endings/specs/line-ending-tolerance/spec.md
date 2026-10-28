@@ -6,11 +6,11 @@ Make Governance Kit tools behave the same whether governed text files use LF or 
 
 ## ADDED Requirements
 
-### Requirement: Kit text readers accept LF and CR LF equally
-Every Kit module that parses, splits or compares text from files or command output SHALL give the same result for LF and CR LF input. It SHALL use the Kit's one shared line-ending rule rather than its own conversion. Safety checks that reject CR or LF inside a single value are not text readers and SHALL keep rejecting them.
+### Requirement: Migrated Kit text readers accept LF and CR LF equally
+The Kit readers that parse or compare the agent action catalog and its template block, the managed `AGENTS.md` block, agent-action routes, templates, YAML and Git-derived facts and targets, the bundled Pi entry, and the updater's Git and archive listings SHALL give the same result for LF and CR LF input under one shared line-ending rule. Safety checks that reject CR or LF inside a single value SHALL keep rejecting them.
 
 #### Scenario: Same file with either ending
-- **WHEN** a Kit reader receives the same text once with LF and once with CR LF line endings
+- **WHEN** one of these readers receives the same text once with LF and once with CR LF line endings
 - **THEN** it returns identical parsed values, lines or comparison results
 
 #### Scenario: Command path containing CR
@@ -33,12 +33,16 @@ When the Kit recognizes installed managed files from the working tree, a managed
 - **THEN** it compares exact blob bytes as before
 
 ### Requirement: Mixed line endings in governed OpenSpec files are reported early
-Ordinary existing-change preflight SHALL check accepted specifications and the named change's Markdown and YAML artifacts for files that contain both LF-only and CR LF line endings. When any exist, it SHALL fail before validation, archive or completion work continues. The failure SHALL list each file and state how to convert it to one line ending.
+The archive rehearsal SHALL check the change's Markdown and YAML artifacts before its practice archive, and the synchronized accepted specifications it produces before validating them. A file is mixed when it contains both LF-only and CR LF line endings. A mixed change artifact SHALL produce `archive-blocked`, and a mixed synchronized specification SHALL produce `specs-invalid`. Each result SHALL list the repository-relative paths and state how to convert them to one line ending.
 
 #### Scenario: Consistent endings pass
-- **WHEN** every checked file uses only LF or only CR LF line endings
-- **THEN** preflight does not fail for line endings
+- **WHEN** every checked file uses only LF or only CR LF line endings and the rehearsal otherwise succeeds
+- **THEN** the rehearsal returns `passed`
 
-#### Scenario: Mixed endings fail with exact files
-- **WHEN** an accepted specification has an LF header and CR LF body lines
-- **THEN** preflight fails with `mixed_line_endings`, the file's repository-relative path, and the conversion fix
+#### Scenario: Mixed change artifact
+- **WHEN** a change artifact has LF lines and CR LF lines
+- **THEN** the rehearsal returns `archive-blocked` with that file's path, a mixed-line-endings reason and the conversion fix, before running the practice archive
+
+#### Scenario: CR LF delta merged into an LF accepted specification
+- **WHEN** a change's CR LF delta specification is synchronized into an LF accepted specification and the result mixes both endings
+- **THEN** the rehearsal returns `specs-invalid` with the accepted specification's path, a mixed-line-endings reason and the conversion fix
