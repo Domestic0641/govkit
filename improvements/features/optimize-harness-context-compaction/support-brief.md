@@ -14,8 +14,9 @@ candidate:
 
 - **Codex:** native `model_auto_compact_token_limit = 150000` with `total`
   scope.
-- **Pi:** OSGK's existing extension, `ctx.getContextUsage()`, and native
-  `ctx.compact()`.
+- **Pi:** native per-model compaction settings (`compaction.modelOverrides`);
+  OSGK's existing extension with `ctx.getContextUsage()` and native
+  `ctx.compact()` as the fallback.
 
 The evidence does not yet establish 150,000 as a permanent default or prove a
 specific allowance improvement. Promote, adjust, or abandon the candidate only
@@ -79,7 +80,11 @@ contextTokens > contextWindow - reserveTokens
 
 The current defaults are 16,384 reserved tokens and 20,000 recent tokens kept.
 Pi also documents that `reserveTokens` influences summarization output limits,
-so it is not an independent early-trigger setting.
+so it is not an independent early-trigger setting. Pi has since added
+per-model overrides (`compaction.modelOverrides`), documented for exactly
+this early-trigger use, with the output effect capped by the model's maximum
+output tokens. The proposal now recommends that route and keeps the extension
+route below as the fallback.
 
 The extension API documents:
 
