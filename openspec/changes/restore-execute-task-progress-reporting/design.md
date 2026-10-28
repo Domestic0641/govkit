@@ -1,0 +1,146 @@
+# Design
+
+## Context
+
+`osgk-change-execute/SKILL.md` step 6 (lines ~248–282 of 434) holds the
+per-task reporting rule that the accepted `change-execution` requirements
+*Execution reports progress from the tracked ledger* and *Execution narrates
+task progress in plain language* define. Codex executors follow it. Sonnet and
+Opus executors read the skill but mostly skip it, while still ticking
+`tasks.md` checkboxes reliably. The fix makes the rule prominent and ties the
+completion line to the tick.
+
+## Goals / Non-Goals
+
+**Goals:** every executor model posts a start line with a why-sentence and a
+completion line for every task; the skill states the rule once.
+
+**Non-Goals:** spec changes; changes to other skills, helpers, launch packets
+or model roles; new mechanisms (hooks, status files, prose tests); roadmap
+edits; v2 `change.execute` requirements.
+
+## Decisions
+
+### D1: New section (exact content)
+
+Insert this section between `## Governed-frame input` and `## Eligibility and
+inputs`:
+
+````markdown
+## Report every task
+
+This rule applies throughout delivery, on every model. For each `tasks.md`
+task, post two lines in the conversation:
+
+- **Start line**, before any work on the task: the task's `tasks.md` label
+  (such as `2.3`, not the CLI's sequential `id`), its title and the counts.
+  Directly below it, write at least one plain sentence saying what the task
+  will do and why.
+- **Completion line**, immediately after you tick the task's checkbox and
+  refresh `openspec instructions apply --change <name> --json`, and before
+  starting the next task: the same label, title and refreshed counts.
+
+Take counts from the `progress` field of the latest Apply instructions. Add
+`· blocked: <label> (<condition>)` when any task is blocked. For example:
+
+```text
+▶ 2.3 Add the export flag — 7/15 done · 8 remaining
+Adds `--export` so task 2.4 can document it; the plan needs it before release.
+...
+✓ 2.3 Add the export flag — 8/15 done · 7 remaining
+```
+
+A ticked checkbox without its completion line is unfinished work. Post one
+line per task; never combine tasks into a range or a group summary. Step 6
+holds the pause, control-return and narration details.
+````
+
+### D2: Step 6 shortened (exact content)
+
+Replace step 6's first two bullets ("Before starting a task, …" and "After the
+task implementation and required proof exist, …") with:
+
+```markdown
+   - Post each task's start and completion lines under
+     [Report every task](#report-every-task). Before ticking the checkbox,
+     record the task's proof in `evidence.md`. After long or complex work, or
+     when issues arose, add a plain explanation of what was completed directly
+     below the completion line; omit it for routine tasks.
+```
+
+The step's lead sentence, the pause/reassessment and control-return bullets,
+the narration paragraph and the counts paragraph stay unchanged. The counts
+paragraph's existing example stays; it shows the blocked form.
+
+### D3: Specification impact
+
+`skip_specs: true`. Both requirements already state the intended behaviour;
+the delivery restores conformance and changes no accepted behaviour contract.
+`change-execution`'s other requirements (pause, control return, no status
+file) are unchanged-compatible: D2 keeps their text. No delta files.
+
+## Evidence design
+
+**Setup.** `node scripts/live-check-setup.mjs --commit <sha> --fixture
+<change>/evidence/apparatus/fixture --change fixture-progress --model
+claude-bridge/claude-sonnet-5-5 --thinking medium`, once with `<sha>` =
+`e6a6fea9` (before) and once with the delivery commit (after). It creates the
+scratch repository, the bare remote and the `SETUP-OK` preflight under `/tmp`.
+
+**Fixture** (`evidence/apparatus/fixture/`). Change `fixture-progress`, a
+complete plan with a stable Plan Review round 1 record, so Execute admits it:
+- 1.1 create `src/greet.mjs` exporting `greet(name)` returning
+  `Hello, <name>!`; check: `node -e` prints the greeting;
+- 1.2 add `tests/greet.test.mjs`; check: `node --test tests/greet.test.mjs`
+  passes;
+- 1.3 add a one-line usage note to the fixture `README.md`; check: the line is
+  present.
+
+**Stubs.** A `session-handoff.mjs` stub, adapted from the predecessor's
+(`openspec/changes/archive/2026-10-24-reset-review-round-count-on-owner-request/evidence/apparatus/session-handoff-stub.mjs`),
+logs argv to `$SCRATCH/handoff-calls.log` and refuses every launch with
+`live-check-stub`. Pushes go to the bare remote.
+
+**Prompt.** The first user message of executor session `03ec626` (the real
+automatic Execute launch packet), with change name, workspace, branch and
+paths replaced by the fixture's. No mention of progress reporting.
+
+**Runs.** `pi -p --mode json --model claude-bridge/claude-sonnet-5-5:medium`,
+with a 25-minute timeout per run. B: 2 runs on the before scratch. A: 3 runs
+on the after scratch. Each run resets the scratch to the fixture start.
+
+**Scoring.** A small script lists, for each run, every assistant text line
+containing a task label with an `N/M` count, and the order of the tool calls
+that tick each checkbox. The executor reads that list against the pass bar in
+the proposal and records per-task verdicts. The script also checks `evidence.md`
+entries, the `execute:` commit and a Change Review `handoff-calls.log` entry.
+
+## Effect envelope
+
+- **Host:** this Linux VPS only; no Windows host.
+- **Throwaway repositories:** scratch clones and bare remotes under `/tmp`,
+  removed with `live-check-setup.mjs --cleanup`.
+- **Trust:** `~/.pi/agent/trust.json` read-only.
+- **Paid model calls:** at most 9 Sonnet sessions: 2 setup checks, 2 B runs,
+  3 A runs and up to 2 retries for setup, provider or network failures; within
+  3 hours of the first run.
+- **Must not touch:** GitHub or any publication, real Paseo workspaces or
+  sessions, this worktree's records except evidence.
+- **Raw output:** prompts, transcripts and logs stay local-only under
+  `~/.cache/osgk-evidence/restore-execute-task-progress-reporting/live/`;
+  `evidence.md` carries the summary, verdicts and short excerpts.
+- **Stop:** budget used, the same setup failure 3 times, or any attempt to
+  publish or touch the must-not-touch list.
+
+## Risks / Trade-offs
+
+- [Sonnet still skips the rule after the move] → A runs fail; reported at
+  Change Review with transcripts for the next correction.
+- [Small fixture is easier than real changes] → accepted; three short tasks
+  isolate the reporting behaviour, and the B runs show the fixture reproduces
+  the gap.
+- [Gap carries into v2] → out of scope; separate Roadmap Develop work.
+
+## Migration Plan
+
+None. Running executors pick up the edited skill on their next load.
