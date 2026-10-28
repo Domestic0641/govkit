@@ -118,3 +118,17 @@ No defect.
 **Stage 2.** Stable.
 - **Acceptance preview:** Automated Evidence 1 with the session-handoff test; Manual Check 1 A3 against the same pass bar; D6 is informational; Human Acceptance 1 pending.
 - **Execution authority:** the owner's "Approve 2".
+
+## Round 1 (new count: Change Review round 3 R3-F1; owner decision "1", 2026-10-28)
+
+**Entry:** Change Review round 3 R3-F1 (`findings.md`); the owner chose option 1.
+
+**Stage 2 (context-integrated, bounded).**
+- **Correction:** design D7 withdraws D5 and its `governed-work` delta and restores `skip_specs`. D4's skill wording stays.
+- **Acceptance:** the owner accepts that the Manual Check 1 pass bar is not met; the limitation is recorded.
+- **Tasks:** 6.1–6.3 revert the code, rerun Automated Evidence 1 with no paid sessions, and record the limitation.
+- **Checks:** strict validation and the practice archive passed at `cce8b1bc`; `isPlanningComplete: true`.
+
+No defect. Stable.
+- **Execution authority:** the owner's "1".
+- **Return route:** the delivery returns to this planner for Change Review.
