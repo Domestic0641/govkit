@@ -79,3 +79,9 @@
   - There is one fixture and one model pair.
   - The 11 pre-existing `agent-action-runtime` failures remain.
 - **Next:** Human Acceptance.
+
+## Human Acceptance
+
+- **Owner, 2026-10-28:** "Accept and complete". This accepts the delivery at
+  `0f33f0e2`, including the limitations listed under Round 2 Stage 2, and
+  approves Change Complete in a fresh session.
