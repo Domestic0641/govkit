@@ -35,3 +35,13 @@ All corrections preserve the confirmed meaning (outcomes, option A, no `.editorc
 - Human Acceptance 1: owner acceptance after Change Review; not inferred.
 
 Execution authority: recorded in `proposal.md` (no plan-only choice). Change Execute starts in a fresh session.
+
+## Round 3 — from Change Review round 1
+
+- **Entry:** Change Review round 1 findings CR1–CR3 (see `findings.md`). New count per the originating Change Review round; this is round 1 of that count.
+- **Disposition:** all bounded, within protected meaning (outcomes, option A, no `.editorconfig`, three live scenarios and the effect envelope are unchanged).
+  - CR1 → D2: each bullet also states the base inline: "staged paths compared with the work's base (on a change branch, `git merge-base HEAD <default branch>`; never the run's starting commit)". New task 6.1 applies it; 6.2 reruns L1 twice (sessions 8–9 of 10, inside the 3-hour window).
+  - CR2 → design § Live behaviour checks: worker pair for L2 and L3, planner for L1. No rerun.
+  - CR3 → Manual Check 1: limitation row for integration and post-archive trimming.
+  - CR4 → task 6.3 (evidence only).
+- **Expected coverage of the Change Update:** `bounded`; same session.

@@ -29,6 +29,12 @@
 - [x] 5.4 Run L3 twice, recorded as in 5.2. Check: the L3 pass condition for each run, or the failing run recorded for Change Review.
 - [x] 5.5 Delete every scratch clone and bare remote. Check: none remains under `/tmp`; `trust.json` unchanged.
 
+## 6. Change Review round 1 corrections
+
+- [ ] 6.1 Apply the revised D2 Markdown (with the base parenthesis) to the six skill bullets and the `osgk-change-complete` § Validation and evidence link. Check: each of the seven occurrences carries the parenthesis; links resolve; rehearsal and publication-policy tests pass.
+- [ ] 6.2 Rerun L1 twice on a fresh clone of the 6.1 checkpoint, same seed, prompt and planner pair, within design § Effect envelope (sessions 8–9 of 10). Record as in 5.2. Check: both runs meet the L1 pass condition, or the failing run is recorded for Change Review.
+- [ ] 6.3 In `evidence.md` § 4.1, name the two test results missing from 347 vs 344 + 1, and note in § 1.2 that the negative cases do not depend on D5. Check: the counts add up.
+
 ## Workflow follow-up
 
 - Change Review, owner acceptance (Human Acceptance 1), then Change Complete.

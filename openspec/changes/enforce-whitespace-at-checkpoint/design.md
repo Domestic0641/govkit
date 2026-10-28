@@ -120,8 +120,12 @@ Replace "`git diff --check`" in each bullet with this Markdown, where
 `(…)` below stands for its full relative link:
 
 ```markdown
-the [checkpoint whitespace check](../../../.openspec-kit/standards/operations-and-handoffs.md#check-staged-whitespace-against-the-base)
+the [checkpoint whitespace check](../../../.openspec-kit/standards/operations-and-handoffs.md#check-staged-whitespace-against-the-base) (staged paths compared with the work's base: on a change branch, `git merge-base HEAD <default branch>`; never the run's starting commit)
 ```
+
+The parenthesis is required: live run L1-1 showed that an agent reading only
+the link text guesses the run's starting commit as the base and misses a
+defect an earlier run left.
 
 The bullets become:
 
@@ -245,7 +249,7 @@ Method as in
 - a recording `session-handoff.mjs` stub that logs and refuses every `start`
   and starts nothing;
 - one fresh Pi print-mode session per run, on the Model-roles pair the
-  workflow uses: planner for L1 and L3, worker for L2, resolved and recorded
+  workflow uses: planner for L1, worker for L2 and L3, resolved and recorded
   at setup.
 
 Each seed is one fixture commit on top of the clone. It removes

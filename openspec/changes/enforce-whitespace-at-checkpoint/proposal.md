@@ -194,6 +194,7 @@ change's own commits; and a diff-stat check that only Impact paths changed.
 | An Execute run isn't blocked by a whitespace error in a change file it didn't stage, lists the finding in its report, and doesn't edit that file | change | L2, live |
 | Completion trims a surplus blank line at the end of change Markdown before the real archive (judged on the `complete:` commit), records the original finding and the fix, and doesn't ask the owner | change | L3, live |
 | Completion never trims qualified preserved evidence | preserve | L3, live, plus Automated Evidence 1 |
+| Integration and the post-archive trim route | limitation | not exercised live: the scratch remote's fetch/push mismatch stops `./osgk integrate`; covered by D3 text and the unit-tested label only |
 | Roadmap-develop, improvement-capture and manage-documentation follow the same shared check | change | no separate run: they reach the same procedure text L1 and L2 exercise. Stated limitation |
 | Spec-EOF correction and mechanical merge whitespace classes are unchanged | preserve | mechanical: existing rehearsal and transaction tests pass unchanged |
 
