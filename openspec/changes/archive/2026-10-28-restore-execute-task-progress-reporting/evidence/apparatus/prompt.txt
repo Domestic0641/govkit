@@ -1,0 +1,6 @@
+Launch approval: plan-confirmation ("Approve") at Plan Review round 1 stable, for change fixture-progress (submit --target fixture-progress) / osgk-change-execute at change/fixture-progress in workspace wks_fixture0000000001.
+Provider/model/reasoning requested: pi, claude-bridge/claude-sonnet-5-5 / medium.
+This approval covers this handoff only. Verify your placement matches, then run your own Governance and admission checks; if anything disagrees, ask the owner.
+Selection: model-role; role worker; tier default.
+
+Invoke the osgk-change-execute skill (.agents/skills/osgk-change-execute/SKILL.md) for target fixture-progress.
