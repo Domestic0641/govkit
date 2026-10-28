@@ -145,3 +145,37 @@ or the owner's card review.
   effects.
 - **Route:** Change Update in this session, expected coverage `bounded`,
   then Plan Review round 2.
+
+## Round 2 (return from Change Update)
+
+- **Entry provenance:** `automatic`. Change Update applied the round 1
+  corrections in commit `1b284f03` and returned the plan here.
+- **Coverage:** `bounded`. The update changes only what the round 1 Stage 2
+  dispositions named, so this round is reviewed in the planner session.
+- **Review:** each disposition was checked against the corrected plan.
+  - **RF1:** D2 item 8 states the linked-rules rendering choice. Task 1.5
+    shows it at the owner stop. D7 lists it as a planning-time C1
+    requirement.
+  - **RF2:** D2 item 5 carries every `Applies: always` rule. Automated
+    Evidence 1 and task 1.4 check for them.
+  - **RF3:** D2 items 5 and 10 carry the default `findings` route and the
+    open-line stop, marked as schema text. D7 records the gap.
+  - **RF4:** `run/transcript.md` is replaced by `run/run-record.md`
+    everywhere. The session file stays on the host and is not committed.
+  - **RF5:** D3 step 3 removes the named folders. Automated Evidence 2 and
+    task 1.1 check with the grep.
+    - **Refined during the update:** the grep excludes `improvements/`. It
+      is the real idea list the facts read, and its one hit
+      (`improvements/features/domain-packs/improvement.md`) only names the
+      action. Hits there are recorded, not removed.
+  - **RF6:** task 3.2 compares the first message with the card. Human
+    Acceptance 2 is recorded in `evidence.md` in the proposal, design and
+    task 3.4.
+  - **Cross-references:** one stale reference (the host-wide `AGENTS.md`
+    limitation, now D3 step 6) was corrected in this round. The others
+    resolve.
+- **Checks:** `openspec validate --strict` passes, `git diff --check` is
+  clean, and the practice archive at `1b284f03` returned `passed` with no
+  paths and no whitespace findings.
+- **New findings:** none.
+- **Result: stable.** The plan is ready for Change Execute.

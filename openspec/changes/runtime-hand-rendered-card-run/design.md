@@ -287,7 +287,7 @@ Automated Evidence 1 checks this list against the finished card.
 4. **Limitations.**
    - The draft text, not adopted text.
    - The scratch clone, not C3's test environment.
-   - The host-wide `AGENTS.md` (D3 step 5).
+   - The host-wide `AGENTS.md` (D3 step 6).
    - The `idea.summary` stand-in (D2 item 7).
    - The material removed from the clone (D3 step 3), and every file the
      agent opened beyond the card's inputs (from `run/run-record.md`).
