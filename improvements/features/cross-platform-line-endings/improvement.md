@@ -134,17 +134,28 @@ Do these in order:
 2. **Then A,** offered at install or upgrade with a preview and owner approval,
    including the separate renormalize commit.
 
+Steps B and C can be a standalone change at any time; the owner is not using
+OSGK on Windows for now, so the priority is low.
+
+The action framework adds new readers: the checker and renderer, and the
+ledgers and record header (runtime roadmap items C1 and C2). They should
+accept either ending from the start, under the same rule as B, so the cutover
+does not reintroduce the problem.
+
 This removes a recurring source of Windows-only failures and makes results the
 same on every host. Real Windows runs, on `rdp` and `work-laptop`, belong in
 the future change plan, not in this capture.
 
 ## Related proposals and roadmap fit
 
-- [`windows-paseo-workspaces-and-session-handoffs`](../../archive/2026-10-28-windows-paseo-workspaces-and-session-handoffs/improvement.md)
-  covers the other Windows parity problem, path length. The two have
-  different causes and fixes but could be planned together.
-- No active roadmap item covers line endings. A standalone change is the
-  expected route.
+- The Windows path-length proposal,
+  [`windows-paseo-workspaces-and-session-handoffs`](../../archive/2026-10-28-windows-paseo-workspaces-and-session-handoffs/disposition.md),
+  was withdrawn by the owner on 2026-10-28. This proposal stays active on its
+  own.
+- No roadmap item covers line endings. The
+  [action framework runtime roadmap](../../../roadmaps/action-framework/roadmap.md)
+  builds the new readers named above, so its C1 and C2 plans should apply
+  B's rule. A standalone change is the expected route for the rest.
 
 ## Optional supporting material
 
