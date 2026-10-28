@@ -38,3 +38,44 @@
   plan. No plan or protected-meaning change, and no owner decision needed.
 - **Route:** a new Change Execute session. Its delivery returns here for
   round 2, which is `bounded` and context-integrated.
+
+## Round 2
+
+- **Entry:** automatic, from Change Execute (`execute:` commit `0c4fa516`,
+  previous reviewed delivery `72084442`).
+- **Rounds:** second round. **Coverage:** `bounded` (round 1 corrections
+  only). **Rigor:** Focused. **Stage 1 mode:** context-integrated, in this
+  session.
+
+### Stage 1 result (context-integrated)
+
+- **CR-1:** `evidence.md` § 4.2 has a compact record for each run, with the
+  prompt, the recorded coverage line, the call-log facts and the verdict.
+  There are no links into `evidence/live/` and no raw files are committed.
+  Resolved.
+- **CR-2:** reproduced the fix.
+  - `--coverage bounded --coverage bounded` gives
+    `review-coverage-not-isolated`, labelled `paseo-review`.
+  - A duplicate `--round` gives `duplicate-option`, labelled `paseo-review`.
+  - `profile --kind plan --zz` gives `unknown-option`.
+  - New tests cover the duplicate cases. Resolved.
+- **CR-3:** "at Stage 2 routing" is restored in `osgk-change-review` step 1,
+  and the passages are rewrapped. Resolved.
+- **CR-4:** § 3.1 says the check does not fully pass. The 11 pre-existing
+  failures are stated as a limitation, and the link and anchor checks pass
+  (5/5). Resolved.
+- **Checks:**
+  - `openspec validate --strict` is valid.
+  - Session-handoff tests: 67 pass, 0 fail.
+  - `git diff --check` is clean.
+  - The diff touches only Impact paths.
+- **New findings:** none.
+
+### Stage 2
+
+- **Outcome:** acceptance ready.
+- **Carried limitations:**
+  - The refusal path was not exercised live.
+  - There is one fixture and one model pair.
+  - The 11 pre-existing `agent-action-runtime` failures remain.
+- **Next:** Human Acceptance.
