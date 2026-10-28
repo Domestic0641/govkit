@@ -175,3 +175,31 @@ A script (not delivered) extracted each template's header keys and `##` headings
 - `run/research.md`: headings (Answers, Supersedes) match in order. Header: 14 lines against the template's 15; the agent wrote both `kind` lines but omitted the final `outcome` line. Difference. The template's `outcome` values (answered / stopped at the budget / blocked) have no value for a supplied report. Reported as a template or card gap, not an agent error.
 - Not compared: the content beneath each heading, which the templates only describe in prose. Run-record rows 11–14 cover content fidelity.
 - The first run of the script used a wrong template lookup (a doubled backtick) and matched every entry against the intent template, so it reported false mismatches. I fixed the lookup and reran. The results above are from the rerun.
+
+## 3.4 Human Acceptance 2: fifth criterion, and owner guidance on approval
+
+Asked whether the run was no worse than today's Change Initiate start, and why. The owner answered, verbatim (speech-to-text): "it seemed no worse than change intiaite thanks!"
+
+The owner also gave this guidance before answering (verbatim): "review only needs to human intervention if there are substantive changes.... if the changes are updtes within the boundaries of hte xisting approval then its fine. in general human approval is for the overall intent/shape and not every last written detail... that is a key princple of osgk . that the human approves an understanding of intent, and the agnet records that in written artifacts.. corections /changes to the artifacts are ok so long as the overall intent is not affected. so for objective there may need to be more guidance around what the agent dceides vs what hte human decides."
+
+For the report: this is a phase 2 card change (state which objective details the agent decides and which the owner approves; review-driven corrections inside the approved intent need no second stop).
+
+## 4.1 Report written
+
+`report.md` written per D7: five verdicts (all pass; criterion 3 with two limits), nine C1 requirements, not-tested list (re-entry named as the owner's initiation question), limitations (including the launch-command defect), roadmap design questions, observations, and seven ranked phase 2 hypotheses with the owner's three examples (H1 stops/decision boundary, H2 thin rules, H3 `AGENTS.md`, H4 facts on demand). Sizes in section 7 were measured from `card.md` (rules in full 48,989 bytes, facts 7,359, always-on 2,012, templates 9,507, how-to and legend 11,594). Token and cost savings are not measured. Two figures first written wrongly (an unaudited header-values claim and an always-on size estimate) were corrected before commit.
+
+## 4.1 Same-context rewrite: reconciliation (execution-owned)
+
+Reader: the owner at Change Review, who must act on each verdict and hypothesis. Targets: `report.md` verdict 3 and the "Stops" and second-presentation observations in section 6 (the passages that carry decisions); `run/run-record.md` and the rest of `report.md` are tables, quotes and identifiers.
+- Verdict 3 cell: materially simplified (one sentence chain, same row references and facts).
+- Section 6 stops and second presentation: materially simplified (two bullets, plain order: what happened, what the owner wanted, why, which hypothesis).
+- Substantially retained: the compliance and hypothesis tables, quoted evidence, row numbers and identifiers, which are structured evidence the reader checks against; the owner's verbatim words.
+- Unresolved: none. No meaning, condition or verdict changed.
+
+## 4.2 Automated Evidence 4: closing checks
+
+- `openspec validate runtime-hand-rendered-card-run --strict`: "Change 'runtime-hand-rendered-card-run' is valid" (info: `skip_specs` set, zero deltas).
+- `git diff --check`: clean.
+- `git diff 84d9fe35 --name-only`: 14 files, all under `openspec/changes/runtime-hand-rendered-card-run/`; none elsewhere.
+- `~/.cache/osgk-b1-run/`: gone (`ls` reports no such directory).
+- `paseo ls` (active agents): no "B1 card run" entry. The run agent `c207c1c0-…` and its workspace `wks_57e4a10edb0020bc` were archived at 22:41 UTC.
