@@ -74,3 +74,41 @@ Every claim was checked against the cited lines before it was accepted.
   or revision" wording are aligned in D3.
 - **Next:** Round 2, coverage `bounded` (none of these replaces the result or
   its framing). Stage 1 runs context-integrated in this session.
+
+## Round 2
+
+- **Entry:** automatic, after the bounded Change Update made in this session.
+- **Coverage:** `bounded`. Corrections for Findings 1–5 only; nothing replaces
+  the result or its framing.
+- **Rigor:** Focused.
+- **Stage 1 mode:** context-integrated, in this session.
+- **Readiness:** `openspec validate --strict` valid; `isPlanningComplete: true`.
+- **Practice archive:** `passed` against `main`, with no paths.
+  `git diff --check main..HEAD` is clean.
+
+### Stage 1 result (context-integrated)
+
+- **Changed surfaces rechecked:**
+  - the spec delta (six requirements, each at most 500 characters);
+  - proposal Capabilities, Impact, Automated Evidence 1 and the claim table;
+  - design D1, D3 and D4;
+  - tasks 1.2, 2.1 and 2.3.
+- **Leftover rules:** no text still says "fixed when" or "already made".
+  The term "missed prediction" appears only in D3's quotation of the old
+  skill sentence that it replaces.
+- **Other specs checked for compatibility:**
+  - `change-review` "First and effectively new deliveries receive isolated
+    Stage 1" still reads "yes to the agent's stated reason". Its scenario has
+    Preflight state why and ask the owner, which is an explicit question, so
+    it is compatible with the new rule.
+  - `plan-review` "Bounded prediction turns out effectively new" and
+    `governed-work` "Prediction missed" match the plain-words description in
+    D3.
+- **Findings:** none material.
+
+### Stage 2
+
+- **Outcome:** the plan is stable.
+- **Execution authority:** recorded in proposal § Origin and planning
+  authority.
+- **Next:** start Change Execute in a fresh session.

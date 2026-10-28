@@ -117,6 +117,10 @@ modifies.
   effectively new and then it only changed that because … it thought it needed
   to fit the helper's criteria." The owner then replied "Approve" to the
   revised meaning above, the standalone route and the live check.
+- **Execution authority.** The confirmed meaning stated: "After Plan Review
+  finds the plan stable, Change Execute starts automatically within these
+  files: the helper, its tests, the two skills, the standard, and the change's
+  own files." The owner replied "Approve".
 - **Roadmap relationship: standalone, owner-decided.** No active roadmap item
   owns this fix. `owner-configured-models-toward-automated-lifecycle-handoffs`
   item 8 (isolated-review tuning) tunes the rigor gate after the cutover and
