@@ -50,7 +50,7 @@ Roadmap Develop run.
     working; rebuilding them is not part of the minimum for cutover.
 
 The draft and handoff are local-only until A5 imports them; after A5 they are
-at `openspec-kit2/docs/kit-roadmap-draft.md` and `openspec-kit2/HANDOFF.md`.
+at `roadmaps/action-framework-conversion/workspace/docs/kit-roadmap-draft.md` and `roadmaps/action-framework-conversion/workspace/HANDOFF.md`.
 Open-item numbers below refer to `HANDOFF.md` §c.
 
 The full method, its reasons, its evidence and its models are in the

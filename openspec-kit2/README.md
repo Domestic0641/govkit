@@ -1,0 +1,70 @@
+# `openspec-kit2/`: the action-framework design
+
+This folder holds the current design of the action framework, the planned
+replacement for the kit's workflow files. It is **not normative**: nothing here
+governs the kit, changes any workflow or runtime behavior, or ships to
+projects. It is outside the release payload (`.openspec-kit/distribution.txt`
+does not list it). The owner decided this on 2026-10-27 (conversion handoff
+item 37).
+
+Edit this design only through a governed change. The front end below is
+read-only.
+
+## What is here
+
+| Path | What it is |
+| --- | --- |
+| `framework.md` | The action framework: the actions, then the rules, information, facts, commands and profiles they cite. Start here. |
+| `runtime.md` | The data formats the kit's action runtime moves between actions, such as the handoff packet. |
+| `schema/action-schema.md` | The shape every action in `framework.md` follows. |
+| `docs/` | The settled design documents: principles, infrastructure requirements, artifacts, context transitions, review design, roadmap model, roadmap-as-idea, rule mechanics, kit map, domain packs and the framework's history. |
+| `templates/` | The record templates the framework names, with examples. |
+| `bin/framework-server.mjs` | The read-only front end (see below). |
+| `bin/check-server.mjs` | A smoke test for the front end. |
+| `bin/lib/` | The modules the front end and the conversion scripts share. |
+
+## Read it in the browser
+
+The front end shows the flowchart, each action's card, the tables and the
+catalogues. It never writes: every non-`GET` request to `/api` returns `405`.
+
+```
+node openspec-kit2/bin/framework-server.mjs --host 127.0.0.1 --port 8765
+```
+
+- `/` shows `framework.md`.
+- `/drafts` shows the conversion drafts from
+  `roadmaps/action-framework-conversion/workspace/drafts/` beside the framework
+  items of the same id, plus the templates.
+- The scripts find the kit through `--kit`, then `OSGK_KIT`, then the nearest
+  parent folder that holds `.openspec-kit`.
+
+The owner's copy is served at `https://framework.donorinsight.org/`, registered
+in vps-infra as `openspec-governance-kit/framework`.
+
+To check the server, run `node openspec-kit2/bin/check-server.mjs`. It should
+report `0 problems`.
+
+## Where the rest went
+
+The design workspace was migrated from the former `osgk-design` repository.
+This folder keeps only the current design. Each of the other files went to one
+place:
+
+- **Active conversion working files** (ledgers, drafts, the mapping method,
+  status and handoffs) are in
+  [`roadmaps/action-framework-conversion/workspace/`](../roadmaps/action-framework-conversion/workspace/README.md).
+  Later roadmap items edit them there.
+- **Superseded history** (the sketch stage, the first draft, the inbound packet
+  and provenance) is in the `imported/` folder of the change
+  `bootstrap-openspec-kit2`. After that change is archived, look under
+  `openspec/changes/archive/`.
+- **Generated files** (`out/`) were not copied. The sketch scripts in `imported/`
+  rebuild them.
+- **Full commit history** (259 commits) is on the branch `archive/osgk-design`.
+  Its files sit under `openspec-kit2/`, so it can be merged later. The tag
+  `osgk-design-final` marks the original repository's last commit, `88b464a`.
+
+The file `imported/migration-manifest.tsv` in that change maps every old path to
+its new location. Links inside the moved files still use the old paths; look
+them up in the manifest.

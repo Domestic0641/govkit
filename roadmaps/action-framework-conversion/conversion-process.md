@@ -7,7 +7,7 @@ needs.
 
 The step-by-step procedure that every sitting follows is the mapping brief,
 `docs/mapping-brief.md` in the `osgk-design` workspace (tag
-`osgk-design-final`), at `openspec-kit2/docs/mapping-brief.md` after A5.
+`osgk-design-final`), at `roadmaps/action-framework-conversion/workspace/docs/mapping-brief.md` after A5.
 The mapping brief is canonical: when this brief and the mapping brief differ
 on procedure, the mapping brief wins. This brief does not copy it.
 

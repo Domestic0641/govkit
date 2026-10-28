@@ -17,7 +17,7 @@ adopts that design.
 
 - **Owner, 2026-10-27.** Develop the roadmap from the `osgk-design` closing
   draft (`docs/kit-roadmap-draft.md` at tag `osgk-design-final`, at
-  `openspec-kit2/docs/kit-roadmap-draft.md` after conversion item A5). The
+  `roadmaps/action-framework-conversion/workspace/docs/kit-roadmap-draft.md` after conversion item A5). The
   following are owner direction:
   - the draft's objective;
   - groups B and C;

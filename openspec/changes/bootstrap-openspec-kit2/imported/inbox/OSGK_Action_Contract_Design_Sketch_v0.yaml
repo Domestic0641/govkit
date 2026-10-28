@@ -1,0 +1,111 @@
+# OSGK action-card DESIGN SKETCH ONLY. Non-executable, non-canonical.
+id: plan-review.enter
+purpose: Qualify review eligibility and determine the allowed session/context route
+status: exploratory
+owning_workflow: osgk-plan-review
+trigger: complete-plan input or qualified review return
+inputs:
+  required:
+    - change_id
+    - exact_plan_checkpoint
+    - applicable_authority_reference
+    - source_handoff_result
+  optional:
+    - previous_review_baseline
+  observed_facts:
+    - actual_worktree_and_branch
+    - schema_reported_plan_artifacts
+    - current_review_and_findings
+    - current_session_identity
+  agent_derived:
+    - coverage
+    - rigor
+    - context_route
+    - scope_and_evidence_limitations
+authority_and_scope:
+  authentic_authority_basis:
+    - owner_direction_or_qualified_predecessor_route
+  admitted_responsibility:
+    - review_preflight_and_admission
+  effect_scope_and_limits:
+    - no_unapproved_review_record_or_project_mutation
+  explicit_exclusions:
+    - human_acceptance
+    - acceptance_by_packet_or_model_status
+  recheck_before_effect:
+    - exact_target_and_plan_basis
+    - placement_and_launch_permission
+semantic_work:
+  procedure: .openspec-kit/standards/review-and-response.md
+  shared_rules:
+    - .openspec-kit/standards/workflow-rules.md
+    - .openspec-kit/standards/harness-workspaces.md
+  agent_tasks:
+    - assess_target_completeness_and_evidence
+    - choose_coverage_and_rigor_under_current_policy
+    - identify_context_isolation_and_owner_decisions
+  decisions:
+    - allow_same_or_fresh_context
+mechanics:
+  observations:
+    - exact_plan_and_checkpoint
+    - source_and_session_facts
+  conditional_effects:
+    - effect: qualified_pi_session_launch
+      when: review_requires_fresh_context_and_launch_approved
+      verify: destination_identity_packet_and_actual_outcome
+    - effect: retain_current_context
+      when: same_context_permitted
+      verify: no_new_session
+  uncertain_or_partial_effect: stop_and_report_without_blind_replay
+session_and_context:
+  placement: policy_selected
+  policy_source: roadmaps/owner-configured-models-toward-automated-lifecycle-handoffs/roadmap.md
+  freshness_policy_status: proposed_not_shipped
+  profile_selection_source: qualified_settings_and_workflow
+  mandate_fields:
+    - source_session
+    - destination_responsibility
+    - target
+    - plan_checkpoint
+    - authentic_authority_reference
+  context_to_include:
+    - canonical_plan
+    - frozen_review_scope_packet
+  context_to_exclude:
+    - wholesale_planner_transcript
+  source_session_reference: exceptional_only
+outputs:
+  structured_result: plan_review_entry_result
+  durable_artifact_refs:
+    - frozen_scope_packet_if_produced
+  owner_summary: admitted_route_and_any_required_decision
+  effect_receipts_and_limits:
+    - actual_session_launch_or_refusal
+    - unresolved_preconditions
+dispositions:
+  - id: admitted.fresh
+    next: plan-review.review
+    payload: [target, checkpoint, review_packet, new_session_id]
+    session_effect: create_verified_destination
+    receiver_requalifies: true
+  - id: admitted.same
+    next: plan-review.review
+    payload: [target, checkpoint, review_scope]
+    session_effect: retain_current
+    receiver_requalifies: true
+  - id: plan.incomplete
+    next: change-initiate.plan
+    payload: [missing_plan_elements, affected_checkpoint]
+    session_effect: policy_selected
+    receiver_requalifies: true
+  - id: owner.decision.required
+    next: owner_attention
+    payload: [exact_question, recommendation, alternatives, limits]
+    session_effect: none
+    receiver_requalifies: true
+  - id: blocked
+    next: null
+    payload: [reason, evidence, known_effects, recovery_options]
+    session_effect: none
+    receiver_requalifies: true

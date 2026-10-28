@@ -1,0 +1,78 @@
+# Source set for the change workflow (docs/mapping-brief.md §5): the one action `change.write`, which
+# writes the specs, the tasks and the drafted documents from the frozen proposal and design (M1), revises
+# them in place on re-entry (the task ledger only moves forward; owner 2026-10-26), and hands the plan to
+# `review.planning`. Kit at the commit named in STATUS.md (fdc4dc43). Written by the distiller (pass 0,
+# 2026-10-27). Order: the two skills, the two specs, the two standards, the one upstream OpenSpec skill.
+# Format: <kit path> (whole file) | <kit path>#<exact heading> (one section with its subsections).
+# A row of this ledger may still be classified to another action (`review.planning`, `review.dispose`,
+# `change.execute`) when the statement's work happens there; the headings below were chosen because each
+# carries at least one duty of the plan writer. The review's own judgments stay out and go to the review set.
+#
+# The authoring skill for corrections: whole file. Its frame, authority and workspace sections are the
+# frame's (carry pointers to the frame ledger's harness and operations rows); its Procedure is the
+# re-entry of `change.write` with a correction routed by `review.dispose` (preamble §6b).
+.agents/skills/osgk-change-update/SKILL.md
+# The authoring half of the initiate skill: from "Create the OpenSpec plan" on, plus the writes and the
+# return. The planning half (objective, meaning, confirmation) is the planning workflow's and stays out.
+# The planning ledger holds every row of this file (whole file in its set) and the earlier change-initiate
+# ledger (791b4317) holds the same headings; the skeleton's carry pointers reuse both readings.
+.agents/skills/osgk-change-initiate/SKILL.md#Create the OpenSpec plan
+.agents/skills/osgk-change-initiate/SKILL.md#Writes, validation, and checkpoint
+.agents/skills/osgk-change-initiate/SKILL.md#Stop and return
+# The spec of the correction workflow: whole file. Its packet, checkpoint and lineage requirements are
+# mostly M4, M10, M14 and `tool:one-commit`; its reconciliation requirements are the writer's re-entry.
+openspec/specs/change-update/spec.md
+# The plan-review spec, planner's side only: the requirements that say what the writer hands on, what
+# returns to it, how a corrected plan is committed, and two write rules for the specs (repeated scenario
+# names) and the readiness check (archive rehearsal). Taken: the automatic hand-on of the complete plan
+# ("Governing workflows share the method..."), readiness failure returning to the writer, the six
+# checkpoint and successor requirements for corrected plans, the two repeated-scenario-name requirements,
+# and the archive rehearsal that `plan-readiness` runs before the plan's commit. Left for the review set:
+# every judgment of the review (minimum sufficiency, alternatives, evidence and acceptance, documentation,
+# comprehension, envelope and environment readiness, behaviour claims, tests), coverage and rigor,
+# isolation and dispatch, Stage 2 dispositions, classification and routing of corrections, round limits,
+# the execution permission, the acceptance preview, external and human entry, escalations from Execute,
+# and "Missed eligibility defects..." (its return-to-the-writer clause repeats the readiness requirement).
+openspec/specs/plan-review/spec.md#Requirement: Governing workflows share the method without invoking the direct entry point
+openspec/specs/plan-review/spec.md#Requirement: Failed plan readiness blocks stability and returns to the planning owner
+openspec/specs/plan-review/spec.md#Requirement: Plan corrections share one unpublished working commit until reliance
+openspec/specs/plan-review/spec.md#Requirement: Relied-upon plan checkpoints are preserved and corrections use one linked successor
+openspec/specs/plan-review/spec.md#Requirement: Plan correction successors stay provisional only while safe and grant no authority
+openspec/specs/plan-review/spec.md#Requirement: Corrected-plan stability requires affected-owner closure and committed returns
+openspec/specs/plan-review/spec.md#Requirement: Repeated scenario names are compared and kept exactly once
+openspec/specs/plan-review/spec.md#Requirement: Unresolved repeated scenario names are rejected except for planned runtime-required normalization
+openspec/specs/plan-review/spec.md#Requirement: Plan review baselines stay immutable and corrections use linked successors
+openspec/specs/plan-review/spec.md#Requirement: Reviewed plan baselines stay immutable and corrected targets are committed before re-review
+openspec/specs/plan-review/spec.md#Requirement: Plan Review rehearses the archive on every round
+# The testing standard, planning parts: choosing the evidence and each task's proof, proposing tests, the
+# behaviour claims a plan must state, planning an experiment's readiness work (the design carries what the
+# owner approved, the tasks carry the readiness work; M4, planning Q6), reusing earlier evidence, and the
+# Evidence and Acceptance Plan that dissolved into the intent's done items and the tasks' proofs (M4).
+# Left for the execute and complete sets: the running of live checks (the other subsections of "Check agent
+# behaviour live"), "Automated checks" and "Fixtures". Rows under "Prepare a worthwhile experiment" that
+# describe running the experiment rather than planning it are held for `change.execute`.
+.openspec-kit/standards/testing-and-evidence.md#Choose evidence by risk
+.openspec-kit/standards/testing-and-evidence.md#Keep tests and verification proportionate over time
+.openspec-kit/standards/testing-and-evidence.md#Trigger and claims
+.openspec-kit/standards/testing-and-evidence.md#Prepare a worthwhile experiment
+.openspec-kit/standards/testing-and-evidence.md#Reuse earlier governed evidence truthfully
+.openspec-kit/standards/testing-and-evidence.md#Observable evidence and completion
+# The documentation standard, planning parts: the documentation decision, the drafting of documents from
+# the execution path, the preserved drafts, and the Documentation Plan that dissolved into the drafted
+# documents and the tasks that apply them (M4, M7). The frame ledgered the whole file; its 17 rows held as
+# `change.write/step:*` (frame G2, A5) are under these headings, and the carry pointers reuse that reading.
+# Left out: "Documentation requirements" (the rules `docs.quality`, `docs.one-owner`,
+# `docs.agent-instructions`, drafted from the frame set) and the intro.
+.openspec-kit/standards/documentation.md#Decide documentation responsibility
+.openspec-kit/standards/documentation.md#Draft procedural and technical documents from the execution path
+.openspec-kit/standards/documentation.md#Preserve substantial drafts through delivery
+.openspec-kit/standards/documentation.md#Plan, produce, and rewrite documentation
+# The one upstream OpenSpec skill the correction composes by name (M12): the frame ledgered it whole and
+# held six of its rows for `change.write`; re-ledgered here so this workflow's distillation and strict
+# check own them, with carry pointers to the frame's reading (the CLI's own behaviour stays
+# `left-to:openspec`). The other upstream skills stay in the frame set: `openspec-new-change` gave no row
+# to `change.write`, `openspec-ff-change` and `openspec-continue-change` one each and `openspec-propose`
+# two; this workflow's distillation cites those frame rows by number rather than re-ledgering the files.
+.agents/skills/openspec-update-change/SKILL.md
+# Out of this set by decision (brief §5): the mechanics specs, external-advisory, the manage-documentation
+# and same-context-rewrite skills and specs (M7); the governed specs and operations standard (frame set).

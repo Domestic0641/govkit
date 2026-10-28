@@ -42,6 +42,7 @@ apparatus burden, triggers, limitations, and reconsideration conditions.
 | Decide where source-repository documentation belongs | [Local documentation map](documentation-map.md) |
 | Review the completed V1 strategy | [Archived OpenSpec Governance Kit v1 roadmap](../roadmaps/archive/2026-08-11-openspec-governance-kit-v1/openspec-governance-kit-v1-roadmap.md) |
 | Review evidence-backed opportunities not yet adopted | [`improvements/`](../improvements/) |
+| Read the non-normative action-framework design, which governs nothing and is not shipped | [`openspec-kit2/`](../openspec-kit2/README.md) |
 
 ## Understand or change the reusable kit
 

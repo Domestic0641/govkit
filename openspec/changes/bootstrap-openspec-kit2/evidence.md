@@ -1,0 +1,140 @@
+# Evidence: bootstrap-openspec-kit2
+
+Recorded during Change Execute. Source is `~/Dev/osgk-design`; tag
+`osgk-design-final` = `88b464a0520b16901f52efa2255f4e7efd29e1e9`.
+
+## 1.1 Source verified
+
+- `git status --porcelain` empty; `HEAD` = tag `88b464a`; 259 commits; 220 tracked files.
+- `gitleaks` and `git-filter-repo` are not installed, so the design D3 fallbacks apply: `git grep` over all revisions, and `git filter-branch`.
+
+## 1.2 Scans (temporary clone `/tmp/osgk-scan`)
+
+- **Large blobs (>1 MB):** only five revisions of `conversion/frame/ledger.md` (1.05–1.06 MB each). Nothing else over 1 MB in any revision. Not a concern.
+- **Secret scan:**
+  - Patterns over all 259 revisions: AWS keys, GitHub tokens, `sk-` keys, Slack tokens, private-key headers, and `key/secret/token/password = <16+ chars>` assignments. No hit.
+  - No `.env`, `.pem`, `.key`, `id_rsa` or credentials files in any revision.
+  - Loose `secret|token|password` search: hits are variable names in `bin/lib/auth.mjs`, which generates a TOTP secret at runtime, plus prose. The only 32-character base32 match is the alphabet constant `B32`. No literal secret.
+- **Result:** no real secret found, so the push was not stopped.
+
+## 1.3 History rewrite and push (Automated Evidence 6)
+
+- First `filter-branch` attempt failed on a `sed` delimiter clash (`-` inside `openspec-kit2`). No ref changed. Retried once with `#` as the delimiter and it succeeded.
+- Command: `git filter-branch -f --index-filter 'git ls-files -s | sed "s#\t#&openspec-kit2/#" | GIT_INDEX_FILE=$GIT_INDEX_FILE.new git update-index --index-info && mv "$GIT_INDEX_FILE.new" "$GIT_INDEX_FILE"' master`
+- Fetched into the kit repository as `archive/osgk-design` (`2631601b`) and the original tag `osgk-design-final` (`88b464a`) from the untouched source.
+- **Checks:**
+  - `git rev-list --count archive/osgk-design` = 259.
+  - Tree of `archive/osgk-design:openspec-kit2` = `b06dfd245309e007f9f0a5bb0c36fe1ec4e06268` = tree of `osgk-design-final`.
+  - `git ls-remote origin` shows `refs/heads/archive/osgk-design` = `2631601b…` and `refs/tags/osgk-design-final` = `88b464a…`.
+- Limitation: the scan is pattern-based, not `gitleaks`.
+
+## 2.1 Copy by the D1 rule
+
+- All 220 tracked files at the tag were classified by the D1 lists. **No file fell outside the named lists** and none was ambiguous.
+- Counts: canonical 50, working 84, history 83, generated 3 (`out/graph.mmd`, `out/index.html`, `out/sketch.html`, not copied). 217 files copied, bytes taken from `git show osgk-design-final:<path>`.
+- `README.md` at the tag is the old sketch-stage README and went to `imported/README.md`. The new `openspec-kit2/README.md` and `workspace/README.md` are written in 3.1 and 3.2. They have no source row.
+
+## 2.2 Manifest and check
+
+- `imported/migration-manifest.tsv`: 220 rows, one per tracked path. Statuses: identical 211, modified 6, generated-not-copied 3.
+- `imported/check-migration.mjs` (Node, no dependencies, change-local) enforces the D4 rules. It also fails a `modified` row that is byte-equal to its source.
+- Before 2.3 the check reported exactly the six declared-modified rows as byte-equal, and no other problem. The final run is recorded under Automated Evidence 1.
+
+## 2.3 Script changes (design D2)
+
+- **`openspec-kit2/bin/framework-server.mjs`:**
+  - every non-GET request to `/api/…` returns `405 {"error":"read-only"}`;
+  - the page runs read-only in every mode (`RO = true`, body class `readonly`);
+  - drafts are read from `<kit>/roadmaps/action-framework-conversion/workspace/drafts`;
+  - the save and edit handlers remain in the file but cannot be reached.
+- **One adaptation to D2.1:**
+  - In the page, `RO` also chose the data source (`/api/drafts`). With `RO` always true, `/` would have shown the drafts view.
+  - I added a `FW` flag (`MODE === 'framework'`). `/` now loads `/api/data` through the read-only renderer, so it shows framework.md. `/api/data` additionally returns `fw`, `preambles`, `fwPreamble` and `templateSet`, in the shape the read-only page reads.
+  - Framework-mode wording drops the draft-versus-framework comparison tags. This stays inside D2 item 1 (read-only, no edit controls).
+- **`bin/check-server.mjs`:** adds the `PUT /api/data` → 405 check.
+- **`bin/lib/kit.mjs`:** after the existing fallbacks, walks ancestor folders for the first one holding `.openspec-kit`.
+- **Workspace scripts** (`check-mapping`, `check-ledger`, `skeleton`): import the lib modules from `../../../../openspec-kit2/bin/lib/`. `check-mapping` reads `framework.md` from `<kit>/openspec-kit2/`.
+- **Unchanged:** the superseded scripts under `imported/`.
+
+## 2.4 Automated Evidence 1, 2 and 3
+
+- **Automated Evidence 1: migration complete.**
+  - `node openspec/changes/bootstrap-openspec-kit2/imported/check-migration.mjs` gives 220 of 220 rows and 0 problems.
+  - Per class: canonical 50, working 84, history 83, generated 3.
+  - Per status: identical 211, modified 6, generated-not-copied 3.
+- **Automated Evidence 2: front end.**
+  - `node openspec-kit2/bin/check-server.mjs` reports 0 problems, including `PUT /api/data: 405 (read-only)`.
+  - Counts equal the tag's own run: `/api/data` 13 actions and 0 problems; `/api/drafts` 6 actions and 1 problem reported. That draft problem is already present at the tag.
+  - Headless Chromium (`--dump-dom`) loaded `/`, `/drafts`, `/#rules`, `/#planning.author`, `/#templates` and `/#preamble`:
+    - the flowchart SVG drew;
+    - the body had class `readonly`;
+    - no input, textarea or select appeared in the cards;
+    - no console error appeared.
+  - `/api/drafts` lists the six workspace drafts.
+- **Automated Evidence 3: mapping scripts** (same `--kit`, output diffed against a clone at the tag; N1 normalization applies):
+  - `check-mapping` for `change`, `change-initiate`, `frame` and `planning` is byte-identical, including exit codes (0, 1, 0, 0).
+  - `propagation` and `research` have no ledger. Their one-line "missing …/ledger.md" differs only in the path prefix (N1).
+  - **`check-ledger` limitation.**
+    - It reads converted cards from `actions/<card>.md`. The owner-directed sorting (D1) puts `actions/**` in superseded history, so the repository workspace has no `actions/`. A native run now throws ENOENT.
+    - At the tag the tool is card-era: it reports many "not in the vocabulary" problems, and only the `change-initiate` pilot cards resolve.
+    - To prove the script changes preserve behaviour, I temporarily linked `imported/actions` as `workspace/actions`, ran three invocations, and removed the link:
+      - `change-initiate change-initiate.frame-objective`: identical to the tag (exit 1, 25 lines);
+      - `change-initiate change-initiate.author`: identical to the tag (117 lines);
+      - `change change-initiate.author`: identical to the tag (441 lines).
+    - This proves the same obligation with the input supplied, not a native run. Change Review and the owner should know about this limitation (Human Acceptance 1 lists it).
+- `skeleton.mjs` writes files, so only its syntax and usage line were run.
+
+## 3.1–3.4 Documentation and references
+
+- **3.1 / 3.2:** `openspec-kit2/README.md` and `roadmaps/action-framework-conversion/workspace/README.md` written per D6. Facts were checked against the tree: the layout tables list existing paths, and the relative links resolve. Handoff item 37 is cited from `workspace/HANDOFF.md` line 100.
+- **3.3:**
+  - One `AGENTS.md` bullet, in the project-owned "Orient before acting" list. The managed block is unchanged (`git diff` shows no change between the BEGIN and END markers).
+  - One `docs/README.md` row, and two `docs/documentation-map.md` rows.
+  - Each entry says the folder is non-normative.
+- **3.4:**
+  - Three path references rewritten through the manifest: `conversion-process.md` line 10, `action-framework-conversion/roadmap.md` line 53 (two paths), and `action-framework/roadmap.md` line 20.
+  - The other `openspec-kit2/` mentions are not file paths that moved. They are the folder name in prose, or A5's own text, which D6 leaves to Change Complete's roadmap reconciliation.
+  - Left unchanged by scope: prose mentions of the repository name `osgk-design`, for example in `owner-configured-models-toward-automated-lifecycle-handoffs/roadmap.md` line 108 ("the separate `osgk-design`"). They name a project, not a path, and the roadmap edit authority covers path references only. **Reconciliation candidate:** after Change Complete deletes `~/Dev/osgk-design`, that prose is out of date.
+- **Same-context rewrite (execution-owned reconciliation):**
+  - **`openspec-kit2/README.md`: materially simplified.** I compared the first draft with the reader's path. It already led with "not normative, governs nothing, not shipped". The comparison changed three things:
+    - "successor to the kit's workflow files" became "planned replacement", which does not claim a decision that is not yet made;
+    - the `runtime.md` row now says what the file contains (checked against its first lines);
+    - the paragraph was re-wrapped.
+  - **`workspace/README.md`: substantially retained.** The `check-ledger` caveat already sits at the end of the run section, where a reader needs it, and names the remedy. A shorter form would drop that remedy.
+  - **`AGENTS.md`, `docs/README.md`, `documentation-map.md` entries: substantially retained.** Each is one sentence or row that must carry the non-normative and not-shipped condition and the exact path. Shorter wording would drop one of those.
+  - No meaning is unresolved.
+
+## 4.1 Automated Evidence 4 and 5, diff review
+
+- **Automated Evidence 4: payload unchanged.**
+  - `git diff e6a6fea9 -- .openspec-kit/distribution.txt` is empty (0 bytes). The diff against `e6a6fea9` is also empty for `.openspec-kit/`, `.agents/`, `openspec/specs/` and `improvements/`.
+  - `./osgk-test`: 118 tests, 118 pass, 0 fail.
+- **Automated Evidence 5: hygiene.**
+  - `openspec validate bootstrap-openspec-kit2 --strict` passes ("valid", `skip_specs` set, zero deltas).
+  - `git diff --check e6a6fea9` was run over the staged tree. Every finding is in a file whose manifest row is `identical` (moved bytes that carry the source's own whitespace). The first run flagged `migration-manifest.tsv` (empty trailing note column); I changed empty notes to `-` and the check script reads `-` as empty. All modified or new files are clean, including the three edited front-end scripts.
+  - Every roadmap path reference to `openspec-kit2/…` or `workspace/…` resolves to an existing file or folder (script scan of `roadmaps/**`, 0 unresolved).
+- **Agent-behaviour surfaces (diff review).**
+  - The `AGENTS.md` managed block (BEGIN to END markers) is byte-identical to `e6a6fea9`.
+  - The `AGENTS.md` bullet, the `docs/README.md` row and the two `documentation-map.md` rows each say the folder is non-normative or governs nothing.
+  - No other behaviour change.
+
+## 4.2 Human Acceptance 1
+
+- Temporary read-only instance ran from the change worktree at `http://100.81.11.57:18766/` (`/` and `/drafts` both 200, `PUT /api/data` 405). The owner's first look went to `app.donorinsight.org`, which is the old editable service on port 8765 (`WorkingDirectory=/home/ubuntu/Dev/osgk-design`) until the post-completion switch. The owner was pointed at the temporary address.
+- **Owner approval:** "Approve ha" (Human Acceptance 1 approved), covering the views, the manifest (220 rows: canonical 50, working 84, history 83, generated 3; no file classified outside the named lists) and the reported `check-ledger` limitation.
+- The instance was stopped afterwards; `/tmp` clones were removed.
+
+## 4.3 Named next action after Change Complete (design D5, not a tracked task)
+
+One host operation under the owner's pre-authorization:
+
+1. `systemctl --user stop osgk-framework`.
+2. Set `WorkingDirectory=/home/ubuntu/Dev/openspec-governance-kit/openspec-kit2` in `~/.config/systemd/user/osgk-framework.service`.
+3. `daemon-reload` and `start`; confirm it is active on `100.81.11.57:8765`.
+4. In `~/Dev/vps-infra`: `./vps unexpose osgk-design/framework`, then `./vps expose --id openspec-governance-kit/framework --name "Action framework" --address framework --port 8765` (with `VPS_BY` set), then `./vps check`.
+5. Confirm `~/Dev/osgk-design` is clean and still at `88b464a`, then `rm -rf ~/Dev/osgk-design`. If either check fails, stop and ask the owner.
+
+## Open items for Change Review and Change Complete
+
+- `check-ledger.mjs` cannot run natively in the workspace (cards are history); proven with cards supplied (see 2.4).
+- Roadmap prose naming `osgk-design` as a project (for example `owner-configured-models-toward-automated-lifecycle-handoffs/roadmap.md` line 108) is out of date after the host deletion; a Change Complete roadmap-reconciliation candidate.

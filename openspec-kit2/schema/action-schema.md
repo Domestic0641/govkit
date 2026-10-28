@@ -1,0 +1,527 @@
+# Action schema
+
+Draft for the owner's review (agent, 2026-10-24, from the owner's direction of
+2026-10-23/24). Supersedes `card-template.md` and the Decisions list in
+`framework.md`'s preamble once accepted. The parser (`bin/lib/framework.mjs`)
+and the browser tool implement exactly what this document states; the header
+comment there points here rather than restating it.
+
+## 1. What an action is
+
+An action is one unit of governed work. It is invoked by a command, worked by an
+agent, and left by a route. The procedure is the core of the action: it is what
+the agent does. Everything else either feeds the procedure (facts, rules,
+helpers), is produced by it (records, mutations), or leaves it (routes, stops).
+
+### Lifecycle
+
+```
+command (mechanical)                             agent (semantic)
+────────────────────                             ────────────────
+1. commit the preceding route
+   (its writes, the source action's records,
+   trailers naming them)
+2. run the action's helpers
+   (worktree, observe always-used facts, ...)
+3. render the action:
+   procedure, rules, observed facts, templates  → 4. work the procedure
+                                                   (observe, judge, act, delegate;
+                                                    stop for the owner where a step says so)
+                                                 5. choose a route and run its command
+```
+
+Everything mechanical lives in commands. Everything that takes judgment lives in
+the rendered procedure.
+
+### The one commit invariant
+
+> Steps only change the working tree. Nothing is committed until a route is
+> taken, and the route's commit is the record of the transition.
+
+Consequences:
+- No committed mutation before the action's last owner stop.
+- Act steps mutate the worktree; they never commit. (`osgk-change-execute`
+  makes one `execute:` commit at the end, through its route, and so does every
+  other action.)
+- A `return` route commits nothing: its drafts are committed by a route of the
+  caller.
+- `git log` is the routing log. There is no separate log; see §7.
+
+## 2. Sections of an action
+
+In file order. Derived sections are not stored; the tool renders them.
+
+| Section | Stored | Content |
+|---|---|---|
+| Purpose | yes | One or two sentences. What the action achieves; nothing about how. |
+| Context | yes | The session the action runs in: fixed or contingent on a record entry field (§6a). |
+| Profile | yes | The agent profile it renders for: fixed or contingent (§6a). |
+| Isolation | yes | On the two gate review actions only (`review.planning`, `review.delivery`): `by review.isolation`, so their review steps run in `review.worker` when that rule says isolate (§6a; owner, 2026-10-26). Absent elsewhere: self-check reviews are never isolated. |
+| Procedure | yes | Numbered steps, each of one type (§3). The core. |
+| Records | yes | The entries the action must leave drafted on completion, each naming its producing step(s). Committed by whichever terminal route is taken (§5). |
+| Routes | yes | How the action is left (§6). |
+| Stop conditions | derived | Every `Stop` on a step, collected: condition and what is asked. |
+| Reviews | derived | Every review step, collected: what it checks, against what, its isolation, and the line it leaves in the action's review entry (§3, owner 2026-10-26). |
+| Rules | derived | Every rule a step `Ref`s, shown in full (`Applies: always` or `pasted`) or linked. |
+| Facts | derived | Every fact a step `Ref`s. Always-used facts are observed by the command and pasted; selectively-used facts are linked by the helper that observes them. |
+| Commands | derived | The action command, the route commands, and every helper a step `Ref`s. |
+| Notes | yes | Free text, after the routes. |
+
+Retired: Decisions (now judge steps with ids), Agent profile as a free field
+(now `Profile`, §6a), route `Context transition` (now `Context` on the action,
+§6a), OpenSpec skill composed (a helper or a `Ref` on the step that uses it).
+
+## 3. Steps
+
+A step has: a label (a short slug, unique within the action, for example
+`develop-objective`, `approve`), a type, a sentence, and type-specific fields.
+Steps are numbered for reading, but every reference (routes, `Ref: step`,
+blocker entries, Records) uses the label, so numbering can change freely.
+Renaming a label is an edit the tool propagates. Five types, a closed set, because each carries different fields and
+different checks (`review` added 2026-10-26).
+
+### observe
+Reads something; changes nothing. Research is mostly observe steps.
+- `Ref:` facts (by id) and helpers (by id) the step uses.
+- `Produces:` optional, a record entry draft (for example a research report).
+
+### judge
+Applies rules to facts and settles something. Two sub-cases, distinguished by
+whether the step has an id:
+
+**Developing content** (no Options). The agent works something out, usually with
+the owner. The objective is one: it is elicited, not chosen, and its wording
+selects no route. Not a decision.
+- `Ref:` facts, rules, helpers.
+- `Produces:` the record entry draft the step contributes to.
+- `Stop:` optional (§4).
+
+**Deciding** (has `Options`). The agent chooses among alternatives, and the choice selects a
+route, needs the owner, or commits protected meaning (solution, single change or
+sequence, target name). This is what the preamble called a decision.
+- `Options:` the possible answers.
+- `Ref:` facts, rules, helpers.
+- `Stop:` optional (§4).
+- `Produces:` optional, the entry the answer is written into.
+- Every deciding step must be named by a route's `Decided by`, or have a
+  `Stop`, or `Produce` an entry. Otherwise it is procedure and loses its Options.
+
+### act
+Changes the working tree as the action's work (implementation, writing an
+artifact in place). Never commits. The act step that writes an approved entry
+follows the stop that approved it and writes exactly what was approved; it may
+create the artifact's folder (the change folder at `change.propose`; owner,
+2026-10-25).
+- `Ref:` the plan, tasks or template the step follows; helpers.
+- `Mutates:` what changes, as a class ("worktree files per task N", "the
+  proposal artifact").
+- `Blocked if:` optional (§6, `blocked`).
+
+### delegate
+Hands a bounded task to another session and waits for its return. The caller
+side of a `return` route.
+- `Invokes:` the worker action id. How many units (sessions) to open is the
+  presiding agent's judgment at the step; each unit starts the worker with the
+  worker's own `Context`.
+- `Passes:` information items handed to the worker.
+- `Expects:` the `drafts` items the worker leaves.
+- `Then:` what this action does with the result (usually the next step).
+- `Blocked if:` optional.
+
+Routing is not a step. It is the Routes section, and happens after the last step.
+
+### review (owner, 2026-10-26; a field on steps earlier that day, a step type since the evening; draft wording)
+
+Checks the output of earlier steps and leaves a line in the action's review entry. It follows the steps whose output it checks, so it can be placed anywhere in the procedure: after the judgment that develops the meaning and before the approval, for the semantic check; after the act step that writes, for the fidelity check. A step whose output is a Record or a mutation is normally followed by one.
+- The sentence is the criteria, as observable claims, in prose. What they refer to is named in the structured fields, not in the prose, so the tool can check it and the editor can pick it.
+- `Of:` the earlier steps whose output is checked. Naming itself or a later step is an error.
+- `Against:` the catalogue entries the product is checked against (the intent's done items, the research plan and reports, the proposal and design, the tasks, the evidence). The approval a written entry is checked against is that entry's own header, so it needs no separate reference.
+- `Ref:` the rules applied (`review.rigor` and the rules the criteria rest on).
+- `Produces:` the action's one `review` entry (§5), to which the step adds its line. Required.
+- `Blocked if:` optional (the worker returned nothing usable).
+A review step has no Options and no Stop: it reports; `review.dispose` decides. Isolation is not the step's: the two gate actions carry it (§6a); a review step in any other action is a self-check and runs in that action's context.
+
+Two kinds of review step. A **self-check** sits in the producing action after the step it checks (the developed objective before the approval, the written entry after the write, the plan's fidelity to the design, each worker's unit before it is ticked); its findings are local by the Records test and are corrected there. A **gate review** is its own action, `review.planning` (the whole chain from objective to tasks, then the execution approval) or `review.delivery` (the delivery against the plan, producing the evidence per done item that acceptance reads); nothing there is the action's own Record, so every finding is prior and goes to `review.dispose`. This is where principle 10 bites: the reviewer that may change nothing is a different action from the writer.
+
+**Batches and interruption (owner, 2026-10-26).** Consecutive review steps run as one batch. An open line stops the procedure at the first non-review step that follows it, and the findings route leaves there; the agent does not carry a known prior finding into an approval or a write. Local findings never interrupt: they are corrected in place. `review.dispose` receives the whole entry, so a batch's open lines are disposed together.
+
+### 3a. Findings and the review entry (owner, 2026-10-26; draft wording)
+
+Each review step's line records what was checked, against what, at which coverage and rigor, and a result: `pass`; `corrected` (what was found, what changed, the attempt count); or `open` (the finding with its claim, evidence, confidence or limitation, smallest remedy and affected surface). A finding is **local** when its remedy changes only this action's own Records (§5): the action corrects it within `recovery.bounded` and the round limit and marks the line `corrected`; a fidelity finding is a rewrite under the existing approval, a substance finding re-enters the approval stop. A finding is **prior** when the remedy would change an entry an earlier action committed or questions a judgment this action inherited: it stays `open`. The review that generates findings never fixes anything outside its own action, never routes and never approves; `review.dispose` decides what reaches back (§6). An incoming finding addressed to this action (§6b) is treated exactly like one of its own. Review steps are collected in the derived Reviews section, as stops are.
+
+Ordering is advice, not a rule. Observe → judge → act → route is the usual
+shape, but judgment that reopens observation (a sufficiency challenge that
+changes the objective), research whose work is observation, and execution that
+interleaves judgment and action are all legitimate. The invariant in §1 is
+what the tool enforces.
+
+## 4. Stop conditions
+
+A stop is always at a step, so it is stored on the step and collected in the
+derived section. Two fields:
+- `Stop:` the condition: `always`, or `only if <condition>`.
+- `Ask:` what the owner is asked: `approve <entry or thing>`, `choose <options>`,
+  `answer <question>`. Approval of an entry names the entry it approves, so
+  "approve the intent entry" makes the objective's approval refer to the
+  record that will be committed.
+
+**Batching rule (owner, 2026-10-24; wording 2026-10-25, after the planning 5a
+audit).** When several things need the owner's answer, whether questions or
+decisions, ask them all at one stop. Ask in separate stops only when an earlier
+answer could change or reframe a later question, or when the owner asks to go
+step by step. This holds across steps too: an action with two stops whose asks
+are independent merges them into one. The owner may answer part; the step
+continues until all are answered. The rule `owner.requests` (always applies)
+states this for the agent, for discovery questions in conversation as well as
+for stops; the schema states it for the writer of the action. The owner's reply
+returns to the same step. A stop is not a route.
+
+**Approve, write, review (owner, 2026-10-25).** A protected entry is
+developed in conversation, approved at a stop, written by an act step after
+the stop, and then reviewed as a written artifact against the approval.
+`review.dispose`, the one Stage 2, therefore holds no owner approval of a
+finding. The execution approval is `review.planning`'s, asked after the plan
+passes; `review.dispose` stops only at the round limit, when two correction
+rounds have run unattended and the owner continues another round or decides
+the open findings themselves (owner, 2026-10-27, remediation R1+R5).
+
+## 5. Records
+
+What the action must leave drafted when it completes. Each line: `record-id ›
+entry` and the step(s) that produce it. On completion every record has a draft
+in the working tree; the terminal route commits them all.
+
+Two kinds of written entry, kept apart because they are written at different
+times and depend on different things:
+- **Action records** (this section): required output of the work; committed by
+  every terminal route. The intent entry of `idea.intent` is one.
+- **Route writes** (on the route): written by the transition and only if that
+  route is taken. The sequencing decision entry that `idea.propose-sequence`'s
+  single change route writes is one (the parked disposition was the example
+  until 2026-10-27, when the owner removed the parked state).
+
+A route lists only its own writes. It may not list an action record as its own
+write, and it may not depend on an entry that no step produces.
+
+**The review entry (owner, 2026-10-26).** Every action with a review step has `<ledger> › review` among its Records: one entry per run, drafted in the working tree as the procedure runs, holding one line per reviewed step and per incoming finding in its final state, committed by the terminal route. It is the proof that the review happened and why the action left by the route it took. Intermediate states of a corrected line are not kept; the attempt count and one sentence on what changed are.
+
+**Conditional records (owner, 2026-10-25).** A record whose producing step
+may not run is conditional, and the Records line names the condition in text
+("only when evidence was supplied", "only when the work is a sequence",
+"only on start now"). A terminal route commits the records that a producing
+step has written to the working tree. Content developed in conversation by a
+judge step is not yet in the working tree; the act step after the approval
+writes it (M1). So a re-route taken before that write, or an owner escape at
+the approval stop (route elsewhere, withdraw; owner, 2026-10-25), commits
+nothing for that record, and a conditional record whose condition did not
+hold is simply absent. The three today: `research › report` at `idea.intent`,
+`idea › sequence` at `idea.propose-sequence`, `change › proposal` and
+`design` at `change.propose`.
+
+## 6. Routes
+
+As now, with one new kind. Each route: name, target, `Kind`, `Decided by`,
+optional `Command`, `Information`.
+
+- `Kind: next` — invokes the target action; its command commits this transition.
+- `Kind: re-route` — the work belongs elsewhere; a deciding step said so.
+- `Kind: end` — the target is an outcome (`withdrawn`, `held`, `archived`); the
+  route command commits. (`parked` was one until 2026-10-27: there is no parked
+  state; an action's terminal route commits its records and the owner returns
+  to the idea when they choose.)
+- `Kind: return` — control goes back to the caller; commits nothing; its
+  `drafts` items are written by a route of the caller. An action that returns
+  has that one route only. Its `Decided by` must name a judge step: the worker
+  returns only when it has judged the result complete.
+- `Kind: blocked` — the action cannot complete and the cause is not one of its
+  decisions: a fact cannot be observed, a prerequisite entry is missing, a
+  worker returned nothing usable, the owner withdrew. Writes a `blocker` entry
+  (what stopped, at which step, what would unblock it; append-only) and goes to
+  `review.dispose`, the one Stage 2, which decides it in planning context
+  (owner, 2026-10-26; earlier the routing layer). On re-entry the blocker is
+  one of the open items (§6b) and the procedure runs from its first step like
+  any other entry (owner, 2026-10-27; earlier, resumption at the blocked step). Every action has one `blocked` route; it is stated once in the
+  preamble and not repeated unless an action overrides the target. A step with
+  `Blocked if` is what names the cause.
+- **Default `findings` route (owner, 2026-10-26).** Every action also has one
+  `re-route` to `review.dispose`, stated once in the preamble, taken when the
+  procedure ends with an `open` line in its review entry (§3a). A terminal
+  route cannot be taken while a line is open (invariant 14).
+
+`Decided by` names deciding steps (by label) and the answer that selects
+the route. An answer matches an option by prefix (`gaps` matches `gaps (another
+round)`). A route may be decided by more than one step. It may also name any
+step with no answer: a precondition, "once this step is done" (so "meaning
+drafted" is decided by the step that develops the meaning, and a return route by
+the worker's judge step). A re-route may leave mid-procedure; its `Decided by`
+says from where.
+
+Route `Information` has four modes: `writes` (an entry this route alone
+writes), `sets` (a property value on one of the action's Records, which every
+terminal route commits but this route marks: `sets \`change-ledger\` ›
+review: result = corrections`), `passes` (an item that already exists,
+handed on) and `drafts` (return routes only).
+
+**Route commands (owner, 2026-10-26; draft wording).** A route of any kind
+may name a route command (`Command: <id>`) when the transition has an effect
+the target's action command does not have: stopping a live execution, for
+example, when a correction reaches the plan or earlier. Its effects stay in
+the Commands catalogue (§8); a route carries no Effects field of its own. An
+`end` route's command is the one that commits it.
+
+Routes carry no context or profile: the target action settles both at its
+start (§6a).
+
+## 6a. Context and profile
+
+An action declares the session it runs in and the agent profile it renders for.
+Its command settles both at step 2 of the lifecycle, from the action's own
+settings and the records, before rendering. Routes do not carry them.
+
+Two stored fields on the action, each a fixed value or contingent:
+
+- `Context:` `same` (the invoking session continues) | `fresh` (a new session
+  with the payload only) | `fork` (a new session carrying the invoking one's
+  context). How many sessions a delegation opens is the delegate step's
+  business (§3): the presiding agent decides the units, and each unit starts the
+  worker with the worker's own `Context`.
+- `Profile:` the profile rendered for (Profiles catalogue: planner, researcher,
+  reviewer, executor, ...).
+
+Fixed: `Context: fresh`. Contingent: a record entry field and a mapping that
+covers every value:
+
+```
+Context: by `change-ledger` › review.coverage → effectively new: fresh | new: same | bounded: same | unbounded: same
+```
+
+A contingent `Profile:` takes the same form; no action uses one yet.
+
+The entry is one that an earlier action committed, so it is in the record when
+the command reads it. A determination in the previous action that should change
+the next action's context is therefore written as an entry field by that action
+(its records or a route write), not passed as a decision: `review.dispose`'s
+correction route sets the coverage on the line it routes; the target action's
+command reads it and starts `fresh` or `same`.
+
+Context rules that hold for every action (principle 13: fresh when the
+reasoning must not be inherited; same when the conversation is the input) are
+stated once in the preamble; an action states only its value or contingency.
+
+A missing entry behind a `Context:` contingency reads `same` (owner,
+2026-10-27): on a first run no earlier action has written it, and there is no
+earlier judgment to be fresh from. The mapping therefore lists only the values
+the entry can hold and never an "absent" case. Any other entry an action's
+command depends on (a `Profile:` contingency, an observed fact) that is missing
+makes the action `blocked` at step 0 (before the procedure), with the missing
+entry as the cause.
+
+**Isolation (owner, 2026-10-26).** A third stored field, on the gate review actions only: `Isolation: by review.isolation`. The action itself runs in the planner's session (`Context: same`), because it reads the records, settles coverage and rigor, records findings and, for the plan, asks the execution approval; when rule `review.isolation` says isolate, its review steps run as a delegation to `review.worker` (fresh, `reviewer` profile) and the action waits for the drafts. Isolation is therefore neither a Context value nor a step field.
+
+## 6b. Corrections re-enter as findings (owner, 2026-10-26; draft wording)
+
+One version of each action serves first runs and corrections; the difference is data the command pastes. Every action command observes one always-used fact, stated once in the preamble: the **open items addressed to this action**. It holds the lines `review.dispose` routed here (each with the entry it corrects, its class and reach), any blocker that stopped this action, and the lines the command derives itself by comparing each entry this action reads at the base commit recorded on the action's own latest Record with that entry now, with the diff (an artifact is rewritten in place and git keeps every version, so the diff is always available). The preamble rule for the agent: treat each open item as a finding of this action (§3a). The items are the action's input, not a start marker (owner, 2026-10-27; replaces the start step of 2026-10-26): on every entry, first run or not, the procedure runs from its first step, and each step confirms the Record the items do not touch or remakes the one they do, so a later judgment always has everything before it as context; an approval stop is not re-asked when what was approved is unchanged. A corrected objective therefore flows forward through the ordinary routes, each downstream action reviewing its own records against the changed input. The record header on everything written says the action was entered from `review.dispose`. Context and Profile stay the action's own settings (§6a); where a fresh planner is wanted for an effectively new correction, it is a contingency on the finding's coverage property.
+
+## 7. Commit convention
+
+Every transition is one commit, made by the route's command, carrying the
+action's records, the route's writes, and trailers:
+
+```
+idea.intent → idea.research: approve and pursue now
+
+Osgk-From: idea.intent
+Osgk-Route: pursue now
+Osgk-Decided: approve-and-pursue-now=approve and pursue now
+Osgk-To: idea.research
+Osgk-Target: idea/<id>
+Osgk-Writes: idea/intent, research/report, idea-ledger/review
+```
+
+`git log --format=%(trailers)` is the routing log. Trailers record that the
+transition happened; they are never the current state. State is derived from
+the records (an idea with an intent and no change naming it is not started on,
+however far its planning got; no state property is written; owner,
+2026-10-27). The tool checks that each disposition or blocker entry has a
+commit whose trailers name it, and that a trailer names only entries the
+commit contains.
+
+## 8. Catalogues
+
+Four. Steps reference items by id; the derived sections collect them.
+
+| Catalogue | Item fields | Notes |
+|---|---|---|
+| Rules | Status, Applies (`always` \| `pasted` \| `linked`), Intent, Statement, Kit source | `always`: every action follows it, no step cites it. `pasted`: shown in full where cited. `linked`: referenced by id and location. |
+| Information | Category (artifact \| record \| payload), Status, Definition, Location, Write rules, Entries | What actions *write*. Entries carry Write (append \| update \| rewrite \| tick), Template, and Properties (§8a). `tick`: an entry with two writers (tasks, research questions): its writing action rewrites the body, unticked items only, and the executing action adds the completion marks; a ticked item is never edited or removed (undoing its work is a new item). |
+| Facts | Status, Definition, Observed by (helper id, or `record-id › entry.property`), Use (`always` \| `selective`) | What actions *read*. A fact is observed by a helper, or is a property of an entry an earlier action committed. `always`: the action command observes and pastes it. `selective`: the agent calls the helper from a step. |
+| Commands | Kind (action \| route \| helper), Status, Definition, Effects | Action command: profile it renders for, what it commits, helpers it runs, what it renders. Route command: named by a route of any kind (`Command:`, §6) for an effect the target's action command does not have; it commits an `end` route. Helper: callable from steps or commands. |
+
+**Intent (owner, 2026-10-26; draft wording).** Every rule carries one sentence, before its Statement, saying what the rule is for in behavioural terms: the agent behaviour it is meant to produce and the behaviour it is meant to prevent, as an observable outcome. The Statement says what to do; the Intent says what should be true of the agent's conduct when it is followed, so a spec can test the rule and the owner can read a catalogue of rules without the dense paragraphs. Form: "Encourage: … Prevent: …", one clause each, no conditions (those are the Statement's). Example, `owner.requests`: *Encourage: the owner answers everything an action needs in one request at the right moment. Prevent: a trickle of questions, or questions whose answer changes nothing.*
+
+**Statement style (owner, 2026-10-26; draft wording).** A Statement is written to be read, not only to be complete. It is split into paragraphs of one idea each, at most about 80 words or four sentences; a longer run of conditions becomes two paragraphs or a list. Every paragraph opens with a bold lead phrase of two to five words naming the idea it introduces, followed by a full stop, so the rule can be scanned by its leads. The Intent gives the purpose; the leads give the map; the sentences give the conditions. The same style applies to the Definition of a command or profile when it exceeds one paragraph. Example, the first two paragraphs of `owner.requests`:
+
+> **One request per moment.** Group every owner question or decision that can be asked at the same point into a single request. Ask separately only when an earlier answer could change or reframe a later question, or when the owner asks to go step by step. This governs discovery questions in conversation as well as stops.
+>
+> **Consequential questions only.** Ask the owner only questions whose answer can change the objective, design, sequence, boundary, risk treatment, proof or choice among credible approaches, and say why each matters and what its answer changes. An internally correctable failure is corrected and rechecked, never presented as an owner decision.
+
+Profiles stay a catalogue (Status, Model, Definition): actions reference them,
+and a contingent `Profile` maps to more than one.
+
+## 8a. Entries: properties and body
+
+An entry is a block with properties and a body, in the way a Logseq block
+carries properties above its text:
+
+```
+entry: 5
+kind: disposition
+record: idea-ledger
+idea: export-footnotes
+action: change.propose
+route: meaning written
+date: 2026-11-05
+session: planner-20261105-1
+source: the owner's approval and the change folder created at 2f7d8c4
+purpose: record that the idea became a change, and where
+authority: owner, 2026-11-05, "Approve the meaning as presented. Start now."
+base: 7c2e4a1
+summary: became change export-footnotes @ 2f7d8c4
+outcome: became
+target: change export-footnotes @ 2f7d8c4
+
+(body: the reason, in prose, if the template asks for one)
+```
+
+**The record header (owner, 2026-10-27).** The block opens with the record
+header, one record per entry, stated once in the preamble (`record-header`)
+and written by the helper: `entry` (ledger entries, numbered chronologically
+within their ledger) or `version` (artifact entries), `kind`, `record`, `idea`
+or `change`, `action`, `route`, `date`, `session`, `source` (what the action
+read or worked on), `purpose` (what it set out to do and why), `authority`
+(the owner's words, or none needed), `base` (the commit observed at entry) and
+`summary` (the result in one line); the entry's declared properties follow in
+the same block, so the whole block is one queryable record. The heading names
+the number, the kind, the action and the route; the date is a field, not the
+heading. Sequence items carry their fields as `key: value` lines under the
+item heading, so ideas, sequences and their items, and changes are observable
+from their front matter.
+
+- **Properties** are one-line, machine-readable fields, declared per entry in
+  the Information catalogue. They are what routing, contingent Context/Profile
+  (§6a) and facts read. A disposition entry may be properties only.
+- **Body** is prose under the template's headings. The intent entry is mostly
+  body. Nothing reads the body mechanically.
+
+This is one entry kind, not two. The artifact/record distinction is a different
+axis: authority and lifecycle (artifacts are protected meaning, mostly body,
+rewritten in place through the governed path; records are history, mostly
+properties, append-only). Both can carry properties. The planning side is split
+on that axis like the change side (owner, 2026-10-24): `idea` and `research`
+are artifacts, `idea-ledger` is the record, as `change` and `change-ledger`
+are.
+
+The tool checks that a property named anywhere (a fact's `Observed by`, a
+contingency) is declared on that entry, and that a route write for an entry with
+required properties supplies them.
+
+## 9. Invariants the tool checks
+
+1. Every deciding step (has `Options`) is named by a route, or has a `Stop`, or `Produces` an entry.
+2. Labels are unique within the action; every reference to a step resolves to a label.
+3. Every record has at least one producing step; every `Produces` names a record entry in the catalogue.
+4. Every terminal route (`next`, `re-route`, `end`) commits the action's records whose producing step ran (§5, conditional records); no route lists an action record as its own write.
+5. `Decided by` names steps of this action; with an answer, the step is deciding and the answer matches one of its `Options` by prefix; without an answer, it is a precondition.
+5a. A route `sets` only properties of the action's Records; a route `writes` no entry that is one of its Records.
+6. A `return` route is the action's only route, is decided by a judge step, and its `drafts` items are written by a route of some caller.
+7. A `delegate` step names an action with a `return` route, and its `Expects` are that route's `drafts`.
+8. A step with `Blocked if` is in an action with a `blocked` route (explicit or the preamble default).
+9. Every `Ref` resolves to a rule, fact or helper in the catalogues; a rule with `Applies: always` is cited by no step.
+10. Every `always` fact is observed by the action command of each action whose steps cite it.
+11. A route's trailer names only entries the commit contains (checked at commit, not at edit).
+12. A contingent `Context` or `Profile` names a catalogued entry field, maps every value of it, and maps only to valid contexts or catalogued profiles.
+13. Every action has `Context` and `Profile`; the entry a contingency reads is written by some action that can precede this one (a route into it, transitively).
+14. A review step names at least one earlier step in `Of`, only catalogue entries in `Against`, no Options and no Stop, and produces the review entry. An open line stops the procedure at the first non-review step after it, where the findings route leaves. A terminal route cannot be taken until every review step has its line in the action's review entry and every line is `pass` or `corrected`; an `open` line selects the default `findings` route to `review.dispose` (owner, 2026-10-26).
+16. `Isolation` is `by review.isolation` or absent, only on an action with a review step; an action with it is a caller of `review.worker` (owner, 2026-10-26).
+15. A line may be marked `corrected` only if the correction mutated this action's own Records and the attempt count is within `recovery.bounded` and the round limit; otherwise it stays `open` (owner, 2026-10-26).
+
+## 10. Worked example: idea.intent
+
+```
+## idea.intent · Define the objective
+
+**Purpose:**
+Explore and define, with the owner, their concrete practical objective, minimum
+definition of done and measures of success; approve it; and send it to research.
+
+**Context:**
+same
+
+**Profile:**
+planner
+
+**Procedure:**
+1. observe `read-context` · Read what exists before asking, including every idea's
+   current summary, to find related targets and overlapping work.
+   - Ref: facts `idea.summary`
+2. judge `develop-objective` · Develop the objective with the owner: the practical
+   objective, the minimum definition of done, the measures of success.
+   - Ref: rules `planning.minimum-sufficiency`, `planning.protected-meaning`
+   - Produces: `idea` › intent
+3. review `review-objective` · the objective is sound, sufficient and unique among
+   existing ideas; every done item an observable claim
+   - Of: `develop-objective`
+   - Against: `research` › report
+   - Ref: rules `review.rigor`
+   - Produces: `idea-ledger` › review
+4. judge `approve-and-pursue-now` · Approve and pursue now?
+   - Options: approve and pursue now / revise / route elsewhere
+   - Ref: step `develop-objective`
+   - Stop: always
+   - Ask: approve the intent entry as it would be written, or route the idea to an
+     existing target instead of writing. Recommend one.
+5. act `write-intent` · Write the intent entry exactly as approved.
+   - Mutates: the idea artifact's intent entry
+   - Produces: `idea` › intent
+6. review `review-intent` · the written entry says exactly what the owner approved
+   - Of: `write-intent`, `develop-objective`
+   - Against: `idea` › intent
+   - Ref: rules `review.rigor`
+   - Produces: `idea-ledger` › review
+
+**Records:**
+- `idea` › intent — `develop-objective`, `write-intent`
+- `idea-ledger` › review — `review-objective`, `review-intent`
+
+**Routes:**
+- **pursue now** → idea.research
+  - Kind: next
+  - Decided by:
+    - `approve-and-pursue-now` → approve and pursue now
+    - `write-intent`
+- **route elsewhere** → governance.routing
+  - Kind: re-route
+  - Decided by:
+    - `approve-and-pursue-now` → route elsewhere
+
+**Notes:**
+"revise" at `approve-and-pursue-now` returns to `develop-objective`; it is not a route.
+```
+
+Derived from this: Stop conditions (step 4); Reviews (steps 3 and 6, self-checks
+logged in the action's one `idea-ledger` review entry); Rules (three, pasted or
+linked by their `Applies`); Facts (`idea.summary`); Commands (the `idea.intent`
+action command). The `blocked` and `findings` routes are the preamble's and are
+not repeated. (The example was rewritten to the current names and shape on
+2026-10-27, remediation R1+R5; `framework.md`'s idea.intent is the full action,
+with its supplied-evidence step.)
+
+## 11. Open points for the owner
+
+- Route commands on any route: decided 2026-10-26 (owner; STATUS decision log); written 2026-10-27 in §6 (the `Command` field and its paragraph) and §8 (the Commands row), remediation R1+R5. Still open: the invariant below, for the tool. A route of any kind may name a route command (`Command: <id>`) when the transition has an effect the target's action command does not; its effects stay in the Commands catalogue (§8), and routes carry no Effects field of their own. Needs: §6 (the route field, and "route command" no longer only for `end` routes), §8 (the Commands row's route-command note), and an invariant that a route's `Command` resolves to a catalogued command of kind `route`. The tool then shows each arrow's derived effects: commit, writes and sets, route command, target action command. First use: `execution-stop` on `review.dispose`'s routes that reach the plan or earlier.
+
+- Review as a step type (first drafted as a step field the same day): settled 2026-10-26 (owner; `docs/review-design.md`): §3a, the review entry in §5, the default findings route and the blocked target in §6, re-entry in §6b, invariants 14 and 15. The eight review actions are retired; `review.worker` and `review.dispose` remain. Agent wording throughout is draft for the owner to replace.
+
+- Conditional records: settled 2026-10-25 (owner, planning Q4): a terminal route commits the records whose producing step ran, and the Records line names the condition in text (§5). A `when:` field on Records remains an option for the tool, not a schema need. `change › proposal` and `design` became conditional the same day (Q3: the change folder is created only on "start now").
+
+- Settled 2026-10-24 (owner): step labels, not numbers; Facts a catalogue of what actions read, Information of what they write; entries are properties + body (§8a); several asks may share one stop when the later ask does not change what is presented for the earlier one (so `approve` asked approval and pursue/park together, to spare the owner a round trip, until the parked state went on 2026-10-27); delegation units are the presiding agent's call.
