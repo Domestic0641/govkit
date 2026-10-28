@@ -71,3 +71,19 @@
 - **Result: ready for Human Acceptance 3.** Owner questions: CF2 (accept
   the changed Launch 2 command after the fact), CF4 (confirm the criterion
   3 verdict), and completion approval.
+
+## Human Acceptance 3 and completion approval
+
+- **Owner answer, verbatim:** "Yes to all three but what happens w my
+  other feedback ?"
+- **CF2:** the owner accepts the changed Launch 2 command after the fact.
+- **CF4:** the owner confirms criterion 3 as "Pass, with two limits".
+- **Human Acceptance 3:** the owner accepts `report.md`.
+- **Completion:** approved. Change Complete starts in a fresh session.
+- **Owner's other feedback** (approval principle, one stop instead of two,
+  what the agent decides against what the owner decides; earlier the
+  structured-form question): recorded in `evidence.md` 3.4 and
+  `report.md` sections 5, 6 and H1. Change Complete's roadmap
+  reconciliation routes them; the owner called the approval principle a
+  key OSGK principle, so reconciliation should consider v1 as well as the
+  action framework.
