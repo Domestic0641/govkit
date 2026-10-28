@@ -212,3 +212,18 @@ or the owner's card review.
   Stage 1 is dispatched with `--owner-request` and the owner's feedback
   verbatim, on the plan's confirmed pair (`claude-bridge/claude-opus-5-5`,
   medium).
+
+### Stage 1 (isolated): not admitted
+
+- **Reviewer:** Paseo session `adb134a8-f0ae-4c44-8ba1-dcc72206cc01`
+  ("Review #1 [4eb5127e]"), `pi-reviewer` / `claude-bridge/claude-opus-5-5`
+  / medium. Pair source: owner-named. Reviewed checkpoint `c9c9726e`.
+- **Result:** the helper refused with `review-result-unlocated`. The
+  repository post-check completed, and the worktree is unchanged.
+- **Decision:** under `isolated-agent-profiles.md` (local isolated review),
+  an unlocated result admits no partial result and permits no retry,
+  follow-up or model substitution. The frozen external-reviewer handoff
+  the helper returned is kept outside the repository at
+  `~/.cache/osgk-b1-review/round3-external-reviewer-handoff.md`.
+- **Next:** the owner chooses between the external handoff and keeping
+  Stage 1 in this session. Stage 2 waits for an admitted Stage 1.
