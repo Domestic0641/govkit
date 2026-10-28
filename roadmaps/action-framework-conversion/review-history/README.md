@@ -9,3 +9,6 @@ review baseline is in [`review.md`](../review.md).
   `ef41d162c7fb87b96687d4d2d7d1a221144caaaf`, published to `main` as
   `26d6beff`. Only relative link destinations were adjusted for this
   location.
+- [A4a proof correction](2026-10-28-a4a-proof-correction.md): the
+  owner-approved one-line correction of A4a's proof and its Verification
+  review, published to `main` as `8422cbb6`.
