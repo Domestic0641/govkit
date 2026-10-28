@@ -77,6 +77,14 @@ adopts that design.
 - **Move things upstream.** Use what Pi, Git and OpenSpec provide natively,
   and write kit code only where they lack something. Paseo is a display and
   convenience layer, never the record or the launcher of record.
+- **The owner approves intent and shape; the agent records it.** Every
+  action asks the owner to approve the overall intent and shape, not every
+  written detail. The agent writes that intent into the records. Corrections
+  that stay inside the approved intent need no second stop. A review needs
+  the owner only for a substantive change: one that changes the outcome, a
+  done item or a boundary. (Owner, 2026-10-28, B1 Human Acceptance 2.) The
+  detailed guidance for each action belongs to the design; see
+  [B1 design inputs](b1-design-inputs.md).
 - **The agent does the thinking.** The runtime renders, records, checks and
   commits. It adds no engine that makes judgments the action leaves to the
   agent.
@@ -141,6 +149,38 @@ Item letters follow the draft. R is new.
 - **Boundaries:** Experiment only; nothing is built.
 - **Primary real-use proof:** The run itself, on a real idea.
 
+### B1b. Card efficiency (phase 2)
+
+- **Status:** Proposed.
+- **Question:** Can the card be made smaller, and need fewer owner stops,
+  without losing compliance? Source: B1's
+  [report](../../openspec/changes/archive/2026-10-28-runtime-hand-rendered-card-run/report.md),
+  section 7.
+- **Steps:**
+  1. Fix the card for compliance rows 3 (reading full spec text) and 15
+     (the research template's `outcome` line). H4 and H6 depend on these.
+  2. Test the hypotheses one at a time, in this order:
+     - H1, the decision boundary for objectives (one stop instead of two);
+     - H6, templates by reference;
+     - H3, always-on rules and the preamble in `AGENTS.md`;
+     - H5, a shorter how-to and step legend;
+     - H4, facts on demand;
+     - H2, thin references for rules.
+  3. Combine hypotheses only after each passes alone.
+- **Pass and fail:** Each hypothesis uses its test in report section 7. A
+  failure keeps B1's layout for that part.
+- **Why here:** It settles the card layout before C1 builds the renderer.
+- **Dependencies:** B1. It can run alongside B3.
+- **Gates:** C1's card layout. The H3 result also feeds C3's split between
+  the card and `AGENTS.md`.
+- **Boundaries:**
+  - Experiment only: reruns on cards in a scratch clone, as in B1. Nothing
+    is built.
+  - H7 (serving the action as structured data) is excluded; it needs its own
+    design and goes to conversion A3 and A4a.
+- **Primary real-use proof:** The reruns on a real idea, each with its
+  compliance table.
+
 ### B3. Git and Pi spike
 
 - **Status:** Done; [runtime-git-pi-spike](../../openspec/changes/archive/2026-10-28-runtime-git-pi-spike).
@@ -178,11 +218,15 @@ Item letters follow the draft. R is new.
   pastes. The checker enforces the schema's invariants. The stale `tick`
   comment and the tooling notes are fixed on the way (open items 22 and 25).
 - **Why here:** Every action command renders through it.
-- **Dependencies:** B1; conversion A4a.
+- **Dependencies:** B1, B1b; conversion A4a.
+- **Input from B1:** renderer requirements 1 to 12 in report section 2. The
+  layout follows B1b's results.
 - **Boundaries:** Tooling only; no action commands.
 - **Primary real-use proof:**
   - `framework.md` round-trips without loss.
-  - The renderer reproduces B1's card from the adopted `idea.intent`.
+  - The renderer reproduces B1's card from the adopted `idea.intent`. This
+    wording may need to change to "the card B1b accepts"
+    ([B1 design inputs](b1-design-inputs.md)).
   - The front end runs on the moved tooling (`check-server` passes).
 
 ### C2. Ledger layer
@@ -202,6 +246,10 @@ Item letters follow the draft. R is new.
   alongside C1. The `of:` shape is set in conversion A1a. If C2 is built
   before A4b adopts that shape, the shape reaches C2 as a bounded update; C2
   does not build from the draft.
+- **Input from B1:** the record writer writes the header and the agent
+  writes only the body; a duplicate `kind` key is a hazard. Also settle the
+  derived status of ideas, sequences and changes, and whether a helper
+  pre-fills an entry with its template's headings.
 - **Boundaries:** Records only; no action commands.
 - **Primary real-use proof:**
   - Every template's entries can be written and read back mechanically.
@@ -225,6 +273,8 @@ Item letters follow the draft. R is new.
   the routes. This item also sets up the v2 test environment.
 - **Why here:** It is the first end-to-end use of C1 and C2.
 - **Dependencies:** C1, C2; conversion A4a.
+- **Input from B1:** decide what an action command pastes, and how content
+  divides between the card and `AGENTS.md` (with B1b's H3 result).
 - **Boundaries:** Planning actions only. Today's Governance routing reaches
   them through R, which comes later. Until then the owner starts them
   directly in the test environment.
@@ -373,6 +423,8 @@ Item letters follow the draft. R is new.
   cutover needs it.
 - **Dependencies:** C3, B3; conversion A4b (which adopts A6). It can run
   alongside C4 to C6.
+- **Input from B1:** the related-targets view that shows ideas and changes
+  together (through conversion A6).
 - **Boundaries:**
   - No session graph, panel, inbox or escalation ladder.
   - If Change Initiate finds the five parts too large for one change, R
