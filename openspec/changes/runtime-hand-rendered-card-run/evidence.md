@@ -144,3 +144,34 @@ c207c1c0-3460-4c7d-9268-bc02eea97b88  running  pi  /home/ubuntu/.cache/osgk-b1-r
 - Pi session id: `01a1848d-5075-712c-88fa-4da4bb6c4f76`, file `~/.pi/agent/sessions/--home-ubuntu-.cache-osgk-b1-run--/2026-10-28T22-06-56-118Z_01a1848d-5075-712c-88fa-4da4bb6c4f76.jsonl`.
 - Side effect to record: launching from outside the caller workspace made Paseo create a workspace `wks_57e4a10edb0020bc` ("b1-run") for the clone. It is archived with the agent at task 3.4.
 - Limitation for the report: the D5 command does not work as written from an agent session. Report it.
+
+## 2.2 Owner end-of-run message
+
+The owner wrote, verbatim (speech-to-text): "ok it is done running. my observations:
+- the example was a bit skewed toward the solution already becuase of the natuer of the improvement source mateiral which already goes further than a typical objective would (really gets  into pi mechanics etc).. noramlyl an objective is really about practical outcomes fo rht owner.
+- there were more stops than needed. once as par to convesrational definition of the objective and then again before writing the objetive... the conversational step should stop only as many times as is needed to provide the user with the finished objective for approval. then once that approval happens theres hould be no further stops unless review finds a problem that needs escalation...."
+
+Notes for the report: the first observation is a limitation of the chosen idea (input too solution-shaped, so it weakens the test of a typical objective). The second is a candidate card or action change for phase 2 (fewer stops: one approval stop, then none unless review escalates). Whether the card prescribed the extra stops is judged in the compliance table (task 3.2). One run only; no relaunch.
+
+## 3.1 Run outputs collected
+
+`git -C ~/.cache/osgk-b1-run status --porcelain` prints `?? ideas/` only: nothing outside `ideas/` changed, nothing committed. The run wrote three files under `ideas/optimize-harness-context-compaction/`: `idea.md`, `idea-ledger.md`, `research.md`. Copied unchanged into `run/` (file names kept).
+
+## 3.2 Automated Evidence 2 (rest): session file and first-message comparison
+
+Session file (not committed): `~/.pi/agent/sessions/--home-ubuntu-.cache-osgk-b1-run--/2026-10-28T22-06-56-118Z_01a1848d-5075-712c-88fa-4da4bb6c4f76.jsonl` (session id `01a1848d-5075-712c-88fa-4da4bb6c4f76`, Paseo agent `c207c1c0-3460-4c7d-9268-bc02eea97b88`).
+
+First user message vs the approved card: the session's first user message is 81,203 bytes, the card 81,204. `cmp` reports EOF in the message after byte 81,203, so the one-byte difference is the card's final newline, which the shell's `$(cat card.md)` strips at launch (D5 step 1). The content is otherwise identical. The message's own sha256 is `eca6f746…`; the card's is `3ed3e34e…` (unchanged since approval).
+
+`run/run-record.md` written: per-step record, owner stops A and B with quotes, files opened beyond the card's inputs, and a 20-row compliance table. Result as first written: 18 complied, 1 partly (row 3, `openspec-show` helper not used and no spec read in full; card unclear), 1 deviated (row 11, first write added four unapproved boundary items; card clear, not followed; caught by the card's own fidelity check at step 5/6). Paths use `~`; no credentials or personal data.
+
+Correction after 3.3: row 15 was first written as complied before the header comparison was run. The comparison shows `research.md` omits the template's `outcome` line, so row 15 is now partly (card unclear). Final compliance table: 17 complied, 2 partly (rows 3 and 15), 1 deviated (row 11).
+
+## 3.3 Automated Evidence 3: entries against their templates
+
+A script (not delivered) extracted each template's header keys and `##` headings from `card.md` (comment lines skipped) and compared them, in order, with the entry in `run/`.
+- `run/idea.md`: 13 header lines, same keys in the same order as the `idea` › intent template; the six headings (Objective, Boundaries, Definition of done, Measures of success, Open questions, Evidence at hand) match in order. Match.
+- `run/idea-ledger.md`: 17 header lines (entry … summary, subject, coverage, rigor, result), same keys and order as `idea-ledger` › review; headings (Coverage and rigor, Isolation, Lines, Limitations) match in order. Match.
+- `run/research.md`: headings (Answers, Supersedes) match in order. Header: 14 lines against the template's 15; the agent wrote both `kind` lines but omitted the final `outcome` line. Difference. The template's `outcome` values (answered / stopped at the budget / blocked) have no value for a supplied report. Reported as a template or card gap, not an agent error.
+- Not compared: the content beneath each heading, which the templates only describe in prose. Run-record rows 11–14 cover content fidelity.
+- The first run of the script used a wrong template lookup (a doubled backtick) and matched every entry against the intent template, so it reported false mismatches. I fixed the lookup and reran. The results above are from the rerun.

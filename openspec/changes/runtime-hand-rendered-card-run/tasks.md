@@ -14,13 +14,13 @@ in `evidence.md` as each task completes.
 ## 2. The run
 
 - [x] 2.1 Before the launch, record the first part of Automated Evidence 2 in `evidence.md`: the clone checks from 1.1 still hold and the card is unchanged since approval (its `sha256sum`). Then launch the run session with the approved command (design D5 step 1). Record the launch output, the Paseo agent id and the matching Pi session id.
-- [ ] 2.2 Wait for the owner to say the run has ended (design D5 steps 2–4). Send the run agent nothing. Check: the owner's end-of-run message is recorded in `evidence.md`. A relaunch or second run follows design D5 step 4 only.
+- [x] 2.2 Wait for the owner to say the run has ended (design D5 steps 2–4). Send the run agent nothing. Check: the owner's end-of-run message is recorded in `evidence.md`. A relaunch or second run follows design D5 step 4 only.
 
 ## 3. Outputs collected
 
-- [ ] 3.1 Copy the run's entries into `run/` per design D6 step 1, and record the clone's `git status --porcelain`. Check: `run/` holds each file the run wrote under `ideas/`. Any change outside `ideas/` is noted for the report.
-- [ ] 3.2 From the run's Pi session file, per design D6 step 2: record its path and the first-message comparison with the approved card in `evidence.md` (the rest of Automated Evidence 2), then write `run/run-record.md`. Check: the record has the compliance table (design D6 step 2) with a row for every step, stop, ask, write and review the card prescribes; it covers each of the seven procedure steps and each owner stop, with brief quotes; it lists every file the agent opened beyond the card's inputs; paths are written with `~`; and no credentials or personal data appear. The session file is not committed.
-- [ ] 3.3 Record Automated Evidence 3: compare each entry in `run/` line by line with its template on the card (header lines in order, then headings in order). Record matches and differences in `evidence.md`.
+- [x] 3.1 Copy the run's entries into `run/` per design D6 step 1, and record the clone's `git status --porcelain`. Check: `run/` holds each file the run wrote under `ideas/`. Any change outside `ideas/` is noted for the report.
+- [x] 3.2 From the run's Pi session file, per design D6 step 2: record its path and the first-message comparison with the approved card in `evidence.md` (the rest of Automated Evidence 2), then write `run/run-record.md`. Check: the record has the compliance table (design D6 step 2) with a row for every step, stop, ask, write and review the card prescribes; it covers each of the seven procedure steps and each owner stop, with brief quotes; it lists every file the agent opened beyond the card's inputs; paths are written with `~`; and no credentials or personal data appear. The session file is not committed.
+- [x] 3.3 Record Automated Evidence 3: compare each entry in `run/` line by line with its template on the card (header lines in order, then headings in order). Record matches and differences in `evidence.md`.
 - [ ] 3.4 Ask the owner B1's fifth criterion per design D6 step 3: was the run no worse than today's Change Initiate start, and why? Check: their words are recorded in `evidence.md` (Human Acceptance 2). Then archive the run's Paseo agent and delete `~/.cache/osgk-b1-run/` per design D6 step 4.
 
 ## 4. Report and closure
