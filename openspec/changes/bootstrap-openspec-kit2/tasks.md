@@ -1,31 +1,30 @@
-## 1. Import and history (Change Execute)
+## 1. Source and history (Change Execute)
 
 - [ ] 1.1 Verify the source:
   - `~/Dev/osgk-design` is clean;
   - its `HEAD` equals `osgk-design-final` = `88b464a0520b16901f52efa2255f4e7efd29e1e9`;
   - it has 259 commits.
 
-  If any of these fails, stop and return to planning (design D6).
-- [ ] 1.2 Extract `git archive osgk-design-final` from the source into `openspec-kit2/` (design D1), then commit the import as one commit.
-- [ ] 1.3 Run Automated Evidence 1: blob IDs match the tag for every file.
-- [ ] 1.4 Fetch `archive/osgk-design` and the tag `osgk-design-final` into the kit repository, then push both to `origin` (design D3). Record Automated Evidence 5.
+  If any of these fails, stop and return to planning.
+- [ ] 1.2 Run the secret scan and the large-blob scan on a temporary clone (design D3 step 1), and record the results. If a real secret is found, stop for the owner.
+- [ ] 1.3 Rewrite the history under `openspec-kit2/` and fetch `archive/osgk-design` plus the original tag (design D3 steps 2–3). Run the D3 step 4 tree and count checks, then push both refs to `origin`. Record Automated Evidence 6.
 
-## 2. README and pointers (Change Execute)
+## 2. Migration (Change Execute)
 
-- [ ] 2.1 Replace the opening section of `openspec-kit2/README.md` with "About `openspec-kit2/`", carrying every point in design D2. The rest of the README stays byte-identical.
-- [ ] 2.2 Add one orientation bullet for `openspec-kit2/` to the project-owned "Orient before acting" list in root `AGENTS.md`. Do not touch the managed block.
-- [ ] 2.3 Add the same pointer to `docs/README.md`.
+- [ ] 2.1 Copy every tracked file at the tag to its destination under the design D1 rule. Record any file classified outside the named lists.
+- [ ] 2.2 Write `imported/migration-manifest.tsv` and `imported/check-migration.mjs` (design D4).
+- [ ] 2.3 Make the script changes in design D2, items 1–4.
+- [ ] 2.4 Run Automated Evidence 1, 2 and 3.
 
-## 3. Verification (Change Execute)
+## 3. Documentation and references (Change Execute)
 
-- [ ] 3.1 Run Automated Evidence 2: `node openspec-kit2/bin/check-server.mjs` reports 0 problems.
-- [ ] 3.2 Run Automated Evidence 3: the `distribution.txt` diff is empty and `./osgk-test` passes.
-- [ ] 3.3 Run Automated Evidence 4: strict validation and `git diff --check`. Check the agent-behaviour surfaces by diff review. Record everything in `evidence.md`.
+- [ ] 3.1 Write `openspec-kit2/README.md` (design D6).
+- [ ] 3.2 Write `roadmaps/action-framework-conversion/workspace/README.md` (design D6).
+- [ ] 3.3 Add the `AGENTS.md` bullet (do not touch the managed block), the `docs/README.md` entry and the two `docs/documentation-map.md` rows.
+- [ ] 3.4 Rewrite the roadmap path references using the manifest (design D6). Do not edit any other roadmap text.
 
-## 4. Host actions after integration (Change Complete, after `main` contains the import)
+## 4. Verification and acceptance (Change Execute)
 
-- [ ] 4.1 Fast-forward `~/Dev/openspec-governance-kit` to the integrated `main`, then confirm that `openspec-kit2/bin/framework-server.mjs` exists there.
-- [ ] 4.2 Repoint and restart `osgk-framework.service` (design D5 step 1). Confirm it is active on `100.81.11.57:8765`.
-- [ ] 4.3 Re-register the service in vps-infra (design D5 step 2), then run `./vps check`. Record Operational Evidence 6.
-- [ ] 4.4 Ask the owner to open the front end and confirm the same views (Human Acceptance 1). If it fails, roll back per design D4.
-- [ ] 4.5 Run the design D6 checks, then delete `~/Dev/osgk-design`, and record the result.
+- [ ] 4.1 Run Automated Evidence 4 and 5. Review the agent-behaviour surfaces through the diff.
+- [ ] 4.2 Start the temporary read-only instance (design D5). Present Human Acceptance 1 to the owner, then stop the instance.
+- [ ] 4.3 Record all evidence in `evidence.md`, including the post-completion host operation from design D5 as the named next action after Change Complete.

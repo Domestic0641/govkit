@@ -5,35 +5,52 @@
 Every later item on the action-framework conversion roadmap and the runtime
 roadmap works on the frozen design workspace's text inside the kit. That text
 still lives in a separate local repository, `~/Dev/osgk-design`, which has no
-remote. The framework front end also runs from there. Until the workspace is in
-the kit, no later item can start.
+remote. The framework front end also runs from there. No later item can start
+until the material is in the kit, with a clear structure.
 
 ## What Changes
 
-- Import the tree at tag `osgk-design-final` (`88b464a`) into
-  `openspec-kit2/` as one squashed commit. Every file stays byte-identical
-  except `openspec-kit2/README.md`.
-- Rewrite the opening of `openspec-kit2/README.md`. It states the import
-  source (`osgk-design-final` / `88b464a`), that the folder governs nothing in
-  the kit (HANDOFF item 37), that it is outside the release payload, and that
-  the front end is exposed through vps-infra as
-  `openspec-governance-kit/framework`.
-- Add a short pointer to `openspec-kit2/` from the project-owned section of
-  root `AGENTS.md` and from `docs/README.md`.
-- Keep the workspace's history without putting it on `main`. Fetch its 259
-  commits into the kit repository as the unmerged branch
-  `archive/osgk-design` and the tag `osgk-design-final`, and push both to
-  `origin`.
-- After `main` contains the import, run these host actions, which the owner
-  pre-authorized:
-  - repoint `~/.config/systemd/user/osgk-framework.service` from
-    `~/Dev/osgk-design` to `~/Dev/openspec-governance-kit/openspec-kit2` and
-    restart it;
-  - re-register it in vps-infra as `openspec-governance-kit/framework`,
-    replacing `osgk-design/framework`, with the same address `framework` and
-    port 8765.
-- Delete `~/Dev/osgk-design` last, after the archive branch and tag are pushed
-  and verified, and after the owner has confirmed the front end.
+- **Migrate, sorted.** Every one of the 220 tracked files at tag
+  `osgk-design-final` (`88b464a`) gets exactly one destination:
+  - **`openspec-kit2/`** gets the canonical items only: the design source, the
+    schema, the settled design docs, the templates and the front-end scripts.
+    It is a clear, documented layout.
+  - **`roadmaps/action-framework-conversion/workspace/`** gets the active
+    conversion working files: ledgers, drafts, the mapping method, status and
+    handoffs. Later roadmap items edit these.
+  - **`openspec/changes/bootstrap-openspec-kit2/imported/`** gets superseded
+    history: the earlier sketch stage, the first draft, the inbound packet and
+    provenance. It is archived with this change.
+  - **Not copied:** the generated `out/` files. They are recorded in the
+    manifest as rebuilt by `bin/render.mjs` from imported sources.
+- **Read-only front end.** `framework-server.mjs` no longer saves. The save
+  route is disabled, and the page cannot edit. The front end is for reading.
+- **Pointers.**
+  - New `openspec-kit2/README.md`.
+  - Entries in root `AGENTS.md` (project-owned section), `docs/README.md` and
+    `docs/documentation-map.md`.
+  - The roadmap references to `openspec-kit2/…` paths are corrected to the new
+    locations.
+- **History kept, off `main`.**
+  - The 259 commits are rewritten so that their files sit under
+    `openspec-kit2/`, which keeps them mergeable later.
+  - They are kept as the branch `archive/osgk-design`.
+  - The original tag `osgk-design-final` is kept for existing citations.
+  - Both are pushed to `origin` (private) after a secret scan and a large-file
+    scan.
+- **Migration check.** `imported/migration-manifest.tsv` maps every source path
+  to its destination, or to "generated, not copied". A script checks each row
+  by byte comparison. `osgk-design` is deleted only after every row passes.
+- **Service switch, without continuity.**
+  - **During Execute:** the owner checks a temporary read-only instance served
+    from the change worktree.
+  - **After Change Complete,** one separate host operation under the owner's
+    pre-authorization:
+    - stop the old service, then point it at
+      `~/Dev/openspec-governance-kit/openspec-kit2` and start it;
+    - re-register it in vps-infra as `openspec-governance-kit/framework` (same
+      URL);
+    - delete `~/Dev/osgk-design`.
 
 ## Capabilities
 
@@ -43,26 +60,32 @@ None.
 
 ### Modified Capabilities
 
-None. `skip_specs: true`. The folder is maintenance content outside
-`.openspec-kit/distribution.txt`. That keeps the accepted
-`distribution-boundary` requirements, including "Maintenance content remains
-outside distribution". The folder governs nothing, so no workflow, runtime or
-installation behaviour changes.
+None. `skip_specs: true`. The moved material is maintenance and roadmap
+support content outside `.openspec-kit/distribution.txt`. That keeps the
+accepted `distribution-boundary` requirements, including "Maintenance content
+remains outside distribution". The design workspace governs nothing, so no
+workflow, runtime or installation behaviour changes. The read-only front end
+is a tool in that non-normative folder, not a kit capability.
 
 ## Impact
 
-- **Repository:** a new `openspec-kit2/` folder (220 files, 6.4 MB, all LF),
-  two pointer lines, a new remote branch `archive/osgk-design` and the tag
-  `osgk-design-final` on `origin`.
+- **Repository:**
+  - `openspec-kit2/` (canonical subset);
+  - `roadmaps/action-framework-conversion/workspace/`;
+  - `imported/` in this change;
+  - the pointer entries;
+  - the roadmap reference fixes;
+  - the remote branch `archive/osgk-design` and the tag `osgk-design-final`.
 - **Release payload:** unchanged.
-- **Host:** the systemd user unit `osgk-framework.service`, and
-  `~/Dev/vps-infra/services.json` through `./vps`. The URL
-  `https://framework.donorinsight.org/` does not change.
-- **Owner workflow:** the service now runs from the main checkout, so edits
-  saved in the front end appear as uncommitted changes to
-  `openspec-kit2/framework.md` on `main` and need committing. The owner
-  accepted this (question 2).
-- **Removed:** `~/Dev/osgk-design`, after its history is preserved.
+- **Host:**
+  - the systemd user unit `osgk-framework.service`;
+  - `~/Dev/vps-infra/services.json` through `./vps`;
+  - deletion of `~/Dev/osgk-design`.
+
+  The URL `https://framework.donorinsight.org/` is unavailable between the
+  stop and the start. The owner accepted this.
+- **Owner workflow:** the front end becomes read-only. Edits to the design go
+  through governed changes.
 
 ## Origin and roadmap trace
 
@@ -70,53 +93,73 @@ installation behaviour changes.
   Bootstrap `openspec-kit2/`** (status Proposed). The roadmap was confirmed,
   reviewed and published on 2026-10-28 (`review.md`), and was read at
   checkpoint `e6a6fea9`. Its dependencies: none.
-- **Divergence from the roadmap, by owner direction:** A5 says `osgk-design`
-  is "archived read-only" after acceptance. The owner directed that it be
-  removed instead: "We're going to get rid of OSGK design at the end of this
-  change." Its history survives as `archive/osgk-design` and
-  `osgk-design-final` on `origin`. This change writes nothing to the roadmap.
+- **Divergences from A5, by owner direction:**
+  - **Removal instead of archiving.** A5 says `osgk-design` is "archived
+    read-only". The owner said, in Pi session `01a17fa6` on 2026-10-28: "We're
+    going to get rid of OSGK design at the end of this change."
+  - **Sorted import instead of a whole-workspace import.** A5 imports the
+    whole workspace. The owner directed during Plan Review round 1 on
+    2026-10-28: "ensure… a clear structure and organization in the new
+    location and that only canonical items are saved. Working files and things
+    like that need to be in the roadmap or the change folder", and "a step at
+    the end that all information has been mapped and migrated… we're not
+    losing anything."
+  - **Read-only front end without continuity.** The owner said: "we can just
+    decommission the current front end… we don't need to have continuity of
+    service… just make it read-only for now."
+  - **Roadmap reference fixes.** The owner said: "You're authorized to fix the
+    roadmap links. That doesn't need to be a separate action. Everything else
+    is also approved." Execute corrects the path references in the roadmaps.
+    Change Complete's roadmap reconciliation handles A5's own status and
+    wording as usual.
 - **History decision:** A5 left the choice open. The owner chose a squashed
-  import, then added that the full history should be kept as a branch of the
-  main repository so that it can be merged later if needed.
-- **Confirmation source:** Pi session `01a17fa6`, 2026-10-28.
-  - The owner said: "Please, I pre-authorize changing the framework service to
-    the new. Location and we can quash the git history, begin change
-    initiate…"
-  - Then: "Or u could make it a branch of the main repo and then merge it if
-    the fit history is needed."
-  - Then, accepting the amended plan and question 2: "Okay, I accept that."
-- **Authorized sequence:** plan here; Plan Review; Change Execute (import,
-  README, pointers, archive branch push, checks); Change Review; Change
-  Complete (integrate, then the post-merge host actions, owner front-end check
-  and deletion of `osgk-design`).
+  import ("we can quash the git history"), then added "Or u could make it a
+  branch of the main repo and then merge it if the [git] history is needed."
+  The amended plan stated that the branch and tag are "pushed to `origin`",
+  and the owner answered "Okay, I accept that." (Pi session `01a17fa6`,
+  2026-10-28.)
+- **Authorized sequence:**
+  1. Plan here.
+  2. Plan Review.
+  3. Change Execute: migration, read-only server, pointers, roadmap
+     references, archive branch, temporary-instance acceptance, migration
+     check.
+  4. Change Review.
+  5. Change Complete.
+  6. The post-completion host operation: service switch, re-registration and
+     deletion.
 - **Improvement packet scan** (`improvements/features/`, 2026-10-28):
-  - `domain-packs`: unrelated. It cites `osgk-design-final` / `88b464a`. That
-    citation keeps resolving, through the tag on `origin` and the new README,
-    so the packet is unchanged.
+  - `domain-packs`: unrelated. It cites `osgk-design-final` / `88b464a`. The
+    tag stays resolvable on `origin`, so the packet is unchanged.
   - `cross-platform-line-endings`: unrelated. The imported files are already
-    LF, so the kit's `.gitattributes` changes nothing. Unchanged.
+    LF. Unchanged.
   - `add-bounded-cheap-classifier` and `optimize-harness-context-compaction`:
     unrelated. Unchanged.
   - No packet is used, so there are no dispositions.
 
 ## Smallest sufficient change
 
-- **Baseline outcome:** copy, README and pointers, repoint the service, delete
-  the source.
-- **Added:**
-  - the vps-infra re-registration, because otherwise the gateway would keep
-    naming a deleted project;
-  - the archive branch and tag, because the owner directed it and it keeps
-    the tag citations in roadmaps and packets resolvable.
+- **Baseline:** move each file once, by a stated rule. Check that nothing is
+  lost. Switch the service. Delete the source.
+- **Retained, with reasons:**
+  - **The three-way split:** the owner directed a canonical-only
+    `openspec-kit2/`.
+  - **The manifest and its check:** the owner directed that nothing be lost.
+  - **The read-only server change:** the owner directed it. It also keeps the
+    canonical checkout clean.
+  - **The history rewrite:** it makes the branch mergeable, as the owner
+    intended.
+  - **The vps-infra re-registration:** without it, the gateway would name a
+    deleted project.
 - **Left out:**
-  - history on `main`;
-  - new tests, because the existing checks cover the risk;
+  - content edits to moved files, apart from the README and the read-only
+    switch;
+  - new kit tests;
   - specification changes;
-  - roadmap edits;
-  - a separate checkout for the service.
+  - a separate service checkout. Read-only mode makes it unnecessary.
 
 ## Non-goals
 
-- Any edit to `openspec-kit2/` content other than the README opening.
+- Rewriting or restructuring the content of the moved files.
 - Any normative effect of `openspec-kit2/` on the kit.
 - Starting A2, A3, B1 or any other roadmap item.

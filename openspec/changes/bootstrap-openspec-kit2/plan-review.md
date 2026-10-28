@@ -86,3 +86,50 @@
     `archive/osgk-design`") to Roadmap Develop.
 - **Route:** Change Update, with coverage `bounded`, after the owner answers
   the RF1/RF4 decision.
+
+### Owner decision (2026-10-28, after control returned)
+
+The owner gave this direction on RF1 and RF4: "we can just decommission the
+current front end… we don't need to have continuity of service… just make it
+read-only for now… ensure that this change includes a step at the end that
+all information has been mapped and migrated from the old repo… only
+canonical items are saved. Working files… need to be in the roadmap or the
+change folder."
+
+A proposed split and sequence were then presented. The owner replied:
+"You're authorized to fix the roadmap links. That doesn't need to be a
+separate action. Everything else is also approved."
+
+- **Protected-meaning correction confirmed.** Expected coverage: `bounded`.
+  The outcome is still the A5 import. Its framing is refined, not replaced.
+- **Minimum sufficiency, re-checked:**
+  - **Baseline:** move each file once, by rule; check that nothing is lost;
+    switch the service; delete the source.
+  - **Retained, with reasons:** the three-way split, the manifest and its
+    check, and read-only mode are all owner-directed; the history rewrite
+    serves the owner's merge intent.
+  - **Removed:** the continuity of service, and the separate-checkout option
+    for RF4.
+
+## Change Update 1
+
+- **Corrected:** `proposal.md`, `design.md` and `tasks.md`, applying the
+  owner's direction and RF1–RF6.
+- **Each finding against the new design:**
+  - RF1: all tracked work is now terminal in Execute. The host switch is a
+    post-completion operation (D5).
+  - RF2: the history is rewritten under `openspec-kit2/` (D3).
+  - RF3: the history is scanned before the push, the repository is private,
+    and the approval is quoted (D3, proposal).
+  - RF4: read-only front end (D2).
+  - RF5: documentation-map rows (D6).
+  - RF6: attribution and roadmap handling (proposal).
+- **New finding while updating:**
+  - **Finding:** the moved layout breaks the `/drafts` view and the mapping
+    scripts' kit lookup.
+  - **Correction:** the D2 script changes.
+  - **Proof:** Automated Evidence 2 and 3.
+- **Coverage check:** D1's named groups cover all 220 tracked files at the
+  tag (checked by `git ls-files`).
+- **Validation:** `openspec validate --strict` passes, and `git diff --check`
+  is clean.
