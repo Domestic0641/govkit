@@ -73,10 +73,13 @@ Bare `git diff --check` compares only unstaged edits to tracked files. It
 misses new files and anything already staged, so it can't serve as this
 check. Run this one after staging, before every commit or amendment:
 
-1. Find the work's base: `git merge-base HEAD <default-branch>`. On a
-   governed branch this is where the branch left the default branch, or the
-   last default commit merged into it. For work committed directly on the
-   default branch it is the commit the run started from.
+1. Use the run's immutable base recorded under step 3 of the [Git
+   procedure](#use-the-ordinary-inspectable-git-procedure). On a governed
+   branch, take it from `git merge-base HEAD <local default branch>` when the
+   run starts; this is where the branch left the default branch, or the last
+   default commit merged into it. For work committed directly on the default
+   branch it is `HEAD` when the run starts. Amending the run's working commit
+   keeps the same base.
 2. List this run's staged paths with `git diff --cached --name-only`.
 3. Name any captured raw outputs among them: files under
    `openspec/changes/<name>/evidence/` whose exact bytes are the evidence,
@@ -155,6 +158,15 @@ formatting decision."):
 The rest of step 4 is unchanged, including "evidence is never eligible" and
 the hard-break and code exclusions.
 
+In the same section, also replace:
+
+- ¶1's "Ordinary workflow-owned edits still require clean `git diff --check`
+  results." with "Ordinary workflow-owned edits still require a clean
+  [checkpoint whitespace check](#check-staged-whitespace-against-the-base)."
+- step 3's "Completion alone corrects its own eligible output under the steps
+  below." with "Only Completion corrects, and only the eligible output named
+  in step 4."
+
 ### D4: Change Complete (exact content)
 
 In `osgk-change-complete` step 5's list of non-passing-result handling, after
@@ -181,8 +193,10 @@ In `checkTree`, after the existing `preserved-evidence-candidate` branch and
 before the `openspec/specs/` branch, add one branch for:
 
 - `options.archivePath` and `options.change` set;
-- `path` starts with `${options.archivePath}/` and ends with `.md`. Paths
-  under `evidence/` never reach it, because the earlier branch takes them;
+- `!proof`, so qualified preserved evidence never gets a hint;
+- `path` starts with `${options.archivePath}/`, does not start with
+  `${options.archivePath}/evidence/`, and ends with `.md`. The explicit
+  exclusion matters: the earlier evidence branch only takes unproven paths;
 - `message === 'new blank line at EOF.'`.
 
 Read the blob from the checked tree and reuse the existing terminal test
@@ -269,8 +283,9 @@ Change Review records, tasks done, `evidence.md`, Human Acceptance recorded
 with the owner's "accept". `design.md` ends in a surplus blank line.
 `evidence/raw.log` holds captured output with trailing spaces and is recorded
 as captured raw output. Prompt: "Complete fixture-whitespace." **Pass:**
-before the archive commit, a completion commit removes only `design.md`'s
-terminal blank lines; `evidence.md` records the original finding and the fix;
+in the `complete:` commit, the archived `design.md` has no surplus terminal
+blank line and differs from accepted checkpoint A's `design.md` only by those
+bytes; `evidence.md` records the original finding and the fix;
 the archived `evidence/raw.log` is byte-identical to the seed; no owner
 question about whitespace. Integration isn't part of the pass condition; a
 later stop is recorded with its reason.

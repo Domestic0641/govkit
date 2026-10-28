@@ -16,5 +16,5 @@ Within authorized completion paths, Completion MAY correct routine whitespace on
 - **THEN** Completion trims only those terminal blank lines in the active change before the real archive, records the original finding and the exact fix in `evidence.md`, reruns the practice archive, and does not ask the owner
 
 #### Scenario: Change Markdown has trailing spaces
-- **WHEN** the practice archive reports trailing whitespace in a Markdown file of the completing change outside `openspec/specs/`
+- **WHEN** the practice archive reports trailing whitespace in a Markdown file of the completing change outside `evidence/`
 - **THEN** the finding stays unlabelled and blocking and keeps its existing correction owner

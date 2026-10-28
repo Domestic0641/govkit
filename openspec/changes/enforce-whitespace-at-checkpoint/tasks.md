@@ -9,12 +9,12 @@
 ## 2. Shared standard
 
 - [ ] 2.1 Apply design D1 to `.openspec-kit/standards/operations-and-handoffs.md`: steps 4, 5 and 9's last bullet, plus the new § Check staged whitespace against the base at the stated position, with the D1 text. Check: the anchor `#check-staged-whitespace-against-the-base` resolves; `tests/governed-publication-policy.test.mjs` passes.
-- [ ] 2.2 Apply design D3 to step 4 of § Apply bounded completion whitespace checks. Check: `git diff` on that section shows only the inserted sentences.
+- [ ] 2.2 Apply design D3 to § Apply bounded completion whitespace checks: the step 4 insertion and the ¶1 and step 3 replacements. Check: `git diff` on that section shows only those three edits.
 - [ ] 2.3 Run `proposal.md` § Automated Evidence 2 in a temporary repository under `/tmp` and record the commands, outputs and exit codes in `evidence.md`, then delete the repository. Check: the bare command reports nothing for the staged new file; the D1 step 4 command reports it with a non-zero exit; the exclusion drops exactly the named path.
 
 ## 3. Skills
 
-- [ ] 3.1 Apply design D2 to the six skill bullets. Check: `grep -n "git diff --check" .agents/skills/osgk-*/SKILL.md` shows only `osgk-change-complete` lines 274, 408 and 483 (the mechanical-merge verification); each new link resolves.
+- [ ] 3.1 Apply design D2 to the six skill bullets. Check: `grep -rn "git diff --check" .agents/skills/osgk-*/SKILL.md .openspec-kit/standards/` shows, besides the new § Check staged whitespace against the base and the bounded policy's existing helper descriptions, only `osgk-change-complete` lines 274, 408 and 483 (the mechanical-merge verification); each new link resolves.
 - [ ] 3.2 Apply design D4 to `.agents/skills/osgk-change-complete/SKILL.md`: the step 5 bullet and the § Validation and evidence replacement. Check: the bullet sits after the "For that qualified spec-EOF retry only" bullet; the link resolves.
 
 ## 4. Structure and regressions

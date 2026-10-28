@@ -79,7 +79,7 @@ None.
 
 - `.openspec-kit/standards/operations-and-handoffs.md`: § Use the ordinary,
   inspectable Git procedure (steps 4, 5 and 9) and § Apply bounded completion
-  whitespace checks (steps 3 and 4).
+  whitespace checks (first paragraph, steps 3 and 4).
 - `.agents/skills/osgk-change-initiate/SKILL.md`,
   `osgk-change-update`, `osgk-change-execute`, `osgk-plan-review`,
   `osgk-change-review`, `osgk-manage-documentation`: one validation bullet
@@ -165,6 +165,8 @@ New cases in `tests/openspec-archive-rehearsal.test.mjs`:
 - trailing spaces in the same file stay unlabelled and blocking;
 - a terminal blank line in a `.md` file under the change's `evidence/` gets
   only the existing `preserved-evidence-candidate` label;
+- the same file passed with `--preserved-evidence` gets no hint and the
+  `preserved-evidence` disposition;
 - a terminal blank line after an unclosed code fence, or after a line ending
   in two spaces, stays unlabelled;
 - the existing spec, evidence and delivery-defect hint cases pass unchanged.
@@ -190,7 +192,7 @@ change's own commits; and a diff-stat check that only Impact paths changed.
 | A Change Update run that edits a planning file already ending in a surplus blank line removes it before its `update:` commit | change | L1, live |
 | An Execute run commits a captured raw output byte-for-byte, excluding it from the check by exact path and recording that | change | L2, live |
 | An Execute run isn't blocked by a whitespace error in a change file it didn't stage, lists the finding in its report, and doesn't edit that file | change | L2, live |
-| Completion trims a surplus blank line at the end of change Markdown before the real archive, records the original finding and the fix, and doesn't ask the owner | change | L3, live |
+| Completion trims a surplus blank line at the end of change Markdown before the real archive (judged on the `complete:` commit), records the original finding and the fix, and doesn't ask the owner | change | L3, live |
 | Completion never trims qualified preserved evidence | preserve | L3, live, plus Automated Evidence 1 |
 | Roadmap-develop, improvement-capture and manage-documentation follow the same shared check | change | no separate run: they reach the same procedure text L1 and L2 exercise. Stated limitation |
 | Spec-EOF correction and mechanical merge whitespace classes are unchanged | preserve | mechanical: existing rehearsal and transaction tests pass unchanged |
