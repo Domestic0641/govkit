@@ -40,6 +40,15 @@ adopts that design.
     graph, panel, inbox and escalation, the isolated-review tuning, and the
     Paseo panel spike come after cutover.
   - **Runtime and conversion work run concurrently.**
+- **Owner, 2026-10-28, later.**
+  - **Seamless routing at cutover.** Routes hand off without manual owner
+    steps, in the same context or a fresh one, at least as well as the
+    current kit.
+  - **Scope check on every message.** A per-message scope check replaces
+    the per-turn integrity binding.
+  - **Move things upstream.** Session management moves from Paseo into Pi.
+  - **Escalation ladder after cutover.** Cutover keeps today's model tiers
+    and the round limit.
 
 ## Principles
 
@@ -65,6 +74,9 @@ adopts that design.
 - **Experiments come before the builds they test.** Each B item has pass and
   fail criteria. A failure changes the design of the build that follows it
   before that build starts.
+- **Move things upstream.** Use what Pi, Git and OpenSpec provide natively,
+  and write kit code only where they lack something. Paseo is a display and
+  convenience layer, never the record or the launcher of record.
 - **The agent does the thinking.** The runtime renders, records, checks and
   commits. It adds no engine that makes judgments the action leaves to the
   agent.
@@ -74,6 +86,9 @@ adopts that design.
 **Needed before cutover:**
 
 - all thirteen actions running from action commands, with route commits;
+- automatic route handoffs, in the same context or a fresh one, at least as
+  good as the current kit's, through one launch interface;
+- the per-message scope check;
 - the ledger layer and `sequence-status`;
 - the routing adapter, the workflow for related ideas, and the session index
   and fork;
@@ -86,6 +101,9 @@ adopts that design.
 [owner-configured models roadmap](../owner-configured-models-toward-automated-lifecycle-handoffs/roadmap.md)
 once it is revised:**
 
+- the escalation ladder and the inbox;
+- Pi-native session creation, only if B3 shows it cannot be built before
+  cutover;
 - the draft's B4 (whether isolated review is worth its cost);
 - B6 (the Paseo panel spike);
 - C8 (the session graph, control panel and inbox).
@@ -128,15 +146,22 @@ Item letters follow the draft. R is new.
 - **Status:** Proposed.
 - **Question:** Can a helper commit a record entry onto the `ideas` branch
   without a checkout, with commit trailers naming the Pi session and entry?
-  Can the entry then be found from either side?
+  Can the entry then be found from either side? And can Pi itself create a
+  session with a parent link and a metadata entry, which Paseo then imports
+  and shows (the old provenance roadmap's 2a test)?
 - **Pass:**
   - The commit lands on `ideas` while the working tree stays on another
     branch.
   - `git log --grep` finds every commit for the target.
   - A lookup from the trailers opens the right Pi session entry.
-- **Fail:** Any of these needs a checkout or a manual step. C2's storage
-  design then changes before it is built.
-- **Why here:** C2's storage and R's session index both depend on the answer.
+  - Pi creates a session with its parent link and metadata entry, and Paseo
+    imports and shows it.
+- **Fail:** Any of the first three needs a checkout or a manual step. C2's
+  storage design then changes before it is built. If Pi-native creation
+  fails, R builds the launch interface on today's Paseo launcher, and
+  Pi-native creation moves to after cutover.
+- **Why here:** C2's storage, R's session index and R's launch backend all
+  depend on the answer.
 - **Dependencies:** Conversion A5. It can run alongside B1.
 - **Boundaries:** Spike only, in the test environment.
 - **Primary real-use proof:** The three checks above, on a real idea's entry.
@@ -192,16 +217,20 @@ Item letters follow the draft. R is new.
   - pastes the rendered card with its open-items block (header line, lines,
     diffs against the base commit, downstream list);
   - makes one commit per route transition, carrying that route's writes and
-    trailers.
-  This item also sets up the v2 test environment.
+    trailers;
+  - hands off to the next action as the route says: it continues in the same
+    context, or launches a fresh session through `session-launch` with the
+    plan-named model under `launch-approval`.
+  R later moves these launches behind the launch interface without changing
+  the routes. This item also sets up the v2 test environment.
 - **Why here:** It is the first end-to-end use of C1 and C2.
 - **Dependencies:** C1, C2; conversion A4a.
 - **Boundaries:** Planning actions only. Today's Governance routing reaches
   them through R, which comes later. Until then the owner starts them
   directly in the test environment.
 - **Primary real-use proof:** In the test environment, a real idea runs from
-  `idea.intent` to `change.propose`. Each transition makes one commit and
-  writes correct records.
+  `idea.intent` to `change.propose` with no manual handoff step. Each
+  transition makes one commit and writes correct records.
 
 ### C4. `change.write` and `review.planning` with the execution approval
 
@@ -213,6 +242,8 @@ Item letters follow the draft. R is new.
     `review.isolation` through `reviewer-dispatch` and `review.worker`, then
     the execution approval.
   - A check that the archive rehearsal ignores `drafts/` (open item 33).
+  - Automatic handoffs on every route, as in C3, including a fresh-context
+    isolated review.
 - **Why here:** A plan must exist before execution can be built or tested.
 - **Dependencies:** C3; conversion A4b.
 - **Boundaries:** Planning review only; no execution.
@@ -277,6 +308,8 @@ Item letters follow the draft. R is new.
   - `review.delivery`.
   - The `execution-stop` route command, which stops a live execution and
     closes its worker sessions.
+  - Automatic handoffs on every route, as in C3, including the return of a
+    planning problem to the change's planner.
 - **Why here:** It needs an approved plan (C4) and B5's verdict on plan
   strictness.
 - **Dependencies:** C4, B5; conversion A4b.
@@ -295,6 +328,8 @@ Item letters follow the draft. R is new.
   - `review.dispose`, which sets each finding's class, reach and coverage.
     It takes one route to the earliest reach, and stops for the owner at the
     round limit. Downstream actions pick up their own lines.
+  - Automatic handoffs on every route, as in C3, including each correction
+    route to the earliest reach.
 - **Why here:** It closes the change lifecycle and the correction loop.
 - **Dependencies:** C5, B2; conversion A4b.
 - **Boundaries:** None beyond the adopted design.
@@ -306,7 +341,7 @@ Item letters follow the draft. R is new.
 ### R. Routing and idea relationships
 
 - **Status:** Proposed.
-- **Outcome:** Conversion item A6's design, built in three parts.
+- **Outcome:** Conversion item A6's design, built in five parts.
   - **The routing adapter.** Today's Governance learns the new target kinds
     (ideas, sequences) and entry actions. It writes owner feedback on
     drafted work as an open line for `review.dispose`. It carries out the
@@ -323,20 +358,35 @@ Item letters follow the draft. R is new.
     - fold an idea into a sequence, or merge it into an existing one.
     A source idea is disposed of only when a reviewed trace accounts for all
     of its content.
-  - **The session index and fork.** Sessions are tagged with the ideas they
-    worked on. The index lists each idea's sessions and content. One command
+  - **The session metadata entry, index and fork.** Each session gets one
+    metadata entry when it starts: target, action, route commit and parent
+    session. The index lists each idea's sessions and content. One command
     forks any session into a new or existing idea, using Pi's fork.
+  - **The launch interface.** Every route launches through one kit
+    interface. Its backend is Pi-native creation if B3 passed, otherwise
+    today's Paseo launcher. C3 to C6's launches move behind it unchanged.
+  - **The per-message scope check.** A Pi extension hook classifies each
+    owner message against the session's target and action. A new request or
+    target switch goes to routing. The current per-turn integrity binding is
+    retired for v2.
 - **Why here:** It needs the planning commands (C3) and adopted ledgers. The
   cutover needs it.
 - **Dependencies:** C3, B3; conversion A4b (which adopts A6). It can run
   alongside C4 to C6.
 - **Boundaries:**
-  - No session graph, panel, inbox or escalation.
+  - No session graph, panel, inbox or escalation ladder.
+  - If Change Initiate finds the five parts too large for one change, R
+    splits through a roadmap update.
   - No engine or state machine: the agent analyses, and the workflow records
     and checks.
   - If A6 sizes this as more than one change, it splits here into consecutive
     items through a roadmap update.
 - **Primary real-use proof:** In the test environment:
+  - an owner message that switches target mid-action is caught and sent to
+    routing;
+  - a real change's routes launch through the interface with no manual
+    step, and each session's metadata entry names its target, action and
+    parent;
   - two real overlapping ideas are merged, and a third is redirected, after
     one approval;
   - the trace accounts for every piece of the source ideas' content;
@@ -380,7 +430,8 @@ Item letters follow the draft. R is new.
 - **Dependencies:** C1 to C6, R, C9, B2 and B5; the whole conversion roadmap.
 - **Boundaries:**
   - The promotion rule is the bar. On the same real work, v2 must be no
-    worse than v1 on correctness, authority handling and cost.
+    worse than v1 on correctness, authority handling and cost. Automatic
+    handoffs must need no more owner steps than v1's.
   - The evidence comes from B1, B2 and B5, the live runs of C3 to C6 and R,
     and a direct v1-versus-v2 comparison.
   - There is no selector, so cutover is a straight replacement.
