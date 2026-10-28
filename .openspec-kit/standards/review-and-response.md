@@ -227,10 +227,14 @@ length, and target identity are not substitutes. Record one coverage result:
 Classify a correction return by what it replaces, not by its size. A correction
 is `bounded` unless it replaces the result or its framing. Edit size, the number
 of requirements touched and owner-approved changes to protected meaning do not
-make it `effectively new`. The agent may only propose `effectively new`, with its
-reason; it takes effect only with the owner's yes. That yes also approves the
-fresh planner for Change Update and the isolated review after it, so no second
-question is asked.
+make it `effectively new`. The agent may only propose `effectively new`, as
+an explicit owner question naming that coverage and what the correction
+replaces; only a yes to that question makes it so. If a later Preflight finds
+that a correction expected to be bounded replaced the result or its framing, it
+stops for the owner instead of raising coverage. A review-helper refusal,
+limitation or usage text never changes coverage. The yes to that question also
+approves the fresh planner for Change Update and the isolated review after it,
+so no second question is asked.
 
 The recorded provenance, coverage, and rigor control Stage 1 mode:
 
@@ -250,8 +254,9 @@ The recorded provenance, coverage, and rigor control Stage 1 mode:
   only with the owner's yes, and the Stage 2 yes that approved an effectively
   new correction counts (cite it as `--owner-decision`).
 - Automatic Change Review uses isolated Stage 1 only for the first complete
-  delivery. Every later correction or revision is reviewed context-integrated;
-  an `effectively new` one needs the owner's yes to the agent's stated reason.
+  delivery. Every later bounded round is reviewed context-integrated; an
+  `effectively new` one needs the owner's yes to an explicit question naming
+  that coverage and what the correction replaces.
 - `unbounded` coverage stops for Governance requalification without dispatch.
 
 Context-integrated Stage 1 is still complete and proportionate. For a human
@@ -322,7 +327,8 @@ node .openspec-kit/bin/session-handoff.mjs start --kind plan|change \
 The helper refuses other coverage values (unless `--owner-request` carries the
 owner's words, which dispatches at any coverage of `new`, `bounded` or
 `effectively-new`), `effectively-new` without `--owner-decision`, and rounds
-above 3 without an owner decision.
+above 3 without an owner decision. A bounded round is reviewed in this session
+and makes no helper call.
 
 `--baseline` is required for Change Review. Resolve an omitted pair and its
 confirmation through [Model roles](harness-workspaces.md#model-roles). Do not read the helper source or

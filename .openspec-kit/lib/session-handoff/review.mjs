@@ -96,9 +96,8 @@ export function validateReviewResult(log, packetTail) {
   return { text, validation: { markersFound, limitationsFound, bytes, limit: MAX_RESULT, problems } };
 }
 
-/** One fresh pi-reviewer session: check, start, deliver, wait, collect, end, post-check. */
-export async function startReview(options) {
-  const { coverage, round, ownerDecision, ownerRequest } = options;
+/** The first review check, shared with the CLI so it wins over option errors. Returns a refusal or null. */
+export function coverageRefusal({ coverage, ownerRequest }) {
   const requested = typeof ownerRequest === 'string' && ownerRequest.trim().length > 0;
   if (!(requested ? ['new', 'effectively-new', 'bounded'] : ['new', 'effectively-new']).includes(coverage)) {
     return handoffResult('paseo-review', 'refused', 'review-coverage-not-isolated', '', {
@@ -106,6 +105,15 @@ export async function startReview(options) {
       recovery: 'A bounded return runs Stage 1 in this session with no reviewer. If the owner asked for this review, pass --owner-request with their words to dispatch one reviewer at any coverage. Never change the recorded coverage to get past this.',
     });
   }
+  return null;
+}
+
+/** One fresh pi-reviewer session: check, start, deliver, wait, collect, end, post-check. */
+export async function startReview(options) {
+  const { coverage, round, ownerDecision, ownerRequest } = options;
+  const requested = typeof ownerRequest === 'string' && ownerRequest.trim().length > 0;
+  const refusal = coverageRefusal({ coverage, ownerRequest });
+  if (refusal) return refusal;
   if (!/^[1-9]\d*$/.test(String(round ?? ''))) {
     return handoffResult('paseo-review', 'refused', 'review-round-missing', '', {
       received: round ?? null, accepted: 'a positive integer',

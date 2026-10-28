@@ -212,28 +212,33 @@ with these exact values:
    blocking, the corrections tried, the options and a recommendation. Start
    no reviewer or correction. A delivery returned after a review correction
    is `bounded`, and Stage 1 runs in this session. A correction is `bounded`
-   unless it replaces the result or its framing; size and owner-approved
-   meaning changes do not change that. You may only propose `effectively new`,
-   with your reason, and the owner's yes makes it so. Security, permission or other
-   high-rigor factors raise rigor, not coverage. Record factor evidence and
-   `new`, `bounded`, `effectively new`, or `unbounded`
-   coverage. When the owner asks for Change Review, dispatch one isolated
-   read-only Stage 1 from this session at any coverage (`--owner-request`),
-   unless they ask to keep it in this session or supply external Stage 1 work;
-   never tell them to open a fresh session. Automatic `new` delivery (the first
-   complete delivery) uses isolated read-only Stage 1, as does an
-   `effectively new` one the owner approved; automatic
-   `bounded` correction or revision stays context-integrated. Unreliable
-   provenance or `unbounded` coverage stops without dispatch. Add this round's
+   unless it replaces the result or its framing; edit size, the number of
+   requirements touched and owner-approved meaning changes do not make it
+   effectively new. You may only propose `effectively new` at Stage 2
+   routing, as an explicit owner question that names the coverage and what
+   the correction replaces. Only a yes to that question makes it so; a yes to
+   corrections or other decisions does not. A helper refusal, limitation or
+   usage text never changes coverage, and `revision` is not a coverage value.
+   Security, permission or other high-rigor factors raise rigor, not
+   coverage. Record factor evidence and `new`, `bounded`, `effectively new`,
+   or `unbounded` coverage. When the owner asks for Change Review, dispatch
+   one isolated read-only Stage 1 from this session at any coverage
+   (`--owner-request`), unless they ask to keep it in this session or supply
+   external Stage 1 work; never tell them to open a fresh session. Automatic
+   `new` delivery (the first complete delivery) uses isolated read-only Stage
+   1, as does an `effectively new` one the owner approved; a later automatic
+   `bounded` round stays context-integrated. Unreliable provenance or
+   `unbounded` coverage stops without dispatch. Add this round's
    section to the review record.
 2. For automatic isolation follow [Freeze a contained packet](../../../.openspec-kit/standards/review-and-response.md#freeze-a-contained-packet) for the local/external route under [Model roles](../../../.openspec-kit/standards/harness-workspaces.md#model-roles), validation, fallback and one-shot read-only return; record the usability decision for a flagged result before Stage 2. Pass
    `--coverage new|effectively-new` and `--round <n>` as recorded, and
    `--owner-decision <ref>` for an `effectively-new` coverage (cite the owner's
    recorded yes) or when the owner decided to continue past round 3. For an
    owner-requested review pass `--owner-request "<their words>"`.
-   A helper refusal for coverage or round is not a setup failure: correct the
-   classification or stop for the owner. Never change the recorded values to
-   get past it.
+   A bounded round makes no helper call. A helper refusal is not a setup
+   failure: fix the command, or correct the classification from the review
+   record, or stop for the owner. Never change the recorded values to get past
+   it.
 
 ## Stage 1 — inspect and challenge
 
