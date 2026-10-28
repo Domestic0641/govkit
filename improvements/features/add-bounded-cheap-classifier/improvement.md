@@ -370,21 +370,29 @@ Not duplicate.
 That proposal concerns a full execution model. A local semantic decision model
 does not implement governed changes and must not become a general executor.
 
-### `cli-agent-actions`
+### The action framework roadmaps
 
 This is the most important possible future relationship.
 
-The active roadmap separates observations, fresh semantic determinations, and
-inherited qualified determinations. A cheap decision layer could later help
-with candidate discovery or action-specific semantic predicates.
+The [action framework runtime roadmap](../../../roadmaps/action-framework/roadmap.md)
+supersedes the archived `cli-agent-actions` roadmap. Its item R adds a
+per-message scope check: a Pi extension hook classifies each owner message
+against the session's target and action, and sends a new request or a target
+switch to routing. That check is a natural later consumer of a cheap
+decision layer, and so is the routing layer's recognition of related ideas.
 
-Capture alone does not add it to the roadmap or make it a prerequisite.
+The check is built to work without this proposal. The agent does the
+classification, and the action framework's cutover must not depend on a
+local model.
 
 Current relationship:
 
-> adjacent capability with potential later consumption; no roadmap adoption.
+> adjacent capability with potential later consumption after the action
+> framework's cutover; no roadmap adoption.
 
-A successful bounded proof may later be presented to Roadmap Develop.
+A first proof, if run, comes after cutover so it measures the classifier
+against the v2 scope check rather than the current kit. A successful bounded
+proof may then be presented to Roadmap Develop.
 
 ## Optional supporting material
 
