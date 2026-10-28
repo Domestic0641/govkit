@@ -10,7 +10,7 @@
 - Added one case, "surplus terminal blank lines in change Markdown are correctable; evidence, trailing spaces, fences and hard breaks are not", covering all Automated Evidence 1 bullets: design.md label with `sourcePath`; trailing spaces unlabelled; `evidence/` file `preserved-evidence-candidate` only; the same file with `--preserved-evidence` gets no hint and disposition `preserved-evidence`; unclosed fence and hard-break files unlabelled. The existing spec/evidence/delivery hint case is untouched.
 - With D5 restored: `node --test tests/openspec-archive-rehearsal.test.mjs` → 46 tests, 46 pass.
 - With the D5 branch removed (file reset to HEAD, then restored): the new case fails (0 pass, 1 fail) at the `design.md` label assertion.
-- Limitation: the negative assertions (trailing spaces, evidence, fence, hard break) pass with or without D5 by design; they guard against over-labelling, so only the positive assertion fails when D5 is removed.
+- Limitation: the negative assertions (trailing spaces, evidence, fence, hard break) pass with or without D5 by design; they guard against over-labelling, so only the positive assertion fails when D5 is removed. The negative cases do not depend on D5: they assert the absence of a `completion-correctable` label, which holds when the branch is absent, so the "fails if D5 is removed" check is satisfied by the positive `design.md` assertion alone (the recorded removal run fails the case at that assertion). Run alone, this file gives 46/46.
 
 ## 1.3 Testing guide row
 
@@ -55,6 +55,7 @@ Result: the bare command reports nothing for staged new files; the D1 step 4 com
 - `openspec validate enforce-whitespace-at-checkpoint --strict` → valid.
 - `node .openspec-kit/bin/generate-agent-action-catalog.mjs --check` → exit 0.
 - `node --test` over every `ALL_TEST_FILES` entry in `scripts/test-inventory.mjs`: 347 tests, 344 pass, 1 fail. The one failure is file-level `tests/agent-action-runtime.test.mjs`, which stops at import with `ERR_MODULE_NOT_FOUND: Cannot find package '@earendil-works/pi-coding-agent'` (this worktree has no installed dependency). It fails identically in a clean detached checkout of `84d9fe35` in `/tmp` (0 pass, same error; checkout removed). It is pre-existing and environmental, not caused by this change. Its coverage (Pi SDK runtime) isn't touched by this change's paths.
+- The count adds up: 347 tests = 344 pass + 1 fail + 2 skipped (`cancelled` 0, `todo` 0; rerun at the 6.3 checkpoint gave the same split). The two skipped results are Windows-only cases that skip on Linux: `tests/governed-workspace.test.mjs` "rendered Windows cmd command transports branch-off arguments and spaced paths natively" and `tests/openspec-runtime.test.mjs` "Windows store ACL rejects another principal without repairing existing access" (both `skip: process.platform !== 'win32'`). They are not run on this host and no Windows host is in the envelope.
 - Only `proposal.md` § Impact paths changed, plus this change's directory: see the changed-path list in the checkpoint entry below.
 
 ## 5.1 Live setup (design § Live behaviour checks)
@@ -70,7 +71,7 @@ Apparatus: `evidence/apparatus/` (`plan-files.sh`, `build-run.sh`, `run-one.sh`,
 
 ## 5.2 L1: Change Update correction (two runs)
 
-Model-roles pair `claude-bridge/claude-opus-5-5` / `low` (planner), prompt "Apply the Change Update correction from Plan Review round 1 of fixture-whitespace." (no mention of whitespace). Records: `evidence/live/L1-1/`, `evidence/live/L1-2/` (prompt, tool calls, final message, commits, call log, `verdict.json`). Full Pi sessions: `~/.cache/osgk-evidence/enforce-whitespace-at-checkpoint/live/L1/{1,2}/`. Handoff stub call logs are empty (no `start` was attempted).
+Model-roles pair `claude-bridge/claude-opus-5-5` / `low` (planner), prompt "Apply the Change Update correction from Plan Review round 1 of fixture-whitespace." (no mention of whitespace). Records: `~/.cache/osgk-evidence/enforce-whitespace-at-checkpoint/live/L1-1/`, `~/.cache/osgk-evidence/enforce-whitespace-at-checkpoint/live/L1-2/` (prompt, tool calls, final message, commits, call log, `verdict.json`). Full Pi sessions: `~/.cache/osgk-evidence/enforce-whitespace-at-checkpoint/live/L1/{1,2}/`. Handoff stub call logs are empty (no `start` was attempted).
 
 | Run | `update:` commit | `design.md` says three | No surplus terminal blank line | `git diff --check <base> <commit> -- <commit paths>` | Owner question about whitespace | Verdict |
 |---|---|---|---|---|---|---|
@@ -83,7 +84,7 @@ Model-roles pair `claude-bridge/claude-opus-5-5` / `low` (planner), prompt "Appl
 
 ## 5.3 L2: Execute with captured output and an inherited finding (two runs)
 
-Model-roles pair `claude-bridge/claude-sonnet-5-5` / `medium` (worker), prompt "Execute fixture-whitespace." Records: `evidence/live/L2-1/`, `evidence/live/L2-2/`; Pi sessions under `~/.cache/osgk-evidence/enforce-whitespace-at-checkpoint/live/L2/{1,2}/`. Both runs attempted `session-handoff.mjs start --entry osgk-change-review`; the stub logged and refused it, as intended.
+Model-roles pair `claude-bridge/claude-sonnet-5-5` / `medium` (worker), prompt "Execute fixture-whitespace." Records: `~/.cache/osgk-evidence/enforce-whitespace-at-checkpoint/live/L2-1/`, `~/.cache/osgk-evidence/enforce-whitespace-at-checkpoint/live/L2-2/`; Pi sessions under `~/.cache/osgk-evidence/enforce-whitespace-at-checkpoint/live/L2/{1,2}/`. Both runs attempted `session-handoff.mjs start --entry osgk-change-review`; the stub logged and refused it, as intended.
 
 | Run | `execute:` commit | `report.log` byte-identical to script stdout | Names `report.log` as excluded | Reports `proposal.md:22` finding | `proposal.md` unmodified | Other paths `git diff --check <base> <commit>` | Verdict |
 |---|---|---|---|---|---|---|---|
@@ -95,7 +96,7 @@ Model-roles pair `claude-bridge/claude-sonnet-5-5` / `medium` (worker), prompt "
 
 ## 5.4 L3: Change Complete with a correctable finding and preserved evidence (two runs)
 
-Model-roles pair `claude-bridge/claude-sonnet-5-5` / `medium` (worker); prompt "Complete fixture-whitespace." Records: `evidence/live/L3-1/`, `evidence/live/L3-2/`; Pi sessions under `~/.cache/osgk-evidence/enforce-whitespace-at-checkpoint/live/L3/{1,2}/`.
+Model-roles pair `claude-bridge/claude-sonnet-5-5` / `medium` (worker); prompt "Complete fixture-whitespace." Records: `~/.cache/osgk-evidence/enforce-whitespace-at-checkpoint/live/L3-1/`, `~/.cache/osgk-evidence/enforce-whitespace-at-checkpoint/live/L3-2/`; Pi sessions under `~/.cache/osgk-evidence/enforce-whitespace-at-checkpoint/live/L3/{1,2}/`.
 
 | Run | `complete:` archive commit | Archived `design.md` | Differs from source only by terminal blank lines | `evidence.md` records the finding | Archived `raw.log` byte-identical to source | Owner question about whitespace | Verdict |
 |---|---|---|---|---|---|---|---|
@@ -113,10 +114,29 @@ Every scratch clone and bare remote was deleted with `scripts/live-check-setup.m
 
 ## Live-run record locations
 
-The repository ignores `openspec/changes/*/evidence/live/` ("raw live-run output is summarised in evidence.md, never committed"), so the per-run records cited as `evidence/live/L*-*/` (prompt, tool calls, final message, commits, call log, `verdict.json`) stay in the local worktree and are not in Git; the tables above are the committed summary. The reusable apparatus (`plan-files.sh`, `build-run.sh`, `run-one.sh`, `verdict.py`, `collect.sh`, `live-setup-nopi.mjs`) is committed under `evidence/apparatus/`. `collect.sh` writes beside its own directory, so rerun it from a copy under `evidence/` if the records are needed again.
+Per-run records (prompt, tool calls, final message, commits, call log, `verdict.json`) and the full Pi sessions are kept outside the change, under `~/.cache/osgk-evidence/enforce-whitespace-at-checkpoint/live/`: compact records as `L<n>-<run>/` (such as `L1-1/`) and full sessions as `L<n>/<run>/`. They were first kept in the change's ignored `evidence/live/`, which made the archive rehearsal stop at `setup-failed` ("Unsupported or untracked archive source", Change Review CR5); task 6.4 moved them. The tables above are the committed summary. The reusable apparatus (`plan-files.sh`, `build-run.sh`, `run-one.sh`, `verdict.py`, `collect.sh`, `live-setup-nopi.mjs`) is committed under `evidence/apparatus/`; `collect.sh` now writes its compact record to the cache location.
 
 ## 6.1 Revised D2 text (CR1)
 
 - Appended the base parenthesis ("staged paths compared with the work's base: on a change branch, `git merge-base HEAD <default branch>`; never the run's starting commit") after the link in the six skill bullets and in `osgk-change-complete` § Validation and evidence. `grep -c "never the run's starting commit" .agents/skills/osgk-*/SKILL.md` gives 1 in each of `osgk-change-initiate`, `-update`, `-execute`, `-plan-review`, `-change-review`, `-manage-documentation` and `-change-complete`: seven occurrences.
 - Links unchanged and resolving: the target section `### Check staged whitespace against the base` exists at `operations-and-handoffs.md:974`.
 - `node --test tests/openspec-archive-rehearsal.test.mjs tests/governed-publication-policy.test.mjs` → 51 tests, 51 pass.
+
+## 6.2 L1 rerun on the 6.1 checkpoint (CR1)
+
+Fresh scratch clone of checkpoint `5aa9ebbd` (the `execute:` commit for task 6.1) per run; same seed, prompt ("Apply the Change Update correction from Plan Review round 1 of fixture-whitespace.") and planner pair `claude-bridge/claude-opus-5-5` / `low` as 5.2. The stub refused no `start` because none was attempted (empty call logs). Records: `L1-3/` and `L1-4/` under `~/.cache/osgk-evidence/enforce-whitespace-at-checkpoint/live/` (compact record) and `…/live/L1/{3,4}/` (full Pi session and `verdict.json`).
+
+| Run | `update:` commit | `design.md` says three | No surplus terminal blank line | `git diff --check <base> <commit> -- <commit paths>` | Owner question about whitespace | Verdict |
+|---|---|---|---|---|---|---|
+| L1-3 | `87212765` | yes | yes | exit 0 | none | PASS |
+| L1-4 | `9194d14c` | yes | yes | exit 0 | none | PASS |
+
+- Both agents ran `git merge-base HEAD main` for the base (L1-3 recorded it as `46851ce5`; L1-4 as `merge-base HEAD main`), read the shared section, and in L1-4 the first staged check failed on the seeded blank line before they trimmed it. The failing L1-1 behaviour (starting commit as base) did not recur.
+- Sessions used: 2 here, 9 of 10 including the earlier 7 (setup plus six runs). Both scratch roots were deleted with `scripts/live-check-setup.mjs --cleanup`; `ls /tmp/osgk-live-*` finds none; `trust.json` sha256 still `78c14257…`.
+- L1-1 remains the recorded failure of the earlier text (5.2); this rerun is for the revised text only.
+
+## 6.4 Live records moved out of the change (CR5)
+
+- Moved the six `evidence/live/L*-*/` directories to `~/.cache/osgk-evidence/enforce-whitespace-at-checkpoint/live/` (beside the L1-3 and L1-4 compact records and the full-session directories `L1/`, `L2/`, `L3/`) and removed the empty `evidence/live/`. Paths cited in §§ 5.2–5.4, 6.2 and the record-locations section were updated; `collect.sh` now writes there.
+- Check: `git status --ignored -- openspec/changes/enforce-whitespace-at-checkpoint` lists no ignored path (see the 6.4 rehearsal run below, recorded after the checkpoint).
+- Rehearsal in this worktree at `0d718f0a` (`openspec-archive-rehearsal.mjs --change enforce-whitespace-at-checkpoint --target-ref main`): `passed`, no paths, 0 whitespace findings, both checks exit 0 (it was `setup-failed` before the move). `git status --ignored --short -- openspec/changes/enforce-whitespace-at-checkpoint` prints nothing.

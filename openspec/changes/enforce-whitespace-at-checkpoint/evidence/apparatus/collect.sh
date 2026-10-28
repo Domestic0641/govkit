@@ -4,7 +4,7 @@ set -eu
 S=$1; N=$2
 HERE=$(cd "$(dirname "$0")" && pwd)
 OUT=$HOME/.cache/osgk-evidence/enforce-whitespace-at-checkpoint/live/$S/$N
-DEST=$HERE/../$S-$N; mkdir -p "$DEST"
+DEST=$HOME/.cache/osgk-evidence/enforce-whitespace-at-checkpoint/live/$S-$N; mkdir -p "$DEST"
 cp "$OUT/prompt.txt" "$OUT/handoff-calls.log" "$OUT/git-log.txt" "$OUT/verdict.json" "$OUT/started.txt" "$OUT/ended.txt" "$DEST/"
 python3 -I - "$OUT/out.jsonl" "$DEST" <<'PY'
 import json, sys
