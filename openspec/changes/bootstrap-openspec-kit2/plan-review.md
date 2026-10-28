@@ -133,3 +133,50 @@ separate action. Everything else is also approved."
   tag (checked by `git ls-files`).
 - **Validation:** `openspec validate --strict` passes, and `git diff --check`
   is clean.
+
+## Round 2 (return from Change Update 1)
+
+### Preflight
+
+- **Entry:** automatic, from Change Update 1 at `6d1e019f`.
+- **Placement:** branch `change/bootstrap-openspec-kit2`, clean, base
+  `e6a6fea9`.
+- **Plan state:** `isPlanningComplete: true`, `skip_specs: true` with no delta
+  files, strict validation passes.
+- **Practice archive:** `passed`.
+- **Coverage:** `bounded` (round 2 of the count).
+- **Rigor:** Verification.
+- **Stage 1:** context-integrated, in this session.
+
+### Stage 1
+
+- **Each finding:**
+  - RF1–RF6 are each resolved in the cited design section.
+  - The new D2 script changes are proven by Automated Evidence 2 and 3.
+- **Effect envelope:**
+  - It now has a retry limit (two attempts per step).
+  - The host effects sit outside the change's tracked tasks.
+  - The roadmap edits are limited to path references, as the owner
+    authorized.
+- **Evidence:**
+  - every label has a terminal point before Change Review;
+  - Human Acceptance 1 starts where the owner starts, in the browser;
+  - `check-migration.mjs` is one-time change-local apparatus, which is
+    proportionate.
+- **Readability:** no owner-comprehension defect found.
+- **Nonblocking note N1:** Automated Evidence 3 says "same output as at the
+  tag". Output that differs only in path prefixes, from `openspec-kit2/` or
+  `workspace/`, counts as the same. The executor records any normalization it
+  applies.
+
+### Stage 2
+
+- **Result:** no blocking item; N1 is recorded for the executor.
+- **Plan stable** at `6d1e019f` plus this record.
+- **Execution authority:** the owner's confirmation of the plan ("Okay, I
+  accept that.") and of the round 1 correction ("Everything else is also
+  approved.").
+- **Acceptance preview:**
+  - Automated Evidence 1–6: pending, all run in Execute.
+  - Human Acceptance 1: pending. The owner checks the temporary read-only
+    instance and the manifest.
