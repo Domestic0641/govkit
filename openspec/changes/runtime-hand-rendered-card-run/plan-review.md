@@ -593,3 +593,54 @@ Packet amended:
   probes, measures), six paid host sessions and a new owner stop.
 - **Stage 1:** isolated and read-only, as the owner approved for an
   effectively new return.
+
+### Stage 1 (isolated, read-only)
+
+- Contained `pi-reviewer` session `1aa3c1f0`, `claude-bridge/claude-opus-5-5`
+  at medium thinking (requested and observed), at `20cd2cbc`. Validation:
+  markers and Limitations found, no problems; post-check completed.
+- Seven findings (RF1–RF7). The reviewer's limitations: it ran no commands
+  and read only parts of `card.md` and the drafts.
+
+### Stage 2
+
+- **RF1 (A and B barely differ): accepted, owner decision needed.** Checked
+  by the planner: `card.md` already shows Purpose, the seven steps with
+  their fields, Records, Routes and Notes verbatim from
+  `drafts/planning.md`. The prose the owner sees is mostly the drafts' own
+  step and rule text, which both versions carry. B as planned removes only
+  the how-to (4 lines), the nine always-on lines, and recasts the legend:
+  about 40 lines of an 81 KB card. The comparison would test "do the
+  card-written guidance and summaries help?", not "schema against prose".
+  The owner chooses the comparison's form; options are in the owner
+  question below.
+- **RF2 (B's contents and checklist undefined): accepted, plan correction.**
+  D8 lists B's contents as D2 lists A's, including the schema texts and
+  the default routes, so that content is identical; B's checklist becomes
+  Automated Evidence 1b; D4 names which criteria apply to the chosen
+  version.
+- **RF3 (probe reads not controlled): accepted, plan correction.** Remove
+  the "cannot read them" claim; task 1.8 and Automated Evidence 5 list
+  every tool call and path each probe read or wrote, from its session file,
+  and treat a read outside the card as a recorded defect; tokens are
+  reported with and without tool-call turns.
+- **RF4 (no blinding): accepted, plan correction.** Fix D7's limitation
+  wording (Execute writes the key); score answers under neutral file names
+  before unblinding; say at the owner stop that the analysis is not yet
+  independently reviewed.
+- **RF5 (Notes reading unconfirmed, stale round references): accepted.**
+  The owner confirms the Notes reading (owner question below); the round
+  references in D1, D2 item 9, D4 step 2 and task 1.5 are updated.
+- **RF6 (token stand-in, prompt conflict, reset): accepted, plan
+  correction.** D8 says the first-call input tokens stand in for "size in
+  tokens"; the read-only instruction comes before the card and says the
+  opener does not apply; the reset is `git reset --hard` plus
+  `git clean -fdx` in the clone.
+- **RF7 (mixed choice, label order): accepted, plan correction.** A mixed
+  choice goes to the D4 review as an owner-directed deviation, recorded in
+  the report as an untested form; labels listed in numeric order.
+- **Coverage of the follow-up correction:** `bounded` if the owner keeps
+  the comparison's framing (option 1 or 3 below); option 2 replaces B's
+  design and would be proposed as `effectively new`.
+- **Result: not stable.** Waiting for the owner's answers to RF1 and RF5.
+  RF2–RF4, RF6 and RF7 are then applied together through Change Update.
