@@ -35,3 +35,7 @@ Route: Plan Review Stage 2 (this planner), then Change Update, then a new execut
 | Automated Evidence 3 | passed; one pre-existing environmental failure (`agent-action-runtime`), reproduced at `84d9fe35` |
 | Manual Check 1 | L1 passed on the delivered text (L1-3, L1-4; L1-1 failed on the earlier text and led to CR1); L2 ×2 and L3 ×2 passed. Limitations: integration and post-archive trimming not exercised live; roadmap-develop, improvement-capture and manage-documentation covered by shared text only. Sessions 9 of 10. |
 | Human Acceptance 1 | pending: owner decision |
+
+### Human Acceptance
+
+- **Human Acceptance 1:** `passed`. Owner, 2026-10-28, after the round 2 acceptance preview: "Approve and complete". Accepts the delivery at `6b41c55d` with the stated limitations (integration and post-archive trimming not exercised live; three workflows covered by shared text only) and approves Change Complete.
