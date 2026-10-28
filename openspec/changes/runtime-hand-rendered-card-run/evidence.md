@@ -60,3 +60,35 @@ Checked mechanically by `/tmp/b1build/check2.mjs` (whitespace-normalized contigu
 - Section order: run block, purpose, how to work, always-on rules, procedure, records and templates, routes, notes, facts, rules in full (preamble topics, always-apply rules, then cited rules in first-cited order).
 - Card size: 80,734 bytes (under 120 KB).
 - Added text (not source text): the how-to section, the always-on one-liners, the idea inventory rows' status lines, the open-items line in the run block, and the sentence "For this run: a first run, no open items." after the `open-items` rule.
+
+## 1.3 Card revised after Plan Review round 3 (execute resumption)
+
+The card was regenerated with `/tmp/b1build/build3.mjs` (a copy of `build2.mjs`, not delivered). Changes against the round-1 restructure:
+- The always-on lines for `owner.requests` and `records.privacy` are now their `Intent` text from `drafts/rules.md`, verbatim.
+- The specs note now reads "This part is for deciding whether the objective concerns a capability the project already has." The inventory's value line now reads "in two parts: the active changes and the specs", with `idea.summary` named as the separate fact.
+- Removed text outside D2's "Text written for the card" list:
+  - the step 1 "Also:" line;
+  - the "For this run" sentence under `open-items`;
+  - the Routes closing sentence;
+  - the `project.context` commentary (the value is now "none");
+  - the spec-helper's extra change-reading sentence.
+- Section order is unchanged and follows D2: run block, action and Purpose, how to work, always-on rules, procedure, records and templates, routes, notes, facts, rules in full.
+
+## 1.4 Automated Evidence 1: the card is complete (revised card; supersedes the round-1 entries)
+
+Checked mechanically by `/tmp/b1build/check2.mjs` (not delivered; whitespace-normalized contiguous match, counting occurrences): 56 checks, 0 failures.
+
+- Each appears in full exactly once:
+  - the Statements of the cited rules `planning.explore-stance`, `planning.minimum-sufficiency`, `planning.protected-meaning`, `research.sources-and-depth`, `review.rigor`, `owner.authority`, `owner.clear-communication`, `evidence.validate-relative-to-claim` and `review.isolation` (the four `linked` rules are included in full);
+  - the `Applies: always` rules `owner.requests` and `records.privacy`;
+  - the preamble topics `blocked-route`, `context-rules`, `record-header` and `open-items`;
+  - the three schema texts: the batching rule, the default `findings` route, and "Batches and interruption";
+  - the Definitions of the facts `idea.summary`, `project.inventory`, `project.context` and `project.spec-text`, and the helper `openspec-show`;
+  - the three templates (`idea/intent.md`, `idea-ledger/review.md`, `research/report.md`), including their comment lines;
+  - the action's Purpose, Records, Routes and Notes.
+- Each of the seven procedure steps appears verbatim. Every rule, fact and helper id in a step's `Ref` lines resolves to a full text on the card.
+- The always-on lines for `owner.requests` and `records.privacy` equal their `Intent` text.
+- No Profile or Context line remains.
+- Section order matches D2: run block, purpose, how to work, always-on rules, procedure, records and templates, routes, notes, facts, rules in full.
+- Card size: 80,472 bytes (under the 120 KB launch limit in D5 step 1).
+- Text written for the card: the opener, the run block, the how-to section, the always-on lines for the preamble topics and schema texts, the idea inventory's stand-in lines, the specs note, fact values and section headings. Nothing else.

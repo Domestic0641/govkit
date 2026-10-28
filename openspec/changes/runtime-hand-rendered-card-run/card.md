@@ -39,8 +39,8 @@ Read these before step 1. Each line says what the rule covers; the full text is 
 - **record-header** (Record header): The header lines every entry starts with, and what the approval recorded on an entry must preserve.
 - **open-items** (Open items addressed to this action): How to treat the open items pasted with the action (here: none, a first run), and that the procedure always runs from its first step.
 - **batching rule** (Batching rule for owner asks): When several things need the owner's answer, ask them all at one stop unless an earlier answer could change a later question.
-- **owner.requests** (Minimize owner interaction): How and when to ask the owner for anything, in conversation or at a stop.
-- **records.privacy** (Privacy of records): What must stay out of every record you write: credentials, personal data and private detail.
+- **owner.requests** (Minimize owner interaction): Encourage: the owner answers everything an action needs in one request at the right moment. Prevent: a trickle of questions, or questions whose answer changes nothing.
+- **records.privacy** (Privacy of records): Encourage: every record and report keeps what locates a cause and nothing that exposes a secret, a person or private material. Prevent: credentials, personal data or raw transcripts in records, or a privacy limit worked around by invention.
 - **default findings route** (Default `findings` route (schema)): When the procedure ends with an open line in your review entry, take the findings route to review.dispose; a terminal route cannot be taken while a line is open.
 - **batches and interruption** (Batches and interruption (schema)): Consecutive review steps run as one batch; an open line stops the procedure at the next non-review step, and local findings are corrected in place.
 
@@ -50,7 +50,6 @@ Seven steps, in order. A step's `Ref` lines name the rules and facts it uses; th
 
 1. observe `read-context` · Before asking the owner anything, read what exists: the project's active changes with their task status and the list of its specs, the project's own context and conventions, and the idea's own intent, research and ledger, which every action re-reads on entry, whether the owner has returned to the idea or a correction brought it back. Read every idea's current summary (fact `idea.summary`, the intent's `summary` line) to find related targets and overlapping work without opening bodies. When a spec or an existing change bears on the objective, read its full text with scenarios rather than the inventory line. Gather only read-only input relevant to the objective, so the conversation builds on what the repository already holds instead of asking the owner for it.
    - Ref: facts `project.inventory`, `project.context`, `project.spec-text`, `idea.summary`; helpers `openspec-show`
-   - Also: the always-on rules listed under "Always-on rules" above.
 2. judge `develop-objective` · Develop the objective with the owner in ordinary conversation, at a depth proportional to the idea's uncertainty and consequence: the actual problem or opportunity; the owner-visible outcome and the audience it serves; boundaries and non-goals; constraints and assumptions; the consequential choices still unresolved, as the open questions research should settle; and the numbered definition of done and the measures of success, each one observable claim that says who observes it. For an idea the owner leaves at its intent for now, settle the objective, the evidence and its limits, the likely value, the boundaries and the open points; alternatives and a recommendation wait for change.propose.
    - Ref: rules `planning.explore-stance`, `planning.minimum-sufficiency`, `planning.protected-meaning`, `research.sources-and-depth`
    - Produces: `idea` › intent
@@ -216,8 +215,6 @@ Support files kept beside this report under `ideas/<slug>/evidence/`: each named
   - Kind: re-route
   - Decided by: the procedure ending with an `open` line in its review entry
 
-A route's `Decided by` says which step and answer selects it.
-
 # Notes
 
 Context same: the `review-objective` step runs in this session before the approval (2026-10-26: the Review field replaces the separate `check-objective` step and its stop; findings that change what is presented are raised at the approval). It dispatches no reviewer unless rule review.isolation says so (the owner asked) and never calls its result independent assurance; isolation never depends on the idea's size or novelty alone. Investigation in the Explore stance is input to the objective, not a review. The `review-intent` step is the intent's fidelity proof; both lines go to the action's review entry, committed by the pursue now route.
@@ -256,7 +253,7 @@ Drafted in pass 4b (distiller, 2026-10-25) from `conversion/planning/distillatio
 
 **Use:** always
 
-**Value, in two parts** (the idea inventory above is the first part, split out by the owner).
+**Value, in two parts:** the active changes and the specs. (The idea inventory is the separate fact `idea.summary`, above.)
 
 ### Active changes
 
@@ -267,7 +264,7 @@ No active changes found.
 
 ### Specs
 
-This part is for deciding whether the project already has a capability. It is not for judging overlap between ideas.
+This part is for deciding whether the objective concerns a capability the project already has.
 
 ```
 $ openspec list --specs
@@ -308,7 +305,7 @@ Do not copy the context or its rules into the conversation or into any entry; su
 
 **Use:** always
 
-**Value:** none. `openspec/config.yaml` has `schema: spec-driven` and no `context:` key; it carries one `rules.tasks` entry for writing task ledgers, which does not bear on this action.
+**Value:** none (`openspec/config.yaml` has no `context:` key).
 
 ## `project.spec-text`
 
@@ -324,7 +321,6 @@ To read one spec in full, run:
 node /home/ubuntu/.local/share/node-runtime/lib/node_modules/@fission-ai/openspec/bin/openspec.js show <spec-id> --type spec
 ```
 
-Spec ids are in the specs list above. To read one existing change's artifacts, use `node /home/ubuntu/.local/share/node-runtime/lib/node_modules/@fission-ai/openspec/bin/openspec.js show <change-id> --type change`.
 
 # Rules in full
 
@@ -352,8 +348,6 @@ An owner direction about what must happen at a later boundary is carried as the 
 Every action command observes one always-used fact, stated here once: the open items addressed to this action. It holds the lines `review.dispose` accepted and routed here, each with the entry it corrects, its class (fidelity or substance), its reach and the exact realization the disposition accepted where there is one; any blocker that stopped this action; and the lines the command derives itself by comparing each entry this action reads, at the base commit recorded on the action's own latest Record, with that entry now, together with the diff (for example a proposal and design newer than the specs and tasks). The command pastes them with the action, so a fresh session reads them exactly as the continuing session does, and nothing is taken from the conversation or briefed again.
 The pasted block opens with a header line naming the case: a first run; a correction routed to this action; or inputs changed since this action's last records. It ends with a one-line list of the other open lines on the same change and the action each is addressed to, so an intermediate action sees what is coming without acting on it.
 The agent treats each item as a finding of this action. It applies only the lines routed here and never assesses, disposes or confirms them again. The open items are the action's input, not a start marker: on every entry, first run or not, the action runs its procedure from the first step, and each step confirms the record the items do not touch or remakes the one they do, so a later judgment always has everything before it as context and the unaffected meaning, decisions, documentation entries and evidence are preserved. An approval stop is not re-asked when what was approved is unchanged. The items are applied together, as one batch, in the one commit the route makes. The record header on everything written says the action was entered from `review.dispose` and names the authority the correction rests on.
-
-For this run: a first run, no open items.
 
 ## Rule `batching rule` · Batching rule for owner asks (schema text)
 
