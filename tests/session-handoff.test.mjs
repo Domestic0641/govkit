@@ -133,7 +133,7 @@ test('Paseo lifecycle sequence sends a large packet by private file and detaches
       assert(!calls.flat().some(value => value.includes(packet)));
       assert.equal(sentText, composeLifecyclePacket({ ...options, workspaceId: 'w1', selection: result.selection }));
       assert(sentText.startsWith('Launch approval:') && sentText.endsWith(packet));
-      assert(sentText.includes('\n\nInvoke the osgk-change-execute skill (.agents/skills/osgk-change-execute/SKILL.md) for target x.\n\n## Owner feedback\n\n'));
+      assert(sentText.includes('\n\nInvoke the osgk-change-execute skill (.agents/skills/osgk-change-execute/SKILL.md) for target x.\nReport every task as you go: write its start line in the same response as its first tool call, and its completion line straight after you tick it (see the skill\'s "Report every task").\n\n## Owner feedback\n\n'));
       await assert.rejects((await import('node:fs/promises')).access(sentPath));
     }
   } finally { await rm(root, { recursive: true, force: true }); }
@@ -419,6 +419,7 @@ test('the Initiate packet is the header, the routing line and the source-session
     assert.equal(parts[2], '## Source session');
     assert(parts[3].startsWith(`Paseo agent agent-1; Pi session pi-1, file ${sessionFile}.`));
     assert.equal(parts.length, 4);
+    assert(!parts.join('\n').includes('Report every task'));
   } finally { await rm(dir, { recursive: true, force: true }); }
 });
 
