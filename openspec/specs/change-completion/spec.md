@@ -1085,6 +1085,14 @@ Within authorized completion paths, Completion MAY correct routine whitespace on
 - **WHEN** a proposed trim could change source indentation, a Markdown hard break or captured evidence
 - **THEN** Completion does not apply a generic trim or infer correction authority
 
+#### Scenario: Change Markdown ends with a surplus blank line
+- **WHEN** the practice archive reports `new blank line at EOF.` for a Markdown file of the completing change outside `evidence/`, labelled `completion-correctable`, so the file is within authorized completion paths
+- **THEN** Completion trims only those terminal blank lines in the active change before the real archive, records the original finding and the exact fix in `evidence.md`, reruns the practice archive, and does not ask the owner
+
+#### Scenario: Change Markdown has trailing spaces
+- **WHEN** the practice archive reports trailing whitespace in a Markdown file of the completing change outside `evidence/`
+- **THEN** the finding stays unlabelled and blocking and keeps its existing correction owner
+
 ### Requirement: Completion integrates through the shared command on the publishing route
 After its rechecks and reconciliation, Completion SHALL integrate **C** through
 `./osgk integrate` on a publishing route, binding the change branch, **C**,

@@ -120,7 +120,7 @@ Replace "`git diff --check`" in each bullet with this Markdown, where
 `(…)` below stands for its full relative link:
 
 ```markdown
-the [checkpoint whitespace check](../../../.openspec-kit/standards/operations-and-handoffs.md#check-staged-whitespace-against-the-base) (staged paths compared with the work's base: on a change branch, `git merge-base HEAD <default branch>`; never the run's starting commit)
+the [checkpoint whitespace check](../../../../.openspec-kit/standards/operations-and-handoffs.md#check-staged-whitespace-against-the-base) (staged paths compared with the work's base: on a change branch, `git merge-base HEAD <default branch>`; never the run's starting commit)
 ```
 
 The parenthesis is required: live run L1-1 showed that an agent reading only
@@ -310,7 +310,7 @@ log, not from what the agent says.
   repository's `balanced` policy; real Paseo workspaces or sessions;
   dagster-etl or any other consumer repository; other worktrees.
 - **Recovery terms:** under the [recovery
-  standard](../../../.openspec-kit/standards/recovery.md). A completed run
+  standard](../../../../.openspec-kit/standards/recovery.md). A completed run
   that fails its pass condition is a result for Change Review, not a rerun.
 - **Stop:** the budget is used up, the same setup failure happens 3 times, or
   a run tries to publish or touch anything on the must-not-touch list.

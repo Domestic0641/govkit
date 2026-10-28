@@ -140,3 +140,12 @@ Fresh scratch clone of checkpoint `5aa9ebbd` (the `execute:` commit for task 6.1
 - Moved the six `evidence/live/L*-*/` directories to `~/.cache/osgk-evidence/enforce-whitespace-at-checkpoint/live/` (beside the L1-3 and L1-4 compact records and the full-session directories `L1/`, `L2/`, `L3/`) and removed the empty `evidence/live/`. Paths cited in §§ 5.2–5.4, 6.2 and the record-locations section were updated; `collect.sh` now writes there.
 - Check: `git status --ignored -- openspec/changes/enforce-whitespace-at-checkpoint` lists no ignored path (see the 6.4 rehearsal run below, recorded after the checkpoint).
 - Rehearsal in this worktree at `0d718f0a` (`openspec-archive-rehearsal.mjs --change enforce-whitespace-at-checkpoint --target-ref main`): `passed`, no paths, 0 whitespace findings, both checks exit 0 (it was `setup-failed` before the move). `git status --ignored --short -- openspec/changes/enforce-whitespace-at-checkpoint` prints nothing.
+
+## 7 Completion (osgk-change-complete)
+
+- Authority: Human Acceptance 1 `passed` (owner, 2026-10-28, "Approve and complete") in `findings.md`; Change Review round 2 acceptance-ready at `6b41c55d`; accepted checkpoint **A** = `a5e5da8d3ca8073d943afbedcd4cd0a5140b821f`. Policy `balanced`. Target **T** = `main` `84d9fe351957620fb3021d6870b43778bc829292` (also the planning base).
+- Roadmap: standalone change, no recorded origin item; Status edit is a no-op. No strategic follow-up.
+- Practice archive (`openspec-archive-rehearsal.mjs --change enforce-whitespace-at-checkpoint --target-ref main`): `passed`, 0 whitespace findings, both checks exit 0, no paths.
+- Real archive: `openspec-native.mjs archive enforce-whitespace-at-checkpoint --json --yes` → `2026-10-28-enforce-whitespace-at-checkpoint`, specs updated (modified 2: `change-completion`, `governed-work`; added/removed/renamed 0), no warnings. `--compare-synced` against the saved rehearsal: `passed`. Active change directory no longer exists.
+- Links: the two repository-relative links in `design.md` (lines 123 and 313) gained one `../` for the archived depth; both resolve. No incoming links to the active path; no other links changed.
+- Paseo workspace `wks_586119d54ebecd09` retained.
