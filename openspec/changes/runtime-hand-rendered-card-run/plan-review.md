@@ -658,3 +658,40 @@ Packet amended:
   recorded as an owner-directed deviation.
 - **Packet for Change Update:** RF1 option 1 and RF2–RF7 as dispositioned
   above.
+
+## Round 9 (return from Change Update)
+
+- **Entry provenance:** `automatic`. Change Update applied the round 8
+  packet in commit `b7f6c631`.
+- **Coverage:** `bounded` (RF1 option 1 keeps the comparison's framing),
+  reviewed in the planner session. Round 3 of the current count.
+- **Review:**
+  - **RF1:** D8's opening and the proposal's Why state the narrowed
+    question: whether the card-written guidance and summaries help, and at
+    what token cost; not schema form against a prose rewrite.
+  - **RF2:** D8 step 1 lists B's contents in order, including the default
+    routes and schema texts, so A and B carry the same content. B's
+    checklist is Automated Evidence 1b (proposal, task 1.6); D4 names the
+    criteria for A, B or a mix.
+  - **RF3:** the "cannot read them" claim is replaced; D8 step 3, task 1.8
+    and Automated Evidence 5 list each probe's tool calls and paths read
+    or written from its session file, and treat a read beyond the prompt
+    as a defect. Tokens are given with and without tool-call turns.
+  - **RF4:** D7's limitation says Execute writes the key and scores;
+    scoring uses neutral names `p1`–`p6` before unblinding (D8 step 4,
+    task 1.9); the owner stop says the analysis is not yet independently
+    reviewed.
+  - **RF5:** stale round references updated (D1, D2 item 9, D4 step 2,
+    task 1.5); the owner confirms the Notes reading at the comparison
+    stop (D8 step 6, task 1.10).
+  - **RF6:** the first-call input-token stand-in is stated; the probe
+    instruction comes first and says the opener does not apply; the reset
+    is `git reset --hard` plus `git clean -fdx`.
+  - **RF7:** a mixed choice is an owner-directed deviation under D4 step 3,
+    recorded as an untested form; Automated Evidence labels are listed in
+    numeric order.
+- **Checks:** `openspec validate --strict` passes, `git diff --check` is
+  clean, and the practice archive at `b7f6c631` returned `passed`.
+- **New findings:** none.
+- **Result: stable.** Change Execute resumes at task 1.6 (version B), then
+  1.7–1.10, then the card review at task 1.5.
