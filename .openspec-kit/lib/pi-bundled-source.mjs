@@ -1,6 +1,7 @@
 import { readFile, realpath, lstat } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { resolve } from 'node:path';
+import { toLf } from './line-endings.mjs';
 
 export const BUNDLED_ENTRY = '.pi/extensions/osgk.ts';
 export const BUNDLED_SOURCE = '.openspec-kit/pi/package/extensions/index.ts';
@@ -23,7 +24,7 @@ export async function inspectBundledSource(cwd) {
       }
     }
   }
-  if ((await readFile(resolve(root, BUNDLED_ENTRY), 'utf8')).replaceAll('\r\n', '\n') !== ENTRY_TEXT) {
+  if (toLf(await readFile(resolve(root, BUNDLED_ENTRY), 'utf8')) !== ENTRY_TEXT) {
     throw new Error('bundled-entry-target-invalid');
   }
 

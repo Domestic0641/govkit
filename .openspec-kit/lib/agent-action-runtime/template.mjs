@@ -1,5 +1,6 @@
 import { readFile as instructionReadFile, realpath as instructionRealpath } from 'node:fs/promises';
 import { resolve as instructionResolve, relative as instructionRelative, isAbsolute as instructionIsAbsolute, sep as instructionSep } from 'node:path';
+import { toLf } from '../line-endings.mjs';
 const TOKEN = /\{\{([a-z][a-z0-9-]*)\}\}/gu;
 
 export function resolveInstructionTemplate(template, values) {
@@ -140,10 +141,10 @@ function headings(text) {
 const slug = title => title.toLowerCase().replace(/<[^>]*>/gu, '').replace(/[^\p{L}\p{N}\s-]/gu, '').trim().replace(/\s+/gu, '-');
 // Compare loaded instructions across native line endings only; preserve all other bytes.
 export function instructionPresent(context, body) {
-  return typeof context === 'string' && context.replace(/\r\n/gu, '\n').includes(body.replace(/\r\n/gu, '\n'));
+  return typeof context === 'string' && toLf(context).includes(toLf(body));
 }
 export function instructionSection(text, title, anchor = false) {
-  text = text.replace(/\r\n/gu, '\n');
+  text = toLf(text);
   const list = headings(text), found = list.filter(item => (anchor ? slug(item.title) : item.title) === title);
   if (found.length !== 1) instructionFailure(`section:${title}`);
   const start = found[0], end = list.find(item => item.index > start.index && item.level <= start.level);

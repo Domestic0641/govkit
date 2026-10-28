@@ -186,6 +186,7 @@ function environmentValue(env, name) {
 }
 
 export function serializeWindowsCommand(command, commandArgs) {
+  // Deliberate CR/LF rejection (safety check, not line-ending normalization).
   if (/["%\r\n]/.test(command)) fail('unsafe_command_path', { command, commandType: 'cmd' });
   for (const token of commandArgs) {
     if (!/^(?:--[a-z][a-z-]*|[a-z][a-z0-9-]*)$/.test(token)) {

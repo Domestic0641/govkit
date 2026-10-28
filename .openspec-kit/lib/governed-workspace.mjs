@@ -173,6 +173,7 @@ export function workspaceCreateArgs({ route = 'branch-off', repository, branch, 
 
 const quotePosix = value => `'${String(value).replaceAll("'", "'\\''")}'`;
 const quoteWindows = value => {
+  // Deliberate CR/LF rejection (safety check, not line-ending normalization).
   if (/[\r\n%]/u.test(value)) throw new Error('Manual command contains an unsupported Windows token');
   return `"${String(value).replaceAll('"', '""')}"`;
 };

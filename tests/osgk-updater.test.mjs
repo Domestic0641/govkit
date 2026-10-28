@@ -233,6 +233,41 @@ test('recognition is bounded to current managed bytes and reports exact drift', 
   assert.deepEqual((await recognizeCurrentState(root, state())).drift, [{ path: '.openspec-kit/a.txt', reason: 'content' }]);
 });
 
+test('filesystem recognition ignores ending-only conversion but reports real drift', async (t) => {
+  const root = await mkdtemp(join(tmpdir(), 'osgk-recognize-endings-')); t.after(() => rm(root, { recursive: true, force: true }));
+  const crlf = (text) => text.replaceAll('\n', '\r\n');
+  const files = [
+    { path: '.openspec-kit/a.txt', type: 'regular-file', sha256: digest('one\ntwo\n'), executable: false },
+    { path: 'osgk.cmd', type: 'regular-file', sha256: digest(crlf('@echo off\n')), executable: false },
+  ];
+  // Git converted the LF-recorded file and AGENTS.md to CR LF, and the CR LF-recorded file to LF.
+  await put(root, '.openspec-kit/a.txt', crlf('one\ntwo\n')); await put(root, 'osgk.cmd', '@echo off\n');
+  await put(root, 'AGENTS.md', crlf(`project\n${block}\n`));
+  assert.equal((await recognizeCurrentState(root, state(files))).status, 'recognized');
+  // The same checkout with a content edit beyond line endings is still drift.
+  await put(root, '.openspec-kit/a.txt', crlf('one\ntwo changed\n'));
+  assert.deepEqual((await recognizeCurrentState(root, state(files))).drift, [{ path: '.openspec-kit/a.txt', reason: 'content' }]);
+  await put(root, '.openspec-kit/a.txt', crlf('one\ntwo\n')); await put(root, 'AGENTS.md', crlf(`project\n${BEGIN_MARKER}\nedited\n${END_MARKER}\n`));
+  assert.deepEqual((await recognizeCurrentState(root, state(files))).drift, [{ path: 'AGENTS.md', reason: 'managed-block-content' }]);
+});
+
+test('committed-base recognition still compares exact bytes for CR LF blobs', async (t) => {
+  const root = await mkdtemp(join(tmpdir(), 'osgk-committed-endings-'));
+  const target = join(root, 'target'); const bundle = join(root, 'bundle');
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const git = (args) => execFileSync('git', ['-C', target, '-c', 'core.autocrlf=false', ...args], { encoding: 'utf8' });
+  execFileSync('git', ['init', target]);
+  await put(target, '.openspec-kit/a.txt', 'old\r\n');
+  await put(target, 'AGENTS.md', `prefix\n${block}\nsuffix\n`);
+  await put(target, '.openspec-kit/install-state.json', `${JSON.stringify(state([{ path: '.openspec-kit/a.txt', type: 'regular-file', sha256: digest('old\n'), executable: false }]), null, 2)}\n`);
+  git(['add', '.']);
+  git(['-c', 'user.name=T', '-c', 'user.email=t@e', 'commit', '-m', 'base']);
+  await put(bundle, '.openspec-kit/a.txt', 'new');
+  await put(bundle, '.openspec-kit/templates/agents-block.md', `${block}\n`);
+  const args = { targetRoot: target, bundleRoot: bundle, manifest: manifest(), bundleSha256: 'e'.repeat(64), manifestSha256: 'f'.repeat(64), runIntegration: async () => {}, branchName: 'osgk/committed-endings' };
+  await assert.rejects(prepareUpgrade(args), error => error.code === 'managed-drift');
+});
+
 test('legacy v1/v2 recognition uses source compatibility and projected roots', async (t) => {
   const root = await mkdtemp(join(tmpdir(), 'osgk-legacy-')); t.after(() => rm(root, { recursive: true, force: true }));
   const sourceCommit = 'd'.repeat(40);

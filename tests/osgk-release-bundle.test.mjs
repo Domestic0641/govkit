@@ -303,7 +303,7 @@ test('bundled source rejects missing entry and mismatched entry before release c
  const commit=()=>{git(['add','.']);git(['-c','user.name=T','-c','user.email=t@e','commit','-q','-m','fixture']);return git(['rev-parse','HEAD']);};
  try {
   git(['init','-q']);
-  for(const path of ['package.json','.pi/extensions/osgk.ts','.openspec-kit/pi/package/extensions/index.ts','.openspec-kit/lib/pi-bundled-source.mjs', '.openspec-kit/lib/pi-version.mjs'])write(path,readFileSync(path));
+  for(const path of ['package.json','.pi/extensions/osgk.ts','.openspec-kit/pi/package/extensions/index.ts','.openspec-kit/lib/pi-bundled-source.mjs', '.openspec-kit/lib/line-endings.mjs', '.openspec-kit/lib/pi-version.mjs'])write(path,readFileSync(path));
   const predecessorCommit=commit();git(['tag','v1.0.0']);
   const opts={predecessorTag:'v1.0.0',predecessorCommit,candidateTag:'v2.0.0'};
   assert.equal(validatePiReleaseBinding(root,{...opts,sourceCommit:predecessorCommit}).changed,false);

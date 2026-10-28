@@ -7,6 +7,7 @@ import { tmpdir } from 'node:os';
 import { isAbsolute, join, resolve, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { resolveRuntime, runRuntime } from '../lib/openspec-runtime/index.mjs';
+import { lineEndingKind } from '../lib/line-endings.mjs';
 
 const result = (status, paths = [], detail = null) => ({ status, paths, detail });
 function git(repo, args, env = process.env) {
@@ -164,6 +165,26 @@ async function files(root, prefix = '') {
   return found;
 }
 
+// Read-only check: a file that mixes LF and CR LF fails OpenSpec validation or
+// archive in ways that do not name the cause. Rewriting stays byte-faithful.
+const MIXED_ENDINGS_FIX = "Convert each listed file to LF line endings (this repository's .gitattributes uses eol=lf), then rerun the rehearsal.";
+async function mixedEndingPaths(root, prefix, extensions) {
+  const mixed = [];
+  for (const path of await files(root)) {
+    if (extensions.some(extension => path.endsWith(extension)) && lineEndingKind(await readFile(join(root, path), 'utf8')) === 'mixed') mixed.push(`${prefix}/${path}`);
+  }
+  return mixed.sort();
+}
+const mixedEndings = (status, paths) => result(status, paths, { reason: 'mixed-line-endings', fix: MIXED_ENDINGS_FIX });
+async function mixedArtifactResult(changeRoot, change) {
+  const paths = await mixedEndingPaths(changeRoot, `openspec/changes/${change}`, ['.md', '.yaml', '.yml']);
+  return paths.length ? mixedEndings('archive-blocked', paths) : null;
+}
+async function mixedSpecResult(specRoot) {
+  const paths = await mixedEndingPaths(specRoot, 'openspec/specs', ['.md']);
+  return paths.length ? mixedEndings('specs-invalid', paths) : null;
+}
+
 async function specDigests(root) {
   const digests = {};
   for (const path of (await files(root)).sort()) {
@@ -226,12 +247,16 @@ export async function rehearseFromRef(repo, change, rev, outDir) {
     checked(repo, ['archive', `--output=${packed}`, source, 'openspec']);
     const unpack = spawnSync('tar', ['-xf', packed, '-C', temp]);
     if (unpack.error || unpack.status !== 0) throw new Error(unpack.error?.message || unpack.stderr.toString());
+    const mixedArtifacts = await mixedArtifactResult(join(temp, 'openspec/changes', change), change);
+    if (mixedArtifacts) return mixedArtifacts;
     const run = runRuntime(runtime, ['archive', change, '--json', '--yes'], { cwd: temp });
     let detail;
     try { detail = JSON.parse(run.stdout); }
     catch { return result('archive-blocked', [], { stdout: run.stdout, stderr: run.stderr, error: run.error?.message }); }
     if (run.error || run.status !== 0 || !detail.archive?.path) return result('archive-blocked', [], detail);
     if (detail.archive.warnings?.length) return result('archive-warning', [], detail);
+    const mixedSpecs = await mixedSpecResult(join(temp, 'openspec/specs'));
+    if (mixedSpecs) return mixedSpecs;
     const validation = runRuntime(runtime, ['validate', '--specs', '--strict', '--json'], { cwd: temp });
     let report;
     try { report = JSON.parse(validation.stdout); }
@@ -285,12 +310,16 @@ export async function rehearse(repo, change, targetRef, roadmapFile = null, opti
       if (entry !== 'changes') await cp(join(repo, 'openspec', entry), join(openspec, entry), { recursive: true });
     }
     await cp(join(repo, 'openspec/changes', change), join(openspec, 'changes', change), { recursive: true });
+    const mixedArtifacts = await mixedArtifactResult(join(openspec, 'changes', change), change);
+    if (mixedArtifacts) return mixedArtifacts;
     const archive = runRuntime(runtime, ['archive', change, '--json', '--yes'], { cwd: copy });
     let detail;
     try { detail = JSON.parse(archive.stdout); }
     catch { return result('archive-blocked', [], { stdout: archive.stdout, stderr: archive.stderr, error: archive.error?.message }); }
     if (archive.error || archive.status !== 0 || !detail.archive?.path) return result('archive-blocked', [], detail);
     if (detail.archive.warnings?.length) return result('archive-warning', [], detail);
+    const mixedSpecs = await mixedSpecResult(join(openspec, 'specs'));
+    if (mixedSpecs) return mixedSpecs;
     const validation = runRuntime(runtime, ['validate', '--specs', '--strict', '--json'], { cwd: copy });
     let report;
     try { report = JSON.parse(validation.stdout); }
