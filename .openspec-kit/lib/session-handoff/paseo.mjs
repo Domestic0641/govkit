@@ -27,8 +27,6 @@ export function readSourceSession(env = process.env) {
   } catch { return null; }
 }
 
-const EXECUTE_REPORTING_LINE = 'Report every task as you go: write its start line in the same response as its first tool call, and its completion line straight after you tick it (see the skill\'s "Report every task").';
-
 /** The whole lifecycle packet: approval header, one routing line, Initiate's source-session reference, owner feedback verbatim, and the agents to close. */
 export function composeLifecyclePacket({ approval, change, entry, branch, checkpoint, workspaceId, provider = 'pi', model, thinking,
   sourceSession, feedback, selection, closeAgents = [], returning = false }) {
@@ -36,7 +34,7 @@ export function composeLifecyclePacket({ approval, change, entry, branch, checkp
   const parts = [returning
     ? `Return approval: ${approval?.source} (${JSON.stringify(approval?.ownerWords)}) at ${approval?.handoff}, ${identity}.\nThis is a return to this change's planner session, not a new session. This approval covers this handoff only. Verify your placement matches, then run your own Governance checks; if anything disagrees, ask the owner.`
     : `Launch approval: ${approval?.source} (${JSON.stringify(approval?.ownerWords)}) at ${approval?.handoff}, ${identity} in workspace ${workspaceId ?? 'the change workspace'}.\nProvider/model/reasoning requested: ${provider}, ${model ?? 'unspecified'} / ${thinking ?? 'unspecified'}.\nThis approval covers this handoff only. Verify your placement matches, then run your own Governance and admission checks; if anything disagrees, ask the owner.`,
-    `Invoke the ${entry} skill (.agents/skills/${entry}/SKILL.md) for target ${change}.${entry === 'osgk-change-execute' ? `\n${EXECUTE_REPORTING_LINE}` : ''}`];
+    `Invoke the ${entry} skill (.agents/skills/${entry}/SKILL.md) for target ${change}.`];
   if (selection) parts[0] += `\nSelection: ${selection.source}; role ${selection.role ?? 'none'}; tier ${selection.tier ?? 'default'}.`;
   if (sourceSession) {
     parts.push(`## Source session\n\nPaseo agent ${sourceSession.paseoAgentId ?? 'unknown'}; Pi session ${sourceSession.piSessionId ?? 'unknown'}, file ${sourceSession.sessionFile}. The owner's confirmed planning meaning, the discovery behind it and any External Governed Work Packet are in that session.`);
