@@ -97,3 +97,24 @@ No new defect.
 - **Minimum sufficiency:** the smallest mechanism outside the skill text is one fixed packet line. A Pi hook stays rejected as a larger new mechanism.
 
 **Route:** Change Update in this session, then Plan Review round 2.
+
+## Round 2 (automatic, Change Update return; count started by Change Review round 2 R2-F1)
+
+**Preflight.**
+- **Placement:** checkpoint `ed5768f4`, clean worktree.
+- **Readiness:** `isPlanningComplete: true`; strict validation passed with the `governed-work` MODIFIED delta.
+- **Practice archive:** `passed`. An earlier attempt flagged the requirement as too long; it was shortened before the checkpoint.
+- **Coverage:** `bounded`, so Stage 1 ran context-integrated.
+
+**Stage 1.**
+- D5 adds fixed text for Execute only, and the delta permits exactly that line.
+- D6 matches the owner's request and has no pass bar.
+- Tasks 5.1–5.5 cover the code, test, C3, evidence, runs and cleanup.
+- The envelope is 17 sessions, as the owner approved.
+- `skip_specs` is removed, consistent with the delta.
+
+No defect.
+
+**Stage 2.** Stable.
+- **Acceptance preview:** Automated Evidence 1 with the session-handoff test; Manual Check 1 A3 against the same pass bar; D6 is informational; Human Acceptance 1 pending.
+- **Execution authority:** the owner's "Approve 2".
