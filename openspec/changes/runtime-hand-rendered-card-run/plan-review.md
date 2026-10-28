@@ -179,3 +179,36 @@ or the owner's card review.
   paths and no whitespace findings.
 - **New findings:** none.
 - **Result: stable.** The plan is ready for Change Execute.
+
+## Round 3 (owner request from Change Execute, task 1.5 card review)
+
+### Preflight
+
+- **Entry provenance:** `human`. The owner, at the Execute card-review stop,
+  asked: "Can you please route my feedback to plan review? I want to make
+  sure that it's considered in the larger context of the entire roadmap and
+  the overall objective of this project. What of my feedback needs to be
+  layered into future roadmap items and what can be actioned now." Execute
+  returned to this planner at checkpoint `d220b10f`.
+- **Placement:** branch `change/runtime-hand-rendered-card-run`, this
+  planner's worktree, HEAD `d220b10f`, clean. Trusted base `84d9fe35`.
+  `main` has since advanced to `9f9a03e0`, which archives the unrelated
+  change `enforce-whitespace-at-checkpoint` and touches no roadmap or this
+  change.
+- **Since the stable plan (`e1b1cdec`):** Execute completed tasks 1.1–1.4,
+  wrote `card.md`, `evidence.md` and `evidence/owner-card-review-1.md`, and
+  restructured the card as owner-directed changes under design D4 step 3.
+  Proposal and design are unchanged. The run has not started.
+- **Complete-plan readiness:** `ready` (unchanged artifacts; tasks.md
+  changed only by completion marks).
+- **Practice archive:** `--target-ref refs/heads/main` (`9f9a03e0`)
+  returned `passed`, with no paths and no whitespace findings.
+- **Count and coverage:** owner feedback given after control returned starts
+  a new count; this is round 1 of it. Coverage `bounded`: no plan correction
+  has been made, and the question is how the owner's card feedback divides
+  between this change and later roadmap items.
+- **Rigor:** Focused, as before.
+- **Stage 1:** the owner asked for Plan Review, so one isolated read-only
+  Stage 1 is dispatched with `--owner-request` and the owner's feedback
+  verbatim, on the plan's confirmed pair (`claude-bridge/claude-opus-5-5`,
+  medium).
