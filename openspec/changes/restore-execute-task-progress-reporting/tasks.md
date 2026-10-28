@@ -36,9 +36,9 @@
 
 ## 6. Withdraw D5 after Change Review round 3 (owner option 1)
 
-- [ ] 6.1 Restore `.openspec-kit/lib/session-handoff/paseo.mjs` and `tests/session-handoff.test.mjs` to `e6a6fea9` per design D7 in one `execute:` commit. Check: `git diff e6a6fea9 -- <both files>` is empty.
-- [ ] 6.2 Rerun Automated Evidence 1 and record it, with no paid sessions. Check: strict validation, `./osgk-test`, `git diff --check` pass; the diff-stat outside this change's directory lists only the skill file.
-- [ ] 6.3 Record the accepted limitation from design D7 in `evidence.md`. Check: the limitation states the B, A, A2, A3 and D6 results.
+- [x] 6.1 Restore `.openspec-kit/lib/session-handoff/paseo.mjs` and `tests/session-handoff.test.mjs` to `e6a6fea9` per design D7 in one `execute:` commit. Check: `git diff e6a6fea9 -- <both files>` is empty.
+- [x] 6.2 Rerun Automated Evidence 1 and record it, with no paid sessions. Check: strict validation, `./osgk-test`, `git diff --check` pass; the diff-stat outside this change's directory lists only the skill file.
+- [x] 6.3 Record the accepted limitation from design D7 in `evidence.md`. Check: the limitation states the B, A, A2, A3 and D6 results.
 
 ## Workflow follow-up
 
