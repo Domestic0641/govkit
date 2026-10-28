@@ -60,3 +60,11 @@
 - `openspec validate cross-platform-line-endings --strict` → valid.
 - `git diff --check` and `git diff --cached --check` → no output.
 - `node .openspec-kit/bin/generate-agent-action-catalog.mjs --check` → passes with the regenerated `governance-actions.html` (see 2.2).
+
+## E6 Windows run on `rdp` (task 6.2)
+
+- Staged `git archive --format=zip a3eb21d1e20a2dabde12d08ae563387cac2aca80` (sha256 `4f3ddc7b…d694a`), extracted it in the session directory, and ran one command: `node --test tests/line-endings.test.mjs tests/osgk-updater.test.mjs`. Host `BIAPRDAPP1`; `node v24.13.0`; `git version 2.52.0.windows.1`. Cleanup ran; the session directory was removed. Nothing was installed and no rerun was needed.
+- Result: 40 tests, 35 pass, 5 fail, 0 skipped. Log: `~/.cache/paseo-windows/rdp/out/cple-e6/e6.log` (sha256 `feeb1619…c35b7`).
+- Passing on Windows, including the line-ending work: the 4 `line-endings` tests; "filesystem recognition ignores ending-only conversion but reports real drift"; "committed-base recognition still compares exact bytes for CR LF blobs"; "upgrade recognition survives checkout conversion and still rejects committed drift"; "preparation commits ignored managed entries without adopting unrelated ignored files" (the W2 case).
+- Five failures, all `spawnSync … ENOENT` for a Unix tool the fixtures call, not line-ending assertions: three fail on `tar` ("legacy incoming version mismatch stops before a blank target is created", "acquisition freezes one immutable release…", "reviewed local candidate requires the complete tuple…"), two on `which` ("upgrade recognition and transformation use verified default rather than topic managed bytes" at `tests/osgk-updater.test.mjs:628`, "real updater entry approves once before install and integrates with cleanup" at line 595). The `tar`/`which` calls are in the existing fixtures (`createArchive`, `execFileSync('which', ['git'])`), which this change did not touch. I did not run the base on Windows (not in the approved action), so "pre-existing" is an inference from the stack traces, not an observation.
+- Limitation: Linux-only coverage remains for these five and for anything needing `tar`/`which`. Returned to Change Review/owner: whether these five need planning cover.

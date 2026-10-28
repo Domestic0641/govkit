@@ -29,7 +29,7 @@
 ## 6. Integration and Windows evidence
 
 - [x] 6.1 Run `./osgk-test`, `./osgk-test --integration`, `openspec validate cross-platform-line-endings --strict` and `git diff --check`, and record the results in `evidence.md` (E7).
-- [ ] 6.2 Approved `rdp` action (E6): connect `rdp`. Write `git archive --format=zip <tested checkpoint>` to `~/.cache/paseo-windows/rdp/in`. In one `windows_run`, extract it, print `node --version` and `git --version`, and run `node --test tests/line-endings.test.mjs tests/osgk-updater.test.mjs`. Collect the log through `/out`, run `windows_cleanup`, and record the results and the Linux-only limitation in `evidence.md`. If `node` or `git` is missing, stop and report; install nothing. Up to two reruns of the same command after a staging or setup slip are allowed. A Windows-only failure that the plan does not cover returns to planning.
+- [x] 6.2 Approved `rdp` action (E6): connect `rdp`. Write `git archive --format=zip <tested checkpoint>` to `~/.cache/paseo-windows/rdp/in`. In one `windows_run`, extract it, print `node --version` and `git --version`, and run `node --test tests/line-endings.test.mjs tests/osgk-updater.test.mjs`. Collect the log through `/out`, run `windows_cleanup`, and record the results and the Linux-only limitation in `evidence.md`. If `node` or `git` is missing, stop and report; install nothing. Up to two reruns of the same command after a staging or setup slip are allowed. A Windows-only failure that the plan does not cover returns to planning.
 
 ## Workflow follow-up
 
