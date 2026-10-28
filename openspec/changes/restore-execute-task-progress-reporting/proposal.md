@@ -71,8 +71,8 @@ One file: `.agents/skills/osgk-change-execute/SKILL.md`.
 
 ## Not changing
 
-- The accepted `change-execution` spec. The only spec change is the
-  `governed-work` packet delta from design D5.
+- Any accepted spec (`skip_specs: true`; the D5 packet line and its
+  `governed-work` delta were withdrawn by design D7).
 - Any other skill, standard, helper, launch packet or model setting. The
   owner keeps Sonnet as the worker model.
 - No roadmap writes.
@@ -94,8 +94,7 @@ The smallest complete option is this one file plus a live check.
 
 ### Modified Capabilities
 
-- `governed-work`: an Execute launch packet carries one fixed reporting line.
-  `change-execution` behaviour is restored, not changed.
+None. `change-execution` behaviour is restored, not changed.
 
 ## Impact
 
@@ -152,6 +151,10 @@ finding.
 against the same pass bar, and one D6 diagnostic run, which has no pass bar.
 Automated Evidence 1 adds `node --test tests/session-handoff.test.mjs`. The
 owner approved 17 sessions in total.
+
+**After Change Review round 3 (owner option 1).** D5 is withdrawn (design D7).
+The owner accepts that the Manual Check 1 pass bar is not met, with the
+limitation recorded in `evidence.md`. Automated Evidence 1 is rerun.
 
 **Human Acceptance 1.** The owner accepts the restored reporting at Change
 Review.

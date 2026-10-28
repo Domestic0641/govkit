@@ -34,6 +34,12 @@
 - [x] 5.4 Generate the A3 prompt per design § Evidence design (Rerun after D5), set up the scratch at C3, and run D6 once and A3 three times within the design § Effect envelope; record the D6 lines and the A3 per-task verdicts and preserve claims in `evidence.md`. Check: `SETUP-OK`; this change's plan is absent from the scratch; the A3 prompt contains the D5 line; proposal § Manual Check 1 pass bar for A3, or a failure recorded for Change Review.
 - [x] 5.5 Remove the scratch root with `live-check-setup.mjs --cleanup`. Check: no `/tmp/osgk-live-*` root remains; `trust.json` unchanged.
 
+## 6. Withdraw D5 after Change Review round 3 (owner option 1)
+
+- [ ] 6.1 Restore `.openspec-kit/lib/session-handoff/paseo.mjs` and `tests/session-handoff.test.mjs` to `e6a6fea9` per design D7 in one `execute:` commit. Check: `git diff e6a6fea9 -- <both files>` is empty.
+- [ ] 6.2 Rerun Automated Evidence 1 and record it, with no paid sessions. Check: strict validation, `./osgk-test`, `git diff --check` pass; the diff-stat outside this change's directory lists only the skill file.
+- [ ] 6.3 Record the accepted limitation from design D7 in `evidence.md`. Check: the limitation states the B, A, A2, A3 and D6 results.
+
 ## Workflow follow-up
 
 - Change Review, owner acceptance (Human Acceptance 1), then Change Complete.

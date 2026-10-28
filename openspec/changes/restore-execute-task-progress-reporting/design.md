@@ -143,6 +143,19 @@ with no packet, header or approval. It tests whether the handoff itself
 suppresses reporting. It has no pass bar; record the per-task lines with the
 same scorer and compare them with B, A and A2.
 
+### D7: Withdraw D5 and accept the partial result (Change Review round 3, owner option 1)
+
+Revert the D5 code and test changes (`paseo.mjs`, `tests/session-handoff.test.mjs`)
+to their base content at `e6a6fea9`. The `governed-work` delta is withdrawn and
+`skip_specs: true` restored, because D3's classification holds again. D4's skill
+wording stays.
+
+The owner accepts that Manual Check 1's pass bar is not met. Recorded
+limitation: on Sonnet 5.5 medium, compliance improved from no passes (B) to 1
+of 3 full passes (A3), and the plain-prompt run (D6) posted 5 of 6 lines, but
+reporting is still not reliable. Making progress reporting independent of the
+model is left to a follow-up Improvement Capture for v2 `change.execute`.
+
 ## Evidence design
 
 **Setup.** Run once with `<sha>` = `e6a6fea9` (before) and once with candidate
