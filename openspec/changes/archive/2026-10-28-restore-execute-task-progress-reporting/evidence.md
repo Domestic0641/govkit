@@ -80,3 +80,16 @@
 - 6.1 `paseo.mjs` and `tests/session-handoff.test.mjs` restored to `e6a6fea9` in `execute:` commit `f9d0377c967dbb6c90c34fcecef5d659c9199aec` (only those two files; 2+/5−). `git diff e6a6fea9 -- <both files>` is empty.
 - 6.2 Automated Evidence 1 on `f9d0377c` + records, no paid sessions: `openspec validate --strict` valid (`skip_specs` info only, zero deltas); `./osgk-test` 118/118 pass; `git diff --check` clean; diff-stat from `e6a6fea9` outside this change's directory lists only `.agents/skills/osgk-change-execute/SKILL.md` (41+/16−); `## Report every task` at line 25 and both `#report-every-task` links (step 6 and its pause paragraph) resolve.
 - 6.3 **Accepted limitation (design D7, owner option 1).** Manual Check 1's pass bar is not met and the owner accepts that. On Sonnet 5.5 at medium reasoning: B (before the fix) posted no per-task lines; A (D1 wording) passed 0/3; A2 (D4 tool-call-anchored wording) passed 0/3, with 4–5 lines per run; A3 (D4 plus the D5 packet line) passed 1/3 (A3/3), and A3/1 and A3/2 skipped the first one or two tasks' lines; D6 (plain `execute fixture-progress` prompt, no packet) posted 5 of 6 required lines, with only the 1.1 start missing. Compliance therefore improved from none to partial, but reporting is not reliable, and the packet line showed no benefit over a plain prompt (one run per arm, so the two cannot be separated). The D5 packet line is withdrawn (6.1); D4's skill wording stays. Making progress reporting independent of the model is left to a follow-up Improvement Capture for v2 `change.execute`. Change Review and Human Acceptance 1 remain pending.
+
+## Human Acceptance 1 and completion
+
+- **Human Acceptance 1:** accepted by the owner, "Approve and complete" (2026-10-28). The acceptance includes the Manual Check 1 limitation in § 6.3.
+- **Completion:**
+  - A = `ee4859e2`; T = `37cc77d2`; planning base B = `e6a6fea9`.
+  - The change is standalone, so no roadmap Status edit was needed.
+- **Archive:**
+  - Practice archive against T: `passed` (spec combination `passed`).
+  - Real archive: `2026-10-28-restore-execute-task-progress-reporting`, `specsUpdated: false` (`skip_specs`).
+  - Comparison against the practice result: `passed`.
+- **Links:** the change has no repository-relative outbound links, and nothing links to it, so no rewrites were needed.
+- **Strategic follow-up:** none in the roadmap. The owner was offered a follow-up Improvement Capture for model-independent progress reporting in v2 `change.execute`.
