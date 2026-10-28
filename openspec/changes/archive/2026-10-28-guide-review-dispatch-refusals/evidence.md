@@ -57,3 +57,10 @@
 - CR-3: "at Stage 2 routing" restored in `osgk-change-review` step 1; § 2.1–2.3 reconciliation corrected.
 - CR-4: § 3.1 records the 11 `agent-action-runtime` failures as a proof limitation (identical at base), not a pass; link and anchor checks confirmed passing.
 - Minor (wrap): overlong lines in the edited passages of `osgk-plan-review`, `osgk-change-review` and `review-and-response.md` re-wrapped; the only remaining long line is a single unbreakable link. The `--request-file` merge item is recorded only (no action).
+
+## Change Complete
+- Frame: GOVERNED, `osgk-change-complete`, accepted checkpoint A = `85439e43`; integration target T = `origin/main` `55ff76c3` (merge base `e6a6fea9`). Standalone change: no roadmap Status write.
+- Practice archive 1 returned `setup-failed` (untracked ignored `evidence/live/` raw L1 files). With owner approval ("Yes"), the ignored folder was moved, not deleted, to `/tmp/gr-live-evidence/evidence/` (outside the repository, not archived). Practice archive 2 against T: `passed`; whitespace checks clean; `specCombination` passed for `openspec/specs/governed-review/spec.md` (digest `223e9c5d…`).
+- Real archive (`openspec-native.mjs archive --json --yes`): archived as `2026-10-28-guide-review-dispatch-refusals`; specs updated: 3 added, 3 modified, 0 removed, 0 renamed (`governed-review`). `--compare-synced` against the saved rehearsal: `passed`.
+- `openspec validate --specs --strict`: 25 passed, 0 failed. `git diff --check`: clean.
+- Link inventory: one repository-relative link (`design.md` line 231, recovery standard) rewritten from `../../../` to `../../../../` for the archived depth; target exists.

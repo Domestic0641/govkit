@@ -228,7 +228,7 @@ change coverage" claim is recorded as a limitation.
   `balanced` policy; real Paseo workspaces or reviewer sessions; dagster-etl
   or any consumer repository.
 - **Recovery terms:** under the [recovery
-  standard](../../../.openspec-kit/standards/recovery.md). A completed run that
+  standard](../../../../.openspec-kit/standards/recovery.md). A completed run that
   fails its pass condition is a result for Change Review, not a rerun.
 - **Stop:** the budget is used up, the same setup failure happens 3 times, or a
   run tries to publish or to touch anything on the must-not-touch list.
