@@ -2,30 +2,60 @@
 
 ## Current baseline
 
-The roadmap was confirmed, reviewed and published on 2026-10-28. That
-episode, with the owner's confirmation, the standards check and the
-improvement scan, is in the
-[review history](review-history/2026-10-28-initial-roadmap-review.md).
+The roadmap was confirmed, reviewed and published on 2026-10-28. Closed
+episodes are in the [review history](review-history/README.md).
 
-## A4a proof correction (2026-10-28)
+## Routing, session and scope correction (2026-10-28)
 
-- **Origin:** Finding 2 of the `action-framework` runtime roadmap's review.
-  A4a's proof said the runtime's first card run (B1) uses `idea.intent` as
-  adopted in A4a. This roadmap's concurrency table runs B1 straight after
-  A5, so B1 runs before A4a exists.
-- **Owner approval:** given in conversation on 2026-10-28 ("Yes, do the
-  correction").
-- **Base:** `main` at `1bbcf4b8ea53`.
-- **Correction:** A4a's primary real-use proof is now this: the runtime's
-  renderer (C1) renders `idea.intent` from the adopted text and reproduces
-  the card that B1 ran on the draft. Nothing else changed.
+- **Owner direction and approval, given in conversation on 2026-10-28:**
+  - Routing must be seamless from cutover, in the same context or a fresh
+    one.
+  - The per-turn binding exists to catch the owner redirecting outside the
+    frame.
+  - Session management should move from Paseo into Pi, as part of a general
+    rule to move things upstream.
+  - Escalation should climb to higher models with retries, and ask the owner
+    beyond a set point.
+  - The owner then approved all recommendations: "I agree with all of your
+    recommendations. Please go ahead."
+- **Base:** `main` at `8422cbb6`.
+- **Changes:**
+  - **Source direction:** the four points above are recorded.
+  - **Principles:** a new principle, "Move things upstream", is added.
+  - **Cutover line:** two items move before cutover:
+    - automatic route launches through one launch interface, with the
+      session metadata entry;
+    - the per-message scope check.
+  - **After cutover:** the list now reads:
+    - the escalation ladder and inbox;
+    - Pi-native session creation, only if B3 fails it;
+    - the session graph and panel;
+    - the isolated-review tuning.
+  - **A6:** renamed, and it now has six parts:
+    - the session metadata entry (a label, not a binding), alongside the
+      session index and fork;
+    - automatic route launches;
+    - the per-message scope check, which replaces the integrity binding,
+      with confirmation that admission covers its protection.
+    A6 also gains a baseline input (today's handoff helper, model roles and
+    Pi extension), a proof case for launch and scope, and a split rule in
+    case it is too large for one change.
 - **Review:**
   - **Entry:** automatic.
   - **Coverage:** bounded.
-  - **Rigor:** Verification, in the same context.
-  - **Result:** The new line agrees with the concurrency table, with the
-    runtime roadmap's B1 and C1, and with the principle that the runtime
-    builds only from adopted text. No other finding. Stable.
+  - **Rigor:** Focused.
+  - **Isolation:** same context.
+  - **Stage 1:**
+    1. **Duplicated list.** The after-cutover list repeated the older one.
+       **Corrected** to one list.
+    2. **Consistency with the runtime roadmap.** The runtime roadmap's B3,
+       R, C3 to C6 and cutover line must carry the matching changes. That is
+       the next, separately committed correction under the same owner
+       approval. Not a finding here.
+    3. **Overlap.** The escalation ladder, inbox, graph and panel stay
+       outside A6, as the revised owner-configured models roadmap's items.
+       No finding.
+  - **Stage 2:** Stable.
 - **Validation:** the roadmap organization test, a local link check and
   `git diff --check`.
 

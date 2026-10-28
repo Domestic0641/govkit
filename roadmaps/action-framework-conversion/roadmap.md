@@ -34,6 +34,18 @@ Roadmap Develop run.
     another (described in A6), and a way to track sessions and content by
     idea so any session can be forked into a new or existing idea.
   - Conversion and runtime work run concurrently.
+- **Owner, 2026-10-28, later.**
+  - **Seamless routing at cutover.** Routing must work without manual owner
+    steps from the start, in the same context or a fresh one, as the
+    current kit's automatic handoffs already do.
+  - **Scope check on every message.** The per-turn binding exists to catch an
+    owner redirecting the conversation outside the current frame. v2 keeps a
+    per-message scope check and drops the session-integrity binding.
+  - **Move things upstream.** Session management belongs in Pi, not Paseo, so
+    the kit can later work in Pi without Paseo.
+  - **Escalation ladder after cutover.** Retries escalate to higher models,
+    and beyond a set point the agent asks the owner. This is built after
+    cutover; cutover keeps today's tiers and the round limit.
   - Today's Paseo interaction, session management and Governance routing keep
     working; rebuilding them is not part of the minimum for cutover.
 
@@ -68,15 +80,20 @@ work must be finished here before it.
   - the operations across related ideas;
   - the content-trace rule;
   - the session index and fork;
+  - automatic route launches through one launch interface, with the session
+    metadata entry;
+  - the per-message scope check;
 - the answers to the owner's open questions (A3).
 
 **After cutover, under the revised
 [owner-configured models roadmap](../owner-configured-models-toward-automated-lifecycle-handoffs/roadmap.md):**
 
-- the full session graph and Pi-native provenance;
-- the project control panel and inbox;
-- escalation and automated transitions;
-- the Paseo panel spike.
+- the escalation ladder and the inbox;
+- Pi-native session creation, only if the runtime's B3 shows it cannot be
+  built before cutover;
+- the session graph and project control panel, starting with the Paseo panel
+  spike;
+- the isolated-review tuning.
 
 That roadmap is revised separately, after this one and the runtime roadmap
 exist.
@@ -105,6 +122,9 @@ exist.
   item only from text adopted into `framework.md` (A4a or A4b). Every
   conversion item's review names any effect on runtime items already built or
   in progress.
+- **Move things upstream.** Use what Pi, Git and OpenSpec provide natively,
+  and write kit code only where they lack something. Paseo is a display and
+  convenience layer, never the record or the launcher of record.
 - **The agent does the thinking.** Where a design needs judgment (idea
   relationships, routing), the design relies on the agent's own analysis and
   records it, and adds no engine, store or state machine. Consistency comes
@@ -262,11 +282,11 @@ where the two meet.
 - **Primary real-use proof:** As A1a, with a replay of a delivered change
   through acceptance.
 
-### A6. Design routing and idea relationships
+### A6. Design routing, idea relationships and route launches
 
 - **Status:** Proposed.
 - **Outcome:** One agreed design, drafted as actions in the schema's shape,
-  for four parts.
+  for six parts.
   - **The routing adapter.** Every row the ledgers hold as
     `routing-layer:<topic>` is resolved one of three ways: handled by today's
     Governance, adapter work, or after cutover. The adapter itself:
@@ -290,32 +310,56 @@ where the two meet.
     piece of its content is traced to the idea, sequence or entry that now
     holds it. A review step checks that trace before the disposal is written;
     until then the idea stays open. No intellectual content is lost.
-  - **The session index and fork.** Each session is tagged with the ideas it
-    worked on, through the kit's Pi entries and commit trailers. A small index
-    lists each idea's sessions and content. One command forks any session
-    into a new or existing idea, through Pi's own fork.
+  - **The session metadata entry, index and fork.** When a session starts,
+    the kit writes one metadata entry into it: target, action, route commit
+    and parent session. The entry is a label, not a binding; the ledgers and
+    route commits stay the source of truth. With the commit trailers, a
+    session can be found from a commit and a commit from a session. A small
+    index lists each idea's sessions and content. One command forks any
+    session into a new or existing idea, through Pi's own fork.
+  - **Automatic route launches.** Each route says whether the next action
+    continues in the same context or starts in a fresh one. Fresh sessions
+    are launched without manual owner steps, with the plan-named model and
+    under `launch-approval`, at least as well as the current kit's handoffs.
+    Every route launches through one launch interface whose backend can
+    change: Pi-native creation where the runtime's B3 shows it works,
+    otherwise today's Paseo launcher.
+  - **The per-message scope check.** A Pi extension hook classifies each
+    owner message against the target and action in the session's metadata
+    entry, using `routing.owner-messages`: an answer, a question, feedback,
+    or a new request or target switch, which goes to routing. It replaces
+    the current per-turn integrity binding, whose authority role the
+    ledgers and admission take over. The design confirms that admission at
+    each action's start gives the protection the binding gave.
 - **Inputs:**
   - the held routing rows;
   - `docs/planning-lead.md`, extended rather than replaced;
   - `docs/infrastructure-requirements.md` §1, §2 and §4;
-  - the escalation rules of the owner-configured models roadmap.
+  - the escalation rules of the owner-configured models roadmap;
+  - the current kit's `session-handoff` helper, model roles and Pi
+    extension, as the baseline the launches must match.
 - **Why here:** The cutover needs it, and the runtime builds it after C3. It
   needs A3's answers to the infrastructure questions.
 - **Dependencies:** A3. It can run alongside A1. Routing rows that the A1
   sittings produce after A6 is accepted are placed by those sittings against
   A6's design, or held for A4b.
 - **Boundaries:**
-  - The full session graph, control panel, inbox and escalation are not
-    designed here.
+  - The full session graph, control panel, inbox and escalation ladder are
+    not designed here. Today's model tiers and the round limit stay.
   - No new engine, store or state machine.
-  - Today's working modes, frame confirmation, footer and message
-    classification stay as they are.
+  - Today's working modes, frame confirmation and footer stay until cutover.
+  - If Change Initiate finds the six parts too large for one change, A6
+    splits through a roadmap update into routing and idea relationships,
+    then route launches and the scope check.
 - **Primary real-use proof:** Replayed on two real overlapping ideas, the
   drafted workflow:
   - recommends a merge and a redirect;
   - after one approval, carries them out step by step;
   - leaves a trace that accounts for every piece of the source ideas'
     content.
+  Replayed on a real change, a route to a fresh-context review launches
+  without manual steps, and an owner message that switches target is caught
+  and sent to routing.
   The audit confirms that every `routing-layer:<topic>` row held when A6 runs has a
   destination.
 
