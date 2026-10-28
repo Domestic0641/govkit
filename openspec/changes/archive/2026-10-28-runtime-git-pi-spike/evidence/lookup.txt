@@ -1,0 +1,38 @@
+$ node spike/pi-session.mjs lookup ~/.cache/osgk-b3-spike 22144b4e850e388e31219e8af854aa0b7bcf827c
+{
+  "commit": "22144b4e850e388e31219e8af854aa0b7bcf827c",
+  "sessionId": "01a180d7-22d6-770a-a309-a55994140075",
+  "entryId": "9d1b748a",
+  "foldersListed": 241,
+  "file": "/home/ubuntu/.pi/agent/sessions/--home-ubuntu-.cache-osgk-b3-spike--/2026-10-28T04-49-05-238Z_01a180d7-22d6-770a-a309-a55994140075.jsonl",
+  "entry": {
+    "id": "9d1b748a",
+    "type": "message",
+    "role": "user",
+    "content": "B3 spike child session: first owner message for idea runtime-git-pi-spike."
+  }
+}
+exit 0
+
+$ git log ideas --grep='^Osgk-Session: 01a180d7-22d6-770a-a309-a55994140075$' --format=%H
+22144b4e850e388e31219e8af854aa0b7bcf827c
+ac0cbb73a7101f0c6b786622a91d8dacfebbd933
+
+$ node spike/pi-session.mjs lookup ~/.cache/osgk-b3-spike 3231db28 (decoy, contrast)
+{
+  "commit": "3231db28f8a90498a9322666d660e1cc7c3c4c1f",
+  "sessionId": "01a180d7-22d4-770a-a309-a55659a3ea02",
+  "entryId": "fd0b0723",
+  "foldersListed": 241,
+  "file": "/home/ubuntu/.pi/agent/sessions/--home-ubuntu-.cache-osgk-b3-spike--/2026-10-28T04-49-05-237Z_01a180d7-22d4-770a-a309-a55659a3ea02.jsonl",
+  "entry": {
+    "id": "fd0b0723",
+    "type": "message",
+    "role": "user",
+    "content": "B3 spike parent session"
+  }
+}
+
+$ lookup on main HEAD (no trailers, negative)
+commit main has no Osgk-Session or Osgk-Session-Entry trailer
+exit 1

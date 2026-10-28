@@ -1,0 +1,111 @@
+real 1 (review):      ac0cbb73a7101f0c6b786622a91d8dacfebbd933
+decoy:               3231db28f8a90498a9322666d660e1cc7c3c4c1f
+real 2 (disposition): 22144b4e850e388e31219e8af854aa0b7bcf827c
+== AE1 after
+branch: main
+porcelain: []
+hash: 15684ccfc18f2cbafb2d6846b2d2bd821203e6c5bd5f58c5df9f7d4ba179761d  -
+HEAD: 37cc77d215955ad99fc45e66e7f1e4fdf3f9b558
+== ideas log (3 commits)
+22144b4e850e388e31219e8af854aa0b7bcf827c change.propose → change.review-plan: meaning written
+Osgk-From: change.propose
+Osgk-Route: meaning written
+Osgk-Decided: approve-meaning=approve
+Osgk-To: change.review-plan
+Osgk-Target: idea/runtime-git-pi-spike
+Osgk-Writes: idea-ledger/disposition
+Osgk-Session: 01a180d7-22d6-770a-a309-a55994140075
+Osgk-Session-Entry: 9d1b748a
+
+3231db28f8a90498a9322666d660e1cc7c3c4c1f idea.intent → idea.research: pursue now
+Osgk-From: idea.intent
+Osgk-Route: pursue now
+Osgk-Decided: approve-and-pursue-now=approve and pursue now
+Osgk-To: idea.research
+Osgk-Target: idea/runtime-git-pi-spike-decoy
+Osgk-Writes: idea/intent, idea-ledger/review
+Osgk-Session: 01a180d7-22d4-770a-a309-a55659a3ea02
+Osgk-Session-Entry: fd0b0723
+
+ac0cbb73a7101f0c6b786622a91d8dacfebbd933 idea.intent → idea.research: pursue now
+Osgk-From: idea.intent
+Osgk-Route: pursue now
+Osgk-Decided: approve-and-pursue-now=approve and pursue now
+Osgk-To: idea.research
+Osgk-Target: idea/runtime-git-pi-spike
+Osgk-Writes: idea/intent, idea-ledger/review
+Osgk-Session: 01a180d7-22d6-770a-a309-a55994140075
+Osgk-Session-Entry: 9d1b748a
+
+== ideas tree
+100644 blob 5184c319480a78b891a4ca5a799edbe666bd9065	ideas/runtime-git-pi-spike-decoy/idea-ledger.md
+100644 blob c64b1f2320312fa8c410920761e447932851512b	ideas/runtime-git-pi-spike/idea-ledger.md
+== git show ideas:ideas/runtime-git-pi-spike/idea-ledger.md
+# Idea ledger · idea runtime-git-pi-spike · `ideas/runtime-git-pi-spike/idea-ledger.md`
+
+---
+
+entry: 1
+kind: review
+record: idea-ledger
+idea: runtime-git-pi-spike
+action: idea.intent
+route: pursue now
+date: 2026-10-28
+session: 01a180d7-22d6-770a-a309-a55994140075
+source: roadmaps/action-framework/roadmap.md item B3 at 37cc77d2; the owner's direction in Pi session 01a180bd
+purpose: check that the B3 objective (can v2 records and sessions be linked with native Git and Pi alone?) is stated as the owner approved it before research starts
+authority: owner, 2026-10-28, "Start b3"
+base: 37cc77d2
+summary: the objective line passes; B3 is pursued now as a spike
+subject: intent
+coverage: new
+rigor: Verification
+result: pass
+
+## Coverage and rigor
+Reviewed: the B3 objective from the runtime roadmap, against the owner's "Start b3". Coverage new: the first review of this idea. Rigor Verification: four observable checks, a throwaway clone, no model calls, every effect reversible except two small session files. Round 1.
+
+## Isolation
+none. idea.intent carries no Isolation.
+
+## Lines
+
+### review-objective · the B3 objective, before approval
+Checked at `37cc77d2`. Reference: roadmap item B3 and its four checks. Result: pass. The objective names the four checks, what each failure changes (C2 or R) and the boundary (no ledger format or launch backend decision).
+
+## Limitations
+Spike entry: written by the B3 spike to test the `ideas` branch and its trailers, not by the v2 runtime.
+
+---
+
+entry: 2
+kind: disposition
+record: idea-ledger
+idea: runtime-git-pi-spike
+action: change.propose
+route: meaning written
+date: 2026-10-28
+session: 01a180d7-22d6-770a-a309-a55994140075
+source: the B3 plan meaning, its three host effects and its model choices, presented to the owner in Pi session 01a180bd
+purpose: record that the idea became change runtime-git-pi-spike, and where
+authority: owner, 2026-10-28, "Approve"
+base: 37cc77d2
+summary: became change runtime-git-pi-spike @ 37cc77d2
+outcome: became
+target: change runtime-git-pi-spike @ 37cc77d2
+
+## Why
+The owner approved the plan meaning, the three host effects and Opus 5.5 at medium for the spike, so the idea is delivered as one governed change.
+
+## How far it got
+Not applicable (became).
+== AE2 anchored: git log ideas --grep='^Osgk-Target: idea/runtime-git-pi-spike$' --format=%H
+22144b4e850e388e31219e8af854aa0b7bcf827c
+ac0cbb73a7101f0c6b786622a91d8dacfebbd933
+== contrast, unanchored: --grep='Osgk-Target: idea/runtime-git-pi-spike'
+22144b4e850e388e31219e8af854aa0b7bcf827c
+3231db28f8a90498a9322666d660e1cc7c3c4c1f
+ac0cbb73a7101f0c6b786622a91d8dacfebbd933
+== decoy target: --grep='^Osgk-Target: idea/runtime-git-pi-spike-decoy$'
+3231db28f8a90498a9322666d660e1cc7c3c4c1f
