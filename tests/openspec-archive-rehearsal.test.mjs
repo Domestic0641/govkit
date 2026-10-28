@@ -835,3 +835,30 @@ test('blocking whitespace hints distinguish captured evidence, correctable specs
     .every(item => item.disposition === 'preserved-evidence' && item.hint === undefined));
   assert.deepEqual(await snapshot(root), before);
 });
+
+test('surplus terminal blank lines in change Markdown are correctable; evidence, trailing spaces, fences and hard breaks are not', async t => {
+  const root = await fixture(t);
+  git(root, ['branch', 'target']);
+  const change = join(root, 'openspec/changes/canary-change');
+  const source = name => `openspec/changes/canary-change/${name}`;
+  await mkdir(join(change, 'evidence'), { recursive: true });
+  await writeFile(join(change, 'design.md'), `${await readFile(join(change, 'design.md'), 'utf8')}\n`);
+  await writeFile(join(change, 'proposal.md'), `${await readFile(join(change, 'proposal.md'), 'utf8')}Trailing spaces.  x\nSpaces.   \n`);
+  await writeFile(join(change, 'fence.md'), 'text\n```\ncode\n\n');
+  await writeFile(join(change, 'break.md'), 'line  \n\n');
+  await writeFile(join(change, 'evidence/notes.md'), 'captured\n\n');
+  await commitAll(root, 'Change Markdown whitespace inputs');
+  const findings = cli(root).output.whitespace.findings;
+  const named = name => findings.filter(item => item.path.endsWith(`/${name}`));
+  const eof = name => named(name).find(item => item.message === 'new blank line at EOF.');
+  assert.deepEqual(eof('design.md').hint, { kind: 'completion-correctable', sourcePath: source('design.md') });
+  assert.equal(named('proposal.md').length, 1);
+  assert.equal(named('proposal.md')[0].message, 'trailing whitespace.');
+  assert.equal(named('proposal.md')[0].hint, undefined);
+  assert.equal(eof('fence.md').hint, undefined);
+  assert.equal(eof('break.md').hint, undefined);
+  assert.deepEqual(eof('notes.md').hint, { kind: 'preserved-evidence-candidate', sourcePath: source('evidence/notes.md') });
+  const qualified = cli(root, ['--preserved-evidence', source('evidence/notes.md')]).output.whitespace.findings
+    .filter(item => item.path.endsWith('/evidence/notes.md'));
+  assert.ok(qualified.length && qualified.every(item => item.disposition === 'preserved-evidence' && item.hint === undefined));
+});

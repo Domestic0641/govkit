@@ -414,7 +414,9 @@ with these exact values:
   nothing. Do not mutate delivery, plan, roadmap, tasks, or acceptance.
 - Re-read delivery against proposal, deltas, design, tasks, roadmap, standards,
   proof, and limitations. Run strict OpenSpec validation, focused delivery
-  checks, links/structure, and `git diff --check`.
+  checks, links/structure, and the [checkpoint whitespace check](../../../.openspec-kit/standards/operations-and-handoffs.md#check-staged-whitespace-against-the-base)
+  (staged paths compared with the work's base: on a change branch,
+  `git merge-base HEAD <default branch>`; never the run's starting commit).
 - Supply Operations only exact record paths, evidence dependencies,
   predecessor mutation-owner prefix/message, handoff, and stop conditions.
 - Once substantive Change Review assesses an exact commit as its baseline or
