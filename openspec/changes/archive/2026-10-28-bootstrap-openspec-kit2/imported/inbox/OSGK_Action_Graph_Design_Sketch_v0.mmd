@@ -1,0 +1,18 @@
+%% OSGK exploratory architectural sketch — not accepted workflow policy
+flowchart TD
+  PM["Approved protected meaning"] --> CI["change-initiate.plan"]
+  CI -->|complete plan checkpoint| PR["plan-review.enter"]
+  PR -->|admitted.fresh| NS["Effect: create + verify fresh Pi session"]
+  PR -->|admitted.same| SC["Effect: use qualified current context"]
+  PR -->|blocked / insufficient scope| STOP["Rescope or blocked result"]
+  NS --> RV["plan-review.review"]
+  SC --> RV
+  RV -->|correction.required| UP["change-update.revise-plan"]
+  UP -->|review again| PR
+  RV -->|stable / execute eligible| EX["change-execute.deliver"]
+  EX -->|verified delivery| CR["change-review.review"]
+  CR -->|implementation correction| EX
+  CR -->|protected plan correction| UP
+  CR -->|acceptance required| H["Governed owner-attention request"]
+  H -->|valid owner decision| CR
+  CR -->|accepted + qualified completion effects| CO["change-complete.integrate"]

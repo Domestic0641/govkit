@@ -1,0 +1,47 @@
+# Conversion workspace
+
+These are the working files for the
+[action-framework conversion roadmap](../roadmap.md): the mapping ledgers, the
+action and catalogue drafts, the mapping method, the status log and the
+handoffs. Roadmap items A2, A3 and A4a edit and run them. They state no kit
+behavior and are not normative.
+
+The current design is in [`openspec-kit2/`](../../../openspec-kit2/README.md),
+not here. This folder came from the former `osgk-design` repository. Paths inside
+it keep their original layout, so links between the working files still work.
+Links to files that went elsewhere use the old paths; look them up in
+`migration-manifest.tsv` in the `imported/` folder of the change
+`bootstrap-openspec-kit2` (under `openspec/changes/archive/` once archived).
+
+Working-directory and path instructions inside the moved files (handoffs, launch
+prompts, `docs/mapping-brief.md`) refer to the former `~/Dev/osgk-design`
+repository. They now mean this folder, or `openspec-kit2/` for canonical files,
+through `imported/migration-manifest.tsv`.
+
+## What is here
+
+| Path | What it is |
+| --- | --- |
+| `conversion/<workflow>/` | One folder per workflow: its sources, ledger, candidates and the sheet for the owner. |
+| `drafts/`, `drafts.md` | The action and catalogue drafts and their mapping files. |
+| `docs/` | The mapping brief and method, the conversion brief, and the roadmap, task, routing and rule drafts. Handoffs are in `docs/handoffs/` and review prompts in `docs/review-prompts/`. |
+| `STATUS.md`, `HANDOFF.md` | The former workspace's status log and numbered handoff decisions. They are history and context; the roadmap ([`../roadmap.md`](../roadmap.md)) is the plan of record. |
+| `bin/` | The mapping scripts (below). |
+
+## Run the mapping scripts
+
+Run them from this folder. They import their modules from
+`openspec-kit2/bin/lib/` and read `framework.md` from `openspec-kit2/`. They find
+the kit through `--kit`, then `OSGK_KIT`, then the nearest parent folder that
+holds `.openspec-kit`.
+
+```
+node bin/check-mapping.mjs <workflow>
+node bin/skeleton.mjs <workflow>
+node bin/check-ledger.mjs <workflow> <card-id>
+```
+
+`check-ledger.mjs` is a tool from the earlier card stage. It reads the converted
+card from `actions/<card-id>.md`, and those cards were moved to history with the
+rest of the superseded files. Copy or link the `actions/` folder from the
+`imported/` folder of the change `bootstrap-openspec-kit2` here to run it.

@@ -1,0 +1,22 @@
+# Source set for the Planning workflow (idea.intent, idea.research, research.execute,
+# idea.propose-sequence, change.propose). Kit at the commit named in STATUS.md.
+# Format: <kit path> (whole file) | <kit path>#<exact heading> (one section) | <path>.yaml | <dir>/
+# Skills: the planning halves of the three proposing workflows, and the upstream Explore stance.
+.agents/skills/osgk-change-initiate/SKILL.md
+.agents/skills/osgk-roadmap-develop/SKILL.md
+.agents/skills/osgk-improvement-capture/SKILL.md
+.agents/skills/openspec-explore/SKILL.md
+# Standards the planning skills cite. Whole files: their sections were ledgered once in
+# provenance/rules-ledger.md (carry-forward notes point there); recheck at the new commit.
+.openspec-kit/standards/research-and-decisions.md
+.openspec-kit/standards/planning-and-exploration.md
+.openspec-kit/standards/change-boundaries.md
+.openspec-kit/standards/roadmaps.md
+.openspec-kit/standards/improvement-proposals.md
+# Specs the planning actions implement.
+openspec/specs/change-initiation/spec.md
+openspec/specs/roadmap-development/spec.md
+openspec/specs/improvement-reporting/spec.md
+openspec/specs/evidence-driven-exploration/spec.md
+openspec/specs/experiment-readiness/spec.md
+# Helpers, facts, frame rules and the governed-work spec are the cross-cutting set (conversion/frame/).

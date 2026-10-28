@@ -1,0 +1,1334 @@
+# Status
+
+Kit checkpoint all locators refer to: `main@fdc4dc43` (moved from `791b4317`
+on 2026-10-25, 343 commits; see "Checkpoint move" below). Earlier ledgers
+(`conversion/change-initiate/`, `provenance/rules-ledger.md`) were read at
+`791b4317` and `25154c6b`; their rows are carried forward and rechecked by the
+mapping, not redone.
+Mode of this workspace: non-normative design; owner-approved on 2026-10-18 as a
+scratch workspace outside the kit repository. Not under OSGK governance: the
+plan of record is this file, one commit per sitting, checker at zero.
+
+## Plan of record: mapping the kit to the action schema (2026-10-25)
+
+The action schema (`schema/action-schema.md`) is settled enough to map every
+element of the kit that informs agent behaviour to one schema element, distil
+it, and draft every action and catalogue item as a reference for the owner's
+own authoring of `framework.md`. Method, roles, vocabulary and decision
+register: `docs/mapping-brief.md`. Every sitting is a fresh session working
+from the files alone.
+
+**Roles.** Converter (Claude Opus 5.5): inventory, plain classification,
+settled catalogue entries, audits. Distiller (Claude Fable 5.1): brief and
+register, hard classification, distillation, action drafts, conflicts.
+
+**Phases, per workflow.** 1 inventory [converter] → 2a plain classification
+[converter] → 2b the rest [distiller] → 3 distillation [distiller] → 4a
+catalogue drafts [converter] → 4b action drafts [distiller] → 5a audit
+[converter, fresh] → 5b for-owner sheet [distiller] → owner review.
+
+**Workflows, in order.** planning (`idea.intent`, `idea.research`,
+`research.execute`, `idea.propose-sequence`, `change.propose`) → frame
+(preamble, catalogues, profiles: the cross-cutting sources) → change
+(`change.write`) → review (`review.planning`, named `review.plan` until
+2026-10-27, `review.delivery`, `review.worker`,
+`review.dispose`, and the self-check review steps of the producing actions;
+2026-10-26, `docs/review-design.md` and brief §13 "gate reviews are
+actions") → execute (`change.execute`, `execute.worker`) → complete
+(`change.complete`). The routing layer is held (brief M8). Thirteen actions
+since the evening of 2026-10-26.
+
+**`framework.md` waits for the drafts' adoption** (owner, 2026-10-27,
+remediation R1+R5). Its rules, Facts and Commands catalogues and its preamble
+keep their old format (no Intent, no Statement style, no rigor-label changes)
+until the owner adopts the drafts; a sitting edits them only where they
+contradict a decision.
+
+**Where each workflow stands:** `conversion/<workflow>/progress.md`.
+
+| Workflow | State |
+|---|---|
+| planning | passes 1 to 5b done (2026-10-25): 1,518 rows, 0 problems under `--strict`; drafts of the five actions and 28 rules in `drafts/planning.md`; conflicts C1–C3, the decisions after the 5a audit, the for-owner sheet's Q1–Q9 and the escape routes all decided by the owner and propagated the same day to the register, brief, schema, `framework.md`, templates, ledger, distillation, drafts and mapping. Owner review in progress: the owner's spot-read of the drafts remains |
+| frame | passes 1–4c done (2026-10-26): 2,547 rows, 0 review, 0 conflict; 63 distillation groups (G62 `review.plan`, G63 `review.delivery` added in 4c); `drafts/frame.md` holds the preamble (3 topics), 23 rule items (3 complete, 20 addenda to the planning rules), 3 information, 4 facts, 15 commands and 4 profiles, all `draft`, with `drafts/frame.mapping.md`; C1–C3 and the owner decisions after 4a (observers, O1, O5, templates) applied; pass 4c re-pointed the 54 plan-review, delivery-review and execution-approval rows and the drafts to `review.plan` and `review.delivery` (for-owner A12); checker non-strict 0 problems, `--strict` 27, all rows held for other workflows (A5, T6). Template proposals await the owner in `conversion/frame/for-owner.md`. Rules merge done (2026-10-26): the 23 rule items are retired into `drafts/rules.md` (31 whole rules with Intent and lead-phrase Statements; `drafts/rules.mapping.md`); the web-review tooling closed T4 and T6, so `--strict` is 18 (A5 only). Templates sitting done (distiller, 2026-10-26): every template under `templates/` carries its declared properties as `key: value` lines above the body (the "Outcome", "Target", "Kind" and "Decision" headings became properties), the frame's four template proposals are applied, and `templates/examples/` holds one populated example per template (16) and two end-to-end runs (planning ledger 13 entries, change ledger 10) of one imagined change; 7 questions and the rule-named items are in `conversion/frame/for-owner.md`; checker unchanged (planning 0, frame 18). Owner review of the templates done 2026-10-27 (nine decisions). Propagation done (distiller, 2026-10-27): the nine decisions carried through `framework.md`, the schema, the planning and frame drafts and mapping, the rules, both ledgers and distillations, the brief's register and §13, and `templates/` (folder renamed `idea-ledger`, four templates and their examples retired, the runs and timeline rewritten without the parked stretch); checker planning 0, frame 18; `framework.md` 0 problems. Next: the owner's spot-read of the drafts; the change workflow's pass 0 |
+| change | passes 0–4b done (2026-10-27): 682 rows (673 plus 9 decision rows), 0 problems, 0 warnings, 0 `review:`; `--strict` 23, all `change.execute/step:*` rows held for the execute workflow. Passes 2b, 3, 4a and 4b ran as **sitting A of the compressed-pass trial** (distiller, Claude Fable 5.1, high; four commits `mapping(change): pass <n> distiller (trial)`): 2b sample seed 20261027, 27 rows, 0 corrections, 2 judgment calls re-pointed (R103a, R137); `distillation.md` 351 rows in 43 groups; `drafts/change.md` holds the preamble topic `open-items`, the `change` item with the specs, tasks and drafts entries, the `change.write` command and the `change.write` action (five steps, four records, the plan written route); `verification.by-risk` drafted whole and six shared rules extended in `drafts/rules.md`; `drafts/change.mapping.md`; 0 conflicts, departures D1–D3 and F1–F5, questions Q1–Q4. **Sitting B** done 2026-10-27 (converter, Claude Opus 5.5, high; passes 5a and 5b with the compression assessment; `conversion/change/audit.md`, `for-owner.md` rewritten): 5a sample seed 20261028, 36 of 351 rows, 0 misses; independent 2b sample seed 20261029, 26 rows, 0 misclassified; the distiller's sample reproduced exactly; 49 elements, 1 contradicting (AU2), 3 light; 4 conditions lost (1 medium); **AU1 material**: 60 rows planning G29/G33 and the frame hold for `change.write` uncited, six task-writing duties in no draft. Verdict: **keep with named adjustments** (cross-ledger held groups listed in the prompt, departures checked against the schema, cross-item additions placed). Remediation A done 2026-10-27 (distiller; AU1: 60 held rows dispositioned in `distillation.md` Part E, the six duties in the drafts; `770b001`). Owner decisions the same day on AU2, AU3, AU5, Q4, Q5 and the several-findings rule. Remediation C done 2026-10-27 (distiller, Claude Fable 5.1, medium): the decisions applied to `drafts/change.md` (re-entry runs the whole action; unticked tasks the writer's; the specification impact the design's, Context plainly `same`), with leave to `drafts/planning.md` (the design's specification-impact statement; the fresh-planner Context contingency on `change.propose` and `idea.intent`, "absent: same" for the owner to confirm) and `drafts/frame.md` (the origin entry's `change`, `idea`, `item`, `summary` properties; the review entry's one route and `overtaken`; `plan.progress` read by `change.write`); frame ledger R267, the 17 documentation rows and R2132 re-pointed (`prop:`); change ledger Notes and distillation updated, D2 and F1 retired; checker change 0 and strict 23, planning 0 and 0, frame 0 and strict 18 (R475b plus the 17 `plan-documentation` rows the checker cannot resolve across drafts: `framework.md`'s `change.write` lacks the step). Remediation B done 2026-10-27 (converter, Claude Opus 5.5, medium; AU4, AU6–AU10; `a9b2ed6`, then the owner's three answers applied: AU4 placed, R121 and R133 `superseded:M4`, Q3 yes). Next: owner review of the change drafts |
+| review, execute, complete | not started; `sources.txt` written when the previous workflow reaches owner review |
+
+## Next step
+
+**Step 2 of the fold (owner).** The owner runs `osgk-roadmap-develop` in the
+kit, with `docs/kit-roadmap-draft.md` and `HANDOFF.md` as input. Step 1, the
+fold preparation (roadmap draft edits, sanitizing, relative paths in `bin/`),
+is done and tagged `osgk-design-final`; the decisions behind it are the last
+decision-log entry. Steps 3 onward (the bootstrap change that imports this
+workspace as `openspec-kit2/`, then the other items) run in the kit.
+
+**Frozen 2026-10-27 (closing sitting).** This plan of record is frozen and
+continues as a roadmap in the OSGK kit repository. The register of what is
+settled, drafted and open is `HANDOFF.md`; the input draft for the kit's
+planning workflow is `docs/kit-roadmap-draft.md` (conversion, experiment and
+runtime groups). Everything below is kept as the record of where the work
+stood; its open items are carried in `HANDOFF.md` §c.
+
+**Propagation remediation (last state before the freeze).** The audit is done
+(`conversion/propagation/audit.md`, `3511abe`); the owner answered its
+questions on 2026-10-27 (decision log, last entry). Sitting R1+R5 is done
+(distiller, 2026-10-27; `framework.md`, the schema, the brief, two drafts and
+two templates). Next, in order:
+
+1. **Sitting R2+R4**, two launches in order, prompt
+   `conversion/propagation/launch-prompt-remediation-r2-r4.md`: part 1
+   (converter, Claude Opus 5.5, **medium**): PA8, PA12, PA19, PA21 and
+   PA22–PA24, with `docs/infrastructure-requirements.md` §3 rewritten to the
+   current design: **done** 2026-10-27 (commit `remediation R2+R4 part 1:
+   drafts, templates and secondary documents (converter)`; `framework.md`,
+   `drafts/planning.md`, `drafts/frame.md`, `drafts/change.md`, schema §5,
+   four template and example files, `docs/infrastructure-requirements.md` §3,
+   `docs/review-design.md`, `docs/principles.md`; checker unchanged, planning
+   0 and 0 with 26 warnings, frame 0 and strict 1, change 0 and strict 23;
+   `framework.md` 0 problems). Part 2 (distiller, Claude Opus 5.5, **high**):
+   PA14's catalogue merges: **done** 2026-10-27 (commit `remediation R2+R4
+   part 2: catalogue merges (distiller)`; `change` whole in
+   `drafts/change.md`; `admission`, `openspec-show`, `blocked-route` and
+   `record-header` whole in `drafts/frame.md`; `research`, `project.context`
+   and `planner` whole in `drafts/planning.md`; the other copies are one-line
+   pointers; three mapping files record the merge; two conflicts left for the
+   owner in Kit source (`blocked-route`, `project.context`); checker
+   unchanged; `framework.md` 0 problems). **R2+R4 done.**
+2. **R3: deferred to the kit roadmap (see closing sitting).**
+
+Then, as planned under item 6 below: the owner review of the change drafts,
+and the review, execute and complete workflows in the compressed shape. The
+review and execute workflows' pass 0 also take the owner's ledger direction
+of 2026-10-27 (decision log, last entry: review lines name what they review;
+verify drafted-but-unverified work on execution re-entry).
+
+For the owner, outside the sittings: `bin/lib/framework.mjs` line 61's
+comment on `tick` predates the tasks entry's two writers; and Records
+conditions wait for a structured `when:` part in `bin/` (decision C), so
+`framework.md`'s Records lines are edited by hand only.
+
+Order of sittings from here (owner, 2026-10-26, evening). Each is a fresh
+session with its own launch prompt; the first prompt is written, the others
+are written by the sitting before them.
+
+1. **Rules merge** — done 2026-10-26 (`drafts/rules.md`, `drafts/rules.mapping.md`; commit `mapping(rules): merge distiller`). Was: (distiller, Claude Fable 5.1, **high**; prompt
+   `conversion/frame/launch-prompt-distiller-rules.md`). Writes
+   `drafts/rules.md`: all 31 rules whole, planning's 28 with the frame's 20
+   addenda merged in and the frame's 3 complete items, each with an Intent,
+   the Statement in lead-phrase paragraphs, no codes in the text, duplicate
+   conditions cut and recorded; removes the Rules sections from
+   `drafts/planning.md` and `drafts/frame.md`; points both mapping files at
+   the new file. May edit `drafts/planning*.md` for this purpose only.
+2. **Templates** — done 2026-10-26 (commit `templates: properties, proposals
+   and examples (distiller)`; 16 templates, 16 examples, 2 runs under
+   `templates/examples/`; questions in `conversion/frame/for-owner.md`).
+   Was: (distiller, Claude Fable 5.1, **medium**; may edit
+   `templates/`). Puts each entry's properties as `key: value` lines above
+   the body, distinct from the prose headings; applies the frame's template
+   proposals; writes one realistic populated example per template and one
+   example run of the planning ledger and the change ledger showing every
+   entry kind in sequence, under `templates/examples/`.
+3. **Web review of the drafts** (converter, Claude Opus 5.5, **medium**;
+   may edit `bin/`). Extends `bin/framework-server.mjs`, or adds a sibling
+   on the same site, to render `drafts/*.md` (actions, rules, catalogues)
+   and `templates/` with their examples, read-only, as it renders
+   `framework.md`. May also fix tooling T4 and T6. Independent of 1 and 2
+   and may run in parallel with them.
+4. **Owner review** of the planning and frame drafts, the rules and the
+   templates, in the web interface. The planning spot-read (open since
+   2026-10-25) is done here. Templates reviewed 2026-10-27: nine decisions
+   in the decision log (no parked state; corrections by reach; numbered
+   entries with front-matter headers; `idea-ledger`; the intent summary;
+   `research assessment`; review subjects; rigor labels; `review.plan` as
+   judgments across the plan). The drafts spot-read remains.
+5. **Propagation of the 2026-10-27 decisions** — done 2026-10-27 (commit
+   `propagate: owner decisions of 2026-10-27 (distiller)`; the nine decisions
+   and where each landed are listed in `conversion/frame/for-owner.md`,
+   "Propagation"; checker planning 0, frame 18, `framework.md` 0 problems).
+   Was: (distiller, Claude Fable 5.1,
+   **high**; prompt `conversion/frame/launch-prompt-distiller-propagation.md`).
+   Applies the nine decisions to `framework.md`, the schema, the planning
+   and frame drafts and mapping, the planning ledger and distillation, the
+   brief's register and §13, and `templates/` (folder rename, four
+   templates retired, examples and runs without the parked stretch);
+   checker back to planning 0, frame 18.
+6. **Change workflow** — pass 0 done 2026-10-27 (distiller, Claude Fable
+   5.1, medium); passes 1 and 2a done 2026-10-27 (converter, Claude Opus 5.5,
+   medium; commits `mapping(change): pass 1-2a converter — <file>`);
+   **sitting A** of the compressed-pass trial done 2026-10-27 (distiller,
+   Claude Fable 5.1, high; passes 2b, 3, 4a and 4b, one commit each;
+   handoff note in `conversion/change/progress.md`); **sitting B** done
+   2026-10-27 (converter, Claude Opus 5.5, high; `conversion/change/audit.md`;
+   verdict: keep the compressed shape with named adjustments). Remediation
+   Part A done 2026-10-27 (distiller, Claude Fable 5.1, high; AU1 fixed,
+   commit `770b001`); the owner answered AU2, AU3, AU5, Q4 and Q5 the same
+   day and added the several-findings rule (decision log, last two entries).
+   Next, in order: **remediation C** (distiller, Claude Fable 5.1,
+   **medium**; prompt `conversion/change/launch-prompt-distiller-remediation-c.md`)
+   applies those decisions to the change drafts, the preamble topic, the
+   planning and frame drafts and the ledger notes; **remediation Part B**
+   (converter, Claude Opus 5.5, **medium**;
+   `conversion/change/launch-prompt-remediation.md`, with AU6 re-read
+   against the moved no-delta text); then owner review of the change drafts;
+   then review, execute, complete in the compressed shape with the audit's
+   four adjustments written into their prompts, the review workflow's pass 0
+   taking `review.dispose`'s one-route reading and the review line's
+   `overtaken` resolution.
+
+**Propagation audit (prepared 2026-10-27, distiller; awaiting the owner's
+confirmation to launch).** An independent reviewer (Claude Fable 5.1, high,
+fresh session; findings only) checks that every decision in the decision log
+from 2026-10-24 on reached `framework.md`, the schema, the drafts, the
+templates and the brief, lists rows held and never taken up, and leftovers
+of retired terms. Prompt: `conversion/propagation/launch-prompt-audit.md`;
+starting material (decision index, checker output, retired-term sweep with
+the lines behind each hit, known items, scope question):
+`conversion/propagation/starting-material.md`. The audit writes
+`conversion/propagation/audit.md`. Two things for the owner before launch:
+whether `docs/infrastructure-requirements.md`, `docs/review-design.md` and
+`docs/principles.md` are audited as a secondary set (recommended yes), and
+whether the 26 AU12 rows are absorbed into `drafts/planning.md` first
+(recommended no: the audit records them in one line and a planning sitting
+takes them afterwards).
+
+Decided by the owner 2026-10-27 (decision log), not yet propagated: the
+support-material wording (propagated by remediation R1+R5); the change's front matter in the ledger's origin
+entry (revised from `proposal.md` the same day; remediation C carries it);
+the intent summary naming the capabilities or specs the objective concerns
+(already applied as assumed). Schema §6b's start-step sentence and M14's are
+the owner's to rewrite after the whole-action re-entry decision (M14 rewritten
+in place by remediation R1+R5).
+
+For later, after the change drafts' owner review: the three-entry-case test
+plan (decision log 2026-10-27, last entry): a third example run under
+`templates/examples/` from a delivered change whose objective is corrected,
+then one scenario per case in the specs, then live runs.
+
+For later, not now: the owner's idea of using OSGK for non-software outcomes (donor impact reports) through a core and domain packs, with the agent's assessment, the pack contract, the recursion (OSGK building its own overlay) and the steps to take once the software version has run, is recorded in `docs/domain-packs.md` (2026-10-27).
+
+In parallel, the owner replaces the draft wording of 2026-10-26 in
+`schema/action-schema.md` and `framework.md` and answers the six
+`framework.md` observations from the frame audit (AU17, in
+`conversion/frame/for-owner.md`), which the change and execute sittings
+will otherwise inherit as they stand.
+
+## Checkpoint move 791b4317 → fdc4dc43 (2026-10-25)
+
+Thirty source files changed. No skill or standard heading was removed in the
+planning sources, so earlier rows carry forward by locator. Largest changes:
+`governed-work` spec (16 requirements added, 21 removed), `plan-review` and
+`governed-review` specs, the plan-review, change-review, execute and complete
+skills, `harness-workspaces` and `testing-and-evidence` standards (11 new
+sections), a new `live-behaviour-checks` spec and `session-admission.yaml`.
+The merged change `return-planning-to-planner` moves Change Review into the
+planner's session and keeps the latest planner and executor open: it touches
+brief decision M3 and the review workflow's Context values, so the review
+workflow's ledger must read that text fresh rather than carry old rows.
+
+## Earlier stages (reference)
+
+### Where we were (2026-10-20 to 24)
+
+Since 2026-10-20 the design source is `framework.md`: the owner's action
+framework (actions, routes with the information each writes or passes on,
+and catalogues of rules and information), edited in the browser with
+`node bin/framework-server.mjs`. `docs/infrastructure-requirements.md`
+holds the records, git and command design it rests on. `sketch.md`,
+`drafts.md`, `actions/` and `reference.md` are earlier stages, kept as
+reference (`reference.md` and the `actions/` cards summarise today's kit
+per action).
+
+Progress in `framework.md` (2026-10-21):
+
+- **Ideas workflow** (`idea.intent`, `idea.research`, `research.worker`,
+  `idea.propose`): first pass done and checked with the owner.
+- **`governance.routing`**: only its "new target" route exists. The
+  re-routes into it from `idea.intent` and `idea.propose` (existing
+  target) have nowhere to go yet; its routes to existing changes and
+  roadmaps come last, once those workflows exist.
+- **`change.write`**: first pass; reading and prerequisites not set.
+- **Plan Review Stage 1 and 2**: empty cards.
+- Not yet in `framework.md`: Change Update, Execute and its worker, Change
+  Review, Complete, Roadmap (`roadmap.write` is a route target only),
+  improvements (now ideas parked through `idea.intent`).
+
+### Earlier next step (2026-10-21, superseded by the plan of record)
+
+Three passes: shape every workflow at the depth of the ideas workflow; review
+the rule catalogue against the kit; convert procedures and requirements one
+action per sitting. The mapping plan above does all three through the ledger
+method instead; `framework.md` has since been converted to the procedure
+shape mechanically (2026-10-24) and its cards are thin until the drafts
+arrive.
+
+## Verdict log
+
+| Card | Verdict | Date | Note |
+|---|---|---|---|
+| (none yet) | | | |
+
+## Decision log (owner decisions recorded in this workspace)
+
+- 2026-10-18: Initiate decomposition as in `docs/draft-v0.md` §5; worktree at
+  start of Initiate; proposal = objective (human requirements), design =
+  protected meaning; routine gates = objective, meaning, acceptance+completion.
+- 2026-10-18: specs stay in `openspec/specs/`, capability taxonomy becomes the
+  action catalog with `engine/*` and `norms/*` namespaces (§6).
+- D1–D5 in `docs/draft-v0.md` §4 are recommendations, not yet decided.
+- 2026-10-18 (answers to Q1–Q10):
+  - Q1: catalog covers the change lifecycle plus Roadmap Develop and
+    Improvement Capture as full workflows. "Start a change / improvement /
+    roadmap item" must create a persistent, trackable entity at once, not an
+    ephemeral session. External Advisory is dropped from the design (a
+    ChatGPT-era workaround; may be recreated later). Manage Documentation and
+    same-context rewrite are expected to be refactored by the
+    `documentation-family-authoring-in-planning` improvement, not modelled as
+    actions.
+  - Q2: shared rules re-cut by concern; one rule per Markdown file,
+    organised by how rules are used, not by theme.
+  - Q5: exploration is proportional; simple = same context, no approval;
+    elaborate/costly = approval and possibly fresh context.
+  - Q7: yes. Approval 2 (protected meaning) covers execution when the meaning
+    states every effect execution will have per host and the Human
+    Acceptance gates to meet before final approval; a clean review then needs
+    no further execute approval.
+  - Q10: normative specifications first; procedure and rule drafts are
+    secondary.
+  - Q3: engine cards included as stubs (owner: define → included). Q8: Complete
+    split into archive/integrate/publish (recommended; unconfirmed). Q9: draft
+    against 3b (owner agreed to hold 3b and carry its policy into the catalog).
+    Q4 deferred; Q6 open (explorer profile).
+- 2026-10-18: owner asked for execution supervisor / delegated worker actions
+  (change-execute.supervise, worker.execute-unit) — added.
+- 2026-10-18: documentation-family improvement: not executed first; adopt into
+  the roadmap that persists this design; its principles bind the catalog.
+- 2026-10-18: one-to-one at capability level (spec file ↔ action/rule), many
+  requirements per spec, references not copies across capabilities.
+- 2026-10-18: 3b held; its rules become the review-placement baseline here.
+- 2026-10-18: working mode and governed frame are session metadata, fixed for
+  the session; a different scope needs a new session with a revised frame.
+  Recorded in runtime.md; revises D2 (the session frame is the mandate).
+- 2026-10-18: every disposition carries `when` (route decision logic); effects
+  carry a phase (invocation | disposition); cards name their input packet.
+- 2026-10-18 (card model, owner): (1) the owner answers escalations in a
+  meta/control interface, not in OSGK sessions — placeholder in runtime.md;
+  (2) agent profile is a packet input to actions that launch or run under a
+  named agent; (3) three kinds of mechanical effect: invocation effects
+  (always, incl. session/model transition for a fresh packet; a disposition is
+  just the next action's invocation), helpers (agent-invoked during the
+  procedure), and judgments/tasks which are outcomes, not effects; (4) owner
+  approval from a prior escalation arrives as packet `approval`; owner
+  escalation is a within-action condition (from the procedure or required by
+  a disposition), now a card section `owner_escalation` with kind and
+  resuming route. Cards transformed accordingly; `inputs.owner-decided`
+  removed.
+- 2026-10-18 (restructuring): keep findings → dispositions as the review record
+  shape inside one review action; Preflight in the producing context decides
+  placement and depth once (reviewer may raise rigor, not lower); Execute is
+  one supervised loop that decides do-or-delegate per unit; Complete is one
+  action under the one acceptance+completion approval; Roadmap and
+  Improvement mirror Initiate; exploration = plan + run, run may be a
+  delegated fresh session; one handoff contract for all edges, fresh session
+  only changes delivery; session parent is runtime metadata for the session
+  graph; no engine layer; intake implementation is an open question.
+
+- 2026-10-19 (conversion, owner): draft cards and rules are not trusted as
+  conversion input; rules and facts are derived from kit text through the
+  brief's six passes. The session records authority, the frame grants it
+  (principle 5 corrected; earlier "fixed for the session" entry revised).
+  Principles 10–14 added: separate roles, role context kept over time,
+  efficiency, every transition decides context and model (decided by the
+  invoking action), meaning made in conversation.
+- 2026-10-19 (owner): fresh-context review criteria stay as the kit has them
+  (coverage and rigor); "every first review fresh" is not adopted. Whether
+  Stage 2 is more effective in the planner's context is an open question.
+- 2026-10-19 (owner): the objective and the solution are each co-created and
+  approved in conversation and written only once approved, in OpenSpec's
+  normal structure with no custom artifacts. Propose meaning writes nothing.
+  "Explore" stays the conversational stance; the evidence actions are renamed
+  `research.plan` / `research.run`. Superseded the same day: Approval 1 writes
+  `objective.md` (see next entry).
+- 2026-10-19 (owner): research starts as a plan and becomes a report of the
+  results. One file, `research.md`, with a Plan part (planner) and a Report
+  part (research agent), used like the task ledger. Same start (objective,
+  then research), different destinations (change, improvement, roadmap);
+  improvement packets use the same files. Approval 1 writes `objective.md`.
+  No OpenSpec schema fork (owner agreed 2026-10-19): kit-owned files in
+  the change folder, as with `evidence.md`.
+- 2026-10-19: draft-v0 / 3b baseline replaced by accepted kit text only.
+- 2026-10-19 (owner, review of the pilot card): roadmaps and changes keep the
+  kit's relationship: a change may be roadmap-aligned, the change is the
+  canonical source of meaning, and drift from the roadmap is reconciled later
+  (Complete reconciles once), not corrected mid-change. This is what
+  `roadmaps.md#Move from an item to a change` already says; it is not a
+  reversal.
+- 2026-10-19 (owner): the first phase is discovery: the owner's objective,
+  a review of existing governed work for alignment, and a recommended route
+  (plan new work, improvement, existing change, Roadmap Develop). It runs in
+  the owner's current conversation. Whether new work is one change or a
+  roadmap sequence, and minimum sufficiency, are decided at the solution
+  stage after research, not at discovery. `intake.start` becomes
+  `intake.discover`.
+- 2026-10-19 (owner): early work lives on the default branch; work forks into
+  a branch and worktree only when it can collide with concurrent work
+  (principle 15). Revises the 2026-10-18 "worktree at start of Initiate"
+  entry and the conversion brief's D9; answers Q4.
+- 2026-10-19 (owner): specs first, in two passes (principle 16). First pass:
+  purpose, inputs, context and session, norms, writes and effects,
+  dispositions. Second pass: facts, procedure, rules, mechanics. Rules are
+  shared judgment principles only; repeatable behaviour is a procedure step
+  or helper. The conversion brief's kit-first method is paused until the
+  second pass; it will be revised to implement agreed norms.
+- 2026-10-19 (owner, `intake.discover`): the owner approves the objective
+  together with the route, and that approval triggers the disposition. An
+  improvement is recorded only after research, which is proportional
+  (detail settled at `research.plan`).
+- 2026-10-19 (owner, `intake.discover`): discovery routes to one of: further
+  planning (research) as new work, an existing roadmap, an existing
+  improvement packet, or an existing change. For new work, whether it becomes
+  a change, a roadmap or an improvement is decided later, after research.
+  Supersedes the previous entry's separate improvement route.
+- 2026-10-19 (owner): intake is a quick first step: identify the owner's
+  overall intent (a change, a roadmap, an improvement) and match it quickly
+  to existing governed work. A match goes to that work's workflow; no match
+  goes to planning in Change Initiate, which frames the objective. Later in
+  planning the agent may recommend a roadmap (objective and outcomes too
+  broad) instead of one change. Supersedes the discovery-heavy
+  `intake.discover` draft; objective discovery moves to
+  `change-initiate.frame-objective`.
+- 2026-10-19 (owner): the owner writes the first pass for every action in
+  `sketch.md` (blank slots per action), rendered as a pared-down graph by
+  `node bin/sketch.mjs` → `out/sketch.html`. The agent then refines it with
+  the owner. The cards in `actions/` are reference until then.
+- 2026-10-19 (owner): first-pass cards drop Purpose and Inputs. A card has
+  Norms, Writes and effects, Open questions and Sources; each route has When
+  (criteria), Hands on, Context and Model, as separate fields. What an action
+  receives is shown from its incoming routes. Owner entries (a request,
+  feedback, a review request) are routes from an Owner box.
+- 2026-10-19 (owner): the agent drafts every action that has a workflow in
+  today's kit (all but intake.route) from the kit and the decisions here; the
+  owner then goes card by card, reads the draft and its sources, and dictates
+  feedback. Card status: blank, draft, reviewed, agreed.
+- 2026-10-19 (owner): the card fields are written through conversation, not
+  prefilled. The agent's drafts move to `drafts.md` (reference only), shown
+  under each field in the editor with `reference.md` (kit summary and draft
+  check). Context and Model are fields on the action again (supersedes
+  putting them on routes); routes keep When and Hands on. Plan review and
+  change review are each split into Stage 1 (find problems) and Stage 2
+  (decide each finding). Per `reference.md`, a possible plan change found in
+  delivery review routes to Plan Review Stage 2, not straight to Update.
+- 2026-10-20 (owner): protected meaning recorded in a session (e.g. a Pi
+  custom entry) is provenance, never owner authority. Authority to turn
+  approved meaning into durable artifacts exists only in the live moment of
+  approval in that session. Later, the record can be recovered as context in a
+  new session, or the owner can resume the original session; either way the
+  meaning is tied to the repository state it was approved against, and if that
+  state has changed it must be revalidated before anything is written.
+- 2026-10-20 (owner): the action framework is the owner's spreadsheet (rows:
+  entry from, repo prerequisites, agent profile, session context, required
+  reading, purpose, rules/norms, OpenSpec skill composed, approval, repo
+  effects, next action, re-route if). Propose meaning and Write the plan are
+  separate actions. Writing the plan is not mechanical: it is the faithful
+  representation of the protected meaning, decomposable by a cheap executor,
+  with documentation changes fully drafted.
+- 2026-10-21 (owner, ideas workflow): `idea.research` answers each
+  question in its own session or delegates it to a fresh
+  `research.worker` (the session waits); there is no same-context worker
+  action. The plan entry is written before delegating, or with the report;
+  "no research needed" is a plan entry. Question packets carry a budget
+  and stop condition. The worker writes its report entry and never
+  reframes the question.
+- 2026-10-21 (owner): overlap found at `idea.intent` re-routes before
+  anything is written. Overlap introduced by the proposed solution is
+  found at `idea.propose`; with the owner's agreement a "became" entry
+  names the existing target, research passes on as evidence, and
+  Governance Routing qualifies the target and entry.
+- 2026-10-21 (owner): the target's name is fixed and approved at
+  `idea.propose`, so `became` is written there and the writing action
+  creates the branch and folders at once. Related targets are part of the
+  intent and meaning entries, not an entry kind of their own.
+- 2026-10-21 (owner): each action lists its decisions (question, options,
+  informing rules, criteria, owner role, result), like routes. Rules are
+  general principles and criteria that inform decisions; an action's rules
+  are derived from its decisions, not listed separately. Behaviour that is
+  always done is a procedure step or route information, not a rule.
+- 2026-10-21 (owner): each record defines its own write rules and, per
+  entry kind, whether it is written append (new entry, never edited) or
+  update (rewrite the record's Current part and append a History entry), and
+  what the entry must include. The idea record has Current + History; the
+  research record and change ledger are append-only; the change and roadmap
+  are rewritten with reasons recorded in their ledgers. (Contents drafted by
+  the agent.)
+- 2026-10-21 (owner): Approval is no longer a field. Each decision has a
+  number (D1, D2, … per action, assigned once, never reused; the file shows
+  the question beside each reference); each route lists the decisions (and answers) that select it, so
+  owner approval is derived: the routes decided by an owner decision, and
+  the writes that approval authorizes. New always-applying rule
+  `minimize-owner-interaction`: involve the owner as few times as possible;
+  group every owner decision that can be made at one point into a single
+  request. Rules that apply always are not cited by decisions.
+- 2026-10-21 (owner): Execute keeps wrapping OpenSpec Apply. Proposed by
+  the agent, not yet confirmed: the supervisor owns Apply's task ledger and
+  marks tasks after verifying delegated units; workers do not compose Apply.
+- 2026-10-25 (owner): map every kit element that informs agent behaviour to
+  the action schema through the ledger method, distil, and draft every
+  action and catalogue item as the owner's reference (`docs/mapping-brief.md`).
+  Kit checkpoint moves to the current commit `fdc4dc43`. The 17 actions of
+  `framework.md` are the action list; the routing layer is held. Specs stay
+  specs; the ledger maps requirements to the elements that implement them
+  and doubles as the test matrix. Fable (distiller) does the judgment
+  passes, Opus (converter) the rule-bound ones; every sitting is a fresh
+  session working from `STATUS.md`, the brief and `progress.md`.
+- 2026-10-25 (owner, resolving the planning ledger's conflicts C1–C3 and the
+  distiller's recommendations on artifacts and acceptance):
+  - **Approve, then write, then review.** Every protected entry follows one
+    pattern: developed in conversation, approved at a stop in the proposing
+    action, written by an act step of that action after the stop, then
+    reviewed as a written artifact against the approval, the objective and the
+    research. Stage 2 holds no owner approval; it disposes findings. A
+    fidelity finding (the artifact differs from what was approved) goes back
+    to the writing step without a new approval; a substance finding that
+    changes the meaning goes back to the conversation, where the owner
+    approves the corrected meaning. Supersedes the 2026-10-23 move of
+    approval, target creation and parking into Stage 2. The proposing actions
+    keep a self-check step before the approval so the independent review
+    finds little.
+  - **The approved meaning is written as OpenSpec's proposal and design,
+    whole.** There is no separate meaning entry; the idea artifact keeps
+    intent and sequence. `idea.propose` creates the change folder on the
+    default branch after the approval and writes proposal and design; both
+    are frozen until a review routes a meaning correction back. `change.write`
+    writes specs, tasks and the drafted documentation and changes neither;
+    what undermines the design goes back through "meaning does not hold".
+    The branch and worktree are created at execution (settles principle 15's
+    open point). A deferrable design open question is answered on the task
+    that depends on it.
+  - **External effects are protected meaning; execution is approved
+    separately.** The design's effect envelope is part of what the owner
+    approves with the meaning. After the plan passes review, the owner is
+    asked once at `review.plan.dispose` to execute now within the approved
+    effects or to hold (the kit's plan-only). Revises the 2026-10-18 answer
+    to Q7 (no further execute approval).
+  - **The intent defines acceptance.** The intent entry carries the numbered
+    definition of done (observable claims, each saying who observes it) and
+    the measures of success, including those only real use can show. Later
+    phases read it, never copy it: the solution must reach every done item;
+    `change.write` names each done item's proof on a task or marks it for the
+    owner; the reviews check item by item; completion asks the owner to
+    observe their items. The kit's Evidence and Acceptance Plan and
+    Documentation Plan sections dissolve: Human Acceptance into the intent,
+    Automated Evidence into each task's proof, the Documentation Plan into
+    drafted documents and the tasks that apply them. The proposal is pure
+    OpenSpec. Only the owner adds to done, through the intent; extra
+    verification the solution needs is proof on a task.
+  - **Acceptance is `change.complete`'s one stop**, after independent review:
+    the delivery review's evidence per done item, the owner's observation of
+    the items marked for them, and approval of completion, in one ask.
+    Everything after a yes is mechanical. "Not accepted" is owner feedback on
+    the delivery and goes to `review.delivery.dispose`, not straight to
+    execution. Success measures that need real use are recorded pending at
+    completion and confirmed or reopened later.
+  - **The sequence relationship is reviewed at every review**, not reconciled
+    at completion: `review.meaning`, `review.plan` and `review.delivery` check
+    whether the change still fits its item's result, scope, order and
+    dependencies and whether what was learned changes the sequence; the
+    dispose actions route sequence corrections to `idea.propose-sequence`.
+    Completion only marks the item delivered. Realization of a sequence's
+    objective is the owner's disposition at the last item's
+    `review.delivery.dispose`. The sequence is one vertically integrated
+    planning line, not a lateral artifact.
+  - **The repository publication policy is set at kit install** and managed
+    mechanically; no action asks for it. Closes the change-initiate ledger's
+    C2.
+  - **Evidence at the intent, depth left open.** Evidence that arrives with
+    the idea (a bug report, logs, a transcript, an observation) is recorded at
+    `idea.intent` as a research report entry with no plan: what was observed,
+    where and when, provenance, what it shows and does not, sanitized. It
+    needs no approval (evidence is not meaning) and is committed with the
+    intent by either route. The intent's Open questions name what research
+    should settle; the owner approves them with the objective and may defer
+    them. `idea.research` then answers "none, the evidence resolves it",
+    "some now" or "none now, questions deferred" with the reopening
+    condition; deferred questions return through the dispose actions' "more
+    research" routes or owner feedback. A parked idea with evidence resumes
+    at `idea.research` (routing layer). The research report is the first
+    conditional record: it exists only when evidence was supplied.
+  - Recorded by the distiller with the owner's approval; propagated the same
+    day to the register (M1, M4, M10, M14, new M16), the schema, `framework.md`
+    (dated edits, agent wording marked draft), the templates and the planning
+    ledger.
+- 2026-10-25 (owner, after the planning pass 5a audit,
+  `conversion/planning/audit.md`):
+  - **`idea.propose` is renamed `change.propose`.** This is the action
+    that develops the solution, creates the change folder and writes the
+    proposal and design. The decision changes only the name. It applies
+    to the live design: `framework.md`, the schema, the brief, the docs,
+    the drafts, the mapping, the ledger, the distillation and the
+    catalogue additions. Records of what happened (this log, audits,
+    progress logs, launch prompts) keep the old name. The ledger's
+    destinations and the drafts are renamed in one replace, so strict
+    mode keeps matching (as for the 4b label renames).
+  - **A sequence item's "underway" is derived, not written.** An item is
+    underway when a change exists whose origin entry names it. That
+    origin entry, written when `change.propose` creates the change, is
+    the proof. `change.propose` writes nothing to the sequence entry;
+    whatever shows the roadmap reads the status from the records (M5).
+    This keeps one owner of the fact, keeps each route's commit on one
+    branch (M10) and matches the kit (R924b, R1004). It replaces the
+    framework's "item status: underway" write and settles audit miss 1
+    without a departure.
+  - **"Delivered" is derived too, and the item status field goes.**
+    An item is delivered when the change that names it has a
+    completion entry. `change.complete`'s `record-completion` writes
+    only the change ledger's completion entry; it no longer writes the
+    sequence entry. Item status is never written:
+    - not started: no change names the item;
+    - underway: a change names it and has no completion entry;
+    - delivered: that change has a completion entry;
+    - dropped: part of the sequence's content, changed only through
+      `idea.propose-sequence` (a governed update).
+    **Condition: a very easy projection of the latest statuses.** One
+    command (a kit helper, M5) shows each sequence's items with their
+    current derived status and the change behind each. It reads the
+    active and archived changes and needs no agent judgment. The same
+    helper serves the dependency check ("executes only when the item's
+    dependencies are met") and `review.delivery.dispose`'s
+    `sequence-realized` ("the last item not dropped"). Without the
+    helper the derivation is not accepted. It belongs in the
+    infrastructure requirements.
+  - **Questions are grouped unless an answer could change or reframe the
+    next.** `owner.requests` governs how the owner is asked. Its
+    requirement reads: group every owner question or decision that can
+    be asked at the same point into a single request; ask separately
+    only when an earlier answer could change or reframe a later
+    question, or when the owner asks to go step by step. The Explore
+    stance's "one at a time … batch only when the owner asks" is removed;
+    the rest of the stance stands. This settles D2 (A1 in the planning
+    `for-owner.md`).
+  - **A single change leaves no sequence entry, but a ledger entry with
+    the decision and why.** The `single change` route of
+    `idea.propose-sequence` writes a planning-ledger entry of a new kind,
+    "sequencing decision": single change, and the reason. Like the parked
+    disposition, it needs no approval. `idea › sequence` becomes a
+    conditional record (schema §11), written only when the work is a
+    sequence. The owner still sees the decision at `change.propose` and
+    can send it back ("several after all"). This settles audit finding C.
+  - Recorded by the converter with the owner's approval. Not yet
+    propagated: pass 5b (distiller) applies these decisions to the
+    drafts, mapping, ledger, distillation, register and schema, the
+    templates (the new ledger entry kind, the sequence template's status
+    values) and `framework.md` as dated edits. The earlier 2026-10-25
+    decisions were propagated the same way.
+  - Propagated the same day by the distiller (commit "design: propagate
+    owner decisions of 2026-10-25 after the planning 5a audit"): the
+    rename in every live file; the sequence writes removed from
+    `change.propose` and `change.complete`; `roadmap.relationship`, the
+    sequence template and the `idea › sequence` entry rewritten for
+    derived status; the `sequence-status` helper and the
+    `sequence.item-status` fact declared (planning additions, drafts,
+    infrastructure requirements 3.9); `owner.requests` in the owner's
+    wording (framework, schema §4, M9) and the stance's one-at-a-time
+    cut (D2 closed); the `sequencing decision` entry and its template, the
+    single change route's write, and `idea › sequence` conditional (schema
+    §11, M2, M4). Ledger rows R1200–R1203 added, R690b re-targeted;
+    distillation G88. The "proposed" item status has no derived
+    counterpart and is not carried.
+- 2026-10-25 (owner, reviewing the planning `for-owner.md` sheet, open
+  questions Q1–Q9; recorded by the distiller with the owner's approval and
+  propagated the same day):
+  - **Q1. No re-route from `idea.research` to `idea.intent`.** The owner:
+    the re-route should come via a review action, as part of propose
+    meaning, and be routed by how far back the disposition reaches. So the
+    assessment records "objective in question" and the research completes;
+    the question surfaces at `change.propose`, where the owner sees it; the
+    decision to revise the objective is owner feedback, delivered by the
+    routing layer to `review.meaning.dispose`, which routes it as far back
+    as it reaches (objective → `idea.intent`), as M14 already says for every
+    backward correction. Planning actions gain no backward routes of their
+    own. (Distiller's reading of the owner's message; the owner may
+    correct it.) Departure F2 withdrawn.
+  - **Q2. `idea.research` gains a park route** at its unproductive stop:
+    the owner chooses another round with a changed plan, proceeding on the
+    evidence at hand, or park; park writes the parked disposition with the
+    plan, the reports drafted so far and the assessment.
+  - **Q3. `change.propose` creates the change folder only on "start
+    now".** On "approve and park" nothing is written to a change folder;
+    the parked disposition carries the approved meaning as presented and
+    the target name in its body, and the meaning is re-approved on
+    resumption (2026-10-20: recorded meaning is provenance, revalidated
+    before it is written). `change › proposal` and `design` are
+    conditional records. This bends "approve, then write" (M1) for the
+    park case, by the owner's choice.
+  - **Q4. Schema: a terminal route commits the records whose producing
+    step ran.** Conditional records are accepted as such; invariant 4
+    reads accordingly.
+  - **Q5. `Applies` values stay as drafted** (always 2, pasted 12, linked
+    14); a rule moves to `pasted` when the owner sees the planner miss it.
+  - **Q6. The experiment plan is split.** The design carries what the owner
+    approves as meaning: the gate result, the frozen claim, each measure's
+    meaning and unit, the effect envelope for the runs, the stop
+    conditions. The tasks, written by `change.write`, carry the readiness
+    work: validators, adapters, known-answer checks, setup and run
+    identities, diagnostics, prerequisites before scored dispatch.
+  - **Q7. A report's `outcome` applies to answered reports only.** A
+    supplied report has kind `supplied` and says what the evidence shows
+    and does not show.
+  - **Q8. `conduct-where` stays** a deciding step that produces the plan.
+  - **Q9. Dispositions are parked, withdrawn, became, absorbed, realized;**
+    resumed is its own entry kind. The disposition template is corrected:
+    "became" moves no records (the idea's records stay on `ideas`, the
+    change links back), and the idea's state is a property the entry sets.
+- 2026-10-25 (owner, escape routes): `idea.intent` and `change.propose`
+  each need an escape the owner triggers at the approval stop, before
+  anything is written. If the objective, once discussed and confirmed,
+  overlaps substantially with another idea, the owner may abort writing the
+  idea record and route to the existing idea. If the proposed meaning shows
+  the objective and its potential solutions unwise or unjustified, the owner
+  may cancel before the proposal is written. Review comes after the
+  proposal is written and cannot prevent the write. Applied as: a "route
+  elsewhere" answer and re-route to `governance.routing` at both approval
+  stops (at `change.propose` it passes the intent and research; the routing
+  layer qualifies the target and writes the absorbed disposition, as the
+  2026-10-21 entry says); a "withdraw" answer and end route at
+  `change.propose` writing a withdrawn disposition and no change folder.
+  Abandoning an idea at `idea.intent` before anything is written needs no
+  route (owner, same day: no withdraw option at `idea.intent`). Schema §5: a terminal route commits what a producing step has
+  written to the working tree, so an escape before the write commits
+  nothing. Ledger rows R1205–R1207.
+
+- 2026-10-25 (owner, answering the frame pass 2b conflicts; recorded by the
+  distiller with the owner's approval, in the distiller's words):
+  - **C1. Isolation follows rigor, once per subject, then only for an
+    effectively new plan.** A change whose review rigor is Focused, Deep or
+    Adversarial gets at least one isolated Stage 1: one at its first plan
+    review and one at its first delivery review. Every correction round is
+    reviewed in context. A further isolated review happens only when plan
+    review's Stage 2 classifies a correction as an effectively new plan; the
+    owner approves that plan, and the isolated review follows without a
+    second question. To confirm (the kit's text is broader on both): whether
+    the first delivery review is also isolated at Verification rigor (the kit
+    isolates every first delivery), and whether an owner-requested review is
+    still one isolated Stage 1 from the current session unless the owner
+    asks for in context (kit R1743; kept until the owner says otherwise).
+    Supersedes the framework's in-context-or-fresh heuristics ("in context by
+    default", "fresh by default"). The shape the distiller recommends for the
+    review workflow: Stage 1 runs in the planner's session and isolation is a
+    delegate step to a `reviewer` profile.
+  - **C2. One approval covers plan corrections.** The owner agrees with the
+    kit (R1885): an approval covers every correction needed for the exact
+    approved result, including plan artifacts and repeated evidence. The
+    execution approval at `review.plan.dispose` is asked once per approved
+    meaning and persists through fidelity and bounded plan corrections; a
+    meaning correction clears it.
+  - **C3. Execute uses the OpenSpec CLI directly, not the apply skill.**
+    The owner's direction is to stop composing the upstream OpenSpec skills
+    and use the CLI in the kit's own actions (M12). `change.execute`'s
+    command observes the task list, the next task's location and the
+    blocked, ready or all-done state through `openspec instructions apply
+    --json` (fact `plan.progress`); the supervising agent ticks the tasks
+    entry after verifying each unit; workers never call the CLI or tick; a
+    CLI blocked state is a blocked cause for the route. (Owner, same day,
+    accepting the distiller's advice.)
+  - **C1 confirmed (owner, same day).** The first delivery review is
+    isolated only at Focused, Deep or Adversarial rigor: very simple changes
+    should not go through the ceremony. This departs from the kit, which
+    isolates every first delivery. An owner-requested isolated review is
+    always given; it is dispatched from the planning session, because planning
+    now continues in one session (the kit's "from the current session" rule
+    existed because the owner used to open a new session to ask).
+
+- 2026-10-26 (owner, review as part of every action; `docs/review-design.md`
+  holds the intent, principles, decisions D1–D11, the sufficiency pass and
+  next steps; recorded by the distiller with the owner's approval, agent
+  wording draft). In brief: `Review` is a field on steps whose output is a
+  Record or a mutation, with criteria, isolation (`none` or `by
+  review.isolation`) and a line in the action's one `review` entry; a
+  terminal route needs every reviewed step logged `pass` or `corrected`;
+  a finding is local when its remedy stays within the action's Records and
+  is corrected there within recovery limits, otherwise it stays open and the
+  action routes to `review.dispose`, the one Stage 2 (also the target of
+  every `blocked` route and of owner feedback); `review.worker` is the one
+  isolated reviewer, generic, criteria passed in; the plan review on
+  `change.write` covers the chain from objective to tasks; corrections flow
+  forward through ordinary routes, every command pasting the open items
+  addressed to its action, including inputs changed since its records were
+  written; execution approval moves to the end of `change.write`, the
+  realized question into `change.complete`'s acceptance stop. The eight
+  review cards go; the graph has eleven actions. Open for the owner: S2,
+  whether `feedback.routing` sits between `review.dispose` and the target
+  action (recommend no). Brief M14 rewritten the same day.
+
+- 2026-10-26 (owner, later the same day): review is a step type, not a field.
+  A `review` step follows the steps whose output it checks (`Of`), names the
+  catalogue entries it checks against (`Against`), its `Isolation`, and
+  produces the action's review entry; it has no Options and no Stop. Reason:
+  with structured references and isolation the field had become a step in
+  all but name, and a type can be positioned in the procedure (semantic check
+  before the approval, fidelity check after the write). Propagated by the
+  distiller: schema §3, parser, editor, `framework.md` (labels
+  review-objective, review-intent, review-sequence, review-solution,
+  review-meaning, review-plan, review-delivery), the planning drafts
+  (plus review-research) and the planning ledger; the frame ledger's
+  `/review` destinations are re-pointed after its pass 3 sitting commits
+  (brief §13).
+
+- 2026-10-26 (owner, evening): the two independent gate reviews are their own
+  actions again, `review.plan` (the whole chain from objective to tasks,
+  then the execution approval; `hold` is its end route) and `review.delivery`
+  (the delivery against the plan, producing the evidence per done item that
+  acceptance reads), each `Context: same`, `Profile: planner` and
+  `Isolation: by review.isolation` at the action level, so their review steps
+  run in `review.worker` when the rule says. Reason: inside the writer every
+  plan finding is local and the writer marks its own line corrected; the
+  independent reviewer must change nothing (principle 10), so its findings are
+  all prior and go to `review.dispose`. The producing actions keep self-check
+  review steps, never isolated: `review-plan-fidelity` in `change.write`,
+  `verify-units` in `change.execute`, and the planning ones. Isolation leaves
+  the review step. Acceptance observations stay `change.complete`'s one ask;
+  what the owner says there is feedback, written as open lines for
+  `review.dispose`. Consecutive review steps run as one batch and an open
+  line stops the procedure at the first non-review step after it. Thirteen
+  actions. Propagated the same evening by the distiller (schema §2, §3, §3a,
+  §6a, invariants 14 and 16; parser, editor, `framework.md`, planning drafts
+  and ledger; brief §13); the frame ledger follows after its pass 3 sitting.
+- 2026-10-26 (owner, night): route-specific mechanism effects. Any route,
+  not only an `end` route, may name a route command (`Command: <id>`), and
+  only when the transition does something the target's action command does
+  not. Its effects stay in the Commands catalogue's Effects field; routes get
+  no free-text Effects field, which would duplicate that catalogue. The tool
+  derives, on each arrow, what the transition does: the commit, the route's
+  writes and sets, the route command's effects, then the target action
+  command's effects. First use: one command, proposed id `execution-stop`
+  (to build), on `review.dispose`'s routes that reach the plan or earlier
+  (`revise objective`, `more research`, `revise sequence`, `revise meaning`,
+  `correct plan`): it stops a live execution and closes its worker sessions,
+  a duty that today sits only in that card's Notes. Reason: the duty belongs
+  to specific transitions, schema §6 gave route commands to `end` routes
+  only, and no catalogued command carried it, so the checker could not see
+  it. Schema wording (§6 route fields, §8 route command) is the owner's to
+  write; schema §11 lists it. The parser, checker and editor follow the
+  wording. The review workflow declares the command and puts it on the
+  routes; the execute workflow checks the kit's rows on stopping a run
+  against it.
+
+- 2026-10-26 (owner, answering the frame for-owner sheet Q1–Q4; recorded by
+  the distiller with the owner's approval, in the distiller's words):
+  - **Q1. An isolated review that fails is handled by failure mode.** When
+    the post-check finds the repository moved while the reviewer worked, the
+    report is real work and is not lost: the presiding agent reviews in
+    context starting from that report, re-checks each finding against the
+    current state, and records the review as in context from the isolated
+    report at its commit. For a technical failure (no start, no or blank
+    result, oversized text, a refused dispatch) bounded recovery applies:
+    the agent assesses the cause; a credible correction within its own
+    authority and scope (a mis-invocation, for example) is made and the
+    dispatch retried once; a mysterious cause, a failed retry or anything
+    beyond its authority stops and asks the owner to choose retry or review
+    in context. No partial result is ever used as a review result; a failed
+    attempt does not count against the one-isolated-review-per-target-and-
+    baseline guard. Narrows the kit's "admit no partial result and route to
+    the external reviewer" (R1845, R1856; M7).
+  - **Q2 confirmed.** The reviewer packet carries the calling action's
+    review steps as defined (criteria and `Against` references), the
+    coverage and rigor, and owner feedback verbatim; never the presiding
+    agent's summaries.
+  - **Q3. "Effectively new" is a property of the approved plan and carries
+    forward.** After the owner approves an effectively new plan, the plan
+    review and the first delivery review of that plan are isolated under
+    that same yes, with no second question (the rigor gate still applies).
+    A delivery is never effectively new on its own: a rebuilt delivery under
+    an unchanged plan is a correction, reviewed in context, and the owner may
+    ask for an isolated review. Replaces the kit's effectively-new later
+    delivery (R1755a) and the C1 wording "plan correction" only.
+  - **Q4. `review.delivery` reads `plan.progress`** through the same helper
+    as execution (`openspec-apply-instructions`), run by its action command.
+  - **Execution re-entry (owner's question, noted for the execute
+    workflow).** The preamble's open-items fact (schema §6b) covers every
+    action; `change.execute`'s draft must state its own version: on
+    re-entry with a revised plan, compare the delivered work with the plan's
+    diff, decide what stays, what is reverted and which task to resume
+    from.
+  - **The task ledger only moves forward (owner, same day).** Like a review
+    finding, a task is never undone or edited once recorded. When the plan
+    is revised, `change.write` adds the tasks that make the revision,
+    including the work that unwinds delivered implementation the new design
+    no longer wants. On re-entry `change.write` sees that the proposal and
+    design are newer than the specs and tasks, revises the specs, compares
+    the current repository state with the new design, determines what
+    delivered work must be unwound, and writes those tasks with their
+    proofs. `change.execute` never goes back to correct or undo earlier
+    steps on its own: it runs the unticked tasks in order. Settles the
+    question above; for the change and execute workflows.
+
+- 2026-10-26 (owner, during the frame owner review): every rule gets an
+  **Intent** field, one sentence before the Statement, saying the agent
+  behaviour it is meant to encourage and the behaviour it is meant to
+  prevent, as an observable outcome, so the rule can be tested against a
+  normative spec and managed without reading its dense paragraph. Recorded
+  by the distiller in schema §8 (draft wording, with one example) and brief
+  §13. Not yet filled for the planning and frame rule drafts: a later
+  sitting of each workflow fills it from the groups.
+- 2026-10-26 (owner, same review): rule Statements follow a reading
+  style: paragraphs of one idea, at most about 80 words or four sentences,
+  each opening with a bold lead phrase naming the idea; long condition runs
+  become a second paragraph or a list. Also for multi-paragraph command and
+  profile Definitions. Recorded in schema §8 with an example; brief §13.
+  The planning and frame drafts are restyled by their next sitting.
+- 2026-10-26 (owner, same review): **no addenda; the owner reviews whole
+  rules.** A rule that two workflows contribute to is drafted once, complete,
+  merged from both distillations, in a shared `drafts/rules.md` that holds
+  every rule (recommended by the distiller; the owner may keep them in the
+  workflow files instead). The planning and frame rule sections are retired
+  into it; each item's Kit source names both workflows' groups and the
+  mapping files point to it. Later workflows add sentences to the shared
+  item directly, with the group named, never as an addendum. The frame
+  cleanup sitting does the merge, with the Intent and the Statement style,
+  and strips the codes (O7–O10 become one task).
+- 2026-10-26 (owner, same review, three requests recorded by the
+  distiller): (1) the owner will review the drafted actions, rules and
+  templates in the web interface, so `bin/framework-server.mjs` (or a
+  sibling) must render `drafts/*.md` and `templates/` as it renders
+  `framework.md` (tooling, owner's `bin/`); (2) every template is to be
+  accompanied by one realistic populated example, and the planning and
+  change ledgers by an example run showing every entry kind in sequence,
+  so the templates can be judged as records rather than as headings; (3)
+  the templates must show an entry's properties as `key: value` lines
+  above the body, distinct from the Markdown headings of the prose
+  sections (schema §8a), which today they state only in the leading
+  comment, and the disposition template's "Outcome" heading is a property
+  (the state the entry sets) and should be one. Also recorded: brief §5's
+  review row and M14 were still the morning's eleven-action design and are
+  amended in place today; §13 already carried the correction.
+- 2026-10-26 (owner, answering the frame audit's six `framework.md`
+  observations, AU17; applied by the distiller as dated draft edits):
+  `change.execute`'s Purpose names `review.dispose`; `review.worker`
+  returns numbered lines, not labels; one isolated review per target and
+  baseline, one dispatch per calling action; the owner-approved effectively
+  new plan's yes covers its first delivery review (Q3); `review.plan`'s
+  review steps cite `planning.protected-meaning` and `docs.quality`; an
+  unexecutable plan takes the **blocked** route to `review.dispose`, not
+  the findings route (a finding is what a review produced; T6's nine rows
+  stand), with a Blocked-if on `can-the-plan-be`; the re-entry step for a
+  revised plan is left to the execute workflow's pass 0, noted on the card.
+  Also: the web-review tooling sitting runs in parallel with the rules
+  merge (prompt `conversion/frame/launch-prompt-converter-webreview.md`).
+
+- 2026-10-27 (owner, reviewing the templates in the web interface; recorded by
+  the distiller with the owner's approval; propagated by the distiller the same
+  day): **no parked
+  state, no resumption.** The kit has no parked disposition and no resume (an
+  improvement packet sits until a workflow disposes of it; the order of
+  attention is the owner's and is written nowhere), so neither is carried.
+  An idea's state is derived from the records, as item status is: an idea with
+  an intent and no change naming it is not started on, however far its
+  planning got; no `state` property, no `resumed` entry, no `outcome: parked`.
+  The park routes of `idea.intent`, `idea.research`, `idea.propose-sequence`
+  and `change.propose` go; an action's terminal route commits its records
+  and the owner returns when they choose; every action re-reads the idea's
+  records on entry. **Q3 of 2026-10-25 is closed as "no home":** at
+  `change.propose` the owner either approves, and the proposal and design are
+  written, or does not, and nothing is written; no approved meaning is
+  carried outside the change folder. **No second vocabulary for
+  corrections.** `re-scope` and `meaning reconfirmed` are not entry kinds.
+  Every correction is a finding on a review line, and `review.dispose`'s
+  disposition names how far back it reaches with the one set of layers
+  already in use: objective, research, sequence, meaning, plan, delivery.
+  What was called a re-scope is a disposition reaching the objective (the
+  intent is rewritten at `idea.intent`) or the sequence (the single-change
+  or sequence decision is remade at `idea.propose-sequence`, and the route
+  goes on to `change.propose`); what was called a reconfirmation is a review
+  line with result pass. The idea disposition keeps `withdrawn`, `became`, `absorbed`, `realized`.
+  Nothing tracks the owner's priorities among ideas. To propagate (next
+  sitting): `framework.md`, schema §5 (conditional records) and §11, the
+  planning drafts and ledger, `templates/planning-ledger/` (three templates
+  and their examples removed, the disposition's values) and the example runs.
+
+- 2026-10-27 (owner, same review; recorded and applied to `templates/` by the
+  distiller; propagated the same day): **entries are numbered and headed by
+  queryable front matter.** Every ledger entry is numbered in chronological
+  order within its ledger (an artifact entry carries its version number);
+  the date is a field, not the heading. The record header is a block of
+  `key: value` lines, one record with the entry's declared properties:
+  entry or version, kind, record, idea or change, action, route, date,
+  session, source (what the action read or worked on), purpose (what it set
+  out to do and why), authority (the owner's words, or none needed), base
+  commit, summary (the result in one line), then the declared properties.
+  The heading names the number, the kind and the action and route. Sequence
+  items carry their fields as `key: value` lines under the item heading, so
+  ideas, sequences and their items, and changes are all observable from
+  their front matter. Reason: the one-line header was unreadable, dates do
+  not order a ledger with several entries a day, and a reader must see who
+  wrote an entry, from what, why, under what authority and with what result
+  without reading the body. To propagate: the preamble `record-header`
+  (`framework.md`, `drafts/frame.md`), the planning-ledger and change-ledger
+  Information items, the helper. Also raised: `planning-ledger` reads as
+  the ledger of the plan, which is the change's; the distiller recommends
+  renaming it `idea-ledger` (the owner has not decided).
+
+- 2026-10-27 (owner, same review; recorded by the distiller; propagated the
+  same day): **`planning-ledger` is renamed `idea-ledger`.** The plan
+  review's entry is the change's (the plan is the change's specs and tasks)
+  and belongs in the change ledger; the ledger beside the `idea` artifact is
+  the idea's. The id, the template folder and every path change together in
+  the propagation sitting (`framework.md`, schema, drafts, ledger, templates).
+  **The intent carries the idea's current summary.** Its `summary` front
+  matter line is the idea in one paragraph as it stands now (what it is for,
+  what it touches, its state), rewritten with every version; other actions
+  and the routing layer read `idea › intent.summary` across all ideas to find
+  related targets and overlapping work, without opening bodies. Applied to
+  the intent template and examples; to declare as a fact and name in
+  `idea.intent`'s read-context step and the related-targets check when
+  propagated. **Support material (distiller's recommendation, pending the
+  owner's word):** bulky evidence or technical detail lives as files beside
+  the artifact they support (`ideas/<slug>/evidence/`, or the change folder,
+  archived with it), named from a report or evidence entry that says what
+  the file shows, sanitized under the privacy rule, advisory support that is
+  never the source of meaning and that nothing reads mechanically; the kit's
+  improvement packets carried a support brief on the same terms.
+
+- 2026-10-27 (owner's requirement, recorded by the distiller with the
+  distiller's recommendation; the two-layer check propagated the same day, the
+  front matter on `proposal.md` still pending the owner): **related targets and overlapping
+  work are found at two layers.** Objective overlap at `idea.intent`, from
+  every idea's `summary` (which should name the capabilities or specs the
+  objective concerns) and the accepted specs; solution overlap at
+  `change.propose`'s review-solution step, from the proposed surface against
+  every active change's design (its file and state list) and the ideas whose
+  summaries name the same capabilities. The judgment is the agent's; the
+  routing layer's related-targets helper (M8) supplies the material in one
+  view: idea summaries and change summaries and surfaces together.
+  **OpenSpec tolerates front matter on change artifacts** (distiller's test,
+  2026-10-27, OpenSpec 1.8.0: a YAML block at the top of `proposal.md` passes
+  `openspec validate --strict` and `openspec show --json` reads the change
+  unchanged; OpenSpec itself has no front-matter feature for changes). So the
+  kit can write front matter (change, idea, item, summary) on the proposal,
+  making a change observable like an idea; to decide with the propagation.
+
+- 2026-10-27 (owner, same review; recorded and applied to `templates/` by the
+  distiller; propagated the same day, with the distiller's recommendation
+  applied: the research assessment is `idea.research`'s review step and the
+  separate entry is retired): the planning-ledger entry **`assessment` is
+  called `research assessment`**. The change-ledger review's **`subject` names
+  the change records reviewed**: `proposal and design`, `specs and tasks`,
+  `implementation`, one or more per entry: the independent review before
+  implementation (`review.plan`) names the whole chain, intent through specs
+  and tasks, since it is the complete independent review of all planning; a
+  self-check names what its action wrote. "plan" and "delivery" go, since
+  "plan" spans ideas and changes (the action name `review.plan` has the same
+  problem; `review.planning` would say what it is; to rename with the
+  propagation). The **short rigor labels** (Verification, Focused, Deep,
+  Adversarial) are the names, each defined on the template; the rule
+  `review.rigor` adopts them in place of its long phrases. Asked by the owner,
+  recommended yes by the distiller: make the research assessment a review
+  step rather than a judge step, so that `idea.research` loops while the
+  research comes back incomplete (each round a corrected line, within the
+  round limit) and an "objective in question" result is an open finding that
+  `review.dispose` routes to `idea.intent` by its reach, instead of travelling
+  forward to `change.propose` (revises Q1 of 2026-10-25); the separate
+  research assessment entry then becomes the research review entry's lines.
+
+- 2026-10-27 (owner, same review; recorded by the distiller; propagated to
+  `framework.md` the same day as `review.planning` with the six judgment steps
+  `objective-sound`, `research-settled`, `solution-follows`,
+  `done-items-reached`, `plan-faithful`, `envelope-and-sequence`): **the review of the specs and tasks against the proposal
+  and design is `change.write`'s own review step** (`review-plan-fidelity`,
+  which it already has); **the independent review before implementation
+  (`review.plan`, to be `review.planning`) is a series of judgments that run
+  across the full shape of the plan**, each reading whatever records it
+  needs, not one step per record: the objective sound, justified and unique;
+  the research settling every decision the plan rests on; the solution
+  following from both and the simplest sufficient; every done item reached
+  with its proof; the specs and tasks a faithful, executable plan (re-reading
+  the writer's fidelity line, not repeating it); the effects inside the
+  envelope and the change fitting its sequence; then the execution approval.
+  Its review entry has one line per judgment. The `review-chain` and
+  `review-plan` steps are replaced by those judgments; the example entry
+  (`templates/examples/change-ledger/review.md`) shows the shape.
+
+- 2026-10-27 (owner; recorded by the converter after the change workflow's
+  passes 1 and 2a): **the three pending items are approved as proposed.**
+  (1) **Support material**: bulky evidence or detail is kept as files beside
+  the artifact, named from a report or evidence entry, sanitized, advisory,
+  and read by nothing mechanically. (2) **Front matter on `proposal.md`**:
+  the proposal carries `change`, `idea`, `item` and `summary` as front
+  matter (OpenSpec 1.8.0 tolerates it), in place of the kit's origin
+  section and roadmap trace (change ledger R69i). (3) **The intent summary
+  names the capabilities or specs the objective concerns** (as the
+  propagation of 2026-10-27 assumed). Items 1 and 2 are not yet carried
+  into `framework.md`, the schema, `drafts/planning.md` and `templates/`.
+- 2026-10-27 (owner; recorded by the converter): **compressed-pass trial,
+  change workflow.** After passes 1 and 2a (2 `review:` rows; planning's 2b
+  made 1 correction and its 5a audit found 1 miss in 75 rows), the
+  remaining passes run in two sittings: the distiller does 2b, 3, 4a and 4b
+  with one commit per pass (Claude Fable 5.1, high); a fresh converter does
+  5a, the 5b owner sheet and a compression assessment with a verdict (keep,
+  keep with adjustments, revert) and a remediation list, fixing nothing
+  itself (Claude Opus 5.5, high). If the verdict is "keep", review, execute
+  and complete each run as three sittings: 0–2a (converter, carried
+  readings applied by script), 2b–4b (distiller), audit and sheet (fresh
+  converter). Brief §9 is unchanged until the verdict.
+- 2026-10-27 (owner, answering the change audit's AU2, AU3, AU5 and the
+  for-owner sheet's Q5 after remediation A; recorded by the distiller with
+  the owner's approval, agent wording draft):
+  - **Re-entry runs the whole action.** The open items addressed to an action
+    are its input, not a start marker: on every entry, first run or not, the
+    action runs its procedure from the first step, and each step confirms the
+    record the items do not touch or remakes the one they do, so a later
+    judgment always has everything before it as context. An approval stop is
+    not re-asked when what was approved is unchanged (`owner.authority`).
+    Replaces "start at the step the item reaches (fidelity at the act step,
+    substance at the first judge step)" of 2026-10-26 in schema §6b, M14 and
+    the preamble topic `open-items`; closes AU2 with no schema widening. The
+    pasted block opens with a header line naming the case (first run; a
+    correction routed to this action; inputs changed since its last records)
+    before the items.
+  - **Unticked tasks are the writer's to revise or remove.** Forward-only
+    narrows to ticked tasks: a ticked task is never edited or removed, and
+    undoing its delivered work is a new task with its own proof, recorded in
+    evidence by execution like any task. Git keeps every version of the tasks
+    entry. The tasks entry's write kind reads: body rewritten by
+    `change.write`, completion marks by `change.execute`. Closes AU3.
+  - **The specification-impact classification is the design's.** Whether the
+    change preserves every accepted behaviour contract (no delta) or changes
+    behaviour (deltas per capability) is stated in the design and approved
+    with the meaning at `change.propose`; `change.write` writes the specs
+    accordingly and, when writing them shows the classification wrong,
+    records an open line reaching the meaning. Replaces change departure D2,
+    Q2 and the distiller's tasks front-matter recommendation (AU5, item 1).
+    The fresh-planner contingency sits on `change.propose` and `idea.intent`
+    and `change.write` is plainly `same` (AU5, item 2, as recommended).
+  - **The change's front matter lives in the change ledger, not on
+    `proposal.md`.** The proposal stays pure OpenSpec (M4). The ledger's origin
+    entry carries `change`, `idea`, `item` and `summary`; every ledger entry's
+    header has a `summary`, so a reader takes the change's latest entry.
+    Reverses item 2 of the 2026-10-27 "three pending items" entry and closes
+    Q5: the origin entry stays and nothing touches the proposal template.
+  - **To work on later, not now: the three entry cases of every action.** One
+    action serves a first run, a routed correction and a change in the
+    records it depends on, and the owner wants the agent's behaviour in each
+    tested thoroughly. Plan, in order of when each becomes possible: (1) a
+    third example run under `templates/examples/` starting from a delivered
+    change whose objective is corrected, showing every entry each action
+    writes on the way back down, after the change drafts' owner review; (2)
+    one scenario per case on each action's requirement when the specs are
+    written; (3) live runs of the three cases with a real agent once the kit
+    runs. The "confirm rather than redo" clause is what the tests must show
+    holds in practice.
+  - **Several findings at once: one route, the lines wait in the ledger.**
+    When a review entry holds open lines reaching several layers (objective,
+    research, meaning, plan), `review.dispose` disposes every line, setting
+    its class, reach and the action it is addressed to, leaves them all in
+    the committed review entry, and takes exactly one route, to the earliest
+    action any line reaches; never one route per line, because one
+    transition is one commit. Each later action receives its own lines when
+    the ordinary routes reach it: its command reads the ledger for unresolved
+    lines addressed to it and pastes them with the diff of every record it
+    reads against the base commit its last record names, so the action sees
+    the original feedback and the upstream revision together. The addressed
+    action records each line's resolution; the values include **overtaken**
+    (the upstream revision made the correction moot), with a reason, so a
+    stale correction is never applied. The pasted block ends with a one-line
+    list of the other open lines on the same change and the action each is
+    addressed to, so an intermediate action sees what is coming. Lands in
+    the review workflow's pass 0 (`review.dispose`'s one route; the
+    resolution values on the review entry) and in the preamble topic
+    `open-items` (the block's header line and the downstream list).
+- 2026-10-27 (**finding, not a decision**; converter, change remediation B,
+  audit AU9): **OpenSpec tolerates a `drafts/` tree inside a change.** Scratch
+  repository under `/tmp/au9` (outside this workspace and the kit), run with
+  both installed runtimes: 1.14.1, the version the kit pins at `fdc4dc43`
+  (`.openspec-kit/config/openspec-compatibility.json`), and 1.8.0, the global
+  one the front-matter test used. One accepted spec and a change with proposal,
+  design, one ADDED delta, ticked tasks and `drafts/` holding
+  `docs/guide.md` (with a `### Requirement:` heading in its prose),
+  `README.md` and a look-alike `docs/specs/greeting/spec.md`. On both versions:
+  `openspec validate <change> --strict` and `validate --all --strict` pass;
+  `show --json --deltas-only` reports `deltaCount` 1 (the drafts are not read
+  as deltas); `status --json` lists no drafts path; `archive -y` merges only
+  the real delta, moves the change with its `drafts/` tree intact into
+  `changes/archive/<date>-<name>/`, and `validate --all --strict` passes after.
+  Not tested: the kit's own archive rehearsal helper and whitespace policy, and
+  a schema other than `spec-driven`. Bears on the change for-owner Q3 (drafts
+  at `openspec/changes/<name>/drafts/<target path>`).
+- 2026-10-27 (owner, answering the converter's three questions after change
+  remediation B; recorded by the converter, agent wording draft):
+  - **Leave for AU4.** The three conditions the change rows add go into the
+    items that own them: `plan-readiness` (unresolved repeated scenario names
+    fail even when strict validation passes, with the runtime-required
+    normalization exception) and `openspec-archive-rehearsal` (a setup
+    failure fails readiness; merge conflicts are report-only) in
+    `drafts/frame.md`; `admission` (a transfer verifies the exact accessible
+    checkpoint) in `drafts/planning.md`.
+  - **R121 and R133 are `superseded:M4`**, not `tool:one-commit`: the kit's
+    shared working commit amended until reliance is replaced by one commit
+    per transition, never amended.
+  - **Drafted documents live in the change folder**, at
+    `openspec/changes/<name>/drafts/<target path>`, archived with the change
+    (change Q3; the finding above). The kit's archive-rehearsal helper, when
+    built for the design, is to be checked to ignore `drafts/` as well.
+- 2026-10-27 (owner: "fix that please"; applied by the converter): **eleven
+  step labels were cut off** (an earlier tool kept the first four words of the
+  step's question) and are renamed: `is-research-needed-and` → `research-needed`,
+  `which-questions-sources-and` → `plan-questions`, `conduct-it-in-this` →
+  `conduct-where`, `what-is-established-and` → `what-is-established` (the four
+  names the planning drafts already used), `does-the-written-plan` →
+  `write-plan`, `does-the-approved-meaning` → `meaning-still-holds`,
+  `can-the-plan-be` → `plan-executable`, `which-tasks-next-and` → `next-tasks`,
+  `is-every-human-acceptance` → `owner-acceptance`, `how-far-back-does` →
+  `correction-reach`, `verify-each` → `verify-each-finding`. Renamed in
+  `framework.md`, the drafts, the three ledgers (rows whose destination changed
+  marked `prop:`), the three distillations, the change and frame for-owner
+  sheets and the example change-ledger run. Kept as written (history): audits,
+  progress logs, launch prompts, this log and the brief's §13; read their old
+  labels through this list. `bin/lib/framework.mjs`'s check now reports a step
+  label ending on a joining word ("and", "the", "does", "each", …) as cut off.
+- 2026-10-27 (owner: "agreed absent same, and shouldn't that be the default",
+  "2 ok", "3 and 4 update based on the latest decisions", "5–7 why not fix
+  now"; applied by the converter): a missing entry behind a `Context:`
+  contingency reads `same` (schema §6a; other missing entries still block at
+  step 0) and the planning drafts drop "absent: same"; schema §6b, §6's
+  blocked route, M14 and review-design D9 now say the whole procedure runs on
+  every entry; AU11 closed (overtaken by Q5); planning rows 68l and 831 point at
+  the design entry (G77); the origin template declares `change`, `idea`,
+  `item`, `summary`; `bin/check-mapping.mjs` resolves an action from any drafts
+  file before `framework.md` (frame strict 18 → 1) and warns about other
+  ledgers' rows for actions a workflow drafts that its distillation does not
+  cite (AU12). Finding, not a decision: on planning that warning lists 26 rows
+  (frame Part A G1 for `change.propose`, change R69d, R69g) that no planning
+  sitting has absorbed yet.
+- 2026-10-27 (owner: "internal notes and decision makers with dates belong in
+  working ledgers and notes, not final outputs"; "ok"; applied by the
+  converter): the text an agent reads (Purpose, steps, routes, records, rule
+  Intent and Statement, catalogue Definition, Location, Write rules, Effects,
+  entries) carries no dates, "(owner, …)" attributions, "Draft by the agent"
+  tags, decision or group ids or "replaces/earlier" history; Notes and Kit
+  source keep provenance. Applied to `framework.md` and the four action and
+  catalogue drafts (the drafts' file-level header notes stay until
+  propagation). `framework.md`'s twelve dated top paragraphs moved verbatim to
+  `docs/framework-history.md`. `bin/lib/framework.mjs`'s check flags a date,
+  an owner attribution or a draft tag outside Notes and Kit source. Two
+  content fixes on the way: the frame's blocked-route statement said
+  "resumption starts at the blocked step" (now: the procedure runs from its
+  first step), and the planning research report's `outcome` property no
+  longer parses a stray "owner 2026-10-25 Q7" property. Finding, not a
+  decision: `framework.md` `review.dispose › correction-reach` still says a
+  substance correction "re-enters at the developing step" (the retired start
+  step); left for the review.dispose drafting.
+- 2026-10-27 (owner, answering the propagation audit's questions; recorded
+  and applied by the distiller, remediation sitting R1+R5): **A.**
+  `framework.md` keeps its old rule format until the new design is adopted: no
+  Intent, Statement style or rigor-label changes there (PA15). **B.**
+  `review.dispose` gets two unattended correction rounds; on the third it
+  stops for the owner, who continues another round or decides the open
+  findings themselves. This is the round limit, consistent with
+  `recovery.bounded` (PA31). **C.** Records conditions will become a
+  structured `when:` part (an owner change to `bin/`); until then Records
+  lines are edited by hand only and every bracketed condition is kept (PA26).
+  **D.** `plan-executable` is a blocking condition like any other: an observe
+  step with `Blocked if: the plan is wrong or a task cannot be done as
+  written`, no Options; the preamble's blocked route applies (PA13). **E.**
+  The "Earlier ..." and "(Draft by the agent, ...)" history Notes move out of
+  `framework.md` into `docs/framework-history.md` (PA20). **F.** Brief §5 and
+  the register are rewritten in place to the current design with dated
+  amendment notes (PA9); §9 gains the compressed-pass shape (PA25). **G.**
+  Support material, decided on 2026-10-27 and never written, is written in
+  (PA6). Applied: PA1, PA2, PA3, PA4, PA5, PA6, PA7, PA9, PA10, PA11, PA13,
+  PA20, PA25, PA26 (by hand), PA27, PA28, PA30, PA31, in `framework.md`,
+  `drafts/rules.md`, `drafts/frame.md`, the report and evidence templates,
+  `schema/action-schema.md`, `docs/mapping-brief.md` (§5, M1, M3, M5, M14, §9,
+  §13), `docs/review-design.md` D5 and `docs/framework-history.md`. Plan of
+  record: `framework.md`'s rules, Facts, Commands and preamble wait for the
+  owner's adoption of the drafts. Checker unchanged (planning 0 and 0 with
+  26 warnings, frame 0 and strict 1, change 0 and strict 23); `framework.md`
+  0 problems.
+
+- 2026-10-27 (owner, in conversation with the distiller after remediation
+  R1+R5; recorded, nothing applied): **reviews filed under what they review,
+  and execution re-entry.** The owner asked that every entry about a thing be
+  findable under that thing (a report's assessment under the report, a task's
+  verification under its evidence) rather than scattered through the ledger.
+  Agreed reading: ledgers stay chronological and append-only, one review entry
+  per action run, because later reviews would otherwise edit committed
+  entries, many reviews span several records, and a thing can be reviewed in
+  more than one round; the grouping is a derived view. Direction, for the
+  workflows that draft these items: (1) every review line names what it
+  reviewed as a property (`of:` with the entry numbers, or the artifact entry
+  and version), and evidence carries its task number as a property (`task`,
+  the frame's earlier optional proposal), so a helper can show any entry with
+  its reviews, dispositions and supersessions beneath it; (2) on execution
+  re-entry, work for a task that has drafted evidence and no passing
+  verification is verified, not redone (today a worker's return commits
+  nothing and the tick is the only marker, so a session that ends between a
+  worker's return and `verify-units` leaves no record). Open, for the owner
+  at those sittings: whether `verify-units`' result folds into its evidence
+  entry as a Verification section (same run, same commit; invariant 14 and
+  `review.dispose` would then read it), and a one-sentence fix to
+  templates/change-ledger/review.md, whose "Class and reach ... filled by
+  review.dispose" reads as an edit to a committed line (the disposition is
+  written in `review.dispose`'s own entry). Other instances of the pattern,
+  for the same sittings: finding and disposition, blocker and its decision,
+  report supersession, and acceptance reading evidence per done item without
+  naming the entries. Review workflow pass 0 takes (1) and the template
+  sentence; execute workflow pass 0 takes (2) and the fold.
+- 2026-10-27 (owner): wrap up this workspace; R3 deferred to the kit
+  roadmap's conversion item; the work continues as an OSGK roadmap with
+  conversion, experiment and runtime groups.
+- 2026-10-27 (owner, fold into the kit; recorded by the fold preparation
+  sitting): (1) **Method.** Group A (conversion) keeps the full mapping
+  method: three sittings per workflow in the brief §9 compressed shape, a
+  mapping row for every kit statement, an independent audit; a step is
+  simplified only where an audit shows it added nothing. Models per sitting
+  type: Fable 5.1 or Opus 5.5 at high effort for distiller and drafting work,
+  Opus 5.5 at high effort for audits, Opus 5.5 at medium effort for converter,
+  propagation and hygiene work. (2) **Location.** The workspace is imported
+  into the kit as `openspec-kit2/`, non-normative and outside the release
+  payload fixed by `.openspec-kit/distribution.txt`. (3) **Relationship.** The
+  new roadmap supersedes `roadmaps/cli-agent-actions/`; its completed
+  foundation (item 1, `confirm-governed-frame`) and its evaluation capability
+  (native session reader, behaviour evidence) carry over as inputs, not open
+  items; its Item 2 (Change Initiate preparation on the old layer) is not
+  pursued. (4) **Fold order.** This preparation; the roadmap, developed in
+  the kit through `osgk-roadmap-develop`; the bootstrap change as the
+  roadmap's first item (the import, its README, the `AGENTS.md` and
+  `docs/README.md` pointers, a check that the release payload is unchanged);
+  the A2 hygiene and the other items, in the kit; this repository archived
+  read-only. (5) **History.** The bootstrap change decides whether the import
+  keeps history (rewritten first) or is squashed; the preparation leaves
+  history alone. `inbox/` comes along, sanitized like everything else.
+  Applied in `docs/kit-roadmap-draft.md` (method, Location, Supersedes, A5
+  first as "Bootstrap `openspec-kit2/`") and `HANDOFF.md` (items 36, 37, §d).
+- 2026-10-27 (owner): the browser tool (`bin/framework-server.mjs`) becomes
+  the permanent front end for configuring, reviewing and editing OSGK, and
+  must keep working through the fold and after it. Added `bin/check-server.mjs`
+  (starts it on `127.0.0.1`, requests every read-only route, stops it); the
+  roadmap draft makes it a standing check on every item, has A5 repoint the
+  running service, and adds C9 (governed saves, payload, vendored libraries);
+  `HANDOFF.md` item 40.
+## Open questions (asked 2026-10-18)
+
+Q1–Q10 below are answered in the decision log (2026-10-18 and
+2026-10-19 entries) except Q6 (explorer profile), still open; kept for
+reference.
+
+## Clarifying questions
+
+Q1 Scope of the catalog: lifecycle only (Initiate → Complete), or also
+   Roadmap Develop, Improvement Capture, Manage Documentation and the
+   supporting operations (same-context rewrite, External Advisory)?
+Q2 Shared rules as cards: one `rule.*` card per standard as it exists today
+   (17), or re-cut by concern (authority, placement/context, review, recovery,
+   evidence, writing, git/workspaces, strategy)?
+Q3 Engine cards: include now (handoff command, origin record, owner request,
+   disposition record, effects catalog) or after the norms are stable?
+Q4 Worktree timing: at Approval 1 (name settled) or at the first message
+   (provisional branch, rename later)?
+Q5 Exploration stop: owner approval only for cost/effects/real experiments,
+   or always show the plan and wait?
+Q6 Explorer profile: new profile, or reuse planner at a stronger tier?
+Q7 Execute gate: should Approval 2 routinely include "execute after stable
+   review", making Execute a stop only when not pre-covered?
+Q8 Complete: one action, or split archive / integrate / publish?
+Q9 Baseline to draft against: accepted text at 03251620, or 3b's proposal
+   as if accepted (3b is unresolved at the convergence limit)?
+Q10 Procedure granularity on cards: locators only, or short procedure
+   summaries so the refining agent needn't read the skills?

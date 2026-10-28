@@ -1,0 +1,10 @@
+# Nodes that are not action cards. Edges come from each card's routes.
+externals:
+  - id: roadmap-develop
+    title: "Roadmap Develop"
+  - id: improvement-capture
+    title: "Improvement Capture (existing packet)"
+  - id: existing-change
+    title: "The existing change, where it stands"
+  - id: done
+    title: "Done"

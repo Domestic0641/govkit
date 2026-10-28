@@ -18,6 +18,10 @@ Orient before acting:
   dispositions; packets create no roadmap or change scope by themselves.
 - `openspec/` contains active and archived changes, canonical specifications,
   planning artifacts, and durable evidence.
+- `openspec-kit2/` contains the current action-framework design: non-normative
+  and outside the release payload, so it governs nothing. Read its `README.md`
+  first. The conversion roadmap's working files are in
+  `roadmaps/action-framework-conversion/workspace/`.
 - `.openspec-kit/` and `.agents/skills/osgk-*/` contain the distributable kit.
   Read `.openspec-kit/distribution.txt` for the exact payload boundary.
 - `.agents/skills/openspec-*/` contains OpenSpec-generated integration for this

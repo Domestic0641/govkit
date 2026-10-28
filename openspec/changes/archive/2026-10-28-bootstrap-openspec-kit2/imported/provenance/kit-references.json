@@ -1,0 +1,765 @@
+[
+{
+"id": "planning.protected-meaning",
+"brief": "Confirm the meaning the owner relies on before any durable write, and make it understandable to them.",
+"direct": [
+"osgk-change-initiate",
+"osgk-change-review",
+"osgk-change-update",
+"osgk-improvement-capture",
+"osgk-plan-review",
+"osgk-roadmap-develop"
+],
+"whole": [
+"osgk-change-execute"
+],
+"now": "`protected-meaning`",
+"src": [
+"planning-and-exploration"
+],
+"via": [
+"documentation",
+"review-and-response"
+]
+},
+{
+"id": "planning.minimum-sufficiency",
+"brief": "Choose the smallest complete result: apply it from objective to outcome, then outcome to plan, and show what was removed and why.",
+"direct": [
+"osgk-improvement-capture"
+],
+"whole": [],
+"now": "`minimum-sufficiency`",
+"src": [
+"change-boundaries"
+],
+"via": [
+"planning-and-exploration",
+"research-and-decisions",
+"review-and-response",
+"roadmaps"
+]
+},
+{
+"id": "planning.alignment",
+"brief": "Supporting work and proof stay tied to the objective and decision that need them.",
+"direct": [],
+"whole": [],
+"now": "`alignment`",
+"src": [
+"change-boundaries"
+],
+"via": [
+"roadmaps"
+]
+},
+{
+"id": "planning.change-boundaries",
+"brief": "A change is one sufficient outcome: combine work that is too small, split work that is too large.",
+"direct": [
+"osgk-change-initiate",
+"osgk-roadmap-develop"
+],
+"whole": [],
+"now": "`change-boundaries` (part)",
+"src": [
+"change-boundaries"
+],
+"via": []
+},
+{
+"id": "planning.change-or-roadmap",
+"brief": "A sequence of outcomes is a roadmap; one outcome is a change.",
+"direct": [],
+"whole": [],
+"now": "`change-boundaries` (part)",
+"src": [
+"change-boundaries"
+],
+"via": []
+},
+{
+"id": "planning.explore-stance",
+"brief": "Plan conversationally through upstream Explore, applying research and decision rules throughout.",
+"direct": [
+"osgk-change-initiate",
+"osgk-improvement-capture",
+"osgk-roadmap-develop"
+],
+"whole": [
+"osgk-change-execute",
+"osgk-change-review",
+"osgk-change-update",
+"osgk-plan-review"
+],
+"now": "\u2014",
+"src": [
+"planning-and-exploration"
+],
+"via": [
+"improvement-proposals",
+"research-and-decisions"
+]
+},
+{
+"id": "planning.complete-plan",
+"brief": "A governed plan is complete: structured delivery tasks that preserve the settled realization.",
+"direct": [
+"osgk-change-execute",
+"osgk-change-initiate",
+"osgk-change-update",
+"osgk-plan-review"
+],
+"whole": [
+"osgk-change-review",
+"osgk-improvement-capture",
+"osgk-roadmap-develop"
+],
+"now": "\u2014",
+"src": [
+"planning-and-exploration"
+],
+"via": []
+},
+{
+"id": "planning.preserve-outcome",
+"brief": "The confirmed outcome survives delivery; finish necessary work or route the discovery.",
+"direct": [
+"osgk-change-complete",
+"osgk-change-execute",
+"osgk-change-initiate",
+"osgk-change-review",
+"osgk-plan-review"
+],
+"whole": [
+"osgk-change-update",
+"osgk-improvement-capture",
+"osgk-roadmap-develop"
+],
+"now": "\u2014",
+"src": [
+"planning-and-exploration"
+],
+"via": [
+"change-boundaries",
+"testing-and-evidence"
+]
+},
+{
+"id": "targets.unique-meaning",
+"brief": "Check for duplicates before creating a target; resolve overlap proportionally; recommend the existing target that fits.",
+"direct": [
+"osgk-change-complete",
+"osgk-change-execute",
+"osgk-change-initiate",
+"osgk-change-review",
+"osgk-change-update",
+"osgk-improvement-capture",
+"osgk-manage-documentation",
+"osgk-plan-review",
+"osgk-roadmap-develop"
+],
+"whole": [],
+"now": "`unique-meaning`",
+"src": [
+"governed-routing",
+"operations-and-handoffs"
+],
+"via": [
+"governed-routing"
+]
+},
+{
+"id": "targets.inspect-proposals",
+"brief": "Inspect relevant improvement proposals and roadmaps; packets are advisory and get a disposition when used.",
+"direct": [
+"osgk-change-complete",
+"osgk-change-initiate",
+"osgk-improvement-capture",
+"osgk-roadmap-develop"
+],
+"whole": [],
+"now": "\u2014",
+"src": [
+"improvement-proposals"
+],
+"via": [
+"harness-workspaces",
+"operations-and-handoffs",
+"roadmaps"
+]
+},
+{
+"id": "targets.routing",
+"brief": "Select working mode, target and authorized entry from the frame decision rules.",
+"direct": [],
+"whole": [
+"osgk-change-complete",
+"osgk-change-execute",
+"osgk-change-initiate",
+"osgk-change-review",
+"osgk-change-update",
+"osgk-manage-documentation",
+"osgk-plan-review",
+"osgk-roadmap-develop"
+],
+"now": "`governance-routing`",
+"src": [
+"governed-routing"
+],
+"via": []
+},
+{
+"id": "roadmap.read-current-strategy",
+"brief": "Read the current published roadmap before relying on it; record the commit read.",
+"direct": [],
+"whole": [],
+"now": "`roadmap-relationship` (part)",
+"src": [
+"roadmaps"
+],
+"via": []
+},
+{
+"id": "roadmap.item-to-change",
+"brief": "An item starts a change only when its dependencies are met; how the next item follows.",
+"direct": [
+"osgk-change-initiate"
+],
+"whole": [],
+"now": "`roadmap-relationship` (part)",
+"src": [
+"roadmaps"
+],
+"via": []
+},
+{
+"id": "roadmap.bounded-items",
+"brief": "Items are bounded and sequenced by real dependencies; the whole conditional journey is approved.",
+"direct": [
+"osgk-roadmap-develop"
+],
+"whole": [],
+"now": "\u2014",
+"src": [
+"roadmaps"
+],
+"via": []
+},
+{
+"id": "roadmap.develop-separately",
+"brief": "Strategy changes go through Roadmap Develop, not through a change.",
+"direct": [
+"osgk-change-execute",
+"osgk-change-review",
+"osgk-plan-review",
+"osgk-roadmap-develop"
+],
+"whole": [],
+"now": "\u2014",
+"src": [
+"roadmaps"
+],
+"via": [
+"change-boundaries"
+]
+},
+{
+"id": "research.proportional",
+"brief": "Research in proportion to what the decision needs; zero research is valid.",
+"direct": [],
+"whole": [
+"osgk-change-execute",
+"osgk-change-initiate",
+"osgk-change-review",
+"osgk-change-update",
+"osgk-improvement-capture",
+"osgk-plan-review",
+"osgk-roadmap-develop"
+],
+"now": "`proportionality`",
+"src": [
+"research-and-decisions"
+],
+"via": [
+"planning-and-exploration"
+]
+},
+{
+"id": "research.credible-choices",
+"brief": "Develop credible alternatives from evidence before recommending one.",
+"direct": [],
+"whole": [
+"osgk-change-execute",
+"osgk-change-initiate",
+"osgk-change-review",
+"osgk-change-update",
+"osgk-improvement-capture",
+"osgk-plan-review",
+"osgk-roadmap-develop"
+],
+"now": "\u2014",
+"src": [
+"research-and-decisions"
+],
+"via": [
+"planning-and-exploration"
+]
+},
+{
+"id": "research.validate-evidence",
+"brief": "Validate evidence relative to the claim it supports; keep observed and inferred apart.",
+"direct": [],
+"whole": [
+"osgk-change-execute",
+"osgk-change-initiate",
+"osgk-change-review",
+"osgk-change-update",
+"osgk-improvement-capture",
+"osgk-plan-review",
+"osgk-roadmap-develop"
+],
+"now": "`evidence` (part)",
+"src": [
+"research-and-decisions"
+],
+"via": [
+"planning-and-exploration"
+]
+},
+{
+"id": "research.stop-when-resolved",
+"brief": "Stop gathering evidence once the decision is resolved.",
+"direct": [],
+"whole": [
+"osgk-change-execute",
+"osgk-change-initiate",
+"osgk-change-review",
+"osgk-change-update",
+"osgk-improvement-capture",
+"osgk-plan-review",
+"osgk-roadmap-develop"
+],
+"now": "\u2014",
+"src": [
+"research-and-decisions"
+],
+"via": [
+"planning-and-exploration"
+]
+},
+{
+"id": "research.project-evidence",
+"brief": "Consult project evidence when it can change the decision.",
+"direct": [],
+"whole": [
+"osgk-change-execute",
+"osgk-change-initiate",
+"osgk-change-review",
+"osgk-change-update",
+"osgk-improvement-capture",
+"osgk-plan-review",
+"osgk-roadmap-develop"
+],
+"now": "\u2014",
+"src": [
+"research-and-decisions"
+],
+"via": []
+},
+{
+"id": "research.owning-record",
+"brief": "Research and evidence are kept in the record that owns them.",
+"direct": [],
+"whole": [
+"osgk-change-execute",
+"osgk-change-initiate",
+"osgk-change-review",
+"osgk-change-update",
+"osgk-improvement-capture",
+"osgk-plan-review",
+"osgk-roadmap-develop"
+],
+"now": "\u2014",
+"src": [
+"research-and-decisions"
+],
+"via": []
+},
+{
+"id": "evidence.by-risk",
+"brief": "Choose evidence by risk, with the least elaborate faithful method.",
+"direct": [
+"osgk-change-execute",
+"osgk-change-initiate",
+"osgk-plan-review"
+],
+"whole": [],
+"now": "`evidence` (part)",
+"src": [
+"testing-and-evidence"
+],
+"via": [
+"research-and-decisions"
+]
+},
+{
+"id": "evidence.proportionate-tests",
+"brief": "Keep tests and verification proportionate over time.",
+"direct": [],
+"whole": [],
+"now": "\u2014",
+"src": [
+"testing-and-evidence"
+],
+"via": [
+"documentation-map"
+]
+},
+{
+"id": "evidence.reuse-truthfully",
+"brief": "Reuse earlier governed evidence only for what it actually showed.",
+"direct": [
+"osgk-change-initiate",
+"osgk-plan-review"
+],
+"whole": [],
+"now": "\u2014",
+"src": [
+"testing-and-evidence"
+],
+"via": []
+},
+{
+"id": "evidence.observable-completion",
+"brief": "Completion is shown by observable evidence.",
+"direct": [
+"osgk-change-complete",
+"osgk-change-execute",
+"osgk-change-initiate",
+"osgk-change-review",
+"osgk-change-update",
+"osgk-plan-review",
+"osgk-roadmap-develop"
+],
+"whole": [],
+"now": "\u2014",
+"src": [
+"testing-and-evidence"
+],
+"via": [
+"planning-and-exploration"
+]
+},
+{
+"id": "evidence.experiments",
+"brief": "Prepare experiments with answers defined in advance; recover only within approved limits.",
+"direct": [
+"osgk-change-execute",
+"osgk-change-initiate",
+"osgk-change-review",
+"osgk-plan-review"
+],
+"whole": [
+"osgk-change-update",
+"osgk-improvement-capture",
+"osgk-roadmap-develop"
+],
+"now": "\u2014",
+"src": [
+"research-and-decisions",
+"testing-and-evidence"
+],
+"via": [
+"research-and-decisions"
+]
+},
+{
+"id": "review.method",
+"brief": "Preflight, Stage 1 (inspect and challenge), Stage 2 (assess, decide, route).",
+"direct": [
+"osgk-change-execute",
+"osgk-change-initiate",
+"osgk-change-review",
+"osgk-improvement-capture",
+"osgk-plan-review",
+"osgk-roadmap-develop"
+],
+"whole": [],
+"now": "\u2014",
+"src": [
+"review-and-response"
+],
+"via": []
+},
+{
+"id": "review.placement",
+"brief": "Where a review runs is decided by coverage and rigor.",
+"direct": [],
+"whole": [],
+"now": "\u2014",
+"src": [
+"review-and-response"
+],
+"via": []
+},
+{
+"id": "review.correction-routing",
+"brief": "Who fixes what: decide authority, and whether a correction stays in this change or needs a new decision.",
+"direct": [
+"osgk-change-execute",
+"osgk-change-review",
+"osgk-change-update",
+"osgk-manage-documentation",
+"osgk-plan-review"
+],
+"whole": [],
+"now": "\u2014",
+"src": [
+"change-boundaries",
+"review-and-response"
+],
+"via": []
+},
+{
+"id": "review.record-items",
+"brief": "Record review items and decisions in the owning record.",
+"direct": [],
+"whole": [],
+"now": "\u2014",
+"src": [
+"review-and-response"
+],
+"via": []
+},
+{
+"id": "review.limit-repetition",
+"brief": "Limit repeated correction and review.",
+"direct": [
+"osgk-change-review",
+"osgk-plan-review"
+],
+"whole": [],
+"now": "\u2014",
+"src": [
+"review-and-response"
+],
+"via": []
+},
+{
+"id": "recovery.bounded",
+"brief": "Each retry needs a new reason; stop when correction stops working; limit retries where cost or effects are real; escalate the rest.",
+"direct": [],
+"whole": [
+"osgk-change-execute",
+"osgk-plan-review"
+],
+"now": "`bounded.recovery`",
+"src": [
+"recovery"
+],
+"via": []
+},
+{
+"id": "owner.authority",
+"brief": "Authority comes only from the owner; apply their exact overrides.",
+"direct": [
+"osgk-change-complete"
+],
+"whole": [
+"AGENTS",
+"osgk-change-execute",
+"osgk-change-initiate",
+"osgk-change-review",
+"osgk-change-update",
+"osgk-manage-documentation",
+"osgk-plan-review",
+"osgk-roadmap-develop"
+],
+"now": "\u2014",
+"src": [
+"governed-routing",
+"workflow-rules"
+],
+"via": []
+},
+{
+"id": "owner.requests",
+"brief": "Ask the owner only for what is theirs, once, completely.",
+"direct": [],
+"whole": [
+"AGENTS"
+],
+"now": "`minimize-owner-interaction`",
+"src": [
+"workflow-rules"
+],
+"via": []
+},
+{
+"id": "owner.continue-or-stop",
+"brief": "Continue authorized work; stop only for real reasons.",
+"direct": [],
+"whole": [
+"AGENTS"
+],
+"now": "\u2014",
+"src": [
+"workflow-rules"
+],
+"via": []
+},
+{
+"id": "owner.clear-communication",
+"brief": "Communicate plainly to the owner.",
+"direct": [],
+"whole": [
+"AGENTS"
+],
+"now": "\u2014",
+"src": [
+"workflow-rules"
+],
+"via": [
+"documentation"
+]
+},
+{
+"id": "work.delegation",
+"brief": "Delegate bounded, independent work to fresh workers; keep dependent or small work.",
+"direct": [],
+"whole": [
+"osgk-change-execute"
+],
+"now": "`strategic-delegation`",
+"src": [
+"harness-workspaces"
+],
+"via": []
+},
+{
+"id": "work.model-profiles",
+"brief": "Profiles by capability; escalate the model only on recurrence.",
+"direct": [
+"osgk-change-initiate",
+"osgk-change-review",
+"osgk-plan-review"
+],
+"whole": [
+"osgk-change-execute"
+],
+"now": "\u2014",
+"src": [
+"harness-workspaces",
+"isolated-agent-profiles"
+],
+"via": [
+"isolated-agent-profiles",
+"review-and-response"
+]
+},
+{
+"id": "work.declare-state",
+"brief": "Declare the complete state before mutation and at hand-back.",
+"direct": [
+"AGENTS",
+"osgk-change-complete",
+"osgk-change-execute",
+"osgk-change-initiate",
+"osgk-change-review",
+"osgk-change-update",
+"osgk-manage-documentation",
+"osgk-plan-review",
+"osgk-roadmap-develop"
+],
+"whole": [],
+"now": "\u2014",
+"src": [
+"workflow-rules"
+],
+"via": []
+},
+{
+"id": "work.context-from-repository",
+"brief": "Context comes from the repository, not from a previous session's memory.",
+"direct": [
+"osgk-change-complete",
+"osgk-change-execute",
+"osgk-roadmap-develop"
+],
+"whole": [],
+"now": "\u2014",
+"src": [
+"operations-and-handoffs"
+],
+"via": [
+"external-advisory"
+]
+},
+{
+"id": "work.owning-location",
+"brief": "Durable records live in their owning location; one governed Git lineage; relied-upon checkpoints are corrected with successors.",
+"direct": [
+"osgk-change-complete",
+"osgk-change-execute",
+"osgk-change-initiate",
+"osgk-change-review",
+"osgk-change-update",
+"osgk-plan-review"
+],
+"whole": [],
+"now": "\u2014",
+"src": [
+"operations-and-handoffs"
+],
+"via": []
+},
+{
+"id": "work.publish-deliberately",
+"brief": "Publish, integrate and close deliberately.",
+"direct": [
+"osgk-change-execute"
+],
+"whole": [],
+"now": "\u2014",
+"src": [
+"operations-and-handoffs"
+],
+"via": []
+},
+{
+"id": "work.tracked-intake",
+"brief": "Every started matter is a tracked record.",
+"direct": [],
+"whole": [],
+"now": "\u2014",
+"src": [],
+"via": []
+},
+{
+"id": "docs.one-owner",
+"brief": "One maintained source for reusable knowledge; planning writes the settled wording.",
+"direct": [
+"osgk-manage-documentation"
+],
+"whole": [],
+"now": "\u2014",
+"src": [
+"documentation"
+],
+"via": [
+"documentation-map"
+]
+},
+{
+"id": "docs.agent-instructions",
+"brief": "Write agent instructions around decisions; write procedures so they can be followed.",
+"direct": [],
+"whole": [],
+"now": "\u2014",
+"src": [
+"documentation"
+],
+"via": []
+}
+]

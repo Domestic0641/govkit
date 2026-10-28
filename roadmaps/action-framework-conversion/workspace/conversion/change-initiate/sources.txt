@@ -1,0 +1,26 @@
+# Source set for the Change Initiate conversion (kit at main@791b4317).
+# Format: <kit path>[#<exact heading text>]. A path without a heading means the whole file:
+# every heading in it must appear in the ledger. A heading means that section (and its subsections).
+.agents/skills/osgk-change-initiate/SKILL.md
+openspec/specs/change-initiation/spec.md
+.openspec-kit/standards/change-boundaries.md#Choose the minimum sufficient result
+.openspec-kit/standards/change-boundaries.md#A sufficient change
+.openspec-kit/standards/change-boundaries.md#Combine work that is too small
+.openspec-kit/standards/change-boundaries.md#Split work that is too large
+.openspec-kit/standards/change-boundaries.md#Change versus roadmap
+.openspec-kit/standards/roadmaps.md#Read current published strategy
+.openspec-kit/standards/roadmaps.md#Move from an item to a change
+.openspec-kit/standards/improvement-proposals.md#Inspect relevant proposals and roadmaps
+.openspec-kit/standards/improvement-proposals.md#Reconcile an enhanced or partly used packet
+.openspec-kit/standards/improvement-proposals.md#Preserve advisory state and non-promotion
+.openspec-kit/standards/improvement-proposals.md#Disposition packets used in planning
+.openspec-kit/standards/operations-and-handoffs.md#Resolve overlap proportionally
+.openspec-kit/standards/operations-and-handoffs.md#Check duplication before creating a target
+.openspec-kit/standards/planning-and-exploration.md#Confirm meaning before a durable write
+.openspec-kit/standards/planning-and-exploration.md#Complete a governed plan
+# The Explore stance used in the owner dialogues of frame-objective and propose-meaning.
+.agents/skills/openspec-explore/SKILL.md
+.openspec-kit/standards/planning-and-exploration.md#Apply research, evidence, and decision rules throughout Explore
+.openspec-kit/standards/planning-and-exploration.md#Use upstream OpenSpec Explore
+# Alternatives, used by propose-meaning. The rest of research-and-decisions is in conversion/research/.
+.openspec-kit/standards/research-and-decisions.md#Develop credible choices from evidence
