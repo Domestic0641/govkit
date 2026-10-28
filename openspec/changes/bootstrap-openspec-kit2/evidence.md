@@ -149,3 +149,19 @@ One host operation under the owner's pre-authorization:
 
 - `check-ledger.mjs` cannot run natively in the workspace (cards are history); proven with cards supplied (see 2.4).
 - Roadmap prose naming `osgk-design` as a project (for example `owner-configured-models-toward-automated-lifecycle-handoffs/roadmap.md` line 108) is out of date after the host deletion; a Change Complete roadmap-reconciliation candidate.
+
+## Change Complete attempt 1: judged stop before archive
+
+- **Qualification:** A = `886f7627`; T = `main` = `origin/main` = `e6a6fea9` (no drift). Policy `balanced`, so the publishing route. `openspec validate --strict` passes; `./osgk-test` 118 of 118. No incoming links or Markdown links to the active change path. Origin item A5 has one Status line (roadmap line 149). The Done edit was prepared, then restored to the preparation-entry bytes (clean at HEAD, verified by `git status`).
+- **Practice archive:** `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change bootstrap-openspec-kit2 --target-ref e6a6fea95199649af096d21a036ea19d3e73bcad --roadmap-file roadmaps/action-framework-conversion/roadmap.md --json`
+  returned `whitespace-failed`. The merge with T and the synchronized-specs check (status 0) passed. The `prospective-integration` check (`git diff --check`, status 2) reported three blocking findings:
+  - `openspec/changes/archive/2026-10-28-bootstrap-openspec-kit2/imported/bin/sketch-server.mjs:192` trailing whitespace;
+  - `openspec/changes/archive/2026-10-28-bootstrap-openspec-kit2/imported/inbox/OSGK_Action_Architecture_Workshop_Handoff_v2.md:3-5` trailing whitespace (Markdown hard breaks, two trailing spaces);
+  - `roadmaps/action-framework-conversion/workspace/conversion/frame/template-proposals.md:44` new blank line at EOF.
+- **Cause:** all three files are manifest rows with status `identical`: moved bytes that carry the source's own whitespace (already noted in section 4.1). They are not under `evidence/`, so the policy's preserved-evidence route (`--preserved-evidence` accepts only paths beneath `openspec/changes/<name>/evidence/`) cannot apply. The helper gave no hint label. Hard breaks and unlabelled findings are not eligible for completion's own correction. Trimming would break the manifest's byte-identity proof and the migration claim.
+- **Protected meaning:** not affected. The files are non-normative history and working files, outside the release payload.
+- **Effects:** nothing archived, no spec change, no integration. The change stays active at A plus this evidence entry.
+- **Choices for the owner (recommend 1):**
+  1. **Exact waiver** of the bounded-whitespace prerequisite for exactly these three paths and lines, accepting the known limitation that raw `git diff --check` is not clean for byte-identical moved files. Completion then archives and integrates, recording `waived`, not `passed`.
+  2. **Route to Change Execute** to make the moved bytes whitespace-clean (updating the manifest to `modified` rows and the check script), then Change Review, then Complete. This loses the byte-identity proof for those files.
+  3. **Route to Change Execute** to place the files in an evidence-role location. This changes the migration layout the owner approved.
