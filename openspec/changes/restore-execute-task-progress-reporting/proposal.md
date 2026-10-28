@@ -134,7 +134,12 @@ executor runs on a seeded three-task fixture change in a scratch copy:
   why-sentence, and a completion line with counts matching Apply `progress`,
   posted before the next task starts; and every preserve claim above holds.
 
-Pass bar: all 3 A runs pass. A failing completed A run is a Change Review
+Pass bar: all 3 A runs pass.
+
+**After Change Review round 1.** The first A runs failed (0/3). Design D4
+ties each line to a tool call, and A is rerun three times on C2 against the
+same pass bar. The B evidence is reused. The owner approved up to 6 more
+sessions. A failing completed A run is a Change Review
 finding.
 
 **Human Acceptance 1.** The owner accepts the restored reporting at Change

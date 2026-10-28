@@ -49,3 +49,16 @@ The reviewer also asked whether the fixture's `README.md` meant the kit's root R
 - **Human Acceptance 1:** pending, with the owner at Change Review.
 
 **Result:** stable. Execution authority is the owner's plan confirmation "Approve" (2026-10-28, source session `01a17fa6`). That confirmation covers execution once Plan Review finds the plan stable.
+
+## Round 1 (new count: Change Review round 1 F1; owner decision "Approve", 2026-10-28)
+
+**Entry:** Change Review round 1 F1 (`findings.md`). The A runs scored 0/3 because the executor read `## Report every task` and still did all its tasks as one chain of tool calls, writing no text until the end. The owner approved the correction and up to 6 more Sonnet sessions with "Approve".
+
+**Stage 2.**
+- **Correction:** design D4 replaces D1's two bullets. Each line is now tied to a tool call: the start line is written in the same response as the task's first tool call, before that call; the completion line is written in the response straight after the tick, before any tool call for the next task.
+- **Rerun:** a new candidate commit C2, with A rerun only. The B evidence is reused, because the base skill at `e6a6fea9` is unchanged and those runs already showed the fixture detects the gap. F3: tighten the tick detection in `score.py`.
+- **Envelope:** at most 6 more paid sessions (15 in total).
+
+**Protected-meaning check:** the outcome, the file and `skip_specs` are unchanged; only the effect envelope grows, and the owner approved that. The minimum-sufficiency comparison still holds. The smallest complete option is still one skill file plus a live check. The only alternative added is the packet or frame reminder, which stays rejected.
+
+**Route:** Change Update in this session, then Plan Review round 2 (`bounded`).

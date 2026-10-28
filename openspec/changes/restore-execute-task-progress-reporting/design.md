@@ -90,6 +90,32 @@ the delivery restores conformance and changes no accepted behaviour contract.
 `change-execution`'s other requirements (pause, control return, no status
 file) are unchanged-compatible: D2 keeps their text. No delta files.
 
+### D4: Tie each line to a tool call (Change Review round 1 F1)
+
+In the delivered `## Report every task` section, replace the two bullets
+("**Start line**, …" and "**Completion line**, …") with:
+
+```markdown
+- **Start line**: write it as text in the same response as the task's first
+  tool call, before that call: the task's `tasks.md` label (such as `2.3`, not
+  the CLI's sequential `id`), its title and the counts. Directly below it,
+  write at least one plain sentence saying what the task will do and why. Never
+  begin a task's tool calls in a response that lacks its start line.
+- **Completion line**: after the tool call that ticks the task's checkbox and
+  refreshes `openspec instructions apply --change <name> --json` returns, write
+  the same label, title and refreshed counts as text in your next response,
+  before any tool call for the next task. That response may also carry the next
+  task's start line.
+```
+
+Add after the example: "Do not run several tasks as one unbroken chain of tool
+calls; every task boundary needs visible text." The rest of the section is
+unchanged.
+
+Reason: the first A runs showed the executor reads the rule but writes no text
+between tool calls. Tying each line to a specific tool call gives it a moment
+it cannot pass over.
+
 ## Evidence design
 
 **Setup.** Run once with `<sha>` = `e6a6fea9` (before) and once with candidate
@@ -148,6 +174,13 @@ that tick each checkbox. The executor reads that list against the pass bar in
 the proposal and records per-task verdicts. The script also checks `evidence.md`
 entries, the `execute:` commit and a Change Review `handoff-calls.log` entry.
 
+**Rerun after D4.** Build candidate commit C2 (the skill with D4 applied) and
+run A three times on it, using the same setup command, fixture, prompt and
+pass bar. B is not rerun: the before-fix skill is unchanged, and B1/B2 still
+stand as evidence that the fixture detects the gap. Before the rerun, change
+`score.py` so that a tick is a tool call that edits `tasks.md` and changes a
+`- [ ]` to `- [x]`; a mere mention of the file does not count.
+
 ## Effect envelope
 
 - **Host:** this Linux VPS only; no Windows host.
@@ -156,7 +189,9 @@ entries, the `execute:` commit and a Change Review `handoff-calls.log` entry.
 - **Trust:** `~/.pi/agent/trust.json` read-only.
 - **Paid model calls:** at most 9 Sonnet sessions: 2 setup checks, 2 B runs,
   3 A runs and up to 2 retries for setup, provider or network failures; within
-  3 hours of the first run.
+  3 hours of the first run (7 used). After D4, the owner approved up to 6 more
+  ("Approve", 2026-10-28): 1 setup check, 3 A runs and up to 2 retries, within
+  3 hours of the first rerun session. 15 in total.
 - **Must not touch:** GitHub or any publication, real Paseo workspaces or
   sessions, this worktree's records except evidence.
 - **Raw output:** prompts, transcripts and logs stay local-only under
