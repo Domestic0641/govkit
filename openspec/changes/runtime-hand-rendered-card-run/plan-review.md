@@ -568,3 +568,28 @@ Packet amended:
   10. **Roadmap:** B1's question and pass wording are updated at Change
       Complete, not in this change.
   11. **Owner words:** the round 7 sections above, verbatim.
+
+## Round 8 (return from Change Update, effectively new)
+
+### Preflight
+
+- **Entry provenance:** `automatic`. A fresh planner applied the round 7
+  final correction packet in commit `51c4baea` (`proposal.md`, `design.md`,
+  `tasks.md`; new design D8, task 1.5 reordered after new tasks 1.6–1.10,
+  Automated Evidence 5 and Human Acceptance 0 added). The planner session
+  `a11adc89` was closed.
+- **Placement:** branch `change/runtime-hand-rendered-card-run`, tip
+  `51c4baea`, clean; the review baseline is `51c4baea`.
+- **Readiness:** all schema artifacts done, `skip_specs: true` kept (the
+  comparison changes no accepted behaviour), `openspec validate --strict`
+  passes, `git diff --check` clean.
+- **Practice archive** (`--target-ref main`, at `51c4baea`): `passed`, no
+  paths, no whitespace findings.
+- **Round count:** round 7 began a new count (owner direction after round
+  6); this is round 2 of that count.
+- **Coverage:** `effectively new`, by the owner's "yes" in round 7,
+  "Coverage decision and correction packet for Change Update".
+- **Rigor:** Focused. The correction adds an experiment design (answer key,
+  probes, measures), six paid host sessions and a new owner stop.
+- **Stage 1:** isolated and read-only, as the owner approved for an
+  effectively new return.
