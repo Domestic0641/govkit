@@ -208,9 +208,10 @@ where the two meet.
   - The review, execute and complete drafts stay drafts.
   - The front end shows every view; `/drafts` keeps working for the drafts
     that remain.
-- **Primary real-use proof:** The runtime's first card run (B1) uses
-  `idea.intent` as adopted here. `framework.md`'s check is at zero, and
-  `check-server` reports 0 problems.
+- **Primary real-use proof:** The runtime's renderer (C1) renders
+  `idea.intent` from the text adopted here and reproduces the card that B1
+  ran on the draft. `framework.md`'s check is at zero, and `check-server`
+  reports 0 problems.
 
 ### A1a. Draft the review workflow
 
