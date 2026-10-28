@@ -59,4 +59,24 @@ episodes are in the [review history](review-history/README.md).
 - **Validation:** the roadmap organization test, a local link check and
   `git diff --check`.
 
+## A5 completion reconciliation (2026-10-28)
+
+- **Owner direction and approval:** after Change Complete archived
+  `bootstrap-openspec-kit2`, the owner said "Action those now" and, on the
+  proposed edit set, "Approve". The approval covered publication to `main`
+  after a stable review. It excluded the `osgk-design` prose in the
+  owner-configured models roadmap, which is a separate collection.
+- **Base:** `main` at `e628eea5`.
+- **Changes (A5 and the draft paragraph only):**
+  - **Outcome:** describes the sorted result and the read-only front end.
+  - **Dependencies:** drops "the preparation in `osgk-design` is done".
+  - **Boundaries:** states what happened: history kept as
+    `archive/osgk-design`, service repointed, `osgk-design` deleted.
+  - **Draft and handoff paragraph:** past tense, now at the workspace paths.
+  - The Status line was set to Done by Change Complete.
+- **Review (Verification, context-integrated):** each added fact was checked
+  against the change's `evidence.md`, the `vps-infra` registration and the
+  deleted source. Priorities, sequence, dependencies and other items are
+  unchanged. No finding. Stage 2: stable.
+
 This record grants no implementation, planning or other lifecycle authority.
