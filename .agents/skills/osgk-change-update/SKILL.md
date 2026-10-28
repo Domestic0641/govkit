@@ -234,7 +234,7 @@ with these exact values:
   Do not implement, mutate roadmap strategy,
   review, accept, complete, archive, push, or publish.
 - Re-read affected plan coherence and run strict OpenSpec validation, focused
-  checks, and `git diff --check`.
+  checks, and the [checkpoint whitespace check](../../../.openspec-kit/standards/operations-and-handoffs.md#check-staged-whitespace-against-the-base).
 - Follow Operations for one governed plan-correction run. Supply exact paths,
   dependencies, `update:` message, handoff, amendment-safety evidence, and
   stops. Use its [checkpoint procedure](../../../.openspec-kit/standards/operations-and-handoffs.md#choose-the-checkpoint-action)

@@ -255,6 +255,13 @@ with these exact values:
      handles the first whitespace failure and permits continuation; it does not
      erase that failure or its diagnostics. Do not omit the roadmap to obtain
      a normalization pass.
+   - For each `completion-correctable` finding with a `sourcePath` in the
+     active change, trim only the surplus terminal blank lines in that file.
+     Check that they are the only bytes removed, then record the original
+     finding, the removed bytes and that check in `evidence.md`. After
+     restoring the prepared roadmap file as above, rerun the practice archive
+     with the same arguments. This needs no owner decision. Any other result
+     follows the routes below.
    - On any non-passing retry, restore and verify the original preparation-entry
      state again before following the failure routes below. Uncertain restoration
      stops immediately. Apply those routes to the unresolved retry result, not
@@ -639,8 +646,9 @@ authority needed.
 - Verify every proposal evidence and acceptance label, delta, accepted
   capability, archived artifact, link, separate reconciliation input and limitation.
 - Run strict OpenSpec validation, focused documentation and roadmap checks,
-  inspect the complete completion-owned diff, and run `git diff --check` on
-  ordinary owned edits. Apply the linked bounded whitespace policy separately
+  inspect the complete completion-owned diff, and run the [checkpoint
+  whitespace check](../../../.openspec-kit/standards/operations-and-handoffs.md#check-staged-whitespace-against-the-base)
+  on ordinary owned edits. Apply the linked bounded whitespace policy separately
   to the full final integration tree; retain raw preserved-evidence findings.
 - Record `not applicable` with a reason and `waived` with the exact owner
   instruction and known limitation.

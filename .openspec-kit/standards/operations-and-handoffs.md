@@ -620,7 +620,8 @@ External advisory semantics are owned by [External advisory work](external-advis
 ## Apply bounded completion whitespace checks
 
 Use this policy only for qualified pre-archive and final integration checks.
-Ordinary workflow-owned edits still require clean `git diff --check` results.
+Ordinary workflow-owned edits still require a clean
+[checkpoint whitespace check](#check-staged-whitespace-against-the-base).
 A policy `passed` result permits continuation; it does not assert that raw Git
 returned zero. Never ignore whitespace globally or add broad attribute exclusions.
 
@@ -643,10 +644,14 @@ returned zero. Never ignore whitespace globally or add broad attribute exclusion
    `completion-correctable`; do not raise them as review findings, propose an
    edit or ask the owner about them. Qualify evidence candidates with
    `--preserved-evidence` under step 1; never trim captured evidence.
-   Completion alone corrects its own eligible output under the steps below.
+   Only Completion corrects, and only the eligible output named in step 4.
    Unlabelled findings keep their existing owners and blocking rules.
 4. For editable completion-owned outputs only, correct supported formatting
-   without another routine formatting decision. Preserve the original failure,
+   without another routine formatting decision. Markdown files of the completing
+   change outside `evidence/` are also eligible, for surplus terminal blank lines
+   only. The helper labels them `completion-correctable` with the active
+   `sourcePath`; trim that file before the real archive, or the finding's
+   archived path after it. Preserve the original failure,
    exact byte diff and proof. Supported cases are surplus terminal blank lines
    in Markdown specs outside code and hard breaks, or trailing JSON whitespace
    outside a valid top-level value. Also supported are a missing final newline
@@ -908,9 +913,11 @@ After selecting the action, use these ordinary, inspectable Git commands:
 3. Record run id, lifecycle workflow, target, review baseline, session label,
    immutable base, expected working/final tree, prefix/message, and predecessor
    and successor links.
-4. Review every owned file and relevant diff. Run focused validation and
-   `git diff --check`.
-5. Stage only exact qualified paths; inspect staged names and diff.
+4. Review every owned file and relevant diff. Run focused validation.
+5. Stage only exact qualified paths; inspect staged names and diff. Then run
+   the [checkpoint whitespace
+   check](#check-staged-whitespace-against-the-base); correct, restage and
+   rerun until it passes.
 6. Apply the selected table action. When it calls for the first commit, create
    one unpublished **working commit** with `roadmap:`, `initiate:`,
    `update:`, or `execute:`. A manual record-only review may use `review:`;
@@ -936,7 +943,7 @@ After selecting the action, use these ordinary, inspectable Git commands:
    - staged, unstaged, untracked, and deleted paths are mutation-owned or exact
      incoming Review-owned record content qualified for the same-context batch;
    - immutable base remains an ancestor and evidence dependencies are reliable;
-   - focused validation and `git diff --check` pass.
+   - focused validation and the checkpoint whitespace check pass.
 10. When the selected table action calls for amendment, amend only that safe
    working commit and preserve its lifecycle prefix
    and message. Report immutable base and current tree during the run; report
@@ -963,6 +970,41 @@ recovery, history rewriting outside the safe working commit, or permission to
 include unrelated dirt. Do not commit failed validation, unsafe partial state,
 or inseparable overlap unless the owning lifecycle explicitly requires an
 evidence-only recovery record.
+
+### Check staged whitespace against the base
+
+Bare `git diff --check` compares only unstaged edits to tracked files. It
+misses new files and anything already staged, so it can't serve as this
+check. Run this one after staging, before every commit or amendment:
+
+1. Use the run's immutable base recorded under step 3 of the [Git
+   procedure](#use-the-ordinary-inspectable-git-procedure). On a governed
+   branch, take it from `git merge-base HEAD <local default branch>` when the
+   run starts; this is where the branch left the default branch, or the last
+   default commit merged into it. For work committed directly on the default
+   branch it is `HEAD` when the run starts. Amending the run's working commit
+   keeps the same base.
+2. List this run's staged paths with `git diff --cached --name-only`.
+3. Name any captured raw outputs among them: files under
+   `openspec/changes/<name>/evidence/` whose exact bytes are the evidence,
+   such as a log, transcript or tool output, recorded as captured output in
+   the change's evidence. Editable fixtures, scripts and planning documents
+   are not captured outputs.
+4. Run `git diff --cached --check <base> -- <staged paths>`, adding
+   `':(exclude)<path>'` for each captured output. It must exit 0. If it
+   reports a finding, correct that file, stage it again and rerun. A finding
+   introduced by an earlier run in a file this run stages is this run's to
+   fix. Never trim a captured output to pass.
+5. Run `git diff --cached --check <base> -- . ':(exclude)<path>'`, excluding
+   every staged path and captured output. These findings are in files this
+   run didn't stage. Do not edit those files for this reason and do not block
+   on them.
+6. In the checkpoint report, list each captured output excluded in step 4 and
+   each finding from step 5, with its path and Git message.
+
+Completion's [bounded policy](#apply-bounded-completion-whitespace-checks)
+covers the full integration tree separately. It does not replace this check
+for completion's own edits.
 
 ## Hand off exact state between agents or environments
 

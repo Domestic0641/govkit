@@ -177,7 +177,8 @@ with these exact values:
   writing quality, and unnecessary or conflicting repetition.
 - Confirm any declared rewrite reconciliation exists when a material revision
   was produced; assessment-only work has no producer-rewrite evidence claim.
-- Run focused project documentation checks and `git diff --check`.
+- Run focused project documentation checks and the
+  [checkpoint whitespace check](../../../.openspec-kit/standards/operations-and-handoffs.md#check-staged-whitespace-against-the-base).
 - Report actual proof, comment dispositions, limitations, and deferred
   corrections with their owner.
 

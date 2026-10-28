@@ -130,6 +130,12 @@ export function checkTree(repo, commit, targetRef, env = process.env, options = 
         const path = match[1], lineNumber = Number(match[2]), message = match[3];
         if (!proof && options.archivePath && options.change && path.startsWith(`${options.archivePath}/evidence/`)) {
           hint = { kind: 'preserved-evidence-candidate', sourcePath: `openspec/changes/${options.change}/${path.slice(options.archivePath.length + 1)}` };
+        } else if (!proof && options.archivePath && options.change && path.startsWith(`${options.archivePath}/`) && path.endsWith('.md') && message === 'new blank line at EOF.') {
+          const blob = git(repo, ['show', `${tree}:${path}`], env);
+          if (!blob.error && blob.status === 0 && !blob.stdout.includes('\ufffd')) {
+            const lines = blob.stdout.split('\n'), cleanLines = eligibleWhitespace(blob.stdout, path).split('\n');
+            if (lineNumber > cleanLines.length && lines.slice(lineNumber - 1).every(line => /^\r?$/.test(line))) hint = { kind: 'completion-correctable', sourcePath: `openspec/changes/${options.change}/${path.slice(options.archivePath.length + 1)}` };
+          }
         } else if (!proof && path.startsWith('openspec/specs/') && ['trailing whitespace.', 'new blank line at EOF.'].includes(message)) {
           const blob = git(repo, ['show', `${name === 'synchronized-specs' ? commit : tree}:${path}`], env);
           if (!blob.error && blob.status === 0 && !blob.stdout.includes('\ufffd')) {
@@ -476,7 +482,8 @@ complete HEAD/spec/archive tree is rehearsed.
 Blocking findings may carry advisory hints: preserved-evidence-candidate includes
 sourcePath for the caller to qualify with --preserved-evidence;
 completion-correctable identifies supported spec formatting for Completion to
-correct in its own output. Hints change no status or disposition and qualify
+correct in its own output; it also covers surplus terminal blank lines in the
+completing change's Markdown outside evidence/, with sourcePath. Hints change no status or disposition and qualify
 or edit nothing.
 
 --normalize-spec-eof optionally removes only unambiguous surplus terminal blank
