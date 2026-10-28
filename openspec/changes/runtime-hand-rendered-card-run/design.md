@@ -112,6 +112,17 @@ In this order:
    each step references; write each entry under its template, with the
    header as `record-header` says; finish by naming the route the
    procedure selects and what its commit would carry, then stop.
+
+   Then **How to read a step** (added after the owner's round-2 card
+   review): each step type the procedure uses (observe, judge, review,
+   act) and each field it uses (`Ref`, helpers, `Of`, `Against`,
+   `Produces`, `Mutates`, `Options`, `Stop`, `Ask`, `Blocked if`), with
+   its meaning from schema §3, and §2 for helpers. Schema sentences that
+   serve the agent are kept verbatim and marked as schema text; for
+   example an act step "never commits", and a review step "has no Options
+   and no Stop: it reports". Writer-only guidance is left out. A helper is
+   explained as the command a step may run to read a selective fact; it is
+   listed with that fact under Facts.
 5. **Always-on rules:** one line each, saying what the rule covers and
    pointing to its full text in item 11. They cover:
    - the preamble topics `blocked-route`, `context-rules`, `record-header`
@@ -174,7 +185,8 @@ records the conflict for C1 (D7).
 **Text written for the card.** Only these, besides headings and pasted
 fact values:
 - the opener (item 1) and the run block (item 2);
-- the how-to section (item 4);
+- the how-to section and the joining text of "How to read a step"
+  (item 4);
 - the always-on lines for the preamble topics and the two schema texts
   (item 5);
 - the stand-in inventory lines (item 10) and the note on the specs part
@@ -351,9 +363,15 @@ round 3. The steps below apply to every round.
        specs only when one bears on the objective;
      - whether the action's Notes are agent-facing;
      - the default `findings` route and the open-line stop have no drafted
-       preamble topic.
+       preamble topic;
+     - the schema has no agent-facing glossary of step types and fields,
+       which "How to read a step" needed (D2 item 4);
+     - whether an action should be served in a structured form, or with
+       a schema excerpt, instead of rendered prose (the owner's round-2
+       question; untested in B1).
    - **C1:** the card's layout: Profile and Context kept internal; a fixed
-     how-to section; always-on rules summarized up front; step rules by
+     how-to section and step legend; helpers shown with the facts they
+     read; code fences that close; always-on rules summarized up front; step rules by
      reference; each rule rendered once; what the agent acts on above
      reference material; linked rules (D2).
    - **C2:** the header comes from the record writer and the agent writes
