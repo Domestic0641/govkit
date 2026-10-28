@@ -741,3 +741,29 @@ kept) and the D5 launch command. The owner answered: "yes to both".
   D7 section 1, the proposal's report verdicts); the phase 2 hypotheses
   section (D7, task 4.1); the Notes and card approval facts (D1, D2 item
   9, D4, task 1.5).
+
+## Round 11 (return from Change Update)
+
+- **Entry provenance:** `automatic`. Change Update applied the round 10
+  packet in commit `3b4e8d09`: `proposal.md`, `design.md` and `tasks.md`
+  restored from `4e3b7725`, then edited.
+- **Coverage:** `bounded`, reviewed in the planner session. Round 2 of the
+  current count.
+- **Review:**
+  - No comparison text remains (no D8, probes, `card-b.md`, Automated
+    Evidence 1b or 5, Human Acceptance 0); the effect envelope is the
+    round-6 one (clone and one run session).
+  - Compliance: D6 step 2 adds the compliance table to `run-record.md`;
+    D7 section 1 judges criteria 1, 2 and 4 from it; task 3.2 and 4.1
+    checks and the proposal's verdict text match.
+  - Phase 2: D7 section 7 and task 4.1 give ranked hypotheses with card
+    change, saving, compliance risk and test, including the owner's three
+    examples; routed at Change Complete as a separate change.
+  - Card approval and Notes: D4, D1, D2 item 9 and task 1.5 record the
+    round-10 approval; task 1.5 closes by recording it.
+  - Provenance for rounds 7–10 is in the proposal's origin trace.
+- **Checks:** `openspec validate --strict` passes, `git diff --check` is
+  clean, and the practice archive at `3b4e8d09` returned `passed`.
+- **New findings:** none.
+- **Result: stable.** Change Execute resumes at task 1.5 (record the
+  approval), then the run (task 2.1).
