@@ -16,7 +16,7 @@ credible first choice and what the observations do not establish.
 
 ## Delivered runtime and canonical ownership
 
-Start from the delivered [agent action framework](../../.openspec-kit/docs/agent-action-runtime.md).
+Start from the delivered [agent action framework](../../../.openspec-kit/docs/agent-action-runtime.md).
 Its command sources own finite executable routing. Action definitions select
 source-owned Markdown procedures, facts and canonical rule sections. Shared
 modules collect observations, assemble sources, render instructions and
@@ -27,7 +27,7 @@ maintained YAML family index.
 | Responsibility | Existing owner |
 | --- | --- |
 | Behavioral promises and scenarios | OSGK's accepted `openspec/specs/`, revised through ordinary governed changes |
-| Authority, modes and frame meaning | [Governance Routing](../../.openspec-kit/standards/governed-routing.md) |
+| Authority, modes and frame meaning | [Governance Routing](../../../.openspec-kit/standards/governed-routing.md) |
 | Workflow admission, permitted effects and next route | The owning `.agents/skills/osgk-*/SKILL.md` and canonical shared standards |
 | Artifact discovery/generation and task mechanics | Qualified OpenSpec interfaces |
 | Command routes and action membership | Command-family source under `.openspec-kit/config/agent-actions/` |
@@ -77,11 +77,11 @@ through their owner rather than treating either text as an infallible oracle.
 Use existing requirement and scenario headings. Relevant starting references
 at the authoring base include:
 
-- [Governed change initiation](../../openspec/specs/change-initiation/spec.md#requirement-governed-change-initiation) and [adaptive upstream planning](../../openspec/specs/change-initiation/spec.md#requirement-adaptive-upstream-planning-workflow).
-- [Continuation distinguishes entry authority from current workflow](../../openspec/specs/governed-work/spec.md#requirement-continuation-distinguishes-entry-authority-from-current-workflow).
-- [Selected target facts invoke only required source operations](../../openspec/specs/governance-action-qualification/spec.md#requirement-selected-target-facts-invoke-only-required-source-operations).
-- [Shared rules have one operational owner](../../openspec/specs/governed-work/spec.md#requirement-shared-rules-have-one-operational-owner) and [executable agent procedures](../../openspec/specs/governed-work/spec.md#requirement-agent-facing-governance-procedures-are-executable).
-- [Documentation management](../../openspec/specs/documentation-management/spec.md), for the affected writing and review obligations.
+- [Governed change initiation](../../../openspec/specs/change-initiation/spec.md#requirement-governed-change-initiation) and [adaptive upstream planning](../../../openspec/specs/change-initiation/spec.md#requirement-adaptive-upstream-planning-workflow).
+- [Continuation distinguishes entry authority from current workflow](../../../openspec/specs/governed-work/spec.md#requirement-continuation-distinguishes-entry-authority-from-current-workflow).
+- [Selected target facts invoke only required source operations](../../../openspec/specs/governance-action-qualification/spec.md#requirement-selected-target-facts-invoke-only-required-source-operations).
+- [Shared rules have one operational owner](../../../openspec/specs/governed-work/spec.md#requirement-shared-rules-have-one-operational-owner) and [executable agent procedures](../../../openspec/specs/governed-work/spec.md#requirement-agent-facing-governance-procedures-are-executable).
+- [Documentation management](../../../openspec/specs/documentation-management/spec.md), for the affected writing and review obligations.
 
 The current `openspec/config.yaml` selects `spec-driven`; behavioral specs are
 Markdown requirements and scenarios, not another JSON/YAML schema. A compact
@@ -93,7 +93,7 @@ part of a required contract.
 ### Source references and storage
 
 OSGK's own specifications are **not distributed in the installed kit payload**;
-see [distribution.txt](../../.openspec-kit/distribution.txt). An installed
+see [distribution.txt](../../../.openspec-kit/distribution.txt). An installed
 procedure's maintenance reference must identify the OSGK source repository,
 specification and exact requirement, rather than point accidentally into the
 consumer project's `openspec/specs/`. Evaluations bind those references to the
@@ -189,7 +189,7 @@ instructions replace that reading; they cannot be silently ignored.
 The following preserves the substantial proposed instruction path, including
 the owner's correction about mid-workflow routing. It is a guide for Item 2's
 later clause-level reconciliation, not permission to use it instead of the
-current [Initiate skill](../../.agents/skills/osgk-change-initiate/SKILL.md).
+current [Initiate skill](../../../.agents/skills/osgk-change-initiate/SKILL.md).
 
 ### Find where to continue
 
@@ -313,8 +313,8 @@ become delegated merely because research can be bounded.
 ## Reusable evaluation method
 
 The proposed method belongs under existing
-[Testing and Evidence](../../.openspec-kit/standards/testing-and-evidence.md),
-with project machinery in [docs/testing.md](../../docs/testing.md). It must
+[Testing and Evidence](../../../.openspec-kit/standards/testing-and-evidence.md),
+with project machinery in [docs/testing.md](../../../docs/testing.md). It must
 reduce repeated test design, not add a mandatory phase, universal form or
 prerequisite platform. Every affected governance change assesses behavior and
 benefit; the evidence depth follows its actual claims and risks.
@@ -430,7 +430,7 @@ Later local workflow rules require this isolated roadmap lane and separate
 publication; change workflows no longer maintain roadmap progress.
 
 The advisor could not retrieve CGF's large aggregate evidence file. Local
-inspection of the [terminal CGF record](../../openspec/changes/archive/2026-10-10-confirm-governed-frame/evidence.md#cgf-complete--guarded-archive-and-integration-scope)
+inspection of the [terminal CGF record](../../../openspec/changes/archive/2026-10-10-confirm-governed-frame/evidence.md#cgf-complete--guarded-archive-and-integration-scope)
 supports Done while retaining G3.1/L10 waivers, L12 deferral, source/host and
 LF/CRLF limits and historical failures. Neither receipt nor this roadmap reruns
 that proof. The earlier five-turn comparison had 159,792 versus 426,927 native
@@ -441,7 +441,7 @@ earlier candidate, not final accepted CGF or general reliability.
 
 The advisor could not retrieve the referenced durable-session-provenance path;
 an empty local directory did not resolve that limitation. Local Roadmap Review
-subsequently located [both preserved predecessor bodies](../../openspec/changes/archive/2026-10-10-confirm-governed-frame/evidence.md#cgf-reconcile--preserved-superseded-provenance-realization)
+subsequently located [both preserved predecessor bodies](../../../openspec/changes/archive/2026-10-10-confirm-governed-frame/evidence.md#cgf-reconcile--preserved-superseded-provenance-realization)
 in CGF's archived evidence, attributed to accepted CGF `592c8334`. That record
 confirms supersession by the broader cross-agent observability proposal, not a
 second active missing opportunity. Preserve its historical reasoning without
@@ -563,14 +563,14 @@ packet.
 
 | Source | Preserved contribution and treatment |
 | --- | --- |
-| [Session evidence and review](../../improvements/archive/2026-10-15-standardize-agent-session-evidence-and-review/improvement.md) | Adopted into the roadmap's [evaluation capability](roadmap.md#evaluation-capability--native-session-reader-and-behaviour-evidence) as the behaviour-evidence procedure. Its [disposition](../../improvements/archive/2026-10-15-standardize-agent-session-evidence-and-review/disposition.md) lists what was kept, rejected and deferred. No mandatory full capture, transcript database, scoring service or fixed session count. |
-| [Persistent delegated Execute](../../improvements/archive/2026-10-15-persistent-delegated-change-execute-sessions/improvement.md) | Conditional Item 5 retains serial persistence, existing tasks and compact returns. Prefer coherent units and qualified native/manual routes; no automatic leaf-task dispatch. |
-| [Luna execution evaluation](../../improvements/archive/2026-10-15-evaluate-luna-change-execution/improvement.md) | Advisory model evidence: useful deliveries also had material safety/evidence/instruction findings. Token-equivalent pricing is not billing or a controlled alternative executor. No model selection or fixed pilot is adopted. |
-| [Cross-agent observability/provenance](../../improvements/archive/2026-10-15-establish-cross-agent-observability-and-provenance/improvement.md) | Adopted into the evaluation capability as the native session reader, including grouping by lifecycle activity. Its [disposition](../../improvements/archive/2026-10-15-establish-cross-agent-observability-and-provenance/disposition.md) rejects a backend, vendor product and dashboards, and defers durable session archives, other harnesses and cross-platform proof. |
+| [Session evidence and review](../../../improvements/archive/2026-10-15-standardize-agent-session-evidence-and-review/improvement.md) | Adopted into the roadmap's [evaluation capability](roadmap.md#evaluation-capability--native-session-reader-and-behaviour-evidence) as the behaviour-evidence procedure. Its [disposition](../../../improvements/archive/2026-10-15-standardize-agent-session-evidence-and-review/disposition.md) lists what was kept, rejected and deferred. No mandatory full capture, transcript database, scoring service or fixed session count. |
+| [Persistent delegated Execute](../../../improvements/archive/2026-10-15-persistent-delegated-change-execute-sessions/improvement.md) | Conditional Item 5 retains serial persistence, existing tasks and compact returns. Prefer coherent units and qualified native/manual routes; no automatic leaf-task dispatch. |
+| [Luna execution evaluation](../../../improvements/archive/2026-10-15-evaluate-luna-change-execution/improvement.md) | Advisory model evidence: useful deliveries also had material safety/evidence/instruction findings. Token-equivalent pricing is not billing or a controlled alternative executor. No model selection or fixed pilot is adopted. |
+| [Cross-agent observability/provenance](../../../improvements/archive/2026-10-15-establish-cross-agent-observability-and-provenance/improvement.md) | Adopted into the evaluation capability as the native session reader, including grouping by lifecycle activity. Its [disposition](../../../improvements/archive/2026-10-15-establish-cross-agent-observability-and-provenance/disposition.md) rejects a backend, vendor product and dashboards, and defers durable session archives, other harnesses and cross-platform proof. |
 | Durable agent-session provenance | Superseded by cross-agent observability, which is now itself archived and adopted; both predecessor bodies remain in the linked CGF evidence section above. The advisor's retrieval gap is historical, not a current recovery blocker. Durable lookup remains deferred. |
 | Telemetry V1 | Abandoned change, preserved on branch `archive/change/collect-agent-session-telemetry`. Not a dependency of this roadmap; its sessions remain usable evidence of a difficult delivery. |
 
-The [OpenSpec roadmap](../archive/2026-10-16-openspec-and-governed-workflows/roadmap.md) independently
+The [OpenSpec roadmap](../2026-10-16-openspec-and-governed-workflows/roadmap.md) independently
 owns migration, upgrade, task-authoring and sustained Apply improvements.
 Refresh the particular overlapping source when planning Item 2; do not copy its
 scope or assume undelivered semantics. A roadmap status snapshot does not

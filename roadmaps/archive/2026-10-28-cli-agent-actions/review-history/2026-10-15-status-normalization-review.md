@@ -25,7 +25,7 @@ existing linked packet dispositions and support remain unchanged.
 
 ## Prior baseline
 
-The [previous review record](review-history/2026-10-15-before-status-normalization.md)
+The [previous review record](2026-10-15-before-status-normalization.md)
 is retained byte-for-byte from immutable checkpoint
 `aeb835bb3114d52631bef63ba413d05ffc116e41` (review record last changed at
 `e41512e1af39832f41833ed1641b5319aecee2e3`). Its historical unpublished wording

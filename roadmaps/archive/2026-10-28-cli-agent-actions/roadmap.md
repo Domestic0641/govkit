@@ -1,5 +1,23 @@
 # Reduce supervision and accepted-delivery cost with bounded agent actions
 
+## Superseded disposition
+
+- **Status:** Superseded and archived on 28 October 2026 through Roadmap Develop. The objective was not completed.
+- **Successor:** the [action framework conversion roadmap](../../action-framework-conversion/roadmap.md), followed by the `action-framework` runtime roadmap that it names. Together they replace OSGK's workflow layer with the action framework designed in the `osgk-design` workspace.
+- **Carried over as inputs, not open items:**
+  - Item 1, [`confirm-governed-frame`](../../../openspec/changes/archive/2026-10-10-confirm-governed-frame/): the accepted action runtime and its Governance integration.
+  - The [evaluation capability](#evaluation-capability--native-session-reader-and-behaviour-evidence). Only part of it was delivered. The behaviour-evidence procedure exists as the live-behaviour checks delivered by [`require-live-agent-behaviour-checks`](../../../openspec/changes/archive/2026-10-23-require-live-agent-behaviour-checks/proposal.md). The native session reader was designed here but never built; it remains a design input.
+  - The [promotion rule](#item-1-proof-and-rollout): a new default needs evidence of no worse correctness, authority handling and cost. The successor applies it to its cutover.
+- **Not pursued:** Item 2 (Change Initiate qualification and preparation on the current workflow layer).
+- **Where the remaining intent goes:**
+  - Item 3 (creating Initiate artifacts): the action framework's `change.write`.
+  - Item 4 (Initiate-to-Plan Review transition): action commands with admission and one commit per route.
+  - Item 5 (bounded lower-cost worker): `execute.worker` and the cheap-executor experiment.
+  - Follow-on candidates (workflow qualifications, Git checkpoint preparation, review-packet preparation): action commands, route commits and `review.worker`.
+  - Prepared expert decisions and conditional placement: not carried. Existing Operations and Harness Workspaces checks remain the baseline.
+- **Reason:** The owner chose to replace the workflow layer as a whole, rather than mechanize today's workflows one at a time.
+- **Authority:** This disposition creates no implementation, planning, publication or other lifecycle authority.
+
 ## Objective and audience
 
 Make OSGK easier for owners to understand and maintain while agents deliver
@@ -47,7 +65,7 @@ live native-fork proof only where the pinned supported host exposes it.
 
 ### 1. Confirm governed context within an agent session
 
-- **Status:** Done; [confirm-governed-frame](../../openspec/changes/archive/2026-10-10-confirm-governed-frame/) is accepted and archived.
+- **Status:** Done; [confirm-governed-frame](../../../openspec/changes/archive/2026-10-10-confirm-governed-frame) is accepted and archived.
 - **Outcome:** Applicable confirmation context for each newly delivered owner message, including clarification replies. The agent interprets current direction; sufficient answers are not requested again and unchanged state needs no new semantic submission. Internal tool follow-ups do not independently become new human messages.
 - **Why first:** It supplies the accepted bounded action runtime and Governance integration that later consumers can reuse.
 - **Dependencies and boundaries:** Shared serving, selected fact collection, source assembly and result handling are delivered. Governance owns frame semantics and native-context selection. Bounded OSGK history uses native Pi records, not a separate accepted-state database, reset service or OSGK session-history store. The delivered command source owns finite routes; there is no separately authored YAML family index.
@@ -200,8 +218,8 @@ preserved on branch `archive/change/collect-agent-session-telemetry`; nothing
 here depends on it. Propose anything larger through Roadmap Develop, and only
 when a recurring decision can't be answered from native records.
 
-Adopted proposals: [cross-agent observability and provenance](../../improvements/archive/2026-10-15-establish-cross-agent-observability-and-provenance/disposition.md)
-and [session evidence and review](../../improvements/archive/2026-10-15-standardize-agent-session-evidence-and-review/disposition.md).
+Adopted proposals: [cross-agent observability and provenance](../../../improvements/archive/2026-10-15-establish-cross-agent-observability-and-provenance/disposition.md)
+and [session evidence and review](../../../improvements/archive/2026-10-15-standardize-agent-session-evidence-and-review/disposition.md).
 Each disposition records what was kept, rejected and deferred.
 
 ## Minimum-sufficiency decision
@@ -230,13 +248,13 @@ shared preparation does not make its result a portable permission certificate.
 No speculative state store, generic cache, model router or orchestration
 framework is part of this strategy.
 
-The separate [OpenSpec and governed-workflows roadmap](../archive/2026-10-16-openspec-and-governed-workflows/roadmap.md)
+The separate [OpenSpec and governed-workflows roadmap](../2026-10-16-openspec-and-governed-workflows/roadmap.md)
 owns runtime selection/upgrading, specification migration, task-authoring
 improvements and sustained Apply behavior. Coordinate actual overlapping
 sources and consume accepted results without duplicating or resequencing that
 work. Existing generated OpenSpec integrations remain with their owner.
 
-The [superseded preparation roadmap](../archive/2026-09-12-deterministic-governance-action-packets/roadmap.md)
+The [superseded preparation roadmap](../2026-09-12-deterministic-governance-action-packets/roadmap.md)
 remains superseded, not completed; preserve its accepted outcomes, advisory
 Item 3, Item 5C and Item 7 waivers. Publication policy remains with root
 AGENTS.md and its historical decision. No historical branch is imported.

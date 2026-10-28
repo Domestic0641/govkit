@@ -77,7 +77,7 @@ still open. More analysis is needed before choosing.
    it changes protected kit meaning for every project.
 3. **Fold into the roadmap.** Add the trigger and minimal shape to the
    planned behaviour-evidence procedure in
-   [`cli-agent-actions` item 2](../../../roadmaps/cli-agent-actions/roadmap.md#evaluation-capability--native-session-reader-and-behaviour-evidence)
+   [`cli-agent-actions` item 2](../../../roadmaps/archive/2026-10-28-cli-agent-actions/roadmap.md#evaluation-capability--native-session-reader-and-behaviour-evidence)
    through Roadmap Develop.
 4. **Phased.** Start with option 1. Promote to option 2 or 3 after the rule
    has been used on a few changes.
@@ -110,7 +110,7 @@ placement.
 
 ## Related proposals and roadmap fit
 
-- **Roadmap:** [`cli-agent-actions` item 2](../../../roadmaps/cli-agent-actions/roadmap.md#evaluation-capability--native-session-reader-and-behaviour-evidence)
+- **Roadmap:** [`cli-agent-actions` item 2](../../../roadmaps/archive/2026-10-28-cli-agent-actions/roadmap.md#evaluation-capability--native-session-reader-and-behaviour-evidence)
   plans a behaviour-evidence procedure for when real agent behaviour decides
   a question and cheaper evidence cannot. It covers how to observe, not when
   observation is required or how small it can be. This packet complements

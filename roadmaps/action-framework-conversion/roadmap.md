@@ -1,0 +1,341 @@
+# Action framework conversion
+
+## Objective and audience
+
+Finish the action framework's design and adopt it as one text, so that the
+runtime can be built from it and the kit can later cut over to it. The design
+replaces OSGK's workflow layer (skills, their standards and specs) with
+thirteen actions, a shared rule catalogue, records in ledgers, and action
+commands that render each action for its agent.
+
+This roadmap is for the kit's owner and the agents who carry out its items.
+Its companion, the `action-framework` runtime roadmap, builds the runtime,
+proves it and makes the cutover. That roadmap is written next, through its own
+Roadmap Develop run.
+
+## Source direction
+
+- **Owner, 2026-10-27.** Develop a new roadmap from the `osgk-design` closing
+  draft (`docs/kit-roadmap-draft.md` and `HANDOFF.md` at tag
+  `osgk-design-final`, commit `88b464a`). The draft's objective, groups A, B
+  and C, order and dependencies, owner decisions and item C9 are owner
+  direction. Supersede `cli-agent-actions`. The first item is the bootstrap
+  change that imports the workspace as `openspec-kit2/`.
+- **Owner, 2026-10-28.**
+  - Conversion is its own roadmap, captured in full: what is done and why.
+    Its operations get their own models, because the kit's default roles do
+    not suit it.
+  - There is no selector. The new framework (v2) is a separate test product,
+    tested in a controlled environment and adopted only once proven. The kit
+    in use (v1) stays unchanged until then.
+  - All conversion work comes into the kit, as support material or as
+    governed outputs.
+  - Before cutover, the kit needs a workflow that relates ideas to one
+    another (described in A6), and a way to track sessions and content by
+    idea so any session can be forked into a new or existing idea.
+  - Conversion and runtime work run concurrently.
+  - Today's Paseo interaction, session management and Governance routing keep
+    working; rebuilding them is not part of the minimum for cutover.
+
+The draft and handoff are local-only until A5 imports them; after A5 they are
+at `openspec-kit2/docs/kit-roadmap-draft.md` and `openspec-kit2/HANDOFF.md`.
+Open-item numbers below refer to `HANDOFF.md` §c.
+
+The full method, its reasons, its evidence and its models are in the
+[conversion process brief](conversion-process.md).
+
+## Supersedes
+
+This roadmap supersedes the archived
+[CLI agent actions roadmap](../archive/2026-10-28-cli-agent-actions/roadmap.md).
+Its [superseded disposition](../archive/2026-10-28-cli-agent-actions/roadmap.md#superseded-disposition)
+records what carries over as input (the accepted `confirm-governed-frame`
+runtime, the behaviour-evidence procedure and the promotion rule), what is not
+pursued, and where each remaining item's intent now goes. The native session
+reader it designed was never built; it is a design input, not a delivered
+capability.
+
+## The cutover line
+
+The cutover itself belongs to the runtime roadmap. This line says which design
+work must be finished here before it.
+
+**Needed before cutover:**
+
+- all thirteen actions drafted, reviewed and adopted into `framework.md`;
+- a design for routing and idea relationships (A6) that covers:
+  - the adapter between the actions and today's Governance routing;
+  - the operations across related ideas;
+  - the content-trace rule;
+  - the session index and fork;
+- the answers to the owner's open questions (A3).
+
+**After cutover, under the revised
+[owner-configured models roadmap](../owner-configured-models-toward-automated-lifecycle-handoffs/roadmap.md):**
+
+- the full session graph and Pi-native provenance;
+- the project control panel and inbox;
+- escalation and automated transitions;
+- the Paseo panel spike.
+
+That roadmap is revised separately, after this one and the runtime roadmap
+exist.
+
+**Also after cutover:** domain packs, captured separately as an improvement.
+
+## Principles
+
+- **The full mapping method.** Every kit statement gets one mapping row and
+  one destination. Each workflow runs in three sittings with an independent
+  audit. A step is simplified only where an audit shows it added nothing.
+  [Why](conversion-process.md#why-each-step-exists).
+- **Models set per operation.** Each conversion change's plan names the agent
+  for each sitting from the
+  [model table](conversion-process.md#models-for-each-operation), overriding
+  the kit's default roles.
+- **`openspec-kit2/` is non-normative** and stays outside the release payload
+  that `.openspec-kit/distribution.txt` fixes. Nothing in it governs behaviour
+  until the runtime roadmap's cutover makes it normative.
+- **The front end stays working.** `bin/framework-server.mjs` must work after
+  every item. Any item that moves, renames or retires something the server
+  reads updates the server in the same change, and its verification includes
+  `node bin/check-server.mjs` with 0 problems. The host service that runs the
+  server is changed only through actions the owner approves in a plan.
+- **Runtime builds only from adopted text.** The runtime roadmap starts an
+  item only from text adopted into `framework.md` (A4a or A4b). Every
+  conversion item's review names any effect on runtime items already built or
+  in progress.
+- **The agent does the thinking.** Where a design needs judgment (idea
+  relationships, routing), the design relies on the agent's own analysis and
+  records it, and adds no engine, store or state machine. Consistency comes
+  from approvals, ledger entries and checks.
+
+## Concurrency with the runtime roadmap
+
+| Phase | This roadmap | Runtime roadmap, in parallel |
+|---|---|---|
+| Start | A5 | — |
+| After A5 | A2 and A3, then A4a | B1, B3 |
+| Middle | A1a, A1b, A1c and A6 | C1 (needs A4a); C2 (needs B3, and A1a for the `of:` shape) |
+| Late | A4b | C3 to C6 as their workflows are adopted; the idea-relationship build after A6 |
+
+The runtime roadmap owns its own items and dependencies. This table only shows
+where the two meet.
+
+## Current sequence (2026-10-28)
+
+### A5. Bootstrap `openspec-kit2/`
+
+- **Status:** Proposed.
+- **Outcome:** The kit holds the whole `osgk-design` workspace as
+  `openspec-kit2/`, with its README and pointers from `AGENTS.md` and
+  `docs/README.md`. The import includes the full provenance (ledgers, audits,
+  decision record), marked as not governing behaviour (item 37). The front
+  end runs from `openspec-kit2/`.
+- **Why first:** Every later item, on both roadmaps, works on that text in
+  the kit.
+- **Dependencies:** None. The preparation in `osgk-design` is done.
+- **Boundaries:**
+  - The change decides whether the import keeps the workspace's history
+    (rewritten first) or is squashed.
+  - The release payload does not change.
+  - Repointing the owner's running service (`osgk-framework.service`, also
+    listed in `~/Dev/vps-infra/services.json`) is a host action. It must be
+    planned and approved in the change, following `vps-infra`'s `AGENTS.md`.
+  - `osgk-design` is archived read-only only after the import is accepted.
+- **Primary real-use proof:**
+  - The owner opens the served front end and sees the same views, now served
+    from `openspec-kit2/`.
+  - `node bin/check-server.mjs` reports 0 problems.
+  - The payload check shows no change.
+
+### A2. Planning hygiene (R3) and the AU12 rows
+
+- **Status:** Proposed.
+- **Outcome:** The planning mapping is clean:
+  - PA16, PA17 (the 26 AU12 rows), PA18 and PA29 are resolved;
+  - `check-mapping planning` shows 0 warnings;
+  - the `record-header` command is declared.
+  This covers items 1 to 6, starting with the launch prompt that was never
+  written.
+- **Why here:** The planning drafts must be clean before A4a adopts them.
+- **Dependencies:** A5. It can run alongside A3.
+- **Boundaries:** Only the planning workflow's ledger, distillation and
+  drafts. No new design.
+- **Primary real-use proof:** The checker reports 0 warnings. The ten PA16
+  rows sit in Part A groups, and every condition they carried is either in
+  `drafts/planning.md` or recorded as dropped with a reason.
+
+### A3. The owner's open questions
+
+- **Status:** Proposed.
+- **Outcome:** Every open question in `HANDOFF.md` §c (items 10, 12 to 21
+  and 28) has a dated answer in the decision record, and the drafts carry it.
+  The questions include:
+  - the verify-units fold;
+  - the superseded sequence entry;
+  - the idea-ledger `subject` value;
+  - the unconfirmed defaults;
+  - the explorer profile;
+  - the infrastructure questions;
+  - the two conflicts, `blocked-route` and `project.context`.
+  It also covers the owner's spot-read of the planning drafts and review of
+  the change drafts.
+- **Why here:** A4a adopts the drafts these answers change, and A1b needs the
+  fold answer before execute drafting.
+- **Dependencies:** A5.
+- **Boundaries:** Owner decisions and their propagation into the drafts only.
+  A question that turns out to need new design moves to the item that owns
+  that design.
+- **Primary real-use proof:** The owner reads the planning and change drafts
+  and finds them consistent with their answers.
+
+### A4a. Adopt the planning, frame and change drafts
+
+- **Status:** Proposed.
+- **Outcome:** `framework.md` is the one normative design text for the
+  finished workflows:
+  - the rules (Intent, Statement style, rigor labels), Facts, Commands,
+    profiles and preamble topics;
+  - the planning, frame and change actions.
+  It also carries the schema wording that decided items still lack: audit
+  PA10, a `Command` field on any route, and `when:` on Records (items 23,
+  24, 26 and 27; decision A). The adopted drafts are retired to history.
+- **Why here:** It lets the runtime start C1 and C3 while the remaining
+  workflows are still being drafted.
+- **Dependencies:** A2, A3.
+- **Boundaries:**
+  - The review, execute and complete drafts stay drafts.
+  - The front end shows every view; `/drafts` keeps working for the drafts
+    that remain.
+- **Primary real-use proof:** The runtime's first card run (B1) uses
+  `idea.intent` as adopted here. `framework.md`'s check is at zero, and
+  `check-server` reports 0 problems.
+
+### A1a. Draft the review workflow
+
+- **Status:** Proposed.
+- **Outcome:** Drafts of `review.planning`, `review.delivery`,
+  `review.worker` and `review.dispose`, to the standard of the planning and
+  change drafts: steps, routes, records, cited rules, catalogue items and a
+  mapping file. They include:
+  - `of:` on review lines and the review template sentence (items 7 and 11);
+  - `review.dispose`'s one route to the earliest reach, `overtaken`, the
+    round limit, the disposition entry and `execution-stop` (item 30);
+  - a decision on the `change.write` weak point (item 29).
+- **Why here:** The review actions gate every later workflow. `of:` sets the
+  runtime ledger's shape (C2).
+- **Dependencies:** A3. It can run alongside A6.
+- **Boundaries:** Three sittings in the compressed shape plus remediation.
+  It does not adopt into `framework.md`.
+- **Primary real-use proof:** The checker is at zero for the workflow, in
+  normal and strict modes. The independent audit replays a real request
+  through the drafted chain and finds no unrecorded difference from the kit.
+  The owner reads the drafts.
+
+### A1b. Draft the execute workflow
+
+- **Status:** Proposed.
+- **Outcome:** Drafts of `change.execute` and `execute.worker`. They include:
+  - the 24 held rows;
+  - `task` on evidence and verify-not-redo on re-entry (items 8 and 9);
+  - re-entry with a revised plan (item 31).
+- **Why here:** It needs the review drafts it routes to, and the fold answer.
+- **Dependencies:** A1a; A3's verify-units fold answer.
+- **Boundaries:** As A1a.
+- **Primary real-use proof:** As A1a, with a replay that includes an
+  interrupted execution.
+
+### A1c. Draft the complete workflow
+
+- **Status:** Proposed.
+- **Outcome:** A draft of `change.complete`:
+  - acceptance as the one stop;
+  - the realized question read against derived statuses through
+    `sequence-status`;
+  - pending success measures (items 32 and 34).
+  After A1c, all thirteen actions have drafts.
+- **Why here:** It needs the delivery review and the dispositions it reads.
+- **Dependencies:** A1b.
+- **Boundaries:** As A1a.
+- **Primary real-use proof:** As A1a, with a replay of a delivered change
+  through acceptance.
+
+### A6. Design routing and idea relationships
+
+- **Status:** Proposed.
+- **Outcome:** One agreed design, drafted as actions in the schema's shape,
+  for four parts.
+  - **The routing adapter.** Every row the ledgers hold as
+    `routing-layer:<topic>` is resolved one of three ways: handled by today's
+    Governance, adapter work, or after cutover. The adapter itself:
+    - teaches Governance the new target kinds (ideas, sequences) and entry
+      actions;
+    - writes owner feedback on drafted work as an open line for
+      `review.dispose`;
+    - takes the "route elsewhere" and "withdraw" escapes.
+  - **Operations across related ideas.** One lightweight workflow covers:
+    - redirecting one idea into another;
+    - merging two ideas;
+    - splitting an idea;
+    - changing two ideas so they overlap less;
+    - taking coordinated actions across two or more ideas at once;
+    - folding an idea into a sequence, or merging it into an existing one.
+    The agent reads the ideas involved and recommends a list of operations;
+    the owner approves the list once; the agent carries the operations out
+    step by step, with ledger entries on every idea touched and one commit
+    per step.
+  - **The content-trace rule.** A source idea is disposed of only when every
+    piece of its content is traced to the idea, sequence or entry that now
+    holds it. A review step checks that trace before the disposal is written;
+    until then the idea stays open. No intellectual content is lost.
+  - **The session index and fork.** Each session is tagged with the ideas it
+    worked on, through the kit's Pi entries and commit trailers. A small index
+    lists each idea's sessions and content. One command forks any session
+    into a new or existing idea, through Pi's own fork.
+- **Inputs:**
+  - the held routing rows;
+  - `docs/planning-lead.md`, extended rather than replaced;
+  - `docs/infrastructure-requirements.md` §1, §2 and §4;
+  - the escalation rules of the owner-configured models roadmap.
+- **Why here:** The cutover needs it, and the runtime builds it after C3. It
+  needs A3's answers to the infrastructure questions.
+- **Dependencies:** A3. It can run alongside A1. Routing rows that the A1
+  sittings produce after A6 is accepted are placed by those sittings against
+  A6's design, or held for A4b.
+- **Boundaries:**
+  - The full session graph, control panel, inbox and escalation are not
+    designed here.
+  - No new engine, store or state machine.
+  - Today's working modes, frame confirmation, footer and message
+    classification stay as they are.
+- **Primary real-use proof:** Replayed on two real overlapping ideas, the
+  drafted workflow:
+  - recommends a merge and a redirect;
+  - after one approval, carries them out step by step;
+  - leaves a trace that accounts for every piece of the source ideas'
+    content.
+  The audit confirms that every `routing-layer:<topic>` row held when A6 runs has a
+  destination.
+
+### A4b. Adopt the remaining drafts
+
+- **Status:** Proposed.
+- **Outcome:** `framework.md` holds all thirteen actions and the A6 design.
+  All drafts are retired to history. `framework.md` is the one design text.
+- **Why last:** It closes the design that the cutover makes normative.
+- **Dependencies:** A1c, A6.
+- **Boundaries:** Adoption only, with no new design. The front end shows every
+  view, and `/drafts` is either reworked or deliberately retired, never left
+  broken.
+- **Primary real-use proof:** Every `routing-layer:<topic>` row in every
+  ledger has a destination. The runtime's C4 to C6 and the idea-relationship
+  build start from this text without needing any draft. `framework.md`'s
+  check is at zero, and `check-server` reports 0 problems.
+
+## Completion
+
+The roadmap is complete when A4b is accepted. The runtime roadmap's cutover
+then decides how and when `framework.md` becomes normative. This roadmap
+grants no implementation, planning or publication authority. Each item starts
+only through Change Initiate.
