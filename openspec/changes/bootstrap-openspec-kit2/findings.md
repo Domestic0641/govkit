@@ -49,3 +49,36 @@
   - **Constraint:** moved bytes stay unchanged.
 - **Route:** a new executor (`osgk-change-execute`). Its delivery returns to
   this planner for round 2, with coverage `bounded`.
+
+## Change Review round 2 (return from the RF1/RF2 correction)
+
+- **Preflight:**
+  - Entry `automatic`, delivery `e8ab4e71`.
+  - Placement: branch `change/bootstrap-openspec-kit2`, clean.
+  - Coverage `bounded` (round 2 of the count), Verification rigor.
+  - Stage 1 in this session.
+- **Scope:** `27b69159..e8ab4e71` touches only
+  `roadmaps/action-framework-conversion/workspace/README.md` and
+  `evidence.md` section 5.1. No moved bytes changed.
+- **Stage 1:**
+  - **RF1 resolved.** The README now describes `STATUS.md` and `HANDOFF.md`
+    as the former status log and handoff decisions (history and context),
+    and names `../roadmap.md` as the plan of record.
+  - **RF2 resolved.** The added paragraph maps the old
+    `~/Dev/osgk-design` instructions to this folder or `openspec-kit2/`
+    through the manifest.
+- **Rerun by the presiding agent:**
+  - `check-migration.mjs` reports 0 problems;
+  - `openspec validate --strict` reports the change valid;
+  - the README diff passes `git diff --check`.
+- **Stage 2:** no new item. The delivery is stable.
+- **Acceptance:**
+  - Automated Evidence 1–6 pass, as recorded in `evidence.md` and checked
+    in round 1 and here.
+  - Human Acceptance 1 was approved by the owner ("Approve ha"). The
+    correction changes only README wording, so it does not invalidate that
+    result.
+- **Carried to Change Complete:**
+  - roadmap reconciliation of A5's text, and of roadmap prose naming
+    `osgk-design` as a project (`evidence.md`, "Open items");
+  - after completion, the D5 host operation.
