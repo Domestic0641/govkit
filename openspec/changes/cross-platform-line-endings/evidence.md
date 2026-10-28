@@ -68,3 +68,50 @@
 - Passing on Windows, including the line-ending work: the 4 `line-endings` tests; "filesystem recognition ignores ending-only conversion but reports real drift"; "committed-base recognition still compares exact bytes for CR LF blobs"; "upgrade recognition survives checkout conversion and still rejects committed drift"; "preparation commits ignored managed entries without adopting unrelated ignored files" (the W2 case).
 - Five failures, all `spawnSync … ENOENT` for a Unix tool the fixtures call, not line-ending assertions: three fail on `tar` ("legacy incoming version mismatch stops before a blank target is created", "acquisition freezes one immutable release…", "reviewed local candidate requires the complete tuple…"), two on `which` ("upgrade recognition and transformation use verified default rather than topic managed bytes" at `tests/osgk-updater.test.mjs:628`, "real updater entry approves once before install and integrates with cleanup" at line 595). The `tar`/`which` calls are in the existing fixtures (`createArchive`, `execFileSync('which', ['git'])`), which this change did not touch. I did not run the base on Windows (not in the approved action), so "pre-existing" is an inference from the stack traces, not an observation.
 - Limitation: Linux-only coverage remains for these five and for anything needing `tar`/`which`. Returned to Change Review/owner: whether these five need planning cover.
+
+## Change Review round 1
+
+- **Entry:** automatic return from Change Execute to the planner session.
+  Delivery checkpoint `c5f3da81e8eee510b430d3e6ec337284d57f659c`, review
+  baseline `05e2b69c2d46073b2700617e92ef1088c199358f`. Coverage `new`,
+  isolated Stage 1.
+- **Reviewer:** `paseo-session: contained (pi-reviewer)`, session
+  `8999e7d5-76c1-4448-964d-424b8dc9fae2`, observed `claude-bridge/claude-opus-5-5`
+  with low thinking. Post-check completed; validation found no problems. A
+  first dispatch was refused before launch because the baseline argument had a
+  typo. No reviewer ran for it.
+- **Presiding checks at `c5f3da81`:**
+  - `./osgk-test`: 122 pass, 0 fail.
+  - `./osgk-test --integration`: 347 pass, 0 fail.
+  - `openspec validate cross-platform-line-endings --strict`: valid.
+  - Archive rehearsal against `main`: `passed`.
+  - `git diff --check 05e2b69c c5f3da81`: clean.
+  - `git ls-files --eol`: no `i/crlf` or `i/mixed` entries.
+  - Apply progress: 13 of 13 tasks complete.
+  - `git diff a3eb21d1 c5f3da81` touches only `evidence.md` and `tasks.md`, so
+    the Windows run's code basis matches the delivered checkpoint.
+- **Stage 2 dispositions:**
+  - **RF1 (the incident is not reproduced; the merge scenario is proven only
+    through a pre-mixed spec):** nonblocking and accepted as a recorded
+    limitation. OpenSpec 1.14.1's merge writes one ending throughout, so the
+    scenario's condition does not arise with this runtime. The scan catches
+    any mixed specification that does reach it. Task 4.2 allowed this result.
+    The incident's actual cause remains unknown and is disclosed to the owner.
+  - **RF2 (five Windows fixture failures):** nonblocking for this change. All
+    five are `ENOENT` errors for `tar` or `which` in existing fixtures that this
+    change did not modify. They are not failures of the line-ending behaviour,
+    so task 6.2's return-to-planning rule does not apply. Every line-ending
+    test, including W2, passed on Windows. Recommended as a separate
+    improvement (Windows test-fixture portability).
+  - **RF3 (an unrelated mixed spec can block a rehearsal):** accepted trade-off
+    that matches design D4. The result names the file and the fix, and the
+    repository has no mixed files now.
+  - **RF4 (D1 says "three exports" but lists four):** a nonblocking wording
+    slip in the plan text. Review does not edit the plan.
+- **Outcome:** Kit readers in scope behave the same for LF and CR LF. W2 is
+  fixed and real drift is still reported. Mixed endings are reported by the
+  rehearsal before archive and completion. Delivery meets the confirmed
+  outcome within the recorded limits.
+- **Human Acceptance:** the plan defines no Human Acceptance labels. Completion
+  awaits the owner's explicit approval.
+- **Result:** stable; ready for acceptance.
