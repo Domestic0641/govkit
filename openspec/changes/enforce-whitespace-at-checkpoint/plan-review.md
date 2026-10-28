@@ -19,3 +19,19 @@
 | Minor: trailing-spaces scenario says "outside `openspec/specs/`" | delta text | Accepted, wording | "outside `evidence/`". |
 
 All corrections preserve the confirmed meaning (outcomes, option A, no `.editorconfig`, three live scenarios, envelope). Minimum-sufficiency: unchanged; corrections add one guard, two sentence replacements and one test case, no new work. Correction class: bounded; route Change Update in this session, expected coverage `bounded`.
+
+## Round 2
+
+- **Entry:** Change Update return at `5192daaf` (bounded, same session). Preflight: same branch and base, clean, strict validation passes, readiness `ready`.
+- **Practice archive:** `--target-ref main` at `5192daaf`: `passed`, 0 findings.
+- **Coverage / rigor:** `bounded` / Focused, context-integrated Stage 1; no reviewer dispatched.
+- **Stage 1:** the diff `09194f74..5192daaf` touches only the five round 1 corrections and this record. RF1: D5 now requires `!proof` and excludes `evidence/`, with a proven-evidence unit case. RF2: ¶1 and step 3 replacements in D3, Impact and tasks 2.2/3.1 match. RF3: L3 and Manual Check 1 judge the `complete:` commit. RF4: D1 step 1 uses the recorded immutable base, names the local default branch and the amendment case. No new defect found.
+- **Stage 2:** no item requires disposition. **Stable.**
+
+### Acceptance preview
+
+- Automated Evidence 1 (helper unit cases, including proven evidence `.md`), 2 (Git command behaviour in `/tmp`), 3 (strict validation, full test inventory, generator `--check`, checkpoint check, diff scope): planned and Apply-ready.
+- Manual Check 1: live scenarios L1–L3, two runs each, within the design's effect envelope; roadmap-develop/improvement-capture/manage-documentation coverage is a stated limitation.
+- Human Acceptance 1: owner acceptance after Change Review; not inferred.
+
+Execution authority: recorded in `proposal.md` (no plan-only choice). Change Execute starts in a fresh session.
