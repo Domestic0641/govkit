@@ -140,7 +140,7 @@ the future change plan, not in this capture.
 
 ## Related proposals and roadmap fit
 
-- [`windows-paseo-workspaces-and-session-handoffs`](../windows-paseo-workspaces-and-session-handoffs/improvement.md)
+- [`windows-paseo-workspaces-and-session-handoffs`](../../archive/2026-10-28-windows-paseo-workspaces-and-session-handoffs/improvement.md)
   covers the other Windows parity problem, path length. The two have
   different causes and fixes but could be planned together.
 - No active roadmap item covers line endings. A standalone change is the

@@ -7,7 +7,7 @@ Recording this evidence grants no lifecycle or implementation authority.
 ### Original workspace failure
 
 Carried forward from the archived
-[`preflight-windows-paseo-worktree-paths`](../../archive/2026-10-15-preflight-windows-paseo-worktree-paths/improvement.md)
+[`preflight-windows-paseo-worktree-paths`](../2026-10-15-preflight-windows-paseo-worktree-paths/improvement.md)
 packet:
 
 - Git for Windows 2.52.0 with Paseo 0.8.0. During Change Initiate, Paseo's
