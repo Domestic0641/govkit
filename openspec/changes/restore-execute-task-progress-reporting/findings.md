@@ -60,3 +60,21 @@
 - Any route needs the owner: accept the partial result, revert D5, or stop.
 
 Stopped for an owner decision.
+
+## Round 4 (automatic, delivery of D7; count started by owner "1")
+
+**Preflight.**
+- **Delivery:** `f9d0377c`, then `5a060459`. Clean worktree.
+- **Coverage:** `bounded`, so Stage 1 ran context-integrated.
+
+**Stage 1.** I reverified the delivery myself.
+- The diff from `e6a6fea9` outside this change lists only the skill file (41+/16−).
+- Strict validation passed with `skip_specs`.
+- `./osgk-test` 118/118.
+- `evidence.md` § 6 records the accepted limitation with every arm's results.
+
+No new finding.
+
+**Stage 2.**
+- **Earlier findings:** R1-F1, R2-F1 and R3-F1 are closed by the owner's accepted limitation (D7). F3 was fixed in 4.4. F4 is an accepted deviation.
+- **Acceptance readiness:** Automated Evidence 1 passed. Manual Check 1 failed its pass bar, and the owner accepted that. Human Acceptance 1 is pending.
