@@ -117,7 +117,7 @@ Item letters follow the draft. R is new.
 
 ### B1. Hand-rendered card run
 
-- **Status:** Proposed.
+- **Status:** Done; [runtime-hand-rendered-card-run](../../openspec/changes/archive/2026-10-28-runtime-hand-rendered-card-run).
 - **Question:** Can an agent run a real idea through `idea.intent` from a
   card rendered by hand, and write a correct intent entry and review line?
   The card holds:

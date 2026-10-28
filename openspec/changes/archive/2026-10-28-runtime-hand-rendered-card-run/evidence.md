@@ -207,3 +207,15 @@ Reader: the owner at Change Review, who must act on each verdict and hypothesis.
 ## Change Review round 1 correction: CF1
 
 `report.md` now records the three omitted items: the linked-rules conflict (D2) and the Profile and Context and step-rules-by-reference layout items (D7 section 5, C1) as C1 requirements 10–12 in section 2, and the owner-directed Notes deviation (D4 step 3) in section 4 Limitations. Requirement 12 states that the card pasted each cited rule once rather than by reference. No other file changed. Checks below.
+
+## Change Complete
+
+- **Checkpoints:** A = `bd22c8b76fa76ea9f960ffa8bd530af2f5c912d9`; T = `9f9a03e0bda80ab67d304c5a15f45cd3bace89fd` (`main`, merge-base `84d9fe35`; T's later commits belong to `enforce-whitespace-at-checkpoint`, with no overlap with this change).
+- **Guards:** `skip_specs: true`; no tracked tasks open; strict validation passed; Human Acceptance 1–3 and the Review record (round 2, bounded) are current. No review blocker is recorded.
+- **Roadmap Status edit:** `roadmaps/action-framework/roadmap.md`, item B1. Status was `Proposed.` and is now `Done; [runtime-hand-rendered-card-run](../../openspec/changes/archive/2026-10-28-runtime-hand-rendered-card-run).` The file was identical at A and at T, and clean at entry. No other roadmap text was edited.
+- **Practice archive** (`--target-ref T --roadmap-file roadmaps/action-framework/roadmap.md`): `passed`; whitespace checks clean; JSON saved outside the repository.
+- **Real archive:** `openspec-native.mjs archive … --json --yes` returned archived as `2026-10-28-runtime-hand-rendered-card-run`, `specsUpdated: false`.
+- **Comparison against the saved rehearsal** (`--compare-synced`): `passed`, no divergent paths.
+- **Links:** the change holds no relative Markdown links, and nothing outside it links to the active path, so no rewrites were made.
+- **Paseo workspace:** retained by default. Launch 2 workspace `wks_57e4a10edb0020bc` was noted in Review CF2 and is not touched here.
+- **Roadmap reconciliation (step 8):** material input for Roadmap Develop. The owner's approval principle, one stop instead of two, and what the agent decides against what the owner decides come from `report.md` sections 5–7, including phase 2. The input is handed to Roadmap Develop after integration; no strategy is written here.
