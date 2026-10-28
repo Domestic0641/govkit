@@ -96,3 +96,18 @@ Checked mechanically by `/tmp/b1build/check2.mjs` (not delivered; whitespace-nor
 ## 1.5 Owner card review, round 2: routed to Plan Review Stage 2
 
 The owner did not approve the card and asked for their comments to go to the planner for Stage 2 (words in [evidence/owner-card-review-2.md](evidence/owner-card-review-2.md)). The comments question how step types and `Ref`/`Of`/`Against`/`Produces` lines are explained to the agent, ask whether the schema can be served to the agent, and say the research report template renders as a very long code box. Card revision `a5bacf9c` is unchanged. The run has not started and no host effect beyond the scratch clone has occurred.
+
+## 1.3 Card revised after Plan Review round 5 (execute resumption)
+
+Regenerated with `/tmp/b1build/build4.mjs` (a copy of `build3.mjs`, not delivered). Changes against the round-3 revision:
+- Added "How to read a step" (D2 item 4) under "How to work this action": the four step types the procedure uses (observe, judge, review, act) and the fields it uses (`Ref`, helpers, `Of`, `Against`, `Produces`, `Mutates`, `Options`, `Stop`, `Ask`, `Blocked if`). Each schema sentence on it is quoted and marked as schema text; the script fails if a quoted sentence is not in `action-schema.md`. Helpers are explained as the command a step may run to read a selective fact, listed with that fact under Facts. Writer-only guidance is left out.
+- The research report template's code fence now closes with a matching four-backtick fence (it closed with three before, so the Facts and Rules sections rendered inside one long code box).
+- Joining text written for the card is limited to D2's list: the legend's joining words are item 4 text. Section order is unchanged.
+
+## 1.4 Automated Evidence 1: the card is complete (round-5 revision; supersedes the round-3 entry)
+
+Checked mechanically by `/tmp/b1build/check2.mjs` (not delivered): 74 checks, 0 failures. It repeats the round-3 checks (each cited rule, always-apply rule, preamble topic, schema text, fact definition, helper, template, and the action's Purpose, Records, Routes and Notes appears in full exactly once; each of the seven steps is verbatim and every `Ref` id resolves to a full text; the `owner.requests` and `records.privacy` always-on lines equal their `Intent` text; no Profile or Context line) and adds:
+- every code fence closes with a matching fence (three templates in four-backtick fences, plus the fact fences);
+- "How to read a step" is present with all four step types and all ten fields, including helpers.
+
+Card size: 82,246 bytes (under the 120 KB launch limit in D5 step 1). `sha256sum card.md`: `48f59bc1b97aa32e88e45118a9f75fb9873f0292fe8a51d3488732ecc50a1d81`.

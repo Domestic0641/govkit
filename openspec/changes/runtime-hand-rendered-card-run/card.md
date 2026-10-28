@@ -30,6 +30,30 @@ Explore and define with the owner, in conversation, their concrete practical obj
 3. Write each entry under its template (Records and templates), with the header as the `record-header` rule says.
 4. Finish by naming the route the procedure selects (Routes) and what its commit would carry, then stop.
 
+## How to read a step
+
+Each step in the Procedure has a type, a label, a sentence and fields. This is what they mean. Text in quotation marks is quoted from the action schema.
+
+**Step types used here**
+
+- **observe**: "Reads something; changes nothing."
+- **judge**: "Applies rules to facts and settles something." A judge step without `Options` develops content: "The agent works something out, usually with the owner." A judge step with `Options` decides: "The agent chooses among alternatives"
+- **review**: "Checks the output of earlier steps and leaves a line in the action's review entry." "A review step has no Options and no Stop: it reports;" `review.dispose` decides.
+- **act**: "Changes the working tree as the action's work (implementation, writing an artifact in place)." "Never commits."
+
+**Fields**
+
+- `Ref`: the facts, rules and helpers the step uses, by id. Their full text is under Facts and Rules in full. A `Ref` of `steps` names an earlier step.
+- **Helpers**: a helper is a command a step may run to read a selective fact; "selectively-used facts are linked by the helper that observes them." Each helper is listed under Facts, with the fact it reads.
+- `Of`: "the earlier steps whose output is checked."
+- `Against`: "the catalogue entries the product is checked against"
+- `Produces`: the record entry the step drafts or writes; a review step "adds its line." to the action's one `review` entry.
+- `Mutates`: "what changes, as a class"
+- `Options`: "the possible answers."
+- `Stop`: "the condition: `always`, or `only if <condition>`."
+- `Ask`: "what the owner is asked: `approve <entry or thing>`, `choose <options>`, `answer <question>`."
+- `Blocked if`: a condition that sends you to the blocked route (see `blocked-route` under Rules in full).
+
 # Always-on rules
 
 Read these before step 1. Each line says what the rule covers; the full text is under "Rules in full", given once.
@@ -195,7 +219,7 @@ Support files kept beside this report under `ideas/<slug>/evidence/`: each named
 
 ## Supersedes
 "supersedes report …, finding …", or none.
-```
+````
 
 # Routes
 
