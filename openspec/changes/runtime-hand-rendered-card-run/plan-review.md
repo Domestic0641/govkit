@@ -695,3 +695,49 @@ Packet amended:
 - **New findings:** none.
 - **Result: stable.** Change Execute resumes at task 1.6 (version B), then
   1.7–1.10, then the card review at task 1.5.
+
+## Round 10 (owner direction after round 9: phased approach)
+
+### Owner input
+
+Asked whether the A/B difference was big enough to matter, the planner said
+probably not and recommended dropping the probes. The owner then directed,
+verbatim: "I would like to proceed with phases: use the existing approved
+card as it is for an initial live test. Evaluate for agent
+alignment/compliacne with the desired behavour. Goal is to assess whether
+the agent is following the instructions as desired. Then once we have a
+baseline that is being complied with we can do a phase 2 where you
+identify hypotheses for how to improve efficiecny wihtout breaking
+compliance, and then we can run several tests to try out diffent options
+(full vs thin refrences of rules, facts on demand or fully provided,
+always on rules in agents.md , etc)."
+
+The planner asked two questions: (1) phase 2 as a separate follow-up
+change, with B1's report ending in ranked efficiency hypotheses, each with
+its test, routed at Change Complete; (2) whether the message approves the
+card as it is (`card.md`, sha256 `3ed3e34e…`, Notes paragraphs 1 and 3
+kept) and the D5 launch command. The owner answered: "yes to both".
+
+### Stage 2
+
+- **Accepted: plan correction (protected meaning).** The format comparison
+  (D8, tasks 1.6–1.10, Automated Evidence 1b and 5, Human Acceptance 0, the
+  probe effects) is removed. The plan returns to its round-6 framing: one
+  live run on the approved card. Its evaluation is stated as compliance:
+  each step, stop, ask, write and review checked against the card's
+  wording, with a deviation list. The report adds a phase 2 section of
+  ranked efficiency hypotheses, each with the test that would check it.
+- **Card review:** the owner's "yes to both" approves `card.md` as it
+  stands and the D5 launch command (Human Acceptance 1); Execute records
+  it in `evidence.md` at task 1.5. The Notes reading (paragraphs 1 and 3
+  kept) is confirmed.
+- **Phase 2:** a separate follow-up change, routed at Change Complete.
+- **Round count:** this owner direction starts a new count; round 1.
+- **Coverage:** `bounded`. The correction returns to the reviewed round-6
+  framing and sharpens its criteria; it does not replace B1's result.
+- **Packet for Change Update:** restore `proposal.md`, `design.md` and
+  `tasks.md` from `4e3b7725` (no plan edit between it and round 7), then
+  add: the round 7–10 provenance; the compliance evaluation (D6 step 2,
+  D7 section 1, the proposal's report verdicts); the phase 2 hypotheses
+  section (D7, task 4.1); the Notes and card approval facts (D1, D2 item
+  9, D4, task 1.5).
