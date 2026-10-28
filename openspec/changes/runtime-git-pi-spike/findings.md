@@ -82,3 +82,10 @@
 - **Outcome:** the confirmed outcome is achieved. All four checks have a
   verdict, each backed by recorded evidence, and each consequence for C2 and
   R is stated.
+
+### Human Acceptance
+
+- **Human Acceptance 1: passed.** The owner, 2026-10-28, after reading the
+  Change Review summary and being pointed to `report.md`: "Accept and
+  complete".
+- **Completion approval:** the same owner message approves Change Complete.
