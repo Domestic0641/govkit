@@ -116,3 +116,54 @@
 - **Preserved:** the outcome, the four checks and their pass rules, the
   effect envelope, `skip_specs: true`, the Documentation Plan targets and
   every other task.
+
+## Round 2 (return from Change Update)
+
+### Preflight
+
+- **Entry:** automatic return from Change Update at `912e9472`, which applied
+  round 1's RF1–RF3.
+- **Placement:** branch `change/runtime-git-pi-spike`, same worktree, base
+  `37cc77d2`, clean.
+- **Complete-plan readiness: `ready`.** `isPlanningComplete: true`;
+  `openspec validate --strict` passes; `git diff --check` is clean; one
+  Evidence and Acceptance Plan and one Documentation Plan, labels unchanged;
+  still 10 tasks.
+- **Practice archive:** `passed`, no paths, no whitespace findings.
+- **Coverage:** `bounded` (round 2 of the count). The corrections change one
+  lookup method and two report duties; they do not replace the result or
+  its framing.
+- **Rigor:** Verification. **Stage 1:** in this session.
+
+### Stage 1 (in this session)
+
+Inspected `git diff 0a63f470..912e9472`:
+
+- **RF1 resolved.** D3 step 2 and task 3.4 take no cwd. The lookup searches
+  `~/.pi/agent/sessions/*/` by file name and checks the header `id`.
+  Automated Evidence 3 requires that no cwd or path be supplied by hand.
+- **RF2 resolved.** D3 step 4, Automated Evidence 3 and task 3.4 add the
+  anchored `Osgk-Session` search as a recorded observation that does not
+  change check 3's verdict.
+- **RF3 resolved.** D5, Automated Evidence 4 and task 4.1 require check 4's
+  verdict to state what it does not show, as open items for R.
+- **Effects:** unchanged. The search lists file names in other Pi session
+  folders and opens only the matching file; it writes nothing. No model call
+  is added.
+- **No newly introduced defect** found. Proposal, design and tasks agree.
+
+### Stage 2
+
+- No item needs disposition or correction.
+- **Acceptance preview:**
+  - Automated Evidence 1 and 2: tasks 1.2 and 3.3.
+  - Automated Evidence 3: task 3.4.
+  - Automated Evidence 4: tasks 3.2 and 3.5.
+  - Automated Evidence 5: task 4.2.
+  - Human Acceptance 1: the owner, at Change Review; Execute only prepares
+    `report.md`.
+- **Result: stable.** Execution authority: the owner's "Approve" of the plan
+  meaning and its three host effects (proposal, "Origin and roadmap trace"),
+  which covers Change Execute of the stable reviewed plan. Change Execute
+  starts in a fresh session on the owner-named pair
+  `claude-bridge/claude-opus-5-5` at medium thinking.
