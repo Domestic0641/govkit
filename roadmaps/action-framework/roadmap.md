@@ -1,0 +1,397 @@
+# Action framework runtime and cutover
+
+## Objective and audience
+
+Build the runtime for the action framework from the adopted `framework.md`,
+prove it in a separate test environment, and cut the kit over to it. After
+cutover, OSGK's workflow layer is thirteen actions run by action commands, with
+records in ledgers, in place of today's skills.
+
+This roadmap is for the kit's owner and the agents who carry out its items.
+The design comes from the
+[action framework conversion roadmap](../action-framework-conversion/roadmap.md),
+which finishes the design and adopts it. This roadmap builds, proves and
+adopts that design.
+
+## Source direction
+
+- **Owner, 2026-10-27.** Develop the roadmap from the `osgk-design` closing
+  draft (`docs/kit-roadmap-draft.md` at tag `osgk-design-final`, at
+  `openspec-kit2/docs/kit-roadmap-draft.md` after conversion item A5). The
+  following are owner direction:
+  - the draft's objective;
+  - groups B and C;
+  - the order and dependencies;
+  - the owner decisions;
+  - item C9.
+- **Owner, 2026-10-28.**
+  - **No selector.** The new framework (v2) is a separate test product. It is
+    tested in a controlled environment and adopted only once proven. The kit
+    in use (v1) stays unchanged until cutover.
+  - **The promotion rule is the cutover bar.**
+  - **Before cutover the runtime must include:**
+    - the routing adapter;
+    - the workflow for related ideas;
+    - the session index and fork.
+  - **Today's tools keep working.** Paseo interaction, session management
+    and Governance routing continue as they are. Rebuilding them is not part
+    of the minimum for cutover.
+  - **Later work moves to the owner-configured models roadmap.** The session
+    graph, panel, inbox and escalation, the isolated-review tuning, and the
+    Paseo panel spike come after cutover.
+  - **Runtime and conversion work run concurrently.**
+
+## Principles
+
+- **Build only from adopted text.** An item builds only from what
+  `framework.md` holds after the conversion roadmap's A4a or A4b. It never
+  builds from drafts still in progress. A later design change reaches built
+  work as a bounded update.
+- **The v2 test environment.** Before cutover, every live run of v2 happens
+  in a dedicated test checkout where v2 is installed and v1 is not. The
+  checkout uses real ideas, plans and changes, replayed there. The kit's own
+  governed work stays on v1 until C7.
+- **Reuse today's helpers.** Existing kit commands are reused or extended,
+  not rebuilt. These include `session-launch`, `model-roles`, `worktree`,
+  `reviewer-dispatch`, `integrate`, `branch-cleanup`, `admission`,
+  `plan-readiness`, `target-creation-check`, the OpenSpec CLI and the kit's
+  Pi extension. The draft's list of adapted and new tooling is the starting
+  inventory. Each helper is confirmed against `.openspec-kit/bin/` when an
+  item uses it.
+- **The front end stays working.** `bin/framework-server.mjs` must work after
+  every item. Any item that moves, renames or retires something the server
+  reads updates the server in the same change. Its verification includes
+  `node bin/check-server.mjs` with 0 problems.
+- **Experiments come before the builds they test.** Each B item has pass and
+  fail criteria. A failure changes the design of the build that follows it
+  before that build starts.
+- **The agent does the thinking.** The runtime renders, records, checks and
+  commits. It adds no engine that makes judgments the action leaves to the
+  agent.
+
+## The cutover line
+
+**Needed before cutover:**
+
+- all thirteen actions running from action commands, with route commits;
+- the ledger layer and `sequence-status`;
+- the routing adapter, the workflow for related ideas, and the session index
+  and fork;
+- the front end as the governed way to configure the kit;
+- B1, B2, B3 and B5 passed;
+- a v1-versus-v2 comparison that meets the promotion rule;
+- a migration rule for work in flight.
+
+**After cutover, under the
+[owner-configured models roadmap](../owner-configured-models-toward-automated-lifecycle-handoffs/roadmap.md)
+once it is revised:**
+
+- the draft's B4 (whether isolated review is worth its cost);
+- B6 (the Paseo panel spike);
+- C8 (the session graph, control panel and inbox).
+
+Until that revision, those items stay recorded in the `osgk-design` draft and
+here.
+
+## Current sequence (2026-10-28)
+
+Item letters follow the draft. R is new.
+
+### B1. Hand-rendered card run
+
+- **Status:** Proposed.
+- **Question:** Can an agent run a real idea through `idea.intent` from a
+  card rendered by hand, and write a correct intent entry and review line?
+  The card holds:
+  - the action;
+  - its cited rules, pasted or linked;
+  - the open-items block;
+  - the record template.
+- **Pass:** On one real idea, the agent:
+  - follows the steps in order;
+  - stops for the owner's approval where the card says;
+  - writes an intent entry that matches the template and the approved
+    objective;
+  - has the review step check that entry.
+  The owner judges it no worse than today's Change Initiate start.
+- **Fail:** The agent skips or merges steps, or needs material the card does
+  not carry. The failure is recorded as a renderer requirement for C1.
+- **Why first:** It tests whether the renderer's output is enough before the
+  renderer is built.
+- **Dependencies:** Conversion A5. It runs on `idea.intent` as drafted. If
+  A4a has already adopted it, it runs on the adopted text.
+- **Boundaries:** Experiment only; nothing is built.
+- **Primary real-use proof:** The run itself, on a real idea.
+
+### B3. Git and Pi spike
+
+- **Status:** Proposed.
+- **Question:** Can a helper commit a record entry onto the `ideas` branch
+  without a checkout, with commit trailers naming the Pi session and entry?
+  Can the entry then be found from either side?
+- **Pass:**
+  - The commit lands on `ideas` while the working tree stays on another
+    branch.
+  - `git log --grep` finds every commit for the target.
+  - A lookup from the trailers opens the right Pi session entry.
+- **Fail:** Any of these needs a checkout or a manual step. C2's storage
+  design then changes before it is built.
+- **Why here:** C2's storage and R's session index both depend on the answer.
+- **Dependencies:** Conversion A5. It can run alongside B1.
+- **Boundaries:** Spike only, in the test environment.
+- **Primary real-use proof:** The three checks above, on a real idea's entry.
+
+### C1. Renderer, parser and invariant checker
+
+- **Status:** Proposed.
+- **Outcome:** The workspace's tooling becomes kit tooling:
+  - `lib/framework.mjs` parses, serializes and checks;
+  - `render.mjs` renders;
+  - `check-mapping.mjs` is kept where still useful.
+  The parser keeps every decided text, including `when:` on Records and
+  `Command` on routes. The renderer produces the card an action command
+  pastes. The checker enforces the schema's invariants. The stale `tick`
+  comment and the tooling notes are fixed on the way (open items 22 and 25).
+- **Why here:** Every action command renders through it.
+- **Dependencies:** B1; conversion A4a.
+- **Boundaries:** Tooling only; no action commands.
+- **Primary real-use proof:**
+  - `framework.md` round-trips without loss.
+  - The renderer reproduces B1's card from the adopted `idea.intent`.
+  - The front end runs on the moved tooling (`check-server` passes).
+
+### C2. Ledger layer
+
+- **Status:** Proposed.
+- **Outcome:** The record writer and reader:
+  - front-matter headers;
+  - entry numbering per ledger;
+  - artifact versions;
+  - derived state, including idea state and item status;
+  - the `sequence-status` helper (open item 34);
+  - the grouped view, which shows an entry with its reviews, dispositions
+    and supersessions (`of:`, `task`; open items 7 and 8).
+  Storage follows B3's result.
+- **Why here:** Action commands write and read records through it.
+- **Dependencies:** B3; conversion A4a for the adopted templates. It can run
+  alongside C1. The `of:` shape is set in conversion A1a. If C2 is built
+  before A4b adopts that shape, the shape reaches C2 as a bounded update; C2
+  does not build from the draft.
+- **Boundaries:** Records only; no action commands.
+- **Primary real-use proof:**
+  - Every template's entries can be written and read back mechanically.
+  - `sequence-status` reports derived statuses for a real sequence.
+  - The grouped view works on the example runs.
+
+### C3. Planning action commands and route commits
+
+- **Status:** Proposed.
+- **Outcome:** There is one command per planning action. Each command:
+  - runs admission;
+  - reads the records;
+  - pastes the rendered card with its open-items block (header line, lines,
+    diffs against the base commit, downstream list);
+  - makes one commit per route transition, carrying that route's writes and
+    trailers.
+  This item also sets up the v2 test environment.
+- **Why here:** It is the first end-to-end use of C1 and C2.
+- **Dependencies:** C1, C2; conversion A4a.
+- **Boundaries:** Planning actions only. Today's Governance routing reaches
+  them through R, which comes later. Until then the owner starts them
+  directly in the test environment.
+- **Primary real-use proof:** In the test environment, a real idea runs from
+  `idea.intent` to `change.propose`. Each transition makes one commit and
+  writes correct records.
+
+### C4. `change.write` and `review.planning` with the execution approval
+
+- **Status:** Proposed.
+- **Outcome:**
+  - The `change.write` command and route, with `plan-readiness` before the
+    commit.
+  - `review.planning`'s six judgments, with isolation decided by
+    `review.isolation` through `reviewer-dispatch` and `review.worker`, then
+    the execution approval.
+  - A check that the archive rehearsal ignores `drafts/` (open item 33).
+- **Why here:** A plan must exist before execution can be built or tested.
+- **Dependencies:** C3; conversion A4b.
+- **Boundaries:** Planning review only; no execution.
+- **Primary real-use proof:** In the test environment, a real change goes from
+  its proposal to an approved plan. The plan gets an isolated review at
+  Focused rigor and a recorded execution approval.
+
+### B2. Whole-action re-entry, three entry cases
+
+- **Status:** Proposed.
+- **Question:** Does one action behave correctly in three entry cases?
+  1. A first run.
+  2. A routed correction.
+  3. A change in the records it depends on.
+- **Pass:** For each case, on at least one planning action and on
+  `change.write`, the agent:
+  - runs the whole procedure;
+  - does not re-ask an unchanged approval;
+  - resolves each pasted line, including `overtaken`;
+  - leaves untouched records byte-identical.
+  The item adds the third example run, then one spec scenario per case (open
+  item 35).
+- **Fail:** The agent restarts work it should only confirm, or applies a
+  stale correction. The action command's re-entry handling is fixed before
+  C6.
+- **Why here:** Re-entry is how every correction works, so it must hold
+  before review routing (C6) depends on it.
+- **Dependencies:** C3 for the planning cases; C4 for `change.write`. The
+  example run can come earlier.
+- **Boundaries:** Experiment and scenarios only.
+- **Primary real-use proof:** The three cases run live in the test
+  environment.
+
+### B5. Cheap executor on a `change.write` plan
+
+- **Status:** Proposed.
+- **Question:** Can a cheap model execute a plan written by `change.write`,
+  task by task, without making decisions the plan did not make?
+- **Pass:** On a real change:
+  - the executor completes the tasks with their proofs;
+  - the owner finds no unapproved decision in the delivery;
+  - wherever the executor had to choose, the choice was incidental and is
+    recorded.
+  This also tests the `change.write` weak point (open item 29).
+- **Fail:** The executor stalls or makes choices that are not incidental.
+  `change.write`'s task-writing duties are then tightened before C5.
+- **Why here:** It decides how strict `change.write` must be before
+  execution is built.
+- **Dependencies:** C4.
+- **Boundaries:** Experiment only. Model choice follows the kit's model roles.
+- **Primary real-use proof:** The run itself, on a real change.
+
+### C5. Execute and delivery, including re-entry and `execution-stop`
+
+- **Status:** Proposed.
+- **Outcome:**
+  - `change.execute` and `execute.worker`.
+  - Execution reads progress through the OpenSpec CLI.
+  - The supervisor ticks tasks.
+  - On re-entry, work that already has drafted evidence is verified, not
+    redone.
+  - `review.delivery`.
+  - The `execution-stop` route command, which stops a live execution and
+    closes its worker sessions.
+- **Why here:** It needs an approved plan (C4) and B5's verdict on plan
+  strictness.
+- **Dependencies:** C4, B5; conversion A4b.
+- **Boundaries:** Delivery only; no completion.
+- **Primary real-use proof:** In the test environment, a real change:
+  - executes;
+  - survives an interrupted session and a plan correction mid-run;
+  - passes a delivery review that produces evidence for each done item.
+
+### C6. `change.complete` and `review.dispose` routing
+
+- **Status:** Proposed.
+- **Outcome:**
+  - `change.complete`: the acceptance stop, then mechanical archive,
+    integration and cleanup.
+  - `review.dispose`, which sets each finding's class, reach and coverage.
+    It takes one route to the earliest reach, and stops for the owner at the
+    round limit. Downstream actions pick up their own lines.
+- **Why here:** It closes the change lifecycle and the correction loop.
+- **Dependencies:** C5, B2; conversion A4b.
+- **Boundaries:** None beyond the adopted design.
+- **Primary real-use proof:** In the test environment:
+  - a real change completes end to end;
+  - a correction that reaches the objective routes back up and down again
+    correctly (B2's case, on live actions).
+
+### R. Routing and idea relationships
+
+- **Status:** Proposed.
+- **Outcome:** Conversion item A6's design, built in three parts.
+  - **The routing adapter.** Today's Governance learns the new target kinds
+    (ideas, sequences) and entry actions. It writes owner feedback on
+    drafted work as an open line for `review.dispose`. It carries out the
+    "route elsewhere" and "withdraw" escapes. Working modes, frame
+    confirmation, the footer and message classification stay as they are.
+  - **The workflow for related ideas.** The agent recommends operations, the
+    owner approves them once, and the agent carries them out step by step,
+    one commit per step. The operations:
+    - redirect an idea into another;
+    - merge two ideas;
+    - split an idea;
+    - change two ideas so they overlap less;
+    - act on several ideas together;
+    - fold an idea into a sequence, or merge it into an existing one.
+    A source idea is disposed of only when a reviewed trace accounts for all
+    of its content.
+  - **The session index and fork.** Sessions are tagged with the ideas they
+    worked on. The index lists each idea's sessions and content. One command
+    forks any session into a new or existing idea, using Pi's fork.
+- **Why here:** It needs the planning commands (C3) and adopted ledgers. The
+  cutover needs it.
+- **Dependencies:** C3, B3; conversion A4b (which adopts A6). It can run
+  alongside C4 to C6.
+- **Boundaries:**
+  - No session graph, panel, inbox or escalation.
+  - No engine or state machine: the agent analyses, and the workflow records
+    and checks.
+  - If A6 sizes this as more than one change, it splits here into consecutive
+    items through a roadmap update.
+- **Primary real-use proof:** In the test environment:
+  - two real overlapping ideas are merged, and a third is redirected, after
+    one approval;
+  - the trace accounts for every piece of the source ideas' content;
+  - a real session is forked into an existing idea and appears in its index.
+
+### C9. The front end as OSGK's configuration surface
+
+- **Status:** Proposed.
+- **Outcome:** `bin/framework-server.mjs` is the kit's supported way to
+  configure, review and edit OSGK. The item settles:
+  - **Where saves land.** Either saves go to a working branch or worktree
+    that a governed change then reviews, or the tool is read-only on `main`
+    and edits only inside a change's worktree.
+  - **Whether the tool ships** in the release payload for projects.
+  - **Browser libraries.** Mermaid and marked are vendored or pinned instead
+    of loaded from a CDN.
+  - **Sign-in** stays at the gateway.
+  - **Tests** beyond `check-server`.
+- **Why here:** It must come before C7 makes `framework.md` normative, so
+  that no edit bypasses the change process.
+- **Dependencies:** C1. It can run alongside C3 to C6 and R.
+- **Boundaries:** Any host or gateway change follows `~/Dev/vps-infra`'s
+  `AGENTS.md` and is approved in the change's plan.
+- **Primary real-use proof:** An edit made in the tool reaches the kit only
+  through a governed change. The tool's place, kit-only or shipped, is
+  decided and built.
+
+### C7. Governed cutover
+
+- **Status:** Proposed.
+- **Outcome:** v2 replaces v1 through one governed change:
+  - the old skills are retired;
+  - the kit specs that describe the old workflow are rewritten;
+  - the parts of `openspec-kit2/` that the specs rely on become normative.
+  Work in flight is handled under a migration rule decided in the change:
+  - each active improvement packet becomes an idea or is closed with its
+    content traced;
+  - each active roadmap becomes a sequence or is finished first;
+  - each change in flight is finished under v1 first or converted.
+- **Why last:** It changes the default for every project.
+- **Dependencies:** C1 to C6, R, C9, B2 and B5; the whole conversion roadmap.
+- **Boundaries:**
+  - The promotion rule is the bar. On the same real work, v2 must be no
+    worse than v1 on correctness, authority handling and cost.
+  - The evidence comes from B1, B2 and B5, the live runs of C3 to C6 and R,
+    and a direct v1-versus-v2 comparison.
+  - There is no selector, so cutover is a straight replacement.
+- **Primary real-use proof:** After cutover:
+  - the kit's next real governed work runs on v2;
+  - no kit path runs the old skills;
+  - the specs describe the action framework;
+  - the comparison shows the promotion rule is met.
+
+## Completion
+
+The roadmap is complete when C7 is accepted. It grants no implementation,
+planning or publication authority. Each item starts only through Change
+Initiate.
