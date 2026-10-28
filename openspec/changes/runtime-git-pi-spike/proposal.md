@@ -142,9 +142,13 @@ are in `report.md`. Commands run against the scratch clone unless stated.
   commit is not returned.
 - **Automated Evidence 3: trailers to session.** For the latest target
   commit, the lookup script reads `Osgk-Session` and `Osgk-Session-Entry`
-  through `git log --format=%(trailers:...)`, finds the session file through
-  Pi's `SessionManager.findById`, and prints that entry. Pass: the entry's id,
-  type and content match what the Pi script wrote.
+  through `git log --format=%(trailers:...)`. It finds the session file from
+  the session id alone, with no cwd or path supplied by hand (design D3
+  step 2), and prints that entry. Pass: the entry's id, type and content
+  match what the Pi script wrote.
+  - Recorded under check 3 as the reverse direction, not part of the
+    verdict: `git log ideas --grep='^Osgk-Session: <child id>$'
+    --format=%H` returns exactly the two real commits.
 - **Automated Evidence 4: Pi-native session.**
   - The child session file's header names the parent session file in
     `parentSession`, and the file contains the `custom` metadata entry and
@@ -154,6 +158,7 @@ are in `report.md`. Commands run against the scratch clone unless stated.
     succeeds. `paseo ls` and `paseo inspect <agent>` show the session.
   - Recorded as an observation, not part of the verdict: whether Paseo shows
     the parent link or the metadata entry.
+  - The report states what a pass does not show (design D5).
 - **Automated Evidence 5: hygiene.**
   - `openspec validate runtime-git-pi-spike --strict` passes.
   - `git diff --check` is clean.

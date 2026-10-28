@@ -117,14 +117,26 @@ so nothing is installed. Two subcommands:
    - Print the parent and child ids, file paths, and the metadata and first
      message entry ids as JSON.
    - No model is called and no agent session is started.
-2. **`lookup <clone> <commit> <cwd>`:**
+2. **`lookup <clone> <commit>`:**
    - read `Osgk-Session` and `Osgk-Session-Entry` from the commit with
      `git log -1 --format=%(trailers:key=...,valueonly)`;
-   - `SessionManager.findById(cwd, sessionId)`, then `SessionManager.open`;
-   - `getEntry(entryId)`; print its id, type and content, or exit non-zero
-     when the session or the entry is missing.
+   - find the session file from the session id alone. Search every folder
+     under `~/.pi/agent/sessions/` for a file named `*_<session id>.jsonl`,
+     reading file names only, then check that the matching file's header
+     `id` equals the trailer. `SessionManager.findById(cwd, id)` is not used,
+     because it searches only one cwd's folder and the trailers carry no cwd;
+     supplying the cwd by hand would be the manual step B3 rules out;
+   - `SessionManager.open(path)`, then `getEntry(entryId)`; print the file
+     path and the entry's id, type and content, or exit non-zero when the
+     session or the entry is missing;
+   - the report records the search's cost: one directory listing per session
+     folder.
 3. The Git script's session trailers name the child session and its first
    message entry: the point where an owner's words would be.
+4. **Reverse direction (session to commits):** `git log ideas
+   --grep='^Osgk-Session: <child id>$' --format=%H` should return exactly the
+   two real commits. The report records this under check 3 as an
+   observation; it does not change check 3's verdict.
 
 ### D4. Paseo import
 
@@ -145,8 +157,16 @@ so nothing is installed. Two subcommands:
 (pass or fail), the evidence label and a short reason, then a "Consequences"
 section that names, for each fail, the item whose design changes and how,
 and, for each pass, what C2 or R can rely on. It also records the
-observations from D4 step 2 and anything surprising about trailers or
-plumbing that C2 should know.
+observations from D4 step 2 and D3 step 4 and anything surprising about
+trailers or plumbing that C2 should know.
+
+Check 4's verdict, pass or fail, also states what it does not show, and the
+report lists each point as an open item for R's launch interface:
+
+- the imported agent was not continued;
+- no model was chosen or run;
+- whether Paseo keeps or shows the parent link and the metadata entry was
+  only observed.
 
 ## Effect envelope
 
