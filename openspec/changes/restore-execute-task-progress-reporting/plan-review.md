@@ -62,3 +62,24 @@ The reviewer also asked whether the fixture's `README.md` meant the kit's root R
 **Protected-meaning check:** the outcome, the file and `skip_specs` are unchanged; only the effect envelope grows, and the owner approved that. The minimum-sufficiency comparison still holds. The smallest complete option is still one skill file plus a live check. The only alternative added is the packet or frame reminder, which stays rejected.
 
 **Route:** Change Update in this session, then Plan Review round 2 (`bounded`).
+
+## Round 2 (automatic, Change Update return; count started by Change Review round 1 F1)
+
+**Preflight.**
+- **Placement:** reviewed checkpoint `d9f756ba`, clean worktree.
+- **Readiness:** `isPlanningComplete: true`; strict validation passed.
+- **Practice archive:** `passed`.
+- **Coverage:** `bounded`, so Stage 1 ran context-integrated. **Rigor:** Focused.
+
+**Stage 1.** I checked D4 against round 1:
+- Both bullets are replaced with tool-call-anchored wording, the anti-chain sentence is added, and the rest of the section is unchanged.
+- Tasks 4.1–4.6 cover the edit, C2, Automated Evidence 1, the scorer fix, the A rerun and cleanup.
+- The envelope adds 6 sessions, as the owner approved, and reusing the B evidence is justified because the base skill is unchanged.
+- `skip_specs` still holds.
+
+No new defect.
+
+**Stage 2.** Stable.
+- **Acceptance preview:** Automated Evidence 1 rerun on C2; Manual Check 1 A rerun against the same pass bar; Human Acceptance 1 pending.
+- **Execution authority:** the owner's "Approve" (2026-10-28) for this correction.
+- **Return route:** the delivery returns to this planner for Change Review round 2.
