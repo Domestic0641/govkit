@@ -428,7 +428,9 @@ Paseo entry behavior only through that shared procedure.
   acceptance, completion, archive, push, publication, or deployment.
 - Run narrow then broader risk-justified checks, strict OpenSpec validation,
   exact-scope inspection, and the [checkpoint
-  whitespace check](../../../.openspec-kit/standards/operations-and-handoffs.md#check-staged-whitespace-against-the-base).
+  whitespace check](../../../.openspec-kit/standards/operations-and-handoffs.md#check-staged-whitespace-against-the-base)
+  (staged paths compared with the work's base: on a change branch,
+  `git merge-base HEAD <default branch>`; never the run's starting commit).
 - Follow Operations for the governed workflow run. Supply exact paths,
   dependencies, `execute:` message, handoff, and stops. Shared Change Review
   Stage 2 may amend review records into the safe, unrelied-upon working commit.

@@ -480,7 +480,9 @@ with these exact values:
   support records. Do not write roadmap status, commands or links, implement,
   accept, complete, archive, push, publish or start another item.
 - Run strict OpenSpec validation, focused links/structure, plan coherence, and
-  the [checkpoint whitespace check](../../../.openspec-kit/standards/operations-and-handoffs.md#check-staged-whitespace-against-the-base).
+  the [checkpoint whitespace check](../../../.openspec-kit/standards/operations-and-handoffs.md#check-staged-whitespace-against-the-base)
+  (staged paths compared with the work's base: on a change branch,
+  `git merge-base HEAD <default branch>`; never the run's starting commit).
 - Follow Operations for one governed workflow run. Supply exact paths,
   dependencies, `initiate:` message, handoff, and stops.
 

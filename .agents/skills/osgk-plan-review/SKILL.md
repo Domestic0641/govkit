@@ -500,7 +500,9 @@ with these exact values:
   archive, push, or publication.
 - Verify packet/mode/rigor/profile, every Stage 2 result, correction return,
   proof plan, acceptance preview, and limitations. Run strict validation,
-  focused link/structure checks, and the [checkpoint whitespace check](../../../.openspec-kit/standards/operations-and-handoffs.md#check-staged-whitespace-against-the-base).
+  focused link/structure checks, and the [checkpoint whitespace check](../../../.openspec-kit/standards/operations-and-handoffs.md#check-staged-whitespace-against-the-base)
+  (staged paths compared with the work's base: on a change branch,
+  `git merge-base HEAD <default branch>`; never the run's starting commit).
 - Follow Operations' governed-workflow-run checkpoint. Supply only exact record
   paths, evidence dependencies, the source workflow's commit prefix/message,
   handoff, and stop conditions. Shared Stage 2 may add records to the current

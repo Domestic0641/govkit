@@ -648,6 +648,8 @@ authority needed.
 - Run strict OpenSpec validation, focused documentation and roadmap checks,
   inspect the complete completion-owned diff, and run the [checkpoint
   whitespace check](../../../.openspec-kit/standards/operations-and-handoffs.md#check-staged-whitespace-against-the-base)
+  (staged paths compared with the work's base: on a change branch,
+  `git merge-base HEAD <default branch>`; never the run's starting commit)
   on ordinary owned edits. Apply the linked bounded whitespace policy separately
   to the full final integration tree; retain raw preserved-evidence findings.
 - Record `not applicable` with a reason and `waived` with the exact owner

@@ -114,3 +114,9 @@ Every scratch clone and bare remote was deleted with `scripts/live-check-setup.m
 ## Live-run record locations
 
 The repository ignores `openspec/changes/*/evidence/live/` ("raw live-run output is summarised in evidence.md, never committed"), so the per-run records cited as `evidence/live/L*-*/` (prompt, tool calls, final message, commits, call log, `verdict.json`) stay in the local worktree and are not in Git; the tables above are the committed summary. The reusable apparatus (`plan-files.sh`, `build-run.sh`, `run-one.sh`, `verdict.py`, `collect.sh`, `live-setup-nopi.mjs`) is committed under `evidence/apparatus/`. `collect.sh` writes beside its own directory, so rerun it from a copy under `evidence/` if the records are needed again.
+
+## 6.1 Revised D2 text (CR1)
+
+- Appended the base parenthesis ("staged paths compared with the work's base: on a change branch, `git merge-base HEAD <default branch>`; never the run's starting commit") after the link in the six skill bullets and in `osgk-change-complete` § Validation and evidence. `grep -c "never the run's starting commit" .agents/skills/osgk-*/SKILL.md` gives 1 in each of `osgk-change-initiate`, `-update`, `-execute`, `-plan-review`, `-change-review`, `-manage-documentation` and `-change-complete`: seven occurrences.
+- Links unchanged and resolving: the target section `### Check staged whitespace against the base` exists at `operations-and-handoffs.md:974`.
+- `node --test tests/openspec-archive-rehearsal.test.mjs tests/governed-publication-policy.test.mjs` → 51 tests, 51 pass.

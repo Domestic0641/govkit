@@ -31,7 +31,7 @@
 
 ## 6. Change Review round 1 corrections
 
-- [ ] 6.1 Apply the revised D2 Markdown (with the base parenthesis) to the six skill bullets and the `osgk-change-complete` § Validation and evidence link. Check: each of the seven occurrences carries the parenthesis; links resolve; rehearsal and publication-policy tests pass.
+- [x] 6.1 Apply the revised D2 Markdown (with the base parenthesis) to the six skill bullets and the `osgk-change-complete` § Validation and evidence link. Check: each of the seven occurrences carries the parenthesis; links resolve; rehearsal and publication-policy tests pass.
 - [ ] 6.2 Rerun L1 twice on a fresh clone of the 6.1 checkpoint, same seed, prompt and planner pair, within design § Effect envelope (sessions 8–9 of 10). Record as in 5.2. Check: both runs meet the L1 pass condition, or the failing run is recorded for Change Review.
 - [ ] 6.3 In `evidence.md` § 4.1, name the two test results missing from 347 vs 344 + 1, and note in § 1.2 that the negative cases do not depend on D5. Check: the counts add up.
 - [ ] 6.4 Move `openspec/changes/enforce-whitespace-at-checkpoint/evidence/live/` (existing and new runs) to `~/.cache/osgk-evidence/enforce-whitespace-at-checkpoint/live/` and update the paths cited in `evidence.md`. Check: `git status --ignored -- openspec/changes/enforce-whitespace-at-checkpoint` shows nothing ignored; the archive rehearsal in this worktree returns `passed`.
