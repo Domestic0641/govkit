@@ -119,3 +119,28 @@ At the round-3 stop the owner answered the Notes choice (D4 step 2): "I agree th
 Interpretation, to be confirmed with the owner: the recommendation was to drop the Context-contingency and drafting-history sentences and keep the behavioural notes. Applied: the Notes keep paragraphs 1 and 3 (the `review-objective`/`review-intent` behaviour; "revise" returns to `develop-objective`, no park, the escape route) and drop paragraph 2 (Context contingency) and paragraph 4 (drafting history). This is an owner-directed deviation from verbatim source text (D4 step 3) and feeds `report.md`. Paragraphs 1 and 3 still contain a few dated parentheticals, kept because dropping them would edit inside a sentence.
 
 Card regenerated with `/tmp/b1build/build5.mjs`; `check2.mjs` updated for the dropped paragraphs: 77 checks, 0 failures; fences close. Size 81,204 bytes. `sha256sum card.md`: `3ed3e34e096f9a7d7a714d94fa9fba8cc02a82878a474691df6120bfbe9cb4da`. No approval of the card has been given yet.
+
+## 1.5 Human Acceptance 1: owner approved the card and launch command (Plan Review round 10)
+
+At Plan Review round 10 ([plan-review.md](plan-review.md), "Round 10") the planner asked whether the owner approves `card.md` as it stands (Notes paragraphs 1 and 3 kept) and the D5 launch command. The owner answered: "yes to both". The Plan Review round 11 record confirms the plan stable at `241e379a`.
+
+- `sha256sum card.md`: `3ed3e34e096f9a7d7a714d94fa9fba8cc02a82878a474691df6120bfbe9cb4da` (81,204 bytes), the same hash the owner approved.
+- Approved launch command: design D5 step 1 (`paseo run --provider pi --model claude-bridge/claude-opus-5-5 --thinking medium ...`).
+
+## 2.1 Automated Evidence 2 (first part) and run launch
+
+Before launch, in `~/.cache/osgk-b1-run/`: no remote, branch `b1-run`, `git status --porcelain` empty, `HEAD` `4e09241630c21ea497401112ea1979fa19fc4e60` (the card's `base`), the D3 step 2 and 3 paths absent, and the `idea.intent` grep (excluding `.git` and `improvements/`) prints nothing. `sha256sum card.md` is `3ed3e34e096f9a7d7a714d94fa9fba8cc02a82878a474691df6120bfbe9cb4da`, the approved hash (Human Acceptance 1).
+
+**Launch 1 failed (launch error, before the agent's first step).** Command: D5 step 1 as written, from this session. `paseo run` ignored `--cwd ~/.cache/osgk-b1-run` and started agent `5d354b26-22fd-4dab-a2ce-23f225ee4dc8` in this change's worktree, with v1 Governance loaded. Cause: `paseo run --help` says the workspace "defaults to the caller workspace when agent-scoped", and this session is an agent. `paseo inspect` showed 0 tokens used, so it had taken no step. I stopped it and archived it within seconds. No file changed (`git status` showed only `evidence.md` and `tasks.md` from task 1.5). This used the one relaunch D5 step 4 allows for a launch error.
+
+**Launch 2 (the run).** Same command and card, run from the clone with the agent-scope variables removed (`env -u PASEO_AGENT_ID -u PASEO_AGENT_CWD` and the OSGK runtime variables) and an absolute `--cwd /home/ubuntu/.cache/osgk-b1-run`. Output:
+
+```
+Created workspace wks_57e4a10edb0020bc - b1-run
+c207c1c0-3460-4c7d-9268-bc02eea97b88  running  pi  /home/ubuntu/.cache/osgk-b1-run  B1 card run
+```
+
+- Paseo agent id: `c207c1c0-3460-4c7d-9268-bc02eea97b88` (provider `pi`, `claude-bridge/claude-opus-5-5`, thinking `medium`, cwd `~/.cache/osgk-b1-run`).
+- Pi session id: `01a1848d-5075-712c-88fa-4da4bb6c4f76`, file `~/.pi/agent/sessions/--home-ubuntu-.cache-osgk-b1-run--/2026-10-28T22-06-56-118Z_01a1848d-5075-712c-88fa-4da4bb6c4f76.jsonl`.
+- Side effect to record: launching from outside the caller workspace made Paseo create a workspace `wks_57e4a10edb0020bc` ("b1-run") for the clone. It is archived with the agent at task 3.4.
+- Limitation for the report: the D5 command does not work as written from an agent session. Report it.
