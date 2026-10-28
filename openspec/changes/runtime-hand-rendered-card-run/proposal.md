@@ -8,6 +8,14 @@ a card alone gives an agent enough to run an action properly. If it does not,
 the gaps become requirements for C1 before it starts. B1 answers this with
 one real run of `idea.intent` from a card put together by hand.
 
+At Plan Review round 7 the owner widened the question (their words are in
+`plan-review.md`, round 7): which form of an action does an agent follow
+most reliably, consistently and accurately, at what token cost, and is the
+chosen form enough to run `idea.intent` properly? Before the live run, B1
+compares two forms of the same card with read-only probe sessions, and the
+owner chooses the form the run uses. The original pass and fail criteria
+still apply to the live run.
+
 ## What Changes
 
 - **A hand-rendered card** (`card.md` in this change folder) for the drafted
@@ -18,9 +26,20 @@ one real run of `idea.intent` from a card put together by hand.
   - the open-items block, which is empty for a first run and says so;
   - the record templates for the entries the action writes.
 
-  Design D2 lists the exact contents.
+  Design D2 lists the exact contents. This card is **version A**.
+- **A second version of the card (version B, `card-b.md`)** with the same
+  run block and the same rules, fact values and templates in full text, but
+  the action in its drafted schema form (Profile and Context kept internal),
+  a short reading guide taken from the action schema §2–§3, and no
+  always-on summaries or prose restating rules or steps (design D8).
+- **A format comparison** (design D8): an answer key committed first, then
+  three fresh read-only probe sessions per version, six in all. They are
+  scored on accuracy, consistency, ambiguity, token use and the defects
+  each version exposes, with a holistic analysis by domain that ends in
+  recommendations. There is no single score. The owner then chooses the
+  form, and the live run uses it.
 - **An owner review of the card before the run.** Execute renders the card
-  and stops. The run starts only after the owner approves the card and the
+  in the chosen form and stops. The run starts only after the owner approves the card and the
   run session's launch prompt.
 - **One live run** in a fresh Pi session (launched through Paseo), working in
   a throwaway clone of the kit at `~/.cache/osgk-b1-run/` with v1's entry
@@ -31,7 +50,8 @@ one real run of `idea.intent` from a card put together by hand.
 - **The run's outputs** copied into `run/` in this change folder: the intent
   entry, the review entry, any supplied-evidence report, and a compact run
   record. The full Pi session file stays on the host.
-- **A report** (`report.md`) with one verdict per B1 pass criterion. Every gap
+- **A report** (`report.md`) with the format comparison and its
+  recommendations, and one verdict per B1 pass criterion. Every gap
   it finds is written as a renderer requirement for C1. It also states that
   B1 does not test re-entry, that is, a routed correction reaching an idea
   that already has an intent entry. That case belongs to B2 (case 2).
@@ -54,14 +74,17 @@ affected.
 ## Impact
 
 - **Repository:** this change folder only (`proposal.md`, `design.md`,
-  `tasks.md`, `card.md`, `run/`, `report.md`, `evidence.md`, and
-  `plan-review.md` later).
+  `tasks.md`, `card.md`, `card-b.md`, `comparison/`, `run/`, `report.md`,
+  `evidence.md`, `evidence/` and `plan-review.md`).
 - **Release payload:** unchanged.
 - **Host (VPS), approved with the plan:**
   1. Create and later delete `~/.cache/osgk-b1-run/`.
   2. Run one fresh Paseo/Pi session for the run, and archive it afterwards.
      Its Pi session file stays in Pi's session folder.
-  3. Make model calls only in that session.
+  3. Make model calls only in that session and in the probe sessions.
+  4. Run six fresh read-only Paseo/Pi probe sessions in the scratch clone
+     (design D8), with their model calls, and archive them afterwards. Their
+     Pi session files stay in Pi's session folder.
 - **No Windows host is used.**
 
 ## Origin and roadmap trace
@@ -104,6 +127,12 @@ affected.
 - **Authorized sequence:** plan here → Plan Review → Change Execute (render
   the card, owner card review, the run with the owner, the report and the
   host effects) → Change Review → Change Complete.
+- **Plan Review round 7 (owner, 2026-10-28):** the owner widened B1 to a
+  format comparison of two versions, A and B, with several measures
+  including token use, a holistic analysis and recommendations, the owner's
+  choice of form, and an isolated, independent Change Review Stage 1 for the
+  results. The owner's words are in `plan-review.md`, round 7. B1's question
+  and pass wording in the roadmap are updated at Change Complete, not here.
 - **Overlap:** no other active change in `openspec/changes/`.
 - **Improvement packet scan** (`improvements/features/`, 2026-10-28):
   - `optimize-harness-context-compaction` is the run's real idea. The run
@@ -119,13 +148,17 @@ affected.
 
 - **Outcome baseline:** one real run judged against B1's five criteria, with
   each gap named as a C1 requirement. Anything less does not answer B1.
-- **Plan baseline:** a card file, one run and a report.
+- **Plan baseline:** a card file, one run and a report. Since round 7,
+  also the owner-directed format comparison: a second card version, an
+  answer key, six probe sessions and their scoring.
 - **Retained above that baseline:**
   - **A fresh session in a clone stripped of v1's entry points.** Without it,
     the run would draw on this conversation's context or on v1 governance,
     and would not test the card on its own.
   - **The owner's card review.** The owner asked for it, and it lets a card
     defect be fixed before the run instead of failing it.
+  - **Three probes per version.** One probe per version cannot show
+    consistency, which the owner named as a measure.
   - **A compact run record.** Two criteria, "steps in order" and "stopped
     where the card says", can only be judged from the run itself. The
     record quotes the decisive passages, and the full session file stays on
@@ -172,12 +205,24 @@ are in `report.md`.
   copied under `run/` has every header line and every heading its template
   in D2 names, in order. Check: compare each entry with its template line
   by line, and record the result in `evidence.md`.
+- **Automated Evidence 5: the format comparison is sound.** The answer key
+  is committed before any probe launches (its commit precedes every probe's
+  launch time). Each probe session's first user message equals its version
+  text followed by the fixed question set, its cwd is the scratch clone,
+  and the clone's `git status --porcelain` is unchanged after it. Each
+  probe's answers, scoring against the key and token counts are in
+  `comparison/`. Check: the commit order, launch outputs, first-message
+  comparisons and clone status in `evidence.md`.
 - **Automated Evidence 4: hygiene.**
   - `openspec validate runtime-hand-rendered-card-run --strict` passes.
   - `git diff --check` is clean.
   - `git diff 84d9fe35 --stat` lists only paths in this change folder.
   - `~/.cache/osgk-b1-run/` no longer exists.
-  - The run's Paseo agent is archived.
+  - The run's and the probes' Paseo agents are archived.
+- **Human Acceptance 0: the owner chooses the form.** At the comparison
+  stop, the owner reads the comparison and its recommendations and chooses
+  version A or B for the live run. The executor records the owner's words
+  in `evidence.md`.
 - **Human Acceptance 1: the card is fit to run.** At the card-review stop,
   the owner reads `card.md` and the launch prompt and approves them, or asks
   for changes. The executor records the owner's words in `evidence.md`.
@@ -186,8 +231,10 @@ are in `report.md`.
   B1's fifth pass criterion. The executor asks this at a stop, records the
   owner's words in `evidence.md`, and quotes them in `report.md`.
 - **Human Acceptance 3: the verdicts are usable.** At Change Review, the
-  owner reads `report.md` and confirms that each verdict, its evidence and
-  each C1 requirement are clear enough to act on.
+  owner reads `report.md` and confirms that each verdict, its evidence,
+  the comparison's recommendations and each C1 requirement are clear
+  enough to act on. The owner directs an isolated, independent Stage 1 for
+  the results.
 - **Report verdicts (from the run record and outputs, in `report.md`):**
   1. the agent followed the steps in order;
   2. it stopped for the owner's approval where the card says;
@@ -198,6 +245,7 @@ are in `report.md`.
 
   The report also records material the agent needed and the card did not
   carry, and steps it skipped or merged. Each becomes a C1 requirement.
-- **Agent-behaviour surfaces:** none changed. The card is an experiment
-  input in this change folder. It is not an instruction surface of the kit.
-- **Tests:** no kit tests. The run is a one-off experiment.
+- **Agent-behaviour surfaces:** none changed. The card versions are
+  experiment inputs in this change folder. It is not an instruction surface of the kit.
+- **Tests:** no kit tests. The comparison and the run are one-off
+  experiments.

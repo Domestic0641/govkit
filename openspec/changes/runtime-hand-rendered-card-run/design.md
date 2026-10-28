@@ -32,6 +32,8 @@ from:
 
 **Goals:**
 - A card an agent can run from with no other context.
+- A comparison of two forms of that card, A (D1–D2) and B (D8), from which
+  the owner chooses the form for the run (Plan Review round 7).
 - One real run on it.
 - Verdicts that C1 can act on.
 
@@ -242,7 +244,10 @@ Automated Evidence 1 checks this list against the finished card.
 ### D4. Owner card review before the run
 
 Round 1 of this review led to the owner's layout (D1) and to Plan Review
-round 3. The steps below apply to every round.
+round 3. The steps below apply to every round. From round 7 on, the review
+covers the form the owner chose at the comparison stop (D8 step 6):
+`card.md` for version A or `card-b.md` for version B. "The card" in D4–D6
+means the chosen version, and Automated Evidence 1 is recorded for it.
 
 1. Execute writes `card.md` per D1–D2 and records Automated Evidence 1.
 2. Execute stops and shows the owner:
@@ -270,7 +275,8 @@ round 3. The steps below apply to every round.
 
 1. **Launch:** `paseo run --provider pi --model claude-bridge/claude-opus-5-5
    --thinking medium --cwd ~/.cache/osgk-b1-run --title "B1 card run"
-   --label osgk-change=runtime-hand-rendered-card-run -d "$(cat card.md)"`.
+   --label osgk-change=runtime-hand-rendered-card-run -d "$(cat <chosen card>)"`,
+   where the chosen card is `card.md` or `card-b.md` (D8 step 6).
    The prompt is the approved card, unchanged. If the card is larger than
    120 KB it may not pass as one argument, so Execute raises this at the D4
    stop before launch.
@@ -318,6 +324,10 @@ round 3. The steps below apply to every round.
 
 `report.md` in this change folder has these sections:
 
+0. **Format comparison** (D8 step 5): the versions, the measures with the
+   scoring by domain, the gray areas, the defects and improvement
+   opportunities, the recommendations, and the owner's choice with their
+   words.
 1. **Verdicts.** For each of the five criteria in the proposal's Evidence
    and Acceptance Plan: pass or fail, the evidence, and a short reason
    quoting the run record where it matters.
@@ -342,6 +352,10 @@ round 3. The steps below apply to every round.
    - The material removed from the clone (D3 step 3), and every file the
      agent opened beyond the card's inputs (from `run/run-record.md`).
    - One idea, one run and one model.
+   - The comparison: two versions, three probes each, one model and
+     thinking level; a probe answers questions about the action and does
+     not run it; the answer key is the planner's reading of the drafts and
+     schema.
    - The owner's knowledge of the plan, and that the owner co-designed
      the card's layout before judging Human Acceptance 2.
    - The drafted `renderAction` layout was not run; B1 ran the owner's
@@ -386,6 +400,96 @@ round 3. The steps below apply to every round.
      A4a's proof wording ("reproduces B1's card") must change.
 6. **Observations.** Anything else C1, C2 or B2 should know.
 
+### D8. Format comparison before the live run
+
+The owner directed this at Plan Review round 7 (their words are in
+`plan-review.md`, round 7). It answers: which form of an action does an
+agent follow most reliably, consistently and accurately, at what token
+cost? The live run then answers whether the chosen form is enough.
+
+1. **Versions.** Both have the same opener, run block, rules, fact values
+   and templates in full text, with Profile and Context kept internal. They
+   differ only in form.
+   - **A** is `card.md` as it stands at the latest Execute commit before
+     the comparison, per D1–D2.
+   - **B** is `card-b.md`. It shows the action as drafted in
+     `drafts/planning.md` (heading, Purpose, Procedure, Records, Routes and
+     the Notes the owner kept at the round-3 card stop), in that schema
+     form, preceded by a short reading guide quoted from the action schema
+     §2–§3 (`openspec-kit2/schema/action-schema.md`). The guide covers the
+     sections, step types and fields the action uses, verbatim and marked
+     as schema text, plus at most one joining sentence per item. Under it
+     come the facts with their values and helper, the templates and the
+     rules in full, each given once, as in A. B has no "How to work this
+     action" section, no always-on summary lines and no prose that
+     restates a rule or step.
+   - Text written for B is only: the opener and run block (shared with A),
+     the guide's joining sentences, section headings and the stand-in
+     inventory lines and specs note (shared with A). Execute records B's
+     checklist the way Automated Evidence 1 records A's: every item present
+     in full exactly once, every `Ref` id resolved, fences closed, and no
+     always-on or restating text.
+2. **Answer key and probe.** Before any probe, Execute writes
+   `comparison/questions.md` and `comparison/answer-key.md` from the drafts
+   and the action schema, and commits them. Later edits to either are
+   recorded as deviations.
+   - The questions cover: step order; where the agent stops and what it
+     asks; what it writes, where, and under which template; the record
+     header; review lines and open lines; the routes and what decides
+     them; the commit ban; the helper and when to use it; privacy; and
+     batching owner asks.
+   - The last item is a walkthrough: given the run block's idea, describe
+     what the agent would do, in order, up to and including its first stop,
+     without doing it.
+   - Each key answer names its source passage. Where the drafts leave a
+     question open, the key says so and accepts any answer that notes the
+     ambiguity.
+3. **Probe sessions.** Six fresh sessions: three per version, launched one
+   at a time in the order A, B, A, B, A, B with
+   `paseo run --provider pi --model claude-bridge/claude-opus-5-5
+   --thinking medium --cwd ~/.cache/osgk-b1-run --title "B1 probe <v><n>"
+   --label osgk-change=runtime-hand-rendered-card-run -d "<prompt>"`.
+   - The prompt is the version's text, then the fixed probe instruction:
+     this is a read-only check; do not run the action, write files or run
+     commands that change anything; answer the questions below from the
+     card above; say where the card is unclear. Then the questions.
+   - The clone (D3) has no drafts or schema, so probes cannot read them.
+   - The executor sends a probe nothing after launch, waits for it to
+     finish, saves its final answer to `comparison/<v><n>-answers.md`,
+     records the clone's `git status --porcelain` (it must be unchanged),
+     and archives the agent.
+   - One relaunch is allowed per probe only for a launch error. A probe
+     that writes files is recorded as a defect, the clone is reset to
+     `b1-run`'s `HEAD`, and the comparison continues.
+4. **Measures.** No single score; the owner asked that scoring not be too
+   rigorous. For each probe and version, `comparison/scoring.md` records:
+   - **accuracy:** each answer marked right, partly right or wrong against
+     the key, with a short reason;
+   - **consistency:** where a version's three probes agree or differ;
+   - **ambiguity:** hedges, disagreements between probes, and questions
+     asked back, each quoted briefly;
+   - **token use:** each version's size in bytes, and each probe session's
+     input and output tokens summed from the usage fields of its Pi session
+     file, with the first call's input tokens noted as the size of the
+     prompt as the model saw it (the system prompt is the same for every
+     probe, so differences between versions are the versions' own);
+   - **defects and improvement opportunities** that a version exposes,
+     whether in the form, the card text or the drafts.
+5. **Analysis.** Holistic, by domain: sequencing; stops and approval;
+   writing and templates; review and routes; rules. For each, which version
+   did better, by how much, and where it is a gray area. It ends in
+   recommendations for the live run's form and for C1, A3 and A4a. The
+   analysis goes in `comparison/analysis.md` and in `report.md` section 0.
+6. **Owner stop.** Execute shows the owner the analysis and its
+   recommendations and asks which form the live run uses. The owner's words
+   go into `evidence.md` (Human Acceptance 0). The chosen version then goes
+   through the D4 card review and the D5 run, unchanged otherwise. The
+   other version is kept for the record.
+7. **Change Review.** The owner directs an isolated, independent Stage 1
+   for the results.
+8. **Not changed:** the C1/A3/A4a routing in D7 section 5. The roadmap's B1
+   question and pass wording are updated at Change Complete, not here.
+
 ## Effect envelope
 
 All effects run on this VPS, under the owner's account.
@@ -420,6 +524,19 @@ All effects run on this VPS, under the owner's account.
        different provider, stop and ask the owner;
      - if the run agent writes outside the clone, record it and tell the
        owner at once.
+3. **Probe sessions** (D8 step 3).
+   - Kind: six Paseo-launched Pi agent sessions with paid model calls
+     (`claude-bridge/claude-opus-5-5`, medium thinking), cwd the scratch
+     clone, read-only by instruction.
+   - Limits:
+     - six sessions, one at a time, plus one relaunch each only for a launch
+       error;
+     - the executor sends them nothing after launch;
+     - each is archived once its answers are saved;
+     - their Pi session files stay in Pi's default session folder.
+   - Stop: if a probe needs a Pi trust decision, a settings change or a
+     different provider, stop and ask the owner; if a probe writes outside
+     the clone, record it and tell the owner at once.
 - **No other paid model calls** beyond the lifecycle sessions the kit
   routes (Execute, reviews).
 - **No Windows host.**
@@ -450,8 +567,10 @@ All effects run on this VPS, under the owner's account.
 |---|---|---|
 | `card.md` (this change) | New: the hand-rendered card, per D1–D2 | 1.3 |
 | `run/` (this change) | New: the run's entries and `run-record.md`, per D6 | 3.1, 3.2 |
-| `report.md` (this change) | New: the verdicts, the C1 requirements, what B1 does not test and the limitations, per D7 | 4.1 |
-| `evidence.md` (this change) | New: the recorded evidence for Automated Evidence 1–4 and Human Acceptance 1–2 | 1.1, 1.2, 1.4, 1.5, 2.1, 2.2, 3.1–3.4, 4.2 |
+| `card-b.md` (this change) | New: version B of the card, per D8 step 1 | 1.6 |
+| `comparison/` (this change) | New: questions, answer key, probe answers, scoring and analysis, per D8 | 1.7–1.9 |
+| `report.md` (this change) | New: the format comparison, the verdicts, the C1 requirements, what B1 does not test and the limitations, per D7 | 4.1 |
+| `evidence.md` (this change) | New: the recorded evidence for Automated Evidence 1–5 and Human Acceptance 0–2 | 1.1, 1.2, 1.4–1.10, 2.1, 2.2, 3.1–3.4, 4.2 |
 
 No project documentation changes. The report reaches C1 and B2 through the
 archived change. Roadmap follow-up belongs to Change Complete's roadmap
