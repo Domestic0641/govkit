@@ -425,3 +425,78 @@ or the owner's card review.
 - **New findings:** none.
 - **Result: stable.** Change Execute resumes at task 1.3 (card revision),
   then the round-3 card stop.
+
+## Round 7 (owner direction after round 6: widen B1 to a format comparison)
+
+### Owner input
+
+After the round 6 handoff the owner asked what B1 is for and said, verbatim
+(speech-to-text): "if the experiment is to find the optimal way to present
+the action to the Agent, then I think we need to look holistically at all of
+the options. I think we want to convey the task as efficiently and clearly as
+possible for the agent in a format. That they can follow reliably,
+consistently, and accurately with as little ambiguity as possible. So I think
+translating the schema could be one way of doing that as long as the agent
+has clear instructions. On how to interpret the schema ... versus translating
+it into prose form, which may introduce greater ambiguity and really actually
+creates almost. second schema."
+
+The planner recommended a format comparison before the live run. The owner
+replied, verbatim: "I agree. I think we should broaden the scope of this to do
+the more fulsome testing of the different options with scoring. Um, but I want
+to be too rigorous with the scoring, I think there should be. There can be
+several different success metrics that can be measured, and then there should
+be holistic, holistic analysis to determine what worked best. And there could
+be gray areas, some might be better than others. In different domains. And
+then there could be areas where, like, there's specific defects or
+improvement opportunities that are identified. So I want to just take this,
+keep the important thing, I think, is to record the evidence and to come back
+with. Some recommendations. And I think we will want to route the results to
+an independent reviewer."
+
+Read as "I don't want to be too rigorous with the scoring" (speech-to-text;
+the rest of the sentence asks for several metrics and holistic analysis).
+To confirm with the owner.
+
+### Stage 2
+
+- **Accepted: plan change (protected meaning).** B1's question widens from
+  "is a hand-made card enough?" to "which form of an action does an agent
+  follow most reliably, consistently and accurately, and is it enough to run
+  `idea.intent` properly?" Within this change: B1 stays an experiment that
+  builds nothing, and the format choice is what C1 needs before it starts.
+- **Correction packet (proposed, for the owner's confirmation):**
+  1. **Versions** of the same action, with the same run block, rules, facts
+     and templates, differing only in form:
+     - A: the current card (prose frame, always-on summaries, step legend);
+     - B: the drafted action block in its schema form, with Profile and
+       Context kept internal, plus an interpretation guide from schema §2–§3,
+       and no restating prose;
+     - C: a prose-first version that turns the procedure into instructions.
+  2. **Probe:** a fixed question set about running the action (order,
+     stops, what to write and under which template, headers, review lines
+     and open lines, routes, the commit ban, helpers, privacy, batching),
+     plus a short walkthrough to the first stop. The answer key is written
+     from the drafts and schema and committed before any probe runs. Three
+     fresh read-only sessions per version, on the live run's model and
+     thinking level (Opus 5.5, medium): nine sessions, no owner time.
+  3. **Measures, not a single score:** accuracy against the key, consistency
+     across trials, ambiguity (hedges, disagreements, questions back), size,
+     and defects or improvement opportunities each version exposes.
+  4. **Analysis:** holistic, by domain (sequencing, stops and approval,
+     writing and templates, review and routes, rules), with gray areas
+     named. The result is recommendations, not a mechanical winner.
+  5. **Owner chooses** the form at a stop. The live run (D4, D5) uses it.
+  6. **Report and evidence:** probe transcripts' answers and scoring in the
+     change folder; the report adds the comparison and recommendations.
+  7. **Change Review:** the owner directs an isolated, independent Stage 1
+     for the results.
+  8. **Host effects added:** nine probe sessions, archived afterwards, and
+     their model calls.
+  9. **Roadmap:** B1's question and pass wording are updated at Change
+     Complete.
+- **Expected coverage:** the correction replaces B1's framing, so the
+  planner proposes `effectively new` (fresh planner for Change Update, then
+  isolated Plan Review). Only the owner's yes makes it so.
+- **Execute:** the session revising the card continues; its card becomes
+  version A. It stops at task 1.5 and nothing runs.
