@@ -522,3 +522,49 @@ Packet amended:
 - The owner did not object to the reading of the scoring sentence ("not too
   rigorous").
 - The coverage question (`effectively new`) is still open.
+
+### Coverage decision and correction packet for Change Update (round 7)
+
+- **Owner decision:** asked whether the correction counts as `effectively
+  new` because it replaces B1's question, the owner answered "yes". This
+  approves the fresh planner for Change Update and the isolated Plan Review
+  after it (`--owner-decision`).
+- **Expected coverage:** `effectively new`.
+- **Correction packet (final), for the fresh planner:**
+  1. **Question:** which form of an action does an agent follow most
+     reliably, consistently and accurately, at what token cost, and is the
+     chosen form enough to run `idea.intent` properly? The original pass and
+     fail criteria still apply to the live run.
+  2. **Versions:** A, the current `card.md` (at the latest Execute commit);
+     B, the same run block and the same rules, fact values and templates in
+     full text, with the action shown in its drafted schema form (Profile and
+     Context internal) plus a short reading guide from schema §2–§3, and no
+     always-on summaries or prose restating rules or steps. No version C.
+  3. **Probe:** a fixed question set about running the action (step order,
+     stops, what to write under which template, headers, review and open
+     lines, routes, the commit ban, helpers, privacy, batching) and a
+     walkthrough to the first stop. The answer key is written from the
+     drafts and schema and committed before any probe. Three fresh read-only
+     sessions per version (six), on the live run's pair (Opus 5.5, medium),
+     with no owner time and no access to the drafts or schema.
+  4. **Measures:** accuracy against the key; consistency across trials;
+     ambiguity (hedges, disagreements, questions back); token use (each
+     version's size in tokens, and each probe session's input and output
+     tokens from its Pi session file); defects and improvement
+     opportunities each version exposes. Not a single score; the owner does
+     not want the scoring to be too rigorous.
+  5. **Analysis:** holistic, by domain (sequencing, stops and approval,
+     writing and templates, review and routes, rules), with gray areas
+     named, ending in recommendations.
+  6. **Owner stop:** the owner chooses the form; the live run (D4 card
+     review, D5) then uses it, unchanged otherwise.
+  7. **Evidence and report:** probe answers, scoring and token counts in the
+     change folder; the report adds the comparison and recommendations; the
+     C1/A3/A4a routing in D7 section 5 is kept.
+  8. **Change Review:** the owner directs an isolated, independent Stage 1
+     for the results.
+  9. **Host effects added:** six probe sessions, archived afterwards, and
+     their model calls; nothing on Windows.
+  10. **Roadmap:** B1's question and pass wording are updated at Change
+      Complete, not in this change.
+  11. **Owner words:** the round 7 sections above, verbatim.
