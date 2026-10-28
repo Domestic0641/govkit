@@ -45,3 +45,10 @@ Execution authority: recorded in `proposal.md` (no plan-only choice). Change Exe
   - CR3 → Manual Check 1: limitation row for integration and post-archive trimming.
   - CR4 → task 6.3 (evidence only).
 - **Expected coverage of the Change Update:** `bounded`; same session.
+
+## Round 4 — Change Update return
+
+- **Coverage / rigor:** `bounded` / Focused, context-integrated.
+- **Practice archive:** in this worktree `setup-failed` because of ignored `evidence/live/` files (CR5, task 6.4 added; within protected meaning). On a clean detached worktree of `beee3725`: `passed`, 0 findings.
+- **Stage 1:** D2 now carries the base parenthesis and its reason; the live-check pairs match Model roles; Manual Check 1 states the integration limitation; tasks 6.1–6.4 are checkable and fit the remaining envelope (3 sessions, about 2.5 hours). No new defect.
+- **Stable.** Change Execute resumes with tasks 6.1–6.4; the delivery returns to this planner for Change Review round 2.
