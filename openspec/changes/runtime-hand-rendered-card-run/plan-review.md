@@ -332,3 +332,77 @@ or the owner's card review.
 - **New findings:** none.
 - **Result: stable.** Change Execute resumes at task 1.3 (card revision),
   then the round-2 card stop.
+
+## Round 5 (owner request from Change Execute, round-2 card review)
+
+### Preflight
+
+- **Entry provenance:** `human`. At the round-2 card stop (task 1.5) the
+  owner said "Please route back to planning agent for stage 2", with
+  feedback (verbatim in `evidence/owner-card-review-2.md`). Execute
+  returned to this planner at `cceb575a`. The card at `a5bacf9c` is not
+  approved, and no run has started.
+- **Placement:** branch `change/runtime-hand-rendered-card-run`, HEAD
+  `cceb575a`, clean. Trusted base `84d9fe35`; `main` is `9f9a03e0`.
+- **Since round 4 (`750cfe54`):** Execute revised the card (tasks 1.3,
+  1.4) and recorded the owner's round-2 feedback. Proposal and design are
+  unchanged.
+- **Readiness:** `ready`. **Practice archive** at `cceb575a`: `passed`, no
+  paths, no whitespace findings.
+- **Count and coverage:** owner feedback after control returned starts a
+  new count; round 1 of it. Coverage `bounded`.
+- **Rigor:** Focused.
+- **Stage 1:** in this session. The owner asked for the planner's
+  Stage 2, not for an isolated review.
+
+### Stage 1 (context-integrated)
+
+- **OF1: the agent is given the schema's vocabulary without its meaning.**
+  Each step carries a type (observe, judge, review, act) and fields
+  (`Ref`, `Of`, `Against`, `Produces`, `Mutates`, `Options`, `Stop`,
+  `Ask`, `Blocked if`, helpers), but the card never says what they mean.
+  The meanings are in schema §3 (for example: an act step "never
+  commits"; a review step "has no Options and no Stop: it reports";
+  `Of:` "the earlier steps whose output is checked"). The run agent would
+  have to infer them, and a failure would be misread as a card-content
+  failure.
+- **OF2: helpers are not explained.** Step 1 references helper
+  `openspec-show`; the card lists it only inside fact `project.spec-text`.
+  Schema §2 says selectively used facts "are linked by the helper that
+  observes them", so a helper is the retrieval command for a selective
+  fact. The card does not say so.
+- **OF3: a card rendering defect.** The research template's fence opens
+  with four backticks (line 173) and closes with three (line 198). The
+  fence never closes, so Routes, Notes, Facts and Rules render inside one
+  code box. The first card (`b8821362`) was balanced; the round-3
+  revision introduced it. Automated Evidence 1 has no check for it.
+- **OF4: serving the whole schema instead.** The schema (527 lines) is
+  written for whoever writes actions: lifecycle, catalogues, invariants,
+  open points, and §10, a worked example of `idea.intent` itself, which
+  D3 keeps out of the run. Serving it whole would add writer-only text and
+  leak the worked example. Serving the action in its structured source
+  form is a format choice B1's one run cannot compare with the rendered
+  form.
+
+### Stage 2
+
+- **OF1 and OF2: accepted. Bounded correction.** D2 item 4 adds "How to
+  read a step": each step type and field the card uses, with its meaning
+  taken from schema §3 and §2 (verbatim sentences where they serve the
+  agent, marked as schema text), including that a helper is the command a
+  step may run to read a selective fact, listed with that fact. D7 routes
+  the legend's source (the schema has no agent-facing glossary) to A3/A4a
+  and C1.
+- **OF3: accepted. Bounded correction.** Execute closes the research
+  template's fence. Automated Evidence 1 and task 1.4 add a check that
+  every code fence on the card closes with a matching fence.
+- **OF4: accepted as a routed question, not acted on in B1.** The legend
+  gives the agent the part of the schema it needs. Whether actions should
+  be served in a structured form, or with a schema excerpt, instead of
+  rendered prose, goes to D7 section 5 for C1 and A3/A4a. Testing it
+  would need a second card and a second run, which is outside B1's one
+  run. The owner can still ask for that at the card stop; it would be a
+  plan change.
+- **Route:** Change Update in this session, expected coverage `bounded`,
+  then Plan Review round 6 in this session, then a fresh Change Execute
+  that resumes at task 1.3.
