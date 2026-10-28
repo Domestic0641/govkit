@@ -13,9 +13,9 @@
 ## 3. Live behaviour check
 
 - [x] 3.1 Build the fixture, stub, prompt and scoring script under `evidence/apparatus/` per design § Evidence design. Check: the fixture plan validates strictly; the prompt contains no progress-reporting wording and none of the design's `--forbid` phrases.
-- [ ] 3.2 Set up the before scratch at `e6a6fea9` with `scripts/live-check-setup.mjs` and run B twice within design § Effect envelope; record verdicts in `evidence.md`. Check: `SETUP-OK`; the scratch has no `openspec/changes/restore-execute-task-progress-reporting/`; both runs recorded; a non-discriminating result is recorded for Change Review.
-- [ ] 3.3 Set up the after scratch at candidate commit C and run A three times within design § Effect envelope; record per-task verdicts and preserve-claim results in `evidence.md`. Check: `SETUP-OK`; the scratch has no `openspec/changes/restore-execute-task-progress-reporting/`; proposal § Manual Check 1 pass bar, or failing runs recorded as Change Review findings.
-- [ ] 3.4 Remove both scratch roots with `live-check-setup.mjs --cleanup`. Check: none remain; `trust.json` unchanged.
+- [x] 3.2 Set up the before scratch at `e6a6fea9` with `scripts/live-check-setup.mjs` and run B twice within design § Effect envelope; record verdicts in `evidence.md`. Check: `SETUP-OK`; the scratch has no `openspec/changes/restore-execute-task-progress-reporting/`; both runs recorded; a non-discriminating result is recorded for Change Review.
+- [x] 3.3 Set up the after scratch at candidate commit C and run A three times within design § Effect envelope; record per-task verdicts and preserve-claim results in `evidence.md`. Check: `SETUP-OK`; the scratch has no `openspec/changes/restore-execute-task-progress-reporting/`; proposal § Manual Check 1 pass bar, or failing runs recorded as Change Review findings.
+- [x] 3.4 Remove both scratch roots with `live-check-setup.mjs --cleanup`. Check: none remain; `trust.json` unchanged.
 
 ## Workflow follow-up
 
