@@ -124,8 +124,10 @@ or the owner's card review.
     `2026-10-28-bootstrap-openspec-kit2`). No card fact reads any of them.
   - **Correction:**
     - D3 removes them in the clone's `b1-run` commit.
-    - Before launch, `grep -rl 'idea\.intent' .` in the clone must return
-      nothing.
+    - Before launch, `grep -rl 'idea\.intent'` in the clone must return
+      nothing outside `improvements/`. That folder is the real idea list
+      the facts read, and its one hit (`domain-packs`) only names the
+      action. Hits there are recorded, not removed.
     - D7 adds a report check that lists every file the run agent opened
       beyond the card's named inputs.
 - **RF6: accepted.**

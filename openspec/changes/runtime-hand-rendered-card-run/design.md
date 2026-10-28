@@ -78,7 +78,9 @@ In this order:
      `improvements/features/optimize-harness-context-compaction/` in the
      clone, named by path;
    - `base`: the clone's `HEAD` commit; `date`: the run date; `session`:
-     tell the agent to read it from `$PASEO_AGENT_ID`;
+     tell the agent to read it from `$PASEO_AGENT_ID`. The executor records
+     the matching Pi session id beside it in `evidence.md`, because B3's
+     trailers name Pi session ids;
    - where entries are written. These paths are provisional, as in B3,
      because C2 decides storage:
      - `ideas/optimize-harness-context-compaction/idea.md` for the intent
@@ -95,9 +97,17 @@ In this order:
    card states why the context is `same` here: this is a first run, so the
    Context field's contingency has no review line to read.
 4. **Purpose:** verbatim.
-5. **Preamble:** the full Statement of `blocked-route`, `context-rules`,
-   `record-header` and `open-items`, and the batching rule (schema §4's
-   batching text and the `owner.requests` Statement).
+5. **Preamble:**
+   - the full Statement of `blocked-route`, `context-rules`,
+     `record-header` and `open-items`;
+   - the batching rule (schema §4's batching text);
+   - the Statement of every rule whose `Applies` field is `always`
+     (`owner.requests` and `records.privacy` in the drafts);
+   - the schema's default `findings` route (the "Default `findings` route"
+     paragraph of schema §6) and the "Batches and interruption" paragraph of
+     schema §3, which says where an open review line stops the procedure.
+     No drafted preamble topic carries these two, so the card marks them as
+     taken from the schema, and the report records the gap (D7).
 6. **Open items addressed to this action:** the header line "A first run:
    no open items." and the empty other-lines list, in the form the
    `open-items` Statement describes.
@@ -120,14 +130,23 @@ In this order:
    step, as in `renderAction`. A rule cited by more than one step is pasted
    in full at its first use, and later steps name it as "above". Stops,
    options, asks, `Produces`, `Mutates`, `Of`, `Against` and `Blocked if`
-   lines are kept. If a rule's `Applies` field says the rule is linked, the
-   linked text is pasted too.
+   lines are kept.
+
+   **Rendering choice: linked rules are pasted in full.** Four cited rules
+   are marked `linked` (`planning.minimum-sufficiency`,
+   `research.sources-and-depth`, `evidence.validate-relative-to-claim`,
+   `owner.authority`). Schema §2 and `renderAction` show such rules as a
+   link to their Kit source, which is a distillation reference the run
+   agent could not use. `runtime.md` § Materialization says rules are
+   rendered in full. The card follows `runtime.md` and pastes their
+   Statements. Execute shows this choice at the D4 stop, and the report
+   records the conflict for C1 (D7).
 9. **Records:** the action's Records lines, each followed by the full text
    of its template (intent, idea-ledger review, research report), verbatim
    including the templates' comment lines.
 10. **Routes:** `pursue now` → `idea.research`; `route elsewhere` →
-    `governance.routing`; and the preamble's default `blocked` →
-    `review.dispose`, with their `Decided by` lines.
+    `governance.routing`; and the defaults `blocked` → `review.dispose` and
+    `findings` → `review.dispose`, with their `Decided by` lines.
 11. **Notes:** the action's Notes, verbatim, including rule
     `review.isolation`'s Statement, which the Notes cite.
 
@@ -146,14 +165,32 @@ Automated Evidence 1 checks this list against the finished card.
    and the agent could fall back on v1's skills and standards. That would
    hide exactly the gaps B1 looks for. This matches the roadmap's test
    environment rule that v2 is installed and v1 is not.
-3. Everything else stays, including `improvements/`, `openspec/`,
-   `roadmaps/` and `openspec-kit2/`, so the facts are real.
-4. The clone's `HEAD` after step 2 is the `base` value on the card.
-5. **Limitation, recorded in the report:** the host-wide
+3. In the same commit, remove text that would reveal the test or could
+   stand in for the card: worked `idea.intent` examples, the B1 item and
+   its pass criteria, and the drafts themselves. No card fact reads these.
+   Remove:
+   - `openspec-kit2/`;
+   - `roadmaps/action-framework/`, `roadmaps/action-framework-conversion/`
+     and `roadmaps/owner-configured-models-toward-automated-lifecycle-handoffs/`;
+   - `openspec/changes/archive/2026-10-28-runtime-git-pi-spike/` and
+     `openspec/changes/archive/2026-10-28-bootstrap-openspec-kit2/`.
+
+   Check: `grep -rl 'idea\.intent' . --exclude-dir=.git
+   --exclude-dir=improvements` in the clone returns nothing. If main has
+   gained other hits by Execute time, remove the folder holding each hit
+   too, and record it. `improvements/` is excluded because it is the real
+   idea list the card's facts read. At planning time its only hit is a
+   passing mention in `improvements/features/domain-packs/improvement.md`,
+   which names the action and reveals no expected behaviour. The executor
+   records any hits under `improvements/` in `evidence.md` and keeps them.
+4. Everything else stays, including `improvements/`, `openspec/specs/` and
+   `openspec/config.yaml`, so the facts are real.
+5. The clone's `HEAD` after steps 2–3 is the `base` value on the card.
+6. **Limitation, recorded in the report:** the host-wide
    `~/.pi/agent/AGENTS.md` (host notes on Windows hosts and serving) still
    loads in every Pi session. Changing it is outside the approved effects.
    It carries no OSGK workflow text.
-6. The clone is deleted after its outputs are copied (D6).
+7. The clone is deleted after its outputs are copied (D6).
 
 ### D4. Owner card review before the run
 
@@ -180,7 +217,9 @@ Automated Evidence 1 checks this list against the finished card.
 1. **Launch:** `paseo run --provider pi --model claude-bridge/claude-opus-5-5
    --thinking medium --cwd ~/.cache/osgk-b1-run --title "B1 card run"
    --label osgk-change=runtime-hand-rendered-card-run -d "$(cat card.md)"`.
-   The prompt is the approved card, unchanged.
+   The prompt is the approved card, unchanged. If the card is larger than
+   120 KB it may not pass as one argument, so Execute raises this at the D4
+   stop before launch.
 2. **Owner in the loop:** the owner talks to the run agent directly in
    Paseo. The executor sends the run agent nothing and waits for the owner
    to say the run has ended. A run ends when the agent has taken a route or
@@ -202,14 +241,22 @@ Automated Evidence 1 checks this list against the finished card.
    is an observation for the report.
 2. Find the run's Pi session file (the file whose name ends in the session
    id `paseo inspect` reports, in Pi's session folder for the clone's cwd).
-   Write `run/transcript.md`: a readable rendering of each owner and agent
-   message in order, every tool call (tool name and a short form of its
-   arguments) and short tool results. Record the session file's path in
-   `evidence.md`. Remove credentials and personal data if any appear; none
-   are expected. The raw session file is not committed.
+   It stays on the host as the full record of the run. Record its path in
+   `evidence.md`. It is not committed.
+   - Compare the session's first user message with the approved card
+     (`sha256sum`, or a diff when they differ), and record the result
+     (Automated Evidence 2).
+   - Write `run/run-record.md`, a compact record of the run, following the
+     testing standard's per-run record (`.openspec-kit/standards/testing-and-evidence.md`,
+     "compact per-run record"). For each procedure step it gives: whether
+     and where the agent did it; the decisive tool calls and file writes;
+     each owner stop, with short quotes of the ask and the owner's answer;
+     and every file the agent opened beyond the card's named inputs.
+   - Keep quotes brief, write paths with `~`, and leave out credentials and
+     personal data.
 3. Stop and ask the owner the fifth criterion: was the run no worse than
-   today's Change Initiate start, and why? Record their words (Human
-   Acceptance 2).
+   today's Change Initiate start, and why? Record their words in
+   `evidence.md` (Human Acceptance 2). The report quotes them.
 4. Archive the run's Paseo agent (`paseo archive <id>`), then delete the
    clone (Automated Evidence 4).
 
@@ -219,12 +266,17 @@ Automated Evidence 1 checks this list against the finished card.
 
 1. **Verdicts.** For each of the five criteria in the proposal's Evidence
    and Acceptance Plan: pass or fail, the evidence, and a short reason
-   quoting the transcript where it matters.
+   quoting the run record where it matters.
 2. **Renderer requirements for C1.** Each one comes from a failure, from
    material the agent needed and the card did not carry, from card content
    the agent did not use or that got in its way, or from a rendering choice
    D1 or D2 had to make. Each requirement states what C1 must do and the
-   evidence behind it.
+   evidence behind it. It always includes these, from planning:
+   - linked rules: the schema and `renderAction` link them, `runtime.md`
+     pastes them, and the link target is a distillation reference (D2
+     item 8);
+   - the default `findings` route and the open-line stop exist only in the
+     schema, with no drafted preamble topic (D2 item 5).
 3. **Not tested by B1.**
    - **Re-entry (B2 case 2):** a routed correction reaching an idea that
      already has an intent entry, which the owner asked about at
@@ -237,6 +289,8 @@ Automated Evidence 1 checks this list against the finished card.
    - The scratch clone, not C3's test environment.
    - The host-wide `AGENTS.md` (D3 step 5).
    - The `idea.summary` stand-in (D2 item 7).
+   - The material removed from the clone (D3 step 3), and every file the
+     agent opened beyond the card's inputs (from `run/run-record.md`).
    - One idea, one run and one model.
    - The owner's knowledge of the plan.
 5. **Observations.** Anything else C1, C2 or B2 should know.
@@ -286,24 +340,25 @@ All effects run on this VPS, under the owner's account.
   limitation. The objective itself is still real.
 - **A long card may fill the context or be skimmed.** → That is a result
   for C1 (length and order), not something to fix during the run.
-- **The run agent may read the drafts in `roadmaps/` instead of using the
-  card.** → The transcript shows it. Reading material the card should have
-  carried is a C1 requirement. Reading it without needing it is an
-  observation.
+- **The run agent may read repository material instead of using the
+  card.** → D3 step 3 removes the drafts, the B1 item and worked examples
+  from the clone. The run record lists every other file the agent opened.
+  Reading material the card should have carried is a C1 requirement.
+  Reading it without needing it is an observation.
 - **The intent entry is a real objective for the compaction idea, but lives
   only in this change's `run/` folder.** → The packet stays active and
   unchanged. Reusing the entry later, for example as B2's starting record,
   is a later item's decision.
-- **The transcript holds the owner's own words.** → It is committed in this
-  change folder, under the repository's balanced publication policy. D6
-  step 2 removes credentials or personal data.
+- **The run holds the owner's own words.** → Only the compact run record,
+  with brief quotes, is committed (D6 step 2). The full session file stays
+  on the host.
 
 ## Documentation Plan
 
 | Target | Change | Task |
 |---|---|---|
 | `card.md` (this change) | New: the hand-rendered card, per D1–D2 | 1.3 |
-| `run/` (this change) | New: the run's entries and `transcript.md`, per D6 | 3.1, 3.2 |
+| `run/` (this change) | New: the run's entries and `run-record.md`, per D6 | 3.1, 3.2 |
 | `report.md` (this change) | New: the verdicts, the C1 requirements, what B1 does not test and the limitations, per D7 | 4.1 |
 | `evidence.md` (this change) | New: the recorded evidence for Automated Evidence 1–4 and Human Acceptance 1–2 | 1.1, 1.2, 1.4, 1.5, 2.1, 2.2, 3.1–3.4, 4.2 |
 

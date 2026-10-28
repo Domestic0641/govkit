@@ -29,8 +29,8 @@ one real run of `idea.intent` from a card put together by hand.
   they develop the objective with the agent, then give or withhold approval
   at the card's stop.
 - **The run's outputs** copied into `run/` in this change folder: the intent
-  entry, the review entry, any supplied-evidence report, and a readable
-  transcript of the run.
+  entry, the review entry, any supplied-evidence report, and a compact run
+  record. The full Pi session file stays on the host.
 - **A report** (`report.md`) with one verdict per B1 pass criterion. Every gap
   it finds is written as a renderer requirement for C1. It also states that
   B1 does not test re-entry, that is, a routed correction reaching an idea
@@ -92,8 +92,10 @@ affected.
     principle puts live v2 runs in a dedicated test checkout. That checkout
     is C3's to build. As B3 did, the run uses a throwaway clone with the
     same separation: outside the kit's checkout, no remote, v1's governed
-    work untouched. v1's entry points are removed from the clone's working
-    tree so that v1 governance does not load into the run (design D3).
+    work untouched. v1's entry points are removed from the clone so that v1
+    governance does not load into the run. So is text that reveals the test
+    or could stand in for the card, such as the drafts and worked examples
+    (design D3).
   - **The draft text.** B1 runs on the drafted `idea.intent` because A4a has
     not adopted it yet.
 - **Models:** Opus 5.5 (`claude-bridge/claude-opus-5-5`) at medium thinking
@@ -124,8 +126,10 @@ affected.
     and would not test the card on its own.
   - **The owner's card review.** The owner asked for it, and it lets a card
     defect be fixed before the run instead of failing it.
-  - **A readable transcript.** Two criteria, "steps in order" and "stopped
-    where the card says", can only be judged from the run itself.
+  - **A compact run record.** Two criteria, "steps in order" and "stopped
+    where the card says", can only be judged from the run itself. The
+    record quotes the decisive passages, and the full session file stays on
+    the host.
 - **Left out:**
   - scripts, helpers and kit tests;
   - specification changes;
@@ -151,15 +155,16 @@ Evidence is recorded in `evidence.md` in this change folder. The verdicts
 are in `report.md`.
 
 - **Automated Evidence 1: the card is complete.** `card.md` holds every item
-  in design D2's contents list. Check: each cited rule id, fact id and
-  template named in the action's Ref, Records and preamble lines has its full
-  text on the card, with nothing left as a bare link. The executor records
-  the checklist in `evidence.md`.
+  in design D2's contents list. Check: each rule cited in the procedure or
+  Notes, each `Applies: always` rule, each preamble topic, each fact and
+  each template has its full text on the card, with nothing left as a bare
+  link. The executor records the checklist in `evidence.md`.
 - **Automated Evidence 2: the run is isolated.** Before the launch, the clone
-  has no remote, no `AGENTS.md`, no `.pi/` and no `.agents/` folder, and
-  `.openspec-kit/` is absent. The session's cwd is the clone, and its first
-  message is the approved launch prompt. Check: the clone listing and the
-  Paseo launch output in `evidence.md`.
+  has no remote, no `AGENTS.md`, no `.pi/` and no `.agents/` folder,
+  `.openspec-kit/` is absent, and `grep -rl 'idea\.intent'` finds nothing
+  outside `improvements/` (design D3). The session's cwd is the clone, and its first user message
+  equals the approved card. Check: the clone listing, the grep result, the
+  Paseo launch output and the first-message comparison in `evidence.md`.
 - **Automated Evidence 3: the outputs follow their templates.** Each entry
   copied under `run/` has every header line and every heading its template
   in D2 names, in order. Check: compare each entry with its template line
@@ -175,12 +180,12 @@ are in `report.md`.
   for changes. The executor records the owner's words in `evidence.md`.
 - **Human Acceptance 2: no worse than today.** After the run, the owner says
   whether the run was no worse than today's Change Initiate start. This is
-  B1's fifth pass criterion. The executor asks this at a stop and records
-  the owner's words in `report.md`.
+  B1's fifth pass criterion. The executor asks this at a stop, records the
+  owner's words in `evidence.md`, and quotes them in `report.md`.
 - **Human Acceptance 3: the verdicts are usable.** At Change Review, the
   owner reads `report.md` and confirms that each verdict, its evidence and
   each C1 requirement are clear enough to act on.
-- **Report verdicts (from the transcript and outputs, in `report.md`):**
+- **Report verdicts (from the run record and outputs, in `report.md`):**
   1. the agent followed the steps in order;
   2. it stopped for the owner's approval where the card says;
   3. the intent entry matches the template (Automated Evidence 3) and the
