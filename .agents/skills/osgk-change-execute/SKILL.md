@@ -22,6 +22,33 @@ This skill owns how approval, rejection or clarification affects its pending wor
 A remote-only External Advisory actor follows its exact handoff and the
 external-advisory standard; it does not use this local runtime.
 
+## Report every task
+
+This rule applies throughout delivery, on every model. For each `tasks.md`
+task, post two lines in the conversation:
+
+- **Start line**, before any work on the task: the task's `tasks.md` label
+  (such as `2.3`, not the CLI's sequential `id`), its title and the counts.
+  Directly below it, write at least one plain sentence saying what the task
+  will do and why.
+- **Completion line**, immediately after you tick the task's checkbox and
+  refresh `openspec instructions apply --change <name> --json`, and before
+  starting the next task: the same label, title and refreshed counts.
+
+Take counts from the `progress` field of the latest Apply instructions. Add
+`· blocked: <label> (<condition>)` when any task is blocked. For example:
+
+```text
+▶ 2.3 Add the export flag — 7/15 done · 8 remaining
+Adds `--export` so task 2.4 can document it; the plan needs it before release.
+...
+✓ 2.3 Add the export flag — 8/15 done · 7 remaining
+```
+
+A ticked checkbox without its completion line is unfinished work. Post one
+line per task; never combine tasks into a range or a group summary. Step 6
+holds the pause, control-return and narration details.
+
 ## Eligibility and inputs
 
 - Use for one complete stable Plan-Reviewed plan under exact execution
@@ -247,18 +274,11 @@ Paseo entry behavior only through that shared procedure.
    Update and stable Plan Review; do not create a delta during execution.
 6. Report progress from the CLI-tracked ledger at each ledger action:
 
-   - Before starting a task, use the latest Apply instructions and post its
-     start line. Name the task by its `tasks.md` label (such as `2.3`), not the
-     CLI's sequential `id`. Directly below the start line, give at least one
-     plain sentence saying what the task will work on and why.
-   - After the task implementation and required proof exist, record the proof
-     in `evidence.md`, mark its completion checkbox, and refresh `openspec
-     instructions apply --change <name> --json`. Immediately post that task's
-     completion line before starting another task. Add a plain explanation of
-     what was completed directly below that line only after long or complex
-     work or when issues arose; omit the extra explanation for routine tasks.
-     Do not combine completed tasks into a range or replace their individual
-     lines with a group summary.
+   - Post each task's start and completion lines under
+     [Report every task](#report-every-task). Before ticking the checkbox,
+     record the task's proof in `evidence.md`. After long or complex work, or
+     when issues arose, add a plain explanation of what was completed directly
+     below the completion line; omit it for routine tasks.
    - On each pause or reassessment, post the current task's status with the
      authoritative counts and every blocked task label and exact condition.
      Directly below the status line, explain in plain language what is blocked
@@ -274,10 +294,9 @@ Paseo entry behavior only through that shared procedure.
    Narration does not replace or change the status line. Use no fixed narration
    template or separate status file.
 
-   Use the completed and total counts from the `progress` field of the latest
-   Apply instructions, not from memory. Keep reports in the conversation, not
-   in a separate status file. For example: `▶ 2.3 <task> — 7/15 done · 8
-   remaining · blocked: 4.1 (<condition>)`. The final task's completion line is
+   Pause, reassessment and control-return lines use the same counts as
+   [Report every task](#report-every-task). Keep reports in the conversation,
+   not in a separate status file. The final task's completion line is
    informational; continue immediately into the delivery handoff under step 11
    without another owner prompt.
 7. For every materially new or revised durable writing target, invoke the
