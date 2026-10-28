@@ -3,7 +3,7 @@
 - **Date:** 2026-10-15
 - **Authority:** Owner direction in the 2026-10-15 improvement audit: "agree we should update"; plan item B1 approved ("agree with the plan", "ok continue")
 - **Result:** Consolidated
-- **Destination:** [documentation-family-authoring-in-planning](../../features/documentation-family-authoring-in-planning/improvement.md)
+- **Destination:** [documentation-family-authoring-in-planning](../2026-10-28-documentation-family-authoring-in-planning/improvement.md)
 - **Source:** [`improvement.md`](improvement.md) and [`support-brief.md`](support-brief.md)
 
 The packet was moved intact from

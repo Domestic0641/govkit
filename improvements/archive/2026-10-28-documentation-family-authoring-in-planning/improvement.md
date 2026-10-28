@@ -9,7 +9,7 @@ implementation, or other lifecycle authority.
 - **Status:** active
 - **Capture date:** 2026-10-15; consolidated and researched 2026-10-15
 - **Inspected checkpoints:** Kit `7479aa28`; Dagster ETL `57f41fde`
-- **Consolidates:** [prevent-thin-consumer-false-passes](../../archive/2026-10-15-prevent-thin-consumer-false-passes/improvement.md) and [simplify-cross-kit-instruction-ownership](../../archive/2026-10-15-simplify-cross-kit-instruction-ownership/improvement.md)
+- **Consolidates:** [prevent-thin-consumer-false-passes](../2026-10-15-prevent-thin-consumer-false-passes/improvement.md) and [simplify-cross-kit-instruction-ownership](../2026-10-15-simplify-cross-kit-instruction-ownership/improvement.md)
 
 ## Observation and desired outcome
 

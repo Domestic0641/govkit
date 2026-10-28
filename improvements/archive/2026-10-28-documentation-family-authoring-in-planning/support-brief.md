@@ -2,7 +2,7 @@
 
 This brief has two parts. The first carries forward the still-accurate parts
 of the archived
-[simplify-cross-kit-instruction-ownership](../../archive/2026-10-15-simplify-cross-kit-instruction-ownership/support-brief.md)
+[simplify-cross-kit-instruction-ownership](../2026-10-15-simplify-cross-kit-instruction-ownership/support-brief.md)
 packet. It supports part 6, and informs the Kit overlay in part 1, of
 [improvement.md](improvement.md). The second part,
 [External practice research](#external-practice-research), records what other

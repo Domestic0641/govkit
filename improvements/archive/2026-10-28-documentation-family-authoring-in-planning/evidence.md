@@ -95,7 +95,7 @@ Other non-archive Dagster documents over 800 lines: `docs/guides/vps-browser-pre
 ## Thin consumers pass delivery and review
 
 Source: the archived
-[prevent-thin-consumer-false-passes](../../archive/2026-10-15-prevent-thin-consumer-false-passes/improvement.md)
+[prevent-thin-consumer-false-passes](../2026-10-15-prevent-thin-consumer-false-passes/improvement.md)
 packet, which records the Item 5C change
 `openspec/changes/archive/2026-09-09-make-first-plans-review-ready/`.
 
