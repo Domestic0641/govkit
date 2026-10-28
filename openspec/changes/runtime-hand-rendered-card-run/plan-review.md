@@ -406,3 +406,22 @@ or the owner's card review.
 - **Route:** Change Update in this session, expected coverage `bounded`,
   then Plan Review round 6 in this session, then a fresh Change Execute
   that resumes at task 1.3.
+
+## Round 6 (return from Change Update)
+
+- **Entry provenance:** `automatic`. Change Update applied the round 5
+  corrections in commit `b7ef13e6`.
+- **Coverage:** `bounded`, reviewed in the planner session.
+- **Review:**
+  - **OF1, OF2:** D2 item 4 adds "How to read a step", sourced from schema
+    §3 and §2, with writer-only text left out and helpers shown with their
+    facts. D2's card-only text list covers its joining text.
+  - **OF3:** Automated Evidence 1 and task 1.4 check that every code fence
+    closes. Task 1.3 is reopened to close the research template's fence.
+  - **OF4:** D7 section 5 routes the glossary gap and the structured-form
+    question to A3/A4a and C1. No B1 test is added.
+- **Checks:** `openspec validate --strict` passes, `git diff --check` is
+  clean, and the practice archive at `b7ef13e6` returned `passed`.
+- **New findings:** none.
+- **Result: stable.** Change Execute resumes at task 1.3 (card revision),
+  then the round-3 card stop.
