@@ -40,3 +40,12 @@
   - **Stop/archive:** `paseo stop` then `paseo archive` on both sessions straight after the launch; launched session `Archived: true`, status `closed` (2026-10-29T15:30:06Z); dagster-etl session archived 2026-10-29T15:30:11Z. The launched session took no steps before the stop. `git status` in dagster-etl: clean; OSGK primary: only the pre-existing `?? dist/`. No dagster-etl file changes.
   - Limitation: the OSGK-side helper config was `main`'s, so the pair had to be named; with this change merged the planner default applies. One synthetic prompt on one cheap model.
 - **5.3** After the D7 edit: `node --test tests/session-handoff.test.mjs` 74 pass, 0 fail; `./osgk-test` 132 pass, 0 fail; `openspec validate launch-non-change-governed-sessions --strict` valid. The `--integration` limitation under 3.2 is unchanged (docs-only edit this round).
+
+## Completion
+
+- **Guards:** 16/16 tasks complete; strict validation passed; round-3 Review record and Human Acceptance (`38125d20`) cover delivery **A** = `acfb2465`; no review blockers.
+- **Practice archive** against **T** = `f5fed02a` (unchanged since the planning base): `passed`, no whitespace findings; rehearsal JSON saved outside the repository.
+- **Roadmap:** standalone change; no origin item, no roadmap write, no strategic follow-up.
+- **Archive:** `openspec-native archive --json --yes` once; archived as `2026-10-29-launch-non-change-governed-sessions`; `governed-work` spec updated (4 added, 3 modified, 0 removed, 0 renamed). `--compare-synced` against the rehearsal: `passed`. No active change remains.
+- **Links:** all Markdown links are relative to the change directory and keep resolving from the archive; no incoming links to the active path; no rewrites.
+- **Workspace:** the Paseo workspace and worktree are retained.
