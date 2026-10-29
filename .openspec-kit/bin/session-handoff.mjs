@@ -11,7 +11,8 @@ const USAGE = 'Usage: session-handoff.mjs profile (--entry <e> | --kind plan|cha
   + ' | start --work --task-file <f> --model <m> --thinking <t> --approval-source <s> --owner-words <w> --handoff <h>'
   + ' | close-source --agent <id>'
   + ' | mark-planner'
-  + ' | <operation> --implementation manual --packet-file <f>; start also accepts --tier <tier> --escalation-approval <words>';
+  + ' | <operation> --implementation manual --packet-file <f>; start also accepts --tier <tier> --escalation-approval <words>'
+  + '. start blocks until it finishes (a review waits up to 600 s); run it with a Bash time limit of at least 660 s.';
 const FLAGS = { '--coverage': 'coverage', '--round': 'round', '--owner-decision': 'ownerDecision', '--owner-request': 'ownerRequest', '--implementation': 'implementation', '--packet-file': 'packetFile', '--request-file': 'requestFile',
   '--kind': 'reviewKind', '--entry': 'entry', '--model': 'model', '--thinking': 'thinking', '--provider': 'provider',
   '--baseline': 'baseline', '--feedback-file': 'feedbackFile', '--choice': 'choice', '--approval-source': 'approvalSource',

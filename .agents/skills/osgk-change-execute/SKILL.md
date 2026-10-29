@@ -387,7 +387,7 @@ Paseo entry behavior only through that shared procedure.
    prompt is needed. Execute never runs Change Review: it does not classify the
    review scope, select Stage 1, launch a reviewer, perform review, or decide
    that delivery is stable. The planner enters Change Review Preflight
-   ([Change Review](../osgk-change-review/SKILL.md#preflight)).
+   ([Change Review](../osgk-change-review/SKILL.md#preflight)). `start` blocks until it finishes (a review waits up to 600 s); run it with a Bash time limit of at least 660 s.
 
 ## Correction boundary
 

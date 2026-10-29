@@ -64,6 +64,7 @@ export const FAILURE_RECOVERY: Record<string, {recovery: string, fix: string}> =
   "osgk-confirmation-attempt-unresolved": {recovery: "re-establish", fix: "The confirmation's recording is uncertain. Inspect the reported phase/cause, then " + REESTABLISH[0].toLowerCase() + REESTABLISH.slice(1) + " Do not replay other uncertain effects or reuse an old determination."},
   "osgk-confirmation-attempt-unresolved:loaded-definition-mismatch": {recovery: "new-session", fix: "Loaded runtime definitions disagree with current files. Preserve edits and stop dependent work. Qualify a runtime reload or fresh process before fresh confirmation; do not retry blindly. Narrow read-only diagnosis may continue."},
   "osgk-native-interruption": {recovery: "owner-action", fix: "No confirmation attempt was discovered; the command was interrupted, possibly by the owner. Report it and ask the owner whether to continue; do not retry on your own. This does not certify any unrelated command effects."},
+  "osgk-native-timeout": {recovery: "owner-action", fix: "No confirmation attempt was discovered; the command reached its Bash time limit and was not interrupted by the owner. Do not rerun it: anything it started, such as a review or handoff session, may still be running. Report it to the owner, and use a longer time limit (at least 660 s for `session-handoff.mjs start`) if they ask you to continue. This does not certify any unrelated command effects."},
   "osgk-automatic-preparation-unavailable": {recovery: "re-establish", fix: REESTABLISH},
 };
 export function failureRecovery(code: string, cause?: string | null) {
@@ -79,16 +80,17 @@ function bindingChanged(cause: string) {
 
 // Diagnostic values are finite observations, never raw host exception text.
 export function confirmationFailureDetails(observed: any) {
-  const causes = ["discovery-unavailable", "multiple-attempts", "invalid-attempt", "invalid-transport-file", "attempt-missing", "completion-missing", "invalid-json", "attempt-shape", "session-mismatch", "tool-call-mismatch", "worktree-mismatch", "source-mismatch", "loaded-definition-mismatch", "source-load-unavailable", "completion-mismatch", "inspection-mismatch", "result-context-mismatch", "result-invalid", "append-uncertain", "native-interruption", "verification-unavailable"];
+  const causes = ["discovery-unavailable", "multiple-attempts", "invalid-attempt", "invalid-transport-file", "attempt-missing", "completion-missing", "invalid-json", "attempt-shape", "session-mismatch", "tool-call-mismatch", "worktree-mismatch", "source-mismatch", "loaded-definition-mismatch", "source-load-unavailable", "completion-mismatch", "inspection-mismatch", "result-context-mismatch", "result-invalid", "append-uncertain", "native-interruption", "native-timeout", "verification-unavailable"];
   const phase = ["envelope", "discovery", "attempt", "source", "completion", "result", "append", "preparation"].includes(observed.phase) ? observed.phase : "result";
   const cause = causes.includes(observed.cause) ? observed.cause : "verification-unavailable";
   const tri = (value: any) => value === true || value === false ? value : "unknown";
   const details = {phase, cause, attemptPresent: tri(observed.attemptPresent), completionPresent: tri(observed.completionPresent), semanticValidated: tri(observed.semanticValidated), nativeInterruption: ["abort", "timeout", "none"].includes(observed.nativeInterruption) ? observed.nativeInterruption : "unknown", historyRecorded: tri(observed.historyRecorded), historyDurability: "unknown"};
-  const beforeAttempt = cause === "native-interruption" && details.attemptPresent === false && details.completionPresent === false;
-  const code = beforeAttempt ? "osgk-native-interruption" : "osgk-confirmation-attempt-unresolved";
+  const beforeAttempt = (cause === "native-interruption" || cause === "native-timeout") && details.attemptPresent === false && details.completionPresent === false;
+  const code = beforeAttempt ? (cause === "native-timeout" ? "osgk-native-timeout" : "osgk-native-interruption") : "osgk-confirmation-attempt-unresolved";
   const {recovery, fix} = failureRecovery(code, cause);
   return {status: "error", code, diagnostic: details, knownOutcome: "These fields report only observed attempt/completion/result facts; unknown does not mean absent or unserved.", recovery, fix};
 }
+const nativeCause = (interruption: string) => interruption === "timeout" ? "native-timeout" : interruption === "abort" ? "native-interruption" : null;
 function finiteVerifierCause(error: any, phase: string) {
   if (error?.code === "fact-implementation-invalid") return "loaded-definition-mismatch";
   if (error?.code === "ENOENT") return phase === "completion" ? "completion-missing" : phase === "attempt" ? "attempt-missing" : "source-load-unavailable";
@@ -649,7 +651,7 @@ export function registerActionBash(pi: ExtensionAPI, createBash: typeof createBa
           let rendered = transport.presentation ? (await import(pathToFileURL(resolve(ctx.cwd, ".openspec-kit/lib/agent-action-runtime/render.mjs")).href)).renderActionDelivery(transport.presentation,{historyRecorded,reason}) : transport.renderedAgent;
           if (historyRecorded !== true) rendered += "\n\nNative verification diagnostic:\n" + JSON.stringify(confirmationFailureDetails({...diagnostic, cause: "append-uncertain"}).diagnostic);
           if (nativeError) {
-            const nativeDiagnostic = confirmationFailureDetails({...diagnostic,cause:["abort","timeout"].includes(diagnostic.nativeInterruption)?"native-interruption":"verification-unavailable"}).diagnostic;
+            const nativeDiagnostic = confirmationFailureDetails({...diagnostic,cause:nativeCause(diagnostic.nativeInterruption)??"verification-unavailable"}).diagnostic;
             const failure = {...(transport.failure ?? {status:"error",code:record.result.code??"native-tool-error",diagnostic:"Native bash reported a failure.",knownOutcome:"Use only the visible recorded result; do not infer successful delivery.",fix:NATIVE_FAILURE_FIX}),nativeDiagnostic,effects,historyRecorded,historyReason:reason,historyDurability:"unknown"};
             throw Object.assign(new Error(JSON.stringify(failure)),{osgk:{...record.result,effects,nativeDiagnostic,historyRecorded,historyReason:reason,historyDurability:"unknown",invocationId:record.invocationId}});
           }
@@ -666,7 +668,7 @@ export function registerActionBash(pi: ExtensionAPI, createBash: typeof createBa
           // An inspected empty private directory is a non-serving boundary,
           // not grounds to discard otherwise qualified history.
           if (["abort", "timeout"].includes(diagnostic.nativeInterruption)) {
-            const details = confirmationFailureDetails({...diagnostic, cause: "native-interruption"});
+            const details = confirmationFailureDetails({...diagnostic, cause: nativeCause(diagnostic.nativeInterruption)});
             nativeError.message += "\n\n" + JSON.stringify(details);
             nativeError.osgkNative = details;
           }

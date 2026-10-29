@@ -234,7 +234,7 @@ with these exact values:
    `--coverage new|effectively-new` and `--round <n>` as recorded, and
    `--owner-decision <ref>` for an `effectively-new` coverage (cite the owner's
    recorded yes) or when the owner decided to continue past round 3. For an
-   owner-requested review pass `--owner-request "<their words>"`.
+   owner-requested review pass `--owner-request "<their words>"`. `start` blocks until it finishes (a review waits up to 600 s); run it with a Bash time limit of at least 660 s.
    A bounded round makes no helper call. A helper refusal is not a setup
    failure: fix the command, or correct the classification from the review
    record, or stop for the owner. Never change the recorded values to get past
