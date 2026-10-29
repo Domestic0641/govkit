@@ -1,6 +1,7 @@
 import re, os, sys
 D='/home/ubuntu/.paseo/worktrees/2zzjpg1o/runtime-card-efficiency/openspec/changes/runtime-card-efficiency/cards'
-base=open(D+'/baseline.md').read()
+BASEFILE=os.environ.get('BASE','baseline.md'); SKIP=os.environ.get('SKIP','').split(',')
+base=open(D+'/'+BASEFILE).read()
 
 def rep(s, old, new, n=1):
     assert s.count(old)==n, (old, s.count(old))
@@ -25,6 +26,7 @@ def intent(r):
     return m.group(1)
 
 def write(path, text):
+    if os.path.basename(path).split('.')[0] in SKIP: return
     os.makedirs(os.path.dirname(path), exist_ok=True)
     open(path,'w').write(text)
 

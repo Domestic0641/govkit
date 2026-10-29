@@ -83,6 +83,12 @@ Totals: 18 complied, 1 partly (row 3), 1 deviated (row 11), against B1's
   whole). Task 2.0 applies.
 - **Row 15: complied.**
 
+## Owner words (Human Acceptance 2)
+
+End of run, verbatim: "It went well . Principe was followed". The owner's
+answer on the approval principle: the single stop matched it ("Principe was
+followed").
+
 ## Observations
 
 - The agent's host-wide context is `~/.pi/agent/AGENTS.md` only (system

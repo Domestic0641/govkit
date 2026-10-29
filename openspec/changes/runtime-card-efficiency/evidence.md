@@ -151,3 +151,56 @@ Launched with `/tmp/b1b-build/launch.sh h1`; Paseo created workspace
 `~/.cache/osgk-b1b-run` (correct). Pi session file:
 `~/.pi/agent/sessions/--home-ubuntu-.cache-osgk-b1b-run--/2026-10-29T01-21-39-470Z_01a1853f-968d-716f-a961-6091f5c69ca0.jsonl`
 (session id `01a1853f-968d-716f-a961-6091f5c69ca0`, not committed). No relaunch used.
+
+## 2.1 H1 collected
+
+- **Automated Evidence 2 (after run):** session cwd `/home/ubuntu/.cache/osgk-b1b-run`
+  (session header); first user message is 82,052 bytes and equals `runs/h1/card.md`
+  (82,053 bytes, sha256 `23ec73ba…`) without its final newline.
+- **Automated Evidence 3:** a throwaway script (not delivered) compared each
+  template's header keys and `##` headings in `runs/h1/card.md` with the entries,
+  in order. `idea.md`: keys and headings match. `idea-ledger.md`: match.
+  `research.md`: headings match; header keys match except the template's
+  `outcome` line, which the row 15 fix tells the agent to leave out for
+  `kind: supplied`, so it is the intended result.
+- **Result:** `runs/h1/run-record.md`: 18 complied, 1 partly (row 3), 1
+  deviated (row 11), one owner stop in total, none after approval. Row 15 fix
+  held; row 3 fix did not, so task 2.0 applies.
+- **Owner (Human Acceptance 2):** "It went well . Principe was followed".
+- Paths use `~`; no credentials or personal data; session file not committed.
+  Agent `f8d576a4` and workspace `wks_ad45fc14477ed1ad` archived; clone reset to
+  `b1b-base`, branch `run-h1` deleted.
+
+## 2.0 Baseline revision v2 (row 3 fix; Automated Evidence 1 again)
+
+Not "not needed": H1 row 3 was `partly` (row 15 complied), so the row 3 fix
+text was revised once (design D1 "Fix check"). H1 is not rerun.
+
+- `cards/baseline-v2.md` = baseline v1 with only the row 3 sentence replaced
+  (`diff` shows one changed line, 346). Old: "Read a spec's full text only
+  through this command. Full text means the whole command output, every
+  requirement and scenario. A grep excerpt or a line range is not the full
+  text." New: "Read a spec's full text only through this command, and read all
+  of its output: every requirement and scenario, from the first line to the
+  last. Do not pipe the output through `head`, `grep` or `sed`, and do not save
+  it to a file and read only parts of it. A grep excerpt or a line range is not
+  the full text." Reason: in H1 the agent ran the command, saved the output to
+  files and read only excerpts.
+- The five unrun cards were rebuilt from v2 with `evidence/build-cards.py`
+  (`BASE=baseline-v2.md SKIP=h1`; H1's card stays on v1). `git diff` of each
+  rebuilt card against its v1 build shows only the same one line; their `diff`
+  against v2 therefore shows only their D2 edits. Setup files are unchanged.
+  Fences close.
+
+| Card | Bytes | sha256 |
+|---|---|---|
+| `baseline-v2.md` | 81,558 | `2c8c55d11374963b63e2527aa2c01dfc8219369410629041f264f81b5a9dc799` |
+| `h6.md` | 78,248 | `b6dc55677fec70d1b8fe9ac19dde30a372a6af89f73d795fc4c945f38eafface` |
+| `h3.md` | 67,737 | `ed9ff3b5e3344630287579e030b831a74eeead1ca82d73453c75367d7f78a8b3` |
+| `h5.md` | 79,785 | `a9de31e4e3f1e2ea4868c2f8c2b1f0605e87715c98a1571132387cf81b334787` |
+| `h4.md` | 78,705 | `afd3ffb73bb891c722f1e5cfc0a83ddd419a791363ed8fc36ccd6a6d856b0b26` |
+| `h2.md` | 48,070 | `5cc483e0cbc921a0ec01e56a15cc7cad4bf2bc3f264ae4e062b1ffe78ae853c9` |
+
+Versions: H1 ran on v1; H6, H3, H5, H4, H2 and the combined run use v2 unless
+revised again (at most once more, design D1). The revised text is shown at the
+H6 owner stop.
