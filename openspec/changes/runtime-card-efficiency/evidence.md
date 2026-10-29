@@ -140,3 +140,14 @@ Checkpoint `30fcf3f6` holds tasks 1.1 to 1.4.
 - Launch helper (host-only, not delivered): `/tmp/b1b-build/launch.sh h1`
   runs B1's working form with every `OSGK_*` and `PASEO_AGENT*` variable
   unset.
+
+## 2.1 H1 launch
+
+Human Acceptance 1 (H1): the owner answered "Approve" to the per-run card
+`runs/h1/card.md` (sha256 `23ec73ba…`), its diff and the launch command.
+Launched with `/tmp/b1b-build/launch.sh h1`; Paseo created workspace
+`wks_ad45fc14477ed1ad` ("run-h1"). Agent `f8d576a4-2c74-4cf4-bd4b-8e59ff7b8fab`
+(pi, `claude-bridge/claude-opus-5-5`, thinking medium). `paseo inspect` cwd:
+`~/.cache/osgk-b1b-run` (correct). Pi session file:
+`~/.pi/agent/sessions/--home-ubuntu-.cache-osgk-b1b-run--/2026-10-29T01-21-39-470Z_01a1853f-968d-716f-a961-6091f5c69ca0.jsonl`
+(session id `01a1853f-968d-716f-a961-6091f5c69ca0`, not committed). No relaunch used.
