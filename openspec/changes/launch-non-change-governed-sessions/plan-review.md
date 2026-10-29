@@ -47,3 +47,21 @@
 ### Route
 
 All four corrections are bounded and stay in this session (Change Update → Plan Review round 2, context-integrated).
+
+## Round 2 — bounded, context-integrated
+
+- **Checkpoint reviewed:** `8e00893d`; practice archive `passed`; strict validation passed; `isPlanningComplete: true`.
+- **Coverage / rigor:** bounded / Verification.
+- **Check:** each Round 1 correction is present in design, spec delta, tasks and Documentation Plan, and is consistent with the others; the accepted-owner reconciliation covers every affected requirement; the effect envelope is the one the owner confirmed, plus one standard sentence (Finding 1).
+- **Editorial fix:** D2 step numbering (5 → 4); no meaning change.
+- **Result:** stable.
+
+### Acceptance preview
+
+- **Automated Evidence:** unit tests in `tests/session-handoff.test.mjs` (placement from a change worktree, wrong-cwd refusal, target/branch/workspace refusals, packet content, planner selection); full test suite; `openspec validate --strict`.
+- **Live Evidence:** one real helper launch landing in `wks_c3e2c66ed8e08174`, stopped and archived at once; one direct-launch and side-launch behaviour check on the `live-check` model.
+- **Human Acceptance:** the owner accepts at Change Review; nothing is inferred.
+
+### Execution authority
+
+The owner's confirmation ("I approve. Please initiate this as a standalone change. And I agree with A, B, and C.") covered Change Execute starting automatically after a stable Plan Review.

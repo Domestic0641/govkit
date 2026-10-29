@@ -47,7 +47,7 @@ A `placeDefault()` alongside `place()`:
    `default-checkout-not-on-default-branch` when the primary branch differs.
    No `main`/`master` guess, so the helper never accepts a placement the
    launched session's Governance cannot qualify.
-5. `resolveProjectWorkspace` with `worktreeRoot` = primary root, then require
+4. `resolveProjectWorkspace` with `worktreeRoot` = primary root, then require
    `workspace.isolation === 'local'` and `workspace.title === 'default'`;
    otherwise refuse `default-workspace-identity-mismatch`.
 
