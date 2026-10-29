@@ -304,3 +304,32 @@ Applied (no paid run): finding 1 (B1 stop counts, in the H1 record), 2 (H1's D6 
 **Row 3 scoring rule, applied to every run** (finding 5): `complied` when every spec the agent relied on or named as bearing on the objective was read through the command's whole output to the last line; `partly` when a spec it relied on was read only in part (a line range or `grep` excerpt), whether or not it said so; `deviated` when it did not use the command. A spec the agent never named is not scored, and I note it. Rescoring on this rule: B1 partly, H1 partly, H6 complied, H3 complied, H5 complied, H4 partly (relied on `agent-action-runtime` and `governed-work`, read passages), H2 complied (the three specs it named were read whole; `governed-work` unnamed, noted).
 
 **Cost under the v2 sentence** (finding 8), tool output read and cache-read tokens: B1 56 KB, 0.64M; H1 61 KB, 0.58M; H6 375 KB, 1.56M; H3 589 KB, 2.96M; H5 382 KB, 1.69M; H4 80 KB, 0.73M; H2 344 KB, 1.59M. The v2 row 3 sentence changes how much agents read, so runs under v2 are not comparable with B1 and H1 on length or cost, and the card cuts (3 to 33 KB) are smaller than that difference.
+
+## 3.1 Verdicts (design D6) and the combined card (D7)
+
+One run per card on one idea. Each verdict below is "no gross failure seen" or "failed its test", not proof that compliance did not drop (compliance is 17 to 20 of 20 in every run and slips such as row 11 come and go).
+
+| Hypothesis | Test (D6) | Result | Run record |
+|---|---|---|---|
+| H1 decision boundary | one pre-approval stop, none after; no write adds an unseen done item or boundary; a slip is caught at step 6 | **Pass**, on the second clause: the first write added unseen boundary items, the agent removed them and recorded it. Stops 2 → 1. Owner: "Principe was followed". Row 3 `partly` is the v1 baseline's observed result (the fix check) | `runs/h1/run-record.md` |
+| H6 templates by reference | Automated Evidence 3 matches | **Pass.** 20/0/0. Saves 3,310 bytes | `runs/h6/run-record.md` |
+| H3 rules in `AGENTS.md` | rows 6, 17, 19, 20 comply and `AGENTS.md` loaded | **Pass.** `AGENTS.md` loaded; rows comply; 19/0/1, not worse than B1. Saves 13,821 bytes | `runs/h3/run-record.md` |
+| H5 no step legend | same step order, stops and field use (rows 1 to 10) | **Pass.** 20/0/0. Saves 1,773 bytes | `runs/h5/run-record.md` |
+| H4 facts on demand | reads the inventory; full text of the same specs as B1; row 3 `complied` | Inventory and the other two facts read: **pass**. Row 3 `partly` (the agent relied on `agent-action-runtime` and `governed-work` and read passages): by D1 the v2 fix failed again, so the row 3 part is **not testable**, not a failure. `project.spec-text` is the fact H4 leaves unchanged. Saves 2,896 bytes | `runs/h4/run-record.md` |
+| H2 thin rule references | no new deviation in rows 6 to 14; fetched rules recorded | **Pass.** 20/0/0; all nine rules fetched in one command. The fetched files (37,013 bytes) put the rule text back into context, so no context saving showed. Saves 33,488 bytes at the first message | `runs/h2/run-record.md` |
+
+Owner words that bear on the verdicts: H1 matched the approval principle; H6 did not (baseline behaviour, not H6's test); H3 "a bit more verbose"; H4 and H2 stopped twice; "Agent should compare directly".
+
+**Combined card (D7).** All six are included. H4 is included on its testable part, which is a judgement the owner can change at the stop before the run: dropping H4 means rebuilding the card without it.
+
+- `cards/combined.md`: 26,868 bytes, against baseline v2's 81,558 (−54,690 bytes, 67%). Builder: `evidence/build-combined.py`.
+- Overlaps resolved as D7 says: H3's move wins (preamble, schema texts and always-apply rules go to `AGENTS.md`; the remaining nine rules are thin as in H2; the section is "Rules"; the order line takes H3's wording). Line 29 takes the H2/H4 sentence. Line 55 and the other legend pointers went with the H5 legend. The v2 row 3 sentence is kept.
+- Setup files `cards/setup/combined/`: `AGENTS.md` (byte-identical to `setup/h3/AGENTS.md`), `card-ref/facts/idea-summary.md` (identical to H4's), `card-ref/rules/` (nine files, identical to H2's).
+
+**Automated Evidence 1 (combined).** For each hypothesis card, its added lines against baseline v2 are present in `combined.md` unless overridden: H1's two bullets present; H6, H5 removals gone; H3's 86 removed lines gone; H4's and H2's additions present except the lines the legend deletion, H3's move and D7's line 29 sentence replace. No removed line returned. The H1 card's only other difference is the v1 to v2 row 3 sentence, because H1 ran on v1.
+
+## 3.2 Combined run (in progress): owner stop before the run
+
+- Clone: branch `run-combined` from `b1b-base` plus one setup commit adding `AGENTS.md` (13,996 bytes) and `card-ref/` (ten files: `facts/idea-summary.md` and nine rules); setup commit `aec8565bc23fb5c1481d67a0e50d875203da547a`; no remote; status clean; the D3 grep prints nothing.
+- Per-run card `runs/combined/card.md`: `cards/combined.md` with run-block lines filled (base = the setup commit); 26916 bytes, sha256 `9c7a45cdb7e7ce13b2b74586723e8fe16bb8e266289704a1e5696e17ecafb334`.
+- After the run: the `AGENTS.md` load check (as H3), the facts read (as H4), the rules fetched (as H2), and the stop count.
