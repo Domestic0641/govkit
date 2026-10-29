@@ -1,3 +1,4 @@
+import './support/git-isolation.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { mkdtemp, writeFile, rm, readFile } from 'node:fs/promises';
@@ -56,8 +57,6 @@ test('repository post-check rejects each protected mutation and admits only resi
   const git = (...args) => execFileSync('git', ['-C', directory, ...args], { encoding: 'utf8' });
   try {
     git('init', '-b', 'main');
-    git('config', 'user.email', 'test@example.invalid');
-    git('config', 'user.name', 'Snapshot Test');
     await writeFile(join(directory, 'tracked'), 'original');
     await writeFile(join(directory, '.gitignore'), 'ignored\n');
     git('add', '.'); git('commit', '-m', 'baseline');
@@ -506,7 +505,7 @@ test('the helper writes the delivery diff, and a bad baseline refuses before Pas
   const out = await mkdtemp(join(tmpdir(), 'osgk-diff-out-'));
   const git = (...args) => execFileSync('git', ['-C', directory, ...args], { encoding: 'utf8' });
   try {
-    git('init', '-q'); git('config', 'user.email', 'f@example.test'); git('config', 'user.name', 'F');
+    git('init', '-q');
     await writeFile(join(directory, 'a.txt'), 'one\n'); git('add', '.'); git('commit', '-qm', 'base');
     const base = git('rev-parse', 'HEAD').trim();
     await writeFile(join(directory, 'a.txt'), 'two\n'); git('commit', '-qam', 'tip');

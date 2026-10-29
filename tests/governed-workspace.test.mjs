@@ -1,3 +1,4 @@
+import './support/git-isolation.mjs';
 import assert from 'node:assert/strict';
 import { execFileSync, execSync, spawnSync } from 'node:child_process';
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -161,8 +162,6 @@ test('native Git preparation and placement require no Paseo launcher', () => {
   const workspace = join(directory, 'workspace');
   try {
     execFileSync('git', ['init', '-b', 'default', repository]);
-    execFileSync('git', ['-C', repository, 'config', 'user.email', 'test@example.invalid']);
-    execFileSync('git', ['-C', repository, 'config', 'user.name', 'OSGK Test']);
     execFileSync('git', ['-C', repository, 'commit', '--allow-empty', '-m', 'fixture']);
     const checkpoint = execFileSync('git', ['-C', repository, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
     assert.equal(prepareCanonicalBranch({ repositoryRoot: repository, change: 'x', branch: 'change/x', checkpoint, apply: true }).status, 'created');
@@ -233,8 +232,6 @@ test('exact handoff push and fetch preserve the referenced checkpoint under a la
   try {
     execFileSync('git', ['init', '--bare', remote]);
     execFileSync('git', ['init', '-b', 'main', sender]);
-    execFileSync('git', ['-C', sender, 'config', 'user.email', 'test@example.invalid']);
-    execFileSync('git', ['-C', sender, 'config', 'user.name', 'OSGK Test']);
     writeFileSync(join(sender, 'f.txt'), 'base\n');
     execFileSync('git', ['-C', sender, 'add', 'f.txt']);
     execFileSync('git', ['-C', sender, 'commit', '-m', 'base']);
@@ -270,8 +267,6 @@ test('helper leaves the branch absent and delegates branch-off creation to Paseo
   const attempts = join(directory, 'attempts');
   try {
     execFileSync('git', ['init', '-b', 'default', repository]);
-    execFileSync('git', ['-C', repository, 'config', 'user.email', 'test@example.invalid']);
-    execFileSync('git', ['-C', repository, 'config', 'user.name', 'OSGK Test']);
     writeFileSync(join(repository, 'README.md'), 'fixture\n');
     execFileSync('git', ['-C', repository, 'add', 'README.md']);
     execFileSync('git', ['-C', repository, 'commit', '-m', 'fixture']);
@@ -376,8 +371,6 @@ test('default-checkout entry delegates an existing unoccupied branch to Paseo be
   const attempts = join(directory, 'attempts');
   try {
     execFileSync('git', ['init', '-b', 'default', repository]);
-    execFileSync('git', ['-C', repository, 'config', 'user.email', 'test@example.invalid']);
-    execFileSync('git', ['-C', repository, 'config', 'user.name', 'OSGK Test']);
     writeFileSync(join(repository, 'README.md'), 'fixture\n');
     execFileSync('git', ['-C', repository, 'add', 'README.md']);
     execFileSync('git', ['-C', repository, 'commit', '-m', 'fixture']);

@@ -1,3 +1,4 @@
+import './support/git-isolation.mjs';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -24,8 +25,6 @@ async function fixture(t, delta = added) {
   const root = await mkdtemp(join(tmpdir(), 'osgk-rehearsal-test-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   git(root, ['init', '-q', '-b', 'main']);
-  git(root, ['config', 'user.name', 'Canary']);
-  git(root, ['config', 'user.email', 'canary@example.invalid']);
   await cp(new URL('../.openspec-kit/config/', import.meta.url), join(root, '.openspec-kit/config'), { recursive: true });
   await mkdir(join(root, 'openspec/specs/canary'), { recursive: true });
   await writeFile(join(root, specPath), accepted);

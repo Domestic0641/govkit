@@ -1,3 +1,4 @@
+import './support/git-isolation.mjs';
 import { parseReadableYaml } from '../.openspec-kit/lib/agent-action-runtime/yaml.mjs';
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
