@@ -250,3 +250,15 @@ Owner approved a read-only review by Opus 5.5 at high thinking after Fable 5.1 p
 ## 2.4 H5 launch
 
 Human Acceptance 1 (H5): the owner answered "Approved" to `runs/h5/card.md` (sha256 `b8d529c6…`) and the launch command `/tmp/b1b-build/launch.sh h5`. Before launch: clone on `run-h5`, status clean, card hash matched. Launched agent `c04a6e99-afd3-4349-bfc4-6e2521f23bde` (`claude-bridge/claude-opus-5-5`, thinking medium); `paseo ls` shows cwd `~/.cache/osgk-b1b-run`.
+
+## 2.4 H5 result
+
+- **Result:** `runs/h5/run-record.md`: 20 complied, 0 partly, 0 deviated (row 11 on the agent's report, spot-checked). Two owner stops before approval, none after. Rows 1 to 10 match the baseline. Rows 3 and 15 held. Usage: 36 input, 21,553 output, 1,687,328 cached tokens; about 382 KB tool output.
+- **Owner (Human Acceptance 2):** "Some - it asked me twice ." No yes or no on the approval principle; recorded as not stated.
+- Agent `c04a6e99` and workspace `wks_9ea0492c7e3b05ee` archived; clone reset to `b1b-base`; branch `run-h5` deleted.
+
+## 2.5 H4 (in progress): owner stop before the run
+
+- Clone: branch `run-h4` from `b1b-base` plus one setup commit adding `card-ref/facts/idea-summary.md` (`cards/setup/h4/`, 1,463 bytes in total); setup commit `cd12c4b72fdd2c3840e5eff202bd289da32de4cd`; no remote; status clean.
+- Per-run card `runs/h4/card.md`: `cards/h4.md` (baseline v2) with run-block lines filled (base = the setup commit); 78729 bytes, sha256 `23daaa807688e81fb01d96651ffa53d69d368f8014eb3926b4213880af00db5e`.
+- After the run: record from the session file which facts the agent read.
