@@ -337,3 +337,7 @@ Owner words that bear on the verdicts: H1 matched the approval principle; H6 did
 ## 3.2 Combined run launch
 
 Human Acceptance 1 (combined): the owner answered "Appprve" (a typo for approve) to `runs/combined/card.md` (sha256 `9c7a45cd…`), the setup commit `aec8565b…` and the launch command `/tmp/b1b-build/launch.sh combined`, with H4 included. Before launch: clone on `run-combined`, status clean, card hash matched. Launched agent `c7fdc83c-ba4c-41b3-89bd-7d99cd7c8976` (pi, `claude-bridge/claude-opus-5-5`, medium); workspace `wks_41bfb3684d4e7123`; listed cwd `~/.cache/osgk-b1b-run`. Session file `~/.pi/agent/sessions/--home-ubuntu-.cache-osgk-b1b-run--/2026-10-29T02-45-57-464Z_01a1858c-c457-7714-a243-af8241380289.jsonl` (not committed). No relaunch.
+
+## 3.2 Combined run collected
+
+Run record `runs/combined/run-record.md`: 18/1/1, one stop, rows 3 (partly) and 16 (deviated) worse than the single runs, so the combined run fails the D7 pass rule; tool output about 763 KB, cached tokens 1.45M. Owner words (verbatim): "This one seemed good. I liked it only had one Stop". Approval-principle answer: not stated. Agent and workspace archived; clone reset to `b1b-base`.

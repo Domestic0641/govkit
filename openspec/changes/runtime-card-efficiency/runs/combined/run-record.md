@@ -91,4 +91,7 @@ B1's. The v2 row 3 sentence drives this, not the cuts.
 
 ## Owner words (Human Acceptance 2)
 
-Pending: the owner's end-of-run words and the approval-principle answer.
+Verbatim: "This one seemed good. I liked it only had one Stop".
+
+The owner liked the run and that it stopped once. They give no explicit yes or no on
+the approval principle, so the record leaves that answer **not stated**.

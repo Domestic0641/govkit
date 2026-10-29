@@ -27,7 +27,7 @@ Check for each: Automated Evidence 2 (clone checks before launch; first message 
 ## 3. Combined run
 
 - [x] 3.1 Record each single verdict per design D6. Write `cards/combined.md` per D7 from the passing hypotheses (or record that none passed and skip 3.2). Check: its diff against the baseline matches design D7's composition, including its overlap rules.
-- [ ] 3.2 Run it as 2.1, into `runs/combined/`, and judge it per D7. If it fails, record that and do not diagnose further.
+- [x] 3.2 Run it as 2.1, into `runs/combined/`, and judge it per D7. If it fails, record that and do not diagnose further.
 
 ## 4. Report and closure
 
