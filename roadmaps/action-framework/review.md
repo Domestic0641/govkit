@@ -5,6 +5,48 @@
 The roadmap was confirmed, reviewed and published on 2026-10-28. Closed
 episodes are in the [review history](review-history/README.md).
 
+## B1 inputs (2026-10-28)
+
+- **Source:** Change Complete for
+  [runtime-hand-rendered-card-run](../../openspec/changes/archive/2026-10-28-runtime-hand-rendered-card-run)
+  (merged at `099a5507`) continued its material roadmap consequences here.
+  The input was report sections 5 to 7 and evidence 3.4.
+- **Owner confirmation:** the owner approved the protected-strategy preview
+  in conversation on 2026-10-28 ("Approve"). The approved sequence:
+  - the approval principle becomes a roadmap principle; the detailed
+    guidance goes to conversion A3 and A4a as input; v1 is not changed here;
+  - a new item, B1b (card efficiency): first the card fixes for rows 3 and
+    15, then H1, H6, H3, H5, H4 and H2, one at a time; H7 is excluded;
+  - B1b depends on B1, can run alongside B3, and gates C1's card layout; H3
+    also feeds C3;
+  - the design questions are recorded on C1, C2, C3 and R, and in
+    [b1-design-inputs.md](b1-design-inputs.md) for conversion A3, A4a and
+    A6; C1's proof wording carries a note that it may change.
+  The approval did not cover publication or cleanup.
+- **Simpler sequence compared:** fold phase 2 into C1, with no separate
+  experiment. Rejected because C1 would choose the layout without compliance
+  evidence, and H1 concerns the wording of actions, which C1 does not own.
+- **Improvement scan:** none of the active packets
+  (`add-bounded-cheap-classifier`, `cross-platform-line-endings`,
+  `domain-packs`, `optimize-harness-context-compaction`) is used. No packet
+  effects.
+- **Unchanged:** B1, which is marked Done; the cutover line; the other
+  items' outcomes and order.
+- **Review:**
+  - **Entry:** automatic.
+  - **Coverage:** bounded.
+  - **Rigor:** Focused, in the same context.
+  - **Stage 1:**
+    1. **Cutover reach.** B1b is not on the cutover line. A failed
+       hypothesis keeps B1's layout, so cutover does not depend on B1b
+       passing. C7 depends on B1b through C1. No finding.
+    2. **Ownership.** No conversion-roadmap text is edited. Its inputs are
+       recorded here for that roadmap's own update. No finding.
+    3. **Consistency with the source.** The order, the two card fixes, H7's
+       exclusion and the routed questions match report sections 5 and 7. No
+       finding.
+  - **Stage 2:** Stable.
+
 ## Routing, session and scope correction (2026-10-28)
 
 - **Owner direction and approval:** given in conversation on 2026-10-28.
