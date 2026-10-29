@@ -451,6 +451,19 @@ fresh Execute session resumes delivery.
    `always-ask` use `launch-statement-yes` with the owner's yes to your stated
    launch.
 
+   To open such a session in another OSGK-governed project (for example OSGK
+   itself from a hosted project), run that project's own helper from that
+   project's primary checkout:
+
+   ```sh
+   cd <other project's primary checkout> && node .openspec-kit/bin/session-handoff.mjs start \
+     --entry osgk-improvement-capture|osgk-roadmap-develop --target <name> …
+   ```
+
+   The helper derives everything from that checkout, so the session lands in
+   that project's default workspace and its packet names the calling session as
+   its source. Never fall back to a direct `paseo run` when that helper fits.
+
    Its packet is the same routing header with `for <improvement|roadmap> <name>`
    in place of the change (`for <improvement|roadmap> <name>` instead of
    `for change <name>`), the primary checkout's branch and commit, and the

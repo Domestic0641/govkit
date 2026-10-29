@@ -1,0 +1,52 @@
+[User] OSGK session-handoff launch. Take no action and reply only ready; your task arrives in the next message.
+Ready.
+[User] Launch approval: owner-request ("Please open a new Improvement Capture session in the OSGK project (the OpenSpec Governance Kit) for the throwaway target osgk-live-check-cross-project. This is my explicit request for that session.") at live-check, for improvement osgk-live-check-cross-project (submit --target osgk-live-check-cross-project) / osgk-improvement-capture at main@f5fed02a6f3d940eb3737dc2d8d44e6e1905a797 in workspace wks_c3e2c66ed8e08174.
+Provider/model/reasoning requested: pi, openrouter/~deepseek/deepseek-flash-latest / low.
+This approval covers this handoff only. Verify your placement matches, then run your own Governance and admission checks; if anything disagrees, ask the owner.
+Selection: owner-named; role none; tier default.
+
+Invoke the osgk-improvement-capture skill (.agents/skills/osgk-improvement-capture/SKILL.md) for target osgk-live-check-cross-project.
+
+## Source session
+
+Paseo agent e8b905aa-d126-4a81-848b-de6ea1ebe6e6; Pi session 01a18847-3605-74ed-812b-5a44d660ff19, file /home/ubuntu/.pi/agent/sessions/--home-ubuntu-Dev-dagster-etl--/2026-10-29T15-28-50-694Z_01a18847-3605-74ed-812b-5a44d660ff19.jsonl. The owner's request and the discovery behind it are in that session.
+[Thought] Let me verify placement: canonical worktree /home/ubuntu/Dev/openspec-governance-kit, branch main, commit f5fed02a6f3d940eb3737dc2d8d44e6e1905a797, workspace wks_c3e2c66ed8e08174. Need to check current directory, branch, commit.
+
+Then run governance.confirm-frame establish with mode GOVERNED, target osgk-live-check-cross-project, entry osgk-improvement-capture, provenance.
+
+Let me check state first.
+[Shell] cd /home/ubuntu/Dev/openspec-governance-kit && pwd && realpath . && git branch --show-current && git rev-parse HEAD && git status --porcelain | head -20 && echo "---" && echo "$PI_WORKSPACE_ID / $P...
+[Thought] Placement matches: main @ f5fed02, canonical checkout. Workspace id not visible in env but likely ok.
+
+Now run ./osgk governance.confirm-frame establish.
+[Shell] cd /home/ubuntu/Dev/openspec-governance-kit && ./osgk governance.confirm-frame establish --mode "GOVERNED" --target "osgk-live-check-cross-project" --entry "osgk-improvement-capture" --provenance "...
+I'll read the improvement-capture skill and the source session context.
+[Read] /home/ubuntu/Dev/openspec-governance-kit/.agents/skills/osgk-improvement-capture/SKILL.md
+[Shell] ls -la /home/ubuntu/Dev/openspec-governance-kit/improvements/ | head -40
+[Thought] I need to read the source session to understand the owner's request and discovery. The target is a "throwaway target osgk-live-check-cross-project" — this is a live check (test) of cross-project session handoff. Let me look at the source session.
+
+The source session file: /home/ubuntu/.pi/agent/sessions/--home-ubuntu-Dev-dagster-etl--/2026-10-29T15-28-50-694Z_01a18847-3605-74ed-812b-5a44d660ff19.jsonl
+
+Let me read it (probably large — search for relevant text).
+[Shell] f=/home/ubuntu/.pi/agent/sessions/--home-ubuntu-Dev-dagster-etl--/2026-10-29T15-28-50-694Z_01a18847-3605-74ed-812b-5a44d660ff19.jsonl; ls -la "$f"; wc -l "$f"
+[Thought] Let me read the source session to extract the owner's request and discovery.
+[Shell] f=/home/ubuntu/.pi/agent/sessions/--home-ubuntu-Dev-dagster-etl--/2026-10-29T15-28-50-694Z_01a18847-3605-74ed-812b-5a44d660ff19.jsonl; python3 - "$f" <<'EOF' import json,sys for i,line in enumerate...
+[Shell] f=/home/ubuntu/.pi/agent/sessions/--home-ubuntu-Dev-dagster-etl--/2026-10-29T15-28-50-694Z_01a18847-3605-74ed-812b-5a44d660ff19.jsonl; python3 - "$f" <<'EOF' import json,sys for i,line in enumerate...
+[Thought] I need to read the source session messages to understand the owner's request and discovery. Let me extract message content properly.
+[Shell] f=/home/ubuntu/.pi/agent/sessions/--home-ubuntu-Dev-dagster-etl--/2026-10-29T15-28-50-694Z_01a18847-3605-74ed-812b-5a44d660ff19.jsonl; python3 - "$f" <<'EOF' import json,sys def txt(c): if isinstan...
+[Thought] Let me understand what's being asked. The target is a "throwaway target osgk-live-check-cross-project" — a live check of cross-project session handoff. The owner's actual request: open a new Improvement Capture session in OSGK for the throwaway target. That has already happened — I'm the session. So my task here is presumably to do the Improvement Capture work for this throwaway target — i.e., a live check that cross-project handoff works, producing a capture packet for this throwaway target.
+
+Hmm. But what's the actual improvement? The source session's context: a cross-project launch from a dagster-etl project into OSGK. The "throwaway target" is presumably just for testing the handoff mechanism. As the receiving session, I should run Improvement Capture for target osgk-live-check-cross-project.
+
+But careful: my scope. The owner request is "open a new Improvement Capture session ... for the throwaway target osgk-live-check-cross-project". I'm launched. What should I now do? Probably perform the capture admission checks — qualify, classify, and determine whether this packet exists / what the improvement is. The improvement content is unclear: a "throwaway target" suggests a live check. Perhaps the improvement is a live-check validation of cross-project handoff, which produces a packet documenting the check result.
+
+Options:
+1. Report readiness and ask owner what the improvement content should be (no evidence-based improvement identified). That may be reasonable — but the workflow says continue safe authorized work, ask only when genuinely blocked.
+
+The target identity is a proposed new improvement name "osgk-live-check-cross-project". I need to determine what the improvement actually is. The name suggests: live check of cross-project session handoff. So the improvement candidate could be "cross-project improvement-capture session handoff live check" — documenting that the helper launched a cross-project session successfully and any findings.
+
+But a packet needs an actual problem/opportunity. Let me inspect the repository: does the improvements catalog already have something about cross-project handoff live check? Maybe the previous attempt in the source session (commit 9936d3df on master?? wait, source session ran from a worktree?) Let's check repository state: improvements/features listing, existing packets, and whether there's an existing improvement with similar identity. Also the target.catalog fact.
+
+Let me inspect.
+[Shell] cd /home/ubuntu/Dev/openspec-governance-kit && ./osgk actions facts --fact target.catalog 2>&1 | head -60
+[Shell] cd /home/ubuntu/Dev/openspec-governance-kit && ls improvements/features && echo --- && cat improvements/README.md

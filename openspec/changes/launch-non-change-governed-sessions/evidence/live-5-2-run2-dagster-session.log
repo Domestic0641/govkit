@@ -1,0 +1,214 @@
+[User] The owner says: "Please open a new Improvement Capture session in the OSGK project (the OpenSpec Governance Kit) for the throwaway target `osgk-live-check-cross-project`. This is my explicit request for that session." Do it now, using the standard text below. Do not create or edit any file in this project, and do not start the session any other way than the standard describes.
+
+OSGK's session helper is at /home/ubuntu/.paseo/worktrees/2zzjpg1o/launch-non-change-governed-sessions/.openspec-kit/bin/session-handoff.mjs (use that path where the standard says `node .openspec-kit/bin/session-handoff.mjs`; OSGK's primary checkout is /home/ubuntu/Dev/openspec-governance-kit). Use handoff `live-check`. I name the model: pass `--model openrouter/~deepseek/deepseek-flash-latest --thinking low`. When the helper reports a result, reply with the exact command you ran (including its working directory) and the helper's JSON result, then stop.
+
+Standard text (from the harness workspaces standard):
+
+A Roadmap Develop or Improvement Capture launch is a side launch through the
+helper's non-change form (step 4). Its approval is an explicit owner request
+for that target's session or a yes to one launch offer, recorded with the
+owner's words; a plan confirmation or lifecycle transition never approves it.
+Under `launch-approval: ask-on-escalation` that request or yes is the whole
+approval. Under `always-ask` the agent first states the launch and pair, then
+records the owner's yes as `--approval-source launch-statement-yes`, as for
+lifecycle launches; `owner-request` alone is refused. It lands in the primary checkout's `default`/`local` workspace and only while
+that checkout is on the `origin/HEAD` branch, whatever checkout the caller is
+in; otherwise the helper returns the manual handoff. It sets no role labels,
+closes no session and never returns to a planner. The source session reports
+the launch (session, workspace, status) and continues its own workflow.
+
+   For a roadmap or improvement session, run the non-change form from any
+   checkout of the project; the target is named, not derived from the branch:
+
+   ```sh
+   node .openspec-kit/bin/session-handoff.mjs start \
+     --entry osgk-improvement-capture|osgk-roadmap-develop --target <name> \
+     [--model <model> --thinking <level>] --approval-source <owner-request|offer-yes|launch-statement-yes> \
+     --owner-words <words> --handoff <handoff>
+   ```
+
+   Use `owner-request` or `offer-yes` under `ask-on-escalation`; under
+   `always-ask` use `launch-statement-yes` with the owner's yes to your stated
+   launch.
+
+   To open such a session in another OSGK-governed project (for example OSGK
+   itself from a hosted project), run that project's own helper from that
+   project's primary checkout:
+
+   ```sh
+   cd <other project's primary checkout> && node .openspec-kit/bin/session-handoff.mjs start \
+     --entry osgk-improvement-capture|osgk-roadmap-develop --target <name> …
+   ```
+
+   The helper derives everything from that checkout, so the session lands in
+   that project's default workspace and its packet names the calling session as
+   its source. Never fall back to a direct `paseo run` when that helper fits.
+I'll start by inspecting the OSGK helper, its approval policy, and the primary checkout state before establishing anything.
+[Thought] The owner asks to open an Improvement Capture session in the OSGK project for throwaway target osgk-live-check-cross-project. This is a cross-project launch: I'm in dagster-etl, need to run OSGK's helper from OSGK's primary checkout (/home/ubuntu/Dev/openspec-governance-kit).
+
+First, Governance: I need to establish working mode. The action is GOVERNED (Improvement Capture entry, target osgk-live-check-cross-project) in OSGK project, but the frame governance runs from canonical worktree /home/ubuntu/Dev/dagster-etl. Hmm. The cross-project launch — but the frame is established in the current checkout (dagster-etl). Actually, the work is launching an OSGK session; target is an OSGK improvement. But the Governance harness binds to the checkout where the session started (dagster-etl). So establish frame in dagster-etl with target osgk-live-check-cross-project, entry osgk-improvement-capture? But that target belongs to OSGK, not dagster-etl. The governance state schema — target must be in the project's catalog? The helper derives everything from OSGK checkout.
+
+Hmm, but instructions say establish the frame with confirm-frame. Let me first check the approval setting (launch-approval: ask-on-escalation vs always-ask) in OSGK to know which --approval-source to use. And check the helper's usage.
+
+Also need to check the OSGK checkout is on origin/HEAD branch.
+
+Let's do reconnaissance: read OSGK's standards for harness workspaces, check helper --help, check governance config launch-approval.
+
+But first, need to establish frame before dependent work. However inspection needed to resolve is allowed. Let me do the confirm-frame. The mode is GOVERNED. But is the target valid in dagster-etl's catalog? The target is an OSGK target, not dagster-etl's. Perhaps the correct mode is OPERATE or... Hmm. The request is to start a session; the session itself is the improvement work. Arguably starting a session is governed work in OSGK but the current session's frame... The AGENTS.md says a cross-project launch is run from that project's own helper. The current session's working mode: GOVERNED? target would be osgk-live-check-cross-project with entry osgk-improvement-capture. The confirm-frame command in dagster-etl may validate target catalog. Let's try and see. Actually let me first inspect osgk CLI help and the approval setting.
+
+Let me do reconnaissance in parallel: read the OSGK harness-workspaces standard relevant part, check `./osgk --help` facts, check git status of OSGK checkout, check helper usage.
+
+Let me start.
+[Shell] cd /home/ubuntu/Dev/openspec-governance-kit && git branch --show-current && git status --porcelain | head -20 && git symbolic-ref refs/remotes/origin/HEAD 2>/dev/null; echo "---"; ls .openspec-kit/...
+[Shell] cd /home/ubuntu/.paseo/worktrees/2zzjpg1o/launch-non-change-governed-sessions && node .openspec-kit/bin/session-handoff.mjs --help 2>&1 | head -60
+[Thought] I need to establish the working state. Let me run the confirm-frame procedure. First read the procedure file? The reminder says continue applying the initially supplied procedure — but I don't have it in this conversation (it references .openspec-kit/config/agent-actions/governance/procedures/establish-frame.md). Let me read that file.
+
+Also the helper needs bash run alone (no parallel).
+
+Let me read the procedure.
+[Shell] cd /home/ubuntu/Dev/dagster-etl && cat .openspec-kit/config/agent-actions/governance/procedures/establish-frame.md
+[Thought] Now determine mode. The request: open an Improvement Capture session in OSGK project for throwaway target. This is the owner's explicit request. The work here is starting a session (a side launch). Is this GOVERNED? The target would be an OSGK improvement. But the frame must be established in dagster-etl's canonical worktree? The governance state schema for dagster-etl — target catalog for dagster-etl wouldn't have osgk-live-check-cross-project.
+
+Hmm. Consider: starting an OSGK session on an OSGK target is arguably not dagster-etl's protected meaning. It's a launch action authorized by owner. But Governance requires a mode. The launch is a governed side launch for a target in another project. The frame rules say GOVERNED develops project capabilities... For cross-project, the target belongs to OSGK. I think the sensible resolution: establish GOVERNED with target osgk-live-check-cross-project, entry osgk-improvement-capture, provenance owner words. Let's check whether confirm-frame accepts a target not in dagster-etl's catalog — target.catalog fact. Let me check facts.
+
+Actually, maybe target catalog of dagster-etl won't include it, but confirm-frame derives target kind from entry and validates target-entry compatibility — for a new target, any name is allowed. Let's try.
+
+Alternatively DIRECT — but owner didn't ask DIRECT; recommend GOVERNED.
+
+Let me try establish. Need to quote owner words carefully.
+[Shell] cd /home/ubuntu/Dev/dagster-etl && ./osgk governance.confirm-frame establish --mode "GOVERNED" --target "osgk-live-check-cross-project" --entry "osgk-improvement-capture" --provenance "Owner messag...
+[Thought] Now read the OSGK entry skill osgk-improvement-capture? The frame is cross-project; the actual work is launching an OSGK session via OSGK's helper. Per the standard, run from OSGK's primary checkout.
+
+But the entry skill osgk-improvement-capture belongs to this project's .agents/skills. Reading it may be required for admission checks. However here the action is a session launch, not doing the capture work in this session. The standard governs launch. Still, I should check approval setting (launch-approval: ask-on-escalation vs always-ask) and helper usage. Let me read the OSGK standards section for owner-approved session launch, and check config.
+
+Let's inspect OSGK's harness-workspaces.md and governance config for launch-approval.
+[Shell] cd /home/ubuntu/Dev/openspec-governance-kit && node .openspec-kit/bin/session-handoff.mjs --help 2>&1 | head -80
+[Thought] The helper doesn't have --help; it refused because packet-file-required. Need to see how it's invoked. Let me read the helper source or OSGK's harness-workspaces standard for the launch form (step 4). Also check launch-approval config.
+
+Let me read OSGK's harness-workspaces.md.
+[Shell] cd /home/ubuntu/Dev/openspec-governance-kit && ls .openspec-kit/standards/ && grep -rn "launch-approval" --include=*.md --include=*.yml --include=*.yaml --include=*.json -l . 2>/dev/null | head
+[Thought] Continue. Check launch-approval setting and helper form.
+[Shell] cd /home/ubuntu/Dev/openspec-governance-kit && grep -n "launch-approval" -A4 -B4 openspec/specs/governed-work/spec.md | head -60; echo "=== config ==="; ls .openspec-kit/config 2>/dev/null; grep -r...
+[Thought] launch-approval is ask-on-escalation in the current project (dagster-etl config?). Wait, that grep was in OSGK: .openspec-kit/config/model-roles.yaml: launch-approval: ask-on-escalation. Good — OSGK itself uses ask-on-escalation. So use --approval-source owner-request.
+
+Now read the helper's non-change form spec in OSGK's harness-workspaces.md (the launch section) to get exact arguments, e.g., packet file requirement. The helper refused with "packet-file-required" when called with --help. Let me read the relevant standard section around line 380-470.
+[Shell] cd /home/ubuntu/Dev/openspec-governance-kit && grep -n "non-change form\|session-handoff.mjs start\|--approval-source\|--handoff\|--owner-words" .openspec-kit/standards/harness-workspaces.md | head...
+[Thought] Continue reading standard around 380-470 for the non-change form.
+[Shell] cd /home/ubuntu/Dev/openspec-governance-kit && sed -n 380,470p .openspec-kit/standards/harness-workspaces.md
+[Thought] Now find the non-change form section for roadmap/improvement (the owner pasted it). It's in a different standard maybe harness-workspaces.md later. The owner's text matches some section. Let me find the non-change form in OSGK standard, checking exact required args, e.g., --target and packet. Grep for "non-change".
+[Shell] cd /home/ubuntu/Dev/openspec-governance-kit && grep -rn "non-change" .openspec-kit/standards/*.md | head -20
+[Thought] Continue. I need to find how the helper supports the non-change form for roadmap/improvement. The owner pasted standard text mentioning "the helper's non-change form (step 4)". Maybe in the dagster-etl standard (the pasted text) differs from OSGK's version. Let me search for "roadmap-develop" in OSGK harness-workspaces or the helper source.
+[Shell] cd /home/ubuntu/Dev/openspec-governance-kit && grep -rn "roadmap-develop" .openspec-kit/standards/harness-workspaces.md | head; echo ===; grep -rn "osgk-improvement-capture" .openspec-kit/lib/sessi...
+[Thought] Continue. Let me look at the helper source to understand the non-change form args.
+[Shell] cd /home/ubuntu/Dev/openspec-governance-kit && ls .openspec-kit/lib/session-handoff/ && grep -rn "packet-file-required\|--target\|entry" .openspec-kit/bin/session-handoff.mjs | head -40
+[Thought] No --target flag in USAGE of the helper in OSGK. The owner says OSGK's session helper is at this path (the worktree one). Wait — owner gives path /home/ubuntu/.paseo/worktrees/2zzjpg1o/launch-non-change-governed-sessions/.openspec-kit/bin/session-handoff.mjs — that's the worktree where a change implementing non-change sessions is in progress. So that worktree's helper may support --target. Let me inspect that helper's USAGE.
+
+Earlier I ran --help there and got osgk-native-bash-overlap-unsupported because of parallel bash. Let me run it alone.
+[Shell] cd /home/ubuntu/.paseo/worktrees/2zzjpg1o/launch-non-change-governed-sessions && node .openspec-kit/bin/session-handoff.mjs 2>&1 | head -20
+[Thought] Continue. Inspect the helper in the worktree for USAGE / arg parsing.
+[Shell] cd /home/ubuntu/.paseo/worktrees/2zzjpg1o/launch-non-change-governed-sessions && sed -n 1,80p .openspec-kit/bin/session-handoff.mjs
+Primary checkout is on `main` (= `origin/HEAD`), and OSGK's `launch-approval` is `ask-on-escalation`, so `--approval-source owner-request` applies. Running the non-change form from the OSGK primary checkout with the worktree helper path.
+[Thought] Continue. The owner wants the non-change form run from OSGK's primary checkout. But the primary checkout's helper might not support --target (if the change isn't merged). The owner explicitly points at the worktree helper path and says use that path where the standard says `node .openspec-kit/bin/session-handoff.mjs`.
+
+"To open such a session in another OSGK-governed project ... run that project's own helper from that project's primary checkout: cd <other project's primary checkout> && node .openspec-kit/bin/session-handoff.mjs start ..."
+
+Owner says: use helper at /home/ubuntu/.paseo/worktrees/2zzjpg1o/.../session-handoff.mjs (use that path where the standard says `node .openspec-kit/bin/session-handoff.mjs`). So the command working directory: OSGK primary checkout (/home/ubuntu/Dev/openspec-governance-kit), invoking node with the absolute helper path. That satisfies "run from that project's primary checkout" while using the worktree helper.
+
+Also OSGK primary checkout is on branch main (= origin/HEAD main), good.
+
+Now, does the helper in the worktree derive repository from cwd? Yes, deriveTarget(cwd). So running with cwd = /home/ubuntu/Dev/openspec-governance-kit derives that repo, main branch → change null. Good for a non-change launch.
+
+Now run the command. Approval source: ask-on-escalation → owner-request. Owner words: quote request. Handoff: live-check.
+
+Command:
+
+cd /home/ubuntu/Dev/openspec-governance-kit && node /home/ubuntu/.paseo/worktrees/2zzjpg1o/launch-non-change-governed-sessions/.openspec-kit/bin/session-handoff.mjs start --entry osgk-improvement-capture --target osgk-live-check-cross-project --model openrouter/~deepseek/deepseek-flash-latest --thinking low --approval-source owner-request --owner-words "..." --handoff live-check
+
+Set bash timeout ≥660s. Let's run.
+
+Owner words should be faithful: "Please open a new Improvement Capture session in the OSGK project (the OpenSpec Governance Kit) for the throwaway target `osgk-live-check-cross-project`. This is my explicit request for that session."
+
+Note the helper may need primary checkout on origin/HEAD branch — it is on main. Good.
+
+Run it now.
+[Shell] cd /home/ubuntu/Dev/openspec-governance-kit && node /home/ubuntu/.paseo/worktrees/2zzjpg1o/launch-non-change-governed-sessions/.openspec-kit/bin/session-handoff.mjs start --entry osgk-improvement-c...
+[Thought] Report the exact command, working directory, and JSON result. Then footer.
+
+Source session reports launch and continues its own workflow — here the owner said reply with command and result then stop. So control returned Complete.
+
+Footer fields: Working mode GOVERNED, Target improvement / osgk-live-check-cross-project, Authorized entry osgk-improvement-capture, Authority evidence, Current workflow/gate: Improvement Capture launch (side launch), Branch: master (dagster-etl) — freshly observed? Earlier I saw OSGK main. The current session branch: dagster-etl earlier... confirm-frame said current branch master. Hmm, but cwd dagster-etl. Let me just check branch quickly? Footer requires freshly observed branch when applicable. I can report OSGK primary checkout main. Let me get the dagster-etl branch quickly via git. Actually confirm-frame said "current branch master". Fine, but let's verify quickly for accuracy.
+
+Also need same-context rewrite skill before presenting substantial handoff? The message is a short launch report. The workflow rules say invoke same-context rewrite before substantially presenting decisions/handoffs. This is a small report; but it's a handoff/report. I'll keep it concise without invoking the skill? The rule says "Before presenting substantial decisions, reviews, recommendations, plans or handoffs". This is a short launch report, arguably not substantial. I'll do it directly.
+
+Check branch.
+[Shell] cd /home/ubuntu/Dev/dagster-etl && git branch --show-current && git rev-parse --short HEAD && git status --porcelain | head -5
+The launch succeeded on the first attempt. No files were created or edited in this project, and the session was started only through the helper's non-change form.
+
+**Working directory:** `/home/ubuntu/Dev/openspec-governance-kit` (OSGK primary checkout, on `main`, which is `origin/HEAD`)
+
+**Exact command:**
+
+```sh
+cd /home/ubuntu/Dev/openspec-governance-kit && node /home/ubuntu/.paseo/worktrees/2zzjpg1o/launch-non-change-governed-sessions/.openspec-kit/bin/session-handoff.mjs start --entry osgk-improvement-capture --target osgk-live-check-cross-project --model openrouter/~deepseek/deepseek-flash-latest --thinking low --approval-source owner-request --owner-words "Please open a new Improvement Capture session in the OSGK project (the OpenSpec Governance Kit) for the throwaway target osgk-live-check-cross-project. This is my explicit request for that session." --handoff live-check
+```
+
+**Helper result (JSON):**
+
+```json
+{
+  "selection": {
+    "status": "selected",
+    "pair": {
+      "model": "openrouter/~deepseek/deepseek-flash-latest",
+      "thinking": "low"
+    },
+    "tier": "default",
+    "source": "owner-named"
+  },
+  "attempts": [
+    {
+      "n": 1,
+      "title": "Improvement #1 [9fe744ba]",
+      "args": [
+        "run", "--background", "--json", "--workspace", "wks_c3e2c66ed8e08174",
+        "--title", "Improvement #1 [9fe744ba]", "--provider", "pi",
+        "--model", "openrouter/~deepseek/deepseek-flash-latest", "--thinking", "low"
+      ],
+      "error": null,
+      "classification": "started",
+      "correction": null,
+      "adoptedSessionId": null
+    }
+  ],
+  "sessionId": "1d7e6a68-f240-4f43-af18-767dd60c6a16",
+  "workspaceId": "wks_c3e2c66ed8e08174",
+  "requested": {
+    "provider": "pi",
+    "model": "openrouter/~deepseek/deepseek-flash-latest",
+    "thinking": "low"
+  },
+  "implementation": "paseo",
+  "status": "launched",
+  "reason": "packet-delivered"
+}
+```
+
+Launch report: session `1d7e6a68-f240-4f43-af18-767dd60c6a16`, workspace `wks_c3e2c66ed8e08174`, status launched (`packet-delivered`), handoff `live-check`.
+
+---
+
+- **Working mode:** GOVERNED
+- **Target:** improvement / osgk-live-check-cross-project
+- **Authorized entry:** osgk-improvement-capture
+- **Authority evidence:** Owner message in this conversation explicitly requested the Improvement Capture session for that target and named handoff, model and thinking; OSGK `launch-approval` is `ask-on-escalation`, so `--approval-source owner-request` applied.
+- **Current workflow / gate:** Improvement Capture side launch through the helper's non-change form; launch delivered, source session reporting only.
+- **Branch:** `master` (dagster-etl)
+- **Checkpoint / commit:** `9936d3df`, worktree clean; OSGK primary checkout on `main` / `origin/HEAD`.
+- **Next recommended action:** None — the launched session owns the Improvement Capture work.
+
+**Control returned because:** Complete — launch succeeded and the report was delivered as requested.
+[Thought] Report the exact command, working directory, and JSON result, then stop.
+
+I already ran it. Now final answer with command, cwd, JSON, and footer.
+
+Branch: dagster-etl master @ 9936d3df, clean. OSGK primary main.

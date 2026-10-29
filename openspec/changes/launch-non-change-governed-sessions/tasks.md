@@ -27,6 +27,6 @@
 
 ## 5. Cross-project launch (owner-approved Change Review addition)
 
-- [ ] 5.1 Add the D7 paragraph to `.openspec-kit/standards/harness-workspaces.md`.
-- [ ] 5.2 Run the cross-project live test exactly as in the design's effect envelope; record the results in `evidence.md`.
-- [ ] 5.3 Rerun `node --test tests/session-handoff.test.mjs` and `openspec validate launch-non-change-governed-sessions --strict`.
+- [x] 5.1 Add the D7 paragraph to `.openspec-kit/standards/harness-workspaces.md`.
+- [x] 5.2 Run the cross-project live test exactly as in the design's effect envelope; record the results in `evidence.md`.
+- [x] 5.3 Rerun `node --test tests/session-handoff.test.mjs` and `openspec validate launch-non-change-governed-sessions --strict`.
