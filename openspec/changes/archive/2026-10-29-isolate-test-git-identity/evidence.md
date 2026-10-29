@@ -78,3 +78,21 @@ None required beyond Change Review.
 - All six tasks done. The guard test is the proof of the isolation; the suite results show no regression.
 - The scan sees only direct git spawns; indirect git is covered by the `osgk-test` preload, not by plain `node --test`.
 - `agent-action-runtime.test.mjs` needs the source checkout's `node_modules`, which this worktree lacks. It was verified via a temporary symlink, not installed.
+
+## Completion
+
+- **Human Acceptance:** the owner said "Approve and complete" on
+  2026-10-29, after the Change Review round 1 summary and an explanation of
+  what was implemented.
+- **Checkpoints:** accepted checkpoint **A** is `b9cfbcef`. Target **T** is
+  `5cf6fabb` (`origin/main`).
+- **Roadmap:** standalone change, so no roadmap status write (no-op). There
+  is no material strategy consequence.
+- **Practice archive:** against **T**, `passed`.
+- **Real archive:** `openspec-native archive --json --yes` succeeded, with
+  archived name `2026-10-29-isolate-test-git-identity` and
+  `specsUpdated: false`, as expected with `skip_specs: true`.
+- **Archive comparison:** `--compare-synced` against the saved practice
+  result, run immediately after the archive: `passed`.
+- **Links:** none of this change's records link to its active path, and no
+  other document references it, so no link rewrites were needed.
