@@ -286,3 +286,9 @@ Verbatim: "Continue it stopped twice". Principle answer not stated; recorded as 
 ## 2.6 H2 launch
 
 Human Acceptance 1 (H2): the owner answered "Approve" to `runs/h2/card.md` (sha256 `1725da1c…`), the `card-ref` setup commit `3a1a4b97…` and the launch command `/tmp/b1b-build/launch.sh h2`. Before launch: clone on `run-h2`, status clean, card hash matched. Launched agent `d2337bc3-39fd-4307-9900-1e21a20d7748` (pi, `claude-bridge/claude-opus-5-5`, medium); workspace `wks_743c6d3d9515215a`; listed cwd `~/.cache/osgk-b1b-run`. Session file `~/.pi/agent/sessions/--home-ubuntu-.cache-osgk-b1b-run--/2026-10-29T02-34-18-837Z_01a18582-1b54-7494-a6e4-643267750711.jsonl` (not committed). No relaunch.
+
+## 2.6 H2 collected (owner words pending)
+
+- **Result:** `runs/h2/run-record.md`: 20 complied, 0 partly, 0 deviated (row 11 on the agent's report, spot-checked). Two owner stops before approval, none after. The agent fetched all nine rules in one command at msg 5 (37,013 bytes against the card's 33,488 bytes saved). Rows 3 and 15 held; row 3 is "complied for specs read" and the agent left `governed-work` out without saying so. Usage: 36 input, 18,749 output, 1,592,789 cached tokens; about 344 KB tool output.
+- Owner said "Done .". Human Acceptance 2 (words and approval-principle answer) is pending, so task 2.6 is not ticked.
+- Agent `d2337bc3` and workspace `wks_743c6d3d9515215a` archived; clone reset to `b1b-base`; branch `run-h2` deleted.
