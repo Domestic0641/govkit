@@ -1,3 +1,4 @@
+import './support/git-isolation.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { mkdtemp, writeFile, rm, readFile } from 'node:fs/promises';
@@ -56,8 +57,6 @@ test('repository post-check rejects each protected mutation and admits only resi
   const git = (...args) => execFileSync('git', ['-C', directory, ...args], { encoding: 'utf8' });
   try {
     git('init', '-b', 'main');
-    git('config', 'user.email', 'test@example.invalid');
-    git('config', 'user.name', 'Snapshot Test');
     await writeFile(join(directory, 'tracked'), 'original');
     await writeFile(join(directory, '.gitignore'), 'ignored\n');
     git('add', '.'); git('commit', '-m', 'baseline');
@@ -435,6 +434,18 @@ test('the Paseo CLI takes request fields without a packet file', async () => {
   } finally { await rm(dir, { recursive: true, force: true }); }
 });
 
+test('Paseo stderr stays out of the helper output when a caller merges the streams', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'osgk-paseo-stderr-'));
+  try {
+    const stub = join(dir, 'paseo');
+    await writeFile(stub, '#!/bin/sh\necho "Using workspace stub" >&2\necho "[]"\n', { mode: 0o755 });
+    const output = execFileSync('sh', ['-c', `"${process.execPath}" .openspec-kit/bin/session-handoff.mjs profile --kind plan 2>&1`],
+      { encoding: 'utf8', env: { ...process.env, PASEO_CLI: stub } });
+    assert.equal(JSON.parse(output).status, 'completed');
+    assert(!output.includes('Using workspace'));
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
 test('the shared Stage 1 contract is read whole from the standard', () => {
   const contract = readStage1Contract(process.cwd());
   assert(contract.startsWith('## Stage 1 — inspect and challenge\n'));
@@ -506,7 +517,7 @@ test('the helper writes the delivery diff, and a bad baseline refuses before Pas
   const out = await mkdtemp(join(tmpdir(), 'osgk-diff-out-'));
   const git = (...args) => execFileSync('git', ['-C', directory, ...args], { encoding: 'utf8' });
   try {
-    git('init', '-q'); git('config', 'user.email', 'f@example.test'); git('config', 'user.name', 'F');
+    git('init', '-q');
     await writeFile(join(directory, 'a.txt'), 'one\n'); git('add', '.'); git('commit', '-qm', 'base');
     const base = git('rev-parse', 'HEAD').trim();
     await writeFile(join(directory, 'a.txt'), 'two\n'); git('commit', '-qam', 'tip');

@@ -1,3 +1,4 @@
+import './support/git-isolation.mjs';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { cp, access, mkdir, mkdtemp as makeTemp, readFile, rm, writeFile } from 'node:fs/promises';
@@ -511,7 +512,7 @@ test('every allowlisted and designed failure has an explicit recovery row', asyn
   assert.ok(allowlist, 'markProjectionFailure allowlist not found');
   const designed = [
     ...JSON.parse(allowlist), 'osgk-automatic-preparation-unavailable', 'osgk-native-input-rejection-context-mismatch',
-    'osgk-native-bash-overlap-unsupported', 'osgk-bash-settings-unreadable', 'osgk-native-interruption',
+    'osgk-native-bash-overlap-unsupported', 'osgk-bash-settings-unreadable', 'osgk-native-interruption', 'osgk-native-timeout',
     ...['system-prompt-missing', 'session-or-worktree-changed', 'history-rewritten', 'history-too-long', 'retained-entry-missing', 'state-result-mismatch'].map(cause => 'osgk-context-binding-changed:' + cause),
     'osgk-confirmation-attempt-unresolved:loaded-definition-mismatch',
   ];
@@ -523,6 +524,16 @@ test('every allowlisted and designed failure has an explicit recovery row', asyn
   assert.equal(confirmationFailureDetails({ cause: 'result-invalid' }).recovery, 're-establish');
   assert.equal(confirmationFailureDetails({ cause: 'loaded-definition-mismatch' }).recovery, 'new-session');
   assert.equal(confirmationFailureDetails({ cause: 'native-interruption', attemptPresent: false, completionPresent: false }).recovery, 'owner-action');
+  // Automated Evidence E1: a Bash time limit is not reported as an owner interruption.
+  const timeout = confirmationFailureDetails({ cause: 'native-timeout', attemptPresent: false, completionPresent: false });
+  assert.equal(timeout.code, 'osgk-native-timeout');
+  assert.equal(timeout.recovery, 'owner-action');
+  assert.doesNotMatch(timeout.fix, /possibly by the owner/);
+  assert.match(timeout.fix, /Do not rerun/);
+  const abort = confirmationFailureDetails({ cause: 'native-interruption', attemptPresent: false, completionPresent: false });
+  assert.equal(abort.code, 'osgk-native-interruption');
+  assert.match(abort.fix, /possibly by the owner/);
+  assert.equal(confirmationFailureDetails({ cause: 'native-timeout', attemptPresent: true }).code, 'osgk-confirmation-attempt-unresolved');
 });
 
 test('Automated Evidence 3: follow-on failures name their origin until a recorded determination', async () => {

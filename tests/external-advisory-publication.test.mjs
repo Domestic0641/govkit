@@ -1,3 +1,4 @@
+import './support/git-isolation.mjs';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { chmodSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
@@ -8,7 +9,7 @@ import test from 'node:test';
 function git(cwd, ...args) {
   const result = spawnSync('git', ['-C', cwd, ...args], {
     encoding: 'utf8',
-    env: { ...process.env, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null', GIT_TERMINAL_PROMPT: '0' },
+    env: { ...process.env, GIT_CONFIG_NOSYSTEM: '1', GIT_TERMINAL_PROMPT: '0' },
   });
   return { ok: result.status === 0, value: result.stdout.trim(), error: result.stderr.trim() };
 }
@@ -23,8 +24,6 @@ function fixture() {
   const local = join(root, 'local');
   must(root, 'init', '--bare', remote);
   must(root, 'init', local);
-  must(local, 'config', 'user.email', 'test@example.invalid');
-  must(local, 'config', 'user.name', 'Test');
   must(local, 'checkout', '-b', 'change/advisory');
   must(local, 'commit', '--allow-empty', '-m', 'base');
   must(local, 'remote', 'add', 'origin', remote);
@@ -72,8 +71,6 @@ test('generic transfer cannot infer authority and unsafe or unverifiable transfe
       if (variant === 'divergent') {
         const peer = join(f.root, 'peer');
         must(f.root, 'clone', f.remote, peer);
-        must(peer, 'config', 'user.email', 'test@example.invalid');
-        must(peer, 'config', 'user.name', 'Peer');
         must(peer, 'checkout', '-b', f.branch, `origin/${f.branch}`);
         must(peer, 'commit', '--allow-empty', '-m', 'independent remote change');
         must(peer, 'push', 'origin', `HEAD:refs/heads/${f.branch}`);

@@ -1,3 +1,4 @@
+import './support/git-isolation.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtempSync,mkdirSync,writeFileSync,chmodSync,existsSync,realpathSync,rmSync,symlinkSync,renameSync,readFileSync} from 'node:fs';
@@ -20,7 +21,7 @@ test('root cleanup help and refusal use the command contract',()=>{
 test('production cleanup inventory retains missing release and removes exactly released manual merges',()=>{
   const dir=mkdtempSync(join(tmpdir(),'osgk-cleanup-test-')),remote=join(dir,'remote.git'),root=join(dir,'root'),neutral=join(dir,'neutral'),tools=join(dir,'tools');mkdirSync(tools);
   const run=(cwd,args)=>{const r=spawnSync('git',args,{cwd,encoding:'utf8'});assert.equal(r.status,0,r.stderr);return r.stdout.trim();};
-  run(dir,['init','--bare','--initial-branch=main',remote]);run(dir,['clone',remote,root]);run(root,['config','user.name','Test']);run(root,['config','user.email','test@example.invalid']);run(root,['commit','--allow-empty','-m','base']);let T=run(root,['rev-parse','HEAD']);run(root,['push','origin','main']);
+  run(dir,['init','--bare','--initial-branch=main',remote]);run(dir,['clone',remote,root]);run(root,['commit','--allow-empty','-m','base']);let T=run(root,['rev-parse','HEAD']);run(root,['push','origin','main']);
   run(root,['worktree','add','-b','operator',neutral]);
   const paseo=join(tools,'paseo');writeFileSync(paseo,'#!/usr/bin/env node\nconsole.log("[]");\n');chmodSync(paseo,0o700);
   run(root,['remote','set-url','origin','https://github.com/example/fixture.git']);run(root,['config','url.'+remote+'.insteadOf','https://github.com/example/fixture.git']);
@@ -144,9 +145,8 @@ test('published cleanup advances only a safe local default and never blocks on r
   const dir=mkdtempSync(join(tmpdir(),'osgk-local-default-')),remote=join(dir,'remote.git'),root=join(dir,'root'),neutral=join(dir,'neutral'),writer=join(dir,'writer'),tools=join(dir,'tools');mkdirSync(tools);
   const run=(cwd,args)=>{const r=spawnSync('git',args,{cwd,encoding:'utf8'});assert.equal(r.status,0,r.stderr);return r.stdout.trim();};
   run(dir,['init','--bare','--initial-branch=main',remote]);run(dir,['clone',remote,root]);
-  run(root,['config','user.name','Test']);run(root,['config','user.email','test@example.invalid']);
   writeFileSync(join(root,'tracked'),'base');run(root,['add','.']);run(root,['commit','-m','base']);const B=run(root,['rev-parse','HEAD']);run(root,['push','origin','main']);
-  run(root,['worktree','add','-b','operator',neutral]);run(dir,['clone',remote,writer]);run(writer,['config','user.name','Test']);run(writer,['config','user.email','test@example.invalid']);
+  run(root,['worktree','add','-b','operator',neutral]);run(dir,['clone',remote,writer]);
   run(root,['remote','set-url','origin','https://github.com/example/fixture.git']);run(root,['config','url.'+remote+'.insteadOf','https://github.com/example/fixture.git']);
   const realGit=spawnSync('which',['git'],{encoding:'utf8'}).stdout.trim();
   const adapter=(extra='')=>{writeFileSync(join(tools,'git'),`#!/usr/bin/env node

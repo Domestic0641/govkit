@@ -32,6 +32,10 @@ every ordinary case added within an unchanged group.
 | `external-advisory-publication` | Protect the outbound remote-inspection transfer against premature handoff after missing authority, unsafe history or ancestry, failed push, or missing exact verification. | Disposable bare Git repositories and local clones; no live remote or source-repository mutation. | Run when External Advisory outbound transfer or Operations handoff mechanics change. It proves deterministic Git outcomes under its fixtures; route choice and an agent's first-pass behavior require separate observation. Reconsider if an accepted shared transfer implementation provides a smaller direct test boundary. |
 | `confirm-frame-eval` | Protect capture pairing, usage arithmetic, summary admission, result classes, and redaction for the bounded confirmation comparison. | In-memory known-answer JSONL and gzip fixtures; low setup and no paid agent. | Run when the local comparison parser, protocol, or scoring rule changes. It does not prove genuine client capture, comparable cost, or Human Acceptance. |
 
+## Git fixtures
+
+A test file that runs git imports `./support/git-isolation.mjs` as its first import, and `osgk-test` preloads it. The helper removes inherited repository-location variables such as `GIT_DIR` and gives git a temporary global fixture identity. Without it, a fixture's `git init` can reinitialise a real repository named by an inherited `GIT_DIR`, and a later `git config` or commit then writes into that repository. Never write identity with `git config user.*`; rely on the helper's identity, or pass `-c user.name=… -c user.email=…` for one command. `tests/git-isolation.test.mjs` checks both rules. Its scan sees only direct git spawns, so a file that runs git only through kit modules relies on the `osgk-test` preload.
+
 ## Direct integration and cleanup
 
 The shared command tests protect exact approved inputs, non-force publication,

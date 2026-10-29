@@ -166,7 +166,7 @@ export async function startReview(options) {
   const launcher = options.launcher ?? resolvePaseoLauncher({ env });
   if (!launcher.executable) return result('fallback', launcher.error ?? 'launcher-unavailable');
   const run = options.run ?? ((args, timeout = 30_000) => execFileSync(launcher.executable, args,
-    { encoding: 'utf8', env, timeout, maxBuffer: 4 * 1024 * 1024 }));
+    { encoding: 'utf8', env, timeout, maxBuffer: 4 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] }));
   const admission = await (options.checkAdmission ?? checkAdmission)({ platform, env, root: repository });
   if (admission.status === 'refused') return result('refused', admission.reason, { admission });
   if (reportsAdmission(admission)) skipped = admission;

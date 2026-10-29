@@ -396,6 +396,10 @@ fresh Execute session resumes delivery.
      [--tier first-line|extraordinary] [--escalation-approval <words>]
    ```
 
+   `start` blocks until it finishes (a review waits up to 600 s); run it with a Bash time limit of at least 660 s.
+
+   Once `start` has returned, never run it again for the same work; if its output cannot be read, inspect it or ask the owner instead of retrying.
+
    Supply only what the receiving workflow needs: the owner's actual words,
    the handoff point and, where the receiver accepts them, specific
    questions, issues or initial ideas for it. Don't carry forward the
@@ -536,6 +540,8 @@ node .openspec-kit/bin/session-handoff.mjs start --work --task-file <f> \
   --model <model> --thinking <level> --approval-source <source> \
   --owner-words <words> --handoff <handoff>
 ```
+
+`start` blocks until it finishes (a review waits up to 600 s); run it with a Bash time limit of at least 660 s.
 
 The packet is a work-session header (not a lifecycle handoff; the receiver
 establishes its own frame), the task under *Owner-approved task*, and the

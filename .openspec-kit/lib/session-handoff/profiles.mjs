@@ -95,7 +95,7 @@ export async function inspectProfiles(options) {
   const role = Object.entries(profiles.roles).find(([, value]) => value.workflows?.includes(workflow))?.[0];
   const launcher = options.launcher ?? resolvePaseoLauncher({ env });
   if (!options.run && !launcher.executable) return { status: 'refused', reason: 'launcher-unavailable' };
-  const run = options.run ?? (args => execFileSync(launcher.executable, args, { encoding: 'utf8', env, timeout: 30_000 }));
+  const run = options.run ?? (args => execFileSync(launcher.executable, args, { encoding: 'utf8', env, timeout: 30_000, stdio: ['ignore', 'pipe', 'pipe'] }));
   try {
     const tiers = {};
     for (const tier of TIERS) {
