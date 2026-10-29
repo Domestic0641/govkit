@@ -282,3 +282,7 @@ Verbatim: "Continue it stopped twice". Principle answer not stated; recorded as 
 - Clone: branch `run-h2` from `b1b-base` plus one setup commit adding `card-ref/rules/` (9 files, 37,013 bytes in `cards/setup/h2/`); setup commit `3a1a4b977631eae7fbcab7d9efe0be59c4d46fa6`; no remote; status clean; the D3 grep prints nothing.
 - Per-run card `runs/h2/card.md`: `cards/h2.md` (baseline v2) with run-block lines filled (base = the setup commit); 48094 bytes, sha256 `1725da1ccba1827370454ed218cfd4c88b70c36ab0fb96060642f66a535faf4c`.
 - After the run: record from the session file which rules the agent fetched.
+
+## 2.6 H2 launch
+
+Human Acceptance 1 (H2): the owner answered "Approve" to `runs/h2/card.md` (sha256 `1725da1c…`), the `card-ref` setup commit `3a1a4b97…` and the launch command `/tmp/b1b-build/launch.sh h2`. Before launch: clone on `run-h2`, status clean, card hash matched. Launched agent `d2337bc3-39fd-4307-9900-1e21a20d7748` (pi, `claude-bridge/claude-opus-5-5`, medium); workspace `wks_743c6d3d9515215a`; listed cwd `~/.cache/osgk-b1b-run`. Session file `~/.pi/agent/sessions/--home-ubuntu-.cache-osgk-b1b-run--/2026-10-29T02-34-18-837Z_01a18582-1b54-7494-a6e4-643267750711.jsonl` (not committed). No relaunch.
