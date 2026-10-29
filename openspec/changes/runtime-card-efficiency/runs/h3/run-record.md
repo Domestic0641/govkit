@@ -59,4 +59,9 @@ comment lines.
 
 ## Owner words (Human Acceptance 2)
 
-Pending.
+Verbatim: "I felt that it was a bit more verbose but it may have asked some good
+questions".
+
+The owner did not state a yes or no on the approval principle. The words say
+the agent was somewhat more verbose and that its questions may have been good.
+The record leaves the principle answer **not stated**; it is not inferred.

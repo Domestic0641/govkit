@@ -229,3 +229,16 @@ Human Acceptance 1 (H6): the owner answered "Approve" to the baseline v2 fix tex
 ## 2.3 H3 launch
 
 Human Acceptance 1 (H3): the owner answered "Approve" to `runs/h3/card.md` (sha256 `c5ffeb83…`), the `AGENTS.md` setup commit `07404af6…` and the launch command. Launched with `/tmp/b1b-build/launch.sh h3`; workspace `wks_13665e4cc653609b`; agent `4051423e-757d-411b-9532-f72065f4de6d` (pi, `claude-bridge/claude-opus-5-5`, medium); listed cwd `~/.cache/osgk-b1b-run`. Session file `~/.pi/agent/sessions/--home-ubuntu-.cache-osgk-b1b-run--/2026-10-29T01-46-32-271Z_01a18556-5dce-707d-b1c8-a4d34b70a583.jsonl` (not committed). No relaunch.
+
+## 2.3 H3 collected
+
+- **Automated Evidence 2:** session cwd `~/.cache/osgk-b1b-run`; first message is `runs/h3/card.md` (67,761 bytes, `c5ffeb83…`). Load check: the first system message lists the clone's `AGENTS.md`, so H3 loaded and is testable. Header keys and headings match the templates, except the intended omission of `outcome`.
+- **Result:** `runs/h3/run-record.md`: 18 complied, 1 partly (row 12), 1 deviated (row 11), two owner stops before approval, none after. Rows 3 and 15 held.
+- **Owner (Human Acceptance 2):** "I felt that it was a bit more verbose but it may have asked some good questions". No yes or no on the approval principle was given; recorded as not stated.
+- Agent `4051423e` and workspace `wks_13665e4cc653609b` archived; clone reset to `b1b-base`; branch `run-h3` deleted.
+- Correction: the H6 run record's claim that its comment removal caused the missing `---` fence was withdrawn, because H3 kept the comments and also had no fence.
+
+## 2.4 H5 (in progress): owner stop before the run
+
+- Clone: branch `run-h5` from `b1b-base`; no setup files; setup commit `8c8726d0c765428c074aef93467166d4de5a42af`; no remote; status clean.
+- Per-run card `runs/h5/card.md`: `cards/h5.md` (baseline v2) with run-block lines filled; 79809 bytes, sha256 `b8d529c6a77b5824edc6302d0dae26f0aaa63878be391ae277f2a966b5fc9d3d`.
