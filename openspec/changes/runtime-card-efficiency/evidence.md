@@ -349,3 +349,11 @@ Saved in `evidence/final-assessment.md`. Checked by me before use: the combined 
 **Row 3 rescored under the one rule** (H3 and H5 named `governed-work` as bearing on the objective and read it in part): B1 partly, H1 partly, H6 complied, H3 **partly**, H5 **partly**, H4 partly, H2 complied, combined partly. Totals: H3 18/1/1, H5 19/1/0. The v2 sentence held in 2 of 6 v2 runs (H6, H2).
 
 **Other points taken from the assessment, not yet independently checked by me:** first-request context sizes (B1 35.2k tokens, H1 35.5k, H6 34.3k, H3 35.5k, H5 34.7k, H4 34.5k, H2 25.5k, combined 23.2k); the tool-output figures for H1, H6 and H3 were the interim reviewer's, and character counts are 49K, 314K and 465K; cache writes were left out of the cost table; the combined run's single stop presented a false overlap claim that the owner approved.
+
+## 4.2 Automated Evidence 4 (hygiene)
+
+- `openspec validate runtime-card-efficiency --strict`: "Change 'runtime-card-efficiency' is valid".
+- `git diff --check 3aa1ca40`: clean.
+- `git diff 3aa1ca40 --stat` also lists files from main that this branch took in by merge (`cd96b2e3`, `7d994534`, `40454808`: the archived `guard-repeated-session-launch` and `isolate-test-git-identity` changes). Their commits are not this change's. Against the merge base with main (`git diff --name-only main...HEAD`), the only paths are under `openspec/changes/runtime-card-efficiency/`, and `git diff --check main...HEAD` is clean. Recorded as a deviation in the check's form, not its intent.
+- The clone `~/.cache/osgk-b1b-run/` is deleted (`test ! -e` passes).
+- `paseo ls` lists no B1b agent; all run agents, the interim reviewer and the final assessor are archived.
