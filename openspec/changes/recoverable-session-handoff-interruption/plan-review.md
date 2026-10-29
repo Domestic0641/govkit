@@ -118,4 +118,5 @@ applied under presiding Stage 2 authority.
   - strict validation is `valid`;
   - the practice archive was re-run (below).
 - **New findings:** none.
-- **Stability:** the plan is stable, pending the practice archive.
+- **Practice archive** (`ac1b21e4`, target `main`): `passed`, no paths.
+- **Stability:** stable, except the F2 narrowing of owner-stated meaning, which is waiting for owner confirmation before Change Execute.
