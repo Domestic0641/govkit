@@ -95,3 +95,30 @@ Verbatim: "This one seemed good. I liked it only had one Stop".
 
 The owner liked the run and that it stopped once. They give no explicit yes or no on
 the approval principle, so the record leaves that answer **not stated**.
+
+## Corrections after the final assessment
+
+Verified against the session file (`01a1858c`):
+
+- **Compaction.** The session holds one `compaction` entry (timestamp 02:47:23, about
+  90 seconds after launch), summarising everything before msg 30 into a short summary.
+  No other B1b session has one. The host setting
+  `compaction.modelOverrides["claude-bridge/claude-opus-5-5"].reserveTokens` is 810,000
+  (file last changed 2026-10-26, before every run). So the run was compacted partway, and
+  my first record did not say so. The summary lists the report's key fields as
+  "`kind: supplied`, no outcome line" and the intent's as "version, kind, …", which is
+  what the agent wrote in `research.md`: row 16 follows the summary, not the card.
+  The compaction also dropped the idea summaries: at the approval stop (msg 41) the agent
+  said "there are no existing ideas or active changes", and re-read the summaries only
+  at msg 45, after approval.
+- **Rows 4 and 7 rescored `partly`.** My record said msg 41 names the three other
+  ideas; it does not (that was my error). The ledger's `review-objective` line records
+  an overlap check against the three ideas as done before the stop, which the stop
+  message did not show. Totals become 16 complied, 3 partly, 1 deviated.
+- **Header form (assessor's reading, not rescored).** `idea-ledger.md` has `record: idea`
+  where the template has `idea-ledger`; `research.md` has `version:` for `entry:` and no
+  `kind: report`. H6's Automated Evidence 3 therefore does not hold on this entry set.
+- **Reading of the run.** Because of the compaction, this run cannot show whether the
+  combined card keeps all 20 rows without one. Its failures on rows 3, 4, 7 and 16 are
+  attributed to the compaction (high confidence for row 16), not to the card. Under D7 as
+  written the run still fails its pass rule, and the report will say so with this reason.
