@@ -246,3 +246,7 @@ Human Acceptance 1 (H3): the owner answered "Approve" to `runs/h3/card.md` (sha2
 ## Interim review (owner-requested, outside the plan)
 
 Owner approved a read-only review by Opus 5.5 at high thinking after Fable 5.1 proved unavailable. Output saved verbatim in `evidence/interim-review.md`. Recommendation: continue with changes (option B: H2 alone, then the combined card, after a governed plan update). Correction applied: H3 row 12 rescored `complied` (the ledger names the four removed additions); H3 totals 19/0/1. Other findings (1, 2, 4 to 8, 10, 11) are pending the owner's decision.
+
+## 2.4 H5 launch
+
+Human Acceptance 1 (H5): the owner answered "Approved" to `runs/h5/card.md` (sha256 `b8d529c6…`) and the launch command `/tmp/b1b-build/launch.sh h5`. Before launch: clone on `run-h5`, status clean, card hash matched. Launched agent `c04a6e99-afd3-4349-bfc4-6e2521f23bde` (`claude-bridge/claude-opus-5-5`, thinking medium); `paseo ls` shows cwd `~/.cache/osgk-b1b-run`.
