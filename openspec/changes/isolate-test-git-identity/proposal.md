@@ -35,13 +35,18 @@ Root cause, established during initiation:
   - removes inherited repository-location variables from `process.env`:
     `GIT_DIR`, `GIT_WORK_TREE`, `GIT_INDEX_FILE`, `GIT_COMMON_DIR`,
     `GIT_OBJECT_DIRECTORY`, `GIT_ALTERNATE_OBJECT_DIRECTORIES`,
-    `GIT_NAMESPACE`, `GIT_PREFIX` and `GIT_CEILING_DIRECTORIES`; and
-  - sets a fixture identity through `GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`,
-    `GIT_COMMITTER_NAME` and `GIT_COMMITTER_EMAIL`.
+    `GIT_NAMESPACE`, `GIT_PREFIX` and `GIT_CEILING_DIRECTORIES`, plus the
+    injected-config variables `GIT_CONFIG_PARAMETERS` and `GIT_CONFIG_COUNT`;
+    and
+  - points `GIT_CONFIG_GLOBAL` at a temporary file that holds only a
+    fixture `user.name` and `user.email`. Repository config and `-c` still
+    take precedence, so the kit's own commit identities are unchanged.
 
   Child processes, including kit scripts under test, inherit the cleaned
   environment.
-- **Every test file that runs git imports the helper first.**
+- **Every test file that runs git imports the helper first**, and `osgk-test`
+  also preloads it with `--import`, so inventoried runs are covered even
+  where git runs indirectly.
 - **No test writes identity with `git config user.*`.** Existing
   `git config user.*` calls are removed. Inline `-c user.name=… -c
   user.email=…` arguments may stay, because they write no configuration.
@@ -68,10 +73,10 @@ changes, and no accepted requirement covers test-fixture isolation.
 ## Impact
 
 - **Files:** `tests/` (the helper, the guard test and the import or removal
-  edits in the test files that run git), `scripts/test-inventory.mjs`,
+  edits in the test files that run git), `osgk-test`, `scripts/test-inventory.mjs`,
   `docs/testing.md`, and this change folder.
 - **Release payload:** unchanged. `tests/` and `scripts/` are outside
-  `.openspec-kit/distribution.txt`.
+  `.openspec-kit/distribution.txt`, and so is `osgk-test`.
 - **No Windows host is used.**
 
 ## Out of scope

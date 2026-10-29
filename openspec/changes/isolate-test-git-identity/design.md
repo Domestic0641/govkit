@@ -29,38 +29,73 @@ file, and sometimes one file at a time.
 `tests/support/git-isolation.mjs` makes its changes when it is imported (it
 exports nothing that callers must use):
 
-- It deletes from `process.env`: `GIT_DIR`, `GIT_WORK_TREE`,
-  `GIT_INDEX_FILE`, `GIT_COMMON_DIR`, `GIT_OBJECT_DIRECTORY`,
-  `GIT_ALTERNATE_OBJECT_DIRECTORIES`, `GIT_NAMESPACE`, `GIT_PREFIX` and
-  `GIT_CEILING_DIRECTORIES`.
-- It sets `GIT_AUTHOR_NAME=Fixture`, `GIT_AUTHOR_EMAIL=fixture@example.invalid`,
-  `GIT_COMMITTER_NAME=Fixture` and `GIT_COMMITTER_EMAIL=fixture@example.invalid`.
+- It deletes from `process.env`:
+  - the repository-location overrides `GIT_DIR`, `GIT_WORK_TREE`,
+    `GIT_INDEX_FILE`, `GIT_COMMON_DIR`, `GIT_OBJECT_DIRECTORY`,
+    `GIT_ALTERNATE_OBJECT_DIRECTORIES` and `GIT_NAMESPACE`. These are the
+    root cause: they redirect git away from the fixture directory.
+  - `GIT_CEILING_DIRECTORIES` and `GIT_PREFIX`. These are not location
+    overrides, but they change repository discovery and paths, and no test
+    needs them inherited.
+  - the injected-config variables `GIT_CONFIG_PARAMETERS` and
+    `GIT_CONFIG_COUNT` (git ignores `GIT_CONFIG_KEY_n`/`VALUE_n` without the
+    count). These can inject an identity or other config from outside.
+- It writes a temporary file (in `os.tmpdir()`, removed on process exit) that
+  contains only:
+
+  ```
+  [user]
+      name = Fixture
+      email = fixture@example.invalid
+  ```
+
+  It then sets `GIT_CONFIG_GLOBAL` to that file. It sets **no**
+  `GIT_AUTHOR_*`/`GIT_COMMITTER_*` variables. Those would override
+  repository config and `-c user.*`, including the kit's own merge identity
+  (`.openspec-kit/lib/integrate.mjs`), as Plan Review F1 found and this host
+  reproduced. A global-config identity has lower precedence than repository
+  config and `-c`. It also stops tests reading the owner's `~/.gitconfig`.
 
 `spawnSync`, `execFileSync` and kit scripts launched without an explicit
-`env` inherit `process.env`. The executor must also patch any spawn that
-passes an explicit `env` built from something other than `process.env`, so
-that it starts from `process.env`.
+`env` inherit `process.env`. Every git-running spawn that passes an explicit
+`env` already spreads `process.env`. Synthetic environments that tests pass
+on purpose stay as they are.
 
-Each affected test file imports the helper as its first import. It is a
-side-effect import, so it runs before the file runs any git command.
+The helper is applied in two places:
 
-Why this approach:
+- Each test file that spawns git imports it as its first import. It is a
+  side-effect import, so it runs before the file runs any git command, even
+  when the file is run alone.
+- `osgk-test` passes `--import ./tests/support/git-isolation.mjs` to
+  `node --test`, so every inventoried file is covered, including files that
+  run git only through kit modules or subprocesses.
 
-- Fixing only `openspec-preflight` leaves nine other config writers exposed,
-  as well as every commit, branch and worktree command made under an
-  inherited `GIT_DIR`.
-- A check of the real `.git/config` before and after the suite only detects
-  a leak, and it is skipped when one file is run alone.
-- A wrapper around the test runner adds machinery this needs no more than a
-  one-line import.
+There is no added check that fixture `git init` succeeded. With the location
+overrides removed, `git init` in a fresh temporary directory always creates
+the fixture's own repository, so the check would add edits to every fixture
+for no remaining risk.
 
-### D2. Identity comes from the environment, never from `git config`
+Alternatives considered:
+
+- Fixing only `openspec-preflight`. This leaves nine other config writers,
+  and every commit, branch and worktree command made under an inherited
+  `GIT_DIR`, exposed.
+- Removing the location variables but keeping the per-fixture
+  `git config user.*` writes. This would be enough for the observed cause.
+  The ban stays because the owner approved it and because it is defence in
+  depth: a later location mistake, such as a wrong `-C` path, cannot write
+  identity into a real repository.
+- Checking the real `.git/config` before and after the suite. This only
+  detects a leak, and it is skipped when one file is run alone.
+- A new runner wrapper. Not needed: `osgk-test` already exists and needs one
+  argument.
+
+### D2. Identity comes from the temporary global config, never from `git config`
 
 Remove each `git config user.name` / `git config user.email` call in the
-tests. Keep inline `-c user.*=…` arguments where they exist, because they
-write no configuration. Tests that assert a specific author can keep using
-inline `-c`. No test should be asserting the old `fixture@example.test` text.
-If one is, it may switch to the helper's values.
+tests. Keep inline `-c user.*=…` arguments where they exist. They write no
+configuration, and they still win over the helper's global identity. No test
+asserts author or committer text today.
 
 ### D3. Guard test
 
@@ -75,25 +110,32 @@ If one is, it may switch to the helper's values.
 4. Check:
    - the "real" repository's config bytes and refs are unchanged;
    - the fixture directory has its own `.git`;
-   - the fixture commit's author and committer are the helper's identity.
+   - the fixture commit's author is the helper's identity;
+   - a commit made with `-c user.name=Explicit -c user.email=e@example.invalid`
+     carries `Explicit`. This shows that `-c` still wins.
 
 A second case scans every `tests/*.mjs` file:
 
 - Fail if any file contains a `config` + `user.name`/`user.email` write.
-- Fail if any file that spawns `git` does not import `./support/git-isolation.mjs`.
+- Fail if any file that textually spawns `git` does not import
+  `./support/git-isolation.mjs`.
 
-The scan is a cheap structural check. It protects the rule in D2 and the
-import rule in D1 for future tests.
+The scan cannot see git that runs only through kit modules or subprocesses.
+That use is covered by the `osgk-test` preload (D1), not by the scan.
 
 ### D4. Guidance
 
 - `docs/testing.md` gets a short "Git fixtures" paragraph: import the helper,
   never write identity with `git config`, and why.
 - `scripts/test-inventory.mjs` lists the guard test in `FAST_TEST_FILES`.
+- `osgk-test` gets the `--import` argument (D1).
 
 ## Risks
 
 - A test that relies on inherited `GIT_*` variables would break. None does
   today: no test sets or reads them.
-- A future test that runs git without importing the helper is caught by
-  D3's scan.
+- A future test that spawns git directly without importing the helper is
+  caught by D3's scan. A future test that runs git only indirectly is
+  protected when run through `osgk-test`, but not when run alone with plain
+  `node --test`.
+- Tests no longer see the owner's `~/.gitconfig`. No test relies on it.

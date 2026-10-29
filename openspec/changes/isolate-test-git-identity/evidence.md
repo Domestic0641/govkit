@@ -6,10 +6,11 @@
    proves that an inherited repository location cannot redirect fixture
    git commands. Its scan case proves that no test writes identity through
    `git config` and that every test file that runs git imports the helper
-   (task 1.2 and task 2.1).
+   (task 1.2 and task 2.1). The guard test also shows that `-c user.*` still
+   wins over the helper's identity.
 2. **Suite:** the full inventory passes, or each failure is shown to be
-   pre-existing on the base. The SHA-256 of the shared `.git/config` is
-   unchanged across the run (task 3.2).
+   pre-existing on the base. As an observation, the shared `.git/config` has
+   no `user.*` keys before or after the run (task 3.2).
 3. **Structure:** strict OpenSpec validation, `git diff --check` and a diff
    scope limited to proposal § Impact (task 3.3).
 
