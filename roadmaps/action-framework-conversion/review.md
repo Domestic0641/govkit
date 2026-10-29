@@ -5,6 +5,35 @@
 The roadmap was confirmed, reviewed and published on 2026-10-28. Closed
 episodes are in the [review history](review-history/README.md).
 
+## B1 design inputs (2026-10-29)
+
+- **Source:** the runtime's B1 run
+  ([runtime-hand-rendered-card-run](../../openspec/changes/archive/2026-10-28-runtime-hand-rendered-card-run)),
+  through the runtime roadmap's
+  [B1 design inputs](../action-framework/b1-design-inputs.md).
+- **Owner approval:** "Approve" (2026-10-28) for this follow-up. The owner
+  then pointed out that the approval principle is not new: it is the
+  existing `planning.protected-meaning` rule (and v1's planning standard).
+  The revised strategy, approved with "Yes" (2026-10-29), adds no new
+  principle.
+- **Changes:**
+  - **A3:** an "Input from B1" bullet: apply the existing protected-meaning
+    rule to `idea.intent` (the decision boundary for objectives and one
+    stop), plus the other A3 and A4a questions, including H7.
+  - **A4a:** a note that its proof wording may change to the card the
+    runtime's B1b accepts.
+  - **A6:** a related-targets view as an input.
+  - **Concurrency table:** B1b is added after B1.
+- **Unchanged:** items, order, dependencies, boundaries and proofs. No
+  improvement packets are used.
+- **Review:** automatic entry, bounded coverage, Focused rigor in the same
+  context.
+  - **Stage 1:** (1) No redesign: each addition is an input or a note. (2)
+    A3's boundary still sends questions needing new design to their owning
+    item. (3) The wording matches the runtime roadmap's corrected principle.
+    No findings.
+  - **Stage 2:** Stable.
+
 ## Routing, session and scope correction (2026-10-28)
 
 - **Owner direction and approval, given in conversation on 2026-10-28:**

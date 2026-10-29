@@ -135,7 +135,7 @@ exist.
 | Phase | This roadmap | Runtime roadmap, in parallel |
 |---|---|---|
 | Start | A5 | — |
-| After A5 | A2 and A3, then A4a | B1, B3 |
+| After A5 | A2 and A3, then A4a | B1, then B1b; B3 |
 | Middle | A1a, A1b, A1c and A6 | C1 (needs A4a); C2 (needs B3, and A1a for the `of:` shape) |
 | Late | A4b | C3 to C6 as their workflows are adopted; the idea-relationship build after A6 |
 
@@ -211,6 +211,15 @@ where the two meet.
   - the two conflicts, `blocked-route` and `project.context`.
   It also covers the owner's spot-read of the planning drafts and review of
   the change drafts.
+- **Input from B1:** the runtime's B1 run
+  ([design inputs](../action-framework/b1-design-inputs.md)) raises:
+  - applying the existing `planning.protected-meaning` rule to
+    `idea.intent`: say which parts of an objective are its shape (outcome,
+    done items, boundaries) for the owner to approve, and which details the
+    agent decides; and use one owner stop, not two (the runtime's B1b tests
+    this as H1);
+  - the other questions listed there for A3 and A4a, including H7 (serving
+    an action as structured data).
 - **Why here:** A4a adopts the drafts these answers change, and A1b needs the
   fold answer before execute drafting.
 - **Dependencies:** A5.
@@ -244,7 +253,8 @@ where the two meet.
   enforcement criteria land in A1a and A1b.
 - **Primary real-use proof:** The runtime's renderer (C1) renders
   `idea.intent` from the text adopted here and reproduces the card that B1
-  ran on the draft. `framework.md`'s check is at zero, and `check-server`
+  ran on the draft. This wording may need to change to "the card the
+  runtime's B1b accepts". `framework.md`'s check is at zero, and `check-server`
   reports 0 problems.
 
 ### A1a. Draft the review workflow
@@ -351,7 +361,9 @@ where the two meet.
   - `docs/infrastructure-requirements.md` §1, §2 and §4;
   - the escalation rules of the owner-configured models roadmap;
   - the current kit's `session-handoff` helper, model roles and Pi
-    extension, as the baseline the launches must match.
+    extension, as the baseline the launches must match;
+  - from the runtime's B1 run, a related-targets view that shows ideas and
+    changes together.
 - **Why here:** The cutover needs it, and the runtime builds it after C3. It
   needs A3's answers to the infrastructure questions.
 - **Dependencies:** A3. It can run alongside A1. Routing rows that the A1
