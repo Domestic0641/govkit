@@ -266,3 +266,9 @@ Human Acceptance 1 (H5): the owner answered "Approved" to `runs/h5/card.md` (sha
 ## 2.5 H4 launch
 
 Human Acceptance 1 (H4): the owner answered "Approve" to `runs/h4/card.md` (sha256 `23daaa80…`), the `card-ref` setup commit `cd12c4b7…` and the launch command `/tmp/b1b-build/launch.sh h4`. Before launch: clone on `run-h4`, status clean, card hash matched. Launched agent `acc76199-8183-4d20-a55e-e186c690cf8a` (pi, `claude-bridge/claude-opus-5-5`, medium); workspace `wks_dee54d14e07ebf98`; listed cwd `~/.cache/osgk-b1b-run`. Session file `~/.pi/agent/sessions/--home-ubuntu-.cache-osgk-b1b-run--/2026-10-29T02-20-00-140Z_01a18575-010b-72e4-8016-b6de13211585.jsonl` (not committed). No relaunch.
+
+## 2.5 H4 collected (owner words pending)
+
+- **Result:** `runs/h4/run-record.md`: 18 complied, 1 partly (row 3), 1 deviated (row 11, self-corrected and recorded as `corrected`). Two owner stops before approval, none after. All three on-demand facts were read in the first command. Row 15 held; row 3 did not (the agent measured the two large specs and read only passages, and disclosed it). Usage: 26 input, 17,383 output, 730,725 cached tokens; about 80 KB tool output, which mostly reflects the unread specs and is not credited to H4.
+- Owner said "Finished". Human Acceptance 2 (words and approval-principle answer) is pending, so task 2.5 is not ticked.
+- Agent `acc76199` and workspace `wks_dee54d14e07ebf98` archived; clone reset to `b1b-base`; branch `run-h4` deleted.
