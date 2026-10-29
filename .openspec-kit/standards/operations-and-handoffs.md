@@ -1017,7 +1017,9 @@ launch on the owner's named approval source under [Owner-approved session
 launch](harness-workspaces.md#owner-approved-session-launch); when asking,
 recommend one model/reasoning pair with a short reason and list options. No,
 silence, unsupported placement or launch failure keeps the complete manual
-handoff. New-session roadmap and improvement handoffs stay manual; Change
+handoff. An owner-approved new Roadmap Develop or Improvement Capture session
+launches through the helper into the default workspace (see [Owner-approved
+session launch](harness-workspaces.md#owner-approved-session-launch)); Change
 Complete’s permitted same-session Roadmap Develop continuation launches no
 agent. This exception grants
 only that handoff, not publication or the receiver's workflow admission.

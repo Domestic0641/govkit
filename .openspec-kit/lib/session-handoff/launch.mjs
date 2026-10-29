@@ -24,9 +24,10 @@ export async function validatePair({ run, provider, model, thinking }) {
 }
 
 /** Session kinds shown in titles: `<Kind> #<n> [<marker>]`. The change name and handoff prose stay out of the title. */
-export const KINDS = ['Plan', 'Execute', 'Complete', 'Review', 'Work'];
+export const KINDS = ['Plan', 'Execute', 'Complete', 'Review', 'Work', 'Improvement', 'Roadmap'];
 const KIND_BY_ENTRY = { 'osgk-change-initiate': 'Plan', 'osgk-plan-review': 'Plan', 'osgk-change-update': 'Plan', 'osgk-change-review': 'Plan',
-  'osgk-change-execute': 'Execute', 'osgk-change-complete': 'Complete' };
+  'osgk-change-execute': 'Execute', 'osgk-change-complete': 'Complete',
+  'osgk-improvement-capture': 'Improvement', 'osgk-roadmap-develop': 'Roadmap' };
 export const kindForEntry = entry => KIND_BY_ENTRY[entry] ?? 'Work';
 
 /** Keep the attempt marker intact; without a number the title is `<Kind> [<marker>]`. */

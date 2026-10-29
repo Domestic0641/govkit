@@ -318,7 +318,12 @@ Results report selection and attempt records; no persistent registry is used.
 ## Owner-approved session launch
 
 Use `.openspec-kit/bin/session-handoff.mjs` for eligible fresh-session
-change-lifecycle handoffs into the verified workspace. Apply the configured
+change-lifecycle handoffs into the verified change workspace, and for
+Roadmap Develop and Improvement Capture launches into the project's default
+workspace. When the helper cannot start a needed session, an approved
+direct `paseo run` always passes `--workspace <id>` and is checked afterwards
+with `paseo inspect <id> --json` (the *Offered direct launch* paragraph below has the rule).
+Apply the configured
 `launch-approval` policy in [Model roles](#model-roles) first. A fresh session
 is used on entry into Change Initiate, Change Execute, and Change Complete from
 Change Review. Plan-changing work from Execute goes back to the change's planner
@@ -329,7 +334,18 @@ request for a fresh planner session is also covered. A request for an
 independent Plan or Change Review is not a session launch: the current session
 dispatches one isolated reviewer under
 [Classify the review scope and choose Stage 1](review-and-response.md#classify-the-review-scope-and-choose-stage-1).
-Roadmap Develop and Improvement Capture remain manual.
+A Roadmap Develop or Improvement Capture launch is a side launch through the
+helper's non-change form (step 4). Its approval is an explicit owner request
+for that target's session or a yes to one launch offer, recorded with the
+owner's words; a plan confirmation or lifecycle transition never approves it.
+Under `launch-approval: ask-on-escalation` that request or yes is the whole
+approval. Under `always-ask` the agent first states the launch and pair, then
+records the owner's yes as `--approval-source launch-statement-yes`, as for
+lifecycle launches; `owner-request` alone is refused. It lands in the primary checkout's `default`/`local` workspace and only while
+that checkout is on the `origin/HEAD` branch, whatever checkout the caller is
+in; otherwise the helper returns the manual handoff. It sets no role labels,
+closes no session and never returns to a planner. The source session reports
+the launch (session, workspace, status) and continues its own workflow.
 
 Plan Review after Initiate or Change Update continues in the producing session.
 Only Stage 1 leaves when Plan Review Preflight selects isolation. Change Update
@@ -421,6 +437,38 @@ fresh Execute session resumes delivery.
    Owner feedback the owner asks the receiver to assess may follow verbatim.
    The manual handoff is the same packet.
 
+   For a roadmap or improvement session, run the non-change form from any
+   checkout of the project; the target is named, not derived from the branch:
+
+   ```sh
+   node .openspec-kit/bin/session-handoff.mjs start \
+     --entry osgk-improvement-capture|osgk-roadmap-develop --target <name> \
+     [--model <model> --thinking <level>] --approval-source <owner-request|offer-yes|launch-statement-yes> \
+     --owner-words <words> --handoff <handoff>
+   ```
+
+   Use `owner-request` or `offer-yes` under `ask-on-escalation`; under
+   `always-ask` use `launch-statement-yes` with the owner's yes to your stated
+   launch.
+
+   To open such a session in another OSGK-governed project (for example OSGK
+   itself from a hosted project), run that project's own helper from that
+   project's primary checkout:
+
+   ```sh
+   cd <other project's primary checkout> && node .openspec-kit/bin/session-handoff.mjs start \
+     --entry osgk-improvement-capture|osgk-roadmap-develop --target <name> …
+   ```
+
+   The helper derives everything from that checkout, so the session lands in
+   that project's default workspace and its packet names the calling session as
+   its source. Never fall back to a direct `paseo run` when that helper fits.
+
+   Its packet is the same routing header with `for <improvement|roadmap> <name>`
+   in place of the change (`for <improvement|roadmap> <name>` instead of
+   `for change <name>`), the primary checkout's branch and commit, and the
+   source-session reference when readable.
+
    ```text
    Launch approval: <approval source> ("<owner words>") at <handoff>, for change <name> (submit `--target <name>`) / <authorized entry> at <branch>@<checkpoint> in workspace <id>.
    Provider/model/reasoning requested: pi | <provider>, <pair | unspecified>.
@@ -434,8 +482,9 @@ fresh Execute session resumes delivery.
    `--cwd`, `--new-workspace` or remote host. Detach a lifecycle session when
    inspection shows a parent, so it can outlive its launcher. After success,
    end the source session with a short launch report (session, workspace,
-   status), not a copyable continuation. Never rename a workspace to pass the
-   identity check; provisioning titles it with the branch.
+   status), not a copyable continuation; after a non-change launch, report it
+   briefly and continue the source session's own workflow instead. Never
+   rename a workspace to pass the identity check; provisioning titles it with the branch.
 6. On unresolved start, identity mismatch or failed send, return the complete
    manual packet, observed identity/reason and attempt record. Do not start
    again outside bounded recovery or retry a packet send. The receiver
@@ -549,24 +598,31 @@ source-session reference. Ask for the model/reasoning pair before every work
 launch; reuse an earlier pair only when the owner says so. Both `--model` and
 `--thinking` remain required. All launch safeguards above apply.
 
-Always use the helper for governed work and handoffs when a lifecycle or work
-launch fits, and never use direct Paseo commands to get around it.
+Always use the helper for governed work and handoffs when a lifecycle,
+non-change or work launch fits, and never use direct Paseo commands to get
+around it.
 
 **Offered direct launch.** When the owner asks for a handoff or new session
 that the helper cannot start, or when a new session would help fulfil the
 owner's request, consider whether a direct `paseo run` would work. If it would,
 offer it without waiting to be asked. State exactly what the session will do
-(working directory or workspace, workflow and target), the full prompt it will
+(workspace, workflow and target), the full prompt it will
 receive, and the provider, model and thinking level, with a recommendation.
 Then ask for approval. The raw command need not be shown. One offer may list
 several sessions. Run only the approved launches, each exactly as described.
+Take the intended workspace's identity from `paseo workspace ls --json` and
+always pass `--workspace <id>`; Paseo otherwise uses the caller's own
+workspace and ignores `--cwd`. Before sending anything, run
+`paseo inspect <id> --json` and compare its `Cwd` with the intended
+workspace's cwd. On a mismatch, run `paseo stop <id>`, send it nothing and
+report the mismatch to the owner.
 If the owner declines or does not answer, return the prompt for the owner to
 start. The launched session establishes its own Governance and admission and
 inherits no authority. `paseo send` to an existing session remains prohibited,
 except through the helper's return route to the change's planner.
 
 The helper exposes `start`, `wait`, `collect`, `end`, `detach`, `close-source`,
-`mark-planner` and read-only `profile`. `manual` returns the complete packet without Paseo effects. Paseo
+`mark-planner` and read-only `profile`; a non-change `start` takes `--target <name>`. `manual` returns the complete packet without Paseo effects. Paseo
 supports `start`, `close-source`, `mark-planner` and `profile`: review start waits,
 collects and ends; lifecycle start detaches; `close-source` stops and archives only
 a labelled executor or planner of this change, and never sends to the agent or

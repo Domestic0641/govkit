@@ -1,0 +1,14 @@
+[User] OSGK session-handoff launch. Take no action and reply only ready; your task arrives in the next message.
+ready
+[User] Launch approval: owner-request ("I approve. Please initiate this as a standalone change. And I agree with A, B, and C. (plan effect envelope: one live helper launch for target osgk-live-check-non-change-launch, stopped and archived at once)") at Change Execute task 4.1 live check, for improvement osgk-live-check-non-change-launch (submit --target osgk-live-check-non-change-launch) / osgk-improvement-capture at main@f5fed02a6f3d940eb3737dc2d8d44e6e1905a797 in workspace wks_c3e2c66ed8e08174.
+Provider/model/reasoning requested: pi, claude-bridge/claude-opus-5-5 / low.
+This approval covers this handoff only. Verify your placement matches, then run your own Governance and admission checks; if anything disagrees, ask the owner.
+Selection: model-role; role planner; tier default.
+
+Invoke the osgk-improvement-capture skill (.agents/skills/osgk-improvement-capture/SKILL.md) for target osgk-live-check-non-change-launch.
+
+## Source session
+
+Paseo agent ebf9c3d4-4664-47e2-94dd-9d76ee968335; Pi session 01a187e3-366b-75df-875b-68eb0c4e4e08, file /home/ubuntu/.pi/agent/sessions/--home-ubuntu-.paseo-worktrees-2zzjpg1o-launch-non-change-governed-sessions--/2026-10-29T13-39-37-196Z_01a187e3-366b-75df-875b-68eb0c4e4e08.jsonl. The owner's request and the discovery behind it are in that session.
+[Thought] This looks like a test launch meant to be stopped and archived immediately, so I should just verify placement quickly without making any real changes, maybe checking the branch and HEAD state.
+[Shell] cd /home/ubuntu/Dev/openspec-governance-kit && git branch --show-current && git rev-parse HEAD && git status --short | head
