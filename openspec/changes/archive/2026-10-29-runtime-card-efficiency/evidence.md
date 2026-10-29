@@ -363,3 +363,21 @@ Saved in `evidence/final-assessment.md`. Checked by me before use: the combined 
 - **Finding 1 (stale totals):** correction notes added to `runs/h3/run-record.md` (rescored 18/1/1) and `runs/h5/run-record.md` (19/1/0), as in the combined record; H6 and H2 row 3 wording aligned with the single row-3 rule (totals unchanged, 20/0/0); the §3.1 verdict rows are annotated.
 - **Finding 2 (sizes):** the `cards/combined.md` entry with `sha256` is in §3.1 (26,892 bytes, −54,666 against baseline v2; `wc -c` and `sha256sum` rerun). The §3.1 H4 saving is 2,853, the Automated Evidence 1 value (`cards/h4.md` is 78,705 bytes against v2's 81,558).
 - **Same-context rewrite of `report.md`:** run in the producing conversation over its prose targets (intro and sources, headline, §3 result paragraph, §4 row 3 bullet, one §5 limitation). Meaning and every figure are unchanged: the verdict and comparison tables, the totals and the §6 recommendations were substantially retained, because the tables and the owner-worded recommendations are exact records. A `diff` of the numbers before and after is empty.
+
+## Completion (Change Complete)
+
+- **Authority:** owner "Complete" after Human Acceptance 3 ("Accept",
+  `findings.md` round 2).
+- **Checkpoints:** accepted A `fb39f212`; integration target T `7d994534`
+  (`origin/main`).
+- **Specs:** `skip_specs: true`; no deltas; no accepted spec changed.
+- **Links:** the change has no outbound repository-relative links and no
+  incoming links; no rewrites.
+- **Roadmap:** B1b's Status in `roadmaps/action-framework/roadmap.md`
+  (taken from T, which matched the branch) set to Done with a link to
+  this archive. No other roadmap write.
+- **Practice archive** against T with the roadmap file: `passed`.
+- **Archive:** `openspec-native archive --json --yes` moved the change to
+  this path; `--compare-synced` against the saved rehearsal: `passed`.
+- **Strategy:** material consequences for C1, C3 and B2 (report §6) go
+  to Roadmap Develop separately; nothing written here.

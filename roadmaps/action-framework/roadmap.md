@@ -150,7 +150,7 @@ Item letters follow the draft. R is new.
 
 ### B1b. Card efficiency (phase 2)
 
-- **Status:** Proposed.
+- **Status:** Done; [runtime-card-efficiency](../../openspec/changes/archive/2026-10-29-runtime-card-efficiency/).
 - **Question:** Can the card be made smaller, and need fewer owner stops,
   without losing compliance? Source: B1's
   [report](../../openspec/changes/archive/2026-10-28-runtime-hand-rendered-card-run/report.md),
