@@ -72,3 +72,50 @@
   - The config was left unchanged; repairing it is the owner's call.
 - **Dispatch:** the second reviewer is dispatched with
   `--owner-decision plan-review.md#owner-decision-second-isolated-stage-1-round-1`.
+
+### Second isolated Stage 1 result
+
+- **Session:** `f649b31d-6729-4613-bf8f-efa89325c60a`, `paseo-session:
+  contained (pi-reviewer)`.
+  - Requested = observed: `claude-bridge/claude-opus-5-5` / `medium`.
+  - Reviewed checkpoint: `4f086d75`.
+- **Result:** `completed` / `review-collected`.
+  - Post-check `completed`; cleanup `true`.
+  - Validation: no problems (12,387 bytes).
+  - Limitation: cannot detect pushes, writes outside the reviewed worktree,
+    or changes to other branches, worktrees or the stash.
+- **Reviewer limitations:**
+  - it ran no tests or validation;
+  - it did not read `profiles.mjs`, `paseo.mjs` `startLifecycle`,
+    `admission.mjs` or `snapshot.mjs`;
+  - it located the insertion points by grep only.
+
+### Stage 2 assessment
+
+| Finding | Disposition | Correction |
+| --- | --- | --- |
+| F1 marker not unique per dispatch | Accepted | The D1 hash adds coverage, owner decision and owner request. The reconciliation row is restated truthfully. The spec scenarios are updated. |
+| F2 command quote breaches the accepted privacy requirement (`agent-action-runtime` *Failure metadata stays private…*) | Accepted | The fix never echoes the command. Only the recognised `session-handoff.mjs start --kind` form is named, as fixed text. The spec, proposal, D3, E7 and task 3.1 are updated. **This narrows the owner-stated "fix text names the command" and is disclosed to the owner.** |
+| F3 L1 stub cannot reach the timeout | Accepted | The readiness `wait` returns at once, and only the long wait sleeps. The stub serves `provider ls`/`models`. `PASEO_CLI` is unset, and the admission preconditions are added. A SETUP-OK preflight is added (task 5.2). |
+| F4 `reconcile-review-only` unreachable | Accepted | D2 gains the refusal placement (CLI before `packet-file-required`; `sessionHandoff` before the manual fallback). Tasks 2.2 and 2.3 are updated. |
+| F5 false `not-launched` after HEAD moves | Accepted | Guard: with no marker match but a non-archived `pi-reviewer` present, the result is `ambiguous` (`unmatched-reviewer-present`). Added to D2, the spec, E2 and task 2.1. |
+| F6a MODIFIED title inaccurate | Accepted with limit | The title is kept so the delta applies to the accepted requirement by name. The body is accurate. A rename would add churn with no behaviour value. |
+| F6b E9 fixture | Accepted | A new `sleep 5` / `timeout: 1` fixture is named. |
+| F6c ~652 site | Accepted | The command is classified only at ~668; ~652 gets only the cause rename. |
+| F6d archived recovery text | Accepted | The text now says the result may have been collected but was lost. |
+
+All are bounded corrections. None replaces the result or its framing. They were
+applied under presiding Stage 2 authority.
+
+## Round 2 (bounded, context-integrated)
+
+- **Coverage:** `bounded`; rigor Focused. Stage 1 ran in this session; there
+  was no helper call.
+- **Checks made:**
+  - every correction appears consistently in the proposal, design, specs and
+    tasks;
+  - no quote/120-character text remains;
+  - strict validation is `valid`;
+  - the practice archive was re-run (below).
+- **New findings:** none.
+- **Stability:** the plan is stable, pending the practice archive.

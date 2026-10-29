@@ -32,17 +32,16 @@ confirmation attempt SHALL be reported as `osgk-native-timeout` with class
 `reconcile`. Its fix SHALL not suggest an owner interruption, and SHALL
 direct the agent to establish the command's effects before rerunning it. An
 aborted command SHALL keep `osgk-native-interruption` with class
-`owner-action`. Both fixes SHALL quote the command, truncated to 120
-characters.
+`owner-action`. Neither fix SHALL echo the command or its arguments.
 
 #### Scenario: Review start reaches its time limit
 - **WHEN** `session-handoff.mjs start --kind plan …` is killed by its Bash time limit and no confirmation attempt was discovered
-- **THEN** the error names `osgk-native-timeout`, class `reconcile`, quotes the command and directs the agent to `session-handoff.mjs reconcile` with the same options
+- **THEN** the error names `osgk-native-timeout`, class `reconcile`, names the `session-handoff.mjs start --kind` form as fixed text and directs the agent to run `reconcile` with the same options
 
 #### Scenario: Other command reaches its time limit
 - **WHEN** any other command is killed by its Bash time limit with no confirmation attempt
-- **THEN** the error names `osgk-native-timeout`, class `reconcile`, quotes the command and says to check its effects before rerunning, without mentioning the owner as a cause
+- **THEN** the error names `osgk-native-timeout`, class `reconcile`, contains none of the command's text and says to check its effects before rerunning, without mentioning the owner as a cause
 
 #### Scenario: Owner aborts a command
 - **WHEN** a command is aborted and no confirmation attempt was discovered
-- **THEN** the error names `osgk-native-interruption` with class `owner-action`, its existing advice and the quoted command
+- **THEN** the error names `osgk-native-interruption` with class `owner-action`, its existing advice and none of the command's arguments

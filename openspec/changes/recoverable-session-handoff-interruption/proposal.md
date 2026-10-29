@@ -29,8 +29,9 @@ Three gaps caused this:
 ## What Changes
 
 - **Fixed review marker.** For `--kind plan|change` starts, the title marker
-  is the first 8 hex digits of a sha256 over the review kind, change, round and
-  checkpoint (which the helper derives from the worktree). Lifecycle and
+  is the first 8 hex digits of a sha256 over the review kind, change, round,
+  checkpoint (which the helper derives from the worktree), coverage, owner
+  decision and owner request. Lifecycle and
   `--work` starts keep the random marker.
 - **New read-only `reconcile` operation.** `session-handoff.mjs reconcile
   --kind plan|change --coverage … --round <n> [--model … --thinking …]` takes
@@ -46,12 +47,13 @@ Three gaps caused this:
   Each result carries recovery text.
 - **New `osgk-native-timeout` code.** A Bash `timeout` with no confirmation
   attempt now gets this code and a new recovery class, `reconcile`. It doesn't
-  suggest that the owner interrupted the command. The fix text quotes the first
-  120 characters of the interrupted command. For `session-handoff.mjs start
-  --kind` it points to `reconcile`. For any other command it says to check
-  that command's effects before running it again. An `abort` keeps
-  `osgk-native-interruption` and its current advice, and its fix text also
-  names the command.
+  suggest that the owner interrupted the command. It never echoes the command or its arguments, under the accepted
+  failure-metadata privacy requirement. For the recognised form
+  `session-handoff.mjs start --kind`, the fix names that form as fixed text
+  and points to `reconcile`. For any other command it says to check the
+  command's effects before running it again. An `abort` keeps
+  `osgk-native-interruption` and its current advice. For the recognised
+  form it also names the form.
 - **Documented time limit.** The helper usage text, the dispatch section of
   `review-and-response.md`, `harness-workspaces.md` and the handoff steps of
   Plan Review, Change Review and Change Execute will say three things:

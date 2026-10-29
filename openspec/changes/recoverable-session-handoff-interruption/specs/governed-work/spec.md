@@ -18,14 +18,14 @@ The helper's Paseo implementation SHALL expose only start, `close-source`, `mark
 ## ADDED Requirements
 
 ### Requirement: Review starts use a marker a later process can rebuild
-For an isolated review start, the helper SHALL derive the title's launch marker deterministically from the review kind, change, round and the checkpoint derived from the worktree, as the first 8 hex digits of a sha256 digest. Lifecycle and `--work` starts SHALL keep a random marker. The helper SHALL NOT persist markers.
+For an isolated review start, the helper SHALL derive the title's launch marker deterministically from the review kind, change, round, the checkpoint derived from the worktree, coverage, owner decision and owner request, as the first 8 hex digits of a sha256 digest. Lifecycle and `--work` starts SHALL keep a random marker. The helper SHALL NOT persist markers.
 
 #### Scenario: Same review identity yields the same marker
-- **WHEN** a review start and a later process use the same kind, change, round and worktree checkpoint
+- **WHEN** a review start and a later process use the same review options and worktree checkpoint
 - **THEN** both compute the same 8-hex marker, and the started session's title contains it
 
 #### Scenario: Any identity field differs
-- **WHEN** the kind, change, round or checkpoint differs
+- **WHEN** any of those inputs differs, including an owner-approved repeat dispatch with a different owner decision
 - **THEN** the marker differs
 
 ### Requirement: Reconcile makes only read-only Paseo calls
@@ -43,8 +43,12 @@ Reconcile SHALL match sessions by the marker and the resolved workspace cwd, ins
 - **THEN** reconcile reports `launched` with its ID and state, and its recovery says not to restart the round and to tell the owner that the result and post-check were lost
 
 #### Scenario: Reviewer was never started
-- **WHEN** no session with the marker exists in the workspace
+- **WHEN** no session with the marker and no other non-archived `pi-reviewer` session exists in the workspace
 - **THEN** reconcile reports `not-launched`, and its recovery allows one rerun of the same start
+
+#### Scenario: Unmatched reviewer is present
+- **WHEN** no session has the marker but a non-archived `pi-reviewer` session exists in the workspace
+- **THEN** reconcile reports `ambiguous` with those sessions and does not allow a rerun
 
 #### Scenario: Several or unverifiable candidates
 - **WHEN** more than one candidate exists, or the single candidate cannot be inspected or does not match

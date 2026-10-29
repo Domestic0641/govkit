@@ -7,10 +7,8 @@ design.
 ## 1. Fixed review marker
 
 - [ ] 1.1 In `.openspec-kit/lib/session-handoff/review.mjs`, add an exported
-  `reviewMarker({ reviewKind, change, round, checkpoint })` exactly as
-  specified in design D1 (sha256 over
-  `osgk-review\n<kind>\n<change>\n<round>\n<checkpoint>`, first 8 hex
-  digits). Pass it as `marker` to `launchSession` in `startReview`. Leave
+  `reviewMarker({ reviewKind, change, round, checkpoint, coverage, ownerDecision, ownerRequest })`
+  exactly as specified in design D1. Pass it as `marker` to `launchSession` in `startReview`. Leave
   lifecycle and `--work` starts unchanged.
 - [ ] 1.2 In `.openspec-kit/lib/session-handoff/launch.mjs`:
   - extract the marker + cwd candidate filter used after a failed start into
@@ -27,15 +25,18 @@ design.
   makes the same identity checks and `selectPair` call as `startReview`. Its
   only Paseo calls are `project ls`, `workspace ls`, `ls --all --json` and
   `inspect`. It returns `launched` (with `sessionId`, `state`), `not-launched`,
-  `duplicate` or `ambiguous`, each with `marker`, `operation: 'reconcile'`,
+  `duplicate` or `ambiguous` (including `unmatched-reviewer-present`), each with `marker`, `operation: 'reconcile'`,
   the checkpoint used and the D2 recovery text.
 - [ ] 2.2 In `.openspec-kit/lib/session-handoff/index.mjs`:
   - add `reconcile` to `OPERATIONS`;
   - route `paseo-review` reconcile to `reconcileReview`;
-  - refuse any other implementation with `reconcile-review-only`;
+  - refuse any other implementation with `reconcile-review-only`, before the
+    manual fallback (design D2, refusal placement);
   - keep the refusal of separate `wait`/`collect`/`end`/`detach` calls.
 - [ ] 2.3 In `.openspec-kit/bin/session-handoff.mjs`:
   - parse `reconcile` and apply `coverageRefusal` as for `start`;
+  - refuse `reconcile` without `--kind` with `reconcile-review-only`,
+    before the `packet-file-required` check;
   - add the reconcile usage form and the blocking / 660 s note to `USAGE`
     (design D4).
 - [ ] 2.4 Tests E2, E3 and E4.
@@ -49,11 +50,12 @@ design.
   - give `confirmationFailureDetails` the `osgk-native-timeout` code for
     that cause before an attempt;
   - add the `FAILURE_RECOVERY` row with class `reconcile`;
-  - append the quoted command (120 chars + "…") to both fixes, with the
-    reconcile pointer for `session-handoff.mjs start … --kind`.
+  - classify `params.command` at the ~668 site only, never echoing it,
+    and use the fixed form name and the reconcile pointer for
+    `session-handoff.mjs start … --kind` (design D3).
 - [ ] 3.2 Keep the `abort` path and its existing text unchanged apart from the
   appended command line.
-- [ ] 3.3 Tests E6–E9 in `tests/pi-extension.test.mjs`. Add `reconcile` to
+- [ ] 3.3 Tests E6–E9 (E9 with a new timeout fixture) in `tests/pi-extension.test.mjs`. Add `reconcile` to
   the recovery-class allowlist.
 - [ ] 3.4 Add the `reconcile` row to the class table in
   `.openspec-kit/docs/governance-confirmation.md` (design D3 wording).
@@ -81,7 +83,7 @@ design.
 
 - [ ] 5.1 Run `node --test tests/session-handoff.test.mjs tests/pi-extension.test.mjs`,
   then the full repository test suite. Record the results in `evidence.md`.
-- [ ] 5.2 Run live check L1 per design § Live check L1, and record a per-run
+- [ ] 5.2 Run the L1 SETUP-OK preflight, then live check L1 per design § Live check L1, and record a per-run
   record in `evidence.md`. If L1 cannot run, ask the owner for a waiver and
   record it as **waived**.
 - [ ] 5.3 Run `openspec validate recoverable-session-handoff-interruption --strict`.

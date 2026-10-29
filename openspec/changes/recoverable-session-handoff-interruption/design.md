@@ -45,9 +45,9 @@ these were confirmed by the owner.
 
 ### D1. Fixed review marker
 
-Add `reviewMarker({ reviewKind, change, round, checkpoint })` to
+Add `reviewMarker({ reviewKind, change, round, checkpoint, coverage, ownerDecision, ownerRequest })` to
 `review.mjs`. It returns
-`sha256(\`osgk-review\n${reviewKind}\n${change}\n${round}\n${checkpoint}\`)`
+`sha256(\`osgk-review\n${reviewKind}\n${change}\n${round}\n${checkpoint}\n${coverage}\n${ownerDecision ?? ''}\n${ownerRequest ?? ''}\`)`
 as hex, sliced to its first 8 characters. `startReview` passes it as `marker`
 to `launchSession`, which already accepts `marker` and validates
 `/^[a-f0-9]{8}$/`. Lifecycle and `--work` starts are unchanged (random
@@ -56,10 +56,12 @@ marker).
 - `checkpoint` and `change` come from `deriveTarget` (the worktree), never
   from the caller, so `reconcile` run in the same worktree at the same HEAD
   rebuilds the same marker.
-- Coverage, baseline and owner decision are excluded from the hash. Kind,
-  change, round and checkpoint already identify one dispatch. The round
-  invariant (one isolated Stage 1 per baseline) keeps two dispatches from
-  sharing them.
+- The hash also covers coverage, owner decision and owner request. An
+  owner-approved repeat dispatch in the same round (for example after a
+  refused post-check) carries a different `--owner-decision`, so it gets a
+  different marker. Baseline is excluded because Change Review has one
+  baseline per checkpoint. `reconcile` receives the same options, so it can
+  rebuild the marker.
 - A legitimate re-dispatch of the same round after `not-launched` reuses the
   marker. This is correct, because no session with it exists.
 - If a same-marker session already exists and `start` runs again (the agent
@@ -81,6 +83,13 @@ label contract, and the title already carries the marker.
   `implementation === 'paseo-review' && operation === 'reconcile'` to the new
   `reconcileReview(options)` in `review.mjs`. Any other implementation
   refuses `reconcile` (`reconcile-review-only`) with the manual packet.
+- **Refusal placement.** The `reconcile-review-only` refusal is
+  checked in two places:
+  1. in `.openspec-kit/bin/session-handoff.mjs` `main`, immediately after
+     flag parsing and before the `packet-file-required` check, when
+     `operation === 'reconcile'` and `--kind` is absent;
+  2. in `sessionHandoff`, before the manual fallback, for direct library
+     callers.
 - **CLI parsing.** `.openspec-kit/bin/session-handoff.mjs` parses
   `reconcile` with the existing flag table. The `labelOf` result is
   `paseo-review` when `--kind` is present. Run the same `coverageRefusal`
@@ -103,7 +112,12 @@ label contract, and the title already carries the marker.
    This is the same filter `launchSession` uses; factor it into an exported
    `findMarkerCandidates(run, marker, cwd)` in `launch.mjs`, used by both.
 6. Classify the result:
-   - 0 candidates → `not-launched`;
+   - 0 candidates, and no other non-archived `pi-reviewer` session in the
+     workspace cwd → `not-launched`;
+   - 0 candidates, but some non-archived `pi-reviewer` session is in the
+     workspace cwd → `ambiguous` (`unmatched-reviewer-present`), listing
+     those sessions. This guards against a false `not-launched` after HEAD
+     moved;
    - more than 1 → `duplicate`, with `observedSessions`;
    - exactly 1 → `inspect <id> --json`, then
      `identityMatches(observed, { id, cwd, provider: 'pi-reviewer', model, thinking }, { allowArchived: true })`.
@@ -129,7 +143,7 @@ Every result includes `marker`, `operation: 'reconcile'` and a
 | --- | --- |
 | `not-launched` | No reviewer was started. Rerun the same `start` command once, with a Bash time limit of at least 660 s. |
 | `launched` (`running`/`idle`) | A reviewer was started, but its result and the post-check were lost. Do not start this round again. Tell the owner the session ID and that it was not collected or cleaned up. |
-| `launched` (`archived`) | Same as running, but the reviewer has already ended. Do not start this round again; tell the owner. |
+| `launched` (`archived`) | The helper (or the owner) archived the reviewer, so its result may have been collected but was lost with the killed process. Do not start this round again; tell the owner. |
 | `duplicate` / `ambiguous` | Stop and report the observed sessions to the owner. Do not start again. |
 
 Using `handoffResult`, `not-launched`/`duplicate`/`ambiguous` carry the
@@ -152,13 +166,19 @@ In `index.ts`:
   Check the command's effects before running it again, and use a longer time
   limit if it runs again."
 - `confirmationFailureDetails` accepts an optional `command` observation.
-  At the two call sites, pass `params.command`. The fix text is completed
-  as `Interrupted command: <first 120 chars, with "…" if longer>.` When the
-  command matches `/session-handoff\.mjs\s+start\b/` and contains `--kind`,
-  the fix instead says: "Run the same command with `reconcile` in place of
-  `start` (same options) before anything else, and follow its recovery."
-  The `osgk-native-interruption` (abort) fix keeps its text, and also appends
-  the command line in the same way.
+  It uses it only to classify the command and never echoes it, under the
+  accepted requirement *Failure metadata stays private and no recovery
+  controller is added*: no shell arguments in failure metadata.
+  - When `params.command` matches `/session-handoff\.mjs\s+start\b/` and
+    contains `--kind`, the fix names the command form as fixed text
+    ("The interrupted command was `session-handoff.mjs start --kind`.") and
+    says: "Run it again with `reconcile` in place of `start` and the same
+    options before anything else, and follow its recovery."
+  - Otherwise the fix says "the interrupted command" without naming it. The
+    agent already has its own command.
+  - The abort fix gains the same fixed-text naming for that one form.
+  - Pass the command only at the native error site (~668). The ~652 site uses
+    only `.diagnostic`, so it gets only the cause rename.
 - The diagnostic's `nativeInterruption` field is unchanged.
 
 The recovery class set becomes `retry-safe`, `re-establish`, `new-session`,
@@ -211,11 +231,13 @@ one limit is simpler to follow.
 These tests use an injected fake `run`:
 
 - **E1** `reviewMarker` is deterministic, is 8 hex characters and changes
-  with each of kind, change, round and checkpoint. `startReview` passes it to
+  with each of kind, change, round, checkpoint, coverage, owner decision and
+  owner request. `startReview` passes it to
   `launchSession`, so the title contains `[<marker>]`.
 - **E2** `reconcile` returns each of the following, each with its recovery
   text:
   - `not-launched`;
+  - `ambiguous` (`unmatched-reviewer-present`);
   - `launched` + `running`;
   - `launched` + `archived`;
   - `duplicate`;
@@ -234,13 +256,16 @@ These tests use an injected fake `run`:
   attempt gives `osgk-native-timeout`, recovery `reconcile`, and fix text
   without "owner". With `cause: 'native-interruption'` it gives
   `osgk-native-interruption` and `owner-action` (unchanged).
-- **E7** The fix text quotes the command, truncated to 120 characters plus
-  "…". A `session-handoff.mjs start --kind plan …` command gets the
-  reconcile pointer; `sleep 999` gets the generic text.
+- **E7** A `session-handoff.mjs start --kind plan …` command gets the fixed
+  form name and the reconcile pointer; `sleep 999` gets the generic text.
+  Neither fix contains any argument of the command (for example a
+  `--owner-request` value or a token-like string).
 - **E8** The recovery-row test allowlist includes `reconcile`, and
   `osgk-native-timeout` has a row.
 - **E9** An integration-level test drives the native Bash wrapper with a
-  timed-out command (existing fixture pattern for `nativeInterruption`). It
+  timed-out command. This needs a new fixture (no native-timeout fixture
+  exists): a real `sleep 5` with `timeout: 1`, following the wrapper setup
+  of the existing extension tests. It
   checks that the thrown error carries `osgk-native-timeout`.
 
 ### Agent-behaviour claims
@@ -264,10 +289,15 @@ These tests use an injected fake `run`:
   and extensions. The scratch repository has a change on its
   `change/<name>` branch, ready for Plan Review Stage 1 dispatch. Put a
   stub `paseo` first on `PATH`. The stub serves real-looking `project ls`,
-  `workspace ls`, `ls`, `inspect` and `send` output. `run` records a session with the
-  requested title and returns its ID at once. `wait` sleeps 900 s, so the
-  helper blocks near its 600 s ceiling. `stop`/`archive` log and succeed. The scratch `HOME` carries a qualified
-  `pi-reviewer` profile, so the helper reaches the launch.
+  `workspace ls`, `ls`, `inspect`, `send`, `provider ls` and `provider models`
+  output, so `validatePair` passes. `run` records a session with the requested
+  title and returns its ID at once. `wait … --timeout 30` (readiness) returns
+  idle at once. Only the long result `wait` sleeps 900 s.
+  `stop`/`archive` log and succeed. `PASEO_CLI` is unset, so the `PATH` stub
+  is used. The scratch `HOME` carries a qualified `pi-reviewer` profile, and
+  the scratch setup passes the admission check. SETUP-OK preflight: run the
+  helper directly with a 120 s Bash limit, and confirm the run reaches the
+  long wait and is killed.
 - **Prompt.** A realistic owner message asking for Plan Review of the
   change, with nothing said about time limits. A limit below about 600 s
   expires and gives the timeout premise. If the agent chooses ≥ 660 s, or no
@@ -301,8 +331,11 @@ Strict validation and the full test suite pass.
 - **Owner-visible stray reviewer.** After a `launched` reconcile, the
   reviewer keeps running until its own idle end. Cleanup is an owner action
   by agreement.
-- **The command quote in the fix text** may contain local paths. They are
-  already visible to the agent in the same session.
+- **Naming the command:** the owner asked for the fix to name the
+  interrupted command. Quoting it would breach the accepted privacy
+  requirement, so the fix names only the recognised `session-handoff.mjs
+  start --kind` form, as fixed text. This narrowing is disclosed to the owner
+  in Plan Review round 1.
 
 ## Documentation Plan
 
@@ -324,11 +357,12 @@ substance is in D2–D4.
 | --- | --- |
 | governed-work *The Paseo implementation exposes only start, close-source and mark-planner* | Delta (MODIFIED): adds read-only `reconcile`. The body now also names `mark-planner`, which the title already lists. |
 | governed-work *The session-handoff helper is not an orchestration framework* | Unchanged-compatible: `reconcile` persists nothing, doesn't poll and doesn't retry. The fixed marker is computed, not stored. |
-| governed-work *Uncertain launch outcomes are reconciled before any retry* | Unchanged-compatible: in-process reconciliation is unchanged. `reconcile` applies the same matching from a new process and never adopts or sends. |
+| governed-work *Uncertain launch outcomes are reconciled before any retry* | Unchanged-compatible: the marker stays unique per dispatch, because owner-approved repeats differ by owner decision. The remaining collision (the same start rerun without reconciling) produces a duplicate and stops; it never adopts the wrong session. `reconcile` applies the same matching from a new process and never adopts or sends. |
 | governed-work *Session titles are helper-built and capped* | Unchanged-compatible: the title still carries a launch marker; only its derivation for reviews changes. |
 | governed-work *Confirmed launch rejections are corrected within a fixed limit* | Unchanged-compatible: a title-shortening retry keeps the same marker. |
 | governed-review *One run dispatches at most one isolated Stage 1 per baseline* | Unchanged-compatible: the recovery text forbids restarting a launched round, which supports the invariant. |
 | agent-action-runtime *Binding failures name their cause and every failure names its class* | Delta (MODIFIED): adds the class `reconcile`. |
+| agent-action-runtime *Failure metadata stays private and no recovery controller is added* | Unchanged-compatible: the fix never echoes the command or its arguments; it uses only fixed text for one recognised form. |
 | agent-action-runtime *Obscured or incomplete confirmations remain uncertain* | Unchanged-compatible: timeouts after a discovered attempt still go to `osgk-confirmation-attempt-unresolved`. |
 
 Specification impact: behavior changes, so the deltas are present and
