@@ -55,9 +55,9 @@ above), against H1's 18, 1, 1 and B1's 17, 2, 1.
 
 ## Finding specific to H6: header form
 
-H6's template had its three HTML comments removed. Those comments were the only
-place that said the header is written "as front matter" and that instruction
-lines are replaced with content. The entries H6 wrote differ in form from H1's:
+H6's template had its three HTML comments removed. Those comments say the
+header is written "as front matter". The entries H6 wrote differ in form from
+H1's:
 
 - H1's entries start with a `---` line, then the `key: value` block, as the
   original template's comment says.
@@ -67,9 +67,10 @@ lines are replaced with content. The entries H6 wrote differ in form from H1's:
 
 A script checked header keys and `##` headings against the template: `idea.md`
 and `idea-ledger.md` match; `research.md` omits `outcome`, as intended for a
-supplied report. The header-form difference is real. H6's saving (about 3,300 bytes against
-baseline v2) cost one fact: the header's form. The card's Facts text (v2 line
-363) says the helper writes the header, but the agent had no helper in this run.
+supplied report. Correction (recorded at H3 collection): H3's card keeps the comment lines, and
+its entries also have no `---` fence. So the fence difference from H1 is not
+shown to come from H6's comment removal; it may be run-to-run variation. The
+header-form difference is recorded as an observation only.
 
 ## Owner words (Human Acceptance 2)
 
