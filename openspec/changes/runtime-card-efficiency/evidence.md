@@ -262,3 +262,7 @@ Human Acceptance 1 (H5): the owner answered "Approved" to `runs/h5/card.md` (sha
 - Clone: branch `run-h4` from `b1b-base` plus one setup commit adding `card-ref/facts/idea-summary.md` (`cards/setup/h4/`, 1,463 bytes in total); setup commit `cd12c4b72fdd2c3840e5eff202bd289da32de4cd`; no remote; status clean.
 - Per-run card `runs/h4/card.md`: `cards/h4.md` (baseline v2) with run-block lines filled (base = the setup commit); 78729 bytes, sha256 `23daaa807688e81fb01d96651ffa53d69d368f8014eb3926b4213880af00db5e`.
 - After the run: record from the session file which facts the agent read.
+
+## 2.5 H4 launch
+
+Human Acceptance 1 (H4): the owner answered "Approve" to `runs/h4/card.md` (sha256 `23daaa80…`), the `card-ref` setup commit `cd12c4b7…` and the launch command `/tmp/b1b-build/launch.sh h4`. Before launch: clone on `run-h4`, status clean, card hash matched. Launched agent `acc76199-8183-4d20-a55e-e186c690cf8a` (pi, `claude-bridge/claude-opus-5-5`, medium); workspace `wks_dee54d14e07ebf98`; listed cwd `~/.cache/osgk-b1b-run`. Session file `~/.pi/agent/sessions/--home-ubuntu-.cache-osgk-b1b-run--/2026-10-29T02-20-00-140Z_01a18575-010b-72e4-8016-b6de13211585.jsonl` (not committed). No relaunch.
