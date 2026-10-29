@@ -434,6 +434,18 @@ test('the Paseo CLI takes request fields without a packet file', async () => {
   } finally { await rm(dir, { recursive: true, force: true }); }
 });
 
+test('Paseo stderr stays out of the helper output when a caller merges the streams', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'osgk-paseo-stderr-'));
+  try {
+    const stub = join(dir, 'paseo');
+    await writeFile(stub, '#!/bin/sh\necho "Using workspace stub" >&2\necho "[]"\n', { mode: 0o755 });
+    const output = execFileSync('sh', ['-c', `"${process.execPath}" .openspec-kit/bin/session-handoff.mjs profile --kind plan 2>&1`],
+      { encoding: 'utf8', env: { ...process.env, PASEO_CLI: stub } });
+    assert.equal(JSON.parse(output).status, 'completed');
+    assert(!output.includes('Using workspace'));
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
 test('the shared Stage 1 contract is read whole from the standard', () => {
   const contract = readStage1Contract(process.cwd());
   assert(contract.startsWith('## Stage 1 — inspect and challenge\n'));

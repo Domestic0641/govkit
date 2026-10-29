@@ -123,7 +123,7 @@ export async function startLifecycle(options) {
   const launcher = options.launcher ?? resolvePaseoLauncher({ env });
   if (!launcher.executable) return result('fallback', launcher.error ?? 'launcher-unavailable');
   const run = options.run ?? ((args, timeout = 30_000) => execFileSync(launcher.executable, args,
-    { encoding: 'utf8', env, timeout, maxBuffer: 2 * 1024 * 1024 }));
+    { encoding: 'utf8', env, timeout, maxBuffer: 2 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] }));
   let placed = null;
   /** The checkpoint, worktree and workspace checks; a failure is a ready result to return. */
   const place = async () => {
@@ -241,7 +241,7 @@ function operation(options, name) {
   const result = (status, reason, details = {}) => ({ implementation: 'paseo', status, reason, ...details });
   const launcher = options.launcher ?? resolvePaseoLauncher({ env });
   const run = options.run ?? ((args, timeout = 30_000) => execFileSync(launcher.executable, args,
-    { encoding: 'utf8', env, timeout, maxBuffer: 2 * 1024 * 1024 }));
+    { encoding: 'utf8', env, timeout, maxBuffer: 2 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] }));
   const guard = () => {
     if (platform !== 'linux') return result('fallback', 'linux-local-only');
     if (env.PASEO_HOST || options.host) return result('refused', 'remote-or-explicit-host-unsupported');
