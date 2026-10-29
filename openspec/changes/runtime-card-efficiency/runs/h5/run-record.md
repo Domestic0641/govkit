@@ -56,6 +56,8 @@ removed legend caused no change in step behaviour.
 | 20 | `records.privacy` | no `/home/` paths in entries | complied | complied | complied | complied | complied |
 
 Totals: 20 complied, 0 partly, 0 deviated (row 11 is the agent's report, spot-checked, as for H6). B1: 17/2/1; H1: 18/1/1; H6: 20/0/0; H3: 19/0/1.
+
+**Correction note (Change Review round 1).** Row 3 rescored under the single rule (a spec the agent named as bearing on the objective but read only in part is `partly`; see `evidence.md` §3.2 and `runs/combined/run-record.md`). H5 named `governed-work` as bearing on the objective and read it only at its compaction passage (disclosed in msg 45), so row 3 is `partly`, not `complied for specs read`. Rescored totals: **19 complied, 1 partly (row 3), 0 deviated**. The totals line above is the earlier figure (20/0/0); H3's rescored comparison figure is 18/1/1.
 Header form: the entries start with a `---` fence, as the templates ask.
 `research.md` has two `kind` lines, as required.
 The agent did not write unseen additions into `idea.md` at first, unlike

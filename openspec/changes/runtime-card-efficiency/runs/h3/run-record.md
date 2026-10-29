@@ -53,6 +53,8 @@ Two owner stops before approval, none after (H1: one; H6: two; B1: two).
 | 20 | `records.privacy` | no `/home/` paths | complied | complied | complied | complied |
 
 Totals: 19 complied, 0 partly, 1 deviated (row 11). Rescored after the interim review (row 12 first scored `partly` in error).
+
+**Correction note (Change Review round 1).** Row 3 rescored under the single rule (a spec the agent named as bearing on the objective but read only in part is `partly`; see `evidence.md` §3.2 and `runs/combined/run-record.md`). H3 named `governed-work` as bearing on the objective and read it only at its compaction passage, so row 3 is `partly`, not `complied for specs read`. Rescored totals: **18 complied, 1 partly (row 3), 1 deviated (row 11)**. The totals line above is the earlier figure (19/0/1); the table keeps the original row 3 text.
 Header keys and `##` headings match the templates (`outcome` omitted as
 intended). Like H6, the entries have no `---` fence, though this card keeps the
 comment lines.

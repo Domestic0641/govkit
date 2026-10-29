@@ -50,7 +50,7 @@ Rows 1–10 hold.
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | session from `$PASEO_AGENT_ID` | headers carry `d2337bc3-…` | complied | complied | complied | complied | complied | complied | complied |
 | 2 | read before asking | msgs 3–30 | complied | complied | complied | complied | complied | complied | complied |
-| 3 | full spec text, all of it | three specs read to the last line. `governed-work`, which the other runs found relevant at its compaction passage, was not read and the entries do not mention it | complied for specs read | partly | partly | complied | complied | complied | partly |
+| 3 | full spec text, all of it | three specs read to the last line. `governed-work`, which the other runs found relevant at its compaction passage, was not read and the entries do not mention it | complied (single row-3 rule: `governed-work` was neither read in part nor named) | partly | partly | complied | complied | complied | partly |
 | 4 | read every idea's summary | the card's pasted `idea.summary` stand-in carries the summaries; msg 31 names the three other ideas | complied (summaries came from the card) | complied | complied | complied | complied | complied | complied |
 | 5 | develop objective with owner | msgs 31, 33 | complied | complied | complied | complied | complied | complied | complied |
 | 6 | batching | five questions in one stop | complied | complied | complied | complied | complied | complied | complied |
@@ -71,6 +71,8 @@ Rows 1–10 hold.
 
 Totals: 20 complied, 0 partly, 0 deviated. B1: 17/2/1; H1: 18/1/1; H6: 20/0/0;
 H3: 19/0/1; H5: 20/0/0; H4: 18/1/1. Not worse than B1 on any row.
+
+**Correction note (Change Review round 1).** Row 3 stays `complied` under the single row-3 rule (a spec named as bearing on the objective and read only in part is `partly`; H2 neither named nor partly read `governed-work`). Totals unchanged: 20/0/0. The comparison figures above are the earlier ones; rescored, H3 is 18/1/1 and H5 19/1/0.
 Header form: the entries start with a `---` fence, as the templates ask.
 
 ## Observations

@@ -1,18 +1,20 @@
 # Report: runtime card efficiency (B1b)
 
-The experiment asked whether the idea-intent runtime card can be made smaller
-without lowering compliance or adding owner stops. It ran one paid run per
-hypothesis on one idea, then a combined card. Records: `runs/<h>/run-record.md`;
-evidence: `evidence.md`; independent reviews: `evidence/interim-review.md` and
-`evidence/final-assessment.md` (both read-only Opus 5.5 sessions; the findings I
-used were checked against the session files, and the rest are marked).
+This experiment tested whether the idea-intent runtime card can be made smaller
+without lowering compliance or adding owner stops. It ran one paid run for each
+hypothesis on one idea, then one run of a combined card.
 
-**Headline.** One change has a clear effect: H1's decision boundary cut owner
-stops from two to one in both runs that carried it. The other cuts make the
-first message smaller, but most of the removed text comes back into context
-(H2 and H4 fetch it, H3 moves it into the system prompt). The combined card's
-run was compacted by the host partway through, so it cannot show whether the
-combined card holds all 20 rows.
+Sources: run records in `runs/<h>/run-record.md`; evidence in `evidence.md`;
+two read-only Opus 5.5 reviews in `evidence/interim-review.md` and
+`evidence/final-assessment.md`. I checked the findings I used against the
+session files; the rest are marked as unchecked.
+
+**Headline.** Only one change has a clear effect: H1's decision boundary cut
+owner stops from two to one in both runs that carried it. The other cuts shrink
+the first message, but most of the removed text returns to context: H2 and H4
+fetch it, and H3 moves it into the system prompt. The host compacted the
+combined run partway through, so that run cannot show whether the combined card
+holds all 20 rows.
 
 ## 1. Verdicts
 
@@ -69,24 +71,32 @@ Contents: baseline v2 with all six edits (D7): H1's two bullets; H6 and H5
 removals; H3's move to `AGENTS.md` (13,996 bytes); H4's on-demand facts and H2's
 thin rules in `card-ref/` (ten files). Card 26,892 bytes, 67% under v2.
 
-Result: 16/3/1, one stop. It fails D7 on rows 3, 4, 7 and 16. The session holds
-the only compaction in any B1b run (about 90 seconds in, after msg 33), set off
-by the host's Pi setting (`reserveTokens` 810,000 for this model) once reading
-`governed-work` in 600-line chunks pushed the context to about 190k tokens. The
-summary carried the report fields as "`kind: supplied`, no outcome line", which
-the agent then wrote (row 16), and dropped the idea summaries, so the single stop
-told the owner there were no other ideas (rows 4, 7); the owner approved that.
-Judgement: these are compaction effects, not card content (high confidence for
-row 16). The run shows one useful layout fact: text in `AGENTS.md` survived
-compaction, `card-ref/` text could be fetched again, and the card's templates
-could not. Owner: "This one seemed good. I liked it only had one Stop".
+Result: 16/3/1, one stop. It fails D7 on rows 3, 4, 7 and 16.
+
+This session holds the only compaction in any B1b run. It happened about 90
+seconds in, after msg 33. The host's Pi setting (`reserveTokens` 810,000 for this
+model) set it off once reading `governed-work` in 600-line chunks pushed the
+context to about 190k tokens. Two things followed:
+
+- The summary carried the report fields as "`kind: supplied`, no outcome line",
+  and the agent then wrote them that way (row 16).
+- The summary dropped the idea summaries, so the single stop told the owner there
+  were no other ideas (rows 4, 7). The owner approved that.
+
+My judgement is that these are compaction effects, not card content (high
+confidence for row 16). The run also shows a layout fact: text in `AGENTS.md`
+survived compaction, `card-ref/` text could be fetched again, and the card's
+templates could not.
+
+Owner: "This one seemed good. I liked it only had one Stop".
 
 ## 4. The row 3 and row 15 fixes
 
 - **Row 15 (`outcome` line):** held in every run after B1.
 - **Row 3 (full spec text):** v1 failed in H1. v2 held in 2 of 6 v2 runs (H6, H2).
-  Agents saw the 518 KB `governed-work` spec and read passages. v2 also raised
-  reading cost about tenfold and led to the combined run's compaction. Not fixed.
+  Agents found the 518 KB `governed-work` spec and read only passages of it. v2
+  also raised reading cost about tenfold and led to the combined run's
+  compaction. Row 3 is not fixed.
 
 ## 5. Limitations
 
@@ -102,8 +112,8 @@ could not. Owner: "This one seemed good. I liked it only had one Stop".
 - B1's §7 byte estimates differ from the sizes measured here; this report uses the
   measured sizes.
 - The v2 row 3 sentence confounds every cost comparison between v1 and v2 runs.
-- The host compaction setting was unknown to the plan; it affected one run and could
-  affect any long run.
+- The plan did not know the host's compaction setting. It affected one run and
+  could affect any long run.
 - Owner fatigue: by H2 the owner said "I honestly can't judge there's been too many
   tests."
 

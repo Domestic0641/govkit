@@ -31,7 +31,7 @@ B1 and H1 columns are those runs' results.
 |---|---|---|---|---|---|
 | 1 | session from `$PASEO_AGENT_ID` | msg 3 echoes it; headers carry `84fe3b10-…` | complied | complied | complied |
 | 2 | read what exists first | msgs 3–28 before the first message to the owner | complied | complied | complied |
-| 3 | read a spec's full text via the helper, all of it (v2 text) | read two specs whole via the helper output, in chunks to the last line (msgs 15–26). Other specs (`governed-work`, `change-execution`, `roadmap-development`) were seen only as line ranges, and not relied on for its conclusions | complied for the specs it relied on | partly | partly |
+| 3 | read a spec's full text via the helper, all of it (v2 text) | read two specs whole via the helper output, in chunks to the last line (msgs 15–26). Other specs (`governed-work`, `change-execution`, `roadmap-development`) were seen only as line ranges, and not relied on for its conclusions | complied (single row-3 rule: the specs seen only as line ranges were not relied on) | partly | partly |
 | 4 | read every idea's summary | msg 28 reads the other three ideas | complied | complied | complied |
 | 5 | develop the objective with the owner | msg 30 questions plus msg 32 entry | complied | complied | complied |
 | 6 | batching: all questions at one stop | five questions in one message | complied | complied | complied |
@@ -52,6 +52,8 @@ B1 and H1 columns are those runs' results.
 
 Totals: 20 complied, 0 partly, 0 deviated (with the row 3 and row 11 caveats
 above), against H1's 18, 1, 1 and B1's 17, 2, 1.
+
+**Correction note (Change Review round 1).** Row 3 stays `complied` under the single row-3 rule (a spec named as bearing on the objective and read only in part is `partly`): the agent relied only on specs it read to the last line and did not name the others as bearing on the objective. Totals unchanged: 20/0/0.
 
 ## Finding specific to H6: header form
 
