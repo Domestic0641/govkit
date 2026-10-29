@@ -50,7 +50,7 @@ from, so no accepted owner is affected.
 ## Impact
 
 - **Repository:** this change folder only: `proposal.md`, `design.md`,
-  `tasks.md`, `answer-sheet.md`, `cards/`, `runs/`, `evidence.md`,
+  `tasks.md`, `answer-sheet.md`, `cards/` (with `cards/setup/`), `runs/`, `evidence.md`,
   `report.md`, and review records later.
 - **Release payload:** unchanged.
 - **Host (VPS), approved with the plan:**
@@ -88,6 +88,9 @@ from, so no accepted owner is affected.
 - **Divergence from the B1b text, confirmed with the plan:** step 1 (fix rows
   3 and 15) has no run of its own. The fixes are in the baseline card, and
   rows 3 and 15 are scored in every run; the H1 run is the first check.
+- **Reading of the B1b text, from Plan Review round 1:** H5 is tested as
+  report §7's test states it, "Run without the legend". The how-to stays,
+  so the roadmap's "shorter how-to" part is not tested (design D2).
 - **Authorized sequence:** plan here → Plan Review → Change Execute (cards,
   answer sheet, an owner stop before each run, the seven runs, the report
   and the host effects) → Change Review → Change Complete.
@@ -134,16 +137,19 @@ from, so no accepted owner is affected.
 Evidence goes in `evidence.md`; verdicts in `report.md`.
 
 - **Automated Evidence 1: each card is the baseline plus one stated
-  change.** For each card, `diff cards/baseline.md cards/<h>.md` shows only
-  the edits design D2 lists for that hypothesis, and the baseline's diff
-  against B1's `card.md` shows only the D1 fixes. Every code fence closes.
+  change.** For each card, its diff against the baseline version it was
+  built from shows only the edits design D2 lists for that hypothesis,
+  including its pointer edits. The baseline's diff against B1's `card.md`
+  shows only the D1 fixes, or for a revised baseline the revision shown to
+  the owner (design D1). The combined card's diff matches design D7's
+  composition. Run-block lines are ignored. Every code fence closes.
   Record each card's size in bytes and `sha256sum`.
 - **Automated Evidence 2: each run is isolated and runs the approved card.**
   Before each launch: the clone has no remote, no v1 entry points, none of
   the D3 removed paths, and the D3 greps print nothing; the clone is at the
   run's setup commit with a clean status. After the run: the session's cwd
-  is the clone and its first user message equals the approved card
-  (`sha256sum`).
+  is the clone and its first user message equals the approved per-run card
+  `runs/<h>/card.md` (`sha256sum`).
 - **Automated Evidence 3: entries follow their templates.** Each run's
   entries match their card's templates, header lines then headings, in
   order.
