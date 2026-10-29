@@ -8,5 +8,5 @@
 
 ## 3. Tests and evidence
 
-- [ ] 3.1 In `tests/session-handoff.test.mjs`, spawn `.openspec-kit/bin/session-handoff.mjs` with a stub Paseo launcher that writes `Using workspace ...` to stderr, with stderr merged into stdout, and assert the output parses as one JSON result without the stub text.
+- [ ] 3.1 In `tests/session-handoff.test.mjs`, spawn `.openspec-kit/bin/session-handoff.mjs profile --kind plan` with `PASEO_CLI` set to an executable stub that writes `Using workspace ...` to stderr and valid JSON inventory to stdout, with stderr merged into stdout, and assert the output parses as one JSON result without the stub text. The other three runners get the identical one-line change, checked by inspection in review.
 - [ ] 3.2 Run `node --test tests/session-handoff.test.mjs`, the full `npm test`, and `openspec validate guard-repeated-session-launch --strict`; record results in `evidence.md`.

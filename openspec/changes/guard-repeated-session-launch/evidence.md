@@ -15,3 +15,4 @@ Complete: proposal, design, one governed-work delta (one added requirement), tas
 # Plan Review record
 
 - Round 1 (isolated, new coverage): `plan-review-r1.md`. Findings 1, 2, 4 and 5 applied only to the dropped launch-key guard and are moot. Finding 3 (four runners, spawn proof, narrow scenario) is adopted. Finding 6 (proportionality) led to the owner's narrowing.
+- Round 2 (bounded, presiding context, after owner-approved narrowing): stable. Every surface was checked against the code. The four runners exist at the cited lines. `PASEO_CLI` (`governed-workspace.mjs` `resolvePaseoLauncher`) lets a stub run, so task 3.1 now names it. The one spawn test covers `profiles.mjs`; the other runners are checked by inspection. No open findings.
