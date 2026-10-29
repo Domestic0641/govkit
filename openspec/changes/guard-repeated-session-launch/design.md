@@ -1,22 +1,18 @@
 ## Context
 
-Launches go through `launchSession` (`.openspec-kit/lib/session-handoff/launch.mjs`), called by `startLifecycle` (`paseo.mjs`) and the review start (`review.mjs`). `launchSession` already passes `paseoLabels` as `--label` pairs, and `paseo.mjs` already lists sessions by label (`ls --all --json --label ...`) for role lookup. Both callers build `run` with `execFileSync` without `stdio`, so child stderr is inherited.
+The helper runs the Paseo CLI through four inline `execFileSync` runners: `paseo.mjs:125` (`startLifecycle`), `paseo.mjs:243` (`operation()`, used by `close-source` and `mark-planner`), `review.mjs:168` and `profiles.mjs:98` (`profile`). None sets `stdio`, so child stderr is inherited by the helper's process and reaches a caller that merges streams.
 
 ## Decisions
 
-1. **Key label.** `osgk-launch=<change>:<key>:<checkpoint>` where key is `review-<plan|change>-r<round>` or the entry name (e.g. `osgk-change-execute`). Built by one helper `launchKey(...)` in `launch.mjs`. Paseo label values must stay within Paseo limits; if the value would exceed the CLI's accepted form, use the first 12 checkpoint hex characters. The executor confirms the accepted label syntax against the installed Paseo CLI before coding and records it in evidence.
-2. **Check placement.** A new `priorLaunches(run, key, cwd)` in `launch.mjs` runs `ls --all --json --label osgk-launch=<value>` and keeps entries whose realpath cwd matches. `launchSession` takes optional `launchKey` and `repeatApproval`; when `launchKey` is set and `priorLaunches` is non-empty and `repeatApproval` is absent it returns `{ status: 'refused', reason: 'launch-already-made', priorSessions }` before `validatePair`'s launch. A listing error returns `refused` `launch-history-unavailable`. The key label is appended to `paseoLabels`.
-3. **Callers.** `review.mjs` passes the review key; `paseo.mjs` passes the entry key for non-work starts. In the Plan/Change Review return-to-planner path (`packet-delivered-to-planner`), no session is launched, so no key applies; unchanged.
-4. **CLI flag.** `--repeat-approval` maps to `repeatApproval` in `session-handoff.mjs` FLAGS and fields; results include `repeatApproval` when used. Usage text updated.
-5. **Stderr.** Both `run` builders add `stdio: ['ignore', 'pipe', 'pipe']`. `execFileSync` then attaches stderr to thrown errors (already read by `isTitleRejection`) and discards it on success.
+1. Add `stdio: ['ignore', 'pipe', 'pipe']` to each of the four runners. On failure `execFileSync` attaches captured stderr to the thrown error (already read by `isTitleRejection`); on success it is discarded.
+2. Add one sentence, at `review-and-response.md` beside the `start --kind` block (line ~319) and at `harness-workspaces.md` § Owner-approved session launch (line ~393): "Once `start` has returned, never run it again for the same work; if its output cannot be read, inspect it or ask the owner instead of retrying."
+3. The scenario is scoped to Paseo stderr; git calls and Node runtime warnings are out of scope.
 
 ## Alternatives rejected
 
-- Adopt the earlier session: finished reviews are stopped and archived; returning their text reliably would add scope.
-- State file/registry: duplicates durable Paseo labels.
-- Marker-based detection: the attempt marker is random per call, so it cannot see an earlier call.
+- Launch-key runtime guard: disproportionate (see proposal Baselines).
+- Instruction only: leaves the mechanical cause in place.
 
 ## Risks
 
-- Sessions launched before this change have no key, so a repeat of a pre-change launch is not detected. Accepted.
-- A legitimately refused or failed earlier launch blocks re-run until owner approval; the refusal names `--repeat-approval` as the recovery.
+A repeat with another cause is still possible; the instruction covers it procedurally.
