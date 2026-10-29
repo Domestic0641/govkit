@@ -39,3 +39,9 @@
 - **Observation:** the test agent recorded a Governance frame in its own dagster-etl Pi session history (`governance.confirm-frame establish`); no repository files changed. Not a finding.
 - **Evidence logs:** checked for credentials; none present.
 - **Result:** no findings; ready for Human Acceptance.
+
+## Human Acceptance
+
+- **Owner decision:** accepted at `38125d20`: "approve and complete."
+- **Known limitations accepted with it:** one cheap-model live prompt per behaviour check; `tests/agent-action-runtime.test.mjs` unverified (missing devDependency in the worktree); hosted projects get the guidance only after their next kit upgrade.
+- **Next:** Change Complete, approved by the same words.
