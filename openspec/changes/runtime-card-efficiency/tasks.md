@@ -31,5 +31,5 @@ Check for each: Automated Evidence 2 (clone checks before launch; first message 
 
 ## 4. Report and closure
 
-- [ ] 4.1 Write `report.md` per design D8. Check: every hypothesis has a verdict citing its run record and the test it used; the row-by-row table covers all runs and names each run's baseline version; byte sizes come from Automated Evidence 1.
+- [x] 4.1 Write `report.md` per design D8. Check: every hypothesis has a verdict citing its run record and the test it used; the row-by-row table covers all runs and names each run's baseline version; byte sizes come from Automated Evidence 1.
 - [ ] 4.2 Delete `~/.cache/osgk-b1b-run/` and record Automated Evidence 4: `openspec validate runtime-card-efficiency --strict` passes; `git diff --check` clean; `git diff 3aa1ca40 --stat` lists only this change folder; the clone is gone; `paseo ls` lists no run agent as active.
