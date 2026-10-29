@@ -1,7 +1,7 @@
 ## MODIFIED Requirements
 
 ### Requirement: Covered lifecycle handoffs launch a Paseo session only with owner approval
-At a covered handoff the operating agent SHALL launch a new Paseo session when the owner has approved that launch, and otherwise SHALL return the existing manual copyable handoff. Covered handoffs SHALL be change-lifecycle handoffs into the change workspace whose receiver starts fresh: the Change Initiate continuation and handoffs between Plan Review, Change Execute, Change Review, Change Update and Change Complete. Owner-approved Roadmap Develop and Improvement Capture sessions SHALL also be covered, launched into the project's default workspace under "Non-change governed entries launch into the default workspace".
+At a covered handoff the operating agent SHALL launch a new Paseo session when the owner has approved that launch, and otherwise SHALL return the existing manual copyable handoff. Covered handoffs SHALL be fresh-receiver change-lifecycle handoffs into the change workspace (the Change Initiate continuation and handoffs between Plan Review, Change Execute, Change Review, Change Update and Change Complete) and Roadmap Develop and Improvement Capture sessions in the default workspace.
 
 #### Scenario: Owner asks for a fresh session of the same review
 - **WHEN** the owner asks the agent to start a fresh session for the same Plan Review or Change Review
@@ -16,7 +16,7 @@ At a covered handoff the operating agent SHALL launch a new Paseo session when t
 - **THEN** the owner receives the unchanged manual copyable handoff and no Paseo command runs
 
 ### Requirement: Agents use the helper first and offer approved direct launches
-An agent SHALL use the helper whenever a lifecycle, non-change or work launch fits and SHALL NOT use direct Paseo commands to get around it. When a needed session cannot be started by the helper, the agent SHALL proactively offer an owner-approved direct `paseo run`, run only approved launches, and otherwise return the prompt. Every direct `paseo run` SHALL pass `--workspace <id>` for the intended workspace, taken from `paseo workspace ls --json`. After launch and before sending anything, the agent SHALL check the new session's cwd with `paseo inspect <id> --json`; when it differs from the intended workspace's cwd, the agent SHALL stop that session, send it nothing and report the mismatch. `paseo send` to an existing session remains prohibited.
+An agent SHALL use the helper whenever a lifecycle, non-change or work launch fits and SHALL NOT use direct Paseo commands to get around it. When a needed session cannot be started by the helper, the agent SHALL proactively offer an owner-approved direct `paseo run`, run only approved launches, and otherwise return the prompt. `paseo send` to an existing session remains prohibited.
 
 #### Scenario: Helper launch fits
 - **WHEN** a lifecycle, non-change or work launch covers the needed session
@@ -27,14 +27,6 @@ An agent SHALL use the helper whenever a lifecycle, non-change or work launch fi
 - **THEN** the agent offers the session without waiting to be asked, stating exactly what it will do, its workspace, the full prompt it will receive, and its provider, model and thinking level, and asks for approval
 - **AND** the raw command need not be shown, and one offer may list several sessions
 - **AND** it runs `paseo run` only after approval, exactly as described
-
-#### Scenario: Direct launch names the workspace
-- **WHEN** an agent runs an approved direct `paseo run`, including from inside an agent-scoped session in a change worktree
-- **THEN** the command passes `--workspace <id>` for the intended workspace and does not rely on `--cwd` or the caller's workspace
-
-#### Scenario: Direct launch lands in the wrong place
-- **WHEN** `paseo inspect` shows the new session's cwd differs from the intended workspace's cwd
-- **THEN** the agent stops the session, sends it nothing, and reports the mismatch to the owner
 
 #### Scenario: Offer declined or unanswered
 - **WHEN** the owner declines the offer or does not approve it
@@ -75,3 +67,14 @@ A non-change launch packet SHALL carry the approval header, target, entry, prima
 #### Scenario: Model selection
 - **WHEN** no owner pair is named
 - **THEN** the helper selects the `planner` role's pair, because both entries are mapped to that role
+
+### Requirement: Direct launches name the workspace and verify the cwd
+Every direct `paseo run` SHALL pass `--workspace <id>` for the intended workspace, taken from `paseo workspace ls --json`. After launch and before sending anything, the agent SHALL check the new session's cwd with `paseo inspect <id> --json`; when it differs from the intended workspace's cwd, the agent SHALL stop that session, send it nothing and report the mismatch.
+
+#### Scenario: Direct launch names the workspace
+- **WHEN** an agent runs an approved direct `paseo run`, including from inside an agent-scoped session in a change worktree
+- **THEN** the command passes `--workspace <id>` for the intended workspace and does not rely on `--cwd` or the caller's workspace
+
+#### Scenario: Direct launch lands in the wrong place
+- **WHEN** `paseo inspect` shows the new session's cwd differs from the intended workspace's cwd
+- **THEN** the agent stops the session, sends it nothing, and reports the mismatch to the owner
