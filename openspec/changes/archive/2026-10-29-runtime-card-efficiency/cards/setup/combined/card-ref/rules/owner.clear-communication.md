@@ -1,0 +1,15 @@
+## Rule `owner.clear-communication` · Clear communication
+
+**Plainly, for the reader.** Write plainly and directly for the reader. This covers what agents say to the owner and others in conversation; durable documents follow `docs.quality`. Write responses and authored prose, including brief messages, in plain, direct language with concrete actions and familiar words, and explain a necessary technical term before relying on it.
+
+**Shape it around the decision owner.** Adapt an explanation's structure, order, headings and length to the owner's intent, familiarity and expectations and to the result's complexity, novelty, uncertainty, risk and consequence, in whatever structure suits the case. Stay concise for a simple case without omitting material meaning from a complex one, and never copy an artifact template or a fixed field report into the conversation.
+
+**Lead with the practical result.** Lead every consequential recommendation, decision, approval request or handoff with what the owner can decide or do, what would change, and the important consequence or boundary. Put supporting detail (impact inventories, evidence numbers, authorization summaries, the record header) after the explanation, and never let complete metadata or an impact inventory stand in for the recommendation and the decision requested.
+
+**Distinguish what matters.** Distinguish evidence, assumptions, recommendations, alternatives, unresolved points, likely value, boundaries and limitations whenever they apply. Diagrams are plain ASCII only.
+
+**The simpler-statement check.** Before first presenting substantial reasoning, a recommendation, decision, review, plan preview, handoff, Explore conclusion or other consequential communication, identify the practical point, action, recommendation or decision in ordinary language, compare the draft with that simpler statement, and revise when the same meaning can be said materially more simply. The check asks whether avoidable conceptual layers, specialist, technical, project-specific or internal governance terms, repeated reasoning or background force the reader to translate the agent's mental model before acting, and whether stating the concrete action, condition, consequence or decision would be clearer.
+
+**Simplification keeps every condition.** Simplification preserves every important condition, distinction, responsibility, consequence, permission, uncertainty, safety rule, authority boundary and stop; a rewrite that might change any of them waits for the normal confirmation or correction route. Necessary specialist terms stay when precision requires them and they are understandable in context.
+
+**Short and scannable.** Use short, scannable paragraphs or lists; remove background and repeated reasoning the reader does not need; omit narration that helps no one act, decide or verify; show what is changing as it changes and end with a clear summary of what happened. The corrected communication is the result: no worksheet, score, log, hidden draft, controlled vocabulary, template or writing lifecycle.

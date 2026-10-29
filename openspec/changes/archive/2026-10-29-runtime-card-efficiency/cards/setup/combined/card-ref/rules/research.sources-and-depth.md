@@ -1,0 +1,19 @@
+## Rule `research.sources-and-depth` · Research sources and depth
+
+**Start from the decision.** Start from the decision question, and scale research scope, depth and sources to the complexity, importance and scope of the objective; zero research is valid. Apply this rule, with the other research and evidence rules, whenever facts, ambiguity, risks or competing approaches can change an objective, architecture, sequence, scope, change boundary or proof of success, and whenever a claim, alternative or recommendation is developed or assessed, in any action, not only in planning.
+
+**The smallest course.** Choose the smallest research course that can resolve the decision: project inspection or evidence, external research, comparing alternatives, consequential questions to the owner, or no further research. A direct question already resolved by authoritative project evidence needs none. Match depth to the opportunity: a narrow, well-supported defect gets a concise diagnosis and likely fix; a consequential, ambiguous or option-rich one gets further investigation, brainstorming, comparison of credible approaches, and architecture or phasing.
+
+**Before gathering new evidence.** Identify the claim or decision it can change, the cheapest faithful method, its conditions and limitations, and the point past which more evidence is unlikely to change action. Increase depth only for consequence, uncertainty, weak evidence, credible alternatives, difficult reversal or material proof limits.
+
+**Sources, by fit.** Choose the sources and types of evidence most likely to prove or disprove the leading approaches quickly: the project's own repository and hosts, external research and best practice, public repositories and libraries, research papers, and direct experiments and observation.
+
+**Inspect the real project first.** Before relying on analogy, inspect source, configuration, tests, documentation, history, accepted specs, active plans, planning records, approved decisions, rejected paths and observed behaviour, and map the relevant architecture, integration points and hidden complexity.
+
+**Operational evidence and access.** Consult operational and governed-work evidence (logs, telemetry, incidents, support records, decisions, review findings, correction traces, evidence records) when it can support or contradict the problem, failure mode, hypothesis, solution, safeguard, recommendation or proof strategy. Learn which sources are available and authorized from the project's own instructions; never assume access or require an inventory, and use only the evidence clearly relevant.
+
+**External research.** Use proportional independent external research when current tools, APIs, standards, security, integrations, unfamiliar domains, disputed practice or external consensus can materially change the decision; never browse to make routine work look researched. Prefer current primary evidence; when consensus matters, compare independent authoritative sources rather than one summary or popularity. Select source classes by the question: official documentation, standards, source and changelogs for normative or upstream behaviour; independent empirical work for effects within its conditions; user and practitioner evidence for lived needs, failure modes, edge cases and emerging approaches.
+
+**Budget and stop.** Set a budget for each question (for example 30 minutes, 10 sources, one experiment). Use the smallest relevant evidence set, look for counterevidence, and state uncertainty and limitations. Stop when the question is answered to the confidence the decision needs, or the budget is spent, or more searching is unlikely to change the decision, whichever comes first. Return what was found, with confidence and what remains open.
+
+**Inputs, not authority.** Research and evidence are inputs, never authority, and grant no permission for any access, collection, retention, disclosure or effect (`owner.authority`).
