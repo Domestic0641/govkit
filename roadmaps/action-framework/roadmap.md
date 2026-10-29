@@ -218,14 +218,26 @@ Item letters follow the draft. R is new.
   comment and the tooling notes are fixed on the way (open items 22 and 25).
 - **Why here:** Every action command renders through it.
 - **Dependencies:** B1, B1b; conversion A4a.
-- **Input from B1:** renderer requirements 1 to 12 in report section 2. The
-  layout follows B1b's results.
+- **Input from B1:** renderer requirements 1 to 12 in report section 2.
+- **Input from B1b** ([B1b report](../../openspec/changes/archive/2026-10-29-runtime-card-efficiency/report.md)):
+  - Adopt H1's decision boundary (the agent decides inside the stated
+    outcome and stops once, at approval), H6 (templates without comments)
+    and H5 (no step legend).
+  - H1 is proven only for a clear request. A vague request must still get
+    as many conversational stops as clarifying the objective needs; C3's
+    proof tests this before H1 is relied on.
+  - H2, H3 and H4 are layout choices, not size savings: their text came
+    back in full. If a thin layout is used, templates go where they survive
+    compaction (`card-ref/` or `AGENTS.md`), not on the card.
+  - Row 3 is not fixed. Replace its sentence with a proportional rule: read
+    whole the specs the objective rests on; for a very large spec, read the
+    matched requirements with their scenarios and say so.
 - **Boundaries:** Tooling only; no action commands.
 - **Primary real-use proof:**
   - `framework.md` round-trips without loss.
-  - The renderer reproduces B1's card from the adopted `idea.intent`. This
-    wording may need to change to "the card B1b accepts"
-    ([B1 design inputs](b1-design-inputs.md)).
+  - The renderer reproduces the card B1b accepts from the adopted
+    `idea.intent`: B1's card with the row 15 fix, the proportional row 3
+    rule and the adopted edits above.
   - The front end runs on the moved tooling (`check-server` passes).
 
 ### C2. Ledger layer
@@ -273,13 +285,18 @@ Item letters follow the draft. R is new.
 - **Why here:** It is the first end-to-end use of C1 and C2.
 - **Dependencies:** C1, C2; conversion A4a.
 - **Input from B1:** decide what an action command pastes, and how content
-  divides between the card and `AGENTS.md` (with B1b's H3 result).
+  divides between the card and `AGENTS.md`. B1b's H3 result: moving rules
+  to `AGENTS.md` saves no context, because they load in the system prompt
+  instead. Its remaining case is that `AGENTS.md` text survives compaction,
+  which no run has tested.
 - **Boundaries:** Planning actions only. Today's Governance routing reaches
   them through R, which comes later. Until then the owner starts them
   directly in the test environment.
 - **Primary real-use proof:** In the test environment, a real idea runs from
   `idea.intent` to `change.propose` with no manual handoff step. Each
-  transition makes one commit and writes correct records.
+  transition makes one commit and writes correct records. A second real
+  idea starts from a vague request, and `idea.intent` stops as often as
+  clarifying its objective needs (B1b's H1 limitation).
 
 ### C4. `change.write` and `review.planning` with the execution approval
 
@@ -322,6 +339,11 @@ Item letters follow the draft. R is new.
   before review routing (C6) depends on it.
 - **Dependencies:** C3 for the planning cases; C4 for `change.write`. The
   example run can come earlier.
+- **Compaction (from B1b):** compaction mid-action is a form of re-entry.
+  In B1b's combined run, the host's Pi setting (`reserveTokens` 810,000)
+  compacted the session; the summary dropped the card's templates and the
+  idea summaries, while `AGENTS.md` text survived and `card-ref/` text could
+  be fetched again. Each case records whether compaction occurred.
 - **Boundaries:** Experiment and scenarios only.
 - **Primary real-use proof:** The three cases run live in the test
   environment.

@@ -5,6 +5,27 @@
 The roadmap was confirmed, reviewed and published on 2026-10-28. Closed
 episodes are in the [review history](review-history/README.md).
 
+## B1b inputs (2026-10-29)
+
+- **Source:** Change Complete for
+  [runtime-card-efficiency](../../openspec/changes/archive/2026-10-29-runtime-card-efficiency)
+  (merged at `d4482d6a`) continued its material consequences here. The
+  input was report section 6.
+- **Owner confirmation:** "Ok Appprve" (2026-10-29) of the C1, C3 and B2
+  edits, the proportional row 3 wording as proposed, and authoring, review,
+  publication and cleanup. The owner added one limitation: H1 is proven only
+  for a clear request, and a vague request must still get as many
+  conversational stops as clarifying the objective needs.
+- **Changes (`6141f8a3`):** C1 gets a B1b input list (adopt H1, H6, H5; the
+  H1 limitation; H2, H3, H4 as layout choices; the row 3 rule) and its card
+  proof names the card B1b accepts. C3 gets the H3 result and a vague-request
+  run in its proof. B2 gets compaction as a re-entry form. No item, order or
+  dependency changes; B1b's Done status came with the change.
+- **Review:** automatic entry, bounded coverage, Verification rigor in the
+  same context. Stage 1: every claim matches the B1b report (sections 1, 3, 4
+  and 6); the owner's limitation is carried to C1 and tested in C3's proof;
+  the report link resolves. No findings. Stage 2: Stable.
+
 ## Principle correction (2026-10-29)
 
 - **Owner direction:** the owner pointed out that the approval principle
