@@ -1,7 +1,7 @@
 ## MODIFIED Requirements
 
 ### Requirement: The Paseo implementation exposes only start, close-source and mark-planner
-The helper's Paseo implementation SHALL expose only start, `close-source`, `mark-planner` and the read-only review `reconcile`, composing the other operations for the session that call started: a review start waits, collects and ends; a lifecycle start detaches. Separate Paseo wait, collect, end and detach calls SHALL be refused. Only `close-source` MAY address a session the helper did not start: the one executor named by a received packet. The read-only `profile` operation, which reads only the provider inventory, SHALL be allowed. `reconcile` SHALL accept only review identities (`--kind plan|change`) and SHALL be refused for lifecycle and `--work` requests.
+The helper's Paseo implementation SHALL expose only start, `close-source`, `mark-planner` and review-only `reconcile`, composing the other operations for the session that call started: a review start waits, collects and ends; a lifecycle start detaches. Separate Paseo wait, collect, end and detach calls SHALL be refused. Only `close-source` MAY address a session the helper did not start: the one executor named by a received packet. The read-only `profile` operation SHALL be allowed.
 
 #### Scenario: Separate Paseo operation is requested
 - **WHEN** the helper receives a Paseo wait, collect, end or detach call
