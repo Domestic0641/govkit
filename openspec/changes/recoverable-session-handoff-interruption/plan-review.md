@@ -32,3 +32,29 @@
 - **Stage 1 route:** isolated read-only. This is an automatic `new` Focused
   round. The model role is `plan-reviewer`, default tier, from the configured
   role.
+
+### Isolated Stage 1 dispatch
+
+- **Command:** `session-handoff.mjs start --kind plan --coverage new --round 1`,
+  run with a 700 s Bash limit from checkpoint `99e703ca`.
+- **Session:** `paseo-session: contained (pi-reviewer)`, ID
+  `283db0af-c0ee-4366-8816-635ce896a01d`, title `Review #1 [2cffd490]`.
+  - Requested: `claude-bridge/claude-opus-5-5` / `medium`.
+  - Selection: model role `plan-reviewer`, default tier.
+- **Result:** `refused`, `review-post-check-failed`.
+  - Differences: `sharedConfig`; the shared `.git/config` was rewritten at
+    00:52:30 UTC, during the review.
+  - Cleanup: `true` (stopped and archived).
+  - Post-check limitation: cannot detect pushes, writes outside the reviewed
+    worktree, or changes to other branches, worktrees or the stash.
+- **Consequence:** under review-and-response, a post-check failure admits no
+  partial result. The external-reviewer handoff is the fallback. The run has
+  used its one isolated Stage 1 for this baseline.
+- **Related observation (not attributed):**
+  - The shared repository config sets `user.name = Fixture` and
+    `user.email = fixture@example.test`.
+  - Commits since at least `de6aff3f` (made in the source session before this
+    one started) carry that identity.
+  - This looks like a test fixture writing to the real repository config.
+  - It is reported to the owner and is outside this change's scope.
+- **Status:** stopped for an owner decision.
