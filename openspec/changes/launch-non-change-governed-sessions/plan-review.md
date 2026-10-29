@@ -73,3 +73,4 @@ The owner's confirmation ("I approve. Please initiate this as a standalone chang
 - **Correction:** design D7, effect envelope, evidence row, Documentation Plan; spec scenario "Launch from another governed project"; tasks 5.1–5.3; proposal origin and non-goal.
 - **Minimum sufficiency:** documentation only (no code: `deriveTarget` already uses the process cwd); one live test proves the real path. Owner-named workspaces remain excluded.
 - **Check:** strict validation and practice archive below; coherence across artifacts verified in this session.
+- **Result:** stable; strict validation valid, practice archive `passed`. Execution authority: the owner's "ok go".
