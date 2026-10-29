@@ -120,3 +120,29 @@ applied under presiding Stage 2 authority.
 - **New findings:** none.
 - **Practice archive** (`ac1b21e4`, target `main`): `passed`, no paths.
 - **Stability:** stable, except the F2 narrowing of owner-stated meaning, which is waiting for owner confirmation before Change Execute.
+
+## Owner scope reduction (2026-10-29)
+
+- **Owner feedback:** "This seems extremely complex compared to the small
+  problem we were trying to solve".
+- **Proposed reduction:** document the 660 s limit, and add a separate timeout
+  code in the existing `owner-action` class.
+- **Dropped:** reconcile, the fixed marker, the new class, the command echo
+  and the live check.
+- **Owner approval:** "Agree".
+- **Applied as a Change Update** in this session:
+  - the proposal, design, tasks and the two remaining deltas were rewritten;
+  - the `governed-work` delta was removed.
+- **Superseded:** the Stage 2 findings above. The F2 question is moot,
+  because nothing is echoed.
+
+## Round 3 (bounded, context-integrated)
+
+- **Coverage:** `bounded`; rigor Verification. There was no helper call.
+- **Checks made:**
+  - the reduced plan matches the approved scope;
+  - the artifacts agree with each other;
+  - the accepted requirement *Binding failures name their cause…* is
+    unchanged-compatible, because the class set is unchanged;
+  - *Failure metadata stays private…* is respected (no echo).
+- **Practice archive and validation:** recorded below.
