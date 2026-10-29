@@ -1,0 +1,20 @@
+# Findings
+
+## Change Review Round 1
+
+- **Provenance:** automatic, Change Execute delivery returned to the planner.
+- **Baseline / delivered tip:** `d6420b4a` / `a1ced373`; clean worktree.
+- **Coverage / Stage 1:** new; isolated reviewer session `54e0a033-6ee3-4d04-85e4-4e604786409f` (contained post-check `completed`).
+
+### Review Finding 1 — documented approval tokens fail under `always-ask`
+
+- **Source:** Stage 1.
+- **Stage 2 check:** confirmed. `.openspec-kit/lib/session-handoff/profiles.mjs:80-82` refuses a default-tier launch under `always-ask` unless `approval.source === 'launch-statement-yes'`; `.openspec-kit/standards/harness-workspaces.md` step 4 tells agents to pass `--approval-source <owner-request|offer-yes>`. The new test proves only the refusal.
+- **Disposition:** accepted. Implementation and documentation defect against design D6 ("`always-ask` applies unchanged through `selectPair`"); no plan change.
+- **Correction class:** implementation correction → new Change Execute session.
+- **Required correction:**
+  1. In `harness-workspaces.md` (non-change step 4 command and the side-launch/D6 text), state that `owner-request` or `offer-yes` is recorded under `ask-on-escalation`, and that under `always-ask` the agent states the launch first and records the owner's yes as `--approval-source launch-statement-yes`, as for lifecycle launches. Do not change `profiles.mjs`.
+  2. Add a test in `tests/session-handoff.test.mjs` showing a non-change launch under `always-ask` with `launch-statement-yes` and owner words is selected and launches (fake `run`).
+  3. Optional, editorial: in the step 4 packet example, note the non-change form (`for <improvement|roadmap> <name>`).
+  4. Rerun `node --test tests/session-handoff.test.mjs` and the fast tier; record in `evidence.md`. No new live run is needed: the placement evidence (4.1) is unaffected.
+- **Other Stage 1 results:** D1–D4, live 4.1, the bounded 4.2 sentence and the fixture swap were found sound; no further findings.
