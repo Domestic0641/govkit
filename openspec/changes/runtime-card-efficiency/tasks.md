@@ -5,10 +5,10 @@ All host effects stay inside the proposal's Impact list. Record evidence in
 
 ## 1. Cards, clone and answer sheet
 
-- [ ] 1.1 Write `cards/baseline.md` from B1's `card.md` with only design D1's two fixes and the run-block placeholders. Check: `diff` against B1's card shows only those edits; fences close; size and `sha256sum` recorded (Automated Evidence 1).
-- [ ] 1.2 Write `cards/h1.md`, `h6.md`, `h3.md`, `h5.md`, `h4.md` and `h2.md` per design D2, with the H3 `AGENTS.md` and the H4/H2 `card-ref/` files kept in this change under `cards/setup/<h>/`. Check: each `diff` against the baseline shows only that hypothesis's D2 edits, including every listed pointer edit and no other; card-ref files equal the baseline text they replace; sizes and hashes recorded.
-- [ ] 1.3 Create the clone per design D3. Check: `~/.cache/osgk-b1b-run/` did not exist before; no remote; branch `b1b-base`; the removed paths are absent; the D3 grep prints nothing (hits under `improvements/` recorded); status clean. Run the spec helper command once and record that it works.
-- [ ] 1.4 Write `answer-sheet.md` per design D4 from B1's run record, `run/idea.md` and `evidence.md`. Check: it holds the approved objective, the five questions with recommendations and the owner's answers, and the approval words, each traced to its B1 source.
+- [x] 1.1 Write `cards/baseline.md` from B1's `card.md` with only design D1's two fixes and the run-block placeholders. Check: `diff` against B1's card shows only those edits; fences close; size and `sha256sum` recorded (Automated Evidence 1).
+- [x] 1.2 Write `cards/h1.md`, `h6.md`, `h3.md`, `h5.md`, `h4.md` and `h2.md` per design D2, with the H3 `AGENTS.md` and the H4/H2 `card-ref/` files kept in this change under `cards/setup/<h>/`. Check: each `diff` against the baseline shows only that hypothesis's D2 edits, including every listed pointer edit and no other; card-ref files equal the baseline text they replace; sizes and hashes recorded.
+- [x] 1.3 Create the clone per design D3. Check: `~/.cache/osgk-b1b-run/` did not exist before; no remote; branch `b1b-base`; the removed paths are absent; the D3 grep prints nothing (hits under `improvements/` recorded); status clean. Run the spec helper command once and record that it works.
+- [x] 1.4 Write `answer-sheet.md` per design D4 from B1's run record, `run/idea.md` and `evidence.md`. Check: it holds the approved objective, the five questions with recommendations and the owner's answers, and the approval words, each traced to its B1 source.
 
 ## 2. Single-hypothesis runs
 

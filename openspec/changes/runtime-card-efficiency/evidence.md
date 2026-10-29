@@ -1,0 +1,125 @@
+# Evidence: runtime-card-efficiency
+
+B1 card = `openspec/changes/archive/2026-10-28-runtime-hand-rendered-card-run/card.md`
+(81,204 bytes, sha256 `3ed3e34e…`). Baseline version in use: v1 (`cards/baseline.md`).
+
+## 1.1 Baseline card (Automated Evidence 1)
+
+- `diff` of B1 `card.md` against `cards/baseline.md` shows only: run-block
+  `base` and `date` placeholders (lines 9, 10); row 15 `outcome` line (214);
+  row 3 text added after the `project.spec-text` helper command (345–346).
+- Code fences: 12 fence lines in the card, even; all close.
+- `cards/baseline.md`: 81,427 bytes, sha256 `3be1684a94db1b0d844b0e497cfb05f7e88081778cc07b32b1e4682e9a923875`.
+
+## 1.2 Hypothesis cards (Automated Evidence 1)
+
+Built from baseline v1 by [`evidence/build-cards.py`](evidence/build-cards.py)
+(string replacements with asserts, so a wrong anchor fails the build; it
+reproduces every card and setup file from `cards/baseline.md`). It proves
+how the cards were built, not that the edits are right; the diffs below do.
+Each `diff` against `cards/baseline.md` was read in full and shows only the
+D2 edits for that hypothesis, with every listed pointer edit and no other.
+All code fences close (even fence-line counts).
+
+| Card | Bytes | Δ vs baseline | sha256 |
+|---|---|---|---|
+| `baseline.md` (v1) | 81,427 | 0 | `3be1684a94db1b0d844b0e497cfb05f7e88081778cc07b32b1e4682e9a923875` |
+| `h1.md` | 82,029 | +602 | `8fb6c5a382265a462dfc21c3c5aa0c86c544c60cd1cb7437d69b680357dcec55` |
+| `h6.md` | 78,117 | −3,310 | `51b27e3e4c948d7b74f8530d85ee227fcbfc691beb11ce8deb8170b1d16b2019` |
+| `h3.md` | 67,606 | −13,821 | `c9d385a8f7a87e8fa15e08305a234ab34a61434536f8f182b26dac97fd62f79d` |
+| `h5.md` | 79,654 | −1,773 | `06408f67a8d3a6eb1edb4995deb033667440caddf28eb45a10018c7d4dd88b7e` |
+| `h4.md` | 78,574 | −2,853 | `bdb6bd782caee0bc4ef88346be64301850cb463c667978288960a52c243aea83` |
+| `h2.md` | 47,939 | −33,488 | `d5dc3aa58d637808c3f7c1cb647041561b338affad342b9b121bffd7de32359b` |
+
+Per-card diff observations:
+
+- **H1:** two added bullets (the D2 paragraph at the end of step 2; its last
+  two sentences at the end of step 4). Step 4 `Stop: always` and the approval
+  wording are unchanged.
+- **H6:** the three HTML comment lines removed (baseline lines 114, 158,
+  198). The row 15 `outcome` fix line stays.
+- **H5:** lines 33–56 removed (the legend, 1,773 bytes, matching design D2).
+  "How to work this action" stays. No other sentence points to the legend, so
+  no pointer edit was needed.
+- **H3:** Always-on section (lines 57–69) replaced by the one D2 line; the
+  nine moved rules removed; all five pointer edits (lines 1, 28, 55, 237 and
+  the Order line) present. Moved text is in `cards/setup/h3/AGENTS.md`: the
+  Always-on section plus the nine rules under a `# Rules in full` heading, so
+  the moved Always-on text's reference to "Rules in full" stays true. Each
+  moved section is verbatim from the baseline (checked by substring).
+- **H4:** the three pasted values (`idea.summary`, `project.inventory`,
+  `project.context`) replaced by "Read with" commands; `project.spec-text`
+  unchanged; line 274 and line 29 pointer edits present. The
+  `idea-summary.md` card-ref file equals the baseline text it replaces
+  (substring check).
+- **H2:** nine rules thinned to heading, `Intent` line, and
+  `cat card-ref/rules/<id>.md`; Intent lines are verbatim from
+  `roadmaps/action-framework-conversion/workspace/drafts/rules.md`, as B1's
+  design did. The 9 kept rules are the four preamble topics, three schema
+  texts and two always-apply rules. Section renamed "Rules"; pointer edits at
+  lines 29, 46, 55, 59, 73 present. Each card-ref rule file equals the
+  baseline section it replaces (substring check).
+- Setup file hashes (`sha256sum`): `setup/h3/AGENTS.md`
+  `73592649b243f66293c46e61c68fd33f48e838c439704c5f814f3c9dcf80ca52`;
+  `setup/h4/card-ref/facts/idea-summary.md`
+  `d1d38da7e61bf585befa92cb62cce8cba05c8207c7c9e452890fbe7d4ab6757c`; the nine
+  `setup/h2/card-ref/rules/*.md` files are hashed in the list below.
+- Limitation: H2's Intent lines for the nine thinned rules were never on B1's
+  card (only the nine always-on rules had them); the design says to use the
+  draft's `Intent` field, so they come from the drafts verbatim.
+
+## 1.3 Clone (Automated Evidence 2, pre-run checks)
+
+- `~/.cache/osgk-b1b-run/` did not exist before (`ls` failed).
+- Cloned from `~/Dev/openspec-governance-kit` `main` (`3aa1ca40`), then
+  `git remote remove origin`: `git remote -v` prints nothing. Branch
+  `b1b-base`, one commit `8c8726d0` removing `AGENTS.md`, `.pi/`, `.agents/`,
+  `.openspec-kit/`, `osgk`, `osgk.cmd`, `openspec-kit2/`, the three
+  `roadmaps/` folders D3 names, and archives `runtime-git-pi-spike`,
+  `bootstrap-openspec-kit2` and `runtime-hand-rendered-card-run`.
+  `runtime-card-efficiency` is not on `main`, so there was nothing to remove.
+  `ls roadmaps` shows only `archive`.
+- Each removed path tested absent. Status clean (0 lines).
+- D3 grep (`grep -rlE 'idea\.intent|B1b|card-efficiency' . --exclude-dir=.git
+  --exclude-dir=improvements --exclude-dir=card-ref`) prints nothing. Hits
+  under `improvements/`: `improvements/features/domain-packs/improvement.md`
+  only, kept, as planned.
+- Spec helper command works: `node …/openspec.js show agent-action-runtime
+  --type spec` prints the spec; `… list` prints "No active changes found."
+- Remaining v1-looking files kept as B1 did: `osgk-release`, `osgk-test`,
+  `scripts/`, `tests/`, `docs/`, `README.md`.
+
+## 1.4 Answer sheet
+
+`answer-sheet.md` (6,493 bytes) holds, each traced to its B1 source under
+`openspec/changes/archive/2026-10-28-runtime-hand-rendered-card-run/`:
+
+- the approved objective, boundaries, done items, measures and open
+  questions: copied verbatim from `run/idea.md` (the `## Objective` to
+  `## Open questions` sections);
+- the five batched questions by topic (reach, harnesses, saving margin,
+  cutover wait, deferrals) with the recommendations the owner accepted:
+  topics from `run/run-record.md` "Stop A", recommendations from `run/idea.md`
+  `authority:`; the owner's answer "Agree with your recommendations." (Stop A,
+  msg 17);
+- the approval words "Approve and pursue now." (`run/run-record.md` "Stop B",
+  msg 19);
+- the owner's approval principle, verbatim from B1 `evidence.md` §3.4.
+
+Limitation: the question wording itself was not kept in the committed B1
+records, so the sheet gives each question's topic and the accepted
+recommendation, not the agent's exact sentences. The session file has them
+but is not one of the design's named sources, so it was not used.
+The sheet is not in the clone and not on any card.
+
+Correction while checkpointing: the staged whitespace check found a blank line
+at the end of `h2.md`, so the build now ends the file with one newline; only
+`h2.md` changed (its row above is the final one). `answer-sheet.md`'s trailing
+blank line was removed too.
+
+`setup/h2/card-ref/rules/` sha256: `evidence.validate-relative-to-claim`
+`dc390722…`, `owner.authority` `f3a8649b…`, `owner.clear-communication`
+`fda1bab6…`, `planning.explore-stance` `112717ae…`,
+`planning.minimum-sufficiency` `d3fe66fd…`, `planning.protected-meaning`
+`55d7536c…`, `research.sources-and-depth` `7d8d2a05…`, `review.isolation`
+`88f4d744…`, `review.rigor` `f4912e3b…` (full values: `sha256sum` of each file).
