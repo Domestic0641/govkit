@@ -63,3 +63,56 @@
   that same test.
 - **Route:** Change Update in this session, expected coverage `bounded`,
   then Plan Review round 2 (context-integrated).
+
+## Round 2 (Change Update return)
+
+### Preflight
+
+- **Entry provenance:** `automatic`, the Change Update return at `0da9c0ed`
+  (corrections for round 1 Findings 1–7).
+- **Placement:** same branch and worktree; base `3aa1ca40` (equal to
+  `main`); clean.
+- **Review baseline:** round 1, at `cc2affba`.
+- **Complete-plan readiness: `ready`.** `isPlanningComplete: true`; strict
+  validation passes; staged whitespace clean; task ledger now 14 tasks
+  (2.0 added, conditional).
+- **Practice archive:** `passed`, no paths, no findings.
+- **Round count:** 2. **Coverage:** `bounded`: the changed surfaces are
+  `proposal.md`, `design.md` D1, D2, D5, D6, D7, D8 and `tasks.md` 1.1, 1.2,
+  2.0 to 2.6, 3.1 and 4.1, each tracing to one round 1 finding. Outcome
+  and framing are unchanged. **Rigor:** Focused. **Stage 1:**
+  context-integrated.
+
+### Stage 1 (context-integrated)
+
+- Each finding's correction is present in its owning artifact and checkable
+  by Automated Evidence 1, 2 or the task checks:
+  - pointer edits listed per hypothesis (F1);
+  - H4 test restored, with rows 3 and 15 compared against the fixed
+    baseline (F2);
+  - baseline versioning and task 2.0 (F3);
+  - H3 load check with three outcomes (F4), from `sections.project_context`
+    of the first `system` message in B1's session file;
+  - per-run card `runs/<h>/card.md` (F5);
+  - H5 reading declared in the proposal and D8 (F6);
+  - combined-card precedence (F7).
+- Grep check left open by the reviewer: in B1's card, the D3 pattern hits
+  only the action heading, template comments, fact definitions and rule
+  `planning.minimum-sufficiency` (line 454). H3's moved texts (lines 351 to
+  417) have none, and the H2 rule file sits under the excluded `card-ref/`.
+  No false hit is expected.
+- The effect envelope is unchanged: 7 runs, launch-failure relaunches, one
+  clone. Task 2.0 adds no run.
+- No new finding.
+
+### Stage 2
+
+- **Result: stable** at `0da9c0ed` plus this record.
+- **Acceptance preview:**
+  - Automated Evidence 1 to 4: planned, each with its check in `tasks.md`.
+  - Human Acceptance 1 (before each run), 2 (after each run) and 3 (at
+    Change Review): planned. None is inferred.
+- **Execution authority:** the owner's "Approve" of the protected meaning
+  (Pi session `01a1852b`), which also approved executing the plan once
+  Plan Review returns it stable (proposal, Origin).
+- **Next:** Change Execute in a fresh session, worker role.
