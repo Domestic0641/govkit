@@ -28,3 +28,14 @@
 - **Nonblocking note:** the step 4 packet sentence now states the `for <improvement|roadmap> <name>` substitution twice; editorial only.
 - **Known limitation (carried):** `tests/agent-action-runtime.test.mjs` in the integration tier is unverified because the `@earendil-works/pi-coding-agent` devDependency is not installed in this worktree; it is unrelated to the changed files.
 - **Result:** no open findings; ready for Human Acceptance.
+
+## Change Review Round 3
+
+- **Provenance:** automatic, Execute delivery `34593dc0` (tasks 5.1–5.3) returned to the planner; base `bebebea8`.
+- **Coverage / Stage 1:** bounded (documentation and evidence only, no code); context-integrated.
+- **D7 paragraph:** present in `harness-workspaces.md` after the non-change step 4 command; matches design D7.
+- **Live test 5.2 (independently checked):** the dagster-etl session ran the helper with `cd /home/ubuntu/Dev/openspec-governance-kit && node <this branch's helper> start --entry osgk-improvement-capture …` (log line 134), with no direct `paseo run`. The launched session `1d7e6a68` has cwd `/home/ubuntu/Dev/openspec-governance-kit` and is archived. Its packet names dagster-etl agent `e8b905aa…` as source. The dagster-etl working tree is clean.
+- **Run 1:** a setup slip (OSGK main lacks the planner mapping, so `model-choice-required` and nothing launched); the one allowed rerun named the pair. Inside the approved retry budget.
+- **Observation:** the test agent recorded a Governance frame in its own dagster-etl Pi session history (`governance.confirm-frame establish`); no repository files changed. Not a finding.
+- **Evidence logs:** checked for credentials; none present.
+- **Result:** no findings; ready for Human Acceptance.
