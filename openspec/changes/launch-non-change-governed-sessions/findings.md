@@ -18,3 +18,13 @@
   3. Optional, editorial: in the step 4 packet example, note the non-change form (`for <improvement|roadmap> <name>`).
   4. Rerun `node --test tests/session-handoff.test.mjs` and the fast tier; record in `evidence.md`. No new live run is needed: the placement evidence (4.1) is unaffected.
 - **Other Stage 1 results:** D1–D4, live 4.1, the bounded 4.2 sentence and the fixture swap were found sound; no further findings.
+
+## Change Review Round 2
+
+- **Provenance:** automatic, correction delivery `645d6597` returned to the planner.
+- **Coverage / Stage 1:** bounded; context-integrated in this session.
+- **Review Finding 1:** resolved. `harness-workspaces.md` now records `launch-statement-yes` under `always-ask` (and `owner-request`/`offer-yes` under `ask-on-escalation`); the new test proves an approved non-change launch under `always-ask` launches. `profiles.mjs` unchanged.
+- **Checks (this session):** `node --test tests/session-handoff.test.mjs` 74 pass, 0 fail; `openspec validate --strict` valid; practice archive `passed`.
+- **Nonblocking note:** the step 4 packet sentence now states the `for <improvement|roadmap> <name>` substitution twice; editorial only.
+- **Known limitation (carried):** `tests/agent-action-runtime.test.mjs` in the integration tier is unverified because the `@earendil-works/pi-coding-agent` devDependency is not installed in this worktree; it is unrelated to the changed files.
+- **Result:** no open findings; ready for Human Acceptance.
