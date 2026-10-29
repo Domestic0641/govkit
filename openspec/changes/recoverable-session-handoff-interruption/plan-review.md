@@ -58,3 +58,17 @@
   - This looks like a test fixture writing to the real repository config.
   - It is reported to the owner and is outside this change's scope.
 - **Status:** stopped for an owner decision.
+
+### Owner decision: second isolated Stage 1 (round 1)
+
+- **Owner decision:** "A". Explain or fix the git config, then run one
+  more isolated reviewer for round 1.
+- **Explanation:**
+  - `tests/openspec-preflight.test.mjs` (lines ~463 and ~551) sets
+    `user.email fixture@example.test` in its fixtures. A test run that
+    resolved to the real repository wrote it to the shared `.git/config`.
+  - That config is unchanged since 00:52:30 UTC, and no test process is
+    running.
+  - The config was left unchanged; repairing it is the owner's call.
+- **Dispatch:** the second reviewer is dispatched with
+  `--owner-decision plan-review.md#owner-decision-second-isolated-stage-1-round-1`.
