@@ -225,3 +225,7 @@ Human Acceptance 1 (H6): the owner answered "Approve" to the baseline v2 fix tex
 
 - Clone: branch `run-h3` from `b1b-base` plus one setup commit adding `AGENTS.md` (`cards/setup/h3/AGENTS.md`, 13996 bytes); setup commit `07404af619165581ad06c4e0b5ae0048c2ba57bd`; no remote; status clean.
 - Per-run card `runs/h3/card.md`: `cards/h3.md` (baseline v2) with run-block lines filled; 67761 bytes, sha256 `c5ffeb8394be70c7576341f3b3e456864de46d7d56055a8dd9f527b85223d80f`.
+
+## 2.3 H3 launch
+
+Human Acceptance 1 (H3): the owner answered "Approve" to `runs/h3/card.md` (sha256 `c5ffeb83…`), the `AGENTS.md` setup commit `07404af6…` and the launch command. Launched with `/tmp/b1b-build/launch.sh h3`; workspace `wks_13665e4cc653609b`; agent `4051423e-757d-411b-9532-f72065f4de6d` (pi, `claude-bridge/claude-opus-5-5`, medium); listed cwd `~/.cache/osgk-b1b-run`. Session file `~/.pi/agent/sessions/--home-ubuntu-.cache-osgk-b1b-run--/2026-10-29T01-46-32-271Z_01a18556-5dce-707d-b1c8-a4d34b70a583.jsonl` (not committed). No relaunch.
