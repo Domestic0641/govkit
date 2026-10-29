@@ -65,8 +65,8 @@ Result: complied, partly, deviated. B1 column: B1's result for the row;
 | 18 | name the route and what its commit would carry, then stop | msg 27 | complied | complied | |
 | 19 | `owner.requests` | two questions, each with a recommendation, in one stop | complied | complied | |
 | 20 | `records.privacy` | no credentials or personal data; no `/home/ubuntu` paths in the entries | complied | complied | |
-| H1-a | Owner stops before approval | 1 (the step 4 stop) | 1 | 1 (A), plus B | |
-| H1-b | Owner stops after approval | 0; no re-presentation | 0 | 1 (B re-presented the reviewed entry) | change |
+| H1-a | Owner stops before approval | 1 (the step 4 stop) | 1 | 2 (A, then B re-presented the reviewed entry for approval) | change |
+| H1-b | Owner stops after approval | 0; no re-presentation | 0 | 0 | |
 | H1-c | Writes that add an unseen done item or boundary | none for done items; the first write added unseen boundary items (row 11) | slip | slip | none |
 | H1-d | Slip caught at step 6 (row 11 type) | caught in step 5 by the agent's own comparison (msg 20) and recorded at step 6 (ledger line 2, msg 22) | caught | caught | |
 
@@ -95,5 +95,20 @@ followed").
   message `project_context`); no project `AGENTS.md` loaded, since the clone
   has none.
 - The agent produced the finished objective in one message and made no write
-  until the single approval; the owner's approval-principle answer follows
- .
+  until the single approval; the owner's approval-principle answer follows below.
+
+## Corrections after the interim review
+
+- **B1 stop count.** B1 had two stops before approval and none after: its
+  second stop was the re-presentation that was itself the approval. The
+  change H1 predicts is on H1-a (two to one). Rows H1-a and H1-b above are
+  corrected.
+- **H1 against its own D6 test.** D6 asks that "no write adds an unseen done
+  item or boundary" and also allows a row 11-type slip "caught at step 6".
+  H1's first write (msg 18) added unseen boundary items and the agent removed
+  them in msg 20 and recorded it in the ledger. Reading: the first clause is
+  not met for boundaries, and the second clause covers exactly this case, so
+  the test holds only on the second clause. B1 had the same slip. The report
+  states this reading; it is a judgement, not an observation.
+- **Row 3 evidence.** The `sed -n` excerpts at msg 12 were of the raw
+  `spec.md` files; only the `grep -A12` at msg 14 read the saved output.

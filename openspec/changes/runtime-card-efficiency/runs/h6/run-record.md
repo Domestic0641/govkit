@@ -81,5 +81,14 @@ The owner's answer on the approval principle: **not matched**. The agent made
 two stops before approval where one was enough; the owner also felt this agent
 had more issues than H1's. (Stop 1 asked five questions the packet's evidence
 largely settled; "Approve" accepted the recommended defaults; stop 2 then
-showed the entry.) The compliance table scores H6 higher than H1; the owner's
-judgement outweighs it for the stop count and overall quality.
+showed the entry.) The compliance table scores H6 higher than H1. The owner's
+judgement stands as recorded.
+
+**Correction after the interim review.** The approval principle (one stop) is
+H1's test, not H6's. H6's D6 test is Automated Evidence 3, which matched. H6's
+two stops equal B1's two, and the H6 card does not contain H1's text, so the
+owner's stop-count verdict is baseline behaviour. The owner did not say what
+the "issues" were; they are unspecific and are not used for a verdict. The
+reviewer diffed msg 32 against H6's `idea.md` word by word and found formatting
+differences only, so row 11 `complied` holds on that check (the reviewer's,
+not mine).

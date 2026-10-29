@@ -92,4 +92,10 @@ Header form: the entries start with a `---` fence, as the templates ask.
 
 ## Owner words (Human Acceptance 2)
 
-Pending: the owner has said only "Done .".
+Verbatim: "Done ." (end of run), then "It wa fine I honestly can't judge
+there's been too many tests. Agent shod compare directly . But it did ask twice".
+
+The owner says the run was fine, that they cannot judge after so many tests,
+and that an agent should compare the runs directly. They note it asked twice.
+They give no yes or no on the approval principle, so the record leaves that
+answer **not stated**.

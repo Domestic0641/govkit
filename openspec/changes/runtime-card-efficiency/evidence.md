@@ -218,7 +218,7 @@ Human Acceptance 1 (H6): the owner answered "Approve" to the baseline v2 fix tex
 
 - **Automated Evidence 2:** session cwd `~/.cache/osgk-b1b-run`; first message is `runs/h6/card.md` (78,272 bytes, `cdac7bf6…`). Header keys and `##` headings of the three entries match the templates in the card, except the intended omission of `outcome`. Entries start with a title line and have no `---` fence (differs from H1).
 - **Result:** `runs/h6/run-record.md`: 20 complied on the table, two owner stops before approval, none after. Row 3 (v2 fix) and row 15 held.
-- **Owner (Human Acceptance 2):** "No it didn't not match approval principle . Only one stop should have been necessary . Also this agent seemed to have more issues". H6 fails the approval-principle test and the owner's overall quality judgement.
+- **Owner (Human Acceptance 2):** "No it didn't not match approval principle . Only one stop should have been necessary . Also this agent seemed to have more issues". The approval principle is H1's test, not H6's (see the H6 run record correction). H6's own D6 test is Automated Evidence 3, which matched.
 - Agent `84fe3b10` and workspace `wks_d4cc49bdfe969baa` archived; clone reset to `b1b-base`; branch `run-h6` deleted.
 
 ## 2.3 H3 (in progress): owner stop before the run
@@ -292,3 +292,15 @@ Human Acceptance 1 (H2): the owner answered "Approve" to `runs/h2/card.md` (sha2
 - **Result:** `runs/h2/run-record.md`: 20 complied, 0 partly, 0 deviated (row 11 on the agent's report, spot-checked). Two owner stops before approval, none after. The agent fetched all nine rules in one command at msg 5 (37,013 bytes against the card's 33,488 bytes saved). Rows 3 and 15 held; row 3 is "complied for specs read" and the agent left `governed-work` out without saying so. Usage: 36 input, 18,749 output, 1,592,789 cached tokens; about 344 KB tool output.
 - Owner said "Done .". Human Acceptance 2 (words and approval-principle answer) is pending, so task 2.6 is not ticked.
 - Agent `d2337bc3` and workspace `wks_743c6d3d9515215a` archived; clone reset to `b1b-base`; branch `run-h2` deleted.
+
+## 2.6 H2 owner words (Human Acceptance 2)
+
+Verbatim: "It wa fine I honestly can't judge there's been too many tests. Agent shod compare directly . But it did ask twice". Principle answer not stated; recorded as such. Task 2.6 ticked. The owner asks for an agent to compare the runs directly (the final assessment already proposed).
+
+## Corrections after the interim review
+
+Applied (no paid run): finding 1 (B1 stop counts, in the H1 record), 2 (H1's D6 reading, stated in the H1 record as a judgement), 3 (done earlier), 4 (H6 is not marked failing), 6, 10 and 11 (H3 record notes), 7 (H1 record), and the cut-off H1 sentence. Finding 9 is the reviewer's check, noted in the H6 record.
+
+**Row 3 scoring rule, applied to every run** (finding 5): `complied` when every spec the agent relied on or named as bearing on the objective was read through the command's whole output to the last line; `partly` when a spec it relied on was read only in part (a line range or `grep` excerpt), whether or not it said so; `deviated` when it did not use the command. A spec the agent never named is not scored, and I note it. Rescoring on this rule: B1 partly, H1 partly, H6 complied, H3 complied, H5 complied, H4 partly (relied on `agent-action-runtime` and `governed-work`, read passages), H2 complied (the three specs it named were read whole; `governed-work` unnamed, noted).
+
+**Cost under the v2 sentence** (finding 8), tool output read and cache-read tokens: B1 56 KB, 0.64M; H1 61 KB, 0.58M; H6 375 KB, 1.56M; H3 589 KB, 2.96M; H5 382 KB, 1.69M; H4 80 KB, 0.73M; H2 344 KB, 1.59M. The v2 row 3 sentence changes how much agents read, so runs under v2 are not comparable with B1 and H1 on length or cost, and the card cuts (3 to 33 KB) are smaller than that difference.
