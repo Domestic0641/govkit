@@ -338,7 +338,10 @@ A Roadmap Develop or Improvement Capture launch is a side launch through the
 helper's non-change form (step 4). Its approval is an explicit owner request
 for that target's session or a yes to one launch offer, recorded with the
 owner's words; a plan confirmation or lifecycle transition never approves it.
-It lands in the primary checkout's `default`/`local` workspace and only while
+Under `launch-approval: ask-on-escalation` that request or yes is the whole
+approval. Under `always-ask` the agent first states the launch and pair, then
+records the owner's yes as `--approval-source launch-statement-yes`, as for
+lifecycle launches; `owner-request` alone is refused. It lands in the primary checkout's `default`/`local` workspace and only while
 that checkout is on the `origin/HEAD` branch, whatever checkout the caller is
 in; otherwise the helper returns the manual handoff. It sets no role labels,
 closes no session and never returns to a planner. The source session reports
@@ -440,12 +443,17 @@ fresh Execute session resumes delivery.
    ```sh
    node .openspec-kit/bin/session-handoff.mjs start \
      --entry osgk-improvement-capture|osgk-roadmap-develop --target <name> \
-     [--model <model> --thinking <level>] --approval-source <owner-request|offer-yes> \
+     [--model <model> --thinking <level>] --approval-source <owner-request|offer-yes|launch-statement-yes> \
      --owner-words <words> --handoff <handoff>
    ```
 
+   Use `owner-request` or `offer-yes` under `ask-on-escalation`; under
+   `always-ask` use `launch-statement-yes` with the owner's yes to your stated
+   launch.
+
    Its packet is the same routing header with `for <improvement|roadmap> <name>`
-   in place of the change, the primary checkout's branch and commit, and the
+   in place of the change (`for <improvement|roadmap> <name>` instead of
+   `for change <name>`), the primary checkout's branch and commit, and the
    source-session reference when readable.
 
    ```text

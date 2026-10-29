@@ -1500,9 +1500,13 @@ test('non-change launches refuse without a launch when target, branch or workspa
 test('a non-change launch needs recorded approval and applies always-ask unchanged', async () => {
   const none = await nonChangeCase({ approval: undefined });
   assert.equal(none.result.reason, 'handoff-authority-or-identity-missing'); assert.equal(none.calls.length, 0);
-  const ask = await nonChangeCase({ profiles: await profilesFrom({ version: 1, 'launch-approval': 'always-ask', roles: { planner: {
-    workflows: ['osgk-improvement-capture'], default: { model: 'exact/model', thinking: 'low' } } } }) });
+  const profiles = await profilesFrom({ version: 1, 'launch-approval': 'always-ask', roles: { planner: {
+    workflows: ['osgk-improvement-capture'], default: { model: 'exact/model', thinking: 'low' } } } });
+  const ask = await nonChangeCase({ profiles });
   assert.equal(ask.result.status, 'refused'); noLaunch(ask);
+  const asked = await nonChangeCase({ profiles, approval: { source: 'launch-statement-yes', ownerWords: 'yes, open it', handoff: 'planner side launch' } });
+  assert.equal(asked.result.status, 'launched', JSON.stringify(asked.result));
+  assert(asked.sent.startsWith('Launch approval: launch-statement-yes ("yes, open it") at planner side launch, for improvement my-improvement'));
 });
 
 test('the CLI accepts --target and forwards it for a non-change entry', async () => {
