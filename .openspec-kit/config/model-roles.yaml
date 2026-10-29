@@ -11,6 +11,8 @@ roles:
       - osgk-plan-review
       - osgk-change-update
       - osgk-change-review
+      - osgk-improvement-capture
+      - osgk-roadmap-develop
       - stage-1-change-review
     default:
       model: claude-bridge/claude-opus-5-5

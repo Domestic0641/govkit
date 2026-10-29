@@ -4,7 +4,7 @@ import test from 'node:test';
 import { mkdtemp, writeFile, rm, readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, basename } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { sessionHandoff, handoffResult } from '../.openspec-kit/lib/session-handoff/index.mjs';
 
@@ -392,7 +392,7 @@ test('Paseo packets are composed from fields; free text and misplaced meaning st
     [{ implementation: 'paseo', entry: 'osgk-change-execute', packet: 'Implement tasks 1-3 only.' }, 'free-packet-text-refused'],
     [{ implementation: 'paseo-review', coverage: 'new', round: 1, choice: 'local', reviewKind: 'plan', packet: 'Focus on X.' }, 'free-packet-text-refused'],
     [{ implementation: 'paseo', entry: 'osgk-change-initiate', readSource: () => null }, 'source-session-unavailable'],
-    [{ implementation: 'paseo', entry: 'osgk-roadmap-develop' }, 'lifecycle-entry-unknown'],
+    [{ implementation: 'paseo', entry: 'osgk-manage-documentation' }, 'lifecycle-entry-unknown'],
     [{ implementation: 'paseo-review', coverage: 'new', round: 1, choice: 'local', model: 'm', thinking: 'low', reviewKind: 'change' }, 'review-identity-missing'],
   ];
   for (const [extra, reason] of cases) {
@@ -476,9 +476,9 @@ test('one command derives the target from the worktree', async () => {
     assert.equal(review.reason, 'external-choice');
     assert(review.manualHandoff.includes(`Isolated Change Review Stage 1 for change demo at change/demo@${head}, review baseline base.`));
     assert(review.manualHandoff.includes(`Change files: openspec/changes/demo/ at ${head}.`));
-    const launch = await main(['start', '--entry', 'osgk-roadmap-develop', '--model', 'm', '--thinking', 'low'], directory);
+    const launch = await main(['start', '--entry', 'osgk-manage-documentation', '--model', 'm', '--thinking', 'low'], directory);
     assert.equal(launch.reason, 'lifecycle-entry-unknown');
-    assert(launch.manualHandoff.includes(`for change demo (submit --target demo) / osgk-roadmap-develop at change/demo@${head}`));
+    assert(launch.manualHandoff.includes(`for change demo (submit --target demo) / osgk-manage-documentation at change/demo@${head}`));
     assert.equal((await main(['start', '--kind', 'plan', '--bogus', 'x'], directory)).status, 'refused');
   } finally { await rm(directory, { recursive: true, force: true }); }
 });
@@ -742,7 +742,7 @@ test('shipped model roles load through the production YAML reader', async () => 
     assert.equal(typeof role.default.thinking, 'string'); assert(role.default.thinking.length > 0);
   }
   for (const workflow of ['osgk-change-initiate', 'osgk-plan-review', 'osgk-change-execute',
-    'osgk-change-review', 'osgk-change-complete', 'stage-1-plan-review', 'stage-1-change-review']) {
+    'osgk-change-review', 'osgk-change-complete', 'osgk-improvement-capture', 'osgk-roadmap-develop', 'stage-1-plan-review', 'stage-1-change-review']) {
     assert.equal(Object.values(p.roles).filter(role => role.workflows?.includes(workflow)).length, 1);
     for (const tier of ['default', 'first-line', 'extraordinary']) {
       // Resolve the pair even when the configured policy selects an external handoff.
@@ -1414,4 +1414,101 @@ test('the CLI returns the coverage refusal before option errors and names malfor
     const duplicateOther = await main(['start', '--kind', 'plan', '--coverage', 'new', '--round', '1', '--round', '2'], directory);
     assert.equal(duplicateOther.reason, 'duplicate-option'); assert.equal(duplicateOther.option, '--round'); assert.equal(duplicateOther.implementation, 'paseo-review');
   } finally { await rm(directory, { recursive: true, force: true }); }
+});
+
+// Non-change (Improvement Capture / Roadmap Develop) launches into the default workspace.
+async function nonChangeCase(extra = {}) {
+  const calls = []; let sent;
+  const primary = await mkdtemp(join(tmpdir(), 'osgk-primary-'));
+  const defaultCwd = extra.defaultCwd ?? primary;
+  const profiles = await profilesFrom({ version: 1, 'launch-approval': 'ask-on-escalation', roles: { planner: {
+    workflows: ['osgk-improvement-capture', 'osgk-roadmap-develop'], default: { model: 'exact/model', thinking: 'low' } } } });
+  const { observedCwd, defaultCwd: _ignored, primaryBranch = 'main', defaultBranch = 'main', workspace = {}, ...rest } = extra;
+  const result = await sessionHandoff('start', {
+    implementation: 'paseo', repository: '/stub/change-worktree', platform: 'linux', checkAdmission: admit, profiles,
+    env: { PASEO_AGENT_ID: 'caller' }, branch: 'change/other', change: 'other', checkpoint: 'wrong',
+    entry: 'osgk-improvement-capture', target: 'my-improvement',
+    approval: { source: 'owner-request', ownerWords: 'open an improvement session', handoff: 'planner side launch' },
+    launcher: { executable: '/stub' },
+    readSource: () => ({ paseoAgentId: 'caller', piSessionId: 's1', sessionFile: '/stub/s1.jsonl' }),
+    inspectCheckout: cwd => cwd === primary ? { repositoryRoot: primary, branch: primaryBranch, checkpoint: 'abc123' }
+      : { repositoryRoot: primary, branch: 'change/other', checkpoint: 'wrong' },
+    inspectDefault: () => defaultBranch,
+    run: async args => {
+      calls.push(args);
+      if (args[0] === 'project') return JSON.stringify([{ projectId: 'p', name: basename(primary), path: primary }]);
+      if (args[0] === 'workspace') return JSON.stringify([{ workspaceId: 'wks_default', cwd: defaultCwd, project: basename(primary), name: 'default', isolation: 'local', ...workspace }]);
+      if (args[0] === 'provider') return inventoryRun(args);
+      if (args[0] === 'run') return '{"agentId":"new"}';
+      if (args[0] === 'inspect') return JSON.stringify({ Id: 'new', Archived: false, Cwd: observedCwd ?? primary, Provider: 'pi', Model: 'exact/model', Thinking: 'low' });
+      if (args[0] === 'send') sent = await readFile(args[args.indexOf('--prompt-file') + 1], 'utf8');
+      return '{}';
+    }, ...rest,
+  });
+  await rm(primary, { recursive: true, force: true });
+  return { result, calls, sent };
+}
+const noLaunch = c => { assert(!c.calls.some(a => ['run', 'send'].includes(a[0]))); assert.equal(typeof c.result.manualHandoff, 'string'); };
+
+test('a non-change launch from a change worktree lands in the default workspace and delivers the packet', async () => {
+  const c = await nonChangeCase();
+  assert.equal(c.result.status, 'launched', JSON.stringify(c.result));
+  const run = c.calls.find(a => a[0] === 'run');
+  assert.equal(run[run.indexOf('--workspace') + 1], 'wks_default');
+  assert(!run.includes('--cwd') && !run.includes('--label'));
+  assert(/--title.*Improvement/.test(run.join(' ')));
+  assert.equal(c.result.workspaceId, 'wks_default');
+  assert(c.sent.startsWith('Launch approval: owner-request ("open an improvement session") at planner side launch, for improvement my-improvement (submit --target my-improvement) / osgk-improvement-capture at main@abc123 in workspace wks_default.'));
+  assert(c.sent.includes('Selection: model-role; role planner; tier default.'));
+  assert(c.sent.includes('Invoke the osgk-improvement-capture skill (.agents/skills/osgk-improvement-capture/SKILL.md) for target my-improvement.'));
+  assert(c.sent.includes('## Source session\n\nPaseo agent caller; Pi session s1, file /stub/s1.jsonl.'));
+  assert(!c.calls.some(a => ['agent', 'stop', 'archive'].includes(a[0])), 'no label, close or detach call');
+  const roadmap = await nonChangeCase({ entry: 'osgk-roadmap-develop', target: 'my-roadmap' });
+  assert.equal(roadmap.result.status, 'launched'); assert(roadmap.sent.includes('for roadmap my-roadmap'));
+  assert(roadmap.calls.find(a => a[0] === 'run').join(' ').includes('Roadmap'));
+});
+
+test('a non-change launch without a source session still launches', async () => {
+  const c = await nonChangeCase({ readSource: () => null });
+  assert.equal(c.result.status, 'launched'); assert(!c.sent.includes('## Source session'));
+});
+
+test('a launched session in another cwd receives no non-change packet', async () => {
+  const c = await nonChangeCase({ observedCwd: '/stub/change-worktree' });
+  assert.equal(c.result.status, 'refused'); assert.equal(c.result.reason, 'observed-pair-mismatch');
+  assert(!c.calls.some(a => a[0] === 'send')); assert.equal(typeof c.result.manualHandoff, 'string');
+});
+
+test('non-change launches refuse without a launch when target, branch or workspace is wrong', async () => {
+  for (const [extra, reason] of [
+    [{ target: undefined }, 'non-change-target-required'],
+    [{ target: 'Bad_Name' }, 'non-change-target-required'],
+    [{ primaryBranch: null }, 'default-checkout-detached'],
+    [{ defaultBranch: null }, 'default-branch-unknown'],
+    [{ primaryBranch: 'feature' }, 'default-checkout-not-on-default-branch'],
+    [{ workspace: { isolation: 'worktree' } }, 'default-workspace-identity-mismatch'],
+    [{ workspace: { name: 'other' } }, 'default-workspace-identity-mismatch'],
+    [{ defaultCwd: '/stub/elsewhere' }, 'workspace-missing'],
+  ]) {
+    const c = await nonChangeCase(extra);
+    assert.equal(c.result.status, 'refused', reason); assert.equal(c.result.reason, reason); noLaunch(c);
+  }
+  const unknown = await nonChangeCase({ entry: 'osgk-nonexistent' });
+  assert.equal(unknown.result.reason, 'lifecycle-entry-unknown'); assert.equal(unknown.calls.length, 0);
+});
+
+test('a non-change launch needs recorded approval and applies always-ask unchanged', async () => {
+  const none = await nonChangeCase({ approval: undefined });
+  assert.equal(none.result.reason, 'handoff-authority-or-identity-missing'); assert.equal(none.calls.length, 0);
+  const ask = await nonChangeCase({ profiles: await profilesFrom({ version: 1, 'launch-approval': 'always-ask', roles: { planner: {
+    workflows: ['osgk-improvement-capture'], default: { model: 'exact/model', thinking: 'low' } } } }) });
+  assert.equal(ask.result.status, 'refused'); noLaunch(ask);
+});
+
+test('the CLI accepts --target and forwards it for a non-change entry', async () => {
+  const { main } = await import('../.openspec-kit/bin/session-handoff.mjs');
+  const result = await main(['start', '--entry', 'osgk-improvement-capture', '--target', 'Bad_Name', '--approval-source', 'owner-request',
+    '--owner-words', 'x', '--handoff', 'y'], process.cwd());
+  assert.equal(result.reason, 'non-change-target-required');
+  assert(result.manualHandoff.includes('osgk-improvement-capture'));
 });

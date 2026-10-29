@@ -8,6 +8,7 @@ import { coverageRefusal } from '../lib/session-handoff/review.mjs';
 const USAGE = 'Usage: session-handoff.mjs profile (--entry <e> | --kind plan|change)'
   + ' | start --kind plan|change --coverage new|effectively-new (a bounded round is reviewed in the presiding session and is not dispatched) --round <n> [--owner-decision <ref> | --owner-request <words>] [--model <m> --thinking <t>] [--baseline <sha>] [--feedback-file <f>] [--choice local|external]'
   + ' | start --entry <osgk-skill> [--model <m> --thinking <t>] --approval-source <s> --owner-words <w> --handoff <h> [--feedback-file <f>]'
+  + ' | start --entry osgk-improvement-capture|osgk-roadmap-develop --target <name> [--model <m> --thinking <t>] --approval-source <s> --owner-words <w> --handoff <h>'
   + ' | start --work --task-file <f> --model <m> --thinking <t> --approval-source <s> --owner-words <w> --handoff <h>'
   + ' | close-source --agent <id>'
   + ' | mark-planner'
@@ -17,7 +18,7 @@ const FLAGS = { '--coverage': 'coverage', '--round': 'round', '--owner-decision'
   '--kind': 'reviewKind', '--entry': 'entry', '--model': 'model', '--thinking': 'thinking', '--provider': 'provider',
   '--baseline': 'baseline', '--feedback-file': 'feedbackFile', '--choice': 'choice', '--approval-source': 'approvalSource',
   '--owner-words': 'ownerWords', '--handoff': 'handoff', '--task-file': 'taskFile', '--tier': 'tier', '--agent': 'agent', '--escalation-approval': 'escalationApproval',
-  '--fresh-planner': 'freshPlanner' };
+  '--fresh-planner': 'freshPlanner', '--target': 'target' };
 
 /** Repository, branch, change and checkpoint come from the current worktree, never from the caller. */
 export function deriveTarget(cwd = process.cwd()) {
@@ -62,7 +63,7 @@ export async function main(args = process.argv.slice(2), cwd = process.cwd()) {
     if (flags.packetFile) packet = await readFile(flags.packetFile, 'utf8');
     const request = flags.requestFile ? JSON.parse(await readFile(flags.requestFile, 'utf8')) : {};
     const derived = implementation === 'manual' ? {} : deriveTarget(cwd);
-    const fields = Object.fromEntries(['coverage', 'round', 'ownerDecision', 'ownerRequest', 'reviewKind', 'entry', 'model', 'thinking', 'provider', 'baseline', 'choice', 'tier', 'escalationApproval', 'agent', 'freshPlanner']
+    const fields = Object.fromEntries(['coverage', 'round', 'ownerDecision', 'ownerRequest', 'reviewKind', 'entry', 'model', 'thinking', 'provider', 'baseline', 'choice', 'tier', 'escalationApproval', 'agent', 'freshPlanner', 'target']
       .filter(key => flags[key]).map(key => [key, flags[key]]));
     if (work) { fields.work = true; fields.task = flags.taskFile ? await readFile(flags.taskFile, 'utf8') : ''; }
     if (flags.feedbackFile) fields.feedback = await readFile(flags.feedbackFile, 'utf8');

@@ -105,6 +105,9 @@ launch":
   (`start --entry osgk-improvement-capture|osgk-roadmap-develop --target <name> …`,
   runnable from any checkout of the project);
 - step 5: the D6 launch-report rule for non-change launches.
+- opening paragraph: one sentence pointing to the direct-launch rule
+  (`--workspace <id>` and the `paseo inspect` check), added after the live
+  check showed agents do not reach the rule further down the section.
 
 In `.openspec-kit/standards/operations-and-handoffs.md` "Hand off exact state
 between agents or environments" ¶2, replace "New-session roadmap and
