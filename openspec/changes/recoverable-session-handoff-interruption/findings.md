@@ -24,3 +24,9 @@ Presiding checks at `705c7beb`: `node --test tests/pi-extension.test.mjs` 23/0; 
 No corrections. Known limitation carried to acceptance: `tests/agent-action-runtime.test.mjs` did not load in this worktree (missing `@earendil-works/pi-coding-agent`).
 
 **Acceptance readiness:** ready for owner acceptance.
+
+### Owner acceptance
+
+- **Owner words (2026-10-29):** "Approve and complete".
+- **Accepted delivery:** `87c762ab` (reviewed at `705c7beb`; records to `fde03865`).
+- **Outcome:** accepted; Change Complete authorized.
