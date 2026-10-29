@@ -65,3 +65,11 @@ All four corrections are bounded and stay in this session (Change Update → Pla
 ### Execution authority
 
 The owner's confirmation ("I approve. Please initiate this as a standalone change. And I agree with A, B, and C.") covered Change Execute starting automatically after a stable Plan Review.
+
+## Round 3 — owner-approved correction from Change Review (bounded, context-integrated)
+
+- **Source:** owner question during Change Review round 2 acceptance: hosted projects commonly need OSGK improvement sessions. Stage 2 found the delivered standard does not describe launching into another governed project.
+- **Owner confirmation:** "ok go" to the stated addition: D7 paragraph, one spec scenario, and a cross-project live test with one temporary dagster-etl session, stopped and archived, no dagster-etl file changes.
+- **Correction:** design D7, effect envelope, evidence row, Documentation Plan; spec scenario "Launch from another governed project"; tasks 5.1–5.3; proposal origin and non-goal.
+- **Minimum sufficiency:** documentation only (no code: `deriveTarget` already uses the process cwd); one live test proves the real path. Owner-named workspaces remain excluded.
+- **Check:** strict validation and practice archive below; coherence across artifacts verified in this session.

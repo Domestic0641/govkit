@@ -24,3 +24,9 @@
 - [x] 4.1 From an agent session in this change worktree, run the helper non-change launch for target `osgk-live-check-non-change-launch`; as soon as it returns `launched`, stop and archive that session per the design's effect envelope; record session id, observed cwd, workspace, its steps before the stop, and the stop/archive result.
 - [x] 4.2 Run the direct-launch live behaviour check on the `live-check` model and record the outcome.
 - [x] 4.3 Run `openspec validate launch-non-change-governed-sessions --strict`.
+
+## 5. Cross-project launch (owner-approved Change Review addition)
+
+- [ ] 5.1 Add the D7 paragraph to `.openspec-kit/standards/harness-workspaces.md`.
+- [ ] 5.2 Run the cross-project live test exactly as in the design's effect envelope; record the results in `evidence.md`.
+- [ ] 5.3 Rerun `node --test tests/session-handoff.test.mjs` and `openspec validate launch-non-change-governed-sessions --strict`.

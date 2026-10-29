@@ -75,6 +75,12 @@ None.
   standalone route: "I approve. Please initiate this as a standalone change.
   And I agree with A, B, and C." Owner-named workspaces and a helper
   auto-stop were offered and left out.
+- **Change Review addition:** after reviewing delivery, the owner asked to
+  support and test launching OSGK roadmap/improvement sessions from a hosted
+  project ("cuold we test this because sometimes an improvement idea for osgk
+  comes up in the hosted projects and it is a common workflow") and approved
+  the documentation paragraph and a temporary dagster-etl test session
+  ("ok go"). This relaxes "Do not touch dagster-etl" for that one session.
 - **Roadmap relationship: standalone**, with informed owner approval.
   - The owner-configured-models roadmap is frozen until the action-framework
     cutover and keeps current kit behaviour in force; this fixes current
@@ -108,5 +114,5 @@ None.
   Roadmap Develop still creates its own `roadmap/<name>` worktree;
   Improvement Capture still needs exact owner approval before writing.
 - `paseo send` stays prohibited.
-- dagster-etl is not touched; it receives the fix through a later kit
-  upgrade. No Windows hosts.
+- dagster-etl files are not changed; it receives the fix through a later
+  kit upgrade. One temporary test session runs in its workspace. No Windows hosts.

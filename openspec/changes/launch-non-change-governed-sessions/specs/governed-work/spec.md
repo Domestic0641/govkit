@@ -60,6 +60,10 @@ With owner approval, the helper SHALL launch an `osgk-improvement-capture` or `o
 - **WHEN** an agent-scoped caller in a change worktree runs `start --entry osgk-improvement-capture --target <name>` with recorded approval
 - **THEN** the helper runs `paseo run` with `--workspace` set to the default workspace's identity, the observed cwd is the primary checkout, and the packet is delivered
 
+#### Scenario: Launch from another governed project
+- **WHEN** an agent working in another OSGK-governed project needs a Roadmap Develop or Improvement Capture session for this project
+- **THEN** it runs this project's own helper from this project's primary checkout, the session lands in this project's default workspace, and the agent does not fall back to a direct `paseo run`
+
 #### Scenario: Missing or invalid target
 - **WHEN** a non-change entry is started without `--target` or with an invalid name
 - **THEN** no Paseo command runs and the helper refuses with `manualHandoff`

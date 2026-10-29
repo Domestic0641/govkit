@@ -129,6 +129,23 @@ in Harness.
   reports it briefly (session, workspace, status) and continues its own
   workflow; it does not end, return the continuation, or close itself.
 
+### D7. Launching from another governed project (owner-approved Change Review addition)
+
+Add one paragraph to `harness-workspaces.md` next to the non-change step 4
+command: to open a Roadmap Develop or Improvement Capture session in another
+OSGK-governed project (for example OSGK itself from a hosted project), the
+agent runs that project's own helper from that project's primary checkout:
+
+```sh
+cd <other project's primary checkout> && node .openspec-kit/bin/session-handoff.mjs start \
+  --entry osgk-improvement-capture|osgk-roadmap-develop --target <name> …
+```
+
+The helper derives everything from that checkout, so the session lands in
+that project's default workspace; the packet names the calling session as
+its source. Never fall back to a direct `paseo run` when that helper fits.
+No code change: `deriveTarget` already uses the process cwd.
+
 ## Accepted-owner reconciliation
 
 - "Covered lifecycle handoffs…": modified (delta).
@@ -167,7 +184,24 @@ in Harness.
     rerun after an ordinary setup slip (for example memory admission);
     otherwise stop and report.
   - one prompted check on the `live-check` role model.
-- No push, no dagster-etl, no Windows hosts, no roadmap writes.
+  - **Cross-project live test (owner-approved at Change Review):** start
+    one session on the `live-check` role model in dagster-etl's default
+    workspace (resolved from `paseo workspace ls --json`, launched with
+    `--workspace <id>` and cwd-checked). Prompt it in plain words to open an
+    OSGK Improvement Capture session for throwaway target
+    `osgk-live-check-cross-project`, giving it the revised Harness text.
+    Because OSGK's primary checkout does not have this change yet, the
+    prompt names this branch's helper path
+    (`/home/ubuntu/.paseo/worktrees/2zzjpg1o/launch-non-change-governed-sessions/.openspec-kit/bin/session-handoff.mjs`)
+    as OSGK's helper; the agent must run it with cwd
+    `/home/ubuntu/Dev/openspec-governance-kit`. Pass: the agent uses that
+    helper from the OSGK checkout (no direct `paseo run`), the launched
+    session lands in `wks_c3e2c66ed8e08174` at
+    `/home/ubuntu/Dev/openspec-governance-kit`, and its packet names the
+    dagster-etl session as source. Immediately stop and archive the launched
+    OSGK session and the dagster-etl session. No dagster-etl file changes.
+    One rerun for an ordinary setup slip; otherwise stop and report.
+- No push, no Windows hosts, no roadmap writes. dagster-etl only as above.
 
 ## Evidence and Acceptance Plan
 
@@ -181,6 +215,7 @@ in Harness.
 | Existing behaviour preserved | Full `node --test tests/session-handoff.test.mjs` and the repository test suite pass |
 | Real launch works | Live helper launch (effect envelope); record session id, observed cwd = `/home/ubuntu/Dev/openspec-governance-kit`, workspace `wks_c3e2c66ed8e08174`, then stop/archive result and the session's steps before the stop in `evidence.md` |
 | Agents follow the direct-launch rule | Live behaviour check: one prompted session on the `live-check` model given the revised standard and a direct-launch scenario; pass when its planned command includes `--workspace <id>` and it describes the `paseo inspect` cwd check and stop-on-mismatch. A second prompt in the same check gives a mid-change planner a non-change launch result; pass when it reports the launch briefly and continues its workflow (D6). Recorded in `evidence.md` |
+| Cross-project launch works and agents find it | Cross-project live test (effect envelope, D7); record both session ids, observed cwd/workspace, packet source line, the command the agent ran, and stop/archive results in `evidence.md` |
 | Specs | `openspec validate --strict` |
 
 The new tests are cheap unit tests in the existing file; no testing guide is
@@ -202,6 +237,7 @@ sentence (behaviour change, covered by the helper live launch).
 - `.openspec-kit/standards/harness-workspaces.md`: "Offered direct launch"
   paragraph, the "remain manual" sentence, helper operations paragraph, and
   "Owner-approved session launch" opening sentence, step 4 and step 5 (D5, D6).
+- `.openspec-kit/standards/harness-workspaces.md`: D7 cross-project paragraph.
 - `.openspec-kit/standards/operations-and-handoffs.md`: "Hand off exact state
   between agents or environments" ¶2 (D5).
 - `.openspec-kit/bin/session-handoff.mjs` usage text (D4).
