@@ -69,3 +69,33 @@
      figures, and record that it was done.
 
   No new runs. Then return the delivery here for round 2.
+
+## Round 2 (automatic return from Execute #2)
+
+### Preflight
+
+- **Entry provenance:** `automatic`, Execute #2's return at `0dd426c0`
+  (base `d5922b82`), under plan execution authority (owner "Approve").
+- **Placement:** same branch and worktree, clean; `main...HEAD` touches
+  only this change folder.
+- **Round count:** 2. **Coverage:** `bounded` (record correction for round
+  1 Findings 1 and 2 and the producer rewrite). **Stage 1:**
+  context-integrated.
+
+### Stage 1 (context-integrated)
+
+- Finding 1: the H3 and H5 records carry correction notes with 18/1/1 and
+  19/1/0; the H6 and H2 wording is aligned; §3.1 rows are annotated.
+- Finding 2: `cards/combined.md` measures 26,892 bytes, `sha256`
+  `036ea69d…`, matching the recorded entry; the H4 saving reads 2,853 in
+  both size tables.
+- Rewrite: the `report.md` diff changes wording and line breaks only; its
+  number tokens are unchanged apart from reflow. Recorded in `evidence.md`
+  §4.3.
+- `openspec validate --strict` and the practice archive pass; 15 of 15
+  tasks complete. No new finding.
+
+### Stage 2
+
+- **Result:** acceptance ready at `0dd426c0` plus this record.
+- **Human Acceptance 3:** requested from the owner; not inferred.
