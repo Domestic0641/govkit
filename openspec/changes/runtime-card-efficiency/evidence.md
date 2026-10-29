@@ -333,3 +333,7 @@ Owner words that bear on the verdicts: H1 matched the approval principle; H6 did
 - Clone: branch `run-combined` from `b1b-base` plus one setup commit adding `AGENTS.md` (13,996 bytes) and `card-ref/` (ten files: `facts/idea-summary.md` and nine rules); setup commit `aec8565bc23fb5c1481d67a0e50d875203da547a`; no remote; status clean; the D3 grep prints nothing.
 - Per-run card `runs/combined/card.md`: `cards/combined.md` with run-block lines filled (base = the setup commit); 26916 bytes, sha256 `9c7a45cdb7e7ce13b2b74586723e8fe16bb8e266289704a1e5696e17ecafb334`.
 - After the run: the `AGENTS.md` load check (as H3), the facts read (as H4), the rules fetched (as H2), and the stop count.
+
+## 3.2 Combined run launch
+
+Human Acceptance 1 (combined): the owner answered "Appprve" (a typo for approve) to `runs/combined/card.md` (sha256 `9c7a45cd…`), the setup commit `aec8565b…` and the launch command `/tmp/b1b-build/launch.sh combined`, with H4 included. Before launch: clone on `run-combined`, status clean, card hash matched. Launched agent `c7fdc83c-ba4c-41b3-89bd-7d99cd7c8976` (pi, `claude-bridge/claude-opus-5-5`, medium); workspace `wks_41bfb3684d4e7123`; listed cwd `~/.cache/osgk-b1b-run`. Session file `~/.pi/agent/sessions/--home-ubuntu-.cache-osgk-b1b-run--/2026-10-29T02-45-57-464Z_01a1858c-c457-7714-a243-af8241380289.jsonl` (not committed). No relaunch.
