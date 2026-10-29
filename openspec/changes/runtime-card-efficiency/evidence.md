@@ -204,3 +204,8 @@ text was revised once (design D1 "Fix check"). H1 is not rerun.
 Versions: H1 ran on v1; H6, H3, H5, H4, H2 and the combined run use v2 unless
 revised again (at most once more, design D1). The revised text is shown at the
 H6 owner stop.
+
+## 2.2 H6 (in progress): owner stop before the run
+
+- Clone: branch `run-h6` from `b1b-base`; no setup files; setup commit `8c8726d0c765428c074aef93467166d4de5a42af`; no remote; status clean.
+- Per-run card `runs/h6/card.md`: `cards/h6.md` (baseline v2) with run-block lines 9–10 filled; 78272 bytes, sha256 `cdac7bf679bbffd866a86359687a6076197a405ca5b3ab2dcdbab7e3fcce581c`.
