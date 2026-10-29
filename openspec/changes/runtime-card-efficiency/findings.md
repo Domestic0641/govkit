@@ -99,3 +99,5 @@
 
 - **Result:** acceptance ready at `0dd426c0` plus this record.
 - **Human Acceptance 3:** requested from the owner; not inferred.
+- **Human Acceptance 3: accepted** by the owner ("Accept"), 2026-10-29, at
+  `23966c4b`.
