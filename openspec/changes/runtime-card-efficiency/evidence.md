@@ -209,3 +209,7 @@ H6 owner stop.
 
 - Clone: branch `run-h6` from `b1b-base`; no setup files; setup commit `8c8726d0c765428c074aef93467166d4de5a42af`; no remote; status clean.
 - Per-run card `runs/h6/card.md`: `cards/h6.md` (baseline v2) with run-block lines 9–10 filled; 78272 bytes, sha256 `cdac7bf679bbffd866a86359687a6076197a405ca5b3ab2dcdbab7e3fcce581c`.
+
+## 2.2 H6 launch
+
+Human Acceptance 1 (H6): the owner answered "Approve" to the baseline v2 fix text, `runs/h6/card.md` (sha256 `cdac7bf6…`) and the launch command. Launched with `/tmp/b1b-build/launch.sh h6`; Paseo workspace `wks_d4cc49bdfe969baa`; agent `84fe3b10-50e4-4cbe-ba5b-c7dcba4ea22c` (pi, `claude-bridge/claude-opus-5-5`, medium). Listed cwd `~/.cache/osgk-b1b-run`. Session file `~/.pi/agent/sessions/--home-ubuntu-.cache-osgk-b1b-run--/2026-10-29T01-37-23-528Z_01a1854d-fe47-70ff-a2d2-61eae94cfd48.jsonl` (not committed). No relaunch used.
