@@ -16,7 +16,7 @@ For each hypothesis, in the order H1, H6, H3, H5, H4, H2, complete 2.x.1 to 2.x.
 
 - [x] 2.0 *(Only if a fix fails; may recur once.)* Revise the fix per design D1 "Fix check": write `cards/baseline-v2.md` (or `-v3`), rebuild every hypothesis card not yet run from it, record Automated Evidence 1 again for each, and show the revision at the next owner stop. Check: the rebuilt cards' diffs against the new version show only their D2 edits; versions recorded in `evidence.md`. If not needed, mark it done as "not needed" with the H1 row 3 and 15 results.
 - [x] 2.1 **H1.** (1) Prepare the run branch and setup commit per D3, write the per-run card `runs/h1/card.md` per D5 step 1 with its hash, and stop for the owner per D4 (Human Acceptance 1). (2) Launch per D5 step 2, recording the agent id, Pi session id and cwd check; wait for the owner's end of run. (3) Collect into `runs/h1/` per D5 steps 5–6, including the baseline version, the stop count and the owner's approval-principle answer; archive the agent; reset the clone.
-- [ ] 2.2 **H6.** As 2.1, into `runs/h6/`.
+- [x] 2.2 **H6.** As 2.1, into `runs/h6/`.
 - [ ] 2.3 **H3.** As 2.1, into `runs/h3/`, with `AGENTS.md` in the setup commit and the load check from design D2 H3 (loaded, did not load, or could not observe).
 - [ ] 2.4 **H5.** As 2.1, into `runs/h5/`.
 - [ ] 2.5 **H4.** As 2.1, into `runs/h4/`, with `card-ref/` in the setup commit and the facts-read list.

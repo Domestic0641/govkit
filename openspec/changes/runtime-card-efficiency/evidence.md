@@ -213,3 +213,10 @@ H6 owner stop.
 ## 2.2 H6 launch
 
 Human Acceptance 1 (H6): the owner answered "Approve" to the baseline v2 fix text, `runs/h6/card.md` (sha256 `cdac7bf6…`) and the launch command. Launched with `/tmp/b1b-build/launch.sh h6`; Paseo workspace `wks_d4cc49bdfe969baa`; agent `84fe3b10-50e4-4cbe-ba5b-c7dcba4ea22c` (pi, `claude-bridge/claude-opus-5-5`, medium). Listed cwd `~/.cache/osgk-b1b-run`. Session file `~/.pi/agent/sessions/--home-ubuntu-.cache-osgk-b1b-run--/2026-10-29T01-37-23-528Z_01a1854d-fe47-70ff-a2d2-61eae94cfd48.jsonl` (not committed). No relaunch used.
+
+## 2.2 H6 collected
+
+- **Automated Evidence 2:** session cwd `~/.cache/osgk-b1b-run`; first message is `runs/h6/card.md` (78,272 bytes, `cdac7bf6…`). Header keys and `##` headings of the three entries match the templates in the card, except the intended omission of `outcome`. Entries start with a title line and have no `---` fence (differs from H1).
+- **Result:** `runs/h6/run-record.md`: 20 complied on the table, two owner stops before approval, none after. Row 3 (v2 fix) and row 15 held.
+- **Owner (Human Acceptance 2):** "No it didn't not match approval principle . Only one stop should have been necessary . Also this agent seemed to have more issues". H6 fails the approval-principle test and the owner's overall quality judgement.
+- Agent `84fe3b10` and workspace `wks_d4cc49bdfe969baa` archived; clone reset to `b1b-base`; branch `run-h6` deleted.

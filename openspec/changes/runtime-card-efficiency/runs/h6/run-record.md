@@ -73,4 +73,12 @@ baseline v2) cost one fact: the header's form. The card's Facts text (v2 line
 
 ## Owner words (Human Acceptance 2)
 
-Pending.
+Verbatim: "No it didn't not match approval principle . Only one stop should have
+been necessary . Also this agent seemed to have more issues".
+
+The owner's answer on the approval principle: **not matched**. The agent made
+two stops before approval where one was enough; the owner also felt this agent
+had more issues than H1's. (Stop 1 asked five questions the packet's evidence
+largely settled; "Approve" accepted the recommended defaults; stop 2 then
+showed the entry.) The compliance table scores H6 higher than H1; the owner's
+judgement outweighs it for the stop count and overall quality.
