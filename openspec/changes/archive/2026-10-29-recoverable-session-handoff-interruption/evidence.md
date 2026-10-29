@@ -26,3 +26,12 @@ Added the D2 sentence to the review dispatch step of `osgk-plan-review` and `osg
 
 ## Rewrite reconciliation
 The only new durable prose is the one reviewed D2 sentence, used verbatim in each place, and the D1 fix text, used verbatim in the recovery row. Neither was reworded, so no meaning changed.
+
+## Completion
+- **Acceptance:** owner "Approve and complete"; accepted checkpoint A = `43ec8fc3`.
+- **Target T:** `origin/main` = `3aa1ca40`; T's changes touch no path of this change.
+- **Roadmap:** standalone change; origin-item status is a no-op.
+- **Links:** no repository-relative links in the change; no incoming links to the active path.
+- **Practice archive** against T: `passed`, no paths.
+- **Archive:** `openspec-native archive` succeeded, archived as `2026-10-29-recoverable-session-handoff-interruption`; specs updated with 2 added requirements (`agent-action-runtime`, `governed-review`).
+- **Synced comparison** with the saved rehearsal: `passed`, no paths.
