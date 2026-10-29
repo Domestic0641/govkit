@@ -7,6 +7,6 @@ const integration = process.argv.length === 3 && process.argv[2] === '--integrat
 if (process.argv.length > (integration ? 3 : 2)) { process.stderr.write('usage: ./osgk-test [--integration]\n'); process.exitCode = 2; }
 else {
   const files = integration ? INTEGRATION_TEST_FILES : FAST_TEST_FILES;
-  const child = spawn(process.execPath, ['--test', ...files], { stdio: 'inherit' });
+  const child = spawn(process.execPath, ['--import', './tests/support/git-isolation.mjs', '--test', ...files], { stdio: 'inherit' });
   child.on('exit', (status, signal) => { process.exitCode = status ?? (signal ? 1 : 0); });
 }

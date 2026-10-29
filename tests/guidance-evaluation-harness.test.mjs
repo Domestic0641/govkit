@@ -1,3 +1,4 @@
+import './support/git-isolation.mjs';
 import assert from 'node:assert/strict';
 import { mkdtemp as makeTemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -62,8 +63,6 @@ test('projection set comes from one immutable commit and changes only config', a
   await writeFile(join(repo, 'openspec', 'config.yaml'), 'schema: spec-driven\nlegacy: true\n');
   await writeFile(join(repo, 'README.md'), 'frozen\n');
   run('git', ['init', '-q'], repo);
-  run('git', ['config', 'user.email', 'fixture@example.invalid'], repo);
-  run('git', ['config', 'user.name', 'Fixture'], repo);
   run('git', ['add', '.'], repo);
   run('git', ['commit', '-qm', 'fixture'], repo);
   const output = join(await mkdtemp(join(tmpdir(), 'osgk-guidance-output-')), 'projection');

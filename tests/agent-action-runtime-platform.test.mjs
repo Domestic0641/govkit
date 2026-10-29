@@ -1,3 +1,4 @@
+import './support/git-isolation.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {readFile,writeFile,mkdtemp,rm,mkdir,symlink,realpath} from 'node:fs/promises';

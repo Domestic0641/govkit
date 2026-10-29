@@ -1,3 +1,4 @@
+import './support/git-isolation.mjs';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -210,8 +211,6 @@ test('canonical source uses its own builder and preserves a dirty caller on succ
   const gh = (args) => { ghCalls.push(args); assert.equal(args[0], 'api'); return 'main\n'; };
   try {
     local('init', '-q', '--initial-branch=main');
-    local('config', 'user.name', 'Fixture');
-    local('config', 'user.email', 'fixture@example.invalid');
     mkdirSync(join(root, 'scripts'));
     writeFileSync(join(root, 'tracked'), 'canonical');
     writeFileSync(join(root, 'scripts/osgk-release-bundle.mjs'), `import { writeFileSync } from 'node:fs';

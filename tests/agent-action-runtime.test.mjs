@@ -1,3 +1,4 @@
+import './support/git-isolation.mjs';
 import {createRequire,syncBuiltinESMExports} from 'node:module';
 import assert from 'node:assert/strict';
 import test, {after, mock} from 'node:test';
@@ -48,8 +49,6 @@ for(const [kind,path] of [['roadmap','roadmaps/strategy/roadmap.md'],['improveme
  await mkdir(dirname(join(fixture,path)),{recursive:true});await writeFile(join(fixture,path),'# '+kind+'\n');
 }
 execFileSync('git',['init','-b','change/confirm-governed-frame'],{cwd:fixture,stdio:'ignore'});
-execFileSync('git',['config','user.name','Fixture'],{cwd:fixture});
-execFileSync('git',['config','user.email','fixture@example.invalid'],{cwd:fixture});
 execFileSync('git',['add','.'],{cwd:fixture});
 execFileSync('git',['commit','-m','Disposable non-model CGF fixture'],{cwd:fixture,stdio:'ignore'});
 // Resolve this checkout's installed dependencies, not the primary checkout's.
@@ -640,7 +639,7 @@ test('local catalog omits unchecked-out refs and leaves their archive evidence u
  const git=(...args)=>execFileSync('git',args,{cwd:repo,encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
  const file=async(path,text)=>{await mkdir(dirname(join(repo,path)),{recursive:true});await writeFile(join(repo,path),text);};
  try {
-  git('init','-b','main');git('config','user.name','Fixture');git('config','user.email','fixture@example.invalid');
+  git('init','-b','main');
   await file('openspec/changes/ref-only/.openspec.yaml','schema: spec-driven\n');
   await file('openspec/changes/archive/2026-10-01-hidden/.openspec.yaml','schema: spec-driven\n');
   await file('roadmaps/strategy/roadmap.md','# Strategy title\n');
@@ -1001,7 +1000,7 @@ test('local catalog includes other worktree uncommitted markers, provenance, arc
  const file=async(base,path,text)=>{await mkdir(dirname(join(base,path)),{recursive:true});await writeFile(join(base,path),text);};
  const other=join(repo,'other checkout'),detached=join(repo,'detached checkout'),missing=join(repo,'missing checkout');
  try {
-  git('init','-b','main');git('config','user.name','Fixture');git('config','user.email','fixture@example.invalid');
+  git('init','-b','main');
   await file(repo,'roadmaps/base/roadmap.md','# Base strategy\n');git('add','.');git('commit','-m','base');
   git('symbolic-ref','refs/remotes/origin/HEAD','refs/remotes/origin/main');
   git('worktree','add','-b','topic-without-convention',other);
@@ -1061,7 +1060,7 @@ test('fetched origin default does not establish target presence in the available
  const repo=await realpath(await mkdtemp(join(tmpdir(),'cgf-default-alias-')));
  const git=(...args)=>execFileSync('git',args,{cwd:repo,encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
  try{
-  git('init','-b','main');git('config','user.name','Fixture');git('config','user.email','fixture@example.invalid');
+  git('init','-b','main');
   await writeFile(join(repo,'base'),'base');git('add','.');git('commit','-m','base');const before=git('rev-parse','HEAD');
   git('switch','-c','topic');await mkdir(join(repo,'improvements/features/shared'),{recursive:true});await writeFile(join(repo,'improvements/features/shared/improvement.md'),'# Shared idea\n');git('add','.');git('commit','-m','shared');
   git('update-ref','refs/remotes/origin/main',git('rev-parse','HEAD'));git('symbolic-ref','refs/remotes/origin/HEAD','refs/remotes/origin/main');git('switch','main');assert.equal(git('rev-parse','HEAD'),before);

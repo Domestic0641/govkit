@@ -1,3 +1,4 @@
+import './support/git-isolation.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtempSync, mkdirSync, writeFileSync, readFileSync, chmodSync,realpathSync,existsSync,rmSync,rmdirSync} from 'node:fs';
@@ -35,7 +36,6 @@ test('real root command integrates a scoped tip without disturbing caller checko
   const run = (cwd,args) => { const r=spawnSync('git',args,{cwd,encoding:'utf8'}); assert.equal(r.status,0,r.stderr); return r.stdout.trim(); };
   run(dir,['init','--bare','--initial-branch=main',remote]);
   run(dir,['clone',remote,caller]);
-  run(caller,['config','user.name','Test']); run(caller,['config','user.email','test@example.invalid']);
   writeFileSync(join(caller,'base'),'base\n'); run(caller,['add','.']); run(caller,['commit','-m','base']);
   const B=run(caller,['rev-parse','HEAD']); run(caller,['push','origin','main']);
   run(caller,['remote','set-url','origin','https://github.com/example/fixture.git']);
@@ -175,7 +175,6 @@ test('command-local verifier refuses a different advertised old tip', () => {
   const run=(cwd,args)=>{const r=spawnSync('git',args,{cwd,encoding:'utf8'});assert.equal(r.status,0,r.stderr);return r.stdout.trim();};
   const remote=join(dir,'remote.git'),caller=join(dir,'caller');
   run(dir,['init','--bare','--initial-branch=main',remote]);run(dir,['clone',remote,caller]);
-  run(caller,['config','user.name','Test']);run(caller,['config','user.email','test@example.invalid']);
   run(caller,['commit','--allow-empty','-m','base']);const B=run(caller,['rev-parse','HEAD']);run(caller,['push','origin','main']);
   run(caller,['commit','--allow-empty','-m','candidate']);const H=run(caller,['rev-parse','HEAD']);
   const refused=guardedPush(caller,'origin',{localRef:H,localTip:H,remoteRef:'refs/heads/main',oldTip:'0'.repeat(40)});
@@ -191,7 +190,6 @@ test('integration advances a clean primary default without changing the separate
   const run = (cwd,args) => { const r=spawnSync('git',args,{cwd,encoding:'utf8'}); assert.equal(r.status,0,r.stderr); return r.stdout.trim(); };
   run(dir,['init','--bare','--initial-branch=main',remote]);
   run(dir,['clone',remote,primary]);
-  run(primary,['config','user.name','Test']); run(primary,['config','user.email','test@example.invalid']);
   writeFileSync(join(primary,'base'),'base\n'); run(primary,['add','.']); run(primary,['commit','-m','base']);
   const B=run(primary,['rev-parse','HEAD']); run(primary,['push','origin','main']);
   run(primary,['remote','set-url','origin','https://github.com/example/fixture.git']);
@@ -243,8 +241,6 @@ for (const mode of ['correct paths', 'net paths only', 'conflict stop']) {
     };
     run(dir, ['init', '--bare', '--initial-branch=main', remote]);
     run(dir, ['clone', remote, caller]);
-    run(caller, ['config', 'user.name', 'Test']);
-    run(caller, ['config', 'user.email', 'test@example.invalid']);
     writeFileSync(join(caller, 'base'), 'base\n');
     run(caller, ['add', '.']); run(caller, ['commit', '-qm', 'B']);
     const B = run(caller, ['rev-parse', 'HEAD']);
@@ -335,7 +331,6 @@ test('completion path report: ambiguous ancestry is read-only', () => {
   };
   try {
     run(['init', '-q', '-b', 'main']);
-    run(['config', 'user.name', 'Test']); run(['config', 'user.email', 'test@example.invalid']);
     writeFileSync(join(dir, 'base'), 'base'); run(['add', '.']); run(['commit', '-qm', 'base']);
     const B = run(['rev-parse', 'HEAD']);
     run(['checkout', '-qb', 'left']); writeFileSync(join(dir, 'left'), 'left'); run(['add', '.']); run(['commit', '-qm', 'left']);

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import './support/git-isolation.mjs';
 
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';

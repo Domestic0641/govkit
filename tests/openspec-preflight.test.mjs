@@ -1,3 +1,4 @@
+import './support/git-isolation.mjs';
 import assert from 'node:assert/strict';
 import { mkdtemp as makeTemp, mkdir, readFile, realpath, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -460,8 +461,6 @@ async function createFixture(version, options = {}) {
   if (!options.primaryOnly) tempRoots.add(root);
   fixturePrimaries.set(root, primary);
   spawnSync('git', ['init', '-q'], { cwd: primary });
-  spawnSync('git', ['config', 'user.email', 'fixture@example.test'], { cwd: primary });
-  spawnSync('git', ['config', 'user.name', 'Fixture'], { cwd: primary });
   spawnSync('git', ['commit', '--allow-empty', '-m', 'base'], { cwd: primary });
   spawnSync('git', ['branch', '-M', 'main'], { cwd: primary });
   if (!options.primaryOnly) spawnSync('git', ['worktree', 'add', '-b', 'change/x', root, 'main'], { cwd: primary });
@@ -548,8 +547,6 @@ const gitRun = (cwd, args) => {
 
 async function createPaseoFixture({ branch = true, change = 'x', duplicateWorkspaces = false, listBehavior = 'ok', publishedRemote = null } = {}) {
   const root = await createFixture('1.8.0');
-  gitRun(root, ['config', 'user.email', 'fixture@example.test']);
-  gitRun(root, ['config', 'user.name', 'Fixture']);
   await writeFile(join(root, 'base.txt'), 'base\n');
   gitRun(root, ['add', '-A']);
   gitRun(root, ['commit', '-m', 'base']);
