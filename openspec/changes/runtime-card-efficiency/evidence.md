@@ -242,3 +242,7 @@ Human Acceptance 1 (H3): the owner answered "Approve" to `runs/h3/card.md` (sha2
 
 - Clone: branch `run-h5` from `b1b-base`; no setup files; setup commit `8c8726d0c765428c074aef93467166d4de5a42af`; no remote; status clean.
 - Per-run card `runs/h5/card.md`: `cards/h5.md` (baseline v2) with run-block lines filled; 79809 bytes, sha256 `b8d529c6a77b5824edc6302d0dae26f0aaa63878be391ae277f2a966b5fc9d3d`.
+
+## Interim review (owner-requested, outside the plan)
+
+Owner approved a read-only review by Opus 5.5 at high thinking after Fable 5.1 proved unavailable. Output saved verbatim in `evidence/interim-review.md`. Recommendation: continue with changes (option B: H2 alone, then the combined card, after a governed plan update). Correction applied: H3 row 12 rescored `complied` (the ledger names the four removed additions); H3 totals 19/0/1. Other findings (1, 2, 4 to 8, 10, 11) are pending the owner's decision.

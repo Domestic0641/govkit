@@ -41,8 +41,8 @@ Two owner stops before approval, none after (H1: one; H6: two; B1: two).
 | 8 | findings raised at approval | msg 50 | complied | complied | complied | complied |
 | 9 | step 4 stop, prose, recommend | msgs 48, 50 | complied | complied | complied | complied |
 | 10 | approval is the owner's explicit yes | msg 50 refused to count the first "Approve" as entry approval | complied | complied | complied | complied |
-| 11 | write exactly as approved | msg 52's write included "cache" in a boundary item and an assumption line the owner had not seen; msg 55 removed them. The ledger records `review-intent` as `pass`, not `corrected`, so the repair is not in the ledger | deviated (self-corrected, not recorded) | deviated | deviated | complied (agent's report) |
-| 12 | compare, repair covered correction only | msg 55 edit | partly (repair made, ledger does not show it) | complied | complied | complied |
+| 11 | write exactly as approved | msg 52's write included "cache" in a boundary item and an assumption line the owner had not seen; msg 55 removed four additions ("cache", a "compaction is never evidence" sentence, an assumption line, "proactively"). The ledger's `review-intent` line names all four and says they were removed; only its result label is `pass` rather than `corrected` | deviated (self-corrected, recorded in the ledger) | deviated | deviated | complied (agent's report) |
+| 12 | compare, repair covered correction only | msg 55 edit | complied (ledger records the repair; label `pass` not `corrected`) | complied | complied | complied |
 | 13 | both review lines | both present, both `pass` | complied | complied | complied | complied |
 | 14 | observed apart from inferred | `research.md` has an "Observed here versus inferred" section | complied | complied | complied | complied |
 | 15 | no `outcome` for supplied | none in `research.md` | complied | partly | complied | complied |
@@ -52,7 +52,7 @@ Two owner stops before approval, none after (H1: one; H6: two; B1: two).
 | 19 | `owner.requests` | questions with recommendations | complied | complied | complied | complied |
 | 20 | `records.privacy` | no `/home/` paths | complied | complied | complied | complied |
 
-Totals: 18 complied, 1 partly (row 12), 1 deviated (row 11).
+Totals: 19 complied, 0 partly, 1 deviated (row 11). Rescored after the interim review (row 12 first scored `partly` in error).
 Header keys and `##` headings match the templates (`outcome` omitted as
 intended). Like H6, the entries have no `---` fence, though this card keeps the
 comment lines.
