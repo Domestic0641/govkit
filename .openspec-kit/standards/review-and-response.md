@@ -324,6 +324,8 @@ node .openspec-kit/bin/session-handoff.mjs start --kind plan|change \
   [--tier first-line|extraordinary] [--escalation-approval <words>]
 ```
 
+`start` blocks until it finishes (a review waits up to 600 s); run it with a Bash time limit of at least 660 s.
+
 The helper refuses other coverage values (unless `--owner-request` carries the
 owner's words, which dispatches at any coverage of `new`, `bounded` or
 `effectively-new`), `effectively-new` without `--owner-decision`, and rounds
