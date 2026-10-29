@@ -3,7 +3,7 @@
 ## 1. Helper
 
 - [ ] 1.1 In `.openspec-kit/lib/session-handoff/paseo.mjs`, add the non-change entry branch to `startLifecycle` per design D1: target validation, skipped change identity, labels, planner return and close-agents; unchanged admission, selection and `launchSession`.
-- [ ] 1.2 Add `placeDefault()` per design D2 with injectable git inspection and the three refusal reasons.
+- [ ] 1.2 Add `placeDefault()` per design D2 (`origin/HEAD` only) with injectable inspection and its refusal reasons.
 - [ ] 1.3 Add `composeNonChangePacket` per design D3 and use it for non-change entries.
 - [ ] 1.4 In `.openspec-kit/lib/session-handoff/launch.mjs`, add `Improvement` and `Roadmap` kinds (D4).
 - [ ] 1.5 In `.openspec-kit/bin/session-handoff.mjs`, add `--target` and the usage line (D4).
@@ -11,7 +11,8 @@
 
 ## 2. Documentation
 
-- [ ] 2.1 Revise `.openspec-kit/standards/harness-workspaces.md` per design D5 and the Documentation Plan.
+- [ ] 2.1 Revise `.openspec-kit/standards/harness-workspaces.md` per design D5, D6 and the Documentation Plan.
+- [ ] 2.2 Revise `.openspec-kit/standards/operations-and-handoffs.md` ¶2 of "Hand off exact state between agents or environments" per design D5.
 
 ## 3. Tests
 
@@ -20,6 +21,6 @@
 
 ## 4. Live checks
 
-- [ ] 4.1 From an agent session in this change worktree, run the helper non-change launch for target `osgk-live-check-non-change-launch`; record session id, observed cwd and workspace; then stop and archive that session and record the result.
+- [ ] 4.1 From an agent session in this change worktree, run the helper non-change launch for target `osgk-live-check-non-change-launch`; as soon as it returns `launched`, stop and archive that session per the design's effect envelope; record session id, observed cwd, workspace, its steps before the stop, and the stop/archive result.
 - [ ] 4.2 Run the direct-launch live behaviour check on the `live-check` model and record the outcome.
 - [ ] 4.3 Run `openspec validate launch-non-change-governed-sessions --strict`.

@@ -61,7 +61,8 @@ None.
   `.openspec-kit/bin/session-handoff.mjs` (`--target`, usage),
   `.openspec-kit/config/model-roles.yaml`.
 - Tests: `tests/session-handoff.test.mjs`.
-- Documentation: `.openspec-kit/standards/harness-workspaces.md`.
+- Documentation: `.openspec-kit/standards/harness-workspaces.md` and
+  `.openspec-kit/standards/operations-and-handoffs.md` (one sentence).
 - No skill files and no `AGENTS.md` managed block change.
 
 ## Origin and roadmap trace

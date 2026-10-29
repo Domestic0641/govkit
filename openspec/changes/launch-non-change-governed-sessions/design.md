@@ -37,19 +37,24 @@ A `placeDefault()` alongside `place()`:
 
 1. `checkout = inspectCheckout(repository)`; primary root =
    `checkout.repositoryRoot`.
-2. Primary branch = `git -C <primary> symbolic-ref --quiet --short HEAD`.
-   Refuse `default-checkout-detached` when it fails.
-3. Default branch = the target of `refs/remotes/origin/HEAD` when it exists,
-   otherwise `main` when `refs/heads/main` exists, otherwise `master`. Refuse
+2. Primary branch and checkpoint come from `inspectCheckout(primaryRoot)`
+   (`branch`, `checkpoint`). Refuse `default-checkout-detached` when the
+   branch is null.
+3. Default branch = `refs/remotes/origin/HEAD` only, the same rule as
+   `.openspec-kit/lib/agent-action-runtime/targets.mjs` ("A familiar primary
+   branch name is not proof of the repository default"). Refuse
+   `default-branch-unknown` when it does not resolve, and
    `default-checkout-not-on-default-branch` when the primary branch differs.
-4. Checkpoint = primary `HEAD` commit.
+   No `main`/`master` guess, so the helper never accepts a placement the
+   launched session's Governance cannot qualify.
 5. `resolveProjectWorkspace` with `worktreeRoot` = primary root, then require
    `workspace.isolation === 'local'` and `workspace.title === 'default'`;
    otherwise refuse `default-workspace-identity-mismatch`.
 
 The helper never uses the caller's worktree, so a caller in a change
-worktree still gets the default workspace. Git reads go through injectable
-`options.inspectDefault` so tests need no real repository.
+worktree still gets the default workspace. The `origin/HEAD` read goes through injectable
+`options.inspectDefault`, and the checkout through the existing
+`options.inspectCheckout`, so tests need no real repository.
 
 ### D3. Packet
 
@@ -91,7 +96,35 @@ intended workspace's identity from `paseo workspace ls --json`; always pass
 mismatch, `paseo stop <id>`, send nothing, and report it. Replace "Roadmap
 Develop and Improvement Capture remain manual." with one sentence pointing to
 the helper's non-change launch, and add the non-change line to the helper
-operations paragraph.
+operations paragraph. Also in `harness-workspaces.md` "Owner-approved session
+launch":
+
+- opening sentence: cover change-lifecycle handoffs into the change workspace
+  and non-change launches into the default workspace;
+- step 4: add the non-change command form
+  (`start --entry osgk-improvement-capture|osgk-roadmap-develop --target <name> …`,
+  runnable from any checkout of the project);
+- step 5: the D6 launch-report rule for non-change launches.
+
+In `.openspec-kit/standards/operations-and-handoffs.md` "Hand off exact state
+between agents or environments" ¶2, replace "New-session roadmap and
+improvement handoffs stay manual" with a sentence that owner-approved
+Roadmap Develop and Improvement Capture sessions launch through the helper
+into the default workspace (linking Harness); keep the Change Complete
+same-session Roadmap Develop sentence. Other non-change details live only
+in Harness.
+
+### D6. Approval source and source-session continuation
+
+- **Approval sources** for a non-change launch are the existing ones only: an
+  explicit owner request for a new session for the identified roadmap or
+  improvement target, or a yes to one launch offer. `--approval-source`
+  records which (`owner-request` or `offer-yes`), with the owner's words.
+  `always-ask` applies unchanged through `selectPair`. No plan confirmation
+  or lifecycle transition approves a non-change launch.
+- **Continuation:** a non-change launch is a side launch. The source session
+  reports it briefly (session, workspace, status) and continues its own
+  workflow; it does not end, return the continuation, or close itself.
 
 ## Accepted-owner reconciliation
 
@@ -103,6 +136,12 @@ operations paragraph.
 - "The Paseo implementation verifies placement…", "Launches target the
   resolved workspace by identifier", "Each governed change maps to one Paseo
   workspace" (primary → `default`): unchanged-compatible and reused.
+- "Launch approval comes from a named owner source": unchanged-compatible;
+  it governs lifecycle launches, and the added requirement "Non-change
+  launches need an explicit owner request or offer yes" owns the
+  non-change sources (D6).
+- "A launched handoff ends with a short launch report": modified (delta) so a
+  non-change launch reports and the source continues (D6).
 - "Work launches and unmapped workflows need an owner-named pair":
   unchanged-compatible; the entries become mapped through the planner role.
 
@@ -113,9 +152,17 @@ operations paragraph.
 - Live runs (Linux only):
   - one real helper launch of `osgk-improvement-capture` for throwaway
     target `osgk-live-check-non-change-launch`, from an agent session in
-    this change worktree; then `paseo stop` and `paseo archive` of that
-    session. Nothing is written by the launched session, because Improvement
-    Capture needs exact owner approval before writing.
+    this change worktree. As soon as `start` returns `launched`, run
+    `paseo stop` then `paseo archive` on that session, with no other
+    interaction. Delivering the real packet (not the test-only
+    `deps.withholdPacket` path) is needed to prove the CLI path end to end:
+    packet delivery and detach from an agent-scoped caller. Before the stop
+    the session may run Governance confirmation and read-only discovery,
+    including one read-only GitHub duplicate lookup; it may not write,
+    because Improvement Capture needs exact owner approval first. Record its
+    inspected status and any steps taken before the stop. Retry budget: one
+    rerun after an ordinary setup slip (for example memory admission);
+    otherwise stop and report.
   - one prompted check on the `live-check` role model.
 - No push, no dagster-etl, no Windows hosts, no roadmap writes.
 
@@ -125,12 +172,12 @@ operations paragraph.
 | --- | --- |
 | Non-change launch lands in the default workspace from a change worktree | Unit test with fake `run`: caller env `PASEO_AGENT_ID` set and repository = a change worktree; assert `paseo run` args contain `--workspace <default id>`, no `--cwd`, and the packet is sent |
 | Wrong observed cwd sends nothing | Unit test: `inspect` reports another cwd; assert `refused`/`observed-pair-mismatch`, no `send`, `manualHandoff` present |
-| Refusals | Unit tests: missing/invalid `--target`; primary detached or on another branch; no `local` default workspace; unknown entry still `lifecycle-entry-unknown` — each with no `run` call and `manualHandoff` |
+| Refusals | Unit tests: missing/invalid `--target`; primary detached or on another branch; no `origin/HEAD`; no `local` default workspace; unknown entry still `lifecycle-entry-unknown` — each with no `run` call and `manualHandoff` |
 | Packet content | Unit test on `composeNonChangePacket` fields (approval, target, entry, branch@checkpoint, workspace, invoke line, source session) |
 | Planner role selection | Unit test: no owner pair → planner default pair |
 | Existing behaviour preserved | Full `node --test tests/session-handoff.test.mjs` and the repository test suite pass |
-| Real launch works | Live helper launch (effect envelope); record session id, observed cwd = `/home/ubuntu/Dev/openspec-governance-kit`, workspace `wks_c3e2c66ed8e08174`, then stop/archive result in `evidence.md` |
-| Agents follow the direct-launch rule | Live behaviour check: one prompted session on the `live-check` model given the revised standard and a direct-launch scenario; pass when its planned command includes `--workspace <id>` and it describes the `paseo inspect` cwd check and stop-on-mismatch. Recorded in `evidence.md` |
+| Real launch works | Live helper launch (effect envelope); record session id, observed cwd = `/home/ubuntu/Dev/openspec-governance-kit`, workspace `wks_c3e2c66ed8e08174`, then stop/archive result and the session's steps before the stop in `evidence.md` |
+| Agents follow the direct-launch rule | Live behaviour check: one prompted session on the `live-check` model given the revised standard and a direct-launch scenario; pass when its planned command includes `--workspace <id>` and it describes the `paseo inspect` cwd check and stop-on-mismatch. A second prompt in the same check gives a mid-change planner a non-change launch result; pass when it reports the launch briefly and continues its workflow (D6). Recorded in `evidence.md` |
 | Specs | `openspec validate --strict` |
 
 The new tests are cheap unit tests in the existing file; no testing guide is
@@ -142,14 +189,17 @@ sentence (behaviour change, covered by the helper live launch).
 
 - A primary checkout on a non-default branch blocks launches; that is
   intended, and the manual handoff remains.
-- Default-branch detection without `origin/HEAD` falls back to `main` then
-  `master`; repositories with another default name get a refusal, not a
-  wrong launch.
+- A repository without `origin/HEAD` gets `default-branch-unknown` and the
+  manual handoff; that matches what its Governance could qualify. This
+  repository has `origin/HEAD` → `origin/main`.
 - Action-framework item R must carry the two entries over later.
 
 ## Documentation Plan
 
 - `.openspec-kit/standards/harness-workspaces.md`: "Offered direct launch"
-  paragraph and the "remain manual" sentence (D5); helper operations paragraph.
+  paragraph, the "remain manual" sentence, helper operations paragraph, and
+  "Owner-approved session launch" opening sentence, step 4 and step 5 (D5, D6).
+- `.openspec-kit/standards/operations-and-handoffs.md`: "Hand off exact state
+  between agents or environments" ¶2 (D5).
 - `.openspec-kit/bin/session-handoff.mjs` usage text (D4).
 - No skill, `AGENTS.md`, README or roadmap change.

@@ -14,3 +14,36 @@
 - **Correction class:** bounded; routed to Change Update in this session.
 - **Correction:** shortened "Covered lifecycle handoffs…" without changing meaning; moved the `--workspace` and cwd-check rule with its two scenarios from "Agents use the helper first…" into a new ADDED requirement "Direct launches name the workspace and verify the cwd". Same obligations, same scenarios.
 - **Coverage note:** no substantive Stage 1 had run, so the corrected checkpoint is still reviewed as coverage `new`.
+
+## Round 1 — Stage 1 (isolated) and Stage 2
+
+- **Coverage / rigor:** new / Focused; automatic isolated Stage 1.
+- **Reviewer:** Paseo session `b688599a-4b9f-47f5-afac-8999bea1ab47`, `pi-reviewer` `claude-bridge/claude-opus-5-5` / medium (plan-reviewer role default); observed pair matched; contained post-check `completed`.
+- **Reviewed checkpoint:** `c9703b83`.
+
+### Review Finding 1 — `operations-and-handoffs.md` still says roadmap/improvement launches stay manual
+
+- **Stage 2 check:** confirmed at `operations-and-handoffs.md` "Hand off exact state…" ¶2; Harness opening sentence and step 4 are change-only.
+- **Disposition:** accepted; bounded correction needed for the same confirmed result (B/documentation). Adds one sentence in one more standard to the edit list; no new kind of effect.
+- **Correction:** D5 extended; Impact, Documentation Plan and task 2.2 added.
+
+### Review Finding 2 — D2 guessed the default branch
+
+- **Stage 2 check:** confirmed `targets.mjs` uses `origin/HEAD` only. This repository resolves `origin/HEAD` → `origin/main`.
+- **Disposition:** accepted; within meaning ("must be on the default branch").
+- **Correction:** D2 uses `origin/HEAD` only with `default-branch-unknown`, reuses `inspectCheckout` for branch and commit; risk bullet, refusal test and scenario updated.
+
+### Review Finding 3 — approval source and launch report not reconciled
+
+- **Stage 2 check:** confirmed both accepted requirements are written for change-lifecycle launches.
+- **Disposition:** accepted; within meaning. Approval sources are limited to the existing explicit-request and offer-yes sources (no widening). Continuing the source session follows the confirmed "no source session is closed".
+- **Correction:** design D6; MODIFIED "A launched handoff ends with a short launch report" (side-launch scenario); ADDED "Non-change launches need an explicit owner request or offer yes"; reconciliation list and live check updated.
+
+### Review Finding 4 — live launch check unbounded
+
+- **Disposition:** accepted; within the confirmed live-run envelope.
+- **Correction:** stop and archive immediately after `launched`; record the session's steps; permitted pre-stop reads named (Governance, read-only discovery, one read-only GitHub duplicate lookup); one retry for an ordinary setup slip. Full packet delivery retained because it is needed to prove delivery and detach end to end.
+
+### Route
+
+All four corrections are bounded and stay in this session (Change Update → Plan Review round 2, context-integrated).

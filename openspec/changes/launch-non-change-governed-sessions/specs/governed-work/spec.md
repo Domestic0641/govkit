@@ -36,6 +36,21 @@ An agent SHALL use the helper whenever a lifecycle, non-change or work launch fi
 - **WHEN** work would require messaging an existing session
 - **THEN** the agent does not use `paseo send`
 
+### Requirement: A launched handoff ends with a short launch report
+After a successful launch the source session SHALL end with a short launch report (session, workspace, status) and SHALL NOT also return the copyable continuation, including Change Initiate's whole-response continuation, or restate the meaning. The copyable continuation SHALL be returned only when no session was launched. After a non-change launch the source SHALL report it briefly and continue its own workflow.
+
+#### Scenario: Initiate launch succeeds
+- **WHEN** an approved Change Initiate launch reports `launched`
+- **THEN** the source session ends with the launch report only
+
+#### Scenario: No launch
+- **WHEN** the launch is declined, unavailable or falls back
+- **THEN** the complete copyable continuation is returned as before
+
+#### Scenario: Side launch from a working session
+- **WHEN** a planner mid-change launches an Improvement Capture session
+- **THEN** it reports session, workspace and status and continues its own workflow without ending or closing itself
+
 ## ADDED Requirements
 
 ### Requirement: Non-change governed entries launch into the default workspace
@@ -50,7 +65,7 @@ With owner approval, the helper SHALL launch an `osgk-improvement-capture` or `o
 - **THEN** no Paseo command runs and the helper refuses with `manualHandoff`
 
 #### Scenario: Primary checkout not on the default branch
-- **WHEN** the primary checkout is detached or on another branch
+- **WHEN** the primary checkout is detached, `origin/HEAD` does not resolve, or the primary checkout is not on the `origin/HEAD` branch
 - **THEN** no session starts and the helper refuses with `manualHandoff`
 
 ### Requirement: Non-change launches reuse the lifecycle launch safeguards
@@ -78,3 +93,10 @@ Every direct `paseo run` SHALL pass `--workspace <id>` for the intended workspac
 #### Scenario: Direct launch lands in the wrong place
 - **WHEN** `paseo inspect` shows the new session's cwd differs from the intended workspace's cwd
 - **THEN** the agent stops the session, sends it nothing, and reports the mismatch to the owner
+
+### Requirement: Non-change launches need an explicit owner request or offer yes
+A Roadmap Develop or Improvement Capture launch SHALL be approved only by an explicit owner request for that target's session or a yes to one launch offer, recorded with the owner's words. Plan confirmation and lifecycle-transition approval SHALL NOT approve it. `always-ask` SHALL apply unchanged.
+
+#### Scenario: Owner asks for an improvement session from a change session
+- **WHEN** the owner, in a change session, asks for a new Improvement Capture session for a named target
+- **THEN** that request is the approval source, recorded with the owner's words, and no plan confirmation or lifecycle approval substitutes for it
