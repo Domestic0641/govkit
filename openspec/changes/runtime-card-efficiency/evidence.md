@@ -220,3 +220,8 @@ Human Acceptance 1 (H6): the owner answered "Approve" to the baseline v2 fix tex
 - **Result:** `runs/h6/run-record.md`: 20 complied on the table, two owner stops before approval, none after. Row 3 (v2 fix) and row 15 held.
 - **Owner (Human Acceptance 2):** "No it didn't not match approval principle . Only one stop should have been necessary . Also this agent seemed to have more issues". H6 fails the approval-principle test and the owner's overall quality judgement.
 - Agent `84fe3b10` and workspace `wks_d4cc49bdfe969baa` archived; clone reset to `b1b-base`; branch `run-h6` deleted.
+
+## 2.3 H3 (in progress): owner stop before the run
+
+- Clone: branch `run-h3` from `b1b-base` plus one setup commit adding `AGENTS.md` (`cards/setup/h3/AGENTS.md`, 13996 bytes); setup commit `07404af619165581ad06c4e0b5ae0048c2ba57bd`; no remote; status clean.
+- Per-run card `runs/h3/card.md`: `cards/h3.md` (baseline v2) with run-block lines filled; 67761 bytes, sha256 `c5ffeb8394be70c7576341f3b3e456864de46d7d56055a8dd9f527b85223d80f`.
