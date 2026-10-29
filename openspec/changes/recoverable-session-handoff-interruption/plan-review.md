@@ -146,3 +146,6 @@ applied under presiding Stage 2 authority.
     unchanged-compatible, because the class set is unchanged;
   - *Failure metadata stays private…* is respected (no echo).
 - **Practice archive and validation:** recorded below.
+- **Strict validation:** valid.
+- **Practice archive** (`8b7bbe0d`, target `main`): `passed`, no paths.
+- **Stability:** stable. Ready for Change Execute.
