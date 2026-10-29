@@ -23,9 +23,10 @@ what hte human decides."
 
 Where it goes:
 
-- **This roadmap:** the principle "The owner approves intent and shape; the
-  agent records it".
-- **Conversion A3, then A4a:** the guidance for `idea.intent` on what the
+- **Not a new principle.** It is the existing `planning.protected-meaning`
+  rule in the design, and the protected-meaning rules in v1's planning
+  standard. This roadmap's principle says the runtime enforces it.
+- **Conversion A3, then A4a:** applying that rule to `idea.intent`: the guidance on what the
   agent decides and what the owner decides for objectives. It also covers
   folding the run's two stops into one: present one finished objective with
   recommended defaults, run `review-objective` first, and stop again only

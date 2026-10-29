@@ -77,14 +77,13 @@ adopts that design.
 - **Move things upstream.** Use what Pi, Git and OpenSpec provide natively,
   and write kit code only where they lack something. Paseo is a display and
   convenience layer, never the record or the launcher of record.
-- **The owner approves intent and shape; the agent records it.** Every
-  action asks the owner to approve the overall intent and shape, not every
-  written detail. The agent writes that intent into the records. Corrections
-  that stay inside the approved intent need no second stop. A review needs
-  the owner only for a substantive change: one that changes the outcome, a
-  done item or a boundary. (Owner, 2026-10-28, B1 Human Acceptance 2.) The
-  detailed guidance for each action belongs to the design; see
-  [B1 design inputs](b1-design-inputs.md).
+- **Enforce the existing protected-meaning rule.** The runtime applies
+  `planning.protected-meaning` as the design states it: the owner approves
+  the overall intent and shape, and the agent records it. Corrections inside
+  the approved intent need no second stop; only a substantive change goes
+  back to the owner. This is not a new principle. The owner restated it
+  after B1 (Human Acceptance 2); how it applies to `idea.intent` is design
+  input ([B1 design inputs](b1-design-inputs.md)).
 - **The agent does the thinking.** The runtime renders, records, checks and
   commits. It adds no engine that makes judgments the action leaves to the
   agent.

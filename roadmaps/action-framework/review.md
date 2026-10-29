@@ -5,6 +5,19 @@
 The roadmap was confirmed, reviewed and published on 2026-10-28. Closed
 episodes are in the [review history](review-history/README.md).
 
+## Principle correction (2026-10-29)
+
+- **Owner direction:** the owner pointed out that the approval principle
+  added at `de6aff3f` was meant to match the existing design, not to be a new
+  one. They approved the correction with "Yes", including publication and
+  cleanup.
+- **Changes:** the principle now says the runtime enforces the existing
+  `planning.protected-meaning` rule. The matching paragraph in
+  `b1-design-inputs.md` says the same. No item, order or proof changes.
+- **Review:** automatic entry, bounded coverage, Verification rigor in the
+  same context. Stage 1 confirms that the wording matches `framework.md`'s
+  rule and the conversion roadmap's A3 input. No findings. Stage 2: Stable.
+
 ## B1 inputs (2026-10-28)
 
 - **Source:** Change Complete for
