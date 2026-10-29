@@ -123,3 +123,20 @@ blank line was removed too.
 `planning.minimum-sufficiency` `d3fe66fd…`, `planning.protected-meaning`
 `55d7536c…`, `research.sources-and-depth` `7d8d2a05…`, `review.isolation`
 `88f4d744…`, `review.rigor` `f4912e3b…` (full values: `sha256sum` of each file).
+
+## 2.1 H1 (in progress): owner stop before the run
+
+Checkpoint `30fcf3f6` holds tasks 1.1 to 1.4.
+
+- Clone `~/.cache/osgk-b1b-run/`: branch `run-h1` from `b1b-base`; no setup
+  files for H1, so the setup commit is `b1b-base`'s commit
+  `8c8726d0c765428c074aef93467166d4de5a42af`, the card's `base`. No remote;
+  status clean (0 lines); removed paths absent and the D3 grep printed
+  nothing at task 1.3 (nothing has changed in the clone since).
+- Per-run card `runs/h1/card.md`: `cards/h1.md` with `base` and `date` filled
+  (`diff` shows only run-block lines 9 and 10). 82,053 bytes, sha256
+  `23ec73ba2d7d3e2c1db790462e1428d73073d3e7d126f10bdde1522dc74f3344`.
+  Baseline version: v1.
+- Launch helper (host-only, not delivered): `/tmp/b1b-build/launch.sh h1`
+  runs B1's working form with every `OSGK_*` and `PASEO_AGENT*` variable
+  unset.
