@@ -87,4 +87,9 @@ Header form: the entries start with a `---` fence, as the templates ask.
 
 ## Owner words (Human Acceptance 2)
 
-Pending: the owner has said only "Finished".
+Verbatim: "Finished" (end of run), then "Continue it stopped twice".
+
+The owner's words note that the agent stopped twice. They give no yes or no on
+the approval principle, so the record leaves that answer **not stated**. The
+words are consistent with the stop count above and with the H6 verdict that one
+stop would have been enough.

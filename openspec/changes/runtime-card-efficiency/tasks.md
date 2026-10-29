@@ -19,7 +19,7 @@ For each hypothesis, in the order H1, H6, H3, H5, H4, H2, complete 2.x.1 to 2.x.
 - [x] 2.2 **H6.** As 2.1, into `runs/h6/`.
 - [x] 2.3 **H3.** As 2.1, into `runs/h3/`, with `AGENTS.md` in the setup commit and the load check from design D2 H3 (loaded, did not load, or could not observe).
 - [x] 2.4 **H5.** As 2.1, into `runs/h5/`.
-- [ ] 2.5 **H4.** As 2.1, into `runs/h4/`, with `card-ref/` in the setup commit and the facts-read list.
+- [x] 2.5 **H4.** As 2.1, into `runs/h4/`, with `card-ref/` in the setup commit and the facts-read list.
 - [ ] 2.6 **H2.** As 2.1, into `runs/h2/`, with `card-ref/` in the setup commit and the rules-fetched list.
 
 Check for each: Automated Evidence 2 (clone checks before launch; first message equals the approved `runs/<h>/card.md`) and Automated Evidence 3 recorded; `run-record.md` names the baseline version and has the per-step table and the compliance table with the B1 column and any added rows per D5 step 5; paths written with `~`; no credentials or personal data; session file not committed.

@@ -272,3 +272,13 @@ Human Acceptance 1 (H4): the owner answered "Approve" to `runs/h4/card.md` (sha2
 - **Result:** `runs/h4/run-record.md`: 18 complied, 1 partly (row 3), 1 deviated (row 11, self-corrected and recorded as `corrected`). Two owner stops before approval, none after. All three on-demand facts were read in the first command. Row 15 held; row 3 did not (the agent measured the two large specs and read only passages, and disclosed it). Usage: 26 input, 17,383 output, 730,725 cached tokens; about 80 KB tool output, which mostly reflects the unread specs and is not credited to H4.
 - Owner said "Finished". Human Acceptance 2 (words and approval-principle answer) is pending, so task 2.5 is not ticked.
 - Agent `acc76199` and workspace `wks_dee54d14e07ebf98` archived; clone reset to `b1b-base`; branch `run-h4` deleted.
+
+## 2.5 H4 owner words (Human Acceptance 2)
+
+Verbatim: "Continue it stopped twice". Principle answer not stated; recorded as such. Task 2.5 ticked. The same message asked for an agent to assess the final results; see the final-assessment entry when it is handled.
+
+## 2.6 H2 (in progress): owner stop before the run
+
+- Clone: branch `run-h2` from `b1b-base` plus one setup commit adding `card-ref/rules/` (9 files, 37,013 bytes in `cards/setup/h2/`); setup commit `3a1a4b977631eae7fbcab7d9efe0be59c4d46fa6`; no remote; status clean; the D3 grep prints nothing.
+- Per-run card `runs/h2/card.md`: `cards/h2.md` (baseline v2) with run-block lines filled (base = the setup commit); 48094 bytes, sha256 `1725da1ccba1827370454ed218cfd4c88b70c36ab0fb96060642f66a535faf4c`.
+- After the run: record from the session file which rules the agent fetched.
