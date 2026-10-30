@@ -1,0 +1,85 @@
+# Declare a pre-integration check
+
+A project can declare one verification command that the Kit runs on the exact
+tree integration will produce. If the project's own release gate would fail,
+the change stops before integration rather than after it.
+
+The rules are owned by
+[Run the project's declared pre-integration check](../standards/testing-and-evidence.md#run-the-projects-declared-pre-integration-check).
+This page is the adoption reference.
+
+## Declare the check
+
+Add `.osgk/integration-check.yaml` to the project and commit it:
+
+```yaml
+version: 1
+command: [node, scripts/pre-integration-check.mjs]
+timeout: 900
+```
+
+- `version` must be `1`.
+- `command` is a non-empty list of argv strings, run directly with no shell.
+  A project that needs several steps points `command` at its own script.
+- `timeout` is optional: positive whole seconds, default `900`, maximum `3600`.
+
+Any other key, a missing or wrong `version`, an empty or non-string `command`,
+or an out-of-range `timeout` makes the declaration invalid, and the helper
+reports `invalid-declaration` with the reason.
+
+## What the result means
+
+`./osgk integration-check run` prints one record: `status`, the checked tree
+id, a digest of the declaration, the command, the exit code, the duration, a
+short sanitized output tail and a reason.
+
+| Status | Meaning |
+| --- | --- |
+| `pass` | The command exited `0` within its timeout. |
+| `fail` | Non-zero exit, timeout, start failure or a dirty checkout. |
+| `none-declared` | No declaration exists; nothing ran. Not a failure. |
+| `invalid-declaration` | The file is malformed; nothing ran. |
+
+The helper exits `0` for `pass` and `none-declared`, and non-zero otherwise.
+Only `pass` is a pass.
+
+## When the Kit runs it
+
+- **Change Execute** stages the delivery, runs the check, and records the
+  result in `evidence.md` before its checkpoint. This is an early warning.
+- **Change Complete** is the gate. After its currency rechecks and before it
+  chooses the integration route, it:
+  1. computes the exact tree integration will produce;
+  2. runs the declaration found in the default tip on that tree;
+  3. if the completion checkpoint holds a different or newly added
+     declaration, runs that one too; and
+  4. requires every run to pass.
+
+  A failure stops integration before any effect.
+- **Change Review** confirms Execute recorded a `pass` (or `none-declared`)
+  whose tree matches the delivered checkpoint apart from `evidence.md`, and
+  flags any edit to the declaration. Review does not rerun the check.
+
+## When it fails
+
+A failure is a delivery defect to correct or a blocker to report; Complete
+takes its judged-stop route. Only an exact owner waiver under the shared
+override rule can let integration continue. Complete then discloses the
+failure and risk and records `pre-integration check: waived`; it never records
+or describes a pass.
+
+## No declaration
+
+A project without `.osgk/integration-check.yaml` behaves as before. Execute and
+Complete each record the single line `pre-integration check: none declared` and
+continue.
+
+## Trust and self-containment
+
+The command runs with the invoking user's environment and no sandbox. A
+declared command is project code the project already trusts at this boundary.
+
+With `--ref`, the command runs in a fresh detached worktree of that commit
+outside the repository, so it must not depend on untracked files or on state
+left by an earlier run. Make it self-contained: install anything it needs, and
+keep it as small as the project's risk justifies.

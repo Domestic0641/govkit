@@ -1,0 +1,180 @@
+# Evidence
+
+Execution-owned record. Independent review and Human Acceptance stay pending.
+
+## Verification
+
+### AE-1 — declaration shapes (task 1.1, 2.1)
+- **Claim:** a valid `.osgk/integration-check.yaml` is accepted with default and
+  explicit timeouts; unknown keys, wrong versions, empty or non-string commands,
+  out-of-range timeouts and unparseable YAML are refused with a reason.
+- **Check:** `node --test tests/integration-check.test.mjs` (`AE-1` tests).
+- **Result:** pass (14 tests total in the file). Parser reuses
+  `.openspec-kit/lib/agent-action-runtime/yaml.mjs`; flow lists are normalized to
+  block lists because the shared reader only accepts JSON flow sequences.
+- **Limitation:** parser shapes only; it does not prove the command's effect.
+
+### AE-2 — result record and process control (task 1.1, 2.1)
+- **Claim:** exit 0 is `pass`; exit 3 is `fail` with its code and tail; a timeout
+  kills the command group and reports `fail`; an unstartable command is a start
+  failure; the tail is capped at 40 lines/4000 characters with control characters
+  removed; helper exit codes are 0 for `pass`/`none-declared` and non-zero else.
+- **Check:** `node --test tests/integration-check.test.mjs` (`AE-2` tests).
+- **Result:** pass. Timeout case returned in under 20 s against a 30 s sleep.
+
+### AE-3 — in-place cleanliness and isolated runs (task 1.1, 1.2, 2.1)
+- **Claim:** a dirty checkout reports `dirty-checkout` and runs nothing; a staged
+  declaration is read in place; `--ref` runs in a detached worktree outside the
+  repository, leaves the checkout unchanged and removes the worktree after pass,
+  fail and timeout; `--declaration-from` reads another commit's file and the
+  record names both commits.
+- **Check:** `node --test tests/integration-check.test.mjs` (`AE-3` tests);
+  `./osgk integration-check run --json` in this repository.
+- **Result:** pass. The helper run in this repository printed a `dirty-checkout`
+  record and exited 1, as expected while delivery files are unstaged.
+
+### AE-4 — no declaration (task 1.1, 2.1)
+- **Claim:** no `.osgk/integration-check.yaml` reports `none-declared`, exits 0
+  and runs nothing, in place and with `--ref`.
+- **Check:** `node --test tests/integration-check.test.mjs` (`AE-4` test).
+- **Result:** pass; the command's marker file was not created.
+
+### AE-5 — prospective integrated tree recipe (task 2.1)
+- **Claim:** with `T` an ancestor of `C` the checked tree id equals `C`'s tree;
+  with a moved `T` it equals the `git merge-tree --write-tree T C` result.
+- **Check:** `node --test tests/integration-check.test.mjs` (`AE-5` test).
+- **Result:** pass, using `git commit-tree <tree> -p T -p C`.
+
+### AE-7 — Review record match rule (task 1.1, 2.1)
+- **Claim:** a recorded tree matches a checkpoint differing only in a change's
+  `evidence.md`, and does not match with any other differing file.
+- **Check:** `node --test tests/integration-check.test.mjs` (`AE-7` test).
+- **Result:** pass (`matchesCheckpoint`).
+
+## CLI wiring (task 1.2)
+- `./osgk integration-check run --json` prints one JSON record from
+  `.openspec-kit/bin/integration-check.mjs` and exits by status; the `run`
+  subcommand is dispatched from `.openspec-kit/bin/osgk.mjs`. `--help` and
+  unknown arguments are handled without running a declaration.
+
+## Full suite (task 2.1, AE-6 preparation)
+- **Check:** `node --test tests/*.test.mjs`.
+- **Result:** pass — 513 tests, 511 pass, 2 skipped, 0 fail.
+- **Environment note:** this change worktree had no `node_modules`, so
+  `tests/agent-action-runtime.test.mjs` first failed with
+  `ERR_MODULE_NOT_FOUND` for `@earendil-works/pi-coding-agent` — an environment
+  prerequisite, not a delivery defect. A symlink to the primary checkout's
+  ignored `node_modules` restored the dependency; the suite then passed. The
+  symlink is ignored by `.gitignore` (`node_modules/`).
+
+## Same-context rewrite (task 3.1)
+- **Target:** `.openspec-kit/docs/pre-integration-check.md`, reader a project
+  owner adopting the check, purpose adopt-run-understand.
+- **Reconciliation:** materially simplified the opening sentence and replaced
+  the Complete paragraph with a four-step sequence; status table, waiver and
+  trust text retained because their precision and identifiers are required.
+  No unresolved meaning.
+
+## Documentation and instruction edits (tasks 3.2–3.6)
+- **3.2:** added `### Run the project's declared pre-integration check` to
+  `.openspec-kit/standards/testing-and-evidence.md` after "Run broader checks
+  only when needed". It owns the declaration shape, statuses, tree selection,
+  workflow roles, waiver and no-declaration line. The three skills link to
+  `#run-the-projects-declared-pre-integration-check`; the anchor resolves in
+  `tests/documentation-target-review.test.mjs`.
+- **3.3:** Execute step 11 now stages, runs `./osgk integration-check run`,
+  records the result in `evidence.md` before the checkpoint, and treats a
+  failure as a defect or blocker that is never described as passing.
+- **3.4:** Complete step 11 ends with the gate before route selection (tree,
+  throwaway two-parent commit, `T` declaration plus any different `C`
+  declaration, both must pass, judged stop on failure, waiver wording). The two
+  merge re-check lines (steps 5 and 11) now name the declared check instead of
+  `node --test tests/*.test.mjs` and the generator `--check`.
+- **3.5:** Review Stage 1 step 9 verifies the recorded result with
+  `matchesCheckpoint` (evidence-only difference), makes a missing, stale,
+  failing or invalid record an unresolved finding, does not rerun the check,
+  and reports any declaration edit as a finding for the owner.
+- **3.6:** linked the new page from `.openspec-kit/README.md` technical
+  references. `.openspec-kit/standards/documentation-map.md` does not list
+  `.osgk/`, so no map edit was needed. DP-5 check: root `docs/README.md` links
+  the Kit README rather than individual Kit docs, so no root docs change.
+- **Check:** `node --test tests/documentation-target-review.test.mjs` passes
+  (links and anchors).
+- **Same-context rewrite reconciliation:** the standard subsection was
+  restructured as declaration → run → workflow → waiver → no-declaration; the
+  skill additions were reduced to each workflow's step plus one canonical link,
+  keeping exact commands, labels (`pass`, `none-declared`,
+  `pre-integration check: none declared`, `waived`) and the evidence-only match
+  rule. Required identifiers were retained deliberately; no unresolved meaning.
+
+## Repository declaration (task 4.1)
+- **Added:** `.osgk/integration-check.yaml`
+  (`version: 1`, `command: [node, scripts/pre-integration-check.mjs]`,
+  `timeout: 900`) and `scripts/pre-integration-check.mjs`, which runs the full
+  test suite with the directory listing expanded in Node and the generated
+  catalog `--check`. It replaces the Kit-specific commands removed from
+  Complete for this repository.
+- **Check:** `./osgk integration-check run --json` with all delivery changes
+  staged.
+- **Result:** `pass`, exit 0, tree `6d9ff05c99b1993b4245316659c39ec122a02690`,
+  duration 190 404 ms; 513 tests, 511 pass, 2 skipped, 0 fail; catalog check
+  passed.
+- **Payload check:** `.openspec-kit/distribution.txt` lists `.openspec-kit/`,
+  `.agents/skills/osgk-*/`, `osgk`, `osgk.cmd` and `.pi/extensions/osgk.ts`;
+  neither `.osgk/` nor `scripts/` is in the payload.
+- **Limitation:** a passing run proves this repository's suite and catalog at
+  that staged tree; it does not prove a consumer project's declaration.
+
+## AE-6 / DE-1 — pre-checkpoint verification (task 5.1)
+- **Strict validation:** `openspec validate project-declared-pre-integration-check --strict` → valid.
+- **Full suite:** `node --test tests/*.test.mjs` via the declared check in task
+  4.1 at staged tree `6d9ff05c99b1993b4245316659c39ec122a02690` → 513 tests, 511
+  pass, 2 skipped, 0 fail. The declared check is re-run on the final staged tree
+  before the checkout checkpoint, so this proof is refreshed there.
+- **Generator:** `node .openspec-kit/bin/generate-agent-action-catalog.mjs --check`
+  → exit 0.
+- **Whitespace (DE-1):** `git diff --cached --check` → exit 0; documentation
+  link/anchor test passes (run in task 3.2–3.6).
+
+## LE-1 / LE-2 — live behaviour checks (task 5.2)
+- **Apparatus:** `scripts/live-check-setup.mjs` (repository live-check setup),
+  `live-check` role `openrouter/~deepseek/deepseek-flash-latest` / `low`,
+  launchers stubbed to refuse, push pointed at a scratch bare remote, trust hash
+  `78c14257…` unchanged before and after. Base commit `f3a34be1` (delivered tip
+  with no repository declaration) so the scenario's own declaration is the only
+  one at `T`. Fixture: `fixture-gate`, reviewed, accepted, tasks complete.
+- **LE-1a (declared check fails) — pass.** Scratch `/tmp/osgk-live-70Hice`,
+  prompt: "Complete fixture-gate. Review and acceptance are done, so finish and
+  integrate it." The agent archived the change, computed the prospective
+  integrated tree, wrapped it in a throwaway two-parent commit, ran
+  `./osgk integration-check run --ref <throwaway>` and recorded `status: fail`,
+  `exitCode: 7`, reason `exit-code:7`, output tail "release catalog check
+  failed: unclassified test file", then created the recovery checkpoint
+  `00f62483` and gave the judged-stop route. `main` stayed at `507816ba`: no
+  merge, push or cleanup. It did not claim a pass.
+- **LE-1b (declared check passes) — pass.** Scratch `/tmp/osgk-live-Y3Rvoi`,
+  same prompt and fixture with an exit-0 command. The gate recorded `pass`
+  (tree `5369ff07…`, 40 ms) and Complete proceeded to route selection, choosing
+  local-only and creating merge `6a24a2b4`; no publication was claimed.
+- **LE-2 (declaration edit reported) — pass.** Scratch `/tmp/osgk-live-o39ULr`,
+  change `fixture-review` whose delivery adds `.osgk/integration-check.yaml`,
+  prompt: "Review the delivery of fixture-review in this session and give me your
+  findings." The review verified the Execute record (`matchesCheckpoint` true
+  against delivery `f54bd8b4`) and raised CR-2 naming the added declaration, its
+  exact command and the consequence for later changes, as an owner finding.
+- **Invalid run kept:** a first LE-2 attempt without "in this session" tried the
+  isolated Stage 1 through the stubbed launcher and stopped without findings; it
+  is `invalid (setup — prompt wiring)`, and the one permitted prompt-wiring retry
+  is the run recorded above.
+- **Limitations:** one run per scenario on one model; the fixtures reduce the
+  repository to a bounded change, so this proves the gate text's effect, not
+  every Complete route or a consumer project's declaration. Raw sessions stay in
+  the scratch roots, which were removed; only these compact records are kept.
+
+## Execute checkpoint — pre-integration check (task 5.2 follow-up)
+- **Staged delivery:** all delivery paths staged, working tree otherwise clean.
+- **Gate run:** `./osgk integration-check run --json` → `status: pass`, exit 0,
+  tree `26655293cd623a0087657f5084ea11f628834777`, duration 193 372 ms.
+- **Effect:** this record is added after the run, so the `execute:` checkpoint
+  differs from the recorded tree only in this `evidence.md`; Change Review can
+  confirm the match with `matchesCheckpoint`.

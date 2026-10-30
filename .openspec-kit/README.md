@@ -79,6 +79,7 @@ For a deeper understanding of how OSGK works:
 - [Recovery](standards/recovery.md) — correct, retry and escalate when an attempt fails.
 - [External Advisory](standards/external-advisory.md) — obtain independent review and planning assistance while retaining local governance authority.
 - [Documentation management](docs/documentation-management.md) — understand documentation ownership and correction.
+- [Declare a pre-integration check](docs/pre-integration-check.md) — guard integration with one project-declared verification command, run on the exact tree integration will produce.
 
 This is the installed Kit's orientation guide. It is not the source repository's maintenance manual.
 
