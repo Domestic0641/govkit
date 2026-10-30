@@ -218,24 +218,52 @@ and actual-session placement checks before mutation. Never defer it.
 ## Model roles
 
 Use a configured role when no explicit owner, controlling-plan or Direction
-choice applies. An explicit model/reasoning pair or external choice wins over
-the setting below. Never use a provider default or substitute another pair.
+choice applies. An explicit owner-named model/reasoning pair or external choice
+wins over the setting below. An owner-named pair needs both a model and a
+reasoning level: if the owner names only a model, ask for the level instead of
+taking it from a profile. Never use a provider default or substitute another
+pair.
 
 ### Configure and resolve a role
 
-The managed `.openspec-kit/config/model-roles.yaml` supplies Kit defaults.
-Put project overrides in committed `.osgk/model-roles.yaml`; upgrades leave it
-alone. This is the only `.osgk/` file read for selection. It carries no frame
-or session authority; retired `governed-frame.yaml` is not an input.
+Resolve the pair from these layers, highest priority first:
 
-Both files use `version: 1`, block maps/lists and a `roles` map. Each role names
-its `workflows` and a `default` tier. Optional `first-line` and `extraordinary`
-tiers hold a complete `model`/`thinking` pair or `role: <name>` reference.
-References resolve the same tier in the named role; cycles or unknown roles
-make that tier unusable. An absent higher tier, including through a reference,
-requires an owner-named pair. Model IDs must match the live inventory exactly.
+1. A model and reasoning level the owner names in chat, such as "execute with X
+   at low". It covers that launch only.
+2. A change overlay, `openspec/changes/<change>/model-roles.yaml`. It is read
+   only for launches about that change and is archived with it.
+3. The project overlay, committed `.osgk/model-roles.yaml`. It is the only
+   `.osgk/` file read for selection, and upgrades leave it alone.
+4. The host file, `$XDG_CONFIG_HOME/osgk/model-roles.yaml`, or
+   `~/.config/osgk/model-roles.yaml` when `XDG_CONFIG_HOME` is unset. It
+   applies to every project on that host. The OSGK updater creates it from
+   the Kit defaults after a completed install or upgrade, including a
+   local-only one, if nothing exists there, and never overwrites it. Windows
+   has no host layer. macOS uses the same path, but its file waits for future
+   launch support there.
+5. The managed Kit defaults, `.openspec-kit/config/model-roles.yaml`.
 
-Merge and validate as follows:
+The three overlay files carry no frame or session authority; retired
+`governed-frame.yaml` is not an input.
+
+Every layer file uses `version: 1`, block maps/lists and a `roles` map. Each
+role names its `workflows` and a `default` tier. Optional `first-line` and
+`extraordinary` tiers hold a complete `model`/`thinking` pair or `role: <name>`
+reference. References resolve the same tier in the named role; cycles or
+unknown roles make that tier unusable. An absent higher tier, including
+through a reference, requires an owner-named pair. Model IDs must match the
+live inventory exactly.
+
+A seeded host file holds each role's tiers and the Kit's `launch-approval`,
+but no `workflows` lists, so a later Kit release that adds a mapping is not
+hidden by a stale copy. You may add `workflows` there. Once the host file
+exists, it stops later Kit releases from changing that host's models or
+`launch-approval`. To pick up new Kit defaults, compare the host file with
+`.openspec-kit/config/model-roles.yaml` and edit it, or delete it and rerun
+the updater to seed it again.
+
+Merge and validate as follows, applying each rule to every overlay layer in
+order:
 
 - Replace only supplied `launch-approval`, each supplied role's `workflows`,
   and each named tier in full. Nothing deeper merges.
@@ -247,9 +275,10 @@ Merge and validate as follows:
   and never selects a session-launch model.
 - Duplicate workflow mappings are malformed, including duplicates introduced
   by a Kit upgrade.
-- A missing or malformed default, malformed overlay, incomplete pair, unknown
-  tier or wrong version leaves no usable profile. Report
-  `profile-invalid:<reason>` and ask for a pair; never ignore a malformed overlay.
+- A missing or malformed default, malformed file at any layer, incomplete
+  pair, unknown tier or wrong version leaves no usable profile. Report
+  `profile-invalid:<reason>` and ask for a pair; never ignore a malformed
+  overlay.
 
 Roles choose only the model and reasoning level. The review rules decide
 whether review is isolated and require its fresh `pi-reviewer` session and
@@ -289,6 +318,9 @@ without starting or changing a session:
 node .openspec-kit/bin/session-handoff.mjs profile --entry <osgk-skill>
 node .openspec-kit/bin/session-handoff.mjs profile --kind plan
 ```
+
+The preview lists the layers it read and the layer that supplied each tier and
+`launch-approval`. An owner-named pair reports `owner-named` and no layer.
 
 ### Bounded launch recovery
 

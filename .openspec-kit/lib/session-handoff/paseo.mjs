@@ -185,7 +185,7 @@ export async function startLifecycle(options) {
     return { cwd: primary.repositoryRoot, branch: primary.branch, checkpoint: primary.checkpoint, workspace };
   };
   let loaded;
-  const profilesOf = async () => options.profiles ?? (loaded ??= await loadProfiles({ root: repository }));
+  const profilesOf = async () => options.profiles ?? (loaded ??= await loadProfiles({ root: repository, change, env, platform }));
   /** Send the packet to this change's planner when exactly one idle planner can take it; otherwise name why not. */
   const returnToPlanner = async () => {
     let planners;
