@@ -40,3 +40,8 @@ Human Acceptance isn't presented yet: delivery isn't stable until the correction
   - HA1: the owner reviews the host file `~/.config/osgk/model-roles.yaml` and its seeded-then-edited settings. Status: pending.
   - HA2: approve completion. Status: pending.
 - **Limitation:** the live check is one scenario on one model with the section supplied in the prompt.
+
+## Human Acceptance
+
+- **HA1 (host file review): passed.** Owner: "approve and complete." The owner had edited the file earlier in the 5.2 exchange. No change requested. Source: owner message after the round 2 acceptance request. Limitation: the file's content isn't verifiable from the repository.
+- **HA2 (approve completion): passed.** Same message. Change Complete starts on the worker role's default tier.
