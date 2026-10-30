@@ -834,6 +834,40 @@ test('optional layers are skipped when absent and a malformed layer fails closed
   assert(incomplete.reason.startsWith('profile-invalid:'));
 });
 
+test('a failing layer names its file whether the read, parse or validation failed', async () => {
+  const parsed = await loadProfiles({ root: '/test', change: 'a', env: HOME_ENV, platform: 'linux',
+    readFile: layered({ host: 'broken: [' }).readFile });
+  assert.equal(parsed.usable, false);
+  assert(parsed.reason.startsWith('profile-invalid:'));
+  assert(parsed.source.includes('/host/osgk/model-roles.yaml'));
+
+  const changeOverlay = await loadProfiles({ root: '/test', change: 'a', env: HOME_ENV, platform: 'linux',
+    readFile: layered({ changes: { a: 'broken: [' } }).readFile });
+  assert.equal(changeOverlay.usable, false);
+  assert(changeOverlay.source.includes('openspec/changes/a/model-roles.yaml'));
+
+  const { readFile } = layered({ project: plannerTier('project/model') });
+  const unreadable = await loadProfiles({ root: '/test', change: 'a', env: HOME_ENV, platform: 'linux',
+    readFile: async path => {
+      if (path === projectAt) throw Object.assign(Error('EACCES'), { code: 'EACCES' });
+      return readFile(path);
+    } });
+  assert.equal(unreadable.usable, false);
+  assert.equal(unreadable.reason, 'profile-invalid:EACCES');
+  assert(unreadable.source.includes('.osgk/model-roles.yaml'));
+
+  const invalid = await loadProfiles({ root: '/test', change: 'a', env: HOME_ENV, platform: 'linux',
+    readFile: layered({ host: { version: 1, roles: { added: { default: { model: 'only' } } } } }).readFile });
+  assert.equal(invalid.usable, false);
+  assert(invalid.reason.startsWith('profile-invalid:'));
+  assert(invalid.source.includes('/host/osgk/model-roles.yaml'));
+
+  const missingKit = await loadProfiles({ root: '/test', env: HOME_ENV, platform: 'linux',
+    readFile: async () => { throw Object.assign(Error('missing'), { code: 'ENOENT' }); } });
+  assert.equal(missingKit.usable, false);
+  assert(missingKit.source.includes('.openspec-kit/config/model-roles.yaml'));
+});
+
 test('an unsafe change name reads no file outside openspec/changes', async () => {
   for (const change of ['../x', 'a/b', '', 'A-change', 'a_b']) {
     const { readFile, reads } = layered({ project: plannerTier('project/model') });

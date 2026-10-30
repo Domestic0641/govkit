@@ -52,9 +52,13 @@ export async function loadProfiles({ root, change, env = process.env, platform =
     const roles = {}; const origins = {}; let setting; let settingLayer;
     for (const { layer, path, display, optional } of layers) {
       let file;
+      source.push(display);
       try { file = parseReadableYaml(await readFile(path, 'utf8')); }
-      catch (error) { if (optional && error.code === 'ENOENT') continue; throw error; }
-      source.push(display); validateFile(file, layer !== 'kit');
+      catch (error) {
+        if (optional && error.code === 'ENOENT') { source.pop(); continue; }
+        throw error;
+      }
+      validateFile(file, layer !== 'kit');
       if (Object.hasOwn(file, 'launch-approval')) { setting = file['launch-approval']; settingLayer = layer; }
       for (const [name, value] of Object.entries(file.roles)) {
         roles[name] = { ...roles[name], ...structuredClone(value) };
