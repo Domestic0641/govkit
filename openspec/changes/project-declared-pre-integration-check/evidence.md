@@ -184,3 +184,36 @@ Execution-owned record. Independent review and Human Acceptance stay pending.
 - Pre-integration record: `pass` at tree `26655293…`; `matchesCheckpoint` against `6f82ffb1` is `true` (evidence-only difference).
 - Rechecked here: strict validation valid; `tests/integration-check.test.mjs` 14/14 pass.
 - Delivery is not stable: Review Finding 1 (and 2, 4) await a bounded Execute correction.
+
+## Execute correction — Review round 1 Findings 1, 2, 4
+- **Finding 1 (blocking, implementation) — corrected.** `matchesCheckpoint` now
+  requires `{change}` and excludes only `openspec/changes/<change>/evidence.md`
+  by exact path comparison, instead of any change's file; a missing name throws.
+  `.agents/skills/osgk-change-review/SKILL.md` step 9 calls it with the change's
+  name. Proof: `tests/integration-check.test.mjs` AE-7 now covers the change's
+  own `evidence.md` (match), another change's `evidence.md` (no match), an
+  unrelated differing file (no match), equal trees (match) and the missing-name
+  error.
+- **Finding 2 (nonblocking, implementation) — corrected.** A timed-out command
+  now records `reason: timeout:<n>s`; the timeout path keeps status `fail` and
+  the captured output tail. Proof: the AE-2 timeout test asserts `timeout:1s`.
+- **Finding 4 (nonblocking, documentation) — corrected.** The
+  `Trust and self-containment` section of `.openspec-kit/docs/pre-integration-check.md`
+  states that without `--ref` the command runs in the working tree, which may
+  only be free of unstaged or untracked non-ignored changes, so ignored files
+  can affect the result.
+- **Finding 3:** not a defect (approved plan); no change.
+- **Rechecked after the correction:** `node --test tests/integration-check.test.mjs`
+  14/14 pass; full `node --test tests/*.test.mjs` 511 pass, 2 skipped, 0 fail
+  (513 total, 182 s); generator `--check` exit 0; `openspec validate
+  project-declared-pre-integration-check --strict` valid; `git diff --check`
+  clean. Preserved: all earlier AE-1..AE-7, DE-1 and LE-1/LE-2 evidence unless
+  listed; no proof claim depends on the old any-change match rule or the old
+  termination wording. The live LE-1/LE-2 runs exercised Complete/Review gate
+  text that this correction does not touch.
+- **Pre-integration gate (this correction):** `./osgk integration-check run --json`
+  → `status: pass`, exit 0, tree `3fff398a3b8231a032e743e1d6da9d2d3ec10165`,
+  duration 224 166 ms, declaration digest `8064a6c3…`, command
+  `node scripts/pre-integration-check.mjs` (511 pass, 2 skipped, 0 fail). This
+  line is added after the run, so the `execute:` checkpoint differs from the
+  recorded tree only in this `evidence.md`.

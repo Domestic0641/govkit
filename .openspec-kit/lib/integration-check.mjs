@@ -185,6 +185,7 @@ async function executeDeclaration({command, cwd, env, timeoutSeconds}) {
       clearTimeout(timer);
       resolve({
         ...fields,
+        timedOut,
         output: Buffer.concat(chunks).toString('utf8'),
         durationMs: Date.now() - started,
       });
@@ -258,6 +259,10 @@ function finishRecord({fields, treeId, bytes, declaration, outcome}) {
     return recordResult({...fields, status: 'fail', treeId, declarationDigest: digestDeclaration(bytes), command: declaration.command,
       durationMs: outcome.durationMs, outputTail, reason: `start-failure:${outcome.startError.code ?? outcome.startError.message}`});
   }
+  if (outcome.timedOut) {
+    return recordResult({...fields, status: 'fail', treeId, declarationDigest: digestDeclaration(bytes), command: declaration.command,
+      durationMs: outcome.durationMs, outputTail, reason: `timeout:${declaration.timeoutSeconds}s`});
+  }
   if (outcome.signal && outcome.exitCode === null) {
     return recordResult({...fields, status: 'fail', treeId, declarationDigest: digestDeclaration(bytes), command: declaration.command,
       durationMs: outcome.durationMs, outputTail, reason: `terminated:${outcome.signal}`});
@@ -273,9 +278,12 @@ function finishRecord({fields, treeId, bytes, declaration, outcome}) {
 
 /**
  * The Review match rule: a recorded tree matches a checkpoint tree when they are
- * equal or differ only in a change's own `evidence.md`.
+ * equal or differ only in the named change's own `evidence.md`.
  */
 export function matchesCheckpoint(recordedTree, checkpoint, options = {}) {
+  if (typeof options.change !== 'string' || options.change.length === 0) {
+    throw new Error('matchesCheckpoint requires the change name');
+  }
   if (recordedTree === checkpoint) return true;
   const root = options.root ?? process.cwd();
   const result = git(root, ['diff', '--name-only', '--no-ext-diff', recordedTree, checkpoint]);
@@ -283,5 +291,6 @@ export function matchesCheckpoint(recordedTree, checkpoint, options = {}) {
   if (result.status !== 0) return false;
   const paths = result.stdout.split('\n').filter(Boolean);
   if (paths.length === 0) return true;
-  return paths.every((path) => /^openspec\/changes\/[^/]+\/evidence\.md$/u.test(path));
+  const evidencePath = `openspec/changes/${options.change}/evidence.md`;
+  return paths.every((path) => path === evidencePath);
 }

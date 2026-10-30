@@ -103,7 +103,7 @@ test('AE-2 a timeout kills the command and reports fail', async () => {
     const record = await runCheck({ root: dir });
     assert.ok(Date.now() - started < 20000, 'the timeout killed the command group');
     assert.equal(record.status, 'fail');
-    assert.ok(record.reason, 'a failure carries a reason');
+    assert.equal(record.reason, 'timeout:1s');
   } finally { cleanup(dir); }
 });
 
@@ -259,20 +259,28 @@ test('AE-5 the throwaway merge-tree commit selects the prospective integrated tr
   } finally { cleanup(dir); }
 });
 
-test('AE-7 a recorded tree matches a checkpoint that differs only in evidence.md', () => {
+test('AE-7 a recorded tree matches a checkpoint that differs only in the change\'s evidence.md', () => {
   const dir = repository();
   try {
     put(dir, 'openspec/changes/demo/evidence.md', 'before\n');
     put(dir, 'src/file.txt', 'x\n');
     const recorded = commit(dir, 'recorded');
+    const recordedTree = git(dir, 'rev-parse', `${recorded}^{tree}`);
     put(dir, 'openspec/changes/demo/evidence.md', 'after\n');
     const withEvidence = commit(dir, 'delivery');
-    assert.equal(matchesCheckpoint(git(dir, 'rev-parse', `${recorded}^{tree}`), git(dir, 'rev-parse', `${withEvidence}^{tree}`), { root: dir }), true);
+    const withEvidenceTree = git(dir, 'rev-parse', `${withEvidence}^{tree}`);
+    assert.equal(matchesCheckpoint(recordedTree, withEvidenceTree, { root: dir, change: 'demo' }), true);
+    assert.throws(() => matchesCheckpoint(recordedTree, withEvidenceTree, { root: dir }), /requires the change name/u);
+
+    put(dir, 'openspec/changes/other/evidence.md', 'other\n');
+    const withOtherChange = commit(dir, 'another change');
+    assert.equal(matchesCheckpoint(recordedTree, git(dir, 'rev-parse', `${withOtherChange}^{tree}`), { root: dir, change: 'demo' }), false,
+      'another change\'s evidence.md is not excluded');
 
     put(dir, 'src/file.txt', 'changed\n');
     const otherDifference = commit(dir, 'unrelated');
-    assert.equal(matchesCheckpoint(git(dir, 'rev-parse', `${recorded}^{tree}`), git(dir, 'rev-parse', `${otherDifference}^{tree}`), { root: dir }), false);
-    assert.equal(matchesCheckpoint(git(dir, 'rev-parse', `${recorded}^{tree}`), git(dir, 'rev-parse', `${recorded}^{tree}`), { root: dir }), true);
+    assert.equal(matchesCheckpoint(recordedTree, git(dir, 'rev-parse', `${otherDifference}^{tree}`), { root: dir, change: 'demo' }), false);
+    assert.equal(matchesCheckpoint(recordedTree, recordedTree, { root: dir, change: 'demo' }), true);
   } finally { cleanup(dir); }
 });
 

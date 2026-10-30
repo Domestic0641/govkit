@@ -324,10 +324,10 @@ with these exact values:
 9. Confirm the pre-integration record. `evidence.md` must record a `pass`
    result (or `pre-integration check: none declared`) whose tree matches the
    delivery checkpoint once the change's own `evidence.md` is excluded; use the
-   helper's exported `matchesCheckpoint(recordedTree, checkpoint)` rather than a
-   hand comparison. A missing, mismatched, failing or `invalid-declaration`
-   record is an unresolved finding unless the owner waived it under the shared
-   override rule. Do not rerun the check; Change Complete's gate owns the run.
+   helper's exported `matchesCheckpoint(recordedTree, checkpoint, { change })`
+   with the change's name, rather than a hand comparison. A missing,
+   mismatched, failing or `invalid-declaration` record is an unresolved finding
+   unless the owner waived it under the shared override rule. Do not rerun the check; Change Complete's gate owns the run.
    Report any difference to `.osgk/integration-check.yaml` between the change's
    base and the delivery tip — added, removed or edited — as a finding for the
    owner, naming the exact difference

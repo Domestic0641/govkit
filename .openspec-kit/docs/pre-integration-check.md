@@ -79,7 +79,10 @@ continue.
 The command runs with the invoking user's environment and no sandbox. A
 declared command is project code the project already trusts at this boundary.
 
-With `--ref`, the command runs in a fresh detached worktree of that commit
-outside the repository, so it must not depend on untracked files or on state
-left by an earlier run. Make it self-contained: install anything it needs, and
-keep it as small as the project's risk justifies.
+Without `--ref` the command runs in the working tree itself, which is
+required only to have no unstaged or untracked non-ignored change, so ignored
+files it reads can still affect the result. With `--ref`, the command runs in a
+fresh detached worktree of that commit outside the repository, so it must not
+depend on untracked files or on state left by an earlier run. Make it
+self-contained: install anything it needs, and keep it as small as the
+project's risk justifies.
