@@ -24,7 +24,7 @@
 - [x] 4.2 Add the `seedHostProfile` tests to `tests/session-handoff.test.mjs`.
 - [x] 4.3 Add the updater call-point and disclosure tests to `tests/osgk-updater.test.mjs`, and update the existing `runUpgradeCli` install and upgrade tests and the shipped-defaults profile test to pass a host-independent `env` (design Risks).
 - [x] 4.4 Run both suites and the full repository suite normally (no `HOME` override); confirm `~/.config/osgk` does not exist afterwards; record results in `evidence.md`.
-- [ ] 4.5 Run the live behaviour check for an owner-named model without a level, as in the Evidence and Acceptance Plan; record the session, answer and verdict. If a run fails for setup before the agent answers (for example a provider error or budget limit), record it as invalid and retry once after the cause has cleared; a second setup failure returns to Plan Review.
+- [ ] 4.5 Run the live behaviour check for an owner-named model without a level, as re-scoped in the Evidence and Acceptance Plan: the fresh session addresses the launching surface, receives the revised Model roles section as instructions plus the owner message, and runs no launching or writing command. Build the prompt in a scratch directory outside the repository and record it, the session, the answer and the verdict in `evidence.md`. If the run fails for setup before the agent answers (provider error, budget, prompt wiring), record it as invalid and retry once after the cause is fixed; a second setup failure returns to Plan Review.
 
 ## 5. Host checks
 

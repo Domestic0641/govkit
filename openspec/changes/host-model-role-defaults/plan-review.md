@@ -46,3 +46,12 @@ Expected coverage of the correction: `bounded`.
 - **Correction (within protected meaning, Change Update in this session):** task 4.5 now allows one retry after a pre-answer setup failure, once the cause clears. The model, the scenario and the effect envelope are unchanged.
 - **Not taken without the owner:** using a different model for the check. It would change the effect envelope, which names the `live-check` model, so it needs the owner's approval.
 - **Route:** Change Execute resumes task 4.5 after 2026-10-31T00:00Z, or earlier on a substitute model the owner approves.
+
+## Round 4 — Change Execute escalation 2 (blocker: 4.5 premise)
+
+- **Entry:** automatic return from Change Execute at `75255292`. Escalation rule; not counted.
+- **Blocker:** new (the first was the provider budget, now cleared). The retry was invalid for prompt wiring: the session never received the Model roles section and executed the fixture change. Execute also found that a launched session never needs the section, because the launching session owns the pair, so the planned scenario was unattributable.
+- **Assessment:** not a safety issue. Ordinary plan defect in the proof method.
+- **Disposition:** accepted Execute's option (a). The claim ("asks for the level; no silent borrowing") and the effect envelope (one `live-check` session, no launch, no writes) are unchanged, so protected meaning is preserved and no owner decision is needed. Options (c) and (d) change what the evidence or behaviour establishes and were not taken.
+- **Correction:** Change Update in this session: design Evidence row and task 4.5 re-scoped to the launching surface, with explicit pass/fail/invalid rules and a fresh retry allowance. Coverage `bounded`. Correction cycle 1 for this blocker.
+- **Route:** relaunch Change Execute for 4.5 and the remaining delivery close-out.
