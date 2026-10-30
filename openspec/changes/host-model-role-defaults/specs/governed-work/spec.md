@@ -13,7 +13,11 @@ The session-handoff helper SHALL read role profiles from these layers, lowest pr
 
 #### Scenario: Layers apply in order
 - **WHEN** the host file, the project overlay and the change overlay each give the worker default tier a different pair, and the launch concerns that change
-- **THEN** the change overlay's pair is used, and a launch for another change uses the project overlay's pair
+- **THEN** the change overlay's pair is used
+
+#### Scenario: Another change's overlay is ignored
+- **WHEN** a checkout holds a change overlay for change A, and a launch from that checkout concerns change B, which has no overlay
+- **THEN** change A's overlay is not read, and the project overlay's pair is used
 
 ### Requirement: An owner-named model overrides the profile
 A model and reasoning level the owner names, for example "execute with X at low", SHALL be the highest-priority layer. It SHALL override every profile layer and the `launch-approval` route, apply only to that launch, and count as model and launch approval for that launch. It SHALL still be validated against the live inventory. When the owner names a model without a reasoning level, the source session SHALL ask for the level rather than take it from a profile.
@@ -51,18 +55,22 @@ A role first supplied by an overlay SHALL need a `default` tier. A missing host 
 - **THEN** the Kit default alone supplies the profile
 
 ### Requirement: The updater seeds the host file and never overwrites it
-On Linux and macOS, after a successful install or upgrade, or an upgrade that finds the project already current, the updater SHALL create the host file from the incoming Kit defaults if nothing exists at that path. The created file SHALL hold `version: 1`, the Kit's `launch-approval` and every role's tiers, but no `workflows` lists. The updater SHALL never rewrite an existing host file, and SHALL name the host path in the sequence it discloses before approval.
+On Linux and macOS, after a completed install or upgrade, including a local-only one, or a run that finds the project already current, the updater SHALL create the host file from the incoming Kit defaults if nothing exists there. The created file SHALL hold `version: 1`, the Kit's `launch-approval` and every role's tiers, but no `workflows` lists. It SHALL never rewrite an existing host file, and SHALL report the path and seeding status in its result.
 
 #### Scenario: First install creates the host file
 - **WHEN** an install succeeds on a host with no host file
 - **THEN** the host file is created from the Kit defaults without `workflows`, and the result reports `created`
+
+#### Scenario: Local-only first install creates the host file
+- **WHEN** an install completes into a new project with no GitHub remote on a host with no host file
+- **THEN** the host file is created and the result reports `created`
 
 #### Scenario: Edited host file survives an upgrade
 - **WHEN** an upgrade succeeds on a host whose host file the owner has edited
 - **THEN** the host file is unchanged byte for byte, and the result reports `exists`
 
 #### Scenario: Seeding never decides the run
-- **WHEN** a run is prepare-only, declined or failed, or seeding itself fails after a successful run
+- **WHEN** a run is prepare-only, declined or failed, or seeding itself fails after a completed run
 - **THEN** a prepare-only, declined or failed run seeds nothing, and a seeding failure is reported without failing the install or upgrade
 
 ### Requirement: The profile preview names the supplying layer

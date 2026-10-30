@@ -25,8 +25,8 @@ Model selection resolves in this order, highest priority first:
 4. **A host file**, `$XDG_CONFIG_HOME/osgk/model-roles.yaml`, or
    `~/.config/osgk/model-roles.yaml` when `XDG_CONFIG_HOME` is unset. It
    applies to every project on the host. The kit updater creates it from
-   the shipped defaults after a successful install or upgrade if it doesn't
-   exist, and never overwrites it.
+   the shipped defaults after a completed install or upgrade (published or
+   local-only) if it doesn't exist, and never overwrites it.
 5. **The kit's shipped defaults**, unchanged.
 
 Layers 2–4 use today's overlay rule: each named tier, `workflows` list and
@@ -81,7 +81,12 @@ None.
 ## Boundaries and non-goals
 
 - Linux and macOS paths only. On Windows the host layer is neither read nor
-  seeded, as the roadmap defers Windows.
+  seeded, as the roadmap defers Windows. Launches and the `profile` preview
+  already run only on Linux, so on macOS the seeded file waits for future
+  launch support.
+- Once seeded, the host file stops later kit model updates from reaching
+  that host's projects until the owner edits it or deletes it and reruns
+  the updater. The documentation explains this.
 - No field-level merge, no settings command, no host-wide registry or UI,
   and no per-role host permissions.
 - Existing project overlays aren't migrated. They stay valid, and a project
