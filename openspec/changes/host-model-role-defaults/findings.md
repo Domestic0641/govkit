@@ -27,3 +27,16 @@ Preserve: all tests and results for tasks 1.1–4.4 and 5.1–5.4 apart from the
 ### Acceptance
 
 Human Acceptance isn't presented yet: delivery isn't stable until the correction returns for a bounded review round.
+
+## Change Review round 2 (correction `dbb5a83e`)
+
+- **Entry:** automatic return from Change Execute. Coverage `bounded`; Stage 1 in context.
+- **CR2:** verified. `loadProfiles` records each layer's path before reading it and drops it only for an absent optional layer. The new test covers a malformed host file, a malformed change overlay, an unreadable project overlay (EACCES), an invalid host file and a missing kit file. The `profile-invalid:` prefix and other behaviour are unchanged.
+- **CR3:** verified. `evidence/apparatus/` is gone and `evidence/live-check-4.5/` is kept. `evidence.md` records the source commit and the rebuild command.
+- **CR1:** verified. "Escalation 2" is marked superseded.
+- **Checks run here:** both suites 124 pass / 0 fail; `openspec validate --strict` valid; practice archive `passed`; whitespace check clean; the real host file is present.
+- **Result:** no new findings. Delivery is stable.
+- **Human Acceptance:**
+  - HA1: the owner reviews the host file `~/.config/osgk/model-roles.yaml` and its seeded-then-edited settings. Status: pending.
+  - HA2: approve completion. Status: pending.
+- **Limitation:** the live check is one scenario on one model with the section supplied in the prompt.
