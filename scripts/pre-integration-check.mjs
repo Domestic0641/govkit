@@ -2,9 +2,10 @@
 // This repository's declared pre-integration check. It replaces the two
 // Kit-specific commands that used to sit in Change Complete's merge re-checks:
 // the full test suite and the generated-catalog check. It first installs the
-// locked dev dependencies, because a fresh --ref checkout has no node_modules.
+// locked dev dependencies when node_modules is absent, as in a fresh --ref
+// checkout. An existing node_modules is left alone; npm ci would delete it.
 import {spawnSync} from 'node:child_process';
-import {readdirSync} from 'node:fs';
+import {existsSync, readdirSync} from 'node:fs';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
@@ -20,11 +21,13 @@ function run(args) {
 }
 
 const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
-const install = spawnSync(npm, ['ci', '--no-audit', '--no-fund'], {cwd: root, stdio: 'inherit', shell: process.platform === 'win32'});
-if (install.error || install.status !== 0) {
-  if (install.error) console.error(`${install.error.code ?? 'start-failure'}: ${install.error.message}`);
-  console.error('pre-integration check: dependency install failed');
-  process.exit(1);
+if (!existsSync(join(root, 'node_modules'))) {
+  const install = spawnSync(npm, ['ci', '--no-audit', '--no-fund'], {cwd: root, stdio: 'inherit', shell: process.platform === 'win32'});
+  if (install.error || install.status !== 0) {
+    if (install.error) console.error(`${install.error.code ?? 'start-failure'}: ${install.error.message}`);
+    console.error('pre-integration check: dependency install failed');
+    process.exit(1);
+  }
 }
 
 const tests = readdirSync(join(root, 'tests'))
