@@ -178,3 +178,9 @@ Execution-owned record. Independent review and Human Acceptance stay pending.
 - **Effect:** this record is added after the run, so the `execute:` checkpoint
   differs from the recorded tree only in this `evidence.md`; Change Review can
   confirm the match with `matchesCheckpoint`.
+
+## Change Review round 1 (delivery 6f82ffb1)
+- Review ran: isolated Stage 1 (session `0c5eb39b`) plus presiding checks; findings and dispositions are in `findings.md`.
+- Pre-integration record: `pass` at tree `26655293…`; `matchesCheckpoint` against `6f82ffb1` is `true` (evidence-only difference).
+- Rechecked here: strict validation valid; `tests/integration-check.test.mjs` 14/14 pass.
+- Delivery is not stable: Review Finding 1 (and 2, 4) await a bounded Execute correction.
