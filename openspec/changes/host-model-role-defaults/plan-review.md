@@ -24,3 +24,16 @@ All corrections preserve the confirmed protected meaning. Correction class: boun
 | RF8 | The "launch for another change" scenario wasn't concrete. | Accepted. | New spec scenario "Another change's overlay is ignored" and a required unit test. |
 
 Expected coverage of the correction: `bounded`.
+
+## Round 2
+
+- **Entry:** automatic return from the bounded Change Update `b34efb4b`.
+- **Preflight:** same branch, base and worktree, clean. Readiness: `isPlanningComplete: true`, strict validation passed. Practice archive at `b34efb4b`: `passed`.
+- **Coverage / rigor:** `bounded` / Focused. Stage 1 ran in this session.
+- **Stage 1 (in context):** I checked each round 1 correction against the cited code (`runUpgradeCli` local-only and `already-current` returns, `publishPrepared`, the existing `runUpgradeCli` tests at `tests/osgk-updater.test.mjs:655–659`, and the shipped-profile test). All eight corrections are present in the design, the tasks and the spec, and they agree. One leftover: the proposal's Impact line still said the host path is named "in the disclosed sequence", which contradicts the corrected D4.
+- **Stage 2:** accepted as a wording correction within the protected meaning; fixed in this checkpoint. No other items.
+- **Minimum sufficiency:** unchanged. The baseline is still one more overlay layer, one change-overlay path and one seed step; the corrections add only exact trigger statuses, test isolation and documentation of a confirmed effect.
+- **Agent-behaviour surfaces:** the Model roles section revision (task 3.1) is covered by the live behaviour check (task 4.5). The install guide and config comments are operator documentation: no behaviour change expected.
+- **`skip_specs`:** absent. Behaviour changes, with `governed-work` deltas (three modified and three added requirements). The unchanged-compatible owners are "An unusable profile keeps the owner question" (it applies to the merged profile) and "Launch pairs are validated against the live inventory".
+- **Acceptance preview:** every Evidence and Acceptance Plan row is `required` Automated Evidence, apart from the live behaviour check and the live `profile` preview. Human acceptance: the owner's yes to task 5.2 before the real host file is written. No acceptance is inferred.
+- **Result:** stable at the checkpoint that records this round.

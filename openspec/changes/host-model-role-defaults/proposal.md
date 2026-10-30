@@ -102,7 +102,7 @@ None.
 - **Code:** `.openspec-kit/lib/session-handoff/profiles.mjs`,
   `.openspec-kit/lib/session-handoff/paseo.mjs` and `review.mjs` (pass the
   change name), and `.openspec-kit/bin/osgk-updater.mjs` (seed after
-  success, and name the host path in the disclosed sequence).
+  a completed run, and report the host path in the preview and result).
 - **Docs and standards:** the Model roles section of
   `.openspec-kit/standards/harness-workspaces.md`,
   `.openspec-kit/docs/install-or-upgrade.md`, and the header comment of
