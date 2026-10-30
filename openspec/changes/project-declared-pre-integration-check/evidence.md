@@ -217,3 +217,8 @@ Execution-owned record. Independent review and Human Acceptance stay pending.
   `node scripts/pre-integration-check.mjs` (511 pass, 2 skipped, 0 fail). This
   line is added after the run, so the `execute:` checkpoint differs from the
   recorded tree only in this `evidence.md`.
+
+## Change Review round 2 (delivery f5689401)
+- Review ran (bounded, context-integrated); Findings 1, 2 and 4 resolved, no new findings (`findings.md`).
+- Pre-integration record `pass` at tree `3fff398a…`; `matchesCheckpoint` with the change name is `true`.
+- Rechecked: helper tests 14/14, strict validation valid, archive rehearsal `passed`.

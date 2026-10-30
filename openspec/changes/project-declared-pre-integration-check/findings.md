@@ -24,3 +24,17 @@ Without `--ref` the command runs in the working tree, so ignored files can influ
 - **Possible plan change:** none. Findings 1, 2 and 4 keep the outcome, requirements, boundaries and proof obligations.
 - **Route:** one bounded Change Execute correction (Findings 1, 2, 4), then a bounded Change Review round 2. The owner's plan confirmation covers Execute of this plan and corrections for the same result.
 - **Acceptance:** not open. Delivery is not yet stable.
+
+## Change Review round 2 — delivery f5689401
+
+- **Entry provenance:** automatic, from Execute's correction handoff. Coverage `bounded` (round 2 of the current count), Focused, context-integrated Stage 1 in this session; no helper call.
+- **Scope:** the four corrected surfaces (`integration-check.mjs`, its test, the Review skill's step 9, the docs page) plus dependent proof.
+- **Checks:** diff read against Findings 1, 2 and 4. `matchesCheckpoint` now requires `change` and excludes only `openspec/changes/<change>/evidence.md`; a timeout records `timeout:<n>s`; the docs state ignored-file influence without `--ref`. `tests/integration-check.test.mjs` 14/14 pass; strict validation valid; archive rehearsal `passed`; `matchesCheckpoint(3fff398a…, f5689401, { change })` is `true`. The full suite was not rerun here; Execute's run (511 pass, 0 fail) is relied on, and no changed code path lies outside the helper, its test, a skill sentence and a docs paragraph.
+- **Declaration edit:** unchanged since round 1 (added by this change, as planned).
+
+### Dispositions
+- **Review Finding 1:** resolved. **Review Finding 2:** resolved. **Review Finding 4:** resolved. **Review Finding 3:** unchanged, no defect.
+- No new findings. No possible plan change.
+
+### Acceptance readiness
+Delivery is stable. Plan Review recorded no Human Acceptance labels, so there are none to present. Request: approve completion of this change (archive and integration of the pre-integration check).
