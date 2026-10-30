@@ -278,8 +278,8 @@ with these exact values:
    merge cleanly, and changed-base assessment must find no change-owned
    accepted-truth effect. Merge qualified **T** into the change branch, never
    rebase; resolve only by the reported classes. Verify strict validation,
-   `node --test tests/*.test.mjs`, generator `--check`, `git diff --check`, and
-   a repeated rehearsal. At most one such merge is allowed before the real
+   `git diff --check`, the declared pre-integration check when the project
+   declares one, and a repeated rehearsal. At most one such merge is allowed before the real
    archive. Record its commit and resolutions; **A** stays unchanged.
    The rehearsal's `specCombination` compares touched specs in the prospective
    merge with a second pinned archive onto **T**'s specs. Record its paths and
@@ -411,15 +411,33 @@ with these exact values:
     a raw merge in place of that final-tree check. When it is mechanical and
     changed-base assessment finds no accepted-truth effect, merge **T** into
     the change branch and resolve by class. At most one mechanical merge is
-    permitted at this stage. Verify strict specs validation,
-    `node --test tests/*.test.mjs`, generator `--check`, `git diff --check` and
-    the shared `checkTree` final-tree policy against **A**/**T**. No active-change
+    permitted at this stage. Verify strict specs validation, `git diff --check`,
+    the declared pre-integration check when the project declares one, and the
+    shared `checkTree` final-tree policy against **A**/**T**. No active-change
     rehearsal can run after archive. Preserve the existing **C**; the verified
     descendant becomes the new **C**. Repeat step 10's first-parent effect and
     merge checks, excluding second-parent history from packet/roadmap checks.
     Otherwise record the conflict or failed verification, commit a recovery
     checkpoint descending from **C**, and give the judged-stop report. Name
     [Resume after the real archive](#resume-after-the-real-archive) as the route.
+    Then, before choosing the route, run the pre-integration gate. Compute the
+    exact tree integration will produce: **C**'s tree when **T** is an ancestor
+    of **C**, otherwise the conflict-free `git merge-tree --write-tree T C`
+    result. Wrap it in a throwaway two-parent commit
+    (`git commit-tree <tree> -p T -p C`) with no ref, and run
+    `./osgk integration-check run --ref <throwaway>` on the declaration found in
+    **T**. When **C** holds a different or newly added declaration, run that one
+    too against the same tree. Every run must pass; record each result and the
+    tree id in `evidence.md` and compare the recorded tree with the tree step 12
+    integrates. When neither declares a check, record
+    `pre-integration check: none declared` once and continue. A `fail` or
+    `invalid-declaration` stops before any integration effect: record it, then
+    give the judged-stop report naming
+    [Resume after the real archive](#resume-after-the-real-archive). Only an
+    exact owner waiver under the shared override rule may continue; disclose the
+    failure and risk, record `pre-integration check: waived`, and never describe
+    the check as passed
+    ([rules](../../../.openspec-kit/standards/testing-and-evidence.md#run-the-projects-declared-pre-integration-check)).
 12. Select the route only after step 11's rechecks and reconciliation:
     - **Publishing:** `balanced`, `always`, or `manual` with an exact remote
       grant. Invoke the shared command below; do not create **M**, push or

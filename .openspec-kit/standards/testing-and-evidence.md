@@ -129,6 +129,65 @@ whose basis, assumptions, and claims still apply, and record why.
 Do not require a registry, score, quota, per-test form, universal tier, or a
 change to every group of tests.
 
+### Run the project's declared pre-integration check
+
+This subsection owns the pre-integration check rules. The three workflows that
+use it state only their step and link here. Adoption guidance is in
+[Declare a pre-integration check](../docs/pre-integration-check.md).
+
+**Declaration.** A project may declare one check in the committed file
+`.osgk/integration-check.yaml`:
+
+- `version` must be `1`;
+- `command` is a non-empty list of argv strings, run directly with no shell;
+  a project that needs several steps points it at its own script;
+- `timeout` is optional positive whole seconds, default `900`, maximum `3600`.
+
+Any other key, a missing or wrong version, an empty or non-string command, an
+out-of-range timeout or unparseable YAML is `invalid-declaration`, not
+"nothing declared". The declaration is read from the tree being checked: the
+index without `--ref`, the named commit with it.
+
+**Run.** `./osgk integration-check run [--ref <commit>]
+[--declaration-from <commit>] [--json]` prints one record: status, checked tree
+id, declaration digest, command, exit code, duration, sanitized output tail
+(last 40 lines, at most 4000 characters, control characters removed) and a
+reason when not `pass`.
+
+- Without `--ref` it runs in the current checkout, which must have no unstaged
+  change or untracked non-ignored file, and reports the index tree.
+- With `--ref` it runs in a temporary detached worktree of that commit outside
+  the repository, removes the worktree after pass, fail or timeout, and reports
+  that commit's tree.
+- `--declaration-from` reads the declaration from another commit and runs it in
+  the `--ref` tree.
+
+Only exit `0` within the timeout is `pass`. A non-zero exit, timeout, start
+failure or dirty checkout is `fail`; a dirty checkout runs nothing. The helper
+exits `0` for `pass` and `none-declared` and non-zero otherwise.
+
+**Which workflow runs it.** Change Execute runs it on its staged delivery before
+its checkpoint and records the result in `evidence.md`; the recorded tree is the
+staged delivery before that record is added. Change Complete is the gate: after
+its currency rechecks and before route selection, it computes the exact tree
+integration will produce, runs the declaration found in the default tip and any
+different declaration in the completion checkpoint on that tree, and requires
+every run to pass. Change Review confirms Execute's record matches the delivery
+checkpoint apart from the change's own `evidence.md` and flags any edit to the
+declaration; it does not rerun the check.
+
+**Waiver.** Only an exact owner override under the shared rule may continue past
+a failing check. The workflow discloses the failure and risk, records
+`pre-integration check: waived`, and never records or describes a pass.
+
+**No declaration.** Nothing about integration changes. Execute and Complete each
+record the single line `pre-integration check: none declared`.
+
+The command runs with the invoking user's environment and no sandbox, and a
+`--ref` run sees only that commit. A project must make its command
+self-contained and keep it as small as this standard's proportionality rule
+allows.
+
 ### Maintain useful project testing guidance
 
 Create or reuse discoverable project-owned guidance when the project retains

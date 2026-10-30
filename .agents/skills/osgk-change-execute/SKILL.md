@@ -378,7 +378,17 @@ Paseo entry behavior only through that shared procedure.
    and actual prerequisites. No roadmap status, pointer repair, recurring read
    or phase-caused roadmap write is required. Independent strategy work remains
    separate; it cannot retroactively invalidate change-owned meaning.
-11. Create one `execute:` working commit through Operations and hand its exact
+11. Before the `execute:` working commit, with the delivery or correction
+   changes staged, run `./osgk integration-check run` and record its full result
+   record, or the single line `pre-integration check: none declared`, in the
+   change's `evidence.md`. The recorded tree is the staged delivery before that
+   record is added. A `fail` or `invalid-declaration` result is a delivery defect
+   to correct within the approved plan or a blocker to report under step 4: never
+   checkpoint one as complete delivery, and never describe a failing check as
+   passing. This record is an early warning; it does not replace Change
+   Complete's gate
+   ([rules](../../../.openspec-kit/standards/testing-and-evidence.md#run-the-projects-declared-pre-integration-check)).
+   Then create one `execute:` working commit through Operations and hand its exact
    delivery scope packet to the change's planner with
    `session-handoff.mjs start --entry osgk-change-review`, using the plan's
    confirmed execution authority
