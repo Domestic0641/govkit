@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // This repository's declared pre-integration check. It replaces the two
 // Kit-specific commands that used to sit in Change Complete's merge re-checks:
-// the full test suite and the generated-catalog check.
+// the full test suite and the generated-catalog check. It first installs the
+// locked dev dependencies, because a fresh --ref checkout has no node_modules.
 import {spawnSync} from 'node:child_process';
 import {readdirSync} from 'node:fs';
 import {dirname, join} from 'node:path';
@@ -16,6 +17,14 @@ function run(args) {
     return 1;
   }
   return result.status ?? 1;
+}
+
+const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
+const install = spawnSync(npm, ['ci', '--no-audit', '--no-fund'], {cwd: root, stdio: 'inherit', shell: process.platform === 'win32'});
+if (install.error || install.status !== 0) {
+  if (install.error) console.error(`${install.error.code ?? 'start-failure'}: ${install.error.message}`);
+  console.error('pre-integration check: dependency install failed');
+  process.exit(1);
 }
 
 const tests = readdirSync(join(root, 'tests'))
