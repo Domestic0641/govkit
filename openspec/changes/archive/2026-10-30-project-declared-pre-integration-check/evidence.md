@@ -222,3 +222,16 @@ Execution-owned record. Independent review and Human Acceptance stay pending.
 - Review ran (bounded, context-integrated); Findings 1, 2 and 4 resolved, no new findings (`findings.md`).
 - Pre-integration record `pass` at tree `3fff398a…`; `matchesCheckpoint` with the change name is `true`.
 - Rechecked: helper tests 14/14, strict validation valid, archive rehearsal `passed`.
+
+## Change Complete — archive and integration
+
+- **Authority:** owner approval ("approve and complete.") at Change Review round 2, delivery `f5689401`, accepted checkpoint `5347ae11`.
+- **Guards:** `isPlanningComplete` true; 12/12 tracked tasks complete; strict change validation valid; Review round 2 covers the current delivery with Findings 1, 2 and 4 resolved and no blockers; no Human Acceptance labels to record; standalone change, so no roadmap origin item and no roadmap edit (no-op).
+- **Delta comparison:** every delta is ADDED (`project-integration-check` new; `change-execution`, `change-completion`, `change-review` modified). No removal, rename or migration. No note-bearing content or archive warnings.
+- **Link inventory:** no Markdown links or image destinations in the active change files; no incoming links or executable dependencies to the active-change path elsewhere in the repository. No link rewrites were needed.
+- **Practice archive:** `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change project-declared-pre-integration-check --target-ref 413becd2a0fe6058210ac5ce68a219e6c50d26a5 --json` → `status: passed`, no warnings or conflicts; `specCombination` matched for all four specs (change-completion `9b4b87f2…`, change-execution `7dee9fa0…`, change-review `7636ed6b…`, project-integration-check `ac1b77b2…`). No `--roadmap-file`, no merge, no normalization.
+- **Real archive:** `node .openspec-kit/bin/openspec-native.mjs archive project-declared-pre-integration-check --json --yes` → archived as `2026-10-30-project-declared-pre-integration-check`, `specsUpdated: true`, totals added 15 / modified 0 / removed 0 / renamed 0.
+- **Post-archive comparison:** `--compare-synced` against the saved rehearsal JSON → `status: passed`, no divergent paths.
+- **Post-archive state:** no active `openspec/changes/project-declared-pre-integration-check/`; archived payload present; `openspec/specs/project-integration-check/spec.md` created and the three modified specs updated; `openspec validate --specs --strict` → 27 passed, 0 failed.
+- **Strategy reconciliation:** standalone change; no roadmap status entry, objective or priority changes. No material Roadmap Develop input.
+- **Limitations:** Windows not exercised (unchanged from delivery); the live LE-1/LE-2 runs remain compact records.
