@@ -1,7 +1,7 @@
 ## MODIFIED Requirements
 
 ### Requirement: Launch models come from layered owner-configured role profiles
-The session-handoff helper SHALL read role profiles from these layers, lowest priority first: the managed Kit default `.openspec-kit/config/model-roles.yaml`; on Linux and macOS, the optional host file `$XDG_CONFIG_HOME/osgk/model-roles.yaml`, or `~/.config/osgk/model-roles.yaml` when `XDG_CONFIG_HOME` is unset; the optional project-owned overlay `.osgk/model-roles.yaml`; and, for a launch that concerns a named change, the optional change overlay `openspec/changes/<change>/model-roles.yaml`. Each higher layer SHALL replace the lower result per role and per tier, with no other merge logic. A role first supplied by an overlay SHALL need a `default` tier. A missing optional file SHALL be skipped. A malformed file at any layer SHALL make the profile unusable. On Windows the host layer SHALL be neither read nor seeded.
+The session-handoff helper SHALL read role profiles from these layers, lowest priority first: the managed Kit default `.openspec-kit/config/model-roles.yaml`; the host file `$XDG_CONFIG_HOME/osgk/model-roles.yaml` (default `~/.config/osgk/`); the project overlay `.osgk/model-roles.yaml`; and, for a launch concerning a named change, `openspec/changes/<change>/model-roles.yaml`. Each higher layer SHALL replace the lower result per role and per tier, with no other merge logic.
 
 #### Scenario: Overlay replaces one tier
 - **WHEN** the Kit default gives the worker default tier one pair and the project overlay gives the worker default tier another
@@ -14,10 +14,6 @@ The session-handoff helper SHALL read role profiles from these layers, lowest pr
 #### Scenario: Layers apply in order
 - **WHEN** the host file, the project overlay and the change overlay each give the worker default tier a different pair, and the launch concerns that change
 - **THEN** the change overlay's pair is used, and a launch for another change uses the project overlay's pair
-
-#### Scenario: Malformed host file
-- **WHEN** the host file is malformed
-- **THEN** the merged profile is unusable with `profile-invalid:<reason>` in every project on the host, and the owner is asked for a pair
 
 ### Requirement: An owner-named model overrides the profile
 A model and reasoning level the owner names, for example "execute with X at low", SHALL be the highest-priority layer. It SHALL override every profile layer and the `launch-approval` route, apply only to that launch, and count as model and launch approval for that launch. It SHALL still be validated against the live inventory. When the owner names a model without a reasoning level, the source session SHALL ask for the level rather than take it from a profile.
@@ -42,6 +38,17 @@ The Kit default, the host file, the project overlay `.osgk/model-roles.yaml` and
 - **THEN** that project's launches use the host file's setting
 
 ## ADDED Requirements
+
+### Requirement: Optional profile layers are skipped when absent and fail closed when malformed
+A role first supplied by an overlay SHALL need a `default` tier. A missing host file, project overlay or change overlay SHALL be skipped. A malformed file at any layer SHALL make the merged profile unusable with `profile-invalid:<reason>`. On Windows the host layer SHALL be neither read nor seeded.
+
+#### Scenario: Malformed host file
+- **WHEN** the host file is malformed
+- **THEN** the merged profile is unusable with `profile-invalid:<reason>` in every project on the host, and the owner is asked for a pair
+
+#### Scenario: Missing optional layers
+- **WHEN** no host file, project overlay or change overlay exists
+- **THEN** the Kit default alone supplies the profile
 
 ### Requirement: The updater seeds the host file and never overwrites it
 On Linux and macOS, after a successful install or upgrade, or an upgrade that finds the project already current, the updater SHALL create the host file from the incoming Kit defaults if nothing exists at that path. The created file SHALL hold `version: 1`, the Kit's `launch-approval` and every role's tiers, but no `workflows` lists. The updater SHALL never rewrite an existing host file, and SHALL name the host path in the sequence it discloses before approval.
