@@ -282,8 +282,9 @@ The minimum sequence selected on 2026-10-23 was **A → B**. Both are done.
   `always-external`), with a project override;
   launch checks; safe retry without duplicate sessions; and a model check after
   launch. Every step up to a stronger model needs the owner's approval.
-- **Next usable state:** The owner configures models once per project and
-  approves launches with a short yes instead of choosing a model each time.
+- **Next usable state:** The owner configures models once on each host,
+  overrides a single project or a single change where needed, and approves
+  launches with a short yes instead of choosing a model each time.
 - **Detail:** The change's proposal, design, specifications and review
   records own the exact behavior. `never-ask` was deferred from this change to
   item 3, and is now item 5. The standalone
@@ -291,6 +292,12 @@ The minimum sequence selected on 2026-10-23 was **A → B**. Both are done.
   change later changed the Kit defaults, made `ask-on-escalation` the default
   setting, and split isolated review into `stage-1-plan-review` (new
   `plan-reviewer` role) and `stage-1-change-review`.
+  The standalone
+  [host-model-role-defaults](../../openspec/changes/archive/2026-10-30-host-model-role-defaults/proposal.md)
+  change later added a host-wide file (`~/.config/osgk/model-roles.yaml`,
+  seeded from the Kit defaults on install or upgrade), placed a change overlay
+  above the project overlay, and made the `profile` preview name the layer that
+  supplied each tier.
 
 ## Post-cutover sequence (2026-10-28)
 
