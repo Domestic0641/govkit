@@ -659,7 +659,10 @@ test('unknown errors, model rejection, malformed start and delayed creation neve
 });
 
 import { renderReadableYaml } from '../.openspec-kit/lib/agent-action-runtime/yaml.mjs';
-import { loadProfiles, selectPair, inspectProfiles, reviewWorkflow } from '../.openspec-kit/lib/session-handoff/profiles.mjs';
+import { loadProfiles, selectPair, inspectProfiles, reviewWorkflow, hostProfilePath, seedHostProfile } from '../.openspec-kit/lib/session-handoff/profiles.mjs';
+import { stat } from 'node:fs/promises';
+import { dirname } from 'node:path';
+import { parseReadableYaml } from '../.openspec-kit/lib/agent-action-runtime/yaml.mjs';
 const profileBase = { version: 1, 'launch-approval': 'always-ask', roles: {
   planner: { workflows: ['osgk-plan-review', 'osgk-change-review', 'stage-1-plan-review'], default: { model: 'exact/model', thinking: 'low' },
     'first-line': { model: 'exact/model', thinking: 'high' } },
@@ -734,7 +737,7 @@ test('review profile preview resolves a different role for each review kind', as
 });
 
 test('shipped model roles load through the production YAML reader', async () => {
-  const p = await loadProfiles({ root: process.cwd() });
+  const p = await loadProfiles({ root: process.cwd(), env: {} });
   assert.equal(p.usable, true);
   assert(['always-ask', 'ask-on-escalation', 'always-external'].includes(p.launchApproval));
   for (const role of Object.values(p.roles)) {
@@ -755,6 +758,293 @@ test('shipped model roles load through the production YAML reader', async () => 
       } else assert.equal(result.reason, 'owner-pair-required');
     }
   }
+});
+
+
+const HOME_ENV = { HOME: '/home/o', XDG_CONFIG_HOME: '/host' };
+const kitAt = '/test/.openspec-kit/config/model-roles.yaml';
+const projectAt = '/test/.osgk/model-roles.yaml';
+const changeAt = name => `/test/openspec/changes/${name}/model-roles.yaml`;
+/** A readFile keyed by exact resolved path; unlisted paths are ENOENT, and reads are recorded. */
+function layered({ base = profileBase, host, project, changes = {}, env = HOME_ENV, platform = 'linux' } = {}) {
+  const files = new Map([[kitAt, base], [hostProfilePath({ env, platform }), host], [projectAt, project],
+    ...Object.entries(changes).map(([name, value]) => [changeAt(name), value])]);
+  const reads = [];
+  const readFile = async path => {
+    reads.push(path);
+    if (!files.has(path) || files.get(path) === undefined) throw Object.assign(Error('missing'), { code: 'ENOENT' });
+    const value = files.get(path);
+    return typeof value === 'string' ? value : renderReadableYaml(value);
+  };
+  return { readFile, reads };
+}
+const plannerTier = (model, extra = {}) => ({ version: 1, ...extra, roles: { planner: { default: { model, thinking: 'low' } } } });
+
+/** Write a minimal kit default and optional files under a temporary root. */
+async function kitFixture(files) {
+  const root = await mkdtemp(join(tmpdir(), 'osgk-layers-'));
+  for (const [relative, value] of Object.entries(files)) {
+    const target = join(root, relative);
+    await mkdir(dirname(target), { recursive: true });
+    await writeFile(target, typeof value === 'string' ? value : renderReadableYaml(value));
+  }
+  return root;
+}
+
+test('profiles merge kit, host, project and change in order and record their origins', async () => {
+  const all = await loadProfiles({ root: '/test', change: 'a', env: HOME_ENV, platform: 'linux',
+    readFile: layered({ host: plannerTier('host/model', { 'launch-approval': 'ask-on-escalation' }),
+      project: plannerTier('project/model'), changes: { a: plannerTier('change/model') } }).readFile });
+  assert.equal(all.usable, true);
+  assert.equal(all.roles.planner.default.model, 'change/model');
+  assert.equal(all.origins.planner.default, 'change');
+  assert.equal(all.launchApproval, 'ask-on-escalation');
+  assert.equal(all.launchApprovalLayer, 'host');
+  assert.deepEqual(all.source, ['.openspec-kit/config/model-roles.yaml', '/host/osgk/model-roles.yaml',
+    '.osgk/model-roles.yaml', 'openspec/changes/a/model-roles.yaml']);
+
+  const otherChange = await loadProfiles({ root: '/test', change: 'b', env: HOME_ENV, platform: 'linux',
+    readFile: layered({ host: plannerTier('host/model'), project: plannerTier('project/model'), changes: { a: plannerTier('change/model') } }).readFile });
+  assert.equal(otherChange.roles.planner.default.model, 'project/model');
+  assert.equal(otherChange.origins.planner.default, 'project');
+
+  const noProject = await loadProfiles({ root: '/test', env: HOME_ENV, platform: 'linux',
+    readFile: layered({ host: plannerTier('host/model') }).readFile });
+  assert.equal(noProject.roles.planner.default.model, 'host/model');
+  assert.equal(noProject.origins.planner.default, 'host');
+
+  const kitOnly = await loadProfiles({ root: '/test', env: HOME_ENV, platform: 'linux', readFile: layered({}).readFile });
+  assert.equal(kitOnly.roles.planner.default.model, 'exact/model');
+  assert.equal(kitOnly.origins.planner.default, 'kit');
+  assert.equal(kitOnly.launchApprovalLayer, 'kit');
+});
+
+test('optional layers are skipped when absent and a malformed layer fails closed', async () => {
+  const bare = await loadProfiles({ root: '/test', change: 'a', env: HOME_ENV, platform: 'linux', readFile: layered({}).readFile });
+  assert.equal(bare.usable, true);
+  assert.deepEqual(bare.source, ['.openspec-kit/config/model-roles.yaml']);
+  for (const files of [{ host: 'broken: [' }, { project: 'broken: [' }, { changes: { a: 'broken: [' } }]) {
+    const bad = await loadProfiles({ root: '/test', change: 'a', env: HOME_ENV, platform: 'linux', readFile: layered(files).readFile });
+    assert.equal(bad.usable, false);
+    assert(bad.reason.startsWith('profile-invalid:'));
+  }
+  const incomplete = await loadProfiles({ root: '/test', env: HOME_ENV, platform: 'linux',
+    readFile: layered({ host: { version: 1, roles: { added: { default: { model: 'only' } } } } }).readFile });
+  assert.equal(incomplete.usable, false);
+  assert(incomplete.reason.startsWith('profile-invalid:'));
+});
+
+test('an unsafe change name reads no file outside openspec/changes', async () => {
+  for (const change of ['../x', 'a/b', '', 'A-change', 'a_b']) {
+    const { readFile, reads } = layered({ project: plannerTier('project/model') });
+    const p = await loadProfiles({ root: '/test', change, env: HOME_ENV, platform: 'linux', readFile });
+    assert.equal(p.usable, true);
+    assert.equal(p.roles.planner.default.model, 'project/model');
+    assert(!reads.some(path => path.includes('/openspec/changes/')));
+  }
+});
+
+test('the host path follows XDG_CONFIG_HOME then HOME, and Windows skips the host layer', async () => {
+  assert.equal(hostProfilePath({ env: { XDG_CONFIG_HOME: '/x' }, platform: 'linux' }), '/x/osgk/model-roles.yaml');
+  assert.equal(hostProfilePath({ env: { XDG_CONFIG_HOME: 'relative', HOME: '/h' }, platform: 'linux' }), '/h/.config/osgk/model-roles.yaml');
+  assert.equal(hostProfilePath({ env: {}, platform: 'linux' }), undefined);
+  assert.equal(hostProfilePath({ env: { HOME: '/h' }, platform: 'darwin' }), '/h/.config/osgk/model-roles.yaml');
+  assert.equal(hostProfilePath({ env: { XDG_CONFIG_HOME: '/x' }, platform: 'win32' }), undefined);
+  const windows = await loadProfiles({ root: '/test', env: HOME_ENV, platform: 'win32',
+    readFile: layered({ host: plannerTier('host/model') }).readFile });
+  assert.equal(windows.roles.planner.default.model, 'exact/model');
+  assert(!windows.source.some(path => path.includes('osgk/model-roles.yaml')));
+  const underHome = await loadProfiles({ root: '/test', env: { HOME: '/home/o' }, platform: 'linux',
+    readFile: layered({ host: plannerTier('host/model'), env: { HOME: '/home/o' } }).readFile });
+  assert(underHome.source.includes('~/.config/osgk/model-roles.yaml'));
+  assert.equal(underHome.roles.planner.default.model, 'host/model');
+});
+
+test('origins, references and the preview report the supplying layer', async () => {
+  const base = { version: 1, 'launch-approval': 'always-ask', roles: {
+    executor: { workflows: ['osgk-change-execute'], default: { model: 'kit/model', thinking: 'low' } },
+    alias: { workflows: [], default: { role: 'executor' } } } };
+  const project = { version: 1, roles: { executor: { default: { role: 'alias' } },
+    alias: { default: { model: 'project/model', thinking: 'high' } } } };
+  const p = await loadProfiles({ root: '/test', env: HOME_ENV, platform: 'linux', readFile: layered({ base, project }).readFile });
+  const approval = { source: 'launch-statement-yes', ownerWords: 'yes' };
+  const selected = selectPair({ profiles: p, workflow: 'osgk-change-execute', approval });
+  assert.equal(selected.status, 'selected');
+  assert.equal(selected.pair.model, 'project/model');
+  assert.equal(selected.pair.thinking, 'high');
+  assert.equal(selected.layer, 'project');
+  const ownerNamed = selectPair({ profiles: p, workflow: 'osgk-change-execute', ownerPair: { model: 'owner/m', thinking: 'low' } });
+  assert.equal(ownerNamed.source, 'owner-named');
+  assert.equal(ownerNamed.layer, undefined);
+  const preview = await inspectProfiles({ repository: process.cwd(), entry: 'osgk-change-execute', profiles: p,
+    platform: 'linux', env: {}, run: async args => JSON.stringify(args[1] === 'ls' ? [{ provider: 'pi', status: 'available' }]
+      : [{ id: 'project/model', thinkingOptionIds: ['high'] }]) });
+  assert.equal(preview.status, 'completed');
+  assert.equal(preview.setting, 'always-ask');
+  assert.equal(preview.settingLayer, 'kit');
+  assert.deepEqual(preview.source, p.source);
+  assert.equal(preview.tiers.default.layer, 'project');
+  assert.equal(preview.tiers.default.ok, true);
+});
+
+test('the profile preview forwards the change, env and platform to profile loading', async () => {
+  const root = await kitFixture({
+    '.openspec-kit/config/model-roles.yaml': { version: 1, 'launch-approval': 'ask-on-escalation',
+      roles: { executor: { workflows: ['osgk-change-execute'], default: { model: 'kit/model', thinking: 'low' } } } },
+    'openspec/changes/x/model-roles.yaml': { version: 1, roles: { executor: { default: { model: 'change/model', thinking: 'high' } } } },
+  });
+  try {
+    const result = await inspectProfiles({ repository: root, change: 'x', entry: 'osgk-change-execute', platform: 'linux',
+      env: { HOME: join(root, 'home') }, run: async args => JSON.stringify(args[1] === 'ls'
+        ? [{ provider: 'pi', status: 'available' }] : [{ id: 'change/model', thinkingOptionIds: ['high'] }]) });
+    assert.equal(result.status, 'completed');
+    assert.equal(result.setting, 'ask-on-escalation');
+    assert.equal(result.settingLayer, 'kit');
+    assert.equal(result.tiers.default.layer, 'change');
+    assert.equal(result.tiers.default.pair.model, 'change/model');
+    assert(result.source.includes('openspec/changes/x/model-roles.yaml'));
+  } finally { await rm(root, { recursive: true, force: true }); }
+});
+
+test('the lifecycle launch path passes the change name to profile loading', async () => {
+  const root = await kitFixture({
+    '.openspec-kit/config/model-roles.yaml': { version: 1, 'launch-approval': 'always-ask',
+      roles: { executor: { workflows: ['osgk-change-execute'], default: { model: 'kit/model', thinking: 'low' } } } },
+    'openspec/changes/x/model-roles.yaml': { version: 1, roles: { executor: { default: { model: 'change/model', thinking: 'high' } } } },
+  });
+  try {
+    const calls = [];
+    const result = await sessionHandoff('start', {
+      implementation: 'paseo', repository: root, platform: 'linux', env: {}, change: 'x', branch: 'change/x', checkpoint: 'abc', checkAdmission: admit,
+      entry: 'osgk-change-execute', approval: { source: 'launch-statement-yes', ownerWords: 'yes', handoff: 'Execute' },
+      launcher: { executable: '/stub' }, inspectCheckout: () => ({ repositoryRoot: root }),
+      inspectWorktrees: () => [{ cwd: root, branch: 'change/x', checkpoint: 'abc' }],
+      run: async args => {
+        calls.push(args);
+        if (args[0] === 'project') return JSON.stringify([{ projectId: 'p', name: root.split('/').at(-1), path: root }]);
+        if (args[0] === 'workspace') return JSON.stringify([{ workspaceId: 'w', cwd: root, project: root.split('/').at(-1), name: 'change/x', isolation: 'worktree' }]);
+        if (args[0] === 'provider') return JSON.stringify(args[1] === 'ls' ? [{ provider: 'pi', status: 'available' }]
+          : [{ id: 'change/model', thinkingOptionIds: ['high'] }]);
+        if (args[0] === 'run') return '{"agentId":"new"}';
+        if (args[0] === 'inspect') return JSON.stringify({ Id: 'new', Archived: false, Cwd: root, Provider: 'pi', Model: 'change/model', Thinking: 'high' });
+        return '{}';
+      },
+    });
+    assert.equal(result.status, 'launched', JSON.stringify(result));
+    assert.equal(result.selection.layer, 'change');
+    assert.equal(result.selection.pair.model, 'change/model');
+    const run = calls.find(args => args[0] === 'run');
+    assert.equal(run[run.indexOf('--model') + 1], 'change/model');
+    assert.equal(run[run.indexOf('--thinking') + 1], 'high');
+  } finally { await rm(root, { recursive: true, force: true }); }
+});
+
+test('the review launch path passes the change name to profile loading', async () => {
+  await reviewFixture(async paths => {
+    await mkdir(join(paths.repository, '.openspec-kit/config'), { recursive: true });
+    await mkdir(join(paths.repository, 'openspec/changes/x'), { recursive: true });
+    await writeFile(join(paths.repository, '.openspec-kit/config/model-roles.yaml'), renderReadableYaml({ version: 1,
+      'launch-approval': 'always-ask', roles: { reviewer: { workflows: ['stage-1-change-review'],
+        default: { model: 'provider/model', thinking: 'low' } } } }));
+    await writeFile(join(paths.repository, 'openspec/changes/x/model-roles.yaml'), renderReadableYaml({ version: 1,
+      roles: { reviewer: { default: { model: 'provider/model', thinking: 'high' } } } }));
+    const calls = [];
+    const options = reviewOptions(paths, { calls });
+    delete options.model; delete options.thinking;
+    options.approval = { source: 'launch-statement-yes', ownerWords: 'yes' };
+    const inner = options.run;
+    options.run = async (args, timeout) => args[0] === 'inspect'
+      ? JSON.stringify({ Id: 'new-review', Archived: false, Cwd: paths.workspace, Provider: 'pi-reviewer', Model: 'provider/model', Thinking: 'high' })
+      : inner(args, timeout);
+    const result = await sessionHandoff('start', options);
+    assert.equal(result.status, 'completed', JSON.stringify(result));
+    const run = calls.find(args => args[0] === 'run');
+    assert.equal(run[run.indexOf('--provider') + 1], 'pi-reviewer');
+    assert.equal(run[run.indexOf('--model') + 1], 'provider/model');
+    assert.equal(run[run.indexOf('--thinking') + 1], 'high');
+  });
+});
+
+
+test('seedHostProfile creates the host file once without workflows and never rewrites it', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'osgk-seed-'));
+  try {
+    const env = { XDG_CONFIG_HOME: join(root, 'config') };
+    const kitPath = join(root, 'kit.yaml');
+    await writeFile(kitPath, renderReadableYaml({ version: 1, 'launch-approval': 'ask-on-escalation',
+      roles: { planner: { workflows: ['osgk-plan-review'], default: { model: 'exact/model', thinking: 'low' } } } }));
+    const hostPath = join(root, 'config/osgk/model-roles.yaml');
+    assert.deepEqual(await seedHostProfile({ kitDefaultsPath: kitPath, env, platform: 'linux' }), { status: 'created', path: hostPath });
+    const seeded = await readFile(hostPath, 'utf8');
+    assert(seeded.startsWith('# OSGK host model roles'));
+    assert(!seeded.includes('workflows'));
+    const parsed = parseReadableYaml(seeded);
+    assert.equal(parsed.version, 1);
+    assert.equal(parsed['launch-approval'], 'ask-on-escalation');
+    assert.equal(parsed.roles.planner.default.model, 'exact/model');
+    assert.equal(parsed.roles.planner.workflows, undefined);
+    assert.equal((await stat(hostPath)).mode & 0o777, 0o600);
+    assert.equal((await stat(dirname(hostPath))).mode & 0o777, 0o700);
+    const before = await readFile(hostPath);
+    assert.deepEqual(await seedHostProfile({ kitDefaultsPath: kitPath, env, platform: 'linux' }), { status: 'exists', path: hostPath });
+    assert.deepEqual(await readFile(hostPath), before);
+  } finally { await rm(root, { recursive: true, force: true }); }
+});
+
+test('a concurrent creator wins the exclusive create and keeps its bytes', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'osgk-seed-race-'));
+  try {
+    const env = { XDG_CONFIG_HOME: join(root, 'config') };
+    const kitPath = join(root, 'kit.yaml');
+    await writeFile(kitPath, renderReadableYaml(profileBase));
+    const hostPath = join(root, 'config/osgk/model-roles.yaml');
+    // The other creator writes between the existence check and our exclusive create.
+    const result = await seedHostProfile({ kitDefaultsPath: kitPath, env, platform: 'linux', readFile: async path => {
+      if (path === kitPath) {
+        await mkdir(dirname(hostPath), { recursive: true });
+        await writeFile(hostPath, 'other owner content');
+        return renderReadableYaml(profileBase);
+      }
+      return readFile(path, 'utf8');
+    } });
+    assert.deepEqual(result, { status: 'exists', path: hostPath });
+    assert.equal(await readFile(hostPath, 'utf8'), 'other owner content');
+  } finally { await rm(root, { recursive: true, force: true }); }
+});
+
+test('seeding skips Windows and a host without a profile path, and reports failure without throwing', async () => {
+  assert.deepEqual(await seedHostProfile({ kitDefaultsPath: '/missing', env: { HOME: '/h' }, platform: 'win32' }),
+    { status: 'skipped', reason: 'windows-unsupported' });
+  assert.deepEqual(await seedHostProfile({ kitDefaultsPath: '/missing', env: {}, platform: 'linux' }),
+    { status: 'skipped', reason: 'no-host-path' });
+  const root = await mkdtemp(join(tmpdir(), 'osgk-seed-failed-'));
+  try {
+    const result = await seedHostProfile({ kitDefaultsPath: join(root, 'missing.yaml'), env: { XDG_CONFIG_HOME: root }, platform: 'linux' });
+    assert.equal(result.status, 'failed');
+    assert.equal(typeof result.reason, 'string');
+    assert(!existsSync(join(root, 'osgk/model-roles.yaml')));
+  } finally { await rm(root, { recursive: true, force: true }); }
+});
+
+test('a host file seeded from the shipped defaults loads with the shipped tiers', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'osgk-seed-shipped-'));
+  try {
+    const env = { XDG_CONFIG_HOME: join(root, 'config') };
+    const shippedPath = join(process.cwd(), '.openspec-kit/config/model-roles.yaml');
+    const created = await seedHostProfile({ kitDefaultsPath: shippedPath, env, platform: 'linux' });
+    assert.equal(created.status, 'created');
+    const shipped = await loadProfiles({ root: process.cwd(), env: {} });
+    const loaded = await loadProfiles({ root: process.cwd(), env });
+    assert.equal(loaded.usable, true);
+    assert.equal(loaded.launchApproval, shipped.launchApproval);
+    assert.deepEqual(Object.keys(loaded.roles).sort(), Object.keys(shipped.roles).sort());
+    for (const [name, role] of Object.entries(shipped.roles)) {
+      for (const tier of ['default', 'first-line', 'extraordinary']) assert.deepEqual(loaded.roles[name][tier], role[tier]);
+      // The seeded file carries no workflows, so the Kit's mappings are still in force.
+      assert.deepEqual(loaded.roles[name].workflows, role.workflows);
+      assert.equal(loaded.origins[name].default, 'host');
+    }
+  } finally { await rm(root, { recursive: true, force: true }); }
 });
 
 async function lifecycleRoleCase(extra = {}) {

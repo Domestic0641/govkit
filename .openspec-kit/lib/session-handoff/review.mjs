@@ -152,7 +152,7 @@ export async function startReview(options) {
   if (env.PASEO_HOST || options.host) return result('refused', 'remote-or-explicit-host-unsupported');
   if (!change || branch !== `change/${change}` || !checkpoint || !['plan', 'change'].includes(reviewKind) ||
       (reviewKind === 'change' && !baseline)) return result('refused', 'review-identity-missing');
-  selection = selectPair({ profiles: options.profiles ?? await loadProfiles({ root: repository }), workflow: reviewWorkflow(reviewKind),
+  selection = selectPair({ profiles: options.profiles ?? await loadProfiles({ root: repository, change, env, platform }), workflow: reviewWorkflow(reviewKind),
     ownerPair: model && thinking ? { model, thinking } : undefined, choice, tier: options.tier,
     approval: options.approval, escalationApproval: options.escalationApproval });
   if (selection.status !== 'selected') return result(selection.status === 'external' ? 'fallback' : 'refused', selection.reason,

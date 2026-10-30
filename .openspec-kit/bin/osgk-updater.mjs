@@ -11,6 +11,7 @@ import { resolveExecutable, findExecutable, spawnPortableCommand, completePrefli
 import { resolveRuntime, runtimeMetadata, preparedRuntime, runRuntime } from '../lib/openspec-runtime/index.mjs';
 import {resolveIntegrationTopology,fetchDefault,integrate} from '../lib/integrate.mjs';
 import { inspectPiCompatibility, renderPiCompatibility } from './pi-compatibility-preflight.mjs';
+import { hostProfilePath, seedHostProfile } from '../lib/session-handoff/profiles.mjs';
 import { splitLines, toLf } from '../lib/line-endings.mjs';
 
 export const REPOSITORY = 'Domestic0641/openspec-governance-kit';
@@ -732,7 +733,14 @@ export function validateUpgradeSpecs(worktree, installedVersion, incomingRuntime
   if (failingSpecs.length) throw coded('incoming-spec-validation-failed', { ...details, failingSpecs });
 }
 
-export async function runUpgradeCli({ targetRoot, action = 'upgrade', prepareOnly = false, publish = false, interaction, candidate, inspectPi = inspectPiCompatibility } = {}) {
+/** Whether a completed updater result seeds the host model-roles file (design D4). */
+export function seedsHostProfile(result, { prepareOnly = false } = {}) {
+  if (prepareOnly || !result || typeof result !== 'object') return false;
+  if (result.status === 'integrated' || result.status === 'already-current') return true;
+  return result.status === 'prepared' && result.localOnly === true && !result.topology;
+}
+
+export async function runUpgradeCli({ targetRoot, action = 'upgrade', prepareOnly = false, publish = false, interaction, candidate, inspectPi = inspectPiCompatibility, env = process.env, platform = process.platform } = {}) {
   const acquired = candidate ? await acquireCandidate(candidate) : await acquireRelease();
   let retainAcquired = false;
   let incomingRuntime;
@@ -780,10 +788,14 @@ export async function runUpgradeCli({ targetRoot, action = 'upgrade', prepareOnl
         });
       }
     }
+    const hostPath = prepareOnly ? undefined : hostProfilePath({ env, platform });
+    // Seed the host model-roles file once after a completed run; it never overwrites and never decides the run.
+    const seed = () => seedHostProfile({ kitDefaultsPath: resolve(incomingRoot, '.openspec-kit/config/model-roles.yaml'), env, platform });
     const approvedScope=await previewUpdaterScope({targetRoot,...acquired,action});
     const preview={action,release:acquired.manifest.release.tag,targetRoot:resolve(targetRoot),prepareOnly,
       sequence:prepareOnly?'isolated local preparation/checkpoint only':'isolated preparation, validation/checkpoint, conditional direct integration/publication and safe cleanup',
       paths:approvedScope.approvedPaths,removePaths:approvedScope.removePaths,generatedPaths:approvedScope.generatedPaths,
+      hostProfile:hostPath??null,
       boundaries:'Verified default base; policy/drift/conflict stops; no PR fallback; unsafe/Paseo state retained. Absent-target bootstrap is local-only.'};
     let approved=publish;
     if(!approved&&interaction?.isTTY)approved=(await interaction.confirm(preview))==='yes';
@@ -799,12 +811,19 @@ export async function runUpgradeCli({ targetRoot, action = 'upgrade', prepareOnl
       }
     }
     const prepared = action === 'install' ? await prepareInstall({ targetRoot, ...acquired, approvedScope, runIntegration: runOpenSpecIntegration, validateRuntime: validatePreparedRuntime }) : await prepareUpgrade({ targetRoot, ...acquired, approvedScope, runIntegration: runOpenSpecIntegration, validateRuntime: validatePreparedRuntime, validateSpecs: incomingRuntime ? (worktree, installedVersion) => validateUpgradeSpecs(worktree, installedVersion, incomingRuntime) : undefined });
-    if (prepared.status === 'already-current') return attachPiCompatibility(prepared, { targetRoot: piCompatibilityRoot(prepared, targetRoot), inspect: inspectPi });
+    if (prepared.status === 'already-current') {
+      const current = await attachPiCompatibility(prepared, { targetRoot: piCompatibilityRoot(prepared, targetRoot), inspect: inspectPi });
+      return seedsHostProfile(current, { prepareOnly }) ? { ...current, hostProfile: await seed() } : current;
+    }
     const compatibilityRoot = piCompatibilityRoot(prepared, targetRoot);
-    if (prepareOnly || !prepared.topology) return attachPiCompatibility(prepared, { targetRoot: compatibilityRoot, inspect: inspectPi });
+    if (prepareOnly || !prepared.topology) {
+      const local = await attachPiCompatibility(prepared, { targetRoot: compatibilityRoot, inspect: inspectPi });
+      return seedsHostProfile(local, { prepareOnly }) ? { ...local, hostProfile: await seed() } : local;
+    }
     // Diagnose the incoming checkout before successful cleanup may remove it.
     const diagnostic=await attachPiCompatibility({}, {targetRoot:compatibilityRoot,inspect:inspectPi});
-    return {...await publishPrepared(prepared),...diagnostic};
+    const published = await publishPrepared(prepared);
+    return {...published,...diagnostic,...(seedsHostProfile(published, { prepareOnly }) ? { hostProfile: await seed() } : {})};
   } finally {
     if (!retainAcquired) await rm(acquired.root, { recursive: true, force: true });
   }
@@ -824,7 +843,7 @@ export async function main() {
   const interaction = {
     isTTY: process.stdin.isTTY === true && process.stdout.isTTY === true,
     async confirm(preview) {
-      process.stdout.write(`Release: ${preview.release}\nTarget: ${preview.targetRoot}\nSequence: ${preview.sequence}\nPaths: ${preview.paths.join(', ')}\nRemovals: ${preview.removePaths.join(', ')||'none'}\nGenerated: ${preview.generatedPaths.join(', ')||'none'}\nLimits: ${preview.boundaries}\n`);
+      process.stdout.write(`Release: ${preview.release}\nTarget: ${preview.targetRoot}\nSequence: ${preview.sequence}\nPaths: ${preview.paths.join(', ')}\nRemovals: ${preview.removePaths.join(', ')||'none'}\nGenerated: ${preview.generatedPaths.join(', ')||'none'}\nLimits: ${preview.boundaries}\n${preview.hostProfile ? `Host profile: ${preview.hostProfile} (created only if absent; never overwritten)\n` : ''}`);
       return (await reader.question('Approve this disclosed sequence? [yes/no]: ')).trim();
     },
   };

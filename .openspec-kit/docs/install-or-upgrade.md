@@ -168,10 +168,20 @@ The target must be a Git repository with:
 - No conflicting modification to OSGK-managed files or the managed `AGENTS.md` block.
 
 Uncommitted project-owned changes can remain, but managed drift stops the updater.
-Upgrades bring the Kit [Model roles](../standards/harness-workspaces.md#model-roles)
+An upgrade brings the Kit [Model roles](../standards/harness-workspaces.md#model-roles)
 defaults, including `launch-approval`, from the managed
-`.openspec-kit/config/model-roles.yaml`.
-Change models or that setting in `.osgk/model-roles.yaml`, never the managed file.
+`.openspec-kit/config/model-roles.yaml`. A completed install or upgrade,
+including a local-only one, also creates the host file
+`$XDG_CONFIG_HOME/osgk/model-roles.yaml` (usually
+`~/.config/osgk/model-roles.yaml`) if nothing exists there. That file is yours
+to edit for every project on the host, and the Kit never overwrites it.
+Windows neither creates nor reads it.
+
+Override the host file per project in `.osgk/model-roles.yaml` or per change in
+`openspec/changes/<change>/model-roles.yaml`; never edit the managed file.
+Upgrades don't update an existing host file, so new Kit model defaults and
+`launch-approval` values reach a host only through the refresh steps in the
+Model roles standard.
 
 For an overlay that maps `stage-1-review`, delete the old key and use the Kit's
 per-kind mappings. To assign `stage-1-plan-review` or `stage-1-change-review` to a

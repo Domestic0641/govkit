@@ -1,5 +1,8 @@
 # Model roles: ../standards/harness-workspaces.md#model-roles
-# Project overrides: .osgk/model-roles.yaml; replace each named role tier, not its fields.
+# Layers, highest priority first: a model you name in chat, a change overlay
+# (openspec/changes/<name>/model-roles.yaml), a project overlay
+# (.osgk/model-roles.yaml), the host file (*nix: ~/.config/osgk/model-roles.yaml),
+# then these Kit defaults. Each layer replaces each named role tier whole, not its fields.
 # OSGK agent profiles. Model names are examples: the helper checks them
 # against `paseo provider models <provider>` at launch.
 version: 1
