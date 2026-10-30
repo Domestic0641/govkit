@@ -37,3 +37,12 @@ Expected coverage of the correction: `bounded`.
 - **`skip_specs`:** absent. Behaviour changes, with `governed-work` deltas (three modified and three added requirements). The unchanged-compatible owners are "An unusable profile keeps the owner question" (it applies to the merged profile) and "Launch pairs are validated against the live inventory".
 - **Acceptance preview:** every Evidence and Acceptance Plan row is `required` Automated Evidence, apart from the live behaviour check and the live `profile` preview. Human acceptance: the owner's yes to task 5.2 before the real host file is written. No acceptance is inferred.
 - **Result:** stable at the checkpoint that records this round.
+
+## Round 3 — Change Execute escalation (blocker: 4.5 provider budget)
+
+- **Entry:** automatic return from Change Execute at `cebfd464`; escalation recorded in `evidence.md`. Escalation sections follow the per-blocker rule and are not counted toward the round limit.
+- **Blocker:** a genuinely new blocker, at cycle 1. Task 4.5's live check session `0d6fd2bd` got `403 Budget limit exceeded` (OpenRouter daily limit; resets 2026-10-31T00:00Z) and never answered. The run is invalid for setup, not a behaviour result.
+- **Assessment:** not a safety issue. The cause is external, and nothing in the change contributed to it. Everything else in delivery is complete and proven.
+- **Correction (within protected meaning, Change Update in this session):** task 4.5 now allows one retry after a pre-answer setup failure, once the cause clears. The model, the scenario and the effect envelope are unchanged.
+- **Not taken without the owner:** using a different model for the check. It would change the effect envelope, which names the `live-check` model, so it needs the owner's approval.
+- **Route:** Change Execute resumes task 4.5 after 2026-10-31T00:00Z, or earlier on a substitute model the owner approves.
