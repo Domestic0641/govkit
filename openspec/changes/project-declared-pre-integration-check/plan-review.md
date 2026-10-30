@@ -26,3 +26,15 @@ Outcome fit with the confirmed meaning (one file, helper, Execute record, Comple
 - PR1-5: accept as a nonblocking wording fix in the same update.
 - **Plan stability:** not stable. Acceptance preview deferred until the corrected plan returns.
 - **Next:** owner approval to run the bounded Change Update in this session.
+
+### Change Update (owner approved: "yes")
+
+Bounded correction in this session, within confirmed protected meaning. Delta specs split into single-behaviour requirements (PR1-1); Execute records the staged tree before adding the evidence record and Review matches with an `evidence.md`-only difference rule, with AE-7 and `matchesCheckpoint` (PR1-2); `--declaration-from` added to proposal and spec (PR1-3); the declaration is read from the checked tree (PR1-4); profiles path corrected (PR1-5). Strict validation passes with no warnings; archive rehearsal `passed`.
+
+## Round 2 — 2026-10-30
+
+- **Entry:** automatic return from the bounded Change Update. Coverage `bounded`, round 2 of the current count, context-integrated, Focused.
+- **Archive rehearsal:** `passed`. Strict validation: valid, no warnings.
+- **Stage 1:** the correction resolves PR1-1 to PR1-5 and adds no new behaviour beyond the confirmed shape; outcome, boundaries, effect envelope and acceptance are unchanged. No new findings.
+- **Acceptance preview:** AE-1 to AE-7, LE-1/LE-2 and DE-1 each map to a requirement or claim; no Human Acceptance labels; no owner acceptance is inferred.
+- **Result:** stable. Execution authority: the owner's confirmation of the planning meaning covers delivery; Change Execute starts in a fresh session.

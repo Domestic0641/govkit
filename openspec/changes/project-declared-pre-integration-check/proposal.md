@@ -22,7 +22,7 @@ A project may declare **one** pre-integration check in a committed file,
 - **File:** `version: 1`; `command`, a non-empty list of strings run directly
   with no shell; optional `timeout` in seconds (default 900, maximum 3600).
   A project that needs several steps points `command` at its own script.
-- **Helper:** `./osgk integration-check run [--ref <commit>] [--json]`. It reads
+- **Helper:** `./osgk integration-check run [--ref <commit>] [--declaration-from <commit>] [--json]`. It reads
   the declaration, runs the command, and prints a result record: `status`
   (`pass`, `fail`, `none-declared` or `invalid-declaration`), the tree id it
   ran on, the declaration digest, the exit code, the duration and a short
@@ -33,10 +33,13 @@ A project may declare **one** pre-integration check in a committed file,
     unstaged or untracked, non-ignored changes, and reports the tree id of
     the index (`git write-tree`), the tree about to be committed.
   - With `--ref` it checks out that commit in a temporary detached worktree
-    outside the repository and runs there.
+    outside the repository and runs there. `--declaration-from` reads the
+    declaration from another commit, so Complete can run `T`'s declaration
+    on the integrated tree.
 - **Change Execute** runs the helper (no `--ref`) after its delivery changes are
   staged and before the `execute:` checkpoint, and records the result in
-  `evidence.md`. A failure is a delivery defect to correct or a blocker to
+  `evidence.md`. The recorded tree is the staged delivery before that record
+  is added. A failure is a delivery defect to correct or a blocker to
   report. This is an early warning, not the gate.
 - **Change Complete** is the gate. After step 11's rechecks and before choosing
   the route, it computes the exact tree that integration will produce (the
@@ -53,7 +56,7 @@ A project may declare **one** pre-integration check in a committed file,
   re-checks; strict validation and `git diff --check` stay. This repository
   then declares its own check.
 - **Change Review** confirms Execute recorded a `pass` (or `none-declared`)
-  for the delivery checkpoint, and flags any diff to
+  whose tree matches the delivery checkpoint apart from `evidence.md`, and flags any diff to
   `.osgk/integration-check.yaml` as a finding the owner must see. It does not
   rerun the check.
 - **Waiver:** only through the existing exact owner-override rule. Complete

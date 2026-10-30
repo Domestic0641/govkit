@@ -40,7 +40,7 @@ status checks (conflict with direct integration and do not test the merge tree).
 An argv list with no shell avoids quoting and injection issues; a project that
 needs several steps points `command` at its own script. A strict parser (exact
 keys) means a typo fails loudly rather than silently declaring nothing. The
-parser reuses the YAML reader already used by `profiles.mjs` for
+parser reuses the YAML reader already used by `.openspec-kit/lib/session-handoff/profiles.mjs` for
 `model-roles.yaml` (confirm in task 1.1; if it does not suit, use the
 repository's existing parser, add no dependency).
 
@@ -62,7 +62,10 @@ running in place (cannot test a merge tree without changing lineage).
 the last 40 lines capped at 4000 characters, control characters removed. The
 helper exits 0 only for `pass` and `none-declared`. `dirty-checkout` is a
 `fail` with that reason, so no tree is reported that was not checked.
-Timeout kills the process group (`detached` plus `process.kill(-pid)` on
+Execute records the index tree before adding the record to `evidence.md`, so
+the checkpoint tree differs from it only in that file; Review matches by
+comparing the two trees and allowing only the change's `evidence.md` to
+differ (`git diff --name-only <recorded-tree> <checkpoint>`). Timeout kills the process group (`detached` plus `process.kill(-pid)` on
 POSIX; `taskkill /T` on Windows) and reports `fail`.
 
 ### D4. Which declaration Complete runs
@@ -86,7 +89,8 @@ strict validation, `git diff --check` and the final-tree policy stay. This
 repository's Kit-specific lines are preserved by declaring its own check.
 
 ### D6. Review is a record check, not a rerun
-Review confirms Execute's record for the delivery checkpoint and flags edits to
+Review confirms Execute's record matches the delivery checkpoint (D3's
+`evidence.md`-only difference rule) and flags edits to
 the declaration. A rerun in Review would duplicate Complete's gate and cost a
 second full run. Review's check is cheap and makes weakening visible to the
 owner.
@@ -145,8 +149,13 @@ Labels are `AE-n` (automated), `LE-n` (live), `DE-n` (documentation).
 - **AE-3** dirty checkout (unstaged edit, untracked file) reports
   `dirty-checkout` and runs nothing; `--ref` runs in a detached worktree outside
   the repository, leaves the checkout unchanged and removes the worktree after
-  pass, fail and timeout; `--declaration-from` reads another commit's file.
-  Proves requirement 3.
+  pass, fail and timeout; `--declaration-from` reads another commit's file and the record names both.
+  Proves the in-place and `--ref` requirements. A staged-only declaration is
+  read without `--ref`.
+- **AE-7** a recorded tree that differs from a later commit only in
+  `evidence.md` matches by the D3 rule; one with any other differing file
+  does not. Proves the Review record-match rule (exercised through a small
+  exported helper, `matchesCheckpoint`).
 - **AE-4** no file reports `none-declared`, exit 0, nothing runs. Proves
   requirement 4.
 - **AE-5** the throwaway merge-tree commit recipe: with `T` an ancestor of `C`
