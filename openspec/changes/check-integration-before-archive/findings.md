@@ -31,3 +31,12 @@ Opt-in flag with unchanged default output; `integration-check-failed` with `path
 ### Owner decision and correction (2026-10-31)
 
 The owner asked whether the solution was overengineered and approved ("approve.") the recommendation: drop the binding rule and always rerun at step 11 (removes CR1-2), fix CR1-1, reword task 3.6 (CR1-5), accept CR1-3 as partially proved, and state CR1-4 as a limitation. Because dropping the binding rule changes the plan, it went through a bounded Change Update in this planner (design D4, the `change-completion` delta, proposal, tasks section 5). Plan Review round 3 follows in `plan-review.md`; then a fresh Change Execute session delivers tasks 5.1–5.4 and returns here for bounded round 2.
+
+## Change Review round 2 — 2026-10-31 (bounded, in this session)
+
+- **Entry provenance:** automatic. Execute returned the correction for tasks 5.1–5.4 at `c6defb40` (base of the correction `f9a706e3`), clean.
+- **Coverage:** `bounded`, round 1 of the count that began with the owner's "approve."; context-integrated.
+- **Checked:** `passStillBinds` is gone from code, tests, skills, standard and docs. `storeOptions` now merges only the filtered store entries into the command `env`, while git calls use `process.env` plus entries, and a test covers a custom `env` (CR1-1). Complete step 11 always reruns on **I** and never reuses step 5. Task 3.6 is reworded (CR1-5). `evidence.md` records CR1-3 as partially proved with the owner's acceptance and states the CR1-4 limitation. All tasks are complete.
+- **Commands:** `node --test tests/*.test.mjs` → 518 tests, 516 pass, 0 fail, 2 skipped. `openspec validate --strict` valid. Archive rehearsal `passed`. `matchesCheckpoint(ab8d1775…, c6defb40)` → `true`. No `.osgk/` difference from base `d60d7033`.
+- **Findings:** none. CR1-1, CR1-2 (removed), CR1-3 (owner-accepted gap), CR1-4 (stated) and CR1-5 are resolved.
+- **Result:** delivery stable and acceptance-ready. The change has no Human Acceptance labels. Change Complete needs the owner's yes.
