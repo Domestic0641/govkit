@@ -74,3 +74,17 @@ Strict validation valid with no warnings; archive rehearsal `passed`; `git diff 
 - **Stage 1:** the correction removes behaviour rather than adding it, keeps the owner's requirement that the integrating tree is the checked tree, and changes no boundary or envelope. No binding references remain outside the rejected-alternative note. No new findings.
 - **Checks:** strict validation valid; archive rehearsal `passed`; `git diff --check` clean.
 - **Result:** plan stable. Execution of tasks 5.1–5.4 is covered by the owner's approval of this route.
+
+## Round 4 — bounded, in this session (after Change Review round 4, CR4-1)
+
+- **Entry:** human, from the owner-requested disposition of the Change Complete pre-archive gate stop (`findings.md` round 4). The owner chose the fix ("Option a") and approved Plan Review as `bounded` after asking about coverage. A new count begins with this owner direction. Update checkpoint `726e7b6b`.
+- **Coverage / rigor:** `bounded`, round 1 of the new count, context-integrated, Focused. The correction replaces one mechanism (D1: check the merged tree on top of the real `T` instead of on a store-only throwaway commit); outcome, scope, boundaries, envelope, requirements other than the two tied to D1, and sections 1 to 5 are unchanged. Step 11 and the archived-correction route are untouched.
+- **Preflight:** strict validation valid with no warnings; practice archive against `main` (`d60d7033`) `passed` with no whitespace findings; `git diff --check` clean.
+- **Stage 1:**
+  - D1, the `project-integration-check` requirement and both scenarios, the `change-completion` scenarios, proposal and tasks 6.1 to 6.4 agree on one mechanism; no stale store-only-commit wording remains outside the rejected-alternative note and the superseded-task markers on 1.1 and 1.2.
+  - The mechanism was checked on a scratch repository before it was written down: `HEAD` stays the real commit, `git write-tree` equals the checked tree and `git clone --local` succeeds.
+  - Proof maps: AE-3 and AE-7 plus task 6.4 (the gate run on this repository's own declaration) cover the new requirement and the failure that caused the stop; AE-1/AE-2 are updated by task 6.2.
+  - Wording changes to the Complete skill and the testing standard describe a mechanism only; they change no procedure order, so no new live behaviour check is required. LE-1 and LE-2 stand because they exercised step 11 and the archived-correction route, which are unchanged.
+  - Documentation: tasks 6.3 and 6.2 cover the skill step 5, the testing-standard bullet and the helper `help` text; no new document.
+- **Findings:** none.
+- **Result:** plan stable. Execution of section 6 is not started; Change Execute needs the owner's go-ahead in a fresh session, then it returns to Change Review, and Change Complete resumes at its pre-archive gate.
