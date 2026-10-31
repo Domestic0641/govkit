@@ -531,3 +531,32 @@ session, and the verdicts come from the observed repository state.
 - This append is the only difference between the checked tree and this
   checkpoint. It is an early warning, not Change Complete's gate: step 11 always
   reruns on the integrated tree.
+
+## Complete gate — pre-archive practice archive (2026-10-31, failed: judged stop)
+
+- **Command:** `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change check-integration-before-archive --target-ref main --run-integration-check --json`
+- **Status:** `integration-check-failed`, exit 1; `paths: []`. Target **T** `d60d70331f4cbe4d348e0054d81154b543868413` (`main`, fresh). Checked rehearsal tree
+  `121cf25bf7dc97395df4978bedf15e17d5c32e1e`.
+- **Run record:** one run, `declarationFrom` **T**, declaration digest
+  `8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d`, `status` `fail`, `exitCode` 1, 187.1 s, reason `exit-code:1`; the declared
+  check reported 501 tests, 498 pass, 1 fail, 2 skipped. The change branch and **T** declare the same file, so no second run.
+- **Restoration:** this change is standalone (proposal "Roadmap relationship: standalone"), so no roadmap Status edit was prepared and no
+  `--roadmap-file` was passed. There was nothing to restore; the worktree is clean apart from this append. Nothing was archived, synced,
+  linked, roadmap-written or integrated, and the change stays active.
+- **Diagnosis (reproduced):** the failing item is the file-level test `tests/osgk-release-bundle.test.mjs` (`not ok 24`, `type: test`, exit
+  code 1), so its 17–18 tests never run (518 → 501 tests). Cause, from the child output: that file runs
+  `git clone --local --no-hardlinks <checked worktree> <temp>` at module line 17, and the clone fails with
+  `fatal: update_ref failed for ref 'HEAD': cannot update ref 'HEAD': trying to write ref 'HEAD' with nonexistent object 58d7950a…` — the
+  checked worktree's `HEAD` is the throwaway commit, whose objects live only in the gate's temporary store, so a `--local` clone of that
+  checkout cannot materialize `HEAD`.
+- **Reproduction:** the same tree (`121cf25b`) passes in a plain worktree of this repository — 518 tests, 516 pass, 0 fail, 2 skipped — with
+  and without `node_modules`, with and without the store environment, because there `HEAD` is a real commit. Re-creating the gate's own
+  shape (tree committed into a temporary store, `git worktree add` from that store-only commit, declared command run with the store
+  environment) reproduced the identical failure: `not ok 24 - tests/osgk-release-bundle.test.mjs`, 501/498/1/2. All temporary stores,
+  worktrees and registrations were removed afterwards; `git worktree list` is back to its three real checkouts and the tree is clean.
+- **Judgment:** a delivery defect, not an environmental accident: the accepted gate cannot pass against this repository's own declared check,
+  because the checked `HEAD` is intentionally unreachable outside the quarantined store while the repository's release-bundle test clones the
+  checkout at module scope. A correction has to choose between a resolvable-or-differently-bound checked `HEAD` in the helper (design D1's
+  quarantine mechanism), or making the pre-existing test tolerate a store-only `HEAD` — the second is outside this plan's file set. Per the
+  Change Complete gate this routes to Change Execute, with Change Update when the fix does not fit the plan, and then the stale-review rule
+  before returning here. Completion made no archive, spec, link, roadmap or integration effect.
