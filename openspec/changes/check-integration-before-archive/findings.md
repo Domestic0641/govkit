@@ -44,3 +44,11 @@ The owner asked whether the solution was overengineered and approved ("approve."
 ### Owner decision on CR1-3 (2026-10-31)
 
 After Review round 2 the owner approved one extra live test of the archived-correction path (Review's no-defect finding and Complete's resume) instead of accepting the gap. Added as task 5.5; Execute runs it with a stronger model, and the result returns here for a bounded round 3.
+
+## Change Review round 3 — 2026-10-31 (bounded, in this session)
+
+- **Entry:** automatic. Execute returned task 5.5 at `8dc5839d`; it changed `evidence.md` and `tasks.md` only since `20c9b7ed`. Clean worktree; tasks 19/19.
+- **Checked:** `evidence.md` records the live scenario on the final checkpoint: the Review session wrote the no-defect finding into the archived evidence, and the Complete session resumed at step 11 with the correction's descendant as `C`, reran the check on the integrated tree and integrated. The first scratch was an invalid setup (repository declaration left in the base), recorded and retried once. The stronger-model requirement is recorded as waived on the owner's "deepseek" choice, not passed, with one run per session.
+- **Code state:** no file outside this change's own folder differs from the round-2 reviewed delivery `c6defb40`, whose full suite (518 tests, 0 fail), strict validation and archive rehearsal passed. Execute's recorded check tree `674feb0b` is for `20c9b7ed`; `matchesCheckpoint` is `false` only because `tasks.md` also differs (a checkbox), which the helper's evidence-only rule does not cover. The round-2 match (`ab8d1775` to `c6defb40`) still stands for the code.
+- **Findings:** none. CR1-3 is now proved live within the stated model limitation.
+- **Result:** delivery stable and acceptance-ready. No Human Acceptance labels. Change Complete needs the owner's yes.
