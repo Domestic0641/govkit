@@ -560,3 +560,111 @@ session, and the verdicts come from the observed repository state.
   quarantine mechanism), or making the pre-existing test tolerate a store-only `HEAD` — the second is outside this plan's file set. Per the
   Change Complete gate this routes to Change Execute, with Change Update when the fix does not fit the plan, and then the stale-review rule
   before returning here. Completion made no archive, spec, link, roadmap or integration effect.
+
+## Task 6.1 — optional `tree` on `runCheck` (CR4-1 correction)
+
+- **Implementation:** `.openspec-kit/lib/integration-check.mjs` takes `tree`; it
+  requires `ref` (throws `tree-requires-ref` otherwise). With a real `ref` it
+  resolves the supplied tree, creates the detached worktree at `ref`, then runs
+  `git read-tree --reset -u <tree>` inside that worktree through the store
+  options, so the index and working files hold the merged tree while `HEAD`
+  stays the real `ref`. The record reports the supplied tree id as `treeId`.
+  Without `tree` the previous behaviour is unchanged.
+- **Proof:** `node --test tests/integration-check.test.mjs` → 16 tests, 16 pass,
+  0 fail. The rewritten AE-3 builds a merged tree in a temporary object store
+  only (base tree plus `src/merged.txt` through a temporary index), asserts the
+  tree is unknown to the real object store, and runs a declaration that checks
+  `git rev-parse HEAD` equals the real `ref`, `git write-tree` equals the
+  supplied tree, the merged file is present, and
+  `git clone --local --no-hardlinks .` of the checked worktree succeeds and
+  resolves the same `HEAD`. It also asserts no worktree residue, the
+  caller-`env` merge rule, the unchanged behaviour without `tree`, the
+  `tree-requires-ref` refusal and the `GIT_INDEX_FILE` refusal.
+- **Limitation:** this is the library-level proof; task 6.4 exercises the same
+  path through the practice archive against this repository's own declaration.
+
+## Task 6.2 — practice archive checks the merged tree on top of the real `T`
+
+- **Implementation:** `.openspec-kit/bin/openspec-archive-rehearsal.mjs` no longer
+  creates the two-parent throwaway commit. The opt-in gate calls
+  `runCheck({root, ref: targetCommit, tree: treeId, declarationFrom, storeEnv})`,
+  so the checked worktree's `HEAD` is the real `T` while its index and files hold
+  the merged tree. `integrationCheck` output, `integration-check-failed` with
+  `paths: []`, the two-declaration rule (T first, then a different branch
+  declaration) and the statuses list are unchanged. The `help` text now
+  describes the merged-tree-on-real-`T` mechanism.
+- **Proof:** `node --test tests/openspec-archive-rehearsal.test.mjs` → 49 tests,
+  49 pass, 0 fail. The existing AE-1/AE-2-style cases (merged tree and `T` ids,
+  digests, failure leaving the change unarchived, `none-declared`, earlier
+  practice failure running nothing) pass unchanged. New AE-7 uses a declaration
+  whose command runs `git clone --local --no-hardlinks` of the checked worktree
+  and compares the cloned `HEAD`; the gate returns `passed` with
+  `integrationCheck.status` `pass`, the real repository snapshot is unchanged,
+  and no worktree metadata remains.
+
+## Task 6.3 — durable wording matches the merged-tree-on-real-`T` mechanism
+
+- **`.agents/skills/osgk-change-complete/SKILL.md` step 5:** the opt-in gate
+  paragraph now says the helper checks the merged tree on top of the real **T**
+  commit, with the temporary worktree's `HEAD` staying **T** while its index and
+  files hold the merged tree, so no commit is created and nothing gets a ref. The
+  `integrationCheck` field list, the T-then-branch declaration order and the
+  nothing-in-the-repository-changes sentence are unchanged.
+- **`.openspec-kit/standards/testing-and-evidence.md`, "Before the real archive":**
+  the same mechanism replacement, keeping the strict-validation/whitespace/merge
+  precondition, the declaration order, the reported fields and the
+  metadata-removal statement. Step 11 and the **Rerun** paragraph keep their
+  throwaway-commit text: they describe a different run, as the task requires.
+- **`.openspec-kit/docs/pre-integration-check.md`:** inspected; it names the
+  checked tree (T merged with the branch plus the practice archive) and no
+  commit mechanism, so under the task's condition it needed no edit.
+- **Same-context rewrite (producing conversation):** targets were the two passages
+  above; readers are a fresh Complete agent executing the gate and an agent or
+  owner reading the gate rule. Candidates were written and compared with their
+  sources: both are materially revised only in the mechanism sentence, with the
+  precondition, declaration order, reported fields, permission (opt-in flag) and
+  the no-repository-effect guarantee preserved. No ambiguity required returning
+  meaning to the parent workflow.
+- **Checks:** `node .openspec-kit/bin/generate-agent-action-catalog.mjs --check`
+  → exit 0, so the generated docs show no drift and were not regenerated. The
+  heading `### Run the project's declared pre-integration check` still exists and
+  the four links to it (Complete, Execute, Review, adoption doc) resolve by
+  inspection. `git diff --check` → exit 0. The only remaining `throwaway`
+  mentions in the two edited files are step 11 (Complete) and the Rerun
+  paragraph (standard), as required.
+
+## Task 6.4 — the pre-archive gate passes on this repository's own declaration (CR4-1 proved)
+
+- **Command:** `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change check-integration-before-archive --target-ref main --run-integration-check --json`
+- **Status:** `passed`, exit 0; 0 whitespace findings. Target **T**
+  `d60d70331f4cbe4d348e0054d81154b543868413` (`main`); checked tree
+  `317dbf6801950efd1f47fda8743ce11399e3d8f4` (`whitespace.tree`).
+- **integrationCheck:** `status` `pass`; `treeId` `317dbf68`; `targetCommit`
+  `d60d7033`; one run (`declarationFrom` `d60d7033`, exit 0, 170.3 s). The change
+  branch and `T` declare the same file, so the two-declaration rule ran it once.
+- **Release-bundle test file runs:** the declared command reported 518 tests, 516
+  pass, 2 skipped (Windows-only), 0 fail. This is the run that failed before the
+  correction at `tests/osgk-release-bundle.test.mjs` with
+  `cannot update ref 'HEAD' … nonexistent object`: the checked worktree now has
+  the real `T` as `HEAD`, so its module-scope
+  `git clone --local --no-hardlinks` succeeds.
+- **AE-6 on the corrected tree:** `openspec validate check-integration-before-archive --strict`
+  → valid, exit 0; the full suite (the declared command above) 518 tests, 0 fail;
+  `node .openspec-kit/bin/generate-agent-action-catalog.mjs --check` → exit 0;
+  `git diff --check` → exit 0.
+- **Limitation:** one run on this host's Linux environment; the 2 skipped tests
+  are the pre-existing Windows-only cases.
+
+## Execute checkpoint — pre-integration check (step 11 early warning, CR4-1 correction)
+
+- **Command:** `./osgk integration-check run --json`
+- **Status:** `pass`, exit code 0, 170.0 s.
+- **Checked tree:** `aa95c66772ce1fd022daae27a0747ef1e69f8759` — the staged
+  correction before this record was added.
+- **Declaration:** `8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d`
+  (repository `.osgk/integration-check.yaml` running
+  `node scripts/pre-integration-check.mjs`); 519 tests, 517 pass, 2 Windows-only
+  skips, 0 fail.
+- This append is the only difference between the checked tree and this
+  checkpoint. It is an early warning, not Change Complete's gate: step 11 always
+  reruns on the integrated tree.

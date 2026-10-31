@@ -232,12 +232,13 @@ with these exact values:
    HEAD-to-spec whitespace safeguard, and checks the full prospective merge
    against **T**, including the archived payload. Its temporary copy,
    index and Git objects stay outside the repository and are removed afterward.
-   With `--run-integration-check` the helper then wraps the merged tree in a
-   two-parent throwaway commit inside that temporary store and runs the declared
-   check on it, once from **T**'s declaration and once from the change branch's
-   when they differ. The output carries `integrationCheck` with the status, the
-   checked tree id, **T**'s commit id and each run's declaration commit, digest
-   and record.
+   With `--run-integration-check` the helper then checks the merged tree on top
+   of the real **T** commit: its temporary worktree's `HEAD` stays **T** while
+   its index and files hold the merged tree, so no commit is created and nothing
+   gets a ref. It runs the declared check there, once from **T**'s declaration
+   and once from the change branch's when they differ. The output carries
+   `integrationCheck` with the status, the checked tree id, **T**'s commit id and
+   each run's declaration commit, digest and record.
    Apply [bounded completion whitespace checks](../../../.openspec-kit/standards/operations-and-handoffs.md#apply-bounded-completion-whitespace-checks).
    Append repeatable `--preserved-evidence <source-path>` only for reviewed
    immutable captured outputs. Record raw diagnostics, exact byte proofs and

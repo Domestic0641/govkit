@@ -945,3 +945,33 @@ test('the checked tree is the merged tree when T is ahead and the real repositor
   assert.equal(git(root, ['worktree', 'list']).split('\n').filter(Boolean).length, 1);
   assert.deepEqual(await readdir(join(root, '.git/worktrees')).catch(error => error.code === 'ENOENT' ? [] : Promise.reject(error)), []);
 });
+
+test('AE-7 a declared check that clones the checked worktree passes the practice gate', async t => {
+  const root = await fixture(t);
+  await mkdir(join(root, 'scripts'), { recursive: true });
+  await writeFile(join(root, 'scripts/check.mjs'), [
+    "import {execFileSync} from 'node:child_process';",
+    "import {mkdtempSync, rmSync} from 'node:fs';",
+    "import {tmpdir} from 'node:os';",
+    "import {join} from 'node:path';",
+    "const head = execFileSync('git', ['rev-parse', 'HEAD'], {encoding: 'utf8'}).trim();",
+    "const clone = mkdtempSync(join(tmpdir(), 'osgk-ae7-clone-'));",
+    "try {",
+    "  execFileSync('git', ['clone', '--local', '--no-hardlinks', '.', clone], {stdio: 'ignore'});",
+    "  const cloned = execFileSync('git', ['rev-parse', 'HEAD'], {cwd: clone, encoding: 'utf8'}).trim();",
+    "  if (cloned !== head) process.exit(9);",
+    "} finally { rmSync(clone, {recursive: true, force: true}); }",
+  ].join('\n') + '\n');
+  await mkdir(join(root, '.osgk'), { recursive: true });
+  await writeFile(join(root, '.osgk/integration-check.yaml'), 'version: 1\ncommand: [node, scripts/check.mjs]\n');
+  await commitAll(root, 'Declared check that clones the check');
+  const before = await snapshot(root);
+  const output = await rehearse(root, 'canary-change', 'HEAD', null, { runIntegrationCheck: true });
+  assert.equal(output.status, 'passed', JSON.stringify(output.integrationCheck));
+  assert.equal(output.integrationCheck.status, 'pass');
+  // The checked worktree's HEAD is the real commit, so a --local clone works.
+  assert.equal(output.integrationCheck.treeId, output.whitespace.tree);
+  assert.deepEqual(await snapshot(root), before);
+  assert.equal(git(root, ['worktree', 'list']).split('\n').filter(Boolean).length, 1);
+  assert.deepEqual(await readdir(join(root, '.git/worktrees')).catch(error => error.code === 'ENOENT' ? [] : Promise.reject(error)), []);
+});

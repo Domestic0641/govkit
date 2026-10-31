@@ -233,13 +233,18 @@ function storeOptions(storeEnv) {
  *
  * `root` is the repository checkout. `ref` names a commit to check in an
  * isolated worktree; `declarationFrom` reads the declaration from another
- * commit and runs it in the `ref` tree. The command runs in the checked tree.
+ * commit and runs it in the `ref` tree. `tree` optionally names a merged tree
+ * to place on top of `ref`: the worktree's `HEAD` stays `ref` while its index
+ * and files hold `tree`, so a check that clones the worktree still resolves
+ * `HEAD`. `tree` requires `ref`. The command runs in the checked tree.
  * `storeEnv` names a temporary object store (object-directory variables only)
- * holding a commit that exists nowhere else; the worktree creation, the
- * declaration read and the command all run through it, and the checked
- * worktree keeps its own index. The caller owns that store and its removal.
+ * holding objects that exist nowhere else; the worktree creation, the tree
+ * placement, the declaration read and the command all run through it, and the
+ * checked worktree keeps its own index. The caller owns that store and its
+ * removal.
  */
-export async function runCheck({root, ref, declarationFrom, env = process.env, storeEnv} = {}) {
+export async function runCheck({root, ref, declarationFrom, tree, env = process.env, storeEnv} = {}) {
+  if (tree !== undefined && ref === undefined) throw new Error('tree-requires-ref');
   const fields = {ref: ref ?? null, declarationFrom: declarationFrom ?? null};
   const store = storeOptions(storeEnv);
   const commandEnv = store.entries ? {...env, ...store.entries} : env;
@@ -248,7 +253,9 @@ export async function runCheck({root, ref, declarationFrom, env = process.env, s
     if (ref !== undefined) {
       const resolvedRef = gitOrThrow(root, ['rev-parse', '--verify', `${ref}^{commit}`], store.options).trim();
       const resolvedDeclaration = declarationFrom === undefined ? resolvedRef : gitOrThrow(root, ['rev-parse', '--verify', `${declarationFrom}^{commit}`], store.options).trim();
-      const treeId = gitOrThrow(root, ['rev-parse', '--verify', `${resolvedRef}^{tree}`], store.options).trim();
+      const treeId = tree === undefined
+        ? gitOrThrow(root, ['rev-parse', '--verify', `${resolvedRef}^{tree}`], store.options).trim()
+        : gitOrThrow(root, ['rev-parse', '--verify', `${tree}^{tree}`], store.options).trim();
       fields.ref = resolvedRef;
       fields.declarationFrom = declarationFrom === undefined ? null : resolvedDeclaration;
       const bytes = readDeclarationBytes(root, resolvedDeclaration, store.options);
@@ -259,6 +266,10 @@ export async function runCheck({root, ref, declarationFrom, env = process.env, s
       }
       worktree = await prepareWorktree(root, store.options);
       gitOrThrow(root, ['worktree', 'add', '--detach', worktree.directory, resolvedRef], store.options);
+      // Place the merged tree on top of `ref` without moving `HEAD`: the index
+      // and working files hold `tree`, so `git write-tree` reproduces it and a
+      // `--local` clone of the worktree materializes the real `HEAD`.
+      if (tree !== undefined) gitOrThrow(worktree.directory, ['read-tree', '--reset', '-u', treeId], store.options);
       const outcome = await executeDeclaration({command: parsed.declaration.command, cwd: worktree.directory, env: commandEnv, timeoutSeconds: parsed.declaration.timeoutSeconds});
       return finishRecord({fields, treeId, bytes, declaration: parsed.declaration, outcome});
     }

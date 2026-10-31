@@ -289,18 +289,30 @@ test('the declaration digest is the SHA-256 of the file bytes', () => {
   assert.equal(digestDeclaration(bytes), createHash('sha256').update(bytes).digest('hex'));
 });
 
-test('AE-3 a commit that exists only in a supplied temporary object store is checked and leaves no residue', async () => {
+test('AE-3 a supplied tree sits on the real ref and a local clone of the checked worktree succeeds', async () => {
   const dir = repository();
   const storeRoot = mkdtempSync(join(tmpdir(), 'osgk-object-store-test-'));
   try {
     put(dir, '.osgk/integration-check.yaml', declaration(['node', 'scripts/check.mjs']));
-    put(dir, 'scripts/check.mjs', "import {execFileSync} from 'node:child_process';\n"
-      + "const head = execFileSync('git', ['rev-parse', 'HEAD'], {encoding: 'utf8'}).trim();\n"
-      + "const status = execFileSync('git', ['status', '--porcelain'], {encoding: 'utf8'});\n"
-      + "if (!/^[a-f0-9]{40}$/u.test(head)) process.exit(11);\n"
-      + "if (status.trim() !== '') process.exit(12);\n"
-      + "const marker = process.env.OSGK_AE3_MARKER;\n"
-      + "if (marker !== undefined && marker !== 'caller') process.exit(13);\n");
+    put(dir, 'scripts/check.mjs', [
+      "import {execFileSync} from 'node:child_process';",
+      "import {mkdtempSync, readFileSync, rmSync} from 'node:fs';",
+      "import {tmpdir} from 'node:os';",
+      "import {join} from 'node:path';",
+      "const head = execFileSync('git', ['rev-parse', 'HEAD'], {encoding: 'utf8'}).trim();",
+      "if (head !== process.env.OSGK_AE3_HEAD) process.exit(11);",
+      "const written = execFileSync('git', ['write-tree'], {encoding: 'utf8'}).trim();",
+      "if (written !== process.env.OSGK_AE3_TREE) process.exit(12);",
+      "if (process.env.OSGK_AE3_MERGED === '1' && !/^merged/u.test(readFileSync('src/merged.txt', 'utf8'))) process.exit(13);",
+      "const clone = mkdtempSync(join(tmpdir(), 'osgk-ae3-clone-'));",
+      "try {",
+      "  execFileSync('git', ['clone', '--local', '--no-hardlinks', '.', clone], {stdio: 'ignore'});",
+      "  const cloned = execFileSync('git', ['rev-parse', 'HEAD'], {cwd: clone, encoding: 'utf8'}).trim();",
+      "  if (cloned !== head) process.exit(14);",
+      "} finally { rmSync(clone, {recursive: true, force: true}); }",
+      "const marker = process.env.OSGK_AE3_MARKER;",
+      "if (marker !== undefined && marker !== 'caller') process.exit(15);",
+    ].join('\n') + '\n');
     put(dir, 'src/file.txt', 'base\n');
     const base = commit(dir, 'base');
     const baseTree = git(dir, 'rev-parse', `${base}^{tree}`);
@@ -309,16 +321,25 @@ test('AE-3 a commit that exists only in a supplied temporary object store is che
     const realObjects = git(dir, 'rev-parse', '--git-path', 'objects');
     const storeEnv = { GIT_OBJECT_DIRECTORY: objects,
       GIT_ALTERNATE_OBJECT_DIRECTORIES: realObjects.startsWith('/') ? realObjects : join(dir, realObjects) };
-    const storeOnly = execFileSync('git', ['commit-tree', baseTree, '-p', base, '-m', 'store only'],
-      { cwd: dir, encoding: 'utf8', env: { ...process.env, ...storeEnv } }).trim();
-    // The commit exists nowhere in the real object store.
-    assert.throws(() => git(dir, 'rev-parse', '--verify', `${storeOnly}^{commit}`));
-    assert.equal(existsSync(join(dir, '.git/objects')) && readdirSync(objects).length > 0, true);
+    // Build the merged tree in the temporary store only: the base tree plus one
+    // extra file, through a temporary index kept out of the checkout.
+    const indexFile = join(storeRoot, 'index');
+    const storeIndex = { ...process.env, ...storeEnv, GIT_INDEX_FILE: indexFile };
+    execFileSync('git', ['read-tree', baseTree], { cwd: dir, env: storeIndex });
+    const extra = execFileSync('git', ['hash-object', '-w', '--stdin'], { cwd: dir, input: 'merged\n', encoding: 'utf8',
+      env: { ...process.env, ...storeEnv } }).trim();
+    execFileSync('git', ['update-index', '--add', '--cacheinfo', `100644,${extra},src/merged.txt`], { cwd: dir, env: storeIndex });
+    const mergedTree = execFileSync('git', ['write-tree'], { cwd: dir, env: storeIndex, encoding: 'utf8' }).trim();
+    assert.notEqual(mergedTree, baseTree);
+    // The merged tree exists nowhere in the real object store.
+    assert.throws(() => git(dir, 'rev-parse', '--verify', `${mergedTree}^{tree}`));
 
-    const record = await runCheck({ root: dir, ref: storeOnly, declarationFrom: storeOnly, storeEnv });
+    const mergedEnv = { ...process.env, OSGK_AE3_HEAD: base, OSGK_AE3_TREE: mergedTree, OSGK_AE3_MERGED: '1' };
+    const record = await runCheck({ root: dir, ref: base, tree: mergedTree, env: mergedEnv, storeEnv });
     assert.equal(record.status, 'pass', JSON.stringify(record));
-    assert.equal(record.treeId, baseTree);
-    assert.equal(record.declarationFrom, storeOnly);
+    assert.equal(record.treeId, mergedTree);
+    assert.equal(record.ref, base);
+    assert.equal(record.declarationFrom, undefined);
     assert.equal(record.declarationDigest, digestDeclaration(Buffer.from(declaration(['node', 'scripts/check.mjs']))));
     assert.equal(git(dir, 'worktree', 'list').split('\n').filter(Boolean).length, 1);
     const worktreeMetadata = () => { try { return readdirSync(join(dir, '.git/worktrees')); } catch (error) { return error.code === 'ENOENT' ? [] : (() => { throw error; })(); } };
@@ -328,20 +349,22 @@ test('AE-3 a commit that exists only in a supplied temporary object store is che
     // the store's own view of process.env must not override an explicit env value.
     process.env.OSGK_AE3_MARKER = 'parent';
     try {
-      const withEnv = await runCheck({ root: dir, ref: storeOnly, declarationFrom: storeOnly, storeEnv,
-        env: { ...process.env, OSGK_AE3_MARKER: 'caller' } });
+      const withEnv = await runCheck({ root: dir, ref: base, tree: mergedTree, storeEnv,
+        env: { ...mergedEnv, OSGK_AE3_MARKER: 'caller' } });
       assert.equal(withEnv.status, 'pass', JSON.stringify(withEnv));
     } finally { delete process.env.OSGK_AE3_MARKER; }
 
-    // An index file is never accepted through the store environment.
-    await assert.rejects(runCheck({ root: dir, ref: storeOnly, storeEnv: { ...storeEnv, GIT_INDEX_FILE: join(storeRoot, 'index') } }),
-      /store-env-unsupported:GIT_INDEX_FILE/u);
-    // No environment keeps the existing --ref behaviour: the store-only commit is unknown.
-    await assert.rejects(runCheck({ root: dir, ref: storeOnly }), /git-failed:rev-parse/u);
-    const plain = await runCheck({ root: dir, ref: base });
-    assert.equal(plain.status, 'pass');
+    // Without a tree the worktree holds the ref's own tree, exactly as before.
+    const plain = await runCheck({ root: dir, ref: base, env: { ...process.env, OSGK_AE3_HEAD: base, OSGK_AE3_TREE: baseTree } });
+    assert.equal(plain.status, 'pass', JSON.stringify(plain));
     assert.equal(plain.declarationFrom, undefined);
     assert.equal(plain.treeId, baseTree);
+
+    // A tree is only meaningful on top of a named commit.
+    await assert.rejects(runCheck({ root: dir, tree: mergedTree }), /tree-requires-ref/u);
+    // An index file is never accepted through the store environment.
+    await assert.rejects(runCheck({ root: dir, ref: base, tree: mergedTree, env: mergedEnv,
+      storeEnv: { ...storeEnv, GIT_INDEX_FILE: indexFile } }), /store-env-unsupported:GIT_INDEX_FILE/u);
   } finally {
     cleanup(dir);
     rmSync(storeRoot, { recursive: true, force: true });

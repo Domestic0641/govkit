@@ -172,9 +172,10 @@ correct it.
 
 - Before the real archive: once the practice archive and its strict validation,
   whitespace and merge checks pass, Change Complete runs
-  `openspec-archive-rehearsal.mjs --run-integration-check`. The helper wraps the
-  merged tree in a two-parent throwaway commit (`T` and the rehearsal commit)
-  inside its temporary object store, runs the declaration found in `T` and, when
+  `openspec-archive-rehearsal.mjs --run-integration-check`. The helper checks the
+  merged tree on top of the real `T` commit: its temporary worktree's `HEAD`
+  stays `T` while its index and files hold the merged tree, so no commit is
+  created and nothing gets a ref. It runs the declaration found in `T` and, when
   the change branch holds a different or newly added declaration, that one too,
   and reports `integrationCheck` with the checked tree id, `T`'s commit id, each
   declaration's commit id and digest, and each run's record. Nothing in the real

@@ -448,11 +448,11 @@ export async function rehearse(repo, change, targetRef, roadmapFile = null, opti
       }
     }
     // Opt-in pre-archive gate: the tree the real archive would integrate is
-    // checked before any archive effect. The throwaway commit lives only in the
-    // temporary object store and never gets a ref.
+    // checked before any archive effect. No commit is created and nothing is
+    // given a ref: the checked worktree sits on the real T commit with the
+    // merged tree read into its index and files.
     if (options.runIntegrationCheck && output.status === 'passed') {
       const treeId = output.whitespace.tree;
-      const throwaway = checked(repo, ['commit-tree', treeId, '-p', targetCommit, '-p', commit, '-m', 'Throwaway pre-archive check'], env);
       const storeEnv = { GIT_OBJECT_DIRECTORY: env.GIT_OBJECT_DIRECTORY, GIT_ALTERNATE_OBJECT_DIRECTORIES: env.GIT_ALTERNATE_OBJECT_DIRECTORIES };
       const declarationAt = ref => {
         const row = git(repo, ['rev-parse', '--verify', '--quiet', `${ref}:.osgk/integration-check.yaml`], env);
@@ -462,7 +462,7 @@ export async function rehearse(repo, change, targetRef, roadmapFile = null, opti
       const branchDeclaration = declarationAt('HEAD');
       const runs = [];
       const attempt = async from => {
-        const record = await runCheck({ root: repo, ref: throwaway, declarationFrom: from, storeEnv });
+        const record = await runCheck({ root: repo, ref: targetCommit, tree: treeId, declarationFrom: from, storeEnv });
         runs.push({ declarationFrom: record.declarationFrom ?? from, declarationDigest: record.declarationDigest, status: record.status, record });
       };
       await attempt(targetCommit);
@@ -520,9 +520,10 @@ or edit nothing.
 --normalize-spec-eof optionally removes only unambiguous surplus terminal blank
 lines from disposable synchronized Markdown specs; real files remain unchanged.
 --run-integration-check is opt-in and runs only after every other practice check
-passes. It wraps the merged tree in a two-parent throwaway commit (T and the
-rehearsal commit) inside the temporary object store and runs the declared check
-on it, first from T's declaration and then, when different, the change branch's.
+passes. It checks the merged tree on top of the real T commit: the temporary
+worktree's HEAD stays T while its index and files hold the merged tree, so no
+commit is created and nothing gets a ref. The declared check runs there, first
+from T's declaration and then, when different, the change branch's.
 Output adds integrationCheck: {status, treeId, targetCommit, runs}; a non-passing
 check makes the status integration-check-failed with paths [] and the runs in
 detail. Nothing is written to the real repository; the worktree and its
