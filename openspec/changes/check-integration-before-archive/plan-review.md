@@ -33,3 +33,17 @@
 - **Decision for the owner:** run an isolated Stage 1 (recommended), or accept this context-integrated review and treat the plan as stable.
 - **Acceptance preview:** AE-1 to AE-6, LE-1, LE-2 and DE-1 each map to a requirement or claim in `design.md`. There are no Human Acceptance labels, and no owner acceptance is inferred.
 - **Execution:** not started. Plan stability alone supplies no execution authority, and the owner asked to be consulted before further steps.
+
+## Round 1 — isolated Stage 1 (appended 2026-10-31)
+
+- **Dispatch:** `session-handoff.mjs start --kind plan --coverage new --round 1`. Reviewer session `95304280-f744-423f-ac43-067e37281699`, `pi-reviewer`, `claude-bridge/claude-opus-5-5` at `low` (host-file default under `ask-on-escalation`). Owner's "Yes" approved the isolated review. Baseline `d0048094`.
+- **Reviewer limits:** it ran no validation, rehearsal or tests. The strict-validation and rehearsal results in the section above are this session's own and stand.
+
+### Stage 2 disposition
+
+- **R1-1 (material, blocking): accept.** D1 and task 1.2 do not say which Git environment applies to `worktree add`, the declaration read and the declared command. Correction: state the environment per step, with `GIT_INDEX_FILE` excluded from `worktree add` and the command, and the command running on the checkout's own index; state that `.git/worktrees` metadata is removed in cleanup and AE-2 checks that; add AE-3 cases running `git rev-parse HEAD` and `git status` inside the checked tree. The plan will also compare the simpler `git archive` into a plain temporary directory and choose one. This is a mechanism choice inside the confirmed meaning.
+- **R1-2 (material): accept.** One rule: the correction's descendant becomes the `C` used for the integrated-tree computation. Align D6.2, the `change-completion` scenario and task 3.3.
+- **R1-3 (material): accept, with a choice for the owner.** The plan must say whether Execute may edit `.osgk/integration-check.yaml`. Recommended: Execute may not, in either mode, without the owner's exact approval, because it is the easiest way to make a failing check pass. This tightens the confirmed meaning only in the safe direction.
+- **R1-4 (minor): accept.** "SHALL pass or be exactly waived"; merge the two duplicated scenario pairs; name the Review finding kind that lets Complete resume.
+- **R1-5 (minor): accept.** State the order Complete, recorded stop, Execute, and extend LE-2 to start without a recorded stop.
+- **Plan stability:** not stable. All five findings are corrections inside the confirmed protected meaning except the R1-3 choice, which needs the owner's word. Route: bounded Change Update in this session, then Plan Review round 2 (bounded, in this session). Nothing edited yet.
