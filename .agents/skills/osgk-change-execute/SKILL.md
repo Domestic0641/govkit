@@ -61,8 +61,47 @@ holds the pause, control-return and narration details.
   authority: an owner invocation, or the plan's confirmed execution authority
   carried by Plan Review's automatic launch. Route plan-changing corrections to Update, incomplete planning
   to Initiate, strategy to Roadmap Develop, and completed delivery to Change Review.
+- Use [Archived-correction mode](#archived-correction-mode) instead when the
+  target is already archived and the recorded `pre-integration-check` stop is
+  the reason for entry. That mode replaces the active-change diagnostics below.
 - Run `openspec status --change <name> --json` and `openspec instructions apply
   --change <name> --json`; compose installed `openspec-apply-change`.
+
+## Archived-correction mode
+
+Governance admits an archived own-branch change to `osgk-change-execute`; the
+admission decides nothing else, and this section owns eligibility. The active
+change's plan, specifications, tasks, acceptance and review records are frozen,
+so `openspec status`, `openspec instructions apply` and the Procedure's
+active-plan steps do not apply. There is no task ledger here; report the
+correction and its check in the conversation.
+
+Before any effect, verify all of these, and refuse with the exact state without
+changing anything when one is missing:
+
+1. Every local marker is one archived
+   `openspec/changes/archive/<date>-<name>/` destination on `change/<name>`, with
+   no active copy and no dirty worktree carrying uncommitted archive results.
+2. The tip is a committed recovery checkpoint that descends from the accepted
+   checkpoint and is not an ancestor of the freshly qualified default tip.
+3. The archived `evidence.md` records the `pre-integration-check` stop.
+
+Then correct the delivered implementation only:
+
+- Change implementation files only. Never edit the archived plan,
+  specifications, tasks, acceptance or earlier review records, and never archive
+  again or unarchive.
+- Never edit `.osgk/integration-check.yaml`. If making the check pass would need
+  that edit, stop, report the needed edit and change no file unless the owner
+  has given exact approval for that edit.
+- If making the check pass would change accepted requirements, behaviour, design
+  or policy, stop and report that a new change is needed, and edit no file.
+- Append the correction and a fresh `./osgk integration-check run --ref
+  <correction-commit>` result, whose tree matches the staged correction apart
+  from the archived `evidence.md`, to the archived `evidence.md` before the
+  `execute:` checkpoint.
+- Hand the frozen correction to Change Review's archived-correction review; that
+  review and Change Complete's resumption decide the outcome.
 
 ## Required context
 
@@ -190,6 +229,13 @@ Paseo entry behavior only through that shared procedure.
    control:
 
    - **Ordinary defect** in implementation, test, fixture or debugging method that the plan and grant cover: fix it, rerun the affected check, continue.
+   - **Active change returned by Change Complete** because the pre-archive
+     check failed: that recorded failure is a delivery defect inside the
+     approved plan, not a new scope. Read it from the active `evidence.md`,
+     correct it, rerun the declared check on the staged correction, record the
+     new result and checkpoint; review of the new delivery then follows the
+     stale-review rule. If the defect cannot be fixed inside the plan, report
+     the blocker and route to Change Update instead of widening scope.
    - **Unclear task or design question that an approved proposal, design, spec, draft or review record answers:** read that source and continue.
    - **Planning text made inaccurate by an in-scope correction:** update it under the Correction boundary and continue.
    - **Stopping cause, for the affected tasks only:** a missing prerequisite

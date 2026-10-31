@@ -42,6 +42,46 @@ external-advisory standard; it does not use this local runtime.
   context path. Use store discovery and `--store` only when applicable and
   supported; otherwise fail closed for a required store.
 
+## Archived-correction review
+
+Governance admits an archived own-branch change to `osgk-change-review`; this
+section owns eligibility and scope. Use it only when the archived `evidence.md`
+records a `pre-integration-check` stop and Change Execute recorded its
+correction. `openspec status` and `openspec instructions apply` do not apply to
+an archived change, so Preflight's active-change diagnostics and the full
+Stage 1/Stage 2 procedure do not run here; the review is the narrow check below.
+
+Verify, and refuse with the exact state and no effect when one fails:
+
+1. Every local marker is one archived
+   `openspec/changes/archive/<date>-<name>/` destination on `change/<name>`, with
+   no active copy and a clean worktree.
+2. The recorded stop kind is `pre-integration-check`, followed by Execute's
+   correction and its fresh check result.
+3. The correction's diff since the recovery checkpoint touches implementation
+   files only: no archived plan, specification, task, acceptance or earlier
+   review record, and nothing outside the approved delivery paths.
+
+Then confirm the recorded check matches the correction: it must be a `pass`
+whose tree equals the correction's tip tree, or differs from it only in the
+archived change's own `evidence.md`. A declaration edit
+(`.osgk/integration-check.yaml`) is an unresolved finding with the exact
+difference unless the owner's approval for that edit is recorded.
+
+Record the finding as a new entry in the archived `evidence.md`, leaving every
+earlier entry, acceptance outcome and review record unchanged and reopening
+nothing:
+
+- a **no-defect finding** when the conditions and the tree match hold; that
+  finding is the condition for Change Complete to resume at its pre-integration
+  step;
+- an **unresolved finding** naming the failed condition and the exact
+  difference otherwise; Change Complete does not resume.
+
+Never implement the correction, archive again, unarchive, or record acceptance
+for this change. A correction that would change accepted meaning needs a new
+change, and the review reports that instead of accepting it.
+
 ## Required context
 
 - Read root `AGENTS.md` and use the current confirmed target and authority.

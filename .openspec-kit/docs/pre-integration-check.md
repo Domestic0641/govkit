@@ -47,26 +47,52 @@ Only `pass` is a pass.
 
 - **Change Execute** stages the delivery, runs the check, and records the
   result in `evidence.md` before its checkpoint. This is an early warning.
-- **Change Complete** is the gate. After its currency rechecks and before it
-  chooses the integration route, it:
-  1. computes the exact tree integration will produce;
-  2. runs the declaration found in the default tip on that tree;
-  3. if the completion checkpoint holds a different or newly added
-     declaration, runs that one too; and
-  4. requires every run to pass.
-
-  A failure stops integration before any effect.
+- **Change Complete** is the gate, in two places:
+  1. **Before the real archive.** Once the practice archive passes, Complete
+     runs `openspec-archive-rehearsal.mjs --run-integration-check`. That helper
+     checks the tree the archive would integrate: the default tip `T` merged
+     with the change branch plus the practice archive. It runs `T`'s declaration
+     and, when the change branch holds a different or newly added declaration,
+     that one too, and reports the checked tree id, `T`'s commit id and each
+     declaration's digest. Nothing in the repository changes.
+  2. **At the pre-integration step.** After the completion checkpoint, Complete
+     recomputes the tree integration will produce. The earlier pass stands when
+     `T` and the declaration digests are unchanged and the two trees differ only
+     in the change's own `evidence.md`; otherwise Complete reruns the check
+     there, and that result replaces the earlier pass.
 - **Change Review** confirms Execute recorded a `pass` (or `none-declared`)
   whose tree matches the delivered checkpoint apart from `evidence.md`, and
   flags any edit to the declaration. Review does not rerun the check.
 
 ## When it fails
 
-A failure is a delivery defect to correct or a blocker to report; Complete
-takes its judged-stop route. Only an exact owner waiver under the shared
-override rule can let integration continue. Complete then discloses the
-failure and risk and records `pre-integration check: waived`; it never records
-or describes a pass.
+A failure makes no archive, link, roadmap or integration effect, and the full
+result is recorded in `evidence.md`.
+
+- **Before the real archive** the change stays active. Complete restores any
+  prepared roadmap file, records the result, and routes the defect: a failing
+  command, or an invalid declaration held by the change branch, returns to
+  Change Execute; an invalid declaration held only by `T` is a
+  project-configuration stop for the owner.
+- **After the real archive** the change is already archived on its own
+  unintegrated branch, so the recovery below applies.
+
+Only an exact owner waiver under the shared override rule can let integration
+continue. The waiver names the change, the failing result, the checked tree id
+and the risk. Complete then discloses the failure and risk and records
+`pre-integration check: waived`; it never records or describes a pass, and the
+waiver covers that result on that tree only.
+
+## If the change is already archived
+
+A change archived on its own unintegrated branch whose check fails takes one
+narrow route. Complete commits a recovery checkpoint and records a
+`pre-integration-check` stop in the archived `evidence.md`. Change Execute then
+changes implementation files only and appends the correction and a fresh
+passing result; Change Review checks that correction; Complete resumes at the
+pre-integration step with the correction as the tree it integrates. A fix that
+would change accepted requirements needs a new change, and the change is never
+unarchived.
 
 ## No declaration
 

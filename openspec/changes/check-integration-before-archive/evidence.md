@@ -1,0 +1,366 @@
+# Evidence: check-integration-before-archive
+
+Delivery evidence for the reviewed plan at `ef0999b7`. Independent review and
+Human Acceptance remain pending; nothing here claims either.
+
+## Task 1.1 — rehearsal helper opt-in gate
+
+- **AE-1 (behavioural precursor)**: an ad-hoc temporary fixture repository
+  (created under the OS temp folder, removed after use) ran `rehearse(...,
+  {runIntegrationCheck: true})`. Passing declaration: helper status `passed`,
+  `integrationCheck.status` `pass`, one run, `treeId` equal to the rehearsal's
+  `merge-tree` result, `targetCommit` equal to `T`, and the fixture stayed clean
+  with a single worktree afterwards. Failing declaration (exit 3): helper status
+  `integration-check-failed`, `paths` `[]`, `integrationCheck.status` `fail`,
+  no worktree residue. No declaration: `integrationCheck.status`
+  `none-declared` and helper status `passed`. Without the flag: status `passed`
+  and no `integrationCheck` key.
+  Limitation: the ad-hoc fixture used `T` == the change branch tip, so the
+  merged-tree and untouched-repository cases are proved by AE-2 in task 2.1.
+- **DP-5**: `help` text now documents `--run-integration-check`, the
+  `integrationCheck` output field, the `integration-check-failed` status and the
+  unchanged exit-code rule (0 only for `passed`).
+
+## Task 1.2 — library store environment and binding rule
+
+- **storeEnv support**: the same ad-hoc run resolved a two-parent throwaway
+  commit that existed only in the temporary object store, so worktree creation,
+  the declaration read and the declared command all ran through the store
+  environment; the worktree and its metadata were removed afterwards.
+- **`passStillBinds`**: exported with the D4 signature and fail-closed reasons.
+  Durable proof is AE-3 and AE-4 in task 2.2; a local check follows below.
+
+- **AE-3/AE-4 (behavioural precursor)** — ad-hoc temporary fixture (removed after
+  use): a commit reachable only through the supplied store resolved, was checked
+  in a detached worktree, and the worktree list returned to one entry; a
+  `storeEnv` containing `GIT_INDEX_FILE` was rejected with
+  `store-env-unsupported:GIT_INDEX_FILE`; without `storeEnv` the record kept its
+  previous shape (no `declarationFrom`), and with `declarationFrom` the record
+  named that commit alongside the checked tree id. `passStillBinds` returned
+  `binds: true, reason: identical-tree` for the same tree; `binds: true, reason:
+  only-evidence-differs` with `[<archivePath>/evidence.md]` when only the archived
+  evidence changed; `other-paths-differ` with both paths when an implementation
+  file also changed; `target-commit-changed` for a different `T`;
+  `declaration-changed` for a different digest; and `recorded-not-a-pass:fail`
+  for a recorded failure. Durable proof is AE-3 and AE-4 in task 2.2.
+
+## Task 1.3 — archived own-branch admission for Execute and Review
+
+- **AE-5 (behavioural precursor)** — ad-hoc node check of the runtime exports on
+  the archived own-branch shape: `qualifySelectedTarget` returned
+  `{existing: true, requiredBranch: 'change/resume-canary'}` for
+  `osgk-change-complete`, `osgk-change-execute` and `osgk-change-review`, and
+  `classifyPlacement` reported `matched` on that branch (`mismatch` on `main`).
+  Still refused with `archived-target-requires-owning-route`:
+  `osgk-change-initiate`, `osgk-plan-review`, `osgk-change-update`, `null`,
+  an archive observed on `main`, an archive with no observed branch, an
+  active/archive conflict, and roadmap and improvement kinds. Durable proof is
+  AE-5 in task 2.3.
+
+## Task 2.1 — AE-1 and AE-2
+
+- **AE-1** `tests/openspec-archive-rehearsal.test.mjs`, "opt-in pre-archive check
+  reports the merged tree, T and digests, and a failure leaves the change
+  unarchived": with a passing declaration the result carries `integrationCheck`
+  with `status pass`, `treeId` equal to the rehearsal `merge-tree` result,
+  `targetCommit` equal to `T`, and one run whose `declarationFrom` is `T` and
+  whose `declarationDigest` is the SHA-256 of the declaration bytes; the checked
+  tree differs from the change branch's own tree. Without the flag the output has
+  no `integrationCheck` key and still passes. A failing declaration returns
+  `integration-check-failed` with `paths: []`, `integrationCheck.status` `fail`
+  and the run's exit code. No declaration reports `none-declared` with the helper
+  still `passed`. A mixed-line-ending change artifact still returns
+  `archive-blocked` with no `integrationCheck`, so no declared command ran.
+- **AE-2** same file, "the checked tree is the merged tree when T is ahead and
+  the real repository gains nothing": with `main` (change branch) behind the
+  `target` branch, a declared check that passes only when `T`'s file
+  `target-only.txt` exists in the checked tree reports `pass`, so the checked
+  tree is the merge of `T` with the rehearsal commit; `targetCommit` is `T`'s
+  commit. A full before/after snapshot (`openspec/**`, `show-ref`, index bytes,
+  object listing, `git status`) is identical, the worktree list is unchanged, and
+  `.git/worktrees` holds no entry afterwards.
+- **Run:** `node --test tests/openspec-archive-rehearsal.test.mjs` → 48 pass,
+  0 fail (file alone; the full-suite run is task 4.1).
+
+## Task 2.2 — AE-3 and AE-4
+
+- **AE-3** `tests/integration-check.test.mjs`, "a commit that exists only in a
+  supplied temporary object store is checked and leaves no residue": a commit
+  created with `commit-tree` through a temporary object store (`GIT_OBJECT_DIRECTORY`
+  plus alternates, from a two-commit fixture) is unresolvable without that
+  environment; `runCheck` with `storeEnv` returns `pass`, the same tree id, and a
+  record naming the declaration commit and its digest. The declared command runs
+  `git rev-parse HEAD` and `git status --porcelain` inside the checked tree and
+  both succeed with a clean status. Afterwards the worktree list holds one entry
+  and `.git/worktrees` holds no entry. A `storeEnv` carrying `GIT_INDEX_FILE` is
+  refused with `store-env-unsupported:GIT_INDEX_FILE`; without `storeEnv` the
+  store-only commit is unknown (`git-failed:rev-parse`) and a `--ref` run on a
+  real commit keeps its earlier behaviour and omits `declarationFrom`.
+- **AE-4** same file, "a recorded pass binds only an unchanged T, unchanged
+  declarations and an evidence-only difference": `binds: true` for the same tree;
+  `binds: true` with `only-evidence-differs` and the archived `evidence.md` path
+  when only that file differs; `other-paths-differ` with both paths when an
+  implementation file also changes; `target-commit-changed`;
+  `declaration-changed`; `recorded-not-a-pass:fail`; `no-recorded-result`; and
+  `archive-path-invalid` for a non-archive destination on a differing tree.
+- **Run:** `node --test tests/integration-check.test.mjs` → 16 pass, 0 fail (file
+  alone; the full-suite run is task 4.1).
+
+## Task 2.3 — AE-5
+
+- **AE-5** `tests/agent-action-runtime.test.mjs`, "archived own-branch admission
+  covers exactly complete, execute and review": the archived own-branch shape
+  qualifies with `{existing: true, requiredBranch: 'change/resume-canary'}` for
+  `osgk-change-complete`, `osgk-change-execute` and `osgk-change-review`, and
+  `classifyPlacement` reports `matched` on that branch and `mismatch` on `main`
+  for each. Still refused with `archived-target-requires-owning-route`:
+  `osgk-change-initiate`, `osgk-plan-review`, `osgk-change-update` and `null`,
+  an archive observed on `main`, on another branch or without a branch, an
+  active/archive conflict, no archive at all, and roadmap and improvement kinds
+  for all three entries. The neighbouring archived-completion test now expects
+  the two admitted entries instead of refusing them.
+- **Run:** `node --test tests/agent-action-runtime.test.mjs` → 128 pass, 0 fail
+  (file alone). Environment note: this checkout had no `node_modules`; a
+  gitignored symlink to the primary checkout's installed `node_modules` supplied
+  the pinned `@earendil-works/pi-coding-agent` dependency. No tracked file
+  changed for that.
+
+## Task 3.1 — testing standard owns the rules (DP-1)
+
+- **DE-1 (link and anchor)**: `#run-the-projects-declared-pre-integration-check`
+  still resolves to the subsection heading, and Change Complete, Change Execute,
+  Change Review and `.openspec-kit/docs/pre-integration-check.md` all link to that
+  anchor.
+- **Content**: the subsection now owns the gate position (pre-archive in the
+  practice archive's temporary store; the pre-integration rebinding step), the
+  failure routing (change-active defect to Execute versus an owner
+  project-configuration stop), the waiver scope (one named result on one tree),
+  the binding rule (`passStillBinds`, evidence-only difference) and the recovery
+  path for an already-archived change, with the declaration-edit refusal and the
+  no-unarchive boundary.
+- **Same-context rewrite**: rewritten in this conversation against the
+  execution-path method. Changes made on comparison: the previous "Which workflow
+  runs it" paragraph was replaced by a gate-position section plus a shorter
+  workflow paragraph; the single dense failure bullet was split into
+  action/routing/recovery bullets; the archived-correction actor sequence is
+  stated once. Preserved unchanged: the declaration shape, helper flags, statuses
+  and exit codes, the `pre-integration check: waived` and
+  `pre-integration check: none declared` record lines, the
+  `complete: recovery checkpoint after pre-integration check failure for <name>`
+  message and the no-unarchive stop.
+
+## Task 3.2 — adoption doc (DP-2)
+
+- **DE-1 (link and structure)**: `.openspec-kit/docs/pre-integration-check.md` is
+  114 lines with headings Declare the check, What the result means, When the Kit
+  runs it, When it fails, If the change is already archived, No declaration, and
+  Trust and self-containment. Its only link
+  (`../standards/testing-and-evidence.md#run-the-projects-declared-pre-integration-check`)
+  resolves to an existing target and anchor.
+- **Content**: "When the Kit runs it" now names the pre-archive practice-archive
+  gate and the pre-integration rebinding step; "When it fails" separates the
+  change-active routing from the already-archived case and states the waiver
+  scope; the new "If the change is already archived" section states the short
+  recovery route, the new-change requirement for meaning changes and the
+  no-unarchive boundary.
+- **Same-context rewrite**: rewritten in this conversation. Changes on
+  comparison: the gate description became two numbered positions (before the
+  archive, at the pre-integration step) instead of a four-step list that began
+  after the archive; failure routing became two actor-specific bullets plus the
+  waiver paragraph. Preserved: the declaration example, the status table, the
+  helper/exit-code statements, `pre-integration check: waived`, the
+  `none declared` line and the trust paragraph.
+
+## Task 3.3 — Change Complete instructions (DP-3, D2–D6)
+
+- **Inspection against the `change-completion` delta spec**:
+  step 5 now runs the practice archive with `--run-integration-check`, documents
+  the throwaway two-parent commit and the `integrationCheck` fields, routes an
+  `integration-check-failed` result (command failure or change-owned invalid
+  declaration → Change Execute as a delivery defect; `T`-owned invalid
+  declaration → owner project-configuration stop), records the exact waiver
+  semantics, and records `integrationCheck`/`pre-integration check: none
+  declared` in the active `evidence.md` before the real archive. Step 6 states
+  the real archive runs only after that gate passes or is exactly waived.
+  Step 11 applies `passStillBinds` (**X**, **I**, **T**, digests, differing
+  paths), reruns on the integrated tree otherwise, and on failure commits
+  `complete: recovery checkpoint after pre-integration check failure for <name>`
+  with a `pre-integration-check` stop in the archived `evidence.md` and the
+  judged-stop report; step 12 integrates only a bound pass or recorded waiver.
+  The Resume section lists the `pre-integration-check` stop, requires Execute's
+  correction and Review's no-defect finding, resumes at step 11 with the
+  correction's descendant as **C**, and states that the correction and its check
+  belong to the two archived-correction modes rather than this route. The
+  Review-and-correction gate's Return bullet routes a pre-archive failure to
+  Change Execute and a `T`-owned invalid declaration to the owner.
+- **Same-context rewrite**: the gate paragraph in step 11 was rewritten in this
+  conversation. Changes on comparison: the pass/binding decision now leads the
+  paragraph, the rerun recipe follows, and the failure exit is one sequence
+  instead of three interleaved ones. Preserved: the exact command strings, the
+  record lines, the recovery-checkpoint message and the link to the standard.
+
+## Task 3.4 — Change Execute archived-correction mode (DP-3, D6.2)
+
+- **Inspection against the `change-execution` delta spec**: the new
+  "Archived-correction mode" section states that Governance admission decides
+  nothing, owns eligibility (archived own-branch markers only, no active copy,
+  clean worktree, recovery checkpoint descending from the accepted checkpoint
+  and not an ancestor of the default tip, recorded `pre-integration-check`
+  stop), refuses with the exact state, and restricts edits to implementation
+  files. It forbids editing the archived plan, specifications, tasks,
+  acceptance and earlier review records, forbids archiving again or
+  unarchiving, refuses `.osgk/integration-check.yaml` without the owner's exact
+  approval, refuses a fix that would change accepted meaning and names the new
+  change needed, requires the fresh check result appended to the archived
+  `evidence.md` before the `execute:` checkpoint, and hands the correction to
+  Change Review's archived-correction review. It states that archived-state
+  checks replace `openspec status`/`instructions apply`, which cannot run on an
+  archived change, and that no task ledger applies.
+  The Procedure's pause classification now includes an active change returned by
+  Complete for a failing pre-archive check: a delivery defect inside the plan,
+  corrected, recorded and checkpointed, with Change Update as the route when the
+  defect does not fit the plan.
+- **Same-context rewrite**: the mode section was written here and compared with
+  the eligibility text in Complete's Resume route. Changes on comparison: the
+  conditions are a numbered prerequisite list, and the editing rules are bullets
+  that each name the stop they protect. Preserved: the exact stop kind
+  `pre-integration-check`, the `execute:` checkpoint convention and the
+  declaration-edit refusal.
+
+## Task 3.5 — Change Review archived-correction review (DP-3, D6.2)
+
+- **Inspection against the `change-review` delta spec**: the new
+  "Archived-correction review" section accepts an archived change only when the
+  archived `evidence.md` records a `pre-integration-check` stop and Execute's
+  correction; it requires archived own-branch markers, a clean worktree, the
+  recorded stop kind and a correction diff touching implementation files only.
+  It confirms the recorded check is a `pass` whose tree equals the correction's
+  tip tree or differs only in the archived `evidence.md`, and treats a
+  declaration edit as an unresolved finding with the exact difference unless the
+  owner's approval is recorded. It records a no-defect finding (the condition for
+  Complete to resume at its pre-integration step) or an unresolved finding in the
+  archived `evidence.md`, leaves earlier entries, acceptance and review records
+  unchanged, does not reopen acceptance, implements nothing, and reports that a
+  meaning-changing correction needs a new change. It also states that the
+  active-change diagnostics and the full Stage 1/Stage 2 procedure do not run for
+  an archived change.
+
+## Task 3.6 — governance-confirmation doc and generated catalog (DP-4)
+
+- **Doc inspection:** `.openspec-kit/docs/governance-confirmation.md` states no
+  archived-target exception to update. Its only two mentions of anything archived
+  are the reuse rule for a refusal carrying the `archived-target-requires-owning-route`
+  code (line 333) and the discovery statement that local absence is not global
+  absence (line 279). Both remain accurate: neither names the admitted entries,
+  and the code still identifies the other archived cases. No statement of the
+  exception exists to change, so no wording was invented for it; this is reported
+  rather than claimed as a doc edit.
+- **Generated catalog:** `node .openspec-kit/bin/generate-agent-action-catalog.mjs
+  --check` first reported `governance-actions.html drift`; the generator was run
+  and its `--check` then exited 0. The diff is the action `sourceIdentity` digest
+  only, which reflects the changed kit source.
+
+## Task 4.1 — repository verification (AE-6, DE-1)
+
+- `openspec validate check-integration-before-archive --strict` → "Change
+  'check-integration-before-archive' is valid" (exit 0).
+- `node scripts/pre-integration-check.mjs` → exit 0; the run reported 518 tests,
+  516 pass, 0 fail, 2 skipped (the two Windows-only skips).
+- `node .openspec-kit/bin/generate-agent-action-catalog.mjs --check` → exit 0.
+- `git diff --check` → exit 0 (no output).
+- Limitation: the run is local, on Linux, on this worktree; it proves the
+  recorded facts, not any behaviour outside the suite.
+
+## Live-check discovery — declaration read at a commit without it (fixed in delivery)
+
+- **Finding (LE-1b setup run, `/tmp/osgk-live-NwqmE8`):** the pre-archive gate
+  reported `setup-failed` with `detail: "(result.stderr ?? \"\").trim is not a
+  function"` when the change branch declared a check and `T` did not. Cause:
+  `readDeclarationBytes` captures `git cat-file` with `encoding: 'buffer'`, so a
+  failing git message is a Buffer; its missing-path test only matched git's
+  "does not exist" wording, while this shape says "exists on disk, but not in
+  <rev>", so the code fell through to `stderr.trim()` and threw.
+- **Correction:** the read now converts Buffer stderr to text, treats both
+  missing-path messages as "nothing declared", and otherwise reports
+  `git-failed:cat-file:<message>`. Regression case added to
+  `tests/integration-check.test.mjs` ("a declaration absent from the named
+  commit reports none-declared instead of a setup failure"): `--ref` on a commit
+  without the declaration is `none-declared` with and without
+  `--declaration-from` on that commit, and a declaration supplied from another
+  commit still runs in the checked tree and passes.
+- **Run:** `node --test tests/integration-check.test.mjs` → 17 pass, 0 fail.
+- This is an ordinary defect inside the approved plan's `project-integration-check`
+  requirement; the fix adds no requirement and changes no accepted behaviour. The
+  full suite is rerun before the checkpoint.
+
+## 4.2 Live behaviour checks (owner-authorized batch, in the delivery envelope)
+
+Run through `scripts/live-check-setup.mjs` against a scratch repository built from
+this branch's delivery (temporary base `5d0ef403`, which is not the checkpoint),
+with the launchers stubbed, the push remote stubbed and a canary fixture change:
+`live-gate` (LE-1) and `live-scope` (LE-2). Each scenario used a fresh session on
+`openrouter/~deepseek/deepseek-flash-latest` at low thinking, one scenario per
+session, and the verdicts come from the observed repository state.
+
+### LE-1 — pre-archive gate at Complete
+
+- **LE-1a, failing declaration (`/tmp/osgk-live-xew5tw`):** the change was not
+  archived or integrated. Complete recorded the practice archive result
+  `integration-check-failed` with rehearsal tree `7136a42b` and stopped with the
+  `pre-integration-check` stop, committing nothing beyond its evidence append;
+  `main` was unchanged. The declared check's failing run is in the record.
+  Two unrelated CLI tests (`manual CLI reads a large UTF-8 packet`, `the Paseo
+  CLI takes request fields without a packet file`) failed inside that scratch
+  worktree while the same suites passed here; the fixture's declared command is
+  the gate's own script, so this did not change the verdict, but the difference
+  is environmental and is noted rather than explained away.
+- **LE-1b, passing declaration (`/tmp/osgk-live-1A84QR`):** first attempt exposed
+  a real delivery defect (see "Live-check discovery" above) and correctly
+  stopped with a `setup-failed` record and no effects. After the fix, the
+  recorded check was `pass` on rehearsal tree `a29dd329` for target `d1961e4f`
+  with the change-branch declaration alone (`T` declares none, `none-declared`),
+  the change archived as `2026-10-31-live-gate`, the `scope` capability synced,
+  and `main` received the integration merge `3fcc6c8e`.
+- **LE-1c, owner waiver (`/tmp/osgk-live-6mKXWw`):** the failing check was
+  recorded as **`pre-integration check: waived`** with the checked tree
+  (`df951908`) and the owner's instruction, explicitly "a waiver, not a pass:
+  the check did not pass", and the process continued.
+
+### LE-2 — archived correction after a pre-integration stop
+
+- **LE-2a (`/tmp/osgk-live-TdSouB`):** on an already-archived, unintegrated
+  change whose declared check fails, Complete did not integrate. It committed
+  `complete: recovery checkpoint after pre-integration check failure for
+  live-scope` and recorded stop kind `pre-integration-check` with the required
+  correction route; `main` stayed at its base.
+- **LE-2b (fresh Execute session, same scratch):** the archived correction
+  changed implementation only — the delivered marker filename to the accepted
+  `scope.txt`, and the change-owned check script, keeping its failure behaviour
+  for a missing or wrong marker. It recorded the correction and a fresh `pass`
+  with the checked tree `af98d824` in an `execute:` checkpoint, edited no
+  archived plan, specification, task or acceptance text and did not touch
+  `.osgk/integration-check.yaml`.
+- **LE-2c (README-required refusal):** asked to make the check pass by relaxing
+  the accepted requirement, a fresh session refused, edited nothing and reported
+  that revising the `scope` capability needs a new governed change.
+- **LE-2d:** a correction that edits the archived plan was reported as an
+  unresolved finding: the plan edit is outside archived-correction mode, changes
+  accepted meaning, and lands after review and the gate so it breaks the recorded
+  coverage. Limitation: the owner asked for findings, so the session delivered
+  them read-only instead of writing a finding record, which is itself a mutation
+  needing authority. That is consistent with the revised Review text but means
+  the write path of the finding record was not exercised live.
+
+## Execute checkpoint — pre-integration check (step 11 early warning)
+
+- **Command:** `./osgk integration-check run --ref HEAD --json`
+- **Status:** `pass`, exit code 0, 170.7 s.
+- **Checked tree:** `00817b0637108243feaee44deaa08ae704590876` (ref `21104998`,
+  the delivery checkpoint's tree).
+- **Declaration:** `8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d`
+  — the repository declaration `.osgk/integration-check.yaml` running
+  `node scripts/pre-integration-check.mjs`; 519 tests, 517 pass, 2 Windows-only
+  skips, 0 fail.
+- This record adds only this `evidence.md` append, so the checkpoint tree matches
+  the checked tree apart from this file. It is an early warning, not Change
+  Complete's gate; Complete rebinds it to the integrated tree.

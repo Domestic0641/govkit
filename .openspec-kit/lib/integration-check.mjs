@@ -128,14 +128,18 @@ function recordResult(fields) {
   };
 }
 
-function readDeclarationBytes(root, revision) {
+function readDeclarationBytes(root, revision, options = {}) {
   const spec = revision === undefined ? `:${DECLARATION_PATH}` : `${revision}:${DECLARATION_PATH}`;
-  const result = git(root, ['cat-file', 'blob', spec], {encoding: 'buffer', maxBuffer: 8 * 1024 * 1024});
+  const result = git(root, ['cat-file', 'blob', spec], {encoding: 'buffer', maxBuffer: 8 * 1024 * 1024, ...options});
   if (result.error) throw result.error;
-  // A missing path is a normal "nothing declared"; any other git failure is not.
   if (result.status !== 0) {
-    if (/does not exist/u.test(result.stderr ?? '')) return null;
-    throw new Error(`git-failed:cat-file:${(result.stderr ?? '').trim()}`);
+    // This call captures raw bytes, so stderr arrives as a Buffer. git says
+    // "does not exist" when the path is absent everywhere and "exists on disk,
+    // but not in <rev>" when only the named commit lacks it; both mean that
+    // commit declares nothing. Any other git failure is not a declaration.
+    const stderr = Buffer.isBuffer(result.stderr) ? result.stderr.toString('utf8') : (result.stderr ?? '');
+    if (/does not exist|exists on disk, but not in/u.test(stderr)) return null;
+    throw new Error(`git-failed:cat-file:${stderr.trim()}`);
   }
   return result.stdout;
 }
@@ -198,13 +202,27 @@ async function executeDeclaration({command, cwd, env, timeoutSeconds}) {
   });
 }
 
-async function prepareWorktree(root) {
+async function prepareWorktree(root, options = {}) {
   const directory = join(tmpdir(), `osgk-integration-check-${randomUUID()}`);
   return {directory, remove: async () => {
-    git(root, ['worktree', 'remove', '--force', directory]);
+    git(root, ['worktree', 'remove', '--force', directory], options);
     await rm(directory, {recursive: true, force: true});
-    git(root, ['worktree', 'prune']);
+    git(root, ['worktree', 'prune'], options);
   }};
+}
+
+// A temporary object store may supply only object-directory variables. An index
+// file would let a caller silently redirect the checked worktree's own index.
+const STORE_ENV_KEYS = ['GIT_OBJECT_DIRECTORY', 'GIT_ALTERNATE_OBJECT_DIRECTORIES'];
+
+function storeOptions(storeEnv) {
+  if (storeEnv === undefined || storeEnv === null) return {};
+  if (typeof storeEnv !== 'object' || Array.isArray(storeEnv)) throw new Error('store-env-not-a-mapping');
+  const entries = Object.entries(storeEnv).filter(([, value]) => value !== undefined);
+  for (const [key] of entries) {
+    if (!STORE_ENV_KEYS.includes(key)) throw new Error(`store-env-unsupported:${key}`);
+  }
+  return {env: {...process.env, ...Object.fromEntries(entries)}};
 }
 
 /**
@@ -213,26 +231,32 @@ async function prepareWorktree(root) {
  * `root` is the repository checkout. `ref` names a commit to check in an
  * isolated worktree; `declarationFrom` reads the declaration from another
  * commit and runs it in the `ref` tree. The command runs in the checked tree.
+ * `storeEnv` names a temporary object store (object-directory variables only)
+ * holding a commit that exists nowhere else; the worktree creation, the
+ * declaration read and the command all run through it, and the checked
+ * worktree keeps its own index. The caller owns that store and its removal.
  */
-export async function runCheck({root, ref, declarationFrom, env = process.env} = {}) {
+export async function runCheck({root, ref, declarationFrom, env = process.env, storeEnv} = {}) {
   const fields = {ref: ref ?? null, declarationFrom: declarationFrom ?? null};
+  const store = storeOptions(storeEnv);
+  const commandEnv = store.env ? {...env, ...store.env} : env;
   let worktree;
   try {
     if (ref !== undefined) {
-      const resolvedRef = gitOrThrow(root, ['rev-parse', '--verify', `${ref}^{commit}`]).trim();
-      const resolvedDeclaration = declarationFrom === undefined ? resolvedRef : gitOrThrow(root, ['rev-parse', '--verify', `${declarationFrom}^{commit}`]).trim();
-      const treeId = gitOrThrow(root, ['rev-parse', '--verify', `${resolvedRef}^{tree}`]).trim();
+      const resolvedRef = gitOrThrow(root, ['rev-parse', '--verify', `${ref}^{commit}`], store).trim();
+      const resolvedDeclaration = declarationFrom === undefined ? resolvedRef : gitOrThrow(root, ['rev-parse', '--verify', `${declarationFrom}^{commit}`], store).trim();
+      const treeId = gitOrThrow(root, ['rev-parse', '--verify', `${resolvedRef}^{tree}`], store).trim();
       fields.ref = resolvedRef;
       fields.declarationFrom = declarationFrom === undefined ? null : resolvedDeclaration;
-      const bytes = readDeclarationBytes(root, resolvedDeclaration);
+      const bytes = readDeclarationBytes(root, resolvedDeclaration, store);
       if (bytes === null) return recordResult({...fields, status: 'none-declared', treeId});
       const parsed = parseDeclaration(bytes.toString('utf8'));
       if (!parsed.ok) {
         return recordResult({...fields, status: 'invalid-declaration', treeId, declarationDigest: digestDeclaration(bytes), reason: parsed.reason});
       }
-      worktree = await prepareWorktree(root);
-      gitOrThrow(root, ['worktree', 'add', '--detach', worktree.directory, resolvedRef]);
-      const outcome = await executeDeclaration({command: parsed.declaration.command, cwd: worktree.directory, env, timeoutSeconds: parsed.declaration.timeoutSeconds});
+      worktree = await prepareWorktree(root, store);
+      gitOrThrow(root, ['worktree', 'add', '--detach', worktree.directory, resolvedRef], store);
+      const outcome = await executeDeclaration({command: parsed.declaration.command, cwd: worktree.directory, env: commandEnv, timeoutSeconds: parsed.declaration.timeoutSeconds});
       return finishRecord({fields, treeId, bytes, declaration: parsed.declaration, outcome});
     }
 
@@ -293,4 +317,42 @@ export function matchesCheckpoint(recordedTree, checkpoint, options = {}) {
   if (paths.length === 0) return true;
   const evidencePath = `openspec/changes/${options.change}/evidence.md`;
   return paths.every((path) => path === evidencePath);
+}
+
+/**
+ * The binding rule: a recorded pre-archive pass stands for the prospective
+ * integrated tree only when the default tip and the declaration digests are
+ * unchanged and the two trees differ at most in the archived change's own
+ * `evidence.md`. Everything else fails closed, so the caller reruns the check.
+ *
+ * `recorded` is the saved `integrationCheck` record, `declarations` the current
+ * `[{declarationFrom, declarationDigest}]` pairs, and `archivePath` the exact
+ * `openspec/changes/archive/<name>` destination.
+ */
+export function passStillBinds({repo, recorded, integratedTree, targetCommit, declarations, archivePath} = {}) {
+  const decision = (binds, reason, differingPaths = []) => ({binds, reason, differingPaths});
+  if (!recorded || typeof recorded !== 'object' || Array.isArray(recorded)) return decision(false, 'no-recorded-result');
+  if (recorded.status !== 'pass') return decision(false, `recorded-not-a-pass:${recorded.status ?? 'unknown'}`);
+  if (typeof recorded.treeId !== 'string' || recorded.treeId.length === 0) return decision(false, 'recorded-tree-missing');
+  if (typeof integratedTree !== 'string' || integratedTree.length === 0) return decision(false, 'integrated-tree-missing');
+  if (typeof targetCommit !== 'string' || targetCommit.length === 0) return decision(false, 'target-commit-missing');
+  if (recorded.targetCommit !== targetCommit) return decision(false, 'target-commit-changed');
+  if (!Array.isArray(declarations)) return decision(false, 'declarations-missing');
+  const key = (entry) => `${entry?.declarationFrom ?? ''}:${entry?.declarationDigest ?? ''}`;
+  const recordedDeclarations = (Array.isArray(recorded.runs) ? recorded.runs : []).map(key).sort();
+  const currentDeclarations = declarations.map(key).sort();
+  if (recordedDeclarations.length !== currentDeclarations.length
+    || recordedDeclarations.some((entry, index) => entry !== currentDeclarations[index])) {
+    return decision(false, 'declaration-changed');
+  }
+  if (recorded.treeId === integratedTree) return decision(true, 'identical-tree');
+  const root = repo ?? process.cwd();
+  const result = git(root, ['diff', '--name-only', '--no-ext-diff', recorded.treeId, integratedTree]);
+  if (result.error) throw result.error;
+  const differingPaths = result.status === 0 ? result.stdout.split('\n').filter(Boolean).sort() : [];
+  if (result.status !== 0) return decision(false, 'tree-comparison-failed', differingPaths);
+  if (typeof archivePath !== 'string' || !/^openspec\/changes\/archive\/[^/]+$/u.test(archivePath)) return decision(false, 'archive-path-invalid', differingPaths);
+  const allowed = `${archivePath}/evidence.md`;
+  if (differingPaths.some((entry) => entry !== allowed)) return decision(false, 'other-paths-differ', differingPaths);
+  return decision(true, differingPaths.length === 0 ? 'identical-tree' : 'only-evidence-differs', differingPaths);
 }

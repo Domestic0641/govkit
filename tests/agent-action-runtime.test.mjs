@@ -1963,7 +1963,9 @@ test('archived completion qualification admits only archive-only owning-branch c
  const evidence={...target,localOnly:true,existing:false,archived:true,active:[],archives:[{observedBranch:'change/resume-canary'}]};
  assert.deepEqual(qualifySelectedTarget(target,evidence,'osgk-change-complete'),{existing:true,requiredBranch:'change/resume-canary'});
  const refused=(t,e,entry='osgk-change-complete')=>assert.throws(()=>qualifySelectedTarget(t,e,entry),{code:'archived-target-requires-owning-route'});
- for(const entry of ['osgk-change-initiate','osgk-plan-review','osgk-change-execute','osgk-change-review','osgk-change-update',null])refused(target,evidence,entry);
+ assert.deepEqual(qualifySelectedTarget(target,evidence,'osgk-change-execute'),{existing:true,requiredBranch:'change/resume-canary'});
+ assert.deepEqual(qualifySelectedTarget(target,evidence,'osgk-change-review'),{existing:true,requiredBranch:'change/resume-canary'});
+ for(const entry of ['osgk-change-initiate','osgk-plan-review','osgk-change-update',null])refused(target,evidence,entry);
  for(const observedBranch of ['main','change/other',undefined])refused(target,{...evidence,archives:[{observedBranch}]});
  refused(target,{...evidence,existing:true,active:[{observedBranch:'change/resume-canary'}]});
  refused(target,{...evidence,archives:[...evidence.archives,{observedBranch:'main'}]});
@@ -2039,4 +2041,28 @@ test('Git-derived facts and targets give the same result when Git output ends li
   process.env.PATH=shim+':'+previousPath;
   assert.deepEqual(await observe(),expected);
  }finally{process.env.PATH=previousPath;await rm(shim,{recursive:true,force:true});}
+});
+
+test('AE-5 archived own-branch admission covers exactly complete, execute and review',()=>{
+ const target={kind:'change',identity:'resume-canary'};
+ const evidence={...target,localOnly:true,existing:false,archived:true,active:[],archives:[{observedBranch:'change/resume-canary'}]};
+ const catalog={schema:'osgk-target-catalog/v1',candidates:[]};
+ for(const entry of ['osgk-change-complete','osgk-change-execute','osgk-change-review']){
+  const qualification=qualifySelectedTarget(target,evidence,entry);
+  assert.deepEqual(qualification,{existing:true,requiredBranch:'change/resume-canary'},entry);
+  assert.equal(classifyPlacement(target,catalog,'change/resume-canary',qualification).status,'matched',entry);
+  assert.equal(classifyPlacement(target,catalog,'main',qualification).status,'mismatch',entry);
+ }
+ const refused=(entry,{t=target,e=evidence}={})=>assert.throws(()=>qualifySelectedTarget(t,e,entry),{code:'archived-target-requires-owning-route'},`${entry}`);
+ for(const entry of ['osgk-change-initiate','osgk-plan-review','osgk-change-update',null])refused(entry);
+ for(const observedBranch of ['main','change/other',undefined]){
+  for(const entry of ['osgk-change-complete','osgk-change-execute','osgk-change-review'])refused(entry,{e:{...evidence,archives:[{observedBranch}]}});
+ }
+ refused('osgk-change-execute',{e:{...evidence,existing:true,active:[{observedBranch:'change/resume-canary'}]}});
+ refused('osgk-change-review',{e:{...evidence,existing:true,active:[]}});
+ refused('osgk-change-execute',{e:{...evidence,archives:[...evidence.archives,{observedBranch:'main'}]}});
+ refused('osgk-change-review',{e:{...evidence,archives:[]}});
+ for(const kind of ['roadmap','improvement']){
+  for(const entry of ['osgk-change-complete','osgk-change-execute','osgk-change-review'])refused(entry,{t:{...target,kind},e:{...evidence,kind}});
+ }
 });

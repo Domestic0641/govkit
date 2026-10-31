@@ -228,8 +228,13 @@ function targetEvidence(target, active, archives) {
   const sorted = rows => [...new Map(rows.map(row => [`${row.source}:${row.path}`, row])).values()].sort((a,b) => `${a.source}:${a.path}`.localeCompare(`${b.source}:${b.path}`));
   return { kind: target.kind, identity: target.identity, existing: active.length > 0, archived: archives.length > 0, active: sorted(active), archives: sorted(archives) };
 }
+// One archived own-branch case is admissible: Completion resumes it, and
+// Execute and Review correct it. The admission carries no marker; each receiving
+// workflow decides eligibility from the archived evidence and its own checks.
+const ARCHIVED_OWN_BRANCH_ENTRIES = ['osgk-change-complete', 'osgk-change-execute', 'osgk-change-review'];
+
 function resumableArchivedChange(target, evidence, entry) {
-  return target.kind === 'change' && entry === 'osgk-change-complete'
+  return target.kind === 'change' && ARCHIVED_OWN_BRANCH_ENTRIES.includes(entry)
     && evidence.existing === false && evidence.archives?.length > 0
     && evidence.archives.every(row => row.observedBranch === `change/${target.identity}`);
 }
