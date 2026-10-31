@@ -861,3 +861,117 @@ test('surplus terminal blank lines in change Markdown are correctable; evidence,
     .filter(item => item.path.endsWith('/evidence/notes.md'));
   assert.ok(qualified.length && qualified.every(item => item.disposition === 'preserved-evidence' && item.hint === undefined));
 });
+
+const passingCheck = 'version: 1\ncommand: [node, -e, process.exit(0)]\n';
+const failingCheck = 'version: 1\ncommand: [node, -e, process.exit(7)]\n';
+async function declaredFixture(t, declaration) {
+  const root = await fixture(t);
+  if (declaration) {
+    await mkdir(join(root, '.osgk'), { recursive: true });
+    await writeFile(join(root, '.osgk/integration-check.yaml'), declaration);
+    await commitAll(root, 'Declared check');
+  }
+  return root;
+}
+
+test('opt-in pre-archive check reports the merged tree, T and digests, and a failure leaves the change unarchived', async t => {
+  let root = await declaredFixture(t, passingCheck);
+  const treeBefore = git(root, ['rev-parse', 'HEAD^{tree}']);
+  let output = await rehearse(root, 'canary-change', 'HEAD', null, { runIntegrationCheck: true });
+  assert.equal(output.status, 'passed', JSON.stringify(output.integrationCheck));
+  assert.equal(output.integrationCheck.status, 'pass');
+  assert.equal(output.integrationCheck.treeId, output.whitespace.tree);
+  assert.equal(output.integrationCheck.targetCommit, git(root, ['rev-parse', 'HEAD']));
+  assert.equal(output.integrationCheck.runs.length, 1);
+  assert.equal(output.integrationCheck.runs[0].status, 'pass');
+  assert.equal(output.integrationCheck.runs[0].declarationFrom, git(root, ['rev-parse', 'HEAD']));
+  assert.equal(output.integrationCheck.runs[0].declarationDigest, createHash('sha256').update(passingCheck).digest('hex'));
+  // Without the flag the output is unchanged and nothing runs.
+  const plain = await rehearse(root, 'canary-change', 'HEAD');
+  assert.equal(plain.status, 'passed');
+  assert.equal('integrationCheck' in plain, false);
+  // The pass is on the merged tree, not the change branch's own tree.
+  assert.notEqual(output.integrationCheck.treeId, treeBefore);
+
+  root = await declaredFixture(t, failingCheck);
+  output = await rehearse(root, 'canary-change', 'HEAD', null, { runIntegrationCheck: true });
+  assert.equal(output.status, 'integration-check-failed', JSON.stringify(output.integrationCheck));
+  assert.deepEqual(output.paths, []);
+  assert.equal(output.integrationCheck.status, 'fail');
+  assert.equal(output.integrationCheck.runs[0].record.exitCode, 7);
+  assert.equal(output.integrationCheck.treeId, output.whitespace.tree);
+
+  root = await declaredFixture(t, null);
+  output = await rehearse(root, 'canary-change', 'HEAD', null, { runIntegrationCheck: true });
+  assert.equal(output.status, 'passed');
+  assert.equal(output.integrationCheck.status, 'none-declared');
+  assert.equal(output.integrationCheck.runs.length, 1);
+
+  // An earlier practice failure returns unchanged and runs no declared command.
+  root = await declaredFixture(t, failingCheck);
+  const change = join(root, 'openspec/changes/canary-change');
+  await writeFile(join(change, 'design.md'), crlf(await readFile(join(change, 'design.md'), 'utf8')) + 'tail\n');
+  await commitAll(root, 'Mixed artifact');
+  output = await rehearse(root, 'canary-change', 'HEAD', null, { runIntegrationCheck: true });
+  assert.equal(output.status, 'archive-blocked', JSON.stringify(output));
+  assert.equal('integrationCheck' in output, false);
+});
+
+test('the checked tree is the merged tree when T is ahead and the real repository gains nothing', async t => {
+  const root = await fixture(t);
+  await mkdir(join(root, 'scripts'), { recursive: true });
+  await writeFile(join(root, 'scripts/check.mjs'), "import {existsSync} from 'node:fs';\nif (!existsSync('target-only.txt')) process.exit(9);\n");
+  await mkdir(join(root, '.osgk'), { recursive: true });
+  await writeFile(join(root, '.osgk/integration-check.yaml'), 'version: 1\ncommand: [node, scripts/check.mjs]\n');
+  await commitAll(root, 'Declared check');
+  const branchTip = git(root, ['rev-parse', 'HEAD']);
+  git(root, ['branch', 'target']);
+  git(root, ['checkout', '-q', 'target']);
+  await writeFile(join(root, 'target-only.txt'), 'target\n');
+  git(root, ['add', 'target-only.txt']);
+  git(root, ['commit', '-qm', 'Target ahead']);
+  const targetTip = git(root, ['rev-parse', 'HEAD']);
+  git(root, ['checkout', '-q', 'main']);
+  assert.equal(git(root, ['rev-parse', 'HEAD']), branchTip);
+  const before = await snapshot(root);
+  const output = await rehearse(root, 'canary-change', 'target', null, { runIntegrationCheck: true });
+  assert.equal(output.status, 'passed', JSON.stringify(output.integrationCheck));
+  // The declared command only passes when T's file is present in the checked tree.
+  assert.equal(output.integrationCheck.status, 'pass');
+  assert.equal(output.integrationCheck.treeId, output.whitespace.tree);
+  assert.equal(output.integrationCheck.targetCommit, targetTip);
+  assert.notEqual(output.integrationCheck.treeId, git(root, ['rev-parse', 'HEAD^{tree}']));
+  assert.deepEqual(await snapshot(root), before);
+  assert.equal(git(root, ['worktree', 'list']).split('\n').filter(Boolean).length, 1);
+  assert.deepEqual(await readdir(join(root, '.git/worktrees')).catch(error => error.code === 'ENOENT' ? [] : Promise.reject(error)), []);
+});
+
+test('AE-7 a declared check that clones the checked worktree passes the practice gate', async t => {
+  const root = await fixture(t);
+  await mkdir(join(root, 'scripts'), { recursive: true });
+  await writeFile(join(root, 'scripts/check.mjs'), [
+    "import {execFileSync} from 'node:child_process';",
+    "import {mkdtempSync, rmSync} from 'node:fs';",
+    "import {tmpdir} from 'node:os';",
+    "import {join} from 'node:path';",
+    "const head = execFileSync('git', ['rev-parse', 'HEAD'], {encoding: 'utf8'}).trim();",
+    "const clone = mkdtempSync(join(tmpdir(), 'osgk-ae7-clone-'));",
+    "try {",
+    "  execFileSync('git', ['clone', '--local', '--no-hardlinks', '.', clone], {stdio: 'ignore'});",
+    "  const cloned = execFileSync('git', ['rev-parse', 'HEAD'], {cwd: clone, encoding: 'utf8'}).trim();",
+    "  if (cloned !== head) process.exit(9);",
+    "} finally { rmSync(clone, {recursive: true, force: true}); }",
+  ].join('\n') + '\n');
+  await mkdir(join(root, '.osgk'), { recursive: true });
+  await writeFile(join(root, '.osgk/integration-check.yaml'), 'version: 1\ncommand: [node, scripts/check.mjs]\n');
+  await commitAll(root, 'Declared check that clones the check');
+  const before = await snapshot(root);
+  const output = await rehearse(root, 'canary-change', 'HEAD', null, { runIntegrationCheck: true });
+  assert.equal(output.status, 'passed', JSON.stringify(output.integrationCheck));
+  assert.equal(output.integrationCheck.status, 'pass');
+  // The checked worktree's HEAD is the real commit, so a --local clone works.
+  assert.equal(output.integrationCheck.treeId, output.whitespace.tree);
+  assert.deepEqual(await snapshot(root), before);
+  assert.equal(git(root, ['worktree', 'list']).split('\n').filter(Boolean).length, 1);
+  assert.deepEqual(await readdir(join(root, '.git/worktrees')).catch(error => error.code === 'ENOENT' ? [] : Promise.reject(error)), []);
+});

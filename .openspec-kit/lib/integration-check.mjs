@@ -128,14 +128,18 @@ function recordResult(fields) {
   };
 }
 
-function readDeclarationBytes(root, revision) {
+function readDeclarationBytes(root, revision, options = {}) {
   const spec = revision === undefined ? `:${DECLARATION_PATH}` : `${revision}:${DECLARATION_PATH}`;
-  const result = git(root, ['cat-file', 'blob', spec], {encoding: 'buffer', maxBuffer: 8 * 1024 * 1024});
+  const result = git(root, ['cat-file', 'blob', spec], {encoding: 'buffer', maxBuffer: 8 * 1024 * 1024, ...options});
   if (result.error) throw result.error;
-  // A missing path is a normal "nothing declared"; any other git failure is not.
   if (result.status !== 0) {
-    if (/does not exist/u.test(result.stderr ?? '')) return null;
-    throw new Error(`git-failed:cat-file:${(result.stderr ?? '').trim()}`);
+    // This call captures raw bytes, so stderr arrives as a Buffer. git says
+    // "does not exist" when the path is absent everywhere and "exists on disk,
+    // but not in <rev>" when only the named commit lacks it; both mean that
+    // commit declares nothing. Any other git failure is not a declaration.
+    const stderr = Buffer.isBuffer(result.stderr) ? result.stderr.toString('utf8') : (result.stderr ?? '');
+    if (/does not exist|exists on disk, but not in/u.test(stderr)) return null;
+    throw new Error(`git-failed:cat-file:${stderr.trim()}`);
   }
   return result.stdout;
 }
@@ -198,13 +202,30 @@ async function executeDeclaration({command, cwd, env, timeoutSeconds}) {
   });
 }
 
-async function prepareWorktree(root) {
+async function prepareWorktree(root, options = {}) {
   const directory = join(tmpdir(), `osgk-integration-check-${randomUUID()}`);
   return {directory, remove: async () => {
-    git(root, ['worktree', 'remove', '--force', directory]);
+    git(root, ['worktree', 'remove', '--force', directory], options);
     await rm(directory, {recursive: true, force: true});
-    git(root, ['worktree', 'prune']);
+    git(root, ['worktree', 'prune'], options);
   }};
+}
+
+// A temporary object store may supply only object-directory variables. An index
+// file would let a caller silently redirect the checked worktree's own index.
+const STORE_ENV_KEYS = ['GIT_OBJECT_DIRECTORY', 'GIT_ALTERNATE_OBJECT_DIRECTORIES'];
+
+function storeOptions(storeEnv) {
+  if (storeEnv === undefined || storeEnv === null) return {};
+  if (typeof storeEnv !== 'object' || Array.isArray(storeEnv)) throw new Error('store-env-not-a-mapping');
+  const entries = Object.entries(storeEnv).filter(([, value]) => value !== undefined);
+  for (const [key] of entries) {
+    if (!STORE_ENV_KEYS.includes(key)) throw new Error(`store-env-unsupported:${key}`);
+  }
+  const filtered = Object.fromEntries(entries);
+  // Git calls need the full environment plus the store entries; the declared
+  // command receives only the filtered store entries over the caller's `env`.
+  return {entries: filtered, options: {env: {...process.env, ...filtered}}};
 }
 
 /**
@@ -212,27 +233,44 @@ async function prepareWorktree(root) {
  *
  * `root` is the repository checkout. `ref` names a commit to check in an
  * isolated worktree; `declarationFrom` reads the declaration from another
- * commit and runs it in the `ref` tree. The command runs in the checked tree.
+ * commit and runs it in the `ref` tree. `tree` optionally names a merged tree
+ * to place on top of `ref`: the worktree's `HEAD` stays `ref` while its index
+ * and files hold `tree`, so a check that clones the worktree still resolves
+ * `HEAD`. `tree` requires `ref`. The command runs in the checked tree.
+ * `storeEnv` names a temporary object store (object-directory variables only)
+ * holding objects that exist nowhere else; the worktree creation, the tree
+ * placement, the declaration read and the command all run through it, and the
+ * checked worktree keeps its own index. The caller owns that store and its
+ * removal.
  */
-export async function runCheck({root, ref, declarationFrom, env = process.env} = {}) {
+export async function runCheck({root, ref, declarationFrom, tree, env = process.env, storeEnv} = {}) {
+  if (tree !== undefined && ref === undefined) throw new Error('tree-requires-ref');
   const fields = {ref: ref ?? null, declarationFrom: declarationFrom ?? null};
+  const store = storeOptions(storeEnv);
+  const commandEnv = store.entries ? {...env, ...store.entries} : env;
   let worktree;
   try {
     if (ref !== undefined) {
-      const resolvedRef = gitOrThrow(root, ['rev-parse', '--verify', `${ref}^{commit}`]).trim();
-      const resolvedDeclaration = declarationFrom === undefined ? resolvedRef : gitOrThrow(root, ['rev-parse', '--verify', `${declarationFrom}^{commit}`]).trim();
-      const treeId = gitOrThrow(root, ['rev-parse', '--verify', `${resolvedRef}^{tree}`]).trim();
+      const resolvedRef = gitOrThrow(root, ['rev-parse', '--verify', `${ref}^{commit}`], store.options).trim();
+      const resolvedDeclaration = declarationFrom === undefined ? resolvedRef : gitOrThrow(root, ['rev-parse', '--verify', `${declarationFrom}^{commit}`], store.options).trim();
+      const treeId = tree === undefined
+        ? gitOrThrow(root, ['rev-parse', '--verify', `${resolvedRef}^{tree}`], store.options).trim()
+        : gitOrThrow(root, ['rev-parse', '--verify', `${tree}^{tree}`], store.options).trim();
       fields.ref = resolvedRef;
       fields.declarationFrom = declarationFrom === undefined ? null : resolvedDeclaration;
-      const bytes = readDeclarationBytes(root, resolvedDeclaration);
+      const bytes = readDeclarationBytes(root, resolvedDeclaration, store.options);
       if (bytes === null) return recordResult({...fields, status: 'none-declared', treeId});
       const parsed = parseDeclaration(bytes.toString('utf8'));
       if (!parsed.ok) {
         return recordResult({...fields, status: 'invalid-declaration', treeId, declarationDigest: digestDeclaration(bytes), reason: parsed.reason});
       }
-      worktree = await prepareWorktree(root);
-      gitOrThrow(root, ['worktree', 'add', '--detach', worktree.directory, resolvedRef]);
-      const outcome = await executeDeclaration({command: parsed.declaration.command, cwd: worktree.directory, env, timeoutSeconds: parsed.declaration.timeoutSeconds});
+      worktree = await prepareWorktree(root, store.options);
+      gitOrThrow(root, ['worktree', 'add', '--detach', worktree.directory, resolvedRef], store.options);
+      // Place the merged tree on top of `ref` without moving `HEAD`: the index
+      // and working files hold `tree`, so `git write-tree` reproduces it and a
+      // `--local` clone of the worktree materializes the real `HEAD`.
+      if (tree !== undefined) gitOrThrow(worktree.directory, ['read-tree', '--reset', '-u', treeId], store.options);
+      const outcome = await executeDeclaration({command: parsed.declaration.command, cwd: worktree.directory, env: commandEnv, timeoutSeconds: parsed.declaration.timeoutSeconds});
       return finishRecord({fields, treeId, bytes, declaration: parsed.declaration, outcome});
     }
 

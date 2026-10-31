@@ -221,8 +221,8 @@ with these exact values:
      never carry older branch strategy or revert other text added at **T**.
      If the entry already says Done for this change, record a no-op.
 
-   Before the real archive, run the practice archive:
-   `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change <name> --target-ref <T> --json`
+   Before the real archive, run the practice archive with the pre-archive gate:
+   `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change <name> --target-ref <T> --run-integration-check --json`
    When a Status edit was prepared, append
    `--roadmap-file roadmaps/<collection>/roadmap.md` to include that file in the
    quarantined merge tree. Omit it for standalone, no-write or already-Done
@@ -232,6 +232,13 @@ with these exact values:
    HEAD-to-spec whitespace safeguard, and checks the full prospective merge
    against **T**, including the archived payload. Its temporary copy,
    index and Git objects stay outside the repository and are removed afterward.
+   With `--run-integration-check` the helper then checks the merged tree on top
+   of the real **T** commit: its temporary worktree's `HEAD` stays **T** while
+   its index and files hold the merged tree, so no commit is created and nothing
+   gets a ref. It runs the declared check there, once from **T**'s declaration
+   and once from the change branch's when they differ. The output carries
+   `integrationCheck` with the status, the checked tree id, **T**'s commit id and
+   each run's declaration commit, digest and record.
    Apply [bounded completion whitespace checks](../../../.openspec-kit/standards/operations-and-handoffs.md#apply-bounded-completion-whitespace-checks).
    Append repeatable `--preserved-evidence <source-path>` only for reviewed
    immutable captured outputs. Record raw diagnostics, exact byte proofs and
@@ -288,11 +295,24 @@ with these exact values:
    Every other unresolved result follows the judged-stop procedure below.
    Leave the change active and record its evidence before stopping. A setup
    failure requires its exact prerequisite; never bypass the rehearsal.
+   On `integration-check-failed`, restore and record as above, then route by the
+   run records. A `fail`, or an `invalid-declaration` held by the change branch,
+   is a delivery defect: return the change to Change Execute, whose correction
+   then follows the stale-review rule and returns here, where this step restarts
+   from the beginning. An `invalid-declaration` held only by **T**, with no
+   change-side edit, is a project-configuration stop for the owner. Nothing is
+   archived, linked, synchronized or integrated either way. Only an exact owner
+   waiver under the shared override rule may continue past the failure; it must
+   name this change, the failing result, the checked tree id and the risk, and
+   Complete then records `pre-integration check: waived` with that tree id and
+   never describes the check as passed.
    Do not add a merge to **A..C** except this verified mechanical merge or
    the one permitted at step 11. A serious protected-meaning change returns
    to Execute, Update and Review rather than being resolved here.
-   Save the passing rehearsal JSON outside the repository for the step 7
-   comparison. After that comparison passes, apply only the prequalified exact
+   When the gate passes, record `integrationCheck` and its tree id in the active
+   `evidence.md` before the real archive; when its status is `none-declared`,
+   record `pre-integration check: none declared` once instead. Then save the
+   passing rehearsal JSON outside the repository for the step 7 comparison. After that comparison passes, apply only the prequalified exact
    spec-output correction, checking its original bytes first. Report output
    drift as `archive-divergence` and follow step 7, not as a whitespace failure.
    Rerun strict
@@ -305,7 +325,8 @@ with these exact values:
    and the judged-stop report below.
 6. Keep OpenSpec archival independent from Paseo workspace retention. Invoke
    `node .openspec-kit/bin/openspec-native.mjs archive <change> --json --yes` exactly once after all OpenSpec
-   completion guards pass; do not archive a Paseo workspace as part of ordinary
+   completion guards pass and only after step 5's gate has passed or been exactly
+   waived; do not archive a Paseo workspace as part of ordinary
    completion. Record its exact identity as retained by default even when
    workspace safety guards pass. Human-managed Paseo workspaces, backing
    worktrees and branches remain retained. Only the creation-time temporary-test
@@ -421,23 +442,26 @@ with these exact values:
     checkpoint descending from **C**, and give the judged-stop report. Name
     [Resume after the real archive](#resume-after-the-real-archive) as the route.
     Then, before choosing the route, run the pre-integration gate. Compute the
-    exact tree integration will produce: **C**'s tree when **T** is an ancestor
-    of **C**, otherwise the conflict-free `git merge-tree --write-tree T C`
-    result. Wrap it in a throwaway two-parent commit
-    (`git commit-tree <tree> -p T -p C`) with no ref, and run
-    `./osgk integration-check run --ref <throwaway>` on the declaration found in
-    **T**. When **C** holds a different or newly added declaration, run that one
-    too against the same tree. Every run must pass; record each result and the
-    tree id in `evidence.md` and compare the recorded tree with the tree step 12
-    integrates. When neither declares a check, record
-    `pre-integration check: none declared` once and continue. A `fail` or
-    `invalid-declaration` stops before any integration effect: record it, then
-    give the judged-stop report naming
-    [Resume after the real archive](#resume-after-the-real-archive). Only an
-    exact owner waiver under the shared override rule may continue; disclose the
-    failure and risk, record `pre-integration check: waived`, and never describe
-    the check as passed
+    exact integrated tree **I**: **C**'s tree when **T** is an ancestor of **C**,
+    otherwise the conflict-free `git merge-tree --write-tree T C` result. Step
+    5's result is never reused. Always rerun the check on **I**: wrap it in a
+    throwaway two-parent commit (`git commit-tree <tree> -p T -p C`) with no
+    ref, run `./osgk integration-check run --ref <throwaway>` on the declaration
+    found in **T**, and on **C**'s when it differs, and record that result as the
+    pre-integration result for **I**. Record **X** (step 5's checked tree),
+    **I**, **T** and every run's record. Every run must pass. When neither declares
+    a check, record `pre-integration check: none declared` once and continue.
+    A `fail` or `invalid-declaration` stops before any integration effect:
+    record the full result, commit
+    `complete: recovery checkpoint after pre-integration check failure for <name>`,
+    record a stop of kind `pre-integration-check` in the archived `evidence.md`,
+    and give the judged-stop report naming
+    [Resume after the real archive](#resume-after-the-real-archive) and the
+    archived-correction route. Only an exact owner waiver under the shared
+    override rule may continue; disclose the failure and risk, record
+    `pre-integration check: waived`, and never describe the check as passed
     ([rules](../../../.openspec-kit/standards/testing-and-evidence.md#run-the-projects-declared-pre-integration-check)).
+    Step 12 integrates only a tree whose pre-integration runs all passed or are covered by a recorded waiver.
 12. Select the route only after step 11's rechecks and reconciliation:
     - **Publishing:** `balanced`, `always`, or `manual` with an exact remote
       grant. Invoke the shared command below; do not create **M**, push or
@@ -574,9 +598,13 @@ absent active change. Before any effect, verify all four conditions:
 3. The recovery checkpoint is not an ancestor of freshly qualified **T**. If
    already integrated, refuse resumption without changing anything.
 4. Archived `evidence.md` identifies the stop: archive divergence, post-archive
-   whitespace or validation failure, post-archive archive warning, or an
-   integration stop after real archive. Each stop must have committed a recovery
-   checkpoint before stopping.
+   whitespace or validation failure, post-archive archive warning, an
+   integration stop after real archive, or a `pre-integration-check` stop with
+   its recovery checkpoint. Each stop must have committed a recovery checkpoint
+   before stopping. A `pre-integration-check` stop additionally needs Change
+   Execute's recorded correction and Change Review's no-defect finding in the
+   archived `evidence.md` before this route resumes at step 11; without them,
+   name the archived-correction route instead of continuing.
 
 If any condition is missing, ambiguous or false, stop with the exact state and
 the decision or evidence needed. Do not infer acceptance or silently qualify a
@@ -612,6 +640,11 @@ resolves to the archive; skip an evidence section if its heading is present.
 After an integration stop, preserve existing **C**, skip steps 8–10 and resume
 at step 11, then re-enter step 12's publishing/local-only route selection.
 Later fixes descend from **C** and their tip becomes new **C**.
+After a `pre-integration-check` stop, resume at step 11 with the correction's
+descendant as **C**, rerun the gate on the integrated tree and continue only
+after every re-run passes or an exact waiver is recorded. The correction itself belongs to Change
+Execute's archived-correction mode, and its check to Change Review's
+archived-correction review; neither runs from this route.
 For other stop kinds, continue unfinished steps 8–13: separate strategy
 handoff, final strict validation and whitespace checks, **C**, step 12's
 route selection and its integration, publication and cleanup. Preserve the recovery checkpoint in **C**.
@@ -620,8 +653,9 @@ proof of later writes.
 
 Never archive again, unarchive, make a serious change, apply another judged
 resolution without the owner's exact grant, edit acceptance or review records,
-reopen acceptance, or re-enter Change Execute or Change Review through this
-resumption route. The prohibition on requirement-meaning edits admits no serious
+reopen acceptance, or implement the correction here: Change Execute and Change
+Review enter the archived change through their own archived-correction modes
+under their own eligibility checks, not as steps of this resumption route. The prohibition on requirement-meaning edits admits no serious
 change and no other judged resolution without an owner-approved judged-stop grant.
 A defect requiring any forbidden effect stops with exact archived state and the
 owner's required decision; it does not broaden this route.
@@ -646,7 +680,10 @@ owner's required decision; it does not broaden this route.
 - **Return:** For a recorded review blocker, use “Qualify the Review record
   and decide on blockers” before any automatic referral. Use the lifecycle
   owner named by the authority gate for other missing prerequisites. Route
-  strategic roadmap ambiguity to Roadmap Develop.
+  strategic roadmap ambiguity to Roadmap Develop. Route a pre-archive
+  `integration-check-failed` defect, or an invalid change-owned declaration, to
+  Change Execute, and an invalid declaration held only by **T** to the owner as
+  a project-configuration stop.
 - **Mutations while unresolved:** None before mutation. After a partial
   failure, record only the exact recovery evidence and qualified recovery
   checkpoint required by the completion contract; later continuation must pass

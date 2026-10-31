@@ -8,6 +8,7 @@ import { isAbsolute, join, resolve, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { resolveRuntime, runRuntime } from '../lib/openspec-runtime/index.mjs';
 import { lineEndingKind } from '../lib/line-endings.mjs';
+import { runCheck } from '../lib/integration-check.mjs';
 
 const result = (status, paths = [], detail = null) => ({ status, paths, detail });
 function git(repo, args, env = process.env) {
@@ -289,7 +290,7 @@ export async function rehearse(repo, change, targetRef, roadmapFile = null, opti
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(change)) throw new Error('Expected an active change identity.');
     const runtime = resolveRuntime({ root: repo });
     if (!runtime) throw new Error('A project-selected shared runtime is required.');
-    checked(repo, ['rev-parse', '--verify', `${targetRef}^{commit}`]);
+    const targetCommit = checked(repo, ['rev-parse', '--verify', `${targetRef}^{commit}`]);
     let roadmapMode;
     if (roadmapFile !== null) {
       if (typeof roadmapFile !== 'string' || !/^roadmaps\/[a-z0-9]+(?:-[a-z0-9]+)*\/roadmap\.md$/.test(roadmapFile)) {
@@ -446,6 +447,36 @@ export async function rehearse(repo, change, targetRef, roadmapFile = null, opti
         output.specCombination.status = 'spec-combination-mismatch';
       }
     }
+    // Opt-in pre-archive gate: the tree the real archive would integrate is
+    // checked before any archive effect. No commit is created and nothing is
+    // given a ref: the checked worktree sits on the real T commit with the
+    // merged tree read into its index and files.
+    if (options.runIntegrationCheck && output.status === 'passed') {
+      const treeId = output.whitespace.tree;
+      const storeEnv = { GIT_OBJECT_DIRECTORY: env.GIT_OBJECT_DIRECTORY, GIT_ALTERNATE_OBJECT_DIRECTORIES: env.GIT_ALTERNATE_OBJECT_DIRECTORIES };
+      const declarationAt = ref => {
+        const row = git(repo, ['rev-parse', '--verify', '--quiet', `${ref}:.osgk/integration-check.yaml`], env);
+        return row.status === 0 ? row.stdout.trim() : null;
+      };
+      const targetDeclaration = declarationAt(targetCommit);
+      const branchDeclaration = declarationAt('HEAD');
+      const runs = [];
+      const attempt = async from => {
+        const record = await runCheck({ root: repo, ref: targetCommit, tree: treeId, declarationFrom: from, storeEnv });
+        runs.push({ declarationFrom: record.declarationFrom ?? from, declarationDigest: record.declarationDigest, status: record.status, record });
+      };
+      await attempt(targetCommit);
+      if (branchDeclaration !== targetDeclaration) await attempt('HEAD');
+      const decided = runs.map(run => run.status).filter(status => status !== 'none-declared');
+      const status = decided.length === 0 ? 'none-declared'
+        : decided.every(entry => entry === 'pass') ? 'pass' : decided.find(entry => entry !== 'pass');
+      output.integrationCheck = { status, treeId, targetCommit, runs };
+      if (status !== 'pass' && status !== 'none-declared') {
+        output.status = 'integration-check-failed';
+        output.paths = [];
+        output.detail = { integrationCheck: output.integrationCheck };
+      }
+    }
     if (options.normalizeSpecEof) {
       output.corrections = corrections;
       output.originalWhitespace = corrections.map(item => ({ path: item.path, original: item.original, removedBytes: item.removedBytes }));
@@ -458,7 +489,7 @@ export async function rehearse(repo, change, targetRef, roadmapFile = null, opti
   }
 }
 
-const help = `Usage: node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change <id> --target-ref <T> [--roadmap-file roadmaps/<collection>/roadmap.md] [--json]
+const help = `Usage: node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change <id> --target-ref <T> [--roadmap-file roadmaps/<collection>/roadmap.md] [--run-integration-check] [--json]
 Rehearse the pinned archive in a temporary copy; validate the specs strictly, then check
 full prospective integration whitespace and merging with T. A second quarantined
 archive onto T specs proves the merged touched specs combine with the accepted delta.
@@ -488,9 +519,19 @@ or edit nothing.
 
 --normalize-spec-eof optionally removes only unambiguous surplus terminal blank
 lines from disposable synchronized Markdown specs; real files remain unchanged.
+--run-integration-check is opt-in and runs only after every other practice check
+passes. It checks the merged tree on top of the real T commit: the temporary
+worktree's HEAD stays T while its index and files hold the merged tree, so no
+commit is created and nothing gets a ref. The declared check runs there, first
+from T's declaration and then, when different, the change branch's.
+Output adds integrationCheck: {status, treeId, targetCommit, runs}; a non-passing
+check makes the status integration-check-failed with paths [] and the runs in
+detail. Nothing is written to the real repository; the worktree and its
+metadata are removed before the helper returns.
 The real repository is unchanged; temporary files are removed. No result JSON file is written.
 Statuses: passed, archive-blocked, archive-warning, specs-invalid, whitespace-failed,
-merge-conflict, archive-divergence, spec-combination-mismatch, setup-failed.
+merge-conflict, archive-divergence, spec-combination-mismatch, integration-check-failed,
+setup-failed.
 Merge conflicts include resolution: [{path, class}] (whitespace, generated or judgment)
 and mechanical, true only when every conflict is mechanically classed. Classification writes nothing.
 Exit codes: 0 for passed; 1 for every failure. --json prints {status, paths, detail}.
@@ -501,7 +542,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   else {
     let change, targetRef, roadmapFile = null, json = false, invalid = false;
     const preservedEvidence = [];
-    let normalizeSpecEof = false, comparePath, sourceRef, writeSpecs;
+    let normalizeSpecEof = false, runIntegrationCheck = false, comparePath, sourceRef, writeSpecs;
     for (let i = 0; i < args.length; i++) {
       if (args[i] === '--change') change = args[++i];
       else if (args[i] === '--target-ref') targetRef = args[++i];
@@ -520,6 +561,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
         else comparePath = args[++i];
       }
       else if (args[i] === '--normalize-spec-eof') normalizeSpecEof = true;
+      else if (args[i] === '--run-integration-check') runIntegrationCheck = true;
       else if (args[i] === '--preserved-evidence') {
         if (!args[i + 1] || args[i + 1].startsWith('--')) invalid = true;
         else preservedEvidence.push(args[++i]);
@@ -529,14 +571,14 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     }
     let output;
     if (invalid || !change || ((comparePath || sourceRef || writeSpecs)
-      ? targetRef || roadmapFile || normalizeSpecEof || preservedEvidence.length || (comparePath ? sourceRef || writeSpecs : !sourceRef || !writeSpecs)
+      ? targetRef || roadmapFile || normalizeSpecEof || runIntegrationCheck || preservedEvidence.length || (comparePath ? sourceRef || writeSpecs : !sourceRef || !writeSpecs)
       : !targetRef)) output = result('setup-failed', [], help);
     else if (comparePath) {
       try { output = await compareSynced(process.cwd(), JSON.parse(await readFile(comparePath, 'utf8'))); }
       catch (error) { output = result('setup-failed', [], error.message); }
     } else if (sourceRef) output = await rehearseFromRef(process.cwd(), change, sourceRef, writeSpecs);
-    else output = await rehearse(process.cwd(), change, targetRef, roadmapFile, { preservedEvidence, normalizeSpecEof });
-    process.stdout.write(json || output.status !== 'passed' || output.whitespace?.findings.length ? `${JSON.stringify(output, null, 2)}\n` : 'Archive rehearsal passed.\n');
+    else output = await rehearse(process.cwd(), change, targetRef, roadmapFile, { preservedEvidence, normalizeSpecEof, runIntegrationCheck });
+    process.stdout.write(json || output.status !== 'passed' || output.whitespace?.findings.length ? `${JSON.stringify(output, null, 2)}\n` : output.integrationCheck ? `Archive rehearsal passed. Pre-integration check: ${output.integrationCheck.status}.\n` : 'Archive rehearsal passed.\n');
     process.exitCode = output.status === 'passed' ? 0 : 1;
   }
 }

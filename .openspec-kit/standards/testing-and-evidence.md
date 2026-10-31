@@ -166,19 +166,75 @@ Only exit `0` within the timeout is `pass`. A non-zero exit, timeout, start
 failure or dirty checkout is `fail`; a dirty checkout runs nothing. The helper
 exits `0` for `pass` and `none-declared` and non-zero otherwise.
 
+**Gate position.** Change Complete gates the archive on this check, so a
+delivery defect is found while the change is still active and Change Execute can
+correct it.
+
+- Before the real archive: once the practice archive and its strict validation,
+  whitespace and merge checks pass, Change Complete runs
+  `openspec-archive-rehearsal.mjs --run-integration-check`. The helper checks the
+  merged tree on top of the real `T` commit: its temporary worktree's `HEAD`
+  stays `T` while its index and files hold the merged tree, so no commit is
+  created and nothing gets a ref. It runs the declaration found in `T` and, when
+  the change branch holds a different or newly added declaration, that one too,
+  and reports `integrationCheck` with the checked tree id, `T`'s commit id, each
+  declaration's commit id and digest, and each run's record. Nothing in the real
+  repository changes and the worktree and its metadata are removed.
+- At the pre-integration step: after the completion checkpoint `C`, Complete
+  computes the exact tree integration will produce and reruns the check there.
+  The pre-archive result is never reused (see **Rerun** below).
+
 **Which workflow runs it.** Change Execute runs it on its staged delivery before
 its checkpoint and records the result in `evidence.md`; the recorded tree is the
-staged delivery before that record is added. Change Complete is the gate: after
-its currency rechecks and before route selection, it computes the exact tree
-integration will produce, runs the declaration found in the default tip and any
-different declaration in the completion checkpoint on that tree, and requires
-every run to pass. Change Review confirms Execute's record matches the delivery
-checkpoint apart from the change's own `evidence.md` and flags any edit to the
-declaration; it does not rerun the check.
+staged delivery before that record is added. Change Complete is the gate
+described above and requires every run to pass. Change Review confirms Execute's
+record matches the delivery checkpoint apart from the change's own `evidence.md`
+and flags any edit to the declaration; it does not rerun the check.
+
+**Failure routing.** A `fail` or `invalid-declaration` result makes no archive,
+link, specification, roadmap or integration effect, and its full result is
+recorded.
+
+- Before the real archive the change stays active. Complete restores any prepared
+  roadmap file to its preparation-entry bytes, verifies the restoration, records
+  the full result in the active `evidence.md`, and stops.
+- Routing: a failing command or an invalid declaration held by the change branch
+  is a delivery defect returned to Change Execute. An invalid declaration held
+  only by `T`, with no change-side edit, is a project-configuration stop for the
+  owner. After Execute corrects the defect, review of the new delivery follows the
+  stale-review rule, and Complete reruns the practice archive and the gate from
+  the start.
+- After the real archive the recovery rule below applies.
+
+**Rerun.** The pre-archive result is not reused. At the pre-integration step
+Complete always reruns the declared check on the exact integrated tree, using a
+throwaway two-parent commit with no ref, and records both the pre-archive checked
+tree and the integrated tree with every run's result. Rerunning on the tree that
+will integrate costs one run and removes any need to prove that an earlier result
+still applies. Complete integrates only a tree whose runs all passed or whose
+failing result carries an exact waiver.
 
 **Waiver.** Only an exact owner override under the shared rule may continue past
-a failing check. The workflow discloses the failure and risk, records
-`pre-integration check: waived`, and never records or describes a pass.
+a failing check. The waiver names the change, the failing result, the checked
+tree id and the risk. The workflow discloses the failure and risk, records
+`pre-integration check: waived` with that tree id, and never records or describes
+a pass. A waiver covers that result on that tree only: a rerun on a different
+tree is a separate result, and its failure needs its own exact waiver.
+
+**Recovery for an already-archived change.** When the check fails for a change
+already archived on its own unintegrated branch, including one archived by an
+earlier Kit version and a failed pre-integration rerun, Complete performs no
+further archive, link, roadmap or integration effect and implements nothing. It
+commits `complete: recovery checkpoint after pre-integration check failure for
+<name>`, records a stop of kind `pre-integration-check` in the archived
+`evidence.md`, and names the correction route and the owner waiver. Change
+Execute then changes implementation files only, appends the correction and a
+fresh passing result to the archived `evidence.md`, and checkpoints; Change
+Review checks that correction and records its finding in the archived
+`evidence.md`; Complete resumes at the pre-integration step with the correction's
+descendant as `C`. Neither workflow edits `.osgk/integration-check.yaml` in that
+mode without the owner's exact approval, and a fix that would change accepted
+meaning needs a new change. Unarchiving stays forbidden.
 
 **No declaration.** Nothing about integration changes. Execute and Complete each
 record the single line `pre-integration check: none declared`.
