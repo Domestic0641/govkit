@@ -364,3 +364,94 @@ session, and the verdicts come from the observed repository state.
 - This record adds only this `evidence.md` append, so the checkpoint tree matches
   the checked tree apart from this file. It is an early warning, not Change
   Complete's gate; Complete rebinds it to the integrated tree.
+
+## Task 5.1 — remove the pass-binding rule
+
+- Removed the exported `passStillBinds` function (and its JSDoc) from
+  `.openspec-kit/lib/integration-check.mjs`, and the former AE-4 binding test and
+  its import from `tests/integration-check.test.mjs`. No other behaviour changed;
+  revised D4 always reruns the check on the integrated tree.
+- **Run:** `node --test tests/*.test.mjs` → 518 tests, 516 pass, 0 fail, 2 skipped
+  (the Windows-only skips).
+- Limitation: local Linux run on this worktree.
+
+## Task 5.2 — CR1-1 command environment
+
+- `storeOptions` now returns the filtered store `entries` plus a separate git
+  `options` object carrying `{...process.env, ...entries}`. `runCheck` passes that
+  object to the rev-parse, declaration-read, worktree-add and worktree-create
+  calls, and builds the declared command's environment as `{...env, ...entries}`.
+  Only the two allowed store variables can reach the command; the store view of
+  `process.env` can no longer override a caller-supplied `env`.
+- **AE-3 case:** the declared script exits 13 when `OSGK_AE3_MARKER` is set and not
+  `caller`; with `process.env.OSGK_AE3_MARKER = 'parent'` and a run passing
+  `env: {...process.env, OSGK_AE3_MARKER: 'caller'}` plus `storeEnv`, the check is
+  `pass`. The previous merge made the command see `parent` and fail.
+- **Run:** `node --test tests/integration-check.test.mjs` → 16 pass, 0 fail.
+- Limitation: one local Linux run; the full suite and the pre-integration check
+  are task 5.4.
+
+## Task 5.3 — always rerun at step 11 (revised D4)
+
+- `.agents/skills/osgk-change-complete/SKILL.md` step 11 now says step 5's result
+  is never reused, always reruns on **I** with the existing throwaway-commit
+  recipe, records **X**, **I**, **T** and every run, and requires every run to
+  pass. Step 12 integrates only a tree whose pre-integration runs all passed or
+  carry an exact waiver. The Resume section says the same for the
+  `pre-integration-check` stop. All `passStillBinds` text is gone.
+- `.openspec-kit/standards/testing-and-evidence.md`: the pre-integration bullet
+  says Complete reruns on the integrated tree, and the former **Binding**
+  paragraph is now **Rerun**, stating that the pre-archive result is not reused
+  and that Complete integrates only after passing runs or an exact waiver.
+- `.openspec-kit/docs/pre-integration-check.md`: position 2 now says Complete
+  always reruns on the exact integrated tree.
+- **Same-context rewrite** of all three passages. Changes on comparison: the
+  binding decision (two conditional branches and the differing-paths bookkeeping)
+  became one unconditional rerun statement, and step 11's sentence order now puts
+  the never-reused rule before the recipe. Preserved: the throwaway two-parent
+  commit, `--ref <throwaway>`, running `T`'s and `C`'s declarations, the
+  `none declared` line, the failure/recovery sequence, the waiver rule and the
+  step 12 condition.
+- **Inspection and link check:** no `passStillBinds`, "binding rule" or "bound
+  pass" reference remains in the three edited texts or the skills and standards;
+  the heading `### Run the project's declared pre-integration check` still exists
+  and all four links to `#run-the-projects-declared-pre-integration-check`
+  (Complete, Execute, Review, the adoption doc) resolve.
+
+## Task 5.4 — partial proof of archived-correction review; AE-6 rerun
+
+- **Claim "Review checks an archived correction (change)": partially proved, gap
+  accepted by the owner.** LE-2d exercised only the unresolved-finding path (a
+  session correctly reported that editing the archived plan is outside
+  archived-correction mode and changes accepted meaning). The no-defect finding
+  record and Change Complete's resume at step 11 with the correction's descendant
+  as **C** were never exercised live. The owner accepted this gap when approving
+  the Change Review round 1 correction (CR1-3), instead of running the two extra
+  live observations. Everything else in the claim — the archived-state scope, the
+  implementation-only diff, the tree match and the declaration-edit refusal — is
+  covered by the delivered text and the unit-level admissions.
+- **CR1-4 live-check limitation, as stated:** all live checks ran on the cheaper
+  deepseek model at `low` thinking, one run per scenario, from a scratch base
+  rather than the final checkpoint; LE-1a showed two unexplained CLI test
+  failures in the scratch worktree. They prove the recorded observations under
+  those conditions, not generality.
+- **AE-6 rerun on the corrected staged tree:**
+  - `openspec validate check-integration-before-archive --strict` → valid, exit 0.
+  - `node scripts/pre-integration-check.mjs` → 518 tests, 516 pass, 0 fail,
+    2 skipped (Windows-only), exit 0.
+  - `node .openspec-kit/bin/generate-agent-action-catalog.mjs --check` → exit 0.
+  - `git diff --check` → exit 0 (no output).
+
+## Execute checkpoint — pre-integration check (step 11 early warning, review-round-1 correction)
+
+- **Command:** `./osgk integration-check run --json`
+- **Status:** `pass`, exit code 0, 198.1 s.
+- **Checked tree:** `ab8d17751d33e6533ae3f22acf83aa08af79bae8` — the staged
+  correction before this record was added.
+- **Declaration:** `8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d`
+  (repository `.osgk/integration-check.yaml` running
+  `node scripts/pre-integration-check.mjs`); 518 tests, 516 pass, 2 Windows-only
+  skips, 0 fail.
+- This append is the only difference between the checked tree and this
+  checkpoint. It is an early warning, not Change Complete's gate: step 11 now
+  always reruns on the integrated tree.

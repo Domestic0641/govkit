@@ -443,17 +443,12 @@ with these exact values:
     Then, before choosing the route, run the pre-integration gate. Compute the
     exact integrated tree **I**: **C**'s tree when **T** is an ancestor of **C**,
     otherwise the conflict-free `git merge-tree --write-tree T C` result. Step
-    5's pass stands only when
-    `passStillBinds({repo, recorded, integratedTree, targetCommit, declarations, archivePath})`
-    from `.openspec-kit/lib/integration-check.mjs` returns `binds: true`: the
-    same **T**, the same declaration digests in **T** and **C**, and the checked
-    tree **X** differing from **I** at most in the archived change's own
-    `evidence.md`. Record **X**, **I**, **T**, the checked **T** and the
-    differing paths. Otherwise rerun the check on **I**: wrap it in a throwaway
-    two-parent commit (`git commit-tree <tree> -p T -p C`) with no ref, run
-    `./osgk integration-check run --ref <throwaway>` on the declaration found in
-    **T**, and on **C**'s when it differs, and treat that result as the
-    replacement for the earlier pass. Every run must pass. When neither declares
+    5's result is never reused. Always rerun the check on **I**: wrap it in a
+    throwaway two-parent commit (`git commit-tree <tree> -p T -p C`) with no
+    ref, run `./osgk integration-check run --ref <throwaway>` on the declaration
+    found in **T**, and on **C**'s when it differs, and record that result as the
+    pre-integration result for **I**. Record **X** (step 5's checked tree),
+    **I**, **T** and every run's record. Every run must pass. When neither declares
     a check, record `pre-integration check: none declared` once and continue.
     A `fail` or `invalid-declaration` stops before any integration effect:
     record the full result, commit
@@ -465,7 +460,7 @@ with these exact values:
     override rule may continue; disclose the failure and risk, record
     `pre-integration check: waived`, and never describe the check as passed
     ([rules](../../../.openspec-kit/standards/testing-and-evidence.md#run-the-projects-declared-pre-integration-check)).
-    Step 12 integrates only a tree with a bound pass or a recorded waiver.
+    Step 12 integrates only a tree whose pre-integration runs all passed or are covered by a recorded waiver.
 12. Select the route only after step 11's rechecks and reconciliation:
     - **Publishing:** `balanced`, `always`, or `manual` with an exact remote
       grant. Invoke the shared command below; do not create **M**, push or
@@ -646,7 +641,7 @@ at step 11, then re-enter step 12's publishing/local-only route selection.
 Later fixes descend from **C** and their tip becomes new **C**.
 After a `pre-integration-check` stop, resume at step 11 with the correction's
 descendant as **C**, rerun the gate on the integrated tree and continue only
-after a bound pass or an exact waiver. The correction itself belongs to Change
+after every re-run passes or an exact waiver is recorded. The correction itself belongs to Change
 Execute's archived-correction mode, and its check to Change Review's
 archived-correction review; neither runs from this route.
 For other stop kinds, continue unfinished steps 8–13: separate strategy

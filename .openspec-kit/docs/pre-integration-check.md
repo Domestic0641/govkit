@@ -56,10 +56,9 @@ Only `pass` is a pass.
      that one too, and reports the checked tree id, `T`'s commit id and each
      declaration's digest. Nothing in the repository changes.
   2. **At the pre-integration step.** After the completion checkpoint, Complete
-     recomputes the tree integration will produce. The earlier pass stands when
-     `T` and the declaration digests are unchanged and the two trees differ only
-     in the change's own `evidence.md`; otherwise Complete reruns the check
-     there, and that result replaces the earlier pass.
+     recomputes the exact tree integration will produce and always reruns the
+     check there. The earlier result is never reused; rerunning on the tree that
+     will integrate is simpler than proving the first result still applies.
 - **Change Review** confirms Execute recorded a `pass` (or `none-declared`)
   whose tree matches the delivered checkpoint apart from `evidence.md`, and
   flags any edit to the declaration. Review does not rerun the check.

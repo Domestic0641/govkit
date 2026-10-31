@@ -12,7 +12,6 @@ import {
   exitCodeForStatus,
   matchesCheckpoint,
   parseDeclaration,
-  passStillBinds,
   runCheck,
 } from '../.openspec-kit/lib/integration-check.mjs';
 
@@ -299,7 +298,9 @@ test('AE-3 a commit that exists only in a supplied temporary object store is che
       + "const head = execFileSync('git', ['rev-parse', 'HEAD'], {encoding: 'utf8'}).trim();\n"
       + "const status = execFileSync('git', ['status', '--porcelain'], {encoding: 'utf8'});\n"
       + "if (!/^[a-f0-9]{40}$/u.test(head)) process.exit(11);\n"
-      + "if (status.trim() !== '') process.exit(12);\n");
+      + "if (status.trim() !== '') process.exit(12);\n"
+      + "const marker = process.env.OSGK_AE3_MARKER;\n"
+      + "if (marker !== undefined && marker !== 'caller') process.exit(13);\n");
     put(dir, 'src/file.txt', 'base\n');
     const base = commit(dir, 'base');
     const baseTree = git(dir, 'rev-parse', `${base}^{tree}`);
@@ -323,6 +324,15 @@ test('AE-3 a commit that exists only in a supplied temporary object store is che
     const worktreeMetadata = () => { try { return readdirSync(join(dir, '.git/worktrees')); } catch (error) { return error.code === 'ENOENT' ? [] : (() => { throw error; })(); } };
     assert.deepEqual(worktreeMetadata(), []);
 
+    // Only the filtered store entries are merged over the caller's command env:
+    // the store's own view of process.env must not override an explicit env value.
+    process.env.OSGK_AE3_MARKER = 'parent';
+    try {
+      const withEnv = await runCheck({ root: dir, ref: storeOnly, declarationFrom: storeOnly, storeEnv,
+        env: { ...process.env, OSGK_AE3_MARKER: 'caller' } });
+      assert.equal(withEnv.status, 'pass', JSON.stringify(withEnv));
+    } finally { delete process.env.OSGK_AE3_MARKER; }
+
     // An index file is never accepted through the store environment.
     await assert.rejects(runCheck({ root: dir, ref: storeOnly, storeEnv: { ...storeEnv, GIT_INDEX_FILE: join(storeRoot, 'index') } }),
       /store-env-unsupported:GIT_INDEX_FILE/u);
@@ -336,46 +346,6 @@ test('AE-3 a commit that exists only in a supplied temporary object store is che
     cleanup(dir);
     rmSync(storeRoot, { recursive: true, force: true });
   }
-});
-
-test('AE-4 a recorded pass binds only an unchanged T, unchanged declarations and an evidence-only difference', () => {
-  const dir = repository();
-  try {
-    const declarationBytes = Buffer.from(declaration(['node', 'scripts/check.mjs']));
-    put(dir, '.osgk/integration-check.yaml', declarationBytes);
-    put(dir, 'openspec/changes/archive/demo/evidence.md', 'base\n');
-    put(dir, 'src/file.txt', 'x\n');
-    const target = commit(dir, 'target');
-    const recordedTree = git(dir, 'rev-parse', `${target}^{tree}`);
-    const declarations = [{ declarationFrom: target, declarationDigest: digestDeclaration(declarationBytes) }];
-    const recorded = { status: 'pass', treeId: recordedTree, targetCommit: target,
-      runs: [{ declarationFrom: target, declarationDigest: digestDeclaration(declarationBytes), status: 'pass' }] };
-    const archivePath = 'openspec/changes/archive/demo';
-    const binds = (extra = {}) => passStillBinds({ repo: dir, recorded, integratedTree: recordedTree,
-      targetCommit: target, declarations, archivePath, ...extra });
-
-    assert.deepEqual(binds(), { binds: true, reason: 'identical-tree', differingPaths: [] });
-
-    put(dir, `${archivePath}/evidence.md`, 'base\nmore\n');
-    const evidenceOnly = git(dir, 'rev-parse', `${commit(dir, 'evidence')}^{tree}`);
-    assert.deepEqual(binds({ integratedTree: evidenceOnly }),
-      { binds: true, reason: 'only-evidence-differs', differingPaths: [`${archivePath}/evidence.md`] });
-
-    put(dir, 'src/file.txt', 'y\n');
-    const otherChange = git(dir, 'rev-parse', `${commit(dir, 'implementation')}^{tree}`);
-    assert.deepEqual(binds({ integratedTree: otherChange }),
-      { binds: false, reason: 'other-paths-differ', differingPaths: [`${archivePath}/evidence.md`, 'src/file.txt'] });
-
-    assert.deepEqual(binds({ targetCommit: git(dir, 'rev-parse', 'HEAD') }),
-      { binds: false, reason: 'target-commit-changed', differingPaths: [] });
-    assert.deepEqual(binds({ declarations: [{ declarationFrom: target, declarationDigest: 'a'.repeat(64) }] }),
-      { binds: false, reason: 'declaration-changed', differingPaths: [] });
-    assert.equal(passStillBinds({ repo: dir, recorded: { ...recorded, status: 'fail' }, integratedTree: recordedTree,
-      targetCommit: target, declarations, archivePath }).reason, 'recorded-not-a-pass:fail');
-    assert.equal(passStillBinds({ repo: dir, recorded: null, integratedTree: recordedTree,
-      targetCommit: target, declarations, archivePath }).reason, 'no-recorded-result');
-    assert.equal(binds({ archivePath: 'openspec/changes/demo', integratedTree: evidenceOnly }).reason, 'archive-path-invalid');
-  } finally { cleanup(dir); }
 });
 
 test('AE-3 a declaration absent from the named commit reports none-declared instead of a setup failure', async () => {

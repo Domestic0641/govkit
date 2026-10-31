@@ -180,8 +180,8 @@ correct it.
   declaration's commit id and digest, and each run's record. Nothing in the real
   repository changes and the worktree and its metadata are removed.
 - At the pre-integration step: after the completion checkpoint `C`, Complete
-  computes the exact tree integration will produce and either stands on the
-  earlier pass or reruns the check there under the binding rule below.
+  computes the exact tree integration will produce and reruns the check there.
+  The pre-archive result is never reused (see **Rerun** below).
 
 **Which workflow runs it.** Change Execute runs it on its staged delivery before
 its checkpoint and records the result in `evidence.md`; the recorded tree is the
@@ -205,15 +205,13 @@ recorded.
   the start.
 - After the real archive the recovery rule below applies.
 
-**Binding.** A pass is bound to the checked tree id, the `T` commit id and the
-digests of the declarations it ran. At the pre-integration step the earlier pass
-stands without a rerun only when `T` and every digest are unchanged and the
-checked tree differs from the integrated tree at most in the archived change's
-own `evidence.md`; `passStillBinds` in `.openspec-kit/lib/integration-check.mjs`
-decides that and reports its reason and differing paths. Anything else reruns the
-check on the integrated tree, and that result replaces the earlier pass. Complete
-records both tree ids and the differing paths, and integrates only a tree that
-has a bound pass or a recorded waiver.
+**Rerun.** The pre-archive result is not reused. At the pre-integration step
+Complete always reruns the declared check on the exact integrated tree, using a
+throwaway two-parent commit with no ref, and records both the pre-archive checked
+tree and the integrated tree with every run's result. Rerunning on the tree that
+will integrate costs one run and removes any need to prove that an earlier result
+still applies. Complete integrates only a tree whose runs all passed or whose
+failing result carries an exact waiver.
 
 **Waiver.** Only an exact owner override under the shared rule may continue past
 a failing check. The waiver names the change, the failing result, the checked

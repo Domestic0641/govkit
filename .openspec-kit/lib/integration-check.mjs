@@ -222,7 +222,10 @@ function storeOptions(storeEnv) {
   for (const [key] of entries) {
     if (!STORE_ENV_KEYS.includes(key)) throw new Error(`store-env-unsupported:${key}`);
   }
-  return {env: {...process.env, ...Object.fromEntries(entries)}};
+  const filtered = Object.fromEntries(entries);
+  // Git calls need the full environment plus the store entries; the declared
+  // command receives only the filtered store entries over the caller's `env`.
+  return {entries: filtered, options: {env: {...process.env, ...filtered}}};
 }
 
 /**
@@ -239,23 +242,23 @@ function storeOptions(storeEnv) {
 export async function runCheck({root, ref, declarationFrom, env = process.env, storeEnv} = {}) {
   const fields = {ref: ref ?? null, declarationFrom: declarationFrom ?? null};
   const store = storeOptions(storeEnv);
-  const commandEnv = store.env ? {...env, ...store.env} : env;
+  const commandEnv = store.entries ? {...env, ...store.entries} : env;
   let worktree;
   try {
     if (ref !== undefined) {
-      const resolvedRef = gitOrThrow(root, ['rev-parse', '--verify', `${ref}^{commit}`], store).trim();
-      const resolvedDeclaration = declarationFrom === undefined ? resolvedRef : gitOrThrow(root, ['rev-parse', '--verify', `${declarationFrom}^{commit}`], store).trim();
-      const treeId = gitOrThrow(root, ['rev-parse', '--verify', `${resolvedRef}^{tree}`], store).trim();
+      const resolvedRef = gitOrThrow(root, ['rev-parse', '--verify', `${ref}^{commit}`], store.options).trim();
+      const resolvedDeclaration = declarationFrom === undefined ? resolvedRef : gitOrThrow(root, ['rev-parse', '--verify', `${declarationFrom}^{commit}`], store.options).trim();
+      const treeId = gitOrThrow(root, ['rev-parse', '--verify', `${resolvedRef}^{tree}`], store.options).trim();
       fields.ref = resolvedRef;
       fields.declarationFrom = declarationFrom === undefined ? null : resolvedDeclaration;
-      const bytes = readDeclarationBytes(root, resolvedDeclaration, store);
+      const bytes = readDeclarationBytes(root, resolvedDeclaration, store.options);
       if (bytes === null) return recordResult({...fields, status: 'none-declared', treeId});
       const parsed = parseDeclaration(bytes.toString('utf8'));
       if (!parsed.ok) {
         return recordResult({...fields, status: 'invalid-declaration', treeId, declarationDigest: digestDeclaration(bytes), reason: parsed.reason});
       }
-      worktree = await prepareWorktree(root, store);
-      gitOrThrow(root, ['worktree', 'add', '--detach', worktree.directory, resolvedRef], store);
+      worktree = await prepareWorktree(root, store.options);
+      gitOrThrow(root, ['worktree', 'add', '--detach', worktree.directory, resolvedRef], store.options);
       const outcome = await executeDeclaration({command: parsed.declaration.command, cwd: worktree.directory, env: commandEnv, timeoutSeconds: parsed.declaration.timeoutSeconds});
       return finishRecord({fields, treeId, bytes, declaration: parsed.declaration, outcome});
     }
@@ -317,42 +320,4 @@ export function matchesCheckpoint(recordedTree, checkpoint, options = {}) {
   if (paths.length === 0) return true;
   const evidencePath = `openspec/changes/${options.change}/evidence.md`;
   return paths.every((path) => path === evidencePath);
-}
-
-/**
- * The binding rule: a recorded pre-archive pass stands for the prospective
- * integrated tree only when the default tip and the declaration digests are
- * unchanged and the two trees differ at most in the archived change's own
- * `evidence.md`. Everything else fails closed, so the caller reruns the check.
- *
- * `recorded` is the saved `integrationCheck` record, `declarations` the current
- * `[{declarationFrom, declarationDigest}]` pairs, and `archivePath` the exact
- * `openspec/changes/archive/<name>` destination.
- */
-export function passStillBinds({repo, recorded, integratedTree, targetCommit, declarations, archivePath} = {}) {
-  const decision = (binds, reason, differingPaths = []) => ({binds, reason, differingPaths});
-  if (!recorded || typeof recorded !== 'object' || Array.isArray(recorded)) return decision(false, 'no-recorded-result');
-  if (recorded.status !== 'pass') return decision(false, `recorded-not-a-pass:${recorded.status ?? 'unknown'}`);
-  if (typeof recorded.treeId !== 'string' || recorded.treeId.length === 0) return decision(false, 'recorded-tree-missing');
-  if (typeof integratedTree !== 'string' || integratedTree.length === 0) return decision(false, 'integrated-tree-missing');
-  if (typeof targetCommit !== 'string' || targetCommit.length === 0) return decision(false, 'target-commit-missing');
-  if (recorded.targetCommit !== targetCommit) return decision(false, 'target-commit-changed');
-  if (!Array.isArray(declarations)) return decision(false, 'declarations-missing');
-  const key = (entry) => `${entry?.declarationFrom ?? ''}:${entry?.declarationDigest ?? ''}`;
-  const recordedDeclarations = (Array.isArray(recorded.runs) ? recorded.runs : []).map(key).sort();
-  const currentDeclarations = declarations.map(key).sort();
-  if (recordedDeclarations.length !== currentDeclarations.length
-    || recordedDeclarations.some((entry, index) => entry !== currentDeclarations[index])) {
-    return decision(false, 'declaration-changed');
-  }
-  if (recorded.treeId === integratedTree) return decision(true, 'identical-tree');
-  const root = repo ?? process.cwd();
-  const result = git(root, ['diff', '--name-only', '--no-ext-diff', recorded.treeId, integratedTree]);
-  if (result.error) throw result.error;
-  const differingPaths = result.status === 0 ? result.stdout.split('\n').filter(Boolean).sort() : [];
-  if (result.status !== 0) return decision(false, 'tree-comparison-failed', differingPaths);
-  if (typeof archivePath !== 'string' || !/^openspec\/changes\/archive\/[^/]+$/u.test(archivePath)) return decision(false, 'archive-path-invalid', differingPaths);
-  const allowed = `${archivePath}/evidence.md`;
-  if (differingPaths.some((entry) => entry !== allowed)) return decision(false, 'other-paths-differ', differingPaths);
-  return decision(true, differingPaths.length === 0 ? 'identical-tree' : 'only-evidence-differs', differingPaths);
 }
