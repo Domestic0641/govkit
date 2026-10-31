@@ -685,3 +685,11 @@ session, and the verdicts come from the observed repository state.
 - **Spec verification:** the five touched accepted specs (`agent-action-runtime`, `change-completion`, `change-execution`, `change-review`, `project-integration-check`) carry the planned modified/added requirements; `openspec validate --specs --strict` → 27 passed, 0 failed. No capability was retired or renamed, so no migration proof applies.
 - **Links:** the change contained no Markdown link or image destinations, so the archived link inventory and rewrite set are empty. No incoming links or executable dependencies referenced the retiring active-change path; `git diff --check` → exit 0.
 - **Roadmap effect:** standalone route recorded at the pre-archive gate; the origin-item Done edit is a recorded no-op and no roadmap file was written.
+
+## Complete — pre-integration gate on the integrated tree (step 11, 2026-10-31)
+
+- **Lineage:** accepted checkpoint **A** `bfa53b35`; completion checkpoint **C** `4bd7879b`; target **T** `d60d7033` (`main`, unchanged since the practice archive). **T** is an ancestor of **C**, so the integrated tree **I** is **C**'s tree.
+- **Wrapped ref:** throwaway two-parent commit `d4e0d311` (`git commit-tree ac003cf6 -p d60d7033 -p 4bd7879b`) with no ref.
+- **Command:** `./osgk integration-check run --ref d4e0d311 --json`
+- **Status:** `pass`, exit 0; `treeId` `ac003cf639daf2b40f85e2fc5de80fc46bfcdca8`; declaration digest `8064a6c3…` (from **T**); 174.1 s; 519 tests, 517 pass, 2 Windows-only skips, 0 fail. **C** and **T** declare the same file, so the two-declaration rule ran it once.
+- **Earlier result:** step 5's checked tree **X** `f6afd34d` also passed. The step 11 gate was rerun rather than reused.
