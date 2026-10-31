@@ -40,3 +40,7 @@ The owner asked whether the solution was overengineered and approved ("approve."
 - **Commands:** `node --test tests/*.test.mjs` → 518 tests, 516 pass, 0 fail, 2 skipped. `openspec validate --strict` valid. Archive rehearsal `passed`. `matchesCheckpoint(ab8d1775…, c6defb40)` → `true`. No `.osgk/` difference from base `d60d7033`.
 - **Findings:** none. CR1-1, CR1-2 (removed), CR1-3 (owner-accepted gap), CR1-4 (stated) and CR1-5 are resolved.
 - **Result:** delivery stable and acceptance-ready. The change has no Human Acceptance labels. Change Complete needs the owner's yes.
+
+### Owner decision on CR1-3 (2026-10-31)
+
+After Review round 2 the owner approved one extra live test of the archived-correction path (Review's no-defect finding and Complete's resume) instead of accepting the gap. Added as task 5.5; Execute runs it with a stronger model, and the result returns here for a bounded round 3.
