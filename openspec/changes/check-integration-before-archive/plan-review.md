@@ -66,3 +66,11 @@ Strict validation valid with no warnings; archive rehearsal `passed`; `git diff 
 - **Stage 1:** each of R1-1 to R1-5 is resolved in the artifacts named above; the correction adds no behaviour beyond the owner's R1-3 rule and no new scope, boundary or envelope change. No new findings.
 - **Acceptance preview:** AE-1 to AE-6, LE-1, LE-2 and DE-1 still map to requirements or claims; no Human Acceptance labels; no owner acceptance is inferred.
 - **Result:** plan stable. Execution is not started; Change Execute needs the owner's go-ahead in a fresh session.
+
+## Round 3 — bounded, in this session (after Change Review round 1)
+
+- **Entry:** Change Review round 1 Stage 2 with the owner's approved simplification (see `findings.md`). Coverage `bounded`, context-integrated, Focused. A new count begins with this owner direction.
+- **Change Update:** D4 now always reruns at step 11; the binding requirement replaced by "The integration-step rerun is a separate result"; AE-4 removed; tasks 5.1–5.4 added; task 3.6 reworded; proposal boundaries and impact aligned.
+- **Stage 1:** the correction removes behaviour rather than adding it, keeps the owner's requirement that the integrating tree is the checked tree, and changes no boundary or envelope. No binding references remain outside the rejected-alternative note. No new findings.
+- **Checks:** strict validation valid; archive rehearsal `passed`; `git diff --check` clean.
+- **Result:** plan stable. Execution of tasks 5.1–5.4 is covered by the owner's approval of this route.

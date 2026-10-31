@@ -64,7 +64,7 @@ still active, where Change Execute can correct it, and not after the archive.
   the would-be merged tree before the real archive, a failure that leaves the
   change active and routes to Change Execute, and an archive and integration
   that happen only after a pass. The owner also asked for failure and waiver
-  semantics, the pass binding, and a recovery path for an already-archived
+  semantics, the step 11 rerun, and a recovery path for an already-archived
   change. Keep it generic; stop at a complete plan.
 - **Confirmation:** the owner confirmed this protected meaning and the
   standalone route with "Appprve standalone and meaning go" (2026-10-31).
@@ -72,7 +72,7 @@ still active, where Change Execute can correct it, and not after the archive.
   action-framework conversion (`roadmaps/action-framework-conversion`), which
   rebuilds the skills this change edits. The owner chose the standalone route.
   The roadmaps get no edits or status changes. Handoff note for that
-  conversion: its cutover must carry the pre-archive gate, the binding rule and
+  conversion: its cutover must carry the pre-archive gate, the step 11 rerun and
   the archived-correction path into the replacement workflows.
 - **Predecessor:** `2026-10-30-project-declared-pre-integration-check`
   introduced the declaration, the helper and the step 11 gate. This change
@@ -93,7 +93,7 @@ None.
 ### Modified Capabilities
 
 - `change-completion`: the pre-archive gate on the practice archive's merged
-  tree, failure routing, waiver scope, pass binding and the recovery path's
+  tree, failure routing, waiver scope, step 11 rerun and the recovery path's
   Complete side.
 - `change-execution`: Execute's archived-correction mode.
 - `change-review`: Review of an archived correction.
@@ -106,13 +106,12 @@ None.
 
 - No change to the declaration file, its keys, its timeout rules or the
   `none-declared` behaviour.
-- One check, one binding rule. No registry of pass records, no new persistent
+- One check, rerun at step 11. No binding rule, no registry of pass records, no new persistent
   state, no new workflow, no CI integration.
 - Unarchiving a change stays forbidden. The recovery path never moves an
   archived change back and never edits its plan, specs, acceptance or earlier
   review records.
-- The step 11 gate stays as a rebinding check and as the safety net for a moved
-  `T`; it is not removed.
+- The step 11 gate stays and always reruns on the tree that integrates.
 - Existing archived changes and installed projects are not migrated. Linux and
   macOS are exercised; no Windows host action is planned.
 - No roadmap writes, no push or publication beyond the normal integration.
@@ -121,7 +120,7 @@ None.
 
 - **Code:** `.openspec-kit/bin/openspec-archive-rehearsal.mjs` (opt-in mode and
   result field); `.openspec-kit/lib/integration-check.mjs` (object-store
-  environment option and an exported `passStillBinds`);
+  environment option);
   `.openspec-kit/lib/agent-action-runtime/targets.mjs` (archived own-branch
   admission for two more entries).
 - **Skills and standards:** `.agents/skills/osgk-change-complete/SKILL.md`

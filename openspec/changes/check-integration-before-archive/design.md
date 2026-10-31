@@ -43,9 +43,9 @@ mechanism.
 - **Oversized alternatives rejected:** a new workflow for pre-archive checking;
   a persistent store of pass records; unarchiving a change on failure (already
   forbidden); a new generic "archived-change" lifecycle in Governance.
-- **Retained complexity and its reason:** the binding rule (D4) answers the
-  owner's explicit requirement that the tree that integrates is the tree that
-  was checked. The Execute and Review admissions (D6) are the only way to fix
+- **Retained complexity and its reason:** the owner's requirement that the
+  tree that integrates is the tree that was checked is met by always rerunning
+  at step 11 (D4), with no binding logic. The Execute and Review admissions (D6) are the only way to fix
   code in a change Governance already treats as archived, without a second
   change that would have to build on an unintegrated branch.
 
@@ -90,8 +90,8 @@ Complete saves the passing JSON as it already does. It records the
 `integrationCheck` result and tree id in the active `evidence.md`, using the
 single line `pre-integration check: none declared` when nothing is declared.
 Because that record is written to `evidence.md` before the real archive, the
-archived `evidence.md` differs from the practice tree's copy. That is exactly the
-difference D4 allows.
+archived `evidence.md` differs from the practice tree's copy; step 11 reruns on
+the real tree anyway (D4).
 
 ### D3. Failure before the archive
 On `integration-check-failed`, Complete follows its existing non-passing
@@ -107,30 +107,22 @@ The Execute fix then follows the existing lifecycle (Review of the new delivery
 under the stale-review rule, then Complete), and Complete reruns the practice
 archive from the start. No earlier result is reused.
 
-### D4. Binding the pass to the tree that integrates
-The saved JSON carries `integrationCheck.treeId` (X), `targetCommit` (T0) and
-each declaration digest. At step 11, Complete computes the integrated tree I
-exactly as today (`C`'s tree when `T` is an ancestor of `C`, else the
-`merge-tree` result). A new exported function
-`passStillBinds({ repo, recorded, integratedTree, targetCommit, declarations, archivePath })`
-in `integration-check.mjs` returns `{ binds, reason, differingPaths }`. It binds
-only when `targetCommit` equals `T0`, the declaration digests in `T` and `C` equal
-the recorded ones, and `git diff --name-only X I` is empty or exactly
-`<archivePath>/evidence.md`. Anything else returns `binds: false` with a reason,
-and Complete reruns the check on I using step 11's existing recipe; that result
-replaces the earlier pass. Rejected: rerunning always (a second full run of a
-slow check when the common case provably differs only in the evidence file);
-allowing link-rewrite paths (a project's check may read links, so a changed link
-is a changed input and the check reruns). Complete records X, I, T0, T and the
-differing paths. Step 12 integrates only a tree for which step 11 recorded
-either a bound pass or a waiver.
+### D4. Step 11 always reruns the check
+At step 11, Complete computes the integrated tree I exactly as today (`C`'s tree
+when `T` is an ancestor of `C`, else the `merge-tree` result) and always reruns
+the declared check on I using step 11's existing recipe. The step 5 result is
+never reused. Step 12 integrates only a tree whose step 11 run passed or was
+waived. Rejected (Change Review round 1, owner-approved simplification): a
+`passStillBinds` rule that skipped the rerun when only `evidence.md` differed.
+It saved one check run but added a library function, tests and skill text, and
+its declaration matching was underspecified (CR1-2). Rerunning on the exact tree
+that integrates gives the same guarantee more simply.
 
 ### D5. Waiver semantics
 A waiver is an exact owner override under the shared rule. It names the change,
 the failing result (declaration digest, command, failure reason), the checked
 tree id and the risk, and Complete records `pre-integration check: waived` with
-the tree id. If D4 later requires a rerun on a different tree, the rerun is a
-separate result: a pass stands as a pass, and a failure needs its own waiver. A
+the tree id. The step 11 rerun (D4) is a separate result: a pass stands as a pass, and a failure needs its own waiver. A
 waiver never converts into `pass` in any record.
 
 ### D6. Recovery for an already-archived change
@@ -169,18 +161,15 @@ change would depend on an unintegrated first one and break governed lineage).
 
 ### D7. Ownership of the rules
 The testing standard's "Run the project's declared pre-integration check"
-subsection owns the rules (position, tree, failure routing, waiver, binding,
-recovery). The three skills and the doc state only their step and link there,
+subsection owns the rules (position, tree, failure routing, waiver, step 11
+rerun, recovery). The three skills and the doc state only their step and link there,
 as the predecessor change did, so the rules are not duplicated.
 
 ## Risks and trade-offs
 
-- **A slow check runs once more at step 11 when the tree differs.** Accepted:
-  D4 reruns only when the differing set is not provably only `evidence.md`.
-  Link rewrites make that common for changes with incoming links; the cost is
-  one extra run and is bounded by the check's timeout.
-- **The practice tree and the integrated tree can differ for reasons D4 does not
-  foresee.** D4 fails closed: any unlisted difference reruns the check.
+- **A slow check runs twice per completion** (step 5 and step 11). Accepted: the
+  cost is one extra run bounded by the check's timeout, in exchange for no
+  binding logic.
 - **Execute and Review gain an archived-target mode.** The mode is gated by the
   same conditions as Complete's resumption plus a recorded stop kind, edits
   implementation only, and refuses meaning changes. Risk: an owner uses it to
@@ -193,7 +182,7 @@ as the predecessor change did, so the rules are not duplicated.
 
 ## Evidence approach
 
-Unit tests with temporary Git repositories prove the helper, the binding rule and
+Unit tests with temporary Git repositories prove the helper, and
 the admission. Two live behaviour checks prove the instruction text makes an agent
 stop before the archive and refuse a meaning-changing archived correction. Plain
 documentation items are checked by link and structure inspection.
@@ -221,10 +210,9 @@ Labels are `AE-n` (automated), `LE-n` (live), `DE-n` (documentation).
   `git status` inside the checked tree and both succeed with a clean status; the
   worktree metadata is gone after the run; the record names the declaration commit. Proves the
   `project-integration-check` additions.
-- **AE-4** same file, `passStillBinds`: binds when only the archived
-  `evidence.md` differs; does not bind when another path differs, when `T`
-  differs, or when a declaration digest differs; reports the reason and differing
-  paths. Proves the binding requirement.
+- **AE-4** removed with the binding rule; `passStillBinds` and its tests are
+  deleted. Instead AE-3 gains a case where a caller-supplied `env` is preserved
+  when `storeEnv` is also given (CR1-1).
 - **AE-5** `tests/agent-action-runtime.test.mjs`: archived own-branch change
   qualifies for `osgk-change-execute`, `osgk-change-review` and
   `osgk-change-complete`; stays refused for other entries, for roadmaps and
@@ -259,7 +247,7 @@ its check:
 | Complete runs the check before the real archive and stops with the change active on failure (change) | LE-1 |
 | Complete archives and integrates after a pass (preserve) | LE-1 passing scenario |
 | An exact waiver is recorded as `waived` (change) | LE-1 waiver scenario |
-| Complete rebinds or reruns at step 11 (change) | AE-4 plus inspection of the Complete text |
+| Complete always reruns at step 11 (change) | Inspection of the Complete text |
 | Execute corrects an eligible archived change, refuses meaning changes (change) | LE-2 |
 | Review checks an archived correction (change) | LE-2 second scenario |
 | Behaviour with no declaration is unchanged (preserve) | AE-1 and LE-1 passing scenario |
@@ -267,7 +255,7 @@ its check:
 ### Tests and verification proportionality
 The unit tests are cheap, local, and each protects a named contract in a delta
 spec. The helper tests use the small temporary Git repositories the existing
-rehearsal tests already build; the binding test is pure Git on a two-commit
+rehearsal tests already build; the object-store test is pure Git on a two-commit
 fixture. No exact-text prose assertions are added. Existing testing guidance
 (`docs/testing.md`) is consulted at execution; a guidance update is needed only
 if the new tests create a new group, which the executor records.
@@ -286,13 +274,13 @@ Windows hosts.
 
 - **DP-1** `.openspec-kit/standards/testing-and-evidence.md`: extend the
   subsection "Run the project's declared pre-integration check" so it owns the
-  gate position, failure routing, waiver scope, binding rule and recovery path
+  gate position, failure routing, waiver scope, step 11 rerun and recovery path
   (D1 to D6), and replace its "Which workflow runs it" paragraph. Task 3.1.
 - **DP-2** `.openspec-kit/docs/pre-integration-check.md`: update "When the Kit
   runs it" and "When it fails", and add a short "If the change is already
   archived" section. Concise; the doc stays an adoption reference. Task 3.2.
 - **DP-3** `.agents/skills/osgk-change-complete/SKILL.md`: step 5 adds the flag and
-  the pre-archive record; failure routing; step 11 uses the binding rule; the
+  the pre-archive record; failure routing; step 11 always reruns; the
   Resume section adds the `pre-integration-check` stop and the correction route.
   `osgk-change-execute/SKILL.md` adds the archived-correction mode and the
   return-from-Complete note. `osgk-change-review/SKILL.md` adds the archived

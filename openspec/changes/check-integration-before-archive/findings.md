@@ -27,3 +27,7 @@ Opt-in flag with unchanged default output; `integration-check-failed` with `path
 - CR1-3: needs the owner's choice (run the two extra live observations, or accept a partial-proof gap).
 - CR1-4: accepted as a stated limitation; no rerun unless the owner asks.
 - **Delivery stability:** not stable. Human Acceptance is not presented and Change Complete is not started.
+
+### Owner decision and correction (2026-10-31)
+
+The owner asked whether the solution was overengineered and approved ("approve.") the recommendation: drop the binding rule and always rerun at step 11 (removes CR1-2), fix CR1-1, reword task 3.6 (CR1-5), accept CR1-3 as partially proved, and state CR1-4 as a limitation. Because dropping the binding rule changes the plan, it went through a bounded Change Update in this planner (design D4, the `change-completion` delta, proposal, tasks section 5). Plan Review round 3 follows in `plan-review.md`; then a fresh Change Execute session delivers tasks 5.1–5.4 and returns here for bounded round 2.

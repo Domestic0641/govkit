@@ -32,11 +32,11 @@ Before real archive, Completion SHALL rehearse the pinned transaction and strict
 - **THEN** Governance refuses the archived target unless the entry is Change Complete, Change Execute or Change Review and every archived marker is on the change's own unintegrated branch, and that exception permits only the narrow resumption route and the archived-correction route
 
 ### Requirement: Completion checks the exact tree integration will produce
-After its default-branch currency rechecks and before choosing the integration route, Change Complete SHALL establish a bound pass for the prospective integrated tree: the tree of completion checkpoint `C` when the default tip `T` is an ancestor of `C`, otherwise the conflict-free `git merge-tree --write-tree T C` result. It SHALL confirm the pre-archive pass still binds, or run the declared check with `--ref` on a throwaway two-parent commit of that tree, and SHALL record the tree id.
+After its default-branch currency rechecks and before choosing the integration route, Change Complete SHALL run the declared check on the prospective integrated tree: the tree of completion checkpoint `C` when the default tip `T` is an ancestor of `C`, otherwise the conflict-free `git merge-tree --write-tree T C` result. It SHALL run the check with `--ref` on a throwaway two-parent commit of that tree, SHALL NOT reuse the pre-archive result, and SHALL record the tree id.
 
 #### Scenario: Check passes on the integrated tree
-- **WHEN** the declared check passes on the prospective integrated tree, or the pre-archive pass still binds to it
-- **THEN** Complete records the result or the binding, with the tree id, and proceeds to route selection
+- **WHEN** the declared check passes on the prospective integrated tree
+- **THEN** Complete records the result with the tree id, and proceeds to route selection
 
 #### Scenario: Default branch has moved
 - **WHEN** `T` is not an ancestor of `C`
@@ -117,36 +117,16 @@ When the pre-archive check reports `fail` or `invalid-declaration`, Change Compl
 - **WHEN** a roadmap status edit was prepared before the failure
 - **THEN** Complete restores its preparation-entry bytes and verifies the restoration before it stops
 
-### Requirement: The pre-archive pass is bound to the tree that integrates
-Change Complete SHALL bind a pre-archive pass to the checked tree id, the `T` commit id and the declaration digests. At the pre-integration step the pass SHALL stand without a rerun only when `T` and the digests are unchanged and the checked tree differs from the prospective integrated tree at most in the archived change's own `evidence.md`. Otherwise Complete SHALL rerun the check, and that result replaces the earlier pass.
-
-#### Scenario: Only evidence differs
-- **WHEN** the integrated tree differs from the checked tree only in the archived change's `evidence.md`, and `T` and the declaration digests are unchanged
-- **THEN** the pass stands and Complete records both tree ids and the differing path
-
-#### Scenario: Another path differs
-- **WHEN** the integrated tree differs from the checked tree in any other path, such as a link rewrite or a merged default-branch file
-- **THEN** Complete reruns the check on the integrated tree
-
-#### Scenario: Default branch moved
-- **WHEN** `T` is a different commit from the one the pass recorded
-- **THEN** Complete reruns the check on the integrated tree
-
-#### Scenario: Declaration changed
-- **WHEN** a declaration digest in `T` or `C` differs from the recorded digest
-- **THEN** Complete reruns the check on the integrated tree
+### Requirement: The integration-step rerun is a separate result
+The result of the check at the pre-integration step SHALL stand on its own. A pre-archive pass or waiver SHALL NOT carry over to it, and Change Complete SHALL integrate only a tree whose pre-integration-step run passed or was exactly waived.
 
 #### Scenario: Rerun fails after the archive
 - **WHEN** the rerun at the pre-integration step fails
 - **THEN** Complete treats the change as archived with a failing check and follows the archived-failure recovery requirement
 
-#### Scenario: Waiver on a rebound tree
-- **WHEN** the pass was a waiver and the integrated tree would require a rerun
-- **THEN** the rerun result stands on its own, and a failure needs a new exact waiver
-
-#### Scenario: Binding is recorded
-- **WHEN** a pass stands or is replaced
-- **THEN** Complete records the checked and integrated tree ids and the differing paths, and integrates only a tree that has a bound pass or a recorded waiver
+#### Scenario: Earlier waiver does not carry over
+- **WHEN** the pre-archive result was waived and the pre-integration-step run fails
+- **THEN** that failure needs a new exact waiver naming its own tree id
 
 ### Requirement: An archived change whose check fails has a recovery path
 When the declared check fails for a change already archived on its own unintegrated branch, Change Complete SHALL commit a recovery checkpoint, record a stop of kind `pre-integration-check` in the archived `evidence.md`, and give the judged-stop report naming the correction route and the owner waiver. Complete SHALL NOT archive again, unarchive or implement the correction.
