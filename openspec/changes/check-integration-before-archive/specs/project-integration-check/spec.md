@@ -1,14 +1,14 @@
 ## ADDED Requirements
 
 ### Requirement: The helper can check a tree that exists only in a temporary object store
-The check library SHALL accept an environment that names a temporary Git object store (object-directory variables only, never an index file), SHALL create its detached worktree, read the declaration and run the declared command through that environment, and SHALL otherwise behave as for any commit named with `--ref`. A caller that supplies the environment owns the store and its removal.
+The check library SHALL accept a `tree` id with a real `ref` commit and a temporary object store environment (object-directory variables only, never an index file). It SHALL create its detached worktree at `ref`, fill that worktree's own index and files with `tree` through the store, and otherwise behave as for any commit named with `--ref`; `HEAD` SHALL remain `ref`. The caller owns the store and its removal.
 
-#### Scenario: Commit exists only in the temporary store
-- **WHEN** the library is given a commit that is present only in a supplied temporary object store, and that store's environment
-- **THEN** it checks that commit's tree in a detached worktree outside the repository, runs the command so that `git rev-parse HEAD` and `git status` resolve there, removes the worktree and its metadata, and leaves the real object store unchanged
+#### Scenario: Tree exists only in the temporary store
+- **WHEN** the library is given a real `ref` commit, a `tree` that is present only in a supplied temporary object store, and that store's environment
+- **THEN** it checks that tree in a detached worktree outside the repository whose `HEAD` is `ref`, runs the command so that `git rev-parse HEAD`, `git write-tree` (equal to the supplied tree id) and `git clone --local` of the worktree resolve there, removes the worktree and its metadata, and leaves the real object store unchanged
 
-#### Scenario: No environment supplied
-- **WHEN** no environment is supplied
+#### Scenario: No tree or environment supplied
+- **WHEN** no tree or environment is supplied
 - **THEN** behavior is unchanged from a `--ref` run
 
 ### Requirement: The record names the declaration commit

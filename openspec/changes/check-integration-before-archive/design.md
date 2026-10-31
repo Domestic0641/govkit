@@ -55,26 +55,34 @@ mechanism.
 Add an opt-in `--run-integration-check` flag to
 `openspec-archive-rehearsal.mjs`. When every earlier practice check has passed
 (archive, strict specs validation, whitespace, merge with `T`, spec combination),
-the helper takes the tree from `checkTree`'s `merge-tree` result, wraps it with
-`git commit-tree <tree> -p <T> -p <rehearsal commit>` inside the temporary
-object store, and calls the integration-check library with that store's
-store environment (`GIT_OBJECT_DIRECTORY` and
-`GIT_ALTERNATE_OBJECT_DIRECTORIES` only). The library applies that environment to
-three steps: `git worktree add`, the declaration read, and the declared command
-(merged over the command's own `env`), so `git rev-parse HEAD` and `git status`
-inside the checked tree resolve the store-only commit. `GIT_INDEX_FILE` is never
-set; the new worktree keeps its own index. The existing `env` parameter of
-`runCheck` remains the command's environment; the store environment is a separate
-`storeEnv` option merged into it. The store is removed by the helper's existing
-`finally`. The throwaway commit is never given a ref. `git worktree add` writes
-metadata under the real `.git/worktrees`, so the real repository is untouched
-only after the library's `worktree remove` and `prune` in its own `finally`;
-AE-2 checks that state. Compared and rejected: exporting the tree with
-`git archive` into a plain directory, because a declared check that calls git
-would then behave differently from a `--ref` run. Rejected: persisting the objects
-into the real repository (violates the practice archive's no-effect rule);
-re-deriving the tree in Complete with `git merge-tree` (the rehearsal commit is
-the only place the practice archive exists).
+the helper takes the tree from `checkTree`'s `merge-tree` result and calls the
+integration-check library with `ref` = `T` (a real commit), `tree` = that tree
+id, and the temporary store's environment (`GIT_OBJECT_DIRECTORY` and
+`GIT_ALTERNATE_OBJECT_DIRECTORIES` only). The library creates its detached
+worktree at `T`, then, with the store environment, runs
+`git read-tree --reset -u <tree>` in it. The worktree's own index and files then
+hold exactly the merged tree while `HEAD` remains `T`, so `git rev-parse HEAD`,
+`git status` (which shows the change as edits on top of `T`) and a
+`git clone --local` of the checked worktree all work, and `git write-tree`
+returns the checked tree id. The declared command runs with the store
+environment merged over its own `env` as before, so a check that reads the merged
+objects still resolves them. `GIT_INDEX_FILE` is never set. The store is removed
+by the helper's existing `finally`. No throwaway commit is created and nothing
+is given a ref. `git worktree add` writes metadata under the real
+`.git/worktrees`, so the real repository is untouched only after the library's
+`worktree remove` and `prune` in its own `finally`; AE-2 checks that state.
+Compared and rejected: exporting the tree with `git archive` into a plain
+directory, because a declared check that calls git would then behave differently
+from a `--ref` run. Rejected: a store-only throwaway commit as the checked
+`HEAD` (the original D1), because a declared check that clones the checked
+worktree, as this repository's release-bundle test does at module scope,
+cannot materialize a `HEAD` whose objects live only in the store (CR4-1).
+Rejected: tolerating that in the release-bundle test, because it would leave
+every other declared check that clones the checkout broken at the gate.
+Rejected: persisting the objects into the real repository (violates the practice
+archive's no-effect rule); re-deriving the tree in Complete with
+`git merge-tree` (the rehearsal commit is the only place the practice archive
+exists).
 
 The helper runs the declaration from `T` (`--declaration-from T`) and, when the
 change branch's `HEAD` holds a different or newly added declaration, also that
@@ -204,12 +212,25 @@ Labels are `AE-n` (automated), `LE-n` (live), `DE-n` (documentation).
   `git worktree list`, and no entry left under `.git/worktrees`; temporary
   directory removed). Proves the merged-tree and
   untouched-repository scenarios.
-- **AE-3** `tests/integration-check.test.mjs`: a commit that exists only in a supplied
-  temporary object store is checked; the worktree is removed; no environment gives
-  unchanged behaviour; the declared command runs `git rev-parse HEAD` and
-  `git status` inside the checked tree and both succeed with a clean status; the
-  worktree metadata is gone after the run; the record names the declaration commit. Proves the
-  `project-integration-check` additions.
+- **AE-3** `tests/integration-check.test.mjs`: a tree that exists only in a supplied
+  temporary object store is checked on top of a real commit given as `ref`; the
+  worktree is removed; no `tree` or environment gives unchanged behaviour; the
+  declared command runs `git rev-parse HEAD`, `git write-tree` and
+  `git clone --local --no-hardlinks` of the checked worktree and all succeed,
+  `HEAD` is the real `ref` commit and `git write-tree` equals the supplied tree id;
+  the worktree metadata is gone after the run; the record names the checked tree
+  id and the declaration commit. Proves the `project-integration-check`
+  additions (CR4-1 rewrites the former store-only-commit case).
+- **AE-7** (CR4-1) `tests/openspec-archive-rehearsal.test.mjs`: a fixture whose
+  declared command clones the checked worktree with `git clone --local
+  --no-hardlinks` passes the `--run-integration-check` gate, and the checked
+  tree id still equals the `merge-tree` result. Plus the repository's own
+  declaration run through the gate on this change (`node
+  .openspec-kit/bin/openspec-archive-rehearsal.mjs --change
+  check-integration-before-archive --target-ref main --run-integration-check
+  --json` returns `passed` with `integrationCheck.status` `pass`), recorded in
+  `evidence.md`. Proves the clone-tolerant scenario and that the gate passes on
+  this project's real check.
 - **AE-4** removed with the binding rule; `passStillBinds` and its tests are
   deleted. Instead AE-3 gains a case where a caller-supplied `env` is preserved
   when `storeEnv` is also given (CR1-1).

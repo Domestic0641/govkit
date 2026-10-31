@@ -21,9 +21,10 @@ still active, where Change Execute can correct it, and not after the archive.
   archive passes (step 5) and before the real archive (step 6). The practice
   archive helper (`openspec-archive-rehearsal.mjs`) gains an opt-in
   `--run-integration-check` mode. In that mode, after every other practice
-  check has passed, it builds a throwaway two-parent commit of the merged tree
-  inside its temporary object store, runs the existing check helper on it and
-  reports the result. Nothing is added to the real repository.
+  check has passed, it checks out `T` in a detached worktree, replaces that
+  worktree's index and files with the merged tree read from its temporary
+  object store, runs the existing check helper there and reports the result.
+  `HEAD` stays the real commit `T`. Nothing is added to the real repository.
 - **Failure leaves the change active.** A `fail` or `invalid-declaration`
   result makes no archive, link, roadmap or integration effect. Complete
   restores any prepared roadmap file, records the full result in the active

@@ -86,9 +86,13 @@ After the practice archive passes and before the real archive, Change Complete S
 - **WHEN** the check runs
 - **THEN** the helper runs the declaration found in `T` (using `--declaration-from T`) and, when the change branch holds a different or newly added declaration, also that one
 
-#### Scenario: Throwaway commit stays in the temporary store
+#### Scenario: Checked tree is applied on top of the real target commit
 - **WHEN** the helper builds the checked tree
-- **THEN** it wraps the tree in a two-parent throwaway commit inside its temporary object store and runs the check with `--ref` on it
+- **THEN** it checks out `T` in a detached worktree and replaces that worktree's index and files with the merged tree read from its temporary object store, so the checked `HEAD` is the real commit `T`, creates no commit and no ref, and runs the check there
+
+#### Scenario: Declared check that clones the checkout
+- **WHEN** the declared check clones the checked worktree with `git clone --local`
+- **THEN** the clone succeeds and the gate result reflects only the declared check's own outcome
 
 ### Requirement: A failing pre-archive check leaves the change active and routes to Execute
 When the pre-archive check reports `fail` or `invalid-declaration`, Change Complete SHALL make no archive, link, specification, roadmap or integration effect, SHALL restore any prepared roadmap file, SHALL record the full result in the active `evidence.md`, and SHALL route the defect to Change Execute or the owner as the scenarios state.
