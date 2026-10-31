@@ -668,3 +668,20 @@ session, and the verdicts come from the observed repository state.
 - This append is the only difference between the checked tree and this
   checkpoint. It is an early warning, not Change Complete's gate: step 11 always
   reruns on the integrated tree.
+
+## Complete gate — pre-archive practice archive (2026-10-31, passed)
+
+- **Command:** `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change check-integration-before-archive --target-ref main --run-integration-check --json`
+- **Status:** `passed`, exit 0; `paths: []`; 0 whitespace findings. Target **T** `d60d70331f4cbe4d348e0054d81154b543868413` (`main`); checked tree **X** `f6afd34da3ee2bffa9609d0b244da91b1ed886ed`.
+- **integrationCheck:** `status` `pass`; `treeId` `f6afd34da3ee2bffa9609d0b244da91b1ed886ed`; `targetCommit` `d60d7033`; one run (`declarationFrom` `d60d7033`, digest `8064a6c3…`, exit 0, 176.1 s, 519 tests / 517 pass / 2 Windows-only skips / 0 fail). The branch and **T** declare the same file, so the two-declaration rule ran it once.
+- **specCombination:** `passed`; all five touched accepted specs (`agent-action-runtime`, `change-completion`, `change-execution`, `change-review`, `project-integration-check`) compare equal between the prospective merge and a second pinned archive onto **T**'s specs.
+- **Roadmap preparation:** standalone change (proposal "Roadmap relationship: standalone"), so no origin-item Status edit was prepared and no `--roadmap-file` was passed. No-op recorded.
+- **Saved evidence:** the passing rehearsal JSON is retained outside the repository for the step 7 `--compare-synced` check.
+
+## Complete — real archive and sync verification (2026-10-31)
+
+- **Archive command:** `node .openspec-kit/bin/openspec-native.mjs archive check-integration-before-archive --json --yes` → exit 0; `archivedAs` `2026-10-31-check-integration-before-archive`; `specsUpdated` true; totals added 10, modified 4, removed 0, renamed 0. The active change folder no longer exists in the working copy; the archived copy is the only one.
+- **compare-synced:** `node .openspec-kit/bin/openspec-archive-rehearsal.mjs --change check-integration-before-archive --compare-synced <saved step-5 rehearsal JSON> --json` → `status` `passed`, `paths: []`. The real archive's synced specs match the rehearsal projection.
+- **Spec verification:** the five touched accepted specs (`agent-action-runtime`, `change-completion`, `change-execution`, `change-review`, `project-integration-check`) carry the planned modified/added requirements; `openspec validate --specs --strict` → 27 passed, 0 failed. No capability was retired or renamed, so no migration proof applies.
+- **Links:** the change contained no Markdown link or image destinations, so the archived link inventory and rewrite set are empty. No incoming links or executable dependencies referenced the retiring active-change path; `git diff --check` → exit 0.
+- **Roadmap effect:** standalone route recorded at the pre-archive gate; the origin-item Done edit is a recorded no-op and no roadmap file was written.
