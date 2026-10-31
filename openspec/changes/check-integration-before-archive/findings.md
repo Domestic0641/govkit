@@ -1,0 +1,29 @@
+# Findings
+
+## Change Review round 1 — 2026-10-31
+
+- **Entry provenance:** automatic. Execute's frozen delivery packet returned to this planner for checkpoint `1f6aa21e` (tree `00817b06`, recorded pre-integration `pass`).
+- **Baseline / checkpoint:** `ef0999b7` (plan-stable) → `1f6aa21e` on `change/check-integration-before-archive`, clean; trusted base `d60d7033`.
+- **Coverage / rigor:** `new`, round 1 of the current count; Focused; isolated read-only Stage 1.
+- **Stage 1:** reviewer session `9716e0ae-7b00-4eba-953f-1af3a09e7709`, `pi-reviewer`, `claude-bridge/claude-sonnet-5-5` at `medium` (host planner default under `ask-on-escalation`). Helper validation: no problems.
+- **Independent checks in this session:** 14/14 tasks complete (`openspec instructions apply`); ordinary preflight passes; `node --test tests/*.test.mjs` → 519 tests, 517 pass, 0 fail, 2 skipped.
+- **Reviewer limits:** it read the helper, library, Complete step 11, design, proposal, tasks and evidence only; it ran nothing and did not read the Execute/Review skill text, standards, tests or delta specs.
+
+### Findings
+
+- **CR1-1 (implementation, minor-to-medium): confirmed.** `storeOptions` returns `env: {...process.env, ...entries}` and `runCheck` merges it as `{...env, ...store.env}` (`.openspec-kit/lib/integration-check.mjs:225,242`), so the whole of `process.env` overrides any caller-supplied command `env`. Design D1 says only the two store variables are merged. No caller passes `env` today. Remedy: merge only the filtered store entries into the command environment; use `process.env` plus entries only for git calls; add a test with a custom `env` plus `storeEnv`.
+- **CR1-2 (implementation and skill text, material): confirmed.** `passStillBinds` keys declarations on `declarationFrom:declarationDigest`, where the recorded `declarationFrom` is a resolved commit id. Complete step 11 (`.agents/skills/osgk-change-complete/SKILL.md` lines 445–452) says only "the same declaration digests in T and C" and never says how to build `declarations`. At step 11 the branch declaration's commit is `C`, not the pre-archive `HEAD`, so a literal agent either cannot build the argument or never matches, and the check reruns every time for a change carrying its own declaration. Remedy: key on role (`T` or branch) plus digest, state the exact `declarations` array in step 11, and add an AE-4 case for a branch-held declaration.
+- **CR1-3 (evidence, material): confirmed.** Design claim "Review checks an archived correction (change)" is mapped to LE-2's second scenario, but `evidence.md` LE-2d records a read-only run that produced only the unresolved path. The no-defect finding and Complete's resume at step 11 with the correction's descendant as `C` were never exercised live. Remedy: run those two observations as extra live scenarios under task 4.2, or record the claim as partially proved with the owner's explicit acceptance of the gap.
+- **CR1-4 (evidence limitation, minor): confirmed.** All live checks ran on the cheaper deepseek model at `low`, one run per scenario, from a scratch base rather than the final checkpoint; LE-1a showed two unexplained CLI test failures in the scratch worktree. Remedy: state this in the acceptance material. A rerun on the final checkpoint is optional.
+- **CR1-5 (record, minor): confirmed.** Task 3.6 is checked, but DP-4's edit to `governance-confirmation.md` found no statement to change and edited nothing. The box should read "verified, no change needed" so tasks and Documentation Plan match the delivery.
+
+### Checked without finding
+
+Opt-in flag with unchanged default output; `integration-check-failed` with `paths: []`; the throwaway commit lives only in the temporary store; `GIT_INDEX_FILE` rejected; worktree and metadata cleanup in `finally`; the Buffer declaration-read fix with a regression test; the Execute and Review admissions, declaration-edit refusal and meaning-change refusal against design; the standards own the rules and the skills link to them.
+
+### Stage 2 disposition
+
+- CR1-1, CR1-2, CR1-5: implementation or record corrections inside the approved plan (no change to outcome, requirements, boundaries or envelope). Route: a new Change Execute session, then return to this Review as a bounded round 2.
+- CR1-3: needs the owner's choice (run the two extra live observations, or accept a partial-proof gap).
+- CR1-4: accepted as a stated limitation; no rerun unless the owner asks.
+- **Delivery stability:** not stable. Human Acceptance is not presented and Change Complete is not started.
