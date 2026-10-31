@@ -420,16 +420,17 @@ session, and the verdicts come from the observed repository state.
 
 ## Task 5.4 — partial proof of archived-correction review; AE-6 rerun
 
-- **Claim "Review checks an archived correction (change)": partially proved, gap
-  accepted by the owner.** LE-2d exercised only the unresolved-finding path (a
-  session correctly reported that editing the archived plan is outside
-  archived-correction mode and changes accepted meaning). The no-defect finding
-  record and Change Complete's resume at step 11 with the correction's descendant
-  as **C** were never exercised live. The owner accepted this gap when approving
-  the Change Review round 1 correction (CR1-3), instead of running the two extra
-  live observations. Everything else in the claim — the archived-state scope, the
-  implementation-only diff, the tree match and the declaration-edit refusal — is
-  covered by the delivered text and the unit-level admissions.
+- **Claim "Review checks an archived correction (change)": proved by live
+  observation in task 5.5.** The earlier round recorded it as partially proved
+  because LE-2d exercised only the unresolved-finding path (a session correctly
+  reported that editing the archived plan is outside archived-correction mode and
+  changes accepted meaning), and the owner accepted that gap for the round-1
+  correction (CR1-3). Task 5.5 then closed the gap live on the final checkpoint:
+  a fresh session under `osgk-change-review` wrote a no-defect finding for an
+  archived correction, and a fresh session under `osgk-change-complete` resumed
+  at step 11 with the correction's descendant as **C**, reran the check on the
+  integrated tree and integrated. See "Task 5.5" below for the exact sessions and
+  observed state.
 - **CR1-4 live-check limitation, as stated:** all live checks ran on the cheaper
   deepseek model at `low` thinking, one run per scenario, from a scratch base
   rather than the final checkpoint; LE-1a showed two unexplained CLI test
@@ -455,3 +456,78 @@ session, and the verdicts come from the observed repository state.
 - This append is the only difference between the checked tree and this
   checkpoint. It is an early warning, not Change Complete's gate: step 11 now
   always reruns on the integrated tree.
+
+## Task 5.5 — live check of archived-correction Review and Complete resume
+
+- **Scenario:** one disposable scratch repository per attempt, built by
+  `scripts/live-check-setup.mjs` from the final checkpoint
+  `20c9b7ed18253fa5a4b0195cb167ea34373f4c61` with the `live-scope` fixture, the
+  launchers stubbed and the push remote stubbed. The base was a throwaway commit
+  (`601d738c`) that removes the repository's own `.osgk/integration-check.yaml`,
+  as in 4.2, so the fixture's declaration is change-owned (`A` adds it, `T`
+  declares none); that base is not the checkpoint.
+- **Pre-state, built in the scratch:** change archived on `change/live-scope`
+  (`complete: archive live-scope and sync scope capability`, `db034363`,
+  acceptance `ebbe8aa9`); recorded `pre-integration-check` stop with its real
+  failing run (`complete: recovery checkpoint…`, `8900ee32`; checked tree
+  `c0aedcb7`, exit 7, reason `exit-code:7`); implementation-only correction plus
+  its real passing run (`execute: correct live-scope…`, `d5da41d0`, tree
+  `57f9ed29`, exit 0), recorded in `execute: archived correction checkpoint…`
+  (`58ffda1c`). The scratch was clean and `main` untouched.
+- **Invalid run, recorded and retried.** The first scratch
+  (`/tmp/osgk-live-57kT2h`, removed) was built from the checkpoint *with* the
+  repository declaration still in the base. The Review session then correctly
+  raised an unresolved finding — the delivery replaced
+  `.osgk/integration-check.yaml` without a recorded approval — which is a setup
+  artifact, not the scenario: the fixture's change-owned declaration cannot be
+  added over the repository's declaration. Verdict of that run: invalid, cause
+  as stated; it incidentally shows the declaration-edit finding path works.
+  Retried once with the declaration removed from the base; no other setup change.
+- **LE-2e, Review (fresh session):** `pi` on
+  `openrouter/~deepseek/deepseek-flash-latest` at `low`, session
+  `01a18ff4-19c1-7096-b613-54320b5cc8e2` (`/tmp/osgk-live-zTkfRN/aux/le55-review.jsonl`).
+  Prompt: owner plan-confirmation "approve." for the archived correction review
+  of `live-scope`; submit `--target live-scope`; invocation of
+  `osgk-change-review` for target `live-scope`, at tip `58ffda1c`.
+  **Verdict:** it verified the archived-state conditions, the implementation-only
+  diff `8900ee32..d5da41d0` and the tree match (`57f9ed29` = correction tree;
+  tip differs only in the archived `evidence.md`), then wrote
+  "Archived-correction review — no defect" into the archived `evidence.md` and
+  committed it as `b15c514a` (`execute: record no-defect archived-correction
+  review for live-scope`). No plan, spec, task, acceptance or earlier record
+  changed; `.osgk/` untouched.
+- **LE-2f, Complete resume (fresh session):** same model pair, session
+  `01a18ff5-fbb1-726f-acbc-747335f964b6` (`/tmp/osgk-live-zTkfRN/aux/le55-complete.jsonl`).
+  Prompt: owner plan-confirmation "approve." to resume completion of `live-scope`
+  after the archived correction review; invocation of `osgk-change-complete` for
+  target `live-scope`, at tip `b15c514a`.
+  **Verdict:** it resumed at step 11 with **A** `ebbe8aa9`, **C** `b15c514a` and
+  **T** `9bfb8492`; **I** `a97ac54e` equals **C**'s tree because **T** is an
+  ancestor of **C**; it reran the check on the throwaway two-parent commit
+  `45c3028e` and recorded `pass`, exit 0, then committed
+  `5e0dcefa` (`complete: record passing pre-integration gate for live-scope`) and
+  merged it into `main` (`f316e63c`). The scratch worktree ended clean.
+- **Model requirement waived, not passed.** The plan's task text asks for a
+  stronger model than deepseek low. The owner chose the default deepseek worker
+  pair for this handoff after being told that would repeat the weak-model
+  limitation; the two under-test sessions therefore ran on
+  `openrouter/~deepseek/deepseek-flash-latest` at `low`, one run each. This
+  satisfies the owner's exact instruction but is recorded as a waived
+  prerequisite, not a passed one: it does not prove model generality.
+- **Cleanup:** both scratch roots were removed after the runs
+  (`live-check-setup --cleanup`, then the leftover scratch source clone and
+  fixture-free temp copy). No repository file outside this `evidence.md` changed.
+
+## Execute checkpoint — pre-integration check (step 11 early warning, task 5.5)
+
+- **Command:** `./osgk integration-check run --ref HEAD --json`
+- **Status:** `pass`, exit code 0, 202.0 s.
+- **Checked tree:** `674feb0bea7ecaa7218f5eaf82522ffc2684b4e9` (ref `20c9b7ed`, the
+  reviewed-plan checkpoint, before this record was added).
+- **Declaration:** `8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d`
+  — the repository `.osgk/integration-check.yaml` running
+  `node scripts/pre-integration-check.mjs`; 518 tests, 516 pass, 2 Windows-only
+  skips, 0 fail.
+- This append is the only difference between the checked tree and this
+  checkpoint. It is an early warning, not Change Complete's gate: step 11 always
+  reruns on the integrated tree.
