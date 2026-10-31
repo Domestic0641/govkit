@@ -1,7 +1,7 @@
 ## MODIFIED Requirements
 
 ### Requirement: Local archive restrictions preserve independent receiving admission
-Archive-only and active/archive conflicts observed within qualified local checkout scope SHALL retain existing owning-route restrictions, except for one archived own-branch case that Change Complete, Change Execute and Change Review may each enter. Qualification SHALL not claim an unobserved archived identity is absent elsewhere. Local-only acquisition or successful qualification SHALL not substitute for the receiving workflow’s independent current placement, source, archive, permission or lifecycle checks.
+Archive-only and active/archive conflicts observed within qualified local checkout scope SHALL retain existing owning-route restrictions, except for one archived own-branch case that Change Complete, Change Execute and Change Review may each enter. Qualification SHALL not claim an unobserved archived identity is absent elsewhere, and SHALL not substitute for the receiving workflow’s independent placement, source, archive, permission or lifecycle checks.
 
 #### Scenario: Local active and archived sources conflict
 - **WHEN** qualified inspected local sources contain both active and archived markers for one identity

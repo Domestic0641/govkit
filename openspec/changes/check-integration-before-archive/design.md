@@ -210,7 +210,8 @@ Labels are `AE-n` (automated), `LE-n` (live), `DE-n` (documentation).
   qualifies for `osgk-change-execute`, `osgk-change-review` and
   `osgk-change-complete`; stays refused for other entries, for roadmaps and
   improvements, for archived sources on another branch or without an observed
-  branch, and for active/archive conflicts. Proves the runtime requirement.
+  branch, and for active/archive conflicts; placement classification accepts the
+  two new entries. Proves the runtime requirement.
 - **AE-6** the repository's own `node scripts/pre-integration-check.mjs`, the full
   `node --test tests/*.test.mjs`, the generator `--check` and
   `openspec validate check-integration-before-archive --strict` pass.

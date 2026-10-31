@@ -1,7 +1,7 @@
 ## MODIFIED Requirements
 
 ### Requirement: Completion rehearses the archive before the real archive
-Before real archive, Completion SHALL rehearse the pinned transaction and strictly validate projected specs. It SHALL check the full prospective integration tree against T under the bounded whitespace policy and retain raw diagnostics. An unresolved rehearsal failure SHALL stop before archive, leaving the change active with its evidence result. A passing rehearsal is the precondition of the pre-archive check gate and does not itself permit the real archive when the gate has not passed or been waived.
+Before real archive, Completion SHALL rehearse the pinned transaction and strictly validate projected specs. It SHALL check the full prospective integration tree against T under the bounded whitespace policy and retain raw diagnostics. An unresolved rehearsal failure SHALL stop before archive, leaving the change active with its evidence result.
 
 #### Scenario: Rehearsal passes
 - **WHEN** the rehearsed archive succeeds without warnings and the strict validation, whitespace and merge checks pass
@@ -32,7 +32,7 @@ Before real archive, Completion SHALL rehearse the pinned transaction and strict
 - **THEN** Governance refuses the archived target unless the entry is Change Complete, Change Execute or Change Review and every archived marker is on the change's own unintegrated branch, and that exception permits only the narrow resumption route and the archived-correction route
 
 ### Requirement: Completion checks the exact tree integration will produce
-After its default-branch currency rechecks and before choosing the integration route, Change Complete SHALL establish a bound pass for the prospective integrated tree: the tree of completion checkpoint `C` when the default tip `T` is an ancestor of `C`, otherwise the conflict-free `git merge-tree --write-tree T C` result. It SHALL either confirm that the pre-archive pass still binds to that tree under the binding requirement, or run the declared check with `--ref` on a throwaway two-parent commit of that tree. Complete SHALL record the tree id and compare it with the tree it then integrates.
+After its default-branch currency rechecks and before choosing the integration route, Change Complete SHALL establish a bound pass for the prospective integrated tree: the tree of completion checkpoint `C` when the default tip `T` is an ancestor of `C`, otherwise the conflict-free `git merge-tree --write-tree T C` result. It SHALL confirm the pre-archive pass still binds, or run the declared check with `--ref` on a throwaway two-parent commit of that tree, and SHALL record the tree id.
 
 #### Scenario: Check passes on the integrated tree
 - **WHEN** the declared check passes on the prospective integrated tree, or the pre-archive pass still binds to it
@@ -43,7 +43,7 @@ After its default-branch currency rechecks and before choosing the integration r
 - **THEN** Complete checks the merged prospective tree rather than `C`'s tree
 
 ### Requirement: A failing check stops integration
-A `fail` or `invalid-declaration` result SHALL stop integration before any effect and be recorded in `evidence.md`. Before the real archive the change stays active and the stop follows the pre-archive failure requirement. After the real archive the stop follows the existing judged-stop and resume route. Only an exact owner waiver under the shared override rule MAY let integration continue; Complete SHALL then disclose the failure and risk, record `pre-integration check: waived`, and SHALL NOT describe the check as passed. The waiver names the change, the failing result, the checked tree id and the risk, and covers only that result.
+A `fail` or `invalid-declaration` result SHALL stop integration before any effect and be recorded in `evidence.md`. Before the real archive it follows the pre-archive failure requirement, and after it the judged-stop and resume route. Only an exact owner waiver naming the change, the failing result, the checked tree id and the risk MAY continue integration; Complete SHALL record `pre-integration check: waived` and SHALL NOT describe the check as passed.
 
 #### Scenario: Check fails
 - **WHEN** the check fails on the prospective integrated tree after the real archive
