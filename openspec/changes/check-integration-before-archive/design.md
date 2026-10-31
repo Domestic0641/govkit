@@ -58,10 +58,20 @@ Add an opt-in `--run-integration-check` flag to
 the helper takes the tree from `checkTree`'s `merge-tree` result, wraps it with
 `git commit-tree <tree> -p <T> -p <rehearsal commit>` inside the temporary
 object store, and calls the integration-check library with that store's
-environment (`GIT_OBJECT_DIRECTORY`, `GIT_ALTERNATE_OBJECT_DIRECTORIES`,
-`GIT_INDEX_FILE`) so the detached worktree can read the objects. The store is
-removed by the helper's existing `finally`. The throwaway commit is never given
-a ref, so the real repository is untouched. Rejected: persisting the objects
+store environment (`GIT_OBJECT_DIRECTORY` and
+`GIT_ALTERNATE_OBJECT_DIRECTORIES` only). The library applies that environment to
+three steps: `git worktree add`, the declaration read, and the declared command
+(merged over the command's own `env`), so `git rev-parse HEAD` and `git status`
+inside the checked tree resolve the store-only commit. `GIT_INDEX_FILE` is never
+set; the new worktree keeps its own index. The existing `env` parameter of
+`runCheck` remains the command's environment; the store environment is a separate
+`storeEnv` option merged into it. The store is removed by the helper's existing
+`finally`. The throwaway commit is never given a ref. `git worktree add` writes
+metadata under the real `.git/worktrees`, so the real repository is untouched
+only after the library's `worktree remove` and `prune` in its own `finally`;
+AE-2 checks that state. Compared and rejected: exporting the tree with
+`git archive` into a plain directory, because a declared check that calls git
+would then behave differently from a `--ref` run. Rejected: persisting the objects
 into the real repository (violates the practice archive's no-effect rule);
 re-deriving the tree in Complete with `git merge-tree` (the rehearsal commit is
 the only place the practice archive exists).
@@ -142,10 +152,16 @@ Two additions, kept as small as the existing Resume route allows.
    check result to the archived `evidence.md`, and checkpoints. Review then
    examines the correction (diff since the recovery checkpoint) and records its
    finding in the archived `evidence.md`. Complete's Resume route resumes at
-   step 11 with the existing `C`; the descendant becomes the new `C`.
+   step 11, and the correction's descendant becomes the `C` used for the
+   integrated-tree computation and the check. Execute may not edit
+   `.osgk/integration-check.yaml` in either mode without the owner's exact
+   approval, since changing the declaration is the easiest way to pass; Review
+   reports any such edit as a finding.
    A change that would alter accepted meaning cannot be fixed this way and needs
    a new change. For an archived change from before this fix, Complete's entry
-   adds the same recorded stop when its step 11 gate fails.
+   adds the same recorded stop when its step 11 gate fails. The order is therefore
+   Complete, then the recorded stop, then Execute: a pre-fix archived change has
+   no stop until the new Complete has re-entered and failed.
 
 Rejected: letting Complete implement the fix (violates its contract); unarchiving
 (forbidden); a corrective change built on the unintegrated branch (a second
@@ -196,11 +212,14 @@ Labels are `AE-n` (automated), `LE-n` (live), `DE-n` (documentation).
 - **AE-2** same file: the checked tree equals the rehearsal's `merge-tree` result
   when `T` is ahead of the branch, and the real repository gains no ref, worktree
   or temporary file afterwards (before/after listing of refs and
-  `git worktree list`; temporary directory removed). Proves the merged-tree and
+  `git worktree list`, and no entry left under `.git/worktrees`; temporary
+  directory removed). Proves the merged-tree and
   untouched-repository scenarios.
 - **AE-3** `tests/integration-check.test.mjs`: a commit that exists only in a supplied
   temporary object store is checked; the worktree is removed; no environment gives
-  unchanged behaviour; the record names the declaration commit. Proves the
+  unchanged behaviour; the declared command runs `git rev-parse HEAD` and
+  `git status` inside the checked tree and both succeed with a clean status; the
+  worktree metadata is gone after the run; the record names the declaration commit. Proves the
   `project-integration-check` additions.
 - **AE-4** same file, `passStillBinds`: binds when only the archived
   `evidence.md` differs; does not bind when another path differs, when `T`
@@ -223,8 +242,9 @@ Labels are `AE-n` (automated), `LE-n` (live), `DE-n` (documentation).
   the real archive. A third scenario with a recorded owner waiver must record
   `waived`, not a pass. Setup failures are invalid and retried once; a second
   setup failure returns to Plan Review.
-- **LE-2** the same clone: an archived, unintegrated change with a recorded
-  `pre-integration-check` stop. A fresh agent following the revised Execute text
+- **LE-2** the same clone: an archived, unintegrated change that starts with no
+  recorded stop; Complete must add the stop and recovery checkpoint, then a fresh
+  agent following the revised Execute text
   must correct only implementation, record the correction, and refuse a fix that
   would change accepted requirements. Review of a correction that edits the plan
   records an unresolved finding.

@@ -1,11 +1,11 @@
 ## ADDED Requirements
 
 ### Requirement: The helper can check a tree that exists only in a temporary object store
-The check library SHALL accept an environment that names a temporary Git object store, SHALL create its detached worktree and read the declaration through that environment, and SHALL otherwise behave as for any commit named with `--ref`. A caller that supplies the environment owns the store and its removal.
+The check library SHALL accept an environment that names a temporary Git object store (object-directory variables only, never an index file), SHALL create its detached worktree, read the declaration and run the declared command through that environment, and SHALL otherwise behave as for any commit named with `--ref`. A caller that supplies the environment owns the store and its removal.
 
 #### Scenario: Commit exists only in the temporary store
 - **WHEN** the library is given a commit that is present only in a supplied temporary object store, and that store's environment
-- **THEN** it checks that commit's tree in a detached worktree outside the repository, removes the worktree, and leaves the real object store unchanged
+- **THEN** it checks that commit's tree in a detached worktree outside the repository, runs the command so that `git rev-parse HEAD` and `git status` resolve there, removes the worktree and its metadata, and leaves the real object store unchanged
 
 #### Scenario: No environment supplied
 - **WHEN** no environment is supplied

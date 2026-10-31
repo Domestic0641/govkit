@@ -60,7 +60,7 @@ A `fail` or `invalid-declaration` result SHALL stop integration before any effec
 ## ADDED Requirements
 
 ### Requirement: The declared check runs on the prospective merged tree before the real archive
-After the practice archive passes and before the real archive, Change Complete SHALL run the practice archive helper with `--run-integration-check`, which runs the declared check on the tree of the default tip `T` merged with the change branch plus the practice archive, and reports the checked tree id, the `T` commit id and the declaration digests. Every run SHALL pass.
+After the practice archive passes and before the real archive, Change Complete SHALL run the practice archive helper with `--run-integration-check`, which runs the declared check on the tree of the default tip `T` merged with the change branch plus the practice archive, and reports the checked tree id, the `T` commit id and the declaration digests. Every run SHALL pass or be exactly waived.
 
 #### Scenario: Check passes on the merged tree
 - **WHEN** the practice archive passes and the declared check passes on the merged tree
@@ -117,10 +117,6 @@ When the pre-archive check reports `fail` or `invalid-declaration`, Change Compl
 - **WHEN** a roadmap status edit was prepared before the failure
 - **THEN** Complete restores its preparation-entry bytes and verifies the restoration before it stops
 
-#### Scenario: No reuse after correction
-- **WHEN** the lifecycle returns to Change Complete after the correction
-- **THEN** Complete reruns the practice archive and the gate from the start and reuses no earlier result
-
 ### Requirement: The pre-archive pass is bound to the tree that integrates
 Change Complete SHALL bind a pre-archive pass to the checked tree id, the `T` commit id and the declaration digests. At the pre-integration step the pass SHALL stand without a rerun only when `T` and the digests are unchanged and the checked tree differs from the prospective integrated tree at most in the archived change's own `evidence.md`. Otherwise Complete SHALL rerun the check, and that result replaces the earlier pass.
 
@@ -163,14 +159,10 @@ When the declared check fails for a change already archived on its own unintegra
 - **WHEN** an archived, unintegrated change on its own branch is entered at Change Complete and the check fails with no recorded stop
 - **THEN** Complete records the failure in the archived `evidence.md`, commits the recovery checkpoint and names the correction route
 
-#### Scenario: Corrected change resumes
-- **WHEN** Execute and Review have recorded a correction on the archived change
-- **THEN** Complete resumes at the pre-integration step, reruns the check on the new tree and integrates after a pass
-
 #### Scenario: Complete does not implement
 - **WHEN** the check fails on an archived change
 - **THEN** Complete changes no implementation file
 
 #### Scenario: Resume after the correction
 - **WHEN** Execute and Review have recorded a correction
-- **THEN** Complete resumes at the pre-integration step, preserves the existing `C`, reruns the check on the new tree and integrates after a pass
+- **THEN** Complete resumes at the pre-integration step, takes the correction's descendant as the new `C`, reruns the check on the new tree and integrates after a pass

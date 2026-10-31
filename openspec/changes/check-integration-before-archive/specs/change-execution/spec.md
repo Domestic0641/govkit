@@ -23,6 +23,13 @@ Change Execute SHALL accept an archived change only under Change Complete's resu
 - **WHEN** the change has only archived markers on `change/<name>`, no active copy, a committed recovery checkpoint descending from the accepted checkpoint, and a tip that is not an ancestor of the freshly qualified default tip
 - **THEN** Execute treats the structural conditions as met and checks the recorded stop
 
+### Requirement: Execution does not edit the check declaration without approval
+In either mode Change Execute SHALL NOT edit `.osgk/integration-check.yaml` unless the owner has given exact approval for that edit.
+
+#### Scenario: Correction would edit the declaration
+- **WHEN** making the check pass would need an edit to `.osgk/integration-check.yaml` and no exact owner approval exists
+- **THEN** Execute stops, reports the needed edit, and changes no file
+
 ### Requirement: A pre-archive failure returns an active change to Execute
 When Change Complete returns an active change because the pre-archive check failed, Change Execute SHALL treat the recorded failure as a delivery defect within the approved plan, SHALL correct it, SHALL rerun the declared check on the staged correction, and SHALL hand the corrected delivery to Change Review under the existing stale-review rule.
 

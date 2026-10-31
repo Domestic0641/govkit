@@ -5,7 +5,7 @@ Change Review SHALL accept an archived change under the same conditions as Chang
 
 #### Scenario: Correction touches only implementation
 - **WHEN** the correction changes implementation files and records a passing check on a matching tree
-- **THEN** Review records a finding for the correction and Change Complete may resume
+- **THEN** Review records a no-defect finding for the correction in the archived `evidence.md`, and that finding is the condition for Change Complete to resume
 
 #### Scenario: Correction touches plan or specifications
 - **WHEN** the correction edits the archived plan, specifications or earlier acceptance or review records
@@ -13,7 +13,7 @@ Change Review SHALL accept an archived change under the same conditions as Chang
 
 #### Scenario: Correction edits the declaration
 - **WHEN** the correction edits `.osgk/integration-check.yaml`
-- **THEN** Review reports the exact difference as a finding for the owner
+- **THEN** Review records an unresolved finding with the exact difference unless the owner's approval is recorded, and Change Complete does not resume
 
 #### Scenario: Tree match
 - **WHEN** Review examines the correction

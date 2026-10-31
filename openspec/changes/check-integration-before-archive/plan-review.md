@@ -47,3 +47,22 @@
 - **R1-4 (minor): accept.** "SHALL pass or be exactly waived"; merge the two duplicated scenario pairs; name the Review finding kind that lets Complete resume.
 - **R1-5 (minor): accept.** State the order Complete, recorded stop, Execute, and extend LE-2 to start without a recorded stop.
 - **Plan stability:** not stable. All five findings are corrections inside the confirmed protected meaning except the R1-3 choice, which needs the owner's word. Route: bounded Change Update in this session, then Plan Review round 2 (bounded, in this session). Nothing edited yet.
+
+### Change Update (owner approved: "Yes")
+
+Bounded correction in this session, within the confirmed protected meaning, with the owner's decision on R1-3 (Execute may not edit `.osgk/integration-check.yaml` without exact owner approval).
+
+- **R1-1:** D1 and task 1.2 now name the environment per step: object-directory variables only, never `GIT_INDEX_FILE`, applied to `worktree add`, the declaration read and (merged over `env`) the declared command, through a separate `storeEnv` option; worktree removal and prune in `finally`. `git archive` into a plain directory was compared and rejected, because a check that calls git would behave differently from a `--ref` run. AE-2 checks `.git/worktrees`; AE-3 runs `git rev-parse HEAD` and `git status` inside the checked tree.
+- **R1-2:** the correction's descendant becomes the `C` used for the integrated-tree computation. Design D6.2, the Complete scenario and task 3.3 agree.
+- **R1-3:** new Execute requirement and scenario, design D6.2 and tasks 3.4 and 3.5; Review records an unresolved finding unless the owner's approval is recorded.
+- **R1-4:** "pass or be exactly waived"; the two duplicated scenarios removed; Review's resume condition is a no-defect finding in the archived `evidence.md`.
+- **R1-5:** the order Complete, recorded stop, Execute is stated; LE-2 now starts without a recorded stop.
+
+Strict validation valid with no warnings; archive rehearsal `passed`; `git diff --check` clean.
+
+## Round 2 — bounded, in this session
+
+- **Coverage / rigor:** `bounded`, round 2, context-integrated, Focused.
+- **Stage 1:** each of R1-1 to R1-5 is resolved in the artifacts named above; the correction adds no behaviour beyond the owner's R1-3 rule and no new scope, boundary or envelope change. No new findings.
+- **Acceptance preview:** AE-1 to AE-6, LE-1, LE-2 and DE-1 still map to requirements or claims; no Human Acceptance labels; no owner acceptance is inferred.
+- **Result:** plan stable. Execution is not started; Change Execute needs the owner's go-ahead in a fresh session.
