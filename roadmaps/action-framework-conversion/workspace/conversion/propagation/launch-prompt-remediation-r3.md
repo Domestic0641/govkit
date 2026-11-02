@@ -10,10 +10,11 @@ to §9 and its Plan Review round 1 corrections C1 to C5); the block below
 condenses it.
 
 Read the audit as committed: `git show
-3511abe:conversion/propagation/audit.md`. The working-tree copy of that file
-has uncommitted changes that are not part of this work. Do not read it, edit
-it or commit it. The audit's line numbers refer to the files at `72ee044`, and
-later sittings have moved many of them, so locate each place by its text.
+3511abe:conversion/propagation/audit.md`. The R2+R4 prompts warned that the
+working-tree copy of that file carried uncommitted changes; at R3 (2026-11)
+the working tree was clean, and the warning is kept only as the pattern's
+history. The audit's line numbers refer to the files at `72ee044`, and later
+sittings have moved many of them, so locate each place by its text.
 
 ## The sitting
 
@@ -30,9 +31,9 @@ undeclared `record-header` command). Fix only what is listed here. Work in
 <workspace>. The kit is read-only. Rows are never deleted or renumbered.
 
 The audit: read it with `git show 3511abe:conversion/propagation/audit.md`,
-never the working-tree file. That file has uncommitted changes that are not
-yours; leave it as it is and keep it out of your commit. The audit's line
-numbers refer to commit 72ee044, so find each place by its text.
+never the working-tree file. Read it as committed, as the earlier sittings
+did. The audit's line numbers refer to commit 72ee044, so find each place by
+its text.
 
 Read only:
 - Audit Part 5: PA16, PA17, PA18 and PA29. Audit Part 2: the planning

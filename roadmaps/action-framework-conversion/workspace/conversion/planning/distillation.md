@@ -296,12 +296,12 @@ No surviving statement. The named workflow's pass 3 distils these rows; pass 4b 
 **Rows.** `rule:review.isolation`: R847. `step:plan-faithful`: R530b, R538b. `step:envelope-and-sequence`: R601d. `route:plan-passed`: R802a, R835. `step:execute-now-or-hold`: R45f, R525b, R802b. (Execution is approved once here, within the approved effect envelope; hold is the kit's plan-only; C1 decided.)
 
 #### G38 · review.delivery/step:review-delivery (R602b, R697); change.complete/step:owner-acceptance (R1017)
-**Rows.** `review.delivery/step:what-does-the-delivery`: R602b, R697. `review.delivery.dispose/step:sequence-realized`: R1017. (The kit's list of material sequence consequences becomes the delivery review's sequence check; realization is the owner's disposition at the last item; C2 decided.)
+**Rows.** `action:review.delivery/step:review-delivery`: R602b, R697. `action:change.complete/step:owner-acceptance`: R1017. (The kit's list of material sequence consequences becomes the delivery review's sequence check; realization is the owner's disposition at the last item; C2 decided.)
 
 ### Held for complete
 
 #### G39 · change.complete/step:owner-acceptance (R565b); `rule:roadmap.relationship` (R690b)
-**Rows.** `record:idea.sequence`: R690b. `step:owner-acceptance`: R565b. (Completion writes only the origin item's delivered status; it conveys the review's finding and reassesses nothing.)
+**Rows.** `rule:roadmap.relationship`: R690b. `action:change.complete/step:owner-acceptance`: R565b. (Completion writes only the origin item's delivered status; it conveys the review's finding and reassesses nothing.)
 
 ## Part C. Rules
 

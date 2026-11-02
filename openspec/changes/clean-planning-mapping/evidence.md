@@ -239,6 +239,29 @@ No unexplained retired term in agent-read text, so nothing returns to the planne
   lines on a space. I stripped them, and the re-run exits 0. No delivered file was
   affected.
 
+### 7.1 G38 and G39 Rows lines (SR correction C6, CR-1)
+
+Replaced the two `**Rows.**` lines in `W/conversion/planning/distillation.md`
+with C6's text, copied from SR by script. Row-id sets unchanged (asserted by
+the script): G38 R602b, R697, R1017; G39 R690b, R565b. Planning checker,
+normal and strict: 1532 rows, 0 problems, 0 warnings, byte-identical to
+`evidence/after-planning.txt` and `after-planning-strict.txt`.
+
+### 7.2 R3 record working-tree wording (SR correction C7, CR-3)
+
+In `W/conversion/propagation/launch-prompt-remediation-r3.md`, replaced the
+head note's two warning sentences and the prompt block's warning sentence with
+C7's text verbatim; only those two paragraphs were rewrapped. The model line
+is unchanged. `grep -c "has uncommitted changes"` on the file: 0.
+
+### 7.3 CR-2 attribution and final pre-integration run (CR-2, CR-4)
+
+Rerun dispositions below now record PA35's planning part as absorbed,
+matching the proposal's Origin. The four items this change resolves are
+`audit.md` Part 5 PA16, PA17, PA18 and PA29; `audit-rerun.md` reuses those
+numbers for other items. The final pre-integration run is recorded under
+"Pre-integration check, final run" below, in this file only.
+
 ## Acceptance results (stable labels)
 
 | Label | Claim | Command or observation | Result | Path | Limitation |
@@ -253,7 +276,8 @@ No unexplained retired term in agent-read text, so nothing returns to the planne
 
 ## Rerun dispositions (proposal Origin; `audit-rerun.md` not edited)
 
-- Absorbed here: the R267a citation (Part F) and the G86 and G87 notes (C2).
+- Absorbed here: PA35's planning part (the three re-points and the held
+  headings; CR-2), the R267a citation (Part F) and the G86 and G87 notes (C2).
 - Left for A3 or A4a: PA20 (idea.intent contingency wording), PA32 and PA33
   (support-material and deferrable-question homes, which need new text) and
   PA35's frame G62 heading. Also for A4a: Part A G17 and G21 still say
@@ -269,10 +293,10 @@ No unexplained retired term in agent-read text, so nothing returns to the planne
 - For the planner: the audit numbering note in 5.1 (`audit-rerun.md` reuses
   PA16 to PA35 for other items; this change follows `audit.md` Part 5).
 
-## Pre-integration check
+## Pre-integration check, first run (delivery at 047662f4)
 
-`./osgk integration-check run` on the staged delivery (before this record was
-added). The full output is in `evidence/pre-integration-check.txt` (519 tests,
+The first run, on the staged initial delivery (before this record was added).
+Its tree is not the delivery tip (CR-4); the final run below supersedes it. The full output is in `evidence/pre-integration-check.txt` (519 tests,
 517 pass, 0 fail, 2 skipped).
 
 ```
@@ -282,4 +306,20 @@ declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
 command: ["node","scripts/pre-integration-check.mjs"]
 exit: 0
 duration: 172330ms
+```
+
+## Pre-integration check, final run (remediation, task 7.3)
+
+`./osgk integration-check run` on the staged remediation, as the last step
+before the checkpoint and before this record was added (519 tests, 517 pass,
+0 fail, 2 skipped). The recorded tree equals the `execute:` successor to
+`047662f4` apart from this file. No capture file was added or updated.
+
+```
+pre-integration check: pass
+tree: 3b4c6cf27bef01690dd4965688118003367a420a
+declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
+command: ["node","scripts/pre-integration-check.mjs"]
+exit: 0
+duration: 177806ms
 ```
