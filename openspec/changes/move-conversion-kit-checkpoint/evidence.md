@@ -190,7 +190,7 @@ standard and spec rows named.
 | F97 | `spec.md` | 7097-7192 | R2358, R2359, R2360, R2361, R2362, R2363, R2364, R2365 |
 | C1 | `SKILL.md` | 483-485 | R422, R422a, R422b |
 | C2 | `SKILL.md` | 237-239 | R423, R423a, R423b, R423c |
-| C3 | `testing-and-evidence.md` | 132-246 | R424, R425, R426, R427, R428, R429, R430, R431, R432, R433, R434, R435, R436, R437, R438, R439, R440, R441, R442, R443, R444, R445, R446, R447, R448 |
+| C3 | `testing-and-evidence.md` | 132-246 | R424, R425, R426, R427, R428, R429, R430, R431, R432, R433, R434, R435, R436, R437, R438, R439, R439a, R439b, R439c, R440, R441, R442, R443, R444, R445, R446, R447, R448 |
 
 ## 1.3 Drift register (AE-3)
 
@@ -268,3 +268,95 @@ They are expected. Distillation groups were not reopened, because D4 allows
 no rewrites. Each of these rows is named in a held item, KM-1 to KM-12, so
 the distillation sitting for that item takes it up. No earlier warning went
 away.
+
+## 2.1 Classifier
+
+The classifier sitting is an owner-approved work session (`launch-statement-yes`,
+Opus 5.5 high), started from checkpoint `e37f8d24`. It set a §7 destination on
+each of the 28 rows left at `review:`. Each row's Note gains
+`2.1 (was review:<guess>): <reason>`. No row was deleted or renumbered. R439
+held three duties for three workflows, so it was split by the pass 1 rule into
+R439a–R439c. The parent is `out-of-scope:split`, and each piece's Note cites C3,
+which the AE-2 table above now lists.
+[`evidence/method/classify.mjs`](evidence/method/classify.mjs) makes the
+edits. It refuses any row whose current destination is not the expected
+`review:` value.
+
+| Rows | Destination | Reason |
+| --- | --- | --- |
+| frame R2311b, R2311h, R2314, R2316, R2317, R2319, R2320, R2359, R2360, R2362 | `routing-layer:owner-messages` | A Roadmap Develop or Improvement Capture launch is a session outside any route, started on an owner request for another target. That is R9b's and R274's precedent. The drafted `session-launch` runs only from a route command into the change worktree. R238c stays `superseded:M2`. Held for A6, which also places planning sessions under M10. |
+| frame R2313, R2344, R2352 | `command:session-launch` | A returned launch is never repeated (not a retry under `recovery.bounded`). R2344 and R2352 keep R621's and R2236's lifecycle reading, and their Roadmap Develop and Improvement Capture parts go with the rows above. |
+| frame R2326; change R431, R435, R447 | `command:integration-check` (new) | Execute and Complete call the helper and record its result. The status vocabulary, including `none-declared`, is the command's. |
+| change R436, R438, R439b, R444 | `action:change.complete/route:archived` | The archive and integration happen only after the check passes on the merged and integrated trees, as the spec sync does (frame R1672). |
+| change R440, R441, R442, R446 | `action:change.complete/route:blocked` | A failing check is a blocked cause, an observation and not a finding. R442 was at `route:not-accepted`, which is the owner's acceptance answer. Restoring a prepared roadmap file (R441) is `superseded:M4`. |
+| change R437 | `command:openspec-archive-rehearsal` | The rehearsal's `--run-integration-check` (frame R2327). |
+| change R439a | `action:change.execute/route:tasks-done` | Execute runs the check on the staged delivery before the route's commit and records the result. |
+| change R439c | `action:review.delivery/step:review-delivery` | Review checks Execute's record and does not rerun the check. |
+| change R445 | `rule:owner.authority` | The drafted rule's exact override, recorded `waived` and never `passed`. |
+| change R443 | `out-of-scope:pointer` | A pointer to R446. |
+
+**Threshold (design D1).** The sitting found no new owner-level conflict and
+needed one new catalogue entry, against a limit of about five, so no Fable 5.1
+rerun is needed.
+
+- **Launch question.** "Whether Roadmap Develop and Improvement Capture
+  launches belong in `command:session-launch`" is settled by M8 and the R9b and
+  R274 precedent: they do not. That sends no item to A3.
+- **Waiting on an existing A3 item.** R442's T-only invalid declaration waits
+  on A3's existing `blocked-route` conflict (`HANDOFF.md` §c item 18): is it a
+  blocked cause or an owner stop?
+- **For A1c.** Whether R446's archived-change recovery remains depends on where
+  A1c places the archive relative to the rerun. That is A1c's design, not an
+  owner question.
+- **New catalogue entry.** `command:integration-check` is declared in
+  `conversion/frame/catalogue-additions.md`. It is repeated in
+  `conversion/change/catalogue-additions.md`, because the checker resolves ids
+  only from its own workflow's additions.
+
+**Held items, register and STATUS.** These were updated to the new
+destinations:
+
+- `drafts/frame.mapping.md`:
+  - KM-4 gains change R437.
+  - KM-7 lists R2313, R2344 and R2352. It says the Roadmap Develop and
+    Improvement Capture launch rows are not its own.
+- `drafts/change.mapping.md` KM-11 lists each row's destination and the two
+  open points above.
+- `drafts/rules.mapping.md` has a new KM-13 (`owner.authority`, change R445).
+- `conversion/drift/register.md`: the reasons for
+  `guard-repeated-session-launch`, `launch-non-change-governed-sessions`,
+  `project-declared-pre-integration-check` and
+  `check-integration-before-archive` now give the destinations. No disposition
+  changed.
+- `STATUS.md`: the move entry says the classifier resolved the rows, and
+  KM-13 is added.
+
+**Checks.**
+
+- **`review:` rows.** None left. Selecting rows whose Destination cell starts
+  with `` `review: `` in the three ledgers returns 0 rows, and each checker
+  summary has no `review:` count.
+- **AE-1.** `node bin/check-mapping.mjs <ledger>`:
+
+  | Ledger | Rows | Problems | Warnings before → after 2.1 |
+  | --- | --- | --- | --- |
+  | planning | 1531 | 0 | 27 → 27 |
+  | frame | 2637 | 0 | 27 → 31 |
+  | change | 714 → 717 | 0 | 3 → 18 |
+
+  Each new warning names a row added in this change and says "goes to <item>
+  but no distillation group lists it". A `review:` row is not counted as a
+  distilled destination, which is why these warnings appear only now:
+  - frame: R2313, R2326, R2344, R2352;
+  - change: R431, R435–R438, R439a–R439c, R440–R442 and R444–R447. R439, now
+    a split parent, and R443, a pointer, are `out-of-scope` and raise no
+    warning.
+
+  No earlier warning went away.
+- **AE-6.**
+  - `openspec validate move-conversion-kit-checkpoint --strict` reports
+    "Change 'move-conversion-kit-checkpoint' is valid".
+  - `git diff --cached --check`, and the same against
+    `git merge-base HEAD main`, report nothing (exit 0).
+- **Boundary.** Every staged path is under
+  `roadmaps/action-framework-conversion/workspace/` or this change folder.

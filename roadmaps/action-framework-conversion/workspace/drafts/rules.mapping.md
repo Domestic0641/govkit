@@ -96,3 +96,4 @@ text was not rewritten.
 | Held item | Draft item | New rows (replaced rows) | What changed in the kit |
 | --- | --- | --- | --- |
 | KM-12 | `review.isolation` | frame R2345a (frame R1755a), frame R2347, frame R2348 | `effectively new` coverage needs an explicit owner question, and a review-helper refusal never changes coverage. |
+| KM-13 | `owner.authority` | change R445 | A waiver of a failing pre-integration check names the change, the failing result, the checked tree id and the risk, and covers that result on that tree only. |

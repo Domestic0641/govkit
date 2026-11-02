@@ -163,3 +163,11 @@ How the kit's two large helpers were split. `session-handoff.mjs` (144 rows) doe
 **Definition.** The task ledger's total, complete and remaining tasks, the next task's location in the tasks entry, and its state (blocked, ready, all done) with the CLI's completion criteria. The supervising agent ticks the tasks entry after verifying each unit; workers never call the CLI or tick. A blocked state is a blocked cause for the route. Task state is not proof, review or acceptance.
 
 **Rows.** R347, R1247 (and R1158 for the command the action command runs).
+
+## command:integration-check
+
+**Kind:** helper (run by `change.execute`'s `tasks done` route command on the staged delivery before its commit, and by `change.complete`'s `archived` route command on the exact integrated tree; the pre-archive run is `openspec-archive-rehearsal --run-integration-check`). Declared in the checkpoint move's classifier sitting (A0, 2026-11-02).
+
+**Definition.** The kit's `./osgk integration-check run` helper for the check a project may declare in `.osgk/integration-check.yaml`. It runs the declared command in the current checkout, which must have no unstaged change or untracked non-ignored file, or in a temporary worktree of `--ref`, optionally with the declaration read from another commit. It returns one result record: status (`pass`, `fail`, `invalid-declaration` or `none-declared`), checked tree id, declaration digest, command, exit code, duration, a sanitized output tail, and a reason when the status is not `pass`. Only exit `0` within the timeout passes; a dirty checkout runs nothing and fails. The action records the result; `none-declared` changes nothing about integration. The declaration format, run modes and limits are `left-to:kit-mechanics`, and the project's command is `left-to:project`.
+
+**Rows.** R2326; change ledger R431, R435, R447.

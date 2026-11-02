@@ -17,3 +17,9 @@ The `change` artifact is `framework.md`'s item; this declaration adds one entry 
 **Entry `drafts`** (Write: rewrite; Template: the target document's own form; Location: `openspec/changes/<name>/drafts/<target path>`, archived with the change). The documents the plan drafts: each new or materially revised document the documentation decision names, drafted whole by change.write in the form its target takes, so that execution applies it and the delivery review compares the delivered document with it. Protected content under the approved meaning, rewritten in place on re-entry like the specs; never advisory support, and never the kit's "preserve the draft in a planning or review record" (departure D1 in `for-owner.md`). A conditional record: absent when the documentation decision names nothing to draft.
 
 **Rows.** R304–R309, R311–R316, R318, R319, R321, R322a, R331, R333, R421 (decision row, M7).
+
+## command:integration-check
+
+Declared in the frame additions (`conversion/frame/catalogue-additions.md`) with the same definition, and repeated here so the change rows resolve: the kit's `./osgk integration-check run` helper for the project's declared pre-integration check, run by `change.execute`'s `tasks done` route command and `change.complete`'s `archived` route command. It returns one result record whose status is `pass`, `fail`, `invalid-declaration` or `none-declared`. Declared in the checkpoint move's classifier sitting (A0, 2026-11-02).
+
+**Rows.** R431, R435, R447; frame ledger R2326.

@@ -9,7 +9,7 @@
 
 ## 2. Sitting 2: classifier (only if rows remain at `review`)
 
-- [ ] 2.1 If no rows are at `review`, record "not needed" and skip. Otherwise, ask the owner, then launch a work session through `session-handoff.mjs` with the explicit pair `claude-bridge/claude-opus-5-5` at high. It resolves the rows and sends owner-level conflicts to A3 as held items. If conflicts, or rows needing new catalogue entries, exceed about five, it stops and recommends a rerun at Fable 5.1 for owner approval. Verify that no row remains at `review` and that AE-1 holds. One commit.
+- [x] 2.1 If no rows are at `review`, record "not needed" and skip. Otherwise, ask the owner, then launch a work session through `session-handoff.mjs` with the explicit pair `claude-bridge/claude-opus-5-5` at high. It resolves the rows and sends owner-level conflicts to A3 as held items. If conflicts, or rows needing new catalogue entries, exceed about five, it stops and recommends a rerun at Fable 5.1 for owner approval. Verify that no row remains at `review` and that AE-1 holds. One commit.
 
 ## 3. Sitting 3: auditor (fresh session, fixes nothing)
 

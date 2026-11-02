@@ -225,9 +225,12 @@ launches and direct-launch checks; the checkpoint whitespace check (now
 `tool:one-commit`); and the review helper's coverage refusal. The change ledger
 gained `testing-and-evidence.md`'s new pre-integration check, held for A1a–A1c.
 `conversion/drift/register.md` gives each of the 15 archived changes in the
-range its disposition. Held items KM-1 to KM-12 are in
-`drafts/{frame,change,rules}.mapping.md`. Rows at `review:` go to a classifier
-sitting; the method is in `docs/mapping-brief.md` §9 "Checkpoint move".
+range its disposition. Held items KM-1 to KM-13 are in
+`drafts/{frame,change,rules}.mapping.md`. The classifier sitting resolved the
+28 rows left at `review:` with no owner-level conflict. Roadmap Develop and
+Improvement Capture launches are `routing-layer:owner-messages`, held for A6,
+and the pre-integration helper is the new `command:integration-check`. The
+method is in `docs/mapping-brief.md` §9 "Checkpoint move".
 
 ## Checkpoint move 791b4317 → fdc4dc43 (2026-10-25)
 
