@@ -188,6 +188,14 @@ Dedup rules applied (§8): one place per duty; two actions make a rule, one acti
 
 **Cut.** "Support-surface mutation" (M2); "exact scope packet" (the route passes the intent and research; the frozen tree is the route's commit, M4).
 
+#### G91 · `action:idea.propose-sequence/step:review-sequence` (moved from Part B G34 by A2, 2026-11)
+
+**Surviving statement.** The review step on the written sequence Refs `review.rigor`, `planning.explore-stance`, `planning.protected-meaning` and `docs.one-owner`, and its text adds: the entry is readable to the owner, and material that another record owns is linked, not copied. Covered without new text: read-only inspection with findings that carry claim, evidence, remedy and surface (the review step type; `review.rigor`); the probe returns only evidence, options, uncertainty and limitations (`review.rigor`, the review entry's line shape); noncanonical snapshots excluded (the Against field names only canonical records); the configuration record (the review entry template's Isolation section; a self-check says none); every changed surface inspected (`review.rigor`); the actual artifact read, not the conversation (preamble `context-rules`; Of and Against); style preference and necessary terminology are not findings (`review.rigor`). At Deep or Adversarial rigor the review applies the Explore stance read-only (`planning.explore-stance`, "In a review"), whose probe now names hidden coupling and reversibility (R483).
+
+**Rows.** R140c, R143, R144, R480, R483, R484, R953, R975, R1001.
+
+**Cut.** R480's "frozen packet, not the authoring conversation": dropped for the self-check, which runs in the producing action's session (owner 2026-10-26); it holds for the gate reviews (`review.isolation`, `reviewer-dispatch`). R144/R953/R1001's roadmap.md-versus-support question (M2: the sequence is one entry of the idea artifact). "Stage 1" and "Stage 2" as phases (M14).
+
 ### change.propose
 
 #### G22 · `action:change.propose/step:what-solution` (with `/ref`)
@@ -230,17 +238,30 @@ Dedup rules applied (§8): one place per duty; two actions make a rule, one acti
 
 **Cut.** "The verified published default planning view" (publication is M10/M16; the sequence entry at its commit is what is read). The route writes nothing to the sequence entry: the origin entry is what makes a sequence item underway (owner 2026-10-25, after the 5a audit; R1203, G88).
 
+#### G92 · `action:change.propose/step:review-solution` (adds to G87; R601c moved from Part B G36 by A2)
+
+**Surviving statement.** `review-solution` Refs `planning.minimum-sufficiency` and `planning.explore-stance` in addition to `review.rigor`, and its text adds "and no work absorbed from a later sequence item". The rule carries the other rejections: a bare minimality claim ("a bare claim that the comparison ran or that the result is minimal does not count"), an incomplete or obviously oversized baseline (BASELINE), and retained complexity without a concrete current reason (RECONCILE).
+
+**Rows.** R601c.
+
+**Cut.** "Plan Review" as the reviewer: the plan comparison is `review.planning`'s (R601d); the outcome comparison is challenged here, before approval.
+
+#### G93 · `action:change.propose/step:review-meaning` (decision row, A2)
+
+**Surviving statement.** The post-write fidelity check on the proposal and design, as drafted; the step text is R1221's.
+
+**Rows.** R1221.
+
+**Cut.** Nothing.
+
 ## Part B. Held for other workflows
 
-No surviving statement. The named workflow's pass 3 distils these rows; pass 4b of this workflow drafts nothing from them.
+No surviving statement. The named workflow's pass 3 distils these rows; pass 4b of this workflow drafts nothing from them. Groups whose rows now point at planning's own elements were moved to Part A (G91, G92; A2).
 
 ### Held for change (`change.write`, `change.execute`)
 
 #### G27 · `action:change.write/purpose`
 **Rows.** R797, R799a, R1141.
-
-#### G28 · `action:review.planning/route:plan-passed`
-**Rows.** R68c, R72, R78b, R804, R834, R837, R851. (Automatic handoff of the complete plan to `review.planning`; the plan writer decides neither stability nor execution; later edits re-enter through `review.plan.dispose`'s correct-plan route, M14.)
 
 #### G29 · `action:change.write/step:write-plan`
 **Rows.** R18b, R49, R68a, R68p, R69a, R325, R326, R534, R540, R541, R560a, R801, R810b, R817, R830, R833, R836, R882, R883, R901. (Spec-impact classification and `skip_specs`, delta reconciliation both ways, the fresh-agent test on tasks, the documentation decision with its proposed label `plan-documentation`, behaviour claims for agent-instruction changes, internal correction of readiness failures. R68l moved to G77, 2026-10-27: the classification is the design's, owner AU5.)
@@ -249,7 +270,7 @@ No surviving statement. The named workflow's pass 3 distils these rows; pass 4b 
 **Rows.** R558b.
 
 #### G31 · `command:change.write`
-**Rows.** R9a, R47, R60b, R61a, R61c, R62a, R75, R800. (Declared in `catalogue-additions.md` as far as planning sources describe it; the change workflow refines it. Branch and worktree now come at execution, M10 as amended.)
+**Rows.** R9a, R47, R60b, R61a, R61c, R62a, R75, R800, R1220 (supersedes R75; the checkpoint whitespace check, 2026-11-02 checkpoint move). (Declared in `catalogue-additions.md` as far as planning sources describe it; the change workflow refines it. Branch and worktree now come at execution, M10 as amended.)
 
 #### G32 · `command:plan-readiness`
 **Rows.** R532, R533, R538a, R539, R561b, R821, R832. (Declared in `catalogue-additions.md`; run by `change.write`'s route command and `review.planning`'s action command. The label and section checks named in these rows refer to sections that no longer exist, owner 2026-10-25; the additions entry already states the replacement checks.)
@@ -259,24 +280,27 @@ No surviving statement. The named workflow's pass 3 distils these rows; pass 4b 
 
 ### Held for review
 
-#### G34 · `review.sequence`
-**Rows.** `context`: R140b, R944, R983. `profile`: R141. `route:findings-recorded`: R484. `step:in-context-or-fresh`: R139, R943, R970, R973, R986. `step:what-does-the-sequence`: R140c, R143, R144, R480, R483, R953, R975, R1001. (Entry provenance, automatic or owner, is a Context contingency; the fresh-context criteria are the kit's, M3; Deep and Adversarial rigor cite `planning.explore-stance` read-only.)
+#### G28 · `action:review.planning/route:plan-passed`
+**Rows.** R68c, R72, R78b, R804, R834, R837, R851. (Automatic handoff of the complete plan to `review.planning`; the plan writer decides neither stability nor execution; later edits re-enter the writing action as open items through `review.dispose`, M14.)
 
-#### G35 · `review.sequence.dispose`
+#### G34 · `rule:review.isolation` and `profile:reviewer` (the kit's sequence-review context rows; drafted by the frame workflow)
+**Rows.** `rule:review.isolation`: R139, R140b, R943, R944, R970, R973, R983, R986. `profile:reviewer`: R141. (Where the kit's roadmap review ran and when it isolated. The sequence self-check is never isolated, owner 2026-10-26; the conditions are dropped by that decision and recorded in the rule's Kit source. The nine review-sequence rows moved to Part A G91, A2.)
+
+#### G35 · `action:review.dispose/step:verify-each-finding`
 **Rows.** R146d.
 
-#### G36 · `review.meaning`
-**Rows.** R601c.
+#### G36 · (empty since A2: R601c moved to Part A G92)
+**Rows.** none.
 
-#### G37 · `review.planning` and `review.plan.dispose`
-**Rows.** `review.planning/step:in-context-or-fresh`: R847. `review.planning/step:what-does-the-plan`: R530b, R538b, R601d (since 2026-10-27 `plan-faithful` for R530b and R538b, `envelope-and-sequence` for R601d: the action is a series of judgments across the whole plan, `prop:` in the Note). `review.plan.dispose/route:plan-passed`: R802a, R835. `review.plan.dispose/step:execute-now-or-hold`: R45f, R525b, R802b (now `review.planning/step:execute-now-or-hold`). (Execution is approved once here, within the approved effect envelope; hold is the kit's plan-only; C1 decided.)
+#### G37 · review.planning: steps plan-faithful, envelope-and-sequence, execute-now-or-hold; route plan-passed; `rule:review.isolation` (R847)
+**Rows.** `rule:review.isolation`: R847. `step:plan-faithful`: R530b, R538b. `step:envelope-and-sequence`: R601d. `route:plan-passed`: R802a, R835. `step:execute-now-or-hold`: R45f, R525b, R802b. (Execution is approved once here, within the approved effect envelope; hold is the kit's plan-only; C1 decided.)
 
-#### G38 · `review.delivery` and `review.delivery.dispose`
+#### G38 · review.delivery/step:review-delivery (R602b, R697); change.complete/step:owner-acceptance (R1017)
 **Rows.** `review.delivery/step:what-does-the-delivery`: R602b, R697. `review.delivery.dispose/step:sequence-realized`: R1017. (The kit's list of material sequence consequences becomes the delivery review's sequence check; realization is the owner's disposition at the last item; C2 decided.)
 
 ### Held for complete
 
-#### G39 · `change.complete`
+#### G39 · change.complete/step:owner-acceptance (R565b); `rule:roadmap.relationship` (R690b)
 **Rows.** `record:idea.sequence`: R690b. `step:owner-acceptance`: R565b. (Completion writes only the origin item's delivered status; it conveys the review's finding and reassesses nothing.)
 
 ## Part C. Rules
@@ -669,13 +693,13 @@ Pass 4b (distiller, 2026-10-25) appended ledger rows R1174–R1199 with source `
 
 #### G86 · `idea.propose-sequence` (step `write-sequence`; routes `park`, `single-change`; record)
 
-**Surviving statement.** The approved sequence is written exactly as approved by an act step after the stop and goes to review.sequence; a fidelity finding re-enters at that step. Park ended with a parked disposition until 2026-10-27 (owner: no parked state; R1188 `superseded:M2`); single change goes to change.propose with the intent and research, and its route writes a idea-ledger sequencing decision entry (single change, and why; no approval). Record: `idea › sequence`, only when the work is a sequence (a conditional record, schema §11; owner 2026-10-25, after the 5a audit, settling audit finding C).
+**Surviving statement.** The approved sequence is written exactly as approved by an act step after the stop and goes to review.sequence; a fidelity finding re-enters at that step. Park ended with a parked disposition until 2026-10-27 (owner: no parked state; R1188 `superseded:M2`); single change goes to change.propose with the intent and research, and its route writes a idea-ledger sequencing decision entry (single change, and why; no approval). Record: `idea › sequence`, only when the work is a sequence (a conditional record, schema §11; owner 2026-10-25, after the 5a audit, settling audit finding C). (A2, 2026-11: "goes to review.sequence" names a retired action; the sequence review is the `review-sequence` step, owner 2026-10-26.)
 
 **Rows.** R1187, R1188, R1189, R1199.
 
 #### G87 · `change.propose` (purpose; steps `what-solution` (Review), `target-name`, `write-meaning`; routes `park` (superseded 2026-10-27), `several-after-all`; records)
 
-**Surviving statement.** The solution is developed here, checked in this context before approval (the same quality pass as `idea.intent`'s, applied to the solution), its target name fixed and approved with the meaning, and after the stop the change folder is created on the default branch under that name and the proposal and design written whole; both are frozen until a review routes a meaning correction back. Nothing is written to the sequence entry: the origin entry the route writes makes a sequence item underway (owner 2026-10-25, after the 5a audit; R1203, G88). Park (owner 2026-10-25, Q3) created no change folder and carried the approved meaning in the parked disposition until 2026-10-27, when the owner closed Q3 as "no home": there is no park route, the owner either approves (and the proposal and design are written) or does not (and nothing is written), and no approved meaning is carried outside the change folder (R1193 `superseded:M2`); `write-meaning` runs once the meaning is approved. Overlap at the solution layer is checked at `review-solution` from every active change's design and the ideas whose summaries name the same capabilities (owner 2026-10-27; R1219, G6). Several after all re-routes to idea.propose-sequence mid-procedure. Two owner escapes at the approval stop, before anything is written (owner 2026-10-25, escape routes): route elsewhere, when the solution shows the idea overlaps an existing target (passes intent and research; the routing layer qualifies the target and writes the absorbed disposition, R1206); withdraw, when the objective or its solutions prove unwise or unjustified (a withdrawn disposition with why and what was learned; no change folder, R1207). Records: `change › proposal`, `change › design`, conditional on "start now" (schema §5).
+**Surviving statement.** The solution is developed here, checked in this context before approval (the same quality pass as `idea.intent`'s, applied to the solution), its target name fixed and approved with the meaning, and after the stop the change folder is created on the default branch under that name and the proposal and design written whole; both are frozen until a review routes a meaning correction back. Nothing is written to the sequence entry: the origin entry the route writes makes a sequence item underway (owner 2026-10-25, after the 5a audit; R1203, G88). Park (owner 2026-10-25, Q3) created no change folder and carried the approved meaning in the parked disposition until 2026-10-27, when the owner closed Q3 as "no home": there is no park route, the owner either approves (and the proposal and design are written) or does not (and nothing is written), and no approved meaning is carried outside the change folder (R1193 `superseded:M2`); `write-meaning` runs once the meaning is approved. Overlap at the solution layer is checked at `review-solution` from every active change's design and the ideas whose summaries name the same capabilities (owner 2026-10-27; R1219, G6). Several after all re-routes to idea.propose-sequence mid-procedure. Two owner escapes at the approval stop, before anything is written (owner 2026-10-25, escape routes): route elsewhere, when the solution shows the idea overlaps an existing target (passes intent and research; the routing layer qualifies the target and writes the absorbed disposition, R1206); withdraw, when the objective or its solutions prove unwise or unjustified (a withdrawn disposition with why and what was learned; no change folder, R1207). Records: `change › proposal`, `change › design`, conditional on "start now" (schema §5). (A2, 2026-11: "until a review routes a meaning correction back" is the `review-meaning` step (G93), owner 2026-10-26; the park route is already marked superseded in this heading.)
 
 **Rows.** R1186, R1190, R1191, R1192, R1193, R1194, R1195, R1196, R1206, R1207.
 
@@ -692,6 +716,19 @@ Pass 4b (distiller, 2026-10-25) appended ledger rows R1174–R1199 with source `
 **Surviving statement.** Every idea's current summary, the `summary` line of each intent entry: the idea in one paragraph as it stands now (what it is for, which capabilities or specs the objective concerns, what it touches, its state), rewritten with every version. Observed by `idea › intent.summary`; Use selective. Read at `idea.intent › read-context` for the objective-layer overlap check at `review-objective` (every idea's summary and the accepted specs), at `change.propose › review-solution` for the solution-layer check (the proposed surface against every active change's design and the ideas whose summaries name the same capabilities), and by the routing layer's related-targets helper, which supplies idea summaries and change summaries and surfaces in one view; the judgment is the agent's.
 
 **Rows.** R1214; R1219 (the two layers, grouped under G6 for `review-objective`).
+
+## Part F. Rows other ledgers hold for the planning actions (AU12; A2, 2026-11)
+
+Each line names the other ledger and its rows, as `check-mapping` reads them. Absorbed into `drafts/planning.md` where the text says so; otherwise already covered by the draft and cited only.
+
+- `action:change.propose/purpose`: frame rows 819a, 912a. Absorbed: Purpose gains "a request that asks to build or fix authorizes planning only, and no project code is edited".
+- `action:change.propose/context`: frame row 267. Covered: the Context contingency (change remediation C).
+- `action:change.propose/route:meaning-written`: frame rows 897, 898, 899, 950, 1111, 1112, 1113; change row 69d. Covered: the disposition entry names the new change and its commit; the origin entry carries decisions, constraints, dependencies and predecessor evidence. The skipped-conditional-artifact clause belongs to change.write's artifacts, where the design's specification-impact statement records it (G77).
+- `action:change.propose/step:target-name`: frame rows 839, 936, 1068. Covered: the name names the outcome; its kebab-case form is `left-to:openspec`.
+- `action:change.propose/step:what-solution`: frame rows 841b, 875, 876, 877, 1089, 1090, 1091, 2010a. Absorbed (877, 1091): "A conflict between what the project does and what an accepted spec says is surfaced for the owner, never settled silently." Covered: inspect the project read-only before asking (`planning.explore-stance`, "Ground it in the project"); missing source stated and asked only when material (same rule); minor assumptions recorded in the entry (same rule, "Understand before writing"); prerequisites the outcome needs (`planning.outcome-fidelity`, "The confirmed result governs").
+- `action:change.propose/step:write-meaning/blocked`: frame rows 916, 959, 1129. Covered: "Blocked if: a change folder of the approved name already exists"; continue-or-new is the routing layer's.
+- `action:idea.propose-sequence/step:single-change-or-sequence`: change row 69g. Covered: the step's text.
+- `information:idea`: change row 267a. Covered: the kit's Evidence and Acceptance Plan dissolved; done items are the intent's and each task carries its proof (G74, G33).
 
 ## Awaiting the owner
 
@@ -720,6 +757,8 @@ Pass 4b added 26 decision rows (R1174–R1199) in Part E, G83–G87; 742 rows gr
 Propagation of the owner's decisions of 2026-10-27 (distiller): 6 decision rows added (R1214–R1219; G6, G78, G81, G84, G90); R1178, R1181 re-pointed to `review-research`; R245, R375, R1188, R1193, R1204 `superseded:M2` (park routes; G12 kept as the record of the drop); `information:planning-ledger` and `record:planning-ledger.review` renamed `idea-ledger` with one replace; `review.plan` renamed `review.planning` in every destination and note (`review.plan.dispose`, a retired name, kept as history). Every edit carries `prop:` in the Note.
 
 Pass 3: 716 rows grouped: 95 planning-action rows (G1–G26), 103 held rows (G27–G39: 34 change, 32 review, 2 complete, 15 command, 22 `change › tasks` and `specs`), 422 rule rows (G40–G70), 96 fact, command, information, preamble and profile rows (G71–G82). Verified by `node bin/check-mapping.mjs planning` (no "no distillation group lists it" warning) and by a set comparison of the grouped row ids against the ledger (no duplicates).
+
+A2 (clean-planning-mapping, 2026-11): 1 decision row added (R1221; G93); R140b, R944, R983 re-pointed to `rule:review.isolation` and R601c to `action:change.propose/step:review-solution`; the nine review-sequence rows and R601c moved from Part B (G34, G36) to Part A (G91, G92); R1220 cited by G31; Part F cites the 26 AU12 rows other ledgers hold. Checker: 0 problems, 0 warnings, normal and strict.
 
 #### G89 · `action:<planning action>/record:idea-ledger.review` (decision rows, 2026-10-26)
 

@@ -37,7 +37,7 @@ Context rules that hold for every action, stated once. Read every artifact and r
 draft
 
 **Statement:**
-Every entry starts with the record header, which the command writes through its helper; the agent writes the body under the template's headings. The header is a block of `key: value` lines, one record with the entry's declared properties. Its lines, in order: `entry` (ledger entries, numbered chronologically within their ledger) or `version` (artifact entries); `kind`; `record`; `idea` or `change`; `action`; `route`; `date`; `session`; `source` (what the action read or worked on); `purpose` (what it set out to do and why); `authority` (the owner's words it rests on, or none needed); `base` (the commit observed at entry); `summary` (the result in one line); then the entry's declared properties in the same block, so the whole block is one queryable record. The heading names the number, the kind, the action and the route; the date is a field, not the heading. Sequence items carry their fields as `key: value` lines under the item heading, so ideas, sequences and their items, and changes are all observable from their front matter.
+Every entry starts with the record header, which the command writes through the `record-header` helper; the agent writes the body under the template's headings. The header is a block of `key: value` lines, one record with the entry's declared properties. Its lines, in order: `entry` (ledger entries, numbered chronologically within their ledger) or `version` (artifact entries); `kind`; `record`; `idea` or `change`; `action`; `route`; `date`; `session`; `source` (what the action read or worked on); `purpose` (what it set out to do and why); `authority` (the owner's words it rests on, or none needed); `base` (the commit observed at entry); `summary` (the result in one line); then the entry's declared properties in the same block, so the whole block is one queryable record. The heading names the number, the kind, the action and the route; the date is a field, not the heading. Sequence items carry their fields as `key: value` lines under the item heading, so ideas, sequences and their items, and changes are all observable from their front matter.
 The base commit every entry carries is the commit the command observed at entry, distinct from the trusted checkpoint the route committed. The approval an entry rests on is preserved in the entry itself, as the owner's words and the sequence they authorized, and no separate confirmation artifact exists; an earlier owner message is reused as the approval only when it covers the exact explanation and sequence. What an action declares before it writes (the authorized entry, the authority evidence, the workflow and gate, the approved scope, the branch and the checkpoint) is this header plus the route's commit and trailers; the working mode and the target are the routing layer's.
 An owner direction about what must happen at a later boundary is carried as the approval recorded on the entry that boundary's step reads (for example the review entry's `execution-approved` property), applied and discharged when the boundary is reached and never copied into a route; a current-session stop, hold or no-write direction lives in the session and needs no record; no directive registry exists; a receiving action checks the exact predecessor result and its own gate under the unchanged originating authority even when the entry names differ.
 
@@ -342,6 +342,23 @@ Records one readiness result: ready, or the exact failure.
 **Kit source:**
 `conversion/frame/distillation.md` G44 (R559, R565, R1991, R2129); `conversion/frame/catalogue-additions.md` `command:plan-readiness` (re-homed from planning: R532, R533, R538a, R539, R561b, R821, R832). `conversion/change/distillation.md` G33 (R138: the repeated-name rejection and its runtime exception; change remediation B, owner leave 2026-10-27).
 
+## record-header · Record header
+
+**Kind:**
+helper
+
+**Status:**
+draft
+
+**Definition:**
+Run by every action command and route command that writes an entry, before the agent writes the body. Writes the record header, the block of `key: value` lines the `record-header` preamble topic describes, from structured fields the command holds: the entry number or version, the kind, the record, the idea or change, the action, the route, the date, the session, the source, the purpose, the authority, the base commit observed at entry and the summary, followed by the entry's declared properties in the same block. Numbers ledger entries chronologically within their ledger. The agent never composes the header by hand.
+
+**Effects:**
+Writes the header block of one entry in the working tree; commits nothing (the route commits the entry).
+
+**Kit source:**
+`conversion/frame/catalogue-additions.md` `command:record-header`; the `record-header` preamble topic and its Kit source (frame G57, planning G81); schema §8a "the helper". Declared by A2 (clean-planning-mapping, 2026-11), audit PA29.
+
 ## reviewer-dispatch · Reviewer dispatch
 
 **Kind:**
@@ -440,7 +457,7 @@ The `stage-1-plan-review` role (kit default `claude-bridge/claude-opus-5-5` thin
 The isolated reviewer (`review.worker`): fresh, read-only by configuration (repository read tools only; no web, no skills, no project instructions, no inherited extensions), started and ended by `reviewer-dispatch` on one frozen packet, returning one advisory result and never talking with the owner. It mutates no reviewed meaning, implementation, record, route, staging or checkpoint, and its selection grants no authority. Containment is configured access plus the repository post-check, not a sandbox; its limits are disclosed with the result.
 
 **Kit source:**
-`conversion/frame/distillation.md` G60 (R287, R326, R1738); `conversion/frame/catalogue-additions.md` `profile:reviewer`; `framework.md` (draft, 2026-10-26).
+`conversion/frame/distillation.md` G60 (R287, R326, R1738); `conversion/frame/catalogue-additions.md` `profile:reviewer`; `framework.md` (draft, 2026-10-26). Planning G34 (R141) (A2, 2026-11).
 
 ## user-selected · User selected
 

@@ -1,0 +1,50 @@
+## replaces the `check-
+## .;
+## entry;)
+## planning ledger
+## Review on `
+planning.mapping.md:20:| Review on `develop-objective` (the former `develop-objective` (Review) step, 2026-10-26) (judge, developing, Stop only if) | G6, G7 | R199, R201, R202, R204, R1030, R1034, R10
+## (owner, 2026-
+planning.md:71:"revise" at `approve-and-pursue-now` returns to `develop-objective`; it is not a route. There is no park and no resumption (owner, 2026-10-27): the pursue now route commits the written
+planning.md:140:The plan is the action's Record because every completion leaves one: questions with their course and packets, "no research needed" and why, or the deferred questions and what would reo
+planning.md:326:Two escapes at `approve-meaning`, before anything is written (owner, 2026-10-25): "route elsewhere" when developing the solution shows the idea overlaps an existing idea or change, so
+rules.md:38:`conversion/planning/distillation.md` G40 (R41, R109b, R130a, R178, R249–R254, R257, R258a, R258c, R259, R260, R261b, R262a, R263, R268, R270–R273, R284, R287, R288, R292, R306, R308,
+rules.mapping.md:83:2. **Default: one place, referenced from the other rules**, unless the desired agent behaviour can only be achieved by duplication (owner, 2026-10-26). Applied the same day:
+## review.delivery.dispose
+## Change Update
+## parked
+planning.mapping.md:15:| Purpose | G1 | R1024, R1143, R1150 | Capture of a defect, finding, enhancement or capability idea folded in (an improvement is an idea whose intent is written here and that no
+planning.mapping.md:21:| step `approve-and-pursue-now` (judge, deciding, Stop always) | G8, G9, G83 | R376, R382, R197, R215, R1046; stop R220, R392a, R505b, R1048, R1156; R1205 | Ask batches approval
+planning.mapping.md:29:| route `park` → parked (removed 2026-10-27) | G12 | R245, R375 (now `superseded:M2`) | Owner 2026-10-27: no parked state, no resumption; the pursue now route commits the inte
+planning.mapping.md:49:| route `park` → parked (removed 2026-10-27) | G84 | R1204 (now `superseded:M2`) | Owner 2026-10-27: no parked state and no unproductive stop; at the round limit the line stay
+planning.mapping.md:70:| step `approve-sequence` (judge, deciding, Stop always) | G20, G54 | R133b, R522b; R651, R1003 (whole conditional journey, approval reuse) | Ask batches the entry and the first
+planning.mapping.md:76:| route `park` → parked (removed 2026-10-27) | G86 | R1188 (now `superseded:M2`) | Owner 2026-10-27: no parked state |
+planning.mapping.md:96:| route `park` → parked (removed 2026-10-27) | G87 | R1193 (now `superseded:M2`) | Owner 2026-10-27: no park and no approved meaning carried outside the change folder (Q3 clos
+planning.mapping.md:120:- **D1.** An idea left at its intent carries no recommendation or alternatives until pursued (G5, R196; M2; "parked" until 2026-10-27).
+planning.mapping.md:136:Applied to `drafts/planning.md` and traced above: no parked state (the four park routes removed, their rows `superseded:M2`; the "approve and park" options gone; G12 kept as th
+planning.mapping.md:144:- **Q3.** Decided: the change folder is created only on "start now"; the parked disposition carries the approved meaning; re-approve on resumption. **Parking after the meaning
+planning.mapping.md:150:- **Q9.** Decided: the drafts' list (withdrawn; resumed is its own entry); the disposition template corrected (records never move). **Planning-ledger definition.** The framewor
+rules.mapping.md:37:| `owner.authority` | Only the owner's decision is authority (P-G65 and F-G12, one list); Evidence and settings grant no permission (F-G12, with the three sentences carried from th
+## resum
+planning.md:71:"revise" at `approve-and-pursue-now` returns to `develop-objective`; it is not a route. There is no park and no resumption (owner, 2026-10-27): the pursue now route commits the written
+planning.md:411:How the idea was decided: reviews (one entry per action run, a line per reviewed step and per incoming finding; idea.research's entry carries the research assessment, one line per ques
+planning.mapping.md:18:| step `read-context` (observe) | G4, G90 | R168a, R9b, R294, R296–R298, R299a; R1214 | Ref facts `project.inventory`, `project.context`, `project.spec-text`, `idea.summary` (
+planning.mapping.md:29:| route `park` → parked (removed 2026-10-27) | G12 | R245, R375 (now `superseded:M2`) | Owner 2026-10-27: no parked state, no resumption; the pursue now route commits the inte
+planning.mapping.md:136:Applied to `drafts/planning.md` and traced above: no parked state (the four park routes removed, their rows `superseded:M2`; the "approve and park" options gone; G12 kept as th
+planning.mapping.md:140:All nine were decided by the owner on 2026-10-25 (STATUS.md decision log) and are applied in the drafts; the text below is the record of each question, with the decision first.
+planning.mapping.md:144:- **Q3.** Decided: the change folder is created only on "start now"; the parked disposition carries the approved meaning; re-approve on resumption. **Parking after the meaning
+planning.mapping.md:150:- **Q9.** Decided: the drafts' list (withdrawn; resumed is its own entry); the disposition template corrected (records never move). **Planning-ledger definition.** The framewor
+frame.md:422:Run by the action command of `change.execute` at entry, and by every command before a change-relative mutation. Before any change-relative mutation it verifies from Git that the process i
+## planning-record
+## review.plan.dispose
+rules.mapping.md:51:No condition changed. "Stage 1" and "Stage 2" read as "a review step" and `review.dispose` (M14); "review.plan.dispose" in a planning draft's "Applied at …" note reads as `review
+## review.sequence
+planning.mapping.md:71:| step `write-sequence` (act) | G86 | R1187 | Fidelity for the sequence is review.sequence's (owner 2026-10-25), so no fidelity text here. The framework's "status approved" is n
+planning.mapping.md:75:| route `sequence written` → change.propose (review.sequence retired 2026-10-26) | G21 | R112b, R136 | Passes intent and research |
+## review.meaning
+planning.mapping.md:44:| step `review-research` (review; absorbed the `assess` judge step on 2026-10-27) | G84, G57, G59 | R1178, R1181, R1212, R1218; R421a, R1073 (spot-check claims against sources,
+planning.mapping.md:95:| route `meaning written` → change.write (review.meaning retired 2026-10-26) | G26 | R35b, R68d, R824a | Writes origin (G26) and the became disposition (G78: R94c); no sequenc
+planning.mapping.md:128:- **F2.** Withdrawn (owner 2026-10-25, Q1): "objective in question" selects no route of its own; the research completes and review.meaning.dispose routes the correction back. A
+planning.mapping.md:142:- **Q1.** Decided: no re-route; the question travels forward and review.meaning.dispose routes it back as far as it reaches. **Where does "objective in question" go?** Was draf
+## review.plan\b
+rules.mapping.md:51:No condition changed. "Stage 1" and "Stage 2" read as "a review step" and `review.dispose` (M14); "review.plan.dispose" in a planning draft's "Applied at …" note reads as `review
