@@ -744,3 +744,43 @@ text, and the others are placement, residue or proof fixes.
 
 Return: Plan Review round 6, bounded, context-integrated in this session.
 That round is above the limit and needs the owner's decision.
+
+## Round 6 (owner decision, bounded)
+
+### Preflight
+
+- **Entry provenance:** the owner approved a bounded round 6 in this
+  session, and Change Execute if the plan is stable: "Proceed"
+  (2026-11-02), replying to the planner's two-part request.
+- **Checkpoint:** `25b4b379`, clean. Strict validation passes, and the
+  practice archive returned `passed`.
+- **Coverage / rigor:** `bounded` / Focused, context-integrated.
+
+### Stage 1 (context-integrated)
+
+- **C19:** the §11.2 "`# Preamble` only" instruction, task 3.3's
+  Commands check and Automated Evidence 3's placement check are present.
+  `## record-header · Record header` occurs twice in `frame.md`, which is
+  the case the instruction handles.
+- **C20:** "withdraw escape" no longer occurs. The retained Notes sentence
+  "Abandoning an idea before anything is written needs no route" agrees
+  with the owner's decision 1.
+- **C21:** "### 3.4", "names each of them" and "superseding names" no
+  longer occur in SR, the proposal, the design or the tasks. HANDOFF item
+  41 carries the record question for A6. "§3.4" appears only in this
+  record's history.
+- **C22:** the anchor `reviewer, explorer, worker` occurs once in the
+  infrastructure doc, and SR §12b replaces it.
+- **C23:** Automated Evidence 3 lists §12b, and Automated Evidence 4 lists
+  the four added sections.
+
+No new finding.
+
+### Stage 2
+
+No item needs disposition. The plan is **stable**.
+
+**Execution authority:** the owner's "Proceed" (2026-11-02) authorizes
+launching Change Execute in a fresh worker session on Opus 5.5 at medium
+(the change overlay), on Linux only, followed by Change Review with Stage 1
+on Opus 5.5 at high.
