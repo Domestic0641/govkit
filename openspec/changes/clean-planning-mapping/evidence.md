@@ -272,7 +272,7 @@ numbers for other items. The final pre-integration run is recorded under
 | Automated Evidence 4 | Ten PA16 rows in Part A | script over distillation G91/G92 Rows and ledger Notes | 9 rows in G91 with `; A2: Part A G91`; R601c in G92 with its A2 note; G91 Cut names R480's frozen packet, R144/R953/R1001's roadmap.md question and Stage 1/2 as phases; G92 Cut names "Plan Review" as the reviewer | `W/conversion/planning/distillation.md`, `ledger.md` (see 6.2) | none |
 | Automated Evidence 5 | Draft hygiene | SR §9 grep list over the six edited drafts | every hit explained; no count rose against the merge-base; no retired term in agent-read text | `evidence/hygiene-grep.txt` (see 6.2) | pre-existing "schema §4's text" in the frame preamble Statement is outside the grep's classes; left for draft adoption |
 | Automated Evidence 6 | Boundaries, validation, whitespace | `git diff --name-only <merge-base>` plus new files; `openspec validate clean-planning-mapping --strict`; `git diff --cached --check <merge-base>` | only SR §10 paths and the change folder; valid; exit 0 | `evidence/diff-names.txt`, `validate.txt`, `diff-check.txt` | none |
-| Human Acceptance 1 | Owner satisfied with the clean planning mapping | owner reads `evidence.md`, G91 to G93, Part F and the four `planning.md` clauses | **pending** (after independent review) | — | — |
+| Human Acceptance 1 | Owner satisfied with the clean planning mapping | owner reads `evidence.md`, G91 to G93, Part F and the four `planning.md` clauses | **passed** (owner 2026-11-02, "Yes, I accept. Please complete."; see Change Review section) | `evidence.md` | the owner decided from the planner's summary and this record |
 
 ## Rerun dispositions (proposal Origin; `audit-rerun.md` not edited)
 
@@ -332,5 +332,9 @@ duration: 177806ms
   finding; delivery stable and acceptance-ready. Automated Evidence 1, 2 and
   6 re-verified by the planner at `172bd4d4`; 3 to 5 unaffected and reused
   from round 1.
-- **Human Acceptance 1:** pending the owner's decision, presented after round
-  2. Result to be recorded here when given.
+- **Human Acceptance 1:** **passed**. Owner, 2026-11-02, in the planner
+  session after the round 2 presentation and a plain-language summary: "Yes,
+  I accept. Please complete." The owner's observation was the summary and the
+  evidence as presented; the branch content was not yet visible in the
+  owner's main checkout, which the planner explained. Completion approved by
+  the same words.
