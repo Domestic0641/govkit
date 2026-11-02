@@ -29,3 +29,16 @@
   staged delivery and record that result (tree, mode, base), so the recorded
   tree matches the delivery checkpoint once `evidence.md` is excluded.
   Returns here for a bounded round 2.
+
+## Change Review round 2 (automatic, from Change Execute; bounded)
+
+- **Entry provenance:** automatic return from Execute checkpoint `4b38964d`;
+  only `evidence.md` changed since `d8d163ab`.
+- **Coverage / rigor:** `bounded`, context-integrated in this session.
+- **CR1-1:** resolved. Evidence 4.5 records `pass` (mode=full,
+  base=974585e7) on tree `fc96cdda…`;
+  `matchesCheckpoint(fc96cdda…, 4b38964d…, {change})` returns `true`.
+  `.osgk/integration-check.yaml` unchanged from base; strict validation
+  passes; tasks 9/9.
+- **Result:** stable; no open findings. Automated Evidence E1–E6 verified as
+  recorded. Human Acceptance: none planned (not applicable).
