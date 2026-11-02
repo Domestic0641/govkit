@@ -1,0 +1,11 @@
+# Change overlay for move-conversion-kit-checkpoint (owner-confirmed 2026-11-02).
+# Planner and plan-reviewer stay at host defaults.
+version: 1
+roles:
+  worker:
+    default:
+      model: claude-bridge/claude-opus-5-5
+      thinking: medium
+    first-line:
+      model: claude-bridge/claude-opus-5-5
+      thinking: high
