@@ -36,3 +36,36 @@ correction either adds proof or makes the selector more conservative.
   with full-suite fallback; F5 and F6 make it more conservative; F1–F3 add
   proof and reporting only. Nothing is added that the outcome doesn't need.
 - **Route:** Change Update in this session, expected coverage `bounded`.
+
+## Round 2 (automatic, from Change Update)
+
+- **Entry provenance:** automatic, from the Change Update checkpoint
+  `fac0ef0d` (predecessor `19b2ee6b`, base `974585e7`, worktree clean).
+- **Readiness:** `isPlanningComplete: true`; strict validation passes;
+  `skip_specs: true` with no delta files.
+- **Practice archive:** `passed`: no paths, no whitespace findings.
+- **Coverage / rigor:** `bounded` / Focused, context-integrated in this
+  session. Round 2 of the current count.
+
+### Stage 1 findings
+
+None blocking. Each round 1 correction is present and coherent:
+
+- F1/F2: E2 (a)–(d) and the clone-based E3 cover Complete's layouts; E3 states
+  a limitation route if the rehearsal layout can't be set up.
+- F3: D4's final summary line, design note on local-default dependence, E6
+  and task 4.4.
+- F4: Documentation Plan adds the group row and forbids copying the list.
+- F5: no guessed fallback; missing `origin/HEAD` → full suite.
+- F6: discovery method and residual risk recorded; `model-roles.yaml` → full.
+- Outcome, boundaries and effect envelope are unchanged from the confirmed
+  meaning. `scripts/test-inventory.mjs` (named in round 1's plan) is a
+  mechanical consequence of adding a test file.
+
+### Stage 2
+
+- No item requires correction. The plan is **stable**.
+- **Acceptance preview (Automated Evidence):** E1–E6 as tabled in the design.
+  No Human Acceptance labels.
+- **Execution authority:** the owner's 2026-11-02 confirmation ("Approve")
+  covers Change Execute once Plan Review returns stable.
