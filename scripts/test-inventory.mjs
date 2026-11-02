@@ -10,6 +10,7 @@ export const FAST_TEST_FILES = Object.freeze([
   'tests/distribution-boundary.test.mjs',
   'tests/improvement-organization.test.mjs',
   'tests/roadmap-organization.test.mjs',
+  'tests/pre-integration-selection.test.mjs',
   'tests/governed-publication-policy.test.mjs',
   'tests/external-advisory-publication.test.mjs',
   'tests/confirm-frame-eval.test.mjs',
