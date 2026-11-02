@@ -578,3 +578,22 @@ ok 495 - root creation front door returns clear/collision/incomplete without cre
   write. The delivery matches the A0 outcome; priority, sequence,
   dependencies, boundaries and the objective are unchanged, and other items
   remain Proposed. There is no material strategic follow-up.
+
+### Pre-integration gate (Complete step 11)
+
+- **X** (practice-archive tree): `90c6b048f741892a3d796dc6945db00cedcf992a`.
+- **I** (integrated tree; **T** `64424a6f` is an ancestor, so **I** is the
+  tree of archive commit `458241cb`): `231df5b375fd6d64f057be92b2c9863d27ee3242`.
+- `./osgk integration-check run --ref <throwaway T+458241cb merge commit>`:
+
+```text
+pre-integration check: pass
+tree: 231df5b375fd6d64f057be92b2c9863d27ee3242
+declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
+command: ["node","scripts/pre-integration-check.mjs"]
+exit: 0
+duration: 181314ms
+```
+
+One run: the declaration in **T** and in the change branch is the same. This
+record is the only change after **I**.
