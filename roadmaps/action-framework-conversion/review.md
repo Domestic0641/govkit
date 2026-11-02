@@ -5,6 +5,32 @@
 The roadmap was confirmed, reviewed and published on 2026-10-28. Closed
 episodes are in the [review history](review-history/README.md).
 
+## A2 completion reconciliation and review models (2026-11-02)
+
+- **Source:** Change Complete for `clean-planning-mapping` (archived at
+  `openspec/changes/archive/2026-11-02-clean-planning-mapping/`, merged as
+  `main@ec916216`) found audit-rerun items that the delivery left "for A3 or
+  A4a" but no item named. The owner said "Approve roadmap develop". On the
+  planner's model assessment, the owner chose to record it "just … for this
+  roadmap", with no kit-wide improvement packet.
+- **Base:** `main` at `ec916216`.
+- **Changes:**
+  - **A3:** also covers audit-rerun PA20, PA32 and PA33.
+  - **A4a:** fixes frame G62's heading (PA35) and planning Part A G17 and
+    G21 (`review.sequence`) before adoption.
+  - **Conversion process:** a lifecycle review Stage 1 row in the model table,
+    and a sentence putting review effort at Plan Review. Evidence: in A2, Plan
+    Review Stage 1 (Opus 5.5 medium) found five defects, one of them costly,
+    while Change Review Stage 1 (Fable 5.1 high) found three small residues
+    that a direct comparison would also find.
+- **A2 status:** marked Done by Change Complete in the merged commit.
+- **Improvement scan:** no packets are used.
+- **Review:** bounded, context-integrated. Checked that each added item exists
+  in `audit-rerun.md` (PA20 line 460, PA32 479, PA33 480, PA35 487) and in the
+  archived evidence's "Left for A3 or A4a"; that the model row does not
+  contradict item 36 (Sonnet still never used); and that no other strategy
+  text changed. No findings. Stable.
+
 ## Kit drift rule and A0 (2026-11-02)
 
 - **Owner direction and approval:** the owner asked how to bring kit commits

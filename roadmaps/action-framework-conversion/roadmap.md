@@ -262,7 +262,10 @@ where the two meet.
   - the infrastructure questions;
   - the two conflicts, `blocked-route` and `project.context`.
   It also covers the owner's spot-read of the planning drafts and review of
-  the change drafts.
+  the change drafts, and three audit-rerun items that A2 left open:
+  - PA20: what `idea.intent`'s Context contingency reads;
+  - PA32: a home for support material;
+  - PA33: a home for a deferrable design question.
 - **Input from B1:** the runtime's B1 run
   ([design inputs](../action-framework/b1-design-inputs.md)) raises:
   - applying the existing `planning.protected-meaning` rule to
@@ -292,6 +295,9 @@ where the two meet.
   It also carries the schema wording that decided items still lack: audit
   PA10, a `Command` field on any route, and `when:` on Records (items 23,
   24, 26 and 27; decision A). The adopted drafts are retired to history.
+  Before adoption, the prose that A2 left naming retired destinations is
+  fixed: frame G62's heading (audit-rerun PA35) and planning Part A G17 and
+  G21, which still say `review.sequence`.
 - **Why here:** It lets the runtime start C1 and C3 while the remaining
   workflows are still being drafted.
 - **Dependencies:** A2, A3.

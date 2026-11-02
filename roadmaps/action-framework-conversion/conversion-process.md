@@ -129,7 +129,12 @@ each sitting from this table. This was settled as open item 36.
 | Independent audits (5a) and the A6 design review | auditor (converter role, fresh session) | Claude Opus 5.5 at high |
 | Inventory, plain classification, catalogue drafts, propagation and hygiene (1, 2a, 4a, A2) | converter | Claude Opus 5.5 at medium |
 | Adoption into `framework.md` (A4a, A4b) | converter, with a distiller review of the schema wording | Opus 5.5 at medium, and Fable 5.1 or Opus 5.5 at high for the wording |
+| Lifecycle review Stage 1 (Plan Review, Change Review) | reviewer | Plan Review: Opus 5.5 at medium, or higher when the plan carries judgment. Change Review: Opus 5.5 at high when the delivery applies settled text; Fable 5.1 at high only when the delivery itself required judgment |
 | The kit's default `worker` role (Sonnet 5.5) | — | Never used for conversion sittings |
+
+Spend review effort at Plan Review, before execution. In A2
+(clean-planning-mapping), Plan Review Stage 1 caught the costly defects,
+while a premium Change Review of pre-settled text found only small residues.
 
 Roles stay separate. The converter never designs, invents ids or resolves
 conflicts. The distiller recommends, and the owner decides.
