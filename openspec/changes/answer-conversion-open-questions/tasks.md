@@ -45,6 +45,6 @@ planner (design D4). Run the checkers from W unless stated otherwise.
 
 ## 8. Change Review round 1 corrections
 
-- [ ] 8.1 Apply SR §15.1 to §15.4. Verify that each NEW string occurs once and each OLD string returns 0, then run the planning and frame checkers, normal and strict, from W. Expected: output byte-identical to the round 1 after runs under `evidence/`.
-- [ ] 8.2 In `evidence.md`, correct task 3.2's line numbers to the final checkpoint (`# Commands`, `## integrate-paths`, `# Profiles`), and add the §15 landing, hygiene (no new agent-read text) and checker results.
-- [ ] 8.3 Run Automated Evidence 5 again (boundaries, strict validation, staged whitespace check). Tick 8.1 to 8.3 before the pre-integration check, so that the recorded tree differs from the checkpoint only in `evidence.md`. Then record the check result, checkpoint with an `execute:` commit and hand to Change Review.
+- [x] 8.1 Apply SR §15.1 to §15.4. Verify that each NEW string occurs once and each OLD string returns 0, then run the planning and frame checkers, normal and strict, from W. Expected: output byte-identical to the round 1 after runs under `evidence/`.
+- [x] 8.2 In `evidence.md`, correct task 3.2's line numbers to the final checkpoint (`# Commands`, `## integrate-paths`, `# Profiles`), and add the §15 landing, hygiene (no new agent-read text) and checker results.
+- [x] 8.3 Run Automated Evidence 5 again (boundaries, strict validation, staged whitespace check). Tick 8.1 to 8.3 before the pre-integration check, so that the recorded tree differs from the checkpoint only in `evidence.md`. Then record the check result, checkpoint with an `execute:` commit and hand to Change Review.

@@ -72,8 +72,9 @@ Checker output is saved under `evidence/`.
   `integrate` row. The `integrate` note was replaced, and the whole Q2
   bullet was replaced as one line.
 - **Check:** `grep -n "^## integrate-paths" drafts/frame.md` gives one hit,
-  at line 243, between `# Commands` (156) and `# Profiles` (447), after
-  `## integrate` and before `## model-roles`. The catalogue has
+  at line 318, between `# Commands` (231) and `# Profiles` (522), after
+  `## integrate` (301) and before `## model-roles` (335). These are the
+  final checkpoint's line numbers (corrected under task 8.2). The catalogue has
   `## command:integrate-paths` once. The 3 new mapping strings occur once
   each, and the old "kept as text (confirmed" and "(confirmed as text)"
   occur 0 times.
@@ -325,6 +326,62 @@ Checker output is saved under `evidence/`.
     staged checkpoint under task 7.3.
 - **Limitation:** none.
 
+## Task 8.1: Change Review round 1 corrections (SR §15.1 to §15.4)
+
+- **Method:** `evidence/scripts/sr15.py` reads each OLD and NEW string from
+  SR §15 and refuses any OLD string that does not occur exactly once. Its
+  operations are saved in `evidence/scripts/ops81.json`. Every OLD string
+  matched once. The §15.4 NEW text replaces the end of a wrapped line in
+  decision-log item (6), so that source line is now longer. The rendered
+  text is the same.
+- **Check:** each NEW string occurs once and each OLD string 0 times, in
+  `W/drafts/frame.mapping.md` (§15.1, §15.3), `W/drafts/planning.mapping.md`
+  (§15.2) and `W/STATUS.md` (§15.4). From W, `node bin/check-mapping.mjs`
+  normal and `--strict` for planning and frame.
+- **Result:** pass. All four checker outputs are byte-identical (`cmp`) to
+  the round 1 `evidence/after-{planning,frame}[-strict].txt`: planning 0/0
+  and 0/0; frame 0 problems, 36 warnings, and strict 1 problem (R475b), 36
+  warnings.
+- **Path:** `W/drafts/frame.mapping.md`, `W/drafts/planning.mapping.md`,
+  `W/STATUS.md`.
+
+## Task 8.2: Evidence corrections and §15 results
+
+- **Line numbers (Review Finding 4):** task 3.2's numbers were measured
+  before task 3.3 added the preamble topics. They now give the final
+  checkpoint's lines, from `grep -n` on `W/drafts/frame.md` after task 8.1
+  (round 2 does not edit `frame.md`).
+- **Landing (Automated Evidence 3, §15):** the §15 counts are recorded under
+  task 8.1: 4 NEW strings once each, 4 OLD strings 0 times. Rerunning
+  `evidence/scripts/landing.py` gives output identical to
+  `evidence/after-landing.txt` (128 checks, 0 exceptions), so no round 1
+  edit was disturbed.
+- **Hygiene (Automated Evidence 4):** the §15 edits are two mapping cells,
+  one mapping-cell separator and one decision-log record. They add no
+  agent-read text, so they add no hygiene strings. Rerunning
+  `evidence/scripts/hygiene.py` gives output byte-identical to
+  `evidence/after-hygiene.txt` (0 strings with hits).
+- **Checkers (Automated Evidence 1):** as task 8.1 records, the planning and
+  frame outputs are byte-identical to the round 1 after runs. The change
+  ledger's files are not touched in round 2.
+- **Result:** pass.
+
+## Task 8.3: Automated Evidence 5 rerun and pre-integration check
+
+- **Command:** after `git add -A`, `git diff --cached --name-only` against
+  the base `81a1ffe6`; `openspec validate answer-conversion-open-questions
+  --strict`; `git diff --cached --check 81a1ffe6` over every staged path.
+- **Result:** pass. Round 2 changes `W/STATUS.md`,
+  `W/drafts/frame.mapping.md` and `W/drafts/planning.mapping.md`, plus files
+  in this change folder. Outside the change folder, the full diff against
+  the base still holds the same 24 Boundaries paths as task 7.2. Nothing
+  under the do-not-touch paths changed. Validation reports "Change
+  'answer-conversion-open-questions' is valid", and the whitespace check
+  exits 0.
+- **Ordering (CR-1):** tasks 8.1 to 8.3 were ticked and staged before the
+  pre-integration check ran, so the recorded tree differs from the
+  checkpoint only in this file.
+
 ## Human Acceptance (pending)
 
 - **Human Acceptance 1: The answers are carried as given.** Pending the
@@ -336,7 +393,9 @@ Checker output is saved under `evidence/`.
 - **Human Acceptance 4: Read the infrastructure §3 rewrite (HANDOFF #28).**
   Pending. Last.
 
-## Pre-integration check
+## Pre-integration check (round 1, superseded)
+
+Tree `4f014b81` predates the task 7.3 tick (Change Review CR-1).
 
 ```text
 pre-integration check: pass
@@ -345,5 +404,17 @@ declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
 command: ["node","scripts/pre-integration-check.mjs"]
 exit: 0
 duration: 198142ms
+summary: tests 527, pass 525, fail 0, skipped 2; mode=full base=81a1ffe6e9c7af23507214d5fe4050ea268df140
+```
+
+## Pre-integration check (round 2)
+
+```text
+pre-integration check: pass
+tree: bc6a86428a92cc376775fce597b9d6f8b779d409
+declaration: 8064a6c3b1e43eded74b3e4570c16cdae531c4ba52c7d2f954f41352de24d41d
+command: ["node","scripts/pre-integration-check.mjs"]
+exit: 0
+duration: 171907ms
 summary: tests 527, pass 525, fail 0, skipped 2; mode=full base=81a1ffe6e9c7af23507214d5fe4050ea268df140
 ```

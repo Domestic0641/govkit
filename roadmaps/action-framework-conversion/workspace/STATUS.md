@@ -1366,7 +1366,7 @@ arrive.
   no mechanics for them. (5) The idea-ledger
   review `subject` is `proposal and design`, as on the change ledger. (6)
   The `verify-units` result is the evidence entry's Verification section,
-  same run and commit (for A1b). (7) Explorer: no new profile; research and
+  same run and commit (for A1b, which also brings the task 2 evidence entry in `openspec-kit2/templates/examples/change-ledger-run.md` and entry 11 of `openspec-kit2/templates/examples/timeline.md` into line with it). (7) Explorer: no new profile; research and
   discovery go to the cheap delegated worker (`research.execute`, `worker`);
   the model is a model-role choice. (8) Defaults: kind and likely owner and
   the "proposed" status left out; launch setting install-time; `build.coding`
