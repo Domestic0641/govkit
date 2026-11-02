@@ -30,3 +30,13 @@
   sitting 3 (auditor) launches, and accept the delivery.
 
 **Result:** ready for owner acceptance. No correction is routed.
+
+### Owner acceptance
+
+The owner replied "Appprve" (meaning "Approve", 2026-11-02) to this request:
+confirm the sitting 2 and 3 launch approvals, accept the delivery, then run
+Change Complete. The owner's reply:
+
+- confirms the RF-3 launch approvals;
+- satisfies HA-1;
+- accepts the delivery at `da8a1fe6`.
